@@ -1,0 +1,1652 @@
+{
+  "status": "passed",
+  "branch": "jorgenson/branch",
+  "parent": "257224481d97ffa946e52972380be68e01ef6033",
+  "successful_captures": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-auxiliary-derivative20261015T0929/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "2b36a31105fb24134a14045f35c983cc922b1c61d44332b5ffb1e507fdc075a6",
+      "actual_session": 35792,
+      "exit": 0,
+      "release_evidence": {
+        "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-auxiliary-derivative20261015T0929/AUTOMATIC_POSTCHECK.json",
+        "sha256": "ed240bf486fa126a637cb378395f857852cc13b8413d36bd09b0afdba2e11d84",
+        "checked": "2026-10-15T09:33:51.178294+00:00",
+        "kind": "contemporaneous_automatic_terminal_postcheck"
+      }
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0944-repair01/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "e28db11f8c9ac6bae80c699457fec927ace5c4667a83a7c2331ffd6701106602",
+      "actual_session": 32999,
+      "exit": 1,
+      "release_evidence": {
+        "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0944-repair01/AUTOMATIC_POSTCHECK.json",
+        "sha256": "102c27aa54a0fbe3af7b2883b94117243157592b97df9e89e91e2d0cf9e786fa",
+        "checked": "2026-10-15T09:47:07.969780+00:00",
+        "kind": "contemporaneous_automatic_terminal_postcheck"
+      }
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0956-repair03/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "c6c11c34a16ce49e9b5f9ed4e27c01611a5b2783bf03b323bd3902980b9b1694",
+      "actual_session": 92383,
+      "exit": 0,
+      "release_evidence": {
+        "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0956-repair03/AUTOMATIC_POSTCHECK.json",
+        "sha256": "75eb7cde95c4ad1851e78f3fc8cb345badfec9101a698d77efd4682606680823",
+        "checked": "2026-10-15T10:00:36.644170+00:00",
+        "kind": "contemporaneous_automatic_terminal_postcheck"
+      }
+    }
+  ],
+  "successful_terminals": [
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalAuxiliaryZetaDerivativeCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-auxiliary-derivative20261015T0929-1/TERMINAL.json",
+      "sha256": "e30ed21ff7a230b79abc4421cc0a2c6812ab8cdea0146b989840f9a63b938607",
+      "passed": true,
+      "source_sha256": "090196514bbc7cee67a106d0e44606641e57c9bddd67506c826a03cfbcdce01d",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalAuxiliaryZetaDerivativeCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.7190957959974185,
+          "terminal": "2026-10-15T09:33:10.377190+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-auxiliary-derivative20261015T0929-1/setup.log",
+          "log_sha256": "ee97791fd386ad2cd9daf816dc3f4f9c26eded75a042d7447d6a32b5ee677a0a",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-auxiliary-derivative20261015T0929-1/setup.stderr",
+          "stderr_sha256": "599503e33f0598c84445d08f936ab09e85dddd35f257ed661ca8779f35882823"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalAuxiliaryZetaDerivativeCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 6.930492312007118,
+          "terminal": "2026-10-15T09:33:18.654870+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-auxiliary-derivative20261015T0929-1/compiler.log",
+          "log_sha256": "6ceb987110f3f68eeeadaa5886eafe724e87dd099504110b380134d6c897077f",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-auxiliary-derivative20261015T0929-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T09:33:18.665731+00:00"
+    },
+    {
+      "source": "Verification/JorgensonGeneralPeriodAuxiliaryDerivativeAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-auxiliary-derivative20261015T0929-2/TERMINAL.json",
+      "sha256": "c1b2bb8b77c3650680b5d4165135028c3c9293e20b5eda34c85a8eeeb3eab089",
+      "passed": true,
+      "source_sha256": "bcd9b59280a71fbdc85e8fbcd28e056feb237c0aebf483e43d7c8f6ee52197a1",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/JorgensonGeneralPeriodAuxiliaryDerivativeAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.799242919019889,
+          "terminal": "2026-10-15T09:33:20.817600+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-auxiliary-derivative20261015T0929-2/setup.log",
+          "log_sha256": "592da7e3fe089689abb27d6a398b2d7a103f9d05bd386dc7b4d79527be1ab0f1",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-auxiliary-derivative20261015T0929-2/setup.stderr",
+          "stderr_sha256": "f0a34ec7c17517af5065e64a5ba4f9b27c5e58ffe44307eee7f92a44d915fa7e"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-auxiliary-derivative20261015T0929-2/setup.log",
+            "Verification/JorgensonGeneralPeriodAuxiliaryDerivativeAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 27.349040952016367,
+          "terminal": "2026-10-15T09:33:51.144815+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-auxiliary-derivative20261015T0929-2/compiler.log",
+          "log_sha256": "7c71267f3a03093c71bd6db917bd979b28ebb8d07941d42610bbc5c8c66c8537",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-auxiliary-derivative20261015T0929-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T09:33:51.148025+00:00"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalRawScalarZetaDerivativeCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0944-repair01-1/TERMINAL.json",
+      "sha256": "cdcb0a000ecf6e81a5a219be0f550cac46f618411155c2541212cc07b5fe0b1c",
+      "passed": true,
+      "source_sha256": "8a7e1c0fd0986e1112dfcd3a074d5ad27488ad47506f968f79524dd61c220326",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalRawScalarZetaDerivativeCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.5611277360003442,
+          "terminal": "2026-10-15T09:46:51.966672+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0944-repair01-1/setup.log",
+          "log_sha256": "7250b897bfe7f3b119820f8c91346b685ca92e8b2c3d897d190231b0b7df75fd",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0944-repair01-1/setup.stderr",
+          "stderr_sha256": "03a7b822272d44773a7db846ec95b4cd5bf9c1861509ee65a5c2db590e4fbeca"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalRawScalarZetaDerivativeCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.524807180976495,
+          "terminal": "2026-10-15T09:46:58.923798+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0944-repair01-1/compiler.log",
+          "log_sha256": "5fc975b8c6a9cf83354050b1cb5f0c8d3cf667ccbe124cc2e24352e902767ec1",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0944-repair01-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T09:46:58.934154+00:00"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalRawScalarDeterminantEtaCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0956-repair03-1/TERMINAL.json",
+      "sha256": "cd38824747f8b3ac9de701488ab7438f8fcd44e638ad9151e6233185f632713b",
+      "passed": true,
+      "source_sha256": "7e152a32a9301a9b54a88f683882f707883e886e7f245aea62ccceb5bb618975",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalRawScalarDeterminantEtaCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.7206432860111818,
+          "terminal": "2026-10-15T10:00:05.960135+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0956-repair03-1/setup.log",
+          "log_sha256": "3ae5254ab21a7f5a0f4a7b31b2d605006b3381592b0e43dbbdc6071ac3b833e8",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0956-repair03-1/setup.stderr",
+          "stderr_sha256": "8f15722e29a48277125c47765ca27b011e45be0744b6b9adae9bb5c8fd6e0782"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalRawScalarDeterminantEtaCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.766670550015988,
+          "terminal": "2026-10-15T10:00:13.089318+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0956-repair03-1/compiler.log",
+          "log_sha256": "f565111e09e834256bfbb7c96734084987d5b8df8fe69bba6b9ef3bd83cca6ae",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0956-repair03-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T10:00:13.100143+00:00"
+    },
+    {
+      "source": "Verification/JorgensonGeneralPeriodRawScalarDeterminantEtaAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0956-repair03-2/TERMINAL.json",
+      "sha256": "0720a6fe427d4620d7b232393932b70b2e52670a11dee0fd9312bd5e17b0b9f8",
+      "passed": true,
+      "source_sha256": "03f2f1bbb4fbfd7b8b071c3bdb76ee86d87c03ac7fefd617afb658a92f3c0a7c",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/JorgensonGeneralPeriodRawScalarDeterminantEtaAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.5584930279874243,
+          "terminal": "2026-10-15T10:00:15.021382+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0956-repair03-2/setup.log",
+          "log_sha256": "872b1eaea64deebc39159e32da438bad4155721949ff5c9f0f257c735aff98a5",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0956-repair03-2/setup.stderr",
+          "stderr_sha256": "21672bebb0ee1a51fc2ecee5b51813b62a828151ed581daa94ea563a1b1efe47"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0956-repair03-2/setup.log",
+            "Verification/JorgensonGeneralPeriodRawScalarDeterminantEtaAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 18.88973884700681,
+          "terminal": "2026-10-15T10:00:36.616661+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0956-repair03-2/compiler.log",
+          "log_sha256": "4cc1bca48ec8452ac98102eaa7a0b5ba23a612038a7d50d7ff5d110c738fa99b",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0956-repair03-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T10:00:36.619941+00:00"
+    }
+  ],
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedMellin₀_zero_eq_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedMellin₀_zero_eq_finitePart",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaNumerator_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaPrefactor_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta_eq_factorized",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaNumerator_hasDerivAt_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaPrefactor_hasDerivAt_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta_deriv_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta_deriv_zero_eta",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZeta_differentiableAt_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalEllipticAreaPower_hasDerivAt_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalEllipticScalarZeta_deriv_zero_fromArea",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalEllipticScalarZeta_deriv_zero_eta",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalEllipticScalarDeterminant_eq_etaLog",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalEllipticEta_norm_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalEllipticScalarDeterminant_eq_eta",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/general-period-auxiliary-derivative20261015T0929.json",
+      "sha256": "089e8b54daf75a0d120110559e4fbdc17d20b71a6a6e1c47c82897e11bbd75a6",
+      "configs": {
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+      },
+      "limits": {
+        "seconds": 180,
+        "virtual_memory_mib": 6500,
+        "threads": 1
+      },
+      "outer_launcher": "/workspace/scratch/cbb599bc73b9/launch_bound_wj_gate.py",
+      "outer_launcher_sha256": "5fd426102a7e8023ca40c842a129562c7be78e6be728ba3b6dcc54e5cf5862b8"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/general-period-raw-scalar-determinant20261015T0944-repair01.json",
+      "sha256": "d22c3fb76630db25b957a7b78c688d27adc9a660ace00dd79f1db7665a16479e",
+      "configs": {
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+      },
+      "limits": {
+        "seconds": 180,
+        "virtual_memory_mib": 6500,
+        "threads": 1
+      },
+      "outer_launcher": "/workspace/scratch/cbb599bc73b9/launch_bound_wj_gate.py",
+      "outer_launcher_sha256": "5fd426102a7e8023ca40c842a129562c7be78e6be728ba3b6dcc54e5cf5862b8"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/general-period-raw-scalar-determinant20261015T0956-repair03.json",
+      "sha256": "e10b31d159cbf0c17fa24c4fb332b36f74490219adb7830f38f571acc832bc89",
+      "configs": {
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+      },
+      "limits": {
+        "seconds": 180,
+        "virtual_memory_mib": 6500,
+        "threads": 1
+      },
+      "outer_launcher": "/workspace/scratch/cbb599bc73b9/launch_bound_wj_gate.py",
+      "outer_launcher_sha256": "5fd426102a7e8023ca40c842a129562c7be78e6be728ba3b6dcc54e5cf5862b8"
+    }
+  ],
+  "source_closure": {
+    "RequestProject/Jorgenson/ForwardOriginalAuxiliaryZetaDerivativeCore.lean": "090196514bbc7cee67a106d0e44606641e57c9bddd67506c826a03cfbcdce01d",
+    "RequestProject/Jorgenson/ForwardOriginalCompletedMellinEtaCore.lean": "310accae865c4ae98dae03f362ba02a51e5e3ed9bd1f2e2baa1c7fec7a5de0a5",
+    "RequestProject/Jorgenson/ForwardOriginalCompletedMellinKroneckerCore.lean": "7f9d2c6d7973c09ed3608891595e070a9a7c6359ac35ca7e9af5d622cfb9a399",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticMellinScaleDerivativeCore.lean": "cc296971fe182907505b77a24d8d54bfb6ace0dbcc2272272a50b9a140e6c3af",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticMellinFinitePartCore.lean": "fe9d79de99d3a5db6fae424d2a5babb2ed0888378597c6d4c63fbacac47f067e",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticCompletedMellinCore.lean": "137ec3effa48aff0aac54b2c3a383f445f0b0d52e82d0e32e66decd70ff75f23",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticScalarZetaMellinCore.lean": "76c2ef42034566c85109f3a43ed4e50199be65bb35606a751ed1d6b8e80e7619",
+    "RequestProject/Jorgenson/ForwardHeatTwoTermCutoffMellinDirichletCore.lean": "ed6f4e85de9c36eba1ca0e012215756806edd291f4254eb0ce3690c757f6df06",
+    "RequestProject/Jorgenson/ForwardHeatTwoTermMellinRemainderCore.lean": "5d162d24705e0241fdeca5f142723b5f3fe03c50ddba6f21cec4745ba9d723fe",
+    "RequestProject/Jorgenson/ForwardHeatTwoTermExpansionRemainderCore.lean": "715a371f1eb4f99bc3cc17eef53884a0c3fa76d1394b81f9d08d989def80ece0",
+    "RequestProject/Jorgenson/ForwardSquarePositiveHeatDefinitionsCore.lean": "05776358b3a764625880d6f184947ab3d51aadf3c4af4f764c324b47f42adcf5",
+    "RequestProject/Jorgenson/ForwardSquareSpectrumIndexCore.lean": "5b29df351f2c977cf625ebfe134ba19fe4f6899080a96a023ba0cf6dac2e6be4",
+    "RequestProject/Jorgenson/ForwardFlatTorusFourierModes.lean": "25977205df43ead274acb363fae8678d475dd9f00ca3e134534515952d8a001d",
+    "RequestProject/Jorgenson/ForwardSquareThetaFEPairCore.lean": "50e13535db4e442331276b408c165feb658ef51aa6021a49ad2b2598b8e9d172",
+    "RequestProject/Jorgenson/ForwardSquareGaussianExpansionCore.lean": "d03f7ecb4efd02008e2623756192696fe52dd1e91c3c7b82e97d57a3d7228957",
+    "RequestProject/Jorgenson/ForwardSquareGaussianPoissonCore.lean": "054d0845938cbf1442daf717f9096eeb346fc4b99d7352ffedc2702fca72e67a",
+    "RequestProject/Jorgenson/ForwardFiniteLatticeGaussianCore.lean": "98609b6a6740d653bd6a8c7cfeb38b061e1d76a6c2028260c7dea8fff9dc47c6",
+    "RequestProject/Jorgenson/ForwardRealGaussianSeriesCore.lean": "375ee34adabcd7184a49198c6c1395571ecba3c1c4d6beabf23e944a21ec34ba",
+    "RequestProject/Jorgenson/ForwardHeatPositiveMellinConvergenceCore.lean": "cfe8d02851924c015ceb8841d75faaa77a41bf53f1e1a9bb78a4ed81e842efc3",
+    "RequestProject/Jorgenson/ForwardHeatPositiveFunctionIdentityCore.lean": "378139bb9f1b0d165a12172cf95f9c555b7c67ecffebf253cc07985065ea10a2",
+    "RequestProject/Jorgenson/ForwardHeatSpectralControlCore.lean": "9a2c6d4fc22ddd025b2edbe3152d04b1568ea15d4c66990162650cf6faff7d83",
+    "RequestProject/Jorgenson/ForwardHeatPositiveMellinDirichletCore.lean": "630dfc9afcc407d014e31cda73c6f1738024ae0e34339ad6f66abf8ac1a94d3c",
+    "RequestProject/Jorgenson/ForwardHeatPositiveDirichletSummabilityCore.lean": "e8e975f9e6d6be640acf114fa76d30d4d6e1992a97a40cea5c44b0bfae83b152",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticScalarZetaDefinitionsCore.lean": "e159dbfd892ece3577a86c8d78b15392bdd95402c78b0691976bf8ce1a643ec8",
+    "RequestProject/Jorgenson/ForwardOriginalSpinTwoTermExpansionCore.lean": "34e6b206484e0eb464aa2c5a41b2389d7d8874714590553efd6a990c83cdf6df",
+    "RequestProject/Jorgenson/ForwardSpinEllipticHeatTwoTermCore.lean": "ade8ae7a3d80b5153decc8972c63d4f175d1795b1c371a59ef3d1d635360e770",
+    "RequestProject/Jorgenson/ForwardSpinEllipticTwoStagePoissonCore.lean": "7edb6db65954f2ced8bbd0fd15336e480df88604e627dc801573f509e03a6d3b",
+    "RequestProject/Jorgenson/ForwardSpinEllipticPoissonFubiniCore.lean": "bd884ab1191312a55dbaf20422ed0b9e1a7cc58988018e7a9abed9045b5e6bce",
+    "RequestProject/Jorgenson/ForwardSpinEllipticPoissonAlgebraCore.lean": "765f3a984d6b0f2154b0c3bd4528e9305560a3370effd580b59338b5d86b77d9",
+    "RequestProject/Jorgenson/ForwardSpinEllipticDualGaussianCore.lean": "cde49bef23dd12f75d61573a0305b46e4bd44bcf98c4446e3d6a8f81df578c66",
+    "RequestProject/Jorgenson/ForwardFlatTorusSpinHeatSummabilityCore.lean": "826c9e91c578992def4d29d1bd0f9831299af6eb23ed7759f58f95a4ed14626a",
+    "RequestProject/Jorgenson/ForwardFlatTorusHalfFrequencyCore.lean": "b62da8808aa1b78b7c322cde9e18ccafac146093cc216761cea35f5427ec8aec",
+    "RequestProject/Jorgenson/ForwardFlatTorusHeatSummabilityCore.lean": "95b2b6ce728e3c566100a6542b577a198b2705e8862d0988bfe3cf52ec58623e",
+    "RequestProject/Jorgenson/ForwardSpinShiftedGaussianPoisson.lean": "08332f57ae3243831193f6cf92856f1aa2a60ecf9330c840e12e34558e3ea1bb",
+    "RequestProject/Jorgenson/ForwardSpinEllipticDualGaussianTailCore.lean": "1372c23b495a78e21cb0f2392c1a6ccaff7a83be7b2ef6004f86b73753a9270b",
+    "RequestProject/Jorgenson/ForwardSpinEllipticSpectralControlCore.lean": "d957b472d4cfd7a8ae97a047bd18f1cd4ea3355ed1112d924b758365c96b15da",
+    "RequestProject/Jorgenson/ForwardEllipticAreaOneMellinScalingCore.lean": "cb0370ec92bdd3491d952d151f9fc1cef103144d8f66bbc60d20877032619173",
+    "RequestProject/Jorgenson/ForwardEllipticAreaOneThetaMellinCore.lean": "07ab995985259e3be41132eb58b3d98f72ed47ac5acbe21f508fef56294c7ec7",
+    "RequestProject/Jorgenson/ForwardEllipticAreaOneThetaPoissonCore.lean": "23acfdc8bbebea8ae24496ad4b557c09664eee0d31cec5682fa3ea8b7748c6f4",
+    "RequestProject/Jorgenson/ForwardEllipticOriginalSpectrumQuadraticCore.lean": "b5e0443b13dfa40b95d91dcc53b24e9bf11b79d385e8e69e863c2eb0b5b25d0e",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexSpectrum.lean": "aaf60a95ee22dcbb4959df50eb9087874dc60ff9c805cc0db6c2f64572981b04",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexGraph.lean": "e38b053db7b06db4b9ae27b175a64155fc4a6c7bccc4ed2791506566cc0067cb",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexL2Continuous.lean": "4da8cdecf9adbd4532691fc7e2691c301165d54747f67c85b708c15d1c63b2ac",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexL2.lean": "4706c2b9238cd3fc0f30e94cda7f5f2ad04364d9f061c9a234f2a17d1b45652c",
+    "RequestProject/Jorgenson/ForwardFlatTorusPeriodCell.lean": "05d23915fd77e153189840bdfc3a22afeb4494c3380bcd37ffe04757be55c18e",
+    "RequestProject/Jorgenson/ForwardFlatTorusAreaCoordinates.lean": "4fa563b475e5a678b4a15f00de8c267736fa4a2dd63ddd27ddb19d3e5d513ea0",
+    "RequestProject/Jorgenson/ForwardFlatTorusMetricCoordinates.lean": "432366774d417c423a45ed3ed63ef09cab4c151c445ccb19ece7e00e3a43594a",
+    "RequestProject/Jorgenson/ForwardFlatTorusCellMeasure.lean": "104c561ebc112974648f5b3d63c55e812fbf9494a86a7ae2b5c6b7042a3daf52",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexHomeomorph.lean": "c6612505a78c01f479ef14ea23b064bff232231514cc38bc87c893b475da85ad",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexQuotient.lean": "130c8c65f05a2fe28e787a02610598714342db3b787c1e93f2488ff275e1e6f2",
+    "RequestProject/Jorgenson/ForwardFlatTorusClosedLaplacian.lean": "32a374c9cb33cf2859c22a3236018955d04f56b10838cb76281ab9c464a2d4ea",
+    "RequestProject/Jorgenson/ForwardFlatTorusDifferentialPolynomial.lean": "8563d07e4a47471561947851747aea8cd652f741d563240f37004daa316aca86",
+    "RequestProject/Jorgenson/ForwardFlatTorusFourierBasis.lean": "e145de55b2157bb681b0f4e920ffc623979929122e849206617d0a643c4ce22f",
+    "RequestProject/Jorgenson/ForwardFlatTorusTrigPolynomial.lean": "1d941d68aaa01f299782415e267570f00ca3823684da2e68a2c981b186001a76",
+    "RequestProject/Jorgenson/ForwardHilbertDiagonalSelfAdjoint.lean": "12faa2743f91410fffeb8c3a885e7029b2f139c6ee157c7e9d6b70d248eee810",
+    "RequestProject/Jorgenson/ForwardHilbertDiagonalGraph.lean": "f961a16c3a064ba4b858bba911b5a88a1550ae46a5eddff8ceb8a6bb752a0989",
+    "RequestProject/Jorgenson/ForwardLpMeasureEquiv.lean": "5d681442a8fd465c4df3df58392e780d3f5fda56bb27433b522db1f4d4f64803",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexC2.lean": "9fce3629340407a1ae0eaa9958c7245286631d084387c24487aba8ad314d222e",
+    "RequestProject/Jorgenson/ForwardFlatTorusSmoothGraph.lean": "a003038a16230864fd4c179b4303f2e1a801c908a5958af0bac33e93142b37fc",
+    "RequestProject/Jorgenson/ForwardFlatTorusFourierDerivatives.lean": "c636e81fa90703ecffa7e86ba1fbd6c20883e13107b1d5992b14961bb25f1148",
+    "RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.lean": "8b32511ba7897c518f0175196a1199b8de92ee1bf53c2a40c1fc6fff7352be4d",
+    "RequestProject/Jorgenson/ForwardCircleFourierDerivative.lean": "9393ba1b691df9a42a51910dd02f7a7c3d8124af254d1d86d469bb511b58b097",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexC2Inverse.lean": "27318dda56b282625e879cdfe3e53f9d38a79d59bf3c8a71e7d2be89c7d3049a",
+    "RequestProject/Jorgenson/ForwardFlatTorusSmoothClosure.lean": "045e776789390b32a040e450eab2734e0b909241667b66a3f78f9c74a849402e",
+    "RequestProject/Jorgenson/ForwardFlatTorusSmoothPolynomial.lean": "a21c79a784e4530786f4535c0c231e170707c69cd8b801f94842de4521faadf1",
+    "RequestProject/Jorgenson/ForwardSpinPairedHeatCore.lean": "b6f38bb22a7115c29abd5b73f6f0b87621a72580a17a54f0ade21fc6d5eabb8e",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticPoleClearedAnalyticCore.lean": "44e0cfb0237730784d01ba37b6635b3892694cffb5e97e5b4a92b56ec804fa3a",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticAuxiliaryZetaCore.lean": "c4130c36d7012edfbaad0417585ff47678f0a70e26dc3cacb1fee3b32ec2124f",
+    "RequestProject/Jorgenson/ForwardOriginalSpinMellinRemainderAnalyticCore.lean": "bb195a266a9859900bd833f586373656858e6bf53438a9f9e84ae1056abea8a5",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticCompletedMellinEpsteinCore.lean": "726ad60867d42e65c12377a911a4b83d09ad5473fcda788bf4ce2fce2c9255f5",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticEpsteinSpectralIndexCore.lean": "5afb80ed20b55771a27c982a58c3f78f10748786b8aeaa383fc720f6a5eca0aa",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinSummabilityCore.lean": "8184aba6a1922748f73fcec6decdcf86e2c47d6e56b69533ef37af686d5ab6a8",
+    "RequestProject/Jorgenson/ForwardOriginalOuterRowMajorantsCore.lean": "a8c09b0c2b19e91cfbd625996166e9cf48864b0db478cf0401831e1052cc28b1",
+    "RequestProject/Jorgenson/ForwardOriginalIntegerRowResidualBoundCore.lean": "b95accb03208f0e4df9c373c41c0588ad52e44ee38adf6620ec280a161f45f98",
+    "RequestProject/Jorgenson/ForwardOriginalIntegerShiftRowDefinitionCore.lean": "da7e1130ce570bb8bc6b0f26c163da84bde24d64b4cb125b2eef3bb67951f892",
+    "RequestProject/Jorgenson/ForwardKroneckerActualRowDomination.lean": "7d089044cd674dbad7eaec9c3ee7fe1c7590be2259aa1a91e35a726cc67a40b5",
+    "RequestProject/Jorgenson/ForwardKroneckerRowIntegral.lean": "967a303bfa11948e5a46b983557e029b225c958e49fe9a1094537a754618cac2",
+    "RequestProject/Jorgenson/ForwardKroneckerRowKernel.lean": "0a3ade9a468bd9b38d2c951e3c58a47dfe7d1964b4e718bdc92127ac51ac6fa4",
+    "RequestProject/Jorgenson/ForwardOriginalFractionalRowResidualBoundCore.lean": "e52df4afffdda1b4883e39fccfcf546d432bd5cd61e9c80f2fcd7fe91e372386",
+    "RequestProject/Jorgenson/ForwardOriginalFractionalRowSandwichCore.lean": "e43941839e3f51cdfc70bb284bc4b920689f758048705777717b868de48ff8ce",
+    "RequestProject/Jorgenson/ForwardOriginalAllScaleHalfRowsCore.lean": "6bc976ed984bc811b7c57fd8916cca3460161681125634885c25217c786a09f5",
+    "RequestProject/Jorgenson/ForwardKroneckerGeneralContinuumScaling.lean": "3307cfd3a50bfa0f202a717eb821a59892acadcb6dd3db5f277cd6be47012f28",
+    "RequestProject/Jorgenson/ForwardKroneckerGammaFactor.lean": "8b5925f2cf73a116b895f3c56d79273f29b1df03b5bf8d102247545cd3eaa51e",
+    "RequestProject/Jorgenson/ForwardOriginalAllScaleContinuumGammaCore.lean": "2db656581d709d196a0d5016af7b90511c365d62e8e87f022b28f497291bde2f",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinAllRowsCore.lean": "943253525a13dc11c3349acca17a840f30ab9414eb5bcf164256620f039a7e96",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinSplitCore.lean": "a85a29cbf907ff2f286ab306d158447573ad8ccea231019ef203152a2f4fa209",
+    "RequestProject/Jorgenson/ForwardSquareEpsteinLatticeEvenSplit.lean": "82926d124fea5c09164b681374bf662cae697fe5c43e5679e2796211e90a96fe",
+    "RequestProject/Jorgenson/ForwardOriginalIntegerShiftRowSummabilityCore.lean": "a94456f62126a36a0a20f5bb9e80119f4869a164c74a88fcd2a5cb5889b90e2c",
+    "RequestProject/Jorgenson/ForwardSquareEpsteinLatticeSummable.lean": "ec8073cd11f764c686c1a3061bd5d03ece8752069974ff07ab03c5e657e48fc6",
+    "RequestProject/Jorgenson/ForwardSquareEpsteinOriginalRowSplit.lean": "7657c0c5b4249d9584eb71bef7ce2ed820545adf54f343b3f2ad63c4c405d436",
+    "RequestProject/Jorgenson/ForwardKroneckerRowSeriesDomination.lean": "04b9c3a5e5040d88ed9646583cb1fdd86bbb6b40ef71301409e2c6e127d24f81",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinFirstLimitCore.lean": "30988efc4ac6fb849e09cd5bd1d5d840a712228ab6bf0457319dbc13eec29d86",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralRowFinitePartCore.lean": "81188f64d52a0a29a09d5819b43fe66e9b071a304c2cba42705c16985db11eb7",
+    "RequestProject/Jorgenson/ForwardOriginalScaledKroneckerPoleFinitePartCore.lean": "7ac9bc13cbc4919c245cbdc663dce01180a9f1447fdab80785d6327a6d672317",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinRowExpressionCore.lean": "0e63abbe5e71e8234133dfdbd06f3de122c82009f7833426a8e043c70a81b28d",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinZetaRowsCore.lean": "800541302a7613672a6fac10a512f59f8915c6f6da5f8a7493a11ff88e5448f3",
+    "RequestProject/Jorgenson/ForwardSquareEpsteinZetaRowIdentification.lean": "48117305f424cf8d7a23a2ed6cd8e9cb8346d10105b5e6118d0e547117ce597b",
+    "RequestProject/Jorgenson/ForwardKroneckerRowExpressionCore.lean": "d46e9ab79232cd7d957ba19f0da210de0cd79722881b0d01a2a32427a2cd0d27",
+    "RequestProject/Jorgenson/ForwardKroneckerZetaPoleGamma.lean": "bad0fc5dd844e7d8c7ed9c962a0d9cf6b108253654f65540acae80dc069fcba1",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticRemainderEtaCore.lean": "40dcd090b8ae502a1a62716724d7e0bbccad5f4369d11720f289cb983da7e121",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticResidualLambertCore.lean": "a9f0502ba80a4a1025f2ab6d2feb3aa658dd02b8e56e089df1af0f55ac801870",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticSignedNomeRowsCore.lean": "9420e367d74c17c1b8560cec3fd32d7478da950f9c6c41f7a9785daecddc92f3",
+    "RequestProject/Jorgenson/ForwardEllipticPeriodCore.lean": "ab62ac078114c2fa8d4406ce7bf0068fe663a71ee771c6498a87bb905970ec63",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticCotangentNomeCore.lean": "4562b40452d777e25179f40681f7941b57371a48916a5d73da685807b29cab57",
+    "RequestProject/Jorgenson/ForwardOriginalShiftedCotangentRowCore.lean": "4c9906941ecce869f6ff2d93b962277144300685afbd58b2f6218d125d4ec398",
+    "RequestProject/Jorgenson/ForwardOriginalIntegerRowAtOneCore.lean": "2697b877cfce75818fbfc62657e10dbbf4e1e18be1d8d382fa0cf99d990004b0",
+    "RequestProject/Jorgenson/ForwardKroneckerActualRowAtOne.lean": "715236f9dd350e7060bb12268b3909799d7eeee695707fbb933ba885eaf701e2",
+    "RequestProject/Jorgenson/ForwardKroneckerRowRemainder.lean": "9a70e006bfc2e1a00ae6c07ce7c40e425d65c90c8e89d20c247103c64d5f70db",
+    "RequestProject/Jorgenson/ForwardKroneckerRationalRow.lean": "1af00c85035b40e6136ee018bd1295f4635a32cbf5a587a9c8668cbe1e08c356",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticComplexLambertEtaCore.lean": "dca8b9445090d0be26483fc502f065a72db316bc1d84e9dd24e021906770467d",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticComplexLambertCore.lean": "b433daa7f370742f055931af236ea9c6a7383d4c74f0dbe05dd7a6d30b22a381",
+    "RequestProject/Jorgenson/ForwardDedekindEtaLogProduct.lean": "8776a7eb307f790de6818ea7319d6fcf7a624ed2d270b4bc6764aad997f531c4",
+    "RequestProject/Jorgenson/ForwardOriginalIntegerRowTanneryCore.lean": "75b74521964d0b709e03d1e2db495dadf4343d0b99151d522075fd5d0d0ad417",
+    "RequestProject/Jorgenson/ForwardOriginalAllScaleRowContinuityCore.lean": "dddf27d2f4d454a9d05140601596ca1b1e169bb4a65da0aa6f867c5aadbcd3c6",
+    "RequestProject/Jorgenson/ForwardKroneckerRowExpressionFinitePart.lean": "606feb1ae3515f8ba0c9cd5a8f9a28fdecc6583479dfdded6eb9961193e52cb2",
+    "RequestProject/Jorgenson/ForwardKroneckerActualRemainderEta.lean": "dd3e1af9d140fb135cd7943587061ea61ec1f16e703a09840f60279f6bd70bb8",
+    "RequestProject/Jorgenson/ForwardKroneckerRealComplexRowComparison.lean": "d4ed4233c625fee63944a9aba30d730b988992675ef8d1fd9d0f941bcd439bba",
+    "RequestProject/Jorgenson/ForwardSquareEtaLambertBridge.lean": "a2dd866c2a86b067293ab0c171c84cf04c21e7a917be54ca06deb24ddf844f6d",
+    "RequestProject/Jorgenson/ForwardKroneckerLambertLogProduct.lean": "c9ce3736acfc296493f004c6d932aefbdcd6d7069280422bd83ee1dda26b5f7f",
+    "RequestProject/Jorgenson/ForwardKroneckerRowContinuity.lean": "26340340e659aaa15a06649a3ff93676fe172127d6668cf70a1ab82569d5c518",
+    "Verification/JorgensonGeneralPeriodAuxiliaryDerivativeAudit.lean": "bcd9b59280a71fbdc85e8fbcd28e056feb237c0aebf483e43d7c8f6ee52197a1",
+    "RequestProject/Jorgenson/ForwardOriginalRawScalarZetaDerivativeCore.lean": "8a7e1c0fd0986e1112dfcd3a074d5ad27488ad47506f968f79524dd61c220326",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticNearZeroScalingCore.lean": "6f8a16dabb291fb63bee0424f97ebc8ee871a017f2b6b2c21d4ae613eb537fc0",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticRawAuxiliaryScalingCore.lean": "a180aa01bad08f7f69de1fa2dae1a8e60877748a35fa885ce7fab00a19b9fbf0",
+    "RequestProject/Jorgenson/ForwardOriginalRawScalarDeterminantEtaCore.lean": "7e152a32a9301a9b54a88f683882f707883e886e7f245aea62ccceb5bb618975",
+    "Verification/JorgensonGeneralPeriodRawScalarDeterminantEtaAudit.lean": "03f2f1bbb4fbfd7b8b071c3bdb76ee86d87c03ac7fefd617afb658a92f3c0a7c"
+  },
+  "exact_remote_closure_check_sha256": "423b618941fd4ffa1799f3d8ebae252a81c7cdb0e408023b6538db65ec375984",
+  "retained_refs": [
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalCompletedMellinEtaCore.json",
+      "sha256": "d5f606f579316d3c2b7d732e7c0d1d6e5258885d33497e268a14340911291d32"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalCompletedMellinKroneckerCore.json",
+      "sha256": "3676c330b54a0e996ceccbfe24b8db798096147d48ad1225159b0cd5dcdfc60b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticMellinScaleDerivativeCore.json",
+      "sha256": "9c28e8de463009da1e5ba425f18ca03c199ae874ff5e5c7cc14344eab2fc17c2"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticMellinFinitePartCore.json",
+      "sha256": "6458ada8e4ea2486f3613ffe1c709a4637af5ac84a8ca32885cb4b5acba08d21"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticCompletedMellinCore.json",
+      "sha256": "4bdffa985e87f7c8eee19f7fb463d0f1550c2968e1a3600ec3ee15b12facdb85"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticScalarZetaMellinCore.json",
+      "sha256": "6aed65d095a365897087862a390e60bee5926f01c4930db8d9bd253ae4b11c2b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardHeatTwoTermCutoffMellinDirichletCore.json",
+      "sha256": "711bb260c43cd561adc21202dffaf4c6eacb49048e97134b788c11f26d0156af"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardHeatTwoTermMellinRemainderCore.json",
+      "sha256": "6db17a6d27579e98020d14c45a87e79311bd5b7f5f3ebb4589017af48a54b119"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardHeatTwoTermExpansionRemainderCore.json",
+      "sha256": "72f77b6209abe260bb7e241c573dc1b52fa2e7bba81ac154121bafcc52377bd7"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquarePositiveHeatDefinitionsCore.json",
+      "sha256": "14f8b2264f9bea7f01a379d2b1e117dadfc404c12fc3347c70bb5a1ceaad6c6a"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareSpectrumIndexCore.json",
+      "sha256": "c4655082b3c19a2efddd20a163077465b85ce0b9559cfb0cb86d31a83f8eddda"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusFourierModes.json",
+      "sha256": "442358971047e51888ac8225172571356838ba8a2fb92464a592d3406e960c18"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareThetaFEPairCore.json",
+      "sha256": "c4547941591b2b38ba4e01dc251fdb34b6b4e0200b9a522f5b91929953d17438"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareGaussianExpansionCore.json",
+      "sha256": "356025987af9fb2470986f1e32f7976aed0b2183e04854b029101d09482ff07e"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareGaussianPoissonCore.json",
+      "sha256": "22d1c813848fbf7412c214acd19820ac9b242d03ae5b9f2932a0bad7a4158d79"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFiniteLatticeGaussianCore.json",
+      "sha256": "738621a4c4173cf661602bd648da021cb860a6e26eb137d879f5a8f526efdd02"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardRealGaussianSeriesCore.json",
+      "sha256": "9053438d0def8a3c941f6d5b9d9ef31533925d2d35c447cb47e8a774caa09b26"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardHeatPositiveMellinConvergenceCore.json",
+      "sha256": "4fc1481fc77055d8ab442f1756fadcdb0856607c3a9f53007926bc0362c7fc65"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardHeatPositiveFunctionIdentityCore.json",
+      "sha256": "81aa567033dd5dabbea791a78f3acc4995a8e1a2b4a0214fb97bec96802e75b3"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardHeatSpectralControlCore.json",
+      "sha256": "eda51c674407861f05dd6b782c6e159e05afe74f79bd9c6854833445496986d6"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardHeatPositiveMellinDirichletCore.json",
+      "sha256": "8b655c5ef20d678a87f41f74f9c8029301b8ae6d8740f8483fa4481eaaba6078"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardHeatPositiveDirichletSummabilityCore.json",
+      "sha256": "a005919ec4260d9386ac1a18e8139536f78006ac9e88b0771208d145d59ece18"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticScalarZetaDefinitionsCore.json",
+      "sha256": "dd685953e57331469a53e253c9a10f92a424d75c448d361d146f30837d397525"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalSpinTwoTermExpansionCore.json",
+      "sha256": "51e30fe6da3b5998ce649039f30d2958dfca6198f818e0d64f790acb6432b5e0"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinEllipticHeatTwoTermCore.json",
+      "sha256": "312c3f53efaecb43350d0b6d6a206576badb5f519cb94644b8c1a759804664e9"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinEllipticTwoStagePoissonCore.json",
+      "sha256": "75f90500715794232cd31f389abbebd030d5c1e487b1156955087f1b5b286668"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinEllipticPoissonFubiniCore.json",
+      "sha256": "fe92ed372e232a7357f4e5e2bbe937cc27144b1ee110bdb51a9a920adee420e9"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinEllipticPoissonAlgebraCore.json",
+      "sha256": "489cda225a0b30b079253c7860a85dd418def185af39c31b0f487154c0c91da4"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinEllipticDualGaussianCore.json",
+      "sha256": "484452b9b8234e8b2a6989174f934d708ef50a56145d7a281f9b7a2449b67070"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusSpinHeatSummabilityCore.json",
+      "sha256": "942c92ebdaa1744ce4e55fb32a84d9a6a5b476d82fc57912bfac9a810141b48b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusHalfFrequencyCore.json",
+      "sha256": "c01068cb613c6842d116dce5a4c07cb8e459db8ac63e143ccf21e4bad5e59a01"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusHeatSummabilityCore.json",
+      "sha256": "d16a29be20f6288c79dd58c684cb954811288ef36e0ded436e2d92b744c8499d"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinShiftedGaussianPoisson.json",
+      "sha256": "6cc7b1a905f5bc43d3d7edbeddc53ca16485be4a23f4aea6180a5e1e9ef86ee6"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinEllipticDualGaussianTailCore.json",
+      "sha256": "22415da44a33158994e5681914e4ec0f681fbdd475d47eea35305eb7630c98ad"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinEllipticSpectralControlCore.json",
+      "sha256": "f97e4f063f5c8ca22d1fbfb6d199e74ddac3f541ad1aac470f378cfc03c9e19a"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardEllipticAreaOneMellinScalingCore.json",
+      "sha256": "cff9db7ad02190789b21fe802031cd19de3ce29d99f704ffe9634f97527ed80b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardEllipticAreaOneThetaMellinCore.json",
+      "sha256": "5ffff89fe8152cee68c60de0d6667b5f06dd01fbc39c2b9fa59a6cfc0bed9eb9"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardEllipticAreaOneThetaPoissonCore.json",
+      "sha256": "00fbda7d2661a07fc81b27794f213c6291edb69052f8c7418d4221df72eb1e18"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardEllipticOriginalSpectrumQuadraticCore.json",
+      "sha256": "8039e04905824d2d4ecb1100b3ef672e2e3e414912774ec1ca14cc7cc11afb2b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexSpectrum.json",
+      "sha256": "5e63366103423a2817e147dc9bd46e23527c0dce0f12ae23f206fc0513bfd07a"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexGraph.json",
+      "sha256": "e4294938bdc95352418e7a3082ae2cfc20ad1854abeeaedc488ced5b01dc2362"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexL2Continuous.json",
+      "sha256": "24407f5462537d7087fa266605782bb82c00e68b0874d543f941c8040b66fcf9"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexL2.json",
+      "sha256": "986fe3468ec9c8ef2f64cd070c2ad08e0c2cafcfb56e9b92806f481dcfb8b2e6"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusPeriodCell.json",
+      "sha256": "ec1a6d8579b71e8f84c8a2ac94afde9f0678b6f15359c71c090fb01a5b5b22b8"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusAreaCoordinates.json",
+      "sha256": "e78172f5c7571378571dff33917f267bb4db1e6c0a43ee388c1e0321e5c39cf0"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusMetricCoordinates.json",
+      "sha256": "475df51217bfc92e5e7afd67e4af88f20b916e1645783ad9484362248a8ef00f"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusCellMeasure.json",
+      "sha256": "a9003b1658fa3915595026ade3eea60be890f6c805d546dcd862811581e608ab"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexHomeomorph.json",
+      "sha256": "07773154772bbac4f4f840d661787ac48b46e27f1768e66e889fd126ddac85a8"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexQuotient.json",
+      "sha256": "25fa9dc03a9b6a5a831ba83fa9dadf8053e46c5cad1e47fe903e80b987e8aba1"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusClosedLaplacian.json",
+      "sha256": "8190bf5a24a28a289cb6d075648b84bc31a316c2701f89822e695180de47d982"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusDifferentialPolynomial.json",
+      "sha256": "c3290f04082116cab043380bc32c6836c8831fcb6c4e5c99c8d25156688c3368"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusFourierBasis.json",
+      "sha256": "4c3628864ec4275d4a40c92fc328b20b087a528cba23a8d23704b2e8ee8a7459"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusTrigPolynomial.json",
+      "sha256": "65491d9af1c37e7a92743ed0ae8ea3c0396c4c71c30f742c6d222388b586b806"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardHilbertDiagonalSelfAdjoint.json",
+      "sha256": "1274adb52c8cdf9cddfee0c9ed74b46285b9e6090632b3b99e2c2ae033a00756"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardHilbertDiagonalGraph.json",
+      "sha256": "2bd80ec2e44745bd81901c8a8cdf67fe4a51c22f3e1c663173266fbdb4a4c273"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardLpMeasureEquiv.json",
+      "sha256": "adc06f3b72d8f19c868b932cf5c39279fd31886ed55d626e8be6cef6a7ec0a9c"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexC2.json",
+      "sha256": "011bba79969a6d9bfac769107a0dfd6c11ac3ed569f6a418fa2e708e2286cf6c"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusSmoothGraph.json",
+      "sha256": "e89416d7d929884efd3158a7daa0d0ffe8ba942a1dba0bc31fe344b554e4a913"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusFourierDerivatives.json",
+      "sha256": "5f8532957f828b959ff41eb6677c256c17aa3e29540616307074bbbb4c26b2ae"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusFourierFubini.json",
+      "sha256": "d52b8eb7a536fb1adaf2c8ed3a84322eda2c9e2d44d66b6a7df8802d1cd581b2"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardCircleFourierDerivative.json",
+      "sha256": "d823d67105bf3591e9a514b09a7c3ca30fa5f3074e1af5964ec667889b54519d"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexC2Inverse.json",
+      "sha256": "3f2f89a37340638ed4a722313e73d242f69477504f2c3e70690183aa8b7ac209"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusSmoothClosure.json",
+      "sha256": "d8648aa32873654746b8efe7e2b9cdcec254edbb8dc3d34d0027ab0dd77dc6ac"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusSmoothPolynomial.json",
+      "sha256": "93a3e35cce87dd08e9004ca6e92deb78f1ecfb61be8b8df65c03c16a9084a403"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinPairedHeatCore.json",
+      "sha256": "37845a22519a4ed9f3b0b964b50c93c7a0515be60a182536e33dfeea95930821"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticPoleClearedAnalyticCore.json",
+      "sha256": "8ff2cf64def1b567a2b8a2112bc7cdc20c1e18a438caf5d7a4aabc6b011cadee"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticAuxiliaryZetaCore.json",
+      "sha256": "1e2cc37ead4a14b97a75a01d94661da9b2963607aa040b89092cb58a5aba3cf2"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalSpinMellinRemainderAnalyticCore.json",
+      "sha256": "e1ef20bfb098ba66c13f85050981768429876fe586bceee8c2b33c4dd57d6943"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticCompletedMellinEpsteinCore.json",
+      "sha256": "3f270ff5aa9dbb46eff155aa1ea5c8a52f56dd61dd433ef466977cef5f10bdfa"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticEpsteinSpectralIndexCore.json",
+      "sha256": "57359114016fb11116f472dfb2a1ae77f315ef17128c0604fea1dddb403e938a"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinSummabilityCore.json",
+      "sha256": "6aec164606849bdd5984f531b11549ab866b3a24d3e18d825ad1794df4ae4c3b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalOuterRowMajorantsCore.json",
+      "sha256": "8084f4eaefcb1b1f42cba0aea8b8a1c325ae78e82303054bc748192b545ff24a"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalIntegerRowResidualBoundCore.json",
+      "sha256": "616decec6b216d5bc08096cafbda9db321854fa30e6434e238ccfa5bf01bc86d"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalIntegerShiftRowDefinitionCore.json",
+      "sha256": "4fe6fe6f13b671a400812914c1931ba26cd68d855feafddb7328ac1a46d8651c"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerActualRowDomination.json",
+      "sha256": "888173e4954f471bbfebea917a214c198288f2d72f19c76e31be967dd5148e01"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowIntegral.json",
+      "sha256": "8f76cbb7616d6f23b7ee06a4922817113992cef787ffc1d19bec0d45f8367c10"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowKernel.json",
+      "sha256": "20686f181aa18210ebe33ac08225a65fb3650b74531ccd0d921b4f1558f06751"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalFractionalRowResidualBoundCore.json",
+      "sha256": "7b152e7f3a30a9d0ddae7bd8ecd7b5fa8fe95b2319ff88148e948750cfedbe0b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalFractionalRowSandwichCore.json",
+      "sha256": "57e2d32052ce25472feda604212c0b3bdb6fa9cad6968b2550303278fc47f5b5"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalAllScaleHalfRowsCore.json",
+      "sha256": "624cc124a4cd31c179b2b3c267a638e84b904ac745ad486f210394a04db89277"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerGeneralContinuumScaling.json",
+      "sha256": "689c47873b72ef40002227ebe85cb324ff8fb36d2b875ffe20f37faf71080ad3"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerGammaFactor.json",
+      "sha256": "38a6f1a1240dcc8b2736b551f15e4ab695ae7d7ffa6a1b61343020e7417c50cb"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalAllScaleContinuumGammaCore.json",
+      "sha256": "66004a5cd3ff391bf3f309d574b315b82b290c17494c1cdccb306a0845d6bb13"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinAllRowsCore.json",
+      "sha256": "cad5588db8e93287ed48ab03f2d06de95d98a2da74a17fe8a960b650a980d988"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinSplitCore.json",
+      "sha256": "afe5301465295aa9127bf723df050aebfb380c907a2794bc180a1f36d12956cc"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareEpsteinLatticeEvenSplit.json",
+      "sha256": "5b79265e8c992f81096a4645845f30c7e9badb7078cbb1986d9059fa19d3caf4"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalIntegerShiftRowSummabilityCore.json",
+      "sha256": "e91bf4fe1a160a9f3ede1e64e2500e31df1e01ffee8ff75fe807b7e0f4ccd514"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareEpsteinLatticeSummable.json",
+      "sha256": "ffccb295c03382828bc5b1a797d036b1715b95862439f13f939157a3c20f9276"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareEpsteinOriginalRowSplit.json",
+      "sha256": "433af626e16631ee12e379a3046f314bd9386188946c969c4e63378b54a85e39"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowSeriesDomination.json",
+      "sha256": "ceada21facf4029f4384fcc0507de19c6a55ff34b316d067118353ea65a564f0"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinFirstLimitCore.json",
+      "sha256": "8ab5ebbe9731990158428aabb0a0f0c9d116953a035718768aa826dd24760505"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralRowFinitePartCore.json",
+      "sha256": "7262c3a0ab171053b59fbdd5cd9508a99a95e8143640fe64e40b5ccae22af1e1"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalScaledKroneckerPoleFinitePartCore.json",
+      "sha256": "c732e5860bf0d1ccc942e6d637790522ef6a650ea9d60a9dc7961838f21817b1"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinRowExpressionCore.json",
+      "sha256": "e635275c7598d319459991c11470d6b5e7793185bb1848275fc009e09f3e25dd"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinZetaRowsCore.json",
+      "sha256": "ee6a0ff8cefe5d530235c2fc6a2e32066f045bda51f2606e0589e16c905d4cdc"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareEpsteinZetaRowIdentification.json",
+      "sha256": "ae6a3f5af5e5bcb6c31f7ab82abd925a77f8dcc1a93c2da85b5a339782454b3c"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowExpressionCore.json",
+      "sha256": "408e7188fc9c15ef7d2cd94cddc86935e9561d8d3e0ab47f6937bf0924112d13"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerZetaPoleGamma.json",
+      "sha256": "f5895ccd623d25769d3807d2e8651ca24fce49561c30d0b6bd335cf6fa36dc61"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticRemainderEtaCore.json",
+      "sha256": "a82b24216ff1bc838f39aa482b055fe89d221c6d848f359e0e5cc9936f204e05"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticResidualLambertCore.json",
+      "sha256": "6d0ae380581c2eac3aefcb1eaabf6584497154933f1e7e0a383e045c83073f12"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticSignedNomeRowsCore.json",
+      "sha256": "54ba387f947140057f17cd1e13cff27b22e288237f8d6a2eea4b5fb2ac979227"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardEllipticPeriodCore.json",
+      "sha256": "3883e0b71653312422bb7d0e238de32f8c5db87f83e4cfed891d084b0b6f93ed"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticCotangentNomeCore.json",
+      "sha256": "4855ffc314537c6cb54e97c153bf86a06cf9f8aac285a69051e5d7600a0ff7e4"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalShiftedCotangentRowCore.json",
+      "sha256": "aaa3fa832dea73f278df4322d91d6647e2d39580948cd2f79d13d29cc815ec32"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalIntegerRowAtOneCore.json",
+      "sha256": "424c37e918d2c85e9a03369d539a71217604e2cc3932d8a9b57e07585b486513"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerActualRowAtOne.json",
+      "sha256": "ed45b84baf60bb3d802325930aa36cb822ee59540ae05e6bb3a72b83ef188210"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowRemainder.json",
+      "sha256": "0d851d653f599822183686a9ec2026088ed04909766208bd81d139fb5df0aa9c"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRationalRow.json",
+      "sha256": "f5dee8f93259c32681eef3746efa3f8f4bac5ac9b1f6814088ff1cd1612e1bec"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticComplexLambertEtaCore.json",
+      "sha256": "a1bc93ee820da45357e87049c62d02ebd8aa05a7b050ccd8e48833ff96aaf1bd"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticComplexLambertCore.json",
+      "sha256": "55f5c1ff678bfcfba6fcfe988f10608dfc10d5087bbff83e378353e5940c6519"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardDedekindEtaLogProduct.json",
+      "sha256": "840e9175daac5a2864096edeebec970b73e9591d13cc5ecb6accfeffbd12f000"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalIntegerRowTanneryCore.json",
+      "sha256": "66a6b85207da4fd562cf5b0fd4ded7a52afabbba2f7850895f0d0dcf36816d1b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalAllScaleRowContinuityCore.json",
+      "sha256": "eebbb41c33240259a0acd0958930ed0931c890ef0dfca36ec50686c0cc6b18d8"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowExpressionFinitePart.json",
+      "sha256": "1400d208bb5bf6427cd2d7afad5dc6ba07a95ea9489b1886916be2dd288638c1"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerActualRemainderEta.json",
+      "sha256": "35f02fdafc005920a658a517a825a5227e1d77ea0d4957b65781ec6acef93688"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRealComplexRowComparison.json",
+      "sha256": "e1ea4ea784ea70cbae5ed05709dd61afba1b58cae85d450042c03473427c9ed8"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareEtaLambertBridge.json",
+      "sha256": "acd2d33056768f79fd8d95167162b232220f45a13be5a45ea5fdcdabf798a37b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerLambertLogProduct.json",
+      "sha256": "2199f3c15859c767b49a712f501ba4273533d22b61e4ff3c12ba5e8bdaed27be"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowContinuity.json",
+      "sha256": "c06f06f73110169b1b9cbff3c9cfc7c4e15a64b436003c532b2344ffed1224fa"
+    },
+    {
+      "path": "verification/actual-zeta-derivative-preflight-20261015T0923/SOURCE_PROPOSAL01.json",
+      "sha256": "1381f8d514fa70759cc27232133a9930fd10786d01f48fbd271dbac9c6cde13b"
+    },
+    {
+      "path": "verification/actual-zeta-derivative-preflight-20261015T0923/ForwardOriginalAuxiliaryZetaDerivativeCore.proof-preflight02.diff",
+      "sha256": "e3099f5535727b24e7de9ff8aab110e2adfa0b442e4dd4c5382b498f0f71c107"
+    },
+    {
+      "path": "verification/general-period-completed-mellin-eta20261015T0903/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "9c9b8922fabad0c1e768f37660e735e16d33e16f38c64784f72d6c58e63de698"
+    },
+    {
+      "path": "verification/launcher-release-evidence-20261015T0835/CHANGE_RECEIPT.json",
+      "sha256": "d960a5d46b0697dcccdaa511ad115ea37c032548159e59dd59178ffc0294dc00"
+    },
+    {
+      "path": "/workspace/scratch/cbb599bc73b9/launch_bound_wj_gate.py",
+      "sha256": "5fd426102a7e8023ca40c842a129562c7be78e6be728ba3b6dcc54e5cf5862b8"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalAuxiliaryZetaDerivativeCore.json",
+      "sha256": "7eb6fe0870da336e5ae94a73505ec87fac6c1619d57b629fad434df3c27bc9c5"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticNearZeroScalingCore.json",
+      "sha256": "43067df8be0f22c77d33b1aaf2909ca0479d378ef29b442bf65e68e14aa8e703"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticRawAuxiliaryScalingCore.json",
+      "sha256": "7c65a2d46e5d7bd2f14539359ea11e0fa635d3740da9b29ed95bdca6da95bc21"
+    },
+    {
+      "path": "verification/actual-zeta-derivative-preflight-20261015T0923/SOURCE_PROPOSAL02.json",
+      "sha256": "da1eaa126e2a22b1786bef331dd9012ff4644d65c96cfc918486089a6a34995a"
+    },
+    {
+      "path": "verification/actual-zeta-derivative-preflight-20261015T0923/ForwardOriginalRawScalarZetaDerivativeCore.proof-preflight02.diff",
+      "sha256": "e84a002fa3f5e0dc1e66f8ec29e82ae474e8989bf3bbb09650d2a136a29cdbbd"
+    },
+    {
+      "path": "verification/actual-zeta-derivative-preflight-20261015T0923/ForwardOriginalRawScalarDeterminantEtaCore.proof-preflight02.diff",
+      "sha256": "d2ab6c662bbd6870941d32b539172a39a5cdf16daca7bfcff97544dad778162b"
+    },
+    {
+      "path": "verification/general-period-auxiliary-derivative20261015T0929/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "2b36a31105fb24134a14045f35c983cc922b1c61d44332b5ffb1e507fdc075a6"
+    },
+    {
+      "path": "bindings/general-period-raw-scalar-determinant20261015T0935.json",
+      "sha256": "e120bb157160f8f576b5ac22909534a55a826d2e2595278c5a01373d5ba9e090"
+    },
+    {
+      "path": "verification/general-period-raw-scalar-determinant-repair01-20261015T0943/SOURCE_REPAIR01.json",
+      "sha256": "8a671b92f8fbc1d2897e2eb10cf79aca17a97443b61eac111b4db574d4ee1147"
+    },
+    {
+      "path": "verification/general-period-raw-scalar-determinant20261015T0935/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "a0e602e1bbaef369361009ac6c1605feba37988a116dc95262b25a212fc32474"
+    },
+    {
+      "path": "verification/general-period-raw-scalar-determinant-repair01-20261015T0943/explicit-function-product.diff",
+      "sha256": "635b548d47e2881a4afafd286d55f228ccc2fd9a6e76e831d8f8fef5ba51e80e"
+    },
+    {
+      "path": "verification/general-period-raw-scalar-determinant-repair01-20261015T0943/before.lean.txt",
+      "sha256": "ce0973fb9e90d96d7c0fb6969b2522a5d80948bdc2fea96831cf64b43fe58c05"
+    },
+    {
+      "path": "bindings/general-period-raw-scalar-determinant20261015T0944-repair01.json",
+      "sha256": "d22c3fb76630db25b957a7b78c688d27adc9a660ace00dd79f1db7665a16479e"
+    },
+    {
+      "path": "verification/general-period-raw-scalar-determinant-repair02-20261015T0948/SOURCE_REPAIR01.json",
+      "sha256": "d8fb7b787df9d4beeecef6bdf877913a9a0f7b0b7386c8d2edd648858f31df77"
+    },
+    {
+      "path": "verification/general-period-raw-scalar-determinant20261015T0944-repair01/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "e28db11f8c9ac6bae80c699457fec927ace5c4667a83a7c2331ffd6701106602"
+    },
+    {
+      "path": "verification/general-period-raw-scalar-determinant-repair02-20261015T0948/join-qualified-identifier.diff",
+      "sha256": "c38da324d73fef95161602182cc9fc49f983b3c880026632999c0d0411efef72"
+    },
+    {
+      "path": "verification/general-period-raw-scalar-determinant-repair02-20261015T0948/before.lean.txt",
+      "sha256": "440a216564e85880e0f758b1b141253c3faa0c5edabec1ef8cb766ad6e6b3308"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalRawScalarZetaDerivativeCore.json",
+      "sha256": "808be7d0fbe0fbfb9ec66b9052bc02899d61eceafe142da1ac1aef8942badf58"
+    },
+    {
+      "path": "bindings/general-period-raw-scalar-determinant20261015T0949-repair02.json",
+      "sha256": "24d0d03da570b75c826f3f5201ac50cd06d217eeaef6707b15f9162f9b89d181"
+    },
+    {
+      "path": "verification/general-period-raw-scalar-determinant-repair03-20261015T0955/SOURCE_REPAIR01.json",
+      "sha256": "2fb838a36f2f64879aaa926007ee794ad27abb0b32f6e8c7d24b7746a700b3b1"
+    },
+    {
+      "path": "verification/general-period-raw-scalar-determinant20261015T0949-repair02/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "1daeb400287740189c5bb8affa83a8c2c40d598ede8cf6f0c67cb96dfcfeffd8"
+    },
+    {
+      "path": "verification/general-period-raw-scalar-determinant-repair03-20261015T0955/explicit-upper-period-coercion.diff",
+      "sha256": "461c4ee01a55cb179ff08c39a0d549c2f0f448883b59a41331e653a3dcc232a4"
+    },
+    {
+      "path": "verification/general-period-raw-scalar-determinant-repair03-20261015T0955/before.lean.txt",
+      "sha256": "1c471fffe3315a4c50112a554d597d745bd0ab983862a211dbca6b33af1fa4a9"
+    },
+    {
+      "path": "verification/general-period-raw-scalar-determinant-repair03-20261015T0955/FINAL_TARGET_PREFLIGHT.json",
+      "sha256": "6c7e890f93b047baef5ff48de80178665a02c72dc8316cdf61736e5f3f8a3767"
+    }
+  ],
+  "source_proposal": {
+    "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/actual-zeta-derivative-preflight-20261015T0923/SOURCE_PROPOSAL02.json",
+    "sha256": "da1eaa126e2a22b1786bef331dd9012ff4644d65c96cfc918486089a6a34995a"
+  },
+  "proof_only_diffs": [
+    {
+      "path": "verification/actual-zeta-derivative-preflight-20261015T0923/ForwardOriginalAuxiliaryZetaDerivativeCore.proof-preflight02.diff",
+      "sha256": "e3099f5535727b24e7de9ff8aab110e2adfa0b442e4dd4c5382b498f0f71c107"
+    },
+    {
+      "path": "verification/actual-zeta-derivative-preflight-20261015T0923/ForwardOriginalRawScalarZetaDerivativeCore.proof-preflight02.diff",
+      "sha256": "e84a002fa3f5e0dc1e66f8ec29e82ae474e8989bf3bbb09650d2a136a29cdbbd"
+    },
+    {
+      "path": "verification/actual-zeta-derivative-preflight-20261015T0923/ForwardOriginalRawScalarDeterminantEtaCore.proof-preflight02.diff",
+      "sha256": "d2ab6c662bbd6870941d32b539172a39a5cdf16daca7bfcff97544dad778162b"
+    },
+    {
+      "path": "verification/general-period-raw-scalar-determinant-repair01-20261015T0943/explicit-function-product.diff",
+      "sha256": "635b548d47e2881a4afafd286d55f228ccc2fd9a6e76e831d8f8fef5ba51e80e"
+    },
+    {
+      "path": "verification/general-period-raw-scalar-determinant-repair02-20261015T0948/join-qualified-identifier.diff",
+      "sha256": "c38da324d73fef95161602182cc9fc49f983b3c880026632999c0d0411efef72"
+    },
+    {
+      "path": "verification/general-period-raw-scalar-determinant-repair03-20261015T0955/explicit-upper-period-coercion.diff",
+      "sha256": "461c4ee01a55cb179ff08c39a0d549c2f0f448883b59a41331e653a3dcc232a4"
+    }
+  ],
+  "statements": [
+    {
+      "name": "originalAreaOneRegularizedZeta_zero",
+      "kind": "theorem",
+      "owner": "ForwardEllipticAreaOneZetaDerivative",
+      "statement": "theorem originalAreaOneRegularizedZeta_zero\n    (a b : ℝ) (hb : 0 < b) :\n    originalAreaOneRegularizedZeta a b hb 0 = -1",
+      "statement_sha256": "895030e6a9f77fd01efff4dd57e5aa4e913fb78f2983798ce541e4d7b9557be8",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "ad9ec259fe50941289917d0312419d153acff67cbf5a53e629da8fa536806ffc",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalAreaOneCompletedMellin₀_zero_eq_one",
+      "kind": "theorem",
+      "owner": "ForwardEllipticAreaOneZetaDerivative",
+      "statement": "theorem originalAreaOneCompletedMellin₀_zero_eq_one\n    (a b : ℝ) (hb : 0 < b) :\n    originalAreaOneCompletedMellin₀ a b hb 0 =\n      originalAreaOneCompletedMellin₀ a b hb 1",
+      "statement_sha256": "f07f670882817e6a47fe6e2af45252d2ba64e429c695fbd584f846f92388b24c",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "2ffe86b9d13f932974ce979e58dd6146faf26540adbd77d0ffbe65f0fe2dbb4a",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalAreaOneCompletedMellin₀_zero_eq_finitePart",
+      "kind": "theorem",
+      "owner": "ForwardEllipticAreaOneZetaDerivative",
+      "statement": "theorem originalAreaOneCompletedMellin₀_zero_eq_finitePart\n    (a b : ℝ) (hb : 0 < b) :\n    originalAreaOneCompletedMellin₀ a b hb 0 =\n      originalAreaOneCompletedFinitePart a b hb + 1",
+      "statement_sha256": "ee9e2cb7ebff3842f3628a837f80bdef5d690767617b40b64f76f8090c353140",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "8a9e625464e3752477fed33ff779d5fe3ce0a65bb7a4a6247ba4905a7035c6de",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalAreaOneZetaNumerator",
+      "kind": "def",
+      "owner": "ForwardEllipticAreaOneZetaDerivative",
+      "statement": "def originalAreaOneZetaNumerator\n    (a b : ℝ) (hb : 0 < b) (s : ℂ) : ℂ",
+      "statement_sha256": "e48dc9d56b4669f98f56e5f0fe7af5393d925acb1b918a90013219637d63f404",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "e59e29a8a3a621056010f3da46eb9d42272317e7a81809f9e0e5204f1af7b51e",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalAreaOneZetaPrefactor",
+      "kind": "def",
+      "owner": "ForwardEllipticAreaOneZetaDerivative",
+      "statement": "def originalAreaOneZetaPrefactor (s : ℂ) : ℂ",
+      "statement_sha256": "844bc5bddf329ce8be52420936a4e9b4a85933d8258dd707aa5db9fca2ed1403",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "41fcb097c34657d69f216e082fda3dca1bf14d92f8d848916aa39421f3869831",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalAreaOneZetaNumerator_zero",
+      "kind": "theorem",
+      "owner": "ForwardEllipticAreaOneZetaDerivative",
+      "statement": "theorem originalAreaOneZetaNumerator_zero\n    (a b : ℝ) (hb : 0 < b) :\n    originalAreaOneZetaNumerator a b hb 0 = -1",
+      "statement_sha256": "904d0620a36b7e9223bae1aabedd2bf3ee252911042d80dbeb200f5b190338a3",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "e8c9a80150ca86db4cafb0c2ac788dcd60f2921e174005c9001cea82ba51f16d",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalAreaOneZetaPrefactor_zero",
+      "kind": "theorem",
+      "owner": "ForwardEllipticAreaOneZetaDerivative",
+      "statement": "theorem originalAreaOneZetaPrefactor_zero :\n    originalAreaOneZetaPrefactor 0 = 1",
+      "statement_sha256": "255d513d53ae625cfc7bc72103adf0eaef968374f04a1aebff7c6895a2e6e262",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "b869c26b7d3b885ac348ba6e41a4e0552921ca54428139cb3822a469e5d06533",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalAreaOneRegularizedZeta_eq_factorized",
+      "kind": "theorem",
+      "owner": "ForwardEllipticAreaOneZetaDerivative",
+      "statement": "theorem originalAreaOneRegularizedZeta_eq_factorized\n    (a b : ℝ) (hb : 0 < b) (s : ℂ) :\n    originalAreaOneRegularizedZeta a b hb s =\n      originalAreaOneZetaPrefactor s *\n        originalAreaOneZetaNumerator a b hb s",
+      "statement_sha256": "153401106b08bfa1a5a6ce51c044e33948a98a7e5c1f823643b6a93c68316652",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "05442463e6ebf293d585a6f776dd98604d21f483729d708d2caa8407bd020319",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalAreaOneZetaNumerator_hasDerivAt_zero",
+      "kind": "theorem",
+      "owner": "ForwardEllipticAreaOneZetaDerivative",
+      "statement": "theorem originalAreaOneZetaNumerator_hasDerivAt_zero\n    (a b : ℝ) (hb : 0 < b) :\n    HasDerivAt (originalAreaOneZetaNumerator a b hb)\n      (originalAreaOneCompletedMellin₀ a b hb 0 - 1) 0",
+      "statement_sha256": "e66a3f358cbe35813c9bfb4167aa032283a9283f29bbe3d87ae2d0d66bbb489e",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "76be2f540ec7cf27527fd328f466451e44bb2eee332bb32bc5e832c3c8b30818",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalAreaOneZetaPrefactor_hasDerivAt_zero",
+      "kind": "theorem",
+      "owner": "ForwardEllipticAreaOneZetaDerivative",
+      "statement": "theorem originalAreaOneZetaPrefactor_hasDerivAt_zero :\n    HasDerivAt originalAreaOneZetaPrefactor\n      (-Complex.log (4*(Real.pi : ℂ)) -\n        deriv Complex.Gamma 1) 0",
+      "statement_sha256": "ef9a529552c79091fc3c98b2c67d33ebfe79a2b06c4081859a4a1ce233b5139e",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "8c4e696cedf276afea754cd077fd89b26b0195a44fc0f9514798d65002d9072f",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalAreaOneRegularizedZeta_deriv_zero",
+      "kind": "theorem",
+      "owner": "ForwardEllipticAreaOneZetaDerivative",
+      "statement": "theorem originalAreaOneRegularizedZeta_deriv_zero\n    (a b : ℝ) (hb : 0 < b) :\n    deriv (originalAreaOneRegularizedZeta a b hb) 0 =\n      originalAreaOneCompletedFinitePart a b hb +\n        Complex.log (4*(Real.pi : ℂ)) +\n          deriv Complex.Gamma 1",
+      "statement_sha256": "b9a4f418e8e301ddac85b7589b29f7dc59d5abde3a84ed296dcbbbeb79148f0a",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "9d91f9c35d03c471ad4214e55370fa03cc435a23617e045b4fef9f29becddb0f",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalAreaOneRegularizedZeta_deriv_zero_eta",
+      "kind": "theorem",
+      "owner": "ForwardEllipticAreaOneZetaDerivative",
+      "statement": "theorem originalAreaOneRegularizedZeta_deriv_zero_eta\n    (a b : ℝ) (hb : 0 < b) :\n    deriv (originalAreaOneRegularizedZeta a b hb) 0 =\n      -((Real.log b : ℝ) : ℂ) -\n      4*((Real.log\n        ‖ModularForm.eta (originalEllipticTau a b)‖ : ℝ) : ℂ)",
+      "statement_sha256": "c96f715ac41689abc24977dead6d6b9d160c7423fd81f41f58f6538e02211e27",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "fd10b507121ff6796c03aea40e3a9d9d7e0ba104290b4288317ee0bae77267ba",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalAreaOneZeta_differentiableAt_zero",
+      "kind": "theorem",
+      "owner": "ForwardEllipticRawScalarDeterminantEta",
+      "statement": "theorem originalAreaOneZeta_differentiableAt_zero\n    (a b : ℝ) (hb : 0 < b) :\n    DifferentiableAt ℂ (originalAreaOneRegularizedZeta a b hb) 0",
+      "statement_sha256": "52ad89e6bbce8e081d05974d6475011e92299b0cc7d13f66277091971ff0f64a",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "3377c1c91311e60a603c6e0f76fcf842d1008427c7c5d311be7a36ff52295388",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalEllipticAreaPower_hasDerivAt_zero",
+      "kind": "theorem",
+      "owner": "ForwardEllipticRawScalarDeterminantEta",
+      "statement": "theorem originalEllipticAreaPower_hasDerivAt_zero\n    (b : ℝ) (hb : 0 < b) :\n    HasDerivAt (fun s : ℂ => (b : ℂ)^s)\n      (Complex.log (b : ℂ)) 0",
+      "statement_sha256": "4e72d55703fdd9d3b22d0e3fd3d89c931d92daf4d820918efb5e49c9858844fd",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "2db8a5fbb98286e65a870b116ee3afed815365162fc752f1a3bdd181355da0ea",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalEllipticScalarZeta_deriv_zero_fromArea",
+      "kind": "theorem",
+      "owner": "ForwardEllipticRawScalarDeterminantEta",
+      "statement": "theorem originalEllipticScalarZeta_deriv_zero_fromArea\n    (a b : ℝ) (hb : 0 < b) :\n    deriv (originalEllipticScalarZeta a b hb) 0 =\n      deriv (originalAreaOneRegularizedZeta a b hb) 0 -\n        Complex.log (b : ℂ)",
+      "statement_sha256": "cf997d72be71247b33bd0e5644cf5ebf6eb0797427a4c97645cd052ddcba1b84",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "5f5f94199cab4b5fca718558a9e8302d0165f5fdfab1103b667b4643d83cc3e9",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalEllipticScalarZeta_deriv_zero_eta",
+      "kind": "theorem",
+      "owner": "ForwardEllipticRawScalarDeterminantEta",
+      "statement": "theorem originalEllipticScalarZeta_deriv_zero_eta\n    (a b : ℝ) (hb : 0 < b) :\n    deriv (originalEllipticScalarZeta a b hb) 0 =\n      -2 * (((Real.log b : ℝ) : ℂ)) -\n      4 * (((Real.log\n        ‖ModularForm.eta (originalEllipticTau a b)‖ : ℝ) : ℂ))",
+      "statement_sha256": "99a807a9dca71855bef3fcba2c6adc9280f8bf1a22ad3ab641227949a123aa6f",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "fa4d838a7a63466f6398b7e5b39823a54d68326f294dc37e21086cb999798fac",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalEllipticScalarDeterminant_eq_etaLog",
+      "kind": "theorem",
+      "owner": "ForwardEllipticRawScalarDeterminantEta",
+      "statement": "theorem originalEllipticScalarDeterminant_eq_etaLog\n    (a b : ℝ) (hb : 0 < b) :\n    originalEllipticScalarDeterminant a b hb =\n      Complex.exp\n        (2 * (((Real.log b : ℝ) : ℂ)) +\n         4 * (((Real.log\n           ‖ModularForm.eta (originalEllipticTau a b)‖ : ℝ) : ℂ)))",
+      "statement_sha256": "b45e1f1fa47a55e651fe3a10638baaedd0adef3ec82c314a2355ad7647c94840",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "5ce90f4bb9203238fffbe183ebe2aa3a4f95f4161ffc36bf36fb41869103d8f9",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalEllipticEta_norm_pos",
+      "kind": "theorem",
+      "owner": "ForwardEllipticRawScalarDeterminantEta",
+      "statement": "theorem originalEllipticEta_norm_pos\n    (a b : ℝ) (hb : 0 < b) :\n    0 < ‖ModularForm.eta (originalEllipticTau a b)‖",
+      "statement_sha256": "5da4c4d19c553e65684268b4614f4a4434b46b7ee38ce22b7c4672a90bce8c2e",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "65775f2c89b2e26e2d476a55b11344dbabcb587ea7d777225d6b9b3fb3573666",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalEllipticScalarDeterminant_eq_eta",
+      "kind": "theorem",
+      "owner": "ForwardEllipticRawScalarDeterminantEta",
+      "statement": "theorem originalEllipticScalarDeterminant_eq_eta\n    (a b : ℝ) (hb : 0 < b) :\n    originalEllipticScalarDeterminant a b hb =\n      (((b^2 * ‖ModularForm.eta (originalEllipticTau a b)‖^4\n           : ℝ) : ℂ))",
+      "statement_sha256": "9169bb4568acdb8b9f146603fe2701b4a5168ab72a8498741252a3686a9371a1",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "57cf5d53b03016e044dbe92c669fddc6c026574671a641bc07ab82b8b7ecd319",
+      "original_body_exact_in_candidate01": true
+    },
+    {
+      "name": "originalEllipticScalarDeterminant",
+      "kind": "def",
+      "owner": "ForwardSpinCoverDeterminantRatio",
+      "statement": "def originalEllipticScalarDeterminant (a b : ℝ) (hb : 0 < b) : ℂ",
+      "statement_sha256": "6124b47fd6f69fe28965701b11098aa6ec17459290accd399d6fa79c4c376dfc",
+      "original_statement_exact": true,
+      "original_declaration_sha256": "b3bbb051a886256d74769500f38d0cc96e9715e1c6dfdacfc394b7151679025c",
+      "original_body_exact_in_candidate01": true
+    }
+  ],
+  "definition_bodies_byte_exact": true,
+  "compatibility_facades": [
+    {
+      "path": "RequestProject/Jorgenson/ForwardEllipticAreaOneZetaDerivative.lean",
+      "preimage_sha256": "46146e4bdb5c9ed02fb47f6a6da71f8befdf33f801424422beb43232c4fd174b",
+      "facade_sha256": "39bc64db08b2bacc95976b2b951bcac9181f44ad48a4b89ed1c39c9ae327a6c8",
+      "moved_declarations": [
+        "originalAreaOneRegularizedZeta_zero",
+        "originalAreaOneCompletedMellin₀_zero_eq_one",
+        "originalAreaOneCompletedMellin₀_zero_eq_finitePart",
+        "originalAreaOneZetaNumerator",
+        "originalAreaOneZetaPrefactor",
+        "originalAreaOneZetaNumerator_zero",
+        "originalAreaOneZetaPrefactor_zero",
+        "originalAreaOneRegularizedZeta_eq_factorized",
+        "originalAreaOneZetaNumerator_hasDerivAt_zero",
+        "originalAreaOneZetaPrefactor_hasDerivAt_zero",
+        "originalAreaOneRegularizedZeta_deriv_zero",
+        "originalAreaOneRegularizedZeta_deriv_zero_eta"
+      ],
+      "remaining_named_declarations": [
+        "originalAreaOneRegularizedDeterminant",
+        "originalAreaOneRegularizedDeterminant_eq_etaLog"
+      ],
+      "all_unmoved_bytes_and_original_imports_preserved": true,
+      "explicitly_uncompiled": true,
+      "diff_sha256": "41e93126ca4421f08e4f2fa909b2b99f04514f550ae35ff88850491df2e98f9b"
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardEllipticRawScalarDeterminantEta.lean",
+      "preimage_sha256": "68ba56e7a958b273f4bebb120a7abe93d16b663fcd7cabbfb5ef1ea00f6b5f3e",
+      "facade_sha256": "f96683288beeb0ac2929ee757704f4975d626bec1683a91b76a5a95a4fc4e3b0",
+      "moved_declarations": [
+        "originalAreaOneZeta_differentiableAt_zero",
+        "originalEllipticAreaPower_hasDerivAt_zero",
+        "originalEllipticScalarZeta_deriv_zero_fromArea",
+        "originalEllipticScalarZeta_deriv_zero_eta",
+        "originalEllipticScalarDeterminant_eq_etaLog",
+        "originalEllipticEta_norm_pos",
+        "originalEllipticScalarDeterminant_eq_eta"
+      ],
+      "remaining_named_declarations": [],
+      "all_unmoved_bytes_and_original_imports_preserved": true,
+      "explicitly_uncompiled": true,
+      "diff_sha256": "372db1789b5a4e4eb84fbee8d5ae623d456b260ddbf3f4056c93188bb3bf9fb9"
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardSpinCoverDeterminantRatio.lean",
+      "preimage_sha256": "1f108458f732460f4f0d8b44ff72b7c3369da08820af65261f164b84b5635e1e",
+      "facade_sha256": "b7c1d869aa67a08113ee55be151dab5439d1d8c5579ca1d15cc7e141e430cb0c",
+      "moved_declarations": [
+        "originalEllipticScalarDeterminant"
+      ],
+      "remaining_named_declarations": [
+        "originalEllipticScalarZeta_differentiableAt_zero",
+        "originalSpinZeta_differentiableAt_zero",
+        "originalCoverZeta_deriv_zero_eq_scalar_add_spin",
+        "originalEllipticCoverDeterminant",
+        "originalEllipticCoverDeterminant_eq_scalar_mul_spin",
+        "originalEllipticScalarDeterminant_ne_zero",
+        "originalSpinZetaDeterminant_eq_cover_div_scalar"
+      ],
+      "all_unmoved_bytes_and_original_imports_preserved": true,
+      "explicitly_uncompiled": true,
+      "diff_sha256": "e97ebc72b8d258bbb127fa223e4b987f251906e7988974309aa5fbb87809fff4"
+    }
+  ],
+  "failed_attempts_retained": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0935/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "a0e602e1bbaef369361009ac6c1605feba37988a116dc95262b25a212fc32474",
+      "actual_session": 36636,
+      "exit": 1,
+      "failed_terminals": [
+        {
+          "source": "RequestProject/Jorgenson/ForwardOriginalRawScalarZetaDerivativeCore.lean",
+          "audit": false,
+          "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0935-1/TERMINAL.json",
+          "sha256": "1445a08f79d0f31f259c20df9fee07514a694ad2860fb49807222e8ec58c47ca",
+          "passed": false,
+          "source_sha256": "ce0973fb9e90d96d7c0fb6969b2522a5d80948bdc2fea96831cf64b43fe58c05",
+          "calls": [
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-build",
+                "setup-file",
+                "RequestProject/Jorgenson/ForwardOriginalRawScalarZetaDerivativeCore.lean"
+              ],
+              "exit_code": 0,
+              "elapsed_seconds": 1.6773910780029837,
+              "terminal": "2026-10-15T09:41:58.962009+00:00",
+              "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0935-1/setup.log",
+              "log_sha256": "7250b897bfe7f3b119820f8c91346b685ca92e8b2c3d897d190231b0b7df75fd",
+              "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0935-1/setup.stderr",
+              "stderr_sha256": "5c0fceac5e51fb05ca2305a634fa3aa18cd59414a2a5f89b8666bed68bde22f5"
+            },
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-cache",
+                "-v",
+                "build",
+                "+RequestProject.Jorgenson.ForwardOriginalRawScalarZetaDerivativeCore:leanArts"
+              ],
+              "exit_code": 1,
+              "elapsed_seconds": 5.548630670004059,
+              "terminal": "2026-10-15T09:42:05.973595+00:00",
+              "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0935-1/compiler.log",
+              "log_sha256": "d795a093614e8f61e1114dd0db2f96139f23ab3ce3afb27c5c01093b99ae5314",
+              "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0935-1/compiler.stderr",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "completed": "2026-10-15T09:42:05.984082+00:00"
+        }
+      ],
+      "first_failure_stop": true,
+      "release_evidence": {
+        "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0935/AUTOMATIC_POSTCHECK.json",
+        "sha256": "e8940e3930c8d67d625b0cf84656804fc5c27cc31c3781a4e9f7a2b01e7b3277",
+        "checked": "2026-10-15T09:42:06.014356+00:00",
+        "kind": "contemporaneous_automatic_terminal_postcheck"
+      }
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0944-repair01/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "e28db11f8c9ac6bae80c699457fec927ace5c4667a83a7c2331ffd6701106602",
+      "actual_session": 32999,
+      "exit": 1,
+      "failed_terminals": [
+        {
+          "source": "RequestProject/Jorgenson/ForwardOriginalRawScalarDeterminantEtaCore.lean",
+          "audit": false,
+          "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0944-repair01-2/TERMINAL.json",
+          "sha256": "e241cab80b6e21626c759a4ff94adc1b92bfc3a40693ac8438365b8ca5698570",
+          "passed": false,
+          "source_sha256": "440a216564e85880e0f758b1b141253c3faa0c5edabec1ef8cb766ad6e6b3308",
+          "calls": [
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-build",
+                "setup-file",
+                "RequestProject/Jorgenson/ForwardOriginalRawScalarDeterminantEtaCore.lean"
+              ],
+              "exit_code": 0,
+              "elapsed_seconds": 1.704488878021948,
+              "terminal": "2026-10-15T09:47:00.976738+00:00",
+              "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0944-repair01-2/setup.log",
+              "log_sha256": "3ae5254ab21a7f5a0f4a7b31b2d605006b3381592b0e43dbbdc6071ac3b833e8",
+              "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0944-repair01-2/setup.stderr",
+              "stderr_sha256": "76cadb6ef23778fc2f529c2b0a19bbf9a93d87f5ee8dd9bd40aa9a72e3c8c0bb"
+            },
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-cache",
+                "-v",
+                "build",
+                "+RequestProject.Jorgenson.ForwardOriginalRawScalarDeterminantEtaCore:leanArts"
+              ],
+              "exit_code": 1,
+              "elapsed_seconds": 5.546066909999354,
+              "terminal": "2026-10-15T09:47:07.931522+00:00",
+              "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0944-repair01-2/compiler.log",
+              "log_sha256": "807dd713133ae4c8cad2c2e93368f0a7c4c2b3aabcbe8a892c56379071944ed2",
+              "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0944-repair01-2/compiler.stderr",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "completed": "2026-10-15T09:47:07.942209+00:00"
+        }
+      ],
+      "first_failure_stop": true,
+      "release_evidence": {
+        "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0944-repair01/AUTOMATIC_POSTCHECK.json",
+        "sha256": "102c27aa54a0fbe3af7b2883b94117243157592b97df9e89e91e2d0cf9e786fa",
+        "checked": "2026-10-15T09:47:07.969780+00:00",
+        "kind": "contemporaneous_automatic_terminal_postcheck"
+      }
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0949-repair02/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "1daeb400287740189c5bb8affa83a8c2c40d598ede8cf6f0c67cb96dfcfeffd8",
+      "actual_session": 20468,
+      "exit": 1,
+      "failed_terminals": [
+        {
+          "source": "RequestProject/Jorgenson/ForwardOriginalRawScalarDeterminantEtaCore.lean",
+          "audit": false,
+          "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0949-repair02-1/TERMINAL.json",
+          "sha256": "b99b03ff57a8098fa2d765c491c91f431540c5a4b88ddd3ee80105de6358da2e",
+          "passed": false,
+          "source_sha256": "1c471fffe3315a4c50112a554d597d745bd0ab983862a211dbca6b33af1fa4a9",
+          "calls": [
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-build",
+                "setup-file",
+                "RequestProject/Jorgenson/ForwardOriginalRawScalarDeterminantEtaCore.lean"
+              ],
+              "exit_code": 0,
+              "elapsed_seconds": 1.7632954439905006,
+              "terminal": "2026-10-15T09:53:41.329580+00:00",
+              "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0949-repair02-1/setup.log",
+              "log_sha256": "3ae5254ab21a7f5a0f4a7b31b2d605006b3381592b0e43dbbdc6071ac3b833e8",
+              "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0949-repair02-1/setup.stderr",
+              "stderr_sha256": "fd74188b57651d7732778a2dcfa2c12f10eba44ba484cfa9c2e27e7aa1243a39"
+            },
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-cache",
+                "-v",
+                "build",
+                "+RequestProject.Jorgenson.ForwardOriginalRawScalarDeterminantEtaCore:leanArts"
+              ],
+              "exit_code": 1,
+              "elapsed_seconds": 5.631357678998029,
+              "terminal": "2026-10-15T09:53:48.283482+00:00",
+              "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0949-repair02-1/compiler.log",
+              "log_sha256": "75065a81205b5abbd09aec3eda020e521eae38eb1abf1d4bd181855a29bc91f1",
+              "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0949-repair02-1/compiler.stderr",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "completed": "2026-10-15T09:53:48.293855+00:00"
+        }
+      ],
+      "first_failure_stop": true,
+      "release_evidence": {
+        "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-raw-scalar-determinant20261015T0949-repair02/AUTOMATIC_POSTCHECK.json",
+        "sha256": "ae11dcf7be85293be6480bc9b598a7d14ef98dd50ab588bc338b250e308d1b13",
+        "checked": "2026-10-15T09:53:48.326848+00:00",
+        "kind": "contemporaneous_automatic_terminal_postcheck"
+      }
+    }
+  ],
+  "scope": "Original auxiliary zeta derivative at zero, then literal raw-heat zeta derivative transfer through retained genuine complex-neighborhood equality and original raw determinant b^2*norm(eta)^4. All real a and b>0; no eta value imposed as premise.",
+  "normalization": "Auxiliary zero value -1; derivative -logb-4log|eta|. Actual raw b^s factor contributes the second -logb; raw spectrum remains4*pi^2/b^2 times original period quadratic.",
+  "not_claimed": [
+    "New geometric area-one metric",
+    "L2 zero-mode norm",
+    "Canonical spin/Quillen frame",
+    "Family determinant line"
+  ],
+  "whole_branch_build": false,
+  "independent_root_acceptance_received": true
+}

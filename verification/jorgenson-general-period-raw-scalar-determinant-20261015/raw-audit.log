@@ -1,0 +1,41 @@
+ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZeta_differentiableAt_zero (a b : ℝ) (hb : 0 < b) :
+  DifferentiableAt ℂ (ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta a b hb) 0
+'ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZeta_differentiableAt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalEllipticAreaPower_hasDerivAt_zero (b : ℝ) (hb : 0 < b) :
+  HasDerivAt (fun s => ↑b ^ s) (Complex.log ↑b) 0
+'ArithCoh.Jorgenson.ForwardElliptic.originalEllipticAreaPower_hasDerivAt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalEllipticScalarZeta_deriv_zero_fromArea (a b : ℝ) (hb : 0 < b) :
+  deriv (ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticScalarZeta a b hb) 0 =
+    deriv (ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta a b hb) 0 - Complex.log ↑b
+'ArithCoh.Jorgenson.ForwardElliptic.originalEllipticScalarZeta_deriv_zero_fromArea' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalEllipticScalarZeta_deriv_zero_eta (a b : ℝ) (hb : 0 < b) :
+  deriv (ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticScalarZeta a b hb) 0 =
+    -2 * ↑(Real.log b) - 4 * ↑(Real.log ‖ModularForm.eta (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau a b)‖)
+'ArithCoh.Jorgenson.ForwardElliptic.originalEllipticScalarZeta_deriv_zero_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalEllipticScalarDeterminant_eq_etaLog (a b : ℝ) (hb : 0 < b) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticScalarDeterminant a b hb =
+    Complex.exp
+      (2 * ↑(Real.log b) +
+        4 * ↑(Real.log ‖ModularForm.eta (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau a b)‖))
+'ArithCoh.Jorgenson.ForwardElliptic.originalEllipticScalarDeterminant_eq_etaLog' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalEllipticEta_norm_pos (a b : ℝ) (hb : 0 < b) :
+  0 < ‖ModularForm.eta (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau a b)‖
+'ArithCoh.Jorgenson.ForwardElliptic.originalEllipticEta_norm_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalEllipticScalarDeterminant_eq_eta (a b : ℝ) (hb : 0 < b) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticScalarDeterminant a b hb =
+    ↑(b ^ 2 * ‖ModularForm.eta (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau a b)‖ ^ 4)
+'ArithCoh.Jorgenson.ForwardElliptic.originalEllipticScalarDeterminant_eq_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,5 +1,12 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalRawScalarDeterminantEtaCore
+
+/- Compatibility facade: this entire module is explicitly uncompiled.
+Only the moved declarations are checked in the imported source-bound cores.
+Original imports and all unmoved bytes are preserved; retained historical
+commentary and remaining proof bodies are not newly validated here. -/
+
 public import RequestProject.Jorgenson.ForwardSpinCoverMellinDirectSum
 public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
@@ -128,10 +135,6 @@ theorem originalCoverZeta_deriv_zero_eq_scalar_add_spin
     (originalSpinZeta_differentiableAt_zero a b hb
       (spinCoverEpsilon c) (spinCoverDelta c)
       (spinCoverCharacter_nontrivial c))
-
-/-- Literal scalar determinant from the actual base heat zeta. -/
-def originalEllipticScalarDeterminant (a b : ℝ) (hb : 0 < b) : ℂ :=
-  Complex.exp (-deriv (originalEllipticScalarZeta a b hb) 0)
 
 /-- Literal index-two cover determinant from the actual covering
 heat zeta, not an eta-valued prescribed constant. -/
