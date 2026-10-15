@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "source_pin": "917da1214867be347a43fb47f84cbadc8fd8e966",
+  "branch": "codex/wentworth-branch",
+  "lean_toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_revision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "binding_sha256": "b868be2f203842946be17b4571e926dc32b6038ddba0d33d9bdab25bc3b3473e",
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "source_sha256": {
+    "RequestProject/Archimedean/SmoothAffinePresentation.lean": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+    "RequestProject/Archimedean/SmoothAffinePointPresentation.lean": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+    "RequestProject/Archimedean/WentworthPhysicalSmoothPresentationAudit.lean": "b9e7be7174e91736cdc75782058728bf084dfc95f71fac6bd77bdce88b61d8a0"
+  },
+  "actual_session": 18616,
+  "source_compiler_calls": 2,
+  "audit_calls": 1,
+  "audit_reports": 3,
+  "audited_names": [
+    "ArithCoh.Archimedean.exists_affineSection_standardSmoothOfRelativeDimension",
+    "ArithCoh.Archimedean.exists_affineSchemePoint_of_mem",
+    "ArithCoh.Archimedean.exists_affineSchemePoint_submersivePresentation"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audit_log_sha256": "1487defd0b4fae95ba39af137b5d60b00efa36e0ba26a0527b74ddb2fa9ce5fd",
+  "round_receipt_sha256": "47170cd93d8ab629b1d19d3c89127fa74b5301c038d471a9929632844af1a460",
+  "capture_sha256": "a1b2e719b22703f9efca7a06bd31ffb191a33e7ebcec6bc516db7c1146772d80",
+  "terminals": [
+    {
+      "source": "RequestProject/Archimedean/SmoothAffinePresentation.lean",
+      "source_sha256": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+      "terminal_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/physical-smooth-presentation20261015T0338-01/TERMINAL.json",
+      "terminal_sha256": "4de95e2844ad977898b6485c0c7efa4b902bb85ff11fca96a3a88fbda95e9894",
+      "audit": false,
+      "completed": "2026-10-15T03:40:12.273550+00:00",
+      "calls": [
+        {
+          "exit": 0,
+          "elapsed_seconds": 1.426544311005273,
+          "stdout_sha256": "7affb18d9b974a8269a3fd34139a48c6bf7738cfdf31034dc5a8a9de43a91b33",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "elapsed_seconds": 5.093756673013559,
+          "stdout_sha256": "91e5b5a1d7ec2e03e0a1598b3d80f59c9a3a78fbe8065b2198fa6a2894f4127e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/Archimedean/SmoothAffinePointPresentation.lean",
+      "source_sha256": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+      "terminal_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/physical-smooth-presentation20261015T0338-02/TERMINAL.json",
+      "terminal_sha256": "4fffde3e1b4e1eab21d0892a89b5314c93afc7e57d5a44a4f8e41c2da7610a8d",
+      "audit": false,
+      "completed": "2026-10-15T03:40:20.118935+00:00",
+      "calls": [
+        {
+          "exit": 0,
+          "elapsed_seconds": 1.3467480550025357,
+          "stdout_sha256": "36951f632f40fd962c7086cf07eb164e3b3d02fb9619a1e3eac1c3a5c0446ea6",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "elapsed_seconds": 5.117541460989742,
+          "stdout_sha256": "9625db5b0436fc7e360f782a910e9a08357990252901636c5310bfde0bdc0699",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthPhysicalSmoothPresentationAudit.lean",
+      "source_sha256": "b9e7be7174e91736cdc75782058728bf084dfc95f71fac6bd77bdce88b61d8a0",
+      "terminal_path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/physical-smooth-presentation20261015T0338-03/TERMINAL.json",
+      "terminal_sha256": "ae33d6afd207e4d637d78b666aa6dd4b5fa8019efe07607898cdc3fd41df39c9",
+      "audit": true,
+      "completed": "2026-10-15T03:40:29.178146+00:00",
+      "calls": [
+        {
+          "exit": 0,
+          "elapsed_seconds": 1.484555475995876,
+          "stdout_sha256": "4892a81f027043a5e88fd820266b2ff7e79876881a7c5d5c053e60e9091233ba",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "elapsed_seconds": 5.2396818609995535,
+          "stdout_sha256": "1487defd0b4fae95ba39af137b5d60b00efa36e0ba26a0527b74ddb2fa9ce5fd",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1
+  },
+  "finished": "2026-10-15T03:40:29.193165+00:00",
+  "whole_branch_build": false,
+  "scope": "Actual section scalar algebra has a newly selected standard-smooth affine neighborhood under explicit SmoothOfRelativeDimension n f; actual over-base points lift through it and receive a finite submersive presentation of dimension n.",
+  "not_claimed": [
+    "Smoothness of an arbitrary previously chosen finite presentation",
+    "Global rational-point topology or analytic openness",
+    "Manifold charts or analytic compactness",
+    "Global metric/domain or physical relative determinant comparison"
+  ]
+}

@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.SmoothAffinePresentation
+import RequestProject.Archimedean.SmoothAffinePointPresentation
+
+#print axioms ArithCoh.Archimedean.exists_affineSection_standardSmoothOfRelativeDimension
+#print axioms ArithCoh.Archimedean.exists_affineSchemePoint_of_mem
+#print axioms ArithCoh.Archimedean.exists_affineSchemePoint_submersivePresentation
