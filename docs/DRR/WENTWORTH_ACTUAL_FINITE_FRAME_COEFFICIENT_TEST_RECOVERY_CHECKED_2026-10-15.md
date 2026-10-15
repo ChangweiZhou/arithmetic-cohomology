@@ -1,0 +1,13 @@
+# Checked recovery: finite-frame coefficients and actual chart tests
+
+The actual target-only smooth coefficient spaces now have checked sheaf gluing, complex-linear supported extension, an actual finite frame cover and subordinate smooth partition. The open differential is representative-independent, commutes with analytic-open restriction and agrees with the accepted global differential at the top open. The original literal coefficient-to-test map multiplies the input section's own coefficient by the constructed partition weight inside its actual chart target and is zero outside; its compact support and complex linearity are proved.
+
+The intermediate metric is explicitly a positive smooth metric on the existing coefficient atlas, constructed as the finite sum of partition weights divided by squared transition norms. Its inverse transition law follows from the actual frame cocycle. Local planar weighted graph/Rellich results retain their explicit compact-support and energy-bound hypotheses. This establishes neither an intrinsic point-fibre metric nor the prescribed global Arakelov/Hilbert metric.
+
+## Exact current validation
+
+Eight unchanged original producers and three audits passed in eleven bounded calls, with 36 exact standard-only reports. Sessions are 52789, 80603, 85258. Every target used 180 seconds, 6500 MiB and one thread. Source/configuration/import, stdout/stderr, terminal and contemporaneous release evidence is recorded in the [receipt](../../verification/wentworth-actual-finite-frame-coefficient-test-recovery-20261015/receipt.json). Historical source/import-closure successes remain separate from current executable recovery; no old resource exception is inherited. The new focused finite-frame audit13 explicitly combines the original SupportedLineExtensionAudit eleven targets with two historically audited finite-frame existence endpoints. The open-dbar audit16 and coefficient-test integration audit7 are byte-exact original files. The original producers and unchanged audits already on the branch are not reuploaded.
+
+## Remaining boundary
+
+The actual carrier/topology/analytic atlas, explicit generic smoothness of relative dimension one, local rank-one frame coverage, real anti-complex one-form convention and original half-Wirtinger factor are retained. No extra representative-linearity, supplied metric, supplied finite weights, support extension or sheaf-gluing premise is inserted. Local exactness/Dolbeault cohomology, intrinsic bundle and section-space norm identifications, prescribed metric/global weak domain, and physical Green/RQ/determinant comparison retain their separate source-specific statuses. No whole-branch build is certified.
