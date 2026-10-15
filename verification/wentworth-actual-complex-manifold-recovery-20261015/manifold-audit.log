@@ -1,0 +1,5 @@
+@ArithCoh.Archimedean.complexFibre_isManifold : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)),
+  IsManifold (modelWithCornersSelf ℂ ℂ) ⊤ (ArithCoh.Archimedean.ComplexRationalPoint C σ)
+'ArithCoh.Archimedean.complexFibre_isManifold' depends on axioms: [propext, Classical.choice, Quot.sound]
