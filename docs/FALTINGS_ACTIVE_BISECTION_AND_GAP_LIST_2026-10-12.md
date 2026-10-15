@@ -104,3 +104,20 @@ committed, but none executed. No `lean`/`lake` is installed in this
 working environment, and no CI receipt was obtained. All the new
 declarations above remain U (source only), not checked/accepted R;
 the prior checked baseline is unchanged.
+
+
+## Reverse gap-5 continuation — genuine native vertical Cartier source / DRR positive-twist reuse (2026-10-14)
+
+See [the exact new proof chain and status ledger](Faltings/ORIGINAL_VERTICAL_COMPONENT_GLOBAL_CARTIER_REVERSE_2026-10-14.md).
+The previous first missing leaf (principal-Spec frame to same original surface basic-open immersion and inclusion) now has **source-level candidates**, as follows:
+
+- **U:** `OriginalVerticalComponentPrincipalOpenSquare` identifies the actual localization-to-surface map with the original basic-open immersion using their **same image and the canonical morphism equality**, then gives a generic original-module-sheaf pullback square.
+- **U:** `OriginalVerticalComponentActualOpenLineFrame` descends the original ideal-module frame to an actual original surface principal open, using that exact square.
+- **U:** `OriginalVerticalComponentNativeIdealEquation` plus `OriginalVerticalComponentLineFrameEquation` derive a principal **same-ring-map-kernel** equation from the actual immersion-ideal sheaf frame. The original sheaf inclusion is retained through the existing `immersionIdealSectionsIso`, not replaced by an abstract one-dimensional vector space.
+- **U:** `OriginalVerticalComponentNonzeroAffineIdeal` derives nonzero original affine ideal at every incident original-component point from the original height-one prime (the original surface is explicitly integral).
+- **U:** `OriginalVerticalComponentGlobalCartier` combines these on-support nonzerodivisor equations with the existing off-support unit equations to produce the literal `originalRegularModel_componentIdeal_isInvertible` with target `i.ker.IsInvertible`, and obtains `LocallyRankOne i.ker.toModules` via existing Vasiu/Archimedean donors.
+- **U:** `OriginalVerticalComponentPositiveTwist` constructs `N(C_v)` and tensor cancellation directly from DRR's **generic** `CommonFrames` implementation on that original ideal module. It does not use the DRR horizontal `RelEffCartierDivisor`, since a vertical component is not finite flat over the Dedekind base.
+
+**New first missing leaf:** after independent Lean acceptance of these source candidates, make the canonical **same-inclusion** comparison between `immersionIdealSheaf i` and `i.ker.toModules`, then construct the actual vertical `N → N(C_v)` map and its genuine sheaf quotient/LES/determinant norm comparison (retain component H¹). The generic cocycle/tensor cancellation alone does **not** establish the vertical arithmetic Euler-characteristic increment.
+
+**Verification restriction:** seven new exact `#print axioms` audit source files were committed but **not run**. No Lean, Lake, kernel or CI receipt is available for any of these new modules. Their no-`sorry` static source status is not checked theorem acceptance. The true source-level mathematical frontier is narrower, but the original-RR parent gap remains open; other parent gaps and terminal 1984/2021 theorems are untouched.
