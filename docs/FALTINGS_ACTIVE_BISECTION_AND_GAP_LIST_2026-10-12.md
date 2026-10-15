@@ -371,3 +371,72 @@ The first open geometric leaf is only the SAME original
 `M=Γ(Z,a^*L)` being invertible over that A, including the
 original k-scalar identification. This theorem remains source U
 until Lean compiles and the focused audit executes.
+
+
+## Reverse gap-5 continuation — actual finite Cartier zero-cycle degree (2026-10-14)
+
+Full source, donor and acceptance ledger:
+[ORIGINAL_VERTICAL_ACTUAL_CARTIER_ZERO_CYCLE_DEGREE_2026-10-14.md](Faltings/ORIGINAL_VERTICAL_ACTUAL_CARTIER_ZERO_CYCLE_DEGREE_2026-10-14.md).
+
+**Seven new U source modules, no executed kernel acceptance:**
+
+- `OriginalFiniteFieldActualAffineLineSections`: reuses DRR's genuine
+  `chartSec_invertible` and the original `lineFrameIso` to
+  derive invertibility of the **actual** affine scheme's
+  line-sheaf global sections over its own coordinate ring.
+  No auxiliary globally free basis.
+- `OriginalVerticalComponentActualAffineCycle`: for an ACTUAL affine
+  closed `Z→C_v`, properness of the original `C_v→Spec κ(v)`
+  and pinned `IsFinite.iff_isProper_and_isAffineHom` prove the
+  *same* cycle is finite over `κ(v)`. The actual
+  `Γ(Z,O_Z)` is a FINITE ring (possibly nonreduced); and
+  `Γ(Z,a^*L)` is an invertible module over that same ring.
+- `OriginalVerticalComponentActualCycleDegree`: gives the
+  genuine `κ(v)`-linear isomorphism
+  `Γ(Z,a^*L) ≃ₗ[κ(v)] Γ(Z,O_Z)` via existing Mathlib
+  finite-algebra Artinian / semilocal Picard triviality.
+  The ORIGINAL base scalar map is used on both modules.
+- `OriginalFiniteFieldDerivedH0Sections`: promotes the existing
+  `SheafCoh.H0AddEquiv` (Ext-derived H⁰ equals sections)
+  to an original-base-**linear** isomorphism using the
+  existing exact `H0AddEquiv_comp_mk₀` naturality.
+  No redefinition of sheaf cohomology.
+- `OriginalVerticalComponentActualCycleH0Degree`: composing
+  the existing DRR supported `H⁰` comparison with those
+  two *actual* section isomorphisms identifies
+  `dim_{κ(v)} H⁰(C_v,a_*a^*L)` with the **independent**
+  scheme-theoretic degree `dim_{κ(v)} Γ(Z,O_Z)`. Therefore
+  the previously authored genuine affine-Cartier insertion
+  yields **source-level**
+  `χ(C_v,L)-χ(C_v,L(-Z))=deg_{κ(v)}Z`, retaining
+  potentially nonzero `H¹(C_v,L)`.
+- `OriginalVerticalComponentActualCycleLogDegree`:
+  upgrades the SAME original insertion to
+  `Δ(log|H⁰|−log|H¹|)=deg_{κ(v)} Z·log(absNorm v)`,
+  with no arbitrary cardinal or false H¹-vanishing.
+- `OriginalVerticalComponentActualCycleLength`: uses pinned
+  `Module.length_eq_finrank` to identify
+  `deg_{κ(v)}Z=length_{κ(v)}Γ(Z,O_Z)`. The local
+  surface-stalk intersection-length decomposition is
+  not yet asserted.
+
+**Next smallest mathematical leaf:** global Cartier divisor
+generation/moving for arbitrary line bundles on the
+LITERAL possibly singular original component `C_v`,
+with correct preservation of the line-sheaf and divisor
+degree; not every singular point is automatically Cartier.
+Then telescope actual point-insertion Euler increments to
+`χ(C_v,L)=deg(L)+1-p_a(C_v)`, prove the original
+vertical adjunction/intersection link (including residue
+degrees and possible fibre multiplicities), and finally
+the metrized determinant/arithmetic-degree contribution.
+Horizontal Green normalization and original terminal RR,
+Noether/zeta and separate 2021 analytic statements remain
+mathematically open; parent gap families 4,3,2,1 unchanged.
+
+**Validation:** all seven new modules remain source U.
+Their seven `#print axioms` audit files were committed but
+NOT executed. No Lean/Lake/kernel/CI receipt is available,
+no accepted end-to-end Faltings RR, and no donor branch
+was bulk-merged. An independent typecheck is required
+before counting the original Cartier point degree as R.
