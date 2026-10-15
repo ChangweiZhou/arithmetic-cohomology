@@ -1,0 +1,3 @@
+import RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinRowExpressionCore
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpsteinSeries_eq_rowExpression

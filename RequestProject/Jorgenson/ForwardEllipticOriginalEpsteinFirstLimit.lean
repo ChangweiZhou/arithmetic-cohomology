@@ -1,5 +1,10 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinRowExpressionCore
+
+/- Compatibility facade: this entire module is explicitly uncompiled.
+The extracted declarations are checked in the imported Core; this does not validate the remaining code. -/
+
 public import RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinZetaRowsCore
 
 public import RequestProject.Jorgenson.ForwardEllipticOriginalEpsteinSummable
@@ -51,38 +56,6 @@ namespace ArithCoh.Jorgenson.ForwardElliptic
 open ArithCoh.Jorgenson.ForwardKronecker
 open ArithCoh.Jorgenson.ForwardSquareEpstein
 
-/-- First COMPLETE source-level real half-plane attachment.
-This is a proof about the INDEPENDENT ORIGINAL Z² Epstein
-Dirichlet sum, not a definition of that sum by the target
-Kronecker expression. Absolute Fubini was proved in the
-immediately preceding producer. -/
-theorem originalGeneralEpsteinSeries_eq_rowExpression
-    (a b s : ℝ) (hb : 0 < b) (hs : 1 < s) :
-    (originalGeneralEpsteinSeries a b s : ℂ) =
-      originalGeneralEllipticKroneckerRowExpression a b s := by
-  have hsplit := originalGeneralEpsteinSeries_row_split a b s hb hs
-  have hR := originalGeneralEpstein_residualRows_summable a b s hb hs
-  have hI := originalGeneralEpstein_continuumRows_summable b s hb hs
-  have hrow (m : ℕ) :
-      originalRealIntegerShiftRow (((m : ℝ)+1)*b) s
-        (-(((m : ℝ)+1)*a)) =
-      originalIntegerSpectralRowResidual a b s m +
-        2*(∫ x : ℝ in Ioi 0,
-          actualRealRowKernel (((m : ℝ)+1)*b) s x) := by
-    unfold originalIntegerSpectralRowResidual
-    ring
-  rw [hsplit]
-  simp_rw [hrow]
-  rw [hR.tsum_add hI]
-  push_cast
-  rw [originalGeneralEpstein_zeroRow_eq_zeta s hs,
-    originalGeneralEpstein_continuumRows_eq_zeta b s hb hs]
-  unfold originalGeneralEllipticKroneckerRowExpression
-    originalScaledKroneckerPoleTerm
-    originalKroneckerZetaPoleTerm
-    originalIntegerSpectralRemainder
-  push_cast
-  ring
 
 /-- Original arbitrary-upper-half-plane FIRST KRONECKER LIMIT,
 for the real Dirichlet region s -> 1 from above and the

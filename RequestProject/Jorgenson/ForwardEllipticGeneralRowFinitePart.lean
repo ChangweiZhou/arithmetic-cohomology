@@ -1,5 +1,10 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinRowExpressionCore
+
+/- Compatibility facade: this entire module is explicitly uncompiled.
+The extracted declarations are checked in the imported Core; this does not validate the remaining code. -/
+
 public import RequestProject.Jorgenson.ForwardEllipticScaledGammaPole
 public import RequestProject.Jorgenson.ForwardEllipticOriginalRowEtaLimit
 public import RequestProject.Jorgenson.ForwardKroneckerRowExpressionFinitePart
@@ -46,13 +51,6 @@ open scoped Topology BigOperators
 namespace ArithCoh.Jorgenson.ForwardElliptic
 open ArithCoh.Jorgenson.ForwardKronecker
 
-/-- Literal full row decomposition using genuine positive-frequency
-real Fourier rows and independently normalized Gamma and zeta. -/
-def originalGeneralEllipticKroneckerRowExpression
-    (a b s : ℝ) : ℂ :=
-  2 * riemannZeta ((2*s : ℝ) : ℂ) +
-    originalScaledKroneckerPoleTerm b s +
-    (originalIntegerSpectralRemainder a b s : ℂ)
 
 /-- The actual first Kronecker constant of the independently
 constructed general-period row expression; no target special

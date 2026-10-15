@@ -1,5 +1,10 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinRowExpressionCore
+
+/- Compatibility facade: this entire module is explicitly uncompiled.
+The extracted declarations are checked in the imported Core; this does not validate the remaining code. -/
+
 public import RequestProject.Jorgenson.ForwardKroneckerZetaPoleGamma
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.Slope
@@ -37,11 +42,6 @@ open scoped Topology
 namespace ArithCoh.Jorgenson.ForwardElliptic
 open ArithCoh.Jorgenson.ForwardKronecker
 
-/-- Actual general-elliptic continuum and zeta pole term,
-with its area/period dependence kept literal. -/
-def originalScaledKroneckerPoleTerm (b s : ℝ) : ℂ :=
-  ((b ^ (1 - 2 * s) : ℝ) : ℂ) *
-    originalKroneckerZetaPoleTerm s
 
 /-- The true scale function, including its derivative at one.
 Differentiating b^(1-2s) produces the otherwise missing log b. -/

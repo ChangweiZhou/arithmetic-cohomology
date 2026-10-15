@@ -1,5 +1,10 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinRowExpressionCore
+
+/- Compatibility facade: this entire module is explicitly uncompiled.
+The extracted declarations are checked in the imported Core; this does not validate the remaining code. -/
+
 public import RequestProject.Jorgenson.ForwardOriginalOuterRowMajorantsCore
 
 public import RequestProject.Jorgenson.ForwardOriginalIntegerRowResidualBoundCore
@@ -165,11 +170,6 @@ theorem originalIntegerSpectralRowResidual_eq_fractional
       (originalPositiveFrequencyScale_one_le b hb m) hp]
   rfl
 
-/-- Its true positive-m TWO-SIDED Fourier remainder now inherits
-the independently proved Tannery limit, for every horizontal
-modulus a and b>=1. -/
-def originalIntegerSpectralRemainder (a b p : ℝ) : ℝ :=
-  2 * ∑' m : ℕ, originalIntegerSpectralRowResidual a b p m
 
 theorem originalIntegerSpectralRemainder_tendsto_one
     (a b : ℝ) (hb : 1 ≤ b) :
