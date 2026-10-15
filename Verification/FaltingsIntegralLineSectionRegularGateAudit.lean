@@ -1,0 +1,5 @@
+import RequestProject.TwistGeneration.IntegralLineSectionRegularCore
+
+#print axioms ArithCoh.TwistGeneration.line_globalSection_eq_zero_of_restrict_eq_zero
+#print axioms ArithCoh.TwistGeneration.line_globalSection_coordinate_ne_zero
+#print axioms ArithCoh.TwistGeneration.line_globalSection_coordinate_mem_nonZeroDivisors

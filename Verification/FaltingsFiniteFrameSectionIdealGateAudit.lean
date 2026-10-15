@@ -1,0 +1,12 @@
+import RequestProject.TwistGeneration.FiniteFrameSectionIdealCore
+
+#print axioms ArithCoh.TwistGeneration.frameSectionIdealOnOpen
+#print axioms ArithCoh.TwistGeneration.frameSectionIdealOnOpen_map_ideal
+#print axioms ArithCoh.TwistGeneration.lineSectionCoordinateIdeal_le_frameSectionIdeal_map
+#print axioms ArithCoh.TwistGeneration.frameSectionIdealOnOpen_map_self
+#print axioms ArithCoh.TwistGeneration.finiteFrameSectionIdeal
+#print axioms ArithCoh.TwistGeneration.finiteFrameSectionIdeal_ideal
+#print axioms ArithCoh.TwistGeneration.finiteFrameSectionZeroScheme
+#print axioms ArithCoh.TwistGeneration.finiteFrameSectionZeroImmersion
+#print axioms ArithCoh.TwistGeneration.finiteFrameSectionZeroImmersion_isClosed
+#print axioms ArithCoh.TwistGeneration.finiteFrameSectionZeroImmersion_ideal

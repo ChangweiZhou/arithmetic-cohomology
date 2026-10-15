@@ -1,0 +1,5 @@
+import RequestProject.TwistGeneration.SectionCoordinateIdealsCore
+
+#print axioms ArithCoh.TwistGeneration.lineSectionCoordinateIdeal
+#print axioms ArithCoh.TwistGeneration.lineSectionCoordinateIdeal_eq
+#print axioms ArithCoh.TwistGeneration.lineSectionCoordinateIdeal_map
