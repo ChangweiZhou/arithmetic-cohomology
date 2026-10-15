@@ -1,0 +1,33 @@
+import RequestProject.Parshin.IntrinsicDescent.Deck.Group
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 0
+set_option maxRecDepth 10000
+namespace ArithCoh.Parshin.IntrinsicDescent.Model
+open Certificate
+def hss {R : Type*} [CommRing R] (alpha beta aa bb : R) : Fin 9 → R := ![(1*alpha^2*beta^2)+(-1*alpha^2*beta)+(-1*alpha*beta^2)+(1*alpha*beta),(1*alpha^2*beta^2*aa)+(1*alpha^2*beta^2)+(1*alpha^2*beta*bb)+(-1*alpha*beta^3*aa)+(-2*alpha*beta^3*bb)+(-2*alpha*beta^3)+(-1*alpha*beta^2*aa)+(2*alpha*beta^2*bb)+(-2*alpha*beta*bb)+(1*beta^4)+(1*beta^3*aa)+(1*beta^3*bb),(-2*alpha^2*beta^2*aa)+(-2*alpha^2*beta^2)+(-2*alpha^2*beta*bb)+(2*alpha*beta^3)+(4*alpha*beta^2*aa)+(2*alpha*beta^2*bb)+(2*alpha*beta^2)+(2*alpha*beta*bb)+(-2*beta^3)+(-2*beta^2*aa)+(-2*beta^2*bb),(1*alpha^2*beta*aa)+(1*alpha^2*beta)+(1*alpha^2*bb)+(-2*alpha*beta^3)+(-1*alpha*beta^2*aa)+(2*alpha*beta^2)+(-1*alpha*beta*aa)+(-2*alpha*beta*bb)+(-2*alpha*beta)+(1*beta^3)+(1*beta^2*aa)+(1*beta^2*bb),(-1*alpha*beta^3*aa*bb)+(1*alpha*beta^2*aa*bb)+(-1*alpha*beta^2*bb^2)+(1*alpha*beta*bb^2)+(1*beta^4*aa*bb)+(1*beta^4*bb^2)+(-1*beta^3*aa*bb)+(-1*beta^3*bb^2),(2*alpha*beta^3*aa*bb)+(-2*alpha*beta^3*bb)+(-2*alpha*beta^2*aa*bb)+(2*alpha*beta^2*bb^2)+(2*alpha*beta^2*bb)+(-2*alpha*beta*bb^2)+(2*beta^4*bb)+(-2*beta^3*aa*bb)+(-2*beta^3*bb^2)+(-2*beta^3*bb)+(2*beta^2*aa*bb)+(2*beta^2*bb^2),(1*alpha*beta^3*aa^2)+(1*alpha*beta^3*aa)+(4*alpha*beta^3*bb)+(-1*alpha*beta^2*aa^2)+(1*alpha*beta^2*aa*bb)+(-1*alpha*beta^2*aa)+(-2*alpha*beta^2*bb)+(-1*alpha*beta*aa*bb)+(-2*alpha*beta*bb)+(-1*beta^4*aa)+(-2*beta^4*bb)+(-1*beta^3*aa^2)+(-1*beta^3*aa*bb)+(1*beta^3*aa)+(-2*beta^3*bb)+(1*beta^2*aa^2)+(1*beta^2*aa*bb)+(4*beta^2*bb),(2*alpha*beta^3*aa)+(2*alpha*beta^3)+(-2*alpha*beta^2*aa)+(-2*alpha*beta^2*bb)+(-2*alpha*beta^2)+(2*alpha*beta*bb)+(-2*beta^4)+(-2*beta^3*aa)+(2*beta^3*bb)+(2*beta^3)+(2*beta^2*aa)+(-2*beta^2*bb),(-1*alpha*beta^2*aa)+(-1*alpha*beta^2)+(1*alpha*beta*aa)+(1*alpha*beta)+(1*beta^4)+(1*beta^3*aa)+(-1*beta^3)+(-1*beta^2*aa)]
+def reconstruction {R : Type*} [CommRing R] (alpha beta aa bb : R) : R := (-1*alpha^3*beta^4*aa^2)+(-2*alpha^3*beta^4*aa)+(-1*alpha^3*beta^4)+(1*alpha^3*beta^3*aa^2)+(-2*alpha^3*beta^3*aa*bb)+(2*alpha^3*beta^3*aa)+(-2*alpha^3*beta^3*bb)+(1*alpha^3*beta^3)+(2*alpha^3*beta^2*aa*bb)+(-1*alpha^3*beta^2*bb^2)+(2*alpha^3*beta^2*bb)+(1*alpha^3*beta*bb^2)+(1*alpha^2*beta^5*aa^2)+(4*alpha^2*beta^5*aa)+(4*alpha^2*beta^5*bb)+(3*alpha^2*beta^5)+(1*alpha^2*beta^4*aa^2)+(4*alpha^2*beta^4*aa*bb)+(-2*alpha^2*beta^4*aa)+(-6*alpha^2*beta^4*bb)+(-3*alpha^2*beta^4)+(-2*alpha^2*beta^3*aa^2)+(-2*alpha^2*beta^3*aa*bb)+(-2*alpha^2*beta^3*aa)+(3*alpha^2*beta^3*bb^2)+(6*alpha^2*beta^3*bb)+(-2*alpha^2*beta^2*aa*bb)+(-3*alpha^2*beta^2*bb^2)+(-4*alpha^2*beta^2*bb)+(-2*alpha*beta^6*aa)+(-4*alpha*beta^6*bb)+(-3*alpha*beta^6)+(-2*alpha*beta^5*aa^2)+(-2*alpha*beta^5*aa*bb)+(-2*alpha*beta^5*aa)+(6*alpha*beta^5*bb)+(3*alpha*beta^5)+(1*alpha*beta^4*aa^2)+(-2*alpha*beta^4*aa*bb)+(4*alpha*beta^4*aa)+(-3*alpha*beta^4*bb^2)+(-6*alpha*beta^4*bb)+(1*alpha*beta^3*aa^2)+(4*alpha*beta^3*aa*bb)+(3*alpha*beta^3*bb^2)+(4*alpha*beta^3*bb)+(1*beta^7)+(2*beta^6*aa)+(2*beta^6*bb)+(-1*beta^6)+(1*beta^5*aa^2)+(2*beta^5*aa*bb)+(-2*beta^5*aa)+(1*beta^5*bb^2)+(-2*beta^5*bb)+(-1*beta^4*aa^2)+(-2*beta^4*aa*bb)+(-1*beta^4*bb^2)
+def sourceParameters : Fin 3 → List GQ × List GQ := ![([⟨-72,4⟩,⟨-24,28⟩,⟨-18,42⟩,⟨18,16⟩,⟨3,-2⟩],[⟨-72,-4⟩,⟨-24,-28⟩,⟨-18,-42⟩,⟨18,-16⟩,⟨3,2⟩]),([⟨-272,0⟩,⟨176,0⟩,⟨-68,0⟩,⟨88,0⟩,⟨-76,0⟩,⟨40,0⟩,⟨-9,0⟩],[⟨144,8⟩,⟨-96,48⟩,⟨-84,24⟩,⟨-96,-80⟩,⟨12,-78⟩,⟨24,-12⟩,⟨3,2⟩]),([⟨-2304,128⟩,⟨3840,640⟩,⟨-2496,-256⟩,⟨1728,-896⟩,⟨-1680,488⟩,⟨912,280⟩,⟨-180,-268⟩,⟨-12,64⟩,⟨6,-4⟩],[⟨-2592,-144⟩,⟨4320,-720⟩,⟨1080,504⟩,⟨-648,2304⟩,⟨-2700,180⟩,⟨-1080,-1908⟩,⟨486,-954⟩,⟨270,-72⟩,⟨27,18⟩])]
+def coefficient {p : ℕ} [NeZero p] (i : GP p) (z : GQ) : GP p := ⟨ratMod p z.re,0⟩+⟨ratMod p z.im,0⟩*i
+def numerator {p : ℕ} [NeZero p] (i x : GP p) (j : Fin 3) : Jet p := horner ((sourceParameters j).1.map (fun z => constant (coefficient i z))) (jetVariable x)
+def denominator {p : ℕ} [NeZero p] (i x : GP p) (j : Fin 3) : Jet p := horner ((sourceParameters j).2.map (fun z => constant (coefficient i z))) (jetVariable x)
+def parameters {p : ℕ} [NeZero p] (i x : GP p) (j : Fin 3) : Jet p := jetDivide (numerator i x j) (denominator i x j)
+def raw {p : ℕ} [NeZero p] (i x : GP p) : Fin 9 → Jet p := hss (-1) (parameters i x 0) (parameters i x 1) (parameters i x 2)
+def H2 {p : ℕ} [NeZero p] (i x : GP p) (j : Fin 3) : Jet p := raw i x ⟨j.val+1,by omega⟩
+def H4 {p : ℕ} [NeZero p] (i x : GP p) (j : Fin 5) : Jet p := raw i x ⟨j.val+4,by omega⟩
+def gap {p : ℕ} [NeZero p] (i x : GP p) (t : Fin 5) : Jet p := (∑ j : Fin 3, ∑ k : Fin 3, if j.val+k.val=t.val then H2 i x j*H2 i x k else 0)-4*(raw i x 0)*H4 i x t
+def scalar {p : ℕ} [NeZero p] (i x : GP p) : Jet p := 27*constant i*reconstruction (-1) (parameters i x 0) (parameters i x 1) (parameters i x 2)
+def matrixCoefficient {p : ℕ} [NeZero p] (i : GP p) (j : Fin 12) (t : Fin 4) : GP p := coefficient i (Deck.matrix j t)
+def imageDenominator {p : ℕ} [NeZero p] (i x : GP p) (j : Fin 12) : GP p := matrixCoefficient i j 2*x+matrixCoefficient i j 3
+def image {p : ℕ} [NeZero p] (i x : GP p) (j : Fin 12) : GP p := (matrixCoefficient i j 0*x+matrixCoefficient i j 1)*inverse (imageDenominator i x j)
+def h2List {p : ℕ} [NeZero p] (i x : GP p) : List (GP p) := (List.finRange 3).map (fun j => (H2 i x j).re)
+def h4List {p : ℕ} [NeZero p] (i x : GP p) : List (GP p) := (List.finRange 5).map (fun j => (H4 i x j).re)
+def gapList {p : ℕ} [NeZero p] (i x : GP p) : List (GP p) := (List.finRange 5).map (fun j => (gap i x j).re)
+def branchList {p : ℕ} [NeZero p] (i x : GP p) : List (GP p) := (List.finRange 5).map (fun j => (gap i x j).im)
+def contactTests {p : ℕ} [NeZero p] (i x : GP p) : Prop := (raw i x 0).re ≠ 0 ∧ (∀ j, (gap i x j).re=0) ∧ (H2 i x 1).re^2-4*(H2 i x 0).re*(H2 i x 2).re ≠ 0 ∧ (scalar i x).re=0 ∧ (scalar i x).im ≠ 0
+def planeTests {p : ℕ} [NeZero p] (i x : GP p) : Prop := (raw i x 0).re ≠ 0 ∧ (scalar i x).re ≠ 0
+def denominatorTests {p : ℕ} [NeZero p] (i x : GP p) : Prop := ∀ j, (denominator i x j).re*inverse (denominator i x j).re=1
+instance contactTestsDecidable {p : ℕ} [NeZero p] (i x : GP p) : Decidable (contactTests i x) := inferInstanceAs (Decidable (_ ∧ _ ∧ _ ∧ _ ∧ _))
+instance planeTestsDecidable {p : ℕ} [NeZero p] (i x : GP p) : Decidable (planeTests i x) := inferInstanceAs (Decidable (_ ∧ _))
+instance denominatorTestsDecidable {p : ℕ} [NeZero p] (i x : GP p) : Decidable (denominatorTests i x) := inferInstanceAs (Decidable (∀ j : Fin 3, _))
+end ArithCoh.Parshin.IntrinsicDescent.Model

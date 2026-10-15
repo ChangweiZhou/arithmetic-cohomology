@@ -1,0 +1,218 @@
+INTRINSIC DESCENT AND STABLE-FORM FIELD COST — 2026-10-15
+
+Verified snapshot: 48/48 focused compilation/audit entries; 1236 named
+theorems/certificates; 4045 kernel-checked declarations. The final audit uses
+only propext, Quot.sound and Classical.choice. Of the final receipt entries,
+45 reuse unchanged successful compilations from this same verification run;
+the coefficient-unit module, umbrella and audit are freshly compiled.
+
+Result and scope
+
+This package formalizes the algebraic, finite-certificate and conditional
+geometric/arithmetic consequences of RESEARCH_NOTE (9).md and
+parshin_intrinsic_descent_iteration.zip. It extends the preceding absolute-budget
+package at c86083530b1b1ff68a94e020a4b2f387eb810e2a. The input archive is preserved
+with its manifest and SHA-256 provenance; the separate user note is byte-identical
+to the note inside the archive.
+
+The substantive change is the route from labelled field cost to intrinsic field
+cost. The field-of-moduli argument forces the coefficient field into F(i) for any
+field of definition F. A separate inertia argument shows why changing the form
+of this same nonhyperelliptic curve cannot cancel the ramified central sign.
+The arbitrary stable field need not contain the particular reconstruction
+quadratic extension. No such inclusion is an assumption or conclusion.
+
+Under the displayed stable-model, HSS comparison and local arithmetic realization
+inputs, the resulting necessary lower bound is
+
+  d_F >= (2/3) C3(Delta) + (1/24) O2unit(Bhom;u,v,Delta).
+
+The retained absolute score uses precisely S=T-3d_F, with normalized logarithmic
+field discriminant. Its exponent-two upper gate remains
+
+  S <= (4/9)H - 2 C3 - O2unit/8 + O(1).
+
+The fixed support comparison recovers the preceding 65/81 necessary even-part
+threshold, up to an explicit fixed additive logarithm. There is no new upper bound
+for square parts and no general BMY theorem.
+
+Exact deck and contact content
+
+CertificateAlgebra implements Gaussian rational/residue rings using Mathlib's
+QuadraticAlgebra, and first jets using its actual square-zero algebra. Polynomial
+certificates use lists with proved addition, scaling, multiplication, power,
+normalization and derivative specifications. Closed equalities of coefficient
+lists are reduced by the Lean kernel, then transferred to actual Polynomial
+identities. This avoids any reliance on Python polynomial equality or an opaque
+native decision procedure. The Bezout identities exclude common roots after
+EVERY ring homomorphism to a nontrivial coefficient ring.
+
+Deck.Group contains the twelve actual normalized projective matrices. It proves
+the complete multiplication table, nonzero determinants, projective composition,
+distinctness and the quadratic cross-coefficient separation test. Its finite group
+is explicitly isomorphic to Mathlib's alternatingGroup (Fin 4), rather than merely
+being described as a group of order twelve. The exact orders and distribution
+(one identity, three involutions, eight order-three elements) are also checked.
+
+The twelve Deck.Gxx modules prove homogeneous parameter preservation for the
+actual N(q)^2/D(q), retaining all constants. The three nonidentity elements of
+the Klein four part also preserve the actual source root z(q). The eleven
+nonidentity contact pullbacks carry explicit Gaussian-rational polynomial Bezout
+witnesses with V. Their IsCoprime and no-common-root theorems are consequences of
+those identities. Source resultants/gcd assertions are reproduced independently.
+
+Specialization uses the actual minimal polynomial in a field extension to prove
+that degree at least three excludes quadratic relations. It proves there are no
+Mobius poles and that the twelve transformed values are distinct. The Gaussian
+coefficient embedding is proved injective using the explicit norm/inverse identity.
+These results apply in particular at a realized full-degree specialization; they
+do not assert that every rational specialization has degree twelve. Identification
+of the specified degree-twelve cover/field with the corresponding automorphisms
+remains an explicit realization boundary.
+
+Geometric moduli argument
+
+ModuliStabilizer proves that one invariant hyperelliptic stable type versus eleven
+nonhyperelliptic stable types forces trivial stabilizer. It separately proves the
+generic contact-support argument, requiring the complete intrinsic contact divisor
+and its nonempty disjoint translated support. Properness and finiteness of equality
+loci for the actual stable moduli maps remain geometric inputs; the code does not
+infer the full generic theorem from a raw scalar zero set alone.
+
+The full absolute Galois stabilizer is identified with the kernel of restriction
+when the relative stabilizer is trivial and the action factors through restriction.
+Mathlib's actual infinite-Galois fixed-field correspondence then proves containment
+of the relative field of moduli in every field of definition. This is a field
+containment theorem, not a mere cardinality lower bound. In the intended application
+the base is Q(i), so the conclusion is L0 contained in F(i); no absolute equality
+of field of moduli over Q or exclusion of a complex-conjugation descent is claimed.
+
+CoefficientUnits separately proves that every rational coefficient denominator
+in both source-parameter lists and all twelve matrices is a unit at every one
+of the six witness primes. This validates rational coefficient reduction before
+the evaluated parameter-denominator tests.
+
+Model and the nine Local.Row modules evaluate the archived raw HSS coefficient
+polynomials and reconstruction scalar, with the specified beta,a,b rational
+parameters, at all 108 transformed finite-field points. They verify imaginary
+units, primality, actual images, denominator inverses, distinctness, the actual
+source parameter equation, contact root, and unit-source conditions.
+
+At the chosen point each row proves the vanishing gap, nondegenerate conic and
+simple scalar first jet. Four exact polynomial Bezout certificates prove branch
+separability and disjointness from the projection branch locus, including the
+reversed chart. At each of the eleven other images, leading coefficient and
+scalar are nonzero, and four Bezout certificates check H4/G separability in both
+charts. Thus binary roots at infinity are explicitly covered.
+
+AffineQuartic proves the gradient criterion algebraically over any field of
+characteristic different from two: coprimality of H4 with its derivative and of
+G=H2^2-4aH4 with its derivative precludes an affine singular point. The reversed
+certificates cover the other chart; the nonzero leading coefficient excludes
+[1:0:0]. The passage from the contact jets to a proper smooth hyperelliptic stable
+model, and from a smooth plane quartic to a nonhyperelliptic curve, is an explicit
+geometric interpretation. LocalCriterion and the nine row-level stabilizer
+theorems compose the computed algebra with those independent interpretations.
+No 108 globally constructed curves or completed Arakelov scores are claimed.
+
+Forms, inertia and discriminants
+
+InertiaObstruction proves that a faithful canonical projective action excludes
+an automorphism acting as minus identity on canonical forms. Its group-theoretic
+cocycle argument proves that a twist cannot cancel a ramified scalar involution,
+and that a stable form must have even ramification index when its realized inertia
+is an e-th power of that sign. The realization of the HSS polarized comparison,
+faithfulness of the Jacobian/canonical/Tate action comparison, potential good
+reduction and the implication from finite unipotent inertia to trivial inertia
+remain explicit geometric/representation-theoretic inputs. The code does not
+pretend to construct an l-adic representation of the actual family.
+
+UnitSource proves the source-cubic residue-field obstruction: z^2+16 cannot vanish
+at a root of z^3+w z^2+144z+16w in characteristic different from two. This is the
+algebraic denominator input for the ordered-Prym unramifiedness assertion. Integral
+source models, lifting and good reduction of the pre-central-twist abelian variety
+still need their specified model and isogeny realizations.
+
+EvenRamification proves the universal completion sum for arbitrary positive even
+indices e_w, residue degrees f_w and different exponents d_w>=e_w-1, using
+sum e_w f_w=r. It gives sum f_w d_w>=r/2. With the weighted odd-place mass at least
+two, normalization by 24r yields the 1/24 coefficient independently of r.
+IntrinsicFieldCost derives that odd-place mass from the signed norm-valuation
+identities at EACH Gaussian prime using the preceding universal norm parity result.
+It combines the cubic coefficient-field mass, arbitrary stable-form completion
+sums and the odd-discriminant tower accounts. Its conclusion prices the actual
+normalized discriminant of F, without assuming the final BMY inequality.
+
+OddDiscriminant defines the actual odd prime-factor logarithmic ledger of the
+absolute number-field discriminant. It proves the full factorization logarithm
+identity and bounds the normalized odd part by the total. It proves transfer from
+primewise degree-scaled odd multiplicities, and then transfers the lower bound
+through F(i)/F when its odd-part equality is realized. Unramifiedness of this
+particular extension at odd primes, primewise different/discriminant identities
+and the identification of the supplied completion accounts with that ledger are
+explicit arithmetic inputs. No incorrect total-discriminant comparison or log2
+subtraction is used.
+
+CoefficientSupport proves the actual leading and constant homogeneous coefficients
+and uses primality and coprimality of u,v to prove that every removed nonunit
+contact prime belongs to {5,7,17,41,97,113}. UnitSupport proves the actual filtered
+prime-factor support, partial-product lower bound and fixed logarithmic loss
+
+  O2 - O2unit <= log(5*7*17*41*97*113).
+
+The removal bound is proved for these actual polynomials; it is not a conjectural
+squarefree-value or generic small-radical assumption. Application composes the
+intrinsic field bound with the preceding separate ordinary Noether/Hodge/boundary/
+delta inputs and transports the square-part admission threshold with this fixed
+loss.
+
+Executed arithmetic certificates
+
+The nine strengthened arithmetic rows reuse the preceding verified primitive
+parameters, actual prime theorems and certified cusp products. They prove the
+actual homogeneous contact product, every selected full-integer padicValNat order,
+unit-source support membership, conservative log-product lower bounds, the exact
+integer main-expression signs and their negative real logarithmic consequences.
+The new small witness primes are proved; prior large-prime proofs are imported
+rather than regenerated or counted as new discoveries. Unknown cofactors receive
+no primality or squarefreeness assertion.
+
+All nine unit-costed main expressions are negative. They are not complete finite
+BMY scores: the effective O(1) geometric/metric allowance is unevaluated. A negative
+main expression bounds the true score only after that remainder is added. No
+finite counterexample, complete rejection or maximal-order discriminant is claimed.
+
+Verification
+
+Run with Python containing SymPy:
+
+  caffeinate -i /private/tmp/parshin-focused-venv/bin/python -B \
+      scripts/verify_intrinsic_descent.py
+
+The verifier checks the supplied manifest, executes the three source scripts in a
+temporary copy, compares five output files byte-for-byte, and regenerates all new
+proof-data modules byte-identically. It compiles the focused package and audits
+EVERY declaration in its namespace for kernel checking and axioms. The verification
+JSON and focused-check log give exact counts, commands, source hashes and timings.
+Optional --reuse-verified checks unchanged successful source hashes before reuse;
+the umbrella and audit are always fresh. A checkpoint is not a completed receipt.
+
+Source reproduction: 181 deck/contact checks, 108 local type certificates,
+185 arithmetic assertions and 121 reverified recursive primes. The assertion
+counts are not counts of geometric theorems. Only propext, Quot.sound and
+Classical.choice are allowed. There are no new custom axioms, proof holes or
+native_decide declarations. No repository-wide build is claimed.
+
+Remaining realization boundary
+
+The actual proper stable families and their complete intrinsic contact divisor,
+Hensel/stable-model interpretation of the finite certificates, the specific
+coefficient-field cover and its automorphisms, HSS polarized isogeny and scalar
+inertia realization, canonical/Tate comparison, local different/norm identities,
+and odd-unramified field extension comparison remain explicit inputs. The package
+proves the stated consequences from those independently described inputs; it does
+not upgrade them to unconditional geometric constructions by renaming hypotheses.
+
+Nothing here supplies an upper bound for polynomial square parts, constructs a
+successful simultaneous-power sequence or a different geometric moduli image,
+determines the Ceresa coefficient c, or proves general genus-three BMY.
