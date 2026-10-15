@@ -1,7 +1,7 @@
 module
 
 public import RequestProject.Faltings.Calculus.OriginalVerticalComponentSupportedSheafIso
-public import RequestProject.PNSerreDuality.CohomologyCongr
+public import RequestProject.DRR.Divisor.CurveCrossEffect
 
 /-!
 # Original vertical component: real H⁰ and H¹, with finite O_K cohomology
