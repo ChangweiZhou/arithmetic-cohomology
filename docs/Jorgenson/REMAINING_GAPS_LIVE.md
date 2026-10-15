@@ -1,9 +1,9 @@
 # Jorgenson: current mathematical and validation gaps
 
-As of 2026-10-15 05:14 UTC. Branch: `jorgenson/branch`.
+As of 2026-10-15 06:13 UTC. Branch: `jorgenson/branch`.
 Earlier verified remote proof/publication baseline: [`7c524e8a791e44c8b441d1d7e05dabd2e81c3475`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/7c524e8a791e44c8b441d1d7e05dabd2e81c3475).
 
-This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update records the actual scalar-spectrum/Epstein index and independent completed-Mellin attachment below, following two focused producer checks and ordinary audits3+2. Earlier publication and validation descriptions are retained as history; the previously checked complex-neighborhood-zero scaling remains closed.
+This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update adds the actual general-period scaled-pole finite part and all-positive-scale integer-row continuity below, following focused source-bound checks and audits5+4. Earlier publication and validation descriptions are retained as history; the previously checked complex-neighborhood-zero scaling remains closed.
 
 ## Checked and published; remove from the open queue
 
@@ -159,6 +159,14 @@ For arbitrary real a, b>0 and real s>1, the actual positive scalar index is equi
 The accepted spectral-index producer/audit3 from session49541 is retained, and receiver-only session71158 passed the completed-Mellin producer/audit2 at 2026-10-15 05:14 UTC. All five reports use only propext, Classical.choice and Quot.sound. Two original definitions and nine theorem statements are unchanged. See [the checked note](GENERAL_PERIOD_EPSTEIN_MELLIN_CHECKED_20261015.md) and [exact receipt](../../verification/jorgenson-general-period-epstein-mellin-20261015/receipt.json). Both owner compatibility facades preserve imports and unmoved bytes and remain explicitly uncompiled.
 
 This closes the actual spectral-index and completed-Mellin attachment in the real convergence region. The actual general eta finite part, first Kronecker limit, remaining Epstein/eta continuation joins, auxiliary eta derivative, derivative transfer and raw determinant remain open. The previously checked originalScalarZeta_eventuallyEq_scaledAreaAtZero identity retains its exact earlier status and b^s scaling. No whole-branch build or new analytic continuation is certified.
+
+## Newly checked scaled pole and all-positive-scale actual row continuity
+
+For every b>0, the actual scaled pole term has right finite part (2*pi/b)*(EulerGamma-log2-logb) after subtraction of (pi/b)/(s-1). For arbitrary real a and b>0, the actual integer-indexed Epstein remainder is continuous at s=1. The proof covers thin tori using the genuine two-exponent 3/4 + 5/4 majorant and the summable C_b/(m+1)^(3/2) outer-row bound. Original kernels, integer signs, continuum subtraction and full-row factor2 are unchanged.
+
+Sessions34973 and99444 passed the scaled-pole and repaired Tannery producers with audits5+4; the successful continuity producer from session76827 is retained. All nine reports use only propext, Classical.choice and Quot.sound. One definition and17 theorem statements are preserved exactly. See [the checked note](GENERAL_PERIOD_POLE_TANNERY_CHECKED_20261015.md) and [exact receipt](../../verification/jorgenson-general-period-pole-tannery-20261015/receipt.json). Three exact-move compatibility facades preserve imports/unmoved bytes and remain explicitly uncompiled.
+
+This establishes the scaled gamma/zeta pole contribution and actual remainder continuity. The remainder's Dedekind eta value, actual general eta finite part, first Kronecker limit, remaining Epstein/eta continuation joins, auxiliary eta derivative, derivative transfer and raw determinant remain open. The prior checked originalScalarZeta_eventuallyEq_scaledAreaAtZero identity and b^s scaling retain their exact earlier status. No new analytic continuation or whole-branch validation is claimed.
 
 ## Next mathematical/validation joins
 

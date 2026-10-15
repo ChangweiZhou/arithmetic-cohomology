@@ -1,0 +1,522 @@
+{
+  "status": "passed",
+  "source_pin": "62cdd25a5090caab2a98621ccc5a062e9631c781",
+  "branch": "jorgenson/branch",
+  "lean_toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_revision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "accepted_sessions": [
+    34973,
+    76827,
+    99444
+  ],
+  "captures": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-scaled-pole20261015T0533-repair01/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "7bb3d03a8147473b84a06bb0718b608b21df74cf9a8b2f69b983d1bc0108c292",
+      "actual_session": 34973,
+      "gate_exit": 0
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0528/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "66f346d3cb173112f9658bb9cd087a846a9039ab2ee1f1fefd4c97a8ed4969f2",
+      "actual_session": 76827,
+      "gate_exit": 1
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0603-repair01/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "955680c67a389266f337372df96e95402a7104cf014dbd2a3a2c83d712d1cd51",
+      "actual_session": 99444,
+      "gate_exit": 0
+    }
+  ],
+  "acceptance_scope": "Retain only the successful continuity producer from session76827; its failed Tannery producer is superseded by session99444. Both scaled-pole stages and both repaired Tannery stages passed.",
+  "bindings": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/general-period-scaled-pole20261015T0533-repair01.json",
+      "sha256": "bc8913ca9024a56566780519c93a9618129ddf36fa6bf1a7affbc7a1d1bb92c6"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/general-period-integer-row-tannery20261015T0528.json",
+      "sha256": "7d4799b539e27c752a8053a379ced85a5eae20b2ca65ec5c7f5d2eacfd54a23e"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/general-period-integer-row-tannery20261015T0603-repair01.json",
+      "sha256": "d9e982fb2b757df09ad88b53383862c0cabb78bf11a0b5d65545cc0b647929f3"
+    }
+  ],
+  "configs": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "terminals": [
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalScaledKroneckerPoleFinitePartCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-scaled-pole20261015T0533-repair01-1/TERMINAL.json",
+      "sha256": "62b6fa4ecb8d23c13cdb215dc70215cdca5497c2d86c02b5d76bb2a2f3c5bd29",
+      "passed": true,
+      "source_sha256": "7ac9bc13cbc4919c245cbdc663dce01180a9f1447fdab80785d6327a6d672317",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalScaledKroneckerPoleFinitePartCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.6497012740001082,
+          "terminal": "2026-10-15T05:54:40.007565+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-scaled-pole20261015T0533-repair01-1/setup.log",
+          "log_sha256": "87c0fab972933bdc634f1c38101a4c8b9b9578a4163ab80259820e512ffbccac",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-scaled-pole20261015T0533-repair01-1/setup.stderr",
+          "stderr_sha256": "831ff59b6af78a1176069ae7138c8b413d626bfb204f7d00a9dfa9a234193d84"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalScaledKroneckerPoleFinitePartCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.828336513004615,
+          "terminal": "2026-10-15T05:54:47.121097+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-scaled-pole20261015T0533-repair01-1/compiler.log",
+          "log_sha256": "7606e4fd89afb953e9f571cf2db3ddde1a0d6aa0f55465f1237e3f2f68c3bb5b",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-scaled-pole20261015T0533-repair01-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T05:54:47.129568+00:00"
+    },
+    {
+      "source": "Verification/JorgensonGeneralPeriodScaledPoleFinitePartAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-scaled-pole20261015T0533-repair01-2/TERMINAL.json",
+      "sha256": "699d3495e57459b7b989a4d06195c8923aa24870a58d7199ded349c73e96fe3e",
+      "passed": true,
+      "source_sha256": "b9751b40e6d6060c3883c326ce9cf9472657651c2c6a920a1a15f74474a8f45e",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/JorgensonGeneralPeriodScaledPoleFinitePartAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.4701676510012476,
+          "terminal": "2026-10-15T05:54:48.769618+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-scaled-pole20261015T0533-repair01-2/setup.log",
+          "log_sha256": "55947af17fc0e62756511cd3c5aba70d9774dae7a4d380dcc1e19ed687b32693",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-scaled-pole20261015T0533-repair01-2/setup.stderr",
+          "stderr_sha256": "f6795fa68ed485a45f7f7ee7ad91fdf06d7491bed999888689402e9d77e6680e"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-scaled-pole20261015T0533-repair01-2/setup.log",
+            "Verification/JorgensonGeneralPeriodScaledPoleFinitePartAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 10.327935481007444,
+          "terminal": "2026-10-15T05:55:01.414046+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-scaled-pole20261015T0533-repair01-2/compiler.log",
+          "log_sha256": "edd89ad5ff277a9b4a689fdb4bb87e392b56caea9e646e859671809c1b32e3b1",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-scaled-pole20261015T0533-repair01-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T05:55:01.416222+00:00"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalAllScaleRowContinuityCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0528-1/TERMINAL.json",
+      "sha256": "c1ac6887fd9d250e9225cb6cadf12eb323dce9d8d9f02d3b57bc598173da0d10",
+      "passed": true,
+      "source_sha256": "dddf27d2f4d454a9d05140601596ca1b1e169bb4a65da0aa6f867c5aadbcd3c6",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalAllScaleRowContinuityCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.5401020559947938,
+          "terminal": "2026-10-15T06:01:27.602775+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0528-1/setup.log",
+          "log_sha256": "fb0218cc2cd30c27c0c1a80fd3652694cb31611b4ec13c592037f11fd40197b7",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0528-1/setup.stderr",
+          "stderr_sha256": "b72083cd779a3e02d1e18fb15a0b23dfa814ae3023856a15409afe7f4c2bcc89"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalAllScaleRowContinuityCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.554074536994449,
+          "terminal": "2026-10-15T06:01:34.430170+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0528-1/compiler.log",
+          "log_sha256": "d1dffd1b3064ab854b23b5956e5c5be3efc842d4659456057bfdcfd51942449a",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0528-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T06:01:34.438325+00:00"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalIntegerRowTanneryCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0603-repair01-1/TERMINAL.json",
+      "sha256": "54784640642aaa38d3c1af29ef7aff8003402c2a442edcea13b87e7e9ba739da",
+      "passed": true,
+      "source_sha256": "75b74521964d0b709e03d1e2db495dadf4343d0b99151d522075fd5d0d0ad417",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalIntegerRowTanneryCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.4330905840033665,
+          "terminal": "2026-10-15T06:12:57.866585+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0603-repair01-1/setup.log",
+          "log_sha256": "0923d11c992c5d074653b101a8d59cde78818846f9059f3ae6908c2865160b77",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0603-repair01-1/setup.stderr",
+          "stderr_sha256": "18d76050f4752e1b2e3777a650b6e1fc9dfef1c9e896827cf8455a40381a7cb0"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalIntegerRowTanneryCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 6.682487965998007,
+          "terminal": "2026-10-15T06:13:05.776070+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0603-repair01-1/compiler.log",
+          "log_sha256": "d9273c722d92eec7af986314ece25faea435d5bb82ac16a361dc5e223af57271",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0603-repair01-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T06:13:05.784481+00:00"
+    },
+    {
+      "source": "Verification/JorgensonGeneralPeriodIntegerRowTanneryAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0603-repair01-2/TERMINAL.json",
+      "sha256": "ec97e39ee36353219c6bfa00216c1db6b54690bc36c18abe60d052a53310e1fe",
+      "passed": true,
+      "source_sha256": "f1a1427adb8290b9eb9944a84572bb31354103dae554c42401318ed5da60deee",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/JorgensonGeneralPeriodIntegerRowTanneryAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.4475486840237863,
+          "terminal": "2026-10-15T06:13:07.399246+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0603-repair01-2/setup.log",
+          "log_sha256": "7e4825d535ad3a6f08eb1b5296fb2815fbcee5e2a8a75dabe4dd883a6cf2cc30",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0603-repair01-2/setup.stderr",
+          "stderr_sha256": "c553260ab6c417f4181f17252bf8e347a4e0aaef6fa4145d2ebadec1a853ad71"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0603-repair01-2/setup.log",
+            "Verification/JorgensonGeneralPeriodIntegerRowTanneryAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 10.57852777899825,
+          "terminal": "2026-10-15T06:13:20.412928+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0603-repair01-2/compiler.log",
+          "log_sha256": "c0069c63e006c3cc7973cd3b33f991fb3bc121f719ab4c9ac6eeafd71d2ffb96",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0603-repair01-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T06:13:20.415113+00:00"
+    }
+  ],
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalKroneckerScale_hasDerivAt_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalScaledKroneckerPoleTerm_subtraction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalKroneckerScale_slope_tendsto",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalKroneckerScale_tendsto_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalScaledKroneckerPoleTerm_finitePart",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.actualFractionalShiftedResidual_tendsto_one_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRowResidual_majorant_all",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRowResidual_tendsto_one_all",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder_tendsto_one_all",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1
+  },
+  "statements": [
+    {
+      "name": "originalKroneckerScale_hasDerivAt_one",
+      "statement_sha256": "c7d97e6a1db175ec0a5bd709274911320de2791c6efbcc06b6130721f64cf0e6",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalScaledKroneckerPoleTerm_subtraction",
+      "statement_sha256": "2493a91db246b950ae9ee470342cf1326a6275469af2310ad84d976682342151",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalKroneckerScale_slope_tendsto",
+      "statement_sha256": "17323f3f2f514aa36d0b853330014a03f378c617c54e14537280ddd7c48d061f",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalKroneckerScale_tendsto_one",
+      "statement_sha256": "f42aa9c569b903205c014eac64eeb5f76982da3d8cf73c6e67cbede4e34328f1",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalScaledKroneckerPoleTerm_finitePart",
+      "statement_sha256": "8ad96917141d178c50149abf07018543d56742c5070f564d1ae63ca3f5af9146",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "actualRealRowKernel_twoExponent_majorant",
+      "statement_sha256": "0c28afdc0182bd585e1e12a56629159f84bdb54782764b5455516ab223e4f3c0",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "actualRealRowKernel_tendsto_one_pos",
+      "statement_sha256": "3aea81096988f10b253f4d459a0f3aa0cba77cfffafca39b2520c145ed1bf01a",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "actualFractionalShiftedHalf_tendsto_one_pos",
+      "statement_sha256": "a99c2d08f4e464824cecadd77dea26b405e123ed34289a7f8ffe4e945ac739c5",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "actualRealRowHalfIntegral_tendsto_one_pos",
+      "statement_sha256": "d12aef3a89a6ce4d417f64c6f6ab26e6427cfac065aba9895bd11dbbe7c61511",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "actualFractionalShiftedResidual_tendsto_one_pos",
+      "statement_sha256": "206e5e85b9da5ef3585a60916d7561a7448be97f7a61996aa66d43d4d2dc17fc",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalShiftedRowMajorantConstant",
+      "statement_sha256": "23bd81230881985f1a069ef418e99212bbd2c6309f196b78cb46729e2a5e9d2b",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalShiftedRowMajorantConstant_nonneg",
+      "statement_sha256": "7186c1380bfeef307e93d8917a372a4978822ddfcc0cbfccb4c840aa8186057b",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalIntegerFrequencyPower_bound",
+      "statement_sha256": "7f67c1fb17124ac5cbb0079ecc056246910c2ce62b8a484bd2b66b54299bcea2",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalImaginaryPeriodPower_bound",
+      "statement_sha256": "ceb5d5b9db91c25836d804b7e3ad90101812d13553f8e52f284718167765731d",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalShiftedRow_scale_majorant",
+      "statement_sha256": "158c23480db3592b5f7bdca4ce7edc760b2c627bda1c1dab1328d96b3d898cd4",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalIntegerSpectralRowResidual_majorant_all",
+      "statement_sha256": "9b15bff8e059a635d13b7817760201cbfff8ebd6b43814f733b54ad0d1897d17",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalIntegerSpectralRowResidual_tendsto_one_all",
+      "statement_sha256": "c8a0cc7b7bed9d5e8d189aa0233182094d3438f74890b1c6f8bf961ed982a021",
+      "byte_exact_from_original": true
+    },
+    {
+      "name": "originalIntegerSpectralRemainder_tendsto_one_all",
+      "statement_sha256": "8fd960f70457dfb3a5f9afe0e415e35c7a3af7643bf33789f6024bdad1a5aa45",
+      "byte_exact_from_original": true
+    }
+  ],
+  "majorant_definition_byte_exact": true,
+  "compatibility_facades": [
+    {
+      "source": "RequestProject/Jorgenson/ForwardEllipticScaledGammaPole.lean",
+      "preimage_sha256": "27ec6d3a3d72ac598fbf94d9471503b58aa79e9d847faa2bb0b351943130d655",
+      "facade_sha256": "2d0dec9085a1dea50057e1cded7be38fbafea3f9741f58e2ee26ded55bba257f",
+      "moved_names": [
+        "originalKroneckerScale_hasDerivAt_one",
+        "originalScaledKroneckerPoleTerm_subtraction",
+        "originalKroneckerScale_slope_tendsto",
+        "originalKroneckerScale_tendsto_one",
+        "originalScaledKroneckerPoleTerm_finitePart"
+      ],
+      "removed_original_block_sha256": "dedd2a4802d69f6d0794398bbe4d80d3d2b3732b173a8e9cb36e8c9806f5634d",
+      "all_original_imports_preserved": true,
+      "all_unmoved_bytes_preserved": true,
+      "explicitly_uncompiled": true,
+      "diff_sha256": "761182d65eed330c2b1f452dc1105ac0f4bdbd92578bb68b773c8b39f82da758"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardEllipticAllScaleRows.lean",
+      "preimage_sha256": "d7809f4e667efef0f9cc681e82067cef2d354acb1ac41d83f024a652932e35be",
+      "facade_sha256": "c190387a1998315c816e26d36df057ae16c51dc1cb5193a2a27cc934a16f8501",
+      "moved_names": [
+        "actualRealRowKernel_twoExponent_majorant",
+        "actualRealRowKernel_tendsto_one_pos",
+        "actualFractionalShiftedHalf_tendsto_one_pos",
+        "actualRealRowHalfIntegral_tendsto_one_pos",
+        "actualFractionalShiftedResidual_tendsto_one_pos"
+      ],
+      "removed_original_block_sha256": "ba4776fd1816f3bd3c354567c8a60deac1e462b4dc39ea01116e8fc658f3ed2f",
+      "all_original_imports_preserved": true,
+      "all_unmoved_bytes_preserved": true,
+      "explicitly_uncompiled": true,
+      "diff_sha256": "853d89a2e30574eecbe0a5024e3599353cd7dc9bc47299c15bf83dbe12049580"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardEllipticAllModuliRowTannery.lean",
+      "preimage_sha256": "51cd4e92850d5ec006a13c67f6a8dce42bce27999c79b011ccd36b566f143d51",
+      "facade_sha256": "405bea8c1b6f9dfd514a69130a1ab88bf08f5c3bc79f993fa61bcb5f0737f4ce",
+      "moved_names": [
+        "originalShiftedRowMajorantConstant",
+        "originalShiftedRowMajorantConstant_nonneg",
+        "originalIntegerFrequencyPower_bound",
+        "originalImaginaryPeriodPower_bound",
+        "originalShiftedRow_scale_majorant",
+        "originalIntegerSpectralRowResidual_majorant_all",
+        "originalIntegerSpectralRowResidual_tendsto_one_all",
+        "originalIntegerSpectralRemainder_tendsto_one_all"
+      ],
+      "removed_original_block_sha256": "81b1be9134f1ee76dc0c3bd2d07997941f94c6dde87799c76fd9def986a26ddf",
+      "all_original_imports_preserved": true,
+      "all_unmoved_bytes_preserved": true,
+      "explicitly_uncompiled": true,
+      "diff_sha256": "b94f729597960ed375627f456e9e39e4006e82048bebb7f7c69eadd090437d30"
+    }
+  ],
+  "reviewed_proof_diffs": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-scaled-pole-repair01-20261015T0531/elaboration-only.diff",
+      "sha256": "623833964791b3d07b0c7eb593ea946cd67cb3327877791676edef583f32fb5b"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery-repair01-20261015T0602/elaboration-only.diff",
+      "sha256": "a010c4c6817a4b5dd4b9ce17ae40cb1d74fa4f7acdaa62b93dd1b69d58209a76"
+    }
+  ],
+  "failed_attempts_preserved": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-scaled-pole20261015T0521/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "ecd90c4d1300bd1eed37fe2b4ccc315f571923493b80fc4fa7281e14495d9638"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-integer-row-tannery20261015T0528/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "66f346d3cb173112f9658bb9cd087a846a9039ab2ee1f1fefd4c97a8ed4969f2",
+      "failed_tannery_terminal_sha256": "99f42346b34220f76f50ca98dfb6e8d744d0e135a8c2b3599f23f57ef7bce710"
+    }
+  ],
+  "scope": "For every b>0, the actual scaled pole has right finite part (2*pi/b)*(EulerGamma-log2-logb) after subtraction of (pi/b)/(s-1). For every real a and b>0, the actual integer-frequency row remainder is continuous at s=1, via the explicit two-exponent majorant and summable C_b/(m+1)^(3/2) bound.",
+  "eta_value_claimed": false,
+  "new_analytic_continuation_claimed": false,
+  "prior_near_zero_identity_preserved": "originalScalarZeta_eventuallyEq_scaledAreaAtZero",
+  "whole_branch_build": false
+}

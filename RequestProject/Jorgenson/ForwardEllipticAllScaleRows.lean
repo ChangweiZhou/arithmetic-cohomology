@@ -1,5 +1,10 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalAllScaleRowContinuityCore
+
+/- Compatibility facade: this entire module is explicitly uncompiled.
+The extracted declarations are checked in the imported Core; all original imports and unmoved bytes remain unvalidated here. -/
+
 public import RequestProject.Jorgenson.ForwardOriginalIntegerRowResidualBoundCore
 
 public import RequestProject.Jorgenson.ForwardOriginalFractionalRowSandwichCore
@@ -53,150 +58,6 @@ open scoped Topology BigOperators
 
 namespace ArithCoh.Jorgenson.ForwardElliptic
 open ArithCoh.Jorgenson.ForwardKronecker
-
-/-- An exponent-band majorant avoiding the false inference
-f_(r,p) <= f_(r,3/4) at small r. The SECOND exponent 5/4
-is indispensable where the reciprocal base exceeds 1. -/
-theorem actualRealRowKernel_twoExponent_majorant
-    (r p x : ℝ) (hr : 0 < r)
-    (hp0 : (3 : ℝ) / 4 ≤ p) (hp1 : p ≤ (5 : ℝ) / 4) :
-    actualRealRowKernel r p x ≤
-      actualRealRowKernel r ((3 : ℝ) / 4) x +
-      actualRealRowKernel r ((5 : ℝ) / 4) x := by
-  let q : ℝ := 1 / (r ^ 2 + x ^ 2)
-  have hq : 0 < q := by
-    dsimp [q]
-    positivity
-  have hb :
-      q ^ p ≤ q ^ ((3 : ℝ) / 4) + q ^ ((5 : ℝ) / 4) := by
-    rcases le_total q 1 with hle | hge
-    · exact (Real.rpow_le_rpow_of_exponent_ge hq hle hp0).trans
-        (le_add_of_nonneg_right (Real.rpow_nonneg hq.le _))
-    · exact (Real.rpow_le_rpow_of_exponent_le hge hp1).trans
-        (le_add_of_nonneg_left (Real.rpow_nonneg hq.le _))
-  simpa only [actualRealRowKernel, q] using hb
-
-/-- Pointwise continuity in the spectral exponent for every r>0.
-The old r>=1 restriction was needed only for its one-exponent
-majorant, never for the original continuous kernel. -/
-theorem actualRealRowKernel_tendsto_one_pos
-    (r x : ℝ) (hr : 0 < r) :
-    Tendsto (fun p : ℝ => actualRealRowKernel r p x)
-      (𝓝 (1 : ℝ))
-      (𝓝 (actualRealRowKernel r 1 x)) := by
-  have hq : (1 / (r ^ 2 + x ^ 2) : ℝ) ≠ 0 := by
-    positivity
-  have hc : ContinuousAt (fun p : ℝ => actualRealRowKernel r p x) 1 := by
-    simpa only [actualRealRowKernel] using
-      (Real.continuousAt_const_rpow
-        (a := 1 / (r ^ 2 + x ^ 2)) (b := 1) hq)
-  exact hc.tendsto
-
-/-- Dominated convergence of a full shifted positive half-lattice
-at arbitrary r>0. The sum of the two REAL kernels with exponent
-3/4 and 5/4 is a genuine summable dominating function. -/
-theorem actualFractionalShiftedHalf_tendsto_one_pos
-    (r θ : ℝ) (hr : 0 < r) (hθ : 0 ≤ θ) :
-    Tendsto
-      (fun p : ℝ => ∑' n : ℕ,
-        actualRealRowKernel r p ((n : ℝ) + θ))
-      (𝓝 (1 : ℝ))
-      (𝓝 (∑' n : ℕ,
-        actualRealRowKernel r 1 ((n : ℝ) + θ))) := by
-  have hlo := actualPositiveShiftedHalf_summable_pos
-    r ((3 : ℝ) / 4) θ hr (by norm_num) hθ
-  have hhi := actualPositiveShiftedHalf_summable_pos
-    r ((5 : ℝ) / 4) θ hr (by norm_num) hθ
-  have hmajor : Summable (fun n : ℕ =>
-      actualRealRowKernel r ((3 : ℝ) / 4) ((n : ℝ) + θ) +
-      actualRealRowKernel r ((5 : ℝ) / 4) ((n : ℝ) + θ)) :=
-    hlo.add hhi
-  have hbound :
-      ∀ᶠ p in (𝓝 (1 : ℝ)), ∀ n : ℕ,
-      ‖actualRealRowKernel r p ((n : ℝ) + θ)‖ ≤
-        actualRealRowKernel r ((3 : ℝ) / 4) ((n : ℝ) + θ) +
-        actualRealRowKernel r ((5 : ℝ) / 4) ((n : ℝ) + θ) := by
-    filter_upwards [Icc_mem_nhds
-      (by norm_num : (3 : ℝ) / 4 < 1)
-      (by norm_num : (1 : ℝ) < 5 / 4)] with p hp n
-    rw [Real.norm_eq_abs,
-      abs_of_nonneg (actualRealRowKernel_nonneg r p _)]
-    exact actualRealRowKernel_twoExponent_majorant
-      r p ((n : ℝ) + θ) hr hp.1 hp.2
-  exact tendsto_tsum_of_dominated_convergence hmajor
-    (fun n => actualRealRowKernel_tendsto_one_pos
-      r ((n : ℝ) + θ) hr) hbound
-
-/-- Genuine continuum half-line integral continuity at every r>0.
-The single-exponent bound is replaced by an integrable two-exponent
-majorant, so DCT does not fail when r<1. -/
-theorem actualRealRowHalfIntegral_tendsto_one_pos
-    (r : ℝ) (hr : 0 < r) :
-    Tendsto
-      (fun p : ℝ => ∫ x : ℝ in Ioi 0, actualRealRowKernel r p x)
-      (𝓝 (1 : ℝ))
-      (𝓝 (∫ x : ℝ in Ioi 0, actualRealRowKernel r 1 x)) := by
-  let ν : Measure ℝ := volume.restrict (Ioi 0)
-  have hmajor : Integrable
-      (fun x : ℝ =>
-        actualRealRowKernel r ((3 : ℝ) / 4) x +
-        actualRealRowKernel r ((5 : ℝ) / 4) x) ν := by
-    exact ((actualRealRowKernel_integrable_pos r (3/4) hr (by norm_num)).add
-      (actualRealRowKernel_integrable_pos r (5/4) hr (by norm_num))).integrableOn
-  have hmeas :
-      ∀ᶠ p in (𝓝 (1 : ℝ)),
-        AEStronglyMeasurable (actualRealRowKernel r p) ν := by
-    apply Filter.Eventually.of_forall
-    intro p
-    have hm : Measurable (actualRealRowKernel r p) := by
-      unfold actualRealRowKernel
-      fun_prop
-    exact hm.aestronglyMeasurable
-  have hbound :
-      ∀ᶠ p in (𝓝 (1 : ℝ)),
-        ∀ᵐ x ∂ν, ‖actualRealRowKernel r p x‖ ≤
-          actualRealRowKernel r ((3 : ℝ) / 4) x +
-          actualRealRowKernel r ((5 : ℝ) / 4) x := by
-    filter_upwards [Icc_mem_nhds
-      (by norm_num : (3 : ℝ) / 4 < 1)
-      (by norm_num : (1 : ℝ) < 5 / 4)] with p hp
-    exact Filter.Eventually.of_forall (fun x => by
-      rw [Real.norm_eq_abs,
-        abs_of_nonneg (actualRealRowKernel_nonneg r p x)]
-      exact actualRealRowKernel_twoExponent_majorant
-        r p x hr hp.1 hp.2)
-  have hlim :
-      ∀ᵐ x ∂ν,
-        Tendsto (fun p : ℝ => actualRealRowKernel r p x)
-          (𝓝 (1 : ℝ))
-          (𝓝 (actualRealRowKernel r 1 x)) :=
-    Filter.Eventually.of_forall
-      (fun x => actualRealRowKernel_tendsto_one_pos r x hr)
-  exact tendsto_integral_filter_of_dominated_convergence
-    (μ := ν)
-    (fun x : ℝ =>
-      actualRealRowKernel r ((3 : ℝ) / 4) x +
-      actualRealRowKernel r ((5 : ℝ) / 4) x)
-    hmeas hbound hmajor hlim
-
-/-- The entire actual fractional two-half-lattice row minus its
-actual continuum integral is continuous at one for EVERY r>0. -/
-theorem actualFractionalShiftedResidual_tendsto_one_pos
-    (r θ : ℝ) (hr : 0 < r)
-    (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1) :
-    Tendsto
-      (fun p : ℝ =>
-        actualFractionalShiftedRow r p θ -
-          2 * (∫ x : ℝ in Ioi 0, actualRealRowKernel r p x))
-      (𝓝 (1 : ℝ))
-      (𝓝 (actualFractionalShiftedRow r 1 θ -
-          2 * (∫ x : ℝ in Ioi 0, actualRealRowKernel r 1 x))) := by
-  have hc0 : 0 ≤ 1-θ := by linarith
-  have ht0 := actualFractionalShiftedHalf_tendsto_one_pos r θ hr hθ0
-  have ht1 := actualFractionalShiftedHalf_tendsto_one_pos r (1-θ) hr hc0
-  have hi := actualRealRowHalfIntegral_tendsto_one_pos r hr
-  simpa only [actualFractionalShiftedRow] using
-    (ht0.add ht1).sub (tendsto_const_nhds.mul hi)
 
 
 end ArithCoh.Jorgenson.ForwardElliptic
