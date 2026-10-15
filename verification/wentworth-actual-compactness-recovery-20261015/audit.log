@@ -1,0 +1,39 @@
+@ArithCoh.Archimedean.complexFibreCurveChartOpen_exists : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (x : ↥(ArithCoh.Archimedean.complexFibre C σ)),
+  ∃ i, x ∈ ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i
+'ArithCoh.Archimedean.complexFibreCurveChartOpen_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexRationalPoint_exists_boundedCoordinates : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  ∃ j p',
+    ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ
+          (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ j) p' =
+        p ∧
+      ∀ (k : Fin (C.dimension + 1)),
+        ‖ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ) p'
+              (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ j k)‖ ≤
+          1
+'ArithCoh.Archimedean.complexRationalPoint_exists_boundedCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreCurveBoundedCoordinates_iUnion_eq_univ : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  ⋃ i,
+      ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ
+          (ArithCoh.Archimedean.complexFibreCurveChartOpen C σ i) ''
+        {p |
+          ∀ (j : Fin (C.dimension + 1)),
+            ‖ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ) p
+                  (ArithCoh.Archimedean.complexFibreCurveCoordinateSection C σ i j)‖ ≤
+              1} =
+    Set.univ
+'ArithCoh.Archimedean.complexFibreCurveBoundedCoordinates_iUnion_eq_univ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexRationalPoint_isCompact_univ : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ), IsCompact Set.univ
+'ArithCoh.Archimedean.complexRationalPoint_isCompact_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexRationalPoint_compactSpace : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  CompactSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)
+'ArithCoh.Archimedean.complexRationalPoint_compactSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
