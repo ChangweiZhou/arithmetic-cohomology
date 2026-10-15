@@ -226,8 +226,11 @@ M := Γ(Z,a^*L),
 k := κ(v),
 ```
 
-proving from the original finite affine Cartier Z that A is
-semilocal and M is *actually invertible as an A-module*.
+proving from the original finite affine Cartier Z that
+`A = Γ(Z,O_Z)` is a finite-dimensional κ(v)-algebra and that
+`M = Γ(Z,a^*L)` is *actually invertible as an A-module*.
+Semilocality then follows automatically from the already authored
+finite-k-algebra Artinian/Picard donor, with no extra hypothesis.
 Then
 
 ```
@@ -240,9 +243,12 @@ expressed by Cartier zero-cycles avoiding the singular locus.
 
 ## Remaining mathematical RR and arithmetic leaves
 
-1. **Exact affine Cartier Z sections:** establish the above
-   `A` and `M` facts and original scalar compatibility,
-   including possibly nonreduced finite 0-cycles.
+1. **Exact affine Cartier Z sections:** derive the finite
+   κ(v)-algebra structure of `Γ(Z,O_Z)`, the actual invertible
+   module structure of `Γ(Z,a^*L)` over it, and the SAME
+   original κ(v)-scalar compatibility, including nonreduced
+   finite 0-cycles. The finite-algebra → semilocal theorem
+   is already authored and need not be rebuilt.
 2. **Move/generate divisors on the actual D:** express
    arbitrary line bundles by rational Cartier divisors,
    or differences of effective divisors, with valid
