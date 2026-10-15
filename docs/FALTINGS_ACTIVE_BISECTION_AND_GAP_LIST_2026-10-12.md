@@ -221,3 +221,58 @@ no executed `#print axioms`, and no CI receipt. They remain **U**,
 not checked **R**. Previous verified baseline not changed; the
 terminal 1984 RR/Noether/zeta and separate 2021 degeneration are not
 claimed complete. Parent gap families 4→3→2→1 remain unchanged.
+
+
+## Next reverse gap-5 iteration — original unit square + finite residue absolute norm (2026-10-14)
+
+See [the actual changed source and exact donor ledger](Faltings/ORIGINAL_VERTICAL_UNIT_SQUARE_AND_ABSNORM_EULER_2026-10-14.md).
+
+- **U — normalized original restriction unit:** `OriginalVerticalComponentNormalizedRestrictionUnit.lean`
+  derives from the already proved `SerreLambda.pullbackUnit_restrict` and
+  `DRR.Divisor.exists_unit_factor` a true iso
+  `j_*j^*N(C_v) ≅ i_*i^*N(C_v)` satisfying the LITERAL map equation
+  `η_j(N(C_v)) ≫ comparison = η_i(N(C_v))`, where
+  `i:C_v → C.X` is the actual original component and
+  `j=(i.ker).subschemeι`. This does not assume a normalized iso.
+- **U — exact LITERAL original quotient:** `OriginalVerticalComponentLiteralOriginalExactRow.lean`
+  transports the earlier short exact row by that *unit-normalized* iso,
+  giving `0→N→N(C_v)→i_*i^*N(C_v)→0`, whose first map is the
+  original ideal-normalized canonical inclusion and whose second map
+  is the actual original restriction unit, not an unspecified quotient.
+  No H¹=0 hypothesis.
+- **IMPORTANT U-level repair:** `OriginalVerticalComponentSupportedCohomology.lean`
+  previously composed two `baseHom` maps with incompatible codomains:
+  `O_K→Γ(Spec κ(v))` cannot be fed directly to `κ(v)→Γ(C_v)`.
+  It now constructs the exact `O_K→κ(v)` map via
+  `Scheme.ΓSpecIso` and gives a type-correct source proof of
+  `baseHom(i≫C.f) = baseHom(C_v→Spec κ(v)) ∘ rho`.
+- **U — actual finite-field H⁰ and H¹:** `OriginalVerticalCohomologyResidueScalar.lean`
+  uses this factorization in the ACTUAL `HR` scalar action, with
+  pinned `IsScalarTower.of_algebraMap_smul` and
+  `Module.Finite.of_restrictScalars_finite` to turn existing
+  finite O_K-cohomology into finite κ(v)-dimension. The full
+  proper-component H¹ remains present.
+- **U — logarithmic residue normalization:** `OriginalVerticalComponentFiniteResidueEuler.lean`
+  gives `#H^q=(#κ(v))^(dim_κ H^q)` and
+  `log#H⁰−log#H¹=(dim H⁰−dim H¹)log#(O_K/v)` using the EXACT original
+  scheme residue field, not an arbitrary q. The tiny
+  `OriginalVerticalComponentAbsoluteNormEuler.lean` specializes
+  this via Mathlib `Ideal.absNorm` to the actual
+  `log( Ideal.absNorm v.asIdeal )` factor.
+
+**New gap-5 first mathematical leaf (source candidate):** identify the
+actual reduced proper original component's finite-field Euler
+dimension with `deg(L)+χ(O_Cv)`, allowing singular arithmetic genus,
+then deduce that degree and genus from SAME original surface
+adjunction/intersection. The already-authored Picard-class and
+logarithmic residue-cardinality identities are NOT yet metrized
+arithmetic degree. Finite/infinite metric compatibility, horizontal
+Green norm, and principal-divisor decomposition remain open; terminal
+1984 RR/Noether/zeta and separate 2021 degeneration remain open.
+
+**VALIDATION REQUIRED:** all five new Lean modules, their focused
+`#print axioms` probes, and the corrected older scalar lemma are
+UNCOMPILED. No local Lean/Lake/kernel/CI receipt, no upgrade of U
+to R, no new branch or bulk import. First practical blocker is an
+actual bounded typecheck before relying on the derived proofs.
+The higher parent gaps 4,3,2,1 are unchanged.
