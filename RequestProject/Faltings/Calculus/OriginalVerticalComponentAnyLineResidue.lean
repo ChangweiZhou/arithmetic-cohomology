@@ -2,7 +2,7 @@ module
 
 public import RequestProject.Faltings.Calculus.OriginalVerticalComponentAnyLineFiniteness
 public import RequestProject.Faltings.Calculus.OriginalVerticalCohomologyResidueScalar
-public import RequestProject.Faltings.Calculus.OriginalVerticalComponentSupportedCohomology
+public import RequestProject.Faltings.Calculus.OriginalVerticalComponentResidueFactorization
 public import Mathlib.FieldTheory.Finiteness
 public import Mathlib.RingTheory.Finiteness.Cardinality
 
