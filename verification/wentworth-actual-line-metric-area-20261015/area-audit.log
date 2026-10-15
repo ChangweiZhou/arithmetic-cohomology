@@ -1,0 +1,125 @@
+@ArithCoh.Archimedean.complexFibreFrameTransition_deriv_inverse_product : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) {z : ℂ},
+  z ∈
+      ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+          (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)).source →
+    deriv
+          (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j).symm.trans
+              (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i)))
+          (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j))
+            z) *
+        deriv
+          (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+              (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)))
+          z =
+      1
+'ArithCoh.Archimedean.complexFibreFrameTransition_deriv_inverse_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreAreaDensityWeight_smooth : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+  ContDiffOn ℝ (↑⊤) (ArithCoh.Archimedean.complexFibreAreaDensityWeight C σ hSmooth L P i)
+    (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).target
+'ArithCoh.Archimedean.complexFibreAreaDensityWeight_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreAreaDensityWeight_pos : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) {z : ℂ},
+  z ∈ (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).target →
+    0 < ArithCoh.Archimedean.complexFibreAreaDensityWeight C σ hSmooth L P i z
+'ArithCoh.Archimedean.complexFibreAreaDensityWeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreAreaDensityWeight_transition : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) {z : ℂ},
+  z ∈
+      ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+          (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)).source →
+    ArithCoh.Archimedean.complexFibreAreaDensityWeight C σ hSmooth L P i z =
+      Complex.normSq
+          (deriv
+            (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)))
+            z) *
+        ArithCoh.Archimedean.complexFibreAreaDensityWeight C σ hSmooth L P j
+          (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j))
+            z)
+'ArithCoh.Archimedean.complexFibreAreaDensityWeight_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreSmoothAreaDensity : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              ArithCoh.RelativeCanonical.LocallyRankOne L →
+                ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L
+'ArithCoh.Archimedean.complexFibreSmoothAreaDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreLineArea_density_invariant : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) {z : ℂ},
+  z ∈
+      ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+          (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)).source →
+    ∀ (a : ℂ),
+      A.weight i z *
+          (H.weight i z *
+            Complex.normSq (ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L i j z * a)) =
+        Complex.normSq
+            (deriv
+              (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                  (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)))
+              z) *
+          (A.weight j
+              (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                    (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j))
+                z) *
+            (H.weight j
+                (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j))
+                  z) *
+              Complex.normSq a))
+'ArithCoh.Archimedean.complexFibreLineArea_density_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreLineDbar_density_invariant : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) {z : ℂ},
+  z ∈
+      ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+          (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)).source →
+    ∀ (a : ℂ),
+      H.weight i z *
+          Complex.normSq
+            (ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L i j z *
+              (a *
+                star
+                  (deriv
+                    (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                        (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)))
+                    z))) =
+        Complex.normSq
+            (deriv
+              (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                  (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)))
+              z) *
+          (H.weight j
+              (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                    (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j))
+                z) *
+            Complex.normSq a)
+'ArithCoh.Archimedean.complexFibreLineDbar_density_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
