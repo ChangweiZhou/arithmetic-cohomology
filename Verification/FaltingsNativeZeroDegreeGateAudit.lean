@@ -1,0 +1,10 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentNativeZeroDegree
+
+#print axioms ArithCoh.Faltings.Calculus.originalFiniteField_semilocalInvertibleLinearEquiv
+#print axioms ArithCoh.Faltings.Calculus.originalFiniteField_semilocalInvertible_finrank_eq
+#print axioms ArithCoh.Faltings.Calculus.originalFiniteField_finiteAlgebraInvertibleLinearEquiv
+#print axioms ArithCoh.Faltings.Calculus.originalFiniteField_finiteAlgebraInvertible_finrank_eq
+#print axioms ArithCoh.Faltings.Calculus.finiteScheme_sections_moduleFinite
+#print axioms ArithCoh.Faltings.Calculus.finiteScheme_lineSectionsEquivRing
+#print axioms ArithCoh.Faltings.Calculus.finiteScheme_lineSections_finrank_eq
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_section_exists_degreeIndependentNativeZeroScheme

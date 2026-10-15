@@ -4,36 +4,8 @@ public import Mathlib.RingTheory.PicardGroup
 public import Mathlib.RingTheory.Artinian.Module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
-/-!
-# Genuine degree independence for invertible modules on semilocal 0-cycles
-
-For actual finite affine zero-dimensional divisors Z over κ(v),
-the remaining RR calculation is to identify
-
-  dim_κ H⁰(Z,L|_Z) = dim_κ H⁰(Z,O_Z).
-
-At the ring-theoretic level this follows from the PINNED Mathlib
-theorem that the Picard group of a semilocal ring is trivial.
-There is no need for a second manually written classification
-of rank-one projective modules over finite Artinian rings.
-
-This small standalone producer states and proves exactly that:
-when an A-module P is ACTUALLY invertible and A has finitely
-many maximal ideals, its module isomorphism P ≃ A is a
-k-linear isomorphism as well for compatible k-actions.
-Consequently its k-dimension equals that of A.
-
-GEOMETRIC OPEN LEAF: show that the actual affine sections
-Γ(Z,L|_Z) carry the corresponding Module.Invertible
-instance over Γ(Z,O_Z), with the SAME genuine finite
-point-scheme scalar action, and derive semilocality
-of that actual finite k-algebra. Neither of these is
-silently supplied as a proved assertion about Z here.
-This file is a real reusable semilocal algebra lemma,
-not a fake proof of finite-field curve RR.
-
-Source-only, no Lean/kernel receipt.
--/
+/-! Exact semilocal Picard-group degree comparisons from the original source.
+Verification status is supplied by the focused receipt. -/
 
 @[expose] public noncomputable section
 set_option autoImplicit false
