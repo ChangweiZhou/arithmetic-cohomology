@@ -1,7 +1,8 @@
 module
 
 public import RequestProject.Faltings.Calculus.OriginalVerticalCohomologyResidueScalar
-public import RequestProject.Faltings.Calculus.OriginalVerticalComponentOriginalDeterminantClass
+public import RequestProject.Faltings.Calculus.OriginalVerticalComponentOriginalSupportedH01
+public import RequestProject.Faltings.Calculus.OriginalVerticalComponentSupportedCohomology
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
