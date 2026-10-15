@@ -1,0 +1,8 @@
+import RequestProject.TwistGeneration.InverseLineSectionMapCore
+
+#print axioms ArithCoh.TwistGeneration.lineSectionFrameCoordinate
+#print axioms ArithCoh.TwistGeneration.lineSectionFrameCoordinate_res
+#print axioms ArithCoh.TwistGeneration.lineSectionFrameCoordinate_inverse_compatible
+#print axioms ArithCoh.TwistGeneration.inverseLineSectionToUnit
+#print axioms ArithCoh.TwistGeneration.inverseLineSectionToUnit_app
+#print axioms ArithCoh.TwistGeneration.inverseLineSectionToUnit_frame

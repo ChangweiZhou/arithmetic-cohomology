@@ -1,0 +1,8 @@
+import RequestProject.TwistGeneration.TensorFrameSectionCore
+
+#print axioms ArithCoh.RelativeCanonical.sheafTensorSection_res
+#print axioms ArithCoh.RelativeCanonical.chartTensorIso_homEquiv
+#print axioms ArithCoh.RelativeCanonical.chartTensorIso_tmul
+#print axioms ArithCoh.RelativeCanonical.lineFrameIso_hom_coordinates
+#print axioms ArithCoh.RelativeCanonical.lineFrameIso_inv_coordinates
+#print axioms ArithCoh.RelativeCanonical.sheafTensorRightUnitIso_tmul

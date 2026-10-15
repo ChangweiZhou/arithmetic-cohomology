@@ -1,0 +1,13 @@
+import RequestProject.TwistGeneration.NativeZeroIdealTensorCore
+
+#print axioms ArithCoh.TwistGeneration.sectionUnitMapApp
+#print axioms ArithCoh.TwistGeneration.sectionUnitMap
+#print axioms ArithCoh.TwistGeneration.sectionUnitMap_app
+#print axioms ArithCoh.TwistGeneration.lineInverseTensorIso
+#print axioms ArithCoh.TwistGeneration.lineInverseTensorIso_tmul_coordinate
+#print axioms ArithCoh.TwistGeneration.nativeZeroIdeal_locallyRankOne
+#print axioms ArithCoh.TwistGeneration.lineNativeZeroIdealTensorIso
+#print axioms ArithCoh.TwistGeneration.lineNativeZeroIdealTensorIso_tmul_coordinate
+#print axioms ArithCoh.TwistGeneration.nativeZeroIdeal_inclusion_coordinate
+#print axioms ArithCoh.TwistGeneration.lineNativeZeroIdealTensorIso_inclusion_on_chart
+#print axioms ArithCoh.TwistGeneration.lineNativeZeroIdealTensorIso_inclusion

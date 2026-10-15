@@ -1,0 +1,13 @@
+import RequestProject.TwistGeneration.InverseLineNativeIdealMapCore
+
+#print axioms ArithCoh.TwistGeneration.moduleHom_res
+#print axioms ArithCoh.TwistGeneration.chartMap_postcompose
+#print axioms ArithCoh.TwistGeneration.immersionIdealSectionsIso_hom_inclusion
+#print axioms ArithCoh.TwistGeneration.immersionIdealInclusion_app_eq
+#print axioms ArithCoh.TwistGeneration.immersionIdealInclusion_app_injective
+#print axioms ArithCoh.TwistGeneration.lineSectionFrameCoordinate_mem_nativeKernel
+#print axioms ArithCoh.TwistGeneration.nativeZeroIdealFrameSection
+#print axioms ArithCoh.TwistGeneration.nativeZeroIdealFrameSection_inclusion
+#print axioms ArithCoh.TwistGeneration.nativeZeroIdealFrameSection_compatible
+#print axioms ArithCoh.TwistGeneration.inverseLineToNativeZeroIdeal
+#print axioms ArithCoh.TwistGeneration.inverseLineToNativeZeroIdeal_inclusion

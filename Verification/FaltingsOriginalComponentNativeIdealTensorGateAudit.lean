@@ -1,0 +1,3 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentNativeIdealTensor
+
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_section_exists_normalizedNativeIdeal
