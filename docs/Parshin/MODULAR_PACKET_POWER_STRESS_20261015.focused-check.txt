@@ -1,0 +1,301 @@
+source checks
+check_modular_bridge.py: PASS
+check_inertia_account.py: PASS
+check_power_streams.py: PASS
+small_power_candidates.py: PASS
+check_small_stress.py: PASS
+{
+  "exact_check_groups": [
+    28,
+    402,
+    492,
+    64
+  ],
+  "large_power_parameters": 13,
+  "small_costed_parameters": 3,
+  "small_local_curve_type_certificates": 36,
+  "fixed_31_local_curve_type_certificates": 12,
+  "outputs_byte_identical": true,
+  "new_lean_build": false,
+  "complete_BMY_scores": 0
+}
+
+generator
+Generated modular identities, SL2 action, 48 local types and sixteen arithmetic rows
+Generated six exact chart factorizations and twelve unit Bezout identities
+
+RequestProject/Parshin/ModularPacketPowerStress/ModularIdentity.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/ProjectiveLevel.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/InertiaSpectrum.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/Budget.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/Supports.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/PowerApproximation.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/InertiaLedger.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/Primality.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/ModularBridge.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/CuspFactorizations.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/Orbit.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/CoefficientUnits.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/IntrinsicCost.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/SourceSeparation.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/ModularFormulas.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/ChartOrders.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/Local/Row7.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/Local/Row9.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/Local/Row10.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/Local/RowControl31.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Small7.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Small9.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Small10.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power2_20.lean
+Reused identical successful source from 2026-10-15T20:57:42.910182+00:00
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power2_30.lean
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power2_30.lean:47:33: warning: This simp argument is unused:
+  List.mem_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵m̵e̵m̵_̵t̵o̵F̵i̵n̵s̵e̵t̵,̵L̵i̵s̵t̵.̵m̵e̵m̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵n̵o̵t̵_̵m̵e̵m̵_̵n̵i̵l̵,̵o̵r̵_̵f̵a̵l̵s̵e̵]̵[̲L̲i̲s̲t̲.̲m̲e̲m̲_̲t̲o̲F̲i̲n̲s̲e̲t̲,̲ ̲L̲i̲s̲t̲.̲n̲o̲t̲_̲m̲e̲m̲_̲n̲i̲l̲,̲ ̲o̲r̲_̲f̲a̲l̲s̲e̲]̲ at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power2_30.lean:47:64: warning: This simp argument is unused:
+  or_false
+
+Hint: Omit it from the simp argument list.
+  simp only [List.mem_toFinset, ̲List.mem_cons, ̲List.not_mem_nil,̵o̵r̵_̵f̵a̵l̵s̵e̵] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power2_40.lean
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power2_40.lean:61:52: warning: This simp argument is unused:
+  Finset.prod_insert
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵n̵i̵l̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵e̵m̵p̵t̵y̵]̵[̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲n̲i̲l̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲e̲m̲p̲t̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power2_40.lean:61:71: warning: This simp argument is unused:
+  Finset.prod_empty
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵n̵i̵l̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵e̵m̵p̵t̵y̵]̵[̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲n̲i̲l̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲i̲n̲s̲e̲r̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power2_50.lean
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power2_50.lean:59:52: warning: This simp argument is unused:
+  Finset.prod_insert
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵n̵i̵l̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵e̵m̵p̵t̵y̵]̵[̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲n̲i̲l̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲e̲m̲p̲t̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power2_50.lean:59:71: warning: This simp argument is unused:
+  Finset.prod_empty
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵n̵i̵l̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵e̵m̵p̵t̵y̵]̵[̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲n̲i̲l̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲i̲n̲s̲e̲r̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power2_60.lean
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power2_60.lean:55:52: warning: This simp argument is unused:
+  Finset.prod_insert
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵n̵i̵l̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵e̵m̵p̵t̵y̵]̵[̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲n̲i̲l̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲e̲m̲p̲t̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power2_60.lean:55:71: warning: This simp argument is unused:
+  Finset.prod_empty
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵n̵i̵l̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵e̵m̵p̵t̵y̵]̵[̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲n̲i̲l̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲i̲n̲s̲e̲r̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power2_70.lean
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power2_70.lean:45:33: warning: This simp argument is unused:
+  List.mem_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵m̵e̵m̵_̵t̵o̵F̵i̵n̵s̵e̵t̵,̵L̵i̵s̵t̵.̵m̵e̵m̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵n̵o̵t̵_̵m̵e̵m̵_̵n̵i̵l̵,̵o̵r̵_̵f̵a̵l̵s̵e̵]̵[̲L̲i̲s̲t̲.̲m̲e̲m̲_̲t̲o̲F̲i̲n̲s̲e̲t̲,̲ ̲L̲i̲s̲t̲.̲n̲o̲t̲_̲m̲e̲m̲_̲n̲i̲l̲,̲ ̲o̲r̲_̲f̲a̲l̲s̲e̲]̲ at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power2_70.lean:45:64: warning: This simp argument is unused:
+  or_false
+
+Hint: Omit it from the simp argument list.
+  simp only [List.mem_toFinset, ̲List.mem_cons, ̲List.not_mem_nil,̵o̵r̵_̵f̵a̵l̵s̵e̵] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_30.lean
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_30.lean:36:33: warning: This simp argument is unused:
+  List.mem_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵m̵e̵m̵_̵t̵o̵F̵i̵n̵s̵e̵t̵,̵L̵i̵s̵t̵.̵m̵e̵m̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵n̵o̵t̵_̵m̵e̵m̵_̵n̵i̵l̵,̵o̵r̵_̵f̵a̵l̵s̵e̵]̵[̲L̲i̲s̲t̲.̲m̲e̲m̲_̲t̲o̲F̲i̲n̲s̲e̲t̲,̲ ̲L̲i̲s̲t̲.̲n̲o̲t̲_̲m̲e̲m̲_̲n̲i̲l̲,̲ ̲o̲r̲_̲f̲a̲l̲s̲e̲]̲ at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_30.lean:36:64: warning: This simp argument is unused:
+  or_false
+
+Hint: Omit it from the simp argument list.
+  simp only [List.mem_toFinset, ̲List.mem_cons, ̲List.not_mem_nil,̵o̵r̵_̵f̵a̵l̵s̵e̵] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_30.lean:43:33: warning: This simp argument is unused:
+  List.mem_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵m̵e̵m̵_̵t̵o̵F̵i̵n̵s̵e̵t̵,̵L̵i̵s̵t̵.̵m̵e̵m̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵n̵o̵t̵_̵m̵e̵m̵_̵n̵i̵l̵,̵o̵r̵_̵f̵a̵l̵s̵e̵]̵[̲L̲i̲s̲t̲.̲m̲e̲m̲_̲t̲o̲F̲i̲n̲s̲e̲t̲,̲ ̲L̲i̲s̲t̲.̲n̲o̲t̲_̲m̲e̲m̲_̲n̲i̲l̲,̲ ̲o̲r̲_̲f̲a̲l̲s̲e̲]̲ at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_30.lean:43:64: warning: This simp argument is unused:
+  or_false
+
+Hint: Omit it from the simp argument list.
+  simp only [List.mem_toFinset, ̲List.mem_cons, ̲List.not_mem_nil,̵o̵r̵_̵f̵a̵l̵s̵e̵] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_40.lean
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_40.lean:53:52: warning: This simp argument is unused:
+  Finset.prod_insert
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵n̵i̵l̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵e̵m̵p̵t̵y̵]̵[̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲n̲i̲l̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲e̲m̲p̲t̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_40.lean:53:71: warning: This simp argument is unused:
+  Finset.prod_empty
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵n̵i̵l̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵e̵m̵p̵t̵y̵]̵[̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲n̲i̲l̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲i̲n̲s̲e̲r̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_50.lean
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_50.lean:54:52: warning: This simp argument is unused:
+  Finset.prod_insert
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵n̵i̵l̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵e̵m̵p̵t̵y̵]̵[̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲n̲i̲l̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲e̲m̲p̲t̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_50.lean:54:71: warning: This simp argument is unused:
+  Finset.prod_empty
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵n̵i̵l̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵e̵m̵p̵t̵y̵]̵[̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲n̲i̲l̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲i̲n̲s̲e̲r̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_60.lean
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_60.lean:50:52: warning: This simp argument is unused:
+  Finset.prod_insert
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵n̵i̵l̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵e̵m̵p̵t̵y̵]̵[̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲n̲i̲l̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲e̲m̲p̲t̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_60.lean:50:71: warning: This simp argument is unused:
+  Finset.prod_empty
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵n̵i̵l̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵e̵m̵p̵t̵y̵]̵[̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲n̲i̲l̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲i̲n̲s̲e̲r̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_70.lean
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_70.lean:59:52: warning: This simp argument is unused:
+  Finset.prod_insert
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵n̵i̵l̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵e̵m̵p̵t̵y̵]̵[̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲n̲i̲l̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲e̲m̲p̲t̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_70.lean:59:71: warning: This simp argument is unused:
+  Finset.prod_empty
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵n̵i̵l̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵e̵m̵p̵t̵y̵]̵[̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲n̲i̲l̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲i̲n̲s̲e̲r̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_80.lean
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_80.lean:34:33: warning: This simp argument is unused:
+  List.mem_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵m̵e̵m̵_̵t̵o̵F̵i̵n̵s̵e̵t̵,̵L̵i̵s̵t̵.̵m̵e̵m̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵n̵o̵t̵_̵m̵e̵m̵_̵n̵i̵l̵,̵o̵r̵_̵f̵a̵l̵s̵e̵]̵[̲L̲i̲s̲t̲.̲m̲e̲m̲_̲t̲o̲F̲i̲n̲s̲e̲t̲,̲ ̲L̲i̲s̲t̲.̲n̲o̲t̲_̲m̲e̲m̲_̲n̲i̲l̲,̲ ̲o̲r̲_̲f̲a̲l̲s̲e̲]̲ at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_80.lean:34:64: warning: This simp argument is unused:
+  or_false
+
+Hint: Omit it from the simp argument list.
+  simp only [List.mem_toFinset, ̲List.mem_cons, ̲List.not_mem_nil,̵o̵r̵_̵f̵a̵l̵s̵e̵] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_80.lean:41:33: warning: This simp argument is unused:
+  List.mem_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵m̵e̵m̵_̵t̵o̵F̵i̵n̵s̵e̵t̵,̵L̵i̵s̵t̵.̵m̵e̵m̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵n̵o̵t̵_̵m̵e̵m̵_̵n̵i̵l̵,̵o̵r̵_̵f̵a̵l̵s̵e̵]̵[̲L̲i̲s̲t̲.̲m̲e̲m̲_̲t̲o̲F̲i̲n̲s̲e̲t̲,̲ ̲L̲i̲s̲t̲.̲n̲o̲t̲_̲m̲e̲m̲_̲n̲i̲l̲,̲ ̲o̲r̲_̲f̲a̲l̲s̲e̲]̲ at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_80.lean:41:64: warning: This simp argument is unused:
+  or_false
+
+Hint: Omit it from the simp argument list.
+  simp only [List.mem_toFinset, ̲List.mem_cons, ̲List.not_mem_nil,̵o̵r̵_̵f̵a̵l̵s̵e̵] at hp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_180.lean
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_180.lean:53:52: warning: This simp argument is unused:
+  Finset.prod_insert
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵n̵i̵l̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵e̵m̵p̵t̵y̵]̵[̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲n̲i̲l̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲e̲m̲p̲t̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Parshin/ModularPacketPowerStress/Rows/Power4_180.lean:53:71: warning: This simp argument is unused:
+  Finset.prod_empty
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵c̵o̵n̵s̵,̵L̵i̵s̵t̵.̵t̵o̵F̵i̵n̵s̵e̵t̵_̵n̵i̵l̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵p̵r̵o̵d̵_̵e̵m̵p̵t̵y̵]̵[̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲c̲o̲n̲s̲,̲ ̲L̲i̲s̲t̲.̲t̲o̲F̲i̲n̲s̲e̲t̲_̲n̲i̲l̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲p̲r̲o̲d̲_̲i̲n̲s̲e̲r̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+RequestProject/Parshin/ModularPacketPowerStress.lean
+
+RequestProject/Parshin/ModularPacketPowerStress/KernelAudit.lean
+MODULAR_PACKET_POWER_STRESS_DECLARATIONS 3614
+MODULAR_PACKET_POWER_STRESS_THEOREMS_WITH_AUXILIARIES 2942
+MODULAR_PACKET_POWER_STRESS_AXIOMS [propext, Classical.choice, Quot.sound]
+MODULAR_PACKET_POWER_STRESS_KERNEL_PASSED
