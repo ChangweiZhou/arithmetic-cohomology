@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ComplexFibreGlobalChartTestDecomposition
+
+#check @ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame
+#check @ArithCoh.Archimedean.complexFibreGlobalChartTest_dbar_coefficient_self
+#print axioms ArithCoh.Archimedean.complexFibreGlobalChartTest_dbar_coefficient_self
+#check @ArithCoh.Archimedean.complexFibreGlobalChartTest_partition_sum
+#print axioms ArithCoh.Archimedean.complexFibreGlobalChartTest_partition_sum
+#check @ArithCoh.Archimedean.complexFibreOpenLineDbar_globalChartTest_partition_sum
+#print axioms ArithCoh.Archimedean.complexFibreOpenLineDbar_globalChartTest_partition_sum

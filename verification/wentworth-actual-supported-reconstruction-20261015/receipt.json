@@ -1,0 +1,1445 @@
+{
+  "scope": "Actual supported Leibniz, compact global chart-test lift, finite original-section reconstruction and the same original dbar sum.",
+  "source_pin": "fc1131d0ea2ab737d4f43543d0e0c27c7b6927df",
+  "remote_tree": "671e12d603b6bfb4a1215004fe725f04cc14333b",
+  "successful_terminals": [
+    {
+      "source": "RequestProject/Archimedean/ComplexFibrePartitionDbar.lean",
+      "audit": false,
+      "path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-partition-dbar20261015T1056-1/TERMINAL.json",
+      "sha256": "dec2394cfb6d25bd0ac010b3b771009a3badf31c1e7c21eee7ed7ee35e141fb5",
+      "passed": true,
+      "source_sha256": "83cc31046ed6bf077f9f85b1b309b38d7c8ac4ed3ba81ef304f0afdf673147a9",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Archimedean/ComplexFibrePartitionDbar.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.8276411659899168,
+          "terminal": "2026-10-15T11:04:57.768178+00:00",
+          "log": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-partition-dbar20261015T1056-1/setup.log",
+          "log_sha256": "a08b5a395775b8dd0504f3b756af89a339afd5a1efdca611dd4d46633d9f53b8",
+          "stderr": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-partition-dbar20261015T1056-1/setup.stderr",
+          "stderr_sha256": "2948c1afe8485a60c8ee1978b3046814cca76a15f20444d79ae817d771b7a10f"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Archimedean.ComplexFibrePartitionDbar:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 7.887503367004683,
+          "terminal": "2026-10-15T11:05:07.467836+00:00",
+          "log": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-partition-dbar20261015T1056-1/compiler.log",
+          "log_sha256": "5d9d6cef9dffba8ec07c8c4868513ae572a82944ecec19a51c2bcc130db07842",
+          "stderr": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-partition-dbar20261015T1056-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T11:05:07.477768+00:00"
+    },
+    {
+      "source": "RequestProject/Archimedean/ComplexFibrePartitionDbarFocusedAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-partition-dbar20261015T1056-2/TERMINAL.json",
+      "sha256": "020a8875822240996edcda91a024bb46b89db0d8fe001938e6081450c31f0b9c",
+      "passed": true,
+      "source_sha256": "a9a0feb5dc5f9546bb50cbe20ed31ab4cbe8c9a3e072d0577041a9d21efd5929",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Archimedean/ComplexFibrePartitionDbarFocusedAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.912607288977597,
+          "terminal": "2026-10-15T11:05:09.682210+00:00",
+          "log": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-partition-dbar20261015T1056-2/setup.log",
+          "log_sha256": "0e8f5c2c4b279c10b3e9cad8e9e9c0b20168192c90e6d39356c9b06cc0f38264",
+          "stderr": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-partition-dbar20261015T1056-2/setup.stderr",
+          "stderr_sha256": "caeb3a1ef1197a25651e5fd7209ee6803de6dfbc8c9acd4d7cd96c8f7d91caa8"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-partition-dbar20261015T1056-2/setup.log",
+            "RequestProject/Archimedean/ComplexFibrePartitionDbarFocusedAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 6.162645475997124,
+          "terminal": "2026-10-15T11:05:19.108146+00:00",
+          "log": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-partition-dbar20261015T1056-2/compiler.log",
+          "log_sha256": "ed6bd4e5da204d53b792f0a4d2496fe8d7730713ed3e85f3d1e5051a6af09e6a",
+          "stderr": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-partition-dbar20261015T1056-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T11:05:19.111971+00:00"
+    },
+    {
+      "source": "RequestProject/Archimedean/ComplexFibreOpenLineFrameTransportCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-1/TERMINAL.json",
+      "sha256": "30699ba811dbf3e3ba7560b66ff158325fc0b027aa5fbde1ff2cbb9a0a82a217",
+      "passed": true,
+      "source_sha256": "7c688714a481fa5e9619da16d4abdd7d9310345d009f915c3a77742c6e3d6670",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Archimedean/ComplexFibreOpenLineFrameTransportCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.7015048559987918,
+          "terminal": "2026-10-15T11:11:23.732284+00:00",
+          "log": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-1/setup.log",
+          "log_sha256": "ed77f815403e8cd35928e3901ec7f6bfa9b28554322f55bc278059085158f209",
+          "stderr": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-1/setup.stderr",
+          "stderr_sha256": "9c402807822670dada2c250f6467a402a5bafaffc9280ec124e0bffef147d018"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Archimedean.ComplexFibreOpenLineFrameTransportCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 6.527367731003324,
+          "terminal": "2026-10-15T11:11:31.748523+00:00",
+          "log": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-1/compiler.log",
+          "log_sha256": "ec45de5391608254b2289d674e1eaea76979e62de66314465cee9ce85e9ffce1",
+          "stderr": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T11:11:31.760153+00:00"
+    },
+    {
+      "source": "RequestProject/Archimedean/ComplexFibreGlobalChartTests.lean",
+      "audit": false,
+      "path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-2/TERMINAL.json",
+      "sha256": "34893abbe41fe126c407c2d7f1c053da5a77a142151694cd561cf2073231fa4d",
+      "passed": true,
+      "source_sha256": "5b33fe25939df017b27aaa259e320bf76aa995391698d1cbe68ab8f3a8f11ce0",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Archimedean/ComplexFibreGlobalChartTests.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 2.115896025003167,
+          "terminal": "2026-10-15T11:11:34.183718+00:00",
+          "log": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-2/setup.log",
+          "log_sha256": "45dad7ad4e4dbfbb7e24be0a9aa5c7fdf5910e2dc4ab13e56e07f67b087f9665",
+          "stderr": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-2/setup.stderr",
+          "stderr_sha256": "3fddfddf1905e48238b15980d507cfa06c02cc80ce6ea120be767df921f5d684"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Archimedean.ComplexFibreGlobalChartTests:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 8.316442534996895,
+          "terminal": "2026-10-15T11:11:44.309286+00:00",
+          "log": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-2/compiler.log",
+          "log_sha256": "cfe232dd644a406c6d5f80fb603db51a08aca02b7f376cc239cdc08550561df6",
+          "stderr": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T11:11:44.319167+00:00"
+    },
+    {
+      "source": "RequestProject/Archimedean/ComplexFibreGlobalChartTestDecomposition.lean",
+      "audit": false,
+      "path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-3/TERMINAL.json",
+      "sha256": "d1f99dbf16a2a69a8dcc69ad91b35be93531fee624c60a6691d2b4cf85c35768",
+      "passed": true,
+      "source_sha256": "ac335b9a1a63c84bd24288c74e3771062ad1c2825d02fb3cae2658b24d405112",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Archimedean/ComplexFibreGlobalChartTestDecomposition.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.9052190349902958,
+          "terminal": "2026-10-15T11:11:46.509615+00:00",
+          "log": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-3/setup.log",
+          "log_sha256": "4f3553c5ccd65b193a27102eff8cb5138f5ec77154a76fc253b2c8ebee5b4fae",
+          "stderr": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-3/setup.stderr",
+          "stderr_sha256": "ba3a9669c80f9e828dc72b0938da484dc894fd63cdea0e3f256477ccc1d8c357"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Archimedean.ComplexFibreGlobalChartTestDecomposition:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 7.323220082995249,
+          "terminal": "2026-10-15T11:11:55.557413+00:00",
+          "log": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-3/compiler.log",
+          "log_sha256": "ce404a8ae540d1b9c3d7291616bf77ae8889478bbbee37a7deda01880dce9d42",
+          "stderr": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-3/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T11:11:55.569179+00:00"
+    },
+    {
+      "source": "RequestProject/Archimedean/ComplexFibreGlobalChartTestReconstructionFocusedAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-4/TERMINAL.json",
+      "sha256": "7ef48ca17911dcf5b7671916583b8184e95f3ab1c334be7ddaf1b11e88a86fb2",
+      "passed": true,
+      "source_sha256": "2c74705561e500e5a56a0071efd4edf16d51970c88fd22d5064a190f08825c53",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Archimedean/ComplexFibreGlobalChartTestReconstructionFocusedAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.968400104000466,
+          "terminal": "2026-10-15T11:11:57.850331+00:00",
+          "log": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-4/setup.log",
+          "log_sha256": "2201ad60058be0018cf51bbdc23b7cde07069e7abaf22d109013146da0d91f42",
+          "stderr": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-4/setup.stderr",
+          "stderr_sha256": "c8e9f21adbd68d7a0228c07e89ceb024f681c5fc42907b09792a35a03b3926bc"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-4/setup.log",
+            "RequestProject/Archimedean/ComplexFibreGlobalChartTestReconstructionFocusedAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 14.944584170996677,
+          "terminal": "2026-10-15T11:12:16.288569+00:00",
+          "log": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-4/compiler.log",
+          "log_sha256": "7ca17f3329e23e0afad82e67c692dce5962112591c444e68a87b1e920c52146b",
+          "stderr": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103-4/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T11:12:16.292466+00:00"
+    }
+  ],
+  "captured_runs": [
+    {
+      "path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-partition-dbar20261015T1056/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "58ac6ce547cdea41fd45e2d7c34946274319a00348be4f0d0eebd604fcbd8a55",
+      "session": 42975,
+      "release_evidence": {
+        "path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-partition-dbar20261015T1056/AUTOMATIC_POSTCHECK.json",
+        "sha256": "7ae5828ce16ac2e200cfffced76909ff0ecce69a0a6f7f4ab3792506e695e995",
+        "checked": "2026-10-15T11:05:19.142472+00:00",
+        "kind": "contemporaneous_automatic_terminal_postcheck"
+      }
+    },
+    {
+      "path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "4a076dbf61eade5369e1cd7a7a09c8c0e8d4ac482fd27d139a8e5352e44e9083",
+      "session": 75126,
+      "release_evidence": {
+        "path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction20261015T1103/AUTOMATIC_POSTCHECK.json",
+        "sha256": "f937ca917142876f588abb8af4d2f171f31391fcb7947b1c65ba097de30e8186",
+        "checked": "2026-10-15T11:12:16.319512+00:00",
+        "kind": "contemporaneous_automatic_terminal_postcheck"
+      }
+    }
+  ],
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Archimedean.complexFibrePartitionCoefficientTest_dbar_split",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Archimedean.complexFibreGlobalChartTest_dbar_coefficient_self",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Archimedean.complexFibreGlobalChartTest_partition_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Archimedean.complexFibreOpenLineDbar_globalChartTest_partition_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "path": "/workspace/shared/wentworth-jump-integration-20261013T1922/BINDING_ACTUAL_PARTITION_DBAR_20261015T1056.json",
+      "sha256": "e64db6307a89023f2758b93bc63dba563d97ec7da6a31baf8ed4f027fc6d3b33",
+      "configs": {
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+      },
+      "limits": {
+        "seconds": 180,
+        "virtual_memory_mib": 6500,
+        "threads": 1
+      },
+      "outer_launcher_sha256": "5fd426102a7e8023ca40c842a129562c7be78e6be728ba3b6dcc54e5cf5862b8"
+    },
+    {
+      "path": "/workspace/shared/wentworth-jump-integration-20261013T1922/BINDING_ACTUAL_CHART_TEST_RECONSTRUCTION_20261015T1103.json",
+      "sha256": "6ce4ca0bb0da69530cdde614fe2d289382e8abb34fc8de4b5c595c4197ee414d",
+      "configs": {
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+      },
+      "limits": {
+        "seconds": 180,
+        "virtual_memory_mib": 6500,
+        "threads": 1
+      },
+      "outer_launcher_sha256": "5fd426102a7e8023ca40c842a129562c7be78e6be728ba3b6dcc54e5cf5862b8"
+    }
+  ],
+  "current_source_closure": [
+    {
+      "path": "RequestProject/Archimedean/AffineChartCoordinate.lean",
+      "sha256": "28e370f5b5165e90b172c614d4b3887ad54324898394121fe8d552a6fa8eb235",
+      "git_blob_sha1": "aeae9a170612cb3f0deeecccf0c1cd7978e3f5f4",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/AffineComplexPoint.lean",
+      "sha256": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+      "git_blob_sha1": "a9b79b8d27055b812b03d96f7ffe10ca8bbbdcbf",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/AffineGeneratorPoint.lean",
+      "sha256": "ff961a7ca1f92b5f5e98273857a360a1602871acc2b495f9e0bc490f4501a982",
+      "git_blob_sha1": "df2571a36b56c4ce0b5277e51532410d5bb6acb2",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/AffinePointRestriction.lean",
+      "sha256": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+      "git_blob_sha1": "6ad3b0e7537a2ec941a92ddb78635c09652c5a57",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/AffinePointTensorTopology.lean",
+      "sha256": "6dd8379f97fc8b7cfada8747e6bde7efab2b43b3ad2699cf5c3abab65e4315a0",
+      "git_blob_sha1": "fd86d78cced8925e5ba434f6fa3cac7fe03e122f",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/AffineSchemeChartRestriction.lean",
+      "sha256": "600a4d374490a76bac4d0ec4f620b11ad5c00e12069bf5a0d91b91e8adf4bcda",
+      "git_blob_sha1": "a6e340d0fbd2204317b3d46271628c67010289b5",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/AffineSchemePoint.lean",
+      "sha256": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+      "git_blob_sha1": "93f83ade027f470fd9698cde571eceb54628cd05",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/AffineSectionPresentation.lean",
+      "sha256": "3d17055269e48ad5f3d48d811139d3746a5d68ce20d582e1d7b74f62c7f3b827",
+      "git_blob_sha1": "73d3af7a346571a00eb85a868c837ba65c6f6a48",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/AlgebraicFibres.lean",
+      "sha256": "a3601bd8d99487b21b4b3758501fc0ff972badf4248404a1cfceb87125d7582a",
+      "git_blob_sha1": "57fcf66a94e26952eec547b318bbe4230a9786d2",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartComplementaryWirtingerCovariance.lean",
+      "sha256": "acaca7b806500d279c58a5ce5195cd224f73f9bf61c4187465ca835a7c1e994d",
+      "git_blob_sha1": "0ca9e09d5f09e1862d63cfe845cbefad46656daa",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartCutoffEnergy.lean",
+      "sha256": "4dd019bd7e6b7551ad9c267d0dc7283232466b80c66b860745be463b99106972",
+      "git_blob_sha1": "7e2705e61336e24b1f45a7c41bfe8233bd1e7be3",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartDbarAdjoint.lean",
+      "sha256": "b66e8f14f22457bddbca841ef23260dbcc1f4bec705e89248ec3d47f7e55b96e",
+      "git_blob_sha1": "e9211340515929804cdf228bf066cb4babda3c07",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartDbarClosure.lean",
+      "sha256": "781bc863b5a3f2b76b05d7e89885855fd5d20907dacbbb56efb8ff726a1a768c",
+      "git_blob_sha1": "31e81e010199ece5ed3c4343335c51f635562969",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartDbarEnergy.lean",
+      "sha256": "0ff462ce85284595e363396e435e08629f84595d508216e1b7f6fd897d16d56a",
+      "git_blob_sha1": "12920661818dc25b60a46ed130edf264e59aff69",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartDbarTranslation.lean",
+      "sha256": "8bc6c0962085dec2197bb7778800d89160303707adf6ab1e079e70a724455c2a",
+      "git_blob_sha1": "e04641f56b123efc07c47c8054463568d3fcc6c9",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartForms.lean",
+      "sha256": "a8275b717dd334dd47a2573bd14a2dfa2be02afe8c848d7c7fb89509cf0f33fd",
+      "git_blob_sha1": "33f6fd77c9a0b1eefce778024f16e30052bf890f",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartFrameDbarCovariance.lean",
+      "sha256": "d4fc428f63c89f207ef66cfb83b3a791994d87c2a2bf09a508f73769240ee4b7",
+      "git_blob_sha1": "4959934ae626bb9e700e7cad15da912419b9ebd3",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartL2.lean",
+      "sha256": "e07e10ee2278afdc8140579555bd4b9752ba73fa05c82f2476f6382167875df4",
+      "git_blob_sha1": "f48d2cf2755ba7eba361f8e038f6829e3e733668",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartLineTransitions.lean",
+      "sha256": "86c2ace8af69fa6067779ef941f52a3e772f4e4f0c924843e4a41c042c5f5223",
+      "git_blob_sha1": "c3e2e4f427ed4cceddb8d0d006dde4f867046dcb",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartMetricEnergy.lean",
+      "sha256": "f3d84a468cb93fd566d8b5c2d4ee626d5d4c628168cb0925b376406bb546f44c",
+      "git_blob_sha1": "2a7449712d818b65cdd6b1a5b1a7a5c63bbf8fab",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartRellich.lean",
+      "sha256": "b60fcbdbec60a63ab8f91728220157ffc09be7a7e8615f62686063c31f991d76",
+      "git_blob_sha1": "9a171681a5f1e1aa6f00535e6ca3655fb5a9ae03",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartSmoothCompactLocalization.lean",
+      "sha256": "7c122f5df3ddc7323c6296cfbf52e17d69102a7945e69d2d4926ec3052043196",
+      "git_blob_sha1": "c7c9d301cec74194e87aac8e69a97e99f7c9d3bf",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartStokes.lean",
+      "sha256": "e6d15cd54dc27914f3a27002dd76ffa6dc11faebe8debd880d36d3dd6ae4942d",
+      "git_blob_sha1": "2cb290c3822a8111a778c214012b4ebe2ae7af2e",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartSupportedCoefficientTest.lean",
+      "sha256": "5e571b3326d0fcb26d3f3086ac3fd13ec50517e1a96253b99978aaa2802c9f0a",
+      "git_blob_sha1": "6bc0e955100b2c007781040f605098fa11848ea8",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartWirtinger.lean",
+      "sha256": "021b5dc64b9912fc3c24dde4f9599bec0ebf3233dcaec731391bec1d9b868e44",
+      "git_blob_sha1": "1c53cfcf17c942c31f2aec003acf1e9b67c3502f",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartWirtingerCovariance.lean",
+      "sha256": "0dd425da98f89ed8ac650c70b4f35c07123024cf031a4aad5ed2fab4a4449617",
+      "git_blob_sha1": "d3a27e994972371111e18464266f4bfe7b128fc4",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/CommonPrincipalChartTransition.lean",
+      "sha256": "8e241a96602581aa642e5983b583975a33939a2bd2e658deb30bb583a251a518",
+      "git_blob_sha1": "3b26eb21138023b1c8f74d9302846b578f579ae3",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/CommonPrincipalPoint.lean",
+      "sha256": "1dca17779abd3964064c04fba3f7ab2516b7ff4f724be2493bd661e7f8dcc83f",
+      "git_blob_sha1": "64e16c0b6c03b01fbe962b83e4158ead54fcc20a",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreAffinePoints.lean",
+      "sha256": "2d28ffd13c017bc64697fbb177faebd2e85b0d1a59d4154da1959317b28843b3",
+      "git_blob_sha1": "c8b5fba861f7132f71260bb6bd58f2f3041900c0",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreBoundedCoordinates.lean",
+      "sha256": "0e71bda25737e43de6275ddc4cf3239ef187cade7090e9f52b16b8a56395172a",
+      "git_blob_sha1": "0b1410f893316077d3381093e5bd1cfaadeaf891",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreChartSections.lean",
+      "sha256": "d65f53046cd18299c051797146d50861af6c7f017932d2819e440c2134132eb1",
+      "git_blob_sha1": "4c3b79946374a414a2f1b8808f61fa06acb8bd20",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreChartTensor.lean",
+      "sha256": "9734491d8fcb4629704c1a0c3c526de535972b561648dc6ce16e99606b640791",
+      "git_blob_sha1": "7fa0866669033ec6f63a415ef89c3021e88e0bfe",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreChartedSpace.lean",
+      "sha256": "319db8714d998a2d5a597d985afcf42d21e536f33d433aaf96ccb6cc9b4970bc",
+      "git_blob_sha1": "716b538d35b84192d70452cd5b398df4cd6441df",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreChosenChart.lean",
+      "sha256": "480bc64a27d952df077c9fe41c2225572f89bbde3291741043aa2b1803a69e0b",
+      "git_blob_sha1": "4095e6eeb557f839c935ce3dbd3ee598bfdd9731",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreCompact.lean",
+      "sha256": "af8a4c646ef02c04d499e19ab6055f856486f3e4a555f4991502193bcfc97d38",
+      "git_blob_sha1": "b3598a41b35d8c34a3268058cd9271598cdddca5",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreCoordinateOverlaps.lean",
+      "sha256": "8887b25e5744c4994b9b3717981adc6a20dd3718f4a391a5300d9c9d0a0d9907",
+      "git_blob_sha1": "dfa026e770bfa46fb298a90fd652718204d56a8c",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteFramePartition.lean",
+      "sha256": "146df5cf21863346c0106e36e7e0b8c187525b7f759403d7c58bb944528b5dc2",
+      "git_blob_sha1": "2c58dbf3ee057d674e7fd6f783662f6d7282a26c",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalChartTestDecomposition.lean",
+      "sha256": "ac335b9a1a63c84bd24288c74e3771062ad1c2825d02fb3cae2658b24d405112",
+      "git_blob_sha1": "e68aaf9e133ef2177ec3d1ea52daf695e0e31aaf",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalChartTestReconstructionFocusedAudit.lean",
+      "sha256": "2c74705561e500e5a56a0071efd4edf16d51970c88fd22d5064a190f08825c53",
+      "git_blob_sha1": "eb19d546db62389108ac19c8e509cd1a53f76cbc",
+      "remote_exact_unchanged": false,
+      "included_checked_update": true
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalChartTests.lean",
+      "sha256": "5b33fe25939df017b27aaa259e320bf76aa995391698d1cbe68ab8f3a8f11ce0",
+      "git_blob_sha1": "8e17484cceb6c787c12671895f6828021dee6505",
+      "remote_exact_unchanged": false,
+      "included_checked_update": true
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalLineDbar.lean",
+      "sha256": "488ee1a45c50cc5a9745db84e5b1fb365f55b019e45432cfe75127b39ee060cb",
+      "git_blob_sha1": "c9ba13f64d30b831f4537146567e70c8d75acdbf",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalTransitions.lean",
+      "sha256": "a7abda7f8d9fff81fc0e0c15b3199484387f72b6424918f3ff8ad90560ecf548",
+      "git_blob_sha1": "104da9c28145df2a64b0c453cbe7eed3fbe38091",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreHausdorff.lean",
+      "sha256": "23df1466f33bc85304ff2d2d449be3946428e0aab6361e7e136d5b7e452bdd2d",
+      "git_blob_sha1": "e073510ff41e6b3ed286555c252e060cbd727d38",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineDescentSheaves.lean",
+      "sha256": "49f0432fd38b8757a4313f4a53594e9833f564a487b09b2355e6350c9f407190",
+      "git_blob_sha1": "3107224d0a2accafcbc339167a6fbdbad1d85a1c",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineFrameCharts.lean",
+      "sha256": "552ea7e417178024be612bdf097513cb3769f6f6a26402015b3ae4d3870b59f9",
+      "git_blob_sha1": "71fbfb1ed4bc2da0a2b6a92584d1bb60d02f1d8d",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineFrameCoefficients.lean",
+      "sha256": "9ad96ec9bfe1383880ff02e6ba067f56c83b9df224d6b1aa3c856deca9173016",
+      "git_blob_sha1": "38b89c99a9ba37aae553ba78f2b97755f6d4401a",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricLocalBounds.lean",
+      "sha256": "859da8e831e5911b69829f05e00aec36e160a078ceb504bfaa6895005c921c01",
+      "git_blob_sha1": "96f93b418ad0e4b9877f48abd0275d0f1f431fc4",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLineTransitions.lean",
+      "sha256": "bb67ce34497c3b0db9cc38a2f2f5aa2d428c5fd54ad33d098b987c024cdeffef",
+      "git_blob_sha1": "b5eafd3ff7d71e2daa429b1cb06a71bf737425fc",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreLocalChart.lean",
+      "sha256": "1d288a0bb328782859450b42cc4c94d6b8e0478484b216ddc6e852f8e7a2a2b9",
+      "git_blob_sha1": "5a51a2cb2ab7b3cfdb83b6cabaf6259bba8d7707",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreOpenLineDbar.lean",
+      "sha256": "b9fbab8252158a2b22175b1c2e739ad05752ab63fe540f365d19b1fafe51ab78",
+      "git_blob_sha1": "aa3fc5ce74f8022cda9ebc1e8bd83d0735850edb",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreOpenLineDescent.lean",
+      "sha256": "165ec7b2bcbcbf65d562798dd2a6bd2633c3b4f0cbf9b73e4f808e2b28c263de",
+      "git_blob_sha1": "6e2ddec7001cb368d80e22226353d6379c799c58",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreOpenLineFrameTransportCore.lean",
+      "sha256": "7c688714a481fa5e9619da16d4abdd7d9310345d009f915c3a77742c6e3d6670",
+      "git_blob_sha1": "8cb81d739819040eddcca497514248c9feb8e95b",
+      "remote_exact_unchanged": false,
+      "included_checked_update": true
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionChartSupport.lean",
+      "sha256": "8b55481544a67e8215fa5e02ce4635c0bed60aa60e81dff0f72fe837bce131e1",
+      "git_blob_sha1": "caf053033f3d2afa89dfb9f3abe2eb069df621d6",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionCoefficientTest.lean",
+      "sha256": "5146fa9938aeef50de5b49b4d133cddb81add453ac2e84aefd2df74a89571ebc",
+      "git_blob_sha1": "b093da1d8b624a16171b0931bde2b0e35a54bcf8",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionDbar.lean",
+      "sha256": "83cc31046ed6bf077f9f85b1b309b38d7c8ac4ed3ba81ef304f0afdf673147a9",
+      "git_blob_sha1": "b4b0dcce236c053c81082e48a0798902827fbf22",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionDbarFocusedAudit.lean",
+      "sha256": "a9a0feb5dc5f9546bb50cbe20ed31ab4cbe8c9a3e072d0577041a9d21efd5929",
+      "git_blob_sha1": "aabf0e8ab3e74e5817cc0b4a12aef2136b843859",
+      "remote_exact_unchanged": false,
+      "included_checked_update": true
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibrePointLineTransitions.lean",
+      "sha256": "3adfb19c58d65144844483ed94eff45dd87e040b226916937fc13e3e04f2ca2a",
+      "git_blob_sha1": "58b9c304f32a6a2bb4cfb3d821ee297b48597e4c",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibrePointTopology.lean",
+      "sha256": "00e7e37db2e8be993b1c7b0810e594f33ecfd88fbf1225e832732774628432f3",
+      "git_blob_sha1": "c988f9a49fc241c112dde753bb66097196895c95",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreRegularChart.lean",
+      "sha256": "a4b3e1ff4b1a97986f4966930999ed714f78262bff9909a7f285b9db73ecf2a2",
+      "git_blob_sha1": "1c84859b4931a1bbe0ce2207a2b8b96e03bf239e",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothLineDescent.lean",
+      "sha256": "a1b5f96e32ce500e97d26b3daba81f371bcc0b9435a9262b818b50802c167856",
+      "git_blob_sha1": "4ae06ad1a0808d5d1bdefe1118d46b6d80ed891c",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothLineMetric.lean",
+      "sha256": "4d0c00cea6e7aa4621ca567300d0b5b6114c573b937839b0c6bed83ef749330d",
+      "git_blob_sha1": "683956c7b41d8f3bb1243926f1289a8f9efb0bf7",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothPartitions.lean",
+      "sha256": "1458736f439f8197313e9fde048f7548cbd9365f57b0fd1eeb95fe06113df4ac",
+      "git_blob_sha1": "f510b16d49c09ee0b5d4c9e79f48c87f32f4af6b",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothPresentation.lean",
+      "sha256": "2143c902b890fc2a15c6817b5800ec9795eeeaf764173b7cca11b2b3de469490",
+      "git_blob_sha1": "06866a6d7aa0698805cbe2ac2a5860d7210c2474",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreSupportedLineExtension.lean",
+      "sha256": "a2e50f14c99d14dea4ea1f6061a5fba5d8a8ee4dcf604aa8fd5f702e64454941",
+      "git_blob_sha1": "c643649f63f3a13f9ab7e27e42d7739e739757b0",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/GlobalPointAffineTopology.lean",
+      "sha256": "a6395d5a5ce901ba609b6a72054ebb45f7a4b2f53d5b1a7d167e501798ffc8d4",
+      "git_blob_sha1": "e2f1fb281d688635dd9fd5b78bbe0b1f8849740a",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/GlobalPointHausdorff.lean",
+      "sha256": "7dc03b5dd3d2d36606a873a7a3f6caabc496a01290ab3e121a6b10e47c0fa555",
+      "git_blob_sha1": "e2d7efe234360583ef1158231d27bea7d12c3b5c",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/GlobalSchemePoint.lean",
+      "sha256": "d602d9ba7ae7dc6af0aa2ab8b8b319f7058ce54c6d1afa6eda6885a429ef2a93",
+      "git_blob_sha1": "2c2880597d64672f6970d743e6fdd8638bb1eef5",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ImplicitZeroSliceChart.lean",
+      "sha256": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+      "git_blob_sha1": "1f4550abe3923d5a416165273f2bfdccb495e9ff",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/FrechetKolmogorov.lean",
+      "sha256": "7346c29a1ed4f6344a4d4b0557956a2357ca68fe63a346ff1c85194ea808343c",
+      "git_blob_sha1": "8d8232b217d535f37157b2a90dcc1b3a66938742",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/LpTranslation.lean",
+      "sha256": "dac6d3f15b5131cc6db4b619245f6a4b49ef6f36d9bf87369fb3432da7c98a4d",
+      "git_blob_sha1": "7a5f56a75159d5b12df127177f27e292a7ecd7a3",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/PoincareInequality.lean",
+      "sha256": "fc9d275497ce5998e3fddcb831a55d5678ff13e3e7f7a9a1ba10fe4ab8b859ea",
+      "git_blob_sha1": "7c7b009555890157ad9f4e7e7d5b0ab0627f8913",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/Translation.lean",
+      "sha256": "4f063d469329fab9d1c0d2c37b82130a618f0e1639252e1a4402212f31a43583",
+      "git_blob_sha1": "b46c5feeedee936453009c490d1afea816fd11cd",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/OriginalCurveSectionGeneration.lean",
+      "sha256": "39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8",
+      "git_blob_sha1": "ed4faf9c879fbd14fdb137ba82c486748b509e06",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/PolynomialComplementImplicit.lean",
+      "sha256": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+      "git_blob_sha1": "e9998a4654ab23541958fa4100d76787035e110a",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/PolynomialDerivative.lean",
+      "sha256": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+      "git_blob_sha1": "a431104b2027cbf783a89935c721e093e15125e6",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/PolynomialJacobian.lean",
+      "sha256": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+      "git_blob_sha1": "7490c2b8a212710f84485e43321d4539d24e898f",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/PolynomialZeroLocusChart.lean",
+      "sha256": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+      "git_blob_sha1": "5f660c2649e2513ec3ec28626b6b042e4045dbc5",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/PresentationComplement.lean",
+      "sha256": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+      "git_blob_sha1": "d74c03a1e973742db8072336a6d612b0a739c889",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/PresentationPointHomeomorph.lean",
+      "sha256": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+      "git_blob_sha1": "fb64d04e94e32f936bb1e941952b76d512fe3584",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/PrincipalAffinePointEquiv.lean",
+      "sha256": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+      "git_blob_sha1": "e384aefb11fc95c21c4df34dc79446fa70b3a2dc",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/PrincipalAffinePoints.lean",
+      "sha256": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7",
+      "git_blob_sha1": "551d4abc10dcbea9b82207fd1bf295721f958b35",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/PrincipalChartAnalytic.lean",
+      "sha256": "cb3c1d99a53e84295f0c1f4c3bdc1727918dc66c4f5828d17fbbfb786caa3542",
+      "git_blob_sha1": "a6667661ddc77f54844d4d8dc055fd0308f3328d",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean",
+      "sha256": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+      "git_blob_sha1": "f8e5684fa24dc85b6b85ae472689f7d7838ce2c0",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/ProjectiveSectionGeneration.lean",
+      "sha256": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+      "git_blob_sha1": "7ac0829edbeefd9a3e362dd8b236c14e02797c77",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/SmoothAffinePointPresentation.lean",
+      "sha256": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+      "git_blob_sha1": "793df3d0c0e7b78b276bca303ac16a608a5098b5",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/SmoothAffinePresentation.lean",
+      "sha256": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+      "git_blob_sha1": "6562217566c3f89d6de57ba09c16aeb1849501e8",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Archimedean/TestFunctionDerivative.lean",
+      "sha256": "d5dea392d6f62ea73001a5e29345732e263a766bcace4d4de89fa461757abc90",
+      "git_blob_sha1": "99a26acc04a6384c7e3bbbb340b80292773a68e3",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/OpenRestriction.lean",
+      "sha256": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+      "git_blob_sha1": "9ab537377c17cf834a372bfba5842d01c92e64bc",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartCharts.lean",
+      "sha256": "beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81",
+      "git_blob_sha1": "2811d49262a1d1dfe495d413adf41a58c5bc1a6f",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartGluing.lean",
+      "sha256": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9",
+      "git_blob_sha1": "1aa7668d4c798247a1f558dc3a3329f4c8a704d4",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartMorphisms.lean",
+      "sha256": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c",
+      "git_blob_sha1": "e3eff11dc780f050a0e28060069ccd988ebbfa3f",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/BasicSectionLocalization.lean",
+      "sha256": "1ff8a432f6ebf81b6e71a328fa33cad5f32bbecbec73319bf69009d16349d1e5",
+      "git_blob_sha1": "c7e7a2453f45aa5d7f855d772f91d8a6c0edee1e",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/CoordinateFrame.lean",
+      "sha256": "9a3f46662810f82ec48f6e40bb332dcd8a762ee82b070360339053cf7bc54d85",
+      "git_blob_sha1": "be054af2331ed7f608637468ece8cc3c6d746470",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/CoordinateOverlap.lean",
+      "sha256": "ce8bd2c3e44b095b1bda96f8113a04a74b1e5afa86aeb79f114c86b459ca3747",
+      "git_blob_sha1": "7ba57cc7df6bfc178922c81b4049efdeca3015e2",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/CoordinateRatios.lean",
+      "sha256": "bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650",
+      "git_blob_sha1": "b871e181b44d7a24dd70823b03bc79d0da6b73bb",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+      "sha256": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68",
+      "git_blob_sha1": "248ebfeda6dc5ee305dee4809e19514bfd0a1caf",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/FiniteChartTrivial.lean",
+      "sha256": "377e6c28c439c785e7172389ad4bdbe8a8e48e6c266fb5b753c3e03a77075be6",
+      "git_blob_sha1": "201aa5a9f2f8bb341d3ab003f2180d67fb57b3b0",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/IntersectionFrame.lean",
+      "sha256": "50691c6e4caa9de85a3904610fcf8979746023481f507368b5aa989dc831340b",
+      "git_blob_sha1": "ac3353c28a5e532bdceabc8bdea7e8ea04aa41a7",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/LocalizationRestriction.lean",
+      "sha256": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076",
+      "git_blob_sha1": "9bf525452c07438f16b6c24f17b3d1d939048327",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/LocalizedDegree.lean",
+      "sha256": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b",
+      "git_blob_sha1": "b08827ad03c16489b30e06c2d66e5aea66163a64",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/PNTwist.lean",
+      "sha256": "1dca2630ec3483dae564720a04dfa65d0638a1a9149efdaf20151cf0815d3540",
+      "git_blob_sha1": "24904f883cc2359c2fda91cf57c69368d8f3efe7",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/FreeSheafSections.lean",
+      "sha256": "e820db61bffd74e0c8af4360e380d0f760e0adabdd2b0b2b180aba203bda935a",
+      "git_blob_sha1": "a52814d8a2cc3366adc411bcfd0204dedd55557b",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/LineCoordinates.lean",
+      "sha256": "1dd892937e742a779ddd6bc0b29ece4db59e020e400d03ae735181966dee5eb5",
+      "git_blob_sha1": "7a8cbc789e5f2447c637b6fec977246405766e3e",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/LineTransitionIdentities.lean",
+      "sha256": "b8e0ef692866d11da23828630af16177b0975fa42300e8d16377c5ba0e470876",
+      "git_blob_sha1": "d6e58c8901b36335ba1d6f6ed7be386ce3d9eb5c",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/LocalLineFramesCore.lean",
+      "sha256": "96326951ce717d6ab7ed289a8fc05e8ef5d05a4f28b682793fc2fbc57c7c390d",
+      "git_blob_sha1": "f22b83516160c8d8dab8e916ae6ade4d401be3a1",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ModuleLineCoordinatesCore.lean",
+      "sha256": "0b59690bec6c241c655c66b6bd95644e4c59eb9bdfb9adeb1db8efedc2ab32b6",
+      "git_blob_sha1": "bf7d299795e1ce5d537b4eb7cf1b20b0a0782bb0",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ModuleRankFramesCore.lean",
+      "sha256": "6eaed99d91021c9e7b638e4e54d0febd316ad963bffe7a09fb1f88cbbef2bf91",
+      "git_blob_sha1": "4ee00db03f68ed1dae71ae942898c184ff56a4e4",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ProjectiveCanonicalLineCore.lean",
+      "sha256": "6d42681e645dcc264dd576327b02275514d8d7354183884ac670fba603638d6a",
+      "git_blob_sha1": "733280926b5d46a616c1bac17766fd8d55b364e1",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/PullbackLocalFrames.lean",
+      "sha256": "8d019a724cf1ce7ece3b4a500e48b542015b4a777151c7975bb709ddc593fc8a",
+      "git_blob_sha1": "1dbca299156972430ff7dacf6677b9e6c7ff733a",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/PullbackLocalFramesCore.lean",
+      "sha256": "6b0a6f8725cc811732dac6f9ab3bb86066192a33267dda19afc8309e1228ea57",
+      "git_blob_sha1": "c9c45b1c8f0e534fd0fd5f4850c8147c105b9831",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a",
+      "git_blob_sha1": "fdf56442e927983544d604d460014213dc137d5d",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Round4E/GradedPieces.lean",
+      "sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+      "git_blob_sha1": "c649c9c3ee987d52cade4b6ac975e631fe06e7e9",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Round4E/ProjectiveCurve.lean",
+      "sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+      "git_blob_sha1": "469c47b92927df902d12029d6840804be5223320",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+      "git_blob_sha1": "9696ddfe7cb3d69ac5c094b964b275d11980ea44",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    },
+    {
+      "path": "RequestProject/TwistGeneration/CoordinateBasicOpen.lean",
+      "sha256": "94216096e436a5801bb583d36495efd0a7af3912966f3f8eddd4bd8e19801846",
+      "git_blob_sha1": "2fb5a9d5f3b18b7747a74b25878903cdb5bcd3fe",
+      "remote_exact_unchanged": true,
+      "included_checked_update": false
+    }
+  ],
+  "source_count": 115,
+  "remote_exact_unchanged": 111,
+  "checked_updates": 4,
+  "declaration_boundary": {
+    "status": "SOURCE_ONLY_EXACT_DECLARATION_BOUNDARY",
+    "original": {
+      "path": "/workspace/shared/published-source-recovery-20261013T1806/Wentworth/RequestProject/Archimedean/ComplexFibreOpenLineLocalDolbeault.lean",
+      "sha256": "d0f931469e34d1a2f84dbca75540aa9e90e0c18b4119fb35dd69d957374a21b7",
+      "bytes": 11635
+    },
+    "core_candidate": {
+      "path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction-preflight-20261015T1057/ComplexFibreOpenLineFrameTransportCore.candidate01.lean",
+      "sha256": "7c688714a481fa5e9619da16d4abdd7d9310345d009f915c3a77742c6e3d6670",
+      "bytes": 3281
+    },
+    "facade_candidate": {
+      "path": "/workspace/shared/wentworth-jump-integration-20261013T1922/verification/actual-chart-test-reconstruction-preflight-20261015T1057/ComplexFibreOpenLineLocalDolbeault.compatibility01.lean",
+      "sha256": "02672dd541517364142d233146bdb8ed10ba23ba91e33d7237f76724974d60ad",
+      "bytes": 9539
+    },
+    "original_declarations": 7,
+    "moved_exact": 1,
+    "retained_exact": 6,
+    "matrix": [
+      {
+        "name": "ArithCoh.Archimedean.complexFibreOpenLine01_reconstruct",
+        "sha256": "3e7437825fbeb4432d9d057c17fd45ebd8f9f5f9f059620822ccf10058ac3e5f",
+        "bytes": 549,
+        "original_lines": [
+          39,
+          50
+        ],
+        "candidate_lines": [
+          39,
+          50
+        ],
+        "destination": "uncompiled_compatibility_facade_candidate",
+        "mathematical_bytes_exact": true
+      },
+      {
+        "name": "ArithCoh.Archimedean.complexFibreOpenLine01_exists_smoothCoefficient",
+        "sha256": "362d9a0caedfb16eeb7a1194e9137d52453ca5256b6714b5a21d976fcc6e66d4",
+        "bytes": 650,
+        "original_lines": [
+          54,
+          65
+        ],
+        "candidate_lines": [
+          54,
+          65
+        ],
+        "destination": "uncompiled_compatibility_facade_candidate",
+        "mathematical_bytes_exact": true
+      },
+      {
+        "name": "ArithCoh.Archimedean.complexFibreOpenLine01_exists_frameLocalPotential",
+        "sha256": "74c0ac6ceec03dcf089f902b3814291747d8ca49aba2e35a621eee1f0886ff18",
+        "bytes": 1030,
+        "original_lines": [
+          69,
+          87
+        ],
+        "candidate_lines": [
+          69,
+          87
+        ],
+        "destination": "uncompiled_compatibility_facade_candidate",
+        "mathematical_bytes_exact": true
+      },
+      {
+        "name": "ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame",
+        "sha256": "42df22451dbeb53e11257ab739ce16e200b6c31d0461354dea8087a6618c5e41",
+        "bytes": 1887,
+        "original_lines": [
+          92,
+          124
+        ],
+        "candidate_lines": [
+          35,
+          67
+        ],
+        "destination": "proposed_core_gate_candidate",
+        "mathematical_bytes_exact": true
+      },
+      {
+        "name": "ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame_dbar_apply",
+        "sha256": "071a1f67a3eb55976bc5517c55cbdf6d57ffe3852f59087bb36a8553246af9fa",
+        "bytes": 1512,
+        "original_lines": [
+          128,
+          153
+        ],
+        "candidate_lines": [
+          91,
+          116
+        ],
+        "destination": "uncompiled_compatibility_facade_candidate",
+        "mathematical_bytes_exact": true
+      },
+      {
+        "name": "ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame_dbar_eq",
+        "sha256": "a3bca67572f28e74a554dba5c07662f60fe8b9b1a56f4451c0f50db44e8ec026",
+        "bytes": 1273,
+        "original_lines": [
+          157,
+          176
+        ],
+        "candidate_lines": [
+          120,
+          139
+        ],
+        "destination": "uncompiled_compatibility_facade_candidate",
+        "mathematical_bytes_exact": true
+      },
+      {
+        "name": "ArithCoh.Archimedean.complexFibreOpenLineDbar_locally_surjective",
+        "sha256": "488f52b6208796ac87df84c426c09a988ebce968ad9de67cf0c9ed8d0b20e7db",
+        "bytes": 2147,
+        "original_lines": [
+          181,
+          224
+        ],
+        "candidate_lines": [
+          144,
+          187
+        ],
+        "destination": "uncompiled_compatibility_facade_candidate",
+        "mathematical_bytes_exact": true
+      }
+    ],
+    "core_imports": [
+      "RequestProject.Archimedean.ComplexFibreOpenLineDbar"
+    ],
+    "facade_imports": [
+      "RequestProject.Archimedean.ComplexFibreOpenLineFrameTransportCore",
+      "RequestProject.Archimedean.ChartLocalDolbeaultSolvability"
+    ],
+    "preserved_context": "Exact original section/open commands, K/C/sigma/hSmooth/L variables and actual carrier topology expression. Only the new core local topology instance name changes to avoid collision with the retained facade instance.",
+    "core_topology_instance": "openLineFrameTransportCorePointTopology",
+    "facade_topology_instance": "openLineLocalDolbeaultPointTopology",
+    "facade_scope": "Compatibility candidate only. Retains original Cauchy/local-solvability imports and six original theorem bodies; reexports the moved definition. Excluded from the bounded reconstruction proof gate. It has no current compiler acceptance.",
+    "global_chart_test_import_change": {
+      "original_import": "RequestProject.Archimedean.ComplexFibreOpenLineLocalDolbeault",
+      "replacement_import": "RequestProject.Archimedean.ComplexFibreOpenLineFrameTransportCore",
+      "only_header_change": true,
+      "unchanged_mathematical_body_sha256": "3d8d1777ac8268a45378a326096515d9874782585c91e579b20e0122c1c4ee92"
+    },
+    "precise_uses": [
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreGlobalChartTests",
+        "line": 132,
+        "kind": "definition call",
+        "name": "complexFibreOpenLineZeroFromFrame"
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexFibreGlobalChartTests",
+        "line": 152,
+        "kind": "simp unfolding",
+        "name": "complexFibreOpenLineZeroFromFrame"
+      }
+    ],
+    "semantic_dependency_evidence": "The extracted definition references actual frame chart/coefficient definitions, analyticOnNhd smoothness and comp_transport cocycle, all reachable from the accepted OpenLineDbar header. No exists_frameLocalPotential, local_surjective or Cauchy declaration occurs in this definition or GlobalChartTests."
+  },
+  "compatibility_facade": {
+    "path": "RequestProject/Archimedean/ComplexFibreOpenLineLocalDolbeault.lean",
+    "preimage_sha256": "d0f931469e34d1a2f84dbca75540aa9e90e0c18b4119fb35dd69d957374a21b7",
+    "reviewed_candidate_sha256": "02672dd541517364142d233146bdb8ed10ba23ba91e33d7237f76724974d60ad",
+    "publication_sha256": "19d65ed9860bc459438e2a8d9449bf8f2cfebe8cfe85cb9f4f63483351bab8c3",
+    "publication_header_diff_sha256": "e69ccd618933bdfd00125677560d0f601a53728306175a71768c34388d4ce772",
+    "explicitly_uncompiled": true,
+    "six_remaining_mathematical_bodies_exact": true,
+    "all_original_direct_imports_preserved": true,
+    "no_staging_or_compilation": true
+  },
+  "consumer_export_disclosure": {
+    "module": "ComplexFibreGlobalChartTests",
+    "disclosure": "Trimming its import to the exact core deliberately stops reexporting unrelated Cauchy/local-solvability imports and the six retained local-solvability theorems. Clients that need them must explicitly import the preserved local-Dolbeault facade. No claim that every later original consumer is currently compiled.",
+    "retained_six": [
+      "ArithCoh.Archimedean.complexFibreOpenLine01_reconstruct",
+      "ArithCoh.Archimedean.complexFibreOpenLine01_exists_smoothCoefficient",
+      "ArithCoh.Archimedean.complexFibreOpenLine01_exists_frameLocalPotential",
+      "ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame_dbar_apply",
+      "ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame_dbar_eq",
+      "ArithCoh.Archimedean.complexFibreOpenLineDbar_locally_surjective"
+    ]
+  },
+  "historical_caveats": [
+    "The extracted original definition was named in the successful original seven-target local-Dolbeault audit with standard axioms. Its new core module is uncompiled.",
+    "The original GlobalChartTests receipt records success without an exact source hash. Later input inventories bind source bytes, but these are not a current or exact source-bound producer proof receipt.",
+    "GlobalChartTestDecomposition has preserved source/input evidence but no own successful exact-source terminal located in the pinned1389-JSON search. Its unchanged authored proof must pass a new bounded gate.",
+    "Source preservation and exact statement/body hashes are not compiler qualification."
+  ],
+  "leibniz_historical_evidence": {
+    "kernel_receipt": {
+      "path": "/workspace/shared/published-source-recovery-20261013T1806/Wentworth/docs/DRR_LINE_DBAR_2026-10-08.verification.json",
+      "sha256": "7ead47538ff98c633a844f643e3df1eca75edf0e89b36d3a045ead2d785af921",
+      "bytes": 20924
+    },
+    "kernel_audit_source": {
+      "path": "/workspace/shared/published-source-recovery-20261013T1806/Wentworth/RequestProject/Archimedean/ComplexFibreLineDbarEnergyAudit.lean",
+      "sha256": "b4ec6163bc77cb87b2eeb04026442c984a4f846460111b7f619bfb5c7d2920fe",
+      "bytes": 2269
+    },
+    "kernel_log": {
+      "path": "/workspace/shared/published-source-recovery-20261013T1806/Wentworth/docs/DRR_LINE_DBAR_2026-10-08.focused-check.txt",
+      "sha256": "ce38e230d009dad8344721975afcef2a00910abee2e99de966b631ea23f0c3ae",
+      "bytes": 19271
+    },
+    "source_hash_matches": true,
+    "configs_match_current": true,
+    "module_kernel_checked_declaration_count": 24,
+    "full_historical_audit_declaration_count": 54,
+    "historical_audit_axioms": "[propext, Quot.sound, Classical.choice]",
+    "historical_exit": 0,
+    "historical_jobs": 8159,
+    "historical_environment": {
+      "LAKE_OVERRIDE_LEAN": "true",
+      "LEAN_SYSROOT": "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain"
+    },
+    "historical_compiler_execution_chain": {
+      "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+      "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain/bin/lean": "595a77bc244129a9813321373d0004090e89d9c9332dd7a96c459741ddfe56d8",
+      "/private/tmp/parshin-sparkie-merge-prep/compile-runtime/lean": "49a2c594bab8b8c0d453aa72094c98d61f7d36890b0b9b9230bc14b7520ac046"
+    },
+    "exact_successful_single_producer_record": {
+      "receipt": {
+        "path": "/workspace/shared/published-source-recovery-20261013T1806/Wentworth/docs/verification/analytic-heat-trace-20261010.json",
+        "sha256": "75e48408750053edaf57772820f36d0ec6f25650d3914546ebeacfbb5913d2e1",
+        "bytes": 415908
+      },
+      "source_hash_occurs": true,
+      "status": null,
+      "exit_code": null,
+      "command": null,
+      "kernel_module_count": null,
+      "direct_checks": [
+        {
+          "location": "/analytic_acceptances/142",
+          "record": {
+            "module": "RequestProject.Archimedean.ComplexFibrePartitionDbar",
+            "source_sha256": "83cc31046ed6bf077f9f85b1b309b38d7c8ac4ed3ba81ef304f0afdf673147a9",
+            "exit_code": 0,
+            "seconds": 5.779835172000276,
+            "finished_at_utc": "2026-10-10T09:35:22.143542+00:00",
+            "memory_mb": 6500,
+            "threads": 1,
+            "timeout_seconds": 180,
+            "record_kind": "successful_json_receipt",
+            "relative_path": "RequestProject/Archimedean/ComplexFibrePartitionDbar.lean",
+            "git_blob_sha1": "b4b0dcce236c053c81082e48a0798902827fbf22",
+            "published_base": true,
+            "project_imports": [
+              "RequestProject.Archimedean.ComplexFibrePartitionCoefficientTest"
+            ],
+            "log": "",
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ]
+    },
+    "caveats": [
+      "The broad original audit used 8159 Lake jobs and a different historical wrapper chain/environment. It is provenance only, never a current resource exception.",
+      "The separate exact-source producer acceptance records 180 seconds, 6500 MiB and one thread, with empty-log digest but no archived per-run log path in that summary.",
+      "The current accepted import closure deliberately includes declaration-preserving donor cores and the accepted PullbackLocalFrames and LineCoordinates compatibility facades. It is not claimed byte-identical to the broad historical input closure.",
+      "No compiler qualification or proof run has been performed for this new candidate/audit."
+    ]
+  },
+  "physical_limitations": [
+    "Original actual ComplexRationalPoint carrier and its accepted topology, actual selected line-frame charts and full-overlap coefficients; K/number-field, C/projective-flat, sigma and explicit generic relative smoothness remain.",
+    "Exact original source signature takes an analytic open V contained in a frame source and an explicitly supplied globally smooth scalar u. No local solver or new local-solvability hypothesis is inserted.",
+    "Global chart tests use original supported extension and true frame coefficients; the reconstruction sums the actual partition-weighted coefficient tests to the original section. Applying the same original complex-linear line dbar yields the finite-sum boundary equality.",
+    "No area density, prescribed metric, Hilbert/weak global domain or Green/RQ/determinant premise is added or discharged. The later scalar adjoint/physical consumers still require their separate unit metric, area and closed-domain joins.",
+    "The original real-linear anti-complex one-form and half-normalized Wirtinger conventions are preserved."
+  ],
+  "no_artifact_acquisition_or_Cauchy_recovery": true,
+  "no_whole_branch_claim": true,
+  "created": "2026-10-15T11:18:16.662465+00:00"
+}

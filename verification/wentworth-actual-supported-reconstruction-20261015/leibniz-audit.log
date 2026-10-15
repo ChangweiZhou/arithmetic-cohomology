@@ -1,0 +1,12 @@
+@ArithCoh.Archimedean.complexFibrePartitionCoefficientTest_dbar_split : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L) (i : ↥P.frames)
+  (f : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)),
+  (ArithCoh.Archimedean.chartDbar (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L ↑i))
+      (ArithCoh.Archimedean.complexFibrePartitionCoefficientTest C σ hSmooth L P i f) =
+    ArithCoh.Archimedean.complexFibrePartitionDbarTest C σ hSmooth L P i f +
+      ArithCoh.Archimedean.complexFibrePartitionDbarErrorTest C σ hSmooth L P i f
+'ArithCoh.Archimedean.complexFibrePartitionCoefficientTest_dbar_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

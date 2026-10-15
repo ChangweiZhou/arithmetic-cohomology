@@ -1,0 +1,53 @@
+@ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              (V : ArithCoh.Archimedean.ComplexFibreAnalyticOpen C σ) →
+                (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) →
+                  ↑V ⊆ (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).source →
+                    (u : ℂ → ℂ) →
+                      ContDiff ℝ (↑⊤) u →
+                        ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L V)
+'ArithCoh.Archimedean.complexFibreOpenLineZeroFromFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreGlobalChartTest_dbar_coefficient_self : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (t : TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤) (z : ℂ)
+  (hz : z ∈ (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).target),
+  (↑((ArithCoh.Archimedean.complexFibreOpenLineDbar C σ hSmooth L ⊤)
+            (ArithCoh.Archimedean.complexFibreGlobalChartTest C σ hSmooth L i t))
+        i ⟨z, ⋯⟩)
+      1 =
+    ArithCoh.Archimedean.localDbar (⇑t) z
+'ArithCoh.Archimedean.complexFibreGlobalChartTest_dbar_coefficient_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreGlobalChartTest_partition_sum : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (f : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)),
+  ∑ i,
+      ArithCoh.Archimedean.complexFibreGlobalChartTest C σ hSmooth L (↑i)
+        (ArithCoh.Archimedean.complexFibrePartitionCoefficientTest C σ hSmooth L P i f) =
+    f
+'ArithCoh.Archimedean.complexFibreGlobalChartTest_partition_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreOpenLineDbar_globalChartTest_partition_sum : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (f : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)),
+  ∑ i,
+      (ArithCoh.Archimedean.complexFibreOpenLineDbar C σ hSmooth L ⊤)
+        (ArithCoh.Archimedean.complexFibreGlobalChartTest C σ hSmooth L (↑i)
+          (ArithCoh.Archimedean.complexFibrePartitionCoefficientTest C σ hSmooth L P i f)) =
+    (ArithCoh.Archimedean.complexFibreOpenLineDbar C σ hSmooth L ⊤) f
+'ArithCoh.Archimedean.complexFibreOpenLineDbar_globalChartTest_partition_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

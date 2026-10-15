@@ -1,6 +1,6 @@
 module
 
-public import RequestProject.Archimedean.ComplexFibreOpenLineLocalDolbeault
+public import RequestProject.Archimedean.ComplexFibreOpenLineFrameTransportCore
 public import RequestProject.Archimedean.ComplexFibreSupportedLineExtension
 public import RequestProject.Archimedean.ComplexFibreLineMetricLocalBounds
 public import RequestProject.Archimedean.ComplexFibreHausdorff

@@ -1,7 +1,15 @@
 module
 
 public import RequestProject.Archimedean.ComplexFibreOpenLineDbar
+
+public import RequestProject.Archimedean.ComplexFibreOpenLineFrameTransportCore
 public import RequestProject.Archimedean.ChartLocalDolbeaultSolvability
+
+/- Compatibility facade: this complete module is explicitly uncompiled.
+Only complexFibreOpenLineZeroFromFrame is checked in its imported narrow core.
+The six remaining local-solvability theorem bodies, original direct imports
+and historical mathematical prose are retained; their current compilation
+and local-solvability scope are not established by this packet. -/
 
 /-!
 # Local solvability on arbitrary actual analytic opens
@@ -85,43 +93,6 @@ theorem complexFibreOpenLine01_exists_frameLocalPotential
   rw [complexFibreOpenLine01_reconstruct C σ hSmooth L Ω α i ⟨w, hball hw⟩]
   change localDbar u w • dbarz = _
   rw [hdu hw, haα ⟨w, hball hw⟩]
-
-/-- A scalar function in one actual frame defines a genuine smooth descent
-section on any analytic open contained in that frame-chart's physical source.
-Its coefficient in frame `j` is literally `g_ji * (u ∘ T_ji)`. -/
-def complexFibreOpenLineZeroFromFrame
-    (V : ComplexFibreAnalyticOpen C σ) (i : ComplexFibreLineFrameChartIndex C σ L)
-    (hV : (V : Set _) ⊆ (complexFibreLineFrameChart C σ hSmooth L i).source)
-    (u : ℂ → ℂ) (hu : ContDiff ℝ ∞ u) :
-    complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L V := by
-  let φ := complexFibreLineFrameChart C σ hSmooth L
-  let ψ := complexFibreOpenLineFrameChart C σ hSmooth L V
-  let g := complexFibreLineFrameCoefficient C σ hSmooth L
-  let F : ∀ j : ComplexFibreLineFrameChartIndex C σ L, ℂ → ℂ :=
-    fun j z => g j i z * u (((φ j).symm.trans (φ i)) z)
-  refine ⟨fun j z => F j z.val, ?_, ?_⟩
-  · intro j
-    refine ⟨F j, ?_, fun _ => rfl⟩
-    intro z hz
-    have hzji : z ∈ ((φ j).symm.trans (φ i)).source := ⟨hz.1, hV hz.2⟩
-    have hg : ContDiffAt ℝ ∞ (g j i) z :=
-      (((complexFibreLineFrameCoefficient_analyticOnNhd C σ hSmooth L j i)
-        z hzji).restrictScalars (𝕜 := ℝ)).contDiffAt
-    have hT : ContDiffAt ℝ ∞ ((φ j).symm.trans (φ i) : ℂ → ℂ) z :=
-      (((complexFibreLineFrameChart_transition_analyticOnNhd C σ hSmooth L j i)
-        z hzji).restrictScalars (𝕜 := ℝ)).contDiffAt
-    exact (hg.mul (hu.contDiffAt.comp z hT)).contDiffWithinAt
-  · intro j k z hz
-    have hjk : z ∈ ((φ j).symm.trans (φ k)).source := ⟨hz.1.1, hz.2.1⟩
-    have hi : (φ j).symm z ∈ (φ i).source := hV hz.1.2
-    have hc := complexFibreLineFrameCoefficient_comp_transport C σ hSmooth L j k i z hjk hi
-    change g j i z * u ((φ i) ((φ j).symm z)) =
-      g j k z * (g k i ((φ k) ((φ j).symm z)) *
-        u ((φ i) ((φ k).symm ((φ k) ((φ j).symm z)))))
-    have hinv : (φ k).symm ((φ k) ((φ j).symm z)) = (φ j).symm z :=
-      (φ k).left_inv hjk.2
-    rw [hinv, ← mul_assoc]
-    exact congrArg (fun a : ℂ => a * u ((φ i) ((φ j).symm z))) hc.symm
 
 /-- The transported section's actual dbar is the frame-weighted pullback
 of the scalar potential's actual dbar form at every actual target point. -/
