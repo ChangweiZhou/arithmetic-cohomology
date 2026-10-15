@@ -121,3 +121,42 @@ The previous first missing leaf (principal-Spec frame to same original surface b
 **New first missing leaf:** after independent Lean acceptance of these source candidates, make the canonical **same-inclusion** comparison between `immersionIdealSheaf i` and `i.ker.toModules`, then construct the actual vertical `N → N(C_v)` map and its genuine sheaf quotient/LES/determinant norm comparison (retain component H¹). The generic cocycle/tensor cancellation alone does **not** establish the vertical arithmetic Euler-characteristic increment.
 
 **Verification restriction:** seven new exact `#print axioms` audit source files were committed but **not run**. No Lean, Lake, kernel or CI receipt is available for any of these new modules. Their no-`sorry` static source status is not checked theorem acceptance. The true source-level mathematical frontier is narrower, but the original-RR parent gap remains open; other parent gaps and terminal 1984/2021 theorems are untouched.
+
+
+## Next reverse gap-5 iteration — original canonical vertical exact insertion (2026-10-14)
+
+New focused source ledger: [ORIGINAL_VERTICAL_CANONICAL_INSERTION_EXACT_2026-10-14.md](Faltings/ORIGINAL_VERTICAL_CANONICAL_INSERTION_EXACT_2026-10-14.md).
+This supersedes the preceding "missing canonical positive insertion map" entry **at source-candidate granularity only**:
+
+- **U:** `OriginalVerticalComponentCanonicalInsertion.lean` constructs the ACTUAL arrow
+  `N → N(C_v)` using the inverse `I.toModules ⊗ N(C_v) ≅ N` and the original
+  `I.toModulesι : I.toModules → O_X`, with a pure section-tensor normalization.
+- **U:** `OriginalVerticalComponentNativeSubscheme.lean` identifies the literal
+  `C_v` with the subscheme of its SAME immersion ideal over `X`;
+  `I.toModules` and `immersionIdealSheaf I.subschemeι` (and their ideal inclusions)
+  are definitionally the same sheaf kernels. No new comparison assumption.
+- **U:** `OriginalVerticalComponentNativeInsertionExact.lean` reuses DRR's
+  actual `twistDownIdealTensorIso`, `insertionSequence`, `closedImmersion_unit_epi`,
+  and `insertionSupportedQuotientIso` for this **vertical** native subscheme.
+- **U:** `OriginalVerticalComponentOriginalExactRow.lean` transports the native
+  source to the ORIGINAL `N` and constructs the candidate short exact row
+  `0 → N → N(C_v) → j_*j^*N(C_v) → 0`, with genuine cokernel and quotient
+  projection compatibility, *without assuming component H¹=0*.
+- **U:** `OriginalVerticalComponentTensorNormalization.lean` and
+  `OriginalVerticalComponentInsertionIdentified.lean` compare the kernel
+  arrow with the independently defined ideal-tensor arrow via the
+  **existing DRR pure tensor multiplication normalization**, and target exact
+  identity of that same arrow in the original short exact row.
+- **Validation:** these are UNCOMPILED Lean sources, with six narrow axiom
+  audit source files which were **not executed**. No accepted R completion,
+  CI check or verified end-to-end arithmetic RR result is claimed.
+
+**Next genuinely missing geometric/cohomological join:** transport the
+supported `j_*j^* M` to the original component `i_*i^* M` through the
+over-surface scheme iso with the same restriction unit, establish its
+literal base scalar/cohomology action, finite `H^0,H^1` and the long exact
+determinant/volume increment *including nonzero component H¹*. Then
+apply the genuine finite-field curve RR, component adjunction and global
+pairing to get `hVertical`. The horizontal, infinite, decomposition,
+Noether, zeta and 2021 degeneration endpoints remain open; parent gap
+families 4→3→2→1 were not changed.
