@@ -1,0 +1,11 @@
+import RequestProject.Jorgenson.ForwardOriginalIntegerRowAtOneCore
+
+#check ArithCoh.Jorgenson.ForwardElliptic.actualShiftedPairedRow_eq_cot
+#check ArithCoh.Jorgenson.ForwardElliptic.actualRealRowKernel_one_eq_shiftedComplex
+#check ArithCoh.Jorgenson.ForwardElliptic.originalRealIntegerShiftRow_one_cast_eq_cotangent
+#check ArithCoh.Jorgenson.ForwardElliptic.actualRealRowKernel_one_halfIntegral_pos
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.actualShiftedPairedRow_eq_cot
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.actualRealRowKernel_one_eq_shiftedComplex
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalRealIntegerShiftRow_one_cast_eq_cotangent
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.actualRealRowKernel_one_halfIntegral_pos

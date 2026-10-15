@@ -1,9 +1,9 @@
 # Jorgenson: current mathematical and validation gaps
 
-As of 2026-10-15 06:13 UTC. Branch: `jorgenson/branch`.
+As of 2026-10-15 06:39 UTC. Branch: `jorgenson/branch`.
 Earlier verified remote proof/publication baseline: [`7c524e8a791e44c8b441d1d7e05dabd2e81c3475`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/7c524e8a791e44c8b441d1d7e05dabd2e81c3475).
 
-This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update adds the actual general-period scaled-pole finite part and all-positive-scale integer-row continuity below, following focused source-bound checks and audits5+4. Earlier publication and validation descriptions are retained as history; the previously checked complex-neighborhood-zero scaling remains closed.
+This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update adds the actual full integer-row/cotangent attachment at exponent one and its pi/r continuum normalization, following focused source-bound checks and audit4. Earlier publication and validation descriptions are retained as history; the previously checked complex-neighborhood-zero scaling remains closed.
 
 ## Checked and published; remove from the open queue
 
@@ -167,6 +167,14 @@ For every b>0, the actual scaled pole term has right finite part (2*pi/b)*(Euler
 Sessions34973 and99444 passed the scaled-pole and repaired Tannery producers with audits5+4; the successful continuity producer from session76827 is retained. All nine reports use only propext, Classical.choice and Quot.sound. One definition and17 theorem statements are preserved exactly. See [the checked note](GENERAL_PERIOD_POLE_TANNERY_CHECKED_20261015.md) and [exact receipt](../../verification/jorgenson-general-period-pole-tannery-20261015/receipt.json). Three exact-move compatibility facades preserve imports/unmoved bytes and remain explicitly uncompiled.
 
 This establishes the scaled gamma/zeta pole contribution and actual remainder continuity. The remainder's Dedekind eta value, actual general eta finite part, first Kronecker limit, remaining Epstein/eta continuation joins, auxiliary eta derivative, derivative transfer and raw determinant remain open. The prior checked originalScalarZeta_eventuallyEq_scaledAreaAtZero identity and b^s scaling retain their exact earlier status. No new analytic continuation or whole-branch validation is claimed.
+
+## Newly checked actual full integer row at exponent one
+
+For arbitrary real shift u and positive scale r, the actual full real integer-frequency sum at s=1 equals the original paired complex cotangent row. The origin and both signed integer terms are retained; they are not replaced by twice one positive half. The genuine cotangent series evaluates that paired row at u±ir, and twice the actual positive-half-line continuum integral equals pi/r for every r>0.
+
+The cotangent producer from session20932 is retained, and receiver-only session17246 passed the actual real-row attachment with cumulative audit4. All four reports use only standard axioms. Four original definitions and twelve theorem statements are unchanged. See [the checked note](GENERAL_PERIOD_ACTUAL_ROW_AT_ONE_CHECKED_20261015.md) and [exact receipt](../../verification/jorgenson-general-period-actual-row-at-one-20261015/receipt.json). Both exact-move compatibility facades preserve imports and unmoved bytes and remain explicitly uncompiled; their remaining original eta proof bodies retain their prior unvalidated status.
+
+The signed period/nome and actual residual Lambert connection, general eta value, first Kronecker limit, remaining continuation joins and determinant remain separate. The prior checked originalScalarZeta_eventuallyEq_scaledAreaAtZero identity retains its exact earlier status and b^s scaling. No eta value, new analytic continuation or whole-branch validation is claimed.
 
 ## Next mathematical/validation joins
 

@@ -1,0 +1,25 @@
+ArithCoh.Jorgenson.ForwardElliptic.actualShiftedPairedRow_eq_cot (a b : ℝ) (hb : 0 < b) :
+  ArithCoh.Jorgenson.ForwardElliptic.actualShiftedPairedRow a b =
+    (↑Real.pi * (↑Real.pi * ArithCoh.Jorgenson.ForwardElliptic.lowerShift a b).cot -
+        ↑Real.pi * (↑Real.pi * ArithCoh.Jorgenson.ForwardElliptic.upperShift a b).cot) /
+      (2 * ↑b * Complex.I)
+ArithCoh.Jorgenson.ForwardElliptic.actualRealRowKernel_one_eq_shiftedComplex (r u : ℝ) (n : ℤ) :
+  ↑(ArithCoh.Jorgenson.ForwardKronecker.actualRealRowKernel r 1 (↑n + u)) =
+    ArithCoh.Jorgenson.ForwardElliptic.actualShiftedRowKernel u r n
+ArithCoh.Jorgenson.ForwardElliptic.originalRealIntegerShiftRow_one_cast_eq_cotangent (r u : ℝ) (hr : 0 < r) :
+  ↑(ArithCoh.Jorgenson.ForwardElliptic.originalRealIntegerShiftRow r 1 u) =
+    ArithCoh.Jorgenson.ForwardElliptic.actualShiftedPairedRow u r
+ArithCoh.Jorgenson.ForwardElliptic.actualRealRowKernel_one_halfIntegral_pos (r : ℝ) (hr : 0 < r) :
+  2 * ∫ (x : ℝ) in Set.Ioi 0, ArithCoh.Jorgenson.ForwardKronecker.actualRealRowKernel r 1 x = Real.pi / r
+'ArithCoh.Jorgenson.ForwardElliptic.actualShiftedPairedRow_eq_cot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.actualRealRowKernel_one_eq_shiftedComplex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalRealIntegerShiftRow_one_cast_eq_cotangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.actualRealRowKernel_one_halfIntegral_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
