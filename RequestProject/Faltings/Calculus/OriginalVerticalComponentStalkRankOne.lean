@@ -21,6 +21,7 @@ and the global LocallyRankOne conclusion are separate obligations.
 set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
+open Module
 open ArithCoh.Curves
 
 namespace ArithCoh.Faltings.Calculus
