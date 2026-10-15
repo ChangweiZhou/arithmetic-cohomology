@@ -1,0 +1,7 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveTwist
+
+-- Unexecuted #print axioms source probe; not a Lean/kernel/CI receipt.
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_verticalCommonFrames
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_verticalPositiveTwist
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_verticalPositiveTwist_locallyRankOne
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_verticalPositiveTwist_cancel
