@@ -1,0 +1,15 @@
+import RequestProject.Jorgenson.ForwardOriginalEllipticSignedNomeRowsCore
+
+#check ArithCoh.Jorgenson.ForwardElliptic.actualShiftedPairedRow_eq_nome
+#check ArithCoh.Jorgenson.ForwardElliptic.actualShiftedRow_residual_eq_nome
+#check ArithCoh.Jorgenson.ForwardElliptic.actualEllipticNome_scale_nat
+#check ArithCoh.Jorgenson.ForwardElliptic.rowNome_eq_conj_originalNome
+#check ArithCoh.Jorgenson.ForwardElliptic.originalEllipticPositiveMode_nome
+#check ArithCoh.Jorgenson.ForwardElliptic.originalEllipticPositiveRow_residual_eq_nome
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.actualShiftedPairedRow_eq_nome
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.actualShiftedRow_residual_eq_nome
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.actualEllipticNome_scale_nat
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.rowNome_eq_conj_originalNome
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalEllipticPositiveMode_nome
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalEllipticPositiveRow_residual_eq_nome

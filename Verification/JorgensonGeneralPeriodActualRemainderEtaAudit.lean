@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.ForwardOriginalEllipticRemainderEtaCore
+
+#check @ArithCoh.Jorgenson.ForwardElliptic.originalEllipticRowResidual_summable
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalEllipticRowResidual_summable
+#check @ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTwoSidedRowResidual_eq_eta
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTwoSidedRowResidual_eq_eta
+#check @ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder_one_eq_eta
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder_one_eq_eta
+#check @ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder_tendsto_eta
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder_tendsto_eta

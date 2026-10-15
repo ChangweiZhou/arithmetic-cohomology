@@ -1,0 +1,11 @@
+import RequestProject.Jorgenson.ForwardOriginalEllipticComplexLambertEtaCore
+
+#check ArithCoh.Jorgenson.ForwardElliptic.elliptic_lambert_summable
+#check ArithCoh.Jorgenson.ForwardElliptic.elliptic_lambert_real_eq_negative_log_product
+#check ArithCoh.Jorgenson.ForwardElliptic.originalElliptic_eta_q_eq_nome_pow
+#check ArithCoh.Jorgenson.ForwardElliptic.originalElliptic_lambert_real_eq_eta
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.elliptic_lambert_summable
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.elliptic_lambert_real_eq_negative_log_product
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalElliptic_eta_q_eq_nome_pow
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalElliptic_lambert_real_eq_eta

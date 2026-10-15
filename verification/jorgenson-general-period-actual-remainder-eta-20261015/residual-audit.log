@@ -1,0 +1,11 @@
+ArithCoh.Jorgenson.ForwardElliptic.originalEllipticRowResidual_eq_lambert (a b : ℝ) (hb : 0 < b) (n : ℕ) :
+  originalEllipticRowResidual a b n =
+    2 * Real.pi / b * (originalEllipticNome a b ^ (n + 1) / (1 - originalEllipticNome a b ^ (n + 1)) / ↑(n + 1)).re
+ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRowResidual_one_eq_ellipticRow (a b : ℝ) (hb : 0 < b)
+  (m : ℕ) : originalIntegerSpectralRowResidual a b 1 m = originalEllipticRowResidual a b m
+'ArithCoh.Jorgenson.ForwardElliptic.originalEllipticRowResidual_eq_lambert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRowResidual_one_eq_ellipticRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

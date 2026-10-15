@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardOriginalEllipticComplexLambertCore
+
+#check ArithCoh.Jorgenson.ForwardElliptic.ellipticLogDoubleTerm_summable
+#check ArithCoh.Jorgenson.ForwardElliptic.ellipticLambert_eq_negativeLogProduct
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.ellipticLogDoubleTerm_summable
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.ellipticLambert_eq_negativeLogProduct

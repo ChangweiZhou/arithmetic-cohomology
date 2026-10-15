@@ -1,0 +1,10 @@
+ArithCoh.Jorgenson.ForwardElliptic.ellipticLogDoubleTerm_summable (q : ℂ) (hq : ‖q‖ < 1) :
+  Summable fun p => ArithCoh.Jorgenson.ForwardElliptic.ellipticLogDoubleTerm q p.1 p.2
+ArithCoh.Jorgenson.ForwardElliptic.ellipticLambert_eq_negativeLogProduct (q : ℂ) (hq : ‖q‖ < 1) :
+  ∑' (k : ℕ), q ^ (k + 1) / (1 - q ^ (k + 1)) / ↑(k + 1) = ∑' (m : ℕ), -Complex.log (1 - q ^ (m + 1))
+'ArithCoh.Jorgenson.ForwardElliptic.ellipticLogDoubleTerm_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.ellipticLambert_eq_negativeLogProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
