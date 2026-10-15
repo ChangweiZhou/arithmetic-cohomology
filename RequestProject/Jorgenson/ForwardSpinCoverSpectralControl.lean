@@ -1,5 +1,14 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalSpinCoverZeroModeCore
+public import RequestProject.Jorgenson.ForwardOriginalSpinCoverTwoTermCore
+
+/- Compatibility facade: this entire module is explicitly uncompiled.
+The moved declarations are reexported from narrow cores whose validation
+belongs to separate source-bound receipts. Original imports and all unmoved
+bytes are preserved; retained historical commentary and remaining proof
+bodies are not newly validated here. -/
+
 public import RequestProject.Jorgenson.ForwardSpinCoverIndexCore
 
 public import RequestProject.Jorgenson.ForwardSpinCoverHeatDirectSum
@@ -41,73 +50,6 @@ open scoped BigOperators
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
-/-- Every original x/y/diagonal covering has exactly one
-harmonic zero frequency, the lattice origin. -/
-theorem spinDoubleCoverEigenvalue_zero_iff
-    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : b ≠ 0)
-    (p : ℤ × ℤ) :
-    spinDoubleCoverEigenvalue c a b p.1 p.2 = 0 ↔
-      p = (0,0) := by
-  rcases p with ⟨r,n⟩
-  cases c with
-  | x =>
-    change flatTorusEigenvalue a b ((r : ℝ)/2) (n : ℝ) = 0 ↔
-      (r,n) = (0,0)
-    rw [flatTorusEigenvalue_eq_zero_iff a b _ _ hb]
-    constructor
-    · rintro ⟨h1,h2⟩
-      have hr : (r : ℝ) = 0 := by linarith
-      have hrz : r = 0 := by exact_mod_cast hr
-      have hnz : n = 0 := by exact_mod_cast h2
-      simp [hrz,hnz]
-    · intro h
-      have h1 : r = 0 := congrArg Prod.fst h
-      have h2 : n = 0 := congrArg Prod.snd h
-      subst r; subst n
-      simp
-  | y =>
-    change flatTorusEigenvalue a b (r : ℝ) ((n : ℝ)/2) = 0 ↔
-      (r,n) = (0,0)
-    rw [flatTorusEigenvalue_eq_zero_iff a b _ _ hb]
-    constructor
-    · rintro ⟨h1,h2⟩
-      have hn : (n : ℝ) = 0 := by linarith
-      have hrz : r = 0 := by exact_mod_cast h1
-      have hnz : n = 0 := by exact_mod_cast hn
-      simp [hrz,hnz]
-    · intro h
-      have h1 : r = 0 := congrArg Prod.fst h
-      have h2 : n = 0 := congrArg Prod.snd h
-      subst r; subst n
-      simp
-  | diagonal =>
-    change flatTorusEigenvalue a b ((r : ℝ)/2)
-      ((n : ℝ)-(r : ℝ)/2) = 0 ↔ (r,n)=(0,0)
-    rw [flatTorusEigenvalue_eq_zero_iff a b _ _ hb]
-    constructor
-    · rintro ⟨h1,h2⟩
-      have hr : (r : ℝ) = 0 := by linarith
-      have hn : (n : ℝ) = 0 := by linarith
-      have hrz : r = 0 := by exact_mod_cast hr
-      have hnz : n = 0 := by exact_mod_cast hn
-      simp [hrz,hnz]
-    · intro h
-      have h1 : r = 0 := congrArg Prod.fst h
-      have h2 : n = 0 := congrArg Prod.snd h
-      subst r; subst n
-      simp
-
-theorem spinDoubleCoverZeroIndex_card_one
-    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : b ≠ 0) :
-    Nat.card (ZeroIndex (spinDoubleCoverIndexEigenvalue c a b)) = 1 := by
-  letI : Unique (ZeroIndex (spinDoubleCoverIndexEigenvalue c a b)) :=
-    { default := ⟨(0,0),
-        (spinDoubleCoverEigenvalue_zero_iff c a b hb (0,0)).mpr rfl⟩
-      uniq := fun p => Subtype.ext
-        ((spinDoubleCoverEigenvalue_zero_iff c a b hb p.val).mp
-          p.property) }
-  exact Nat.card_unique
-
 /-- Every covering frequency is genuinely summable at every
 positive time. The proof uses the independently proved scalar
 and spin Gaussian summability, assembled through the true
@@ -145,41 +87,6 @@ theorem spinDoubleCoverHeat_summable
   have hOriginal := hSum.comp_injective E.symm.injective
   simpa only [Function.comp_def, E.symm_apply_apply] using hOriginal
 
-/-- The actual double cover has two times the base theta heat
-leading coefficient and zero local heat constant. -/
-theorem spinDoubleCoverHeat_twoTerm
-    (c : SpinDoubleCoverKind) (a b t : ℝ)
-    (hb : 0 < b) (ht : 0 < t) (ht1 : t ≤ 1) :
-    |spinDoubleCoverHeat c a b t -
-      (2*(b/(4*Real.pi)))/t| ≤
-        (2*originalSpinHeatErrorConstant a b)*t := by
-  let L : ℝ := b/(4*Real.pi)
-  let K : ℝ := originalSpinHeatErrorConstant a b
-  have hS := spinHalfFourierHeat_twoTerm
-    a b t hb ht ht1 false false
-  have hT := spinHalfFourierHeat_twoTerm
-    a b t hb ht ht1 (spinCoverEpsilon c) (spinCoverDelta c)
-  have heq : spinDoubleCoverHeat c a b t - (2*L)/t =
-      (spinHalfFourierHeat a b false false t - L/t) +
-      (spinHalfFourierHeat a b (spinCoverEpsilon c)
-        (spinCoverDelta c) t - L/t) := by
-    rw [spinDoubleCoverHeat_eq_scalar_add_spin c a b t hb.ne' ht]
-    ring
-  rw [heq]
-  calc
-    _ ≤ |spinHalfFourierHeat a b false false t - L/t| +
-      |spinHalfFourierHeat a b (spinCoverEpsilon c)
-        (spinCoverDelta c) t - L/t| := abs_add_le _ _
-    _ ≤ K*t+K*t := by
-      have hs : |spinHalfFourierHeat a b false false t - L/t| ≤ K*t := by
-        simpa only [sub_zero,div_div,L,K] using hS
-      have ht' :
-          |spinHalfFourierHeat a b (spinCoverEpsilon c)
-            (spinCoverDelta c) t - L/t| ≤ K*t := by
-        simpa only [sub_zero,div_div,L,K] using hT
-      linarith
-    _ = _ := by ring
-
 /-- All cover spectral-control fields are DERIVED from the literal
 Fourier eigenvalues and the actual two-term heat estimate. -/
 def spinDoubleCoverSpectralControl
@@ -209,28 +116,5 @@ def spinDoubleCoverSpectralControl
       (2*(b/(4*Real.pi)+originalSpinHeatErrorConstant a b))/t
     nlinarith [hUpper,hsum]
 
-
-/-- The double-cover 2-term heat expansion is populated from the
-ACTUAL scalar+spin heat identity and the two independently obtained
-original heat remainder bounds, not an assumed base-change formula. -/
-def spinDoubleCoverTwoTermExpansion
-    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
-    TwoTermExpansion (spinDoubleCoverIndexEigenvalue c a b) where
-  leading := 2*(b/(4*Real.pi))
-  constantTerm := 0
-  exponent := 1
-  exponent_pos := zero_lt_one
-  time := 1
-  time_pos := zero_lt_one
-  errorConstant := 2*originalSpinHeatErrorConstant a b
-  errorConstant_nonneg := by
-    exact mul_nonneg (by norm_num)
-      (originalSpinHeatErrorConstant_nonneg a b hb)
-  remainder := fun t ht ht1 => by
-    change |spinDoubleCoverHeat c a b t -
-      (2*(b/(4*Real.pi)))/t - 0| ≤
-      (2*originalSpinHeatErrorConstant a b)*t^(1 : ℝ)
-    simpa only [Real.rpow_one,sub_zero] using
-      spinDoubleCoverHeat_twoTerm c a b t hb ht ht1
 
 end ArithCoh.Jorgenson.ForwardFlatTorus

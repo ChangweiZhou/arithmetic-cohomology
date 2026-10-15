@@ -1,5 +1,13 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalSpinCoverRemainderDirectSumCore
+
+/- Compatibility facade: this entire module is explicitly uncompiled.
+The moved declarations are reexported from narrow cores whose validation
+belongs to separate source-bound receipts. Original imports and all unmoved
+bytes are preserved; retained historical commentary and remaining proof
+bodies are not newly validated here. -/
+
 public import RequestProject.Jorgenson.ForwardOriginalEllipticScalarZetaDefinitionsCore
 
 public import RequestProject.Jorgenson.ForwardSpinEllipticSpectralControlCore
@@ -83,54 +91,6 @@ theorem originalEllipticCoverZeta_zero
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
     originalEllipticCoverZeta c a b hb 0 = -1 := by
   simp [originalEllipticCoverZeta,Complex.Gamma_one]
-
-/-- The SAME actual heat-remainder function on the covering torus
-is the sum of its base scalar and nontrivial spin remainders for
-every POSITIVE time. This uses the true zero-mode multiplicities
-and the true covering heat identity; it does not postulate Mellin
-linearity or a spectral determinant value. -/
-theorem originalCoverHeatRemainder_eq_scalar_add_spin
-    (c : SpinDoubleCoverKind) (a b t : ℝ)
-    (hb : 0 < b) (ht : 0 < t) :
-    twoTermHeatRemainder
-      (spinDoubleCoverIndexEigenvalue c a b)
-      (spinDoubleCoverTwoTermExpansion c a b hb) 1 t =
-    twoTermHeatRemainder
-      (spinHalfIndexEigenvalue a b false false)
-      (originalSpinTwoTermExpansion a b hb false false) 1 t +
-    twoTermHeatRemainder
-      (spinHalfIndexEigenvalue a b (spinCoverEpsilon c)
-        (spinCoverDelta c))
-      (originalSpinTwoTermExpansion a b hb
-        (spinCoverEpsilon c) (spinCoverDelta c)) 1 t := by
-  have hc := spinDoubleCoverHeat_eq_scalar_add_spin c a b t hb.ne' ht
-  have hzC := spinDoubleCoverZeroIndex_card_one c a b hb.ne'
-  have hzS := originalUntwistedZeroIndex_card_one a b hb
-  have hzT := originalSpinZeroIndex_card_zero a b hb
-    (spinCoverEpsilon c) (spinCoverDelta c)
-    (spinCoverCharacter_nontrivial c)
-  unfold twoTermHeatRemainder positiveHeatFunction
-  rw [hzC,hzS,hzT]
-  change
-    ((((spinDoubleCoverHeat c a b t - 1 : ℝ) : ℂ) -
-      (Ioc (0 : ℝ) 1).indicator
-        (fun u : ℝ => (((2*(b/(4*Real.pi)))/u-1 : ℝ) : ℂ)) t)) =
-    (((spinHalfFourierHeat a b false false t-1 : ℝ) : ℂ) -
-      (Ioc (0 : ℝ) 1).indicator
-        (fun u : ℝ => (((b/(4*Real.pi))/u-1 : ℝ) : ℂ)) t) +
-    (((spinHalfFourierHeat a b (spinCoverEpsilon c)
-      (spinCoverDelta c) t : ℝ) : ℂ) -
-      (Ioc (0 : ℝ) 1).indicator
-        (fun u : ℝ => (((b/(4*Real.pi))/u : ℝ) : ℂ)) t)
-  by_cases hcut : t ∈ Ioc (0 : ℝ) 1
-  · simp only [indicator_of_mem hcut]
-    rw [hc]
-    push_cast
-    ring
-  · simp only [indicator_of_notMem hcut]
-    rw [hc]
-    push_cast
-    ring
 
 /-- The same previously constructed spectral-control estimates
 imply that EACH genuine original Mellin remainder is convergent

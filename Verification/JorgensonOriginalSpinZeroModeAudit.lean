@@ -1,0 +1,17 @@
+import RequestProject.Jorgenson.ForwardOriginalSpinZeroModeCore
+
+#check ArithCoh.Jorgenson.ForwardFlatTorus.integerPlusHalf_sq_ge_quarter
+#check ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_gap_of_xTwist
+#check ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_gap_of_yTwist
+#check ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_nontrivial_gap
+#check ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_nontrivial_ne_zero
+#check ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeroIndex_empty
+#check ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeroIndex_card_zero
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.integerPlusHalf_sq_ge_quarter
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_gap_of_xTwist
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_gap_of_yTwist
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_nontrivial_gap
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_nontrivial_ne_zero
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeroIndex_empty
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeroIndex_card_zero

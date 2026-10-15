@@ -1,5 +1,13 @@
 module
 
+public import RequestProject.Jorgenson.ForwardOriginalSpinZeroModeCore
+
+/- Compatibility facade: this entire module is explicitly uncompiled.
+The moved declarations are reexported from narrow cores whose validation
+belongs to separate source-bound receipts. Original imports and all unmoved
+bytes are preserved; retained historical commentary and remaining proof
+bodies are not newly validated here. -/
+
 public import RequestProject.Jorgenson.ForwardSpinEllipticSpectralControlCore
 
 public import RequestProject.Jorgenson.ForwardSpinEllipticHeatTwoTerm
@@ -38,28 +46,6 @@ open scoped BigOperators
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
-
-/-- Original nontrivial elliptic spin sectors have EMPTY zero
-eigenspaces; the only odd-character zero mode is the untwisted
-sector, treated separately in the scalar series. -/
-theorem originalSpinZeroIndex_empty
-    (a b : ℝ) (hb : 0 < b) (ε δ : Bool)
-    (htwist : ε = true ∨ δ = true) :
-    IsEmpty (ZeroIndex (spinHalfIndexEigenvalue a b ε δ)) := by
-  refine ⟨fun k => ?_⟩
-  have h := spinHalfEigenvalue_nontrivial_ne_zero
-    a b hb.ne' ε δ htwist (k.val 0) (k.val 1)
-  exact h k.property
-
-theorem originalSpinZeroIndex_card_zero
-    (a b : ℝ) (hb : 0 < b) (ε δ : Bool)
-    (htwist : ε = true ∨ δ = true) :
-    Nat.card (ZeroIndex (spinHalfIndexEigenvalue a b ε δ)) = 0 := by
-  letI : IsEmpty (ZeroIndex (spinHalfIndexEigenvalue a b ε δ)) :=
-    originalSpinZeroIndex_empty a b hb ε δ htwist
-  letI : Fintype (ZeroIndex (spinHalfIndexEigenvalue a b ε δ)) :=
-    Fintype.ofFinite _
-  simp [Nat.card_eq_fintype_card]
 
 /-- Exact bijection: EVERY integer character-equivariant Fourier
 frequency is a positive mode in the nontrivial elliptic spin sector.

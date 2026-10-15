@@ -1,0 +1,1872 @@
+{
+  "scope": "Actual original cover/scalar/nontrivial-spin zero counts 1/1/0, actual covering TwoTermExpansion and literal Ioc 0 1 cutoff-remainder direct sum for b>0 and t>0.",
+  "source_pin": "c1ba28c5fc30d289881ccdea511b99c6b16d961a",
+  "remote_tree": "a8d2ca4ec8815c8853f255e75d2c965ff42ab355",
+  "root_acceptance": "All four exact captures and prerequisites independently accepted before preparation.",
+  "successful_terminals": [
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalSpinCoverZeroModeCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-zero-mode20261015T1137-1/TERMINAL.json",
+      "sha256": "aa4848edf312ce5d4cee79a9737454d230f6f937d2acb2259ce2cfa8b7678eaa",
+      "passed": true,
+      "source_sha256": "673a4c2127c4fcab5f56695d4f95c49a10359acd2170e73f4b10ae4d70fd7995",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalSpinCoverZeroModeCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.6586440849932842,
+          "terminal": "2026-10-15T11:42:56.500807+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-zero-mode20261015T1137-1/setup.log",
+          "log_sha256": "11a0c401d0010311b60de9292a38653097aa0ad4822cfb35bab3ec443577b15f",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-zero-mode20261015T1137-1/setup.stderr",
+          "stderr_sha256": "7683ea5592e410324e4ab297f07c51ffae9fb5b2926c8870258665575accb13b"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalSpinCoverZeroModeCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.888262585009215,
+          "terminal": "2026-10-15T11:43:03.679041+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-zero-mode20261015T1137-1/compiler.log",
+          "log_sha256": "ed96cac6167b02c180f5599d59a15cc6e79e6debaf374f5c85fe4fa869189fd4",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-zero-mode20261015T1137-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T11:43:03.687646+00:00"
+    },
+    {
+      "source": "Verification/JorgensonOriginalCoverZeroModeAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-zero-mode20261015T1137-2/TERMINAL.json",
+      "sha256": "7e84ae7c686ef52f132adad022fd14bfb70dc8dc5683875d302529a5be6761fb",
+      "passed": true,
+      "source_sha256": "a7e496e5a48a2db0b0d2cbdc877790e5d0d7e4725d792be47859a51e404b5cd4",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/JorgensonOriginalCoverZeroModeAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.611597276001703,
+          "terminal": "2026-10-15T11:43:05.387795+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-zero-mode20261015T1137-2/setup.log",
+          "log_sha256": "62315c9e4000982d4b4acb51d34aa393269f051d3f0225fcb8b22041c0929829",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-zero-mode20261015T1137-2/setup.stderr",
+          "stderr_sha256": "c48d8613456664caa4c7c3e014b952afc1783958549946ed003648c1c26c4723"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-zero-mode20261015T1137-2/setup.log",
+            "Verification/JorgensonOriginalCoverZeroModeAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 3.8540829359844793,
+          "terminal": "2026-10-15T11:43:11.712202+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-zero-mode20261015T1137-2/compiler.log",
+          "log_sha256": "b4729d08cd30918fabb816436ae011c070ada62f174ca931c2e2060d053d6921",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-zero-mode20261015T1137-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T11:43:11.714258+00:00"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalSpinZeroModeCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-spin-zero-mode20261015T1137-1/TERMINAL.json",
+      "sha256": "1c17e85ead5316521bc6d9d7e74cbe0dd10b1bc633c706253bc8c4388d17bba1",
+      "passed": true,
+      "source_sha256": "e150c720c7af45addee30a87420fcc308d551f6d97c1b5ed63c46a7dd5acc6f7",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalSpinZeroModeCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.4935663729847874,
+          "terminal": "2026-10-15T11:46:11.665594+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-spin-zero-mode20261015T1137-1/setup.log",
+          "log_sha256": "3ef0db3dacf340278726d3f2791aba98f4cb01f7273177de9ad98dc02be229ad",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-spin-zero-mode20261015T1137-1/setup.stderr",
+          "stderr_sha256": "a26b77dabc480bdb4c2b9300daf6d4b560aecda2350a9ff650d87294acd750e0"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalSpinZeroModeCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 6.654636836989084,
+          "terminal": "2026-10-15T11:46:19.681735+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-spin-zero-mode20261015T1137-1/compiler.log",
+          "log_sha256": "6c528db522df65367ae53dfc632a1843ee77937a13dc26ac8c823c98041f8b0f",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-spin-zero-mode20261015T1137-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T11:46:19.691258+00:00"
+    },
+    {
+      "source": "Verification/JorgensonOriginalSpinZeroModeAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-spin-zero-mode20261015T1137-2/TERMINAL.json",
+      "sha256": "f979706265c4de588e2c149e812bcb634b43a0d383d40c51c1c96944f4bef264",
+      "passed": true,
+      "source_sha256": "8cdf5858e8ec2dc2f01deb5f04ac3109c1997e8fd73217d25eb07e1e40bcd8de",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/JorgensonOriginalSpinZeroModeAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.5084067669813521,
+          "terminal": "2026-10-15T11:46:21.294379+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-spin-zero-mode20261015T1137-2/setup.log",
+          "log_sha256": "82d41d98df117e2eab2c4a6d6289b30c5984cdc63c8d7b3e883f081638ef9f7a",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-spin-zero-mode20261015T1137-2/setup.stderr",
+          "stderr_sha256": "e99e3a74a692b54839a458aa2806e1d3bdc1dd356ac0db56a2bcb5ac2e898637"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-spin-zero-mode20261015T1137-2/setup.log",
+            "Verification/JorgensonOriginalSpinZeroModeAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.2527952489908785,
+          "terminal": "2026-10-15T11:46:28.995191+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-spin-zero-mode20261015T1137-2/compiler.log",
+          "log_sha256": "5c85097e51044f2b205b73f323741ebf7ce9609626f1de44fd043e3b03bf5cdd",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-spin-zero-mode20261015T1137-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T11:46:28.999609+00:00"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalSpinCoverTwoTermCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-two-term20261015T1137-1/TERMINAL.json",
+      "sha256": "ebfeac1fb13ca0ac5bf6d6a766afd38086e52a0cb69dbee1a00b486cc7c832f3",
+      "passed": true,
+      "source_sha256": "8f5069a070cd633cc9ac1823b948be1f2996bc159a74e0336aea8f8724b19682",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalSpinCoverTwoTermCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.4874566080106888,
+          "terminal": "2026-10-15T11:48:07.316204+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-two-term20261015T1137-1/setup.log",
+          "log_sha256": "494a922fadf7e616592781486f2734952321c7f372c28fc1e4a6fecce4fd87ab",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-two-term20261015T1137-1/setup.stderr",
+          "stderr_sha256": "e5908d1ee89a412d23fd91b2926f39b0db2806b915109f8c47e913b653967bfe"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalSpinCoverTwoTermCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 6.143381164991297,
+          "terminal": "2026-10-15T11:48:14.800349+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-two-term20261015T1137-1/compiler.log",
+          "log_sha256": "d6777c80fa3a2cf89c157bc37193085d88b325b74fc1322f83e51c1e13ae68ee",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-two-term20261015T1137-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T11:48:14.813611+00:00"
+    },
+    {
+      "source": "Verification/JorgensonOriginalCoverTwoTermAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-two-term20261015T1137-2/TERMINAL.json",
+      "sha256": "0d3551e793ba5cc3abce444696b3e0bb390eeebe5f298bdbdeb950a83d4cdce8",
+      "passed": true,
+      "source_sha256": "55d5cf2c2d5aaef50dca4873338b03f5da881b9d77f268376c195de9025dcc94",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/JorgensonOriginalCoverTwoTermAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.6717578219831921,
+          "terminal": "2026-10-15T11:48:16.650787+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-two-term20261015T1137-2/setup.log",
+          "log_sha256": "8c1bb24cfa92b9160e3c41f2ae44923aad929b4ff52d458194e92146be572d31",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-two-term20261015T1137-2/setup.stderr",
+          "stderr_sha256": "68694ccd970bdeb3596b0091a757c5ed8fc99ca65c6bc682a0ee07c38179c152"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-two-term20261015T1137-2/setup.log",
+            "Verification/JorgensonOriginalCoverTwoTermAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 8.071373759012204,
+          "terminal": "2026-10-15T11:48:27.351468+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-two-term20261015T1137-2/compiler.log",
+          "log_sha256": "26109872522a05be648279b2a3fe872671a8564f12aa82b7d6a967ef38f93c69",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-two-term20261015T1137-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T11:48:27.353483+00:00"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalSpinCoverRemainderDirectSumCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-remainder-direct-sum20261015T1145-1/TERMINAL.json",
+      "sha256": "6b91122a877af1f10ee793fe93b1376b1610decd61e2134cce6b1e133b5391c3",
+      "passed": true,
+      "source_sha256": "0ac4c2183c5455bf35eeb429b18c1f7e9c44bb48c3c7284d36fe1275ddfdad5b",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalSpinCoverRemainderDirectSumCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.6506674349948298,
+          "terminal": "2026-10-15T12:06:18.965969+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-remainder-direct-sum20261015T1145-1/setup.log",
+          "log_sha256": "ed629b14c556d1bf8b90cc37b47a9a205a5ea109580e2a86b9f4ebfb859a9e99",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-remainder-direct-sum20261015T1145-1/setup.stderr",
+          "stderr_sha256": "9f219863c5664a1efe5f905cba2f48955ac3348d54c7d8c4feeb95c27dd4c942"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalSpinCoverRemainderDirectSumCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.34861733802245,
+          "terminal": "2026-10-15T12:06:25.607239+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-remainder-direct-sum20261015T1145-1/compiler.log",
+          "log_sha256": "78bf6db270d003225cd8965bcfbb2a2c70ee425ed06eec0a689808179e0c64df",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-remainder-direct-sum20261015T1145-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T12:06:25.619957+00:00"
+    },
+    {
+      "source": "Verification/JorgensonOriginalCoverRemainderDirectSumAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-remainder-direct-sum20261015T1145-2/TERMINAL.json",
+      "sha256": "5b68f8eb1bef3b5bebe1ae5310c726382f45a5315a4a18e19cbf11f3fd842794",
+      "passed": true,
+      "source_sha256": "06cc0ae873862ad67b10686e47554cfc5d0872b5eea57401bb55efaf69d7c685",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/JorgensonOriginalCoverRemainderDirectSumAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.5954408359830268,
+          "terminal": "2026-10-15T12:06:27.344850+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-remainder-direct-sum20261015T1145-2/setup.log",
+          "log_sha256": "0d0128565fe3d8e8e7d799f6ecda1d542d0357bf7918404bd8bbbf799c44607d",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-remainder-direct-sum20261015T1145-2/setup.stderr",
+          "stderr_sha256": "2ddb30c5f9e58c2cf7a7f233a8733b95d16639c07f12c4ed3d74e1fc0ad1f090"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-remainder-direct-sum20261015T1145-2/setup.log",
+            "Verification/JorgensonOriginalCoverRemainderDirectSumAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.222178137017181,
+          "terminal": "2026-10-15T12:06:35.132509+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-remainder-direct-sum20261015T1145-2/compiler.log",
+          "log_sha256": "6efeaee1752f89f748207afe7ff3f1e519d5f927251f93a39270f6d8f9ea65be",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-remainder-direct-sum20261015T1145-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T12:06:35.134480+00:00"
+    }
+  ],
+  "captured_runs": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-zero-mode20261015T1137/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "fa7dd45343cc3cb0bc50bfb51bd95549b43eff2f05610c972f7ecba879bbe274",
+      "session": 12040,
+      "exit": 0,
+      "reports": 2,
+      "release_evidence": {
+        "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-zero-mode20261015T1137/AUTOMATIC_POSTCHECK.json",
+        "sha256": "30ad4175c341a4af62f3802d85c532169f91c6f21bc660720da71b26b293cbba",
+        "checked": "2026-10-15T11:43:11.735808+00:00",
+        "kind": "contemporaneous_automatic_terminal_postcheck"
+      }
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-spin-zero-mode20261015T1137/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "02c293a5c8f80a3f09512a95d7575702235f170aab2510a02b350f06e1615b2b",
+      "session": 78478,
+      "exit": 0,
+      "reports": 7,
+      "release_evidence": {
+        "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-spin-zero-mode20261015T1137/AUTOMATIC_POSTCHECK.json",
+        "sha256": "ef6a27f13956ae709e7d4e50d50d7244956dc195c6cb502cd7199a428fe0788a",
+        "checked": "2026-10-15T11:46:29.027183+00:00",
+        "kind": "contemporaneous_automatic_terminal_postcheck"
+      }
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-two-term20261015T1137/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "318617e585cd2fc35f9dea19694eb0908d9a0832cbe176e3cae4ef3aa06ad811",
+      "session": 23736,
+      "exit": 0,
+      "reports": 2,
+      "release_evidence": {
+        "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-two-term20261015T1137/AUTOMATIC_POSTCHECK.json",
+        "sha256": "ff2c0281f03ae48daac16e6b38f3a8e7901af5cddc2c1dc15ffa20f8c2b5e0ef",
+        "checked": "2026-10-15T11:48:27.384185+00:00",
+        "kind": "contemporaneous_automatic_terminal_postcheck"
+      }
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-remainder-direct-sum20261015T1145/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "2f0ce2f2e2f17adcf3194e6f78c10a0946ab145cbd1d1ef33558340ed01f62c3",
+      "session": 13792,
+      "exit": 0,
+      "reports": 1,
+      "release_evidence": {
+        "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-remainder-direct-sum20261015T1145/AUTOMATIC_POSTCHECK.json",
+        "sha256": "cc12690de46bcedce8615f1628ac7130459d1fbf99549bafde90ac8df55979ba",
+        "checked": "2026-10-15T12:06:35.165040+00:00",
+        "kind": "contemporaneous_automatic_terminal_postcheck"
+      }
+    }
+  ],
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverEigenvalue_zero_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverZeroIndex_card_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardFlatTorus.integerPlusHalf_sq_ge_quarter",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_gap_of_xTwist",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_gap_of_yTwist",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_nontrivial_gap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_nontrivial_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeroIndex_empty",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeroIndex_card_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverHeat_twoTerm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverTwoTermExpansion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverHeatRemainder_eq_scalar_add_spin",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "audit_logs": [
+    {
+      "path": "verification/jorgenson-original-cover-zero-remainder-20261015/audit-cover-zero.log",
+      "sha256": "b4729d08cd30918fabb816436ae011c070ada62f174ca931c2e2060d053d6921",
+      "original_log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-zero-mode20261015T1137-2/compiler.log",
+      "reports": 2
+    },
+    {
+      "path": "verification/jorgenson-original-cover-zero-remainder-20261015/audit-spin-zero.log",
+      "sha256": "5c85097e51044f2b205b73f323741ebf7ce9609626f1de44fd043e3b03bf5cdd",
+      "original_log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-spin-zero-mode20261015T1137-2/compiler.log",
+      "reports": 7
+    },
+    {
+      "path": "verification/jorgenson-original-cover-zero-remainder-20261015/audit-cover-two-term.log",
+      "sha256": "26109872522a05be648279b2a3fe872671a8564f12aa82b7d6a967ef38f93c69",
+      "original_log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-two-term20261015T1137-2/compiler.log",
+      "reports": 2
+    },
+    {
+      "path": "verification/jorgenson-original-cover-zero-remainder-20261015/audit-remainder.log",
+      "sha256": "6efeaee1752f89f748207afe7ff3f1e519d5f927251f93a39270f6d8f9ea65be",
+      "original_log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-remainder-direct-sum20261015T1145-2/compiler.log",
+      "reports": 1
+    }
+  ],
+  "configs": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1
+  },
+  "bindings": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/original-cover-zero-mode20261015T1137.json",
+      "sha256": "7e028215f83edd23880b005dad333c859bee6495f0df98da0cfb0818bd54f0cd",
+      "configs": {
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+      },
+      "limits": {
+        "seconds": 180,
+        "virtual_memory_mib": 6500,
+        "threads": 1
+      },
+      "max_compiler_calls": 2,
+      "stages": [
+        {
+          "source": "RequestProject/Jorgenson/ForwardOriginalSpinCoverZeroModeCore.lean",
+          "audit": false
+        },
+        {
+          "source": "Verification/JorgensonOriginalCoverZeroModeAudit.lean",
+          "audit": true
+        }
+      ],
+      "official_manifest": "/workspace/shared/proof-runtime-20261013T1924/OFFICIAL_IMPORT_ARTIFACT_HASHES_0923.json",
+      "official_manifest_sha256": "a64c34dfc231743a2aaa820a35998e14f66ee928c82010f1923bbe585758a038",
+      "outer_launcher": "/workspace/scratch/cbb599bc73b9/launch_bound_wj_gate.py",
+      "outer_launcher_sha256": "5fd426102a7e8023ca40c842a129562c7be78e6be728ba3b6dcc54e5cf5862b8"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/original-spin-zero-mode20261015T1137.json",
+      "sha256": "7e1ecf3b45b49b7a06174eee02f41091612250884e8546e00a60b77b79db2621",
+      "configs": {
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+      },
+      "limits": {
+        "seconds": 180,
+        "virtual_memory_mib": 6500,
+        "threads": 1
+      },
+      "max_compiler_calls": 2,
+      "stages": [
+        {
+          "source": "RequestProject/Jorgenson/ForwardOriginalSpinZeroModeCore.lean",
+          "audit": false
+        },
+        {
+          "source": "Verification/JorgensonOriginalSpinZeroModeAudit.lean",
+          "audit": true
+        }
+      ],
+      "official_manifest": "/workspace/shared/proof-runtime-20261013T1924/OFFICIAL_IMPORT_ARTIFACT_HASHES_0923.json",
+      "official_manifest_sha256": "a64c34dfc231743a2aaa820a35998e14f66ee928c82010f1923bbe585758a038",
+      "outer_launcher": "/workspace/scratch/cbb599bc73b9/launch_bound_wj_gate.py",
+      "outer_launcher_sha256": "5fd426102a7e8023ca40c842a129562c7be78e6be728ba3b6dcc54e5cf5862b8"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/original-cover-two-term20261015T1137.json",
+      "sha256": "f0f25a68ed73ffd87b5559386691e45a7a8814cc583a154b7c670232ffdc3db3",
+      "configs": {
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+      },
+      "limits": {
+        "seconds": 180,
+        "virtual_memory_mib": 6500,
+        "threads": 1
+      },
+      "max_compiler_calls": 2,
+      "stages": [
+        {
+          "source": "RequestProject/Jorgenson/ForwardOriginalSpinCoverTwoTermCore.lean",
+          "audit": false
+        },
+        {
+          "source": "Verification/JorgensonOriginalCoverTwoTermAudit.lean",
+          "audit": true
+        }
+      ],
+      "official_manifest": "/workspace/shared/proof-runtime-20261013T1924/OFFICIAL_IMPORT_ARTIFACT_HASHES_0923.json",
+      "official_manifest_sha256": "a64c34dfc231743a2aaa820a35998e14f66ee928c82010f1923bbe585758a038",
+      "outer_launcher": "/workspace/scratch/cbb599bc73b9/launch_bound_wj_gate.py",
+      "outer_launcher_sha256": "5fd426102a7e8023ca40c842a129562c7be78e6be728ba3b6dcc54e5cf5862b8"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/original-cover-remainder-direct-sum20261015T1145.json",
+      "sha256": "ebc972e5a1cc004fc1c942484e9df3ed85ec5f9e3a6e6b48ff0b02622e9ef550",
+      "configs": {
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+      },
+      "limits": {
+        "seconds": 180,
+        "virtual_memory_mib": 6500,
+        "threads": 1
+      },
+      "max_compiler_calls": 2,
+      "stages": [
+        {
+          "source": "RequestProject/Jorgenson/ForwardOriginalSpinCoverRemainderDirectSumCore.lean",
+          "audit": false
+        },
+        {
+          "source": "Verification/JorgensonOriginalCoverRemainderDirectSumAudit.lean",
+          "audit": true
+        }
+      ],
+      "official_manifest": "/workspace/shared/proof-runtime-20261013T1924/OFFICIAL_IMPORT_ARTIFACT_HASHES_0923.json",
+      "official_manifest_sha256": "a64c34dfc231743a2aaa820a35998e14f66ee928c82010f1923bbe585758a038",
+      "outer_launcher": "/workspace/scratch/cbb599bc73b9/launch_bound_wj_gate.py",
+      "outer_launcher_sha256": "5fd426102a7e8023ca40c842a129562c7be78e6be728ba3b6dcc54e5cf5862b8"
+    }
+  ],
+  "own_header_metadata_qualifications": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/zero-count-cover-remainder-preflight-20261015T1118/metadata-cover_zero01/QUALIFICATION.json",
+      "sha256": "528485c810b6080a30ed92a1ba9b75103ce2e00235a14f2e52126483456cda6c",
+      "source": "RequestProject/Jorgenson/ForwardOriginalSpinCoverZeroModeCore.lean",
+      "binding_sha256": "7e028215f83edd23880b005dad333c859bee6495f0df98da0cfb0818bd54f0cd",
+      "resolved_artifact_count": 8676,
+      "resolved_imports_sha256": "bbdc753c6ea3db5549385f5812c25d04e564694649825a4e948eac0be7290567"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/zero-count-cover-remainder-preflight-20261015T1118/metadata-spin_zero01/QUALIFICATION.json",
+      "sha256": "f60ea9987dd049c3518d64604360340ca1e2514439942356720bef8c8d621173",
+      "source": "RequestProject/Jorgenson/ForwardOriginalSpinZeroModeCore.lean",
+      "binding_sha256": "7e1ecf3b45b49b7a06174eee02f41091612250884e8546e00a60b77b79db2621",
+      "resolved_artifact_count": 8673,
+      "resolved_imports_sha256": "9ae472194eda26a1630b5160be0bfb09e5821ab419cf5059b5d5c94c283caa25"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/zero-count-cover-remainder-preflight-20261015T1118/metadata-cover_two_term01/QUALIFICATION.json",
+      "sha256": "3b2974d092faa36dd8acafd42dad59d9e61a73ee89165514a007b4ade85467e7",
+      "source": "RequestProject/Jorgenson/ForwardOriginalSpinCoverTwoTermCore.lean",
+      "binding_sha256": "f0f25a68ed73ffd87b5559386691e45a7a8814cc583a154b7c670232ffdc3db3",
+      "resolved_artifact_count": 8712,
+      "resolved_imports_sha256": "999162aabb8f7c32f4e3a51ad7281a168d21b3d5fba298ab7ea79196f50908a8"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/zero-count-cover-remainder-preflight-20261015T1118/metadata-cover-remainder01/QUALIFICATION.json",
+      "sha256": "22b87a2efd627b2f016396bd4d8e0d10dbd4696807955302be4e3504a84c722b",
+      "source": "RequestProject/Jorgenson/ForwardOriginalSpinCoverRemainderDirectSumCore.lean",
+      "binding_sha256": "ebc972e5a1cc004fc1c942484e9df3ed85ec5f9e3a6e6b48ff0b02622e9ef550",
+      "resolved_artifact_count": 8730,
+      "resolved_imports_sha256": "59837220b6b989375526bd909a2dd3a6398b4acbb158784a5289f6bf75d4b9d7"
+    }
+  ],
+  "source_closure": [
+    {
+      "path": "RequestProject/Jorgenson/ForwardFiniteLatticeGaussianCore.lean",
+      "sha256": "98609b6a6740d653bd6a8c7cfeb38b061e1d76a6c2028260c7dea8fff9dc47c6",
+      "git_blob_sha1": "5c081e3803ebaddfb2db710599f52e4686ecfcde",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardFlatTorusFourierModes.lean",
+      "sha256": "25977205df43ead274acb363fae8678d475dd9f00ca3e134534515952d8a001d",
+      "git_blob_sha1": "8dddf525fd5d3cc6d195110d22b302c1db078aa1",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardFlatTorusHalfFrequencyCore.lean",
+      "sha256": "b62da8808aa1b78b7c322cde9e18ccafac146093cc216761cea35f5427ec8aec",
+      "git_blob_sha1": "05d147c63be5605c77a9257d462652049f51a98a",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardFlatTorusHeatSummabilityCore.lean",
+      "sha256": "95b2b6ce728e3c566100a6542b577a198b2705e8862d0988bfe3cf52ec58623e",
+      "git_blob_sha1": "87018fffc90cd1556457cfbb48eb155e01750b0a",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardFlatTorusSpinHeatSummabilityCore.lean",
+      "sha256": "826c9e91c578992def4d29d1bd0f9831299af6eb23ed7759f58f95a4ed14626a",
+      "git_blob_sha1": "5540fb09d2f123d90f1b009ee16033cec494bf5a",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardHeatSpectralControlCore.lean",
+      "sha256": "9a2c6d4fc22ddd025b2edbe3152d04b1568ea15d4c66990162650cf6faff7d83",
+      "git_blob_sha1": "8922609cd6b1e51eb83f5f44c3d645655e0455d2",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardHeatTwoTermExpansionRemainderCore.lean",
+      "sha256": "715a371f1eb4f99bc3cc17eef53884a0c3fa76d1394b81f9d08d989def80ece0",
+      "git_blob_sha1": "be2e71ce39377b2347acb69c68a2f1f37dcc1aa8",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardOriginalSpinCoverHeatDirectSumCore.lean",
+      "sha256": "2a0fda70c3f8f0f1595540c2d468e1d4d360302f26a450d979744b25f148873c",
+      "git_blob_sha1": "b2a803387ba376fecc80855c3429df6c90683e21",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardOriginalSpinCoverIndexCore.lean",
+      "sha256": "990552fa10e9b4abce190c501b826685751c8c8fecdc5d03275abee9cd235505",
+      "git_blob_sha1": "f841c1cfb398963bef8d3b77c331cb5bd736a75e",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardOriginalSpinCoverModesCore.lean",
+      "sha256": "a9e8b187a7dc2679567f1d4fac3565438201c404d774c82e2a7c987055820e1a",
+      "git_blob_sha1": "ee5afdae9b090b3aa1cabe3a3bfcce60168b4f68",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardOriginalSpinCoverParityCore.lean",
+      "sha256": "5777959e1aa23b337a0ac54b3ffcfe60492945304c4dfac7cd5e11561a16c119",
+      "git_blob_sha1": "0bcdabcfceb19e5a67561a5b38a32149c05fc5d7",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardOriginalSpinCoverRemainderDirectSumCore.lean",
+      "sha256": "0ac4c2183c5455bf35eeb429b18c1f7e9c44bb48c3c7284d36fe1275ddfdad5b",
+      "git_blob_sha1": "630d846edd116b90e7051003598480c8cd364567",
+      "new_checked_source": true,
+      "remote_exact": false
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardOriginalSpinCoverTwoTermCore.lean",
+      "sha256": "8f5069a070cd633cc9ac1823b948be1f2996bc159a74e0336aea8f8724b19682",
+      "git_blob_sha1": "f258bd169cd4bcfa06f15ecddcce9dba67d99e6a",
+      "new_checked_source": true,
+      "remote_exact": false
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardOriginalSpinCoverZeroModeCore.lean",
+      "sha256": "673a4c2127c4fcab5f56695d4f95c49a10359acd2170e73f4b10ae4d70fd7995",
+      "git_blob_sha1": "ba1ece0a8227791a7c4bf42d6a2cb227581491d9",
+      "new_checked_source": true,
+      "remote_exact": false
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardOriginalSpinTwoTermExpansionCore.lean",
+      "sha256": "34e6b206484e0eb464aa2c5a41b2389d7d8874714590553efd6a990c83cdf6df",
+      "git_blob_sha1": "4508a6d7c619930aa0fb7486ce0eccddc932d1bf",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardOriginalSpinZeroModeCore.lean",
+      "sha256": "e150c720c7af45addee30a87420fcc308d551f6d97c1b5ed63c46a7dd5acc6f7",
+      "git_blob_sha1": "70c1ebc03ffe4213694f99e5a4e3fc04e499b427",
+      "new_checked_source": true,
+      "remote_exact": false
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardRealGaussianSeriesCore.lean",
+      "sha256": "375ee34adabcd7184a49198c6c1395571ecba3c1c4d6beabf23e944a21ec34ba",
+      "git_blob_sha1": "a395cfe17e5265d0ddee9ac078730e50a2e20493",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardSpinEllipticDualGaussianCore.lean",
+      "sha256": "cde49bef23dd12f75d61573a0305b46e4bd44bcf98c4446e3d6a8f81df578c66",
+      "git_blob_sha1": "1e17eec5bf9121f1f49395fd32b21613003b3169",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardSpinEllipticDualGaussianTailCore.lean",
+      "sha256": "1372c23b495a78e21cb0f2392c1a6ccaff7a83be7b2ef6004f86b73753a9270b",
+      "git_blob_sha1": "31106ddefe1940476cddf5403c38003393ba27b5",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardSpinEllipticHeatTwoTermCore.lean",
+      "sha256": "ade8ae7a3d80b5153decc8972c63d4f175d1795b1c371a59ef3d1d635360e770",
+      "git_blob_sha1": "45109deed824b85ae6a02502bc612298905fd378",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardSpinEllipticPoissonAlgebraCore.lean",
+      "sha256": "765f3a984d6b0f2154b0c3bd4528e9305560a3370effd580b59338b5d86b77d9",
+      "git_blob_sha1": "d03f5c0b0e65282ab8970c841ac6f5e2a7fd9ae1",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardSpinEllipticPoissonFubiniCore.lean",
+      "sha256": "bd884ab1191312a55dbaf20422ed0b9e1a7cc58988018e7a9abed9045b5e6bce",
+      "git_blob_sha1": "1a09974637bdd5c299b6b009cad2b44054369d27",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardSpinEllipticSpectralControlCore.lean",
+      "sha256": "d957b472d4cfd7a8ae97a047bd18f1cd4ea3355ed1112d924b758365c96b15da",
+      "git_blob_sha1": "ebc3419234ce2830ce12e64d26665ee07b8f07cc",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardSpinEllipticTwoStagePoissonCore.lean",
+      "sha256": "7edb6db65954f2ced8bbd0fd15336e480df88604e627dc801573f509e03a6d3b",
+      "git_blob_sha1": "5da4deca30158069d89ec40ce397079705586708",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardSpinPairedHeatCore.lean",
+      "sha256": "b6f38bb22a7115c29abd5b73f6f0b87621a72580a17a54f0ade21fc6d5eabb8e",
+      "git_blob_sha1": "3917239a74359997fbb1f8f5a61f6a3105a5a4a0",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardSpinShiftedGaussianPoisson.lean",
+      "sha256": "08332f57ae3243831193f6cf92856f1aa2a60ecf9330c840e12e34558e3ea1bb",
+      "git_blob_sha1": "04d7c4219a6f85387586dc8328558dfaf6d9b22f",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardSquareGaussianExpansionCore.lean",
+      "sha256": "d03f7ecb4efd02008e2623756192696fe52dd1e91c3c7b82e97d57a3d7228957",
+      "git_blob_sha1": "fb58cfbcf6d0e2e50a25873552d8fcd45fb67e9d",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardSquareGaussianPoissonCore.lean",
+      "sha256": "054d0845938cbf1442daf717f9096eeb346fc4b99d7352ffedc2702fca72e67a",
+      "git_blob_sha1": "d93cc5874e94e6e55bc73e7f1585a0571f7f3768",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardSquarePositiveHeatDefinitionsCore.lean",
+      "sha256": "05776358b3a764625880d6f184947ab3d51aadf3c4af4f764c324b47f42adcf5",
+      "git_blob_sha1": "9ec292ba4b091612949853cc542050878c3736de",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardSquareSpectrumIndexCore.lean",
+      "sha256": "5b29df351f2c977cf625ebfe134ba19fe4f6899080a96a023ba0cf6dac2e6be4",
+      "git_blob_sha1": "23636b0ad77a28bcce3fd8f4c7a6656ed9d2743f",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardSquareThetaFEPairCore.lean",
+      "sha256": "50e13535db4e442331276b408c165feb658ef51aa6021a49ad2b2598b8e9d172",
+      "git_blob_sha1": "2301b19acb0097dabba8199622e6ba93301226d7",
+      "new_checked_source": false,
+      "remote_exact": true
+    },
+    {
+      "path": "Verification/JorgensonOriginalCoverRemainderDirectSumAudit.lean",
+      "sha256": "06cc0ae873862ad67b10686e47554cfc5d0872b5eea57401bb55efaf69d7c685",
+      "git_blob_sha1": "069ae9c660dc588fdba582205f5a97d35d6a6936",
+      "new_checked_source": true,
+      "remote_exact": false
+    },
+    {
+      "path": "Verification/JorgensonOriginalCoverTwoTermAudit.lean",
+      "sha256": "55d5cf2c2d5aaef50dca4873338b03f5da881b9d77f268376c195de9025dcc94",
+      "git_blob_sha1": "db813e16552136d8943796199e6bc2e19a5bb0dc",
+      "new_checked_source": true,
+      "remote_exact": false
+    },
+    {
+      "path": "Verification/JorgensonOriginalCoverZeroModeAudit.lean",
+      "sha256": "a7e496e5a48a2db0b0d2cbdc877790e5d0d7e4725d792be47859a51e404b5cd4",
+      "git_blob_sha1": "0540aaee61347e82d57573a2dfbf40baa979c1d5",
+      "new_checked_source": true,
+      "remote_exact": false
+    },
+    {
+      "path": "Verification/JorgensonOriginalSpinZeroModeAudit.lean",
+      "sha256": "8cdf5858e8ec2dc2f01deb5f04ac3109c1997e8fd73217d25eb07e1e40bcd8de",
+      "git_blob_sha1": "0d55ab37c62f9af1d8ec6d29c479b1521ee2b589",
+      "new_checked_source": true,
+      "remote_exact": false
+    }
+  ],
+  "project_graph": {
+    "RequestProject.Jorgenson.ForwardOriginalSpinCoverZeroModeCore": [
+      "RequestProject.Jorgenson.ForwardOriginalSpinCoverIndexCore",
+      "RequestProject.Jorgenson.ForwardSquareSpectrumIndexCore",
+      "RequestProject.Jorgenson.ForwardSquarePositiveHeatDefinitionsCore"
+    ],
+    "Verification.JorgensonOriginalCoverZeroModeAudit": [
+      "RequestProject.Jorgenson.ForwardOriginalSpinCoverZeroModeCore"
+    ],
+    "RequestProject.Jorgenson.ForwardFiniteLatticeGaussianCore": [
+      "RequestProject.Jorgenson.ForwardRealGaussianSeriesCore"
+    ],
+    "RequestProject.Jorgenson.ForwardFlatTorusFourierModes": [],
+    "RequestProject.Jorgenson.ForwardFlatTorusHalfFrequencyCore": [
+      "RequestProject.Jorgenson.ForwardFlatTorusFourierModes"
+    ],
+    "RequestProject.Jorgenson.ForwardOriginalSpinCoverIndexCore": [
+      "RequestProject.Jorgenson.ForwardOriginalSpinCoverParityCore"
+    ],
+    "RequestProject.Jorgenson.ForwardOriginalSpinCoverModesCore": [
+      "RequestProject.Jorgenson.ForwardFlatTorusHalfFrequencyCore"
+    ],
+    "RequestProject.Jorgenson.ForwardOriginalSpinCoverParityCore": [
+      "RequestProject.Jorgenson.ForwardOriginalSpinCoverModesCore"
+    ],
+    "RequestProject.Jorgenson.ForwardRealGaussianSeriesCore": [],
+    "RequestProject.Jorgenson.ForwardSquareGaussianExpansionCore": [
+      "RequestProject.Jorgenson.ForwardSquareGaussianPoissonCore"
+    ],
+    "RequestProject.Jorgenson.ForwardSquareGaussianPoissonCore": [
+      "RequestProject.Jorgenson.ForwardFiniteLatticeGaussianCore"
+    ],
+    "RequestProject.Jorgenson.ForwardSquarePositiveHeatDefinitionsCore": [
+      "RequestProject.Jorgenson.ForwardSquareSpectrumIndexCore",
+      "RequestProject.Jorgenson.ForwardSquareThetaFEPairCore"
+    ],
+    "RequestProject.Jorgenson.ForwardSquareSpectrumIndexCore": [
+      "RequestProject.Jorgenson.ForwardFlatTorusFourierModes"
+    ],
+    "RequestProject.Jorgenson.ForwardSquareThetaFEPairCore": [
+      "RequestProject.Jorgenson.ForwardSquareGaussianExpansionCore"
+    ],
+    "RequestProject.Jorgenson.ForwardOriginalSpinZeroModeCore": [
+      "RequestProject.Jorgenson.ForwardFlatTorusHalfFrequencyCore",
+      "RequestProject.Jorgenson.ForwardFlatTorusHeatSummabilityCore",
+      "RequestProject.Jorgenson.ForwardFlatTorusSpinHeatSummabilityCore",
+      "RequestProject.Jorgenson.ForwardSquarePositiveHeatDefinitionsCore"
+    ],
+    "Verification.JorgensonOriginalSpinZeroModeAudit": [
+      "RequestProject.Jorgenson.ForwardOriginalSpinZeroModeCore"
+    ],
+    "RequestProject.Jorgenson.ForwardFlatTorusHeatSummabilityCore": [
+      "RequestProject.Jorgenson.ForwardSquareSpectrumIndexCore",
+      "RequestProject.Jorgenson.ForwardFlatTorusFourierModes",
+      "RequestProject.Jorgenson.ForwardFiniteLatticeGaussianCore"
+    ],
+    "RequestProject.Jorgenson.ForwardFlatTorusSpinHeatSummabilityCore": [
+      "RequestProject.Jorgenson.ForwardFlatTorusHalfFrequencyCore",
+      "RequestProject.Jorgenson.ForwardFlatTorusHeatSummabilityCore",
+      "RequestProject.Jorgenson.ForwardFiniteLatticeGaussianCore"
+    ],
+    "RequestProject.Jorgenson.ForwardOriginalSpinCoverTwoTermCore": [
+      "RequestProject.Jorgenson.ForwardOriginalSpinCoverHeatDirectSumCore",
+      "RequestProject.Jorgenson.ForwardSpinEllipticHeatTwoTermCore",
+      "RequestProject.Jorgenson.ForwardHeatTwoTermExpansionRemainderCore"
+    ],
+    "Verification.JorgensonOriginalCoverTwoTermAudit": [
+      "RequestProject.Jorgenson.ForwardOriginalSpinCoverTwoTermCore"
+    ],
+    "RequestProject.Jorgenson.ForwardHeatTwoTermExpansionRemainderCore": [
+      "RequestProject.Jorgenson.ForwardSquarePositiveHeatDefinitionsCore"
+    ],
+    "RequestProject.Jorgenson.ForwardOriginalSpinCoverHeatDirectSumCore": [
+      "RequestProject.Jorgenson.ForwardOriginalSpinCoverIndexCore",
+      "RequestProject.Jorgenson.ForwardSpinPairedHeatCore"
+    ],
+    "RequestProject.Jorgenson.ForwardSpinEllipticDualGaussianCore": [
+      "RequestProject.Jorgenson.ForwardFiniteLatticeGaussianCore"
+    ],
+    "RequestProject.Jorgenson.ForwardSpinEllipticDualGaussianTailCore": [
+      "RequestProject.Jorgenson.ForwardSpinEllipticDualGaussianCore"
+    ],
+    "RequestProject.Jorgenson.ForwardSpinEllipticHeatTwoTermCore": [
+      "RequestProject.Jorgenson.ForwardSpinEllipticTwoStagePoissonCore",
+      "RequestProject.Jorgenson.ForwardSpinEllipticDualGaussianTailCore"
+    ],
+    "RequestProject.Jorgenson.ForwardSpinEllipticPoissonAlgebraCore": [
+      "RequestProject.Jorgenson.ForwardSpinEllipticDualGaussianCore",
+      "RequestProject.Jorgenson.ForwardFlatTorusSpinHeatSummabilityCore",
+      "RequestProject.Jorgenson.ForwardSpinShiftedGaussianPoisson"
+    ],
+    "RequestProject.Jorgenson.ForwardSpinEllipticPoissonFubiniCore": [
+      "RequestProject.Jorgenson.ForwardSpinEllipticPoissonAlgebraCore"
+    ],
+    "RequestProject.Jorgenson.ForwardSpinEllipticTwoStagePoissonCore": [
+      "RequestProject.Jorgenson.ForwardSpinEllipticPoissonFubiniCore"
+    ],
+    "RequestProject.Jorgenson.ForwardSpinPairedHeatCore": [
+      "RequestProject.Jorgenson.ForwardFlatTorusSpinHeatSummabilityCore"
+    ],
+    "RequestProject.Jorgenson.ForwardSpinShiftedGaussianPoisson": [],
+    "RequestProject.Jorgenson.ForwardOriginalSpinCoverRemainderDirectSumCore": [
+      "RequestProject.Jorgenson.ForwardOriginalSpinCoverZeroModeCore",
+      "RequestProject.Jorgenson.ForwardOriginalSpinZeroModeCore",
+      "RequestProject.Jorgenson.ForwardOriginalSpinCoverTwoTermCore",
+      "RequestProject.Jorgenson.ForwardOriginalSpinTwoTermExpansionCore",
+      "RequestProject.Jorgenson.ForwardSpinEllipticSpectralControlCore"
+    ],
+    "Verification.JorgensonOriginalCoverRemainderDirectSumAudit": [
+      "RequestProject.Jorgenson.ForwardOriginalSpinCoverRemainderDirectSumCore"
+    ],
+    "RequestProject.Jorgenson.ForwardHeatSpectralControlCore": [
+      "RequestProject.Jorgenson.ForwardSquarePositiveHeatDefinitionsCore"
+    ],
+    "RequestProject.Jorgenson.ForwardOriginalSpinTwoTermExpansionCore": [
+      "RequestProject.Jorgenson.ForwardHeatTwoTermExpansionRemainderCore",
+      "RequestProject.Jorgenson.ForwardSpinEllipticHeatTwoTermCore"
+    ],
+    "RequestProject.Jorgenson.ForwardSpinEllipticSpectralControlCore": [
+      "RequestProject.Jorgenson.ForwardHeatSpectralControlCore",
+      "RequestProject.Jorgenson.ForwardSpinEllipticHeatTwoTermCore"
+    ]
+  },
+  "source_closure_count": 35,
+  "existing_remote_exact_count": 27,
+  "new_checked_count": 8,
+  "accepted_producer_receipts": [
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFiniteLatticeGaussianCore.json",
+      "sha256": "738621a4c4173cf661602bd648da021cb860a6e26eb137d879f5a8f526efdd02"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusFourierModes.json",
+      "sha256": "442358971047e51888ac8225172571356838ba8a2fb92464a592d3406e960c18"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusHalfFrequencyCore.json",
+      "sha256": "c01068cb613c6842d116dce5a4c07cb8e459db8ac63e143ccf21e4bad5e59a01"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusHeatSummabilityCore.json",
+      "sha256": "d16a29be20f6288c79dd58c684cb954811288ef36e0ded436e2d92b744c8499d"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusSpinHeatSummabilityCore.json",
+      "sha256": "942c92ebdaa1744ce4e55fb32a84d9a6a5b476d82fc57912bfac9a810141b48b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardHeatSpectralControlCore.json",
+      "sha256": "eda51c674407861f05dd6b782c6e159e05afe74f79bd9c6854833445496986d6"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardHeatTwoTermExpansionRemainderCore.json",
+      "sha256": "72f77b6209abe260bb7e241c573dc1b52fa2e7bba81ac154121bafcc52377bd7"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalSpinCoverHeatDirectSumCore.json",
+      "sha256": "068ea59ad0c30074238245f644206b266919a38e13819783e659c7b2beab2542"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalSpinCoverIndexCore.json",
+      "sha256": "977a198d734ac481a786c22f9efcad84fba21a18580e19624ce45d732d47b55d"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalSpinCoverModesCore.json",
+      "sha256": "1679d5e3da3a1d7bf6b203d5906255e38fe4a34039a5b4fb862ac06c0bdd2c72"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalSpinCoverParityCore.json",
+      "sha256": "5e11e4f6a5e15450aff4b65b2e0cac481404b7ed6c5acb7a2faf77d0cce26eee"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalSpinCoverRemainderDirectSumCore.json",
+      "sha256": "704a93722c7010c45f1d9f0e18b63c9981606518f1c8f120643e47156f68f1c8"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalSpinCoverTwoTermCore.json",
+      "sha256": "a5dc9ca5924605028c5a933bafa5e173f1f49880fcd8aef268bb9c6c8091a011"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalSpinCoverZeroModeCore.json",
+      "sha256": "df210b2c698eb6af005ecdb8a4abde0d28060f1c9ebe80a7b7b3f1be6e920c58"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalSpinTwoTermExpansionCore.json",
+      "sha256": "51e30fe6da3b5998ce649039f30d2958dfca6198f818e0d64f790acb6432b5e0"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalSpinZeroModeCore.json",
+      "sha256": "b6d69bc355143e2835de564554656cf5f84e2be7fb89cca1d458ac580ba77276"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardRealGaussianSeriesCore.json",
+      "sha256": "9053438d0def8a3c941f6d5b9d9ef31533925d2d35c447cb47e8a774caa09b26"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinEllipticDualGaussianCore.json",
+      "sha256": "484452b9b8234e8b2a6989174f934d708ef50a56145d7a281f9b7a2449b67070"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinEllipticDualGaussianTailCore.json",
+      "sha256": "22415da44a33158994e5681914e4ec0f681fbdd475d47eea35305eb7630c98ad"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinEllipticHeatTwoTermCore.json",
+      "sha256": "312c3f53efaecb43350d0b6d6a206576badb5f519cb94644b8c1a759804664e9"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinEllipticPoissonAlgebraCore.json",
+      "sha256": "489cda225a0b30b079253c7860a85dd418def185af39c31b0f487154c0c91da4"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinEllipticPoissonFubiniCore.json",
+      "sha256": "fe92ed372e232a7357f4e5e2bbe937cc27144b1ee110bdb51a9a920adee420e9"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinEllipticSpectralControlCore.json",
+      "sha256": "f97e4f063f5c8ca22d1fbfb6d199e74ddac3f541ad1aac470f378cfc03c9e19a"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinEllipticTwoStagePoissonCore.json",
+      "sha256": "75f90500715794232cd31f389abbebd030d5c1e487b1156955087f1b5b286668"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinPairedHeatCore.json",
+      "sha256": "37845a22519a4ed9f3b0b964b50c93c7a0515be60a182536e33dfeea95930821"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSpinShiftedGaussianPoisson.json",
+      "sha256": "6cc7b1a905f5bc43d3d7edbeddc53ca16485be4a23f4aea6180a5e1e9ef86ee6"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareGaussianExpansionCore.json",
+      "sha256": "356025987af9fb2470986f1e32f7976aed0b2183e04854b029101d09482ff07e"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareGaussianPoissonCore.json",
+      "sha256": "22d1c813848fbf7412c214acd19820ac9b242d03ae5b9f2932a0bad7a4158d79"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquarePositiveHeatDefinitionsCore.json",
+      "sha256": "14f8b2264f9bea7f01a379d2b1e117dadfc404c12fc3347c70bb5a1ceaad6c6a"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareSpectrumIndexCore.json",
+      "sha256": "c4655082b3c19a2efddd20a163077465b85ce0b9559cfb0cb86d31a83f8eddda"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareThetaFEPairCore.json",
+      "sha256": "c4547941591b2b38ba4e01dc251fdb34b6b4e0200b9a522f5b91929953d17438"
+    }
+  ],
+  "static_source_closure_rehash": {
+    "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/zero-count-cover-remainder-preflight-20261015T1118/TRANSITIVE_SOURCE_CLOSURE02.json",
+    "sha256": "b34f35716897cd8f6f19033d609a66c72123df2b17f727ecd1caec437341b801",
+    "modules": 4803,
+    "official_source_modules": 4768,
+    "all_source_hashes_rechecked": true,
+    "aggregate_module_hash_map_sha256": "d296cf0d6218c2283f3a0606505057e7183cae2895392bcc1c0ed5b9abf63a0b"
+  },
+  "normalization": {
+    "cover_zero_count": 1,
+    "scalar_zero_count": 1,
+    "nontrivial_spin_zero_count": 0,
+    "cutoff": "Ioc 0 1",
+    "cover_leading": "2*(b/(4*Real.pi))",
+    "constant_term": 0,
+    "exponent": 1,
+    "time": 1,
+    "error_constant": "2*originalSpinHeatErrorConstant a b",
+    "full_cover_heat_precedes_zero_removal": true,
+    "signed_frequencies_and_primitive_scales_unchanged": true
+  },
+  "facades_explicitly_uncompiled": [
+    {
+      "source": "RequestProject/Jorgenson/ForwardFlatTorusSpinHalfSpectrum.lean",
+      "candidate": "verification/zero-count-cover-remainder-facades-preflight-20261015T1203/ForwardFlatTorusSpinHalfSpectrum.facade01.lean",
+      "sha256": "88799752496cc7f0764da84f9377aed6a32dd232e178772ef253c1e2161b266f",
+      "git_blob_sha1": "b50646ba9825a18144e77e0b3fe32410041a26f7",
+      "bytes": 2529,
+      "before": "verification/zero-count-cover-remainder-facades-preflight-20261015T1203/ForwardFlatTorusSpinHalfSpectrum.before-c1ba28c5.lean.txt",
+      "before_sha256": "7ab708739035aaeeb16cdfa8a787b01b4f156f3f1f2c53d3b34802d8da61a6b4",
+      "before_git_blob_sha1": "569c0c0ac20d73902d30f2b198df4825d698c424",
+      "before_matches_current_published_blob": true,
+      "live_owner_present": true,
+      "live_owner_unchanged": true,
+      "original_snapshot": "verification/zero-count-cover-remainder-facades-preflight-20261015T1203/ForwardFlatTorusSpinHalfSpectrum.original-snapshot.lean.txt",
+      "original_sha256": "0835df18dcc669efb2456ff7b134c1cc047877a9245d592a9c21e6841944b005",
+      "diff": "verification/zero-count-cover-remainder-facades-preflight-20261015T1203/ForwardFlatTorusSpinHalfSpectrum.EXACT_MOVE_FACADE01.diff",
+      "diff_sha256": "5a69a622f15353af975808c0a2d5b67f934966b6ba281a8e7efbae693c99795f",
+      "explicitly_uncompiled": true,
+      "original_imports_preserved": [
+        "RequestProject.Jorgenson.ForwardFlatTorusHalfFrequencyCore",
+        "RequestProject.Jorgenson.ForwardFlatTorusFourierModes",
+        "RequestProject.Jorgenson.ForwardFlatTorusHeatSummability",
+        "Lean.Elab.Tactic.Omega",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "new_reexports": [
+        "RequestProject.Jorgenson.ForwardOriginalSpinZeroModeCore"
+      ],
+      "removed_regions": [
+        {
+          "owner": "RequestProject/Jorgenson/ForwardFlatTorusSpinHalfSpectrum.lean",
+          "start_line": 69,
+          "end_line": 148,
+          "sha256": "b1511df780f2871f23b4b85e9e368b8be1ad87d7357a84f1b653fcc6d141932c",
+          "bytes": 3157,
+          "copied_byte_exact": true,
+          "removed_names": [
+            "integerPlusHalf_sq_ge_quarter",
+            "spinHalfEigenvalue_gap_of_xTwist",
+            "spinHalfEigenvalue_gap_of_yTwist",
+            "spinHalfEigenvalue_nontrivial_gap",
+            "spinHalfEigenvalue_nontrivial_ne_zero"
+          ],
+          "matches_current_donor_byte_exact": true
+        }
+      ],
+      "removed_declarations": [
+        "integerPlusHalf_sq_ge_quarter",
+        "spinHalfEigenvalue_gap_of_xTwist",
+        "spinHalfEigenvalue_gap_of_yTwist",
+        "spinHalfEigenvalue_nontrivial_gap",
+        "spinHalfEigenvalue_nontrivial_ne_zero"
+      ],
+      "unmoved_declarations": [
+        {
+          "name": "spinHalfPlaneWave",
+          "kind": "def",
+          "current_line": 44,
+          "facade_line": 52,
+          "full_declaration_sha256": "0760b29d9059a914128768da4f4ea807275a6374336dbf95629dc347239f292f",
+          "unchanged_byte_exact": true
+        },
+        {
+          "name": "spinHalfPlaneWave_eigenfunction",
+          "kind": "theorem",
+          "current_line": 48,
+          "facade_line": 56,
+          "full_declaration_sha256": "07f2b8ce9920bfd05574ae053b3d6b577acfa7dd69cc91cf82cf95638e38f0c3",
+          "unchanged_byte_exact": true
+        }
+      ],
+      "all_unmoved_bytes_preserved": true,
+      "prior_moved_declarations_not_reintroduced": [
+        "halfTwist",
+        "spinHalfFrequencyX",
+        "spinHalfFrequencyY",
+        "spinHalfEigenvalue"
+      ],
+      "checked_new_owner_closure_reaches_old_owner": false
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardSpinEllipticSpectralControl.lean",
+      "candidate": "verification/zero-count-cover-remainder-facades-preflight-20261015T1203/ForwardSpinEllipticSpectralControl.facade01.lean",
+      "sha256": "bbeb35d1fa9e5c95ea0245d35b072835131e63bc699f9b722a36c3bcac6d5ce9",
+      "git_blob_sha1": "8c435525d2674e0c250b8ce589e0ff16fd50b377",
+      "bytes": 3624,
+      "before": "verification/zero-count-cover-remainder-facades-preflight-20261015T1203/ForwardSpinEllipticSpectralControl.before-c1ba28c5.lean.txt",
+      "before_sha256": "cc01e6e327d601a71f5cd5405e526fbc7543be49de9a0ee83b5b823cbf15a20f",
+      "before_git_blob_sha1": "ea91b3221e9977017b430070a434ffce186d3c96",
+      "before_matches_current_published_blob": true,
+      "live_owner_present": true,
+      "live_owner_unchanged": true,
+      "original_snapshot": "verification/zero-count-cover-remainder-facades-preflight-20261015T1203/ForwardSpinEllipticSpectralControl.original-snapshot.lean.txt",
+      "original_sha256": "5db525781e134657fe801ec1169676e3931cb4f538068f613a866da18649b580",
+      "diff": "verification/zero-count-cover-remainder-facades-preflight-20261015T1203/ForwardSpinEllipticSpectralControl.EXACT_MOVE_FACADE01.diff",
+      "diff_sha256": "c0cbcdc5df22ce1dca68c0f5b3b08129251fccdec54f13595035b9ae2e1f38b0",
+      "explicitly_uncompiled": true,
+      "original_imports_preserved": [
+        "RequestProject.Jorgenson.ForwardSpinEllipticSpectralControlCore",
+        "RequestProject.Jorgenson.ForwardSpinEllipticHeatTwoTerm",
+        "RequestProject.Jorgenson.ForwardHeatPositiveMellinDirichlet",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "new_reexports": [
+        "RequestProject.Jorgenson.ForwardOriginalSpinZeroModeCore"
+      ],
+      "removed_regions": [
+        {
+          "owner": "RequestProject/Jorgenson/ForwardSpinEllipticSpectralControl.lean",
+          "start_line": 76,
+          "end_line": 97,
+          "sha256": "b37b5de184af065c5bb476d98b52351275be0b6da69a7071b18e82e4b18b9447",
+          "bytes": 953,
+          "copied_byte_exact": true,
+          "removed_names": [
+            "originalSpinZeroIndex_empty",
+            "originalSpinZeroIndex_card_zero"
+          ],
+          "matches_current_donor_byte_exact": true
+        }
+      ],
+      "removed_declarations": [
+        "originalSpinZeroIndex_empty",
+        "originalSpinZeroIndex_card_zero"
+      ],
+      "unmoved_declarations": [
+        {
+          "name": "originalSpinPositiveIndexEquiv",
+          "kind": "def",
+          "current_line": 67,
+          "facade_line": 53,
+          "full_declaration_sha256": "c223c221b5772ea91ca112c4b9b6cd81f2492557d3d50adb2c48ded842468204",
+          "unchanged_byte_exact": true
+        },
+        {
+          "name": "originalSpinPositiveHeat_eq_full",
+          "kind": "theorem",
+          "current_line": 81,
+          "facade_line": 67,
+          "full_declaration_sha256": "645a6e7c7b7000b59341d6f307888fb895ed4b2396968af019102fece5ba23f6",
+          "unchanged_byte_exact": true
+        },
+        {
+          "name": "originalSpinDirichlet_hasSum",
+          "kind": "theorem",
+          "current_line": 93,
+          "facade_line": 79,
+          "full_declaration_sha256": "6609f5360e4956020d524355e278ddaed0578303cf2e3c785e389c62d923ed3b",
+          "unchanged_byte_exact": true
+        }
+      ],
+      "all_unmoved_bytes_preserved": true,
+      "prior_moved_declarations_not_reintroduced": [
+        "originalSpinSpectralControl"
+      ],
+      "checked_new_owner_closure_reaches_old_owner": false
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardSpinCoverSpectralControl.lean",
+      "candidate": "verification/zero-count-cover-remainder-facades-preflight-20261015T1203/ForwardSpinCoverSpectralControl.facade01.lean",
+      "sha256": "a48bd9da0e917c751997468f011dbc97d2bbd61249cda2633908f0961a94cca4",
+      "git_blob_sha1": "a7ae40eebbdfe49f5928541988df7db270e06fcc",
+      "bytes": 4925,
+      "before": "verification/zero-count-cover-remainder-facades-preflight-20261015T1203/ForwardSpinCoverSpectralControl.before-c1ba28c5.lean.txt",
+      "before_sha256": "eaee345f03275c13e689ec65c34c4b29a4bdfc3852458986bc9ae3ab8cf0644b",
+      "before_git_blob_sha1": "b0f39a6e4bafac5ed4eee0e1286c1752b616982a",
+      "before_matches_current_published_blob": true,
+      "live_owner_present": false,
+      "live_owner_unchanged": null,
+      "original_snapshot": "verification/zero-count-cover-remainder-facades-preflight-20261015T1203/ForwardSpinCoverSpectralControl.original-snapshot.lean.txt",
+      "original_sha256": "eaee345f03275c13e689ec65c34c4b29a4bdfc3852458986bc9ae3ab8cf0644b",
+      "diff": "verification/zero-count-cover-remainder-facades-preflight-20261015T1203/ForwardSpinCoverSpectralControl.EXACT_MOVE_FACADE01.diff",
+      "diff_sha256": "b3a1106f03bedb20cb5c10270a21e549436fca9c3f3d0531c57b549879f18aaf",
+      "explicitly_uncompiled": true,
+      "original_imports_preserved": [
+        "RequestProject.Jorgenson.ForwardSpinCoverIndexCore",
+        "RequestProject.Jorgenson.ForwardSpinCoverHeatDirectSum",
+        "RequestProject.Jorgenson.ForwardSpinEllipticHeatTwoTerm",
+        "RequestProject.Jorgenson.ForwardHeatZetaInterface",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "new_reexports": [
+        "RequestProject.Jorgenson.ForwardOriginalSpinCoverZeroModeCore",
+        "RequestProject.Jorgenson.ForwardOriginalSpinCoverTwoTermCore"
+      ],
+      "removed_regions": [
+        {
+          "owner": "RequestProject/Jorgenson/ForwardSpinCoverSpectralControl.lean",
+          "start_line": 44,
+          "end_line": 110,
+          "sha256": "a1983b06776b105391b3916525b46dc53ee83725a7b13a69cac448c1ae605328",
+          "bytes": 2366,
+          "copied_byte_exact": true,
+          "removed_names": [
+            "spinDoubleCoverEigenvalue_zero_iff",
+            "spinDoubleCoverZeroIndex_card_one"
+          ],
+          "matches_current_donor_byte_exact": true
+        },
+        {
+          "owner": "RequestProject/Jorgenson/ForwardSpinCoverSpectralControl.lean",
+          "start_line": 148,
+          "end_line": 182,
+          "sha256": "c26ab10aae1a6c18201c65a501a4190a6e4d9edba9e73cc73e8cc321ee78799c",
+          "bytes": 1445,
+          "copied_byte_exact": true,
+          "removed_names": [
+            "spinDoubleCoverHeat_twoTerm"
+          ],
+          "matches_current_donor_byte_exact": true
+        },
+        {
+          "owner": "RequestProject/Jorgenson/ForwardSpinCoverSpectralControl.lean",
+          "start_line": 213,
+          "end_line": 235,
+          "sha256": "a342779dd49e8c45b3482151e3d3cf3df619956305ecf5767ed21d6d9fb68fd7",
+          "bytes": 937,
+          "copied_byte_exact": true,
+          "removed_names": [
+            "spinDoubleCoverTwoTermExpansion"
+          ],
+          "matches_current_donor_byte_exact": true
+        }
+      ],
+      "removed_declarations": [
+        "spinDoubleCoverEigenvalue_zero_iff",
+        "spinDoubleCoverZeroIndex_card_one",
+        "spinDoubleCoverHeat_twoTerm",
+        "spinDoubleCoverTwoTermExpansion"
+      ],
+      "unmoved_declarations": [
+        {
+          "name": "spinDoubleCoverHeat_summable",
+          "kind": "theorem",
+          "current_line": 115,
+          "facade_line": 57,
+          "full_declaration_sha256": "684969fde678d33aed7aaeb96e6ce15ffc3c11b902537dfde4f23c9a977604e4",
+          "unchanged_byte_exact": true
+        },
+        {
+          "name": "spinDoubleCoverSpectralControl",
+          "kind": "def",
+          "current_line": 185,
+          "facade_line": 92,
+          "full_declaration_sha256": "0aaaf6a90b93af5ed6033876a600c033f3bb03edc6ddfb816f42029b2833ad87",
+          "unchanged_byte_exact": true
+        }
+      ],
+      "all_unmoved_bytes_preserved": true,
+      "prior_moved_declarations_not_reintroduced": [],
+      "checked_new_owner_closure_reaches_old_owner": false
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardSpinCoverMellinDirectSum.lean",
+      "candidate": "verification/zero-count-cover-remainder-facades-preflight-20261015T1203/ForwardSpinCoverMellinDirectSum.facade01.lean",
+      "sha256": "cb5f3b431aaa029cc105ce39a4c60a5a2ccb8f55f0945dafbb3831aaa771b0f3",
+      "git_blob_sha1": "cd7fb1a63aaf250ea8f3f1447bf3e04ccb4b2631",
+      "bytes": 6916,
+      "before": "verification/zero-count-cover-remainder-facades-preflight-20261015T1203/ForwardSpinCoverMellinDirectSum.before-c1ba28c5.lean.txt",
+      "before_sha256": "368490ad1733e08e632f786019544574447f022aba4e8c41e550ce9510c1c03d",
+      "before_git_blob_sha1": "25d3faa60b98ec572c1c306fb0c0fb994fed6528",
+      "before_matches_current_published_blob": true,
+      "live_owner_present": true,
+      "live_owner_unchanged": true,
+      "original_snapshot": "verification/zero-count-cover-remainder-facades-preflight-20261015T1203/ForwardSpinCoverMellinDirectSum.original-snapshot.lean.txt",
+      "original_sha256": "03bc0f5a35b4b488a80f6495b318753e83d9334a80abc7e2a25e68355c1b9d84",
+      "diff": "verification/zero-count-cover-remainder-facades-preflight-20261015T1203/ForwardSpinCoverMellinDirectSum.EXACT_MOVE_FACADE01.diff",
+      "diff_sha256": "49147514730c52c68acfe7a6fa585f9fa441cc666b134f6709c4fbe33d4b9ace",
+      "explicitly_uncompiled": true,
+      "original_imports_preserved": [
+        "RequestProject.Jorgenson.ForwardOriginalEllipticScalarZetaDefinitionsCore",
+        "RequestProject.Jorgenson.ForwardSpinEllipticSpectralControlCore",
+        "RequestProject.Jorgenson.ForwardSpinCoverSpectralControl",
+        "RequestProject.Jorgenson.ForwardSpinEllipticZetaDirichlet",
+        "RequestProject.Jorgenson.ForwardFlatTorusZeroMode",
+        "Mathlib.Analysis.MellinTransform",
+        "Mathlib.Analysis.Calculus.Deriv.Add",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "new_reexports": [
+        "RequestProject.Jorgenson.ForwardOriginalSpinCoverRemainderDirectSumCore"
+      ],
+      "removed_regions": [
+        {
+          "owner": "RequestProject/Jorgenson/ForwardSpinCoverMellinDirectSum.lean",
+          "start_line": 101,
+          "end_line": 148,
+          "sha256": "c21c0ea117f7f996cc63b30eba137e1bb23494c36751d722f619b0e65f35ef29",
+          "bytes": 2018,
+          "copied_byte_exact": true,
+          "removed_names": [
+            "originalCoverHeatRemainder_eq_scalar_add_spin"
+          ],
+          "matches_current_donor_byte_exact": true
+        }
+      ],
+      "removed_declarations": [
+        "originalCoverHeatRemainder_eq_scalar_add_spin"
+      ],
+      "unmoved_declarations": [
+        {
+          "name": "originalCoverMellinRemainder",
+          "kind": "def",
+          "current_line": 62,
+          "facade_line": 70,
+          "full_declaration_sha256": "0e5ffd0c608ac8049ef1e8ab1df5bda0beda58b3fe65ce08ecf89c9703c81c0f",
+          "unchanged_byte_exact": true
+        },
+        {
+          "name": "originalEllipticCoverZeta",
+          "kind": "def",
+          "current_line": 71,
+          "facade_line": 79,
+          "full_declaration_sha256": "e8714fb31753b643b157e2d178290e636d0d99fd8ef800d275fff1662b8565ba",
+          "unchanged_byte_exact": true
+        },
+        {
+          "name": "originalEllipticScalarZeta_zero",
+          "kind": "theorem",
+          "current_line": 77,
+          "facade_line": 85,
+          "full_declaration_sha256": "34773626f3bf63f433fa9406608f7732a8f8842c6ddbecd8a2c9569692f1a274",
+          "unchanged_byte_exact": true
+        },
+        {
+          "name": "originalEllipticCoverZeta_zero",
+          "kind": "theorem",
+          "current_line": 82,
+          "facade_line": 90,
+          "full_declaration_sha256": "436aeee0560ca3b780c8f40f0dd8cf5a87a5fb87b12ffcb60f35d73540ee401b",
+          "unchanged_byte_exact": true
+        },
+        {
+          "name": "originalCoverMellinRemainder_differentiableAt",
+          "kind": "theorem",
+          "current_line": 138,
+          "facade_line": 98,
+          "full_declaration_sha256": "c7d48ab1945ad1f34388676707dfbe5d5c863067b94852da6edb9e8c8fc3f213",
+          "unchanged_byte_exact": true
+        },
+        {
+          "name": "originalCoverMellinRemainder_eq_scalar_add_spin",
+          "kind": "theorem",
+          "current_line": 152,
+          "facade_line": 112,
+          "full_declaration_sha256": "1367f3a57db1c7a5e8fe7d799ceff64ed7afc71f9f47676807ed9a84556a702c",
+          "unchanged_byte_exact": true
+        },
+        {
+          "name": "originalCoverZeta_eq_scalar_add_spin",
+          "kind": "theorem",
+          "current_line": 195,
+          "facade_line": 155,
+          "full_declaration_sha256": "05637a5e80ecae1055dde72d98dc68ca356354563c052779748a8eb25608d75e",
+          "unchanged_byte_exact": true
+        }
+      ],
+      "all_unmoved_bytes_preserved": true,
+      "prior_moved_declarations_not_reintroduced": [
+        "originalUntwistedZeroIndex_card_one",
+        "originalEllipticScalarZeta"
+      ],
+      "checked_new_owner_closure_reaches_old_owner": false
+    }
+  ],
+  "facade_condition_discharged_by_capture": {
+    "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-remainder-direct-sum20261015T1145/PROOF_TERMINAL_CAPTURE.json",
+    "sha256": "2f0ce2f2e2f17adcf3194e6f78c10a0946ab145cbd1d1ef33558340ed01f62c3",
+    "session": 13792,
+    "exit": 0,
+    "reports": 1,
+    "release_evidence": {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/original-cover-remainder-direct-sum20261015T1145/AUTOMATIC_POSTCHECK.json",
+      "sha256": "cc12690de46bcedce8615f1628ac7130459d1fbf99549bafde90ac8df55979ba",
+      "checked": "2026-10-15T12:06:35.165040+00:00",
+      "kind": "contemporaneous_automatic_terminal_postcheck"
+    }
+  },
+  "declaration_proof_provenance": [
+    {
+      "name": "ArithCoh.Jorgenson.ForwardFlatTorus.integerPlusHalf_sq_ge_quarter",
+      "kind": "theorem",
+      "original_owner": "RequestProject/Jorgenson/ForwardFlatTorusSpinHalfSpectrum.lean",
+      "original_pin": "5ceff35cef53a6eff701424a430db8fdd6794099",
+      "original_line": 71,
+      "original_statement_sha256": "f26388bf6b8d112a74fd8e89dddbe2aee9cbc041ff86c216d34d6fd991b6d85f",
+      "original_full_declaration_sha256": "53c8a6d32fefea2b072f93bcb7354a0ddab4380c67fbc30b5eb6fbf836652164",
+      "current_publication_pin": "c1ba28c5fc30d289881ccdea511b99c6b16d961a",
+      "current_owner_line": 58,
+      "current_full_declaration_sha256": "53c8a6d32fefea2b072f93bcb7354a0ddab4380c67fbc30b5eb6fbf836652164",
+      "new_owner": "RequestProject/Jorgenson/ForwardOriginalSpinZeroModeCore.lean",
+      "new_owner_sha256": "e150c720c7af45addee30a87420fcc308d551f6d97c1b5ed63c46a7dd5acc6f7",
+      "new_owner_line": 24,
+      "new_full_declaration_sha256": "53c8a6d32fefea2b072f93bcb7354a0ddab4380c67fbc30b5eb6fbf836652164",
+      "statement_byte_exact": true,
+      "body_byte_exact": true,
+      "definition_body_byte_exact": null,
+      "proof_only_delta": null,
+      "removed_from_facade_not_redeclared": true
+    },
+    {
+      "name": "ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_gap_of_xTwist",
+      "kind": "theorem",
+      "original_owner": "RequestProject/Jorgenson/ForwardFlatTorusSpinHalfSpectrum.lean",
+      "original_pin": "5ceff35cef53a6eff701424a430db8fdd6794099",
+      "original_line": 80,
+      "original_statement_sha256": "1a2ede8e66adf8671a416f34eff7773001f9374a92641b3feec382538bbe4ca1",
+      "original_full_declaration_sha256": "379332ddea9ed048b519bb04ef02a7ecac4e8df10b202892729b24fe0ccdd5a5",
+      "current_publication_pin": "c1ba28c5fc30d289881ccdea511b99c6b16d961a",
+      "current_owner_line": 67,
+      "current_full_declaration_sha256": "379332ddea9ed048b519bb04ef02a7ecac4e8df10b202892729b24fe0ccdd5a5",
+      "new_owner": "RequestProject/Jorgenson/ForwardOriginalSpinZeroModeCore.lean",
+      "new_owner_sha256": "e150c720c7af45addee30a87420fcc308d551f6d97c1b5ed63c46a7dd5acc6f7",
+      "new_owner_line": 33,
+      "new_full_declaration_sha256": "379332ddea9ed048b519bb04ef02a7ecac4e8df10b202892729b24fe0ccdd5a5",
+      "statement_byte_exact": true,
+      "body_byte_exact": true,
+      "definition_body_byte_exact": null,
+      "proof_only_delta": null,
+      "removed_from_facade_not_redeclared": true
+    },
+    {
+      "name": "ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_gap_of_yTwist",
+      "kind": "theorem",
+      "original_owner": "RequestProject/Jorgenson/ForwardFlatTorusSpinHalfSpectrum.lean",
+      "original_pin": "5ceff35cef53a6eff701424a430db8fdd6794099",
+      "original_line": 102,
+      "original_statement_sha256": "b004726f76af97d55a4daa3c219713dd1307b9be7a22d67ab4427ed47c98e0a4",
+      "original_full_declaration_sha256": "b1cb87797c9a62406d0d6b63fe7c021b32175a604d2d4ea57c2cd752c56d96a0",
+      "current_publication_pin": "c1ba28c5fc30d289881ccdea511b99c6b16d961a",
+      "current_owner_line": 89,
+      "current_full_declaration_sha256": "b1cb87797c9a62406d0d6b63fe7c021b32175a604d2d4ea57c2cd752c56d96a0",
+      "new_owner": "RequestProject/Jorgenson/ForwardOriginalSpinZeroModeCore.lean",
+      "new_owner_sha256": "e150c720c7af45addee30a87420fcc308d551f6d97c1b5ed63c46a7dd5acc6f7",
+      "new_owner_line": 55,
+      "new_full_declaration_sha256": "b1cb87797c9a62406d0d6b63fe7c021b32175a604d2d4ea57c2cd752c56d96a0",
+      "statement_byte_exact": true,
+      "body_byte_exact": true,
+      "definition_body_byte_exact": null,
+      "proof_only_delta": null,
+      "removed_from_facade_not_redeclared": true
+    },
+    {
+      "name": "ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_nontrivial_gap",
+      "kind": "theorem",
+      "original_owner": "RequestProject/Jorgenson/ForwardFlatTorusSpinHalfSpectrum.lean",
+      "original_pin": "5ceff35cef53a6eff701424a430db8fdd6794099",
+      "original_line": 126,
+      "original_statement_sha256": "25a4d314ef3c653fa3d6966540cbf73efa1937e3e0cd17f57b9f4422eca41ba6",
+      "original_full_declaration_sha256": "8dda0978e05cdb3fb1f38d0a85f5ab84adfe47e38200e765725c5b72dca8bce8",
+      "current_publication_pin": "c1ba28c5fc30d289881ccdea511b99c6b16d961a",
+      "current_owner_line": 113,
+      "current_full_declaration_sha256": "8dda0978e05cdb3fb1f38d0a85f5ab84adfe47e38200e765725c5b72dca8bce8",
+      "new_owner": "RequestProject/Jorgenson/ForwardOriginalSpinZeroModeCore.lean",
+      "new_owner_sha256": "e150c720c7af45addee30a87420fcc308d551f6d97c1b5ed63c46a7dd5acc6f7",
+      "new_owner_line": 79,
+      "new_full_declaration_sha256": "8dda0978e05cdb3fb1f38d0a85f5ab84adfe47e38200e765725c5b72dca8bce8",
+      "statement_byte_exact": true,
+      "body_byte_exact": true,
+      "definition_body_byte_exact": null,
+      "proof_only_delta": null,
+      "removed_from_facade_not_redeclared": true
+    },
+    {
+      "name": "ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_nontrivial_ne_zero",
+      "kind": "theorem",
+      "original_owner": "RequestProject/Jorgenson/ForwardFlatTorusSpinHalfSpectrum.lean",
+      "original_pin": "5ceff35cef53a6eff701424a430db8fdd6794099",
+      "original_line": 142,
+      "original_statement_sha256": "2833f040b42bdcec7e5fd3d3dc4493ca232183adae6400bf061ba91edab87dce",
+      "original_full_declaration_sha256": "94c4d8aa021c3413633f3ac4acd5b7fef6cf52add5f1c12e69ce07928ab809ba",
+      "current_publication_pin": "c1ba28c5fc30d289881ccdea511b99c6b16d961a",
+      "current_owner_line": 129,
+      "current_full_declaration_sha256": "94c4d8aa021c3413633f3ac4acd5b7fef6cf52add5f1c12e69ce07928ab809ba",
+      "new_owner": "RequestProject/Jorgenson/ForwardOriginalSpinZeroModeCore.lean",
+      "new_owner_sha256": "e150c720c7af45addee30a87420fcc308d551f6d97c1b5ed63c46a7dd5acc6f7",
+      "new_owner_line": 95,
+      "new_full_declaration_sha256": "94c4d8aa021c3413633f3ac4acd5b7fef6cf52add5f1c12e69ce07928ab809ba",
+      "statement_byte_exact": true,
+      "body_byte_exact": true,
+      "definition_body_byte_exact": null,
+      "proof_only_delta": null,
+      "removed_from_facade_not_redeclared": true
+    },
+    {
+      "name": "ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeroIndex_empty",
+      "kind": "theorem",
+      "original_owner": "RequestProject/Jorgenson/ForwardSpinEllipticSpectralControl.lean",
+      "original_pin": "5ceff35cef53a6eff701424a430db8fdd6794099",
+      "original_line": 79,
+      "original_statement_sha256": "0858dd4f036072d71219399369025342577fa69089b99de560e0e215419200a5",
+      "original_full_declaration_sha256": "5570a1103a4cfd8b6789f58147456d43db71e3b90c213b64689952cb77972dbb",
+      "current_publication_pin": "c1ba28c5fc30d289881ccdea511b99c6b16d961a",
+      "current_owner_line": 45,
+      "current_full_declaration_sha256": "5570a1103a4cfd8b6789f58147456d43db71e3b90c213b64689952cb77972dbb",
+      "new_owner": "RequestProject/Jorgenson/ForwardOriginalSpinZeroModeCore.lean",
+      "new_owner_sha256": "e150c720c7af45addee30a87420fcc308d551f6d97c1b5ed63c46a7dd5acc6f7",
+      "new_owner_line": 105,
+      "new_full_declaration_sha256": "5570a1103a4cfd8b6789f58147456d43db71e3b90c213b64689952cb77972dbb",
+      "statement_byte_exact": true,
+      "body_byte_exact": true,
+      "definition_body_byte_exact": null,
+      "proof_only_delta": null,
+      "removed_from_facade_not_redeclared": true
+    },
+    {
+      "name": "ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeroIndex_card_zero",
+      "kind": "theorem",
+      "original_owner": "RequestProject/Jorgenson/ForwardSpinEllipticSpectralControl.lean",
+      "original_pin": "5ceff35cef53a6eff701424a430db8fdd6794099",
+      "original_line": 88,
+      "original_statement_sha256": "02404baa5f24700322b30278d38d46fbb9d51b020604545851d0fae699502c9d",
+      "original_full_declaration_sha256": "2c5a82103bbc0350bf7ec70e21b6fc20d762179905c52a34610a71278a4c4ff2",
+      "current_publication_pin": "c1ba28c5fc30d289881ccdea511b99c6b16d961a",
+      "current_owner_line": 54,
+      "current_full_declaration_sha256": "2c5a82103bbc0350bf7ec70e21b6fc20d762179905c52a34610a71278a4c4ff2",
+      "new_owner": "RequestProject/Jorgenson/ForwardOriginalSpinZeroModeCore.lean",
+      "new_owner_sha256": "e150c720c7af45addee30a87420fcc308d551f6d97c1b5ed63c46a7dd5acc6f7",
+      "new_owner_line": 114,
+      "new_full_declaration_sha256": "2c5a82103bbc0350bf7ec70e21b6fc20d762179905c52a34610a71278a4c4ff2",
+      "statement_byte_exact": true,
+      "body_byte_exact": true,
+      "definition_body_byte_exact": null,
+      "proof_only_delta": null,
+      "removed_from_facade_not_redeclared": true
+    },
+    {
+      "name": "ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverEigenvalue_zero_iff",
+      "kind": "theorem",
+      "original_owner": "RequestProject/Jorgenson/ForwardSpinCoverSpectralControl.lean",
+      "original_pin": "5ceff35cef53a6eff701424a430db8fdd6794099",
+      "original_line": 46,
+      "original_statement_sha256": "681c09994016b6620659601ced5673795f2f1f6e37a631ef0b6685c2b38c5314",
+      "original_full_declaration_sha256": "c75cc752c85e36ff339245794844ab62091ee2d4ba99d17afd0aab41f07093ec",
+      "current_publication_pin": "c1ba28c5fc30d289881ccdea511b99c6b16d961a",
+      "current_owner_line": 46,
+      "current_full_declaration_sha256": "c75cc752c85e36ff339245794844ab62091ee2d4ba99d17afd0aab41f07093ec",
+      "new_owner": "RequestProject/Jorgenson/ForwardOriginalSpinCoverZeroModeCore.lean",
+      "new_owner_sha256": "673a4c2127c4fcab5f56695d4f95c49a10359acd2170e73f4b10ae4d70fd7995",
+      "new_owner_line": 21,
+      "new_full_declaration_sha256": "c75cc752c85e36ff339245794844ab62091ee2d4ba99d17afd0aab41f07093ec",
+      "statement_byte_exact": true,
+      "body_byte_exact": true,
+      "definition_body_byte_exact": null,
+      "proof_only_delta": null,
+      "removed_from_facade_not_redeclared": true
+    },
+    {
+      "name": "ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverZeroIndex_card_one",
+      "kind": "theorem",
+      "original_owner": "RequestProject/Jorgenson/ForwardSpinCoverSpectralControl.lean",
+      "original_pin": "5ceff35cef53a6eff701424a430db8fdd6794099",
+      "original_line": 100,
+      "original_statement_sha256": "66d5e8545a84897dcb70d635aef2edbb128c39689a3c0afb63feccd1ca15d341",
+      "original_full_declaration_sha256": "d15486e388e0fe1740be6d698a22bdb3a8b13aae2efbb9aa526c627b1115548f",
+      "current_publication_pin": "c1ba28c5fc30d289881ccdea511b99c6b16d961a",
+      "current_owner_line": 100,
+      "current_full_declaration_sha256": "d15486e388e0fe1740be6d698a22bdb3a8b13aae2efbb9aa526c627b1115548f",
+      "new_owner": "RequestProject/Jorgenson/ForwardOriginalSpinCoverZeroModeCore.lean",
+      "new_owner_sha256": "673a4c2127c4fcab5f56695d4f95c49a10359acd2170e73f4b10ae4d70fd7995",
+      "new_owner_line": 75,
+      "new_full_declaration_sha256": "d15486e388e0fe1740be6d698a22bdb3a8b13aae2efbb9aa526c627b1115548f",
+      "statement_byte_exact": true,
+      "body_byte_exact": true,
+      "definition_body_byte_exact": null,
+      "proof_only_delta": null,
+      "removed_from_facade_not_redeclared": true
+    },
+    {
+      "name": "ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverHeat_twoTerm",
+      "kind": "theorem",
+      "original_owner": "RequestProject/Jorgenson/ForwardSpinCoverSpectralControl.lean",
+      "original_pin": "5ceff35cef53a6eff701424a430db8fdd6794099",
+      "original_line": 150,
+      "original_statement_sha256": "dca6b50f8d74cd1f222bc6f1640b9f8c1bcd1eac039c049e7a2b09bd448a93e1",
+      "original_full_declaration_sha256": "de797fba665a68d3c764988d8c88f5cb2231e009c89b5eadf489e6dbf3150a48",
+      "current_publication_pin": "c1ba28c5fc30d289881ccdea511b99c6b16d961a",
+      "current_owner_line": 150,
+      "current_full_declaration_sha256": "de797fba665a68d3c764988d8c88f5cb2231e009c89b5eadf489e6dbf3150a48",
+      "new_owner": "RequestProject/Jorgenson/ForwardOriginalSpinCoverTwoTermCore.lean",
+      "new_owner_sha256": "8f5069a070cd633cc9ac1823b948be1f2996bc159a74e0336aea8f8724b19682",
+      "new_owner_line": 23,
+      "new_full_declaration_sha256": "de797fba665a68d3c764988d8c88f5cb2231e009c89b5eadf489e6dbf3150a48",
+      "statement_byte_exact": true,
+      "body_byte_exact": true,
+      "definition_body_byte_exact": null,
+      "proof_only_delta": null,
+      "removed_from_facade_not_redeclared": true
+    },
+    {
+      "name": "ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverTwoTermExpansion",
+      "kind": "def",
+      "original_owner": "RequestProject/Jorgenson/ForwardSpinCoverSpectralControl.lean",
+      "original_pin": "5ceff35cef53a6eff701424a430db8fdd6794099",
+      "original_line": 216,
+      "original_statement_sha256": "65d50a0137bb6b4b949b868998238837fd0e3ec041bd47a8e54c13dd58e7ea55",
+      "original_full_declaration_sha256": "2431a029a2779e3874dabfb9fc6e42b70863d9ec2db9e23b4c7c93c7fae0482a",
+      "current_publication_pin": "c1ba28c5fc30d289881ccdea511b99c6b16d961a",
+      "current_owner_line": 216,
+      "current_full_declaration_sha256": "2431a029a2779e3874dabfb9fc6e42b70863d9ec2db9e23b4c7c93c7fae0482a",
+      "new_owner": "RequestProject/Jorgenson/ForwardOriginalSpinCoverTwoTermCore.lean",
+      "new_owner_sha256": "8f5069a070cd633cc9ac1823b948be1f2996bc159a74e0336aea8f8724b19682",
+      "new_owner_line": 59,
+      "new_full_declaration_sha256": "2431a029a2779e3874dabfb9fc6e42b70863d9ec2db9e23b4c7c93c7fae0482a",
+      "statement_byte_exact": true,
+      "body_byte_exact": true,
+      "definition_body_byte_exact": true,
+      "proof_only_delta": null,
+      "removed_from_facade_not_redeclared": true
+    },
+    {
+      "name": "ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverHeatRemainder_eq_scalar_add_spin",
+      "kind": "theorem",
+      "original_owner": "RequestProject/Jorgenson/ForwardSpinCoverMellinDirectSum.lean",
+      "original_pin": "5ceff35cef53a6eff701424a430db8fdd6794099",
+      "original_line": 106,
+      "original_statement_sha256": "59ed955fb733a168ceaf579e3fe9f0ff5fcc56a7447957580abb4a7f78650837",
+      "original_full_declaration_sha256": "ce2e40e7ba70378e22b673ed4c2f75e5ab690cef7b9be726dd60869078670961",
+      "current_publication_pin": "c1ba28c5fc30d289881ccdea511b99c6b16d961a",
+      "current_owner_line": 92,
+      "current_full_declaration_sha256": "ce2e40e7ba70378e22b673ed4c2f75e5ab690cef7b9be726dd60869078670961",
+      "new_owner": "RequestProject/Jorgenson/ForwardOriginalSpinCoverRemainderDirectSumCore.lean",
+      "new_owner_sha256": "0ac4c2183c5455bf35eeb429b18c1f7e9c44bb48c3c7284d36fe1275ddfdad5b",
+      "new_owner_line": 26,
+      "new_full_declaration_sha256": "817f4992e4518e106bc92db79ff6efdc85f073dba8ab2920c3420fb8e469c2c8",
+      "statement_byte_exact": true,
+      "body_byte_exact": false,
+      "definition_body_byte_exact": null,
+      "proof_only_delta": {
+        "path": "verification/zero-count-cover-remainder-preflight-20261015T1118/ForwardOriginalSpinCoverRemainderDirectSumCore.ZERO_NORMALIZATION_ONLY02.diff",
+        "sha256": "b87852fee1c5fbef6d35d60f27e5bc75ba582e84b9455c0f670c636cffdc5a45",
+        "scope": "Only reviewed explicit actual expansion/cast/zero normalization before change."
+      },
+      "removed_from_facade_not_redeclared": true
+    }
+  ],
+  "unmoved_declaration_count": 14,
+  "accepted_proof_only_delta": {
+    "proposal_sha256": "21d6054ab1389725a7a852e109b00a51f85f99d0c175c932ed4c1f57b9ceabc0",
+    "source": "RequestProject/Jorgenson/ForwardOriginalSpinCoverRemainderDirectSumCore.lean",
+    "statement_unchanged": true,
+    "baseline_sha256": "463abdf2c7703f783377bda807934de5f936f89ab2b5e322406fc9deeea99482",
+    "checked_sha256": "0ac4c2183c5455bf35eeb429b18c1f7e9c44bb48c3c7284d36fe1275ddfdad5b",
+    "diff_sha256": "b87852fee1c5fbef6d35d60f27e5bc75ba582e84b9455c0f670c636cffdc5a45",
+    "diff": "--- ForwardOriginalSpinCoverRemainderDirectSumCore.candidate01.lean\n+++ ForwardOriginalSpinCoverRemainderDirectSumCore.candidate02.lean\n@@ -45,6 +45,8 @@\n     (spinCoverCharacter_nontrivial c)\n   unfold twoTermHeatRemainder positiveHeatFunction\n   rw [hzC,hzS,hzT]\n+  simp only [spinDoubleCoverTwoTermExpansion, originalSpinTwoTermExpansion,\n+    Nat.cast_one, Nat.cast_zero, add_zero, sub_zero]\n   change\n     ((((spinDoubleCoverHeat c a b t - 1 : ℝ) : ℂ) -\n       (Ioc (0 : ℝ) 1).indicator\n"
+  },
+  "retained_source_defect": "The uncompiled old spinDoubleCoverHeat_summable proof still uses coverEigen. No cover summability/SpectralControl or downstream Mellin workaround is included.",
+  "no_new_dependencies_or_artifact_acquisition": true,
+  "no_cover_mellin_zeta_determinant_or_geometric_claim": true,
+  "preparation_generator_sha256": "ebb1a8143c0b1043b927dc78ceed2e17cda275723d3aaca4ec01143ebfcf9a3e",
+  "created_utc": "2026-10-15T12:14:45.727366+00:00"
+}

@@ -1,0 +1,14 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverHeat_twoTerm
+  (c : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind) (a b t : ℝ) (hb : 0 < b) (ht : 0 < t) (ht1 : t ≤ 1) :
+  |ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverHeat c a b t - 2 * (b / (4 * Real.pi)) / t| ≤
+    2 * ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinHeatErrorConstant a b * t
+ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverTwoTermExpansion
+  (c : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+  ArithCoh.Jorgenson.ForwardHeatZeta.TwoTermExpansion
+    (ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverIndexEigenvalue c a b)
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverHeat_twoTerm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverTwoTermExpansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
