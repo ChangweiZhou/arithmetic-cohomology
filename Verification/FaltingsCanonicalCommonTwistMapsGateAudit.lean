@@ -1,0 +1,9 @@
+import RequestProject.TwistGeneration.CommonTwistMapsCore
+
+#print axioms ArithCoh.Projective.twistCoefficient_dual_compatible
+#print axioms ArithCoh.Projective.twistMapOfCompatible
+#print axioms ArithCoh.Projective.twistMapOfCompatible_app_frame
+#print axioms ArithCoh.Projective.twistMapOfCompatible_app_on_chart
+#print axioms ArithCoh.TwistGeneration.projective_exists_twist_map
+#print axioms ArithCoh.TwistGeneration.projective_exists_eventually_twist_map
+#print axioms ArithCoh.TwistGeneration.exists_common_twist_maps
