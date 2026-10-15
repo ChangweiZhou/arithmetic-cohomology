@@ -1,0 +1,75 @@
+@ArithCoh.Archimedean.complexFibreFrameTransition_real_jacobian : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) {z : ℂ},
+  z ∈
+      ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+          (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)).source →
+    (fderiv ℝ
+          (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+              (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)))
+          z).det =
+      Complex.normSq
+        (deriv
+          (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+              (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)))
+          z)
+'ArithCoh.Archimedean.complexFibreFrameTransition_real_jacobian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreFrameTransition_integral_image : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) (s : Set ℂ),
+  MeasurableSet s →
+    s ⊆
+        ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+            (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)).source →
+      ∀ (g : ℂ → ℝ),
+        ∫ (z : ℂ) in
+            ↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                  (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)) ''
+              s,
+            g z =
+          ∫ (z : ℂ) in s,
+            Complex.normSq
+                (deriv
+                  (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)))
+                  z) *
+              g
+                (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j))
+                  z)
+'ArithCoh.Archimedean.complexFibreFrameTransition_integral_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreFrameTransition_integrable_image_iff : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) (s : Set ℂ),
+  MeasurableSet s →
+    s ⊆
+        ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+            (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)).source →
+      ∀ (g : ℂ → ℝ),
+        MeasureTheory.IntegrableOn g
+            (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                  (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)) ''
+              s)
+            MeasureTheory.volume ↔
+          MeasureTheory.IntegrableOn
+            (fun z =>
+              Complex.normSq
+                  (deriv
+                    (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                        (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)))
+                    z) *
+                g
+                  (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                        (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j))
+                    z))
+            s MeasureTheory.volume
+'ArithCoh.Archimedean.complexFibreFrameTransition_integrable_image_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
