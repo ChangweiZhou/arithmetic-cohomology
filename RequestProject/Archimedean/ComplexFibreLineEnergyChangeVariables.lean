@@ -2,7 +2,7 @@ module
 
 public import RequestProject.Archimedean.ComplexFibreChartJacobian
 public import RequestProject.Archimedean.ComplexFibreSmoothAreaDensity
-public import RequestProject.Archimedean.ComplexFibreOriginalPatchEnergy
+public import RequestProject.Archimedean.ComplexFibreOriginalLineCoefficientCore
 
 /-!
 # Coordinate-independent integrals of the actual line and dbar energies

@@ -1,9 +1,15 @@
 module
 
 public import RequestProject.Archimedean.ComplexFibrePartitionEnergy
+public import RequestProject.Archimedean.ComplexFibreOriginalLineCoefficientCore
 
 /-!
 # Rellich stated using the original line section and original line dbar
+
+Explicitly uncompiled compatibility facade. Four coefficient declarations are
+reexported from the checked core only after its separate acceptance; the six
+remaining mathematical declarations and original PartitionEnergy import are
+retained unchanged. No acceptance of this facade is claimed.
 
 The patch energies below evaluate the actual target-valued section and the
 actual global Dolbeault map. Smooth representatives are eliminated from the
@@ -25,42 +31,6 @@ variable {K : Type} [Field K] [NumberField K]
 
 local instance originalPatchEnergyPointTopology : TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
-
-def complexFibreOriginalLineCoefficient
-    (f : complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)
-    (i : ComplexFibreLineFrameChartIndex C σ L) (z : ℂ) : ℂ := by
-  classical
-  exact if hz : z ∈ (complexFibreLineFrameChart C σ hSmooth L i).target then
-    f.val i ⟨z, hz, mem_univ _⟩ else 0
-
-def complexFibreOriginalLineDbarCoefficient
-    (f : complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)
-    (i : ComplexFibreLineFrameChartIndex C σ L) (z : ℂ) : ℂ := by
-  classical
-  exact if hz : z ∈ (complexFibreLineFrameChart C σ hSmooth L i).target then
-    (complexFibreOpenLineDbar C σ hSmooth L ⊤ f).val i ⟨z, hz, mem_univ _⟩ 1 else 0
-
-theorem complexFibreOriginalLineCoefficient_eq_representative
-    (f : complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)
-    (i : ComplexFibreLineFrameChartIndex C σ L) {z : ℂ}
-    (hz : z ∈ (complexFibreLineFrameChart C σ hSmooth L i).target) :
-    complexFibreOriginalLineCoefficient C σ hSmooth L f i z =
-      complexFibreOpenLineZeroRepresentative C σ hSmooth L ⊤ f i z := by
-  classical
-  rw [complexFibreOriginalLineCoefficient, dif_pos hz]
-  exact ((complexFibreOpenLineZeroRepresentative_spec C σ hSmooth L ⊤ f i).2
-    ⟨z, hz, mem_univ _⟩).symm
-
-theorem complexFibreOriginalLineDbarCoefficient_eq_representative
-    (f : complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)
-    (i : ComplexFibreLineFrameChartIndex C σ L) {z : ℂ}
-    (hz : z ∈ (complexFibreLineFrameChart C σ hSmooth L i).target) :
-    complexFibreOriginalLineDbarCoefficient C σ hSmooth L f i z =
-      localDbar (complexFibreOpenLineZeroRepresentative C σ hSmooth L ⊤ f i) z := by
-  classical
-  rw [complexFibreOriginalLineDbarCoefficient, dif_pos hz,
-    complexFibreOpenLineDbar_apply C σ hSmooth L ⊤ f i z ⟨hz, mem_univ _⟩]
-  simp [localDbarForm, form01, dbarz, Complex.conjCLE_apply]
 
 def complexFibreOriginalPatchNormSq
     (P : ComplexFibreFiniteFramePartition C σ hSmooth L)
