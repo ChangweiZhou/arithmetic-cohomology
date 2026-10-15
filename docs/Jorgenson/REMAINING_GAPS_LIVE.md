@@ -1,9 +1,9 @@
 # Jorgenson: current mathematical and validation gaps
 
-As of 2026-10-14 22:15 UTC. Branch: `jorgenson/branch`.
+As of 2026-10-15 03:46 UTC. Branch: `jorgenson/branch`.
 Earlier verified remote proof/publication baseline: [`7c524e8a791e44c8b441d1d7e05dabd2e81c3475`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/7c524e8a791e44c8b441d1d7e05dabd2e81c3475).
 
-This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update accompanies the eight-path original general Epstein full-lattice publication below, following focused source-bound producer checks and ordinary audit7. Earlier publication and validation descriptions are retained as history; the previously checked complex-neighborhood-zero scaling remains closed.
+This is the authoritative current register; earlier “current”, “next” and publication-hold prose is superseded where it conflicts. The [complete previous register and iteration history](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/docs/Jorgenson/REMAINING_GAPS_LIVE.md) remain preserved at that pinned revision. Checked/published work is separated from open mathematical construction, authored-but-unvalidated candidates and operational/publication work. Focused acceptance applies only to exact covered sources, not an entire branch or broad import facade. This status update records the original general Epstein zero/continuum-row zeta identification below, following its focused source-bound producer check and ordinary audit3. Earlier publication and validation descriptions are retained as history; the previously checked complex-neighborhood-zero scaling remains closed.
 
 ## Checked and published; remove from the open queue
 
@@ -135,6 +135,14 @@ For arbitrary real a, b>0 and real s>1, the literal original Epstein Z² kernel 
 Session 74358 supplied the retained majorants producer; session 9529 checked the repaired full-lattice producer and ordinary audit7, terminal exit 0 at 2026-10-14 22:15:15 UTC. All seven reports use only propext, Classical.choice and Quot.sound. Reconciliation covers 48 families / 672 artifacts. Capture SHA256: `e1f3e79ffc8cfdef7d8e9fe6e3fc76fd8c829bdb3b582019674c9d1fff9ef9dc`.
 
 See [the checked-result note](GENERAL_PERIOD_OUTER_SUMMABILITY_CHECKED_20261014.md). All three affected broad facades remain explicitly uncompiled and preserve original imports and unmoved bytes. Earlier outer/full-lattice-convergence and unconditional-row-split-open statements are historical for real s>1. Existing gap 2 still requires the actual general eta finite part and analytic-continuation joins; derivative transfer and raw determinant remain open. Raw 4*pi²/b² and actual b^s scaling are unchanged.
+
+## Newly checked original general Epstein zero and continuum zeta rows
+
+For real s>1, the genuine positive-n half-zero row is zeta(2s); the full two-sided zero row has an additional factor 2. For b>0, every actual positive transverse continuum row scales by b^(1-2s), and their positive-index sum is exactly b^(1-2s)*(rowGammaFactor(s)/2)*zeta(2s-1). Actual kernel integrals and the genuine Gamma quotient are retained. No supplied convergence or eta identity is assumed.
+
+Focused session 92394 checked the original row Core and ordinary audit3, terminal exit 0 at 2026-10-15 03:46:08 UTC. All three reports use only propext, Classical.choice and Quot.sound; no sorryAx. The first failed elaboration attempt stopped before its audit and is preserved. The final repair supplies explicit real-tsum types before complex coercion in three places, without changing mathematical hypotheses or proof bodies. Capture SHA256: `2a613d3dbe0987222c420ff970ef32b09565c424ed7b6c367946ce710dd06b94`.
+
+See [the checked-result note](GENERAL_PERIOD_ROW_ZETA_IDENTIFICATION_CHECKED_20261015.md). The original first-limit compatibility facade remains explicitly uncompiled, preserves every original import and unmoved byte, and adds no new unchecked proof. This closes only gap 2's zero/continuum-row zeta identification prerequisite. The full arbitrary-period row expression, actual eta finite part, auxiliary eta derivative, derivative transfer and raw determinant remain open. The previously checked raw-to-area-one near-zero identity originalScalarZeta_eventuallyEq_scaledAreaAtZero retains its prior checked status. No new analytic continuation is proved here; the remaining original general-Epstein/eta analytic-continuation joins are unvalidated. Raw 4*pi²/b² and actual b^s scaling are unchanged.
 
 ## Next mathematical/validation joins
 
