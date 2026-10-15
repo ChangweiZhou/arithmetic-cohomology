@@ -3,7 +3,7 @@ module
 public import RequestProject.Faltings.Calculus.OriginalVerticalComponentGeometry
 public import RequestProject.ClosedImmersion.ProjectivePushforward
 public import RequestProject.ProjectiveFiniteness.ProjectiveCohomology
-public import RequestProject.SerreLambda.ArithmeticAmplitudeRegression
+public import RequestProject.RelativeCanonical.LineCoordinates
 
 /-!
 # C7 for EVERY line bundle on the literal original vertical component
@@ -141,8 +141,13 @@ theorem originalVerticalComponent_anyLine_Hq_finiteOK
     originalVerticalComponent_compactSpace C x v hx
   letI : IsClosedImmersion b :=
     originalVerticalComponent_projectiveEmbedding_isClosed C x v hx
+  have hLocal : ∀ z : D, ∃ U : D.Opens, z ∈ U ∧
+      Nonempty (ModuleTrivialOn L U) := by
+    intro z
+    obtain ⟨U,hz,⟨e⟩⟩ := hL z
+    exact ⟨U,hz,⟨lineCoordinatesOfRestrictionIso e⟩⟩
   obtain ⟨𝔘, ⟨A⟩⟩ :=
-    exists_finiteAffineAtlas L (localFrames_of_locallyRankOne L hL)
+    exists_finiteAffineAtlas L hLocal
   let F := (Scheme.Modules.pushforward b).obj L
   haveI : F.IsFinitePresentation :=
     projective_pushforward_isFinitePresentation b L A
