@@ -160,3 +160,64 @@ apply the genuine finite-field curve RR, component adjunction and global
 pairing to get `hVertical`. The horizontal, infinite, decomposition,
 Noether, zeta and 2021 degeneration endpoints remain open; parent gap
 families 4→3→2→1 were not changed.
+
+
+## Next reverse gap-5 iteration — literal original component H⁰/H¹ and determinant Picard class (2026-10-14)
+
+See [the scoped exact proof/verification ledger](Faltings/ORIGINAL_VERTICAL_COMPONENT_H01_DETERMINANT_REVERSE_2026-10-14.md).
+The previous top missing leaf was the supported quotient's **actual** original
+component H⁰/H¹ and determinant class, not a second Cartier ideal. This round
+adds EIGHT new **U/uncompiled** Lean modules plus eight **unexecuted** axiom
+probe files:
+
+- **U:** `OriginalVerticalComponentSupportedCohomology`: existing
+  `ClosedImmersion.closedImmersion_sheafH_overBase_linearEquiv` applied
+  ALL-DEGREE to the literal original immersion
+  `i : C_v → C.X`, in particular both H⁰ and H¹. Retains the
+  exact original base action through its **finite** scheme residue field.
+- **U:** `OriginalVerticalComponentH2Vanishing`: H^q(C_v,L)=0
+  for **q≥2 only**, derived from the actual original projective fibre
+  two-affine cover, closed pushforward quasicoherence and all-degree
+  closed-immersion cohomology transport. H¹ is NOT assumed zero.
+- **U:** `OriginalVerticalComponentSupportedFiniteness`: the
+  supported native quotient `Q_j=j_*j^*N(C_v)` has finite O_K
+  cohomology **in all degrees**. Uses existing `arithmeticCurve_Hq_finite`
+  for the original N and positive twist and the generic Noetherian
+  `finite_H_X₃_of_short_exact` donor; no finite-flatness.
+- **U:** `OriginalVerticalComponentDeterminantClass`: source-level
+  genuine vertical determinant **Picard-class** identity via
+  `DRR.sheafLambdaClass_exact` with the actual H¹(Q_j)
+  retained. The full `SerreLambda.arithmetic_HR_subsingleton`
+  donor discharges H²(X,N) without an ambient P¹ restriction.
+- **U:** `OriginalVerticalComponentSupportedSheafIso`: canonical
+  **over-X** sheaf iso `j_*j^*M ≅ i_*i^*M` using the original
+  scheme iso `C_v ≅ (i.ker).subscheme` and existing pullback/
+  pushforward-composition donors; not an abstract curve substitution.
+- **U:** `OriginalVerticalComponentOriginalSupportedH01`: use the
+  existing `PNCoh.HR_linearEquiv_of_iso` and literal component
+  closed-immersion comparison to obtain finite H⁰, finite H¹
+  and all-degree O_K-linear comparison on the **actual original**
+  C_v.
+- **U:** `OriginalVerticalComponentOriginalDeterminantClass`: transfer
+  native `λ` factor through actual over-X sheaf iso and
+  `DRR.modDet_congr`. The intended exact original statement is
+  `λ_X(N(C_v)) = λ_X(N) · Det H⁰(C_v,i^*N(C_v)) ·
+  (Det H¹(C_v,i^*N(C_v)))⁻¹` in `Pic(O_K)`.
+- **U:** `OriginalVerticalComponentOriginalSupportedAmplitude`:
+  amplitude [0,1] of the **original** proper vertical supported
+  sheaf `i_*i^*N(C_v)` — H²+ vanishes, H¹ remains.
+
+**Next leaf AFTER source verification:** the exact
+`η_j M` / `η_i M` map-level naturality square; actual finite
+residue-field torsion lengths and `log|H⁰|−log|H¹|` with
+`log Norm(v)` normalization; genuine component finite-field RR,
+adjunction/vertical intersection and the METRIZED determinant/
+arithmetic Euler increment. **Picard-class equality is not a
+numerical arithmetic RR or a metrized determinant comparison**.
+
+**Acceptance boundary:** these EIGHT source files have static
+no-`sorry`/no-new-`axiom` scans but no local `lean`/`lake` binary,
+no executed `#print axioms`, and no CI receipt. They remain **U**,
+not checked **R**. Previous verified baseline not changed; the
+terminal 1984 RR/Noether/zeta and separate 2021 degeneration are not
+claimed complete. Parent gap families 4→3→2→1 remain unchanged.
