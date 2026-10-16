@@ -1,3 +1,15 @@
+# Current update: 2026-10-16 18:35 UTC
+
+The [checked actual meeting-stalk weighted-length identity](Faltings/ORIGINAL_MEETING_STALK_WEIGHTED_LENGTH_CHECKED_2026-10-16.md) proves `(dimκ(v) B : ℕ∞) = original surface local intersection length * (dimκ(v) (W.residueField z) : ℕ∞)` for the actual horizontal–vertical meeting stalk `B`. Its base-field action comes from the actual finite-fibre structure map and germ. Existing actual stalk finiteness supplies finite-dimensionality. The literal surface quotient equivalence and a surjective-scalar submodule order isomorphism prove equality of the surface-module length and the stalk's self-length; no base-residue-field algebra is imposed on the original surface stalk.
+
+This supersedes the preceding missing-action and surface/local-algebra length-transport entries for this exact meeting-stalk formula. The remaining comparison is between the actual meeting residue field and the original surface residue field, with their scalar actions. Finite-support/global-section decomposition is still required before summing local contributions; no identification of `Γ(W,O_W)` with one stalk or singleton-support assumption is introduced.
+
+One checked producer and an exact five-report audit form this checkpoint. The initial residue-field alias instance failure was repaired by two explicit inherited Algebra annotations; its failure evidence remains retained. The preceding finite-support restriction-kernel Euler identity remains checked, while Cartier kernel identification, the global degree/Euler join, cycle/intersection and principal-divisor comparisons, global RR, intrinsic constant-field degrees, component higher vanishing, geometric adjunction and actual determinant/analytic metrics remain open. The earlier uncompiled compatibility facade is unchanged.
+
+The previous register follows byte-for-byte. No whole-branch build or CI pass is claimed.
+
+---
+
 # Current update: 2026-10-16 18:17 UTC
 
 The [checked finite-local-algebra formula](Faltings/FINITE_LOCAL_ALGEBRA_LENGTH_CHECKED_2026-10-16.md) proves `(dim_k B : ℕ∞) = length_B(B) * (dim_k (IsLocalRing.ResidueField B) : ℕ∞)` for a finite-dimensional commutative local `k`-algebra over any field. It is proved by finite-length induction, actual simple-factor/residue-field identification and exact-sequence additivity. One producer and its exact four-report audit passed on their first attempt; no project donor is added.

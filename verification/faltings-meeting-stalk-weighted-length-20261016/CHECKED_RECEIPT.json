@@ -1,0 +1,328 @@
+{
+  "schema": "faltings.original_meeting_stalk_weighted_length_checked.v1",
+  "parent": "7d2f717307321a4239410ea2f5fcd4c9a1665030",
+  "base_tree": "1517c4eeb1a561d8633d403c6b928dc438fa7a5f",
+  "public_endpoint": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_stalk_finrank_eq_localLength_mul_residue_finrank",
+  "mathematical_result": "For the actual horizontal–vertical meeting stalk B over arithmetic base residue field kappa(v), its independent kappa(v)-dimension equals the original surface local intersection length times the kappa(v)-degree of its actual meeting residue field W.residueField z. Length is ENat-valued.",
+  "assumptions": [
+    "Number field K",
+    "Existing ProjectiveFlatRelativeCurve C",
+    "Existing horizontal RelEffCartierDivisor E of C.f",
+    "Arithmetic height-one prime v",
+    "Point z of the actual meeting fibre"
+  ],
+  "new_assumptions": [],
+  "scalar_action": "The actual finite-fibre structure map to Spec kappa(v), followed by baseHom and the germ into B; its actual residue field receives the inherited quotient algebra.",
+  "length_transport": "The accepted actual quotient A/(horizontalIdeal sup verticalIdeal) ring-equivalent to B is used semilinearly through the literal surjective A-to-B map. Submodule order isomorphism proves length_A(A/I)=length_B(B). No kappa(v)-algebra is placed on A.",
+  "remaining_geometric_joins": [
+    "Identify the actual meeting residue-field degree and scalar action with the existing original surface residue-field degree.",
+    "Establish finite-support/global-section decomposition before summing stalk dimensions; no singleton-support or global-sections-to-one-stalk identification is assumed.",
+    "Join the resulting global zero-scheme degree to the checked canonical-kernel Euler insertion identity; native Cartier kernel-line identification remains outside this cut."
+  ],
+  "source": {
+    "path": "RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.lean",
+    "sha256": "6f3e277421a88a4981868e48b7b4d884c45abe29e00230aba83078baf5a06256",
+    "bytes": 4581
+  },
+  "audit_source": {
+    "path": "Verification/OriginalMeetingStalkWeightedLengthAudit.lean",
+    "sha256": "f646c4f0c7aa1bf37c867f3c5cebb962c7954ccbbad3d9120c1f3f4661e6f46d",
+    "bytes": 605
+  },
+  "accepted_receipt": {
+    "path": "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalMeetingStalkWeightedLengthCore.json",
+    "sha256": "a18bc5bc335d5c7a57cd3f55f0dc77bf61af28cd2bb5443a570f2914a6147a99",
+    "bytes": 4705
+  },
+  "producer_artifact_pins": {
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.olean.server.hash": "0ce37614f52fb321476c14d84ea43d619e8a044f08ae679c905454638c2f9d52",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.olean.hash": "2954de3fb343bb9e2a152e12ce6f701ffd1c61b8daa235aec79e96e46bd030ee",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.trace": "314cc2a7a04d40f7d5ce53f691bdd7bc3b524125ecc08295bfea93f3d3f467a1",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.olean.server": "74c90f1a11368e6f5529362e582596687dd4b2079e9cbaa9dd31b82907b74a7a",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.ilean.hash": "ecb02f3fe7dab571150dd67702206a99b526983edf8829a02f68fa8fd55f394e",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.ir.hash": "d366763aee4ca4210ea19409e539754247ebc3c38cec99987ac95bf789ad623f",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.olean": "35ba5083caac1cc8b71edc3ee859cd1d25126c0498c92b3e135cffcfb56b8ddf",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.ir": "47df56c7fe2bcceefc31246c0335a5c4e7e778f94a22991c13814a22264f9c05",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.olean.private.hash": "90ef3b059d065043ed3e5efa14049190a51b14af5944fd641a8b4bceab3ea24e",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.ilean": "86fd40cbb75d462fe12d804c0018d2fbeca62bc45e820ea2a957305f7b864f59",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.olean.private": "ff45188a251125f8c59a3e0c01fab933fd686a59b232e861d2dc64ef2cd6233a",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.c": "d758d1fb87b131b3af807b035aaaafb7252a9e128043dceb304ba68b8db49970",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.c.hash": "317eebc9d1d5b08ff26765fb391ddbd4634b73bdba4b08b546fbb1c20441233d",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.setup.json": "bcdf3abeaa8aa2c42003e007126f716994045ffc4284581910173b4b0e37bbbc"
+  },
+  "all_14_artifact_hashes_rechecked": true,
+  "producer_setup_sha256": "39ea560e8541f51cd650ac070f1b1d6937a667cc4922b637ce819cbe6a248a83",
+  "producer_actual_imports_sha256": "5b2160c51d28be4d93355dc3184f3fa9788450943add6d5565ae13ad5952c91d",
+  "accepted_executions": [
+    {
+      "attempt": "faltings-meeting-stalk-weighted-length-repair1829-1",
+      "source": "RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.lean",
+      "completed": "2026-10-16T18:31:07.790557+00:00",
+      "passed": true,
+      "setup_stderr": "Retained replayed unnecessarySimpa linter warning in existing ClosedImmersionStalkKernel, line 74; compiler stderr is empty.",
+      "evidence": {
+        "TERMINAL.json": {
+          "path": "verification/faltings-meeting-stalk-weighted-length-repair1829-1/TERMINAL.json",
+          "sha256": "16064f91779b8deb42f04519a7e46ea89a26de41f6c5fd7f95ce332304d36939"
+        },
+        "setup.log": {
+          "path": "verification/faltings-meeting-stalk-weighted-length-repair1829-1/setup.log",
+          "sha256": "39ea560e8541f51cd650ac070f1b1d6937a667cc4922b637ce819cbe6a248a83"
+        },
+        "setup.stderr": {
+          "path": "verification/faltings-meeting-stalk-weighted-length-repair1829-1/setup.stderr",
+          "sha256": "510b72d2f6a3db5e99b8c5c1acb476c64ab19b41db2704941e009ab7eb502754"
+        },
+        "ACTUAL_IMPORT_ARTIFACTS.json": {
+          "path": "verification/faltings-meeting-stalk-weighted-length-repair1829-1/ACTUAL_IMPORT_ARTIFACTS.json",
+          "sha256": "5b2160c51d28be4d93355dc3184f3fa9788450943add6d5565ae13ad5952c91d"
+        },
+        "ACTUAL_COMPILER_EXECUTION.json": {
+          "path": "verification/faltings-meeting-stalk-weighted-length-repair1829-1/ACTUAL_COMPILER_EXECUTION.json",
+          "sha256": "e1c9f97deb633a81757c714ccc7238fac3a6d456ccbe53c078f4863eefb2b440"
+        },
+        "compiler.log": {
+          "path": "verification/faltings-meeting-stalk-weighted-length-repair1829-1/compiler.log",
+          "sha256": "6d74783055bcdefbffa4142a7d6af5438492acb82c4f784a4d1ea22eb0a6b91a"
+        },
+        "compiler.stderr": {
+          "path": "verification/faltings-meeting-stalk-weighted-length-repair1829-1/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "attempt": "faltings-meeting-stalk-weighted-length-repair1829-audit",
+      "source": "Verification/OriginalMeetingStalkWeightedLengthAudit.lean",
+      "completed": "2026-10-16T18:31:25.945042+00:00",
+      "passed": true,
+      "setup_stderr": "Retained replayed unnecessarySimpa linter warning in existing ClosedImmersionStalkKernel, line 74; compiler stderr is empty.",
+      "evidence": {
+        "TERMINAL.json": {
+          "path": "verification/faltings-meeting-stalk-weighted-length-repair1829-audit/TERMINAL.json",
+          "sha256": "37168938e59cadc32baac1b58255ac685cae2c4ca94030ab3d50d8976c4f0843"
+        },
+        "setup.log": {
+          "path": "verification/faltings-meeting-stalk-weighted-length-repair1829-audit/setup.log",
+          "sha256": "a2a69932da5afe38a298fc924f6464d466e1142719ee4befe727506569348a70"
+        },
+        "setup.stderr": {
+          "path": "verification/faltings-meeting-stalk-weighted-length-repair1829-audit/setup.stderr",
+          "sha256": "8c8e4344307569c5eb5e5accf61d0bef323c582475be1c987d865360d1dfebfa"
+        },
+        "ACTUAL_IMPORT_ARTIFACTS.json": {
+          "path": "verification/faltings-meeting-stalk-weighted-length-repair1829-audit/ACTUAL_IMPORT_ARTIFACTS.json",
+          "sha256": "723ba7bf420e70fc3a24fcbba24d08bcacfb0498837f44177157039372cd8852"
+        },
+        "compiler.log": {
+          "path": "verification/faltings-meeting-stalk-weighted-length-repair1829-audit/compiler.log",
+          "sha256": "cdccd3ce179b7f6cf3496c99870dda92dfc7dbad2f522a2fc219ba5999d5ae13"
+        },
+        "compiler.stderr": {
+          "path": "verification/faltings-meeting-stalk-weighted-length-repair1829-audit/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "audit_validation": {
+    "path": "preparation/verify-meeting-stalk-weighted-length-repair-20261016T1829/AUDIT_VALIDATION.json",
+    "sha256": "6de921355c55d96e72df8a9a39a9614bf6ebcf1bcea67e303ea6c62ba1a90d54",
+    "bytes": 1234
+  },
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.finiteLocalAlgebra_finrank_eq_length_mul_residue_finrank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceQuotientEquivFibreStalk_actual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceQuotientEquivFibreStalk_actual_mk",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_stalk_finite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_stalk_finrank_eq_localLength_mul_residue_finrank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "gate_terminal": {
+    "path": "preparation/verify-meeting-stalk-weighted-length-repair-20261016T1829/PROOF_GATE_TERMINAL.json",
+    "sha256": "f4ff782cae3f7228e30e4bdc00965c6dd410df56855a4a7017bdafdd90c6cc9c",
+    "bytes": 5080
+  },
+  "postcheck": {
+    "path": "preparation/verify-meeting-stalk-weighted-length-repair-20261016T1829/PROOF_POSTCHECK.json",
+    "sha256": "0a531583171b23ad79b700ac669751c838170e7ed3837897bccd8f06259798af",
+    "bytes": 257
+  },
+  "handoff": {
+    "path": "preparation/verify-meeting-stalk-weighted-length-repair-20261016T1829/ACCEPTED_HANDOFF.json",
+    "sha256": "3f2b5ae2bede298f9c3d5c7743295252d4934d51e7261deab861408ed9df35eb",
+    "bytes": 24085
+  },
+  "binding": {
+    "path": "preparation/verify-meeting-stalk-weighted-length-repair-20261016T1829/PROOF_BINDING_CANDIDATE.json",
+    "sha256": "2a5b2ba7e036ae4a26dbae5432598f1c4d6bec0af2dc3fb0ada9cba3b23a99be",
+    "bytes": 57607
+  },
+  "source_closure_binding": {
+    "path": "preparation/verify-meeting-stalk-weighted-length-repair-20261016T1829/SOURCE_CLOSURE_SUCCESSOR.json",
+    "sha256": "e30cbe36da594061adadb4626849faadee3c96063dbe704f3020b80cf4ed1f3c",
+    "bytes": 55670
+  },
+  "source_closure_comparison": {
+    "bound_sources": 185,
+    "retained_remote_identical": 183,
+    "active_project_closure": 29,
+    "active_retained_remote_identical": 27,
+    "accepted_dependency_receipts_rehashed": {
+      "verification/accepted-families/RequestProject.BaseLinear.SchemeActionCore.json": "746aba59cf9d7ddfd7697e6a4c536ea690c7e6c1c5d22128f2a1006e0bcb5789",
+      "verification/accepted-families/RequestProject.Geometry.TwoChartGluing.json": "9a343b4bc606aa91741f415ef15caf9583852da71d6ca3c8503f822e41c15f94",
+      "verification/accepted-families/RequestProject.Curves.ModuleAbSheaf.json": "5d0f319ba8ca041b9dc5d07879ed935e6ec385d497c3d285c659f3eca1c73c29",
+      "verification/accepted-families/RequestProject.SheafCohomology.AbelianSheafExt.json": "62df6b0836dee9991ea153bdc86f0788fc19e3b96e799192963b14a55594f808",
+      "verification/accepted-families/RequestProject.SheafCohomology.SheafActionCohomologyCore.json": "9e46d8ead89a61ed3e030b30cc2703ad2ac58d2794713f2ed86bb4b4e2413a41",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalResidueFields.json": "8367068a124e57b395b55c2e4c8db0d655a2c7af5191df2d7696a85f6a47707a",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalFinitePlaceResidueFields.json": "f4270a99b02d7c2671b5cf7250339dcf3abc20e6a0149517120a351025c2c78f",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore.json": "f565a3ddfba7712a24d80bca172647abecc722d0f8155e6de619e0e2c1339d1a",
+      "verification/accepted-families/RequestProject.DRR.Divisor.RelativeCartierCore.json": "88cecdf12410f8a78df4dad5a5eedd02d87433adc6b7892d08e68f00ce3b7c48",
+      "verification/accepted-families/RequestProject.RelativeCanonical.PullbackLocalFramesCore.json": "8027cc7704ffaae811657f28da99f4c35fbadb9d20e3a410fb47186fcb47e6b8",
+      "verification/accepted-families/RequestProject.RelativeCanonical.PullbackUnit.json": "08f0bc527c34fda39d00b357e53f420736a2aa087faa1df56e0967a5b823ab85",
+      "verification/accepted-families/RequestProject.RelativeCanonical.ConormalSheaf.json": "1f60187a677d4891f992ee0938f7b51a414bae86f2cd0fdfa429aef55601745c",
+      "verification/accepted-families/RequestProject.Round4E.ProjectiveCurve.json": "362b2ffc44b8d2935c77a1bb0396247465b25b1c4153ddb2178ac919ac32263b",
+      "verification/accepted-families/RequestProject.Round4E.ProjectiveSpaceCover.json": "bc5d8abe3208c78a9abf19dd7e6f4f3b9e25f3f0652ee47d367233ae8f19d965",
+      "verification/accepted-families/RequestProject.Round4E.GradedPieces.json": "909f2e56efee3b557eca838513fbaa1527912408f315927881707a36923bb5dd",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalLength.json": "e7f659f66110153d86f2b7b436ea00c9e3dfcbc46bc51ec67fd13e625429b584",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalSurfaceQuotient.json": "f2d494d5b885639939657f1f269127d9a51f43cb085c49c858ffba73639159fc",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalStalkComap.json": "94010c435231dbaa08c0ee6b78633565859fa6c9c11f4438709af17295759755",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.IdealSheafStalkComap.json": "0831ad24b630f46d04f2cfeb053df1f9ac30bd92e12223e3777962a162ab0973",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.ClosedImmersionAffineOpenStalkKernel.json": "422d867feb9b59027f4d243ab932140d0925bc3f7c0a7c699a8f59b580a9ade1",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.ClosedImmersionStalkKernel.json": "9e9adda0eebaadde850b4e2ead5c3b68438bd4514cbaa72c600ee68f41511672",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.IdealSheafAffinePullbackKernel.json": "01f877538a52f3ff05787f57ca5d59edd82c3f287383d64a6a990d5276adc54e",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.AffineClosedPullbackKernel.json": "7cb3b05f3d298e41a586a078ea7d916c91aeb88164fe4f060ce5301907116c29",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalVerticalFibreStalkIdeal.json": "38951050f55850e78710b12e3d90e604baf6f5ea6c9e55d380690124254588a3",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalVerticalFibreStalkKernel.json": "1b246d899bfd039f3c64d474b5e11f269f45c97efc011df7085a5cf715131587",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalVerticalFibreSectionKernel.json": "788d9b29f2b79742f3851dc2eb7ac30677da4883884834525ebbf5ec9ade5332",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.FiniteLocalAlgebraLengthCore.json": "3e3e5b45c780c7dc30c1d24cc1bf711cc76f5896b3555af262ff5406d6e8c612"
+    },
+    "comparison": {
+      "path": "preparation/publish-meeting-stalk-weighted-length-20261016T1832/SOURCE_CLOSURE_COMPARISON.json",
+      "sha256": "131457a8e8c4c3a35019577d180c3165bbee4f51a99fbd931590ec2e8f3fb298",
+      "bytes": 147914
+    }
+  },
+  "failure_history": {
+    "failed_gate": {
+      "path": "preparation/verify-meeting-stalk-weighted-length-20261016T1824/PROOF_GATE_TERMINAL.json",
+      "sha256": "7bf193481ef6f2f3b5c3c3d59f8e8083e2d6819e27e94e92ddfa446decc8b569"
+    },
+    "failed_producer": {
+      "path": "verification/faltings-meeting-stalk-weighted-length1824-1/TERMINAL.json",
+      "sha256": "4d7ecf6cebddbf250bb966b9247e598aa03da809466d507dfc6c9e530e8c2fe2"
+    },
+    "failed_log": {
+      "path": "verification/faltings-meeting-stalk-weighted-length1824-1/compiler.log",
+      "sha256": "c116216ce55d51052b7cf6c7ed58e4d68b38418c7f9d45a0d339400d05a2f5be"
+    },
+    "preserved_failed_source": {
+      "path": "preparation/verify-meeting-stalk-weighted-length-repair-20261016T1829/FAILED_SOURCE.lean.txt",
+      "sha256": "f596a258e18c7d42f131f883a0469ef03b7f841dca2b6bdc9d054fd527ab3f2a"
+    },
+    "repair_diff": {
+      "path": "preparation/review-meeting-stalk-weighted-length-repair-20261016T1828/source.diff",
+      "sha256": "712f721a496aff44e7a822f11a16e44204dd5d356abf5c9838960f1fe65e9ab6"
+    },
+    "source_repair_review": {
+      "path": "preparation/review-meeting-stalk-weighted-length-repair-20261016T1828/SOURCE_REPAIR_REVIEW.json",
+      "sha256": "bb97bb3075163a2da865a824d924bbd726f63e159b9a8575d25aea7114d201b3"
+    },
+    "preserved_partial_artifacts": [
+      {
+        "path": "preparation/verify-meeting-stalk-weighted-length-repair-20261016T1829/preserved-failed-artifacts/ir/RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.setup.json",
+        "sha256": "bcdf3abeaa8aa2c42003e007126f716994045ffc4284581910173b4b0e37bbbc"
+      }
+    ],
+    "description": "First producer failed only to infer Module k (W.residueField z) behind the scheme alias. Two explicit inherited Algebra annotations in statement/proof repaired elaboration with the same action, assumptions, imports and heartbeat bound."
+  },
+  "repair_check": "Exactly two inherited residue-field Algebra annotations; removing those four added lines recovers the preserved failed source byte-for-byte. No change in assumptions, imports or heartbeat bound.",
+  "toolchain_pins": {
+    "lean_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+    "lake_sha256": "a608ff084d7e2af228b92a29d7c2fd083ba0580e46889175ec74a81678c98359",
+    "official_manifest_sha256": "0aa0968dda4ebd0a3d47c86c7c57fe83a34d852237264698a90bfbb2095c6275",
+    "configs": {
+      "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+      "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+    }
+  },
+  "allocation_provenance": {
+    "helper": {
+      "path": "preparation/verify-meeting-stalk-weighted-length-repair-20261016T1829/capacity_successor.py",
+      "sha256": "ded8153de151dc45ec287cf6dcbd50d4ced2269fc2505244981b098c5ee203fd"
+    },
+    "conservative_reconciliation": {
+      "path": "preparation/verify-meeting-stalk-weighted-length-20261016T1824/CAPACITY_CLOSURE_RECONCILIATION.json",
+      "sha256": "3dff4cd6037b4539b7b6df7a5186e631545b7a231e3f58b2d8614b58c3038071"
+    },
+    "origin": 473407488,
+    "original_gate_cap": 16777216,
+    "explicit_successor_gate_cap": 25165824,
+    "F_cap": 536870912,
+    "reserve": 268435456,
+    "terminal": {
+      "captured": "2026-10-16T18:31:27.575491+00:00",
+      "ledger": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261015T1432.json",
+      "ledger_sha256": "31d58e0e21bf1f1c2019568281229c22d33be03ed2702c4c581c935ab982a92a",
+      "F_actual_used": 491675648,
+      "F_remaining": 45195264,
+      "other_frozen_remaining": 552513536,
+      "free_bytes": 6136582144,
+      "required_free_bytes": 866144256,
+      "projected_reserve": 5538873344,
+      "reserve_floor": 268435456,
+      "allowed": true,
+      "charged_paths": 4432,
+      "gate_phase": "receipt-persisted",
+      "gate_allocation_delta": 18268160
+    },
+    "history": "Parent explicitly expanded16→24MiB cumulatively for retained failed setup and fresh own-header records. Old paths and failure evidence retained. All304 newly considered F-local paths and112 M-referenced artifact paths are conservatively charged, with inode deduplication and ancestor directories; no credit inferred from M ownership."
+  },
+  "allocation_scope": "Conservative 416-path coverage (304 F-local plus 112 M-referenced artifact paths), inode-deduplicated with ancestor directories. Parent-authorized 16→24 MiB cumulative envelope retains the same 473407488-byte origin; no ownership credit inferred, no failure evidence deleted. F remains within 512 MiB. These are storage limits, not proof hypotheses.",
+  "checks": {
+    "producer_compiler_exit": 0,
+    "audit_compiler_exit": 0,
+    "compiler_stderr_empty": true,
+    "setup_stderr_empty": false,
+    "setup_warning": "Replayed unnecessarySimpa linter warning in existing ClosedImmersionStalkKernel line74.",
+    "audit_report_count": 5,
+    "sorryAx": false
+  },
+  "qualification": "Actual meeting-stalk weighted length only. Meeting-versus-surface residue-field comparison, global support decomposition, global degree/Euler join and full RR remain open. No whole-branch build or CI acceptance is supplied.",
+  "excluded": "Compiled artifacts, secrets, unfinished failed candidates, unrelated source changes, aggregate facades and new compatibility files."
+}
