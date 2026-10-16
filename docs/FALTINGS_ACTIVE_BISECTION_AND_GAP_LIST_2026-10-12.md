@@ -1,3 +1,13 @@
+# Current update: 2026-10-16 16:22 UTC
+
+The [checked Muse component-normalization integration](Faltings/MUSE_COMPONENT_NORMALIZATION_CHECKED_2026-10-16.md) adds three focused producers and an eight-declaration axiom audit. The Arakelov component increment is correctly `(d+C,C) + logqv*(1-genus)`, and the bridge to `1/2*(C,2d+C-omega)` is proved from symmetric bilinearity and the supplied adjunction identity. A separate bridge hypothesis is no longer needed. All eight reports use only `propext`, `Classical.choice`, and `Quot.sound`.
+
+This closes the corrected normalization-bridge integration only. Curve RR and adjunction remain hypotheses of the abstract component package, whose attachment to actual original-component Euler/intersection data is still open. The actual component construction and the checked Main all-degree projective finite-module endpoint already exist and are retained. Original-component cohomology/scalar attachment, proper-component finite H0/H1, cycle-length/residue-degree, native insertion/exact-row, Euler, geometric adjunction/intersection, metric/determinant and final RR remain open. H1 and the intrinsic constants-field degree are retained. Later Muse transport/residue-scalar work and aggregate facades are not accepted by this packet; no whole-branch or CI acceptance is claimed.
+
+The previous register follows byte-for-byte, with historical status prose superseded only by this precisely scoped update.
+
+---
+
 # Current update: 2026-10-16 07:40 UTC
 
 The [Main projective finite-cohomology milestone](Faltings/MAIN_PROJECTIVE_FINITE_COHOMOLOGY_CHECKED_2026-10-16.md) completes current validation of the frozen 27 producer cuts, including the all-degree projective finite-module endpoint. Twelve additional checked producer owners, four audits (111 reports) and four missing accepted donor sources form this packet. Earlier prose below saying the projective finite-module endpoint or remaining Main joins require validation is superseded by this update; the earlier record is retained unchanged for provenance.
