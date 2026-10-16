@@ -1,3 +1,15 @@
+# Current update: 2026-10-16 19:38 UTC
+
+The [checked actual Cartesian comparison](Faltings/ORIGINAL_HORIZONTAL_VERTICAL_MEETING_CARTESIAN_CHECKED_2026-10-16.md) proves that the existing horizontal meeting W = E_v, with its literal maps, is the scheme-theoretic pullback E ×_X X_v. The canonical comparison isomorphism preserves both original projections to E and the full vertical fibre X_v. The theorem holds for any point of the arithmetic base and retains nonreduced scheme structure; it adds no residue-field flatness or reducedness premise.
+
+One checked producer and its exact four-report audit form this checkpoint; both passed on the first attempt. The geometric Cartesian square is now available for the native ideal comparison. The native affine kernel/tensor equivalence, its actual inclusion formula, local rank one of the meeting ideal, and identification of the Euler restriction kernel with the desired Cartier/invertible twist remain open.
+
+The earlier full-fibre Euler/global weighted-sum identity is unchanged. Individual-component zero-scheme/cycle comparison, component curve-RR and adjunction, principal-divisor/global RR, intrinsic constant-field degrees, higher vanishing and actual determinant/analytic metrics are still separate obligations. No full arithmetic RR, whole-branch build or CI pass is claimed.
+
+The previous register follows byte-for-byte; only the Cartesian geometric-square gap is superseded here.
+
+---
+
 # Current update: 2026-10-16 19:18 UTC
 
 The [checked full-fibre Euler weighted-intersection identity](Faltings/ORIGINAL_VERTICAL_FIBRE_EULER_WEIGHTED_CHECKED_2026-10-16.md) proves `χκ(v)(L) − χκ(v)(kernel of the actual restriction unit) = integer(toNat(complete nonreduced local weighted sum))` for genuine locally rank-one `L` on the full scheme-theoretic vertical fibre `X_v`. The actual `a : W = E_v → X_v` is proved closed and exactly over the base, aligning the coordinate scalar actions. The weighted extended-natural sum equals a finite coordinate-algebra finrank, so the conversion to an integer loses no multiplicity.

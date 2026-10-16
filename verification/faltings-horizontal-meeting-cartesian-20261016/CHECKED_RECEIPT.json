@@ -1,0 +1,291 @@
+{
+  "schema": "faltings.original_horizontal_vertical_meeting_cartesian_checked.v1",
+  "parent": "58b0ca02b5d35c92a57be49d5e79f23e21124916",
+  "base_tree": "fc01a70272e84ebb5134c500cc738daae5aa841d",
+  "scope": "Actual W=E_v is the scheme-theoretic pullback of E→X along X_v→X. The canonical isomorphism preserves the literal projections. Nilpotents and original maps are retained.",
+  "assumptions": [
+    "K is a number field.",
+    "C : ProjectiveFlatRelativeCurve K.",
+    "E : RelEffCartierDivisor C.f.",
+    "v is any point of Spec(O_K)."
+  ],
+  "new_assumptions": [],
+  "proof_route": [
+    "Use the defining pullback squares for E_v and X_v over Spec(O_K).",
+    "Prove the literal full-fibre projection has the two defining pullback components.",
+    "Apply pullback pasting to establish the actual Cartesian square over X.",
+    "Use its canonical comparison isomorphism and prove both literal projection identities."
+  ],
+  "remaining": [
+    "Native affine kernel/tensor equivalence and actual inclusion formula.",
+    "LocallyRankOne of the full-fibre meeting ideal.",
+    "Identification of the actual Euler restriction kernel with the Cartier/invertible twist.",
+    "Separate individual-component zero-scheme/cycle comparison and global arithmetic RR."
+  ],
+  "source": {
+    "path": "RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.lean",
+    "sha256": "0c5b6be2265ed838a4433e51f40622abb5a0116d571c89347c2700eb6c0f10c6",
+    "bytes": 3550
+  },
+  "audit_source": {
+    "path": "Verification/OriginalHorizontalVerticalMeetingCartesianAudit.lean",
+    "sha256": "ae849ca49e6b341b5f27329e43022e5e3b0c2a59c7ffee22a276b4111038fb28",
+    "bytes": 451
+  },
+  "accepted_receipt": {
+    "path": "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalMeetingCartesianCore.json",
+    "sha256": "c86bc9d774ac1e989a5b724cda45bc7e12be26a90bb70ebf8c63e653d7142d3f",
+    "bytes": 4817
+  },
+  "producer_artifact_pins": {
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.ir": "94b143b1ce02e55e4f78b5621d09aadcdffe70937db982612379eb88d45c94e7",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.ilean": "618d9fef7f37974260a5e4dc8982e880aa5a02396fa07fcebeb4163ea2e5f4ef",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.ir.hash": "ba7e6d86b557944d5dd11e276778cc4030dada95d5028ff518c71b46c300d02d",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.olean.server": "db613008ed267a2fbd1f1ff0726db96898453a020a54af1f2d0dafe3e518d40c",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.trace": "069253c9bb447eb09d802b7e7d00bac186e1348a3d5b5aa745ffd1cc6e6c16f1",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.olean.private.hash": "04359afc8dc1f4c2846616dc061f5a849478510537d3e95851e91db5a9800e6f",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.olean": "28cc79603ad38eabf55d8e05aa94a2782ac6800cb8171c840f84a40fa241b95d",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.olean.server.hash": "6f96f8483826d95d136da2afc9a8cbe3ba27fd9b0ea508919a3ec3730bc1dc73",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.olean.hash": "ded8fe0c4f06f26e71f1bbd19d92581ab4b9699f9aa90933bb6d5f59ce92dec3",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.olean.private": "efb529cad2290cf3c730765e12be1c4e64293322a376dc414f7f0bff8d13863f",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.ilean.hash": "5b1fb430df22e371efde3fcebf3aaed969a297ec9359c2d18e84408c3bbb246a",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.c.hash": "17510346186e3184405bed40594116f2bade6092204882f41f5284f30fc1da50",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.setup.json": "bcbe3b86eed6da9c28f02b3d898ab5ec0ef2662136eef91f83ad2a1b310ba990",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.c": "aca2a988feb42b46406e663b3507ad77de46d7cee1b6e31fba1751fabdb29fd2"
+  },
+  "all_14_artifact_hashes_rechecked": true,
+  "producer_setup_sha256": "c2fcffba380a6e9b1d65709298e3529b11e73fa765e035abea8071419f81666e",
+  "producer_actual_imports_sha256": "f2aa0147ed60a464c80956051586010f03a5d3f650e21cf88f3bf7e6dabbc10d",
+  "accepted_executions": [
+    {
+      "attempt": "faltings-horizontal-meeting-cartesian1932-1",
+      "source": "RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.lean",
+      "completed": "2026-10-16T19:33:36.885865+00:00",
+      "passed": true,
+      "setup_and_compiler_exit_codes": [
+        0,
+        0
+      ],
+      "setup_and_compiler_stderr_empty": true,
+      "evidence": {
+        "compiler.log": {
+          "path": "verification/faltings-horizontal-meeting-cartesian1932-1/compiler.log",
+          "sha256": "298a884b770faaf0df1f527907a15e2ce41222fb5790db1405c11e4a91f0c3ea",
+          "bytes": 190369
+        },
+        "setup.stderr": {
+          "path": "verification/faltings-horizontal-meeting-cartesian1932-1/setup.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "ACTUAL_IMPORT_ARTIFACTS.json": {
+          "path": "verification/faltings-horizontal-meeting-cartesian1932-1/ACTUAL_IMPORT_ARTIFACTS.json",
+          "sha256": "f2aa0147ed60a464c80956051586010f03a5d3f650e21cf88f3bf7e6dabbc10d",
+          "bytes": 1602042
+        },
+        "ACTUAL_COMPILER_EXECUTION.json": {
+          "path": "verification/faltings-horizontal-meeting-cartesian1932-1/ACTUAL_COMPILER_EXECUTION.json",
+          "sha256": "a51a1b9f0f6407135aab4df6257dc11118a924d5e9bb6b77032993c8ce6cc777",
+          "bytes": 1127
+        },
+        "TERMINAL.json": {
+          "path": "verification/faltings-horizontal-meeting-cartesian1932-1/TERMINAL.json",
+          "sha256": "0ef86b1b05536d948808e5bce09108acc256ebdb29977f67e11824642cd3a304",
+          "bytes": 2120
+        },
+        "setup.log": {
+          "path": "verification/faltings-horizontal-meeting-cartesian1932-1/setup.log",
+          "sha256": "c2fcffba380a6e9b1d65709298e3529b11e73fa765e035abea8071419f81666e",
+          "bytes": 1119165
+        },
+        "compiler.stderr": {
+          "path": "verification/faltings-horizontal-meeting-cartesian1932-1/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "attempt": "faltings-horizontal-meeting-cartesian1932-audit",
+      "source": "Verification/OriginalHorizontalVerticalMeetingCartesianAudit.lean",
+      "completed": "2026-10-16T19:33:49.291051+00:00",
+      "passed": true,
+      "setup_and_compiler_exit_codes": [
+        0,
+        0
+      ],
+      "setup_and_compiler_stderr_empty": true,
+      "evidence": {
+        "compiler.log": {
+          "path": "verification/faltings-horizontal-meeting-cartesian1932-audit/compiler.log",
+          "sha256": "b01e994b5f0f9bc194d2f1d0469bfedee4fb1b72aff8115aa70359357b57ad60",
+          "bytes": 559
+        },
+        "setup.stderr": {
+          "path": "verification/faltings-horizontal-meeting-cartesian1932-audit/setup.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "ACTUAL_IMPORT_ARTIFACTS.json": {
+          "path": "verification/faltings-horizontal-meeting-cartesian1932-audit/ACTUAL_IMPORT_ARTIFACTS.json",
+          "sha256": "157ce3264b52ff8977888254894ab63391ff82443c93b7f89935f8e0eac567a8",
+          "bytes": 2161763
+        },
+        "TERMINAL.json": {
+          "path": "verification/faltings-horizontal-meeting-cartesian1932-audit/TERMINAL.json",
+          "sha256": "53d4e3c53b74954ff2702415f6ba2537e5d0bfbba9ca3fecfa2de45e95a7d7bf",
+          "bytes": 2285
+        },
+        "setup.log": {
+          "path": "verification/faltings-horizontal-meeting-cartesian1932-audit/setup.log",
+          "sha256": "e1f4c47cfcde87bcdf588e00ef58b2e62228391c3743712e715b8de63001d89f",
+          "bytes": 1479575
+        },
+        "compiler.stderr": {
+          "path": "verification/faltings-horizontal-meeting-cartesian1932-audit/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    }
+  ],
+  "audit_validation": {
+    "path": "preparation/verify-horizontal-meeting-cartesian-20261016T1932/AUDIT_VALIDATION.json",
+    "sha256": "2c29294b06b10f18e830ebefc1a4d36889fcf1582ff796397c8843f82aad9e62",
+    "bytes": 955
+  },
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_isPullback",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_pullbackIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_pullbackIso_hom_fst",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_pullbackIso_hom_snd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "gate_terminal": {
+    "path": "preparation/verify-horizontal-meeting-cartesian-20261016T1932/PROOF_GATE_TERMINAL.json",
+    "sha256": "fa15fc3f156eaaf0acef2bb5c71a858ab5508dfe853593e86e0129a1405a6465",
+    "bytes": 4848
+  },
+  "postcheck": {
+    "path": "preparation/verify-horizontal-meeting-cartesian-20261016T1932/PROOF_POSTCHECK.json",
+    "sha256": "7807c2366c09f542b6292e5499331768514749e57b1134e7bfac97d288b01037",
+    "bytes": 257
+  },
+  "handoff": {
+    "path": "preparation/verify-horizontal-meeting-cartesian-20261016T1932/ACCEPTED_HANDOFF.json",
+    "sha256": "4b07555384e99313493e83d4c3a98b47f00fc61288e51366985542d737dbeaba",
+    "bytes": 13216
+  },
+  "binding": {
+    "path": "preparation/verify-horizontal-meeting-cartesian-20261016T1932/PROOF_BINDING_CANDIDATE.json",
+    "sha256": "1dccd441653d60045b243f315e815fe0504bf7e9dc0d967c7035349e390f264f",
+    "bytes": 59676
+  },
+  "source_closure_binding": {
+    "path": "preparation/verify-horizontal-meeting-cartesian-20261016T1932/SOURCE_CLOSURE_BINDING.json",
+    "sha256": "97d2d349eaf25ff14212c8234baa4b3383026fe082517642bc8acc770e7321d1",
+    "bytes": 57694
+  },
+  "source_closure_comparison": {
+    "bound_sources": 194,
+    "retained_remote_identical": 192,
+    "active_project_closure": 10,
+    "active_retained_remote_identical": 8,
+    "accepted_dependency_receipts_rehashed": {
+      "verification/accepted-families/RequestProject.DRR.Divisor.RelativeCartierCore.json": "88cecdf12410f8a78df4dad5a5eedd02d87433adc6b7892d08e68f00ce3b7c48",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore.json": "f565a3ddfba7712a24d80bca172647abecc722d0f8155e6de619e0e2c1339d1a",
+      "verification/accepted-families/RequestProject.RelativeCanonical.ConormalSheaf.json": "1f60187a677d4891f992ee0938f7b51a414bae86f2cd0fdfa429aef55601745c",
+      "verification/accepted-families/RequestProject.RelativeCanonical.PullbackLocalFramesCore.json": "8027cc7704ffaae811657f28da99f4c35fbadb9d20e3a410fb47186fcb47e6b8",
+      "verification/accepted-families/RequestProject.RelativeCanonical.PullbackUnit.json": "08f0bc527c34fda39d00b357e53f420736a2aa087faa1df56e0967a5b823ab85",
+      "verification/accepted-families/RequestProject.Round4E.GradedPieces.json": "909f2e56efee3b557eca838513fbaa1527912408f315927881707a36923bb5dd",
+      "verification/accepted-families/RequestProject.Round4E.ProjectiveCurve.json": "362b2ffc44b8d2935c77a1bb0396247465b25b1c4153ddb2178ac919ac32263b",
+      "verification/accepted-families/RequestProject.Round4E.ProjectiveSpaceCover.json": "bc5d8abe3208c78a9abf19dd7e6f4f3b9e25f3f0652ee47d367233ae8f19d965"
+    },
+    "comparison": {
+      "path": "preparation/publish-horizontal-meeting-cartesian-20261016T1935/SOURCE_CLOSURE_COMPARISON.json",
+      "sha256": "d56bacf7a9a5a2dc815f80f94d9d96109eda4e66fd015309a36b3bcca3394221",
+      "bytes": 128217
+    }
+  },
+  "failure_chain": [],
+  "first_attempt_passed_without_repair_or_retry": true,
+  "toolchain_pins": {
+    "lean_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+    "lake_sha256": "a608ff084d7e2af228b92a29d7c2fd083ba0580e46889175ec74a81678c98359",
+    "official_manifest_sha256": "0aa0968dda4ebd0a3d47c86c7c57fe83a34d852237264698a90bfbb2095c6275",
+    "configs": {
+      "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+      "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+    }
+  },
+  "allocation_provenance": {
+    "ledger": {
+      "path": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261016T1901.json",
+      "sha256": "42d26c864765b1388d0dcf3228be89dc36a68230cd7a074af4e425a5ed86f0f3",
+      "bytes": 3244
+    },
+    "F_cap_bytes": 603979776,
+    "reserve_floor_bytes": 268435456,
+    "gate_cap_bytes": 16777216,
+    "allocation_origin": 545419264,
+    "terminal_capacity": {
+      "captured": "2026-10-16T19:33:50.373677+00:00",
+      "ledger": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261016T1901.json",
+      "ledger_sha256": "42d26c864765b1388d0dcf3228be89dc36a68230cd7a074af4e425a5ed86f0f3",
+      "F_actual_used": 553717760,
+      "F_remaining": 50262016,
+      "other_frozen_remaining": 552513536,
+      "free_bytes": 6073249792,
+      "required_free_bytes": 871211008,
+      "projected_reserve": 5470474240,
+      "reserve_floor": 268435456,
+      "allowed": true,
+      "charged_paths": 4935,
+      "gate_phase": "receipt-persisted",
+      "gate_allocation_delta": 8298496
+    },
+    "capacity_successor": {
+      "path": "preparation/verify-horizontal-meeting-cartesian-20261016T1932/capacity_successor.py",
+      "sha256": "7250578122ab409c223d0e7ac4b437cfa4d7880ad1eab73fd494d8f82d8b4145",
+      "bytes": 8633
+    }
+  },
+  "checks": {
+    "producer_compiler_exit": 0,
+    "audit_compiler_exit": 0,
+    "compiler_stderr_empty": true,
+    "setup_stderr_empty": true,
+    "audit_report_count": 4,
+    "sorryAx": false
+  },
+  "qualification": "Actual geometric Cartesian square, canonical isomorphism and both projection identities only. Native ideal rank one and Cartier-kernel identification remain open. No whole-branch build or CI acceptance is supplied.",
+  "excluded": "Compiled artifacts, secrets, unfinished candidates, unrelated source changes, aggregate facades and compatibility files."
+}
