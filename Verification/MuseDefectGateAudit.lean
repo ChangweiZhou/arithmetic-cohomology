@@ -1,0 +1,29 @@
+import RequestProject.Faltings.Degenerating.DefectBridge
+
+#print axioms ArithCoh.Faltings.Degenerating.sParam
+#print axioms ArithCoh.Faltings.Degenerating.sParam_pos
+#print axioms ArithCoh.Faltings.Degenerating.valence
+#print axioms ArithCoh.Faltings.Degenerating.canonDiv
+#print axioms ArithCoh.Faltings.Degenerating.cGamma
+#print axioms ArithCoh.Faltings.Degenerating.cGamma_nonneg
+#print axioms ArithCoh.Faltings.Degenerating.gK
+#print axioms ArithCoh.Faltings.Degenerating.gKK
+#print axioms ArithCoh.Faltings.Degenerating.cGamma_homog
+#print axioms ArithCoh.Faltings.Degenerating.gKK_homog
+#print axioms ArithCoh.Faltings.Degenerating.thm7RHS
+#print axioms ArithCoh.Faltings.Degenerating.fiberDeltaBridge_of_relF
+#print axioms ArithCoh.Faltings.Degenerating.rhs_homog_step
+#print axioms ArithCoh.Faltings.Degenerating.rhs_homogeneous
+#print axioms ArithCoh.Faltings.Degenerating.thm7GraphPart
+#print axioms ArithCoh.Faltings.Degenerating.loglog_identified_in_defect
+#print axioms ArithCoh.Faltings.Degenerating.loglog_dominated_by_linear
+#print axioms ArithCoh.Faltings.Degenerating.defectObligations_status
+#print axioms ArithCoh.Faltings.Degenerating.faltingsDefectOpenItems
+#print axioms ArithCoh.Archimedean.DeligneConstant.wentworthDeligneA0
+#print axioms ArithCoh.Archimedean.DeligneConstant.wentworthDeligneAg
+#print axioms ArithCoh.Archimedean.DeligneConstant.wentworthJorgensonA0
+#print axioms ArithCoh.Archimedean.DeligneConstant.wentworthJorgensonNegDeligne
+#print axioms ArithCoh.Archimedean.DeligneConstant.wentworthDeligneAg_eq
+#print axioms ArithCoh.Archimedean.DeligneConstant.jorgensonAg
+#print axioms ArithCoh.Archimedean.DeligneConstant.a0_via_cAr
+#print axioms ArithCoh.Archimedean.DeligneConstant.faltings_delta_identity

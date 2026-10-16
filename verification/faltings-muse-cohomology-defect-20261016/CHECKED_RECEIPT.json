@@ -1,0 +1,1080 @@
+{
+  "schema": "focused-checked-source-receipt/v1",
+  "status": "Checked cohomology transport and conditional defect integration; complete RR not claimed.",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "destination_branch": "codex/faltings-branch",
+  "destination_parent": "52c0466720e82cc9b0c19674b45d0676e1d11f4c",
+  "destination_base_tree": "71163e7d39ff99ffa6bc5561af1c15b578408b1e",
+  "muse_source_commit": "6d31183ff29c18a0b27389517b6f6ff9ad9a2cfd",
+  "lean_version": "leanprover/lean4:v4.28.0",
+  "config_sha256": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "toolchain_sha256": {
+    "lean_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+    "lake_sha256": "a608ff084d7e2af228b92a29d7c2fd083ba0580e46889175ec74a81678c98359",
+    "compiler_guard_sha256": "33491c31257831c8d6b32d12c3cb12aab7e7b7f11d0273be00d4fc0e0a54458f"
+  },
+  "dependency_revisions": {
+    "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+    "plausible": "55c8532eb21ec9f6d565d51d96b8ca50bd1fbef3",
+    "LeanSearchClient": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+    "importGraph": "85b59af46828c029a9168f2f9c35119bd0721e6e",
+    "proofwidgets": "be3b2e63b1bbf496c478cef98b86972a37c1417d",
+    "aesop": "f642a64c76df8ba9cb53dba3b919425a0c2aeaf1",
+    "Qq": "b8f98e9087e02c8553945a2c5abf07cec8e798c3",
+    "batteries": "495c008c3e3f4fb4256ff5582ddb3abf3198026f",
+    "Cli": "4f10f47646cb7d5748d6f423f4a07f98f7bbcc9e"
+  },
+  "execution_limits": {
+    "seconds_per_call": 180,
+    "memory_mib": 6500,
+    "threads": 1
+  },
+  "gates": {
+    "cohomology": {
+      "passed": true,
+      "started": "2026-10-16T16:41:20.694917+00:00",
+      "completed": "2026-10-16T16:42:07.359762+00:00",
+      "evidence": {
+        "PROOF_GATE_TERMINAL.json": {
+          "sha256": "feef75397d730a69f6db724259600a565a22671fcbe40fbc44a0b2a1974fbc70",
+          "bytes": 3203
+        },
+        "PROOF_BINDING_CANDIDATE.json": {
+          "sha256": "1db55821a477219855d7f78938495a54cc2bf59dea13e5edde62c3c616346ae1",
+          "bytes": 52107
+        },
+        "PROOF_GATE_CONTROL.json": {
+          "sha256": "4c83b34f2c1706deb57f97c1e0b0b8e31bb58077f6f737e9a4214d567b904a9e",
+          "bytes": 3540
+        },
+        "AUDIT_VALIDATION.json": {
+          "sha256": "5521746e4591ba2e0d3c4eace835fddb1fe2368828633b7e1a36626b339e1fa8",
+          "bytes": 4347
+        },
+        "PROOF_POSTCHECK.json": {
+          "sha256": "cb1861004c8a28a0b20d15ad07a262c6c788646617dc3f91cb9e6a538646585a",
+          "bytes": 257
+        }
+      },
+      "audit_reports": [
+        {
+          "declaration": "ArithCoh.ClosedImmersion.pushforwardAb_injective_acyclic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.sectionsCorepresentable",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.pullbackFreeYonedaIso",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv_naturality",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.closedImmersion_sheafH_equiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.closedImmersion_sheafH_overBase_linearEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.closedImmersion_sheafH_smul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.closedImmersion_sheafH_over_linearEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.verticalFibreBasePrime_isClosed",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.verticalFibreBasePrime_isClosedImmersion",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.verticalFibreImmersion_isClosedImmersion_aux",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.verticalFibre_isClosedImmersion",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.verticalFibre_sheafH_addEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.verticalFibre_sheafH_linearEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.verticalFibre_sheafH_overOK_linearEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.fibrePushforwardComp",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.verticalFibre_pushforward_isFinitePresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.fibre_bridge",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ProjectiveFiniteness.projective_fp_sheaf_cohomology_finite",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_anyLine_pushforward_isFinitePresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    "defect": {
+      "passed": true,
+      "started": "2026-10-16T16:42:55.059828+00:00",
+      "completed": "2026-10-16T16:43:55.128255+00:00",
+      "evidence": {
+        "PROOF_GATE_TERMINAL.json": {
+          "sha256": "b2d1e12106d39e518d904f687bea29c7fa33f56089e6b7f688326152978b6e31",
+          "bytes": 11653
+        },
+        "PROOF_BINDING_CANDIDATE.json": {
+          "sha256": "d3a4aa1e8398c9fd19458af2508056fef3160359bfc8b9e5f28403f8f353a396",
+          "bytes": 5220
+        },
+        "PROOF_GATE_CONTROL.json": {
+          "sha256": "34fb9866459bbec0823bb676f17c1ba1a3729a43c4576b4d9cc7159d493af12b",
+          "bytes": 7645
+        },
+        "AUDIT_VALIDATION.json": {
+          "sha256": "d57a2972a389dff54de4a6a4c58bc73f693e88d12b1233032da082a44129142d",
+          "bytes": 4896
+        },
+        "PROOF_POSTCHECK.json": {
+          "sha256": "6f54a9486e5a598f50552816da19b3c44896a7511387d003b6a4736a6cd240f2",
+          "bytes": 257
+        }
+      },
+      "audit_reports": [
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.sParam",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.sParam_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.valence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.canonDiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.cGamma",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.cGamma_nonneg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.gK",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.gKK",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.cGamma_homog",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.gKK_homog",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.thm7RHS",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.fiberDeltaBridge_of_relF",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.rhs_homog_step",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.rhs_homogeneous",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.thm7GraphPart",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.loglog_identified_in_defect",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.loglog_dominated_by_linear",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.defectObligations_status",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Degenerating.faltingsDefectOpenItems",
+          "axioms": []
+        },
+        {
+          "declaration": "ArithCoh.Archimedean.DeligneConstant.wentworthDeligneA0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Archimedean.DeligneConstant.wentworthDeligneAg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Archimedean.DeligneConstant.wentworthJorgensonA0",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Archimedean.DeligneConstant.wentworthJorgensonNegDeligne",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Archimedean.DeligneConstant.wentworthDeligneAg_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Archimedean.DeligneConstant.jorgensonAg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Archimedean.DeligneConstant.a0_via_cAr",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Archimedean.DeligneConstant.faltings_delta_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  },
+  "stages": [
+    {
+      "source": "RequestProject/ClosedImmersion/DerivedTransport.lean",
+      "sha256": "a9dcfd58c2d7f08d693b4c3ce3010ffad7b73bc65c72cfa8b47398d3d624b71b",
+      "git_blob_sha": "0594f5f5c67b0c9817ee7a1510ab9f030843feef",
+      "bytes": 9854,
+      "passed": true,
+      "started": "2026-10-16T16:33:50.074239+00:00",
+      "completed": "2026-10-16T16:34:04.407000+00:00",
+      "terminal": {
+        "sha256": "3f00ae39b1f9ab0617de2e6c8a432562159813ed1900454dbfeac9ee5df9242c",
+        "bytes": 1973
+      },
+      "setup_log_sha256": "3dfd8720ed1edf58f7095e96bff873d9151b7252d6475c05ea521a35cd4404ad",
+      "setup_stderr_sha256": "f8b8de232d5f3b23b8a68478e0caf05a86a210d87de4331b183227bc0c71da0c",
+      "compiler_log_sha256": "47652b23c9fe092128a93d523f02d39612a79eff29094887fca918a477f4edd3",
+      "compiler_stderr_bytes": 0,
+      "actual_import_manifest": {
+        "sha256": "2fb923198f0fd1951d81b3cadef9cd27b95daa799ccceebd50d03491f8705d7a",
+        "bytes": 1591741
+      },
+      "actual_import_facets": 8247,
+      "accepted_receipt": {
+        "sha256": "3375f65eae4ea93f6e3f3c8b76991f7ff6b121968e9521009d53e806c6453602",
+        "bytes": 4280
+      },
+      "actual_compiler_execution": {
+        "sha256": "674ff8335ef2ff4b8b0ac74974ff55068d3845e715c6f1a9d0d83577b7a68605",
+        "bytes": 935
+      },
+      "actual_compiler_setup_sha256": "7822b4bcb3d4059fb2c194b9436770fc23b1ee71695ba8ca652f0bab71ff4ac2",
+      "command": [
+        "lake",
+        "--no-cache",
+        "-v",
+        "build",
+        "+RequestProject.ClosedImmersion.DerivedTransport:leanArts"
+      ]
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/ComponentCohomologyTransport.lean",
+      "sha256": "df3abee63a018a85b619d6e0b20cd147619ca70823fa567eef8bc137b887a55c",
+      "git_blob_sha": "93c05e99a6fd7e1014981b4c649d0e852f0c09d7",
+      "bytes": 11755,
+      "passed": true,
+      "started": "2026-10-16T16:38:24.505362+00:00",
+      "completed": "2026-10-16T16:38:40.384799+00:00",
+      "terminal": {
+        "sha256": "af26c8abd64e0cf6a682e6c3c05ced80b7b285a333ecca7cc86cfa3aa0aed237",
+        "bytes": 2043
+      },
+      "setup_log_sha256": "79b6d0cc8b6f5dd8027c053e10de32c3a5bbf42527023f55d0f676c334589c06",
+      "setup_stderr_sha256": "4dafe3a309ae4c06f241021067a1cc15a541866ace0afb385e545ccf1fdbb09d",
+      "compiler_log_sha256": "c878d5b020b1010a47b517f11e07fe60d92cb0ffaaab83d8856b32ab9c178552",
+      "compiler_stderr_bytes": 0,
+      "actual_import_manifest": {
+        "sha256": "2612d62b8c264d7e0e1c2bf1b68d67070a43cbdf5039ca5880c93293e8007df0",
+        "bytes": 1754191
+      },
+      "actual_import_facets": 9075,
+      "accepted_receipt": {
+        "sha256": "bd84e89d73d1a36f8be3d986ca9ef408fb3bf2fba6e038c684a27d08f4c2cc64",
+        "bytes": 4518
+      },
+      "actual_compiler_execution": {
+        "sha256": "406289ff130ff96f080de1c81fb339bb632e24c63c257e7f85f1951c46601a89",
+        "bytes": 1019
+      },
+      "actual_compiler_setup_sha256": "f20a7f41f3d9b5571b60e875c744de37bf04a0c5b617be4559105ba7a9273b5b",
+      "command": [
+        "lake",
+        "--no-cache",
+        "-v",
+        "build",
+        "+RequestProject.Faltings.Calculus.ComponentCohomologyTransport:leanArts"
+      ]
+    },
+    {
+      "source": "Verification/MuseCohomologyCombinedAudit.lean",
+      "sha256": "603e953993ab09415e6d92fae11daee854033c039ecb8bd2e3e144c8d0d0cbc4",
+      "git_blob_sha": "d4be43ef307863d142ef4ec190306d078a33b7b0",
+      "bytes": 2009,
+      "passed": true,
+      "started": "2026-10-16T16:41:20.942135+00:00",
+      "completed": "2026-10-16T16:42:05.891031+00:00",
+      "terminal": {
+        "sha256": "40e564eed3e7ac59e9576066eedfda601fc8ded46483ae2dfd0c1fe23bbf556a",
+        "bytes": 2189
+      },
+      "setup_log_sha256": "c9e5d6b16975703bfdb343a5e695de528d5858809bf51402e5bcfe4616c8f5d5",
+      "setup_stderr_sha256": "516a860d2b9e2e7be58d755f06ae7f30b3cb6a32ee4cdb1af422f891de791266",
+      "compiler_log_sha256": "2f3e95cd58ec5ab25ade7753a7e80debb9ad2ab80572a909cd96d2442ac6329f",
+      "compiler_stderr_bytes": 0,
+      "actual_import_manifest": {
+        "sha256": "a5c77ab6600466c6853935ba340da4893e151d2d5bb75f7d55beff678f731298",
+        "bytes": 3249803
+      },
+      "actual_import_facets": 16588,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--setup",
+        "<own-header setup.log>",
+        "Verification/MuseCohomologyCombinedAudit.lean"
+      ]
+    },
+    {
+      "source": "RequestProject/Faltings/Degenerating/Setup.lean",
+      "sha256": "fcb05788228dc4d3ebfb7b82448194f6b137e0d8eaa831a830037c6aeae8e956",
+      "git_blob_sha": "3e22489d8ded3ab55ade533702fa83993eff10fc",
+      "bytes": 3468,
+      "passed": true,
+      "started": "2026-10-16T16:42:56.725460+00:00",
+      "completed": "2026-10-16T16:43:03.110091+00:00",
+      "terminal": {
+        "sha256": "8a25b73240d9561e25aefb60b1cab8a8d5e028f765b5d172f4929e5376e98a32",
+        "bytes": 1941
+      },
+      "setup_log_sha256": "a6144cfd8d994392dc188f34b3e4e469e29d18a9f554dbfa66ebaf3c4172b71a",
+      "setup_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiler_log_sha256": "60b157d0f230047e9afd69088339eb29a613a56b9f8666f0e668c90180e71385",
+      "compiler_stderr_bytes": 0,
+      "actual_import_manifest": {
+        "sha256": "23520ce3dcab92b14b119e2fa6ee3fe1a3316bb5c4a3bbd75c9a89158933e36c",
+        "bytes": 1064592
+      },
+      "actual_import_facets": 5607,
+      "accepted_receipt": {
+        "sha256": "9b712aacc10d0017ee673e01dbc6e5e560887957b2bad5f4211551b36b6591e6",
+        "bytes": 4191
+      },
+      "actual_compiler_execution": {
+        "sha256": "a257fafe1ab2ef66c631077deccdc589c61ce54d99c5abcd7e96a9f7c3dffcd3",
+        "bytes": 905
+      },
+      "actual_compiler_setup_sha256": "4b4aede7b5716dcfada782fbc5eae447c8197358effa2a0c7c9aadf89d91ddaa",
+      "command": [
+        "lake",
+        "--no-cache",
+        "-v",
+        "build",
+        "+RequestProject.Faltings.Degenerating.Setup:leanArts"
+      ]
+    },
+    {
+      "source": "RequestProject/Faltings/Degenerating/GraphGreen.lean",
+      "sha256": "22d45dcf52e41d82ed207b6a65ccef7fad777ea579ff46fbedc27f39820e3702",
+      "git_blob_sha": "5bab875c2ad718f4fb029922fb13a4ccf4f8c9ed",
+      "bytes": 4467,
+      "passed": true,
+      "started": "2026-10-16T16:43:04.049945+00:00",
+      "completed": "2026-10-16T16:43:10.507480+00:00",
+      "terminal": {
+        "sha256": "133cdb2344269023ee4829a1b3dd159b44764b50764ab4082e48c53ab3528066",
+        "bytes": 1956
+      },
+      "setup_log_sha256": "2eb9fa6edb2973f3a74eaf30cb8553932930759c4f22e5b395d8fc1039b7dec7",
+      "setup_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiler_log_sha256": "2a4677290b288c691baf8c00bfbd99b093727cb3367c61334bb33769b81d5d0f",
+      "compiler_stderr_bytes": 0,
+      "actual_import_manifest": {
+        "sha256": "8fab6cdf9b3d97262925265ff36d1abe21645afcc39ff44228c9412d9bc0b737",
+        "bytes": 1065175
+      },
+      "actual_import_facets": 5610,
+      "accepted_receipt": {
+        "sha256": "ba70279eba5042fe2bfcd8694dca5986117cb2fc47901f20a66f8b2d55a208a7",
+        "bytes": 4271
+      },
+      "actual_compiler_execution": {
+        "sha256": "006d4ee91e448116cba0c5bd6c085a3dea4b955adc4b12634294a28323132258",
+        "bytes": 935
+      },
+      "actual_compiler_setup_sha256": "82a3fed4b50cd609dbed0a9b195de9132c3741d3bae350383a74fc87f78c5920",
+      "command": [
+        "lake",
+        "--no-cache",
+        "-v",
+        "build",
+        "+RequestProject.Faltings.Degenerating.GraphGreen:leanArts"
+      ]
+    },
+    {
+      "source": "RequestProject/Faltings/Degenerating/DeltaAsymptotics_Defs.lean",
+      "sha256": "ec101ef47bd990c91ef000c2ec55b1cdde9046e07326ff52d903d2d28f959912",
+      "git_blob_sha": "3d95f2362a9fc7260b48c484f46bae03177667a6",
+      "bytes": 3398,
+      "passed": true,
+      "started": "2026-10-16T16:43:11.348825+00:00",
+      "completed": "2026-10-16T16:43:17.581357+00:00",
+      "terminal": {
+        "sha256": "f7cd6652332bec7197b4d3845622add22b8bbd45ba907ac599e6547a6d16fa0d",
+        "bytes": 1990
+      },
+      "setup_log_sha256": "fc838095081251b35958c4328e2ba25c8e3475effffa9b3544f56e066a15fd10",
+      "setup_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiler_log_sha256": "b54f1afc0e7c58e9538e5528fd6ec4c26ee59a63e9ffa46b5a0ddd880e42ecb8",
+      "compiler_stderr_bytes": 0,
+      "actual_import_manifest": {
+        "sha256": "eb23ea58ba65298bd2f33ee99dcb1993b15e9db26fddf2b8f1583c621f8bac63",
+        "bytes": 1065773
+      },
+      "actual_import_facets": 5613,
+      "accepted_receipt": {
+        "sha256": "cb29359081cdf9235cc919dcd5088bb15ccea55dc5d1b2c01c394e851693f8de",
+        "bytes": 4448
+      },
+      "actual_compiler_execution": {
+        "sha256": "4722b640e910f50dbdcedbfb05156fc8f065d762dabb55f0316131bcb2a5e446",
+        "bytes": 1001
+      },
+      "actual_compiler_setup_sha256": "5e55ab43bf988406e688fc00dfaa7c5a95ad02c1da520482014c636d230a305c",
+      "command": [
+        "lake",
+        "--no-cache",
+        "-v",
+        "build",
+        "+RequestProject.Faltings.Degenerating.DeltaAsymptotics_Defs:leanArts"
+      ]
+    },
+    {
+      "source": "RequestProject/Archimedean/DeligneConstant_Lemma1.lean",
+      "sha256": "1104c3bb6c16efacd5d840167a6bf84d0e42d40dfb6a21d83207e1885246d8b1",
+      "git_blob_sha": "0d0f0040bb5eb5f9768688deb48166423986127e",
+      "bytes": 2121,
+      "passed": true,
+      "started": "2026-10-16T16:43:18.648997+00:00",
+      "completed": "2026-10-16T16:43:24.816297+00:00",
+      "terminal": {
+        "sha256": "9a1b9aabffad790080beca45fcffbb7bd8443305263461f54361d8962496bf2e",
+        "bytes": 1961
+      },
+      "setup_log_sha256": "02190e1ef484e654ecfd1ec9dfad665ad524ee0b37ee1c410f603c3f322cf4f5",
+      "setup_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiler_log_sha256": "841083f48523a9431cebbeafa2ff48047846bcc31f311d05f392fcf3d97bba5a",
+      "compiler_stderr_bytes": 0,
+      "actual_import_manifest": {
+        "sha256": "fb910bd3753abaec4bd3e8143a7c67628b1c738f72d84742a98ebac283543d75",
+        "bytes": 1070786
+      },
+      "actual_import_facets": 5640,
+      "accepted_receipt": {
+        "sha256": "fe575ebef0c005ab19bfbdfe99971e76e48ccd0fe5c1be7fb9deb8c8e566dd13",
+        "bytes": 4302
+      },
+      "actual_compiler_execution": {
+        "sha256": "4a6578dc0510173fd19f039d2f16424079620c60f7cafca275578af27d88e2ec",
+        "bytes": 947
+      },
+      "actual_compiler_setup_sha256": "738b72a1467fd25bfe5a22c1e0b368d61e409f8ba9abd8ed47ee57840d7b62dd",
+      "command": [
+        "lake",
+        "--no-cache",
+        "-v",
+        "build",
+        "+RequestProject.Archimedean.DeligneConstant_Lemma1:leanArts"
+      ]
+    },
+    {
+      "source": "RequestProject/Archimedean/DeligneConstant_Lemma3.lean",
+      "sha256": "c2e6cb9c88c3720e11384b3e222bc1fe5fa9ad3b7bd13f54bc55ab1131c7ac30",
+      "git_blob_sha": "5e794ed32ffc3f5a5cea3d11587c86dc63218794",
+      "bytes": 2595,
+      "passed": true,
+      "started": "2026-10-16T16:43:26.030382+00:00",
+      "completed": "2026-10-16T16:43:32.913937+00:00",
+      "terminal": {
+        "sha256": "9625bb8c599415cdb71c3fba5f5a2b80defc812aba8c479f57af02a2ff65e478",
+        "bytes": 1963
+      },
+      "setup_log_sha256": "a853a33c6408741cb8f66f2c951f77450f6eff4e322ba25b53dafe1bce2f4047",
+      "setup_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiler_log_sha256": "57a7f26a37b1e8f83b8097a547e00f9b11efd0dbc127ac42139a78cbecaf9b04",
+      "compiler_stderr_bytes": 0,
+      "actual_import_manifest": {
+        "sha256": "83c10116957d054a567720ad551a44add522a2e1bc845fed129a211be8d7c5e7",
+        "bytes": 1071390
+      },
+      "actual_import_facets": 5643,
+      "accepted_receipt": {
+        "sha256": "58e749255ed2e4cc8718e68732f624129c8580a28a6af2996efdde86229f28a5",
+        "bytes": 4304
+      },
+      "actual_compiler_execution": {
+        "sha256": "baede5580d01e95e7eaefd6f840454810c08448627393e07503f1da986bfd850",
+        "bytes": 947
+      },
+      "actual_compiler_setup_sha256": "94b508ac395a04d495fdcb09a58b9926abd194242e7617e395c048cf6d8f54b7",
+      "command": [
+        "lake",
+        "--no-cache",
+        "-v",
+        "build",
+        "+RequestProject.Archimedean.DeligneConstant_Lemma3:leanArts"
+      ]
+    },
+    {
+      "source": "RequestProject/Faltings/Degenerating/DefectBridge.lean",
+      "sha256": "cdfc4b555d472f5f6ad8d16b9248843b0c108294f3523fa6ff11e5cb3109f6d0",
+      "git_blob_sha": "cedf7388dab09145ee5a6e2b05920806a37c9836",
+      "bytes": 9576,
+      "passed": true,
+      "started": "2026-10-16T16:43:33.348972+00:00",
+      "completed": "2026-10-16T16:43:40.618871+00:00",
+      "terminal": {
+        "sha256": "71d88213be3352a1a9ff6706c6a16d4089ddffe473fff25cd34e0c0f5b71ed6f",
+        "bytes": 1962
+      },
+      "setup_log_sha256": "76c16dda0f5d9482b309f209166d540c440ba33302ac0f8aa42da2fa6cb6fb20",
+      "setup_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiler_log_sha256": "d25bfea266394a5b951d4872aae7bdaa4a2c2e6dcbb95014ff1dbfaa749b26d9",
+      "compiler_stderr_bytes": 0,
+      "actual_import_manifest": {
+        "sha256": "6bb41a489f83495a5e07f12977cd9307f0f3eac58da3aea9aee38e02b8138a08",
+        "bytes": 1073806
+      },
+      "actual_import_facets": 5655,
+      "accepted_receipt": {
+        "sha256": "c8349d1c76b1d0ea1dd9b07aeecdb82e0182423f8f9d79579297b1ea2c5f887b",
+        "bytes": 4303
+      },
+      "actual_compiler_execution": {
+        "sha256": "a639efe1da28379a08c2993c6d4e1d56aa65b0aa18780f4451abec676823e380",
+        "bytes": 947
+      },
+      "actual_compiler_setup_sha256": "505600841b52b72997dfc8bc363376b1b6f89cd2d80c3f0e77830b4c49fc37c1",
+      "command": [
+        "lake",
+        "--no-cache",
+        "-v",
+        "build",
+        "+RequestProject.Faltings.Degenerating.DefectBridge:leanArts"
+      ]
+    },
+    {
+      "source": "Verification/MuseDefectGateAudit.lean",
+      "sha256": "32805b8d0c293a43561c48a332229ba20ce465c710d2ee90f38146d7b44d5ba8",
+      "git_blob_sha": "72e886543cc7ce870209e078617035265e47d21f",
+      "bytes": 1746,
+      "passed": true,
+      "started": "2026-10-16T16:43:41.681452+00:00",
+      "completed": "2026-10-16T16:43:54.607903+00:00",
+      "terminal": {
+        "sha256": "87c375d6ae63493ee1cb5a0e09e08008ef08315cbf061881d6205bded340f07c",
+        "bytes": 2117
+      },
+      "setup_log_sha256": "24a2e996de79b1f23453cedda750f3ddab0cce1477ef927ec074f1591da077cb",
+      "setup_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compiler_log_sha256": "fc186b6d9081cbc08280cf50fd367d16f48ff4690e7b6da9dfaa4d6117ff05f7",
+      "compiler_stderr_bytes": 0,
+      "actual_import_manifest": {
+        "sha256": "41c15623cd9f12930a1801eeaefa43626687f298cc7ddb4fb977ac81097894bf",
+        "bytes": 1452175
+      },
+      "actual_import_facets": 7580,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--setup",
+        "<own-header setup.log>",
+        "Verification/MuseDefectGateAudit.lean"
+      ]
+    }
+  ],
+  "muse_source_provenance": [
+    {
+      "source": "RequestProject/ClosedImmersion/DerivedTransport.lean",
+      "muse_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/6d31183ff29c18a0b27389517b6f6ff9ad9a2cfd/RequestProject/ClosedImmersion/DerivedTransport.lean",
+      "muse_sha256": "c33fd78226b28705a3f89db2ec354c90bc4108d1dbe1bb47cdb1cef99713256a",
+      "muse_git_blob_sha": "9ad43abfb9b72ee41f5ac124f20b321037e11afe",
+      "adaptation": "Imports only; non-import source lines unchanged."
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/ComponentCohomologyTransport.lean",
+      "muse_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/6d31183ff29c18a0b27389517b6f6ff9ad9a2cfd/RequestProject/Faltings/Calculus/ComponentCohomologyTransport.lean",
+      "muse_sha256": "87b28e790e1b20197e4a933235f7671bc9c9680e4589035942eed385587864b2",
+      "muse_git_blob_sha": "efedf5cad6fffa62bc4b8994bd2066effe5da77f",
+      "adaptation": "Imports only; non-import source lines unchanged."
+    },
+    {
+      "source": "RequestProject/Faltings/Degenerating/Setup.lean",
+      "muse_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/6d31183ff29c18a0b27389517b6f6ff9ad9a2cfd/RequestProject/Faltings/Degenerating/Setup.lean",
+      "muse_sha256": "3f3eae17942be7cd5bf2feea2b3f4cfd38ee05127998cda118801e25d56a0c72",
+      "muse_git_blob_sha": "1d1f28287dc90d398f4f08e3facd172bb844d863",
+      "adaptation": "Imports only; non-import source lines unchanged."
+    },
+    {
+      "source": "RequestProject/Faltings/Degenerating/GraphGreen.lean",
+      "muse_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/6d31183ff29c18a0b27389517b6f6ff9ad9a2cfd/RequestProject/Faltings/Degenerating/GraphGreen.lean",
+      "muse_sha256": "c934044c67a7b2c3b422573e68a1ed9c4c76f68356f5c8f0f7a118e415bf1333",
+      "muse_git_blob_sha": "9a25d6317840629432e9f86c944b0a6bcd4c4eda",
+      "adaptation": "Imports only; non-import source lines unchanged."
+    },
+    {
+      "source": "RequestProject/Faltings/Degenerating/DeltaAsymptotics_Defs.lean",
+      "muse_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/6d31183ff29c18a0b27389517b6f6ff9ad9a2cfd/RequestProject/Faltings/Degenerating/DeltaAsymptotics_Defs.lean",
+      "muse_sha256": "ec101ef47bd990c91ef000c2ec55b1cdde9046e07326ff52d903d2d28f959912",
+      "muse_git_blob_sha": "3d95f2362a9fc7260b48c484f46bae03177667a6",
+      "adaptation": "Imports only; non-import source lines unchanged."
+    },
+    {
+      "source": "RequestProject/Archimedean/DeligneConstant_Lemma1.lean",
+      "muse_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/6d31183ff29c18a0b27389517b6f6ff9ad9a2cfd/RequestProject/Archimedean/DeligneConstant_Lemma1.lean",
+      "muse_sha256": "936e2266c8c343d5cfa489e3af319d0af33216b96c5b7e4ec705054c8ae7fe9f",
+      "muse_git_blob_sha": "3c67e6a202c38407e96e10006ea543a69e624865",
+      "adaptation": "Imports only; non-import source lines unchanged."
+    },
+    {
+      "source": "RequestProject/Archimedean/DeligneConstant_Lemma3.lean",
+      "muse_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/6d31183ff29c18a0b27389517b6f6ff9ad9a2cfd/RequestProject/Archimedean/DeligneConstant_Lemma3.lean",
+      "muse_sha256": "ebce4704f0ef4268e10cd34df31c3062bceb4bf490b9344416d66ac382878d72",
+      "muse_git_blob_sha": "963ea38ec0787ca48adf4d92e580f7d43c504481",
+      "adaptation": "Imports only; non-import source lines unchanged."
+    },
+    {
+      "source": "RequestProject/Faltings/Degenerating/DefectBridge.lean",
+      "muse_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/6d31183ff29c18a0b27389517b6f6ff9ad9a2cfd/RequestProject/Faltings/Degenerating/DefectBridge.lean",
+      "muse_sha256": "05d92443d278856abf909909bac2b9101db328cbbfa94e2fbf025e36a3d93154",
+      "muse_git_blob_sha": "ed7fd796e079474757d0f123b1fda47afeda0f90",
+      "adaptation": "Imports only; non-import source lines unchanged."
+    }
+  ],
+  "donors": [
+    {
+      "source": "RequestProject/ClosedImmersion/DerivedAdjunction.lean",
+      "source_sha256": "749a11626881b87bf2bd5f65572e5928db7a53370683d1f98f262e0fffe56ff3",
+      "receiving_accepted_receipt_sha256": "9b4eaca070821acef448b2f2f789fe5f03753eec71792005e8728be014f8f1cd",
+      "donor_receipt_sha256": "2fb44c3df4cfe5abff6d4fb8405dba0130c14359df9c7f75e9dfea882753f712",
+      "origin": "Previously checked D producer; transferred checked artifact provenance, not a new F compilation.",
+      "compiled_at": "2026-10-14T19:11:12.683111+00:00",
+      "compiler_log_sha256": "865f62adc702f3fd14af2791f820e49e5a0f18aa83576816948263648e133f22",
+      "actual_compiler_execution": {
+        "sha256": "a7bd423b0b939c69158a4164b9db0eee96e3e6e83b3114de57ba8aa36d1ed549",
+        "bytes": 935
+      },
+      "terminal": {
+        "sha256": "04ee7131dbfd469d9fe336abd7be0d9af31521fe32a798cf998b79bdc9c5eaf5",
+        "bytes": 1997
+      },
+      "actual_import_manifest": {
+        "sha256": "07ff906879c9badd0544f8b9d7a0124fee238ee6785f17881dde5be746c606a6",
+        "bytes": 889549
+      },
+      "publication": "retained byte-identical parent source"
+    },
+    {
+      "source": "RequestProject/ClosedImmersion/PushforwardSectionsCore.lean",
+      "source_sha256": "05ba6c6fb1545d59c3447dc0d2ade7c994419ff6cf4408e138a86c94873a95ae",
+      "receiving_accepted_receipt_sha256": "9a438d6898b283e159c6c918c5f2278c641a2e09e9b4575f5dcdd968f084b528",
+      "donor_receipt_sha256": "bd633eebf5c892b9541cb63aae612b14cbe1e97bf00e575867eebf30afaac332",
+      "origin": "Previously checked D producer; transferred checked artifact provenance, not a new F compilation.",
+      "compiled_at": "2026-10-14T07:10:17.055628+00:00",
+      "compiler_log_sha256": "8753f794435dbe6b79f7145d54101b981386daffafb74a5915e2b0355bae9032",
+      "actual_compiler_execution": {
+        "sha256": "388e1035556c336556d8de9d2442d5aa720f98ada87423a592a3447979ad275c",
+        "bytes": 971
+      },
+      "terminal": {
+        "sha256": "e90daaeda0e3742841766a2776cd21f5757c338832f4755ea3bdedbbe4b8e7e0",
+        "bytes": 1984
+      },
+      "actual_import_manifest": {
+        "sha256": "df5e5a5555de18eb65e85726f83ebef6d6cc133819031b9c30fa4c94058ac119",
+        "bytes": 1479458
+      },
+      "publication": "added missing checked source"
+    },
+    {
+      "source": "RequestProject/BaseLinear/SectionModuleCore.lean",
+      "source_sha256": "59e487ccaa2cb4e514b8d31827941a38432577b6373857a20fd6ce285c6f7ec5",
+      "receiving_accepted_receipt_sha256": "24bea6f989b9cbd00d7ba7270dbcb89e09fcdbc854594f1d76a4c51e44b03619",
+      "donor_receipt_sha256": "d4ff1ba3154777a1b4949c74d9a54c617d7e36e008a0d2eb67ed47826e222a54",
+      "origin": "Previously checked D producer; transferred checked artifact provenance, not a new F compilation.",
+      "compiled_at": "2026-10-14T07:10:06.950799+00:00",
+      "compiler_log_sha256": "546cf1a408a05ed7771d5b2e5cfd4191dc28686c9623b4baad2825c6d978f5b9",
+      "actual_compiler_execution": {
+        "sha256": "7a9fa52a93e33d8f82cc6066c1cab6380032955773fd629e2d65fecffbd64f10",
+        "bytes": 905
+      },
+      "terminal": {
+        "sha256": "c5edf54b7b5d9d1b75c7fe65655ddd49d01dd107272b355b9d084419e028c0fc",
+        "bytes": 1952
+      },
+      "actual_import_manifest": {
+        "sha256": "e3f2d7879729a412fe04b896048031a7cdb53afb33902bc24e4cf6918bedeb1c",
+        "bytes": 1170552
+      },
+      "publication": "added missing checked source"
+    },
+    {
+      "source": "RequestProject/SheafCohomology/SheafActionSectionsCore.lean",
+      "source_sha256": "bdd25ca1347ad82260d319c4679dc6a88de4633a6395e2e14f38411f4d51ff5b",
+      "receiving_accepted_receipt_sha256": "4504bf70902269c53b84ca93469ee2bc359ed19accd3949a415b234eafa23db3",
+      "donor_receipt_sha256": "50cf44e01da497055df69b2ee1cb73520649cf3ce82502825807fd76aa9809ec",
+      "origin": "Previously checked D producer; transferred checked artifact provenance, not a new F compilation.",
+      "compiled_at": "2026-10-14T07:10:00.343192+00:00",
+      "compiler_log_sha256": "6d22b5bac22f6e28b24bd7c6c6dce7c6f85ae81b5e1fded959db153fe14c64b7",
+      "actual_compiler_execution": {
+        "sha256": "fa250495e81f7081537e5326fa7867e271de0a20b41308d8bd005e2d96747770",
+        "bytes": 971
+      },
+      "terminal": {
+        "sha256": "13220bbbb401c441a482c79125d6340c0125af6a4b8ba0a86caf7b880421b9c2",
+        "bytes": 1985
+      },
+      "actual_import_manifest": {
+        "sha256": "e0924a82013344e42f0aea883518eb16268e48d051accddf4f1a9a8a48370673",
+        "bytes": 1169936
+      },
+      "publication": "added missing checked source"
+    }
+  ],
+  "closure": {
+    "cohomology_sources": 149,
+    "cohomology_identical_parent_sources": 143,
+    "defect_sources": 7,
+    "combined_sources": 156,
+    "published_lean_sources": 13,
+    "newly_checked_producer_sources": 8,
+    "missing_checked_donor_sources_added": 3,
+    "audits": 2,
+    "printed_axiom_reports": 49,
+    "cohomology_source_graph": {
+      "sha256": "9546e3850be18d116fd2f343eee788def884639160a75f4a3a8711376701fd95",
+      "bytes": 19409
+    },
+    "local_remote_comparison": {
+      "sha256": "3ec5466e7399c4d94e8fe1a653f777aa42d4d08e7f14fd1420b83828e920ec55",
+      "bytes": 85855
+    },
+    "defect_local_remote_comparison": {
+      "sha256": "d3885425f5642a5388676a5c3c024091fd02fb84e5d07191b46022be9f9b7688",
+      "bytes": 3264
+    },
+    "no_excluded_project_paths_or_blob_aliases": true,
+    "all_project_imports_resolved": true
+  },
+  "preserved_failure_history": {
+    "description": [
+      "The component producer first failed because HeightOneSpectrum owner was not imported; exact source, compiler log and partial setup artifact are preserved.",
+      "The component import-only successor passed. The subsequent combined audit stopped before setup due to an omitted existing component-owner binding.",
+      "An audit-only binding successor added exactly11 already-accepted modules and154 artifact pins. All22 audit names then passed. Neither producer was rebuilt for this binding repair."
+    ],
+    "retained_local_evidence": {
+      "preparation/verify-muse-cohomology-20261016T1624/PROOF_GATE_TERMINAL.json": {
+        "sha256": "bb7c1c9c07c1deae2ea886abaa023fa8cc5e1a16d75fc778cdec81799266e60a",
+        "bytes": 4611
+      },
+      "verification/faltings-muse-cohomology1624-2/TERMINAL.json": {
+        "sha256": "cdf87c6f2c5df83695a1960491498100b93f1890721dd475cac233c48b154d80",
+        "bytes": 2398
+      },
+      "verification/faltings-muse-cohomology1624-2/compiler.log": {
+        "sha256": "204aef734d8df71e256b18df7d045d7c02dd27b9ac0b0990719d498a663ce168",
+        "bytes": 266204
+      },
+      "preparation/verify-muse-cohomology-repair-20261016T1636/FAILED_SOURCE.lean.txt": {
+        "sha256": "06aa4dba95aa0e575fb88de52e57dafa1f36cefa20679a5db3f9ae487d1ef2e6",
+        "bytes": 11694
+      },
+      "preparation/verify-muse-cohomology-repair-20261016T1636/IMPORT_REPAIR.diff": {
+        "sha256": "3c64e6169a6e17312006f2caa541941fb3fab5f679d5a9e34a8ae28ff7643823",
+        "bytes": 414
+      },
+      "preparation/verify-muse-cohomology-repair-20261016T1636/PROOF_GATE_TERMINAL.json": {
+        "sha256": "25f7d136a0f2bb359e9e386d9a5c2b3d493217fcc2dd9158600ca481e89df197",
+        "bytes": 4859
+      },
+      "preparation/verify-muse-cohomology-repair-20261016T1636/faltings-muse-cohomology-repair1636-audit.stderr": {
+        "sha256": "eaf000faaf528c227938eb84ae9c3df9487ada8b00c3429f54872263870afb38",
+        "bytes": 865
+      },
+      "preparation/verify-muse-cohomology-repair-20261016T1636/PARTIAL_ARTIFACT_PINS.json": {
+        "sha256": "170ed4f9739adcd38da756cce51ec80d8936c85b659160e0f5ea398202b2d7a8",
+        "bytes": 501
+      },
+      "preparation/verify-muse-cohomology-repair-20261016T1636/preserved-failed-artifacts/ir/RequestProject/Faltings/Calculus/ComponentCohomologyTransport.setup.json": {
+        "sha256": "d9fed3ccbf91f0762a4c16e6c73cfdba9ae8662413a2255ccd71e31918000508",
+        "bytes": 1270078
+      }
+    }
+  },
+  "interpretation": [
+    "Full vertical-fibre specialization; no new original-component cohomology adapter or H0/H1 endpoint.",
+    "FibreCohomologyFiniteness still has residue-action/scalar-compatibility, H0/H1 finiteness and higher-vanishing input fields.",
+    "Uniform defect bounds assume Theorem7Data and, for linear domination, LogLogDominated; GraphGreenData and fibre rel_F remain inputs.",
+    "Successful recorded executions supersede obsolete source-only/uncompiled/audit-not-executed preparation labels.",
+    "Original component geometry and generic projective finite-module cohomology already exist and are retained.",
+    "All full evidence is retained locally and hash-bound; this compact receipt is not an independent rerun.",
+    "Compiled artifacts, failed source candidates, broad facades, later residue-scalar and determinant-metric preparation are excluded.",
+    "No whole-branch or CI acceptance; arithmetic RR is incomplete."
+  ]
+}

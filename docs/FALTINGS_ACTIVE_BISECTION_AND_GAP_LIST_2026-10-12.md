@@ -1,3 +1,16 @@
+# Current update: 2026-10-16 16:44 UTC
+
+The [checked Muse cohomology and conditional-defect integration](Faltings/MUSE_COHOMOLOGY_AND_DEFECT_CHECKED_2026-10-16.md) adds eight focused producer sources, three missing previously checked donor sources, and two audits covering 49 declarations. The existing `DerivedAdjunction` and 142 other combined-audit dependency sources remain byte-identical; aggregate facades are untouched.
+
+- Checked: all-degree closed-immersion sheaf-cohomology transport and its actual full-vertical-fibre specialization, including O_K-linearity. The fibre's projective line-pushforward finite-presentation theorem retains separatedness and finite-affine-atlas hypotheses. The combined audit verifies coexistence with the existing normalization, projective finite-module endpoint and original-component owner; it does not supply a new component cohomology endpoint.
+- Checked: uniform corrected loglog/defect consequences with the constant preceding all degeneration parameters. The first bound assumes `Theorem7Data`; the linear-domination bound additionally assumes `LogLogDominated`. Graph/analytic/metric inputs remain hypotheses, and the stronger uncorrected uniform bound is not claimed.
+
+The actual original-component construction already exists. Its literal cohomology/scalar attachment and finite H0/H1, cycle-length/residue-degree, native insertion/exact-row, Euler, geometric curve RR/adjunction/intersection, determinant metrics and analytic metric comparison remain open. H1 and the intrinsic constants-field degree are retained. Later Muse residue-scalar work and separate metric preparations are not included. Full RR and whole-branch/CI acceptance are not claimed. The cohomology import failure and later pre-setup binding failure are preserved in the receipt's provenance; subsequent accepted executions are identified precisely.
+
+The previous register follows byte-for-byte; this update supersedes only the specific transport and conditional-bound statuses described above.
+
+---
+
 # Current update: 2026-10-16 16:22 UTC
 
 The [checked Muse component-normalization integration](Faltings/MUSE_COMPONENT_NORMALIZATION_CHECKED_2026-10-16.md) adds three focused producers and an eight-declaration axiom audit. The Arakelov component increment is correctly `(d+C,C) + logqv*(1-genus)`, and the bridge to `1/2*(C,2d+C-omega)` is proved from symmetric bilinearity and the supplied adjunction identity. A separate bridge hypothesis is no longer needed. All eight reports use only `propext`, `Classical.choice`, and `Quot.sound`.
