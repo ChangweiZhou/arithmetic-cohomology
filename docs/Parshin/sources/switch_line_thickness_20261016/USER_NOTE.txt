@@ -1,0 +1,76 @@
+Re-reading the repo's exact definitions of the score T, the field term, and the thickness-weighted D to check where my abc argument went wrong.
+
+Checking the repo's own stated next steps in the latest research notes before writing anything.
+
+Found a sharper, abc-free way to state what limits the switch line. Checking it against my earlier Mordell–Weil stream data before writing it up.
+
+I'm running a quick finiteness check on the 2-torsion model determined by the cusp monodromy—four order-3 elements generating A₄ that fix the isotropic plane from the constant elliptic factor—to see if every kernel orbit has split members at the cusps.
+
+I found that the bielliptic involution's monodromy at k = ∞ acts nontrivially on J[2], meaning the four cusp elements multiply to it instead of to 1. I'm rerunning the model with this corrected relation.
+
+# Parshin branch: the switch line priced by thickness only
+
+You're right, and I withdraw the abc framing. In S = W − 3(D + δ_F) − 3d_K every term except d_K is thickness-weighted, and d_K depends only on exponents modulo the inertia order. Priced that way, the polarization-switch line reduces to one exact formula. That formula pins down what is missing.
+
+## 1. The switch line in one formula
+
+**Setting.** Take the twisted Mordell–Weil stream: a = a(nQ) on c·y² = 432a⁴ − 1, with P = c·w² and log w = 2H − ℓ/2. Let C′ be any curve whose Jacobian is 2-power isogenous to J(C_k). Define:
+- f = fraction of the kernel's conjugates that stay split (keep the separating node) at the cusps;
+- V′H = new separating thickness at the k = 0 fibre;
+- c_σH = the reconstruction (√σ) different;
+- E(w) = Σ_p (v_p(w) − 1) log p + Σ_{3 | v_p(w)} log p, the excess multiplicity in the cusp exponents.
+
+**Formula.**
+
+  S(C′) ≤ −(8/3)·f·H + (1 − (10/9)f)·ℓ + 2E(w) − 4V′H − 3c_σH + O(1)
+
+**Ingredients.**
+- h_F′ = H/3 + O(1).
+- D₀′ = 0: every reduction of J is potentially good, and good reduction is isogeny-invariant.
+- On this stream the cusp exponents are even, so the inertia has order 3. It acts on a 2-dimensional piece of H¹ and trivially on 4 dimensions.
+- No automorphism of a smooth genus-3 curve can cancel it. An order-3 automorphism with 4-dimensional invariant H¹ would have quotient genus 2, and Riemann–Hurwitz then gives −1 fixed points.
+- Hence 3d′ ≥ 4H − ℓ − 2E(w).
+
+**Check against the repo's numbers.**
+- f = 1, V′ = 0 reproduces T_source = (4/3)H − (10/9)ℓ.
+- f = 1/4, V′ = 7/12 reproduces their T_target = H − (5/18)ℓ.
+
+**What it says.**
+- The factor 3 between the stream's ρ = 3 and the target value 1 is exactly the separating thickness D₁ = (1/6)·log|Δ|. A switch with f = V′ = c_σ = 0 cancels every H-term.
+- Every other term is a thickness quantity: f, V′, E(w) (thick multiplicities enter with coefficient +2) and ℓ (archimedean thickness). No radical appears.
+- The repo's α = −1 target has f = 1/4, V′ = 7/12, and retained √σ costs of about (7/8)H. That gives S′ ≈ −(45/8)H, against −(8/3)H for the source.
+
+## 2. New check: one-step kernels always keep at least a quarter split
+
+I modelled J[2] as F₂⁶ with these constraints:
+- I = 2-torsion of the constant elliptic factor e² = f(x) (j = 1728): isotropic, fixed by monodromy;
+- each cusp element has order 3, rotates a plane V_c ⊂ I^⊥ and is the identity on V_c^⊥;
+- the four cusp elements multiply to the bielliptic monodromy s at k = ∞.
+
+s is not 1 on J[2], because H₁⁺ ⊕ H₁⁻ has index 4 in H₁. I then enumerated all 135 degree-8 kernels.
+
+| Cusp relation | Orbits (size : split members per cusp) |
+|---|---|
+| g₁g₂g₃g₄ = s (correct) | 3:3, 12:6 (×3), and either 24:6 (×4) or 96:24 |
+| g₁g₂g₃g₄ = 1 (wrong) | includes 54 kernels mixed at every cusp |
+
+Every valid configuration has minimum split fraction 1/4. The bielliptic monodromy at k = ∞ is what forces it. So for degree-8 kernels:
+- S′ ≤ −(2/3)H + O(ℓ + E);
+- at best ρ = 6/5, and only if the k = 0 loss and the √σ cost could both be removed.
+
+Scripts:
+- `/tmp/claude-0/-home-user/439dba46-ea27-5371-8799-7c0ca3c27f90/scratchpad/scan9/kernel_orbits2.py`
+- `/tmp/claude-0/-home-user/439dba46-ea27-5371-8799-7c0ca3c27f90/scratchpad/scan9/kernel_orbits3.py`
+
+## 3. The missing ideas, concretely
+
+1. **Kernel depth.** f = 0 is impossible with a degree-8 kernel, and the repo's degree-64 target also has f = 1/4. Among all Lagrangians in J[2ⁿ] the split proportion falls like 2^(−2n). Whether any monodromy orbit has no split member at any cusp is an open finite computation, and it decides the line:
+   - any fixed kernel with f > 0 is linearly negative on credible streams;
+   - only f = 0 survives.
+2. **The k = 0 fibre.** Y⁴ = f₀ has CM by Z[i], and its Jacobian is isogenous to a product of j = 1728 curves. This fibre is where the α = −1 target loses (7/3)H. The kernel must make J₀/K indecomposable.
+3. **Even contact.** σ must be unramified; otherwise the O₂(Bhom), A_odd and V_odd costs remain.
+4. **Payoff if 1–3 all hold.** Then S′ ≥ ℓ + 2E(w) − O(1) with δ′ bounded. On the stream, ℓ ≥ log H − O(1) infinitely often: the cusps are 2-torsion points, so apply Minkowski's inhomogeneous approximation to the elliptic logarithm. Genus-3 BMY would then fail along that subsequence, logarithmically, on unconditional points, with no abc input.
+
+All of this is paper-level and inherits the repo's ledger inputs (stable charts, h_F = H/3, δ asymptotics). The orbit table also rests on my J[2] model; it is consistent with the repo's quarter, but I haven't derived the monodromy from the family itself. Nothing is pushed.
+
+Next I can run the depth-two version: lift the configuration to J[4] and enumerate its Lagrangians, which tests idea 1 directly. Should I?

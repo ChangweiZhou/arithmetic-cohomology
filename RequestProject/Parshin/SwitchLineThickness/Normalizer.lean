@@ -1,0 +1,217 @@
+import RequestProject.Parshin.SwitchLineThickness.Normalizer.Part0
+import RequestProject.Parshin.SwitchLineThickness.Normalizer.Part1
+import RequestProject.Parshin.SwitchLineThickness.Normalizer.Part2
+import RequestProject.Parshin.SwitchLineThickness.Normalizer.Part3
+import RequestProject.Parshin.SwitchLineThickness.Normalizer.Part4
+import RequestProject.Parshin.SwitchLineThickness.Normalizer.Part5
+import RequestProject.Parshin.SwitchLineThickness.Normalizer.Part6
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 0
+set_option maxRecDepth 20000
+namespace ArithCoh.Parshin.SwitchLineThickness.Model
+theorem point_conjugacy (n : Normalizer) : ∀ g, pointNormalizer n*pointRotation g*(pointNormalizer n)⁻¹=pointRotation (conjugate n g) := by
+  fin_cases n
+  · exact point_conjugacy_0
+  · exact point_conjugacy_1
+  · exact point_conjugacy_2
+  · exact point_conjugacy_3
+  · exact point_conjugacy_4
+  · exact point_conjugacy_5
+  · exact point_conjugacy_6
+  · exact point_conjugacy_7
+  · exact point_conjugacy_8
+  · exact point_conjugacy_9
+  · exact point_conjugacy_10
+  · exact point_conjugacy_11
+  · exact point_conjugacy_12
+  · exact point_conjugacy_13
+  · exact point_conjugacy_14
+  · exact point_conjugacy_15
+  · exact point_conjugacy_16
+  · exact point_conjugacy_17
+  · exact point_conjugacy_18
+  · exact point_conjugacy_19
+  · exact point_conjugacy_20
+  · exact point_conjugacy_21
+  · exact point_conjugacy_22
+  · exact point_conjugacy_23
+  · exact point_conjugacy_24
+  · exact point_conjugacy_25
+  · exact point_conjugacy_26
+  · exact point_conjugacy_27
+  · exact point_conjugacy_28
+  · exact point_conjugacy_29
+  · exact point_conjugacy_30
+  · exact point_conjugacy_31
+  · exact point_conjugacy_32
+  · exact point_conjugacy_33
+  · exact point_conjugacy_34
+  · exact point_conjugacy_35
+  · exact point_conjugacy_36
+  · exact point_conjugacy_37
+  · exact point_conjugacy_38
+  · exact point_conjugacy_39
+  · exact point_conjugacy_40
+  · exact point_conjugacy_41
+  · exact point_conjugacy_42
+  · exact point_conjugacy_43
+  · exact point_conjugacy_44
+  · exact point_conjugacy_45
+  · exact point_conjugacy_46
+  · exact point_conjugacy_47
+  · exact point_conjugacy_48
+theorem kernel_conjugacy (n : Normalizer) : ∀ g, kernelNormalizer n*kernelRotation g*(kernelNormalizer n)⁻¹=kernelRotation (conjugate n g) := by
+  fin_cases n
+  · exact kernel_conjugacy_0
+  · exact kernel_conjugacy_1
+  · exact kernel_conjugacy_2
+  · exact kernel_conjugacy_3
+  · exact kernel_conjugacy_4
+  · exact kernel_conjugacy_5
+  · exact kernel_conjugacy_6
+  · exact kernel_conjugacy_7
+  · exact kernel_conjugacy_8
+  · exact kernel_conjugacy_9
+  · exact kernel_conjugacy_10
+  · exact kernel_conjugacy_11
+  · exact kernel_conjugacy_12
+  · exact kernel_conjugacy_13
+  · exact kernel_conjugacy_14
+  · exact kernel_conjugacy_15
+  · exact kernel_conjugacy_16
+  · exact kernel_conjugacy_17
+  · exact kernel_conjugacy_18
+  · exact kernel_conjugacy_19
+  · exact kernel_conjugacy_20
+  · exact kernel_conjugacy_21
+  · exact kernel_conjugacy_22
+  · exact kernel_conjugacy_23
+  · exact kernel_conjugacy_24
+  · exact kernel_conjugacy_25
+  · exact kernel_conjugacy_26
+  · exact kernel_conjugacy_27
+  · exact kernel_conjugacy_28
+  · exact kernel_conjugacy_29
+  · exact kernel_conjugacy_30
+  · exact kernel_conjugacy_31
+  · exact kernel_conjugacy_32
+  · exact kernel_conjugacy_33
+  · exact kernel_conjugacy_34
+  · exact kernel_conjugacy_35
+  · exact kernel_conjugacy_36
+  · exact kernel_conjugacy_37
+  · exact kernel_conjugacy_38
+  · exact kernel_conjugacy_39
+  · exact kernel_conjugacy_40
+  · exact kernel_conjugacy_41
+  · exact kernel_conjugacy_42
+  · exact kernel_conjugacy_43
+  · exact kernel_conjugacy_44
+  · exact kernel_conjugacy_45
+  · exact kernel_conjugacy_46
+  · exact kernel_conjugacy_47
+  · exact kernel_conjugacy_48
+theorem split_conjugacy (n : Normalizer) : ∀ g j, split g j=split (conjugate n g) (kernelNormalizer n j) := by
+  fin_cases n
+  · exact split_conjugacy_0
+  · exact split_conjugacy_1
+  · exact split_conjugacy_2
+  · exact split_conjugacy_3
+  · exact split_conjugacy_4
+  · exact split_conjugacy_5
+  · exact split_conjugacy_6
+  · exact split_conjugacy_7
+  · exact split_conjugacy_8
+  · exact split_conjugacy_9
+  · exact split_conjugacy_10
+  · exact split_conjugacy_11
+  · exact split_conjugacy_12
+  · exact split_conjugacy_13
+  · exact split_conjugacy_14
+  · exact split_conjugacy_15
+  · exact split_conjugacy_16
+  · exact split_conjugacy_17
+  · exact split_conjugacy_18
+  · exact split_conjugacy_19
+  · exact split_conjugacy_20
+  · exact split_conjugacy_21
+  · exact split_conjugacy_22
+  · exact split_conjugacy_23
+  · exact split_conjugacy_24
+  · exact split_conjugacy_25
+  · exact split_conjugacy_26
+  · exact split_conjugacy_27
+  · exact split_conjugacy_28
+  · exact split_conjugacy_29
+  · exact split_conjugacy_30
+  · exact split_conjugacy_31
+  · exact split_conjugacy_32
+  · exact split_conjugacy_33
+  · exact split_conjugacy_34
+  · exact split_conjugacy_35
+  · exact split_conjugacy_36
+  · exact split_conjugacy_37
+  · exact split_conjugacy_38
+  · exact split_conjugacy_39
+  · exact split_conjugacy_40
+  · exact split_conjugacy_41
+  · exact split_conjugacy_42
+  · exact split_conjugacy_43
+  · exact split_conjugacy_44
+  · exact split_conjugacy_45
+  · exact split_conjugacy_46
+  · exact split_conjugacy_47
+  · exact split_conjugacy_48
+theorem infinity_conjugacy (n : Normalizer) : pointNormalizer n*infinity*(pointNormalizer n)⁻¹=infinity := by
+  fin_cases n
+  · exact infinity_conjugacy_0
+  · exact infinity_conjugacy_1
+  · exact infinity_conjugacy_2
+  · exact infinity_conjugacy_3
+  · exact infinity_conjugacy_4
+  · exact infinity_conjugacy_5
+  · exact infinity_conjugacy_6
+  · exact infinity_conjugacy_7
+  · exact infinity_conjugacy_8
+  · exact infinity_conjugacy_9
+  · exact infinity_conjugacy_10
+  · exact infinity_conjugacy_11
+  · exact infinity_conjugacy_12
+  · exact infinity_conjugacy_13
+  · exact infinity_conjugacy_14
+  · exact infinity_conjugacy_15
+  · exact infinity_conjugacy_16
+  · exact infinity_conjugacy_17
+  · exact infinity_conjugacy_18
+  · exact infinity_conjugacy_19
+  · exact infinity_conjugacy_20
+  · exact infinity_conjugacy_21
+  · exact infinity_conjugacy_22
+  · exact infinity_conjugacy_23
+  · exact infinity_conjugacy_24
+  · exact infinity_conjugacy_25
+  · exact infinity_conjugacy_26
+  · exact infinity_conjugacy_27
+  · exact infinity_conjugacy_28
+  · exact infinity_conjugacy_29
+  · exact infinity_conjugacy_30
+  · exact infinity_conjugacy_31
+  · exact infinity_conjugacy_32
+  · exact infinity_conjugacy_33
+  · exact infinity_conjugacy_34
+  · exact infinity_conjugacy_35
+  · exact infinity_conjugacy_36
+  · exact infinity_conjugacy_37
+  · exact infinity_conjugacy_38
+  · exact infinity_conjugacy_39
+  · exact infinity_conjugacy_40
+  · exact infinity_conjugacy_41
+  · exact infinity_conjugacy_42
+  · exact infinity_conjugacy_43
+  · exact infinity_conjugacy_44
+  · exact infinity_conjugacy_45
+  · exact infinity_conjugacy_46
+  · exact infinity_conjugacy_47
+  · exact infinity_conjugacy_48
+end ArithCoh.Parshin.SwitchLineThickness.Model

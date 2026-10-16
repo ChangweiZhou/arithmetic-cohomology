@@ -1,0 +1,102 @@
+SWITCH LINE, CUSP INERTIA, AND THE ONE-STEP QUARTER OBSTRUCTION
+16 October 2026
+
+Scope
+-----
+This package formalizes the supplied thickness-priced score note and the
+subsequent clarification of rho. It reproduces the user's standalone Python
+program from commit 31a209e85b3a550a217a8083bf7dafc82d6874bd and independently
+reconstructs its finite binary model. It does not identify this model with
+the actual family's J[2], construct proper stable models, or prove BMY.
+The complete proof boundary is in sources/switch_line_thickness_20261016/
+FORMAL_BOUNDARY.json. Verification is focused; no full repository build.
+
+The arithmetic gate
+-------------------
+Use T=W-3(D+delta_F), S=T-3d, and H=h(k). The ordinary ledger is
+  T <= (4-8f/3-4V)H -(10f/9)ell + ordinary_error.
+The field-cost lower bound is
+  3d >= 4H-ell-2E+3 sigma H-field_error.
+Subtracting gives the verified upper bound
+  S <= -(8f/3)H +(1-10f/9)ell +2E-4VH-3 sigma H
+       +ordinary_error+field_error.
+The derivation retains the separate Noether, height, boundary, and metric
+inputs. Excess is instantiated using actual integer prime factorization:
+log(w)=E(w)+the exponent-truncated tame support. No abc hypothesis is used.
+
+For f>=1/4, H,ell,V,sigma>=0, this implies
+  S <= -(2/3)H +(13/18)ell +2E +errors.
+Source f=1,V=sigma=0 gives -8H/3-ell/9+2E. The retained
+alpha=-1 reconstruction cost gives -45H/8+13ell/18+2E.
+
+Order-three geometry is separated from the arithmetic: the RH fixed-point
+calculation, exclusion of both nontrivial inertia powers, divisibility of
+stable ramification indices by three, and the weighted different lower
+bound are proved with their geometric/cocycle premises explicit.
+
+The finite model and actual orbits
+---------------------------------
+The model has 64 vectors over F_2, 135 distinct isotropic eight-point kernels,
+32 explicit order-three linear transformations, and a specified nonidentity
+infinity shear. The encoded kernel list covers every independent isotropic
+three-vector basis. Splitting is checked against the user's exact condition
+  #(L intersect V) * #(L intersect V-perp) = 8.
+
+The relation g1*g2*g3*g4=infinity yields 11520 configurations. Explicit
+normalization reduces them to 360 configurations and then 24 cases using
+49 specified conjugacy maps. Lean checks the conjugacy witnesses and the
+complete normalized classification. Each case's invariant partition comes
+with actual generator words reaching every kernel from a root (3240
+reachability witnesses across the 24 cases). Thus the
+certified cells are the generated orbits, not invariant supersets.
+For EVERY allowed configuration, EVERY generated orbit, and EVERY cusp,
+  orbit_size <= 4 * number_of_split_kernels;
+hence the split fraction is at least 1/4, and zero splitting is impossible
+within this model. A concrete generated orbit attains 1/4; this sharpness
+certificate is separate from any attainment of a field-cost bound. The comparison relation product=1 has an explicit
+54-element invariant set that is mixed at all four cusps.
+
+The reproduced original program additionally reports:
+  1152 correct-relation tuples generate a group of order 24;
+  10368 correct-relation tuples generate a group of order 96;
+  4320 comparison-relation tuples generate a group of order 12.
+Those counts/group orders are Python results. They are distinguished from
+the universal Lean quarter theorem. Coordinate agreement with the original
+program checks 2048 rotation images, all 135 kernels, and 4320 split values.
+
+Rho and the precise obstruction
+------------------------------
+The clarified rho is 3d/T, with T>0; the note uses its leading stream ratio.
+For ell=E=0, the leading ordinary ledger and f>=1/4 give T<=10H/3;
+order-three field cost gives 3d>=4H. Therefore rho>=6/5. This is a
+best-case lower bound, not an attained semistable-field construction.
+The source value is 3, the stated alpha=-1 calibration is 53/8, and
+zero splitting with the minimal field cost is critical at rho=1.
+The alternative rho_3 normalization agrees when T=4J/3 and D0=0.
+
+Two corrections to the proposed conclusion
+-----------------------------------------
+1. A lower field-cost bound yields an UPPER bound on S. At f=0, writing
+   S>=ell+2E-O(1) requires an upper field-cost estimate and a lower
+   ordinary-score estimate. Lean includes a countermodel showing the
+   proposed lower conclusion is not implied, and a corrected conditional
+   payoff retaining both extra hypotheses.
+2. For f>=1/4, linear negativity also requires control of E(w), as well
+   as proximity ell and the errors. The fixed-place proximity theorem
+   does not supply excess sublinearity. Lean proves decay conditional on
+   both terms being sublinear and exhibits the obstruction without E
+   control.
+The quadratic cusp-distance/log-height conversion and conditional escape
+are formalized. An actual inhomogeneous-approximation subsequence, a
+complete semistable field discriminant account, and actual-family
+monodromy/split-thickness comparison remain geometric/arithmetic work.
+
+Reproduce
+---------
+  python3 scripts/verify_switch_line_thickness.py
+The source program may take about a minute. Its exact source/output hashes
+allow reuse of a recorded successful run. Generated Lean tables must be
+byte-identical. The verifier compiles the focused package and recursively
+audits every declaration's axioms, allowing only propext, Classical.choice,
+and Quot.sound. Exact final counts and timings are in the accompanying
+verification JSON and focused-check transcript.
