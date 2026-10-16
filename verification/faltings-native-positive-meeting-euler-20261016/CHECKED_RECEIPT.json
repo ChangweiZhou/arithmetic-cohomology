@@ -1,0 +1,587 @@
+{
+  "status": "Checked producer and exact six-name audit",
+  "parent": "dec8f6f8f9baa598418fd7720557c6f7608789d1",
+  "base_tree": "5c2c966ff3393502fa67bc30b8293c001e027a82",
+  "accepted_handoff": {
+    "path": "preparation/verify-native-positive-meeting-euler-repair-20261016T2232/ACCEPTED_HANDOFF.json",
+    "sha256": "a4cceb8a7b810c0daf72b68b3140beaf88d1decaf789b24d129fcf703b1a88d7",
+    "bytes": 17968
+  },
+  "source": {
+    "path": "RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.lean",
+    "sha256": "364022f10727101920012396695dfa91cf26cd44114407b0ccf62fb70b488d79",
+    "bytes": 8033
+  },
+  "audit": {
+    "path": "Verification/OriginalPositiveMeetingEulerAudit.lean",
+    "sha256": "74236817f4dfb49587185451ad2ea8896c5a6f985046695b95650f73a8a8c5a0",
+    "bytes": 630
+  },
+  "public_declarations": [
+    "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_positiveTwist",
+    "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_positiveTwist_locallyRankOne",
+    "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_positiveKernelIso",
+    "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_positiveKernelIso_inv_comp_inclusion",
+    "ArithCoh.Faltings.Calculus.originalVerticalFibre_positiveTwist_euler_eq_weightedIntersection"
+  ],
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_positiveTwist",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_positiveTwist_locallyRankOne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_positiveKernelIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_positiveKernelIso_inv_comp_inclusion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.PNCoh.HR_linearEquiv_of_iso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalVerticalFibre_positiveTwist_euler_eq_weightedIntersection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "assumptions": {
+    "first_four_public_declarations": [
+      "K is a number field",
+      "C : ProjectiveFlatRelativeCurve K",
+      "E : RelEffCartierDivisor C.f (existing relative effective Cartier structure)",
+      "v is an arbitrary base point",
+      "L is an actual module sheaf on the full fibre",
+      "hL : LocallyRankOne L"
+    ],
+    "Euler_endpoint": [
+      "v is a height-one prime of the ring of integers",
+      "the same C,E and locally-rank-one fibre sheaf L"
+    ],
+    "not_assumed": [
+      "No vanishing of either H1 term",
+      "No reducedness of the meeting scheme",
+      "No flatness of the residue-field extension",
+      "No Euler identity supplied as a hypothesis",
+      "No global section/stalk identification or singleton support",
+      "No extra atlas or finite-field finiteness hypothesis"
+    ]
+  },
+  "scope": "The existing commonFrames inverse of the actual full-fibre meeting ideal defines the positive line. Its literal restriction-unit kernel cancels to L via the accepted ideal tensor isomorphism and common-frame tensor inverse. The inverse cancellation map followed by actual kernel inclusion equals the specified native ideal multiplication map. HR_linearEquiv_of_iso transports both H0 and H1 with unchanged native kappa(v) actions; the complete Euler increment equals the nonreduced full-meeting weighted intersection sum.",
+  "remaining_distinction": "This chosen inverse of the actual meeting ideal is not yet identified here with the pullback of a globally specified surface Cartier positive-twist line. A global native-ideal base-change isomorphism with inclusion compatibility, then inverse/pullback comparison, remains to be checked or reused. Full-fibre W remains distinct from the individual-component zero scheme. No complete Riemann–Roch theorem is claimed.",
+  "session": 69211,
+  "producer_receipt": {
+    "path": "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalPositiveMeetingEulerCore.json",
+    "sha256": "f33bdf20c4760eba4f2cf4e7eb659e8f3537a212431c9489ce91c2659a3c3e65",
+    "bytes": 4596
+  },
+  "all_14_producer_artifact_hashes_rechecked": true,
+  "producer_artifacts": {
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.olean.private": "637b47d0ed41360afa00ce14323f5d735a1110fe44ec8908b02158e11e570aa1",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.olean": "7ac4313fca6604e6054d6bf2753ff090014d3ce12c9596c3a0cd3ab293b6f8c5",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.olean.server": "e599ced2350370834adc4e2266610a19ea224d720fbb298be2ff8dfe7be2979a",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.olean.private.hash": "c5bb45ba2e6f5c22818e1dfed65ac7bbd3e591041e6358ecb617f09fa3eec618",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.ir.hash": "19c98f2b91c07ac73df52d3a45b0ed1a1631fe7ffbf1199aac1c117ee25da787",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.ir": "ae06efda4f3d4d4da1787756d47f83c49ea31c37a149538e879a7873d33f2afe",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.trace": "875b3b5857b11017069fb5325f7823f8c0960d4957012683dac52027d36626f4",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.ilean.hash": "28ea806d29219d20effbcfebd7a79d42ebba9661a03bdfbf8b456ed69c722ff0",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.ilean": "6c1f809cb28b77083819fd0c2aa71e345f7024b85c454a3f80d619c9ebdf735c",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.olean.server.hash": "35cfdf192c645cdd4ed8f00f5e9574b17f0d2aa0b117eb7b6781f133b506f9f2",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.olean.hash": "51227d08d4bdcd22295882f9105a4f7c301bd1ef87364a15c5a40e3a2a64ccfd",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/ir/RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.c.hash": "3ca4d05cac89772fb621315b20df09e7c15d2c2efcb12f106538ff7fe39cb596",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/ir/RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.setup.json": "5f5553887b15632e6f699d077dd19c1f22865516ed752b50e9d51c328861c242",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/ir/RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.c": "62dff641b27aaf87dea87b6c17b8a0144682d7e8f95852902ea2054f60ec5acf"
+  },
+  "source_bound_executions": [
+    {
+      "source": "RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.lean",
+      "source_sha256": "364022f10727101920012396695dfa91cf26cd44114407b0ccf62fb70b488d79",
+      "completed": "2026-10-16T22:34:17.802989+00:00",
+      "passed": true,
+      "terminal": {
+        "path": "verification/faltings-native-positive-meeting-euler2232-1/TERMINAL.json",
+        "sha256": "e7467578443074b4f4d219e47a828218b6de432b77a710dd84a8c039751c8611",
+        "bytes": 2082
+      },
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 2.017862098000478,
+          "terminal": "2026-10-16T22:34:00.887683+00:00",
+          "log": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-1/setup.log",
+          "log_sha256": "f8f97abd7b2452b1b7cdafafa4dfbec801df7ceb59e79a8e6451a34caf815b8b",
+          "stderr": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-1/setup.stderr",
+          "stderr_sha256": "618ed73ff443c266220a3d7387d06546dba93f51b9a66432ff970a909728a1d9"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Faltings.Calculus.OriginalPositiveMeetingEulerCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 15.058794484997634,
+          "terminal": "2026-10-16T22:34:17.789351+00:00",
+          "log": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-1/compiler.log",
+          "log_sha256": "517686edc287ee1d85011b66a384d8f5bc7968077efe56de5967e3ff5a63f624",
+          "stderr": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "compiler_stderr_empty": true,
+      "setup_warning_count": 8,
+      "setup_warnings": [
+        "RequestProject/ClosedImmersion/DerivedAdjunction.lean:40:4: try 'simp' instead of 'simpa'",
+        "RequestProject/ClosedImmersion/DerivedAdjunction.lean:44:4: try 'simp' instead of 'simpa'",
+        "RequestProject/ClosedImmersion/RestrictionPushforward.lean:29:52: This simp argument is unused:",
+        "RequestProject/ClosedImmersion/CoherenceDescent.lean:40:0: automatically included section variable(s) unused in theorem `SheafOfModules.IsFinitePresentation.of_coversTop`:",
+        "RequestProject/ProjectiveTwists/CoordinateRatios.lean:53:35: unused variable `hk`",
+        "RequestProject/TwistGeneration/FiniteDenominatorGluingCore.lean:68:45: unused variable `hV`",
+        "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean:42:41: unused variable `hWV`",
+        "RequestProject/Faltings/Calculus/ClosedImmersionStalkKernel.lean:74:4: try 'simp' instead of 'simpa'"
+      ]
+    },
+    {
+      "source": "Verification/OriginalPositiveMeetingEulerAudit.lean",
+      "source_sha256": "74236817f4dfb49587185451ad2ea8896c5a6f985046695b95650f73a8a8c5a0",
+      "completed": "2026-10-16T22:34:39.743401+00:00",
+      "passed": true,
+      "terminal": {
+        "path": "verification/faltings-native-positive-meeting-euler2232-audit/TERMINAL.json",
+        "sha256": "57b637c530dd40a9a8f2583c18b1429993b9dfa6053b9eb2f0b35fb8af808224",
+        "bytes": 2249
+      },
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/OriginalPositiveMeetingEulerAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.8815166630083695,
+          "terminal": "2026-10-16T22:34:21.770661+00:00",
+          "log": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-audit/setup.log",
+          "log_sha256": "904c4e63dbed9d3a6eed34d8fdbc060cc85a9fc37fe31420a899327cfb49835b",
+          "stderr": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-audit/setup.stderr",
+          "stderr_sha256": "c889d146f7111ac3cc405c7a1bb1781cdd7e6ee0389678dafab8d1e3e05b545c"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-audit/setup.log",
+            "Verification/OriginalPositiveMeetingEulerAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 14.595158214971889,
+          "terminal": "2026-10-16T22:34:39.738223+00:00",
+          "log": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-audit/compiler.log",
+          "log_sha256": "0bbdd4058742fd11b8f9f3831f096097fc957080d4cf4f6e55e2e04d267e23b6",
+          "stderr": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-audit/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "compiler_stderr_empty": true,
+      "setup_warning_count": 8,
+      "setup_warnings": [
+        "RequestProject/ClosedImmersion/DerivedAdjunction.lean:40:4: try 'simp' instead of 'simpa'",
+        "RequestProject/ClosedImmersion/DerivedAdjunction.lean:44:4: try 'simp' instead of 'simpa'",
+        "RequestProject/ClosedImmersion/RestrictionPushforward.lean:29:52: This simp argument is unused:",
+        "RequestProject/ClosedImmersion/CoherenceDescent.lean:40:0: automatically included section variable(s) unused in theorem `SheafOfModules.IsFinitePresentation.of_coversTop`:",
+        "RequestProject/ProjectiveTwists/CoordinateRatios.lean:53:35: unused variable `hk`",
+        "RequestProject/TwistGeneration/FiniteDenominatorGluingCore.lean:68:45: unused variable `hV`",
+        "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean:42:41: unused variable `hWV`",
+        "RequestProject/Faltings/Calculus/ClosedImmersionStalkKernel.lean:74:4: try 'simp' instead of 'simpa'"
+      ]
+    }
+  ],
+  "all_handoff_evidence_rehashed": true,
+  "evidence_pins": {
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.lean": "364022f10727101920012396695dfa91cf26cd44114407b0ccf62fb70b488d79",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/Verification/OriginalPositiveMeetingEulerAudit.lean": "74236817f4dfb49587185451ad2ea8896c5a6f985046695b95650f73a8a8c5a0",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/accepted-families/RequestProject.Faltings.Calculus.OriginalPositiveMeetingEulerCore.json": "f33bdf20c4760eba4f2cf4e7eb659e8f3537a212431c9489ce91c2659a3c3e65",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/verify-native-positive-meeting-euler-repair-20261016T2232/PROOF_GATE_CONTROL.json": "ccca614161bee6a73741df09ee9eb360b0aff5f3900d33b15571a901e8ef5da2",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/verify-native-positive-meeting-euler-repair-20261016T2232/PROOF_GATE_TERMINAL.json": "5a2927e7c1ed7303d78731e01a9073a9d39a4ac1765289528e00f38a803a981d",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/verify-native-positive-meeting-euler-repair-20261016T2232/PROOF_POSTCHECK.json": "6c040c21364e63e93694c5bd7cec5e94f14f4e429fd655d9e27ce8b6adb94cf2",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/verify-native-positive-meeting-euler-repair-20261016T2232/PROOF_BINDING_CANDIDATE.json": "b023316da43da729c36203036cdd5aa6432b4cb3e2a107a2702eff40c40987a6",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/verify-native-positive-meeting-euler-repair-20261016T2232/SOURCE_CLOSURE.json": "01ad6131a74a2ad42c371b6e9b7df339b017a693cdcce8c4b839d3fc8105339a",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/verify-native-positive-meeting-euler-repair-20261016T2232/SOURCE_REVIEW.json": "32e9699069286492aed59577864abfe9d1a0f20a5ac0cb08a4d55ec8a4d7b481",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/verify-native-positive-meeting-euler-repair-20261016T2232/AUDIT_VALIDATION.json": "24b7a4336bbbb5db2423aeb23445b1f5a9279c828926e89e7ed1ce4c08de3eb5",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/verify-native-positive-meeting-euler-repair-20261016T2232/LEDGER_ACTIVATION.json": "fa1add51875f2b44e422a4ce53061a3dcb670515338a49d9a36cacca2a38ad85",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/verify-native-positive-meeting-euler-repair-20261016T2232/capacity_gate.py": "46075b16a53af9b7c87f3bbcf590a897b2a83d6c1f443cdb26542b725bfd17d2",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/review-native-positive-meeting-euler-20261016T2220/DEPENDENCY_PROVENANCE.json": "c8566ac69365f5e7dff361a50b3b267bd78854e1bdcede67e4017e923c81dacf",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/review-native-positive-meeting-euler-20261016T2220/NORMALIZATION_REPAIR.patch": "13db852b5f0ab0d1be58b9d0c24faf14fac6bc2fd10d8c3aec719e39b084c78d",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/review-native-positive-meeting-euler-20261016T2220/REPAIR_FORECAST.json": "65ab449fe91a25c033b38c1d451613b0feab4eae0a0228bed9ffae4c21a554c0",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/review-native-positive-meeting-euler-20261016T2220/PROOF_GATE_TERMINAL.json": "275ea8087d39e8d932c1718ac86e169580c5bba8c7bb38da07ffa131fcc11274",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/review-native-positive-meeting-euler-20261016T2220/PROOF_POSTCHECK.json": "b21bb15f31fd62aca8acf14264a402a8ad5431b3068010385aa47c9c110df57d",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/verify-native-positive-meeting-euler-repair-20261016T2232/preserved-failed/OriginalPositiveMeetingEulerCore.lean": "bc6ae4165009c45c964f5d3f701779bdd1a25a2b8a0ac91c7e0e596301b867b2",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/verify-native-positive-meeting-euler-repair-20261016T2232/preserved-failed/OriginalPositiveMeetingEulerCore.setup.json": "5f5553887b15632e6f699d077dd19c1f22865516ed752b50e9d51c328861c242"
+  },
+  "attempt_evidence": {
+    "faltings-native-positive-meeting-euler2232-1": {
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-1/compiler.log": "517686edc287ee1d85011b66a384d8f5bc7968077efe56de5967e3ff5a63f624",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-1/setup.stderr": "618ed73ff443c266220a3d7387d06546dba93f51b9a66432ff970a909728a1d9",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-1/ACTUAL_IMPORT_ARTIFACTS.json": "8ef5789e2f4671087c007b0b8116bd4606eece2fdc833f912c994113446fca6c",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-1/CAPTURED_MARKER.json": "7eea9d5465d78193e817fb96b46be0ae54fb5c4b1492917f1a9240c0fc8773e1",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-1/ACTUAL_COMPILER_EXECUTION.json": "9844bf7b3c242cb82e35448c42a5d7069c7be811570a367dd510254b7ebbdea6",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-1/TERMINAL.json": "e7467578443074b4f4d219e47a828218b6de432b77a710dd84a8c039751c8611",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-1/setup.log": "f8f97abd7b2452b1b7cdafafa4dfbec801df7ceb59e79a8e6451a34caf815b8b",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-1/compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "faltings-native-positive-meeting-euler2232-audit": {
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-audit/compiler.log": "0bbdd4058742fd11b8f9f3831f096097fc957080d4cf4f6e55e2e04d267e23b6",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-audit/setup.stderr": "c889d146f7111ac3cc405c7a1bb1781cdd7e6ee0389678dafab8d1e3e05b545c",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-audit/ACTUAL_IMPORT_ARTIFACTS.json": "445e34aced590164833ce5c1a31754cf0885a8d4430389d0e843e8d0d5e1db8d",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-audit/CAPTURED_MARKER.json": "25d84dfde16809e014a57b6a44ff10e982a2b13ec3080306560d029c8c142d2a",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-audit/TERMINAL.json": "57b637c530dd40a9a8f2583c18b1429993b9dfa6053b9eb2f0b35fb8af808224",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-audit/setup.log": "904c4e63dbed9d3a6eed34d8fdbc060cc85a9fc37fe31420a899327cfb49835b",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2232-audit/compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "faltings-native-positive-meeting-euler2220-1": {
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2220-1/compiler.log": "ffc11b9bda7c97cbf9c948d1861378d5ecf80a0ec2b10052d0f274907bd1b0b3",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2220-1/setup.stderr": "f4f5272de0487ce401bdb04f670a091162d0c168120d5429362dd9dc4203cd52",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2220-1/ACTUAL_IMPORT_ARTIFACTS.json": "8ef5789e2f4671087c007b0b8116bd4606eece2fdc833f912c994113446fca6c",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2220-1/CAPTURED_MARKER.json": "ff6bd6d8c9b48742804159aa30afacabf34469c8c9dbf7fb3aac1b153e49f208",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2220-1/ACTUAL_COMPILER_EXECUTION.json": "9844bf7b3c242cb82e35448c42a5d7069c7be811570a367dd510254b7ebbdea6",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2220-1/TERMINAL.json": "1456f5aad9739003b67fe8a59fc84196af4657a29de90dd7b7c88ea1e8bb2f59",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2220-1/setup.log": "f8f97abd7b2452b1b7cdafafa4dfbec801df7ceb59e79a8e6451a34caf815b8b",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2220-1/compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "active_closure_count": 213,
+  "remote_identical_dependency_count": 211,
+  "active_dependency_receipts": {
+    "verification/accepted-families/RequestProject.BaseLinear.ExtClassNaturalityCore.json": "979fb29c209e7d29552acb9e9dba9331ded4b4d2498f26a9cb3018e80f6f37a1",
+    "verification/accepted-families/RequestProject.BaseLinear.SchemeActionCore.json": "746aba59cf9d7ddfd7697e6a4c536ea690c7e6c1c5d22128f2a1006e0bcb5789",
+    "verification/accepted-families/RequestProject.BaseLinear.SectionModuleCore.json": "24bea6f989b9cbd00d7ba7270dbcb89e09fcdbc854594f1d76a4c51e44b03619",
+    "verification/accepted-families/RequestProject.ClosedImmersion.AffineBaseChange.json": "ea653f2856c1c83ac80ec237f4b53396f9360b40ec4f3c77bfc3cd946f52952d",
+    "verification/accepted-families/RequestProject.ClosedImmersion.AffineLineBundleCore.json": "e1d561176d5fe55c949a1549f94eea7aa878c842938ced314aa160a0ddae3934",
+    "verification/accepted-families/RequestProject.ClosedImmersion.AffineLocalization.json": "6b2390c79a7fce41e707cb3fe41fdf35f3233654090aa16743fa2b9d31038b32",
+    "verification/accepted-families/RequestProject.ClosedImmersion.AffineLocalizing.json": "decf27d96c4f24c8c4bfdc2324f2e10e33f641403493405e15a6afdb3fb4d80a",
+    "verification/accepted-families/RequestProject.ClosedImmersion.AffineOpenSectionsCore.json": "826f9709afb7b233bc48858f7551c09b1f8d415c8905fb6af90f125d9c4c5e01",
+    "verification/accepted-families/RequestProject.ClosedImmersion.AffinePresentation.json": "7de0e98f3cec193669016cef735f12b6a5dc304a7720c50aa0ff10f0c0aaa885",
+    "verification/accepted-families/RequestProject.ClosedImmersion.AffinePushforward.json": "860d482988013fd9c0c0f1fc1e84d2080decd935ae18ba9df29a0cc035b960ce",
+    "verification/accepted-families/RequestProject.ClosedImmersion.AffineQuasicoherent.json": "ba2635cd995c8bd24392c66ce3ee7f9f817ad576e3ffbfa754d055b34ea254fb",
+    "verification/accepted-families/RequestProject.ClosedImmersion.ClosedImmersionPushforwardQuasicoherentCore.json": "7d479cb20bfe1df971eaadc3a9559377eb09be6df1f7abbcb26b13645d3dfca6",
+    "verification/accepted-families/RequestProject.ClosedImmersion.CoherenceDescent.json": "3bf3af285b30460c36c6b4a81c33041d74fae5444ce599c4400c82ad40bd7751",
+    "verification/accepted-families/RequestProject.ClosedImmersion.DerivedAdjunction.json": "9b4eaca070821acef448b2f2f789fe5f03753eec71792005e8728be014f8f1cd",
+    "verification/accepted-families/RequestProject.ClosedImmersion.DerivedTransport.json": "3375f65eae4ea93f6e3f3c8b76991f7ff6b121968e9521009d53e806c6453602",
+    "verification/accepted-families/RequestProject.ClosedImmersion.ExactPushforward.json": "58a9a980312262f93b21a5874f48fca72d2d656dbb252e04f473dee3419f1ae0",
+    "verification/accepted-families/RequestProject.ClosedImmersion.FiniteLineBundleAtlasCore.json": "ddf77c1c7a8e8b2b82c91dd0ba205fbb15f5db0e23d2f18669ae06828c761731",
+    "verification/accepted-families/RequestProject.ClosedImmersion.FinitePresentation.json": "9e96b642e148568e87ab6e6006575a448cdbfbe1ee2ca488435e18e68a16ad78",
+    "verification/accepted-families/RequestProject.ClosedImmersion.LineBundleCoherenceCore.json": "32a849923ad569cd56d29c64a654d7870945233a853ffa088bb0fa4e938cb6d6",
+    "verification/accepted-families/RequestProject.ClosedImmersion.LineChartModulesCore.json": "bb787a609edacfcdf040e4b6f9f41c16111c47f433b12ab26ffa3b4e9516cf04",
+    "verification/accepted-families/RequestProject.ClosedImmersion.LinePushforwardFinitePresentationCore.json": "dbc8ae055f0fcb9fb0a02646ceb75b0cda77a3b6b111efafc18657fb33b35c5b",
+    "verification/accepted-families/RequestProject.ClosedImmersion.OpenRestriction.json": "969236678271ec12663da7fd2756cec9d262e18b4417612e8cc8abdf44f707f0",
+    "verification/accepted-families/RequestProject.ClosedImmersion.ProjectiveLinePushforwardCore.json": "b29c68e0a8c1fab6e08344c5ce9687e7894416edcb5306fa3e2b00f4a6648fac",
+    "verification/accepted-families/RequestProject.ClosedImmersion.PushforwardSectionsCore.json": "9a438d6898b283e159c6c918c5f2278c641a2e09e9b4575f5dcdd968f084b528",
+    "verification/accepted-families/RequestProject.ClosedImmersion.RestrictionPushforward.json": "2c29353a4f67025efaccc33b5e9759e33c0a4c67bb035ddf6716f2c10e4a0079",
+    "verification/accepted-families/RequestProject.Curves.FiniteAffineCoverCore.json": "92822874d1f65fd8812c171b86b1e7217c2cc41a43e10be9b7414e10220c4a52",
+    "verification/accepted-families/RequestProject.Curves.ModuleAbSheaf.json": "5d0f319ba8ca041b9dc5d07879ed935e6ec385d497c3d285c659f3eca1c73c29",
+    "verification/accepted-families/RequestProject.DRR.Divisor.AffineChartSectionsCore.json": "40f731e25f885141610d20c85795d181674365ba7f5cadec1cace321270240dd",
+    "verification/accepted-families/RequestProject.DRR.Divisor.AffineCommonFramesCore.json": "6900058502f36eeff07380e240c884a0f7121ef78ed7d5faaa084292cdcca072",
+    "verification/accepted-families/RequestProject.DRR.Divisor.ClosedUnitEpi.json": "3ddfc95cc5b67b67fd110f228d93e6dc0e89b601d2c8457239c2095e4c772003",
+    "verification/accepted-families/RequestProject.DRR.Divisor.H0LinearSectionsCore.json": "bbc274426e8a4b558779900cfff20f35ce5ecaca1f48c13d9354bd0bfd5b2a5b",
+    "verification/accepted-families/RequestProject.DRR.Divisor.InsertionKernel.json": "8be77249db9acc2ff59c0b92cf0cc0e1be48ece0e2684ee75982037226244e3f",
+    "verification/accepted-families/RequestProject.DRR.Divisor.InsertionKernelLocalFramesCore.json": "cbd82d9f5267d886d2e1e38143d5006302b02838443df2da08823db7fcd7ad20",
+    "verification/accepted-families/RequestProject.DRR.Divisor.InsertionKernelRestrictionCore.json": "1b91143ed8aa54f81650458252155ff6e3caa281fb445a71731d9e02c2427898",
+    "verification/accepted-families/RequestProject.DRR.Divisor.OriginalKernelTensorMultiplicationCore.json": "ee176549339684aae7f8c76a5eddc40db1d63bdcf6d4d7bac66ad45aaceca80f",
+    "verification/accepted-families/RequestProject.DRR.Divisor.PositiveTwistCocycleCore.json": "fd2272f564a9baf36928b9951ac43d0484c3376b0e9a9d1fe386e4def6f28159",
+    "verification/accepted-families/RequestProject.DRR.Divisor.PositiveTwistCommonFramesCore.json": "e334eafca6933546ab4a3f244ec1a0658fb8679bdd1c4e77c84f25705e1b4318",
+    "verification/accepted-families/RequestProject.DRR.Divisor.RelativeCartierCore.json": "88cecdf12410f8a78df4dad5a5eedd02d87433adc6b7892d08e68f00ce3b7c48",
+    "verification/accepted-families/RequestProject.DRR.Divisor.SheafLinearH0ExactCore.json": "1df951012d3ade4bdc7e996df4c185001baa23c8ac98df2a478d839dc922d844",
+    "verification/accepted-families/RequestProject.DRR.Divisor.TwistLocalFramesCore.json": "5808b2bebb9dd1426dada25f1ac634c0b2b8323ccedc54008ef3f759befea167",
+    "verification/accepted-families/RequestProject.DRR.Divisor.TwistTensorCore.json": "cd53f8dfdf6c2775e0e2bc071402bd059d4e11b4a7b23d354175353c00404019",
+    "verification/accepted-families/RequestProject.DRR.Divisor.TwistUnitIdealCore.json": "9ce52b53e5233e9a9c4137d9cc8f5a1f23c2c7c8921611114efac7537c3ede9c",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.AffineClosedPullbackKernel.json": "7cb3b05f3d298e41a586a078ea7d916c91aeb88164fe4f060ce5301907116c29",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.ClosedImmersionAffineOpenStalkKernel.json": "422d867feb9b59027f4d243ab932140d0925bc3f7c0a7c699a8f59b580a9ade1",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.ClosedImmersionStalkKernel.json": "9e9adda0eebaadde850b4e2ead5c3b68438bd4514cbaa72c600ee68f41511672",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.ComponentCohomologyTransport.json": "bd84e89d73d1a36f8be3d986ca9ef408fb3bf2fba6e038c684a27d08f4c2cc64",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.FibreResidueCohomologyFiniteCore.json": "6bb774d018bc9b2427f95e394b17dcc6cd998277a9fdc49868de82cc879a2a9a",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.FiniteLocalAlgebraLengthCore.json": "3e3e5b45c780c7dc30c1d24cc1bf711cc76f5896b3555af262ff5406d6e8c612",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.FiniteSchemeH0DegreeCore.json": "1ad3b466572105b99aa5d4910bd30cc144568ee8186ea9b8c6df2f908dcdbb1d",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.FiniteSchemeLineSectionsDegreeCore.json": "7000864f96cd8b39e74cb7d66b51b563723b3151d0d825d366b6566285458811",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.IdealSheafAffinePullbackKernel.json": "01f877538a52f3ff05787f57ca5d59edd82c3f287383d64a6a990d5276adc54e",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.IdealSheafStalkComap.json": "0831ad24b630f46d04f2cfeb053df1f9ac30bd92e12223e3777962a162ab0973",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalFiniteFieldActualAffineLineSections.json": "0fcda2cfe8f0000ef20c6ae84a79e7665c469fd4a9e17f8352507c6e21ca11fc",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalFiniteFieldDerivedH0Sections.json": "386e1654b825641ed8f80ceeb51003344c90b30d4da0cacf6b0fa775d7bb7e1e",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalFiniteFieldSemilocalLineDegree.json": "f53dc5f985dfd8677705729a1aee5a65bc084ab98206765bd1e7d8b1ea4e84c3",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalFiniteFieldSixTermEuler.json": "b6488202d8272f5fc207eb8b297c969e0c675ad6e546047e1e6139bbe7ef3a02",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalFinitePlaceResidueFields.json": "f4270a99b02d7c2671b5cf7250339dcf3abc20e6a0149517120a351025c2c78f",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalMeetingAffineKernelCore.json": "d108b7ac10877722f389cc108f2c1cad0a72cebb79dc7f7b081d16a252fa44d0",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalMeetingLocalFramesCore.json": "539534e1f94c63314a62d22c18539e1b408cc563827a896f0e4a1a7fec40e7cf",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalMeetingTensorInclusionCore.json": "1ec129142d6583ad2d9eb096918e743f15cec475189e79bec325d220f1378386",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore.json": "f565a3ddfba7712a24d80bca172647abecc722d0f8155e6de619e0e2c1339d1a",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalLength.json": "e7f659f66110153d86f2b7b436ea00c9e3dfcbc46bc51ec67fd13e625429b584",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalMeetingCartesianCore.json": "c86bc9d774ac1e989a5b724cda45bc7e12be26a90bb70ebf8c63e653d7142d3f",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalResidueFields.json": "8367068a124e57b395b55c2e4c8db0d655a2c7af5191df2d7696a85f6a47707a",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalStalkComap.json": "94010c435231dbaa08c0ee6b78633565859fa6c9c11f4438709af17295759755",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalSurfaceQuotient.json": "f2d494d5b885639939657f1f269127d9a51f43cb085c49c858ffba73639159fc",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalMeetingGlobalWeightedSumCore.json": "ed42ee5ed8c7d5c4c251e134866a96a0668b43b6b02a3f54199c18768820c3b7",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalMeetingStalkWeightedLengthCore.json": "a18bc5bc335d5c7a57cd3f55f0dc77bf61af28cd2bb5443a570f2914a6147a99",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalMeetingSurfaceResidueDegreeCore.json": "40cfa65eb82ace3a566019e264a7b1067789b7b62d8609a66c813b63b438ab74",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalVerticalFibreEulerWeightedCore.json": "91572c3569239a2fe82dcbe9aa84f122e2c8d9e27cb42570e877a956fa88604e",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalVerticalFibreKernelLineEulerCore.json": "5d0c09c2b3e2c99c18c333e578b73f9ca1edef594961473a9404875668b7e8f0",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalVerticalFibreSectionKernel.json": "788d9b29f2b79742f3851dc2eb7ac30677da4883884834525ebbf5ec9ade5332",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalVerticalFibreStalkIdeal.json": "38951050f55850e78710b12e3d90e604baf6f5ea6c9e55d380690124254588a3",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalVerticalFibreStalkKernel.json": "1b246d899bfd039f3c64d474b5e11f269f45c97efc011df7085a5cf715131587",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.ResidueFieldScalarsCore.json": "e48ba5f3b02c50c0e573a271a2d586303de31bafa941696f56876b0db93bbc39",
+    "verification/accepted-families/RequestProject.Geometry.TwoChartCharts.json": "eff83ef02b063004df48c7285bb97d0092ecd955462931dc8a0a667a80f2fa98",
+    "verification/accepted-families/RequestProject.Geometry.TwoChartGluing.json": "9a343b4bc606aa91741f415ef15caf9583852da71d6ca3c8503f822e41c15f94",
+    "verification/accepted-families/RequestProject.Geometry.TwoChartMorphisms.json": "056b32fd7360eaadeedfd70d25976db0434e2271c2a446309875108f5842f83b",
+    "verification/accepted-families/RequestProject.PNCohomology.AffineBasicCechCore.json": "0cc894ccae022b6c72f55c9242464e6a33ee1615657e0290de2ae63e8870e166",
+    "verification/accepted-families/RequestProject.PNCohomology.AffineDerivedAcyclicCore.json": "e02d8636866f83befcd79e3f8e5417d333c8600c478e87f77a58a59672994b7c",
+    "verification/accepted-families/RequestProject.PNCohomology.AffineInjectiveQuotientCore.json": "34615bd578b0240dd0f3db795d53af39d83dddc6114f43f432ce8d468b4db46b",
+    "verification/accepted-families/RequestProject.PNCohomology.AffineInjectiveSectionsCore.json": "f0d9b92abec5a862f40fab54e6828c795e3280b49eea6fbf08918163a0e967f3",
+    "verification/accepted-families/RequestProject.PNCohomology.AffineInjectiveShiftCore.json": "6c7988274bbb16659d8f824e5043c659379305135feedf677393ac0f547f6b29",
+    "verification/accepted-families/RequestProject.PNCohomology.AffineLocalizingCechCore.json": "e5db8415929d67165844edbba1c14da2289fe4741a366d70fea052476c3dc453",
+    "verification/accepted-families/RequestProject.PNCohomology.CanonicalTwistFractionAdapterCore.json": "05968459e3f17405c3282469c705bc9628d3b25c2c63581aff728c8c500c6981",
+    "verification/accepted-families/RequestProject.PNCohomology.CechDerivedClassCore.json": "db451ca2f8c0e3763fe795298ef9d388ef0bc3116a912695e36717186edb29c8",
+    "verification/accepted-families/RequestProject.PNCohomology.CechDerivedComparisonCore.json": "ad212edd907c31ebb19abee2a291893e594bc2590269b6c73c47395712549b07",
+    "verification/accepted-families/RequestProject.PNCohomology.CechDerivedNaturalityCore.json": "10a529b13e2aee2afa028c6dc076822c7e7ae9238e4bfa4ad18271860d881069",
+    "verification/accepted-families/RequestProject.PNCohomology.CechFreeResolutionCore.json": "016083adb6ac97803333099e01d03e7c929583d76a07d7adf8e0b199f4a59ea8",
+    "verification/accepted-families/RequestProject.PNCohomology.CechInjectiveResolutionCore.json": "d514478893595f647553faf21935ccf825d40fdbafe6aed2e8850e41bf1ecc7a",
+    "verification/accepted-families/RequestProject.PNCohomology.CechLaurent.json": "93678fa87046713750737858a8468aeee6295ee7ea01c78b3c084fd6ee114008",
+    "verification/accepted-families/RequestProject.PNCohomology.CechSystemConeCore.json": "faa5205e2a6f47c49b9f9308a6f47e4b2eda1f8e62919f82f8df5099a00b4ade",
+    "verification/accepted-families/RequestProject.PNCohomology.CechSystemCore.json": "1f9551f23b1129a4751f692b20d7660a03af0bbac5fb9905c6e01e97786949b9",
+    "verification/accepted-families/RequestProject.PNCohomology.CechSystemExactnessCore.json": "4909d2c9568d8d659e032c02dfcfcf9a536cc8768dbc04ead82658c582ff9c53",
+    "verification/accepted-families/RequestProject.PNCohomology.CechSystemPairCore.json": "6588876ccc56b9387b5d7ca113c184cf60e7c730184ff4d68841b59bad8e2e73",
+    "verification/accepted-families/RequestProject.PNCohomology.CohomologyIsoCore.json": "acbd306812fa23e9bda32541f4b3563f987a1ee4d6f091ce31526b967d892118",
+    "verification/accepted-families/RequestProject.PNCohomology.ExtResolutionAcyclicCore.json": "add9f1b92ea6bf2c92fdf6911934d6f4e54aa740e38a8c82a202dd206d4cb49d",
+    "verification/accepted-families/RequestProject.PNCohomology.ExtResolutionClassCore.json": "5cd647ff1cf308100c1d1193b40f9b459eb316a251d9778d9375d3f634daa48d",
+    "verification/accepted-families/RequestProject.PNCohomology.ExtResolutionStagesCore.json": "c81a67354f917f03ae30e9c600a12c3fe8a2aaca27eb95cec9439918affc99e3",
+    "verification/accepted-families/RequestProject.PNCohomology.FlasqueCechGluingCore.json": "5e2975d86197f4c4b7e7417a626bd27a77ca8f86f66bbb9738b806d16aa7c5b3",
+    "verification/accepted-families/RequestProject.PNCohomology.FlasqueCechRelativeExactCore.json": "3bf1143747ac50961f9942cf0f84bd9ed6b3d153c92099e3cd60560992705117",
+    "verification/accepted-families/RequestProject.PNCohomology.HomogeneousFractionDegreeCore.json": "7b2bee49127e621019f25118b258c5b2265eab87f7d40dc3a2b08d33baa24c44",
+    "verification/accepted-families/RequestProject.PNCohomology.InjectiveCechExactCore.json": "4746ae1e3bdf119d56ab399a22db6093d26a1cb4c53af2826fdbbc8164ec1976",
+    "verification/accepted-families/RequestProject.PNCohomology.LESFinitenessCore.json": "1ee19579c37e32e7fee387a61496bc891aa16a2c2003dbdf551c77a7ff3c61a1",
+    "verification/accepted-families/RequestProject.PNCohomology.Laurent.json": "34292b6c3037ca6fa4388ffe51a97436609bb91287f5b01ef1466bd988bcc36a",
+    "verification/accepted-families/RequestProject.PNCohomology.LaurentEmbed.json": "35e0b5a83216408055a6aa9a6bb03cf64700d2f385c910b9b499f266072dd4b6",
+    "verification/accepted-families/RequestProject.PNCohomology.LocalizingExactCore.json": "6c1f0e2237221406e4b197a5c2db27eac48bb3a1e2c3b9150d3c5a2df610a4da",
+    "verification/accepted-families/RequestProject.PNCohomology.PNCoverTwistComparisonCore.json": "5b803d7af4876624ad2a7846f6f1c21d1b7ca7f7377bccb666a130863f48e0ee",
+    "verification/accepted-families/RequestProject.PNCohomology.PNH0.json": "54138676de748f36b3415904e8659271755af950fb3a7cdab5820dbdc958fc1e",
+    "verification/accepted-families/RequestProject.PNCohomology.PNMainFiniteCore.json": "901edca0cecc7b070152ab6afc5e2435d0be113c27c9bd7428e3d6d9a294439b",
+    "verification/accepted-families/RequestProject.PNCohomology.PNStructure.json": "a551191e6480d623190f4d1ff671cc09a099058816780b3f962e6543a9108c70",
+    "verification/accepted-families/RequestProject.PNCohomology.PNTop.json": "a6a27b3eb03b02e09c20a1ca2f629e597672598789628832e4871ee0378c59b6",
+    "verification/accepted-families/RequestProject.PNCohomology.SheafCechAugmentationCore.json": "ff4d20547a2f27291b00d1d9f3b5690cc94cfd900e2f24fa9294a5d8d0b2556c",
+    "verification/accepted-families/RequestProject.PNCohomology.SheafCechMapCore.json": "46b855c03f623ec5d77701c692b5f8a0e79c722dcbb1eee06a14c39e6069e3fe",
+    "verification/accepted-families/RequestProject.PNCohomology.SheafLinearLESCore.json": "4895959fb2ef8f6264b15ee6872a292815742116f7652b5b7f2de413a21b51d1",
+    "verification/accepted-families/RequestProject.PNCohomology.SheafOpenSystemCore.json": "cfc1e0d115e3a0984686736a80cdac22efe7a346475052e83938169c70b1642e",
+    "verification/accepted-families/RequestProject.PNCohomology.SheafStandardSystemCore.json": "406f8a251850f50f982a8150fda16077010dbd2baee1e7936682e5121a31d88e",
+    "verification/accepted-families/RequestProject.PNCohomology.StandardAffineIntersectionsCore.json": "603e440a3b069d452b4f2f896d0b98ef155bc2951b797ce0c94c0ecff0c41361",
+    "verification/accepted-families/RequestProject.PNCohomology.StandardCechCoverCore.json": "e3dd3ca650147640e104516a0151fafec0ea826fb7db39950e84fdabc9080920",
+    "verification/accepted-families/RequestProject.Projective.ModuleTrivialLocalizationCore.json": "2c34e4f3947f9ada3f762f99495900519b5cfec55a69a1565a599588e70b5273",
+    "verification/accepted-families/RequestProject.Projective.QcohAffineH1.json": "8ebfd631036fbdcc0017ead7eb3f62c08e5eb0c51463c14b471c24e90a4b46ea",
+    "verification/accepted-families/RequestProject.ProjectiveFiniteness.AffineQuasicoherentAcyclicCore.json": "875ecc097615fc232cac7b2b42f40b91fb831e35d1e5f2e74871fa38ee88f919",
+    "verification/accepted-families/RequestProject.ProjectiveFiniteness.AffineQuasicoherentLocalization.json": "6ad23f6b041081abe4c9e47daf86262b67909e23e95b3dba8d3ddaa4fbece5fe",
+    "verification/accepted-families/RequestProject.ProjectiveFiniteness.DimensionShiftCore.json": "5bdda3f3e0d76c385a529e38993858568857a0fc9c11e9422a2d412039c8b704",
+    "verification/accepted-families/RequestProject.ProjectiveFiniteness.ModuleSections.json": "8426f12f90c94750899fbcdc89576b0f81501e33fe645ece1aca953454e2015f",
+    "verification/accepted-families/RequestProject.ProjectiveFiniteness.P0TwistFiniteCore.json": "1780e0d29ae5af76fbcff68c36d22bc878f1cf6c47567a6736daddb54e0e285a",
+    "verification/accepted-families/RequestProject.ProjectiveFiniteness.ProjectiveCohomologyCore.json": "a20b8ea05ddd5ba531617dd5b01a120a1c2dcc1d7c73beb2e9c8bb71baa5d40c",
+    "verification/accepted-families/RequestProject.ProjectiveFiniteness.QuasicoherentCechComparisonCore.json": "26e30c859309760c07fd46a63a2e4a486c510a2d17e78571a5efcad278f7adb2",
+    "verification/accepted-families/RequestProject.ProjectiveFiniteness.QuasicoherentDimensionCore.json": "3b0da5b47bdb999aa501b75afb5fd90d205959c13f8cb6be0ca2ed61d9520cc0",
+    "verification/accepted-families/RequestProject.ProjectiveFiniteness.StandardIntersectionAcyclicCore.json": "f7772f75b5b21de76186350c8b7cfbbed6467c4cee8517ae92d871ed81ebdb0f",
+    "verification/accepted-families/RequestProject.ProjectiveFiniteness.TwistCohomologyFiniteCore.json": "8ff09fb7047619564d9e04d0b4c37b2fc33919f3fa89c69fb870e2dc774f2021",
+    "verification/accepted-families/RequestProject.ProjectiveTwists.BasicSectionLocalization.json": "fa9485eb12e807869c907fd4205462e3fc257642a2b30de86c7d46792d92145a",
+    "verification/accepted-families/RequestProject.ProjectiveTwists.ChartSectionMultiplicationCore.json": "ba4dfde83b196f542cf039f9032cbe4db84a4d93083dc6bbd898510386391684",
+    "verification/accepted-families/RequestProject.ProjectiveTwists.CoordinateFrame.json": "ccfb80454a9a99e7c025c16f7392a6ca0daea6f0d4fc2ba593ad26499227f25b",
+    "verification/accepted-families/RequestProject.ProjectiveTwists.CoordinateOverlap.json": "d6886a63b7132265a2dfb85a9a0835d3382d58415923722a357cd157a016edc8",
+    "verification/accepted-families/RequestProject.ProjectiveTwists.CoordinateRatios.json": "58580b1bf86f44c0fcd627fd75f9679f27a010c1898c2fdd60e3258c206f38e7",
+    "verification/accepted-families/RequestProject.ProjectiveTwists.FiniteChartGluing.json": "ec34e943c904d711f60736f48413c8a7c1e0f92bdd2238ffc46accd3b6c6d07c",
+    "verification/accepted-families/RequestProject.ProjectiveTwists.FiniteChartTrivial.json": "12c82ee3cb702ebcca98d0fdf0546f4dae002a67468ddc05f824189a12620d2b",
+    "verification/accepted-families/RequestProject.ProjectiveTwists.IntersectionFrame.json": "fa3d080c887b58a8fe4c3975e16ee5d96555b13304c31412bcbd8f9ba8746843",
+    "verification/accepted-families/RequestProject.ProjectiveTwists.LocalizationRestriction.json": "45c6866ff178ad12ca6122af87b3cbbc071d7d5c1989122c7276d1d474a30b3d",
+    "verification/accepted-families/RequestProject.ProjectiveTwists.LocalizedDegree.json": "3b2e0ef358515a27665e3cdb465213ce3fc87d68b4d4b6ed0880bc8ed5f10b80",
+    "verification/accepted-families/RequestProject.ProjectiveTwists.PNTwist.json": "07cb0cd25c365154e920679ff3bb963431022882cc588fb60f56257516de43be",
+    "verification/accepted-families/RequestProject.ProjectiveTwists.PNTwistFurtherRestrictionCore.json": "2d004ab55bad880f510997e9dee7e383a7908cf2ecce0d105a7de26c6d74af15",
+    "verification/accepted-families/RequestProject.ProjectiveTwists.PNTwistSectionsCore.json": "996f25231a1bf519b44c6db6cc0c3fc54825da353bd085eacc0d833ad69f7078",
+    "verification/accepted-families/RequestProject.RelativeCanonical.AffineConormalComparison.json": "afa79954f33d55c6ba135255ff252bf965b9ad732aaf89c41f57bce8d078c7e5",
+    "verification/accepted-families/RequestProject.RelativeCanonical.AffinePullback.json": "6ea5b26cc73e1561befbd0ee8e6e4ccb5f0e639181970075dadc6795ded4234e",
+    "verification/accepted-families/RequestProject.RelativeCanonical.AffineSourceConormal.json": "757cb5b1a71dd2196f0feae372912600b69bdaa3470107f54856f47b82620068",
+    "verification/accepted-families/RequestProject.RelativeCanonical.ChartTensorCore.json": "9fda6c54336fad9256454cb2b3cff83d06832adfc03cfc169cd7ca826e145842",
+    "verification/accepted-families/RequestProject.RelativeCanonical.ConormalBaseChange.json": "96ac0935fbc44c6d9ed9164f8135f5fbe14888dc71f830b7799a058465855d2b",
+    "verification/accepted-families/RequestProject.RelativeCanonical.ConormalBasis.json": "e8c7085d53c09247c605f033ad027b663529ae93278e796e360137cd93fa60c8",
+    "verification/accepted-families/RequestProject.RelativeCanonical.ConormalChartFrameCore.json": "3a3fe72839b6b7b32d4c33b25b522ffcc17e6628dc9d03ed3dee5ecfd81ec915",
+    "verification/accepted-families/RequestProject.RelativeCanonical.ConormalSheaf.json": "1f60187a677d4891f992ee0938f7b51a414bae86f2cd0fdfa429aef55601745c",
+    "verification/accepted-families/RequestProject.RelativeCanonical.FreeSheafSections.json": "91c49f3745c1f7e2d3c19d47d458972627d4bdf90b392e6859bc6e946fe96576",
+    "verification/accepted-families/RequestProject.RelativeCanonical.LCIAtlasCore.json": "74bb1a9cd6519493eb1797e5cab2a82b917dd7deba501de78557f2ee7dfcc764",
+    "verification/accepted-families/RequestProject.RelativeCanonical.LineRepresentationCore.json": "d679e9a3bb9cdd550f5280ba824574cbeeef3eb65cbb21660c983e59a1d88e00",
+    "verification/accepted-families/RequestProject.RelativeCanonical.ListConormalBasis.json": "7d9b9ae09c4849d092a937b1213ceeeefe18e2c822f33bb6611c5e3c9220e605",
+    "verification/accepted-families/RequestProject.RelativeCanonical.LocalIsomorphismCore.json": "684fba3c7008b8e23cb2b762d01029f61b4840f1a4869283fac4fb5bcb03b924",
+    "verification/accepted-families/RequestProject.RelativeCanonical.LocalLineFramesCore.json": "ebf9475a27d1832b2174acc505ecdb2b2e527623c147ae56d317492135eb91d6",
+    "verification/accepted-families/RequestProject.RelativeCanonical.ModuleLineCoordinatesCore.json": "8f3a64ce0819ce768fa08669c91b87e2f2357332dabf33da6da65773532f0466",
+    "verification/accepted-families/RequestProject.RelativeCanonical.ModuleRankFramesCore.json": "4260f34482d274f53921b49649a2677d7e552b592d4c83d754c1d061046b986f",
+    "verification/accepted-families/RequestProject.RelativeCanonical.OriginalRelativeConormalFramesCore.json": "31dc87d913aa91359e7689d022fc7099affe969401e050d81e2b20a8ca7c1f92",
+    "verification/accepted-families/RequestProject.RelativeCanonical.ProductChartCocycleCore.json": "b60c981b919cd9632b58b700ad7c388228ee5cbd80cecaa69312e5bf1217ec6e",
+    "verification/accepted-families/RequestProject.RelativeCanonical.PullbackLocalFramesCore.json": "8027cc7704ffaae811657f28da99f4c35fbadb9d20e3a410fb47186fcb47e6b8",
+    "verification/accepted-families/RequestProject.RelativeCanonical.PullbackUnit.json": "08f0bc527c34fda39d00b357e53f420736a2aa087faa1df56e0967a5b823ab85",
+    "verification/accepted-families/RequestProject.RelativeCanonical.RegularImmersionConormalChartsCore.json": "c93a9b5755e8d8fa090797b71bca1f5a51879990bb7949c91f68fe63934f0521",
+    "verification/accepted-families/RequestProject.RelativeCanonical.RegularRelations.json": "e740c44a904ce914fbc1da0c3b3d0e05952ee3df9932ae882fd28a93cf2576b0",
+    "verification/accepted-families/RequestProject.RelativeCanonical.RegularSequenceBridge.json": "32d793ec574b941da11d4d8e115bf5ea55e60c13722d758e698ebcd3a13ce01c",
+    "verification/accepted-families/RequestProject.RelativeCanonical.SheafTensor.json": "6c562cd8c8ba6d9dd6775e744dd5060ec872b2b0cb6ca92c93fc3845968269e2",
+    "verification/accepted-families/RequestProject.RelativeCanonical.TensorLocalFramesCore.json": "ff49d5ffba9dd316203c99f130410d3558c3d0ca9721fdc3fccf0c999fa36371",
+    "verification/accepted-families/RequestProject.Round4E.GradedPieces.json": "909f2e56efee3b557eca838513fbaa1527912408f315927881707a36923bb5dd",
+    "verification/accepted-families/RequestProject.Round4E.ProjectiveCurve.json": "362b2ffc44b8d2935c77a1bb0396247465b25b1c4153ddb2178ac919ac32263b",
+    "verification/accepted-families/RequestProject.Round4E.ProjectiveSpaceCover.json": "bc5d8abe3208c78a9abf19dd7e6f4f3b9e25f3f0652ee47d367233ae8f19d965",
+    "verification/accepted-families/RequestProject.SerreLambda.PullbackUnitCoherence.json": "f8f79748543c6b3f8e0b2dfd4aada2d3e84015623467f59d411cc9e8b35abca2",
+    "verification/accepted-families/RequestProject.SerreLambda.SheafTensorSectionCore.json": "436c7fca038f6c003483648cee6011be065efd9b6a261f57b540c0b5ac0288ed",
+    "verification/accepted-families/RequestProject.SheafCohomology.AbelianSheafExt.json": "62df6b0836dee9991ea153bdc86f0788fc19e3b96e799192963b14a55594f808",
+    "verification/accepted-families/RequestProject.SheafCohomology.CechCriterionCore.json": "c7b92a5d4e6fd739701891ab0976a9e4034eb1d6e7ac987f3d62733a8822d2a7",
+    "verification/accepted-families/RequestProject.SheafCohomology.H0SectionsCore.json": "cc1c986808a545253354a11d801b9aa6660f256cbf450d43ab54b6f45fa4de3b",
+    "verification/accepted-families/RequestProject.SheafCohomology.H1CriterionCore.json": "56ee40873b33820fe0a94e8bd65f80f1558ae21acdb7eb245502a52697f35e37",
+    "verification/accepted-families/RequestProject.SheafCohomology.InjectiveFlasqueCore.json": "602ae3d7a61586965bd7ef4d721d2d7ce035d9c909175ca01b27b7a64bb3433d",
+    "verification/accepted-families/RequestProject.SheafCohomology.SheafActionCohomologyCore.json": "9e46d8ead89a61ed3e030b30cc2703ad2ac58d2794713f2ed86bb4b4e2413a41",
+    "verification/accepted-families/RequestProject.SheafCohomology.SheafActionSectionsCore.json": "4504bf70902269c53b84ca93469ee2bc359ed19accd3949a415b234eafa23db3",
+    "verification/accepted-families/RequestProject.SheafCohomology.ShortExactSectionsZeroCore.json": "cac91edfc162affb4168de738416258748fb76cdd540019edbd7309da8501cc6",
+    "verification/accepted-families/RequestProject.TwistGeneration.AffineDenominators.json": "de1a7d804124b8503cb7057417c37b2d03fba2a34748a921836b9b2f01dbe448",
+    "verification/accepted-families/RequestProject.TwistGeneration.AffineFiniteSectionsCore.json": "d23d1988a429ec7e9abe4affbe41d0224d03efca76befecb00f6a902d722c048",
+    "verification/accepted-families/RequestProject.TwistGeneration.AffineKernelPresentationCore.json": "283127edeaceb630835c433703066b3ca0503383bad46f908efadc7d59cd76cc",
+    "verification/accepted-families/RequestProject.TwistGeneration.AffineKernelPresentations.json": "9a8cadb306f5f3397a6fdd7ea7b2221f4e56704466459723ac50ec6fc01d008c",
+    "verification/accepted-families/RequestProject.TwistGeneration.AffineKernels.json": "80637b45a8e3f12d07acea299073f3e19b99553700428cd447ec49a2d775c4a6",
+    "verification/accepted-families/RequestProject.TwistGeneration.AffineOpenEpimorphismsCore.json": "fac272eefcd07f62505c14f0bc16d0089ec677241d8655d4ed116a875ea2e0b8",
+    "verification/accepted-families/RequestProject.TwistGeneration.CanonicalTwistMapCore.json": "0bccee317b8c15714e7680d6512424e5b6e2ac5afd1c4acb6cc977c5cbcd0a88",
+    "verification/accepted-families/RequestProject.TwistGeneration.ChartMapCore.json": "ef5843d8cb7903664a8500d17ae3dd42b97c16f47152293948f29834aa850ad6",
+    "verification/accepted-families/RequestProject.TwistGeneration.CoherentRestrictionCore.json": "64f3601b8d1832c2ac59b890101eba4343fa931bdac36e55cbd772aaed758bc9",
+    "verification/accepted-families/RequestProject.TwistGeneration.CommonTwistMapsCore.json": "e52c45ce5797fab858b5f4f07c1c9a058d1be5ebf8aec813b10403fad4d337e2",
+    "verification/accepted-families/RequestProject.TwistGeneration.CoordinateBasicOpenCore.json": "4e615f259cf04605dd1cac69b5486c95b3260a4511e6aa6c192e939ffe21e9ad",
+    "verification/accepted-families/RequestProject.TwistGeneration.FiniteDenominatorGluingCore.json": "839b411bf90637b435670ab96aa9efccddad0fdf5b7bb387274a4d8b9257eb32",
+    "verification/accepted-families/RequestProject.TwistGeneration.FinitePresentationConstruction.json": "a2d8c1398294c7ae05d391c2264ffbc13d83eec4111be8a0b423e4409e98f0df",
+    "verification/accepted-families/RequestProject.TwistGeneration.FiniteTwistResolutionConstructionCore.json": "09fe630f74109c362915870b8f128e23229a3a3b90d7240568fdb7c869cc149e",
+    "verification/accepted-families/RequestProject.TwistGeneration.FiniteTwistSumSectionsCore.json": "5d8ed73127cd42a83f3decada145cd0d23413fb65d5ee8d2a8e49bdc34c5dab2",
+    "verification/accepted-families/RequestProject.TwistGeneration.FiniteTwistSumsCore.json": "df1bb831cda70dd284e7a9895ff3e6d7e4a0f8b1f742b76dbd7e9335e775ab65",
+    "verification/accepted-families/RequestProject.TwistGeneration.KernelClosure.json": "bbb18bb16fb6fce87379965f0320711b82650bc3392392427cc80ab8df2ded2d",
+    "verification/accepted-families/RequestProject.TwistGeneration.KernelLinearSequencesCore.json": "f68ee4d4430b9d486f14f4b52b6cf27b34b240652bb9a3aac0f6dd5805a46c9f",
+    "verification/accepted-families/RequestProject.TwistGeneration.KernelQuasicoherentCore.json": "50d04cddd7ca168c4b8b5931ac6be48c05dd01ced541859ae9f83b9a44784556",
+    "verification/accepted-families/RequestProject.TwistGeneration.KernelSequences.json": "aa50489c126541670ba342ee40204075c39a012143b988c88813119647f0cf53",
+    "verification/accepted-families/RequestProject.TwistGeneration.KernelSplicingConstructionCore.json": "f9f484e70b59f82d72330d1693c5a9350c8908e20e6dbda414fa887fb2a8d2a8",
+    "verification/accepted-families/RequestProject.TwistGeneration.LocalFinitePresentationCore.json": "50498f6c96a24a143128b65dca162850e14dda330b07fd03ff55e907943c6b0a",
+    "verification/accepted-families/RequestProject.TwistGeneration.ProjectiveDenominatorsCore.json": "a3105c2312d1e0fb8a275f93aadee5bfbab462e94afc32134142abc6b9af9007",
+    "verification/accepted-families/RequestProject.TwistGeneration.ProjectiveKernelsCore.json": "df71b64b55f67c308dd04ca9fd67257933988e3a6408c9be67de2ce5f9a19c02",
+    "verification/accepted-families/RequestProject.TwistGeneration.ProjectiveTwistExtensionCore.json": "84f1e0008f4b9d2b3670b46a2ca919bed4db3a77c836ed90a62b37e8d7e0c90f",
+    "verification/accepted-families/RequestProject.TwistGeneration.RestrictionKernelsCore.json": "299620d3f075118f0a0064576a8592bc35ee5cf54bff0bfc1297a3c711ff0f8f",
+    "verification/accepted-families/RequestProject.TwistGeneration.SectionEpimorphismsCore.json": "ed2b223e226bfc35f1315cdaf3da3c20eb6ec910d6cf8fdd8020e702df2a61b8",
+    "verification/accepted-families/RequestProject.TwistGeneration.StandardGeneratorsCore.json": "fd259ff104cd8184a3ce7842caa077576768c09d19c7b1e8a977ddf51a9f9604",
+    "verification/accepted-families/RequestProject.TwistGeneration.TwistSumEpimorphismsCore.json": "649509a1515747274c66dc7718a75993a6961de3a3cd548c8b10df90aedbf42e"
+  },
+  "dependency_sources_or_facades_changed": false,
+  "preserved_failure": {
+    "description": "Original sourcebc6ae416, failed terminal/logs and partial setup5f555388 remain immutable; exact source/setup archives were made under both locks before replacement. Repair changes only explicit typed normalization at h0/h1.",
+    "gate_terminal": {
+      "path": "preparation/review-native-positive-meeting-euler-20261016T2220/PROOF_GATE_TERMINAL.json",
+      "sha256": "275ea8087d39e8d932c1718ac86e169580c5bba8c7bb38da07ffa131fcc11274",
+      "bytes": 3485
+    },
+    "source_terminal": {
+      "path": "verification/faltings-native-positive-meeting-euler2220-1/TERMINAL.json",
+      "sha256": "1456f5aad9739003b67fe8a59fc84196af4657a29de90dd7b7c88ea1e8bb2f59",
+      "bytes": 2483
+    },
+    "source_sha256": "bc6ae4165009c45c964f5d3f701779bdd1a25a2b8a0ac91c7e0e596301b867b2",
+    "calls": [
+      {
+        "command": [
+          "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+          "--no-build",
+          "setup-file",
+          "RequestProject/Faltings/Calculus/OriginalPositiveMeetingEulerCore.lean"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 1.883670685987454,
+        "terminal": "2026-10-16T22:26:52.685004+00:00",
+        "log": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2220-1/setup.log",
+        "log_sha256": "f8f97abd7b2452b1b7cdafafa4dfbec801df7ceb59e79a8e6451a34caf815b8b",
+        "stderr": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2220-1/setup.stderr",
+        "stderr_sha256": "f4f5272de0487ce401bdb04f670a091162d0c168120d5429362dd9dc4203cd52"
+      },
+      {
+        "command": [
+          "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+          "--no-cache",
+          "-v",
+          "build",
+          "+RequestProject.Faltings.Calculus.OriginalPositiveMeetingEulerCore:leanArts"
+        ],
+        "exit_code": 1,
+        "elapsed_seconds": 13.65610664599808,
+        "terminal": "2026-10-16T22:27:08.215352+00:00",
+        "log": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2220-1/compiler.log",
+        "log_sha256": "ffc11b9bda7c97cbf9c948d1861378d5ecf80a0ec2b10052d0f274907bd1b0b3",
+        "stderr": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-positive-meeting-euler2220-1/compiler.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "normalization_diff": {
+      "path": "preparation/review-native-positive-meeting-euler-20261016T2220/NORMALIZATION_REPAIR.patch",
+      "sha256": "13db852b5f0ab0d1be58b9d0c24faf14fac6bc2fd10d8c3aec719e39b084c78d",
+      "bytes": 1138
+    },
+    "repair_only_two_typed_change_steps": true,
+    "public_statements_native_actions_assumptions_unchanged": true,
+    "default_heartbeat_unchanged": true
+  },
+  "allocation": {
+    "activated_ledger": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261016T2232.json",
+    "activated_ledger_sha256": "ed73f3566ab450119053e11e47d03e3d77477cf361c3307924fbc02abb2b2cae",
+    "F_cap": 822083584,
+    "original_gate_origin": 784109568,
+    "original_gate_cap": 16777216,
+    "reviewed_cumulative_gate_cap": 25165824,
+    "terminal_F_used": 804790272,
+    "terminal_F_remaining": 17293312,
+    "terminal_cumulative_used": 20680704,
+    "hand_off_allocation_additional": "Account entire2232tree dynamically; this handoff is within256KiB prepared control envelope.",
+    "publication_preparation_reservation": "Publisher will use preparation/publish-native-positive-meeting-euler-20261016T2235, capped2MiB; future capacity successor must charge the complete tree."
+  },
+  "allocation_origin_unchanged": true,
+  "configs": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "official_manifest": "/workspace/shared/proof-runtime-20261013T1924/OFFICIAL_IMPORT_ARTIFACT_HASHES_F_QUOTIENT_LENGTH.json",
+  "official_manifest_sha256": "0aa0968dda4ebd0a3d47c86c7c57fe83a34d852237264698a90bfbb2095c6275",
+  "whole_branch_build_claimed": false,
+  "publication_preparation_limit_bytes": 2097152
+}

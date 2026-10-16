@@ -1,3 +1,15 @@
+## 2026-10-16 22:35 UTC: common-frame positive cancellation and full-fibre Euler increment checked
+
+For the actual full-fibre meeting ideal I_W and genuine LocallyRankOne L, the existing commonFrames inverse construction now gives a checked positive line P. Its literal restriction-unit kernel cancels to L, with the actual inclusion equal to the specified native ideal multiplication composite. These constructions work at any original base point.
+
+At a height-one prime, native kappa(v)-linear cohomology equivalences transport both H0 and H1. The checked difference chi(P) - chi(L) equals the complete nonreduced meeting sum of original surface local intersection lengths times original surface residue-field degrees, with the already-finite extended-natural sum converted to an integer. Both H1 terms are retained. No H1 vanishing, Euler formula hypothesis, singleton support, reducedness, extra atlas or residue-flatness premise is introduced.
+
+This supersedes the preceding open positive-cancellation/Euler-transport item for this actual common-frame positive line. It does not yet identify P with pullback of a globally specified original-surface Cartier positive twist. Native ideal base-change with inclusion compatibility and the inverse/pullback comparison remain distinct. Individual-component/cycle comparison, global arithmetic RR and metric comparisons remain open.
+
+Producer source 364022f1 and unchanged audit 74236817 passed; the six-name audit reports only standard axioms. The first native-alias normalization failure and its source/setup/log evidence are preserved. The repair only inserts two typed change steps at h0/h1, retaining statements, native actions and the default heartbeat. All 211 dependencies are byte-identical remotely; no dependency or compatibility facade changes are included.
+
+See [the checked note](Faltings/ORIGINAL_POSITIVE_MEETING_EULER_CHECKED_2026-10-16.md) and verification/faltings-native-positive-meeting-euler-20261016/. Older entries remain below as history and are superseded only to the extent stated above.
+
 ## 2026-10-16 22:15 UTC: actual full-fibre ideal tensor and native kernel inclusion checked
 
 The exact actual meeting map a : W = E_v → X_v now has a checked I_W ⊗ L ≅ twistDown a L for genuine LocallyRankOne L. The comparison followed by the literal restriction-kernel inclusion equals original ideal multiplication; on pure section tensors i ⊗ s the action is the included ideal section acting on s. The native action and pure-section formula require no LocallyRankOne premise. Here v is any original base-scheme point. No global pure-tensor surjectivity, residue-flatness or reducedness is assumed.
