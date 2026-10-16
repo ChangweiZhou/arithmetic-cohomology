@@ -1,3 +1,17 @@
+# Current update: 2026-10-16 16:59 UTC
+
+The [checked Muse residue-scalar and formal-metric checkpoint](Faltings/MUSE_SCALARS_AND_METRIC_CHECKED_2026-10-16.md) adds nine checked producers and two audits with 40 reports. It also publishes one explicitly **UNCOMPILED COMPATIBILITY FACADE** atomically with the checked `DetLatticeCore` owner; the full facade and whole branch have not been compiled.
+
+- Checked: the actual residue field, its action on full-vertical-fibre sections, the reduction map, and scalar compatibility from the pullback square. Finite H0/H1, higher vanishing, and complete finiteness assembly still need integration. The actual original-component construction already exists; this full-fibre result is not its missing cohomology/scalar adapter.
+- Checked: conditional formal pairing/degree, metrized-bundle, Green-pairing multiplicativity, residue-normalization, and determinant-comparison identities. Green/metric/realization data remain inputs. Neither nontrivial divisor dependence nor actual determinant RΓ, degree splitting, analytic metric construction, or the complete Faltings theorem is constructed.
+- Uncompiled compatibility only: `Mumford/IntegralLinesOmegaSq.lean` now imports the checked owner and omits its byte-identical old `DetLattice` block, preserving every remaining proof. Its missing prerequisite receipts and two official artifact families are recorded in the note. No full-facade acceptance is implied.
+
+The full Muse vanishing route remains blocked by eight missing Mayer–Vietoris artifact families and existing quarantined archives; no extraction or integration is included. Proper-component H0/H1 and Euler, cycle-length/residue-degree, native insertion/exact-row, geometric RR/adjunction/intersection, actual determinants/metrics and analytic comparison, and final arithmetic RR remain open. H1 and the intrinsic constants-field degree remain explicit.
+
+The previous register follows byte-for-byte. This update supersedes its statements that all residue-scalar and formal metric work is merely prepared or excluded, only within the checked scope above; all stronger mathematical and whole-branch claims remain unaccepted.
+
+---
+
 # Current update: 2026-10-16 16:44 UTC
 
 The [checked Muse cohomology and conditional-defect integration](Faltings/MUSE_COHOMOLOGY_AND_DEFECT_CHECKED_2026-10-16.md) adds eight focused producer sources, three missing previously checked donor sources, and two audits covering 49 declarations. The existing `DerivedAdjunction` and 142 other combined-audit dependency sources remain byte-identical; aggregate facades are untouched.
