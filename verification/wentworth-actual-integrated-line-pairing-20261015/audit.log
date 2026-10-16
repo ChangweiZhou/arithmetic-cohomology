@@ -1,0 +1,107 @@
+@ArithCoh.Archimedean.complexFibreSupportedScalarEnergyDensity_integrable : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (f : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)) (i : ↥P.frames),
+  MeasureTheory.Integrable (ArithCoh.Archimedean.complexFibreSupportedScalarEnergyDensity C σ hSmooth L P A H f i)
+    MeasureTheory.volume
+'ArithCoh.Archimedean.complexFibreSupportedScalarEnergyDensity_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreSupportedDbarEnergyDensity_integrable : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (f : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)) (i : ↥P.frames),
+  MeasureTheory.Integrable (ArithCoh.Archimedean.complexFibreSupportedDbarEnergyDensity C σ hSmooth L P H f i)
+    MeasureTheory.volume
+'ArithCoh.Archimedean.complexFibreSupportedDbarEnergyDensity_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreIntegratedScalarEnergy_eq_zero_iff : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (f : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)),
+  ArithCoh.Archimedean.complexFibreIntegratedScalarEnergy C σ hSmooth L P A H f = 0 ↔ f = 0
+'ArithCoh.Archimedean.complexFibreIntegratedScalarEnergy_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreIntegratedScalarEnergy_smul : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) (a : ℂ)
+  (f : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)),
+  ArithCoh.Archimedean.complexFibreIntegratedScalarEnergy C σ hSmooth L P A H (a • f) =
+    Complex.normSq a * ArithCoh.Archimedean.complexFibreIntegratedScalarEnergy C σ hSmooth L P A H f
+'ArithCoh.Archimedean.complexFibreIntegratedScalarEnergy_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreSupportedLinePairingDensity_integrable : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (f g : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)) (i : ↥P.frames),
+  MeasureTheory.Integrable (ArithCoh.Archimedean.complexFibreSupportedLinePairingDensity C σ hSmooth L P A H f g i)
+    MeasureTheory.volume
+'ArithCoh.Archimedean.complexFibreSupportedLinePairingDensity_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreIntegratedLinePairing_self : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (f : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)),
+  ArithCoh.Archimedean.complexFibreIntegratedLinePairing C σ hSmooth L P A H f f =
+    ↑(ArithCoh.Archimedean.complexFibreIntegratedScalarEnergy C σ hSmooth L P A H f)
+'ArithCoh.Archimedean.complexFibreIntegratedLinePairing_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreIntegratedLinePairing_conj_symm : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (f g : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)),
+  star (ArithCoh.Archimedean.complexFibreIntegratedLinePairing C σ hSmooth L P A H g f) =
+    ArithCoh.Archimedean.complexFibreIntegratedLinePairing C σ hSmooth L P A H f g
+'ArithCoh.Archimedean.complexFibreIntegratedLinePairing_conj_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreIntegratedLinePairing_smul_left : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (f g : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)) (a : ℂ),
+  ArithCoh.Archimedean.complexFibreIntegratedLinePairing C σ hSmooth L P A H (a • f) g =
+    star a * ArithCoh.Archimedean.complexFibreIntegratedLinePairing C σ hSmooth L P A H f g
+'ArithCoh.Archimedean.complexFibreIntegratedLinePairing_smul_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreIntegratedLineInnerProductCore : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : C.X.Modules) →
+              ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L →
+                ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L →
+                  ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L →
+                    InnerProductSpace.Core ℂ
+                      ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)
+'ArithCoh.Archimedean.complexFibreIntegratedLineInnerProductCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

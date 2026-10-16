@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Archimedean.ComplexFibreLineEnergyChangeVariables
+public import RequestProject.Archimedean.ComplexFibrePartitionChartSupport
 
 /-!
 # Finite integrated energies of actual global line sections
