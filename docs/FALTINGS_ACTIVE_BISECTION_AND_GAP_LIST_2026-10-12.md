@@ -1,3 +1,15 @@
+# Current update: 2026-10-16 17:20 UTC
+
+The [checked original-component cohomology finiteness theorem](Faltings/ORIGINAL_COMPONENT_BASE_RESIDUE_COHOMOLOGY_FINITE_CHECKED_2026-10-16.md) proves finite generation over the actual **arithmetic base residue field κ(v) in every degree** for genuine locally rank-one sheaves on the literal original vertical component. There is no finite-atlas or cohomology-finiteness premise. The existing any-line finite-presentation construction, projective cohomology finiteness and actual closed-immersion/native-scalar transport are now joined in one checked theorem.
+
+This closes the individual-component H0/H1-finiteness gap over κ(v) for those inputs, superseding the earlier missing-status prose below. One producer and a three-report audit are checked; all existing dependency sources remain unchanged.
+
+Keep κ(v), the component generic-point function field κ(x), and intrinsic global constants Γ(D,O_D) distinct. The function field is not assumed finite. The intrinsic constants' field/finite-extension/cohomology-action bridge and its extension-degree comparison remain open; no constant-field degree-one normalization is imposed. H1 is retained.
+
+Higher vanishing, Euler, cycle-length/residue-degree, native insertion/exact rows, geometric RR/adjunction/intersection, actual determinant and analytic metric constructions, and final arithmetic RR remain open. The previous uncompiled compatibility facade is unchanged and remains uncompiled. The previous register follows byte-for-byte; no whole-branch build, CI pass or full-RR conclusion is claimed.
+
+---
+
 # Current update: 2026-10-16 17:10 UTC
 
 The [checked full-fibre residue-cohomology finiteness adapter](Faltings/FULL_FIBRE_RESIDUE_COHOMOLOGY_FINITE_CHECKED_2026-10-16.md) proves finite generation over the actual residue field in **every cohomological degree** for a line sheaf on the full scheme-theoretic vertical fibre supplied with a finite affine line-bundle atlas. In particular, H0/H1 finiteness is now derived for those inputs, rather than assumed. Fibre separatedness is also derived from properness and base change; the finite affine atlas remains explicit input.
