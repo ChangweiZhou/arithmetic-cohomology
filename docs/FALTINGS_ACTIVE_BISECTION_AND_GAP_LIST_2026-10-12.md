@@ -1,3 +1,15 @@
+# Current update: 2026-10-16 17:10 UTC
+
+The [checked full-fibre residue-cohomology finiteness adapter](Faltings/FULL_FIBRE_RESIDUE_COHOMOLOGY_FINITE_CHECKED_2026-10-16.md) proves finite generation over the actual residue field in **every cohomological degree** for a line sheaf on the full scheme-theoretic vertical fibre supplied with a finite affine line-bundle atlas. In particular, H0/H1 finiteness is now derived for those inputs, rather than assumed. Fibre separatedness is also derived from properness and base change; the finite affine atlas remains explicit input.
+
+The proof joins the checked projective finite-presentation/finiteness endpoint and closed-immersion cohomology transport, then compares the native scalar actions through `residueScalar_compat`. One producer and a three-report audit are checked. The earlier full-fibre H0/H1-missing status below is superseded in this exact scope.
+
+Higher vanishing (`q >= 2`) is still unproved here, and complete `FibreCohomologyFiniteness` assembly still needs `H2plus_vanish`. The existing actual individual-component geometry is retained; its separate cohomology/scalar attachment, finite H0/H1 and Euler endpoint remain open. Cycle-length/residue-degree, insertion/exact rows, geometric RR/adjunction/intersection, actual determinants and analytic metrics, and final arithmetic RR remain open. H1 and the intrinsic constants-field degree are preserved. The previous uncompiled compatibility facade stays uncompiled; no aggregate or facade is changed by this checkpoint.
+
+The previous register follows byte-for-byte. Only the precisely scoped full-fibre finiteness gap above is closed; no higher-vanishing, whole-branch build, CI, or full-RR claim follows.
+
+---
+
 # Current update: 2026-10-16 16:59 UTC
 
 The [checked Muse residue-scalar and formal-metric checkpoint](Faltings/MUSE_SCALARS_AND_METRIC_CHECKED_2026-10-16.md) adds nine checked producers and two audits with 40 reports. It also publishes one explicitly **UNCOMPILED COMPATIBILITY FACADE** atomically with the checked `DetLatticeCore` owner; the full facade and whole branch have not been compiled.
