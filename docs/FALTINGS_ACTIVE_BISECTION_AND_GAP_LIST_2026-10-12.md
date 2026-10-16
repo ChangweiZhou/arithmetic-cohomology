@@ -1,3 +1,15 @@
+# Current update: 2026-10-16 18:42 UTC
+
+The [checked original surface residue-degree local formula](Faltings/ORIGINAL_MEETING_SURFACE_RESIDUE_DEGREE_CHECKED_2026-10-16.md) proves `(dimκ(v) B : ℕ∞) = original surface local intersection length * ([κ(x) : κ(C.f x)] : ℕ∞)` for the actual horizontal–vertical meeting stalk `B`. The literal immersion stalk map is proved surjective, its residue-field map is bijective, and native finite-field cardinality formulas identify the two extension degrees numerically. Both degrees retain their native geometric scalar actions; no new scalar-intertwining equivalence is claimed.
+
+This supersedes the preceding unresolved numerical meeting-versus-surface residue-degree factor for this exact local formula. The global nonreduced support decomposition and dimension sum remain open: nilpotent multiplicities must be preserved, and neither reducedness nor singleton support nor global sections equal to one stalk is assumed. No base-residue-field algebra is imposed on the original surface stalk.
+
+One checked producer and its four-report audit passed on the first attempt. Joining the global weighted sum to the checked coordinate-algebra Euler identity, the Cartier/inverse-ideal kernel identification, cycle/intersection and principal-divisor comparisons, global RR, intrinsic constant-field degrees, component higher vanishing, geometric adjunction and actual determinant/analytic metrics remain separate obligations. The earlier uncompiled compatibility facade is unchanged.
+
+The previous register follows byte-for-byte. No whole-branch build or CI pass is claimed.
+
+---
+
 # Current update: 2026-10-16 18:35 UTC
 
 The [checked actual meeting-stalk weighted-length identity](Faltings/ORIGINAL_MEETING_STALK_WEIGHTED_LENGTH_CHECKED_2026-10-16.md) proves `(dimκ(v) B : ℕ∞) = original surface local intersection length * (dimκ(v) (W.residueField z) : ℕ∞)` for the actual horizontal–vertical meeting stalk `B`. Its base-field action comes from the actual finite-fibre structure map and germ. Existing actual stalk finiteness supplies finite-dimensionality. The literal surface quotient equivalence and a surjective-scalar submodule order isomorphism prove equality of the surface-module length and the stalk's self-length; no base-residue-field algebra is imposed on the original surface stalk.
