@@ -14,7 +14,9 @@ noncomputable section
 
 namespace ArithCoh.Faltings.Calculus
 
-variable {D : Type} [AddCommGroup D]
+universe u
+
+variable {D : Type u} [AddCommGroup D]
 
 /-- `(0, d) = 0` from bilinearity. -/
 public theorem ipair_zero_left (A : ArakelovData D) (d : D) :
