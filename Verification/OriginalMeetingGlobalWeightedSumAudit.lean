@@ -1,0 +1,7 @@
+import RequestProject.Faltings.Calculus.OriginalMeetingGlobalWeightedSumCore
+
+#print axioms PrimeSpectrum.toPiLocalization_bijective
+#print axioms AlgebraicGeometry.IsAffineOpen.isLocalization_stalk
+#print axioms Module.finrank_pi_fintype
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_stalk_finrank_eq_localLength_mul_surfaceResidue_finrank
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_sections_finrank_eq_sum_localLength_mul_surfaceResidue_finrank

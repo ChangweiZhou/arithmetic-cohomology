@@ -1,3 +1,15 @@
+# Current update: 2026-10-16 18:59 UTC
+
+The [checked nonreduced global weighted sum](Faltings/ORIGINAL_MEETING_GLOBAL_WEIGHTED_SUM_CHECKED_2026-10-16.md) proves that the independent `κ(v)`-dimension of `Γ(W,O_W)` equals the sum over all actual meeting points of original surface local intersection lengths times original surface residue-field degrees. Here `W` is the horizontal Cartier scheme meeting the full vertical fibre. The Artinian section ring is decomposed into all localizations, then identified with actual stalks; literal germ-map base-field linearity is proved. Nilpotents and all support points are retained, with no reducedness or singleton-support assumption.
+
+The global nonreduced support-sum gap is therefore closed for this actual full-fibre meeting `W`. A precise scheme-matching obligation remains before the Euler join: the previously checked insertion uses a finite closed `Z` on an individual original vertical component `D`, whereas this `W` meets the full vertical fibre. The two are not identified without proof, and this result is not silently substituted for the component's `Γ(Z,O_Z)`.
+
+One checked producer and an exact five-report audit form this checkpoint. The initial private-helper visibility and outer-let rewrite failure is preserved; the accepted repair only inlines the finite-point proof in the public signature and makes the germ-map goal explicit. Cartier/inverse-ideal kernel identification, the remaining cycle/intersection and principal-divisor comparisons, global RR, intrinsic constant-field degrees, component higher vanishing, geometric adjunction and actual determinant/analytic metrics remain open. The blocked vanishing route and earlier uncompiled compatibility facade are unchanged.
+
+The previous register follows byte-for-byte. Earlier broad global support-sum gap prose is superseded only for the actual `W` above. No whole-branch build or CI pass is claimed.
+
+---
+
 # Current update: 2026-10-16 18:42 UTC
 
 The [checked original surface residue-degree local formula](Faltings/ORIGINAL_MEETING_SURFACE_RESIDUE_DEGREE_CHECKED_2026-10-16.md) proves `(dimκ(v) B : ℕ∞) = original surface local intersection length * ([κ(x) : κ(C.f x)] : ℕ∞)` for the actual horizontal–vertical meeting stalk `B`. The literal immersion stalk map is proved surjective, its residue-field map is bijective, and native finite-field cardinality formulas identify the two extension degrees numerically. Both degrees retain their native geometric scalar actions; no new scalar-intertwining equivalence is claimed.

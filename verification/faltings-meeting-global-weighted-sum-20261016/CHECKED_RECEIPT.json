@@ -1,0 +1,376 @@
+{
+  "schema": "faltings.original_meeting_global_weighted_sum_checked.v1",
+  "parent": "e1bf781e6c5bce1845a2150d860ea805818d36b6",
+  "base_tree": "f5df3c92e02852f0c438dee087a9e97f3b7ab15e",
+  "public_endpoint": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_sections_finrank_eq_sum_localLength_mul_surfaceResidue_finrank",
+  "mathematical_result": "The independent global coordinate-algebra dimension of the actual horizontal-vertical meeting scheme equals the sum over all its points of original surface local intersection length times the original surface residue-field degree, with ENat-valued length.",
+  "assumptions": [
+    "Number field K",
+    "Existing ProjectiveFlatRelativeCurve C",
+    "Existing RelEffCartierDivisor E of C.f",
+    "Arithmetic height-one prime v"
+  ],
+  "new_assumptions": [],
+  "proof_route": [
+    "Actual finite section ring and affine spectrum equivalence prove finiteness of all support points.",
+    "The actual affine spectrum is discrete because its section ring is Artinian. PrimeSpectrum.toPiLocalization_bijective decomposes the entire nonreduced ring into its localizations.",
+    "The actual affine stalk localization equivalences identify the composite with the literal germ map. Its kappa(v)-linearity is proved directly from germ composed with the actual baseHom.",
+    "Finrank of the finite product is the sum of stalk finranks. The checked actual local weighted-length formula identifies each summand."
+  ],
+  "scope": [
+    "All meeting points are included; no singleton-support assumption.",
+    "Nonreduced local rings retain nilpotent intersection multiplicities; no reduced Artinian CRT is used.",
+    "Both section and stalk actions are the literal baseHom/germ actions. No kappa(v)-algebra on the original surface stalk is assumed.",
+    "One public endpoint; three private helpers remain private."
+  ],
+  "remaining_joins": [
+    "Identify the particular finite zero scheme in the checked component Euler insertion with the appropriate actual meeting scheme before substituting this global sum; full-fibre meeting and a chosen component zero scheme are not silently identified.",
+    "The actual Cartier kernel-line identification remains a separate dependency.",
+    "Full cohomological vanishing remains outside this result and the blocked Mayer-Vietoris artifact route is unchanged."
+  ],
+  "scheme_distinction": "The actual W is the horizontal Cartier scheme over the full vertical fibre. The prior Euler insertion uses a finite closed Z on an individual component D. No identification W=Z or substitution of their coordinate dimensions is claimed.",
+  "source": {
+    "path": "RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.lean",
+    "sha256": "ff516d36c814a7d478df5d668a7242c027b704eaa001ff03c0e49761424eb861",
+    "bytes": 9701
+  },
+  "audit_source": {
+    "path": "Verification/OriginalMeetingGlobalWeightedSumAudit.lean",
+    "sha256": "310008dfa3d4111b235c5c7c720810391a6549c740f0a355ed8aec2107f7a499",
+    "bytes": 508
+  },
+  "accepted_receipt": {
+    "path": "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalMeetingGlobalWeightedSumCore.json",
+    "sha256": "ed42ee5ed8c7d5c4c251e134866a96a0668b43b6b02a3f54199c18768820c3b7",
+    "bytes": 4670
+  },
+  "producer_artifact_pins": {
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.olean.private": "2690f9b49187eb9c4de34ec54b6b47d2aed939ce183fa8c46d97d0e5f5c23399",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.ilean": "c17153b4afcb31ec926a1e339a0ab6939ac91006aa706ef705d9f654334658e5",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.olean.hash": "7f164da10dce0faee7fb589610d7a6faa8d36852ebe524c1873249a36d320260",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.olean": "ae7286097be7e807dc188589f472fd6dedbdad575f1c18f71cb4341f16ca4ddb",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.olean.server": "cbef83efe3d91e05ae06ce842669c4a72a5bef1bbcfdcf384632a4f9f635eaa8",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.olean.server.hash": "4ae770a16ff755419a3412bb249c8b315d1c7295f9916ffae837b7088dcfd654",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.ir.hash": "690c870cc6bf66fdefa4eeb87361fa1578ace78595e320dd011b974288bfcb73",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.ilean.hash": "caa339bad6af258dfcf0f997602a83e5546a802767d42dc5169efa03ef6faca2",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.trace": "f3c939c487892fe5cf0f13316b3511626875daf0607ab865b494a2865a9db4fd",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.ir": "f937f6d1867199674e98cd72a4a12b847c9caa68767f768c22764762f9abf9ca",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.olean.private.hash": "5fcde1f08708d49959c40a0147099800b3fd4ee879bf2d4932cdf95ecc57c2a0",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.setup.json": "e76b2787df776cecf8bad6f5568329159f699492d194024dc954a94e7a043070",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.c.hash": "b3b526720366407e75ec3a751464fba80d774a08fd3b1f984895dfcfe1f918e3",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.c": "a1a7cf114a812f4c1d6d51273c99770f21b9a38d9c261765782db17d4aaf3645"
+  },
+  "all_14_artifact_hashes_rechecked": true,
+  "producer_setup_sha256": "f991f1378a11abcce0ba7da183414f5959b33b7f2e0218b2311d0e1c8e528be2",
+  "producer_actual_imports_sha256": "eafe30e06eb08ae92742c83be3b7de46c66ea4d24ca0327d8e674c4c7159a3a1",
+  "accepted_executions": [
+    {
+      "attempt": "faltings-meeting-global-weighted-sum-repair1854-1",
+      "source": "RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.lean",
+      "completed": "2026-10-16T18:56:05.784279+00:00",
+      "passed": true,
+      "setup_stderr": "Retained replayed unnecessarySimpa linter warning in existing ClosedImmersionStalkKernel, line 74; compiler stderr is empty.",
+      "evidence": {
+        "TERMINAL.json": {
+          "path": "verification/faltings-meeting-global-weighted-sum-repair1854-1/TERMINAL.json",
+          "sha256": "064f8b22fbcbbf70ad24c66f509acf9c8de68a4eceea7332f14fb8c679835d5d"
+        },
+        "setup.log": {
+          "path": "verification/faltings-meeting-global-weighted-sum-repair1854-1/setup.log",
+          "sha256": "f991f1378a11abcce0ba7da183414f5959b33b7f2e0218b2311d0e1c8e528be2"
+        },
+        "setup.stderr": {
+          "path": "verification/faltings-meeting-global-weighted-sum-repair1854-1/setup.stderr",
+          "sha256": "d52b590a0519d0b55d3ef4d9fa65bb525e0574d9cf74ad448e8e79469dc3f122"
+        },
+        "ACTUAL_IMPORT_ARTIFACTS.json": {
+          "path": "verification/faltings-meeting-global-weighted-sum-repair1854-1/ACTUAL_IMPORT_ARTIFACTS.json",
+          "sha256": "eafe30e06eb08ae92742c83be3b7de46c66ea4d24ca0327d8e674c4c7159a3a1"
+        },
+        "ACTUAL_COMPILER_EXECUTION.json": {
+          "path": "verification/faltings-meeting-global-weighted-sum-repair1854-1/ACTUAL_COMPILER_EXECUTION.json",
+          "sha256": "2e047bcc087fa6fcbc3298b79c0cf2cf0db98c2e4e54701d1dd6875c89a35744"
+        },
+        "compiler.log": {
+          "path": "verification/faltings-meeting-global-weighted-sum-repair1854-1/compiler.log",
+          "sha256": "9a2b7d05ae7dbc335b847a13e3fae50852f36036b4e45dd776d6e9c0116adbb1"
+        },
+        "compiler.stderr": {
+          "path": "verification/faltings-meeting-global-weighted-sum-repair1854-1/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "attempt": "faltings-meeting-global-weighted-sum-repair1854-audit",
+      "source": "Verification/OriginalMeetingGlobalWeightedSumAudit.lean",
+      "completed": "2026-10-16T18:56:21.051540+00:00",
+      "passed": true,
+      "setup_stderr": "Retained replayed unnecessarySimpa linter warning in existing ClosedImmersionStalkKernel, line 74; compiler stderr is empty.",
+      "evidence": {
+        "TERMINAL.json": {
+          "path": "verification/faltings-meeting-global-weighted-sum-repair1854-audit/TERMINAL.json",
+          "sha256": "82a7cac52bc17b850eb74f28c63cb55608d29f612ecfd761b31bd1d917e315c5"
+        },
+        "setup.log": {
+          "path": "verification/faltings-meeting-global-weighted-sum-repair1854-audit/setup.log",
+          "sha256": "22af5b2a46bc4f2aa1f041817cc1bee6984ed249b1829b587337487212a5a138"
+        },
+        "setup.stderr": {
+          "path": "verification/faltings-meeting-global-weighted-sum-repair1854-audit/setup.stderr",
+          "sha256": "e06797d77f35e4cee81c629c792c182a13beac2588058668e1392348190d5247"
+        },
+        "ACTUAL_IMPORT_ARTIFACTS.json": {
+          "path": "verification/faltings-meeting-global-weighted-sum-repair1854-audit/ACTUAL_IMPORT_ARTIFACTS.json",
+          "sha256": "097a6f6edf989041fe1785e52a015a268382c073951b9df3d5b6c664ecf6b1fe"
+        },
+        "compiler.log": {
+          "path": "verification/faltings-meeting-global-weighted-sum-repair1854-audit/compiler.log",
+          "sha256": "1180df785453b696d0e541b88920e30058141a055a140d0a0e3403e156a38b40"
+        },
+        "compiler.stderr": {
+          "path": "verification/faltings-meeting-global-weighted-sum-repair1854-audit/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "audit_validation": {
+    "path": "preparation/verify-meeting-global-weighted-sum-repair-20261016T1854/AUDIT_VALIDATION.json",
+    "sha256": "4736ded9b17993a4d2db756fd285201a2309fc15f8d149fb4246ea96dfaa8c84",
+    "bytes": 1139
+  },
+  "audit_reports": [
+    {
+      "declaration": "PrimeSpectrum.toPiLocalization_bijective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AlgebraicGeometry.IsAffineOpen.isLocalization_stalk",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Module.finrank_pi_fintype",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_stalk_finrank_eq_localLength_mul_surfaceResidue_finrank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_sections_finrank_eq_sum_localLength_mul_surfaceResidue_finrank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "gate_terminal": {
+    "path": "preparation/verify-meeting-global-weighted-sum-repair-20261016T1854/PROOF_GATE_TERMINAL.json",
+    "sha256": "8bb6137212ecfbff850dd7c075d56b97fcc0992fdbd0c78bc0ca97826889b842",
+    "bytes": 5050
+  },
+  "postcheck": {
+    "path": "preparation/verify-meeting-global-weighted-sum-repair-20261016T1854/PROOF_POSTCHECK.json",
+    "sha256": "b4f92bb7307c50a04359496f424684480b47ce87aaefaaeddf3beafffba81944",
+    "bytes": 257
+  },
+  "handoff": {
+    "path": "preparation/verify-meeting-global-weighted-sum-repair-20261016T1854/ACCEPTED_HANDOFF.json",
+    "sha256": "9117c3b9a42ddbaa666703398d9c383aabb980f19174a7d86a2fd7cc89f88ff1",
+    "bytes": 27470
+  },
+  "binding": {
+    "path": "preparation/verify-meeting-global-weighted-sum-repair-20261016T1854/PROOF_BINDING_CANDIDATE.json",
+    "sha256": "9eb57bd472c5cf6bf64acb9ee2c46515fafed5102fe9fd25ee10af4590e36141",
+    "bytes": 58461
+  },
+  "source_closure_binding": {
+    "path": "preparation/verify-meeting-global-weighted-sum-repair-20261016T1854/SOURCE_CLOSURE_SUCCESSOR.json",
+    "sha256": "8faf8458e63fba2da6476cd1506d0611ba59a5b8679d72047fa7a82ff507e9df",
+    "bytes": 56613
+  },
+  "source_closure_comparison": {
+    "bound_sources": 189,
+    "retained_remote_identical": 187,
+    "active_project_closure": 31,
+    "active_retained_remote_identical": 29,
+    "accepted_dependency_receipts_rehashed": {
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalMeetingSurfaceResidueDegreeCore.json": "40cfa65eb82ace3a566019e264a7b1067789b7b62d8609a66c813b63b438ab74",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalMeetingStalkWeightedLengthCore.json": "a18bc5bc335d5c7a57cd3f55f0dc77bf61af28cd2bb5443a570f2914a6147a99",
+      "verification/accepted-families/RequestProject.BaseLinear.SchemeActionCore.json": "746aba59cf9d7ddfd7697e6a4c536ea690c7e6c1c5d22128f2a1006e0bcb5789",
+      "verification/accepted-families/RequestProject.Geometry.TwoChartGluing.json": "9a343b4bc606aa91741f415ef15caf9583852da71d6ca3c8503f822e41c15f94",
+      "verification/accepted-families/RequestProject.Curves.ModuleAbSheaf.json": "5d0f319ba8ca041b9dc5d07879ed935e6ec385d497c3d285c659f3eca1c73c29",
+      "verification/accepted-families/RequestProject.SheafCohomology.AbelianSheafExt.json": "62df6b0836dee9991ea153bdc86f0788fc19e3b96e799192963b14a55594f808",
+      "verification/accepted-families/RequestProject.SheafCohomology.SheafActionCohomologyCore.json": "9e46d8ead89a61ed3e030b30cc2703ad2ac58d2794713f2ed86bb4b4e2413a41",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalResidueFields.json": "8367068a124e57b395b55c2e4c8db0d655a2c7af5191df2d7696a85f6a47707a",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalFinitePlaceResidueFields.json": "f4270a99b02d7c2671b5cf7250339dcf3abc20e6a0149517120a351025c2c78f",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore.json": "f565a3ddfba7712a24d80bca172647abecc722d0f8155e6de619e0e2c1339d1a",
+      "verification/accepted-families/RequestProject.DRR.Divisor.RelativeCartierCore.json": "88cecdf12410f8a78df4dad5a5eedd02d87433adc6b7892d08e68f00ce3b7c48",
+      "verification/accepted-families/RequestProject.RelativeCanonical.PullbackLocalFramesCore.json": "8027cc7704ffaae811657f28da99f4c35fbadb9d20e3a410fb47186fcb47e6b8",
+      "verification/accepted-families/RequestProject.RelativeCanonical.PullbackUnit.json": "08f0bc527c34fda39d00b357e53f420736a2aa087faa1df56e0967a5b823ab85",
+      "verification/accepted-families/RequestProject.RelativeCanonical.ConormalSheaf.json": "1f60187a677d4891f992ee0938f7b51a414bae86f2cd0fdfa429aef55601745c",
+      "verification/accepted-families/RequestProject.Round4E.ProjectiveCurve.json": "362b2ffc44b8d2935c77a1bb0396247465b25b1c4153ddb2178ac919ac32263b",
+      "verification/accepted-families/RequestProject.Round4E.ProjectiveSpaceCover.json": "bc5d8abe3208c78a9abf19dd7e6f4f3b9e25f3f0652ee47d367233ae8f19d965",
+      "verification/accepted-families/RequestProject.Round4E.GradedPieces.json": "909f2e56efee3b557eca838513fbaa1527912408f315927881707a36923bb5dd",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalLength.json": "e7f659f66110153d86f2b7b436ea00c9e3dfcbc46bc51ec67fd13e625429b584",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalSurfaceQuotient.json": "f2d494d5b885639939657f1f269127d9a51f43cb085c49c858ffba73639159fc",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalStalkComap.json": "94010c435231dbaa08c0ee6b78633565859fa6c9c11f4438709af17295759755",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.IdealSheafStalkComap.json": "0831ad24b630f46d04f2cfeb053df1f9ac30bd92e12223e3777962a162ab0973",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.ClosedImmersionAffineOpenStalkKernel.json": "422d867feb9b59027f4d243ab932140d0925bc3f7c0a7c699a8f59b580a9ade1",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.ClosedImmersionStalkKernel.json": "9e9adda0eebaadde850b4e2ead5c3b68438bd4514cbaa72c600ee68f41511672",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.IdealSheafAffinePullbackKernel.json": "01f877538a52f3ff05787f57ca5d59edd82c3f287383d64a6a990d5276adc54e",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.AffineClosedPullbackKernel.json": "7cb3b05f3d298e41a586a078ea7d916c91aeb88164fe4f060ce5301907116c29",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalVerticalFibreStalkIdeal.json": "38951050f55850e78710b12e3d90e604baf6f5ea6c9e55d380690124254588a3",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalVerticalFibreStalkKernel.json": "1b246d899bfd039f3c64d474b5e11f269f45c97efc011df7085a5cf715131587",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalVerticalFibreSectionKernel.json": "788d9b29f2b79742f3851dc2eb7ac30677da4883884834525ebbf5ec9ade5332",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.FiniteLocalAlgebraLengthCore.json": "3e3e5b45c780c7dc30c1d24cc1bf711cc76f5896b3555af262ff5406d6e8c612"
+    },
+    "comparison": {
+      "path": "preparation/publish-meeting-global-weighted-sum-20261016T1857/SOURCE_CLOSURE_COMPARISON.json",
+      "sha256": "e20a01a6130dbe162ad64696b31122608a1d48ce820c50cb50396ef928e863e4",
+      "bytes": 151219
+    }
+  },
+  "failure_chain": {
+    "gate_control": {
+      "path": "preparation/verify-meeting-global-weighted-sum-20261016T1848/PROOF_GATE_CONTROL.json",
+      "sha256": "d738bf1fd711817590658081a74b45c09d8c2964f6bf2c9545eb36b8b91ed1cd"
+    },
+    "gate_terminal": {
+      "path": "preparation/verify-meeting-global-weighted-sum-20261016T1848/PROOF_GATE_TERMINAL.json",
+      "sha256": "eba7c2e64cfe54ea3316e31859860ad2bd401ead2586e981c008383070485c73"
+    },
+    "postcheck": {
+      "path": "preparation/verify-meeting-global-weighted-sum-20261016T1848/PROOF_POSTCHECK.json",
+      "sha256": "1e0cb072899e232d2499f9453e35544c86f7c5d3696e08e64fe960f83b76a53d"
+    },
+    "original_source": {
+      "path": "preparation/review-meeting-global-weighted-sum-20261016T1845/candidate.lean",
+      "sha256": "63aaa642b72e4686def39c40ab9a878235992f603097c7c3d487f28ef9e55c37"
+    },
+    "original_audit": {
+      "path": "preparation/review-meeting-global-weighted-sum-20261016T1845/audit.lean",
+      "sha256": "310008dfa3d4111b235c5c7c720810391a6549c740f0a355ed8aec2107f7a499"
+    },
+    "failed_source_archive": {
+      "path": "preparation/verify-meeting-global-weighted-sum-repair-20261016T1854/FAILED_SOURCE.lean.txt",
+      "sha256": "63aaa642b72e4686def39c40ab9a878235992f603097c7c3d487f28ef9e55c37"
+    },
+    "execution": {
+      "TERMINAL.json": {
+        "path": "verification/faltings-meeting-global-weighted-sum1848-1/TERMINAL.json",
+        "sha256": "855e96358b8ddaf6bbc40d538abe535775cdaf55cf4ab15c1eb10179f47efa60"
+      },
+      "setup.log": {
+        "path": "verification/faltings-meeting-global-weighted-sum1848-1/setup.log",
+        "sha256": "f991f1378a11abcce0ba7da183414f5959b33b7f2e0218b2311d0e1c8e528be2"
+      },
+      "setup.stderr": {
+        "path": "verification/faltings-meeting-global-weighted-sum1848-1/setup.stderr",
+        "sha256": "2e0093dbe695abee7dd8657a260c67092eb0f063d3c34c93cd566fcd66395658"
+      },
+      "ACTUAL_IMPORT_ARTIFACTS.json": {
+        "path": "verification/faltings-meeting-global-weighted-sum1848-1/ACTUAL_IMPORT_ARTIFACTS.json",
+        "sha256": "eafe30e06eb08ae92742c83be3b7de46c66ea4d24ca0327d8e674c4c7159a3a1"
+      },
+      "ACTUAL_COMPILER_EXECUTION.json": {
+        "path": "verification/faltings-meeting-global-weighted-sum1848-1/ACTUAL_COMPILER_EXECUTION.json",
+        "sha256": "2e047bcc087fa6fcbc3298b79c0cf2cf0db98c2e4e54701d1dd6875c89a35744"
+      },
+      "compiler.log": {
+        "path": "verification/faltings-meeting-global-weighted-sum1848-1/compiler.log",
+        "sha256": "1a5580fc33e67b998d82535d3d70e8a073a908b8e1f45cb3b1d53b260f01d74a"
+      },
+      "compiler.stderr": {
+        "path": "verification/faltings-meeting-global-weighted-sum1848-1/compiler.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "partial_artifacts": [
+      {
+        "path": "preparation/verify-meeting-global-weighted-sum-repair-20261016T1854/preserved-failed-artifacts/ir/RequestProject/Faltings/Calculus/OriginalMeetingGlobalWeightedSumCore.setup.json",
+        "sha256": "e76b2787df776cecf8bad6f5568329159f699492d194024dc954a94e7a043070"
+      }
+    ],
+    "superseded_public_helper_draft": {
+      "path": "preparation/review-meeting-global-weighted-sum-repair-20261016T1852/SOURCE_REPAIR_REVIEW.json",
+      "sha256": "1b9dccf333c59de61faf20f1eecc6e78cbfc14a0f95dc31c8f8064d756658dfb"
+    },
+    "accepted_repair_review": {
+      "path": "preparation/review-meeting-global-weighted-sum-repair-20261016T1852/inline-successor/SOURCE_REPAIR_REVIEW.json",
+      "sha256": "3a1a205abf66325f2514ad4b459c88a0f86872522bb8855d75213da07f95cca5"
+    },
+    "repair_diff": {
+      "path": "preparation/review-meeting-global-weighted-sum-repair-20261016T1852/inline-successor/candidate.diff",
+      "sha256": "d1d67042622e8b29a45a3a9c82171b2a4fa3d7a64fd741bbe2d00d1b378f08fa"
+    },
+    "failure_reason": "Outer let blocked rewriting the canonical germ-map goal, and private finite-support helper could not occur in a public signature. Source-only fix adds typed change and inlines the same finite proof; no assumptions/import/heartbeat changes."
+  },
+  "toolchain_pins": {
+    "lean_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+    "lake_sha256": "a608ff084d7e2af228b92a29d7c2fd083ba0580e46889175ec74a81678c98359",
+    "official_manifest_sha256": "0aa0968dda4ebd0a3d47c86c7c57fe83a34d852237264698a90bfbb2095c6275",
+    "configs": {
+      "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+      "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+    }
+  },
+  "allocation_provenance": {
+    "helper": {
+      "path": "preparation/verify-meeting-global-weighted-sum-repair-20261016T1854/capacity_successor.py",
+      "sha256": "a2727560601aef55ed7b66608b9eea5644e12a5b7c34777c0fa861a519fca906"
+    },
+    "origin": 505233408,
+    "gate_cap": 25165824,
+    "original_gate_cap": 16777216,
+    "F_cap": 536870912,
+    "reserve": 268435456,
+    "terminal": {
+      "captured": "2026-10-16T18:56:22.800523+00:00",
+      "ledger": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261015T1432.json",
+      "ledger_sha256": "31d58e0e21bf1f1c2019568281229c22d33be03ed2702c4c581c935ab982a92a",
+      "F_actual_used": 523571200,
+      "F_remaining": 13299712,
+      "other_frozen_remaining": 552513536,
+      "free_bytes": 6104649728,
+      "required_free_bytes": 834248704,
+      "projected_reserve": 5538836480,
+      "reserve_floor": 268435456,
+      "allowed": true,
+      "charged_paths": 4681,
+      "gate_phase": "receipt-persisted",
+      "gate_allocation_delta": 18337792
+    },
+    "history": "Parent explicitly expanded cumulative16MiB to24MiB at the same origin for retained failure/partial setup and both new own-header records. All prior charges, ninth publication, and conservative F-local/M-reference accounting remain included."
+  },
+  "checks": {
+    "producer_compiler_exit": 0,
+    "audit_compiler_exit": 0,
+    "compiler_stderr_empty": true,
+    "setup_stderr_empty": false,
+    "setup_warning": "Replayed unnecessarySimpa linter warning in existing ClosedImmersionStalkKernel line 74.",
+    "audit_report_count": 5,
+    "sorryAx": false
+  },
+  "qualification": "Actual nonreduced global support sum for the full-fibre meeting W. The prior component Euler zero scheme must be matched by proof before joining results. Cartier kernel identification, remaining cycle/principal/global RR and analytic constructions remain open. No whole-branch build or CI acceptance is supplied.",
+  "excluded": "Compiled artifacts, secrets, failed source and superseded public-helper draft, unrelated source changes, aggregate facades and new compatibility files."
+}
