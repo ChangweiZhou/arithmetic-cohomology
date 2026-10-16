@@ -44,6 +44,7 @@ import RequestProject.Faltings.Calculus.HodgeIndex_ThmDE
 import RequestProject.Faltings.Calculus.DetCohomologyGeometric
 import RequestProject.Faltings.Calculus.FaltingsCalculus
 import RequestProject.Faltings.Calculus.ArithmeticRiemannRoch_Reachability
+import RequestProject.Faltings.Calculus.ComponentCohomologyTransport
 
 /-!
 Two-paper Faltings formalization workbench, isolated from the existing
