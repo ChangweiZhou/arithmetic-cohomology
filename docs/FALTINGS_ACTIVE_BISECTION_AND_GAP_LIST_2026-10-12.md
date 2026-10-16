@@ -1,3 +1,15 @@
+# Current update: 2026-10-16 20:12 UTC
+
+The [checked local-frame theorem](Faltings/ORIGINAL_HORIZONTAL_MEETING_LOCAL_FRAMES_CHECKED_2026-10-16.md) proves LocallyRankOne for the ideal sheaf of the actual horizontal/full-fibre meeting m : E_v → X_v. The only inputs are the existing C, relative effective Cartier divisor E, and any arithmetic-base point v. Local frames are derived from the accepted native affine kernel comparison, affine tilde/pullback transport, isoSpec descent and E.cartier. No local-rank-one hypothesis, residue-field flatness or reducedness is added.
+
+One checked producer and its exact four-report audit form this checkpoint. The first producer failure is retained; the only source repair adds the local fibre-map abbreviation j to an existing simp-only list. Native actions, public statement, imports, hypotheses and heartbeat settings are unchanged. This closes the actual meeting-ideal local-rank-one gap recorded in the preceding affine-kernel checkpoint.
+
+Global gluing/naturality of the ideal comparison and identification of the Euler restriction kernel with the intended Cartier/invertible twist remain open. The full-fibre Euler/global weighted-sum identity is unchanged, and no identification with an individual-component insertion carrier is made.
+
+Individual-component zero-scheme/cycle comparison, component curve-RR and adjunction, principal-divisor/global RR, intrinsic constant-field degrees, higher vanishing and actual determinant/analytic metrics remain separate obligations. No full arithmetic RR, whole-branch build or CI pass is claimed. The previous register follows byte-for-byte.
+
+---
+
 # Current update: 2026-10-16 19:56 UTC
 
 The [checked native affine meeting-kernel comparison](Faltings/ORIGINAL_HORIZONTAL_MEETING_AFFINE_KERNEL_CHECKED_2026-10-16.md) identifies, on every affine surface open U, the actual full-fibre meeting kernel with B ⊗_S the original horizontal ideal chart. Its inverse retains the actual inclusion b ⊗ i ↦ b * j.app(U)(i), with native section maps and the original B-action. The required quotient flatness is derived from E.flat; no residue-field flatness or reducedness premise is added.
