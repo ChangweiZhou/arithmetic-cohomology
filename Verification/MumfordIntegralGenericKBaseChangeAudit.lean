@@ -1,0 +1,6 @@
+import RequestProject.Mumford.IntegralGenericKBaseChangeCore
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.integralGenericKEquiv
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.integralGenericKEquiv_tmul_integral
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.integralGenericKEquiv_one
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.integralGenericKEquiv_fieldChange
+#print ArithCoh.Mumford.OriginalS6Divisor.integralGenericKEquiv_fieldChange

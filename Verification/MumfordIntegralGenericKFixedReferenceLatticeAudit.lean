@@ -1,0 +1,4 @@
+import RequestProject.Mumford.IntegralGenericKFixedReferenceLatticeCore
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.integralGenericKEquiv_canLattice
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.integralGenericKEquiv_fixedReference_detIdeal
+#print ArithCoh.Mumford.OriginalS6Divisor.integralGenericKEquiv_fixedReference_detIdeal
