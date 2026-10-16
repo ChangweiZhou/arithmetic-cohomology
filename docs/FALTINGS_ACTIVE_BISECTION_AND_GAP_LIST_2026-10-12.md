@@ -1,3 +1,15 @@
+# Current update: 2026-10-16 19:56 UTC
+
+The [checked native affine meeting-kernel comparison](Faltings/ORIGINAL_HORIZONTAL_MEETING_AFFINE_KERNEL_CHECKED_2026-10-16.md) identifies, on every affine surface open U, the actual full-fibre meeting kernel with B ⊗_S the original horizontal ideal chart. Its inverse retains the actual inclusion b ⊗ i ↦ b * j.app(U)(i), with native section maps and the original B-action. The required quotient flatness is derived from E.flat; no residue-field flatness or reducedness premise is added.
+
+One checked producer and its exact four-report audit form this checkpoint. The initial failed attempt and minimal proof repairs remain pinned; the public signatures, imports, assumptions and heartbeat settings are unchanged. The native affine comparison and inclusion formula supersede those specific gaps in the preceding Cartesian checkpoint.
+
+Local rank one still requires chartwise tilde/local-frame transport. Global ideal-sheaf gluing/naturality and the Cartier/invertible-twist identification of the Euler restriction kernel remain open. The earlier full-fibre Euler/global weighted-sum identity is unchanged, and its carrier is not identified with an individual-component insertion carrier.
+
+Individual-component zero-scheme/cycle comparison, component curve-RR and adjunction, principal-divisor/global RR, intrinsic constant-field degrees, higher vanishing and actual determinant/analytic metrics remain separate obligations. No full arithmetic RR, whole-branch build or CI pass is claimed. The previous register follows byte-for-byte.
+
+---
+
 # Current update: 2026-10-16 19:38 UTC
 
 The [checked actual Cartesian comparison](Faltings/ORIGINAL_HORIZONTAL_VERTICAL_MEETING_CARTESIAN_CHECKED_2026-10-16.md) proves that the existing horizontal meeting W = E_v, with its literal maps, is the scheme-theoretic pullback E ×_X X_v. The canonical comparison isomorphism preserves both original projections to E and the full vertical fibre X_v. The theorem holds for any point of the arithmetic base and retains nonreduced scheme structure; it adds no residue-field flatness or reducedness premise.

@@ -1,0 +1,6 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalMeetingAffineKernelCore
+
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_isPullback
+#print axioms Algebra.kerTensorProductMapIdToAlgHomEquiv
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_affineKernelTensorEquiv
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_affineKernelTensorEquiv_symm_tmul

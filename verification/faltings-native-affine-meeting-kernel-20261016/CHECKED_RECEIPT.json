@@ -1,0 +1,324 @@
+{
+  "schema": "faltings.original_horizontal_meeting_affine_kernel_checked.v1",
+  "parent": "4a6373b8b94ce78a00a1a159d8379a9ad69d78ae",
+  "base_tree": "900f2f65505984713fe163b786646364b7c4d766",
+  "scope": "On every affine surface open U, the actual full-fibre horizontal-meeting kernel ker(m.app(j^-1 U)) is B-linearly equivalent to B tensor_S ker(E.iota.app U), using native section maps. Its inverse sends b tensor i to b*(j.app U)(i), preserving the actual inclusion.",
+  "assumptions": [
+    "K is a number field.",
+    "C : ProjectiveFlatRelativeCurve K.",
+    "E : RelEffCartierDivisor C.f, supplying flatness of E over Spec(O_K).",
+    "v is any point of Spec(O_K).",
+    "U is an affine open in C.X."
+  ],
+  "new_assumptions": [],
+  "flatness_qualification": "Flatness of the quotient chart T over the arithmetic base is derived from E.flat and the actual composite section map. No flatness of the residue field is assumed.",
+  "proof_route": [
+    "Use the checked Cartesian square and actual affine section maps to obtain pushout squares.",
+    "Construct tensor coordinates preserving both original ring maps.",
+    "Derive flatness of the quotient chart from E.flat and surjectivity from the original closed immersion.",
+    "Transport the flat-quotient kernel equivalence to the native B-action and prove the inverse actual-inclusion formula on pure tensors."
+  ],
+  "remaining": [
+    "LocallyRankOne of the actual full-fibre meeting ideal still needs chartwise tilde/local-frame transport.",
+    "Global ideal-sheaf isomorphism/naturality is not claimed.",
+    "No identification with an individual-component insertion carrier.",
+    "No flatness of the residue field or reducedness premise."
+  ],
+  "source": {
+    "path": "RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.lean",
+    "sha256": "cdfbe6ac81d3b92dfa8595adc1024b5e495d320f5f23d25412a86e9a21e8f540",
+    "bytes": 12096
+  },
+  "audit_source": {
+    "path": "Verification/OriginalHorizontalMeetingAffineKernelAudit.lean",
+    "sha256": "9b8bd743d9cc866c59d05a3cc3452362abd5bc9d50bab8f98424c3c0485d2c40",
+    "bytes": 434
+  },
+  "accepted_receipt": {
+    "path": "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalMeetingAffineKernelCore.json",
+    "sha256": "d108b7ac10877722f389cc108f2c1cad0a72cebb79dc7f7b081d16a252fa44d0",
+    "bytes": 4752
+  },
+  "producer_artifact_pins": {
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.olean.private.hash": "df0f4311dd29b86be50244c6fc62155571fc10f6e9eebe1a098c78f3e46e5c5a",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.olean.hash": "ee4dbeb7369b6c4c3ec8a1f691f4a4a80d57a36aa466da8ab03a081d9d0fd299",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.ir": "0b5839afb11df304db1b5174f355851f9d97b54dbf2c540b6e420950933a7b4d",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.ilean.hash": "2d5a6a9b6a9db506374a0478a2fca080baebbc4693bfdf7cb4e6bfa0dc8c9818",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.olean": "65e55748b9774e08ac9fc1036570b7de6a12e583fe91db5441f3179af4235600",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.olean.server": "f4300b2328ef7a64104436e248c518bcb9d694f5b44e4ef1f02d82612023816f",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.olean.server.hash": "4064e45ed6e8f500e8aad1f47087428fcb44d6fe8258c22a7bfa6d02d3bc01c7",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.ir.hash": "8fb00a613b6b52d0235b6e1051b117aeb7385112c48fd7f44238a040ddcbb854",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.trace": "56fadb55d59b84b2b824fe0a413dc34916c8efb02ecde101919b8c6ce8e3c3f7",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.ilean": "78ca9bab2a9b9fb2ca9a6fc2bbd00cc7a5586f1d3d5514216a98fa4b697e6e87",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.olean.private": "bc73d24124cc7045b96a487ced0b6f5869b45a9a229a6ce11f140caad058d399",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.c.hash": "a3d43184f870e2d26f3292d02ae3fc18a521a6f370a497549ce83ac51ad33f14",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.setup.json": "06da727df0f95be6f252474089e0e585420fe1b337901846b87a1257b2e8953e",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.c": "2467375d454d872c87d18a63f6c1570d69d64a1f4f19bf147e666c88fcb64eca"
+  },
+  "all_14_artifact_hashes_rechecked": true,
+  "producer_setup_sha256": "0298431069c3352dc66facb0d844abbb6fbaced2e133347a5d2f782eba4ac9b8",
+  "producer_actual_imports_sha256": "e263d0b054e1c12c0376f06de625f020bf666345e7422a0911453a874e8bd07e",
+  "accepted_executions": [
+    {
+      "attempt": "faltings-native-affine-meeting-kernel-repair1952-1",
+      "source": "RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.lean",
+      "completed": "2026-10-16T19:53:32.183949+00:00",
+      "passed": true,
+      "setup_and_compiler_exit_codes": [
+        0,
+        0
+      ],
+      "setup_and_compiler_stderr_empty": true,
+      "evidence": {
+        "compiler.log": {
+          "path": "verification/faltings-native-affine-meeting-kernel-repair1952-1/compiler.log",
+          "sha256": "8bc58e1dc36adc6a9f9c1af442e23f300de18b9bee87ede4e239054290e5bd92",
+          "bytes": 192212
+        },
+        "setup.stderr": {
+          "path": "verification/faltings-native-affine-meeting-kernel-repair1952-1/setup.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "ACTUAL_IMPORT_ARTIFACTS.json": {
+          "path": "verification/faltings-native-affine-meeting-kernel-repair1952-1/ACTUAL_IMPORT_ARTIFACTS.json",
+          "sha256": "e263d0b054e1c12c0376f06de625f020bf666345e7422a0911453a874e8bd07e",
+          "bytes": 1602736
+        },
+        "ACTUAL_COMPILER_EXECUTION.json": {
+          "path": "verification/faltings-native-affine-meeting-kernel-repair1952-1/ACTUAL_COMPILER_EXECUTION.json",
+          "sha256": "ddbd5e860cbe24a31c4275186f984f3670e34e2334bfb55916cf01495de1e386",
+          "bytes": 1097
+        },
+        "TERMINAL.json": {
+          "path": "verification/faltings-native-affine-meeting-kernel-repair1952-1/TERMINAL.json",
+          "sha256": "b5c62232f7e64ecabdcd3b6a0d6aaf210f80fbf7c6b62f2245f4fb2f3c3b2d29",
+          "bytes": 2133
+        },
+        "setup.log": {
+          "path": "verification/faltings-native-affine-meeting-kernel-repair1952-1/setup.log",
+          "sha256": "0298431069c3352dc66facb0d844abbb6fbaced2e133347a5d2f782eba4ac9b8",
+          "bytes": 1119725
+        },
+        "compiler.stderr": {
+          "path": "verification/faltings-native-affine-meeting-kernel-repair1952-1/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "attempt": "faltings-native-affine-meeting-kernel-repair1952-audit",
+      "source": "Verification/OriginalHorizontalMeetingAffineKernelAudit.lean",
+      "completed": "2026-10-16T19:53:44.006950+00:00",
+      "passed": true,
+      "setup_and_compiler_exit_codes": [
+        0,
+        0
+      ],
+      "setup_and_compiler_stderr_empty": true,
+      "evidence": {
+        "compiler.log": {
+          "path": "verification/faltings-native-affine-meeting-kernel-repair1952-audit/compiler.log",
+          "sha256": "1ea6596585670efcae2e50e34f9c8ee8ea900baea195b20143d2285b18ec7f62",
+          "bytes": 545
+        },
+        "setup.stderr": {
+          "path": "verification/faltings-native-affine-meeting-kernel-repair1952-audit/setup.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "ACTUAL_IMPORT_ARTIFACTS.json": {
+          "path": "verification/faltings-native-affine-meeting-kernel-repair1952-audit/ACTUAL_IMPORT_ARTIFACTS.json",
+          "sha256": "f26f9dc28c820090ac00182b11cdc67957e163f1b66a518325a86e2472def7a6",
+          "bytes": 2162675
+        },
+        "TERMINAL.json": {
+          "path": "verification/faltings-native-affine-meeting-kernel-repair1952-audit/TERMINAL.json",
+          "sha256": "f6d86025f601204dabeb9c9afb3d8e994c27971fd56eb5078a34eef3a25959f7",
+          "bytes": 2305
+        },
+        "setup.log": {
+          "path": "verification/faltings-native-affine-meeting-kernel-repair1952-audit/setup.log",
+          "sha256": "be4e266b3d94784dc0a595b4a78e9187413590058404a2196ba63b874f7efa8b",
+          "bytes": 1480282
+        },
+        "compiler.stderr": {
+          "path": "verification/faltings-native-affine-meeting-kernel-repair1952-audit/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    }
+  ],
+  "audit_validation": {
+    "path": "preparation/verify-native-affine-meeting-kernel-repair-20261016T1952/AUDIT_VALIDATION.json",
+    "sha256": "76c442901e370ec9471662cb2421750f3747fce17661f1b9b4b2b64311bc6270",
+    "bytes": 943
+  },
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_isPullback",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Algebra.kerTensorProductMapIdToAlgHomEquiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_affineKernelTensorEquiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_affineKernelTensorEquiv_symm_tmul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "gate_terminal": {
+    "path": "preparation/verify-native-affine-meeting-kernel-repair-20261016T1952/PROOF_GATE_TERMINAL.json",
+    "sha256": "28edf1d91ccf50e2f487e56c488573203607ce9da9eab995f8c8e874e6917082",
+    "bytes": 5089
+  },
+  "postcheck": {
+    "path": "preparation/verify-native-affine-meeting-kernel-repair-20261016T1952/PROOF_POSTCHECK.json",
+    "sha256": "86f9b586a0682f001c75fc0052ae901e02ce55675eaf18d03e3ae89667067024",
+    "bytes": 257
+  },
+  "handoff": {
+    "path": "preparation/verify-native-affine-meeting-kernel-repair-20261016T1952/ACCEPTED_HANDOFF.json",
+    "sha256": "fb695eba63d2a8e12c56a6d3c4453cfb2765b172d2e7cf9da9e02a1e54d61429",
+    "bytes": 16704
+  },
+  "binding": {
+    "path": "preparation/verify-native-affine-meeting-kernel-repair-20261016T1952/PROOF_BINDING_CANDIDATE.json",
+    "sha256": "06ab6426e42d5d8da90ef2ebd81003901347b7a32621789d8c83bcbdf814f859",
+    "bytes": 60225
+  },
+  "source_closure_binding": {
+    "path": "preparation/verify-native-affine-meeting-kernel-repair-20261016T1952/SOURCE_CLOSURE_SUCCESSOR.json",
+    "sha256": "a01b7a0773c529e76f83903a5e7e2dd243f1619380e6eb164f108a37589212be",
+    "bytes": 58556
+  },
+  "source_closure_comparison": {
+    "bound_sources": 196,
+    "retained_remote_identical": 194,
+    "active_project_closure": 11,
+    "active_retained_remote_identical": 9,
+    "accepted_dependency_receipts_rehashed": {
+      "verification/accepted-families/RequestProject.DRR.Divisor.RelativeCartierCore.json": "88cecdf12410f8a78df4dad5a5eedd02d87433adc6b7892d08e68f00ce3b7c48",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore.json": "f565a3ddfba7712a24d80bca172647abecc722d0f8155e6de619e0e2c1339d1a",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalMeetingCartesianCore.json": "c86bc9d774ac1e989a5b724cda45bc7e12be26a90bb70ebf8c63e653d7142d3f",
+      "verification/accepted-families/RequestProject.RelativeCanonical.ConormalSheaf.json": "1f60187a677d4891f992ee0938f7b51a414bae86f2cd0fdfa429aef55601745c",
+      "verification/accepted-families/RequestProject.RelativeCanonical.PullbackLocalFramesCore.json": "8027cc7704ffaae811657f28da99f4c35fbadb9d20e3a410fb47186fcb47e6b8",
+      "verification/accepted-families/RequestProject.RelativeCanonical.PullbackUnit.json": "08f0bc527c34fda39d00b357e53f420736a2aa087faa1df56e0967a5b823ab85",
+      "verification/accepted-families/RequestProject.Round4E.GradedPieces.json": "909f2e56efee3b557eca838513fbaa1527912408f315927881707a36923bb5dd",
+      "verification/accepted-families/RequestProject.Round4E.ProjectiveCurve.json": "362b2ffc44b8d2935c77a1bb0396247465b25b1c4153ddb2178ac919ac32263b",
+      "verification/accepted-families/RequestProject.Round4E.ProjectiveSpaceCover.json": "bc5d8abe3208c78a9abf19dd7e6f4f3b9e25f3f0652ee47d367233ae8f19d965"
+    },
+    "comparison": {
+      "path": "preparation/publish-native-affine-meeting-kernel-20261016T1955/SOURCE_CLOSURE_COMPARISON.json",
+      "sha256": "1e47f3f2137d962f2fae3bdff4bae08c4344f894fa9bffd96b29707e0815c96d",
+      "bytes": 129672
+    }
+  },
+  "failure_chain": {
+    "preparation/verify-native-affine-meeting-kernel-20261016T1945/PROOF_GATE_CONTROL.json": "912fef6e744aaaa0ed15dd31f853b9be3882b645c0a97f51312ddd116581caf2",
+    "preparation/verify-native-affine-meeting-kernel-20261016T1945/PROOF_GATE_TERMINAL.json": "d48bcad1ceff6d85a9d4f98e571a145379d0c514985dbfc8c04ada3c5f543521",
+    "preparation/verify-native-affine-meeting-kernel-20261016T1945/PROOF_POSTCHECK.json": "088dbf7c56bfd5a1040d65166763f13424afc14cf1832e7f730341e0bc3555d3",
+    "preparation/verify-native-affine-meeting-kernel-repair-20261016T1952/FAILED_SOURCE.lean.txt": "ec80cf0d51eb4b9e407dc92b1f466b0943035382c43a0d2c2d4ff45024d74f61",
+    "preparation/review-native-affine-meeting-kernel-repair-20261016T1949/REPAIR.diff": "20997393a12d47ab247dfbab717178c77f688b3a9fdfcd7c99abe0be0424445e",
+    "preparation/review-native-affine-meeting-kernel-repair-20261016T1949/REPAIR_REVIEW.json": "d72cf4ed703799d3359c8a8c92b2e6b164b3e9d7e511552cebec76e1c8d73add",
+    "preparation/review-native-affine-meeting-kernel-repair-20261016T1949/COMPILER_ERRORS.txt": "0c6e18f4eb8be28d762d14d98421e5372cb2f1e9e9f31ab56c1d1ca9861eba70",
+    "preparation/verify-native-affine-meeting-kernel-repair-20261016T1952/preserved-failed-artifacts/ir/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.setup.json": "06da727df0f95be6f252474089e0e585420fe1b337901846b87a1257b2e8953e",
+    "verification/faltings-native-affine-meeting-kernel1945-1/TERMINAL.json": "c1386cbdf4e3a5ef88ad53b78592ed22ce347525ae939467543378a8588c75f8",
+    "verification/faltings-native-affine-meeting-kernel1945-1/compiler.log": "8436297e9c682ec870c0a61563b86ab3bec325094de51a6bd0fe2bec269c48ce",
+    "verification/faltings-native-affine-meeting-kernel1945-1/compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/faltings-native-affine-meeting-kernel1945-1/setup.log": "0298431069c3352dc66facb0d844abbb6fbaced2e133347a5d2f782eba4ac9b8",
+    "verification/faltings-native-affine-meeting-kernel1945-1/setup.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/faltings-native-affine-meeting-kernel1945-1/ACTUAL_IMPORT_ARTIFACTS.json": "e263d0b054e1c12c0376f06de625f020bf666345e7422a0911453a874e8bd07e"
+  },
+  "repair_summary": [
+    "Expose P/I raw tensor types and explicitly instantiate the official inverse formula.",
+    "Use definitional tensor scalar multiplication in the hlin pure-tensor branch.",
+    "Supply the actual base-change IsAffineHom proof using MorphismProperty.pullback_fst.",
+    "Unfold named appLE/open aliases locally so exact native section maps match.",
+    "Name the evaluated square equality before rewriting multiplication.",
+    "Wrap only the private choice implementation in Lean4.28 private_decl%; unchanged public type and proof assumptions."
+  ],
+  "public_signatures_imports_assumptions_and_heartbeats_unchanged": true,
+  "obsolete_header_clarification": "The source-only/uncompiled status in the retained repair review described preparation before the successful final producer and audit executions; it does not describe the final checked source.",
+  "toolchain_pins": {
+    "lean_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+    "lake_sha256": "a608ff084d7e2af228b92a29d7c2fd083ba0580e46889175ec74a81678c98359",
+    "official_manifest_sha256": "0aa0968dda4ebd0a3d47c86c7c57fe83a34d852237264698a90bfbb2095c6275",
+    "configs": {
+      "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+      "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+    }
+  },
+  "allocation_provenance": {
+    "ledger": {
+      "path": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261016T1901.json",
+      "sha256": "42d26c864765b1388d0dcf3228be89dc36a68230cd7a074af4e425a5ed86f0f3",
+      "bytes": 3244
+    },
+    "F_cap_bytes": 603979776,
+    "reserve_floor_bytes": 268435456,
+    "cumulative_gate_cap_bytes": 25165824,
+    "same_allocation_origin": 554393600,
+    "failed_and_successful_attempts_accounted_together": true,
+    "terminal_capacity": {
+      "captured": "2026-10-16T19:53:44.961279+00:00",
+      "ledger": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261016T1901.json",
+      "ledger_sha256": "42d26c864765b1388d0dcf3228be89dc36a68230cd7a074af4e425a5ed86f0f3",
+      "F_actual_used": 568164352,
+      "F_remaining": 35815424,
+      "other_frozen_remaining": 552513536,
+      "free_bytes": 6058799104,
+      "required_free_bytes": 856764416,
+      "projected_reserve": 5470470144,
+      "reserve_floor": 268435456,
+      "allowed": true,
+      "charged_paths": 5090,
+      "gate_phase": "receipt-persisted",
+      "gate_allocation_delta": 13770752
+    },
+    "capacity_successor": {
+      "path": "preparation/verify-native-affine-meeting-kernel-repair-20261016T1952/capacity_successor.py",
+      "sha256": "41bdd30e37eab7a7b8a366ff77892aa3bc662627fadf8ffe186e97242e42c2e6",
+      "bytes": 9440
+    },
+    "capacity_successor_diff": {
+      "path": "preparation/verify-native-affine-meeting-kernel-repair-20261016T1952/capacity_successor.diff",
+      "sha256": "57acad4f7b9b880acd851f1a1da58debac855c4f77457d66751616a35f019c5d",
+      "bytes": 6789
+    }
+  },
+  "checks": {
+    "producer_compiler_exit": 0,
+    "audit_compiler_exit": 0,
+    "compiler_stderr_empty": true,
+    "setup_stderr_empty": true,
+    "audit_report_count": 4,
+    "sorryAx": false
+  },
+  "qualification": "Native affine kernel/tensor equivalence and actual inclusion formula. LocallyRankOne, global gluing/naturality and Cartier-kernel identification remain open. No whole-branch build or CI acceptance is supplied.",
+  "excluded": "Compiled artifacts, secrets, unfinished candidates, unrelated source changes, aggregate facades and compatibility files."
+}
