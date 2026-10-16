@@ -1,0 +1,95 @@
+@ArithCoh.Archimedean.complexFibreFrameTransition_integral_image_complex : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) (s : Set ℂ),
+  MeasurableSet s →
+    s ⊆
+        ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+            (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)).source →
+      ∀ (g : ℂ → ℂ),
+        ∫ (z : ℂ) in
+            ↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                  (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)) ''
+              s,
+            g z =
+          ∫ (z : ℂ) in s,
+            Complex.normSq
+                (deriv
+                  (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)))
+                  z) •
+              g
+                (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm.trans
+                      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j))
+                  z)
+'ArithCoh.Archimedean.complexFibreFrameTransition_integral_image_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreFrameDensity_integral_localization : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (q : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L → ℂ → ℂ),
+  (∀ (j k : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+      ∀
+        z ∈
+          ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j).symm.trans
+              (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L k)).source,
+        q j z =
+          Complex.normSq
+              (deriv
+                (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j).symm.trans
+                    (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L k)))
+                z) •
+            q k
+              (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j).symm.trans
+                    (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L k))
+                z)) →
+    (∀ (j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+        ∀ z ∉ (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j).target, q j z = 0) →
+      (∀ (j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L),
+          ∀ z ∈ (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j).target,
+            ↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j).symm z ∉
+                (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).source →
+              q j z = 0) →
+        (∀ (j : ↥P.frames),
+            MeasureTheory.Integrable
+              (fun z => P.weight j (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i).symm z) • q i z)
+              MeasureTheory.volume) →
+          ∑ j, ∫ (z : ℂ), ArithCoh.Archimedean.complexFibrePartitionChartWeight C σ hSmooth L P j z • q (↑j) z =
+            ∫ (z : ℂ), q i z
+'ArithCoh.Archimedean.complexFibreFrameDensity_integral_localization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreIntegratedLinePairing_globalChartTest : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (t : TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤)
+  (f : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth L ⊤)),
+  ArithCoh.Archimedean.complexFibreIntegratedLinePairing C σ hSmooth L P A H
+      (ArithCoh.Archimedean.complexFibreGlobalChartTest C σ hSmooth L i t) f =
+    ∫ (z : ℂ),
+      ↑(A.weight i z * H.weight i z) * star (t z) *
+        ArithCoh.Archimedean.complexFibreOriginalLineCoefficient C σ hSmooth L f i z
+'ArithCoh.Archimedean.complexFibreIntegratedLinePairing_globalChartTest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreIntegratedScalarEnergy_globalChartTest : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L)
+  (t : TestFunction (ArithCoh.Archimedean.complexFibreLineFrameTarget C σ hSmooth L i) ℂ ⊤),
+  ArithCoh.Archimedean.complexFibreIntegratedScalarEnergy C σ hSmooth L P A H
+      (ArithCoh.Archimedean.complexFibreGlobalChartTest C σ hSmooth L i t) =
+    ArithCoh.Archimedean.chartWeightedNormSq (fun z => A.weight i z * H.weight i z) t
+'ArithCoh.Archimedean.complexFibreIntegratedScalarEnergy_globalChartTest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
