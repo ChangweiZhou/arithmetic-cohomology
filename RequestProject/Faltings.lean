@@ -46,6 +46,8 @@ import RequestProject.Faltings.Calculus.FaltingsCalculus
 import RequestProject.Faltings.Calculus.ArithmeticRiemannRoch_Reachability
 import RequestProject.Faltings.Calculus.ComponentCohomologyTransport
 import RequestProject.Faltings.Calculus.ResidueFieldScalars
+import RequestProject.Faltings.Calculus.GeometricInsertionIdentities
+import RequestProject.Faltings.Calculus.DivisorZetaOrbitConvergence
 
 /-!
 Two-paper Faltings formalization workbench, isolated from the existing
