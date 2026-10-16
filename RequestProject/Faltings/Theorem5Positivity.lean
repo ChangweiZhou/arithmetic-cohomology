@@ -40,10 +40,11 @@ semi-stable curve. Then:
   `EffectiveDecomp`).
 - `hRREff`: the effectivity corollary to Theorem 3 (Minkowski; needs
   Theorems 1 and 2).
-- **Strict positivity**: `theorem5a` gives `(ω_X,ω_X) ≥ 0`. The strict `> 0`
-  for g > 1 is `theorem5a_strict_of_big`, via `omega_nonvanishing_of_genus_gt_one`,
-  modulo the bigness hypothesis (ω big for genus > 1: a positive constant c,
-  independent of (ω,ω), with (ω,E) ≥ c·(E,F) for effective E).
+- **Strict positivity**: `theorem5a` gives `(ω_X,ω_X) ≥ 0`, which is exactly
+  what Faltings' argument yields (the paper's proof concludes "(ω_X,ω_X) is
+  non-negative", p. 410). The strict `> 0` for g > 1 is
+  `theorem5a_strict_of_big`, via `omega_nonvanishing_of_genus_gt_one`,
+  modulo the `CanonicalBigness` hypothesis below.
 -/
 
 set_option autoImplicit false
@@ -52,6 +53,41 @@ noncomputable section
 namespace ArithCoh.Faltings
 
 variable {D : Type*} [AddCommGroup D]
+
+/-- **Bigness of the relative dualizing sheaf** (Faltings 1984, Theorem 5(a),
+    strict form).
+
+    For a semi-stable family `p : X → B` of curves of genus `g > 1`, the
+    relative dualizing sheaf `ω_{X/B}` is **big**: it is relatively ample
+    over the stable locus (Mumford; this is the projectivity of the moduli
+    space `M̄_g`). In Arakelov intersection terms, bigness is the existence
+    of a positive constant `c > 0`, *independent of* `(ω,ω)`, such that
+
+    `(ω, E) ≥ c · (E, F) = c · deg(E)`
+
+    for every effective divisor `E` (here `F` is a fibre, so `(E,F)=deg E`).
+
+    **Why this is an independent hypothesis.** Bigness cannot be derived
+    from Theorems 1–4 in the abstract `AdditiveIntersection` setting:
+    - Theorem 4 (Hodge index) controls only divisors of degree 0
+      (`(D,F) = 0`), giving negativity `((2g-2)s - ω)² ≤ 0`. It says
+      nothing about the slope `(ω,E)/deg(E)` for effective `E`.
+    - Theorem 5(b) gives `(ω,E) ≥ (ω,ω)/(4g(g-1)) · deg(E)`, but the
+      constant `(ω,ω)/(4g(g-1))` degenerates to 0 exactly when `(ω,ω)=0`,
+      which is the case to be ruled out. A uniform positive `c`
+      independent of `(ω,ω)` is genuinely new information.
+    - Theorem 3 (Riemann–Roch) gives effectivity of multiples, not a
+      uniform intersection lower bound.
+
+    The constant `c` comes from geometry: write `m·ω = A + E'` with `A`
+    relatively ample and `E'` effective (Kodaira's lemma for big
+    divisors); then `(ω,E) = (1/m)(A,E) + (1/m)(E',E) ≥ (1/m)(A,E)`, and
+    relative ampleness gives `(A,E) ≥ c'·deg(E)` uniformly. -/
+structure CanonicalBigness (I : AdditiveIntersection D) (omega F : D)
+    (Effective : D → Prop) where
+  c : ℝ
+  hc_pos : 0 < c
+  hbound : ∀ E : D, Effective E → c * I.pair E F ≤ I.pair omega E
 
 /-- The intersection pairing in the right argument, as an additive monoid hom. -/
 def t5PairRight (I : AdditiveIntersection D) (a : D) : D →+ ℝ where
@@ -339,7 +375,7 @@ theorem theorem5a_strict
 /-- Non-vanishing of (ω,ω) for g > 1.
 
     If (ω,ω) = 0 with m = g-1 > 0, we derive a contradiction from the
-    bigness of ω. The bigness hypothesis `hBig` gives a constant c > 0,
+    bigness of ω. The `CanonicalBigness` hypothesis gives a constant c > 0,
     independent of (ω,ω), with (ω,E) ≥ c·(E,F) for every effective E.
     (The numerical 5b constant (ω,ω)/(4m(m+1)) cannot serve here: it
     degenerates exactly when (ω,ω) = 0.)
@@ -348,12 +384,7 @@ theorem theorem5a_strict
     and (L_r,F) = 2m > 0, so the RR effectivity corollary `hRREff`
     produces k_r > 0 and effective E_r with (ω,E_r) = 2k_r·m·r and
     (E_r,F) = 2k_r·m. Bigness then forces r ≥ c for every r > 0,
-    whence c ≤ 0 — contrary to c > 0.
-
-    Geometric justification of `hBig`: for a semi-stable family of
-    curves of genus g ≥ 2, the relative dualizing sheaf ω_{X/B} is big
-    (relatively ample over the stable locus, cf. Mumford); the Arakelov
-    intersection inequality is its arithmetic form. -/
+    whence c ≤ 0 — contrary to c > 0. -/
 theorem omega_nonvanishing_of_genus_gt_one
     (I : AdditiveIntersection D) (omega F : D) (m : ℕ) (hm : 0 < m)
     [SMul ℝ D]
@@ -364,7 +395,7 @@ theorem omega_nonvanishing_of_genus_gt_one
     (hRREff : ∀ L : D, 0 < I.pair L L → 0 < I.pair L F →
       ∃ k : ℝ, 0 < k ∧ ∃ E : D, Effective E ∧
         I.pair omega E = k * I.pair omega L ∧ I.pair E F = k * I.pair L F)
-    (hBig : ∃ c : ℝ, 0 < c ∧ ∀ E : D, Effective E → c * I.pair E F ≤ I.pair omega E) :
+    (hBig : CanonicalBigness I omega F Effective) :
     I.pair omega omega ≠ 0 := by
   obtain ⟨c, hc_pos, hbig⟩ := hBig
   intro hvan
@@ -416,12 +447,14 @@ theorem omega_nonvanishing_of_genus_gt_one
   have h := key (c / 2) (by linarith)
   linarith
 
-/-- Theorem 5a (strict, unconditional): for g > 1, (ω,ω) > 0.
+/-- Theorem 5a (strict): for g > 1, (ω,ω) > 0, modulo bigness.
 
-    Combines the non-strict `theorem5a` (which rules out (ω,ω) < 0)
-    with `omega_nonvanishing_of_genus_gt_one` (which rules out
-    (ω,ω) = 0 modulo bigness). The bigness hypothesis `hBig` is the
-    geometric input: ω is big for families of genus > 1. -/
+    Combines the non-strict `theorem5a` (which rules out (ω,ω) < 0,
+    exactly Faltings' argument) with `omega_nonvanishing_of_genus_gt_one`
+    (which rules out (ω,ω) = 0). The `CanonicalBigness` hypothesis is the
+    geometric input: ω_{X/B} is big for semi-stable families of genus > 1
+    (relatively ample over the stable locus). See `CanonicalBigness` for
+    why this is independent of Theorems 1–4. -/
 theorem theorem5a_strict_of_big
     (I : AdditiveIntersection D) (omega F : D) (m : ℕ) (hm : 0 < m)
     [SMul ℝ D]
@@ -435,7 +468,7 @@ theorem theorem5a_strict_of_big
     (hRREff : ∀ L : D, 0 < I.pair L L → 0 < I.pair L F →
       ∃ k : ℝ, 0 < k ∧ ∃ E : D, Effective E ∧
         I.pair omega E = k * I.pair omega L ∧ I.pair E F = k * I.pair L F)
-    (hBig : ∃ c : ℝ, 0 < c ∧ ∀ E : D, Effective E → c * I.pair E F ≤ I.pair omega E) :
+    (hBig : CanonicalBigness I omega F Effective) :
     0 < I.pair omega omega := by
   have hne := omega_nonvanishing_of_genus_gt_one I omega F m hm hbilin hFF homegaF
     Effective hRREff hBig

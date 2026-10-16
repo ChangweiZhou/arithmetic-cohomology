@@ -222,7 +222,10 @@ theorem thetaTerm_gaussian_bound {g : ℕ} (S : SiegelMatrix g) (z : Fin g → �
             = Real.pi * (2 * (Real.sqrt S2 * Real.sqrt W2)) := by ring
           _ ≤ Real.pi * ((lam/2)*S2 + (2*W2)/lam) :=
               mul_le_mul_of_nonneg_left ham (le_of_lt Real.pi_pos)
-      nlinarith [ham_pi, hW2_eq, hlam, Real.pi_pos, ht2]
+      -- h3 follows linearly from ham_pi: substituting the AM-GM bound
+      -- for 2*π*(√S2*√W2) and collecting the -(π*lam)*S2 terms gives
+      -- exactly the right-hand side (verified by ring).
+      linear_combination ham_pi
     -- Combine h1, h2, h3 via calc
     calc -Real.pi * (nr ⬝ᵥ (S.Y *ᵥ nr)) - 2 * Real.pi * (nr ⬝ᵥ fun i => (z i).im)
         ≤ -Real.pi * (lam * S2) + 2 * Real.pi * (Real.sqrt S2 * Real.sqrt W2) := by

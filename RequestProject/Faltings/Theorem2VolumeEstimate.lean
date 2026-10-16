@@ -1,5 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
 
 /-!
@@ -53,11 +54,13 @@ The repo contains:
 - `VolumeBound.lean`: `FaltingsTheorem2` as a named structure + proved
   consequences (monotonicity, eventual smallness)
 - `Section3VolumeReverse.lean`: conditional endpoint from smoothing estimates
+  (proving the correct UPPER bound direction)
 
 This file adds the proof STRUCTURE: the determinant identity, the
 reduction to the Green estimate, and the precise analytic inputs needed.
 The eigenfunction expansion and mollifier estimates are deep analysis,
-isolated here as explicit hypotheses.
+isolated here as explicit hypotheses with their full mathematical
+content stated (not `True` placeholders).
 -/
 
 set_option autoImplicit false
@@ -78,7 +81,14 @@ gives an isometry of determinant lines, and the Green function G(P_j,P_k)
 arises from the metric on the fibre L(-...)[P_k] at the point P_j.
 
 The orthonormality ∫|det(f_j(P_k))|² = r! is the standard
-Vandermonde/Andreief identity. -/
+Vandermonde/Andreief identity.
+
+Since the fibre volume v(P) is sandwiched between vLower and vUpper,
+the identity is recorded here as the resulting two-sided bound on the
+volume in terms of the normalized determinant integral
+  greenIntegral = (1/r!) ∫_{X^r} |det(f_j(P_k))|² · Gprod(P) dμ(P),
+namely vLower · greenIntegral ≤ volume ≤ vUpper · greenIntegral.
+Proving the integral equation itself is the geometric input. -/
 structure DeterminantIdentity where
   r : ℕ
   hr : 0 < r
@@ -90,8 +100,14 @@ structure DeterminantIdentity where
   /-- Upper bound on the fibre volume v(P) -/
   vUpper : ℝ
   hvUpper : vLower ≤ vUpper
-  /-- The identity holds (as an integral equation) -/
-  identity : True
+  /-- The normalized determinant integral
+      (1/r!) ∫_{X^r} |det(f_j(P_k))|² · Gprod(P) dμ(P) -/
+  greenIntegral : ℝ
+  hgreen_pos : 0 < greenIntegral
+  /-- The identity, as the two-sided volume bound it implies:
+      vLower · greenIntegral ≤ volume ≤ vUpper · greenIntegral. -/
+  identity : vLower * greenIntegral ≤ volume ∧
+    volume ≤ vUpper * greenIntegral
 
 /-- The Green product estimate (Step 2).
 
@@ -100,16 +116,20 @@ Precisely, we need:
   (1/r!) ∫ |det|² · Gprod · v dμ ≤ exp(-ε r²)
 
 Since ∫|det|² = r! and v ≤ c_2, it suffices to have a pointwise bound
-  Gprod(P) ≤ exp(-ε r²) / c_2    for all P,
-or more generally an L¹ bound on Gprod · |det|².
+  Gprod(P) ≤ exp(-ε r²)    for all P,
+which is what the smoothing argument (Step 3) delivers.
 
 The paper proves the pointwise sup bound via smoothing. -/
-structure GreenProductEstimate where
+structure GreenProductEstimate (Point : Type*) where
   ε : ℝ
   hε : 0 < ε
   r : ℕ
-  /-- The sup bound on the Green product -/
-  supBound : True  -- sup_P ∏_{j<k} G(P_j,P_k) ≤ exp(-ε·r²)
+  /-- The Green product function on X^r -/
+  GreenProduct : Point → ℝ
+  hGreenPos : ∀ P, 0 < GreenProduct P
+  /-- The sup bound on the Green product:
+      sup_P ∏_{j<k} G(P_j,P_k) ≤ exp(-ε·r²) -/
+  supBound : ∀ P, GreenProduct P ≤ Real.exp (-(ε * (r : ℝ)^2))
 
 /-- Mollifier data for the smoothing argument (Step 3).
 
@@ -120,21 +140,32 @@ Properties (a)-(d) from the paper:
   (d) sup_{P,Q} K_n(P,Q) ≤ C·n² (L∞ control)
 
 These allow smoothing the logarithmically-singular Green function
-while controlling the error. -/
-structure MollifierData where
+while controlling the error.
+
+The background integral against the measure μ is carried as explicit
+data (`integral`), since the repo does not yet contain the measure
+theory of the Riemann surface. -/
+structure MollifierData (Point : Type*) where
   n : ℕ
   hn : 0 < n
   /-- Constant C in the L∞ bound -/
   C : ℝ
   hC : 0 < C
+  /-- The mollifier kernel -/
+  K : Point → Point → ℝ
+  /-- The distance function on X -/
+  dist : Point → Point → ℝ
+  hdist_nonneg : ∀ P Q, 0 ≤ dist P Q
+  /-- The background integral against the measure μ -/
+  integral : (Point → ℝ) → ℝ
   /-- (a) positivity -/
-  pos : True
-  /-- (b) normalization -/
-  normalized : True
-  /-- (c) support -/
-  support : True
+  pos : ∀ P Q, 0 < K P Q
+  /-- (b) normalization: K_n is an approximate identity -/
+  normalized : ∀ P, integral (K P ·) = 1
+  /-- (c) support: K_n(P,Q) = 0 outside dist < 1/n -/
+  support : ∀ P Q, 1 / (n : ℝ) ≤ dist P Q → K P Q = 0
   /-- (d) L∞ bound: sup K_n ≤ C·n² -/
-  linfBound : True
+  linfBound : ∀ P Q, K P Q ≤ C * (n : ℝ)^2
 
 /-- The smoothing estimate (key analytic claim).
 
@@ -143,7 +174,7 @@ logarithmic singularity at diagonal). Let g_n = K_n * g * K_n be the
 doubly-smoothed version.
 
 **Claim**: For n sufficiently large (depending on ε):
-  Σ_{j<k} g(P_j,P_k) ≤ ε·r² + C'(n)·r    for all P_1,...,P_r
+  Σ_{j<k} g(P_j,P_k) ≤ ε·r² + C'·r    for all P_1,...,P_r
 
 i.e., the Green sum is at most εr² plus a linear error.
 
@@ -158,12 +189,21 @@ Proof ingredients:
 
 This is the deep analytic input. The repo does not contain the spectral
 theory of the Laplacian on Riemann surfaces. -/
-structure SmoothingEstimate where
-  moll : MollifierData
+structure SmoothingEstimate (Point : Type*) where
+  moll : MollifierData Point
   ε : ℝ
   hε : 0 < ε
-  /-- The estimate: Green sum ≤ εr² + linear error -/
-  estimate : True
+  r : ℕ
+  hr : 0 < r
+  /-- The logarithmic Green function g = log G -/
+  g : Point → Point → ℝ
+  /-- The linear-error constant C' (may depend on n) -/
+  C' : ℝ
+  /-- The estimate: the Green sum over j<k is at most εr² + C'r. -/
+  estimate : ∀ P : Fin r → Point,
+    (∑ j : Fin r, ∑ k : Fin r,
+      (if j.val < k.val then g (P j) (P k) else 0)) ≤
+      ε * (r : ℝ)^2 + C' * (r : ℝ)
 
 /-- Theorem 2 follows from the determinant identity + Green estimate.
 
@@ -178,9 +218,9 @@ Then V(L) ≤ exp(-ε'd²).
 
 Proof: V(L) = (1/r!)∫|det|²·Gprod·v ≤ (1/r!)·exp(-εr²)·c_2·r! = c_2·exp(-εr²)
        ≤ exp(-ε'd²) by the numerical hypothesis. -/
-theorem theorem2_of_green_estimate
+theorem theorem2_of_green_estimate {Point : Type*}
     (det : DeterminantIdentity)
-    (green : GreenProductEstimate)
+    (green : GreenProductEstimate Point)
     (ε' : ℝ) (_hε' : 0 < ε') (_hεε' : ε' < green.ε / 2)
     (d r : ℕ)
     (hvol : det.volume ≤ det.vUpper * Real.exp (-(green.ε * (r : ℝ)^2)))
