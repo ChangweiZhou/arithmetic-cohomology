@@ -1,0 +1,369 @@
+{
+  "schema": "faltings.original_vertical_fibre_euler_weighted_checked.v1",
+  "parent": "d16db840f7690929c9c7aa418ce6364947e964b3",
+  "base_tree": "098b60eaa3f40dbc3677e68ba35a8370f88fd2e1",
+  "public_endpoint": "ArithCoh.Faltings.Calculus.originalVerticalFibre_horizontalInsertion_euler_eq_weightedIntersection",
+  "mathematical_result": "On the full scheme-theoretic vertical fibre X_v, the actual H0-minus-H1 Euler increment from a locally rank-one sheaf L to the kernel of its restriction unit along the existing W=E_v→X_v map equals the complete sum of original surface local intersection lengths weighted by the original surface residue-field degrees. The finite ENat sum is converted to an integer by toNat.",
+  "assumptions": [
+    "Number field K",
+    "Existing ProjectiveFlatRelativeCurve C",
+    "Existing RelEffCartierDivisor E of C.f",
+    "Arithmetic height-one prime v",
+    "L on the literal full vertical fibre",
+    "LocallyRankOne L"
+  ],
+  "new_assumptions": [],
+  "proof_route": [
+    "The existing pullback-lift map a:W=E_v→X_v is a closed immersion; a≫p is exactly the original finite-fibre structure mapπ.",
+    "Properness of X_v→Specκ(v) gives compactness. Existing local-frame and finite-atlas constructions feed the accepted all-degree full-fibre cohomology-finiteness theorem. No atlas is added as an input.",
+    "Verbatim accepted private quotient helpers identify quotient H0 with the actual coordinate algebra and prove only quotient H1 vanishes, using finite affine support.",
+    "The canonical kernel long exact row proves kernel H0/H1 finite and its own Euler identity; both L and kernel H1 terms remain.",
+    "The accepted global weighted-sum formula identifies the coordinate dimension. Since that ENat sum equals a finite natural finrank, applying toNat loses no multiplicity."
+  ],
+  "scope": [
+    "Full vertical fibre X_v and its actual W=E_v; no identification with an individual irreducible-component zero scheme.",
+    "The first term is the actual restriction kernel, not an assumed Cartier/invertible-line identification.",
+    "All meeting points and nonreduced local-ring multiplicities are retained.",
+    "The native residue scalar action is aligned by the actual over-base equality, including the dependent Module instance.",
+    "No full-fibre H1 or H2 vanishing, assumed Euler identity, reducedness or singleton-support premise."
+  ],
+  "remaining_joins": [
+    "A component-specific intersection formula needs its own actual zero scheme and geometric comparison; the full-fibre result does not replace that proof.",
+    "Identifying the canonical restriction kernel with the desired Cartier/invertible twist remains a separate held dependency.",
+    "The supplied component curve-RR/adjunction hypotheses in the arithmetic normalization bridge are not discharged by this full-fibre horizontal insertion formula.",
+    "The blocked Mayer-Vietoris vanishing route is unchanged and was not used."
+  ],
+  "scheme_distinction": "The Euler statement is proved directly on full X_v with the existing W=E_v. This closes the same-scheme join without identifying W with the zero scheme on an individual component.",
+  "toNat_qualification": "The weighted ENat sum equals the cast of the finite coordinate-algebra finrank; applying ENat.toNat therefore preserves the complete weighted value.",
+  "source": {
+    "path": "RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.lean",
+    "sha256": "a503f5500fe872d2f7450d9242680de7cf1af3e3fb7b219188f447a37524fac7",
+    "bytes": 15536
+  },
+  "audit_source": {
+    "path": "Verification/OriginalVerticalFibreEulerWeightedAudit.lean",
+    "sha256": "195235200cc82b8474b3f36c32e65349dd6746d15c1a56e5bdc38a07c181042c",
+    "bytes": 501
+  },
+  "accepted_receipt": {
+    "path": "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalVerticalFibreEulerWeightedCore.json",
+    "sha256": "91572c3569239a2fe82dcbe9aa84f122e2c8d9e27cb42570e877a956fa88604e",
+    "bytes": 4698
+  },
+  "producer_artifact_pins": {
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.olean": "50afa2ccff75231776ab99120b0687936aca06c071dfb41c56491c886929a045",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.olean.private.hash": "4355c65fe1bc37cb9dc71b716ef1bf934996e5458248ee988f88b37baea73b19",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.ilean": "7eac2a0780add94bdad927a356895e458a5453a110a47f325e26ab6f3dc7c2d7",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.ir": "8a6ac2ed505b5646eba6bbb126e1baaaea240774760dc86c7bc321e52ebc82fc",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.olean.hash": "91b26c62e097029a28a47d10e5ef000d24ce844ac1c0fa2e77173d30b1ac2ba1",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.ilean.hash": "2dfbad0a977fe0af3f650df062fa5966cfee3c6194d917d02d90d310ff1bea57",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.olean.server.hash": "073883fad28c50753c7919185fb759fea713427c27fe72132ddd841748bbf6fb",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.trace": "1a3c3d8a3d2978d2bd7e23b18afe8a57d6be6528ddea49410dd0cec7d3c7abeb",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.olean.private": "783fd179835c50ca5e7576f204a9600b27e1c209b55c24ac4dc1726b441ab2a5",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.olean.server": "d9f892a01d4224040a5de45326368653e04404eb7f16813aba7584c341e5f7f2",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.ir.hash": "41bd0dece1dfaf1cd91015eae8b38101354f6a8f5f586d80ad542d4fbc176d1e",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.c": "8c6bc72cd424ef83ed9bc7141aad6e5d96b0bb0819cafc2aaaf4ab75ed6bb0f5",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.setup.json": "11c1171dbe36c6ebab2047e9c61ca4354dd623a3c612cf52053c05c0eb8d0536",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.c.hash": "4930dabf01b1244b3ff53470185334d6b6cbdebdb29b65b1c3c0fdc05f508a01"
+  },
+  "all_14_artifact_hashes_rechecked": true,
+  "producer_setup_sha256": "eff5ed8041761bde8641aeef641c3f19e177e8baf63ceb6c524bda6befca1524",
+  "producer_actual_imports_sha256": "03fe70a481564715b4edc6d36e731debba91afe5a9a735385dcba5d03fea227f",
+  "accepted_executions": [
+    {
+      "attempt": "faltings-full-fibre-euler-weighted-repair1912-1",
+      "source": "RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.lean",
+      "completed": "2026-10-16T19:14:03.221676+00:00",
+      "passed": true,
+      "setup_stderr": "Retained replayed linter warnings from existing dependencies; compiler stderr is empty.",
+      "setup_warning_locations": [
+        "RequestProject/ClosedImmersion/DerivedAdjunction.lean:40:4: try 'simp' instead of 'simpa'",
+        "RequestProject/ClosedImmersion/DerivedAdjunction.lean:44:4: try 'simp' instead of 'simpa'",
+        "RequestProject/ClosedImmersion/RestrictionPushforward.lean:29:52: This simp argument is unused:",
+        "RequestProject/ClosedImmersion/CoherenceDescent.lean:40:0: automatically included section variable(s) unused in theorem `SheafOfModules.IsFinitePresentation.of_coversTop`:",
+        "RequestProject/ProjectiveTwists/CoordinateRatios.lean:53:35: unused variable `hk`",
+        "RequestProject/TwistGeneration/FiniteDenominatorGluingCore.lean:68:45: unused variable `hV`",
+        "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean:42:41: unused variable `hWV`",
+        "RequestProject/Faltings/Calculus/ClosedImmersionStalkKernel.lean:74:4: try 'simp' instead of 'simpa'"
+      ],
+      "evidence": {
+        "TERMINAL.json": {
+          "path": "verification/faltings-full-fibre-euler-weighted-repair1912-1/TERMINAL.json",
+          "sha256": "f78fdea5ff5e0ab4f31c6a94572ea19f66d3f759e9949351b388ed72a4f934d3"
+        },
+        "setup.log": {
+          "path": "verification/faltings-full-fibre-euler-weighted-repair1912-1/setup.log",
+          "sha256": "eff5ed8041761bde8641aeef641c3f19e177e8baf63ceb6c524bda6befca1524"
+        },
+        "setup.stderr": {
+          "path": "verification/faltings-full-fibre-euler-weighted-repair1912-1/setup.stderr",
+          "sha256": "dc13e753baea13523c2750f208572ce612b74efdeb46326a25cade88c6eb1f04"
+        },
+        "ACTUAL_IMPORT_ARTIFACTS.json": {
+          "path": "verification/faltings-full-fibre-euler-weighted-repair1912-1/ACTUAL_IMPORT_ARTIFACTS.json",
+          "sha256": "03fe70a481564715b4edc6d36e731debba91afe5a9a735385dcba5d03fea227f"
+        },
+        "ACTUAL_COMPILER_EXECUTION.json": {
+          "path": "verification/faltings-full-fibre-euler-weighted-repair1912-1/ACTUAL_COMPILER_EXECUTION.json",
+          "sha256": "43b750aec144c790a679dc66cfff8d17d605dbaf280555fc8b36fea76d35ae6e"
+        },
+        "compiler.log": {
+          "path": "verification/faltings-full-fibre-euler-weighted-repair1912-1/compiler.log",
+          "sha256": "a8e236f4431eabeafd39748ca2393e1d908f9aeff2e8fabe6e7312dcfa62b89d"
+        },
+        "compiler.stderr": {
+          "path": "verification/faltings-full-fibre-euler-weighted-repair1912-1/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "attempt": "faltings-full-fibre-euler-weighted-repair1912-audit",
+      "source": "Verification/OriginalVerticalFibreEulerWeightedAudit.lean",
+      "completed": "2026-10-16T19:14:23.489656+00:00",
+      "passed": true,
+      "setup_stderr": "Retained replayed linter warnings from existing dependencies; compiler stderr is empty.",
+      "setup_warning_locations": [
+        "RequestProject/ClosedImmersion/DerivedAdjunction.lean:40:4: try 'simp' instead of 'simpa'",
+        "RequestProject/ClosedImmersion/DerivedAdjunction.lean:44:4: try 'simp' instead of 'simpa'",
+        "RequestProject/ClosedImmersion/RestrictionPushforward.lean:29:52: This simp argument is unused:",
+        "RequestProject/ClosedImmersion/CoherenceDescent.lean:40:0: automatically included section variable(s) unused in theorem `SheafOfModules.IsFinitePresentation.of_coversTop`:",
+        "RequestProject/ProjectiveTwists/CoordinateRatios.lean:53:35: unused variable `hk`",
+        "RequestProject/TwistGeneration/FiniteDenominatorGluingCore.lean:68:45: unused variable `hV`",
+        "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean:42:41: unused variable `hWV`",
+        "RequestProject/Faltings/Calculus/ClosedImmersionStalkKernel.lean:74:4: try 'simp' instead of 'simpa'"
+      ],
+      "evidence": {
+        "TERMINAL.json": {
+          "path": "verification/faltings-full-fibre-euler-weighted-repair1912-audit/TERMINAL.json",
+          "sha256": "eb34dfcd0675a50c4b327da0a24b23fd4b1bb0cd97f074ac5869ed244b48478d"
+        },
+        "setup.log": {
+          "path": "verification/faltings-full-fibre-euler-weighted-repair1912-audit/setup.log",
+          "sha256": "9cf5ed04b4c8b1152b2dd4021a6b56bd69f40830c2d8d1e3c00b2ca0dd4f5b78"
+        },
+        "setup.stderr": {
+          "path": "verification/faltings-full-fibre-euler-weighted-repair1912-audit/setup.stderr",
+          "sha256": "d664fa362049c970f556e86b5a88554ffbcc1ea0e942c1e9867f8cdef119c0ee"
+        },
+        "ACTUAL_IMPORT_ARTIFACTS.json": {
+          "path": "verification/faltings-full-fibre-euler-weighted-repair1912-audit/ACTUAL_IMPORT_ARTIFACTS.json",
+          "sha256": "aedfe8882964f8e784f25db67afba96a6d7701d7e44d17465f4f6d396b479640"
+        },
+        "compiler.log": {
+          "path": "verification/faltings-full-fibre-euler-weighted-repair1912-audit/compiler.log",
+          "sha256": "b45855600382190f7bdaabc30b9e5b09f081adcfe161beea98aae9bb606d6255"
+        },
+        "compiler.stderr": {
+          "path": "verification/faltings-full-fibre-euler-weighted-repair1912-audit/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "audit_validation": {
+    "path": "preparation/verify-full-fibre-euler-weighted-repair-20261016T1912/AUDIT_VALIDATION.json",
+    "sha256": "b898bc76dda5f47132775fb614e43883513c28471de16a251053274819094d27",
+    "bytes": 1013
+  },
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.verticalFibre_cohomology_finite_over_residueField",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalFiniteField_sixTerm_eulerRank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_sections_finrank_eq_sum_localLength_mul_surfaceResidue_finrank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalVerticalFibre_horizontalInsertion_euler_eq_weightedIntersection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "gate_terminal": {
+    "path": "preparation/verify-full-fibre-euler-weighted-repair-20261016T1912/PROOF_GATE_TERMINAL.json",
+    "sha256": "cbede7159d8a0f3d9913b66b8c2782f607e355a3692b93c8ca4e60cf470f0976",
+    "bytes": 5043
+  },
+  "postcheck": {
+    "path": "preparation/verify-full-fibre-euler-weighted-repair-20261016T1912/PROOF_POSTCHECK.json",
+    "sha256": "ab5d241ab1e3a4f5a7c2fdaf8e60259b8aa181a7273217ee8f9020edd19a1b9d",
+    "bytes": 257
+  },
+  "handoff": {
+    "path": "preparation/verify-full-fibre-euler-weighted-repair-20261016T1912/ACCEPTED_HANDOFF.json",
+    "sha256": "02b851112d7f4f431a609154aeb0e0f77a38640cda06eea10c7d96f907e3b583",
+    "bytes": 73669
+  },
+  "binding": {
+    "path": "preparation/verify-full-fibre-euler-weighted-repair-20261016T1912/PROOF_BINDING_CANDIDATE.json",
+    "sha256": "4d4aa8b158aea66a9cf2e18455f24d041c3c1e4a1c6789ff30dd4b130ab45675",
+    "bytes": 59252
+  },
+  "source_closure_binding": {
+    "path": "preparation/verify-full-fibre-euler-weighted-repair-20261016T1912/SOURCE_CLOSURE_SUCCESSOR.json",
+    "sha256": "0ae7345093ae58342c7e65b4c3880b81aa35124003076999d686c6fee229874d",
+    "bytes": 57442
+  },
+  "source_closure_comparison": {
+    "bound_sources": 192,
+    "retained_remote_identical": 190,
+    "active_project_closure": 182,
+    "active_retained_remote_identical": 180,
+    "accepted_dependency_receipts_rehashed": 180,
+    "dependency_receipt_manifest_sha256": "5e6f8d38503d11a3fd141606f94674426c75a38ea98fb88f5895e3027652f98c",
+    "dependency_receipt_manifest_location": "actual_accepted_dependencies in the pinned accepted handoff",
+    "comparison": {
+      "path": "preparation/publish-full-fibre-euler-weighted-20261016T1915/SOURCE_CLOSURE_COMPARISON.json",
+      "sha256": "1f80cc48f06effc1b0690a2095a3041f9c264de7f9324096e7817280418b28dd",
+      "bytes": 164250
+    }
+  },
+  "failure_chain": {
+    "gate_control": {
+      "path": "preparation/verify-full-fibre-euler-weighted-20261016T1907/PROOF_GATE_CONTROL.json",
+      "sha256": "3c8440c520b37fb4c162f1f770eb67d097b51603d8abec3842acff83d969dcc6"
+    },
+    "gate_terminal": {
+      "path": "preparation/verify-full-fibre-euler-weighted-20261016T1907/PROOF_GATE_TERMINAL.json",
+      "sha256": "89353ee795e445efb7e6509f3236f269e123b7ce8b7de2ad0f3a6fcd348fb8a4"
+    },
+    "postcheck": {
+      "path": "preparation/verify-full-fibre-euler-weighted-20261016T1907/PROOF_POSTCHECK.json",
+      "sha256": "a6082918218e90859d28ee39a466296100d90a9abdf773ecaa3af2031016b9a1"
+    },
+    "original_source": {
+      "path": "preparation/review-full-fibre-euler-weighted-20261016T1901/candidate.lean",
+      "sha256": "0efc756f816f5be77addb13097d6e7391c9bf5fbab1cf9eeefe2d3ecfaceaa09"
+    },
+    "original_audit": {
+      "path": "preparation/review-full-fibre-euler-weighted-20261016T1901/audit.lean",
+      "sha256": "195235200cc82b8474b3f36c32e65349dd6746d15c1a56e5bdc38a07c181042c"
+    },
+    "failed_source_archive": {
+      "path": "preparation/verify-full-fibre-euler-weighted-repair-20261016T1912/FAILED_SOURCE.lean.txt",
+      "sha256": "0efc756f816f5be77addb13097d6e7391c9bf5fbab1cf9eeefe2d3ecfaceaa09"
+    },
+    "execution": {
+      "TERMINAL.json": {
+        "path": "verification/faltings-full-fibre-euler-weighted1907-1/TERMINAL.json",
+        "sha256": "58df6c181acb44f22a28e9e96b757793bc93aba257b75d971b397f3edce1b5e2"
+      },
+      "setup.log": {
+        "path": "verification/faltings-full-fibre-euler-weighted1907-1/setup.log",
+        "sha256": "eff5ed8041761bde8641aeef641c3f19e177e8baf63ceb6c524bda6befca1524"
+      },
+      "setup.stderr": {
+        "path": "verification/faltings-full-fibre-euler-weighted1907-1/setup.stderr",
+        "sha256": "1302e3600dd68b540dea1883ea44386063268a6bc96512a52746860381f4a3cc"
+      },
+      "ACTUAL_IMPORT_ARTIFACTS.json": {
+        "path": "verification/faltings-full-fibre-euler-weighted1907-1/ACTUAL_IMPORT_ARTIFACTS.json",
+        "sha256": "03fe70a481564715b4edc6d36e731debba91afe5a9a735385dcba5d03fea227f"
+      },
+      "ACTUAL_COMPILER_EXECUTION.json": {
+        "path": "verification/faltings-full-fibre-euler-weighted1907-1/ACTUAL_COMPILER_EXECUTION.json",
+        "sha256": "43b750aec144c790a679dc66cfff8d17d605dbaf280555fc8b36fea76d35ae6e"
+      },
+      "compiler.log": {
+        "path": "verification/faltings-full-fibre-euler-weighted1907-1/compiler.log",
+        "sha256": "a63e2891ab9cfaa9fa1e64e9c44fb4a71b5ef108f46c3c17c1c88e1030bcc56f"
+      },
+      "compiler.stderr": {
+        "path": "verification/faltings-full-fibre-euler-weighted1907-1/compiler.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "partial_artifacts": [
+      {
+        "path": "preparation/verify-full-fibre-euler-weighted-repair-20261016T1912/preserved-failed-artifacts/ir/RequestProject/Faltings/Calculus/OriginalVerticalFibreEulerWeightedCore.setup.json",
+        "sha256": "11c1171dbe36c6ebab2047e9c61ca4354dd623a3c612cf52053c05c0eb8d0536"
+      }
+    ],
+    "accepted_repair_review": {
+      "path": "preparation/review-full-fibre-euler-weighted-repair-20261016T1910/SOURCE_REPAIR_REVIEW.json",
+      "sha256": "47e99f1a80afc5a6335af3c915abdbd8c3e1fbc281f7d31e6cc92c671ac439bb"
+    },
+    "repair_diff": {
+      "path": "preparation/review-full-fibre-euler-weighted-repair-20261016T1910/candidate.diff",
+      "sha256": "2120210cd8074ecbc5dac5c14f0b0f895f4a3a9780a3352a39e161da9c1fa80b"
+    },
+    "failure_reason": "The quotient-H0 equivalence had the native baseHom(a≫p) target Module instance; simp did not rewrite this hidden instance to baseHomπ. The minimal repair transports its explicit dependent type by Eq.mp along the already proved actual over-base morphism equality. No assumption, scalar action, import or heartbeat changed."
+  },
+  "toolchain_pins": {
+    "lean_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+    "lake_sha256": "a608ff084d7e2af228b92a29d7c2fd083ba0580e46889175ec74a81678c98359",
+    "official_manifest_sha256": "0aa0968dda4ebd0a3d47c86c7c57fe83a34d852237264698a90bfbb2095c6275",
+    "configs": {
+      "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+      "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+    }
+  },
+  "allocation_provenance": {
+    "helper": {
+      "path": "preparation/verify-full-fibre-euler-weighted-repair-20261016T1912/capacity_successor.py",
+      "sha256": "75beeb4230910c29afd0aae2c8008d680ccbee598ce762f0baf791cc7a715645"
+    },
+    "ledger": {
+      "path": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261016T1901.json",
+      "sha256": "42d26c864765b1388d0dcf3228be89dc36a68230cd7a074af4e425a5ed86f0f3"
+    },
+    "capacity_reconciliation": {
+      "path": "/workspace/scratch/cbb599bc73b9/F_CAPACITY_EXPANSION_RECONCILIATION_20261016T1901.json",
+      "sha256": "41c3b489a139776f69be04593b89561f01713c0236cbde73ddffd97d09c18f73"
+    },
+    "origin": 524529664,
+    "gate_cap": 33554432,
+    "F_cap": 603979776,
+    "reserve": 268435456,
+    "terminal": {
+      "captured": "2026-10-16T19:14:24.493105+00:00",
+      "ledger": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261016T1901.json",
+      "ledger_sha256": "42d26c864765b1388d0dcf3228be89dc36a68230cd7a074af4e425a5ed86f0f3",
+      "F_actual_used": 544604160,
+      "F_remaining": 59375616,
+      "other_frozen_remaining": 552513536,
+      "free_bytes": 6086660096,
+      "required_free_bytes": 880324608,
+      "projected_reserve": 5474770944,
+      "reserve_floor": 268435456,
+      "allowed": true,
+      "charged_paths": 4825,
+      "gate_phase": "receipt-persisted",
+      "gate_allocation_delta": 20074496
+    },
+    "history": "Original32MiB cumulative gate unchanged, including failed source/setup and preservation. Parent separately authorized immutable F512→576MiB ledger; old ledger, all actual use, all other lane caps/credits and conservative M doublecharge remain preserved. Tenth publication fully charged."
+  },
+  "checks": {
+    "producer_compiler_exit": 0,
+    "audit_compiler_exit": 0,
+    "compiler_stderr_empty": true,
+    "setup_stderr_empty": false,
+    "setup_warning": "Replayed linter warnings from retained dependencies, with exact warning locations in the execution records.",
+    "audit_report_count": 4,
+    "sorryAx": false
+  },
+  "qualification": "Full-fibre actual restriction-kernel Euler increment equals the complete finite nonreduced weighted intersection sum. Kernel Cartier-twist identification, individual-component zero/cycle comparison, curve RR/adjunction, global arithmetic RR and analytic constructions remain open. No whole-branch build or CI acceptance is supplied.",
+  "excluded": "Compiled artifacts, secrets, failed proof candidates, unrelated source changes, aggregate facades and new compatibility files."
+}

@@ -1,3 +1,15 @@
+# Current update: 2026-10-16 19:18 UTC
+
+The [checked full-fibre Euler weighted-intersection identity](Faltings/ORIGINAL_VERTICAL_FIBRE_EULER_WEIGHTED_CHECKED_2026-10-16.md) proves `χκ(v)(L) − χκ(v)(kernel of the actual restriction unit) = integer(toNat(complete nonreduced local weighted sum))` for genuine locally rank-one `L` on the full scheme-theoretic vertical fibre `X_v`. The actual `a : W = E_v → X_v` is proved closed and exactly over the base, aligning the coordinate scalar actions. The weighted extended-natural sum equals a finite coordinate-algebra finrank, so the conversion to an integer loses no multiplicity.
+
+The same-scheme Euler/global-sum join is now closed on the full fibre. It is obtained by a new full-fibre Euler proof, without identifying `W` with the earlier individual-component zero scheme. Both H1 terms remain; properness constructs the finite affine atlas from local rank one, and the canonical exact row derives kernel H0/H1 finiteness. Only the finite supported quotient has vanishing H1. No fibre H2-vanishing or kernel-line premise is added.
+
+One checked producer and its exact four-report audit form this checkpoint. The initial hidden-Algebra rewrite failure is retained; the minimal repair transports the dependent quotient-H0 type along the proved over-base equality without changing native actions. Identifying the restriction kernel with the intended Cartier/invertible twist, the separate individual-component cycle/zero-scheme comparison, component curve-RR and adjunction, principal-divisor/global RR assembly, intrinsic constant-field degrees, higher vanishing and actual determinant/analytic metrics remain open. The blocked vanishing route and earlier uncompiled compatibility facade are unchanged.
+
+The previous register follows byte-for-byte. Its full-fibre Euler-join gap is superseded only in the precise scope above. No whole-branch build or CI pass is claimed.
+
+---
+
 # Current update: 2026-10-16 18:59 UTC
 
 The [checked nonreduced global weighted sum](Faltings/ORIGINAL_MEETING_GLOBAL_WEIGHTED_SUM_CHECKED_2026-10-16.md) proves that the independent `κ(v)`-dimension of `Γ(W,O_W)` equals the sum over all actual meeting points of original surface local intersection lengths times original surface residue-field degrees. Here `W` is the horizontal Cartier scheme meeting the full vertical fibre. The Artinian section ring is decomposed into all localizations, then identified with actual stalks; literal germ-map base-field linearity is proved. Nilpotents and all support points are retained, with no reducedness or singleton-support assumption.
