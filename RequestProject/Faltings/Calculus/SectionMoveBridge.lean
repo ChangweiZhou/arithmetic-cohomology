@@ -45,7 +45,9 @@ noncomputable section
 
 namespace ArithCoh.Faltings.Calculus
 
-variable {D : Type} [AddCommGroup D]
+universe u
+
+variable {D : Type u} [AddCommGroup D]
 
 /-- Precise geometric input for the section move (Faltings 1984, p. 406).
     - `sect`: the divisor s(B) for a section s : B → X.

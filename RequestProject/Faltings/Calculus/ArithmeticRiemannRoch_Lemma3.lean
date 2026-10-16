@@ -15,7 +15,9 @@ noncomputable section
 
 namespace ArithCoh.Faltings.Calculus
 
-variable {D : Type} [AddCommGroup D]
+universe u
+
+variable {D : Type u} [AddCommGroup D]
 
 /-- If `χ` and the RHS change by the same amount, the defect is preserved. -/
 public theorem defect_invariant_of_match (R : RRData D) (d e : D)
@@ -64,5 +66,36 @@ public theorem defect_invariant_comp (R : RRData D) (C : FibreComponentData R)
 public theorem defect_invariant_fibre (R : RRData D) (F : FibreMoveData R)
     (d : D) (n : ℤ) : defect R (d + n • F.fibre) = defect R d :=
   defect_invariant_of_match R d (n • F.fibre) (F.match_fibre d n)
+
+/-- The defect is infinite-fibre-move invariant (real coefficients). -/
+public theorem defect_invariant_inf (R : RRData D) (M : InfFibreMoveData R)
+    (d : D) (r : ℝ) : defect R (d + M.infFibre r) = defect R d :=
+  defect_invariant_of_match R d (M.infFibre r) (M.match_inf d r)
+
+/-- Inverse section move: invariance under `d ↦ d − sect`.
+    From the forward invariance applied at `d − sect`. -/
+public theorem defect_invariant_section_inv (R : RRData D)
+    (S : SectionMoveData R) (d : D) :
+    defect R (d - S.sect) = defect R d := by
+  have h := defect_invariant_section R S (d - S.sect)
+  rw [show (d - S.sect) + S.sect = d from sub_add_cancel d S.sect] at h
+  exact h.symm
+
+/-- Inverse fibre-component move: invariance under `d ↦ d − comp`. -/
+public theorem defect_invariant_comp_inv (R : RRData D)
+    (C : FibreComponentData R) (d : D) :
+    defect R (d - C.comp) = defect R d := by
+  have h := defect_invariant_comp R C (d - C.comp)
+  rw [show (d - C.comp) + C.comp = d from sub_add_cancel d C.comp] at h
+  exact h.symm
+
+/-- Inverse infinite-fibre move: invariance under `d ↦ d − infFibre r`. -/
+public theorem defect_invariant_inf_inv (R : RRData D)
+    (M : InfFibreMoveData R) (d : D) (r : ℝ) :
+    defect R (d - M.infFibre r) = defect R d := by
+  have h := defect_invariant_inf R M (d - M.infFibre r) r
+  rw [show (d - M.infFibre r) + M.infFibre r = d from
+    sub_add_cancel d (M.infFibre r)] at h
+  exact h.symm
 
 end ArithCoh.Faltings.Calculus

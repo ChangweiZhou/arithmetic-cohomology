@@ -35,7 +35,9 @@ noncomputable section
 
 namespace ArithCoh.Faltings.Calculus
 
-variable {D : Type} [AddCommGroup D]
+universe u
+
+variable {D : Type u} [AddCommGroup D]
 
 /-- Geometric input for a fibre component.
 

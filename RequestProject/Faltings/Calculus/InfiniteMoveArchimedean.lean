@@ -55,12 +55,19 @@ open ArithCoh.Faltings
 variable {K : Type*} [Field K] [NumberField K]
 variable {Prime : Type*} [DecidableEq Prime]
 
-/-- The single-place infinite fibre divisor, as an `includeInfinite`. -/
-private def singleInfFibre
+/-- The single-place infinite fibre divisor, as an `includeInfinite`.
+    Public so downstream bridges can identify it with `infiniteFibre`. -/
+public def singleInfFibre
     (v : NumberField.InfinitePlace K) (r : ℝ) :
     FormalArakelovDivisor Prime (NumberField.InfinitePlace K) :=
   includeInfinite Prime (NumberField.InfinitePlace K)
     (fun w => if w = v then r else 0)
+
+/-- `singleInfFibre` is the `infiniteFibre` symbol (definitional). -/
+public theorem singleInfFibre_eq_infiniteFibre
+    (v : NumberField.InfinitePlace K) (r : ℝ) :
+    singleInfFibre (Prime := Prime) (K := K) v r
+      = infiniteFibre Prime (NumberField.InfinitePlace K) v r := rfl
 
 /-- The archimedean mass of a single-place fibre coefficient. -/
 theorem archFibreMass_single

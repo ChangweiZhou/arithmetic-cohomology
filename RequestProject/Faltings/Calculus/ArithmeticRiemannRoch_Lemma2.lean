@@ -15,7 +15,9 @@ noncomputable section
 
 namespace ArithCoh.Faltings.Calculus
 
-variable {D : Type} [AddCommGroup D]
+universe u
+
+variable {D : Type u} [AddCommGroup D]
 
 /-- General bilinear expansion of the RHS change. -/
 public theorem rhs_change_eq (R : RRData D) (d e : D) :
