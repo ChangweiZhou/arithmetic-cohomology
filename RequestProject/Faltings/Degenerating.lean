@@ -26,6 +26,7 @@ geometry on degenerating curves" (J. reine angew. Math. 771 (2021), 65–84):
 * `DefectBridge`: homogeneity of the non-loglog part (proved), fiberwise
   bridge to `MetricRelations.delta` (named, but REDUCED to the checkable
   `rel_F` hypothesis via `fiberDeltaBridge_of_relF`), loglog-defect
-  unification (proved via `loglog_absorbed_in_defect`), and the honest
-  open-items ledger (`faltingsDefectOpenItems`, `defectObligations_status`).
+  identification (proved via `loglog_identified_in_defect` and
+  `loglog_dominated_by_linear`), and the honest open-items ledger
+  (`faltingsDefectOpenItems`, `defectObligations_status`).
 -/

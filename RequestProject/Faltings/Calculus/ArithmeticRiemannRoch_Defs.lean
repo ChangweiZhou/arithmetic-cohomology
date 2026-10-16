@@ -52,7 +52,10 @@ public structure SectionMoveData {D : Type u} [AddCommGroup D] (R : RRData D) wh
     R.chi (d + sect) - R.chi d = R.ipair (d + sect) sect
 
 /-- Fibre-component move (Riemann–Roch for curves + adjunction on `C`):
-    `chi_change` is the paper's `log(q_v)(deg((D+C)|_C) + 1 − g(C))`;
+    with the **Arakelov** pairing (which for vertical components already
+    contains the `log(q_v)` factor), `chi_change` is
+    `((D+C), C) + log(q_v) * (1 − g(C))` — the curve-RR increment, where
+    `((D+C), C)` is the Arakelov degree of `(D+C)|_C`;
     `bridge` equates it with `½(C, 2D + C − ω)`. -/
 public structure FibreComponentData {D : Type u} [AddCommGroup D] (R : RRData D) where
   comp : D
@@ -60,9 +63,9 @@ public structure FibreComponentData {D : Type u} [AddCommGroup D] (R : RRData D)
   logqv : ℝ
   chi_change : ∀ d : D,
     R.chi (d + comp) - R.chi d
-      = logqv * (R.ipair (d + comp) comp + 1 - genus)
+      = R.ipair (d + comp) comp + logqv * (1 - genus)
   bridge : ∀ d : D,
-    logqv * (R.ipair (d + comp) comp + 1 - genus)
+    R.ipair (d + comp) comp + logqv * (1 - genus)
       = 1 / 2 * R.ipair comp (d + d + comp - R.omega)
 
 /-- Fibre-multiple move ("easy to check (Riemann-Roch for curves)"). -/

@@ -99,31 +99,46 @@ public def thm7GraphPart {V E : Type*} [Fintype V] [Fintype E]
     + ∑ e, s e
     + ((inp.genusTotal : ℝ) - 1) / (3 * inp.genusTotal) * ∑ e, (inp.weight e)^2 * s e
 
-/-- Unification of the loglog period term with defect bookkeeping
-(ledger item 3): the `−6·log|det Y|` term is absorbed into a bounded
-remainder. Concretely, `δ(C_s)` exceeds the graph part of the RHS by at
-most a bounded amount below — the loglog singularity does not contribute
-any unbounded defect. PROVED from `Theorem7Data` + `LogLogDominated`. -/
-public theorem loglog_absorbed_in_defect {V E : Type*} [Fintype V] [Fintype E]
+/-- Exact identification of the loglog period term with defect bookkeeping
+(ledger item 3, corrected): the `−6·log|det Y|` term is EXACTLY IDENTIFIED,
+not "absorbed into a bounded remainder" — a uniform bound on
+`δ(C_s) − thm7GraphPart` is FALSE in general, since the loglog term grows
+like `−log s` (unbounded below). What IS uniform is the defect after adding
+the loglog term back: `δ(C_s) + 6·log|det Y|` exceeds the graph part by at
+most a UNIFORM bounded amount below. PROVED from `Theorem7Data` alone. -/
+public theorem loglog_identified_in_defect {V E : Type*} [Fintype V] [Fintype E]
     [DecidableEq V] [DecidableEq E] (inp : DegenerationInput V E)
     (gd : GraphGreenData inp) (d : FaltingsDeltaData inp)
-    (t7 : Theorem7Data inp gd d) (lld : LogLogDominated inp d)
-    (s : E → ℝ) (hs : ∀ e, 2 ≤ s e) :
-    ∃ C, d.deltaOf s ≥ thm7GraphPart inp gd s - C := by
-  obtain ⟨C, hC0, hC⟩ := t7.bound
-  obtain ⟨C4, h4⟩ := lld.bound
+    (t7 : Theorem7Data inp gd d) :
+    ∃ C, ∀ s : E → ℝ, (∀ e, 2 ≤ s e) →
+      d.deltaOf s + 6 * d.logDetY s ≥ thm7GraphPart inp gd s - C := by
+  obtain ⟨C, -, hC⟩ := t7.bound
+  refine ⟨C, fun s hs => ?_⟩
   have habs := hC s hs
   rw [abs_le] at habs
   obtain ⟨hlo, -⟩ := habs
-  have h4s := h4 s hs
   have hdecomp : thm7RHS inp gd d s
       = -6 * d.logDetY s + thm7GraphPart inp gd s := by
     unfold thm7RHS thm7GraphPart
     ring
-  refine ⟨C + C4 + (1 / 2) * ∑ e, s e, ?_⟩
-  have hS1 : (0 : ℝ) ≤ ∑ e, s e :=
-    Finset.sum_nonneg (fun e _ => le_trans (by norm_num) (hs e))
-  linarith [hlo, h4s, hdecomp, hS1]
+  linarith [hlo, hdecomp]
+
+/-- Domination of the loglog term by the linear `s_e` terms: `δ(C_s)`
+exceeds the graph part minus half the sum of the degeneration parameters,
+up to a UNIFORM constant. PROVED from `loglog_identified_in_defect` plus
+`LogLogDominated` (the paper's p.83 domination estimate). -/
+public theorem loglog_dominated_by_linear {V E : Type*} [Fintype V] [Fintype E]
+    [DecidableEq V] [DecidableEq E] (inp : DegenerationInput V E)
+    (gd : GraphGreenData inp) (d : FaltingsDeltaData inp)
+    (t7 : Theorem7Data inp gd d) (lld : LogLogDominated inp d) :
+    ∃ C', ∀ s : E → ℝ, (∀ e, 2 ≤ s e) →
+      d.deltaOf s ≥ thm7GraphPart inp gd s - (1 / 2) * ∑ e, s e - C' := by
+  obtain ⟨C, hC⟩ := loglog_identified_in_defect inp gd d t7
+  obtain ⟨C4, h4⟩ := lld.bound
+  refine ⟨C + C4, fun s hs => ?_⟩
+  have hCs := hC s hs
+  have h4s := h4 s hs
+  linarith
 
 /-- Status of the four ledger obligations, as precise mathematical statements.
 Items 1 and 3 are discharged by the proved theorems above; items 2 and 4
@@ -135,25 +150,34 @@ public theorem defectObligations_status {V E : Type*} [Fintype V] [Fintype E]
     (∀ (fiberData : (E → ℝ) → MetricRelations),
       (∀ s, (fiberData s).hF = d.deltaOf s / 4 + (fiberData s).hTheta) →
       Nonempty (FiberDeltaBridge inp d))
-    ∧ -- Obligation 3: loglog term absorbed given the analytic inputs
+    ∧ -- Obligation 3a: loglog term exactly identified — uniform in `s`,
+      -- needs only Theorem7Data
+    (∀ (gd : GraphGreenData inp) (_ : Theorem7Data inp gd d),
+      ∃ C, ∀ s : E → ℝ, (∀ e, 2 ≤ s e) →
+        d.deltaOf s + 6 * d.logDetY s ≥ thm7GraphPart inp gd s - C)
+    ∧ -- Obligation 3b: domination by the linear `s_e` terms — uniform in
+      -- `s`, needs Theorem7Data + LogLogDominated
     (∀ (gd : GraphGreenData inp) (_ : Theorem7Data inp gd d)
-      (_ : LogLogDominated inp d) (s : E → ℝ), (∀ e, 2 ≤ s e) →
-      ∃ C, d.deltaOf s ≥ thm7GraphPart inp gd s - C) := by
-  constructor
+      (_ : LogLogDominated inp d),
+      ∃ C', ∀ s : E → ℝ, (∀ e, 2 ≤ s e) →
+        d.deltaOf s ≥ thm7GraphPart inp gd s - (1 / 2) * ∑ e, s e - C') := by
+  refine ⟨?_, ?_, ?_⟩
   · intro fiberData hrel
     exact ⟨fiberDeltaBridge_of_relF inp d fiberData hrel⟩
-  · intro gd t7 lld s hs
-    exact loglog_absorbed_in_defect inp gd d t7 lld s hs
+  · intro gd t7
+    exact loglog_identified_in_defect inp gd d t7
+  · intro gd t7 lld
+    exact loglog_dominated_by_linear inp gd d t7 lld
 
 /-- Honest ledger of what remains open for frontier #4 after this paper's
 contribution. Items 1 and 3 now have proved conditional dischargers
-(`fiberDeltaBridge_of_relF`, `loglog_absorbed_in_defect`,
-`defectObligations_status`); items 2 and 4 name the precise missing
-analysis. -/
+(`fiberDeltaBridge_of_relF`, `loglog_identified_in_defect`,
+`loglog_dominated_by_linear`, `defectObligations_status`); items 2 and 4
+name the precise missing analysis. -/
 public def faltingsDefectOpenItems : List String :=
   [ "Fiberwise identification of the paper's δ(C_s) with MetricRelations.delta: REDUCED to verifying rel_F on each fiber (fiberDeltaBridge_of_relF)"
   , "Exact Faltings-correction = c_g + shift identification in degenerating families: needs FaltingsMetricComparison (Arakelov↔Faltings metric comparison, not in the 2021 paper)"
-  , "Unifying the loglog period term −6log|det Y| with the ledger's defect bookkeeping: DISCHARGED by loglog_absorbed_in_defect given Theorem7Data + LogLogDominated"
+  , "The −6log|det Y| period term: EXACTLY IDENTIFIED, not absorbed — a uniform bound on δ − graphPart is FALSE (the loglog term grows like −log s, unbounded below). What IS uniform: (i) the defect after adding back 6·logDetY, via loglog_identified_in_defect (needs only Theorem7Data); (ii) domination by the linear s_e terms, via loglog_dominated_by_linear (needs + LogLogDominated)"
   , "Discharging the named analytic inputs: Theorem7Data (§6 asymptotic analysis), Lemma6Data (Zhang [9] metrized-graph analysis), LogLogDominated (period-matrix loglog estimate p.83), GraphGreenData (§5 Green function construction)"
   ]
 

@@ -38,6 +38,22 @@ The analytic construction of the Green function from the Laplacian
 resolvent remains a named hypothesis (as in `M5ArakelovGreenData`); what is
 new here is that the *identifications* carry precise mathematical content
 rather than being left implicit.
+
+**Divisor-dependence fix (2026-10-16).** An earlier version of this file
+stated `fibScale_green : dd.fibScale D P = Real.exp (-(green P P))`, which
+makes the fibre metric *independent of the divisor* `D`. Combined with
+`residueNorm_unique` (`fibScale S.omega P = 1`) that forced
+`green P P = 0` for all points, hence `fibScale D P = 1` for *every*
+divisor — collapsing the divisor dependence that `DetSystem.add_point`
+(Theorem 1(iii)) needs: with `fibScale = 1` the determinant scale becomes
+point-twist invariant. The fix identifies the fibre metric through the
+**Green pairing** `greenPair D P` — the Arakelov intersection of the
+divisor `D` against the point `P`, linear in `D` — so
+`dd.fibScale D P = Real.exp (-(greenPair D P))` is genuinely
+divisor-dependent (`fibScale_add`: multiplicative in `D`). The residue
+normalization `residueNorm_unique` is kept, but is now a proper
+normalization *at the canonical divisor* (it forces
+`greenPair S.omega P = 0`), no longer a global collapse.
 -/
 
 noncomputable section
@@ -60,9 +76,20 @@ variable {dd : DetData Div}
 public structure CanonicalGreenData (dd : DetData Div) where
   green : Div → Div → ℝ
   green_symm : ∀ P Q, dd.isPoint P → dd.isPoint Q → green P Q = green Q P
-  /-- The fibre metric is the Green-function metric. -/
+  /-- The Green pairing: Arakelov intersection of a divisor against a
+      point. This is what makes the fibre metric divisor-dependent. -/
+  greenPair : Div → Div → ℝ
+  /-- The pairing is linear in the divisor. -/
+  greenPair_add : ∀ D1 D2 P, greenPair (D1 + D2) P
+    = greenPair D1 P + greenPair D2 P
+  /-- On point–point pairs it agrees with the Green function. -/
+  greenPair_point : ∀ P Q, dd.isPoint P → dd.isPoint Q →
+    greenPair P Q = green P Q
+  /-- The fibre metric is the Green-pairing metric. It depends on the
+      divisor `D` through `greenPair` — this divisor dependence is what
+      Theorem 1(iii) (`DetSystem.add_point`) needs. -/
   fibScale_green : ∀ D P, dd.isPoint P →
-    dd.fibScale D P = Real.exp (-(green P P))
+    dd.fibScale D P = Real.exp (-(greenPair D P))
   /-- Integration against the canonical probability measure. -/
   mean : (Div → ℝ) → ℝ
   mean_one : mean (fun _ => 1) = 1
@@ -72,11 +99,20 @@ public structure CanonicalGreenData (dd : DetData Div) where
       as *the* canonical measure (cf. `M5ArakelovGreenData.green_mean_zero`). -/
   green_mean_zero : ∀ P, dd.isPoint P → mean (green P ·) = 0
 
-/-- The Green-function metric is positive on points (from `fibScale_pos`). -/
+/-- The Green-pairing metric on points. -/
 public theorem CanonicalGreenData.fibScale_eq_exp_neg
     (cg : CanonicalGreenData dd) (D P : Div) (hP : dd.isPoint P) :
-    dd.fibScale D P = Real.exp (-(cg.green P P)) :=
+    dd.fibScale D P = Real.exp (-(cg.greenPair D P)) :=
   cg.fibScale_green D P hP
+
+/-- The fibre metric is genuinely divisor-dependent: it is multiplicative
+    in the divisor. This is the content Theorem 1(iii) needs — the
+    determinant scale is *not* point-twist invariant. -/
+public theorem CanonicalGreenData.fibScale_add
+    (cg : CanonicalGreenData dd) (D1 D2 P : Div) (hP : dd.isPoint P) :
+    dd.fibScale (D1 + D2) P = dd.fibScale D1 P * dd.fibScale D2 P := by
+  rw [cg.fibScale_green (D1 + D2) P hP, cg.fibScale_green D1 P hP,
+    cg.fibScale_green D2 P hP, cg.greenPair_add, neg_add, Real.exp_add]
 
 /-- The intrinsic residue norm.
 
@@ -102,6 +138,20 @@ public theorem residueNorm_unique (r : ResidueNormData S dd)
     (P : Div) (hP : dd.isPoint P) :
     dd.fibScale S.omega P = 1 := by
   rw [r.fibScale_omega P hP, r.residue_isometry P hP]
+
+/-- The residue normalization is a proper normalization *at the canonical
+    divisor*: it pins the Green pairing at `ω` to zero on points. This is
+    the residue-normalization content — it no longer collapses the fibre
+    metric globally, because `fibScale` depends on `D` through
+    `greenPair`. -/
+public theorem CanonicalGreenData.greenPair_omega
+    (cg : CanonicalGreenData dd) (r : ResidueNormData S dd)
+    (P : Div) (hP : dd.isPoint P) : cg.greenPair S.omega P = 0 := by
+  have h1 := cg.fibScale_green S.omega P hP
+  have h2 := residueNorm_unique S r P hP
+  rw [h2, ← Real.exp_zero] at h1
+  have h3 : -(cg.greenPair S.omega P) = 0 := Real.exp_injective h1.symm
+  exact neg_eq_zero.mp h3
 
 /-- Comparison with the actual determinant-cohomology line.
 
