@@ -1,0 +1,233 @@
+{
+  "schema": "faltings.finite_local_algebra_length_checked.v1",
+  "parent": "c4ec46f3b39150743d0173c93e13716a688756f7",
+  "base_tree": "4170b9b83b4ab91a021b6c3bc420f3a0324d4c6e",
+  "public_endpoint": "ArithCoh.Faltings.Calculus.finiteLocalAlgebra_finrank_eq_length_mul_residue_finrank",
+  "mathematical_result": "For a finite-dimensional commutative local k-algebra B over any field k, the ENat-valued k-dimension of B equals Module.length B B multiplied by the k-dimension of the actual residue field IsLocalRing.ResidueField B.",
+  "assumptions": [
+    "Field k",
+    "CommRing B",
+    "IsLocalRing B",
+    "Algebra k B",
+    "Module.Finite k B"
+  ],
+  "scope": [
+    "One public concrete theorem; one private IsFiniteLength induction helper.",
+    "Simple factors use the actual quotient by B maximalIdeal, with inherited k-action.",
+    "No finiteness-of-the-field hypothesis, no surface-stalk algebra assumption, no singleton support or global-sections/stalk identification.",
+    "No extra project imports or transferred donors; four exact official owners, actual own-header import qualification passed."
+  ],
+  "remaining_geometric_joins": [
+    "Install the actual kappa(v)-action on the finite horizontal–vertical meeting stalk.",
+    "Identify the original surface quotient length with its equivalent meeting-stalk self-length, preserving the actual surface action.",
+    "Identify the meeting-stalk residue field and its kappa(v)-scalar action with the existing surface residue-field degree.",
+    "For a global finite zero scheme, prove actual support decomposition or an explicitly justified singleton-support sections-to-stalk identification; finiteness alone is insufficient."
+  ],
+  "source": {
+    "path": "RequestProject/Faltings/Calculus/FiniteLocalAlgebraLengthCore.lean",
+    "sha256": "cd72bb806097e228e88a31d0502106981107864ba87b9ac7f1695ae674262816",
+    "bytes": 3194
+  },
+  "audit_source": {
+    "path": "Verification/FiniteLocalAlgebraLengthAudit.lean",
+    "sha256": "3df7d0ed66ac2ba043aca4036f8aa682450156c97d0ced371d0c85e101fbc39f",
+    "bytes": 297
+  },
+  "accepted_receipt": {
+    "path": "verification/accepted-families/RequestProject.Faltings.Calculus.FiniteLocalAlgebraLengthCore.json",
+    "sha256": "3e3e5b45c780c7dc30c1d24cc1bf711cc76f5896b3555af262ff5406d6e8c612",
+    "bytes": 4528
+  },
+  "producer_artifact_pins": {
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FiniteLocalAlgebraLengthCore.olean.private": "6e09a5d78dd8cc06beb1f3c1c7a619aa10ff705d64e9d35ad01590cf33969737",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FiniteLocalAlgebraLengthCore.trace": "a821ecb7cf140b2070ab045bb3349106431a347776cb479004b85485383d56ae",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FiniteLocalAlgebraLengthCore.ir.hash": "773ba016926310b2d616422bc0627d91c178288440e78492ac6b5b3b6cc24a42",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FiniteLocalAlgebraLengthCore.olean": "a2454b2f43be1447b4f6b12d292ef9aae7ad38d17e8da2e6341766dc85ac1abe",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FiniteLocalAlgebraLengthCore.ilean.hash": "176e18335d827834b467ed7d46faad8beea2c7807f1a70215ebc1d835d8fd3bf",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FiniteLocalAlgebraLengthCore.ir": "c593727e8792b6d144b10df4772cacc01a7b19beca6523d0287ebe3584083a0f",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FiniteLocalAlgebraLengthCore.olean.server": "f08756bad9869a9de129ec80e2893ae06b3049c5f06a2d41ec90cf4484af8633",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FiniteLocalAlgebraLengthCore.olean.hash": "e45591cb2bd05aade2ddb9a46d38a4ba9bf0c6ea3ad74ea9520d69deaf261466",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FiniteLocalAlgebraLengthCore.olean.server.hash": "9db7891efbdf5dc9bb003fb86583b9157a9ab42166b1a05123ab7f70dc92a791",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FiniteLocalAlgebraLengthCore.olean.private.hash": "3b2dc6f4a4a119f39812f87d2136651a55825c4d1405608c003f34ac68bff80b",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FiniteLocalAlgebraLengthCore.ilean": "46a813069550d449dcfe5cdc8a7a1f297e78e5402cb4ebff84d2a5d965457a32",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/FiniteLocalAlgebraLengthCore.c.hash": "fb16cd5e2087b8077ecdd6bfdcd5955766af3ba9b9cf6bdbbb6f010e148214d7",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/FiniteLocalAlgebraLengthCore.setup.json": "f19a7054c2f58e931eafe45f19dc96a167bd32de0983316d1acd3f1410799693",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/FiniteLocalAlgebraLengthCore.c": "b253c29d609e692a640c9d06a239f5bb6a266b767a192a64759f015a81e9fd04"
+  },
+  "all_14_artifact_hashes_rechecked": true,
+  "producer_setup_sha256": "e1e6afe5158987dbcba72daf0988bcc62933a5ee27c29677b43f1e9c9c9e026c",
+  "producer_actual_imports_sha256": "c235a32bcc40176e5bca9ab806227a5fdbfe78f6019c1aaf892ae992e3ac6b22",
+  "accepted_executions": [
+    {
+      "attempt": "faltings-finite-local-algebra-length1812-1",
+      "source": "RequestProject/Faltings/Calculus/FiniteLocalAlgebraLengthCore.lean",
+      "completed": "2026-10-16T18:13:50.562841+00:00",
+      "passed": true,
+      "evidence": {
+        "TERMINAL.json": {
+          "path": "verification/faltings-finite-local-algebra-length1812-1/TERMINAL.json",
+          "sha256": "93452022b738c66187fae75dbb22a4167b963c02fb807fb3d4b7c9282ef1cd0d"
+        },
+        "setup.log": {
+          "path": "verification/faltings-finite-local-algebra-length1812-1/setup.log",
+          "sha256": "e1e6afe5158987dbcba72daf0988bcc62933a5ee27c29677b43f1e9c9c9e026c"
+        },
+        "setup.stderr": {
+          "path": "verification/faltings-finite-local-algebra-length1812-1/setup.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "ACTUAL_IMPORT_ARTIFACTS.json": {
+          "path": "verification/faltings-finite-local-algebra-length1812-1/ACTUAL_IMPORT_ARTIFACTS.json",
+          "sha256": "c235a32bcc40176e5bca9ab806227a5fdbfe78f6019c1aaf892ae992e3ac6b22"
+        },
+        "ACTUAL_COMPILER_EXECUTION.json": {
+          "path": "verification/faltings-finite-local-algebra-length1812-1/ACTUAL_COMPILER_EXECUTION.json",
+          "sha256": "c2ec6838bba253ad76c5b5a10d99eec188e973d503d70e07eeb4a235ddae8551"
+        },
+        "compiler.log": {
+          "path": "verification/faltings-finite-local-algebra-length1812-1/compiler.log",
+          "sha256": "b68ed923a9edd76c255ab0781d69423f8f2b926b1e47a840ad67c7367e014f55"
+        },
+        "compiler.stderr": {
+          "path": "verification/faltings-finite-local-algebra-length1812-1/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "attempt": "faltings-finite-local-algebra-length1812-audit",
+      "source": "Verification/FiniteLocalAlgebraLengthAudit.lean",
+      "completed": "2026-10-16T18:13:56.693193+00:00",
+      "passed": true,
+      "evidence": {
+        "TERMINAL.json": {
+          "path": "verification/faltings-finite-local-algebra-length1812-audit/TERMINAL.json",
+          "sha256": "25dd599420cdf5dc7e37b0b65ffa85e2fe882bddf08d279a64eea51c0365bc86"
+        },
+        "setup.log": {
+          "path": "verification/faltings-finite-local-algebra-length1812-audit/setup.log",
+          "sha256": "1773762d127ff215ed4e514086bb6f50f15ddec67b5f0f08d81d69c22038cba1"
+        },
+        "setup.stderr": {
+          "path": "verification/faltings-finite-local-algebra-length1812-audit/setup.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "ACTUAL_IMPORT_ARTIFACTS.json": {
+          "path": "verification/faltings-finite-local-algebra-length1812-audit/ACTUAL_IMPORT_ARTIFACTS.json",
+          "sha256": "bc21bd93f9d74e9856264102b1df091126414418cb9f8d54a8184dfa80f1de36"
+        },
+        "compiler.log": {
+          "path": "verification/faltings-finite-local-algebra-length1812-audit/compiler.log",
+          "sha256": "5a3fb9b41bd798ed6daabe0bac6fb842a4834cff921184d09f4d4ec6510fb8c4"
+        },
+        "compiler.stderr": {
+          "path": "verification/faltings-finite-local-algebra-length1812-audit/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "audit_validation": {
+    "path": "preparation/verify-finite-local-algebra-length-20261016T1812/AUDIT_VALIDATION.json",
+    "sha256": "8a9cc0a84bd8681e28011dc9f4ca9a80408970f1b09ba91ae02494f8a4dfbed8",
+    "bytes": 819
+  },
+  "audit_reports": [
+    {
+      "declaration": "Module.length_eq_add_of_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "isSimpleModule_iff_quot_maximal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Module.length_eq_finrank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.finiteLocalAlgebra_finrank_eq_length_mul_residue_finrank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "gate_terminal": {
+    "path": "preparation/verify-finite-local-algebra-length-20261016T1812/PROOF_GATE_TERMINAL.json",
+    "sha256": "17a87f1cdc9b2b5aa4056082cd26a86d59ab58b469e3230b228a44cf10e352f7",
+    "bytes": 4732
+  },
+  "postcheck": {
+    "path": "preparation/verify-finite-local-algebra-length-20261016T1812/PROOF_POSTCHECK.json",
+    "sha256": "22ba6a0376f7ba6ee66836db234d5874005b26d376f56d9eca03a9b8b083dc77",
+    "bytes": 257
+  },
+  "handoff": {
+    "path": "preparation/verify-finite-local-algebra-length-20261016T1812/ACCEPTED_HANDOFF.json",
+    "sha256": "d3eba7694dd0e1cc6c06ad3623da1015c8ee8428edef962b6eac92b2cdd3b195",
+    "bytes": 10921
+  },
+  "binding": {
+    "path": "preparation/verify-finite-local-algebra-length-20261016T1812/PROOF_BINDING_CANDIDATE.json",
+    "sha256": "b74686291123e3ec6d350d57840b46207cae9be9b6e5e83b2312fd6a0927b003",
+    "bytes": 52805
+  },
+  "source_closure_binding": {
+    "path": "preparation/verify-finite-local-algebra-length-20261016T1812/SOURCE_CLOSURE_BINDING.json",
+    "sha256": "0a37260452eee2a86bd709aa9cf715f1aa6a997ceca1cfadb8e3e931e5bfb55a",
+    "bytes": 50748
+  },
+  "source_closure_comparison": {
+    "bound_sources": 171,
+    "retained_remote_identical": 169,
+    "active_project_closure": 2,
+    "producer_project_dependencies": [],
+    "comparison": {
+      "path": "preparation/publish-finite-local-algebra-length-20261016T1815/SOURCE_CLOSURE_COMPARISON.json",
+      "sha256": "d14c4d68f663a5fa5ebc1a7271aa445d2262383aaa759d6d3cb1c7898a04a014",
+      "bytes": 111807
+    }
+  },
+  "toolchain_pins": {
+    "lean_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+    "lake_sha256": "a608ff084d7e2af228b92a29d7c2fd083ba0580e46889175ec74a81678c98359",
+    "official_manifest_sha256": "0aa0968dda4ebd0a3d47c86c7c57fe83a34d852237264698a90bfbb2095c6275",
+    "configs": {
+      "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+      "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+    }
+  },
+  "allocation_provenance": {
+    "helper": "preparation/verify-finite-local-algebra-length-20261016T1812/capacity_successor.py",
+    "sha256": "ed246838b425c7f41c85830c71be284281b89ee39351d6d802d2ce59e9248314",
+    "origin": 432582656,
+    "gate_cap": 16777216,
+    "F_used_at_terminal": 437415936,
+    "F_remaining_at_terminal": 99454976
+  },
+  "checks": {
+    "first_attempt_passed": true,
+    "producer_compiler_exit": 0,
+    "audit_compiler_exit": 0,
+    "setup_and_compiler_stderr_empty": true,
+    "audit_report_count": 4,
+    "sorryAx": false
+  },
+  "qualification": "Algebraic local length/residue-degree identity only. Actual geometric scalar-compatible quotient/stalk transport, surface-versus-local-algebra length comparison, residue-field matching and global support decomposition remain open. No whole-branch build or CI acceptance is supplied.",
+  "excluded": "Compiled artifacts, secrets, unfinished candidates, unrelated source changes, aggregate facades and new compatibility files."
+}

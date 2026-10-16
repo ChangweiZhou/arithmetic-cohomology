@@ -1,3 +1,15 @@
+# Current update: 2026-10-16 18:17 UTC
+
+The [checked finite-local-algebra formula](Faltings/FINITE_LOCAL_ALGEBRA_LENGTH_CHECKED_2026-10-16.md) proves `(dim_k B : ℕ∞) = length_B(B) * (dim_k (IsLocalRing.ResidueField B) : ℕ∞)` for a finite-dimensional commutative local `k`-algebra over any field. It is proved by finite-length induction, actual simple-factor/residue-field identification and exact-sequence additivity. One producer and its exact four-report audit passed on their first attempt; no project donor is added.
+
+The algebraic length/residue-degree formula is now checked. The earlier local-comparison gap remains at the geometric joins: construct the actual compatible base-residue-field action on the finite meeting quotient/stalk, transport the original surface action and prove equality of surface-module and local-algebra lengths, match the actual residue fields and actions, and prove a support decomposition or justified singleton-support sections-to-stalk comparison. Neither a base-residue-field algebra structure on the original surface stalk nor `Γ(Z,O_Z)` equal to one stalk is assumed.
+
+The previous finite-support restriction-kernel Euler identity remains checked. Its Cartier/inverse-ideal kernel identification, residue/cycle/intersection comparison, principal-divisor and global insertion/RR assembly still need completion. Intrinsic constants and their extension-degree factor, component higher vanishing, geometric adjunction, actual determinant/analytic metric constructions and full arithmetic RR remain open. The earlier uncompiled compatibility facade is unchanged.
+
+The previous register follows byte-for-byte. Earlier broad length-formula gap prose is superseded only for the exact algebraic statement above; no completed geometric intersection comparison, whole-branch build or CI pass is claimed.
+
+---
+
 # Current update: 2026-10-16 18:04 UTC
 
 The [checked actual finite-zero insertion Euler identity](Faltings/ORIGINAL_COMPONENT_FINITE_ZERO_EULER_CHECKED_2026-10-16.md) proves `χκ(v)(L) − χκ(v)(kernel of the actual restriction unit) = dimκ(v) Γ(Z,O_Z)` on the literal original component, for genuine locally rank-one `L` and a closed `Z` finite over the arithmetic base residue field. Both component H1 terms remain. Kernel H0/H1 finiteness is derived from the canonical exact row; no kernel-line assumption or component H1/H2 vanishing is used. Only the finite supported quotient has vanishing H1.
