@@ -1,0 +1,9 @@
+# Checked original Cartier multiplication and tensor-kernel isomorphism
+
+On 2026-10-14, the exact original TwistTensor declaration bodies passed in the narrow TwistTensorCore import context. The actual source remains the kernel of the original Cartier restriction unit, and the coefficient is the original line sheaf N.
+
+The sectionwise formula multiplies the actual ideal section by the actual coefficient section. idealMulKernel_comp_ι proves that its kernel lift composes with the original inclusion to that same multiplication map. Local frame coordinates prove bijectivity on genuine trivializing opens; sheafification yields twistDownTensorIso and twistDownIdealTensorIso. No arbitrary line isomorphism, supplied basis, determinant class or comparison scalar is assumed.
+
+Source SHA256 742329a73b74692a45209b0b88debd4ca3806482ec93dfed167473c7084a2ca9. Actual session60514 checked one producer and ordinary audit5, completing at20:54:16 UTC. All five reports use only propext, Classical.choice and Quot.sound. Own-header qualification rehashed7,752 imports. Exact accepted Mumford SheafTensor, ChartTensorCore and TensorLocalFramesCore families were reused without recompilation; sixteen other identical accepted dependencies were retained. Original source declarations are unchanged; broad unused NormLine/IdealSections imports were removed and the actual tensor-frame core replaces its facade. Historical source-only comments are superseded for this exact checked core by this note.
+
+Next is the original sheafified action compatibility, then the actual normalized double-kernel inclusion exchange, quotient swap, opposite same-total-quotient short exact sequence and literal FE H0 row. The signed EF/FE determinant comparison and S6 common-model/insertion-order comparison remain open. No broad import-facade or whole-branch build is claimed.
