@@ -1,3 +1,15 @@
+# Current update: 2026-10-16 20:24 UTC
+
+The [checked kernel-line/Euler join](Faltings/ORIGINAL_VERTICAL_FIBRE_KERNEL_LINE_EULER_CHECKED_2026-10-16.md) proves that the literal twistDown kernel of L → a_*a^*L is LocallyRankOne and pairs this with its existing complete nonreduced weighted Euler increment on the full vertical fibre. The carrier, adjunction unit and native scalar actions are unchanged; both H1 terms remain. The new line property is derived from the actual meeting ideal and accepted local-frame kernel comparisons.
+
+One new checked producer, its four-report audit and three unchanged accepted donor sources form this checkpoint. The donors provide canonical kernel restriction and local-frame arguments; no tensor-identification owner or substitute implementation enters the active closure. The actual ideal and Euler kernel line-property gaps are now closed.
+
+The next identification remains I_W ⊗ L ≅ ker(L → a_*a^*L), compatible with actual ideal multiplication and kernel inclusion on the same W = E_v and X_v. Tensor identification, positive-twist cancellation and global ideal-pullback gluing are not proved here. No identification with an individual-component insertion carrier is made.
+
+Individual-component zero-scheme/cycle comparison, component curve-RR and adjunction, principal-divisor/global RR, intrinsic constant-field degrees, higher vanishing and actual determinant/analytic metrics remain separate obligations. No full arithmetic RR, whole-branch build or CI pass is claimed. The previous register follows byte-for-byte.
+
+---
+
 # Current update: 2026-10-16 20:12 UTC
 
 The [checked local-frame theorem](Faltings/ORIGINAL_HORIZONTAL_MEETING_LOCAL_FRAMES_CHECKED_2026-10-16.md) proves LocallyRankOne for the ideal sheaf of the actual horizontal/full-fibre meeting m : E_v → X_v. The only inputs are the existing C, relative effective Cartier divisor E, and any arithmetic-base point v. Local frames are derived from the accepted native affine kernel comparison, affine tilde/pullback transport, isoSpec descent and E.cartier. No local-rank-one hypothesis, residue-field flatness or reducedness is added.
