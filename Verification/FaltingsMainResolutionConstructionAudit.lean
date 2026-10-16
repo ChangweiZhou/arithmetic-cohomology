@@ -1,0 +1,17 @@
+import RequestProject.TwistGeneration.FiniteTwistResolutionConstructionCore
+
+#print axioms ArithCoh.TwistGeneration.twistSum_kernel_isFinitePresentation
+#print axioms ArithCoh.TwistGeneration.replaceLeftByKernel
+#print axioms ArithCoh.TwistGeneration.FiniteTwistResolutionStage
+#print axioms ArithCoh.TwistGeneration.finiteTwistResolutionStage
+#print axioms ArithCoh.TwistGeneration.finiteTwistResolution
+#print axioms ArithCoh.TwistGeneration.finiteTwistResolution_monicFirst
+#print axioms ArithCoh.TwistGeneration.resolutionKernel
+#print axioms ArithCoh.TwistGeneration.resolutionKernel_isFinitePresentation
+#print axioms ArithCoh.TwistGeneration.resolutionPresentation
+#print axioms ArithCoh.TwistGeneration.resolutionTerm
+#print axioms ArithCoh.TwistGeneration.resolutionTerm_isFinitePresentation
+#print axioms ArithCoh.TwistGeneration.resolutionπ
+#print axioms ArithCoh.TwistGeneration.resolutionπ_epi
+#print axioms ArithCoh.TwistGeneration.resolutionKernel_zero
+#print axioms ArithCoh.TwistGeneration.resolutionKernel_succ

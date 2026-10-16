@@ -1,3 +1,11 @@
+# Current update: 2026-10-16 07:40 UTC
+
+The [Main projective finite-cohomology milestone](Faltings/MAIN_PROJECTIVE_FINITE_COHOMOLOGY_CHECKED_2026-10-16.md) completes current validation of the frozen 27 producer cuts, including the all-degree projective finite-module endpoint. Twelve additional checked producer owners, four audits (111 reports) and four missing accepted donor sources form this packet. Earlier prose below saying the projective finite-module endpoint or remaining Main joins require validation is superseded by this update; the earlier record is retained unchanged for provenance.
+
+The next gaps are the actual original-component closed-immersion/cohomology attachment and its literal residue-field scalar restriction/tower. Proper-component finite H0/H1 is not yet certified. Cycle-length/residue-degree, native insertion/exact-row, Euler, adjunction/intersection, metric/determinant and RR remain open. H1 and the intrinsic constants-field degree must be retained. Historical U entries and excluded insertion work are not upgraded by this milestone. No whole-branch or CI acceptance is claimed.
+
+---
+
 # Faltings: current mathematical and validation gaps
 
 As of 2026-10-16 04:34 UTC. Branch: `codex/faltings-branch`.
@@ -548,3 +556,4 @@ NOT executed. No Lean/Lake/kernel/CI receipt is available,
 no accepted end-to-end Faltings RR, and no donor branch
 was bulk-merged. An independent typecheck is required
 before counting the original Cartier point degree as R.
+
