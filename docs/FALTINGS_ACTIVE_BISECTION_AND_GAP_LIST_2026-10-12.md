@@ -1,3 +1,15 @@
+# Current update: 2026-10-16 18:04 UTC
+
+The [checked actual finite-zero insertion Euler identity](Faltings/ORIGINAL_COMPONENT_FINITE_ZERO_EULER_CHECKED_2026-10-16.md) proves `χκ(v)(L) − χκ(v)(kernel of the actual restriction unit) = dimκ(v) Γ(Z,O_Z)` on the literal original component, for genuine locally rank-one `L` and a closed `Z` finite over the arithmetic base residue field. Both component H1 terms remain. Kernel H0/H1 finiteness is derived from the canonical exact row; no kernel-line assumption or component H1/H2 vanishing is used. Only the finite supported quotient has vanishing H1.
+
+The right-hand side is independent coordinate-algebra dimension, obtained through actual quotient H0 transport. Two producers, two missing previously checked D donor owners, and an eight-report audit form this checkpoint. Existing SixTermEuler proof bytes are unchanged apart from two explicit imports.
+
+The actual restriction-kernel Euler increment is now checked. Its identification with the intended Cartier/inverse-ideal tensor line, local residue-degree/length/cycle comparison, principal-divisor and global insertion/RR assembly remain open. Intrinsic constants and their extension-degree factor, geometric adjunction/intersection, higher component vanishing, actual determinant/analytic metrics and full arithmetic RR remain separate obligations. The blocked vanishing route and earlier uncompiled compatibility facade are unchanged.
+
+The previous register follows byte-for-byte. Earlier broad Euler-gap prose is superseded only for this exact finite-support kernel identity; no full-RR, whole-branch build or CI claim is made.
+
+---
+
 # Current update: 2026-10-16 17:20 UTC
 
 The [checked original-component cohomology finiteness theorem](Faltings/ORIGINAL_COMPONENT_BASE_RESIDUE_COHOMOLOGY_FINITE_CHECKED_2026-10-16.md) proves finite generation over the actual **arithmetic base residue field κ(v) in every degree** for genuine locally rank-one sheaves on the literal original vertical component. There is no finite-atlas or cohomology-finiteness premise. The existing any-line finite-presentation construction, projective cohomology finiteness and actual closed-immersion/native-scalar transport are now joined in one checked theorem.

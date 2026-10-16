@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Lean.Elab.Tactic.Omega
+public import Lean.Elab.Tactic.NormCast
 
 /-!
 # Genuine Euler-rank identity for a finite-field six-term exact sequence

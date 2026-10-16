@@ -1,0 +1,11 @@
+import RequestProject.Faltings.Calculus.OriginalComponentFiniteZeroEulerCore
+
+#print axioms ArithCoh.Faltings.Calculus.originalFiniteField_sixTerm_eulerRank
+#print axioms ArithCoh.TwistGeneration.abelianKernelSequence_shortExact
+#print axioms ArithCoh.DRR.H'mapR_f_zero_injective
+#print axioms ArithCoh.DRR.range_extConnR_eq_ker_H'mapR_f
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_sheafH_overBase_linearEquiv
+#print axioms ArithCoh.Faltings.Calculus.finiteScheme_lineH0EquivRing
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_cohomology_finite_over_baseResidueField
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_finiteZeroInsertion_euler_eq_coordinateDegree
+
