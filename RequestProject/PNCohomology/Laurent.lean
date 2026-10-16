@@ -1,7 +1,11 @@
 module
 
-public import RequestProject.PNCohomology.CechSystem
+public import RequestProject.PNCohomology.CechSystemConeCore
+public import RequestProject.PNCohomology.CechSystemPairCore
 public import Mathlib.LinearAlgebra.Finsupp.Defs
+public import Mathlib.Tactic.Convert
+public import Mathlib.Tactic.SplitIfs
+public import Lean.Elab.Tactic.Omega
 
 /-!
 # Iteration 3 (IX–X): the Laurent Čech complex and its explicit contracting homotopy

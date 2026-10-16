@@ -1,7 +1,11 @@
 module
 
 public import RequestProject.PNCohomology.Laurent
-public import RequestProject.PNCohomology.PNCover
+public import RequestProject.PNCohomology.CanonicalTwistFractionAdapterCore
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Lean.Elab.Tactic.NormCast
 
 /-!
 # Iteration 3 (VIII–IX): homogeneous localizations as Laurent pieces

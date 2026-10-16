@@ -1,0 +1,3366 @@
+{
+  "status": "FOCUSED_SOURCE_AND_LOG_EVIDENCE_REVALIDATED_NO_NEW_COMPILER_CALLS",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/faltings-branch",
+  "publication_parent": "5d51ed869278b2ad254aa1ea124de39bf89f4a7b",
+  "publication_parent_tree": "22c071d85417648460d45fb5171c49967ece265a",
+  "lean_toolchain": "leanprover/lean4:v4.28.0",
+  "scope": "Restoration and current revalidation of existing coherent Main proof bodies through finite twist presentations and actual-kernel finite-presentation closure.",
+  "counts": {
+    "focused_producers": 16,
+    "previously_accepted_missing_dependencies": 4,
+    "audits": 7,
+    "audited_declarations": 184,
+    "closure_sources_including_audits": 102,
+    "unchanged_parent_sources": 75
+  },
+  "acceptance_boundary": [
+    "No arbitrary projective cohomology finite-module endpoint accepted by this packet.",
+    "No proper original vertical-component finite H0/H1, native vertical exact-row/Euler/determinant/RR endpoint accepted.",
+    "PNTop/PNH0, unaccepted donor transfers and all later finite-resolution candidates are excluded.",
+    "No whole-branch build or CI result asserted. No compiled artifacts included."
+  ],
+  "presentation_prefix": {
+    "receipt_sha256": "f6bb1f16541fd7243f75d43151049a904da65e41ba33b712ff44b0acde5999e8",
+    "accepted_first_two_sources": [
+      "RequestProject/TwistGeneration/FinitePresentationConstruction.lean",
+      "RequestProject/TwistGeneration/AffineKernelPresentations.lean"
+    ],
+    "initial_kernel_attempt_failed": true,
+    "repair": "One direct import of CoherentRestrictionCore; original proof bodies unchanged.",
+    "successful_repair_receipt_sha256": "5a9cd743bb7bf28ad8a38e7dea941a9074705252647c1d79fd802b810cae8387"
+  },
+  "gates": [
+    {
+      "name": "verify-projective-twist-fraction-import-repair-20261015T1339",
+      "scope": "Actual graded homogeneous fractions and canonical PNTwist section equivalence, preserving underlying localization values and genuine restrictions. No cohomology/finiteness claim or assumed identification. First necessary revalidation of the coherent historical Main proof, with accepted current declaration owners.",
+      "focused_sources": [
+        "RequestProject/PNCohomology/HomogeneousFractionDegreeCore.lean",
+        "RequestProject/PNCohomology/CanonicalTwistFractionAdapterCore.lean",
+        "Verification/FaltingsProjectiveTwistFractionAdapterGateAudit.lean"
+      ],
+      "verified_receipt_sha256": "5b86ffa8dd930ecb124a54b077338eb62c7d0911129a94d29fb5a92dda070e51",
+      "source_closure_sha256": "d74bab8ea53f4f3d71357223494a8b9278d8212ba755b13ce4c56698de77cd1e",
+      "proof_binding_sha256": "09cc5fa7b566a0db47e6bea98da7514c2592dfb266dbae8b58e132f81fbdfaa8",
+      "historical_source_provenance_sha256": "f78e614298e54663516295c67914684f320ec78f17b2212576ed7fdae37647b0",
+      "audit_source": "Verification/FaltingsProjectiveTwistFractionAdapterGateAudit.lean",
+      "audit_source_sha256": "782e630733fbdd0fd82020f3d44a6fa569a2862d934726655acfc8df5771b75f",
+      "audit_terminal_sha256": "2992c5e4310e5e6c5f6d987d6266a02341f964054ff046dda3db27bafe964e5a",
+      "audit_log_sha256": "da6cd8faf51ab8aa3151cb5bc86015c557e777850d04cf1bc0b065420cd6238e",
+      "audit_reports": [
+        {
+          "declaration": "ArithCoh.PN.powSub",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.powSub_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.AwayDeg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.AwayDeg.mk_mem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.AwayDeg.mul_mem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.powSub_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.AwayDeg.one_mem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.AwayDeg.mem_zero_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.AwayDeg.algebraMap_mem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.isUnit_frame",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.frameUnit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.frameUnit_val",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.frameUnit_inv_val",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.frameUnit_mem_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.frameUnit_inv_mem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.frameUnit_zpow_mem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.awayDegFrameMap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.awayDegFrameMap_val",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.awayDegFrameMap_bijective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.awayDegFrameEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.awayDegFrameEquiv_val",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.locMap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.locMap_algebraMap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.locMap_comp",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.locMap_self",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.locMap_mk",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.val_awayMap_eq_locMap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.mul_mem_x",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.locMap_mem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.awayDegMap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.awayDegMap_val",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.awayDegMap_smul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.awayDegMap_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.awayDegMap_comp",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.secAwayG",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.secAwayG_symm_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.secAwayG_awayToSection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.awayToSection_resO",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.secToLoc",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.secToLoc_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.secToLoc_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.secToLoc_awayToSection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.secToLoc_congr",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PN.secToLoc_resO",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Projective.Xn",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Projective.Xn_mem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Projective.twistCoord",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Projective.twistRes",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Projective.twistCoord_res",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Projective.away_smul_def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Projective.basicOpen_le_std",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Projective.frameN",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Projective.sectionEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Projective.sectionEquiv_val",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Projective.frameN_eq_coordinatePower",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Projective.sectionEquiv_val_eq_canonical",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Projective.sectionEquiv_indep",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Projective.sectionEquiv_res_val",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verify-main-finite-twist-sums-20261015T1353",
+      "scope": "Revalidation of unchanged coherent Main finite canonical twist sums and exact section-span surjectivity. No global generation, finite cohomology or RR conclusion.",
+      "focused_sources": [
+        "RequestProject/TwistGeneration/FiniteTwistSumsCore.lean",
+        "RequestProject/TwistGeneration/FiniteTwistSumSectionsCore.lean",
+        "Verification/FaltingsMainFiniteTwistSumsGateAudit.lean"
+      ],
+      "verified_receipt_sha256": "2bd8a0494a1cc41fcf351c55a32aee277eb36c40e893a74ba305e07b5141d191",
+      "source_closure_sha256": "9021b0115aba7bcac616f66745616b655e53faf0e434cb1a59411dd0bc050ef5",
+      "proof_binding_sha256": "406ddea3280b20e8ba7f52fab98ee0dcf75ba862baa68e8ef9ed725416c6b10d",
+      "historical_source_provenance_sha256": "848d546947046c66bbb181d61cc3496f14d2f6c2a71ca3126ceb238577b2fb83",
+      "audit_source": "Verification/FaltingsMainFiniteTwistSumsGateAudit.lean",
+      "audit_source_sha256": "e3e92e99331027463f101b90c82bba061154b8410f7ccda9e9bd84d274c3059f",
+      "audit_terminal_sha256": "6195da7313f870220e38cadd8b99fe0ae25999a3153506f7a321df093bf8a768",
+      "audit_log_sha256": "24735bf5c2a7898792e54466bcf29905c0abed3b1d3014665ee7f767e01046d6",
+      "audit_reports": [
+        {
+          "declaration": "ArithCoh.TwistGeneration.twistSum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.twistSumι",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.twistSumDesc",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.twistSumι_desc",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.twistSumDesc_app_ι",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.twistSumFrame",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.twistSumDesc_app_frame",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.twistSumRestrictIso",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.twistSumRestrictPresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.twistSumQuasicoherentData",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.twistSum_isQuasicoherent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.twistSum_isFinitePresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.twistSumDesc_app_surjective_of_span",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verify-main-pncover-original-runtime-20261015T1433",
+      "scope": "Revalidation of unchanged coherent Main localization helpers and specialized projective twist Cech/derived comparison. No finite cohomology or RR conclusion.",
+      "focused_sources": [
+        "RequestProject/Projective/ModuleTrivialLocalizationCore.lean",
+        "RequestProject/PNCohomology/PNCoverTwistComparisonCore.lean",
+        "Verification/FaltingsMainPNCoverGateAudit.lean"
+      ],
+      "verified_receipt_sha256": "54962fbc4a7ed116b878ab0a1f0c5f7ac62e660a0a54ac456de82e68de274091",
+      "source_closure_sha256": "1f809b656a7282a6f900c23976e00a2d9857fc6b5e7b10f984730be05afa6af0",
+      "proof_binding_sha256": "cc663b0e275f88dc4409ac9b5740f057a5de0630ef1e8d1321996cc89dd8ddef",
+      "historical_source_provenance_sha256": "c4da342946147189c3c04026d23d4968ec2e7519de5daf6e6277e9dc91290317",
+      "audit_source": "Verification/FaltingsMainPNCoverGateAudit.lean",
+      "audit_source_sha256": "5795604703a29af9dd1450362886b2a39a5784837c9205a1800a93a87d1861f0",
+      "audit_terminal_sha256": "6ff5b31861cf81331d46b8fdb1734c2e59913ff6b8539cfc61d6ec469c9b8687",
+      "audit_log_sha256": "d60b80e4776ab6a2b8728ffd9c9cce8f3e1839ba74e827e0c6c434a6adb2354d",
+      "audit_reports": [
+        {
+          "declaration": "ArithCoh.SheafCoh.exists_extend_pow_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.SheafCoh.exists_pow_mul_eq_zero_of_res",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Projective.ModuleTrivialOn.localizesOn",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.twistTrivialOn",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.PNTwist_localizesOn",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.PNTwist_Hq_stdInter_subsingleton",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.twistAbN",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.pn_acyclic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.pnCechClass",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.pn_cechClass_surjective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.pn_cechClass_eq_zero_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.pn_Hsucc_subsingleton_of_exactAt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verify-main-laurent-prefix-20261015T1436",
+      "scope": "Revalidation of unchanged coherent Main Laurent Cech contracting homotopy and genuine localization embedding. No projective finite cohomology or RR conclusion.",
+      "focused_sources": [
+        "RequestProject/PNCohomology/Laurent.lean",
+        "RequestProject/PNCohomology/LaurentEmbed.lean",
+        "Verification/FaltingsMainLaurentGateAudit.lean"
+      ],
+      "verified_receipt_sha256": "f14c28a3c75f03e664ad28b110b722fc4eaa3bcd827be39e011e7d7499271f31",
+      "source_closure_sha256": "57448b76aeec757fec0e5df9a5adb92c4d691a41df055b3e5bbb5279108714cd",
+      "proof_binding_sha256": "dd83cface1b934a61fce65a6a76707a9be70c560532dd4df4cc434e9a0399537",
+      "historical_source_provenance_sha256": "69dc81c69a8332a8a552cc02f43d9e274bea6b7c9e230a8adca344f9e464e939",
+      "audit_source": "Verification/FaltingsMainLaurentGateAudit.lean",
+      "audit_source_sha256": "c9cce80840ac2a330c0c0636e69a871c9761d460db510a306b3c9f8e374c451e",
+      "audit_terminal_sha256": "5cffc120a4e0cca3b5fe057bb7b227378cc871b338303ab6f65efda80eee3dcb",
+      "audit_log_sha256": "26e03e10201ffa1396eb58fd910c4c177f97801d5b46a46f7f74bdc80eb5045f",
+      "audit_reports": [
+        {
+          "declaration": "ArithCoh.Laurent.L",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.constSys",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.constSys_ρ",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.neg",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.pos",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.neg_eq_univ_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.mem_neg",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.Adm",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.AdmC",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.d_coeff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.allSupp",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.hCoeff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.hCoeff_eq_zero_of_not_mem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.homotopy",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.homotopy_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.d_homotopy_add",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.homotopy_coeff_of_neg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.d_homotopy",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.homotopy_conc",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.homotopy_adm",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.exact_of_lt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.negPart",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.negPart_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.top_eq_coboundary_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Laurent.cocycle_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.LR",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.expHom",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.expHom_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.expHom_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.polyToL",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.polyToL_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.polyToL_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.polyToL_monomial",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.polyToL_C",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ind",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.polyToL_Xprod",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.single_ind_mul_neg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.isUnit_polyToL_Xprod",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ell",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ell_algebraMap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.single_ind_pow",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ell_mk_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ell_mk",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ell_locMap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ell_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.sum_ind",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.sum_expHom",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.adm_ell",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.single_mem_image",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.exists_ell_of_adm",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verify-main-cech-laurent-structure-20261015T1446",
+      "scope": "Revalidation of unchanged coherent Main genuine Laurent Cech comparison and literal projective structure-map scalar action. No projective finite cohomology or RR conclusion.",
+      "focused_sources": [
+        "RequestProject/PNCohomology/CechLaurent.lean",
+        "RequestProject/PNCohomology/PNStructure.lean",
+        "Verification/FaltingsMainCechLaurentStructureGateAudit.lean"
+      ],
+      "verified_receipt_sha256": "1bff17d96c98388e4c6ff294f19f088a2c6c2137ad194ef1ed083931e644239e",
+      "source_closure_sha256": "bfb3d6957b547a420a08e92da6bc20c4b4a02c5968545130e97108ccf61a5051",
+      "proof_binding_sha256": "605ece46c0aa4960d324607a105752680cb338ae51f401e046d3ae79f117cf34",
+      "historical_source_provenance_sha256": "bfcae93664df55e3c5d0dd288a57792a750ac0f0cd0ae78b965d161da9ffb153",
+      "audit_source": "Verification/FaltingsMainCechLaurentStructureGateAudit.lean",
+      "audit_source_sha256": "5104efaef24182c9d61260d4ed21a6bab641dfba902d7dbc6b8652da2623a1c9",
+      "audit_terminal_sha256": "6e9e0fc8606229131b13e2af3850d115dbc4464bb7b6caa1b3dc4162c39ad4e1",
+      "audit_log_sha256": "9cc39ef15a23a96e014c083964c7cbeecfb57a6d59dc1cacf27b54c8bed647af",
+      "audit_reports": [
+        {
+          "declaration": "ArithCoh.PNCoh.bo",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.Xprod_eq_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.Xprod_erase_mem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.twistRes_twistRes",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.twistRes_refl",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.sectionEquiv_val_congr",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.secDeg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.Λ",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.Λ_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.Λ_res",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.Λ_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.mem_range_Λ_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.pnS",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.pnS_ρ",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ΛC",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ΛC_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ΛC_empty",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ΛC_add",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ΛC_sub",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ΛC_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ΛC_d",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ΛC_adm",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ΛC_eq_zero_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ΛC_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ΛC_surjective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.ΛC_conc",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.conc_of_ΛC",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.d_empty",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.pn_exactAt_middle",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.pn_top_coboundary_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.constZeroN",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.cstN",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.val_cstN",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.basicOpen_ι_pnStruct",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.res_baseHom_pnStruct",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.single_zero_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.PNCoh.Λ_baseAct",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verify-main-section-epimorphisms-20261015T1453",
+      "scope": "Revalidation of unchanged coherent Main section, affine-open and finite twist-sum epimorphisms, retaining genuine quasicoherence and spanning hypotheses. No projective finite cohomology or RR conclusion.",
+      "focused_sources": [
+        "RequestProject/TwistGeneration/SectionEpimorphismsCore.lean",
+        "RequestProject/TwistGeneration/AffineOpenEpimorphismsCore.lean",
+        "RequestProject/TwistGeneration/TwistSumEpimorphismsCore.lean",
+        "Verification/FaltingsMainSectionEpimorphismsGateAudit.lean"
+      ],
+      "verified_receipt_sha256": "3e60c5055f46c41f5bc6991175feab6af736e015419e03a71eb68e030085d4ba",
+      "source_closure_sha256": "95e8025352581311b5a2b35d746abecf827d8b79eb0fc86d1cf81f998813b928",
+      "proof_binding_sha256": "a3fcbee588a6a293ed5c3c739d583c2f18bb6c6e3059dd49b81b37d8b5a230d4",
+      "historical_source_provenance_sha256": "9289432162bbdb876d23546917dc7aaafba71ad8cd588a05144b47ab7acbdb12",
+      "audit_source": "Verification/FaltingsMainSectionEpimorphismsGateAudit.lean",
+      "audit_source_sha256": "751baa36b5ffc85447db77afd8b9968aab7454234ea4505e2c667baad53c0441",
+      "audit_terminal_sha256": "a3c27fc415db0bea5c71e5a9fc5bcc14dc0be2946f39b712ee7ad01c815754bc",
+      "audit_log_sha256": "f9831f01d923c32276e9846758e97e9f8577d7138374a1070d05f9c0ab5ac1a7",
+      "audit_reports": [
+        {
+          "declaration": "ArithCoh.TwistGeneration.affine_epi_of_surjective_sections",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.epi_of_over_cover",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.epi_of_restrict_cover",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.restrictFunctor_faithful_of_isIso",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.epi_restrict_of_affine_sections",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.epi_of_affine_cover_sections",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.twistSumDesc_epi_of_span",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verify-main-kernel-import-repair-20261016T0427",
+      "scope": "Import-only repair of original KernelClosure; retain passing presentation construction and affine-kernel presentation; unchanged seven-declaration audit.",
+      "focused_sources": [
+        "RequestProject/TwistGeneration/KernelClosure.lean",
+        "Verification/FaltingsMainPresentationKernelGateAudit.lean"
+      ],
+      "verified_receipt_sha256": "5a9cd743bb7bf28ad8a38e7dea941a9074705252647c1d79fd802b810cae8387",
+      "source_closure_sha256": "361001adacf52f586cc94dbe7b779896aba21242dc51a201d8860a200dd551b3",
+      "proof_binding_sha256": "fd5b3c25bfcf7a7ddee3fce39c5fc44c5469cdc800f3258858e2e7cbe4f1219d",
+      "historical_source_provenance_sha256": "05ee26dadc4130ed5c75d42cdfbea2be61324329718ff6d14144ab31c8df0ec8",
+      "audit_source": "Verification/FaltingsMainPresentationKernelGateAudit.lean",
+      "audit_source_sha256": "e08f75ad0c70384b8a2232cbdd0384ba6a18f7262f9d89b5ce5e5875afedba5e",
+      "audit_terminal_sha256": "93c0fe10d50b9494b949a89001a3ec5806a049945357e12c0c49702783537ea4",
+      "audit_log_sha256": "3b930471ae28e8f31764c6948dd1e9b8a61c8d708a55ef7787c13030a1ebea7f",
+      "audit_reports": [
+        {
+          "declaration": "ArithCoh.TwistGeneration.exists_finite_common_twist_generators",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.exists_finite_twist_epimorphism",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.FiniteTwistPresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.finiteTwistPresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.finiteAffineKernelPresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.finiteKernelAffineOverPresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.kernel_isFinitePresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "changed_producers_and_dependencies": [
+    {
+      "source": "RequestProject/PNCohomology/CanonicalTwistFractionAdapterCore.lean",
+      "source_sha256": "7ed332e9b292651dd2145d723b01dd9e755bbf58df9593fea89ee6325ceee825",
+      "role": "focused_Main_reuse_producer",
+      "accepted_receipt_sha256": "05968459e3f17405c3282469c705bc9628d3b25c2c63581aff728c8c500c6981",
+      "terminal_sha256": "1c6af782a082bc8373939b0c523df3f1dced8c8623e44fd18000f3ab7bfdd011",
+      "actual_compiler_execution_sha256": "cc5806dd48f8f9ee1a26866bfbcd493ea2c013e0b15cbf826dfb507f44095eda",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T13:48:07.425280+00:00",
+      "complete_compiler_log_sha256": "1b19a5cf4304cbaf369dd068177b19d2298cb11a812fd88bfeabdbb5dace9220",
+      "complete_compiler_log_bytes": 242761,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/PNCohomology/CechLaurent.lean",
+      "source_sha256": "74b4d71d2b9b4c44bb3fde81b1cc087be9ee05d7ef34237721ad4a0b66ba0c7b",
+      "role": "focused_Main_reuse_producer",
+      "accepted_receipt_sha256": "93678fa87046713750737858a8468aeee6295ee7ea01c78b3c084fd6ee114008",
+      "terminal_sha256": "c260b63e5184cfcbc3a2c684725831f671b50e33d41408ec56ce0d489e9d0776",
+      "actual_compiler_execution_sha256": "8653a870ff22bbd6c2f564eaed080f30b0fa8791f660be1d4d794c5245636255",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T14:53:59.784851+00:00",
+      "complete_compiler_log_sha256": "9dd74bb92538a484c460a33088136cbc59de90cf9d62fd9c9fa379a4dd75c804",
+      "complete_compiler_log_bytes": 297447,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/PNCohomology/HomogeneousFractionDegreeCore.lean",
+      "source_sha256": "45bcf49257a5e06b5a67b97d89bb636c9aef1ba3beafe232d457e722aeecffe1",
+      "role": "focused_Main_reuse_producer",
+      "accepted_receipt_sha256": "7b2bee49127e621019f25118b258c5b2265eab87f7d40dc3a2b08d33baa24c44",
+      "terminal_sha256": "218e16e5d437a34eb755da7144a078e774edd510bf2635a5b5e2c79f013f369d",
+      "actual_compiler_execution_sha256": "79a6fd1e8afb0be2ed26a48629ee6a0200fc925e6e07e0946c2799863cb2a39c",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T13:47:49.707594+00:00",
+      "complete_compiler_log_sha256": "d004ecb9b7376f5824e729c2c28b3c8fe837a69c63987bc2b5e7befea8af6214",
+      "complete_compiler_log_bytes": 96506,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/PNCohomology/Laurent.lean",
+      "source_sha256": "96b4abe42dfd2a1fb74efc04d3e3dead05c5b6c28a3aecaab9a8b127e471bb94",
+      "role": "focused_Main_reuse_producer",
+      "accepted_receipt_sha256": "34292b6c3037ca6fa4388ffe51a97436609bb91287f5b01ef1466bd988bcc36a",
+      "terminal_sha256": "de863013142a2b8c523622fd26fdcf1f4b3e4e14d7c66229592a82b78c33e4d8",
+      "actual_compiler_execution_sha256": "cb4c922b6d7b86103f4ed93f3d4b164fbee07ae91d12166523cd664267dcbb2c",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T14:47:48.396378+00:00",
+      "complete_compiler_log_sha256": "aca192eeda882bd2661c0eff1fb9d4b8dcc63962a187918515a916cd98f559d0",
+      "complete_compiler_log_bytes": 79460,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/PNCohomology/LaurentEmbed.lean",
+      "source_sha256": "bc92d9c0d71b018c18fb01a2f1c22c119406ce6fb1435762b0e2491bcfc9546f",
+      "role": "focused_Main_reuse_producer",
+      "accepted_receipt_sha256": "35e0b5a83216408055a6aa9a6bb03cf64700d2f385c910b9b499f266072dd4b6",
+      "terminal_sha256": "77cc5b8f97e5db8153c6e547096c3c86e496283ece1123a2ba11c6e408183d80",
+      "actual_compiler_execution_sha256": "c0a60c30162f15e2932a28942e7d0c7b00d708dc913bf028b5054f8242df3625",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T14:48:04.486566+00:00",
+      "complete_compiler_log_sha256": "958f6965107375a84a9a96aba668ba8a4617b1e6b5af4d39b0b1008e9ea410bc",
+      "complete_compiler_log_bytes": 251594,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/PNCohomology/PNCoverTwistComparisonCore.lean",
+      "source_sha256": "936c80bfa7e30d709976677903aa727535d78bbfbd7a5e3db7716c7dd014b47f",
+      "role": "focused_Main_reuse_producer",
+      "accepted_receipt_sha256": "5b803d7af4876624ad2a7846f6f1c21d1b7ca7f7377bccb666a130863f48e0ee",
+      "terminal_sha256": "1f7ac067c18dfd99051866f8f0d11113e76eb3e1e923d5f6928f7b2fd84e6af4",
+      "actual_compiler_execution_sha256": "ef62492eb913e968851e9301428305936996dd65e0a07a05b454ab0dd1ac0125",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T14:36:24.733652+00:00",
+      "complete_compiler_log_sha256": "08493d78d12b6c2902b8389719e337abf6aa4e84c629bbddccacbf6c6b1fbdeb",
+      "complete_compiler_log_bytes": 292376,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/PNCohomology/PNStructure.lean",
+      "source_sha256": "f09d6f566079dbdd673e48e4dd36872fd4ad33304cd6026d18e2a8a2b92a1a6f",
+      "role": "focused_Main_reuse_producer",
+      "accepted_receipt_sha256": "a551191e6480d623190f4d1ff671cc09a099058816780b3f962e6543a9108c70",
+      "terminal_sha256": "c5922dd33b7f1772bc981eacf67da30cf7fd679bed025119ed98d81f8488a900",
+      "actual_compiler_execution_sha256": "35bfe2e6b10f02bcc4100375031876c6d49c0ba482368755fa5e1bdab3b09b90",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T14:54:16.935811+00:00",
+      "complete_compiler_log_sha256": "c68bc38b61508a4c7b01ae2e53b4d96e44d0d278947b79c42693814060d678b2",
+      "complete_compiler_log_bytes": 299230,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/Projective/ModuleTrivialLocalizationCore.lean",
+      "source_sha256": "f81606d77dd81bba9eeb0a72a8209d42e0cb9517c80a4df4f3180ca01dea322d",
+      "role": "focused_Main_reuse_producer",
+      "accepted_receipt_sha256": "2c34e4f3947f9ada3f762f99495900519b5cfec55a69a1565a599588e70b5273",
+      "terminal_sha256": "0d0d5066af89c3c1ec81badeba6d5607af32c7a160e4669a916e07ed8a1edcaa",
+      "actual_compiler_execution_sha256": "5cae3184ed36c43c3639b41d2a328bed65ac5b206c15e259c7761bc281263d6e",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T14:36:09.720355+00:00",
+      "complete_compiler_log_sha256": "40a6deb2c318edc7cc158475887b5e12b55418192c4fadfe1b54034007bceba5",
+      "complete_compiler_log_bytes": 183283,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/TwistGeneration/AffineFiniteSectionsCore.lean",
+      "source_sha256": "0cdf1785d0d59b58cef21626a7d10ecbc288026c559ed4cacf07c7beb1559e05",
+      "role": "previously_accepted_missing_dependency",
+      "accepted_receipt_sha256": "d23d1988a429ec7e9abe4affbe41d0224d03efca76befecb00f6a902d722c048",
+      "terminal_sha256": "0a571991a3cb9c8ff48f8eeb9f521e17b5624f370f43a0707304813720bda324",
+      "actual_compiler_execution_sha256": "c8f728ab116b1f8a1155a9ca791e4c45071214c859ccbbc02081924d5beaaf6b",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T06:14:20.122045+00:00",
+      "complete_compiler_log_sha256": "427c5dfa944de788f86e222f9d5aa13a4124f2238b4bdcdb988f0ee862cfa1b1",
+      "complete_compiler_log_bytes": 174450,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/TwistGeneration/AffineKernelPresentations.lean",
+      "source_sha256": "d553496bfd6c3ade2fccbda655a1844623b635df761b2665d554c799880aed73",
+      "role": "focused_Main_reuse_producer",
+      "accepted_receipt_sha256": "9a8cadb306f5f3397a6fdd7ea7b2221f4e56704466459723ac50ec6fc01d008c",
+      "terminal_sha256": "c4d1faf5ec49330a843faeb6682868501a8d1888fcf5b5eebd7674c8133d7a1a",
+      "actual_compiler_execution_sha256": "650eb70e9df5d352d91a2d14fc9a02621b8026ec2853411f8940d1953f2597df",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-16T04:25:37.713412+00:00",
+      "complete_compiler_log_sha256": "35d0dd4939d92b3ab54a65af4ffb55bf12eb13fdcf852f6501a649ea792ff31b",
+      "complete_compiler_log_bytes": 171671,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/TwistGeneration/AffineOpenEpimorphismsCore.lean",
+      "source_sha256": "1053406310f86e91760ded0b58b25692949788258e9b8c9914f4facae445679a",
+      "role": "focused_Main_reuse_producer",
+      "accepted_receipt_sha256": "fac272eefcd07f62505c14f0bc16d0089ec677241d8655d4ed116a875ea2e0b8",
+      "terminal_sha256": "8c3028c26095855b58e9b8a66be72062a9e9802e774d26675014e4a6bdf78760",
+      "actual_compiler_execution_sha256": "cd6799d231f91ab5cf7e7b223d608ad19182fd169e60aadf3f4e12aa06c8010b",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T14:59:52.919816+00:00",
+      "complete_compiler_log_sha256": "7c5d8b267edf5407d46252878679a0bd5e5fef03722c99c712047ff59eb128b8",
+      "complete_compiler_log_bytes": 174184,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/TwistGeneration/CoherentRestrictionCore.lean",
+      "source_sha256": "d59e772c4e9b1222fa825ddd5600901151c145a5cb35eb9ed7b40838d49a8a97",
+      "role": "previously_accepted_missing_dependency",
+      "accepted_receipt_sha256": "64f3601b8d1832c2ac59b890101eba4343fa931bdac36e55cbd772aaed758bc9",
+      "terminal_sha256": "9f8188338d7e5d07bacd89a3842464104d96b9f3e5d9c585456df6ba01c88c35",
+      "actual_compiler_execution_sha256": "cb991f28348dc1ae8551cd437f9789bc73e88afe5f086f7e34f504806d7828df",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T06:14:28.295383+00:00",
+      "complete_compiler_log_sha256": "0168288a75f0e76de02039c27c416b9ae65c493fc5b62b2d9abb3e14daa22f2e",
+      "complete_compiler_log_bytes": 174135,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/TwistGeneration/FinitePresentationConstruction.lean",
+      "source_sha256": "ed3bdbbb81a73e7fb94e3db1b1730d9f72e2cbf1f0bd68036fdd92ca5ff65568",
+      "role": "focused_Main_reuse_producer",
+      "accepted_receipt_sha256": "a2d8c1398294c7ae05d391c2264ffbc13d83eec4111be8a0b423e4409e98f0df",
+      "terminal_sha256": "ae5a6f0d64870a4f7072fede108789125e69374867f23fdc8e92e5b557b7b014",
+      "actual_compiler_execution_sha256": "36518e15f5a5d7a231b0a1bd1cdaacab5ac879071d5cbe7fc92aa0734ae15a44",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-16T04:25:27.580138+00:00",
+      "complete_compiler_log_sha256": "0dea94f9a41e8eb654adb33ab973fd7331f2007f3c4e9d0b93b2dcd2dd0ea5bd",
+      "complete_compiler_log_bytes": 232684,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/TwistGeneration/FiniteTwistSumSectionsCore.lean",
+      "source_sha256": "f08dbf8489596dabb212439e3e16319bf197283ea4a2a2ca691955363482d65a",
+      "role": "focused_Main_reuse_producer",
+      "accepted_receipt_sha256": "5d8ed73127cd42a83f3decada145cd0d23413fb65d5ee8d2a8e49bdc34c5dab2",
+      "terminal_sha256": "f3e060836b882a88518591480d975eb0f344fa5a6734aaeb4865d992ca294cca",
+      "actual_compiler_execution_sha256": "2d9803e71d8ec07f4a2d8d3c2012e1ee8e091b28915459a7c1df93c2475ada43",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T13:58:41.581536+00:00",
+      "complete_compiler_log_sha256": "b8696c3fc87abf3fc8b71a588eaeca14a2e8715bfafd9df0d9b09881c26d4373",
+      "complete_compiler_log_bytes": 193132,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/TwistGeneration/FiniteTwistSumsCore.lean",
+      "source_sha256": "a2593ac9de83c16877f3b40ac366525e07eda36133d79eaa83949871d3d57d4a",
+      "role": "focused_Main_reuse_producer",
+      "accepted_receipt_sha256": "df1bb831cda70dd284e7a9895ff3e6d7e4a0f8b1f742b76dbd7e9335e775ab65",
+      "terminal_sha256": "1b3a9386d50992834533d069f75ec59abc922729baf4ac5e0c9a7cd5dc19246e",
+      "actual_compiler_execution_sha256": "4bf9c0c317c06a4decc1d6112c8992c09da497ea531d41bd14857f620bd69c18",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T13:58:33.012806+00:00",
+      "complete_compiler_log_sha256": "b8dad240d41163acb01ad4de71a93e597eacbbc786f341f7c36268df539df9df",
+      "complete_compiler_log_bytes": 191295,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/TwistGeneration/KernelClosure.lean",
+      "source_sha256": "d16f8326f6b2774f4476170526b5a822d3e65967d64a59d2a7a90e4fc1947d80",
+      "role": "focused_Main_reuse_producer",
+      "accepted_receipt_sha256": "bbb18bb16fb6fce87379965f0320711b82650bc3392392427cc80ab8df2ded2d",
+      "terminal_sha256": "c2ca54028f657fa41634508a061bf9b26d59889c4f1d71b3a0e9d9950c7ca126",
+      "actual_compiler_execution_sha256": "4d1dcf318675bb1ca3636e884d020dc710c0abc1b094d10ee0bad8f673dc9637",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-16T04:28:34.942607+00:00",
+      "complete_compiler_log_sha256": "7a0277e9de27d43d591d9f6f35ecc0e7846f33fcc11772f52486de878f367b69",
+      "complete_compiler_log_bytes": 194661,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/TwistGeneration/LocalFinitePresentationCore.lean",
+      "source_sha256": "6b223b8c7f49af9e77bdfc7be502748c28bc874b2ac6ef7c8e3fd2acd3bb3057",
+      "role": "previously_accepted_missing_dependency",
+      "accepted_receipt_sha256": "50498f6c96a24a143128b65dca162850e14dda330b07fd03ff55e907943c6b0a",
+      "terminal_sha256": "14a822bb697e064bb5bd74798b5d9703ca12ffd3ee217925a82d7afb7c41ec60",
+      "actual_compiler_execution_sha256": "f06f138f18354521e7b56316ce4d0910ee98ef1e1af72ba9630dee8e2cf5db12",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T06:14:09.655650+00:00",
+      "complete_compiler_log_sha256": "ad8c3c1dbde0b1e9518defd10e1f282f823e84bb0acb1a669965ea097d187b58",
+      "complete_compiler_log_bytes": 170629,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/TwistGeneration/SectionEpimorphismsCore.lean",
+      "source_sha256": "b34c3890507e87f855e8bec8ef5075bf49da9f80e59ede494de7b3f0140b97cb",
+      "role": "focused_Main_reuse_producer",
+      "accepted_receipt_sha256": "ed2b223e226bfc35f1315cdaf3da3c20eb6ec910d6cf8fdd8020e702df2a61b8",
+      "terminal_sha256": "edef348f0fc2336745bc07b733457a3007f0766d3d3d364c37bf52ae06971db4",
+      "actual_compiler_execution_sha256": "343427d31c4fe711e244c672cd00838414c57602e6b44047dd851a75eeb1693b",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T14:59:41.522218+00:00",
+      "complete_compiler_log_sha256": "f9f142f98cb531e7774144ccaee638ac33636b98755be097c27e22c8decfdfdd",
+      "complete_compiler_log_bytes": 170672,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/TwistGeneration/StandardGeneratorsCore.lean",
+      "source_sha256": "3de93ce8aaae86e850ed3fbaec060e28ed86ff1dfdd94fdd2b2c8f538f396ce3",
+      "role": "previously_accepted_missing_dependency",
+      "accepted_receipt_sha256": "fd259ff104cd8184a3ce7842caa077576768c09d19c7b1e8a977ddf51a9f9604",
+      "terminal_sha256": "6f5f9ba929d75156619c002e8759d35775c18f05af8684be86a56bb34a55152f",
+      "actual_compiler_execution_sha256": "72725c65f81d78aa62079b4ef1cb54d038b10727606c9ec1e1ab403798b412d1",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T06:14:38.292603+00:00",
+      "complete_compiler_log_sha256": "8597f215bc6dcb5c25e88bb294912ba4dd37b54d1fd4fdce577f2598c48351e9",
+      "complete_compiler_log_bytes": 209036,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "RequestProject/TwistGeneration/TwistSumEpimorphismsCore.lean",
+      "source_sha256": "86d624c88622d7db609ce21b59fb5ce22f54da48f1761ff9a10b1eca18518c2c",
+      "role": "focused_Main_reuse_producer",
+      "accepted_receipt_sha256": "649509a1515747274c66dc7718a75993a6961de3a3cd548c8b10df90aedbf42e",
+      "terminal_sha256": "0814a508a024f79ac6bd5c921122007d1aeb8a25bfaa4a52b07d9d99a4d56851",
+      "actual_compiler_execution_sha256": "d2141669dd9e77069893ecb26ef542b93e12a96efc1e220fd5d73381d641237c",
+      "compiler_exit_code": 0,
+      "completed": "2026-10-15T15:00:01.946098+00:00",
+      "complete_compiler_log_sha256": "16d9811c4dbb81560ced496189c5531e8b66cc092b1cbb09c2d0a932111157a4",
+      "complete_compiler_log_bytes": 208638,
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_closure": [
+    {
+      "path": "RequestProject/BaseLinear/SchemeActionCore.lean",
+      "sha256": "28fa9c6f50ceb43793a9153b909357eebf76e88e83318b9f61d65d00041358a8",
+      "git_blob_sha1": "4f81b2a8a13b8bed9380f75b20058cb18ed6593c",
+      "remote_blob_sha1": "4f81b2a8a13b8bed9380f75b20058cb18ed6593c",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "746aba59cf9d7ddfd7697e6a4c536ea690c7e6c1c5d22128f2a1006e0bcb5789"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineLocalization.lean",
+      "sha256": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+      "git_blob_sha1": "5e968be2bbf73d7f46c3c98ab655f08b7d6904b1",
+      "remote_blob_sha1": "5e968be2bbf73d7f46c3c98ab655f08b7d6904b1",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "6b2390c79a7fce41e707cb3fe41fdf35f3233654090aa16743fa2b9d31038b32"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineLocalizing.lean",
+      "sha256": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+      "git_blob_sha1": "a2c3f8faffd90c2dbc0eed78eebf067250d47d77",
+      "remote_blob_sha1": "a2c3f8faffd90c2dbc0eed78eebf067250d47d77",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "decf27d96c4f24c8c4bfdc2324f2e10e33f641403493405e15a6afdb3fb4d80a"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineOpenSectionsCore.lean",
+      "sha256": "0930cac49af64918670647f2b31dc9aae157fa62f9b1fc3a5e94410db3bfab3a",
+      "git_blob_sha1": "da9b1fddcf8ec16869347c11990c47d085dead51",
+      "remote_blob_sha1": "da9b1fddcf8ec16869347c11990c47d085dead51",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "826f9709afb7b233bc48858f7551c09b1f8d415c8905fb6af90f125d9c4c5e01"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffinePresentation.lean",
+      "sha256": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+      "git_blob_sha1": "e27e5ac3c587b0b531d24a1dd0d11faf211bde5c",
+      "remote_blob_sha1": "e27e5ac3c587b0b531d24a1dd0d11faf211bde5c",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "7de0e98f3cec193669016cef735f12b6a5dc304a7720c50aa0ff10f0c0aaa885"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineQuasicoherent.lean",
+      "sha256": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+      "git_blob_sha1": "4aced48737dd81dfc76151751842cec27a29fa23",
+      "remote_blob_sha1": "4aced48737dd81dfc76151751842cec27a29fa23",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "ba2635cd995c8bd24392c66ce3ee7f9f817ad576e3ffbfa754d055b34ea254fb"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/CoherenceDescent.lean",
+      "sha256": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41",
+      "git_blob_sha1": "ee07be346cd1ab0db4f5ddc481c650eac77f5859",
+      "remote_blob_sha1": "ee07be346cd1ab0db4f5ddc481c650eac77f5859",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "3bf3af285b30460c36c6b4a81c33041d74fae5444ce599c4400c82ad40bd7751"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/FinitePresentation.lean",
+      "sha256": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+      "git_blob_sha1": "620bf01aa62e5c96a2ad9bfca5505e612cfb9617",
+      "remote_blob_sha1": "620bf01aa62e5c96a2ad9bfca5505e612cfb9617",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "9e96b642e148568e87ab6e6006575a448cdbfbe1ee2ca488435e18e68a16ad78"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/OpenRestriction.lean",
+      "sha256": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+      "git_blob_sha1": "9ab537377c17cf834a372bfba5842d01c92e64bc",
+      "remote_blob_sha1": "9ab537377c17cf834a372bfba5842d01c92e64bc",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "969236678271ec12663da7fd2756cec9d262e18b4417612e8cc8abdf44f707f0"
+    },
+    {
+      "path": "RequestProject/Curves/ModuleAbSheaf.lean",
+      "sha256": "1191527fc750c657d2441fa71ea194c91d8fbf9699c23496f35e098157dc9734",
+      "git_blob_sha1": "4b3b9955168c4ec840b183ca345ec49c75f438aa",
+      "remote_blob_sha1": "4b3b9955168c4ec840b183ca345ec49c75f438aa",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "5d0f319ba8ca041b9dc5d07879ed935e6ec385d497c3d285c659f3eca1c73c29"
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartCharts.lean",
+      "sha256": "beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81",
+      "git_blob_sha1": "2811d49262a1d1dfe495d413adf41a58c5bc1a6f",
+      "remote_blob_sha1": "2811d49262a1d1dfe495d413adf41a58c5bc1a6f",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "eff83ef02b063004df48c7285bb97d0092ecd955462931dc8a0a667a80f2fa98"
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartGluing.lean",
+      "sha256": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9",
+      "git_blob_sha1": "1aa7668d4c798247a1f558dc3a3329f4c8a704d4",
+      "remote_blob_sha1": "1aa7668d4c798247a1f558dc3a3329f4c8a704d4",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "9a343b4bc606aa91741f415ef15caf9583852da71d6ca3c8503f822e41c15f94"
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartMorphisms.lean",
+      "sha256": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c",
+      "git_blob_sha1": "e3eff11dc780f050a0e28060069ccd988ebbfa3f",
+      "remote_blob_sha1": "e3eff11dc780f050a0e28060069ccd988ebbfa3f",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "056b32fd7360eaadeedfd70d25976db0434e2271c2a446309875108f5842f83b"
+    },
+    {
+      "path": "RequestProject/PNCohomology/AffineBasicCechCore.lean",
+      "sha256": "21c96d788aeb5bf81eb139284a264fe6e4242602eed234f3353fd384cb38e32a",
+      "git_blob_sha1": "02b6c893400872ec763ab597a634e3ea68c13486",
+      "remote_blob_sha1": "02b6c893400872ec763ab597a634e3ea68c13486",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "0cc894ccae022b6c72f55c9242464e6a33ee1615657e0290de2ae63e8870e166"
+    },
+    {
+      "path": "RequestProject/PNCohomology/AffineDerivedAcyclicCore.lean",
+      "sha256": "4ea7f439b10d6935b456ab54cd988c4300bfea56f4b3ab90028b6385faf37607",
+      "git_blob_sha1": "9f46685078cd1719e084f3ba85299d0118488304",
+      "remote_blob_sha1": "9f46685078cd1719e084f3ba85299d0118488304",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "e02d8636866f83befcd79e3f8e5417d333c8600c478e87f77a58a59672994b7c"
+    },
+    {
+      "path": "RequestProject/PNCohomology/AffineInjectiveQuotientCore.lean",
+      "sha256": "e6f8d680d5f6eaf0a0261fafb7b7657b8c6fc885edbff0049cfc07f559e88b41",
+      "git_blob_sha1": "9b4c6d945cb77d2a02d3cee9e0b1615db1837959",
+      "remote_blob_sha1": "9b4c6d945cb77d2a02d3cee9e0b1615db1837959",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "34615bd578b0240dd0f3db795d53af39d83dddc6114f43f432ce8d468b4db46b"
+    },
+    {
+      "path": "RequestProject/PNCohomology/AffineInjectiveSectionsCore.lean",
+      "sha256": "d43da7846ce9cac040c41a1df0a3c8c40d34d467ab67d404005cc1d325649b8a",
+      "git_blob_sha1": "4061be229fb6c466efcdf6f94d831924cfa9a2b5",
+      "remote_blob_sha1": "4061be229fb6c466efcdf6f94d831924cfa9a2b5",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "f0d9b92abec5a862f40fab54e6828c795e3280b49eea6fbf08918163a0e967f3"
+    },
+    {
+      "path": "RequestProject/PNCohomology/AffineInjectiveShiftCore.lean",
+      "sha256": "92ff1e562af484fdd47179e92ef05e0fea6a948f1642029d3af2da10a5357e3e",
+      "git_blob_sha1": "505b221e9fece2ffd0fa1416ebc22fe4d4c21597",
+      "remote_blob_sha1": "505b221e9fece2ffd0fa1416ebc22fe4d4c21597",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "6c7988274bbb16659d8f824e5043c659379305135feedf677393ac0f547f6b29"
+    },
+    {
+      "path": "RequestProject/PNCohomology/AffineLocalizingCechCore.lean",
+      "sha256": "779af617321ed634874261552730e22d405b63d36ea7bbc5bd4cabb88205bc65",
+      "git_blob_sha1": "42a92c0dc258e711d0d60507d5118e87abae5e02",
+      "remote_blob_sha1": "42a92c0dc258e711d0d60507d5118e87abae5e02",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "e5db8415929d67165844edbba1c14da2289fe4741a366d70fea052476c3dc453"
+    },
+    {
+      "path": "RequestProject/PNCohomology/CanonicalTwistFractionAdapterCore.lean",
+      "sha256": "7ed332e9b292651dd2145d723b01dd9e755bbf58df9593fea89ee6325ceee825",
+      "git_blob_sha1": "300ca78c33c3fae6cf6994ce5ad382f9979a41af",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "05968459e3f17405c3282469c705bc9628d3b25c2c63581aff728c8c500c6981"
+    },
+    {
+      "path": "RequestProject/PNCohomology/CechDerivedClassCore.lean",
+      "sha256": "9adcc9009d44c220d8f0a11a188bf6f1b6fb1c5a26bcf33067dc167bd594e5ce",
+      "git_blob_sha1": "ed870de5f434813c4aab2cb65073ada9a45e18ab",
+      "remote_blob_sha1": "ed870de5f434813c4aab2cb65073ada9a45e18ab",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "db451ca2f8c0e3763fe795298ef9d388ef0bc3116a912695e36717186edb29c8"
+    },
+    {
+      "path": "RequestProject/PNCohomology/CechDerivedComparisonCore.lean",
+      "sha256": "7adcb7003e66acb2d5d1f6f4caffcb7f87479cf00766b7c450e8e4a2f7400354",
+      "git_blob_sha1": "6549a384030f42784955c61bec0a162ab83e585b",
+      "remote_blob_sha1": "6549a384030f42784955c61bec0a162ab83e585b",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "ad212edd907c31ebb19abee2a291893e594bc2590269b6c73c47395712549b07"
+    },
+    {
+      "path": "RequestProject/PNCohomology/CechFreeResolutionCore.lean",
+      "sha256": "cff902cc92496099b703375c60d6723c4d9e0e3b3be1afcd7ea552404a38108d",
+      "git_blob_sha1": "eb7b89ab0ba37a8c4fc0363f44074e2ef5694888",
+      "remote_blob_sha1": "eb7b89ab0ba37a8c4fc0363f44074e2ef5694888",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "016083adb6ac97803333099e01d03e7c929583d76a07d7adf8e0b199f4a59ea8"
+    },
+    {
+      "path": "RequestProject/PNCohomology/CechInjectiveResolutionCore.lean",
+      "sha256": "1faa8da8b3c64cba1a266f5ac0f227e8b30d6fc5d5e1da9febb6d0ab5e091cd8",
+      "git_blob_sha1": "a06faf5f7b6b58e47fc411970293b81027044c34",
+      "remote_blob_sha1": "a06faf5f7b6b58e47fc411970293b81027044c34",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "d514478893595f647553faf21935ccf825d40fdbafe6aed2e8850e41bf1ecc7a"
+    },
+    {
+      "path": "RequestProject/PNCohomology/CechLaurent.lean",
+      "sha256": "74b4d71d2b9b4c44bb3fde81b1cc087be9ee05d7ef34237721ad4a0b66ba0c7b",
+      "git_blob_sha1": "863da9e275e1a98b54c3d0faef1dd95eaf448f81",
+      "remote_blob_sha1": "7d0bbeeb417b15febe1b3ac3984736bcccf20321",
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "93678fa87046713750737858a8468aeee6295ee7ea01c78b3c084fd6ee114008"
+    },
+    {
+      "path": "RequestProject/PNCohomology/CechSystemConeCore.lean",
+      "sha256": "e87366a367590ec7801697f299b9e712356bfa410120920ad04d72a805b0a73f",
+      "git_blob_sha1": "b99aba0de93610bf2f1d90f95c124f55f4bf7d3d",
+      "remote_blob_sha1": "b99aba0de93610bf2f1d90f95c124f55f4bf7d3d",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "faa5205e2a6f47c49b9f9308a6f47e4b2eda1f8e62919f82f8df5099a00b4ade"
+    },
+    {
+      "path": "RequestProject/PNCohomology/CechSystemCore.lean",
+      "sha256": "3690af695b32d5327611da2b491da7fb5effc3710b6733325c5eae2303a1ac7f",
+      "git_blob_sha1": "3a0b18e30a66e29909fc6ae581f6cec896bd09ee",
+      "remote_blob_sha1": "3a0b18e30a66e29909fc6ae581f6cec896bd09ee",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "1f9551f23b1129a4751f692b20d7660a03af0bbac5fb9905c6e01e97786949b9"
+    },
+    {
+      "path": "RequestProject/PNCohomology/CechSystemExactnessCore.lean",
+      "sha256": "f673b5c796dbfff2f8cf1d522e440468fdccbd3df369979838594f514ef7aff8",
+      "git_blob_sha1": "aa366a863178488602ce5f7b1b3a67901353a984",
+      "remote_blob_sha1": "aa366a863178488602ce5f7b1b3a67901353a984",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "4909d2c9568d8d659e032c02dfcfcf9a536cc8768dbc04ead82658c582ff9c53"
+    },
+    {
+      "path": "RequestProject/PNCohomology/CechSystemPairCore.lean",
+      "sha256": "d1832f7761b9c850119919e40d4d325b44bd831f0b712fbc7fde4733a0b12826",
+      "git_blob_sha1": "d317e475f72a8994b98e90991009b382e5bcb223",
+      "remote_blob_sha1": "d317e475f72a8994b98e90991009b382e5bcb223",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "6588876ccc56b9387b5d7ca113c184cf60e7c730184ff4d68841b59bad8e2e73"
+    },
+    {
+      "path": "RequestProject/PNCohomology/ExtResolutionAcyclicCore.lean",
+      "sha256": "174e92e40d8abfaf5b89c910362c6d18efdfd8dcf37555c44f03028c3b84210e",
+      "git_blob_sha1": "273672c35451823c03e8512db625312bdeefa790",
+      "remote_blob_sha1": "273672c35451823c03e8512db625312bdeefa790",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "add9f1b92ea6bf2c92fdf6911934d6f4e54aa740e38a8c82a202dd206d4cb49d"
+    },
+    {
+      "path": "RequestProject/PNCohomology/ExtResolutionClassCore.lean",
+      "sha256": "ac0f973c91133f8cd1101a4ebaa2f87b6025fc85fd34ebac7512e3c98b863bf0",
+      "git_blob_sha1": "c3f8c7c152cc77f23463574ad91814782001dfc1",
+      "remote_blob_sha1": "c3f8c7c152cc77f23463574ad91814782001dfc1",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "5cd647ff1cf308100c1d1193b40f9b459eb316a251d9778d9375d3f634daa48d"
+    },
+    {
+      "path": "RequestProject/PNCohomology/ExtResolutionStagesCore.lean",
+      "sha256": "0a51f911396097a4bb5410e8939569fe44b97904f2f1322aabeab76742f877de",
+      "git_blob_sha1": "42e0a852d654e09282d4a63353149a85fc5aec72",
+      "remote_blob_sha1": "42e0a852d654e09282d4a63353149a85fc5aec72",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "c81a67354f917f03ae30e9c600a12c3fe8a2aaca27eb95cec9439918affc99e3"
+    },
+    {
+      "path": "RequestProject/PNCohomology/FlasqueCechGluingCore.lean",
+      "sha256": "3068d5480fa8625f49773b13dc08701e9cd6643d042371b1097fb95d425f8281",
+      "git_blob_sha1": "970ead2a29c6a22b78313fc866fc6b1e3dddb5c2",
+      "remote_blob_sha1": "970ead2a29c6a22b78313fc866fc6b1e3dddb5c2",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "5e2975d86197f4c4b7e7417a626bd27a77ca8f86f66bbb9738b806d16aa7c5b3"
+    },
+    {
+      "path": "RequestProject/PNCohomology/FlasqueCechRelativeExactCore.lean",
+      "sha256": "571d02394baf11fa20cddcdb66cc4533ef57cf4b39d692d986419d9ab570a2bd",
+      "git_blob_sha1": "04f3b68df6fc2c91c8f7346bd366288542492efb",
+      "remote_blob_sha1": "04f3b68df6fc2c91c8f7346bd366288542492efb",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "3bf1143747ac50961f9942cf0f84bd9ed6b3d153c92099e3cd60560992705117"
+    },
+    {
+      "path": "RequestProject/PNCohomology/HomogeneousFractionDegreeCore.lean",
+      "sha256": "45bcf49257a5e06b5a67b97d89bb636c9aef1ba3beafe232d457e722aeecffe1",
+      "git_blob_sha1": "a8fc0f6c0c1520185cfe8d9c6b2cd1499b6f8ab3",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "7b2bee49127e621019f25118b258c5b2265eab87f7d40dc3a2b08d33baa24c44"
+    },
+    {
+      "path": "RequestProject/PNCohomology/InjectiveCechExactCore.lean",
+      "sha256": "93c7ed94ede6f09df9e1d56a72aa5784b18de96857b698d28e545332d76feb12",
+      "git_blob_sha1": "567ab3b29612a8ffaca6d2661602e2c1cd7b533b",
+      "remote_blob_sha1": "567ab3b29612a8ffaca6d2661602e2c1cd7b533b",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "4746ae1e3bdf119d56ab399a22db6093d26a1cb4c53af2826fdbbc8164ec1976"
+    },
+    {
+      "path": "RequestProject/PNCohomology/Laurent.lean",
+      "sha256": "96b4abe42dfd2a1fb74efc04d3e3dead05c5b6c28a3aecaab9a8b127e471bb94",
+      "git_blob_sha1": "ccbef098bfd73d68fb7fa93a28dc023262e91bca",
+      "remote_blob_sha1": "220e9f3512e86ba90766fc5b55dc001b3ebb91d2",
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "34292b6c3037ca6fa4388ffe51a97436609bb91287f5b01ef1466bd988bcc36a"
+    },
+    {
+      "path": "RequestProject/PNCohomology/LaurentEmbed.lean",
+      "sha256": "bc92d9c0d71b018c18fb01a2f1c22c119406ce6fb1435762b0e2491bcfc9546f",
+      "git_blob_sha1": "670c08c0d0351a51710c3e7d779950e2c3c9d796",
+      "remote_blob_sha1": "18e61019a61fe2fa0a5d5c9fe0994dbd733b00b2",
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "35e0b5a83216408055a6aa9a6bb03cf64700d2f385c910b9b499f266072dd4b6"
+    },
+    {
+      "path": "RequestProject/PNCohomology/LocalizingExactCore.lean",
+      "sha256": "e8203086edb45512a602d604dfe03f51f0aea78ee0f33e36aa89e23712d1403c",
+      "git_blob_sha1": "446197fcf6518eb02a9239486e3a901ac66db6c7",
+      "remote_blob_sha1": "446197fcf6518eb02a9239486e3a901ac66db6c7",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "6c1f0e2237221406e4b197a5c2db27eac48bb3a1e2c3b9150d3c5a2df610a4da"
+    },
+    {
+      "path": "RequestProject/PNCohomology/PNCoverTwistComparisonCore.lean",
+      "sha256": "936c80bfa7e30d709976677903aa727535d78bbfbd7a5e3db7716c7dd014b47f",
+      "git_blob_sha1": "cf529b04c4c1e8255ff88de368bb90b51a821084",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "5b803d7af4876624ad2a7846f6f1c21d1b7ca7f7377bccb666a130863f48e0ee"
+    },
+    {
+      "path": "RequestProject/PNCohomology/PNStructure.lean",
+      "sha256": "f09d6f566079dbdd673e48e4dd36872fd4ad33304cd6026d18e2a8a2b92a1a6f",
+      "git_blob_sha1": "f24e04d1bcd270509dcf8633b970a1ce83021cc6",
+      "remote_blob_sha1": "b5154dfc7870e8ac88d4548d1068bf0769784ece",
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "a551191e6480d623190f4d1ff671cc09a099058816780b3f962e6543a9108c70"
+    },
+    {
+      "path": "RequestProject/PNCohomology/SheafCechMapCore.lean",
+      "sha256": "6bdea7d831a388d1768e91154aa77fdd224b770b123a283fb8afa0c01c758f79",
+      "git_blob_sha1": "a9414735de8821b49d879e8952a11651cff9ba8b",
+      "remote_blob_sha1": "a9414735de8821b49d879e8952a11651cff9ba8b",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "46b855c03f623ec5d77701c692b5f8a0e79c722dcbb1eee06a14c39e6069e3fe"
+    },
+    {
+      "path": "RequestProject/PNCohomology/SheafOpenSystemCore.lean",
+      "sha256": "cc50eaedf2167be5ef47757ecfe5864ac71afbe9aebf6057160e1c391edf27a0",
+      "git_blob_sha1": "6e08c91d9ea6f74808a3ac3c6390f9cd7c3434d9",
+      "remote_blob_sha1": "6e08c91d9ea6f74808a3ac3c6390f9cd7c3434d9",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "cfc1e0d115e3a0984686736a80cdac22efe7a346475052e83938169c70b1642e"
+    },
+    {
+      "path": "RequestProject/PNCohomology/SheafStandardSystemCore.lean",
+      "sha256": "338cdc99a54e15378902c8b792630e890b47995dd84171c7fe0c817cbcb16326",
+      "git_blob_sha1": "4815b395a77ff4834f67ef2c2767eb96b6d66ce9",
+      "remote_blob_sha1": "4815b395a77ff4834f67ef2c2767eb96b6d66ce9",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "406f8a251850f50f982a8150fda16077010dbd2baee1e7936682e5121a31d88e"
+    },
+    {
+      "path": "RequestProject/PNCohomology/StandardAffineIntersectionsCore.lean",
+      "sha256": "382f50b66470772c7e4859218d0e95c76fa89a50cd3f7625b39deb9454f28805",
+      "git_blob_sha1": "fcad83f4e0241a175c4bf3280b8bf731be6d5c97",
+      "remote_blob_sha1": "fcad83f4e0241a175c4bf3280b8bf731be6d5c97",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "603e440a3b069d452b4f2f896d0b98ef155bc2951b797ce0c94c0ecff0c41361"
+    },
+    {
+      "path": "RequestProject/PNCohomology/StandardCechCoverCore.lean",
+      "sha256": "24945e6a07d8521f77839c94a5f3c4111eb9844cfc7960719a229f1816b1b08a",
+      "git_blob_sha1": "de88fb26397ccf3202b8e74d6148f17d49e6d5c5",
+      "remote_blob_sha1": "de88fb26397ccf3202b8e74d6148f17d49e6d5c5",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "e3dd3ca650147640e104516a0151fafec0ea826fb7db39950e84fdabc9080920"
+    },
+    {
+      "path": "RequestProject/Projective/ModuleTrivialLocalizationCore.lean",
+      "sha256": "f81606d77dd81bba9eeb0a72a8209d42e0cb9517c80a4df4f3180ca01dea322d",
+      "git_blob_sha1": "c5171bb9a8e6521c98b35788a8e5316ea0b1836d",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "2c34e4f3947f9ada3f762f99495900519b5cfec55a69a1565a599588e70b5273"
+    },
+    {
+      "path": "RequestProject/Projective/QcohAffineH1.lean",
+      "sha256": "2991996daeb1f6df1b17bc33bd9bfde89bfc19d47b37ff9b171b30d266a3b392",
+      "git_blob_sha1": "08d6cf1479cc70ee89f41ce7c712b26b7599a941",
+      "remote_blob_sha1": "08d6cf1479cc70ee89f41ce7c712b26b7599a941",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "8ebfd631036fbdcc0017ead7eb3f62c08e5eb0c51463c14b471c24e90a4b46ea"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/BasicSectionLocalization.lean",
+      "sha256": "1ff8a432f6ebf81b6e71a328fa33cad5f32bbecbec73319bf69009d16349d1e5",
+      "git_blob_sha1": "c7e7a2453f45aa5d7f855d772f91d8a6c0edee1e",
+      "remote_blob_sha1": "c7e7a2453f45aa5d7f855d772f91d8a6c0edee1e",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "fa9485eb12e807869c907fd4205462e3fc257642a2b30de86c7d46792d92145a"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/CoordinateFrame.lean",
+      "sha256": "9a3f46662810f82ec48f6e40bb332dcd8a762ee82b070360339053cf7bc54d85",
+      "git_blob_sha1": "be054af2331ed7f608637468ece8cc3c6d746470",
+      "remote_blob_sha1": "be054af2331ed7f608637468ece8cc3c6d746470",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "ccfb80454a9a99e7c025c16f7392a6ca0daea6f0d4fc2ba593ad26499227f25b"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/CoordinateOverlap.lean",
+      "sha256": "ce8bd2c3e44b095b1bda96f8113a04a74b1e5afa86aeb79f114c86b459ca3747",
+      "git_blob_sha1": "7ba57cc7df6bfc178922c81b4049efdeca3015e2",
+      "remote_blob_sha1": "7ba57cc7df6bfc178922c81b4049efdeca3015e2",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "d6886a63b7132265a2dfb85a9a0835d3382d58415923722a357cd157a016edc8"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/CoordinateRatios.lean",
+      "sha256": "bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650",
+      "git_blob_sha1": "b871e181b44d7a24dd70823b03bc79d0da6b73bb",
+      "remote_blob_sha1": "b871e181b44d7a24dd70823b03bc79d0da6b73bb",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "58580b1bf86f44c0fcd627fd75f9679f27a010c1898c2fdd60e3258c206f38e7"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+      "sha256": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68",
+      "git_blob_sha1": "248ebfeda6dc5ee305dee4809e19514bfd0a1caf",
+      "remote_blob_sha1": "248ebfeda6dc5ee305dee4809e19514bfd0a1caf",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "ec34e943c904d711f60736f48413c8a7c1e0f92bdd2238ffc46accd3b6c6d07c"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/FiniteChartTrivial.lean",
+      "sha256": "377e6c28c439c785e7172389ad4bdbe8a8e48e6c266fb5b753c3e03a77075be6",
+      "git_blob_sha1": "201aa5a9f2f8bb341d3ab003f2180d67fb57b3b0",
+      "remote_blob_sha1": "201aa5a9f2f8bb341d3ab003f2180d67fb57b3b0",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "12c82ee3cb702ebcca98d0fdf0546f4dae002a67468ddc05f824189a12620d2b"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/IntersectionFrame.lean",
+      "sha256": "50691c6e4caa9de85a3904610fcf8979746023481f507368b5aa989dc831340b",
+      "git_blob_sha1": "ac3353c28a5e532bdceabc8bdea7e8ea04aa41a7",
+      "remote_blob_sha1": "ac3353c28a5e532bdceabc8bdea7e8ea04aa41a7",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "fa3d080c887b58a8fe4c3975e16ee5d96555b13304c31412bcbd8f9ba8746843"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/LocalizationRestriction.lean",
+      "sha256": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076",
+      "git_blob_sha1": "9bf525452c07438f16b6c24f17b3d1d939048327",
+      "remote_blob_sha1": "9bf525452c07438f16b6c24f17b3d1d939048327",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "45c6866ff178ad12ca6122af87b3cbbc071d7d5c1989122c7276d1d474a30b3d"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/LocalizedDegree.lean",
+      "sha256": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b",
+      "git_blob_sha1": "b08827ad03c16489b30e06c2d66e5aea66163a64",
+      "remote_blob_sha1": "b08827ad03c16489b30e06c2d66e5aea66163a64",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "3b2e0ef358515a27665e3cdb465213ce3fc87d68b4d4b6ed0880bc8ed5f10b80"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/PNTwist.lean",
+      "sha256": "1dca2630ec3483dae564720a04dfa65d0638a1a9149efdaf20151cf0815d3540",
+      "git_blob_sha1": "24904f883cc2359c2fda91cf57c69368d8f3efe7",
+      "remote_blob_sha1": "24904f883cc2359c2fda91cf57c69368d8f3efe7",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "07cb0cd25c365154e920679ff3bb963431022882cc588fb60f56257516de43be"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/PNTwistFurtherRestrictionCore.lean",
+      "sha256": "4162a22c35cdc31a3752d460438a65455a8e08f7ddc837780e35b2d408f1b64e",
+      "git_blob_sha1": "2a07008198054bff4b7db189d03efb08c433a8e6",
+      "remote_blob_sha1": "2a07008198054bff4b7db189d03efb08c433a8e6",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "2d004ab55bad880f510997e9dee7e383a7908cf2ecce0d105a7de26c6d74af15"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/PNTwistSectionsCore.lean",
+      "sha256": "53d864cc5407e9937fdeaf3621af3ef5e5f240632ed64e1ec404990ff195ea0b",
+      "git_blob_sha1": "74bd26788d3ac726749a92429a03cca51d6063d1",
+      "remote_blob_sha1": "74bd26788d3ac726749a92429a03cca51d6063d1",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "996f25231a1bf519b44c6db6cc0c3fc54825da353bd085eacc0d833ad69f7078"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ModuleLineCoordinatesCore.lean",
+      "sha256": "0b59690bec6c241c655c66b6bd95644e4c59eb9bdfb9adeb1db8efedc2ab32b6",
+      "git_blob_sha1": "bf7d299795e1ce5d537b4eb7cf1b20b0a0782bb0",
+      "remote_blob_sha1": "bf7d299795e1ce5d537b4eb7cf1b20b0a0782bb0",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "8f3a64ce0819ce768fa08669c91b87e2f2357332dabf33da6da65773532f0466"
+    },
+    {
+      "path": "RequestProject/Round4E/GradedPieces.lean",
+      "sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+      "git_blob_sha1": "c649c9c3ee987d52cade4b6ac975e631fe06e7e9",
+      "remote_blob_sha1": "c649c9c3ee987d52cade4b6ac975e631fe06e7e9",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "909f2e56efee3b557eca838513fbaa1527912408f315927881707a36923bb5dd"
+    },
+    {
+      "path": "RequestProject/Round4E/ProjectiveCurve.lean",
+      "sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+      "git_blob_sha1": "469c47b92927df902d12029d6840804be5223320",
+      "remote_blob_sha1": "469c47b92927df902d12029d6840804be5223320",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "362b2ffc44b8d2935c77a1bb0396247465b25b1c4153ddb2178ac919ac32263b"
+    },
+    {
+      "path": "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+      "git_blob_sha1": "9696ddfe7cb3d69ac5c094b964b275d11980ea44",
+      "remote_blob_sha1": "9696ddfe7cb3d69ac5c094b964b275d11980ea44",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "bc5d8abe3208c78a9abf19dd7e6f4f3b9e25f3f0652ee47d367233ae8f19d965"
+    },
+    {
+      "path": "RequestProject/SheafCohomology/AbelianSheafExt.lean",
+      "sha256": "364a78ff8648c2195f7f8fa98b2172036a357e882009f34448e99f6749d195f2",
+      "git_blob_sha1": "2f77cb96a738bbaf0e6d763f67ad7626961a1bf1",
+      "remote_blob_sha1": "2f77cb96a738bbaf0e6d763f67ad7626961a1bf1",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "62df6b0836dee9991ea153bdc86f0788fc19e3b96e799192963b14a55594f808"
+    },
+    {
+      "path": "RequestProject/SheafCohomology/CechCriterionCore.lean",
+      "sha256": "515d7cf59af0961ba136c7a788a56c9ec26a0deb28c273cbdb8b029fd7a84211",
+      "git_blob_sha1": "cc0f828fa9a20b2c12e75e3a7711c1d77454a187",
+      "remote_blob_sha1": "cc0f828fa9a20b2c12e75e3a7711c1d77454a187",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "c7b92a5d4e6fd739701891ab0976a9e4034eb1d6e7ac987f3d62733a8822d2a7"
+    },
+    {
+      "path": "RequestProject/SheafCohomology/H0SectionsCore.lean",
+      "sha256": "071f386df379deb08af96843305815f1b2915a935fcfcd45b71ebffe0d2cd6bc",
+      "git_blob_sha1": "276fc2cbd6ea84ffb722113eda0079fc539c1246",
+      "remote_blob_sha1": "276fc2cbd6ea84ffb722113eda0079fc539c1246",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "cc1c986808a545253354a11d801b9aa6660f256cbf450d43ab54b6f45fa4de3b"
+    },
+    {
+      "path": "RequestProject/SheafCohomology/H1CriterionCore.lean",
+      "sha256": "b9deec3766e71e9eeb6b868d4b861c85093f468a66e9e3f5a0c54ef0ff74ea5c",
+      "git_blob_sha1": "c7a240398f63bd0295b50a41d6055afd05f45877",
+      "remote_blob_sha1": "c7a240398f63bd0295b50a41d6055afd05f45877",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "56ee40873b33820fe0a94e8bd65f80f1558ae21acdb7eb245502a52697f35e37"
+    },
+    {
+      "path": "RequestProject/SheafCohomology/InjectiveFlasqueCore.lean",
+      "sha256": "2b805e42e0f11ea3606a5908511be431e179c36e1ae076073caff5bb55a1999e",
+      "git_blob_sha1": "7780b716888e370d328ace83a69de757d1476069",
+      "remote_blob_sha1": "7780b716888e370d328ace83a69de757d1476069",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "602ae3d7a61586965bd7ef4d721d2d7ce035d9c909175ca01b27b7a64bb3433d"
+    },
+    {
+      "path": "RequestProject/SheafCohomology/SheafActionCohomologyCore.lean",
+      "sha256": "b5c8c46bc4a3311b7c943ac2ad3e463fedb4e43911bdf7637a0e6aafe6f70761",
+      "git_blob_sha1": "4cb7e324abc90e43b856aaf34097599aebdb6341",
+      "remote_blob_sha1": "4cb7e324abc90e43b856aaf34097599aebdb6341",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "9e46d8ead89a61ed3e030b30cc2703ad2ac58d2794713f2ed86bb4b4e2413a41"
+    },
+    {
+      "path": "RequestProject/SheafCohomology/ShortExactSectionsZeroCore.lean",
+      "sha256": "6634fa60295fb413ab02c386b4ce35b4011577752cf9079821b7af1e642b3d3f",
+      "git_blob_sha1": "f36916255749fdafea19a69b567c4d2707efdac5",
+      "remote_blob_sha1": "f36916255749fdafea19a69b567c4d2707efdac5",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "cac91edfc162affb4168de738416258748fb76cdd540019edbd7309da8501cc6"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/AffineDenominators.lean",
+      "sha256": "af755ff5b51b7aa5d92c8d202c7154140d466421568d95e5e024ecbb5c3bcc3a",
+      "git_blob_sha1": "937d062106409bcdf689f223db94ee62933f1250",
+      "remote_blob_sha1": "937d062106409bcdf689f223db94ee62933f1250",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "de1a7d804124b8503cb7057417c37b2d03fba2a34748a921836b9b2f01dbe448"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/AffineFiniteSectionsCore.lean",
+      "sha256": "0cdf1785d0d59b58cef21626a7d10ecbc288026c559ed4cacf07c7beb1559e05",
+      "git_blob_sha1": "0d144cf0a00603c3ae94ef285cf3714e611a78ff",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "d23d1988a429ec7e9abe4affbe41d0224d03efca76befecb00f6a902d722c048"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/AffineKernelPresentationCore.lean",
+      "sha256": "fd32053dc419d20baf6cdf29171b8264c294ef8f6217f68b35c564aa230ee262",
+      "git_blob_sha1": "011ef97f09e3cc082add246e8b8f8d13b55c6fab",
+      "remote_blob_sha1": "011ef97f09e3cc082add246e8b8f8d13b55c6fab",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "283127edeaceb630835c433703066b3ca0503383bad46f908efadc7d59cd76cc"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/AffineKernelPresentations.lean",
+      "sha256": "d553496bfd6c3ade2fccbda655a1844623b635df761b2665d554c799880aed73",
+      "git_blob_sha1": "d76261a48696426039b621267dc32428f1564078",
+      "remote_blob_sha1": "b146647fe0ad219118bbbc8cc74eb95287fa42a1",
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "9a8cadb306f5f3397a6fdd7ea7b2221f4e56704466459723ac50ec6fc01d008c"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/AffineKernels.lean",
+      "sha256": "e1994859a312d64931b202130790df296f6a7774e23b356038529d203acd8a37",
+      "git_blob_sha1": "c162e78ffc05a533428c867a100324a0f4614d75",
+      "remote_blob_sha1": "c162e78ffc05a533428c867a100324a0f4614d75",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "80637b45a8e3f12d07acea299073f3e19b99553700428cd447ec49a2d775c4a6"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/AffineOpenEpimorphismsCore.lean",
+      "sha256": "1053406310f86e91760ded0b58b25692949788258e9b8c9914f4facae445679a",
+      "git_blob_sha1": "3a189e9422614fe0dd40f39de93aa26f9db6e86b",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "fac272eefcd07f62505c14f0bc16d0089ec677241d8655d4ed116a875ea2e0b8"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/CanonicalTwistMapCore.lean",
+      "sha256": "5b6dd56c6056584a75e871d136c8d04435652d4ccfb10ee74160be41258c8153",
+      "git_blob_sha1": "1c92ff3a0680e7fd756029048b874ffd361f53ea",
+      "remote_blob_sha1": "1c92ff3a0680e7fd756029048b874ffd361f53ea",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "0bccee317b8c15714e7680d6512424e5b6e2ac5afd1c4acb6cc977c5cbcd0a88"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/ChartMapCore.lean",
+      "sha256": "63d65fc96cafc2ebf49b931c740b2a4fc67d5bfb0aeb654de0198b47a1dd5da6",
+      "git_blob_sha1": "59b54ba4c70b484426b39edaeead5761f064121e",
+      "remote_blob_sha1": "59b54ba4c70b484426b39edaeead5761f064121e",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "ef5843d8cb7903664a8500d17ae3dd42b97c16f47152293948f29834aa850ad6"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/CoherentRestrictionCore.lean",
+      "sha256": "d59e772c4e9b1222fa825ddd5600901151c145a5cb35eb9ed7b40838d49a8a97",
+      "git_blob_sha1": "f0b013564e1873191ccf02471823262e7b7dcf52",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "64f3601b8d1832c2ac59b890101eba4343fa931bdac36e55cbd772aaed758bc9"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/CommonTwistMapsCore.lean",
+      "sha256": "63a79aecc0c1a4bd9f2f44fb7baeef8e5fbbcb93495155678a54b488f7e7881d",
+      "git_blob_sha1": "39d96755e2ecc9963a513b565f95c4414fadaa50",
+      "remote_blob_sha1": "39d96755e2ecc9963a513b565f95c4414fadaa50",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "e52c45ce5797fab858b5f4f07c1c9a058d1be5ebf8aec813b10403fad4d337e2"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/CoordinateBasicOpenCore.lean",
+      "sha256": "94216096e436a5801bb583d36495efd0a7af3912966f3f8eddd4bd8e19801846",
+      "git_blob_sha1": "2fb5a9d5f3b18b7747a74b25878903cdb5bcd3fe",
+      "remote_blob_sha1": "2fb5a9d5f3b18b7747a74b25878903cdb5bcd3fe",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "4e615f259cf04605dd1cac69b5486c95b3260a4511e6aa6c192e939ffe21e9ad"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/FiniteDenominatorGluingCore.lean",
+      "sha256": "db4d71458ed1c7dd859cc729d10234fb0bbc8e0859a2485c2a017524da60baa4",
+      "git_blob_sha1": "257773a742bd65cede4a74a1e2cbf2a458ce333d",
+      "remote_blob_sha1": "257773a742bd65cede4a74a1e2cbf2a458ce333d",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "839b411bf90637b435670ab96aa9efccddad0fdf5b7bb387274a4d8b9257eb32"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/FinitePresentationConstruction.lean",
+      "sha256": "ed3bdbbb81a73e7fb94e3db1b1730d9f72e2cbf1f0bd68036fdd92ca5ff65568",
+      "git_blob_sha1": "fee26a33e1e561dd694c3104bb6778ed083991f4",
+      "remote_blob_sha1": "5649fb6861d59d7fbe162340574deca930f2032a",
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "a2d8c1398294c7ae05d391c2264ffbc13d83eec4111be8a0b423e4409e98f0df"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/FiniteTwistSumSectionsCore.lean",
+      "sha256": "f08dbf8489596dabb212439e3e16319bf197283ea4a2a2ca691955363482d65a",
+      "git_blob_sha1": "ac8ec82321042f9302a13fbd0130defee5142ca6",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "5d8ed73127cd42a83f3decada145cd0d23413fb65d5ee8d2a8e49bdc34c5dab2"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/FiniteTwistSumsCore.lean",
+      "sha256": "a2593ac9de83c16877f3b40ac366525e07eda36133d79eaa83949871d3d57d4a",
+      "git_blob_sha1": "cc322d069d067bbe997ad17e4ce648364da36d45",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "df1bb831cda70dd284e7a9895ff3e6d7e4a0f8b1f742b76dbd7e9335e775ab65"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/KernelClosure.lean",
+      "sha256": "d16f8326f6b2774f4476170526b5a822d3e65967d64a59d2a7a90e4fc1947d80",
+      "git_blob_sha1": "6be86db50314a76682130a4d5627d236cbcd711c",
+      "remote_blob_sha1": "bff2b28b2ee4062c2965fb67b3c8d382437844a7",
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "bbb18bb16fb6fce87379965f0320711b82650bc3392392427cc80ab8df2ded2d"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/KernelQuasicoherentCore.lean",
+      "sha256": "6bda1357130d0544c84bde4da3f18c683d1ee1f37722a6fc5c3d700931e98e6d",
+      "git_blob_sha1": "18ec72ab53a52575f31e89801fadd14c41f1ffc6",
+      "remote_blob_sha1": "18ec72ab53a52575f31e89801fadd14c41f1ffc6",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "50d04cddd7ca168c4b8b5931ac6be48c05dd01ced541859ae9f83b9a44784556"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/LocalFinitePresentationCore.lean",
+      "sha256": "6b223b8c7f49af9e77bdfc7be502748c28bc874b2ac6ef7c8e3fd2acd3bb3057",
+      "git_blob_sha1": "b655956ab1dad0b6bca32d453cf74107a2478fb3",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "50498f6c96a24a143128b65dca162850e14dda330b07fd03ff55e907943c6b0a"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean",
+      "sha256": "9b86723cb3ea1ebf26440eb75aebbcf0af086b609717ac1ecc867b912afdf636",
+      "git_blob_sha1": "cdc7343db5b0098b21aab5a80d5a5247d11bd3d0",
+      "remote_blob_sha1": "cdc7343db5b0098b21aab5a80d5a5247d11bd3d0",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "a3105c2312d1e0fb8a275f93aadee5bfbab462e94afc32134142abc6b9af9007"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/ProjectiveTwistExtensionCore.lean",
+      "sha256": "83665ccda35dfdccd79327edf61e29fdf33f0d5487c013b6b7380f9558964c15",
+      "git_blob_sha1": "cf91aff8de1f73827de7d53665402931b4165c71",
+      "remote_blob_sha1": "cf91aff8de1f73827de7d53665402931b4165c71",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "84f1e0008f4b9d2b3670b46a2ca919bed4db3a77c836ed90a62b37e8d7e0c90f"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/RestrictionKernelsCore.lean",
+      "sha256": "48e4732811c726850e78e16c6c9bfd5ba4ad32e27f924367c98d524a13317b47",
+      "git_blob_sha1": "67f065dda5db68e28209a2881abf60db3459dd2a",
+      "remote_blob_sha1": "67f065dda5db68e28209a2881abf60db3459dd2a",
+      "publication": "unchanged_on_parent",
+      "accepted_family_receipt_sha256": "299620d3f075118f0a0064576a8592bc35ee5cf54bff0bfc1297a3c711ff0f8f"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/SectionEpimorphismsCore.lean",
+      "sha256": "b34c3890507e87f855e8bec8ef5075bf49da9f80e59ede494de7b3f0140b97cb",
+      "git_blob_sha1": "40adaa8e0904ffeb5ae3acce310d31781374dc92",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "ed2b223e226bfc35f1315cdaf3da3c20eb6ec910d6cf8fdd8020e702df2a61b8"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/StandardGeneratorsCore.lean",
+      "sha256": "3de93ce8aaae86e850ed3fbaec060e28ed86ff1dfdd94fdd2b2c8f538f396ce3",
+      "git_blob_sha1": "4f3ea296d6acd1b6fe1ea129380740fbdee4808d",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "fd259ff104cd8184a3ce7842caa077576768c09d19c7b1e8a977ddf51a9f9604"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/TwistSumEpimorphismsCore.lean",
+      "sha256": "86d624c88622d7db609ce21b59fb5ce22f54da48f1761ff9a10b1eca18518c2c",
+      "git_blob_sha1": "6d8174e59b4c8b022d57560cda0bd447b2772d83",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit",
+      "accepted_family_receipt_sha256": "649509a1515747274c66dc7718a75993a6961de3a3cd548c8b10df90aedbf42e"
+    },
+    {
+      "path": "Verification/FaltingsMainCechLaurentStructureGateAudit.lean",
+      "sha256": "5104efaef24182c9d61260d4ed21a6bab641dfba902d7dbc6b8652da2623a1c9",
+      "git_blob_sha1": "9480b9bae3742b5b8608eafa3e6f6d66c9dccc3a",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit"
+    },
+    {
+      "path": "Verification/FaltingsMainFiniteTwistSumsGateAudit.lean",
+      "sha256": "e3e92e99331027463f101b90c82bba061154b8410f7ccda9e9bd84d274c3059f",
+      "git_blob_sha1": "587cc808473526c51c330fba0a30651c5fb9a442",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit"
+    },
+    {
+      "path": "Verification/FaltingsMainLaurentGateAudit.lean",
+      "sha256": "c9cce80840ac2a330c0c0636e69a871c9761d460db510a306b3c9f8e374c451e",
+      "git_blob_sha1": "6e7f7632369066b12b8de7260af8be6b3a3f6350",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit"
+    },
+    {
+      "path": "Verification/FaltingsMainPNCoverGateAudit.lean",
+      "sha256": "5795604703a29af9dd1450362886b2a39a5784837c9205a1800a93a87d1861f0",
+      "git_blob_sha1": "0a583ec87d83eeb530a02de9a6a316538f726b5f",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit"
+    },
+    {
+      "path": "Verification/FaltingsMainPresentationKernelGateAudit.lean",
+      "sha256": "e08f75ad0c70384b8a2232cbdd0384ba6a18f7262f9d89b5ce5e5875afedba5e",
+      "git_blob_sha1": "a76f34efac523b31f6462eb020198e7623f0ff73",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit"
+    },
+    {
+      "path": "Verification/FaltingsMainSectionEpimorphismsGateAudit.lean",
+      "sha256": "751baa36b5ffc85447db77afd8b9968aab7454234ea4505e2c667baad53c0441",
+      "git_blob_sha1": "bf18f50a57989ded9bd329e5fcb2f59983abc003",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit"
+    },
+    {
+      "path": "Verification/FaltingsProjectiveTwistFractionAdapterGateAudit.lean",
+      "sha256": "782e630733fbdd0fd82020f3d44a6fa569a2862d934726655acfc8df5771b75f",
+      "git_blob_sha1": "825e240d5e12dc18f59e84a30f688eaf716827bd",
+      "remote_blob_sha1": null,
+      "publication": "changed_source_or_audit"
+    }
+  ],
+  "import_edges": [
+    [
+      "RequestProject/BaseLinear/SchemeActionCore.lean",
+      "RequestProject/SheafCohomology/SheafActionCohomologyCore.lean"
+    ],
+    [
+      "RequestProject/BaseLinear/SchemeActionCore.lean",
+      "RequestProject/SheafCohomology/AbelianSheafExt.lean"
+    ],
+    [
+      "RequestProject/BaseLinear/SchemeActionCore.lean",
+      "RequestProject/Curves/ModuleAbSheaf.lean"
+    ],
+    [
+      "RequestProject/BaseLinear/SchemeActionCore.lean",
+      "RequestProject/Geometry/TwoChartGluing.lean"
+    ],
+    [
+      "RequestProject/ClosedImmersion/AffineLocalizing.lean",
+      "RequestProject/ClosedImmersion/AffineLocalization.lean"
+    ],
+    [
+      "RequestProject/ClosedImmersion/AffineOpenSectionsCore.lean",
+      "RequestProject/ClosedImmersion/AffineQuasicoherent.lean"
+    ],
+    [
+      "RequestProject/ClosedImmersion/AffinePresentation.lean",
+      "RequestProject/ClosedImmersion/FinitePresentation.lean"
+    ],
+    [
+      "RequestProject/ClosedImmersion/AffineQuasicoherent.lean",
+      "RequestProject/ClosedImmersion/AffinePresentation.lean"
+    ],
+    [
+      "RequestProject/ClosedImmersion/AffineQuasicoherent.lean",
+      "RequestProject/ClosedImmersion/AffineLocalizing.lean"
+    ],
+    [
+      "RequestProject/ClosedImmersion/AffineQuasicoherent.lean",
+      "RequestProject/ClosedImmersion/OpenRestriction.lean"
+    ],
+    [
+      "RequestProject/ClosedImmersion/CoherenceDescent.lean",
+      "RequestProject/ClosedImmersion/FinitePresentation.lean"
+    ],
+    [
+      "RequestProject/ClosedImmersion/CoherenceDescent.lean",
+      "RequestProject/ClosedImmersion/OpenRestriction.lean"
+    ],
+    [
+      "RequestProject/Geometry/TwoChartCharts.lean",
+      "RequestProject/Geometry/TwoChartMorphisms.lean"
+    ],
+    [
+      "RequestProject/Geometry/TwoChartMorphisms.lean",
+      "RequestProject/Geometry/TwoChartGluing.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/AffineBasicCechCore.lean",
+      "RequestProject/Projective/QcohAffineH1.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/AffineBasicCechCore.lean",
+      "RequestProject/PNCohomology/SheafStandardSystemCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/AffineBasicCechCore.lean",
+      "RequestProject/PNCohomology/CechSystemExactnessCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/AffineDerivedAcyclicCore.lean",
+      "RequestProject/PNCohomology/AffineInjectiveShiftCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/AffineDerivedAcyclicCore.lean",
+      "RequestProject/PNCohomology/AffineLocalizingCechCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/AffineDerivedAcyclicCore.lean",
+      "RequestProject/PNCohomology/AffineInjectiveQuotientCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/AffineInjectiveQuotientCore.lean",
+      "RequestProject/PNCohomology/AffineInjectiveSectionsCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/AffineInjectiveQuotientCore.lean",
+      "RequestProject/PNCohomology/InjectiveCechExactCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/AffineInjectiveSectionsCore.lean",
+      "RequestProject/PNCohomology/AffineBasicCechCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/AffineInjectiveSectionsCore.lean",
+      "RequestProject/SheafCohomology/ShortExactSectionsZeroCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/AffineInjectiveSectionsCore.lean",
+      "RequestProject/SheafCohomology/InjectiveFlasqueCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/AffineInjectiveSectionsCore.lean",
+      "RequestProject/PNCohomology/FlasqueCechGluingCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/AffineInjectiveSectionsCore.lean",
+      "RequestProject/PNCohomology/SheafCechMapCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/AffineInjectiveShiftCore.lean",
+      "RequestProject/SheafCohomology/H1CriterionCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/AffineLocalizingCechCore.lean",
+      "RequestProject/PNCohomology/AffineBasicCechCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/AffineLocalizingCechCore.lean",
+      "RequestProject/PNCohomology/LocalizingExactCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CanonicalTwistFractionAdapterCore.lean",
+      "RequestProject/PNCohomology/HomogeneousFractionDegreeCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CanonicalTwistFractionAdapterCore.lean",
+      "RequestProject/ProjectiveTwists/PNTwistFurtherRestrictionCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CanonicalTwistFractionAdapterCore.lean",
+      "RequestProject/PNCohomology/StandardAffineIntersectionsCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CechDerivedClassCore.lean",
+      "RequestProject/PNCohomology/CechInjectiveResolutionCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CechDerivedClassCore.lean",
+      "RequestProject/PNCohomology/ExtResolutionClassCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CechDerivedComparisonCore.lean",
+      "RequestProject/PNCohomology/CechDerivedClassCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CechDerivedComparisonCore.lean",
+      "RequestProject/PNCohomology/ExtResolutionAcyclicCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CechFreeResolutionCore.lean",
+      "RequestProject/SheafCohomology/H0SectionsCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CechFreeResolutionCore.lean",
+      "RequestProject/PNCohomology/SheafCechMapCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CechFreeResolutionCore.lean",
+      "RequestProject/PNCohomology/CechSystemExactnessCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CechInjectiveResolutionCore.lean",
+      "RequestProject/PNCohomology/CechFreeResolutionCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CechInjectiveResolutionCore.lean",
+      "RequestProject/PNCohomology/ExtResolutionStagesCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CechInjectiveResolutionCore.lean",
+      "RequestProject/PNCohomology/InjectiveCechExactCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CechLaurent.lean",
+      "RequestProject/PNCohomology/LaurentEmbed.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CechLaurent.lean",
+      "RequestProject/PNCohomology/PNCoverTwistComparisonCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CechSystemConeCore.lean",
+      "RequestProject/PNCohomology/CechSystemExactnessCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CechSystemExactnessCore.lean",
+      "RequestProject/PNCohomology/CechSystemCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/CechSystemPairCore.lean",
+      "RequestProject/PNCohomology/CechSystemCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/ExtResolutionAcyclicCore.lean",
+      "RequestProject/PNCohomology/ExtResolutionClassCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/ExtResolutionClassCore.lean",
+      "RequestProject/PNCohomology/ExtResolutionStagesCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/FlasqueCechGluingCore.lean",
+      "RequestProject/PNCohomology/SheafStandardSystemCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/FlasqueCechGluingCore.lean",
+      "RequestProject/PNCohomology/CechSystemExactnessCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/FlasqueCechGluingCore.lean",
+      "RequestProject/PNCohomology/CechSystemPairCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/FlasqueCechRelativeExactCore.lean",
+      "RequestProject/PNCohomology/FlasqueCechGluingCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/InjectiveCechExactCore.lean",
+      "RequestProject/PNCohomology/FlasqueCechRelativeExactCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/InjectiveCechExactCore.lean",
+      "RequestProject/SheafCohomology/InjectiveFlasqueCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/Laurent.lean",
+      "RequestProject/PNCohomology/CechSystemConeCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/Laurent.lean",
+      "RequestProject/PNCohomology/CechSystemPairCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/LaurentEmbed.lean",
+      "RequestProject/PNCohomology/Laurent.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/LaurentEmbed.lean",
+      "RequestProject/PNCohomology/CanonicalTwistFractionAdapterCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/LocalizingExactCore.lean",
+      "RequestProject/PNCohomology/CechSystemConeCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/PNCoverTwistComparisonCore.lean",
+      "RequestProject/PNCohomology/AffineDerivedAcyclicCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/PNCoverTwistComparisonCore.lean",
+      "RequestProject/PNCohomology/CechDerivedComparisonCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/PNCoverTwistComparisonCore.lean",
+      "RequestProject/PNCohomology/CanonicalTwistFractionAdapterCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/PNCoverTwistComparisonCore.lean",
+      "RequestProject/PNCohomology/StandardAffineIntersectionsCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/PNCoverTwistComparisonCore.lean",
+      "RequestProject/Projective/ModuleTrivialLocalizationCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/PNStructure.lean",
+      "RequestProject/PNCohomology/CechLaurent.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/PNStructure.lean",
+      "RequestProject/BaseLinear/SchemeActionCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/PNStructure.lean",
+      "RequestProject/PNCohomology/StandardCechCoverCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/SheafCechMapCore.lean",
+      "RequestProject/PNCohomology/SheafOpenSystemCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/SheafOpenSystemCore.lean",
+      "RequestProject/PNCohomology/CechSystemCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/SheafOpenSystemCore.lean",
+      "RequestProject/SheafCohomology/CechCriterionCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/SheafStandardSystemCore.lean",
+      "RequestProject/PNCohomology/SheafOpenSystemCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/StandardAffineIntersectionsCore.lean",
+      "RequestProject/PNCohomology/StandardCechCoverCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/StandardCechCoverCore.lean",
+      "RequestProject/PNCohomology/SheafOpenSystemCore.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/StandardCechCoverCore.lean",
+      "RequestProject/Round4E/ProjectiveCurve.lean"
+    ],
+    [
+      "RequestProject/PNCohomology/StandardCechCoverCore.lean",
+      "RequestProject/BaseLinear/SchemeActionCore.lean"
+    ],
+    [
+      "RequestProject/Projective/ModuleTrivialLocalizationCore.lean",
+      "RequestProject/Projective/QcohAffineH1.lean"
+    ],
+    [
+      "RequestProject/Projective/ModuleTrivialLocalizationCore.lean",
+      "RequestProject/RelativeCanonical/ModuleLineCoordinatesCore.lean"
+    ],
+    [
+      "RequestProject/Projective/QcohAffineH1.lean",
+      "RequestProject/SheafCohomology/CechCriterionCore.lean"
+    ],
+    [
+      "RequestProject/Projective/QcohAffineH1.lean",
+      "RequestProject/Curves/ModuleAbSheaf.lean"
+    ],
+    [
+      "RequestProject/Projective/QcohAffineH1.lean",
+      "RequestProject/Geometry/TwoChartGluing.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/BasicSectionLocalization.lean",
+      "RequestProject/ProjectiveTwists/CoordinateRatios.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/BasicSectionLocalization.lean",
+      "RequestProject/ProjectiveTwists/LocalizationRestriction.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/CoordinateFrame.lean",
+      "RequestProject/ProjectiveTwists/LocalizedDegree.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/CoordinateOverlap.lean",
+      "RequestProject/ProjectiveTwists/BasicSectionLocalization.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/CoordinateOverlap.lean",
+      "RequestProject/ProjectiveTwists/IntersectionFrame.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/CoordinateRatios.lean",
+      "RequestProject/Round4E/ProjectiveSpaceCover.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/CoordinateRatios.lean",
+      "RequestProject/ProjectiveTwists/FiniteChartGluing.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+      "RequestProject/Geometry/TwoChartCharts.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/FiniteChartTrivial.lean",
+      "RequestProject/ProjectiveTwists/FiniteChartGluing.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/IntersectionFrame.lean",
+      "RequestProject/ProjectiveTwists/CoordinateFrame.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/IntersectionFrame.lean",
+      "RequestProject/ProjectiveTwists/LocalizationRestriction.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/LocalizationRestriction.lean",
+      "RequestProject/ProjectiveTwists/LocalizedDegree.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/PNTwist.lean",
+      "RequestProject/ProjectiveTwists/CoordinateOverlap.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/PNTwist.lean",
+      "RequestProject/ProjectiveTwists/FiniteChartTrivial.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/PNTwistFurtherRestrictionCore.lean",
+      "RequestProject/ProjectiveTwists/PNTwistSectionsCore.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/PNTwistSectionsCore.lean",
+      "RequestProject/ProjectiveTwists/PNTwist.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/PNTwistSectionsCore.lean",
+      "RequestProject/ProjectiveTwists/BasicSectionLocalization.lean"
+    ],
+    [
+      "RequestProject/ProjectiveTwists/PNTwistSectionsCore.lean",
+      "RequestProject/ProjectiveTwists/IntersectionFrame.lean"
+    ],
+    [
+      "RequestProject/RelativeCanonical/ModuleLineCoordinatesCore.lean",
+      "RequestProject/ProjectiveTwists/FiniteChartGluing.lean"
+    ],
+    [
+      "RequestProject/Round4E/ProjectiveCurve.lean",
+      "RequestProject/Round4E/ProjectiveSpaceCover.lean"
+    ],
+    [
+      "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "RequestProject/Round4E/GradedPieces.lean"
+    ],
+    [
+      "RequestProject/SheafCohomology/CechCriterionCore.lean",
+      "RequestProject/SheafCohomology/H1CriterionCore.lean"
+    ],
+    [
+      "RequestProject/SheafCohomology/H1CriterionCore.lean",
+      "RequestProject/SheafCohomology/H0SectionsCore.lean"
+    ],
+    [
+      "RequestProject/SheafCohomology/InjectiveFlasqueCore.lean",
+      "RequestProject/SheafCohomology/CechCriterionCore.lean"
+    ],
+    [
+      "RequestProject/SheafCohomology/SheafActionCohomologyCore.lean",
+      "RequestProject/SheafCohomology/AbelianSheafExt.lean"
+    ],
+    [
+      "RequestProject/SheafCohomology/ShortExactSectionsZeroCore.lean",
+      "RequestProject/Curves/ModuleAbSheaf.lean"
+    ],
+    [
+      "RequestProject/SheafCohomology/ShortExactSectionsZeroCore.lean",
+      "RequestProject/SheafCohomology/CechCriterionCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/AffineDenominators.lean",
+      "RequestProject/ClosedImmersion/AffineQuasicoherent.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/AffineDenominators.lean",
+      "RequestProject/ClosedImmersion/CoherenceDescent.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/AffineFiniteSectionsCore.lean",
+      "RequestProject/TwistGeneration/LocalFinitePresentationCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/AffineFiniteSectionsCore.lean",
+      "RequestProject/ClosedImmersion/AffineOpenSectionsCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/AffineKernelPresentationCore.lean",
+      "RequestProject/TwistGeneration/AffineKernels.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/AffineKernelPresentations.lean",
+      "RequestProject/TwistGeneration/AffineKernelPresentationCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/AffineKernels.lean",
+      "RequestProject/ClosedImmersion/AffineQuasicoherent.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/AffineOpenEpimorphismsCore.lean",
+      "RequestProject/TwistGeneration/SectionEpimorphismsCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/AffineOpenEpimorphismsCore.lean",
+      "RequestProject/TwistGeneration/AffineDenominators.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/CanonicalTwistMapCore.lean",
+      "RequestProject/ProjectiveTwists/PNTwist.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/CanonicalTwistMapCore.lean",
+      "RequestProject/TwistGeneration/ChartMapCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/ChartMapCore.lean",
+      "RequestProject/ProjectiveTwists/FiniteChartGluing.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/CoherentRestrictionCore.lean",
+      "RequestProject/TwistGeneration/LocalFinitePresentationCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/CoherentRestrictionCore.lean",
+      "RequestProject/TwistGeneration/AffineDenominators.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/CommonTwistMapsCore.lean",
+      "RequestProject/TwistGeneration/ProjectiveTwistExtensionCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/CoordinateBasicOpenCore.lean",
+      "RequestProject/ProjectiveTwists/CoordinateRatios.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/FinitePresentationConstruction.lean",
+      "RequestProject/TwistGeneration/StandardGeneratorsCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/FinitePresentationConstruction.lean",
+      "RequestProject/TwistGeneration/CommonTwistMapsCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/FinitePresentationConstruction.lean",
+      "RequestProject/TwistGeneration/TwistSumEpimorphismsCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/FiniteTwistSumSectionsCore.lean",
+      "RequestProject/TwistGeneration/FiniteTwistSumsCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/FiniteTwistSumsCore.lean",
+      "RequestProject/ProjectiveTwists/PNTwist.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/FiniteTwistSumsCore.lean",
+      "RequestProject/ClosedImmersion/CoherenceDescent.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/KernelClosure.lean",
+      "RequestProject/TwistGeneration/AffineKernelPresentations.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/KernelClosure.lean",
+      "RequestProject/TwistGeneration/AffineFiniteSectionsCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/KernelClosure.lean",
+      "RequestProject/TwistGeneration/CoherentRestrictionCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/KernelClosure.lean",
+      "RequestProject/TwistGeneration/KernelQuasicoherentCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/KernelQuasicoherentCore.lean",
+      "RequestProject/TwistGeneration/AffineKernelPresentationCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/KernelQuasicoherentCore.lean",
+      "RequestProject/TwistGeneration/AffineDenominators.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/KernelQuasicoherentCore.lean",
+      "RequestProject/TwistGeneration/RestrictionKernelsCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/LocalFinitePresentationCore.lean",
+      "RequestProject/ClosedImmersion/AffineQuasicoherent.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/LocalFinitePresentationCore.lean",
+      "RequestProject/ClosedImmersion/CoherenceDescent.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean",
+      "RequestProject/TwistGeneration/FiniteDenominatorGluingCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean",
+      "RequestProject/TwistGeneration/CoordinateBasicOpenCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean",
+      "RequestProject/TwistGeneration/AffineDenominators.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/ProjectiveTwistExtensionCore.lean",
+      "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/ProjectiveTwistExtensionCore.lean",
+      "RequestProject/TwistGeneration/CanonicalTwistMapCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/RestrictionKernelsCore.lean",
+      "RequestProject/TwistGeneration/AffineDenominators.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/SectionEpimorphismsCore.lean",
+      "RequestProject/ClosedImmersion/AffineQuasicoherent.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/SectionEpimorphismsCore.lean",
+      "RequestProject/ClosedImmersion/CoherenceDescent.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/StandardGeneratorsCore.lean",
+      "RequestProject/TwistGeneration/AffineFiniteSectionsCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/StandardGeneratorsCore.lean",
+      "RequestProject/TwistGeneration/CoherentRestrictionCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/StandardGeneratorsCore.lean",
+      "RequestProject/ClosedImmersion/AffineOpenSectionsCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/StandardGeneratorsCore.lean",
+      "RequestProject/ProjectiveTwists/PNTwist.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/TwistSumEpimorphismsCore.lean",
+      "RequestProject/TwistGeneration/AffineOpenEpimorphismsCore.lean"
+    ],
+    [
+      "RequestProject/TwistGeneration/TwistSumEpimorphismsCore.lean",
+      "RequestProject/TwistGeneration/FiniteTwistSumSectionsCore.lean"
+    ],
+    [
+      "Verification/FaltingsMainCechLaurentStructureGateAudit.lean",
+      "RequestProject/PNCohomology/PNStructure.lean"
+    ],
+    [
+      "Verification/FaltingsMainFiniteTwistSumsGateAudit.lean",
+      "RequestProject/TwistGeneration/FiniteTwistSumSectionsCore.lean"
+    ],
+    [
+      "Verification/FaltingsMainLaurentGateAudit.lean",
+      "RequestProject/PNCohomology/LaurentEmbed.lean"
+    ],
+    [
+      "Verification/FaltingsMainPNCoverGateAudit.lean",
+      "RequestProject/PNCohomology/PNCoverTwistComparisonCore.lean"
+    ],
+    [
+      "Verification/FaltingsMainPresentationKernelGateAudit.lean",
+      "RequestProject/TwistGeneration/FinitePresentationConstruction.lean"
+    ],
+    [
+      "Verification/FaltingsMainPresentationKernelGateAudit.lean",
+      "RequestProject/TwistGeneration/KernelClosure.lean"
+    ],
+    [
+      "Verification/FaltingsMainSectionEpimorphismsGateAudit.lean",
+      "RequestProject/TwistGeneration/TwistSumEpimorphismsCore.lean"
+    ],
+    [
+      "Verification/FaltingsProjectiveTwistFractionAdapterGateAudit.lean",
+      "RequestProject/PNCohomology/CanonicalTwistFractionAdapterCore.lean"
+    ]
+  ],
+  "all_project_imports_resolved_in_exact_source_closure": true,
+  "retained_receipt_count_rehashed": 92,
+  "ordinary_axioms_allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_diff_sha256": "c27033031afc42f7afe4e3eafb9f9fd10384f8b9cb0b96bad2a6dd6a85e4b789",
+  "success_excerpts_sha256": "0e66d522cdf6ffd27cd5346fff1428ebb0f8e56c4adbbee9d545370ab3ad788c",
+  "artifact_check_boundary": "The original accepted receipts bind compiled artifacts. Packet preparation rehashes exact sources, receipts, terminals and logs, but neither reads nor republishes compiled artifacts and performs no new compiler invocation."
+}

@@ -1,6 +1,9 @@
 module
 
 public import RequestProject.PNCohomology.LaurentEmbed
+public import RequestProject.PNCohomology.PNCoverTwistComparisonCore
+public import Mathlib.Tactic.Choose
+public import Lean.Elab.Tactic.Omega
 
 /-!
 # Iteration 3 (VIII): the Čech complex of `O(n)` is the Laurent Čech complex

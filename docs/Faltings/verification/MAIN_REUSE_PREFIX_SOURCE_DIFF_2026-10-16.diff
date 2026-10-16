@@ -1,0 +1,1682 @@
+--- /dev/null
++++ b/RequestProject/PNCohomology/CanonicalTwistFractionAdapterCore.lean
+@@ -0,0 +1,190 @@
++module
++
++public import RequestProject.PNCohomology.HomogeneousFractionDegreeCore
++public import RequestProject.ProjectiveTwists.PNTwistFurtherRestrictionCore
++public import RequestProject.PNCohomology.StandardAffineIntersectionsCore
++
++/-!
++# Aristotle cohomology API on the canonical projective twisting sheaf
++
++Compatibility names for the archived F2 proof chain. There is only one projective
++space, twisting sheaf, coordinate frame, and scalar action: the existing canonical
++objects. The archived homogeneous-fraction presentation is related to the canonical
++section presentation by equality of values in the actual localization.
++
++The generic fraction API and generic `secToLoc` proofs originate in supplied
++Aristotle archive (9); canonical section transport and its comparison are integrated
++here. No cohomology or finiteness claim is assumed by this adapter.
++-/
++
++@[expose] public section
++noncomputable section
++open AlgebraicGeometry CategoryTheory Opposite MvPolynomial HomogeneousLocalization
++  ArithCoh.Geom ArithCoh.PN ArithCoh.ProjectiveTwists
++
++namespace ArithCoh.PN
++
++universe u
++
++variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
++variable (𝒜 : ℕ → Submodule R A) [GradedAlgebra 𝒜]
++
++/-- `Γ(D₊(f), 𝒪) ≃+* (A_f)_0` (Mathlib's `Proj.basicOpenIsoAway`). -/
++def secAwayG {f : A} {m : ℕ} (hf : f ∈ 𝒜 m) (hm : 0 < m) :
++    Γ(Proj 𝒜, Proj.basicOpen 𝒜 f) ≃+* Away 𝒜 f :=
++  (Proj.basicOpenIsoAway 𝒜 f hf hm).symm.commRingCatIsoToRingEquiv
++
++lemma secAwayG_symm_apply {f : A} {m : ℕ} (hf : f ∈ 𝒜 m) (hm : 0 < m) (a : Away 𝒜 f) :
++    (secAwayG 𝒜 hf hm).symm a = (Proj.awayToSection 𝒜 f).hom a := rfl
++
++lemma secAwayG_awayToSection {f : A} {m : ℕ} (hf : f ∈ 𝒜 m) (hm : 0 < m) (a : Away 𝒜 f) :
++    secAwayG 𝒜 hf hm ((Proj.awayToSection 𝒜 f).hom a) = a := by
++  rw [← secAwayG_symm_apply 𝒜 hf hm, RingEquiv.apply_symm_apply]
++
++variable {𝒜}
++
++/-- Restriction of `awayToSection` along `D₊(fg) ⊆ D₊(f)` is `awayToSection ∘ awayMap`. -/
++lemma awayToSection_resO {f g x : A} {e : ℕ} (hg : g ∈ 𝒜 e) (hx : x = f * g) (a : Away 𝒜 f)
++    (h : Proj.basicOpen 𝒜 x ≤ Proj.basicOpen 𝒜 f) :
++    resO h ((Proj.awayToSection 𝒜 f).hom a) =
++      (Proj.awayToSection 𝒜 x).hom (awayMap 𝒜 hg hx a) := by
++  have := congrArg (fun φ => φ.hom a) (Proj.awayMap_awayToSection 𝒜 hg hx)
++  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
++    CommRingCat.hom_ofHom] at this
++  rw [this]
++  rfl
++
++/-- The injective ring map `Γ(D₊(f), 𝒪) → A_f`, `s ↦ (s as a degree-0 fraction)`. -/
++def secToLoc {f : A} {m : ℕ} (hf : f ∈ 𝒜 m) (hm : 0 < m) :
++    Γ(Proj 𝒜, Proj.basicOpen 𝒜 f) →+* Localization.Away f :=
++  (algebraMap (Away 𝒜 f) (Localization.Away f)).comp (secAwayG 𝒜 hf hm).toRingHom
++
++lemma secToLoc_apply {f : A} {m : ℕ} (hf : f ∈ 𝒜 m) (hm : 0 < m)
++    (s : Γ(Proj 𝒜, Proj.basicOpen 𝒜 f)) : secToLoc hf hm s = (secAwayG 𝒜 hf hm s).val := rfl
++
++lemma secToLoc_injective {f : A} {m : ℕ} (hf : f ∈ 𝒜 m) (hm : 0 < m) :
++    Function.Injective (secToLoc hf hm) :=
++  (val_injective _).comp (secAwayG 𝒜 hf hm).injective
++
++lemma secToLoc_awayToSection {f : A} {m : ℕ} (hf : f ∈ 𝒜 m) (hm : 0 < m) (a : Away 𝒜 f) :
++    secToLoc hf hm ((Proj.awayToSection 𝒜 f).hom a) = a.val := by
++  rw [secToLoc_apply, secAwayG_awayToSection]
++
++/-- `secToLoc` does not depend on the chosen degree witness. -/
++lemma secToLoc_congr {f : A} {m m' : ℕ} (hf : f ∈ 𝒜 m) (hm : 0 < m) (hf' : f ∈ 𝒜 m')
++    (hm' : 0 < m') (s : Γ(Proj 𝒜, Proj.basicOpen 𝒜 f)) :
++    secToLoc hf hm s = secToLoc hf' hm' s := by
++  obtain ⟨a, rfl⟩ := (secAwayG 𝒜 hf hm).symm.surjective s
++  rw [secAwayG_symm_apply, secToLoc_awayToSection, secToLoc_awayToSection]
++
++/-- **Restriction maps of `𝒪_{Proj}` between basic opens are localisation maps**: for
++`x = f g`, `D₊(x) ⊆ D₊(f)` and `s ∈ Γ(D₊(f), 𝒪)`, `secToLoc (s|_{D₊(x)}) = locMap (secToLoc s)`. -/
++theorem secToLoc_resO {f g x : A} {m e : ℕ} (hf : f ∈ 𝒜 m) (hm : 0 < m) (hg : g ∈ 𝒜 e)
++    (hx : x = f * g) (h : Proj.basicOpen 𝒜 x ≤ Proj.basicOpen 𝒜 f)
++    (s : Γ(Proj 𝒜, Proj.basicOpen 𝒜 f)) :
++    secToLoc (mul_mem_x hf hg hx) (by omega) (resO h s) = locMap ⟨g, hx⟩ (secToLoc hf hm s) := by
++  obtain ⟨a, rfl⟩ := (secAwayG 𝒜 hf hm).symm.surjective s
++  rw [secAwayG_symm_apply, awayToSection_resO hg hx, secToLoc_awayToSection,
++    secToLoc_awayToSection, val_awayMap_eq_locMap]
++
++end ArithCoh.PN
++
++namespace ArithCoh.Projective
++
++variable (R : Type) [CommRing R] (N : ℕ)
++
++variable {R N}
++
++abbrev twistCoord (n : ℤ) (i : Fin (N + 1)) {W : (space R N).Opens}
++    (hW : W ≤ stdOpen R N i) : Γ(PNTwist R N n, W) ≃ₗ[Γ(space R N, W)] Γ(space R N, W) :=
++  twistChartSections R N n i hW
++
++abbrev twistRes (n : ℤ) {W W' : (space R N).Opens} (h : W' ≤ W) :
++    Γ(PNTwist R N n, W) →+ Γ(PNTwist R N n, W') :=
++  ((PNTwist R N n).presheaf.map (homOfLE h).op).hom
++
++lemma twistCoord_res (n : ℤ) (i : Fin (N + 1)) {W W' : (space R N).Opens}
++    (hW : W ≤ stdOpen R N i) (h : W' ≤ W) (s : Γ(PNTwist R N n, W)) :
++    twistCoord n i (h.trans hW) (twistRes n h s) = resO h (twistCoord n i hW s) :=
++  twistChartSections_res R N n i hW h s
++
++
++/-- This is the existing canonical action, not a new instance. -/
++lemma away_smul_def (n : ℤ) (f : MvPolynomial (Fin (N + 1)) R)
++    (z : Away (grading R N) f) (s : Γ(PNTwist R N n, Proj.basicOpen (grading R N) f)) :
++    z • s = (Proj.awayToSection (grading R N) f).hom z • s := rfl
++
++section SectionEquiv
++
++variable (n : ℤ) (i : Fin (N + 1)) {f : MvPolynomial (Fin (N + 1)) R} {d : ℕ}
++  (hf : f ∈ grading R N d) (hd : 0 < d) {g : MvPolynomial (Fin (N + 1)) R}
++  (hg : g ∈ grading R N (d - 1)) (hfg : f = Xn i * g)
++
++include hfg in
++lemma basicOpen_le_std : Proj.basicOpen (grading R N) f ≤ stdOpen R N i :=
++  productBasicOpen_le R N i hfg
++
++abbrev frameN : (Localization.Away f)ˣ := frameUnit hfg ^ n
++
++/-- Canonical sections in Aristotle's homogeneous-fraction presentation. -/
++def sectionEquiv :
++    Γ(PNTwist R N n, Proj.basicOpen (grading R N) f) ≃ₗ[Away (grading R N) f] AwayDeg hf hd n :=
++  (twistSectionToAway R N n i f hf hd (basicOpen_le_std i hfg)).trans
++    (awayDegFrameEquiv hf hd (Xn_mem i) hg hfg n)
++
++lemma sectionEquiv_val (s : Γ(PNTwist R N n, Proj.basicOpen (grading R N) f)) :
++    (sectionEquiv n i hf hd hg hfg s : Localization.Away f) =
++      secToLoc hf hd (twistCoord n i (basicOpen_le_std i hfg) s) *
++        ((frameN n i hfg : (Localization.Away f)ˣ) : Localization.Away f) := rfl
++
++/-- The two genuine coordinate units have identical underlying localization values. -/
++lemma frameN_eq_coordinatePower : frameN n i hfg = coordinatePowerAtProduct hfg n := by
++  have hu : frameUnit hfg =
++      Units.map (awayLocalizationMap (show Xn (R := R) i ∣ f from ⟨g, hfg⟩)).toMonoidHom
++        (coordinateUnit (Xn (R := R) i)) := by
++    apply Units.ext
++    change algebraMap (MvPolynomial (Fin (N + 1)) R) (Localization.Away f) (Xn i) =
++      awayLocalizationMap (show Xn (R := R) i ∣ f from ⟨g, hfg⟩)
++        (algebraMap (MvPolynomial (Fin (N + 1)) R) (Localization.Away (Xn i)) (Xn i))
++    rw [awayLocalizationMap_algebraMap]
++  rw [frameN, coordinatePowerAtProduct, map_zpow, hu]
++
++/-- The archived and canonical section formulas give the very same fraction. -/
++lemma sectionEquiv_val_eq_canonical (s : Γ(PNTwist R N n, Proj.basicOpen (grading R N) f)) :
++    (sectionEquiv n i hf hd hg hfg s : Localization.Away f) =
++      (PNTwist_productSections R N n i hg hfg s : Localization.Away f) := by
++  rw [sectionEquiv_val, frameN_eq_coordinatePower]
++  change (basicSectionRingEquiv R N f hf hd
++    (twistChartSections R N n i (basicOpen_le_std i hfg) s)).val *
++      (coordinatePowerAtProduct hfg n : Localization.Away f) =
++    (coordinatePowerAtProduct hfg n : Localization.Away f) *
++      (basicSectionRingEquiv R N f _ _ (twistChartSections R N n i _ s)).val
++  rw [basicSectionRingEquiv_degree_independent R N f hf hd
++    (hfg ▸ SetLike.mul_mem_graded (coordinate_mem R N i) hg) (by omega)]
++  exact mul_comm _ _
++
++lemma sectionEquiv_indep (j : Fin (N + 1)) {g' : MvPolynomial (Fin (N + 1)) R}
++    (hg' : g' ∈ grading R N (d - 1)) (hfg' : f = Xn j * g')
++    (s : Γ(PNTwist R N n, Proj.basicOpen (grading R N) f)) :
++    sectionEquiv n i hf hd hg hfg s = sectionEquiv n j hf hd hg' hfg' s := by
++  apply Subtype.ext
++  rw [sectionEquiv_val_eq_canonical, sectionEquiv_val_eq_canonical]
++  exact congrArg Subtype.val (PNTwist_productSections_independent R N n i j hg hg' hfg hfg' s)
++
++/-- Actual restrictions agree with the actual localization maps. -/
++theorem sectionEquiv_res_val {e : ℕ} {h f' : MvPolynomial (Fin (N + 1)) R}
++    (hh : h ∈ grading R N e) (hf' : f' = f * h) (j : Fin (N + 1))
++    {g₂ : MvPolynomial (Fin (N + 1)) R} (hg₂ : g₂ ∈ grading R N (d + e - 1))
++    (hfg₂ : f' = Xn j * g₂) (s : Γ(PNTwist R N n, Proj.basicOpen (grading R N) f)) :
++    (sectionEquiv n j (mul_mem_x hf hh hf') (by omega) hg₂ hfg₂
++        (twistRes n (Proj.basicOpen_mono _ _ _ ⟨h, hf'⟩) s) : Localization.Away f') =
++      locMap ⟨h, hf'⟩ (sectionEquiv n i hf hd hg hfg s : Localization.Away f) := by
++  rw [sectionEquiv_val_eq_canonical, sectionEquiv_val_eq_canonical]
++  have hind := PNTwist_productSections_independent R N n j i hg₂
++    (SetLike.mul_mem_graded hg hh) hfg₂ (show f' = Xn i * (g * h) by rw [hf', hfg, mul_assoc])
++    (twistRes n (Proj.basicOpen_mono _ _ _ ⟨h, hf'⟩) s)
++  rw [congrArg Subtype.val hind]
++  exact congrArg Subtype.val (PNTwist_productSections_restrict R N n i hg hh hfg hf' s)
++
++end SectionEquiv
++end ArithCoh.Projective
+--- a/RequestProject/PNCohomology/CechLaurent.lean
++++ b/RequestProject/PNCohomology/CechLaurent.lean
+@@ -1,6 +1,9 @@
+ module
+ 
+ public import RequestProject.PNCohomology.LaurentEmbed
++public import RequestProject.PNCohomology.PNCoverTwistComparisonCore
++public import Mathlib.Tactic.Choose
++public import Lean.Elab.Tactic.Omega
+ 
+ /-!
+ # Iteration 3 (VIII): the Čech complex of `O(n)` is the Laurent Čech complex
+--- /dev/null
++++ b/RequestProject/PNCohomology/HomogeneousFractionDegreeCore.lean
+@@ -0,0 +1,310 @@
++module
++
++public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
++public import Mathlib.Tactic.Linarith.Frontend
++public import Mathlib.Tactic.Zify
++public import Mathlib.Tactic.Positivity.Basic
++public import Mathlib.Tactic.Ring.Basic
++
++/-!
++# The degree-`n` part `(A_f)_n` of a homogeneous localization, for every `n : ℤ`
++
++Mathlib's `HomogeneousLocalization.Away 𝒜 f` is the degree-zero part `(A_f)_0` of the
++localization `A_f = Localization.Away f` of an `ℕ`-graded ring `A`.  Mathlib has no
++degree-`n` parts for `n ≠ 0`.  Here we construct, for `f ∈ 𝒜 d` with `0 < d` and **every**
++`n : ℤ`, the actual degree-`n` part
++
++  `AwayDeg hf hd n = { a / f^k | a ∈ 𝒜 m, m = n + k d }  ⊆  A_f`
++
++as a `(A_f)_0`-submodule of `A_f`.  For `n < 0` this is a genuine set of fractions with
++denominators of large degree (not a copy of the degree-zero module).
++
++Main results:
++* closure under addition / `(A_f)_0`-scalars (it is a `Submodule`), and the graded
++  multiplication `(A_f)_n · (A_f)_m ⊆ (A_f)_{n+m}` (`AwayDeg.mul_mem`);
++* `(A_f)_0` is exactly the image of Mathlib's `Away 𝒜 f` (`AwayDeg.mem_zero_iff`);
++* functorial restriction `(A_f)_n → (A_{fg})_n` under further homogeneous localization
++  (`awayDegMap`), semilinear over Mathlib's `HomogeneousLocalization.awayMap`
++  (`awayDegMap_smul`), with identity/composition laws (`awayDegMap_id`, `awayDegMap_comp`);
++* **free of rank one**: if `f = h * g` with `h ∈ 𝒜 1`, then `(A_f)_n` is free of rank one over
++  `(A_f)_0` with frame `h^n`, the `n`-th power of the actual unit `h ∈ (A_f)ˣ`
++  (`awayDegFrameEquiv`).  This covers `f = X_i` (`g = 1`) and every product of coordinates.
++-/
++
++@[expose] public section
++
++noncomputable section
++
++open HomogeneousLocalization
++
++namespace ArithCoh.PN
++
++universe u v
++
++variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
++variable {𝒜 : ℕ → Submodule R A} [GradedAlgebra 𝒜]
++
++/-- The element `f^k` of the submonoid of powers of `f`. -/
++abbrev powSub (f : A) (k : ℕ) : Submonoid.powers f := ⟨f ^ k, k, rfl⟩
++
++lemma powSub_mul (f : A) (k l : ℕ) : powSub f k * powSub f l = powSub f (k + l) :=
++  Subtype.ext (pow_add f k l).symm
++
++/-- **The degree-`n` part `(A_f)_n` of `A_f`**, as a module over `(A_f)_0 = Away 𝒜 f`:
++fractions `a / f^k` with `a` homogeneous of degree `n + k d`. -/
++def AwayDeg {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d) (n : ℤ) :
++    Submodule (Away 𝒜 f) (Localization.Away f) where
++  carrier := {x | ∃ (k m : ℕ) (a : A), a ∈ 𝒜 m ∧ (m : ℤ) = n + k * d ∧
++    x = Localization.mk a (powSub f k)}
++  add_mem' := by
++    rintro x y ⟨k, m, a, ha, hm, rfl⟩ ⟨l, m', b, hb, hm', rfl⟩
++    refine ⟨k + l, k • d + m', f ^ k * b + f ^ l * a,
++      add_mem (SetLike.mul_mem_graded (SetLike.pow_mem_graded k hf) hb) ?_, ?_, ?_⟩
++    · have e : l • d + m = k • d + m' := by simp only [nsmul_eq_mul, Nat.cast_id]; zify; linarith
++      exact e ▸ SetLike.mul_mem_graded (SetLike.pow_mem_graded l hf) ha
++    · simp only [nsmul_eq_mul, Nat.cast_id]; push_cast; linarith
++    · rw [Localization.add_mk, powSub_mul]
++  zero_mem' := by
++    refine ⟨n.natAbs, (n + n.natAbs * d).toNat, 0, zero_mem _, ?_, (Localization.mk_zero _).symm⟩
++    have : (0 : ℤ) ≤ n + n.natAbs * d := by
++      have h1 : (n.natAbs : ℤ) ≤ n.natAbs * d := le_mul_of_one_le_right (by positivity)
++        (by exact_mod_cast hd)
++      have h2 : -n ≤ (n.natAbs : ℤ) := by rw [Int.natCast_natAbs]; exact neg_le_abs n
++      linarith
++    exact Int.toNat_of_nonneg this
++  smul_mem' := by
++    rintro z x ⟨k, m, a, ha, hm, rfl⟩
++    obtain ⟨j, c, hc, rfl⟩ := Away.mk_surjective 𝒜 hf z
++    refine ⟨j + k, j • d + m, c * a, SetLike.mul_mem_graded hc ha, ?_, ?_⟩
++    · simp only [nsmul_eq_mul, Nat.cast_id]; push_cast; linarith
++    · rw [Algebra.smul_def, HomogeneousLocalization.algebraMap_apply, Away.val_mk,
++        Localization.mk_mul, powSub_mul]
++
++variable {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d)
++
++lemma AwayDeg.mk_mem {n : ℤ} {k m : ℕ} {a : A} (ha : a ∈ 𝒜 m) (hm : (m : ℤ) = n + k * d) :
++    Localization.mk a (powSub f k) ∈ AwayDeg hf hd n := ⟨k, m, a, ha, hm, rfl⟩
++
++/-- **Graded multiplication**: `(A_f)_n · (A_f)_m ⊆ (A_f)_{n+m}`. -/
++theorem AwayDeg.mul_mem {n n' : ℤ} {x y : Localization.Away f} (hx : x ∈ AwayDeg hf hd n)
++    (hy : y ∈ AwayDeg hf hd n') : x * y ∈ AwayDeg hf hd (n + n') := by
++  obtain ⟨k, m, a, ha, hm, rfl⟩ := hx
++  obtain ⟨l, m', b, hb, hm', rfl⟩ := hy
++  refine ⟨k + l, m + m', a * b, SetLike.mul_mem_graded ha hb, by push_cast; linarith, ?_⟩
++  rw [Localization.mk_mul, powSub_mul]
++
++lemma powSub_zero (f : A) : powSub f 0 = 1 := Subtype.ext (pow_zero f)
++
++lemma AwayDeg.one_mem : (1 : Localization.Away f) ∈ AwayDeg hf hd 0 := by
++  have := AwayDeg.mk_mem hf hd (n := 0) (k := 0) (m := 0) (SetLike.GradedOne.one_mem) (by simp)
++  rwa [powSub_zero, Localization.mk_one] at this
++
++/-- **`(A_f)_0` is exactly (the image of) Mathlib's homogeneous localization `Away 𝒜 f`.** -/
++theorem AwayDeg.mem_zero_iff (x : Localization.Away f) :
++    x ∈ AwayDeg hf hd 0 ↔ ∃ z : Away 𝒜 f, z.val = x := by
++  constructor
++  · rintro ⟨k, m, a, ha, hm, rfl⟩
++    have hm' : m = k • d := by
++      rw [smul_eq_mul]; exact_mod_cast (by linarith : (m : ℤ) = k * d)
++    subst hm'
++    exact ⟨Away.mk 𝒜 hf k a ha, by simp⟩
++  · rintro ⟨z, rfl⟩
++    obtain ⟨j, c, hc, rfl⟩ := Away.mk_surjective 𝒜 hf z
++    exact ⟨j, j • d, c, hc, by simp, by simp⟩
++
++/-- A homogeneous element of degree `m`, localized, lies in degree `m`. -/
++lemma AwayDeg.algebraMap_mem {m : ℕ} {a : A} (ha : a ∈ 𝒜 m) :
++    algebraMap A (Localization.Away f) a ∈ AwayDeg hf hd m := by
++  have := AwayDeg.mk_mem hf hd (n := m) (k := 0) ha (by simp)
++  rwa [powSub_zero, Localization.mk_one_eq_algebraMap] at this
++
++/-! ### Free of rank one: the frame `h^n` -/
++
++section Frame
++
++variable {h g : A} (hh : h ∈ 𝒜 1) (hg : g ∈ 𝒜 (d - 1)) (hfhg : f = h * g)
++
++include hfhg in
++lemma isUnit_frame : IsUnit (algebraMap A (Localization.Away f) h) :=
++  isUnit_of_dvd_unit (map_dvd _ ⟨g, hfhg⟩) (IsLocalization.Away.algebraMap_isUnit f)
++
++/-- The actual unit `h ∈ (A_f)ˣ` (when `h ∣ f`). -/
++def frameUnit : (Localization.Away f)ˣ := (isUnit_frame hfhg).unit
++
++lemma frameUnit_val : (frameUnit hfhg : Localization.Away f) = algebraMap A _ h := rfl
++
++/-- The inverse of the frame unit is `g / f`. -/
++lemma frameUnit_inv_val :
++    ((frameUnit hfhg)⁻¹ : (Localization.Away f)ˣ) = Localization.mk g (powSub f 1) := by
++  rw [Units.inv_eq_of_mul_eq_one_left]
++  rw [frameUnit_val, ← Localization.mk_one_eq_algebraMap, Localization.mk_mul,
++    ← Localization.mk_one, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
++  exact ⟨1, by simp [hfhg, mul_comm]⟩
++
++include hh hd in
++lemma frameUnit_mem_one : ((frameUnit hfhg : (Localization.Away f)ˣ) : Localization.Away f) ∈
++    AwayDeg hf hd 1 := by
++  rw [frameUnit_val]
++  exact_mod_cast AwayDeg.algebraMap_mem hf hd hh
++
++include hg in
++lemma frameUnit_inv_mem : (((frameUnit hfhg)⁻¹ : (Localization.Away f)ˣ) : Localization.Away f) ∈
++    AwayDeg hf hd (-1) := by
++  rw [frameUnit_inv_val]
++  refine AwayDeg.mk_mem hf hd hg ?_
++  push_cast
++  rw [Nat.cast_sub (by omega)]
++  ring
++
++include hh hg in
++/-- **The frame `h^n` (a power of the actual unit `h ∈ (A_f)ˣ`, using `h⁻¹ = g/f` when `n < 0`)
++lies in degree `n`.** -/
++theorem frameUnit_zpow_mem (n : ℤ) :
++    (((frameUnit hfhg) ^ n : (Localization.Away f)ˣ) : Localization.Away f) ∈ AwayDeg hf hd n := by
++  induction n using Int.induction_on with
++  | zero => simpa using AwayDeg.one_mem hf hd
++  | succ k ih =>
++    rw [zpow_add_one, Units.val_mul]
++    exact AwayDeg.mul_mem hf hd ih (frameUnit_mem_one hf hd hh hfhg)
++  | pred k ih =>
++    rw [zpow_sub_one, Units.val_mul, sub_eq_add_neg]
++    exact AwayDeg.mul_mem hf hd ih (frameUnit_inv_mem hf hd hg hfhg)
++
++/-- Multiplication by the frame `h^n`: `(A_f)_0 → (A_f)_n`, `z ↦ z · h^n`. -/
++def awayDegFrameMap (n : ℤ) : Away 𝒜 f →ₗ[Away 𝒜 f] AwayDeg hf hd n where
++  toFun z := ⟨z.val * ((frameUnit hfhg ^ n : (Localization.Away f)ˣ) : Localization.Away f), by
++    have := (AwayDeg hf hd n).smul_mem z (frameUnit_zpow_mem hf hd hh hg hfhg n)
++    rwa [Algebra.smul_def, HomogeneousLocalization.algebraMap_apply] at this⟩
++  map_add' z w := Subtype.ext (by simp [add_mul])
++  map_smul' z w := Subtype.ext (by simp [Algebra.smul_def, mul_assoc])
++
++lemma awayDegFrameMap_val (n : ℤ) (z : Away 𝒜 f) :
++    (awayDegFrameMap hf hd hh hg hfhg n z : Localization.Away f) =
++      z.val * ((frameUnit hfhg ^ n : (Localization.Away f)ˣ) : Localization.Away f) := rfl
++
++lemma awayDegFrameMap_bijective (n : ℤ) :
++    Function.Bijective (awayDegFrameMap hf hd hh hg hfhg n) := by
++  constructor
++  · intro z w hzw
++    have := congrArg Subtype.val hzw
++    simp only [awayDegFrameMap_val] at this
++    exact val_injective _ ((Units.mul_left_inj _).1 this)
++  · rintro ⟨x, hx⟩
++    have hx0 : x * (((frameUnit hfhg) ^ (-n) : (Localization.Away f)ˣ) : Localization.Away f) ∈
++        AwayDeg hf hd 0 := by
++      simpa using AwayDeg.mul_mem hf hd hx (frameUnit_zpow_mem hf hd hh hg hfhg (-n))
++    obtain ⟨z, hz⟩ := (AwayDeg.mem_zero_iff hf hd _).1 hx0
++    refine ⟨z, Subtype.ext ?_⟩
++    rw [awayDegFrameMap_val, hz, mul_assoc, ← Units.val_mul, ← zpow_add, neg_add_cancel,
++      zpow_zero, Units.val_one, mul_one]
++
++/-- **`(A_f)_n` is free of rank one over `(A_f)_0`** with frame `h^n`
++(here `f = h g`, `h ∈ 𝒜 1`; e.g. `f = X_i`, `h = X_i`, `g = 1`). -/
++def awayDegFrameEquiv (n : ℤ) : Away 𝒜 f ≃ₗ[Away 𝒜 f] AwayDeg hf hd n :=
++  LinearEquiv.ofBijective (awayDegFrameMap hf hd hh hg hfhg n)
++    (awayDegFrameMap_bijective hf hd hh hg hfhg n)
++
++@[simp] lemma awayDegFrameEquiv_val (n : ℤ) (z : Away 𝒜 f) :
++    (awayDegFrameEquiv hf hd hh hg hfhg n z : Localization.Away f) =
++      z.val * ((frameUnit hfhg ^ n : (Localization.Away f)ˣ) : Localization.Away f) := rfl
++
++end Frame
++
++/-! ### Functorial restriction under further homogeneous localization -/
++
++section Restriction
++
++/-- The localization map `A_f → A_x` for `f ∣ x` (Mathlib's `Localization.awayLift`). -/
++def locMap {f x : A} (hdvd : f ∣ x) : Localization.Away f →+* Localization.Away x :=
++  Localization.awayLift (algebraMap A _) f
++    (isUnit_of_dvd_unit (map_dvd _ hdvd) (IsLocalization.Away.algebraMap_isUnit x))
++
++@[simp] lemma locMap_algebraMap {f x : A} (hdvd : f ∣ x) (a : A) :
++    locMap hdvd (algebraMap A _ a) = algebraMap A _ a :=
++  IsLocalization.lift_eq _ _
++
++/-- Functoriality: `A_f → A_x → A_y` equals `A_f → A_y`. -/
++theorem locMap_comp {f x y : A} (h1 : f ∣ x) (h2 : x ∣ y) :
++    (locMap h2).comp (locMap h1) = locMap (h1.trans h2) :=
++  IsLocalization.ringHom_ext (Submonoid.powers f) (by ext a; simp)
++
++theorem locMap_self {f : A} : locMap (dvd_refl f) = RingHom.id _ :=
++  IsLocalization.ringHom_ext (Submonoid.powers f) (by ext a; simp)
++
++lemma locMap_mk {f x : A} (hdvd : f ∣ x) (a : A) (k : ℕ) :
++    locMap hdvd (Localization.mk a (powSub f k)) * algebraMap A _ f ^ k = algebraMap A _ a := by
++  have : Localization.mk a (powSub f k) * algebraMap A (Localization.Away f) f ^ k =
++      algebraMap A _ a := by
++    rw [← map_pow, ← Localization.mk_one_eq_algebraMap, ← Localization.mk_one_eq_algebraMap,
++      Localization.mk_mul, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
++    exact ⟨1, by simp [mul_comm]⟩
++  have := congrArg (locMap hdvd) this
++  simpa using this
++
++/-- Mathlib's `awayMap` is `locMap` on underlying fractions. -/
++lemma val_awayMap_eq_locMap {e : ℕ} {g x : A} (hg : g ∈ 𝒜 e) (hx : x = f * g) (z : Away 𝒜 f) :
++    (awayMap 𝒜 hg hx z).val = locMap ⟨g, hx⟩ z.val := val_awayMap 𝒜 hg hx z
++
++variable {e : ℕ} {g x : A} (hg : g ∈ 𝒜 e) (hx : x = f * g)
++
++omit hd in
++include hf hg hx in
++lemma mul_mem_x : x ∈ 𝒜 (d + e) := hx ▸ SetLike.mul_mem_graded hf hg
++
++include hg in
++/-- `locMap` sends degree `n` to degree `n`. -/
++lemma locMap_mem {n : ℤ} {y : Localization.Away f} (hy : y ∈ AwayDeg hf hd n) :
++    locMap ⟨g, hx⟩ y ∈ AwayDeg (mul_mem_x hf hg hx) (by omega) n := by
++  obtain ⟨k, m, a, ha, hm, rfl⟩ := hy
++  have key : locMap ⟨g, hx⟩ (Localization.mk a (powSub f k)) =
++      Localization.mk (a * g ^ k) (powSub x k) := by
++    have hu : IsUnit (algebraMap A (Localization.Away x) f ^ k) :=
++      (isUnit_of_dvd_unit (map_dvd _ ⟨g, hx⟩) (IsLocalization.Away.algebraMap_isUnit x)).pow k
++    apply hu.mul_left_injective
++    simp only
++    rw [locMap_mk, ← map_pow, ← Localization.mk_one_eq_algebraMap,
++      ← Localization.mk_one_eq_algebraMap, Localization.mk_mul, Localization.mk_eq_mk_iff,
++      Localization.r_iff_exists]
++    exact ⟨1, by simp [hx, mul_pow]; ring⟩
++  rw [key]
++  refine AwayDeg.mk_mem _ _ (SetLike.mul_mem_graded ha (SetLike.pow_mem_graded k hg)) ?_
++  simp only [smul_eq_mul]; push_cast; linarith
++
++/-- **Restriction `(A_f)_n → (A_{fg})_n` under further homogeneous localization.** -/
++def awayDegMap (n : ℤ) : AwayDeg hf hd n →+ AwayDeg (mul_mem_x hf hg hx) (by omega) n where
++  toFun y := ⟨locMap ⟨g, hx⟩ y, locMap_mem hf hd hg hx y.2⟩
++  map_zero' := Subtype.ext (map_zero _)
++  map_add' _ _ := Subtype.ext (map_add _ _ _)
++
++@[simp] lemma awayDegMap_val (n : ℤ) (y : AwayDeg hf hd n) :
++    (awayDegMap hf hd hg hx n y : Localization.Away x) = locMap ⟨g, hx⟩ y := rfl
++
++/-- **The restriction is semilinear over Mathlib's `awayMap : (A_f)_0 → (A_{fg})_0`.** -/
++theorem awayDegMap_smul (n : ℤ) (z : Away 𝒜 f) (y : AwayDeg hf hd n) :
++    awayDegMap hf hd hg hx n (z • y) = awayMap 𝒜 hg hx z • awayDegMap hf hd hg hx n y := by
++  apply Subtype.ext
++  simp only [awayDegMap_val, Submodule.coe_smul, Algebra.smul_def,
++    HomogeneousLocalization.algebraMap_apply, map_mul, val_awayMap_eq_locMap]
++
++/-- Identity law for the restriction maps (for `g = 1`). -/
++theorem awayDegMap_one (n : ℤ) (y : AwayDeg hf hd n) :
++    (awayDegMap hf hd (SetLike.GradedOne.one_mem) (mul_one f).symm n y : Localization.Away f) =
++      y := by
++  simp only [awayDegMap_val]
++  rw [show (⟨1, (mul_one f).symm⟩ : f ∣ f) = dvd_refl f from rfl, locMap_self]
++  rfl
++
++end Restriction
++
++/-- Composition law for the restriction maps: `(A_f)_n → (A_{fg})_n → (A_{fgg'})_n` is the
++direct restriction. -/
++theorem awayDegMap_comp {f : A} {d e e' : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d) {g g' x y : A}
++    (hg : g ∈ 𝒜 e) (hx : x = f * g) (hg' : g' ∈ 𝒜 e') (hy : y = x * g') (n : ℤ)
++    (s : AwayDeg hf hd n) :
++    (awayDegMap (mul_mem_x hf hg hx) (by omega) hg' hy n (awayDegMap hf hd hg hx n s) :
++        Localization.Away y) =
++      locMap (⟨g * g', by rw [hy, hx, mul_assoc]⟩ : f ∣ y) s := by
++  simp only [awayDegMap_val]
++  rw [← RingHom.comp_apply, locMap_comp]
++
++end ArithCoh.PN
+--- a/RequestProject/PNCohomology/Laurent.lean
++++ b/RequestProject/PNCohomology/Laurent.lean
+@@ -1,7 +1,11 @@
+ module
+ 
+-public import RequestProject.PNCohomology.CechSystem
++public import RequestProject.PNCohomology.CechSystemConeCore
++public import RequestProject.PNCohomology.CechSystemPairCore
+ public import Mathlib.LinearAlgebra.Finsupp.Defs
++public import Mathlib.Tactic.Convert
++public import Mathlib.Tactic.SplitIfs
++public import Lean.Elab.Tactic.Omega
+ 
+ /-!
+ # Iteration 3 (IX–X): the Laurent Čech complex and its explicit contracting homotopy
+--- a/RequestProject/PNCohomology/LaurentEmbed.lean
++++ b/RequestProject/PNCohomology/LaurentEmbed.lean
+@@ -1,7 +1,11 @@
+ module
+ 
+ public import RequestProject.PNCohomology.Laurent
+-public import RequestProject.PNCohomology.PNCover
++public import RequestProject.PNCohomology.CanonicalTwistFractionAdapterCore
++public import Mathlib.Tactic.Abel
++public import Mathlib.Tactic.Ring
++public import Mathlib.Tactic.Linarith
++public import Lean.Elab.Tactic.NormCast
+ 
+ /-!
+ # Iteration 3 (VIII–IX): homogeneous localizations as Laurent pieces
+--- /dev/null
++++ b/RequestProject/PNCohomology/PNCoverTwistComparisonCore.lean
+@@ -0,0 +1,84 @@
++module
++
++public import RequestProject.PNCohomology.AffineDerivedAcyclicCore
++public import RequestProject.PNCohomology.CechDerivedComparisonCore
++public import RequestProject.PNCohomology.CanonicalTwistFractionAdapterCore
++public import RequestProject.PNCohomology.StandardAffineIntersectionsCore
++public import RequestProject.Projective.ModuleTrivialLocalizationCore
++
++/-! Exact original specialized twist acyclicity and Cech-to-derived comparison.
++Accepted standard-cover and affine-intersection declarations retain their owners.
++Source-only candidate; no compile or acceptance is claimed. -/
++@[expose] public section
++noncomputable section
++universe u
++namespace ArithCoh.PNCoh
++
++open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace Finset Abelian
++  ArithCoh.SheafCoh ArithCoh.SheafCech ArithCoh.CechSys ArithCoh.Projective ArithCoh.Geom
++  ArithCoh.Curves ArithCoh.AffineAcyclic ArithCoh.CechRes
++variable {R : Type} [CommRing R] {N : ℕ}
++
++/-! ### (A3) Acyclicity of `O(n)` on the standard intersections -/
++
++/-- The actual frame `e_i` of `O(n)` trivialises it on every open inside `D₊(X_i)`. -/
++def twistTrivialOn (n : ℤ) (i : Fin (N + 1)) {U : (space R N).Opens} (hU : U ≤ stdOpen R N i) :
++    ModuleTrivialOn (PNTwist R N n) U where
++  e _ hW := twistCoord n i (hW.trans hU)
++  res _ _ hW h s := twistCoord_res n i (hW.trans hU) h s
++
++/-- `O(n)` has the localization property on every nonempty standard intersection. -/
++theorem PNTwist_localizesOn (n : ℤ) {I : Finset (Fin (N + 1))} (hI : I.Nonempty) :
++    LocalizesOn (PNTwist R N n) (stdInter R N I) :=
++  ArithCoh.Projective.ModuleTrivialOn.localizesOn (isAffineOpen_stdInter hI)
++    (twistTrivialOn n (I.min' hI) (Finset.inf_le (min'_mem I hI)))
++
++/-- **(A3)** `H^q(D₊(X_I), O(n)) = 0` for every `q > 0` and every nonempty `I`. -/
++theorem PNTwist_Hq_stdInter_subsingleton (n : ℤ) {I : Finset (Fin (N + 1))} (hI : I.Nonempty)
++    (q : ℕ) (hq : 0 < q) : Subsingleton ((modAb (PNTwist R N n)).H' q (stdInter R N I)) := by
++  have h1 := isAffineOpen_stdInter (R := R) hI
++  have h2 := PNTwist_localizesOn (R := R) n hI
++  exact affine_Hq_subsingleton_of_localizesOn h1 h2 q hq
++
++/-- The abelian sheaf of `O(n)`. -/
++abbrev twistAbN (R : Type) [CommRing R] (N : ℕ) (n : ℤ) :
++    Sheaf (Opens.grothendieckTopology (space R N).toTopCat) AddCommGrpCat.{0} :=
++  modAb (PNTwist R N n)
++
++lemma pn_acyclic (n : ℤ) : ∀ I : Finset (Fin (N + 1)), I.Nonempty → ∀ j, 0 < j →
++    Subsingleton ((twistAbN R N n).H' j ((pnSys R N).O I)) :=
++  fun _ hI j hj => PNTwist_Hq_stdInter_subsingleton n hI j hj
++
++/-- The Čech-to-derived comparison map for `O(n)` on the standard cover of `ℙᴺ_R`. -/
++abbrev pnCechClass (n : ℤ) (m : ℕ) (c : (sys (twistAbN R N n) (pnSys R N)).Cochain)
++    (hc : (sys (twistAbN R N n) (pnSys R N)).Conc (m + 2) c)
++    (hdc : (sys (twistAbN R N n) (pnSys R N)).d c = 0) : (twistAbN R N n).H' (m + 1) ⊤ :=
++  cechClass (pnSys R N) pnSys_cov m c hc hdc
++
++/-- **(C2) for `O(n)` on `ℙᴺ_R`, surjectivity.** -/
++theorem pn_cechClass_surjective (n : ℤ) (m : ℕ) (x : (twistAbN R N n).H' (m + 1) ⊤) :
++    ∃ (c : (sys (twistAbN R N n) (pnSys R N)).Cochain)
++      (hc : (sys (twistAbN R N n) (pnSys R N)).Conc (m + 2) c)
++      (hdc : (sys (twistAbN R N n) (pnSys R N)).d c = 0), pnCechClass n m c hc hdc = x :=
++  cechClass_surjective (pn_acyclic n) m x
++
++/-- **(C2) for `O(n)` on `ℙᴺ_R`, injectivity.** -/
++theorem pn_cechClass_eq_zero_iff (n : ℤ) (m : ℕ)
++    (c : (sys (twistAbN R N n) (pnSys R N)).Cochain)
++    (hc : (sys (twistAbN R N n) (pnSys R N)).Conc (m + 2) c)
++    (hdc : (sys (twistAbN R N n) (pnSys R N)).d c = 0) :
++    pnCechClass n m c hc hdc = 0 ↔
++      ∃ b, (sys (twistAbN R N n) (pnSys R N)).Conc (m + 1) b ∧
++        (sys (twistAbN R N n) (pnSys R N)).d b = c :=
++  cechClass_eq_zero_iff (pn_acyclic n) m c hc hdc
++
++/-- **Vanishing criterion**: if the standard-cover Čech complex of `O(n)` is exact in Čech degree
++`m + 1`, then `H^{m+1}(ℙᴺ_R, O(n)) = 0`. -/
++theorem pn_Hsucc_subsingleton_of_exactAt (n : ℤ) (m : ℕ)
++    (hex : (sys (twistAbN R N n) (pnSys R N)).ExactAt (m + 1)) :
++    Subsingleton ((twistAbN R N n).H' (m + 1) ⊤) := by
++  refine subsingleton_of_forall_eq 0 fun x => ?_
++  obtain ⟨c, hc, hdc, rfl⟩ := pn_cechClass_surjective n m x
++  exact (pn_cechClass_eq_zero_iff n m c hc hdc).2 (hex c hc hdc)
++
++end ArithCoh.PNCoh
+--- a/RequestProject/PNCohomology/PNStructure.lean
++++ b/RequestProject/PNCohomology/PNStructure.lean
+@@ -1,7 +1,8 @@
+ module
+ 
+ public import RequestProject.PNCohomology.CechLaurent
+-public import RequestProject.BaseLinear.SchemeAction
++public import RequestProject.BaseLinear.SchemeActionCore
++public import RequestProject.PNCohomology.StandardCechCoverCore
+ 
+ /-!
+ # Iteration 3 (III): the structure morphism `ℙᴺ_R → Spec R` and the `R`-module structure
+@@ -34,10 +35,6 @@
+ 
+ /-- Constants `R → (R[X₀,…,X_N])₀`. -/
+ abbrev constZeroN : R →+* grading R N 0 := ArithCoh.Projective.constants R N
+-
+-/-- The canonical structure morphism, shared with the projective geometry and twist-generation chain. -/
+-abbrev pnStruct : space R N ⟶ Spec (CommRingCat.of R) :=
+-  ArithCoh.Projective.structureMap R N
+ 
+ variable {R N}
+ 
+@@ -92,10 +89,6 @@
+   rw [AddMonoidAlgebra.single_mul_apply_aux (m₂ := a) (fun m' _ => by simp), Finsupp.smul_apply,
+     smul_eq_mul]
+ 
+-variable (R N) in
+-/-- The base ring map of `ℙᴺ_R`. -/
+-abbrev pnBase : R →+* Γ(space R N, ⊤) := baseHom (pnStruct R N)
+-
+ /-- **The Laurent coordinates are `R`-linear** for the base action of the structure morphism. -/
+ theorem Λ_baseAct (n : ℤ) {I : Finset (Fin (N + 1))} (hI : I.Nonempty) (r : R)
+     (s : Γ(PNTwist R N n, stdInter R N I)) :
+--- /dev/null
++++ b/RequestProject/Projective/ModuleTrivialLocalizationCore.lean
+@@ -0,0 +1,69 @@
++module
++
++public import RequestProject.Projective.QcohAffineH1
++public import RequestProject.RelativeCanonical.ModuleLineCoordinatesCore
++
++/-! Exact original affine localization helpers and rank-one localization proof.
++Source-only candidate; no compile or acceptance is claimed. -/
++@[expose] public section
++noncomputable section
++universe u
++
++namespace ArithCoh.SheafCoh
++open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace ArithCoh.Geom
++variable {X : Scheme.{u}}
++
++/-- Extension from `V ∩ D(h)` to `V` after multiplying by a power of `h` (for `V` affine). -/
++lemma exists_extend_pow_mul {U V : X.Opens} (hV : IsAffineOpen V) (hVU : V ≤ U) (h : Γ(X, U))
++    (x : Γ(X, V ⊓ X.basicOpen h)) :
++    ∃ (n : ℕ) (y : Γ(X, V)),
++      resO inf_le_left y = resO (inf_le_right.trans (X.basicOpen_le h)) h ^ n * x := by
++  have hb : X.basicOpen (resO hVU h) = V ⊓ X.basicOpen h := X.basicOpen_res h (homOfLE hVU).op
++  obtain ⟨n, y, hy⟩ := exists_eq_pow_mul_of_isAffineOpen X V hV (resO hVU h)
++    (resO (le_of_eq hb) x)
++  refine ⟨n, y, ?_⟩
++  have := congrArg (resO (le_of_eq hb.symm)) hy
++  change resO _ (resO _ y) = resO _ (resO _ (resO hVU h) ^ n * resO _ x) at this
++  simp only [map_mul, map_pow, resO_resO, resO_refl] at this
++  exact this
++
++/-- `f`-torsion: a section on affine `V` vanishing on `V ∩ D(h)` is killed by a power of `h`. -/
++lemma exists_pow_mul_eq_zero_of_res {U V : X.Opens} (hV : IsAffineOpen V) (hVU : V ≤ U)
++    (h : Γ(X, U)) (x : Γ(X, V)) (hx : resO (inf_le_left : V ⊓ X.basicOpen h ≤ V) x = 0) :
++    ∃ n : ℕ, resO hVU h ^ n * x = 0 := by
++  have hb : X.basicOpen (resO hVU h) = V ⊓ X.basicOpen h := X.basicOpen_res h (homOfLE hVU).op
++  apply exists_pow_mul_eq_zero_of_res_basicOpen_eq_zero_of_isAffineOpen X hV
++  have := congrArg (resO (le_of_eq hb)) hx
++  simp only [resO_resO, map_zero] at this
++  exact this
++
++end ArithCoh.SheafCoh
++
++namespace ArithCoh.Projective
++open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace ArithCoh.Geom ArithCoh.SheafCoh
++  ArithCoh.Curves
++variable {X : Scheme.{u}} {L : X.Modules}
++
++/-- **Regression: trivialised modules localize.**  A module free of rank one on an affine open `U`
++has the localization property on `U` (so `H1_subsingleton_of_localizesOn` recovers the Round-3B
++affine vanishing for trivialised sheaves). -/
++theorem ModuleTrivialOn.localizesOn {U : X.Opens} (hU : IsAffineOpen U) (t : ModuleTrivialOn L U) :
++    LocalizesOn L U := by
++  intro V hVU ⟨g, hg⟩ h
++  have hV : IsAffineOpen V := hg ▸ hU.basicOpen g
++  have hVh : V ⊓ X.basicOpen h ≤ U := inf_le_left.trans hVU
++  refine ⟨fun x => ?_, fun y hy => ?_⟩
++  · obtain ⟨n, y0, hy0⟩ := exists_extend_pow_mul hV hVU h (t.e _ hVh x)
++    refine ⟨n, (t.e V hVU).symm y0, (t.e _ hVh).injective ?_⟩
++    have h1 := t.res V (V ⊓ X.basicOpen h) hVU inf_le_left ((t.e V hVU).symm y0)
++    rw [LinearEquiv.apply_symm_apply] at h1
++    change t.e _ hVh (resL L inf_le_left _) = _ at h1
++    rw [h1, hy0, LinearEquiv.map_smul, smul_eq_mul]
++  · obtain ⟨n, hn⟩ := exists_pow_mul_eq_zero_of_res hV hVU h (t.e V hVU y) (by
++      have h1 := t.res V (V ⊓ X.basicOpen h) hVU inf_le_left y
++      change t.e _ hVh (resL L inf_le_left y) = _ at h1
++      rw [← h1, hy, map_zero])
++    refine ⟨n, (t.e V hVU).injective ?_⟩
++    rw [LinearEquiv.map_smul, smul_eq_mul, hn, map_zero]
++
++end ArithCoh.Projective
+--- /dev/null
++++ b/RequestProject/TwistGeneration/AffineFiniteSectionsCore.lean
+@@ -0,0 +1,92 @@
++module
++
++public import RequestProject.TwistGeneration.LocalFinitePresentationCore
++public import RequestProject.ClosedImmersion.AffineOpenSectionsCore
++public import Mathlib.RingTheory.Localization.Finiteness
++
++/-! Finite actual affine section modules from Mathlib's sheaf finite-presentation predicate. -/
++@[expose] public section
++noncomputable section
++set_option synthInstance.maxHeartbeats 5000
++set_option maxHeartbeats 400000
++universe u
++open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PrimeSpectrum
++
++local instance affineFiniteSectionsHasSheafify {C : Type u} [Category.{u} C]
++    (J : GrothendieckTopology C) : HasSheafify J AddCommGrpCat.{u} :=
++  CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover
++    (J := J) (D := AddCommGrpCat.{u})
++
++local instance (X : Scheme.{u}) :
++    HasWeakSheafify (_root_.Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
++  HasSheafify.isRightAdjoint
++
++namespace ArithCoh.TwistGeneration
++
++/-- A genuine finite presentation on an affine open makes its actual sections finite. -/
++theorem finite_sections_of_affineOpenPresentation {X : Scheme.{u}} (M : X.Modules)
++    (U : X.Opens) (hU : IsAffineOpen U)
++    (P : SheafOfModules.Presentation.{u} (M.restrict U.ι)) [P.IsFinite] :
++    Module.Finite Γ(X, U) Γ(M, U) := by
++  let Q := Scheme.Modules.presentationRestrict hU.isoSpec.inv P
++  haveI : Q.IsFinite := inferInstance
++  haveI : Module.Finite Γ(X, U)
++      ((moduleSpecΓFunctor (R := Γ(X, U))).obj
++        ((M.restrict U.ι).restrict hU.isoSpec.inv)) :=
++    ArithCoh.ClosedImmersion.finite_sections_of_presentation _ Q
++  exact Module.Finite.equiv
++    (ArithCoh.ClosedImmersion.affineOpenSectionsLinearIso M U hU).toLinearEquiv
++
++variable {R : CommRingCat.{u}}
++
++/-- Finite presentation of the actual sheaf implies finiteness of its actual affine
++section module. The proof refines its finite local presentations to basic opens and
++uses genuine module localization descent. -/
++theorem finite_sections_of_isFinitePresentation (M : (Spec R).Modules)
++    [M.IsFinitePresentation] :
++    Module.Finite R ((moduleSpecΓFunctor (R := R)).obj M) := by
++  obtain ⟨ι, U, P, cov, hU, hP⟩ := exists_isOpenCover_finitePresentation M
++  haveI (i : ι) : (P i).IsFinite := hP i
++  haveI : IsIso M.fromTildeΓ := Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent M
++  have hloc : IsLocalizing (modulesSpecToSheaf.obj M) :=
++    (isIso_fromTildeΓ_iff_isLocalizing M).mp inferInstance
++  let T : Set R := {r | ∃ i, basicOpen r ≤ U i}
++  have hcover : (⨆ r : T, basicOpen r.1) = ⊤ := by
++    apply top_unique
++    intro x _
++    obtain ⟨i, hi⟩ := cov.exists_mem x
++    obtain ⟨_, ⟨r, rfl⟩, hxr, hr⟩ :=
++      Opens.isBasis_iff_nbhd.mp isBasis_basic_opens hi
++    exact Opens.mem_iSup.mpr ⟨⟨r, i, hr⟩, hxr⟩
++  have hT : Ideal.span T = ⊤ := by
++    simpa only [Subtype.range_coe] using (iSup_basicOpen_eq_top_iff.mp hcover)
++  let ρ (r : T) : op (⊤ : (Spec R).Opens) ⟶ op (basicOpen r.1) := (homOfLE le_top).op
++  let f (r : T) : ((moduleSpecΓFunctor (R := R)).obj M) →ₗ[R]
++      ((modulesSpecToSheaf.obj M).val.obj (op (basicOpen r.1))) :=
++    ((modulesSpecToSheaf.obj M).val.map (ρ r)).hom
++  haveI (r : T) : IsLocalizedModule (Submonoid.powers r.1) (f r) := hloc r.1
++  letI (r : T) : Module Γ(Spec R, basicOpen r.1)
++      ((modulesSpecToSheaf.obj M).val.obj (op (basicOpen r.1))) :=
++    inferInstanceAs (Module Γ(Spec R, basicOpen r.1) Γ(M, basicOpen r.1))
++  letI (r : T) : IsScalarTower R Γ(Spec R, basicOpen r.1)
++      ((modulesSpecToSheaf.obj M).val.obj (op (basicOpen r.1))) :=
++    inferInstanceAs (IsScalarTower R Γ(Spec R, basicOpen r.1) Γ(M, basicOpen r.1))
++  apply Module.Finite.of_localizationSpan' (R := R)
++    (M := ((moduleSpecΓFunctor (R := R)).obj M)) T hT
++    (Mₚ := fun r ↦ ((modulesSpecToSheaf.obj M).val.obj (op (basicOpen r.1))))
++    (Rₚ := fun r ↦ Γ(Spec R, basicOpen r.1)) f
++  intro r
++  obtain ⟨i, hi⟩ := r.2
++  let Q := presentationOnSmallerOpen M hi (P i)
++  haveI : Q.IsFinite := inferInstance
++  exact finite_sections_of_affineOpenPresentation M (basicOpen r.1)
++    (IsAffineOpen.Spec_basicOpen r.1) Q
++
++/-- Noetherianity converts these actual finite affine sections into a finitely presented module. -/
++theorem finitePresentation_sections_of_isFinitePresentation [IsNoetherianRing R]
++    (M : (Spec R).Modules) [M.IsFinitePresentation] :
++    Module.FinitePresentation R ((moduleSpecΓFunctor (R := R)).obj M) := by
++  haveI := finite_sections_of_isFinitePresentation M
++  exact Module.finitePresentation_of_finite R _
++
++end ArithCoh.TwistGeneration
+--- a/RequestProject/TwistGeneration/AffineKernelPresentations.lean
++++ b/RequestProject/TwistGeneration/AffineKernelPresentations.lean
+@@ -1,6 +1,6 @@
+ module
+ 
+-public import RequestProject.TwistGeneration.AffineKernels
++public import RequestProject.TwistGeneration.AffineKernelPresentationCore
+ 
+ /-! Chosen actual presentations of affine kernels, finite over a Noetherian base. -/
+ @[expose] public section
+@@ -12,13 +12,6 @@
+ variable {R : CommRingCat.{u}}
+ local instance : HasWeakSheafify (_root_.Opens.grothendieckTopology (Spec R))
+     AddCommGrpCat.{u} := HasSheafify.isRightAdjoint
+-
+-/-- An actual affine kernel has a genuine global presentation obtained from its module kernel. -/
+-def affineKernelPresentation {M N : (Spec R).Modules}
+-    [M.IsQuasicoherent] [N.IsQuasicoherent] (f : M ⟶ N) :
+-    SheafOfModules.Presentation.{u} (kernel f) :=
+-  SheafOfModules.Presentation.of_isIso.{u, u, u} (affineKernelIso f).hom
+-    (presentationTilde _ Set.univ (by simp) _ (Submodule.span_eq _))
+ 
+ /-- An actual finite presentation of the affine kernel is chosen from the Noetherian
+ module-kernel theorem, then transported by the canonical kernel comparison. -/
+--- /dev/null
++++ b/RequestProject/TwistGeneration/AffineOpenEpimorphismsCore.lean
+@@ -0,0 +1,61 @@
++module
++public import RequestProject.TwistGeneration.SectionEpimorphismsCore
++public import RequestProject.TwistGeneration.AffineDenominators
++
++/-! Genuine affine-open section criteria for module-sheaf epimorphisms. -/
++@[expose] public section
++noncomputable section
++universe u
++open CategoryTheory Limits AlgebraicGeometry Opposite TopologicalSpace
++namespace ArithCoh.TwistGeneration
++
++/-- Restriction along an actual scheme isomorphism is faithful. -/
++theorem restrictFunctor_faithful_of_isIso {X Y : Scheme.{u}} (g : Y ⟶ X) [IsIso g] :
++    (Scheme.Modules.restrictFunctor g).Faithful := by
++  let e : Scheme.Modules.restrictFunctor g ⋙ Scheme.Modules.restrictFunctor (inv g) ≅ 𝟭 X.Modules :=
++    (Scheme.Modules.restrictFunctorComp (inv g) g).symm ≪≫
++      Scheme.Modules.restrictFunctorCongr (show inv g ≫ g = 𝟙 X by simp) ≪≫
++      Scheme.Modules.restrictFunctorId
++  exact e.faithful_of_comp
++
++variable {X : Scheme.{u}} {M N : X.Modules}
++
++/-- Surjectivity on an actual affine open gives epimorphy of the actual restricted morphism. -/
++theorem epi_restrict_of_affine_sections [M.IsQuasicoherent] [N.IsQuasicoherent]
++    (f : M ⟶ N) (U : X.Opens) (hU : IsAffineOpen U)
++    (hf : Function.Surjective (f.app U)) :
++    Epi ((Scheme.Modules.restrictFunctor U.ι).map f) := by
++  haveI : (M.restrict hU.fromSpec).IsQuasicoherent := restrict_isQuasicoherent M hU.fromSpec
++  haveI : (N.restrict hU.fromSpec).IsQuasicoherent := restrict_isQuasicoherent N hU.fromSpec
++  have hs : Function.Surjective ((moduleSpecΓFunctor (R := Γ(X,U))).map
++      ((Scheme.Modules.restrictFunctor hU.fromSpec).map f)) := by
++    change Function.Surjective (f.app (hU.fromSpec ''ᵁ ⊤))
++    have he : hU.fromSpec ''ᵁ (⊤ : (Spec Γ(X,U)).Opens) = U := by simp
++    rw [he]
++    exact hf
++  haveI : Epi ((Scheme.Modules.restrictFunctor hU.fromSpec).map f) :=
++    affine_epi_of_surjective_sections _ hs
++  let e := Scheme.Modules.restrictFunctorComp hU.isoSpec.inv U.ι
++  haveI : Epi (e.hom.app M ≫
++      (Scheme.Modules.restrictFunctor hU.isoSpec.inv).map
++        ((Scheme.Modules.restrictFunctor U.ι).map f)) := by
++    change Epi (e.hom.app M ≫
++      (Scheme.Modules.restrictFunctor U.ι ⋙ Scheme.Modules.restrictFunctor hU.isoSpec.inv).map f)
++    rw [← e.hom.naturality f]
++    change Epi ((Scheme.Modules.restrictFunctor hU.fromSpec).map f ≫ e.hom.app N)
++    infer_instance
++  haveI : Epi ((Scheme.Modules.restrictFunctor hU.isoSpec.inv).map
++      ((Scheme.Modules.restrictFunctor U.ι).map f)) := epi_of_epi (e.hom.app M) _
++  haveI := restrictFunctor_faithful_of_isIso hU.isoSpec.inv
++  exact (Scheme.Modules.restrictFunctor hU.isoSpec.inv).epi_of_epi_map inferInstance
++
++/-- A genuine affine covering and sectionwise surjections detect epimorphy for QC sheaves. -/
++theorem epi_of_affine_cover_sections [M.IsQuasicoherent] [N.IsQuasicoherent]
++    {I : Type u} (U : I → X.Opens) (hU : ∀ i, IsAffineOpen (U i))
++    (hcover : (⨆ i, U i) = ⊤) (f : M ⟶ N)
++    (hf : ∀ i, Function.Surjective (f.app (U i))) : Epi f := by
++  haveI (i : I) : Epi ((Scheme.Modules.restrictFunctor (U i).ι).map f) :=
++    epi_restrict_of_affine_sections f (U i) (hU i) (hf i)
++  exact epi_of_restrict_cover U hcover f
++
++end ArithCoh.TwistGeneration
+--- /dev/null
++++ b/RequestProject/TwistGeneration/CoherentRestrictionCore.lean
+@@ -0,0 +1,53 @@
++module
++
++public import RequestProject.TwistGeneration.LocalFinitePresentationCore
++public import RequestProject.TwistGeneration.AffineDenominators
++
++/-! Actual open restrictions preserve finite presentation. -/
++@[expose] public section
++noncomputable section
++set_option synthInstance.maxHeartbeats 5000
++universe u
++open CategoryTheory Limits AlgebraicGeometry Opposite TopologicalSpace
++
++local instance {C : Type u} [Category.{u} C] (J : GrothendieckTopology C) :
++    HasSheafify J AddCommGrpCat.{u} :=
++  CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover
++    (J := J) (D := AddCommGrpCat.{u})
++local instance {C : Type u} [Category.{u} C] (J : GrothendieckTopology C) :
++    HasWeakSheafify J AddCommGrpCat.{u} := HasSheafify.isRightAdjoint
++local instance {C : Type u} [Category.{u} C] (J : GrothendieckTopology C) :
++    J.WEqualsLocallyBijective AddCommGrpCat.{u} := inferInstance
++local instance {C : Type u} [Category.{u} C] (J : GrothendieckTopology C) :
++    J.HasSheafCompose (forget₂ RingCat.{u} AddCommGrpCat.{u}) := inferInstance
++
++namespace ArithCoh.TwistGeneration
++
++/-- Actual finite local presentations restrict to actual finite local presentations. -/
++theorem restrict_isFinitePresentation {X Y : Scheme.{u}} (M : X.Modules)
++    [M.IsFinitePresentation] (g : Y ⟶ X) [IsOpenImmersion g] :
++    (M.restrict g).IsFinitePresentation := by
++  obtain ⟨ι, V, P, cov, -, hP⟩ := exists_isOpenCover_finitePresentation M
++  haveI (i : ι) : (P i).IsFinite := hP i
++  let P' (i : ι) : SheafOfModules.Presentation.{u} ((M.restrict g).over (g ⁻¹ᵁ V i)) := by
++    let e : (M.restrict (V i).ι).restrict (g ∣_ V i) ≅
++        (M.restrict g).restrict (g ⁻¹ᵁ V i).ι :=
++      ((Scheme.Modules.restrictFunctorComp (g ∣_ V i) (V i).ι).app M).symm ≪≫
++        (Scheme.Modules.restrictFunctorCongr (morphismRestrict_ι g (V i))).app M ≪≫
++        (Scheme.Modules.restrictFunctorComp (g ⁻¹ᵁ V i).ι g).app M
++    exact Scheme.Modules.presentationOverOfRestrict _ _
++      (SheafOfModules.Presentation.of_isIso.{u, u, u} e.hom
++        (Scheme.Modules.presentationRestrict (g ∣_ V i) (P i)))
++  have hP' (i : ι) : (P' i).IsFinite := by
++    dsimp [P']
++    infer_instance
++  let D : SheafOfModules.QuasicoherentData.{u, u, u, u} (M.restrict g) := {
++    I := ι
++    X := fun i ↦ g ⁻¹ᵁ V i
++    coversTop := (TopologicalSpace.Opens.coversTop_iff _).mpr (g.iSup_preimage_eq_top cov)
++    presentation := P' }
++  haveI : D.IsFinitePresentation := { isFinite_presentation i := hP' i }
++  constructor
++  exact ⟨D, inferInstance⟩
++
++end ArithCoh.TwistGeneration
+--- a/RequestProject/TwistGeneration/FinitePresentationConstruction.lean
++++ b/RequestProject/TwistGeneration/FinitePresentationConstruction.lean
+@@ -1,7 +1,7 @@
+ module
+-public import RequestProject.TwistGeneration.StandardGenerators
+-public import RequestProject.TwistGeneration.CommonTwist
+-public import RequestProject.TwistGeneration.TwistSumEpimorphisms
++public import RequestProject.TwistGeneration.StandardGeneratorsCore
++public import RequestProject.TwistGeneration.CommonTwistMapsCore
++public import RequestProject.TwistGeneration.TwistSumEpimorphismsCore
+ 
+ /-! Constructive finite presentations by canonical projective twists. -/
+ @[expose] public section
+--- /dev/null
++++ b/RequestProject/TwistGeneration/FiniteTwistSumSectionsCore.lean
+@@ -0,0 +1,36 @@
++module
++
++public import RequestProject.TwistGeneration.FiniteTwistSumsCore
++
++/-! The genuine section map from a sum of twists is onto whenever the images
++of its actual summand frames span the target chart module. -/
++
++@[expose] public section
++noncomputable section
++open AlgebraicGeometry CategoryTheory Limits Opposite TopologicalSpace
++open ArithCoh.Projective
++namespace ArithCoh.TwistGeneration
++variable (R : Type) [CommRing R] (N : ℕ) {A : Type} (n : A → ℤ)
++
++/-- The exact actual-section surjectivity criterion used in finite twist generation. -/
++theorem twistSumDesc_app_surjective_of_span {F : (space R N).Modules}
++    (f : ∀ a, PNTwist R N (n a) ⟶ F) (i : Fin (N + 1))
++    (hspan : Submodule.span Γ(space R N, standardOpen R N i)
++      (Set.range fun a => (f a).app (standardOpen R N i)
++        ((twistChartSections R N (n a) i le_rfl).symm 1)) = ⊤) :
++    Function.Surjective ((twistSumDesc R N n f).app (standardOpen R N i)) := by
++  let ψ : Γ(twistSum R N n, standardOpen R N i) →ₗ[Γ(space R N, standardOpen R N i)]
++      Γ(F, standardOpen R N i) :=
++    ((twistSumDesc R N n f).val.app (op (standardOpen R N i))).hom
++  have hle : Submodule.span Γ(space R N, standardOpen R N i)
++      (Set.range fun a => (f a).app (standardOpen R N i)
++        ((twistChartSections R N (n a) i le_rfl).symm 1)) ≤ LinearMap.range ψ := by
++    apply Submodule.span_le.mpr
++    rintro _ ⟨a, rfl⟩
++    exact ⟨twistSumFrame R N n a i, twistSumDesc_app_frame R N n f a i⟩
++  have htop : LinearMap.range ψ = ⊤ := top_unique (hspan ▸ hle)
++  intro s
++  have hs : s ∈ LinearMap.range ψ := by rw [htop]; trivial
++  exact hs
++
++end ArithCoh.TwistGeneration
+--- /dev/null
++++ b/RequestProject/TwistGeneration/FiniteTwistSumsCore.lean
+@@ -0,0 +1,114 @@
++module
++
++public import RequestProject.ProjectiveTwists.PNTwist
++public import RequestProject.ClosedImmersion.CoherenceDescent
++public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
++
++/-! Actual sums of canonical projective twists and their proved local presentations.
++Each standard-chart restriction is identified with the genuine free module sheaf.
++No coherence or local freeness of the sum is assumed. -/
++
++@[expose] public section
++noncomputable section
++set_option synthInstance.maxHeartbeats 5000
++open AlgebraicGeometry CategoryTheory Limits Opposite TopologicalSpace
++open ArithCoh.Projective
++
++local instance finiteTwistSumsHasWeakSheafify (X : Scheme.{0}) :
++    HasWeakSheafify (_root_.Opens.grothendieckTopology X) AddCommGrpCat.{0} :=
++  HasSheafify.isRightAdjoint
++local instance finiteTwistSumsHasWeakSheafifyOver (X : Scheme.{0}) (V : X.Opens) :
++    HasWeakSheafify ((_root_.Opens.grothendieckTopology X).over V) AddCommGrpCat.{0} :=
++  HasSheafify.isRightAdjoint
++local instance finiteTwistSumsWEqualsLocallyBijectiveOver (X : Scheme.{0}) (V : X.Opens) :
++    ((_root_.Opens.grothendieckTopology X).over V).WEqualsLocallyBijective AddCommGrpCat.{0} :=
++  inferInstance
++
++namespace ArithCoh.TwistGeneration
++variable (R : Type) [CommRing R] (N : ℕ) {A : Type} (n : A → ℤ)
++
++/-- The actual categorical sum of canonical projective twists. -/
++def twistSum : (space R N).Modules := ∐ fun a => PNTwist R N (n a)
++
++/-- The genuine coproduct injection from a twist summand. -/
++def twistSumι (a : A) : PNTwist R N (n a) ⟶ twistSum R N n :=
++  Sigma.ι (fun a => PNTwist R N (n a)) a
++
++/-- Maps from the sum are constructed by the actual coproduct universal property. -/
++def twistSumDesc {F : (space R N).Modules}
++    (f : ∀ a, PNTwist R N (n a) ⟶ F) : twistSum R N n ⟶ F := Sigma.desc f
++
++@[reassoc (attr := simp)] theorem twistSumι_desc {F : (space R N).Modules}
++    (f : ∀ a, PNTwist R N (n a) ⟶ F) (a : A) :
++    twistSumι R N n a ≫ twistSumDesc R N n f = f a := Sigma.ι_desc f a
++
++/-- Component evaluation holds on every actual open set. -/
++@[simp] theorem twistSumDesc_app_ι {F : (space R N).Modules}
++    (f : ∀ a, PNTwist R N (n a) ⟶ F) (a : A) (W : (space R N).Opens)
++    (s : Γ(PNTwist R N (n a), W)) :
++    (twistSumDesc R N n f).app W ((twistSumι R N n a).app W s) = (f a).app W s := by
++  change (twistSumι R N n a ≫ twistSumDesc R N n f).app W s = _
++  rw [twistSumι_desc]
++
++/-- The actual image of a canonical summand frame on a standard affine chart. -/
++def twistSumFrame (a : A) (i : Fin (N + 1)) :
++    Γ(twistSum R N n, standardOpen R N i) :=
++  (twistSumι R N n a).app (standardOpen R N i)
++    ((twistChartSections R N (n a) i le_rfl).symm 1)
++
++@[simp] theorem twistSumDesc_app_frame {F : (space R N).Modules}
++    (f : ∀ a, PNTwist R N (n a) ⟶ F) (a : A) (i : Fin (N + 1)) :
++    (twistSumDesc R N n f).app (standardOpen R N i) (twistSumFrame R N n a i) =
++      (f a).app (standardOpen R N i)
++        ((twistChartSections R N (n a) i le_rfl).symm 1) :=
++  twistSumDesc_app_ι R N n f a (standardOpen R N i) _
++
++/-- Restriction of the actual sum is the actual free sheaf on its summand index.
++This uses preservation of coproducts and the canonical twist frames. -/
++def twistSumRestrictIso (i : Fin (N + 1)) :
++    (twistSum R N n).restrict (standardOpen R N i).ι ≅
++      SheafOfModules.free (R := (standardOpen R N i).toScheme.ringCatSheaf) A := by
++  haveI : PreservesColimitsOfSize.{0, 0}
++      (Scheme.Modules.restrictFunctor (standardOpen R N i).ι) := inferInstance
++  exact PreservesCoproduct.iso (Scheme.Modules.restrictFunctor (standardOpen R N i).ι)
++      (fun a => PNTwist R N (n a)) ≪≫
++    Sigma.mapIso (fun a => PNTwist_restrict R N (n a) i)
++
++/-- An actual presentation of the sum on each standard chart. -/
++def twistSumRestrictPresentation (i : Fin (N + 1)) :
++    SheafOfModules.Presentation ((twistSum R N n).restrict (standardOpen R N i).ι) :=
++  (SheafOfModules.presentationFree
++    (R := (standardOpen R N i).toScheme.ringCatSheaf) A).of_isIso
++      (twistSumRestrictIso R N n i).inv
++
++instance [Finite A] (i : Fin (N + 1)) :
++    (twistSumRestrictPresentation R N n i).IsFinite := by
++  dsimp [twistSumRestrictPresentation]
++  infer_instance
++
++/-- Genuine chart-local presentations define the quasicoherent structure. -/
++def twistSumQuasicoherentData : SheafOfModules.QuasicoherentData.{0, 0, 0, 0}
++    (twistSum R N n) where
++  I := Fin (N + 1)
++  X := standardOpen R N
++  coversTop := (TopologicalSpace.Opens.coversTop_iff (standardOpen R N)).mpr
++    (standardOpen_covers R N)
++  presentation i := Scheme.Modules.presentationOverOfRestrict _ _
++    (twistSumRestrictPresentation R N n i)
++
++instance [Finite A] : (twistSumQuasicoherentData R N n).IsFinitePresentation where
++  isFinite_presentation i := by
++    dsimp [twistSumQuasicoherentData]
++    infer_instance
++
++/-- Arbitrary sums of these canonical twists are genuinely quasicoherent. -/
++instance twistSum_isQuasicoherent : (twistSum R N n).IsQuasicoherent :=
++  (twistSumQuasicoherentData R N n).isQuasicoherent
++
++/-- Finite sums of the actual canonical twists are genuinely finitely presented. -/
++instance twistSum_isFinitePresentation [Finite A] :
++    SheafOfModules.IsFinitePresentation (twistSum R N n) := by
++  constructor
++  exact ⟨twistSumQuasicoherentData R N n, inferInstance⟩
++
++end ArithCoh.TwistGeneration
+--- a/RequestProject/TwistGeneration/KernelClosure.lean
++++ b/RequestProject/TwistGeneration/KernelClosure.lean
+@@ -1,8 +1,9 @@
+ module
+ 
+ public import RequestProject.TwistGeneration.AffineKernelPresentations
+-public import RequestProject.TwistGeneration.AffineFiniteSections
+-public import RequestProject.TwistGeneration.RestrictionKernels
++public import RequestProject.TwistGeneration.AffineFiniteSectionsCore
++public import RequestProject.TwistGeneration.CoherentRestrictionCore
++public import RequestProject.TwistGeneration.KernelQuasicoherentCore
+ public import Mathlib.AlgebraicGeometry.Noetherian
+ 
+ /-! Actual kernels of coherent module sheaves, proved from their affine module kernels. -/
+@@ -25,46 +26,11 @@
+ 
+ namespace ArithCoh.TwistGeneration
+ 
+-/-- Transport a genuine presentation from the canonical affine Spec chart to the over-open site. -/
+-def presentationOverOfAffineRestriction {X : Scheme.{u}} (M : X.Modules)
+-    (U : X.Opens) (hU : IsAffineOpen U)
+-    (P : SheafOfModules.Presentation.{u} (M.restrict hU.fromSpec)) :
+-    SheafOfModules.Presentation.{u} (M.over U) := by
+-  let e : (M.restrict hU.fromSpec).restrict hU.isoSpec.hom ≅ M.restrict U.ι :=
+-    ((Scheme.Modules.restrictFunctorComp hU.isoSpec.hom hU.fromSpec).app M).symm ≪≫
+-      (Scheme.Modules.restrictFunctorCongr (show hU.isoSpec.hom ≫ hU.fromSpec = U.ι by
+-        simp only [IsAffineOpen.fromSpec, Iso.hom_inv_id_assoc])).app M
+-  exact Scheme.Modules.presentationOverOfRestrict M U
+-    (SheafOfModules.Presentation.of_isIso.{u, u, u} e.hom
+-      (Scheme.Modules.presentationRestrict hU.isoSpec.hom P))
+-
+ instance {X : Scheme.{u}} (M : X.Modules) (U : X.Opens) (hU : IsAffineOpen U)
+     (P : SheafOfModules.Presentation.{u} (M.restrict hU.fromSpec)) [P.IsFinite] :
+     (presentationOverOfAffineRestriction M U hU P).IsFinite := by
+   dsimp [presentationOverOfAffineRestriction]
+   infer_instance
+-
+-/-- Every affine open sees the actual kernel as a genuinely presented module sheaf. -/
+-def kernelAffineOverPresentation {X : Scheme.{u}} {M N : X.Modules}
+-    [M.IsQuasicoherent] [N.IsQuasicoherent] (f : M ⟶ N)
+-    (U : X.Opens) (hU : IsAffineOpen U) :
+-    SheafOfModules.Presentation.{u} ((kernel f).over U) := by
+-  haveI := restrict_isQuasicoherent M hU.fromSpec
+-  haveI := restrict_isQuasicoherent N hU.fromSpec
+-  exact presentationOverOfAffineRestriction (kernel f) U hU
+-    (SheafOfModules.Presentation.of_isIso.{u, u, u} (restrictKernelIso hU.fromSpec f).inv
+-      (affineKernelPresentation ((Scheme.Modules.restrictFunctor hU.fromSpec).map f)))
+-
+-/-- Quasicoherence of actual kernels, obtained by the affine-local module kernel comparison. -/
+-theorem kernel_isQuasicoherent {X : Scheme.{u}} {M N : X.Modules}
+-    [M.IsQuasicoherent] [N.IsQuasicoherent] (f : M ⟶ N) :
+-    (kernel f).IsQuasicoherent := by
+-  let D : SheafOfModules.QuasicoherentData.{u, u, u, u} (kernel f) := {
+-    I := X.affineOpens
+-    X := fun U ↦ U.1
+-    coversTop := (TopologicalSpace.Opens.coversTop_iff _).mpr (iSup_affineOpens_eq_top X)
+-    presentation U := kernelAffineOverPresentation f U.1 U.2 }
+-  exact D.isQuasicoherent
+ 
+ /-- Noetherianity makes the actual local kernel presentations finite. -/
+ def finiteKernelAffineOverPresentation {X : Scheme.{u}} [IsLocallyNoetherian X]
+--- /dev/null
++++ b/RequestProject/TwistGeneration/LocalFinitePresentationCore.lean
+@@ -0,0 +1,88 @@
++module
++
++public import RequestProject.ClosedImmersion.AffineQuasicoherent
++public import RequestProject.ClosedImmersion.CoherenceDescent
++
++/-! Genuine finite affine presentation covers of finitely presented module sheaves. -/
++@[expose] public section
++noncomputable section
++set_option synthInstance.maxHeartbeats 5000
++universe u
++open CategoryTheory Limits AlgebraicGeometry Opposite TopologicalSpace
++
++local instance {C : Type u} [Category.{u} C] (J : GrothendieckTopology C) :
++    HasSheafify J AddCommGrpCat.{u} :=
++  CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover
++    (J := J) (D := AddCommGrpCat.{u})
++
++local instance {C : Type u} [Category.{u} C] (J : GrothendieckTopology C) :
++    HasWeakSheafify J AddCommGrpCat.{u} := HasSheafify.isRightAdjoint
++
++local instance {C : Type u} [Category.{u} C] (J : GrothendieckTopology C) :
++    J.WEqualsLocallyBijective AddCommGrpCat.{u} := inferInstance
++
++local instance {C : Type u} [Category.{u} C] (J : GrothendieckTopology C) :
++    J.HasSheafCompose (forget₂ RingCat.{u} AddCommGrpCat.{u}) := inferInstance
++
++namespace ArithCoh.TwistGeneration
++
++instance presentationRestrict_isFinite {X Y : Scheme.{u}} (f : Y ⟶ X)
++    [IsOpenImmersion f] {M : X.Modules} (P : SheafOfModules.Presentation.{u} M)
++    [P.IsFinite] : (Scheme.Modules.presentationRestrict f P).IsFinite := by
++  dsimp [Scheme.Modules.presentationRestrict]
++  infer_instance
++
++/-- A presentation on an open restricts to a presentation on every smaller open,
++using the actual restriction-composition isomorphisms. -/
++def presentationOnSmallerOpen {X : Scheme.{u}} (M : X.Modules) {U V : X.Opens}
++    (h : V ≤ U) (P : SheafOfModules.Presentation.{u} (M.restrict U.ι)) :
++    SheafOfModules.Presentation.{u} (M.restrict V.ι) := by
++  let g := X.homOfLE h
++  let e : (M.restrict U.ι).restrict g ≅ M.restrict V.ι :=
++    ((Scheme.Modules.restrictFunctorComp g U.ι).app M).symm ≪≫
++      (Scheme.Modules.restrictFunctorCongr (show g ≫ U.ι = V.ι by simp [g])).app M
++  exact SheafOfModules.Presentation.of_isIso.{u, u, u} e.hom
++    (Scheme.Modules.presentationRestrict g P)
++
++instance {X : Scheme.{u}} (M : X.Modules) {U V : X.Opens}
++    (h : V ≤ U) (P : SheafOfModules.Presentation.{u} (M.restrict U.ι)) [P.IsFinite] :
++    (presentationOnSmallerOpen M h P).IsFinite := by
++  dsimp [presentationOnSmallerOpen]
++  infer_instance
++
++/-- Mathlib finite presentation provides actual finite presentations on an affine open cover.
++The finite numbers of generators and relations are retained during refinement. -/
++theorem exists_isOpenCover_finitePresentation {X : Scheme.{u}} (M : X.Modules)
++    [M.IsFinitePresentation] :
++    ∃ (ι : Type u) (U : ι → X.Opens)
++      (P : ∀ i, SheafOfModules.Presentation.{u} (M.restrict (U i).ι)),
++      IsOpenCover U ∧ (∀ i, IsAffineOpen (U i)) ∧ ∀ i, (P i).IsFinite := by
++  obtain ⟨q, hq⟩ := SheafOfModules.IsFinitePresentation.exists_quasicoherentData M
++  haveI : q.IsFinitePresentation := hq
++  choose κ hsub heq using fun i ↦ Opens.isBasis_iff_cover.mp X.isBasis_affineOpens (q.X i)
++  let P (j : Σ i : q.I, κ i) :
++      SheafOfModules.Presentation.{u} (M.restrict (Scheme.Opens.ι j.2.1)) := by
++    let g := X.homOfLE (U := j.2) (V := q.X j.1) (by simp [heq, le_sSup])
++    have : PreservesColimitsOfSize.{u, u} (Scheme.Modules.restrictFunctor g) := inferInstance
++    let G := (Scheme.Modules.overEquiv (q.X j.1)).functor ⋙ Scheme.Modules.restrictFunctor g
++    let e : SheafOfModules.overFunctor X.ringCatSheaf _ ⋙ G ≅
++        Scheme.Modules.restrictFunctor (Scheme.Opens.ι j.2.1) :=
++      (Functor.associator _ _ _).symm ≪≫
++        Functor.isoWhiskerRight (Scheme.Modules.overFunctorEquiv _) _ ≪≫
++        (Scheme.Modules.restrictFunctorComp _ _).symm ≪≫
++        (Scheme.Modules.restrictFunctorCongr (by simp [g]))
++    exact SheafOfModules.Presentation.of_isIso.{u, u, u} (e.app M).hom
++      ((q.presentation j.1).map G (Scheme.Modules.restrictUnitIso _))
++  have hP (j : Σ i : q.I, κ i) : (P j).IsFinite := by
++    dsimp [P]
++    infer_instance
++  refine ⟨Σ i : q.I, κ i, fun j ↦ j.2, P, ?_, ?_, hP⟩
++  · have cov := (TopologicalSpace.Opens.coversTop_iff q.X).mp q.coversTop
++    rw [IsOpenCover] at cov ⊢
++    rw [iSup_sigma, ← cov]
++    refine iSup_congr fun i ↦ ?_
++    rw [heq i, sSup_eq_iSup']
++  · intro j
++    exact hsub _ j.2.2
++
++end ArithCoh.TwistGeneration
+--- /dev/null
++++ b/RequestProject/TwistGeneration/SectionEpimorphismsCore.lean
+@@ -0,0 +1,78 @@
++module
++public import RequestProject.ClosedImmersion.AffineQuasicoherent
++public import RequestProject.ClosedImmersion.CoherenceDescent
++
++/-! Actual epimorphisms from affine section surjectivity and open-cover descent. -/
++@[expose] public section
++noncomputable section
++universe u
++open CategoryTheory Limits AlgebraicGeometry Opposite TopologicalSpace
++namespace ArithCoh.TwistGeneration
++
++variable {R : CommRingCat.{u}}
++/-- A map between genuine affine quasicoherent sheaves is epi when its actual section map is onto. -/
++theorem affine_epi_of_surjective_sections {M N : (Spec R).Modules}
++    [M.IsQuasicoherent] [N.IsQuasicoherent] (f : M ⟶ N)
++    (hf : Function.Surjective ((moduleSpecΓFunctor (R := R)).map f)) : Epi f := by
++  haveI : IsIso M.fromTildeΓ := Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent M
++  haveI : IsIso N.fromTildeΓ := Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent N
++  haveI : Epi ((moduleSpecΓFunctor (R := R)).map f) := (ModuleCat.epi_iff_surjective _).mpr hf
++  haveI : Epi ((tilde.functor R).map ((moduleSpecΓFunctor (R := R)).map f)) := inferInstance
++  have hn := (Scheme.Modules.fromTildeΓNatTrans (R := R)).naturality f
++  change (tilde.functor R).map ((moduleSpecΓFunctor (R := R)).map f) ≫ N.fromTildeΓ =
++    M.fromTildeΓ ≫ f at hn
++  haveI : Epi (M.fromTildeΓ ≫ f) := by
++    rw [← hn]
++    infer_instance
++  exact epi_of_epi M.fromTildeΓ f
++
++variable {X : Scheme.{u}} {M N : X.Modules}
++
++/-- Actual module-sheaf epimorphy descends from the over sites of an open cover. -/
++theorem epi_of_over_cover {I : Type u} (U : I → X.Opens) (hU : (⨆ i, U i) = ⊤)
++    (f : M ⟶ N)
++    [∀ i, Epi ((SheafOfModules.overFunctor X.ringCatSheaf (U i)).map f)] : Epi f := by
++  constructor
++  intro Z g h hgh
++  have heq (i : I) :
++      (SheafOfModules.overFunctor X.ringCatSheaf (U i)).map g =
++        (SheafOfModules.overFunctor X.ringCatSheaf (U i)).map h := by
++    apply (cancel_epi ((SheafOfModules.overFunctor X.ringCatSheaf (U i)).map f)).mp
++    simpa only [← CategoryTheory.Functor.map_comp] using
++      congrArg ((SheafOfModules.overFunctor X.ringCatSheaf (U i)).map) hgh
++  apply (Scheme.Modules.toPresheaf X).map_injective
++  ext W s
++  change Γ(N, W) at s
++  have hcov : W ≤ ⨆ i, W ⊓ U i := by
++    simp_rw [inf_comm W]
++    rw [← iSup_inf_eq, hU, top_inf_eq]
++  apply TopCat.Sheaf.eq_of_locally_eq' ⟨Z.presheaf, Z.isSheaf⟩
++    (fun i => W ⊓ U i) W (fun i => homOfLE inf_le_left) hcov
++  intro i
++  let a : W ⊓ U i ⟶ W := homOfLE inf_le_left
++  let b : Over (U i) := Over.mk (homOfLE (inf_le_right : W ⊓ U i ≤ U i))
++  have hi := congrArg (fun k : N.over (U i) ⟶ Z.over (U i) =>
++      (k.val.app (op b)).hom (N.presheaf.map a.op s)) (heq i)
++  change g.app (W ⊓ U i) (N.presheaf.map a.op s) =
++    h.app (W ⊓ U i) (N.presheaf.map a.op s) at hi
++  have hg := congrArg (fun k : Γ(N, W) ⟶ Γ(Z, W ⊓ U i) => k s)
++    (g.mapPresheaf.naturality a.op)
++  have hh := congrArg (fun k : Γ(N, W) ⟶ Γ(Z, W ⊓ U i) => k s)
++    (h.mapPresheaf.naturality a.op)
++  exact hg.symm.trans (hi.trans hh)
++
++/-- Equivalent actual open-subscheme restrictions detect epimorphisms jointly. -/
++theorem epi_of_restrict_cover {I : Type u} (U : I → X.Opens) (hU : (⨆ i, U i) = ⊤)
++    (f : M ⟶ N)
++    [∀ i, Epi ((Scheme.Modules.restrictFunctor (U i).ι).map f)] : Epi f := by
++  haveI (i : I) : Epi ((SheafOfModules.overFunctor X.ringCatSheaf (U i)).map f) := by
++    let e := Scheme.Modules.overFunctorEquiv (U i)
++    apply (Scheme.Modules.overEquiv (U i)).functor.epi_of_epi_map
++    apply (epi_comp_iff_of_isIso _ (e.hom.app N)).mp
++    change Epi ((SheafOfModules.overFunctor X.ringCatSheaf (U i) ⋙
++      (Scheme.Modules.overEquiv (U i)).functor).map f ≫ e.hom.app N)
++    rw [e.hom.naturality f]
++    infer_instance
++  exact epi_of_over_cover U hU f
++
++end ArithCoh.TwistGeneration
+--- /dev/null
++++ b/RequestProject/TwistGeneration/StandardGeneratorsCore.lean
+@@ -0,0 +1,45 @@
++module
++public import RequestProject.TwistGeneration.AffineFiniteSectionsCore
++public import RequestProject.TwistGeneration.CoherentRestrictionCore
++public import RequestProject.ClosedImmersion.AffineOpenSectionsCore
++public import RequestProject.ProjectiveTwists.PNTwist
++
++/-! Genuine finite generators on the canonical standard projective charts. -/
++@[expose] public section
++noncomputable section
++set_option synthInstance.maxHeartbeats 5000
++open CategoryTheory AlgebraicGeometry
++open ArithCoh.Projective ArithCoh.ClosedImmersion
++namespace ArithCoh.TwistGeneration
++variable (R : Type) [CommRing R] (N : ℕ)
++
++/-- Sheaf finite presentation yields finite raw sections on each actual standard affine chart. -/
++theorem standardSections_finite (F : (space R N).Modules) [F.IsFinitePresentation]
++    (i : Fin (N+1)) :
++    Module.Finite Γ(space R N, standardOpen R N i) Γ(F, standardOpen R N i) := by
++  let U := standardOpen R N i
++  let hU := standardOpen_isAffine R N i
++  haveI : (F.restrict U.ι).IsFinitePresentation := restrict_isFinitePresentation F U.ι
++  haveI : ((F.restrict U.ι).restrict hU.isoSpec.inv).IsFinitePresentation :=
++    restrict_isFinitePresentation (F.restrict U.ι) hU.isoSpec.inv
++  haveI : Module.Finite Γ(space R N, U)
++      ((moduleSpecΓFunctor (R := Γ(space R N, U))).obj
++        ((F.restrict U.ι).restrict hU.isoSpec.inv)) :=
++    finite_sections_of_isFinitePresentation _
++  exact Module.Finite.equiv (affineOpenSectionsLinearIso F U hU).toLinearEquiv
++
++/-- Each chart has a finite generating family, obtained from proved finiteness of actual sections. -/
++theorem exists_standard_generators (F : (space R N).Modules) [F.IsFinitePresentation] :
++    ∃ n : Fin (N+1) → ℕ,
++      ∃ s : ∀ i, Fin (n i) → Γ(F, standardOpen R N i),
++        ∀ i, Submodule.span Γ(space R N, standardOpen R N i) (Set.range (s i)) = ⊤ := by
++  classical
++  haveI (i : Fin (N+1)) :
++      Module.Finite Γ(space R N, standardOpen R N i) Γ(F, standardOpen R N i) :=
++    standardSections_finite R N F i
++  choose n s hs using fun i : Fin (N+1) =>
++    Module.Finite.exists_fin (R := Γ(space R N, standardOpen R N i))
++      (M := Γ(F, standardOpen R N i))
++  exact ⟨n, s, hs⟩
++
++end ArithCoh.TwistGeneration
+--- /dev/null
++++ b/RequestProject/TwistGeneration/TwistSumEpimorphismsCore.lean
+@@ -0,0 +1,29 @@
++module
++
++public import RequestProject.TwistGeneration.AffineOpenEpimorphismsCore
++public import RequestProject.TwistGeneration.FiniteTwistSumSectionsCore
++
++/-! The actual local-to-global epimorphism criterion for sums of canonical twists.
++The spanning premise is supplied by the constructive finite-generator assembly. -/
++
++@[expose] public section
++noncomputable section
++open AlgebraicGeometry CategoryTheory Limits Opposite TopologicalSpace
++open ArithCoh.Projective
++namespace ArithCoh.TwistGeneration
++variable (R : Type) [CommRing R] (N : ℕ) {A : Type} (n : A → ℤ)
++
++/-- A genuine map from a sum of canonical twists is epi if its actual frame
++images span every standard-chart module of the quasicoherent target. -/
++theorem twistSumDesc_epi_of_span {F : (space R N).Modules} [F.IsQuasicoherent]
++    (f : ∀ a, PNTwist R N (n a) ⟶ F)
++    (hspan : ∀ i : Fin (N + 1),
++      Submodule.span Γ(space R N, standardOpen R N i)
++        (Set.range fun a => (f a).app (standardOpen R N i)
++          ((twistChartSections R N (n a) i le_rfl).symm 1)) = ⊤) :
++    Epi (twistSumDesc R N n f) :=
++  epi_of_affine_cover_sections (standardOpen R N) (standardOpen_isAffine R N)
++    (standardOpen_covers R N) (twistSumDesc R N n f)
++    (fun i => twistSumDesc_app_surjective_of_span R N n f i (hspan i))
++
++end ArithCoh.TwistGeneration
+--- /dev/null
++++ b/Verification/FaltingsMainCechLaurentStructureGateAudit.lean
+@@ -0,0 +1,39 @@
++import RequestProject.PNCohomology.PNStructure
++
++#print axioms ArithCoh.PNCoh.bo
++#print axioms ArithCoh.PNCoh.Xprod_eq_mul
++#print axioms ArithCoh.PNCoh.Xprod_erase_mem
++#print axioms ArithCoh.PNCoh.twistRes_twistRes
++#print axioms ArithCoh.PNCoh.twistRes_refl
++#print axioms ArithCoh.PNCoh.sectionEquiv_val_congr
++#print axioms ArithCoh.PNCoh.secDeg
++#print axioms ArithCoh.PNCoh.Λ
++#print axioms ArithCoh.PNCoh.Λ_apply
++#print axioms ArithCoh.PNCoh.Λ_res
++#print axioms ArithCoh.PNCoh.Λ_injective
++#print axioms ArithCoh.PNCoh.mem_range_Λ_iff
++#print axioms ArithCoh.PNCoh.pnS
++#print axioms ArithCoh.PNCoh.pnS_ρ
++#print axioms ArithCoh.PNCoh.ΛC
++#print axioms ArithCoh.PNCoh.ΛC_pos
++#print axioms ArithCoh.PNCoh.ΛC_empty
++#print axioms ArithCoh.PNCoh.ΛC_add
++#print axioms ArithCoh.PNCoh.ΛC_sub
++#print axioms ArithCoh.PNCoh.ΛC_zero
++#print axioms ArithCoh.PNCoh.ΛC_d
++#print axioms ArithCoh.PNCoh.ΛC_adm
++#print axioms ArithCoh.PNCoh.ΛC_eq_zero_iff
++#print axioms ArithCoh.PNCoh.ΛC_injective
++#print axioms ArithCoh.PNCoh.ΛC_surjective
++#print axioms ArithCoh.PNCoh.ΛC_conc
++#print axioms ArithCoh.PNCoh.conc_of_ΛC
++#print axioms ArithCoh.PNCoh.d_empty
++#print axioms ArithCoh.PNCoh.pn_exactAt_middle
++#print axioms ArithCoh.PNCoh.pn_top_coboundary_iff
++#print axioms ArithCoh.PNCoh.constZeroN
++#print axioms ArithCoh.PNCoh.cstN
++#print axioms ArithCoh.PNCoh.val_cstN
++#print axioms ArithCoh.PNCoh.basicOpen_ι_pnStruct
++#print axioms ArithCoh.PNCoh.res_baseHom_pnStruct
++#print axioms ArithCoh.PNCoh.single_zero_mul
++#print axioms ArithCoh.PNCoh.Λ_baseAct
+--- /dev/null
++++ b/Verification/FaltingsMainFiniteTwistSumsGateAudit.lean
+@@ -0,0 +1,15 @@
++import RequestProject.TwistGeneration.FiniteTwistSumSectionsCore
++
++#print axioms ArithCoh.TwistGeneration.twistSum
++#print axioms ArithCoh.TwistGeneration.twistSumι
++#print axioms ArithCoh.TwistGeneration.twistSumDesc
++#print axioms ArithCoh.TwistGeneration.twistSumι_desc
++#print axioms ArithCoh.TwistGeneration.twistSumDesc_app_ι
++#print axioms ArithCoh.TwistGeneration.twistSumFrame
++#print axioms ArithCoh.TwistGeneration.twistSumDesc_app_frame
++#print axioms ArithCoh.TwistGeneration.twistSumRestrictIso
++#print axioms ArithCoh.TwistGeneration.twistSumRestrictPresentation
++#print axioms ArithCoh.TwistGeneration.twistSumQuasicoherentData
++#print axioms ArithCoh.TwistGeneration.twistSum_isQuasicoherent
++#print axioms ArithCoh.TwistGeneration.twistSum_isFinitePresentation
++#print axioms ArithCoh.TwistGeneration.twistSumDesc_app_surjective_of_span
+--- /dev/null
++++ b/Verification/FaltingsMainLaurentGateAudit.lean
+@@ -0,0 +1,52 @@
++import RequestProject.PNCohomology.LaurentEmbed
++
++#print axioms ArithCoh.Laurent.L
++#print axioms ArithCoh.Laurent.constSys
++#print axioms ArithCoh.Laurent.constSys_ρ
++#print axioms ArithCoh.Laurent.neg
++#print axioms ArithCoh.Laurent.pos
++#print axioms ArithCoh.Laurent.neg_eq_univ_iff
++#print axioms ArithCoh.Laurent.mem_neg
++#print axioms ArithCoh.Laurent.Adm
++#print axioms ArithCoh.Laurent.AdmC
++#print axioms ArithCoh.Laurent.d_coeff
++#print axioms ArithCoh.Laurent.allSupp
++#print axioms ArithCoh.Laurent.hCoeff
++#print axioms ArithCoh.Laurent.hCoeff_eq_zero_of_not_mem
++#print axioms ArithCoh.Laurent.homotopy
++#print axioms ArithCoh.Laurent.homotopy_apply
++#print axioms ArithCoh.Laurent.d_homotopy_add
++#print axioms ArithCoh.Laurent.homotopy_coeff_of_neg
++#print axioms ArithCoh.Laurent.d_homotopy
++#print axioms ArithCoh.Laurent.homotopy_conc
++#print axioms ArithCoh.Laurent.homotopy_adm
++#print axioms ArithCoh.Laurent.exact_of_lt
++#print axioms ArithCoh.Laurent.negPart
++#print axioms ArithCoh.Laurent.negPart_apply
++#print axioms ArithCoh.Laurent.top_eq_coboundary_iff
++#print axioms ArithCoh.Laurent.cocycle_zero
++#print axioms ArithCoh.PNCoh.LR
++#print axioms ArithCoh.PNCoh.expHom
++#print axioms ArithCoh.PNCoh.expHom_apply
++#print axioms ArithCoh.PNCoh.expHom_injective
++#print axioms ArithCoh.PNCoh.polyToL
++#print axioms ArithCoh.PNCoh.polyToL_apply
++#print axioms ArithCoh.PNCoh.polyToL_injective
++#print axioms ArithCoh.PNCoh.polyToL_monomial
++#print axioms ArithCoh.PNCoh.polyToL_C
++#print axioms ArithCoh.PNCoh.ind
++#print axioms ArithCoh.PNCoh.polyToL_Xprod
++#print axioms ArithCoh.PNCoh.single_ind_mul_neg
++#print axioms ArithCoh.PNCoh.isUnit_polyToL_Xprod
++#print axioms ArithCoh.PNCoh.ell
++#print axioms ArithCoh.PNCoh.ell_algebraMap
++#print axioms ArithCoh.PNCoh.single_ind_pow
++#print axioms ArithCoh.PNCoh.ell_mk_mul
++#print axioms ArithCoh.PNCoh.ell_mk
++#print axioms ArithCoh.PNCoh.ell_locMap
++#print axioms ArithCoh.PNCoh.ell_injective
++#print axioms ArithCoh.PNCoh.sum_ind
++#print axioms ArithCoh.PNCoh.sum_expHom
++#print axioms ArithCoh.PNCoh.adm_ell
++#print axioms ArithCoh.PNCoh.single_mem_image
++#print axioms ArithCoh.PNCoh.exists_ell_of_adm
+--- /dev/null
++++ b/Verification/FaltingsMainPNCoverGateAudit.lean
+@@ -0,0 +1,14 @@
++import RequestProject.PNCohomology.PNCoverTwistComparisonCore
++
++#print axioms ArithCoh.SheafCoh.exists_extend_pow_mul
++#print axioms ArithCoh.SheafCoh.exists_pow_mul_eq_zero_of_res
++#print axioms ArithCoh.Projective.ModuleTrivialOn.localizesOn
++#print axioms ArithCoh.PNCoh.twistTrivialOn
++#print axioms ArithCoh.PNCoh.PNTwist_localizesOn
++#print axioms ArithCoh.PNCoh.PNTwist_Hq_stdInter_subsingleton
++#print axioms ArithCoh.PNCoh.twistAbN
++#print axioms ArithCoh.PNCoh.pn_acyclic
++#print axioms ArithCoh.PNCoh.pnCechClass
++#print axioms ArithCoh.PNCoh.pn_cechClass_surjective
++#print axioms ArithCoh.PNCoh.pn_cechClass_eq_zero_iff
++#print axioms ArithCoh.PNCoh.pn_Hsucc_subsingleton_of_exactAt
+--- /dev/null
++++ b/Verification/FaltingsMainPresentationKernelGateAudit.lean
+@@ -0,0 +1,10 @@
++import RequestProject.TwistGeneration.FinitePresentationConstruction
++import RequestProject.TwistGeneration.KernelClosure
++
++#print axioms ArithCoh.TwistGeneration.exists_finite_common_twist_generators
++#print axioms ArithCoh.TwistGeneration.exists_finite_twist_epimorphism
++#print axioms ArithCoh.TwistGeneration.FiniteTwistPresentation
++#print axioms ArithCoh.TwistGeneration.finiteTwistPresentation
++#print axioms ArithCoh.TwistGeneration.finiteAffineKernelPresentation
++#print axioms ArithCoh.TwistGeneration.finiteKernelAffineOverPresentation
++#print axioms ArithCoh.TwistGeneration.kernel_isFinitePresentation
+--- /dev/null
++++ b/Verification/FaltingsMainSectionEpimorphismsGateAudit.lean
+@@ -0,0 +1,9 @@
++import RequestProject.TwistGeneration.TwistSumEpimorphismsCore
++
++#print axioms ArithCoh.TwistGeneration.affine_epi_of_surjective_sections
++#print axioms ArithCoh.TwistGeneration.epi_of_over_cover
++#print axioms ArithCoh.TwistGeneration.epi_of_restrict_cover
++#print axioms ArithCoh.TwistGeneration.restrictFunctor_faithful_of_isIso
++#print axioms ArithCoh.TwistGeneration.epi_restrict_of_affine_sections
++#print axioms ArithCoh.TwistGeneration.epi_of_affine_cover_sections
++#print axioms ArithCoh.TwistGeneration.twistSumDesc_epi_of_span
+--- /dev/null
++++ b/Verification/FaltingsProjectiveTwistFractionAdapterGateAudit.lean
+@@ -0,0 +1,60 @@
++import RequestProject.PNCohomology.CanonicalTwistFractionAdapterCore
++
++#print axioms ArithCoh.PN.powSub
++#print axioms ArithCoh.PN.powSub_mul
++#print axioms ArithCoh.PN.AwayDeg
++#print axioms ArithCoh.PN.AwayDeg.mk_mem
++#print axioms ArithCoh.PN.AwayDeg.mul_mem
++#print axioms ArithCoh.PN.powSub_zero
++#print axioms ArithCoh.PN.AwayDeg.one_mem
++#print axioms ArithCoh.PN.AwayDeg.mem_zero_iff
++#print axioms ArithCoh.PN.AwayDeg.algebraMap_mem
++#print axioms ArithCoh.PN.isUnit_frame
++#print axioms ArithCoh.PN.frameUnit
++#print axioms ArithCoh.PN.frameUnit_val
++#print axioms ArithCoh.PN.frameUnit_inv_val
++#print axioms ArithCoh.PN.frameUnit_mem_one
++#print axioms ArithCoh.PN.frameUnit_inv_mem
++#print axioms ArithCoh.PN.frameUnit_zpow_mem
++#print axioms ArithCoh.PN.awayDegFrameMap
++#print axioms ArithCoh.PN.awayDegFrameMap_val
++#print axioms ArithCoh.PN.awayDegFrameMap_bijective
++#print axioms ArithCoh.PN.awayDegFrameEquiv
++#print axioms ArithCoh.PN.awayDegFrameEquiv_val
++#print axioms ArithCoh.PN.locMap
++#print axioms ArithCoh.PN.locMap_algebraMap
++#print axioms ArithCoh.PN.locMap_comp
++#print axioms ArithCoh.PN.locMap_self
++#print axioms ArithCoh.PN.locMap_mk
++#print axioms ArithCoh.PN.val_awayMap_eq_locMap
++#print axioms ArithCoh.PN.mul_mem_x
++#print axioms ArithCoh.PN.locMap_mem
++#print axioms ArithCoh.PN.awayDegMap
++#print axioms ArithCoh.PN.awayDegMap_val
++#print axioms ArithCoh.PN.awayDegMap_smul
++#print axioms ArithCoh.PN.awayDegMap_one
++#print axioms ArithCoh.PN.awayDegMap_comp
++#print axioms ArithCoh.PN.secAwayG
++#print axioms ArithCoh.PN.secAwayG_symm_apply
++#print axioms ArithCoh.PN.secAwayG_awayToSection
++#print axioms ArithCoh.PN.awayToSection_resO
++#print axioms ArithCoh.PN.secToLoc
++#print axioms ArithCoh.PN.secToLoc_apply
++#print axioms ArithCoh.PN.secToLoc_injective
++#print axioms ArithCoh.PN.secToLoc_awayToSection
++#print axioms ArithCoh.PN.secToLoc_congr
++#print axioms ArithCoh.PN.secToLoc_resO
++#print axioms ArithCoh.Projective.Xn
++#print axioms ArithCoh.Projective.Xn_mem
++#print axioms ArithCoh.Projective.twistCoord
++#print axioms ArithCoh.Projective.twistRes
++#print axioms ArithCoh.Projective.twistCoord_res
++#print axioms ArithCoh.Projective.away_smul_def
++#print axioms ArithCoh.Projective.basicOpen_le_std
++#print axioms ArithCoh.Projective.frameN
++#print axioms ArithCoh.Projective.sectionEquiv
++#print axioms ArithCoh.Projective.sectionEquiv_val
++#print axioms ArithCoh.Projective.frameN_eq_coordinatePower
++#print axioms ArithCoh.Projective.sectionEquiv_val_eq_canonical
++#print axioms ArithCoh.Projective.sectionEquiv_indep
++#print axioms ArithCoh.Projective.sectionEquiv_res_val
