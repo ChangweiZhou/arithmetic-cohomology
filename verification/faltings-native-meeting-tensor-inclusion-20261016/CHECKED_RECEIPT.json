@@ -1,0 +1,620 @@
+{
+  "status": "Checked producer and audit4; one explicitly UNCOMPILED compatibility facade",
+  "parent": "9d920c2a366d52ad225ce351e1f3dc9ec52584b4",
+  "base_tree": "f9e143140560fff0cb0fbe164151868d0650ecb7",
+  "source": {
+    "path": "RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.lean",
+    "sha256": "7337761f0f4c038c52cc432d98cf04f4cfe8cce94df01c3600a51d1b7df768da",
+    "bytes": 5688
+  },
+  "audit": {
+    "path": "Verification/OriginalHorizontalMeetingTensorInclusionAudit.lean",
+    "sha256": "cea13da955bf5f2439f065bc5f0a17ded750bb2348ea39deccb5f40031982385",
+    "bytes": 460
+  },
+  "scope": "Exact actual full-fibre meeting map, immersion ideal, sheaf tensor, adjunction-unit kernel and native inclusion/action. Existing checked tensor comparison reused. Positive cancellation deferred. No individual-component equality or full RR claim.",
+  "assumptions": [
+    "K is a number field; C is the existing projective flat relative curve; E is its existing relative effective Cartier divisor; v is any original base-scheme point.",
+    "Tensor isomorphism and inclusion compatibility take L and LocallyRankOne L. Native action and pure-section multiplication require no local-rank-one premise."
+  ],
+  "evidence": {
+    "accepted_handoff": {
+      "path": "preparation/review-native-meeting-tensor-inclusion-20261016T2205/ACCEPTED_HANDOFF.json",
+      "sha256": "26fd432ffa40919bdab20af9b482cdadf80a79c2d20836087052993e5ae45a8b",
+      "bytes": 17036
+    },
+    "gate_terminal": {
+      "path": "preparation/review-native-meeting-tensor-inclusion-20261016T2205/PROOF_GATE_TERMINAL.json",
+      "sha256": "973530805b217bcc015e10d3179d472a166830623d79ca85b3042c0e251234d9",
+      "bytes": 4861
+    },
+    "audit_validation": {
+      "path": "preparation/review-native-meeting-tensor-inclusion-20261016T2205/AUDIT_VALIDATION.json",
+      "sha256": "96f7757db2aa843b951cfa21ec2dc5d885ec762b6647aceb5a68e6e4218b931c",
+      "bytes": 966
+    },
+    "postcheck": {
+      "path": "preparation/review-native-meeting-tensor-inclusion-20261016T2205/PROOF_POSTCHECK.json",
+      "sha256": "83c1da53d405960603abe43614e79ceea823d0185c2f2ba8d040854bf5b2a8dc",
+      "bytes": 257
+    },
+    "producer_receipt": {
+      "path": "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalMeetingTensorInclusionCore.json",
+      "sha256": "1ec129142d6583ad2d9eb096918e743f15cec475189e79bec325d220f1378386",
+      "bytes": 4791
+    },
+    "source_closure": {
+      "path": "preparation/review-native-meeting-tensor-inclusion-20261016T2205/SOURCE_CLOSURE.json",
+      "sha256": "83116ad4e79df6ffcaf391f880e5ede786a89bacb663531d6cf7e10433fb5ea4",
+      "bytes": 52733
+    },
+    "dependency_provenance": {
+      "path": "preparation/review-native-meeting-tensor-inclusion-20261016T2205/DEPENDENCY_PROVENANCE.json",
+      "sha256": "14d57f39e8771c77c0146f78cb0967b1cfddbcb915d1937e81906477a3492e41",
+      "bytes": 31760
+    }
+  },
+  "producer_artifacts": {
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.olean.private": "ef9ceebfe00bd7e009b73f96f182327a3db6a06c3fbb0ee390d7ea7f9e28c294",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.ir": "7b60adb4d9ae948dade37654e8ab8b85d0d9cb5d698be198c90efd7df234c936",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.trace": "c26e3714f2b0ce3e35f6f85711e524a555810b99b11bd772dfc3ebfe36c1d7d7",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.olean.server": "aeea6556f2563a9577acd3e797537d8eb242bca37a475be21e36500e0e286903",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.ilean": "02688540b4765be93c34af54607b7a80d72e70c10566b3aa13b1d24891fac2a4",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.olean.hash": "cff66885cdb960df715e51357a3cd913953469cad5d1385be573702bed572a2f",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.olean.private.hash": "b15269d763164c412eb54e13791435262e980e08631ad7c5dce18a2bd6d997fb",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.olean": "f65d286c89df02e15f427fbd45a8c2816e61e8b0190474f0f4bab18ee45d9218",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.olean.server.hash": "b97a3873b6b596ebb356e42cfa76390a1813357ee71590ad3138680309f57f3b",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.ir.hash": "3ba71d0554bdd954efb24ef34b4806ddb41a8c27ae4265308814cd92839abba6",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.ilean.hash": "6ca83a2ebe7254341a68ef180f2570869a5932ba9f8c9250a973e00f32848c45",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/ir/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.c": "3a8912323c9ede44fa482a90cfe599b7ceba87a1762734a66cb3e9544d5892b7",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/ir/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.c.hash": "2b67a0f4212a9899a11b8bf1036b4140accb6a5acf444f77a5d9e9d9e138280b",
+    "/workspace/shared/faltings-rr-stalk-20261013T1922/.lake/build/ir/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.setup.json": "b51de96051b3403406507524f132952c482f8467a82d3f4d1a23bbd5646a600a"
+  },
+  "all_14_artifact_pins_rehashed": true,
+  "executions": [
+    {
+      "source": "RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.lean",
+      "completed": "2026-10-16T22:14:34.692297+00:00",
+      "passed": true,
+      "source_sha256": "7337761f0f4c038c52cc432d98cf04f4cfe8cce94df01c3600a51d1b7df768da",
+      "terminal": {
+        "path": "verification/faltings-native-meeting-tensor-inclusion2205-1/TERMINAL.json",
+        "sha256": "b6953ca663d94ee4e748ee13971afa8ca68c8e4c4b9c52717673a91f75714bc0",
+        "bytes": 2126
+      },
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Faltings/Calculus/OriginalHorizontalMeetingTensorInclusionCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.4566118579823524,
+          "terminal": "2026-10-16T22:14:25.860066+00:00",
+          "log": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-meeting-tensor-inclusion2205-1/setup.log",
+          "log_sha256": "53054bc552827757707295b2468baaa85f6345dea621e31f3b8acfed824952fe",
+          "stderr": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-meeting-tensor-inclusion2205-1/setup.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Faltings.Calculus.OriginalHorizontalMeetingTensorInclusionCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 7.575527239998337,
+          "terminal": "2026-10-16T22:14:34.681839+00:00",
+          "log": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-meeting-tensor-inclusion2205-1/compiler.log",
+          "log_sha256": "cb2c0f382e82e41d68d39580a3160f5602e3157946408b00a1bc2b4402886fa7",
+          "stderr": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-meeting-tensor-inclusion2205-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "actual_imports_sha256": "9b4c0f7f247fc2335459bb12db2cac0e3be59fe05e8d780018bba306abc91861"
+    },
+    {
+      "source": "Verification/OriginalHorizontalMeetingTensorInclusionAudit.lean",
+      "completed": "2026-10-16T22:14:47.135161+00:00",
+      "passed": true,
+      "source_sha256": "cea13da955bf5f2439f065bc5f0a17ded750bb2348ea39deccb5f40031982385",
+      "terminal": {
+        "path": "verification/faltings-native-meeting-tensor-inclusion2205-audit/TERMINAL.json",
+        "sha256": "5d9a287fb8ab0f8d2e911363048f5491a9a95de81a24725a48e52295483f6b87",
+        "bytes": 2295
+      },
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/OriginalHorizontalMeetingTensorInclusionAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.5329966379795223,
+          "terminal": "2026-10-16T22:14:36.920732+00:00",
+          "log": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-meeting-tensor-inclusion2205-audit/setup.log",
+          "log_sha256": "c35e7a7a651012710f605ccdff769de421eed8aa722a777e599e4346b2abf879",
+          "stderr": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-meeting-tensor-inclusion2205-audit/setup.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-meeting-tensor-inclusion2205-audit/setup.log",
+            "Verification/OriginalHorizontalMeetingTensorInclusionAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 7.8198178359889425,
+          "terminal": "2026-10-16T22:14:47.129650+00:00",
+          "log": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-meeting-tensor-inclusion2205-audit/compiler.log",
+          "log_sha256": "d8d250f84c55f210d46bf23216f943ff5680d9e1e0227112e78b60d0a3bc5e0a",
+          "stderr": "/workspace/shared/faltings-rr-stalk-20261013T1922/verification/faltings-native-meeting-tensor-inclusion2205-audit/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "actual_imports_sha256": "6e6698ec7482f4f4e7ef01de98dab3faa2121929d383dc417991d6d049e459a5"
+    }
+  ],
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_idealTensorIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_idealAction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_idealTensorIso_comp_inclusion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_idealAction_tmul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "active_source_count": 39,
+  "remote_identical_active_dependencies": 35,
+  "active_dependency_receipts": {
+    "verification/accepted-families/RequestProject.ClosedImmersion.ExactPushforward.json": "58a9a980312262f93b21a5874f48fca72d2d656dbb252e04f473dee3419f1ae0",
+    "verification/accepted-families/RequestProject.ClosedImmersion.OpenRestriction.json": "969236678271ec12663da7fd2756cec9d262e18b4417612e8cc8abdf44f707f0",
+    "verification/accepted-families/RequestProject.DRR.Divisor.ClosedUnitEpi.json": "3ddfc95cc5b67b67fd110f228d93e6dc0e89b601d2c8457239c2095e4c772003",
+    "verification/accepted-families/RequestProject.DRR.Divisor.InsertionKernel.json": "8be77249db9acc2ff59c0b92cf0cc0e1be48ece0e2684ee75982037226244e3f",
+    "verification/accepted-families/RequestProject.DRR.Divisor.InsertionKernelLocalFramesCore.json": "cbd82d9f5267d886d2e1e38143d5006302b02838443df2da08823db7fcd7ad20",
+    "verification/accepted-families/RequestProject.DRR.Divisor.InsertionKernelRestrictionCore.json": "1b91143ed8aa54f81650458252155ff6e3caa281fb445a71731d9e02c2427898",
+    "verification/accepted-families/RequestProject.DRR.Divisor.OriginalKernelTensorMultiplicationCore.json": "ee176549339684aae7f8c76a5eddc40db1d63bdcf6d4d7bac66ad45aaceca80f",
+    "verification/accepted-families/RequestProject.DRR.Divisor.RelativeCartierCore.json": "88cecdf12410f8a78df4dad5a5eedd02d87433adc6b7892d08e68f00ce3b7c48",
+    "verification/accepted-families/RequestProject.DRR.Divisor.TwistLocalFramesCore.json": "5808b2bebb9dd1426dada25f1ac634c0b2b8323ccedc54008ef3f759befea167",
+    "verification/accepted-families/RequestProject.DRR.Divisor.TwistTensorCore.json": "cd53f8dfdf6c2775e0e2bc071402bd059d4e11b4a7b23d354175353c00404019",
+    "verification/accepted-families/RequestProject.DRR.Divisor.TwistUnitIdealCore.json": "9ce52b53e5233e9a9c4137d9cc8f5a1f23c2c7c8921611114efac7537c3ede9c",
+    "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore.json": "f565a3ddfba7712a24d80bca172647abecc722d0f8155e6de619e0e2c1339d1a",
+    "verification/accepted-families/RequestProject.Geometry.TwoChartCharts.json": "eff83ef02b063004df48c7285bb97d0092ecd955462931dc8a0a667a80f2fa98",
+    "verification/accepted-families/RequestProject.Geometry.TwoChartGluing.json": "9a343b4bc606aa91741f415ef15caf9583852da71d6ca3c8503f822e41c15f94",
+    "verification/accepted-families/RequestProject.Geometry.TwoChartMorphisms.json": "056b32fd7360eaadeedfd70d25976db0434e2271c2a446309875108f5842f83b",
+    "verification/accepted-families/RequestProject.ProjectiveFiniteness.ModuleSections.json": "8426f12f90c94750899fbcdc89576b0f81501e33fe645ece1aca953454e2015f",
+    "verification/accepted-families/RequestProject.ProjectiveTwists.ChartSectionMultiplicationCore.json": "ba4dfde83b196f542cf039f9032cbe4db84a4d93083dc6bbd898510386391684",
+    "verification/accepted-families/RequestProject.ProjectiveTwists.FiniteChartGluing.json": "ec34e943c904d711f60736f48413c8a7c1e0f92bdd2238ffc46accd3b6c6d07c",
+    "verification/accepted-families/RequestProject.RelativeCanonical.ChartTensorCore.json": "9fda6c54336fad9256454cb2b3cff83d06832adfc03cfc169cd7ca826e145842",
+    "verification/accepted-families/RequestProject.RelativeCanonical.ConormalSheaf.json": "1f60187a677d4891f992ee0938f7b51a414bae86f2cd0fdfa429aef55601745c",
+    "verification/accepted-families/RequestProject.RelativeCanonical.FreeSheafSections.json": "91c49f3745c1f7e2d3c19d47d458972627d4bdf90b392e6859bc6e946fe96576",
+    "verification/accepted-families/RequestProject.RelativeCanonical.LineRepresentationCore.json": "d679e9a3bb9cdd550f5280ba824574cbeeef3eb65cbb21660c983e59a1d88e00",
+    "verification/accepted-families/RequestProject.RelativeCanonical.LocalIsomorphismCore.json": "684fba3c7008b8e23cb2b762d01029f61b4840f1a4869283fac4fb5bcb03b924",
+    "verification/accepted-families/RequestProject.RelativeCanonical.LocalLineFramesCore.json": "ebf9475a27d1832b2174acc505ecdb2b2e527623c147ae56d317492135eb91d6",
+    "verification/accepted-families/RequestProject.RelativeCanonical.ModuleLineCoordinatesCore.json": "8f3a64ce0819ce768fa08669c91b87e2f2357332dabf33da6da65773532f0466",
+    "verification/accepted-families/RequestProject.RelativeCanonical.ModuleRankFramesCore.json": "4260f34482d274f53921b49649a2677d7e552b592d4c83d754c1d061046b986f",
+    "verification/accepted-families/RequestProject.RelativeCanonical.ProductChartCocycleCore.json": "b60c981b919cd9632b58b700ad7c388228ee5cbd80cecaa69312e5bf1217ec6e",
+    "verification/accepted-families/RequestProject.RelativeCanonical.PullbackLocalFramesCore.json": "8027cc7704ffaae811657f28da99f4c35fbadb9d20e3a410fb47186fcb47e6b8",
+    "verification/accepted-families/RequestProject.RelativeCanonical.PullbackUnit.json": "08f0bc527c34fda39d00b357e53f420736a2aa087faa1df56e0967a5b823ab85",
+    "verification/accepted-families/RequestProject.RelativeCanonical.SheafTensor.json": "6c562cd8c8ba6d9dd6775e744dd5060ec872b2b0cb6ca92c93fc3845968269e2",
+    "verification/accepted-families/RequestProject.RelativeCanonical.TensorLocalFramesCore.json": "ff49d5ffba9dd316203c99f130410d3558c3d0ca9721fdc3fccf0c999fa36371",
+    "verification/accepted-families/RequestProject.Round4E.GradedPieces.json": "909f2e56efee3b557eca838513fbaa1527912408f315927881707a36923bb5dd",
+    "verification/accepted-families/RequestProject.Round4E.ProjectiveCurve.json": "362b2ffc44b8d2935c77a1bb0396247465b25b1c4153ddb2178ac919ac32263b",
+    "verification/accepted-families/RequestProject.Round4E.ProjectiveSpaceCover.json": "bc5d8abe3208c78a9abf19dd7e6f4f3b9e25f3f0652ee47d367233ae8f19d965",
+    "verification/accepted-families/RequestProject.SerreLambda.PullbackUnitCoherence.json": "f8f79748543c6b3f8e0b2dfd4aada2d3e84015623467f59d411cc9e8b35abca2",
+    "verification/accepted-families/RequestProject.SerreLambda.SheafTensorSectionCore.json": "436c7fca038f6c003483648cee6011be065efd9b6a261f57b540c0b5ac0288ed",
+    "verification/accepted-families/RequestProject.TwistGeneration.ChartMapCore.json": "ef5843d8cb7903664a8500d17ae3dd42b97c16f47152293948f29834aa850ad6"
+  },
+  "new_checked_owner_provenance": [
+    {
+      "source": "RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.lean",
+      "sha256": "7bb3f7cc1394e46eb0771df449e7f5a3b3ac8da75124a5f5e5f09a8a32fa4051",
+      "accepted_receipt": "verification/accepted-families/RequestProject.DRR.Divisor.OriginalKernelTensorMultiplicationCore.json",
+      "receipt_sha256": "ee176549339684aae7f8c76a5eddc40db1d63bdcf6d4d7bac66ad45aaceca80f",
+      "owner": "/workspace/shared/drr-focused-work-20261013T1921",
+      "owner_source": "/workspace/shared/drr-focused-work-20261013T1921/RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.lean",
+      "owner_receipt": "/workspace/shared/drr-focused-work-20261013T1921/verification/accepted-families/RequestProject.DRR.Divisor.OriginalKernelTensorMultiplicationCore.json",
+      "compiler_terminal": {
+        "command": [
+          "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+          "--no-cache",
+          "-v",
+          "build",
+          "+RequestProject.DRR.Divisor.OriginalKernelTensorMultiplicationCore:leanArts"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 10.220559403998777,
+        "terminal": "2026-10-14T21:36:54.660448+00:00",
+        "log": "/workspace/shared/drr-focused-work-20261013T1921/verification/original-kernel-multiplication2133-1/compiler.log",
+        "log_sha256": "4b1ff71a7e6f0f941d18ce585f105d818b31d182d228ea01e7efa04bb6cd6ecf",
+        "stderr": "/workspace/shared/drr-focused-work-20261013T1921/verification/original-kernel-multiplication2133-1/compiler.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "all_14_artifacts_rehashed": true,
+      "publication": true,
+      "artifacts": {
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.olean.private.hash": "102e3fd063ae8ea6d94ef7d9a467cae0c8a2c51d16ae2730143eaa37a660b9f6",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.olean": "44a65f94cbf7174153ca4c28805644a28205eb24bc1ed23bd09cbc7f6c83e448",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.ir.hash": "6c13d4ea3fb838c1a0434ec8406fc02003c893e22a3f591636a361a81d4ebbda",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.ilean": "32b4df39a1e9220fb4979fa59b0f2d46c857cf18f015e809c8fa78236a25cab3",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.olean.server.hash": "408eeb92f3d418e43247e5fe89c884df812cbb8e3d42af65333167ef09f7a9fa",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.ir": "a4c589b76dad44a46d74afd9a479b5a88176f0d12efad7e47c96e4ae61d3866b",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.olean.private": "4d677d66345a22aa710d4b974664bd5a0ee68f6d663c0b392706c8acbdc09b4c",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.olean.hash": "dcd70703843015e0c18c210383952dd62696a6f965834355765e4a04ce1a1bf5",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.trace": "873a295710300dfd943577b3116c014960be3d5c2b98db842eac8dcf5755383b",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.olean.server": "478bcdf965fbeb92925e225596309a3998fa9c1bab5912f1fb12398d6b6b6028",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.ilean.hash": "b16f4e63f929a50a1d5fd6618b32bface106af7b4271ad42c8ee557e4a85a7c3",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/ir/RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.setup.json": "4bfd45e45da84716d69c656cf7ee732175e515215b1f3f225b5bd3e712c8c27b",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/ir/RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.c.hash": "6446811217912f35fca31119074aa39772073b322243343b464f004c2ad3abe7",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/ir/RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.c": "e60ca3dedb99a49632a5b16fea8fb82ab164511093bd6fe6ee842c1ead0cc63c"
+      }
+    },
+    {
+      "source": "RequestProject/SerreLambda/SheafTensorSectionCore.lean",
+      "sha256": "54d6a4d0a8ae78cdea2b648904a0c71b3ad387250e862510e07b8ca7f9a28a2d",
+      "accepted_receipt": "verification/accepted-families/RequestProject.SerreLambda.SheafTensorSectionCore.json",
+      "receipt_sha256": "436c7fca038f6c003483648cee6011be065efd9b6a261f57b540c0b5ac0288ed",
+      "owner": "/workspace/shared/drr-focused-work-20261013T1921",
+      "owner_source": "/workspace/shared/drr-focused-work-20261013T1921/RequestProject/SerreLambda/SheafTensorSectionCore.lean",
+      "owner_receipt": "/workspace/shared/drr-focused-work-20261013T1921/verification/accepted-families/RequestProject.SerreLambda.SheafTensorSectionCore.json",
+      "compiler_terminal": {
+        "command": [
+          "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+          "--no-cache",
+          "-v",
+          "build",
+          "+RequestProject.SerreLambda.SheafTensorSectionCore:leanArts"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 7.417724159007776,
+        "terminal": "2026-10-14T21:05:43.314521+00:00",
+        "log": "/workspace/shared/drr-focused-work-20261013T1921/verification/original-kernel-multiplication2057-1/compiler.log",
+        "log_sha256": "b77280476a80af7425906c2a1d0f4bf82eddc660ca89c6af0608f6304e847f3a",
+        "stderr": "/workspace/shared/drr-focused-work-20261013T1921/verification/original-kernel-multiplication2057-1/compiler.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "all_14_artifacts_rehashed": true,
+      "publication": false,
+      "artifacts": null
+    },
+    {
+      "source": "RequestProject/RelativeCanonical/SheafTensor.lean",
+      "sha256": "16994e63e2154dfc755992c10f0df1629b7f28fa821b74fc4aa79c897dce88c2",
+      "accepted_receipt": "verification/accepted-families/RequestProject.RelativeCanonical.SheafTensor.json",
+      "receipt_sha256": "6c562cd8c8ba6d9dd6775e744dd5060ec872b2b0cb6ca92c93fc3845968269e2",
+      "owner": "/workspace/shared/mumford-normalization-20261013T1923",
+      "owner_source": "/workspace/shared/mumford-normalization-20261013T1923/RequestProject/RelativeCanonical/SheafTensor.lean",
+      "owner_receipt": "/workspace/shared/mumford-normalization-20261013T1923/verification/accepted-families/RequestProject.RelativeCanonical.SheafTensor.json",
+      "compiler_terminal": {
+        "command": [
+          "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+          "--no-cache",
+          "-v",
+          "build",
+          "+RequestProject.RelativeCanonical.SheafTensor:leanArts"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 8.140222727000946,
+        "terminal": "2026-10-14T20:45:02.449366+00:00",
+        "log": "/workspace/shared/mumford-normalization-20261013T1923/verification/original-conormal-prefix2043-1/compiler.log",
+        "log_sha256": "2bb94c98ea08149e8225943cff12d5c25942e8f1895909ad9d4d1dc15c76ec98",
+        "stderr": "/workspace/shared/mumford-normalization-20261013T1923/verification/original-conormal-prefix2043-1/compiler.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "all_14_artifacts_rehashed": true,
+      "publication": false,
+      "artifacts": null
+    },
+    {
+      "source": "RequestProject/DRR/Divisor/TwistTensorCore.lean",
+      "sha256": "742329a73b74692a45209b0b88debd4ca3806482ec93dfed167473c7084a2ca9",
+      "accepted_receipt": "verification/accepted-families/RequestProject.DRR.Divisor.TwistTensorCore.json",
+      "receipt_sha256": "cd53f8dfdf6c2775e0e2bc071402bd059d4e11b4a7b23d354175353c00404019",
+      "owner": "/workspace/shared/drr-focused-work-20261013T1921",
+      "owner_source": "/workspace/shared/drr-focused-work-20261013T1921/RequestProject/DRR/Divisor/TwistTensorCore.lean",
+      "owner_receipt": "/workspace/shared/drr-focused-work-20261013T1921/verification/accepted-families/RequestProject.DRR.Divisor.TwistTensorCore.json",
+      "compiler_terminal": {
+        "command": [
+          "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+          "--no-cache",
+          "-v",
+          "build",
+          "+RequestProject.DRR.Divisor.TwistTensorCore:leanArts"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 22.99804660199152,
+        "terminal": "2026-10-14T20:54:05.526688+00:00",
+        "log": "/workspace/shared/drr-focused-work-20261013T1921/verification/original-twist-tensor2049-1/compiler.log",
+        "log_sha256": "4e97c13e9ce130230a22a6514308eb11928280b3951f4836dbb2ed46d651b855",
+        "stderr": "/workspace/shared/drr-focused-work-20261013T1921/verification/original-twist-tensor2049-1/compiler.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "all_14_artifacts_rehashed": true,
+      "publication": true,
+      "artifacts": {
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistTensorCore.ir": "885cca4bae89db6eb328afa8c5ab6e39c5bab46b8377948d15a029fd23a23187",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistTensorCore.ilean": "b75e4e94c084fa0f7ccb2bb47d4f22c859a7012dce70e1bf8e9b72fe2b635962",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistTensorCore.ilean.hash": "45af7ad7ea6a52e53e35ec7eaba23bd446ec4e5fa61f5820682f5f1c2420d6ff",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistTensorCore.ir.hash": "145741866dd37588a9f7685c19697955155eac61372590b8910a054b56278520",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistTensorCore.olean.private.hash": "27b971ea583f08da8f9a568f75a2e006eddf5d281dcbd042e3f01a95d50e18b4",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistTensorCore.olean.private": "4c8a4d94083413d643ab93d730d231dfe510ae6947e11bdd2f3b29ccb14d507f",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistTensorCore.trace": "4c03b03021340b104c0fd6d7e0b4f148ea780c423423a889cdf34d3858ae0437",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistTensorCore.olean": "37e7014b77fc0d4e49c11dbe9566af1c09f249e476903bd6d1e93694da2fae3c",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistTensorCore.olean.server": "1015dc730b431975defa1b0b25ed8c449a4ac9dcb43997c8e4fa4bab098f4878",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistTensorCore.olean.server.hash": "90e2f9101bec46f9639fdd6bb57a400ed6141859f6d911df6746bee31076b616",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistTensorCore.olean.hash": "20bd0636074761703cc36025df3765fff66ebcc6d1a639404f333a9564b10918",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/ir/RequestProject/DRR/Divisor/TwistTensorCore.c.hash": "710d81fdf72a25adb3853bff2e7c16cb2ae556db85b783dff2a86c502b5d9d1b",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/ir/RequestProject/DRR/Divisor/TwistTensorCore.c": "c62aa522f1af98b088e89d92f8dccacd1b952a699c3dc218b05dfa3158e65900",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/ir/RequestProject/DRR/Divisor/TwistTensorCore.setup.json": "9189befe7889d615d9c45db320753ed9d2e7522b402325c21f965f5d711d22c1"
+      }
+    },
+    {
+      "source": "RequestProject/RelativeCanonical/TensorLocalFramesCore.lean",
+      "sha256": "da71b06076dd53937a7e9c57e5d7dbdc7c49d402ca07401951739449a46c02ce",
+      "accepted_receipt": "verification/accepted-families/RequestProject.RelativeCanonical.TensorLocalFramesCore.json",
+      "receipt_sha256": "ff49d5ffba9dd316203c99f130410d3558c3d0ca9721fdc3fccf0c999fa36371",
+      "owner": "/workspace/shared/mumford-normalization-20261013T1923",
+      "owner_source": "/workspace/shared/mumford-normalization-20261013T1923/RequestProject/RelativeCanonical/TensorLocalFramesCore.lean",
+      "owner_receipt": "/workspace/shared/mumford-normalization-20261013T1923/verification/accepted-families/RequestProject.RelativeCanonical.TensorLocalFramesCore.json",
+      "compiler_terminal": {
+        "command": [
+          "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+          "--no-cache",
+          "-v",
+          "build",
+          "+RequestProject.RelativeCanonical.TensorLocalFramesCore:leanArts"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 4.9152853669947945,
+        "terminal": "2026-10-14T20:46:57.523012+00:00",
+        "log": "/workspace/shared/mumford-normalization-20261013T1923/verification/original-conormal-prefix2045-1/compiler.log",
+        "log_sha256": "7b10957a5261758a67dab7dcadca10c33791f4ffe8df471330777ee999444153",
+        "stderr": "/workspace/shared/mumford-normalization-20261013T1923/verification/original-conormal-prefix2045-1/compiler.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "all_14_artifacts_rehashed": true,
+      "publication": false,
+      "artifacts": null
+    },
+    {
+      "source": "RequestProject/RelativeCanonical/ChartTensorCore.lean",
+      "sha256": "bef7fdf3942f222331ca92af73f93d8632b93c6182d8d5b291311b1b65ed3872",
+      "accepted_receipt": "verification/accepted-families/RequestProject.RelativeCanonical.ChartTensorCore.json",
+      "receipt_sha256": "9fda6c54336fad9256454cb2b3cff83d06832adfc03cfc169cd7ca826e145842",
+      "owner": "/workspace/shared/mumford-normalization-20261013T1923",
+      "owner_source": "/workspace/shared/mumford-normalization-20261013T1923/RequestProject/RelativeCanonical/ChartTensorCore.lean",
+      "owner_receipt": "/workspace/shared/mumford-normalization-20261013T1923/verification/accepted-families/RequestProject.RelativeCanonical.ChartTensorCore.json",
+      "compiler_terminal": {
+        "command": [
+          "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+          "--no-cache",
+          "-v",
+          "build",
+          "+RequestProject.RelativeCanonical.ChartTensorCore:leanArts"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 7.6330402590101585,
+        "terminal": "2026-10-14T20:45:12.641621+00:00",
+        "log": "/workspace/shared/mumford-normalization-20261013T1923/verification/original-conormal-prefix2043-2/compiler.log",
+        "log_sha256": "dd727b02e114ce78c7729d903a9183443e7a6ec385fba5e915926bedc3de6a3b",
+        "stderr": "/workspace/shared/mumford-normalization-20261013T1923/verification/original-conormal-prefix2043-2/compiler.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "all_14_artifacts_rehashed": true,
+      "publication": false,
+      "artifacts": null
+    }
+  ],
+  "all_six_owner_sources_receipts_and_84_artifacts_rehashed": true,
+  "declaration_owner_reconciliation": {
+    "F_parent": "9d920c2a366d52ad225ce351e1f3dc9ec52584b4",
+    "checked_D_commit": "8509f4418c1c4582b5e2f8158117aaa369c2d24d",
+    "old_core": {
+      "path": "preparation/publish-native-meeting-tensor-inclusion-20261016T2216/REMOTE_TWIST_BASELINE.lean.txt",
+      "sha256": "6daf8d5755ed30edbf291a96f25eb0140a35b17164ab7c69acfe5a13af53a649",
+      "bytes": 11768
+    },
+    "checked_core": {
+      "path": "RequestProject/DRR/Divisor/TwistTensorCore.lean",
+      "sha256": "742329a73b74692a45209b0b88debd4ca3806482ec93dfed167473c7084a2ca9",
+      "bytes": 18591
+    },
+    "old_frame": {
+      "path": "preparation/publish-native-meeting-tensor-inclusion-20261016T2216/REMOTE_TWIST_FRAME_BASELINE.lean.txt",
+      "sha256": "cec0bb8996159db0598718df4096bc2faef1aae1b676e94df3366529f405c20a",
+      "bytes": 6045
+    },
+    "old_20_tensor_declarations": [
+      "app_twistDownUnit",
+      "exists_twistDownUnit_section",
+      "idealMulPresheaf",
+      "idealMulPresheaf_tmul",
+      "idealMulPresheaf_comp_unit",
+      "idealMulKernel",
+      "idealMulKernel_comp_ι",
+      "frameEquiv",
+      "le_image_preimage",
+      "presheaf_map_map",
+      "ring_map_map",
+      "frameSection",
+      "frameCoord",
+      "frameCoord_smul_frameSection",
+      "frameCoord_smul",
+      "exists_eq_tmul_frameSection",
+      "idealMulKernel_app_bijective",
+      "idealMulKernel_sheafify_isIso",
+      "twistDownTensorIso",
+      "twistDownIdealTensorIso"
+    ],
+    "five_relocated_frame_declarations": [
+      "restrict_smul",
+      "pushforward_smul",
+      "unit_app_smul_eq_zero",
+      "app_injective_of_isIso",
+      "app_coord_eq_zero_of_unit_app_eq_zero"
+    ],
+    "entire_old_TensorIso_block_byte_identical": true,
+    "entire_Smul_and_Frame_blocks_byte_identical": true,
+    "no_deleted_public_names": true,
+    "checked_core_no_frame_import_cycle": true,
+    "changed_direct_imports": {
+      "TwistTensorCore": {
+        "before": [
+          "RequestProject.DRR.Divisor.TwistUnitIdealCore",
+          "RequestProject.DRR.Divisor.TwistTensorFrameCore",
+          "RequestProject.RelativeCanonical.SheafTensor",
+          "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+          "RequestProject.RelativeCanonical.LocalIsomorphismCore"
+        ],
+        "after": [
+          "RequestProject.DRR.Divisor.TwistLocalFramesCore",
+          "RequestProject.RelativeCanonical.TensorLocalFramesCore"
+        ]
+      },
+      "TwistTensorFrameCore": {
+        "before": [
+          "RequestProject.DRR.Divisor.ClosedUnitEpi"
+        ],
+        "after": [
+          "RequestProject.DRR.Divisor.TwistTensorCore"
+        ]
+      }
+    },
+    "verified_direct_callers_in_checked_closure": [
+      "RequestProject/DRR/Divisor/OriginalKernelTensorMultiplicationCore.lean"
+    ],
+    "additional_remote_facade_direct_caller": "RequestProject/DRR/Divisor/TwistTensor.lean",
+    "caller_scope": "The active 39-source import closure and fetched original TwistTensor facade were inspected; no whole-branch import audit is claimed. Compatibility re-exports preserve the old frame entry point for any additional caller.",
+    "compatibility_status": "UNCOMPILED import-only facade; not installed in active workspace and not compiled",
+    "compatibility_sha256": "66068b1bed7ee37f56217a749df177a38f393fc3393a63001e506a9a6257013f"
+  },
+  "compatibility_facade_compiled": false,
+  "checked_source_header_clarification": "Historical source-only/unaccepted comments in the exact checked TwistTensorCore are superseded for these bytes by its successful producer/audit receipts; this packet does not alter those bytes.",
+  "preflight_failure": {
+    "captured_utc": "2026-10-16T22:13:07.911836+00:00",
+    "status": "Failed before staging/setup/compiler and before lifecycle monitor child creation. No retry.",
+    "command": [
+      "python3",
+      "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/review-native-meeting-tensor-inclusion-20261016T2205/proof_gate_driver.py",
+      "9bfc8d463f3a73aad54f09898ba14256057dea395c5bc78bc7315580a621f17f"
+    ],
+    "tool_result_chunk": "9db4d2",
+    "exit_code": 1,
+    "session_id": null,
+    "stderr": "Traceback (most recent call last):\n  File \"/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/review-native-meeting-tensor-inclusion-20261016T2205/proof_gate_driver.py\", line 12, in <module>\n    cp=G/'PROOF_GATE_CONTROL.json';assert len(sys.argv)==2 and h(cp)==sys.argv[1],'control hash missing or changed'\nAssertionError: control hash missing or changed\n",
+    "driver_sha256": "157d384d230264e171608ce45fea54270f029cf1f23e16d497abdce99e726b9f",
+    "supplied_control_sha256": "9bfc8d463f3a73aad54f09898ba14256057dea395c5bc78bc7315580a621f17f",
+    "cause": "Driver G remained the prior2015 relative path; replacing its absolute path did not match the actual assignment. Hash assertion safely compared prior control and stopped.",
+    "staged_sources": false,
+    "setup_calls": 0,
+    "compiler_calls": 0,
+    "attempt_directories": [],
+    "all_three_markers_absent": true,
+    "no_lean_lake_processes": true,
+    "old_receipts_unchanged": true
+  },
+  "preflight_and_control_evidence": {
+    "PREFLIGHT_FAILURE.json": "a42d42e557d255f53e1ec918ea02a12287ce74742b64a2df3e439b6158411cb0",
+    "PROOF_GATE_CONTROL.json": "9bfc8d463f3a73aad54f09898ba14256057dea395c5bc78bc7315580a621f17f",
+    "proof_gate_driver.py": "157d384d230264e171608ce45fea54270f029cf1f23e16d497abdce99e726b9f",
+    "PATH_REPAIR_DIFF.patch": "12ce1bdc05f3a737c4e0c8c68151d63beadf64ee009eb97ef02b8aec1d3744d6",
+    "PATH_REPAIR_REVIEW.json": "2b625e7d0bc451807ae18ab976dd8045531607cbaaee331c3b1038e34bf37aac",
+    "PROOF_GATE_CONTROL_UNADMITTED_STALE_PREP_CAP.json": "412537b514b66a24a259b2564ce055a8dbe1f72c700d812eba5f80e2c4b4b13b",
+    "PREPARATION_CAP_CORRECTION.json": "8070bb915bfa9fa61b91d1031dd382536b0609ee3d2d706c5ce03342d27bb79a"
+  },
+  "path_repair_review": {
+    "parent_preparation_authorization_utc": "2026-10-16T22:13:22 UTC",
+    "original_preparation_cap_bytes": 262144,
+    "previous_authorized_preparation_cap_bytes": 278528,
+    "new_preparation_cap_bytes": 327680,
+    "reason": "Preserve failed frozen controls and fix only driver G path plus distinct successor control filename. No source/audit/assumption or runner/monitor changes.",
+    "failed_driver_sha256": "157d384d230264e171608ce45fea54270f029cf1f23e16d497abdce99e726b9f",
+    "failed_control_sha256": "9bfc8d463f3a73aad54f09898ba14256057dea395c5bc78bc7315580a621f17f",
+    "preflight_failure_sha256": "a42d42e557d255f53e1ec918ea02a12287ce74742b64a2df3e439b6158411cb0",
+    "gate_origin_F_used": 713871360,
+    "gate_cap_bytes": 16777216,
+    "usage_reset": false,
+    "path_inspection": {
+      "driver_G": "/workspace/shared/faltings-rr-stalk-20261013T1922/preparation/review-native-meeting-tensor-inclusion-20261016T2205",
+      "driver_F": "/workspace/shared/faltings-rr-stalk-20261013T1922",
+      "runner_root": "pathlib.Path.cwd(), invoked by monitor with cwd=F; binding root asserted equal.",
+      "runner_runtime": "/workspace/shared/proof-runtime-20261013T1924",
+      "runner_output": "F/verification/<explicit attempt>",
+      "attempt_prefix": "faltings-native-meeting-tensor-inclusion2205-",
+      "monitor": "No fixed gate/workspace root. Uses explicit command/cwd/stdout/stderr paths passed by driver; local import from this G.",
+      "template_gate_paths_in_driver_runner_monitor": false,
+      "inspection_executed_runner_or_monitor": false
+    }
+  },
+  "preparation_cap_correction": {
+    "parent_authorization_utc": "2026-10-16T22:11:42 UTC",
+    "original_preparation_cap_bytes": 262144,
+    "new_preparation_cap_bytes": 278528,
+    "original_control_sha256": "412537b514b66a24a259b2564ce055a8dbe1f72c700d812eba5f80e2c4b4b13b",
+    "original_control_archive": "PROOF_GATE_CONTROL_UNADMITTED_STALE_PREP_CAP.json",
+    "reason": "Pre-admission validation caught stale inherited preparation_ceiling_bytes524288; the active intended cap was262144 and no execution occurred.272KiB ceiling authorized solely to preserve original control and correct metadata.",
+    "preparation_used_before_revision": 258048,
+    "gate_cap_bytes": 16777216,
+    "gate_origin_F_used": 713871360,
+    "usage_reset": false,
+    "original_cap_breached_before_authorization": false
+  },
+  "configuration_pins": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "controls": {
+    "PROOF_GATE_CONTROL_PATH_REPAIR.json": "3f480a19de6c9908c660eb10d2470cc898b918a51e27ee3e35efbccf90acc408",
+    "PROOF_BINDING_CANDIDATE.json": "fff15761849926a2a00914dbd8b5f5b7b6d09d12a9c2b24d7beacefc4cb4f0c6",
+    "proof_gate_driver_path_repair.py": "4f645fc7b34c01f3035d711f94f738c7d1a78f743795d6e34805037d319ae18a",
+    "run_focused_source.py": "fe981a42b81d2bc12cfce11523efec977d3d9511e3093a4787e7d0a122106cf6",
+    "lifecycle_monitor.py": "007ca057f0da2bf33dc4c262212b36e54e78e3225422743a0afe00d70fb34d27",
+    "capacity_gate.py": "410e18b0bb4ca9dc799d8b165d25c02ddb3d98d83565708d819537c423ba5bda"
+  },
+  "ledger": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261016T2205.json",
+  "ledger_sha256": "affc83f6cefee78bfdc8414943bc466a9aa1e779fe9f0bc66aaa74cb24837bd6",
+  "gate_origin_F_used": 713871360,
+  "gate_cap_bytes": 16777216,
+  "terminal_F_used": 722632704,
+  "terminal_gate_delta": 8761344,
+  "gate_usage_reset": false,
+  "remaining_obligations": "Optional positive-twist cancellation and its Euler transport are not in this cut. Individual-component comparison and complete RR remain separate. No global tensor-section surjectivity, residue flatness or reducedness assumptions were introduced.",
+  "whole_branch_build_claimed": false,
+  "publication_packet_limit_bytes": 2097152
+}

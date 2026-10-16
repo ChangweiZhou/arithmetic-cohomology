@@ -1,0 +1,6 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalMeetingTensorInclusionCore
+
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_idealTensorIso
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_idealAction
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_idealTensorIso_comp_inclusion
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_idealAction_tmul

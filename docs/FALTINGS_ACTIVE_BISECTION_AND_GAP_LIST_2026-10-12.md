@@ -1,3 +1,15 @@
+## 2026-10-16 22:15 UTC: actual full-fibre ideal tensor and native kernel inclusion checked
+
+The exact actual meeting map a : W = E_v → X_v now has a checked I_W ⊗ L ≅ twistDown a L for genuine LocallyRankOne L. The comparison followed by the literal restriction-kernel inclusion equals original ideal multiplication; on pure section tensors i ⊗ s the action is the included ideal section acting on s. The native action and pure-section formula require no LocallyRankOne premise. Here v is any original base-scheme point. No global pure-tensor surjectivity, residue-flatness or reducedness is assumed.
+
+This supersedes the preceding open tensor/inclusion-identification item for the same full-fibre kernel. The preceding line-property/weighted Euler result retains both H1 terms. Positive-twist cancellation and its Euler transport, individual-component/cycle comparisons, global arithmetic RR and metric comparisons remain open; the full fibre is not silently replaced by an individual component.
+
+Producer source 7337761f and audit cea13da9 passed unchanged; the four-declaration audit reports only standard axioms. The first driver-path preflight stopped before staging/setup/compiler; its control-path-only repair and all original evidence are preserved. No whole-branch build is claimed.
+
+Dependency integration preserves the entire prior F TensorIso proof block and relocates five byte-identical scalar/frame declarations to the exact checked DRR TwistTensorCore from commit 8509f441. TwistTensorFrameCore is now an explicitly UNCOMPILED import-only compatibility facade; it is excluded from the checked receiver claim. No public name is deleted. The stale source-only header in the exact checked donor does not override its successful receipts.
+
+See [the checked note](Faltings/ORIGINAL_HORIZONTAL_MEETING_TENSOR_INCLUSION_CHECKED_2026-10-16.md) and verification/faltings-native-meeting-tensor-inclusion-20261016/. Older dated entries below are retained as history and are superseded only to the extent stated above.
+
 # Current update: 2026-10-16 20:24 UTC
 
 The [checked kernel-line/Euler join](Faltings/ORIGINAL_VERTICAL_FIBRE_KERNEL_LINE_EULER_CHECKED_2026-10-16.md) proves that the literal twistDown kernel of L → a_*a^*L is LocallyRankOne and pairs this with its existing complete nonreduced weighted Euler increment on the full vertical fibre. The carrier, adjunction unit and native scalar actions are unchanged; both H1 terms remain. The new line property is derived from the actual meeting ideal and accepted local-frame kernel comparisons.
