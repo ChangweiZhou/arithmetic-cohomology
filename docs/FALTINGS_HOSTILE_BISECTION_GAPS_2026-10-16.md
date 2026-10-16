@@ -1,6 +1,22 @@
 # Faltings hostile backward-bisection gap ledger — 2026-10-16
 
-**Branch-transfer memo (2026-10-16).** This audit was performed against [Muse commit `0896948a176f`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/0896948a176f85eb1eaad41213b9b25ca93dccf8) with the independent Faltings branch checked at [`52ea8aaab812`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/52ea8aaab812ec4c5eb456ea3da058504e61c852). The 4 source/model defects and 31 leaf obligations below are **audit findings on the stated snapshots**: they do not supersede narrower, independently checked results in [the Faltings active bisection ledger](docs/FALTINGS_ACTIVE_BISECTION_AND_GAP_LIST_2026-10-12.md). In particular, do not mark T10 closed or reimplement the full-fibre original-surface Euler/cancellation results without comparing exact declaration signatures. **Priority: C01–C03 source fidelity and T04 genuine Faltings unit-ball volume.**  --- 
+## Branch-transfer note
+
+This memo transfers a source-level hostile audit of [`muse-branch` at `0896948a176f`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/0896948a176f85eb1eaad41213b9b25ca93dccf8),
+cross-checked against [`codex/faltings-branch` at `52ea8aaab812`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/52ea8aaab812ec4c5eb456ea3da058504e61c852).
+It is **not** a claim that every leaf remains open in the target branch. The branch's
+[active bisection ledger](FALTINGS_ACTIVE_BISECTION_AND_GAP_LIST_2026-10-12.md)
+records narrower original-surface results, particularly recent checked full-fibre Euler
+and local ideal/kernel proofs, that must be reconciled with T10 before reuse.
+
+**First priority:** correct Theorem 2's source-inverted inequality and related
+Green/determinant formulas (C01–C03), then construct the actual Faltings
+unit-ball volume (T04). Preserve independently checked lemmas; do not
+declare either Faltings paper complete from conditional endpoint builds.
+
+---
+
+
 **Verdict: NOT COMPLETE. Source-level audit only; no independent Lean build or complete kernel audit.**
 
 - **Muse snapshot:** [0896948a176f](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/0896948a176f85eb1eaad41213b9b25ca93dccf8); comparison with `main` at this snapshot: 29 ahead, 0 behind.
