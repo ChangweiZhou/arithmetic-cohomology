@@ -1,0 +1,605 @@
+{
+  "schema": 1,
+  "base_commit": "92a1458b15e0ee1911c63ebcb7ebd945718d1fd6",
+  "scope": "Single-point norm transport with explicit input norm laws; no canonical metric or global coherence claim",
+  "lean_toolchain": "leanprover/lean4:v4.28.0",
+  "project_source_count": 61,
+  "unchanged_remote_prerequisite_count": 60,
+  "sources": [
+    {
+      "module": "RequestProject.Archimedean.AlgebraicFibres",
+      "path": "RequestProject/Archimedean/AlgebraicFibres.lean",
+      "sha256": "afd428cbcc3efc4580de325bbcc76b8d49dcd2c5e25f01a8b709f4885a4b30c4",
+      "gitsha": "4cd0c1ceccffee992322afc9de2895d7b2b0ad7b",
+      "direct_project_imports": [
+        "RequestProject.Round4E.ProjectiveCurve",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore"
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointCohomologyInsertion",
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ComplexPointCohomologyInsertion.lean",
+      "sha256": "cc0c84a509d33c2d1e0a6678994ea7d9e24d5fb240f21dafa8baf0d27f1220b8",
+      "gitsha": "b994e568e09347916b86fc22af875c3f731ab9d7",
+      "direct_project_imports": [
+        "RequestProject.Archimedean.ComplexPointInsertion.ExteriorExactRows",
+        "RequestProject.Archimedean.ComplexPointInsertion.ExteriorContraction",
+        "RequestProject.Archimedean.AlgebraicFibres",
+        "RequestProject.DRR.Divisor.SupportedQuotientH1",
+        "RequestProject.TwistGeneration.KernelLinearSequencesCore",
+        "RequestProject.DRR.Divisor.SheafLinearH0ExactCore",
+        "RequestProject.PNCohomology.LESFinitenessCore",
+        "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+        "RequestProject.SheafCohomology.H0SectionsCore",
+        "RequestProject.RelativeCanonical.GeometricComplexPointFibre"
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorContraction",
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ExteriorContraction.lean",
+      "sha256": "cde83f19003efaee148417c226ed49764bbc2c192a75f3cfe2d75fcdc6cd02c8",
+      "gitsha": "6d73e9f31aa30d964f2016a2c2c43f16eddb9bdb",
+      "direct_project_imports": [
+        "RequestProject.FiniteHermitian.DeterminantLine"
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorExactRows",
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ExteriorExactRows.lean",
+      "sha256": "1c35beca98c8cea11666831e0dbde7d6cb49d907ace7d36db62547ce88b0aef5",
+      "gitsha": "cb690044a53aebb9ebc4337e7b245378d6edee52",
+      "direct_project_imports": [
+        "RequestProject.FiniteHermitian.DeterminantSum",
+        "RequestProject.FiniteHermitian.DeterminantMap",
+        "RequestProject.DRR.InsertionMaps.ExactRowDeterminantCore"
+      ]
+    },
+    {
+      "module": "RequestProject.BaseLinear.ExtClassNaturalityCore",
+      "path": "RequestProject/BaseLinear/ExtClassNaturalityCore.lean",
+      "sha256": "b2c9b21eeae0a59cb2c904d5fe2cce694f26351d5ee79db23a3879bc353424dc",
+      "gitsha": "9bec44623e83b85f19b70d2a345f3d86db2f10ad",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.BaseLinear.SchemeActionCore",
+      "path": "RequestProject/BaseLinear/SchemeActionCore.lean",
+      "sha256": "28fa9c6f50ceb43793a9153b909357eebf76e88e83318b9f61d65d00041358a8",
+      "gitsha": "4f81b2a8a13b8bed9380f75b20058cb18ed6593c",
+      "direct_project_imports": [
+        "RequestProject.SheafCohomology.SheafActionCohomologyCore",
+        "RequestProject.SheafCohomology.AbelianSheafExt",
+        "RequestProject.Curves.ModuleAbSheaf",
+        "RequestProject.Geometry.TwoChartGluing"
+      ]
+    },
+    {
+      "module": "RequestProject.BaseLinear.SectionModuleCore",
+      "path": "RequestProject/BaseLinear/SectionModuleCore.lean",
+      "sha256": "59e487ccaa2cb4e514b8d31827941a38432577b6373857a20fd6ce285c6f7ec5",
+      "gitsha": "f11264dbd2451add80f9e07b7edd3c53f989335d",
+      "direct_project_imports": [
+        "RequestProject.SheafCohomology.SheafActionSectionsCore"
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineLocalization",
+      "path": "RequestProject/ClosedImmersion/AffineLocalization.lean",
+      "sha256": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+      "gitsha": "5e968be2bbf73d7f46c3c98ab655f08b7d6904b1",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineLocalizing",
+      "path": "RequestProject/ClosedImmersion/AffineLocalizing.lean",
+      "sha256": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+      "gitsha": "a2c3f8faffd90c2dbc0eed78eebf067250d47d77",
+      "direct_project_imports": [
+        "RequestProject.ClosedImmersion.AffineLocalization"
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffinePresentation",
+      "path": "RequestProject/ClosedImmersion/AffinePresentation.lean",
+      "sha256": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+      "gitsha": "e27e5ac3c587b0b531d24a1dd0d11faf211bde5c",
+      "direct_project_imports": [
+        "RequestProject.ClosedImmersion.FinitePresentation"
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineQuasicoherent",
+      "path": "RequestProject/ClosedImmersion/AffineQuasicoherent.lean",
+      "sha256": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+      "gitsha": "4aced48737dd81dfc76151751842cec27a29fa23",
+      "direct_project_imports": [
+        "RequestProject.ClosedImmersion.AffinePresentation",
+        "RequestProject.ClosedImmersion.AffineLocalizing",
+        "RequestProject.ClosedImmersion.OpenRestriction"
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.CoherenceDescent",
+      "path": "RequestProject/ClosedImmersion/CoherenceDescent.lean",
+      "sha256": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41",
+      "gitsha": "ee07be346cd1ab0db4f5ddc481c650eac77f5859",
+      "direct_project_imports": [
+        "RequestProject.ClosedImmersion.FinitePresentation",
+        "RequestProject.ClosedImmersion.OpenRestriction"
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ExactPushforward",
+      "path": "RequestProject/ClosedImmersion/ExactPushforward.lean",
+      "sha256": "325db85e83f4869b66ebf446919bbbe8b033906a02d28abd29b912b024d4f1d4",
+      "gitsha": "489f501503296c975e12bb078544f782e4f4c521",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.FinitePresentation",
+      "path": "RequestProject/ClosedImmersion/FinitePresentation.lean",
+      "sha256": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+      "gitsha": "620bf01aa62e5c96a2ad9bfca5505e612cfb9617",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.LocalFrameQuasicoherent",
+      "path": "RequestProject/ClosedImmersion/LocalFrameQuasicoherent.lean",
+      "sha256": "0c2821bb2a0a3b57ec3d5c3bf3cc57ed7c2402514f563ba317ac16fd9e8230ae",
+      "gitsha": "6c7fbddb6afe6af85b387ec279975ef978bbbb0f",
+      "direct_project_imports": [
+        "RequestProject.ClosedImmersion.CoherenceDescent"
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.OpenRestriction",
+      "path": "RequestProject/ClosedImmersion/OpenRestriction.lean",
+      "sha256": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+      "gitsha": "9ab537377c17cf834a372bfba5842d01c92e64bc",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.PushforwardH1",
+      "path": "RequestProject/ClosedImmersion/PushforwardH1.lean",
+      "sha256": "c1db33a890a04604a15592cfa08095a253c2b79d7973a3b6a56313d106807783",
+      "gitsha": "a09786897cde1fdbe4db4c24abe3a3a847650692",
+      "direct_project_imports": [
+        "RequestProject.ClosedImmersion.ExactPushforward",
+        "RequestProject.Curves.H1CokerCore"
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+      "path": "RequestProject/ClosedImmersion/PushforwardSectionsCore.lean",
+      "sha256": "05ba6c6fb1545d59c3447dc0d2ade7c994419ff6cf4408e138a86c94873a95ae",
+      "gitsha": "8119c9549deda2050e0140771408925bf6a0eee2",
+      "direct_project_imports": [
+        "RequestProject.BaseLinear.SchemeActionCore",
+        "RequestProject.BaseLinear.SectionModuleCore"
+      ]
+    },
+    {
+      "module": "RequestProject.Curves.H1CokerCore",
+      "path": "RequestProject/Curves/H1CokerCore.lean",
+      "sha256": "8b7255cf0edac6e43f135ba39611ac879f0f5e416e5d5ef1f55ac7f928919b6c",
+      "gitsha": "1e6f0689d7c7d70fa87d6ae5141633cce6e6eac3",
+      "direct_project_imports": [
+        "RequestProject.SheafCohomology.H1CriterionCore"
+      ]
+    },
+    {
+      "module": "RequestProject.Curves.ModuleAbSheaf",
+      "path": "RequestProject/Curves/ModuleAbSheaf.lean",
+      "sha256": "1191527fc750c657d2441fa71ea194c91d8fbf9699c23496f35e098157dc9734",
+      "gitsha": "4b3b9955168c4ec840b183ca345ec49c75f438aa",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.DRR.DetSum",
+      "path": "RequestProject/DRR/DetSum.lean",
+      "sha256": "9a0c674b65e770eb28fcea23e990bd4b6d17d604dbd8980f43e4deb7b9cc7a6c",
+      "gitsha": "1ba6f5a8ded92b8d2eb27bdd90bcf3351f90392b",
+      "direct_project_imports": [
+        "RequestProject.DRR.Lattice"
+      ]
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.ClosedUnitEpi",
+      "path": "RequestProject/DRR/Divisor/ClosedUnitEpi.lean",
+      "sha256": "eb069a84d39187f3122892492ddf500563ba2f465665f567966bb4ec043a1a95",
+      "gitsha": "3a19b11881687ccfcea68e1536850ba96b7a5445",
+      "direct_project_imports": [
+        "RequestProject.ClosedImmersion.ExactPushforward",
+        "RequestProject.RelativeCanonical.ConormalSheaf",
+        "RequestProject.SerreLambda.PullbackUnitCoherence",
+        "RequestProject.ProjectiveFiniteness.ModuleSections"
+      ]
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionKernel",
+      "path": "RequestProject/DRR/Divisor/InsertionKernel.lean",
+      "sha256": "0be927960a245a0b174fbaad9f5f8bce4bb39356d9109686f3d16e0e28a21ccb",
+      "gitsha": "5baad3b07a020dc3f0563963b173691d80d3354a",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionSupportedQuotient",
+      "path": "RequestProject/DRR/Divisor/InsertionSupportedQuotient.lean",
+      "sha256": "1519d76a83c5ef7f6c290fafb7f5bf3ab2dfb1088cbfd83007c95eb749951718",
+      "gitsha": "e84526abcd78c01cc0dac4883a10e69a0248b34e",
+      "direct_project_imports": [
+        "RequestProject.DRR.Divisor.ClosedUnitEpi",
+        "RequestProject.DRR.Divisor.InsertionKernel"
+      ]
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.SheafLinearH0ExactCore",
+      "path": "RequestProject/DRR/Divisor/SheafLinearH0ExactCore.lean",
+      "sha256": "8a336075dc72e1de8c8f4e03a6e800de3688d2fd2f800c59c774e23d96c1a0ae",
+      "gitsha": "cb00ff94719528b065a7eb1ceca64e3faa3519e3",
+      "direct_project_imports": [
+        "RequestProject.PNCohomology.SheafLinearLESCore"
+      ]
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.SupportedQuotientH1",
+      "path": "RequestProject/DRR/Divisor/SupportedQuotientH1.lean",
+      "sha256": "bd604ef82350b5b70e6379c44cf2ded61da11d5bf7658014380a1c9d38ddd283",
+      "gitsha": "9d0cbc11f0b2cb2b4464993462502b635f92de85",
+      "direct_project_imports": [
+        "RequestProject.DRR.Divisor.InsertionSupportedQuotient",
+        "RequestProject.ClosedImmersion.PushforwardH1",
+        "RequestProject.ClosedImmersion.LocalFrameQuasicoherent",
+        "RequestProject.ProjectiveFiniteness.AffineQuasicoherentLocalization",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore"
+      ]
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExactRowDeterminantCore",
+      "path": "RequestProject/DRR/InsertionMaps/ExactRowDeterminantCore.lean",
+      "sha256": "45425e463b216fc31e9977b30565fa900c6ca5a75930c630ed123bc09f259cdb",
+      "gitsha": "57d07fc22845b6ec51775ab2f771cacc307ecab2",
+      "direct_project_imports": [
+        "RequestProject.DRR.InsertionMaps.ExactRowSplitCore",
+        "RequestProject.SerreLambda.IntegralDeterminantAlgebraCore"
+      ]
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExactRowQuotientCore",
+      "path": "RequestProject/DRR/InsertionMaps/ExactRowQuotientCore.lean",
+      "sha256": "d7b48efb35ebe2b49a06400c94a54dd7cedb21c5b578c2ce5a72a536aba0b258",
+      "gitsha": "4ecae9ee52f02bbb2c78fdd97d8855089b0c8142",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExactRowSplitCore",
+      "path": "RequestProject/DRR/InsertionMaps/ExactRowSplitCore.lean",
+      "sha256": "85a3e10f1ff7619813b5dfabdf0fed247e25aaeb1faf425e7e8922e3dd3ad6ab",
+      "gitsha": "46a9e895d80b29ce0c2fff48ffae83360df0283e",
+      "direct_project_imports": [
+        "RequestProject.DRR.InsertionMaps.ExactRowQuotientCore"
+      ]
+    },
+    {
+      "module": "RequestProject.DRR.Lattice",
+      "path": "RequestProject/DRR/Lattice.lean",
+      "sha256": "f9f2f2744f693cc269bc5afa63d923ca1b082508ed7a850a65a0cd6791e7e09f",
+      "gitsha": "edf13804446f7519e797edaf03c1f41aee4a09a5",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.DRR.Steinitz",
+      "path": "RequestProject/DRR/Steinitz.lean",
+      "sha256": "20df4fbbc44d5004b5d1593028a3d79e72fc34f3f3a85ace9c35863545b89d27",
+      "gitsha": "df5927953ca9baf5e961f1c9c1aa6c1686dd988e",
+      "direct_project_imports": [
+        "RequestProject.DRR.DetSum"
+      ]
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.AcyclicTransport",
+      "path": "RequestProject/FiniteHermitian/AcyclicTransport.lean",
+      "sha256": "974da536f4bd02c2f9ae0e69fd8c93f95fbd4a188976c76cb36f6bae1812caed",
+      "gitsha": "5e4086a8db11abaaf6938aee0ef781f85a548914",
+      "direct_project_imports": [
+        "RequestProject.FiniteHermitian.DeterminantLine"
+      ]
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.DeterminantLine",
+      "path": "RequestProject/FiniteHermitian/DeterminantLine.lean",
+      "sha256": "0c94325e1d345ca81a221a3180d85f719c612913c54ec5d6289303cae93bb78e",
+      "gitsha": "b75b2db591b350349c01253a85cc4979ea682d04",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.DeterminantMap",
+      "path": "RequestProject/FiniteHermitian/DeterminantMap.lean",
+      "sha256": "91bf8a16a451e3f33b2ba62975b32ea40f398423956cefd6bf3f60d7381837f7",
+      "gitsha": "bbc2cfb319ff150d4a4b75a294b885e80306d48d",
+      "direct_project_imports": [
+        "RequestProject.FiniteHermitian.DeterminantLine"
+      ]
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.DeterminantSum",
+      "path": "RequestProject/FiniteHermitian/DeterminantSum.lean",
+      "sha256": "9d2dcb65663b8d6d149bed9a114b5e5117db622b319a42456abb952932b68bed",
+      "gitsha": "1f96bd10dd0beb020bae1c137145d39dcd64901d",
+      "direct_project_imports": [
+        "RequestProject.FiniteHermitian.AcyclicTransport"
+      ]
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartGluing",
+      "path": "RequestProject/Geometry/TwoChartGluing.lean",
+      "sha256": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9",
+      "gitsha": "1aa7668d4c798247a1f558dc3a3329f4c8a704d4",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.PNCohomology.LESFinitenessCore",
+      "path": "RequestProject/PNCohomology/LESFinitenessCore.lean",
+      "sha256": "7271216d43b778c6293a214fc099a7dee1c322dcb1c306521c52510b3b98d7db",
+      "gitsha": "293341ab681481ae7a5518ae28f3958440767da9",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.PNCohomology.SheafLinearLESCore",
+      "path": "RequestProject/PNCohomology/SheafLinearLESCore.lean",
+      "sha256": "fb4d8db3afde0897322aff05205fe3c19a03141cf2a7a343109d330bca9fef13",
+      "gitsha": "2989cdcfa6185b5e7d8acfe3cde9140a0c0eb486",
+      "direct_project_imports": [
+        "RequestProject.SheafCohomology.SheafActionCohomologyCore",
+        "RequestProject.BaseLinear.ExtClassNaturalityCore"
+      ]
+    },
+    {
+      "module": "RequestProject.Projective.QcohAffineH1",
+      "path": "RequestProject/Projective/QcohAffineH1.lean",
+      "sha256": "2991996daeb1f6df1b17bc33bd9bfde89bfc19d47b37ff9b171b30d266a3b392",
+      "gitsha": "08d6cf1479cc70ee89f41ce7c712b26b7599a941",
+      "direct_project_imports": [
+        "RequestProject.SheafCohomology.CechCriterionCore",
+        "RequestProject.Curves.ModuleAbSheaf",
+        "RequestProject.Geometry.TwoChartGluing"
+      ]
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.AffineQuasicoherentLocalization",
+      "path": "RequestProject/ProjectiveFiniteness/AffineQuasicoherentLocalization.lean",
+      "sha256": "ab9fc2fa2cccb9535e85249d6723e37b9ede8da3debfacca76c8dd4e8da57fe5",
+      "gitsha": "888f2afe420c5a11133a13daf8547375f39062bd",
+      "direct_project_imports": [
+        "RequestProject.TwistGeneration.AffineDenominators",
+        "RequestProject.Projective.QcohAffineH1"
+      ]
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.ModuleSections",
+      "path": "RequestProject/ProjectiveFiniteness/ModuleSections.lean",
+      "sha256": "50a6124d948d101e4a30bcbd83857311d5d3bfdf069952b950d93567b6770c6f",
+      "gitsha": "4279d98bcd05413a7c91cc16d26481dfb2599aad",
+      "direct_project_imports": [
+        "RequestProject.ClosedImmersion.ExactPushforward"
+      ]
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalSheaf",
+      "path": "RequestProject/RelativeCanonical/ConormalSheaf.lean",
+      "sha256": "8a66fd7a23c5580e1b25c69c21e38f9d44f2204741db1becb83f79acb19e2bec",
+      "gitsha": "f137de5512bd657d79a3854790ecdfe55fa7d08c",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.GeometricComplexPointFibre",
+      "path": "RequestProject/RelativeCanonical/GeometricComplexPointFibre.lean",
+      "sha256": "8da5a02cbb8838ea126a1399662935f525436d27d3243e2dcca2762ed2088fe7",
+      "gitsha": "0de95e66a9515d4344b022e900b07cfa3fa4136e",
+      "direct_project_imports": [
+        "RequestProject.RelativeCanonical.PullbackUnit"
+      ]
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+      "path": "RequestProject/RelativeCanonical/PullbackLocalFramesCore.lean",
+      "sha256": "6b0a6f8725cc811732dac6f9ab3bb86066192a33267dda19afc8309e1228ea57",
+      "gitsha": "c9c45b1c8f0e534fd0fd5f4850c8147c105b9831",
+      "direct_project_imports": [
+        "RequestProject.RelativeCanonical.PullbackUnit"
+      ]
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackUnit",
+      "path": "RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a",
+      "gitsha": "fdf56442e927983544d604d460014213dc137d5d",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.Round4E.GradedPieces",
+      "path": "RequestProject/Round4E/GradedPieces.lean",
+      "sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+      "gitsha": "c649c9c3ee987d52cade4b6ac975e631fe06e7e9",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "path": "RequestProject/Round4E/ProjectiveCurve.lean",
+      "sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+      "gitsha": "469c47b92927df902d12029d6840804be5223320",
+      "direct_project_imports": [
+        "RequestProject.Round4E.ProjectiveSpaceCover"
+      ]
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveSpaceCover",
+      "path": "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+      "gitsha": "9696ddfe7cb3d69ac5c094b964b275d11980ea44",
+      "direct_project_imports": [
+        "RequestProject.Round4E.GradedPieces"
+      ]
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDeterminantAlgebraCore",
+      "path": "RequestProject/SerreLambda/IntegralDeterminantAlgebraCore.lean",
+      "sha256": "76c3d8c41ec182edb35c342e0205f0b35375399d784646a5ac07b5eb991b1245",
+      "gitsha": "5df003f4d969863cee98e592085e0af0e3000c98",
+      "direct_project_imports": [
+        "RequestProject.SerreLambda.IntegralDeterminantLineMaps"
+      ]
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDeterminantLineMaps",
+      "path": "RequestProject/SerreLambda/IntegralDeterminantLineMaps.lean",
+      "sha256": "7ca9a2c9f78cb8fb744c0f5130ba37355101d3ec01293ac21f806224804659ad",
+      "gitsha": "cb3a21a0c21ac3e31c62d47bd5b0338491f2f12b",
+      "direct_project_imports": [
+        "RequestProject.DRR.Steinitz"
+      ]
+    },
+    {
+      "module": "RequestProject.SerreLambda.PullbackUnitCoherence",
+      "path": "RequestProject/SerreLambda/PullbackUnitCoherence.lean",
+      "sha256": "ecc3f3c46e21d59dc2e56d0d0a92ba16ac3d999d87de77f9d980359ca1f71987",
+      "gitsha": "9ab06ea93077270fc4a8473362cee0487b74fe63",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.SheafCohomology.AbelianSheafExt",
+      "path": "RequestProject/SheafCohomology/AbelianSheafExt.lean",
+      "sha256": "364a78ff8648c2195f7f8fa98b2172036a357e882009f34448e99f6749d195f2",
+      "gitsha": "2f77cb96a738bbaf0e6d763f67ad7626961a1bf1",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.SheafCohomology.CechCriterionCore",
+      "path": "RequestProject/SheafCohomology/CechCriterionCore.lean",
+      "sha256": "515d7cf59af0961ba136c7a788a56c9ec26a0deb28c273cbdb8b029fd7a84211",
+      "gitsha": "cc0f828fa9a20b2c12e75e3a7711c1d77454a187",
+      "direct_project_imports": [
+        "RequestProject.SheafCohomology.H1CriterionCore"
+      ]
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H0SectionsCore",
+      "path": "RequestProject/SheafCohomology/H0SectionsCore.lean",
+      "sha256": "071f386df379deb08af96843305815f1b2915a935fcfcd45b71ebffe0d2cd6bc",
+      "gitsha": "276fc2cbd6ea84ffb722113eda0079fc539c1246",
+      "direct_project_imports": []
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H1CriterionCore",
+      "path": "RequestProject/SheafCohomology/H1CriterionCore.lean",
+      "sha256": "b9deec3766e71e9eeb6b868d4b861c85093f468a66e9e3f5a0c54ef0ff74ea5c",
+      "gitsha": "c7a240398f63bd0295b50a41d6055afd05f45877",
+      "direct_project_imports": [
+        "RequestProject.SheafCohomology.H0SectionsCore"
+      ]
+    },
+    {
+      "module": "RequestProject.SheafCohomology.SheafActionCohomologyCore",
+      "path": "RequestProject/SheafCohomology/SheafActionCohomologyCore.lean",
+      "sha256": "b5c8c46bc4a3311b7c943ac2ad3e463fedb4e43911bdf7637a0e6aafe6f70761",
+      "gitsha": "4cb7e324abc90e43b856aaf34097599aebdb6341",
+      "direct_project_imports": [
+        "RequestProject.SheafCohomology.AbelianSheafExt"
+      ]
+    },
+    {
+      "module": "RequestProject.SheafCohomology.SheafActionSectionsCore",
+      "path": "RequestProject/SheafCohomology/SheafActionSectionsCore.lean",
+      "sha256": "bdd25ca1347ad82260d319c4679dc6a88de4633a6395e2e14f38411f4d51ff5b",
+      "gitsha": "267868e75ce14253faa8b12643dce7da27e199af",
+      "direct_project_imports": [
+        "RequestProject.SheafCohomology.SheafActionCohomologyCore",
+        "RequestProject.SheafCohomology.CechCriterionCore"
+      ]
+    },
+    {
+      "module": "RequestProject.TwistGeneration.AffineDenominators",
+      "path": "RequestProject/TwistGeneration/AffineDenominators.lean",
+      "sha256": "af755ff5b51b7aa5d92c8d202c7154140d466421568d95e5e024ecbb5c3bcc3a",
+      "gitsha": "937d062106409bcdf689f223db94ee62933f1250",
+      "direct_project_imports": [
+        "RequestProject.ClosedImmersion.AffineQuasicoherent",
+        "RequestProject.ClosedImmersion.CoherenceDescent"
+      ]
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelLinearSequencesCore",
+      "path": "RequestProject/TwistGeneration/KernelLinearSequencesCore.lean",
+      "sha256": "277dd11f501d3e4a33a9cba7d19a346d79430032c933c170ab9f3849a8665f94",
+      "gitsha": "2784a0189b35b52e5cdf1e74be958f4fab38dd3c",
+      "direct_project_imports": [
+        "RequestProject.TwistGeneration.KernelSequences",
+        "RequestProject.BaseLinear.SchemeActionCore",
+        "RequestProject.BaseLinear.ExtClassNaturalityCore"
+      ]
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelSequences",
+      "path": "RequestProject/TwistGeneration/KernelSequences.lean",
+      "sha256": "aeac84070921a916090e76136b2d281e995b33d1d45b41b6a7fe485af3ed79ad",
+      "gitsha": "9ad2cd0ed3ddd3d52b4c933e8396be85063590a2",
+      "direct_project_imports": [
+        "RequestProject.ClosedImmersion.ExactPushforward"
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointNormTransport",
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ComplexPointNormTransport.lean",
+      "sha256": "5dc09bb89e97585f85ca9b854cfa4512aaf19a58759f3d61a87c0a8e453522a4",
+      "gitsha": "1116cea5d79003c0c41c1dce9c0d3edd46a49808",
+      "direct_project_imports": [
+        "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointCohomologyInsertion"
+      ]
+    }
+  ],
+  "verification": {
+    "setup_build_calls": 4,
+    "all_exit_zero": true,
+    "producer_outputs_rechecked": 14,
+    "distinct_actual_imports_rechecked": 14260,
+    "axiom_reports": 28,
+    "full_types": 4,
+    "original_terminal_passed": false,
+    "original_terminal_issue": "Offline audit parser did not accept universal-quantifier formatting",
+    "offline_reconciliation_passed": true,
+    "no_recompilation": true,
+    "source_unchanged": true,
+    "original_terminal_sha256": "99c57ff37b7f142c107f4de43544baf9fc60e9ecf24fa29ae17b197948ec0494",
+    "producer_sha256": "36ce2e93d43eba34db7622215e6ea150d4b777c791fc8eb29c1eaeec0c9c0edf",
+    "final_postcheck_sha256": "0577cac8cb5bd4681d902c4d269feca939216fbc708965241793937efaf32cfd",
+    "offline_axiom_audit_sha256": "f2fd848936aca57283801d47e5153823c76f71134576f778b825c4caa0caf145",
+    "offline_acceptance_sha256": "04bebd907da975ccc0e85a41cf196704d1c7d7be31cc6fd47496f0dd01bb420b"
+  },
+  "published_evidence": [
+    {
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/ComplexPointNormTransport.lean",
+      "sha256": "5dc09bb89e97585f85ca9b854cfa4512aaf19a58759f3d61a87c0a8e453522a4",
+      "gitsha": "1116cea5d79003c0c41c1dce9c0d3edd46a49808"
+    },
+    {
+      "path": "Verification/ComplexPointNormTransportExternalAudit.lean",
+      "sha256": "4afeff7122ba10e5bccdcfef3255210e2a9b357bb6bf7546a0ffe3a4880e10ac",
+      "gitsha": "4e02c4256486e60e6351eaffd3d0463c332d6206"
+    },
+    {
+      "path": "verification/single-point-norm-transport-20261017/README.md",
+      "sha256": "cd5c0bbfa4e8728060335f2cfdf4851b08c3675c50003db7cc46107e34926d91",
+      "gitsha": "87903c3d563bdf60d6cbcd320f136b7457f67e99"
+    },
+    {
+      "path": "verification/single-point-norm-transport-20261017/AXIOM_AUDIT.path-redacted.jsonl",
+      "sha256": "9aa855496079b9ea49a622e09cae4fcb0e33ae611467739421777237ea267fa2",
+      "gitsha": "b3c9fb1e699cab7b81ee6a1e318398e45171c61d"
+    },
+    {
+      "path": "verification/single-point-norm-transport-20261017/AXIOM_AUDIT.json",
+      "sha256": "71a6aa761a98654acafbfb70e8575283f246c934e28e350c9bb9776074d2daae",
+      "gitsha": "97e5772e4e5b53d8a9585c54e5112a567c079496"
+    }
+  ]
+}
