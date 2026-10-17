@@ -1,0 +1,110 @@
+DEPTH-TWO PACKET: FORMALIZATION OF THE 16 OCTOBER NOTE
+Formalization date: 17 October 2026
+
+What is proved in Lean
+----------------------
+The construction uses actual six-coordinate vectors over Z/4 and actual
+submodules. The 576 supplied bases each have a verified identity pivot
+minor, so coordinate recovery proves injectivity and 64-element spans.
+Their pairings vanish. Every certified subgroup meets U in exactly two
+points and EVERY one of the 256 compatible graph-tail planes in at most
+two points. The explicit K_* is identified with the first certified span.
+
+The tail proof is not a precomputed table of maximum intersections.
+Certificates show that any kernel vector in U-perp has even tail
+coordinates. Proved equalities then reduce intersections to four even
+coefficient choices and sixteen binary planes. The checked small counts
+give the full 256-plane conclusion.
+
+A deterministic finite signature with an explicitly checked inverse proves
+that the 576 actual subgroup spans are distinct. No probabilistic hash or
+collision assumption is used. Thus Lean proves a 576-element SUBSET of the
+intrinsically defined packet, all satisfying the stated conditions. Equality
+with the entire intrinsic packet is an exact Python result, not a Lean
+completeness theorem. This distinction does not affect nonemptiness or the
+conditional polarization exclusion for every intrinsic member.
+
+The intrinsic packet is preserved by a linear symmetry preserving U,
+transporting all compatible tails, and respecting the displayed polarization
+pairing. Its identification with geometric Galois/monodromy actions and the
+primitive integral symplectic normal-form theorem remain geometric inputs.
+
+For every certified subgroup, the actual first kernel 2K has cardinality
+eight and meets U in two points. The multiplier-two polarization equation
+therefore keeps the fixed elliptic image at degree two. The full fixed
+elliptic two-torsion has four points and cannot be contained in this first
+kernel, formally excluding the old split-first route. The remaining quotient
+order arithmetic is 64/8=8.
+
+The inert-CM argument is an infinite integer proof, not a finite screen.
+For N(a,b)=a^2-ab+b^2, N is even precisely when both coordinates are even.
+For every mixed direction primitive at two, 2N(alpha)+N(beta) is either
+odd and at least three, or congruent to two mod four and at least six.
+Consequently four times this degree is never a power of two, excluding
+principal mixed images under any 2-power kernel intersection.
+
+The pure fixed, tail, and genus-two elliptic cases are combined with that
+mixed-direction theorem. The geometric interface records source polarization
+degrees, the actual torsion embeddings, shared two-torsion, classification
+of elliptic subvarieties and the polarization pullback equation. Under those
+explicit inputs no target elliptic image has degree one. The same kernel is
+used at all four cusps. Actual quotient schemes, their finite-etale cover,
+Torelli/Serre reconstruction and proper stable models are not constructed.
+
+The cusp polynomial Bezout certificate excludes multiple affine roots in
+any characteristic-zero field satisfying beta^2-2beta-2=0. Quotient invariant
+identities, nonzero denominators and the values j=1728 and j=0 are checked.
+The degree-six leading coefficient and constant coefficient are nonzero.
+
+The local order-six control transports actual subgroup spans. Generated
+orbit certificates use actual words, invariant labels, root surjectivity,
+and checked cell counts. They certify 96 cycles of length three and 48 of
+length six, with no fixed kernel. This is one local control, not a complete
+global mod-four monodromy tuple or a field-of-moduli calculation.
+
+Reproduced exact computations
+----------------------------
+The supplied check_packet.py is preserved with its original manifest. Its
+26 assertion groups and results.json are reproduced byte-for-byte:
+  135 binary kernels; 64 free lifts each; 8640 free mod-four kernels;
+  256 graph planes; 648 kernels blind to inherited plane splitting;
+  36 of those broad blind kernels have a principal CM elliptic factor;
+  intrinsic packet 576=36*16; the stated first-step intersection classification;
+  eight short CM lines with no principal elliptic factor on the packet;
+  quotient invariants and local cycle counts.
+An independent all-64-vectors test agrees with all 576 source packet indices.
+Exhaustiveness of the full intrinsic packet, all 8640-kernel classification,
+the 36-by-16 projection count, and the eight-line Hermite completeness
+interpretation are not new Lean theorems. See FORMAL_BOUNDARY.json for scope.
+
+Arithmetic consequence
+----------------------
+Conditional on the displayed ledgers and zero old-cusp splitting, the retained
+score has the UPPER bound
+  S <= ell+2E-4 V H-3 sigma H+ordinary_error+field_error.
+This is not a positive lower score or a computed absolute BMY stress row.
+The new k=0 fibre, other degeneration fibres, reconstruction square class,
+complete upper stable-field discriminant account, excess control, and the
+finite exceptional arithmetic prime set remain uncomputed. Generic
+nonhyperellipticity and the new complete Petri divisor are not asserted.
+The remaining degree identity is retained as an accounting equation.
+
+Reproduce
+---------
+Use Python with NumPy 2.5.4, SymPy 1.14.0, and mpmath 1.3.0. Set
+PARSHIN_PACKET_PYTHON to that interpreter if needed, then run:
+  python3 scripts/verify_depth_two_packet.py
+The verifier checks the original manifest, reproduces the source calculations,
+checks generated Lean sources byte-for-byte, compiles the focused package,
+and recursively audits all namespace declarations. Only propext,
+Classical.choice and Quot.sound are allowed. It never invokes a full
+repository build. The accompanying JSON and transcript record exact results.
+
+Focused verification result
+---------------------------
+54/54 focused compilation/audit entries passed; 272 named theorems.
+DEPTH_TWO_PACKET_DECLARATIONS 811
+DEPTH_TWO_PACKET_THEOREMS_WITH_AUXILIARIES 630
+DEPTH_TWO_PACKET_AXIOMS [propext, Quot.sound, Classical.choice]
+DEPTH_TWO_PACKET_KERNEL_PASSED
+
