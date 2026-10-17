@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.Section3ReciprocalIntegral
+
+#print axioms ArithCoh.Faltings.Calculus.section3_reciprocalIntegral_of_evaluation
+#print axioms ArithCoh.Faltings.Calculus.section3_volumeLower_of_evaluation

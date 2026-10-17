@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.OrthonormalEvaluationDeterminantIntegral
+
+#print axioms ArithCoh.Faltings.Calculus.finiteEvaluationDeterminant_normSq_integral_of_pairings
+#print axioms ArithCoh.Faltings.Calculus.finiteEvaluationDeterminant_normSq_integral

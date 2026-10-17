@@ -1,3 +1,40 @@
+## 2026-10-17 00:25 UTC: checked determinant normalization and reciprocal-integral bridge
+
+Two analytic modules and their focused two-declaration audits are checked.
+For a finite orthonormal family of actual complex L2 functions on a
+sigma-finite measure space, the squared evaluation determinant is integrable
+over the actual r-fold product measure and its integral is r!, including r=0.
+This normalization is proved from one-point Gram identities; it is not an
+assumed determinant-integral conclusion.
+
+The separate reciprocal lemma derives the actual Bochner integral
+`integral(v^-1 * W) = pi^r / V` from an explicit denominator-cleared
+pointwise identity, positive V, integrable D with integral r!, and v nonzero
+almost everywhere. For a probability measure, positive c and B, residual
+lower bound `c <= v` and ordered Green-product upper bound `W <= B`, it
+proves the correctly directed lower bound `c * pi^r / B <= V`.
+These geometric/analytic inputs remain explicit; no desired volume bound
+is assumed. The two generic modules are not yet an original-geometry join.
+
+The sources retain historical pre-check “UNCOMPILED SOURCE CANDIDATE”
+comments unchanged. Dated executed terminals and independent acceptance
+supersede those comments for these exact source hashes only. Both successful
+producer/audit checks and the two earlier normalization failures are pinned
+in the receipt.
+
+**T04 and T05 remain open in full.** Actual-H0 specialization, global
+Hermitian/frame and determinant-volume identifications, canonical metric/
+measure, and the original pointwise geometric identity are still required.
+No uncompiled H0, volume, Bergman or ideal candidate is included.
+The [hostile-bisection memo](FALTINGS_HOSTILE_BISECTION_GAPS_2026-10-16.md)
+is preserved unchanged. Full arithmetic Riemann–Roch is not complete.
+
+See the [checked note](Faltings/SECTION3_DETERMINANT_INTEGRALS_CHECKED_2026-10-17.md)
+and [dated receipt with exact audit logs](../verification/faltings-section3-determinant-integrals-20261017/CHECKED_RECEIPT.json).
+Earlier ledger entries below remain chronological history.
+
+---
+
 ## 2026-10-16 23:52 UTC: checked compact-chart multiplier prerequisite; T04 remains open
 
 The adapted `ChartL2CompactMultiplier` producer and its five-declaration axiom
