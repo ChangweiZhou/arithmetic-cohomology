@@ -1,0 +1,356 @@
+{
+  "status": "CHECKED producer and focused audit5; T04 remains open",
+  "checked_at": "2026-10-16T23:52:23Z",
+  "root_accepted_at": "2026-10-16T23:52:59Z",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/faltings-branch",
+  "expected_parent": "eeeca68804fab256a4313b497b3be1b373958501",
+  "base_tree": "1ca0ed476f9d8c9954d35da351da7ac697ced82a",
+  "scope": "Checked compatibility adaptation of actual compact-indicator L2 multiplication. Existing public names, operator type and all theorem signatures preserved. Actual-H0 volume candidate remains local/uncompiled.",
+  "new_assumptions": [],
+  "operator_compactness_claim": false,
+  "full_branch_build_claim": false,
+  "actual_H0_volume_status": "Local uncompiled draft; excluded. Actual measured H0 L2 unit-ball volume and determinant normalization remain open.",
+  "original_source_sha256": "91aa96d7301bb5211ad48d0045004c08fedce1268a2e9210824ff59d7b6f699d",
+  "original_source_blob": "94d7dd9d4891a0ef83d7c6492b1f2cab52af9ead",
+  "source_diff_sha256": "d4e81273c52ff15e15907ff777bb0a28d818ca34f40b7d51f99a6ff3d19aaaf8",
+  "declaration_reconciliation": [
+    {
+      "declaration": "chartCompactCoefficient_memLp_top",
+      "signature_unchanged": true,
+      "body_byte_identical": true
+    },
+    {
+      "declaration": "chartL2CompactMultiplier",
+      "signature_unchanged": true,
+      "body_byte_identical": false
+    },
+    {
+      "declaration": "coeFn_chartL2CompactMultiplier",
+      "signature_unchanged": true,
+      "body_byte_identical": false
+    },
+    {
+      "declaration": "chartL2CompactMultiplier_supported",
+      "signature_unchanged": true,
+      "body_byte_identical": true
+    },
+    {
+      "declaration": "chartL2CompactMultiplier_inv_recover",
+      "signature_unchanged": true,
+      "body_byte_identical": true
+    }
+  ],
+  "gate_evidence": {
+    "gate_terminal_sha256": "781bd9b8fcf0db3f313b97e318ab68d6d28828eb13f669b5dfcec03f9cf23593",
+    "postcheck_sha256": "5a2a8fb7db7f172a7b7c9307c229ed19278fc47c6fefb68cd3909cce2f9fc623",
+    "audit_validation_sha256": "a105b731ea23371cf1af1d5015663c4032c80f5ffd56fd4341b752a4c40e4b2e",
+    "control_sha256": "75bf29d96296d2edca0305858b75bf283c56fbf109004f7a6d1cf7b87a5118cd",
+    "binding_sha256": "e79f67faa45c05782f14f8a79f191640668e111916c1dd62265ca03c1a371ea3",
+    "source_closure_sha256": "0b22c73af342c326e18984d188e33e24b54a6823a0f53ebb21d49bc08661a85b",
+    "capacity_helper_sha256": "72b3337aec303346f498d4edea4c2e6a59f0c37b9cbd89669c673b6c982ffffb",
+    "source_review_sha256": "9959b732e95debea41f98f619635ba7d670caa9b2eb1b5694d69c81b30b7d4f6"
+  },
+  "accepted_handoff_sha256": "70285f93c47362ff4024f1c34bee24e4c6f88b301f34bc605af8eb5e59a6b023",
+  "executions": [
+    {
+      "source": "RequestProject/Archimedean/ChartL2CompactMultiplier.lean",
+      "source_sha256": "0aa299f60a30933b8eebd31517b8380048047ded941543640937d609a685d93a",
+      "terminal_sha256": "ef66c11c8823f44af8e050ca50a502c21658bf8ec39fbd62a27417e052698ad7",
+      "completed": "2026-10-16T23:52:06.983994+00:00",
+      "actual_imports_sha256": "e04e83c6fd1d1b2b195c4d729ccd6b9428530b7a00dc4cb443a1a7bb3c677b1f",
+      "actual_import_facets": 8148,
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Archimedean/ChartL2CompactMultiplier.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.501773208961822,
+          "terminal": "2026-10-16T23:51:59.179904+00:00",
+          "log": "verification/faltings-compact-multiplier-h0-prerequisite2348-1/setup.log",
+          "log_sha256": "9baa64e429f428ee8c8967800bba99d6db7b336c2990b77ca213133b646866e6",
+          "stderr": "verification/faltings-compact-multiplier-h0-prerequisite2348-1/setup.stderr",
+          "stderr_sha256": "e866a2978fd8a168479ddab708ae6ad9865e6a35f8fa5d4a0b128f1ce364a653"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Archimedean.ChartL2CompactMultiplier:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 6.5538133040536195,
+          "terminal": "2026-10-16T23:52:06.973681+00:00",
+          "log": "verification/faltings-compact-multiplier-h0-prerequisite2348-1/compiler.log",
+          "log_sha256": "be210d8f5221dd81646de0935c909c2c354fe9333aaccc5161149e17d2265852",
+          "stderr": "verification/faltings-compact-multiplier-h0-prerequisite2348-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "accepted_receipt_sha256": "e9bc9183f8cd3035d453a9f0ec782dde6114c2ca1438c20192c62838423a0b0b",
+      "verified_artifact_facets": 14
+    },
+    {
+      "source": "Verification/ActualH0ChartL2CompactMultiplierAudit.lean",
+      "source_sha256": "992f3c2e4fe315e74e1647bdb73fe9286ab16ace785ef490b960c48722541878",
+      "terminal_sha256": "cd7183b08134acde054384fdcc9a45d7f0c2cea81fd8c96734018f012169623f",
+      "completed": "2026-10-16T23:52:20.675871+00:00",
+      "actual_imports_sha256": "d1b85b65eca6825937da5470856782885c1dc62406a9423f54ca3171b0bd8e53",
+      "actual_import_facets": 10928,
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/ActualH0ChartL2CompactMultiplierAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.4797292839502916,
+          "terminal": "2026-10-16T23:52:10.790906+00:00",
+          "log": "verification/faltings-compact-multiplier-h0-prerequisite2348-audit/setup.log",
+          "log_sha256": "d5f24adccd392496700bb77a481eb05f48eda5f5525eefec135c522c4191a9f7",
+          "stderr": "verification/faltings-compact-multiplier-h0-prerequisite2348-audit/setup.stderr",
+          "stderr_sha256": "7c99d9c5c4279606e02be1c43283d0f87c32dbaefd5ac5218f07b6a5c72d012c"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "verification/faltings-compact-multiplier-h0-prerequisite2348-audit/setup.log",
+            "Verification/ActualH0ChartL2CompactMultiplierAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 7.724104339024052,
+          "terminal": "2026-10-16T23:52:20.668264+00:00",
+          "log": "verification/faltings-compact-multiplier-h0-prerequisite2348-audit/compiler.log",
+          "log_sha256": "7d74bcacecb0a5fb8a7c4e89626cfae6b9f2bc5072e6f69b03d782945243f50d",
+          "stderr": "verification/faltings-compact-multiplier-h0-prerequisite2348-audit/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "accepted_receipt_sha256": null,
+      "verified_artifact_facets": 0
+    }
+  ],
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Archimedean.chartCompactCoefficient_memLp_top",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Archimedean.chartL2CompactMultiplier",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Archimedean.coeFn_chartL2CompactMultiplier",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Archimedean.chartL2CompactMultiplier_supported",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Archimedean.chartL2CompactMultiplier_inv_recover",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "audit_output_sha256": "7d74bcacecb0a5fb8a7c4e89626cfae6b9f2bc5072e6f69b03d782945243f50d",
+  "existing_analytic_module_qualifications": [
+    {
+      "source": "RequestProject/Archimedean/ChartL2Support.lean",
+      "source_sha256": "a4f4033f07b91810d7a09b5ec4a92a6ceab4862aa340c08c557d6c96b3586352",
+      "remote_git_blob": "16ed5aa73414ba9a6adcb70954ac278bc35d9892",
+      "accepted_receipt_sha256": "7cf2f6a9d4a4ff88b7d6ee333d8f698f86196fd222f10f8d178ee449ef143661",
+      "terminal_sha256": "90543ad2f1eb10970a20b2d44f8c6c4d8a59a2647f5f1045573c93de9a6c8fee",
+      "compiler_completed": "2026-10-16T23:46:41.090733+00:00",
+      "compiler_log_sha256": "0ac4babd4acc13c1192e1750eb30f66071024c160fb47023a3747f2d42a40089",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "setup_sha256": "b534393f4225e6498ab9f43bb0fa3b5aa496fafb1ff2ca2f9cc873a09149c126",
+      "actual_imports_sha256": "09e2db621be2f894dd5038febf338591eb0cd7874974f67f1a6b725464a78809",
+      "verified_artifact_facets": 14,
+      "source_remote_identical": true
+    },
+    {
+      "source": "RequestProject/Archimedean/ChartL2.lean",
+      "source_sha256": "e07e10ee2278afdc8140579555bd4b9752ba73fa05c82f2476f6382167875df4",
+      "remote_git_blob": "f48d2cf2755ba7eba361f8e038f6829e3e733668",
+      "accepted_receipt_sha256": "1998c5e5765341f41d9ffb8d199a7c6cc79d3b71ea145fc115b29fdadb779e2f",
+      "terminal_sha256": "a753ebfcd86096abb1fef760af24e7a134b847af2591c439a7ab1def94d2e538",
+      "compiler_completed": "2026-10-16T23:46:29.902577+00:00",
+      "compiler_log_sha256": "32ea4b5a214a2efffcf53eb0dfc3e899bd5e8d02bd20a7e4896fe6bba4587faf",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "setup_sha256": "e6971f80adac335078fbf7e5f9f94958e769219aaff8e8428ab0a7248ceb7adc",
+      "actual_imports_sha256": "a2929837c8909437399db6bf13214190ad1d795e52153228cd4d876bea6307ae",
+      "verified_artifact_facets": 14,
+      "source_remote_identical": true
+    },
+    {
+      "source": "RequestProject/Archimedean/ChartDbarTranslation.lean",
+      "source_sha256": "8bc6c0962085dec2197bb7778800d89160303707adf6ab1e079e70a724455c2a",
+      "remote_git_blob": "e04641f56b123efc07c47c8054463568d3fcc6c9",
+      "accepted_receipt_sha256": "d6a622870724a0fa9c37bdea6f3a848fd69d5328341f4faad21a09ebf3ab24a0",
+      "terminal_sha256": "8d250a1c2c2fad8cfa0c116b63fa52951202e97cc12c03c2f3956161bfe3a302",
+      "compiler_completed": "2026-10-16T23:41:51.636705+00:00",
+      "compiler_log_sha256": "0a371a57ce9a62824916627d2420ef0602174289feecb5da53a7d0dd0df4ab43",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "setup_sha256": "4e813d1189343160f1cb7e90f81e4a5fc0876d9f6f596c9db03d0ae40ac84ca0",
+      "actual_imports_sha256": "61f9129896597b31ab7b121dc107d2e44bd74c3679e63a407879c68f9412b2be",
+      "verified_artifact_facets": 14,
+      "source_remote_identical": true
+    },
+    {
+      "source": "RequestProject/Archimedean/ChartDbarEnergy.lean",
+      "source_sha256": "0ff462ce85284595e363396e435e08629f84595d508216e1b7f6fd897d16d56a",
+      "remote_git_blob": "12920661818dc25b60a46ed130edf264e59aff69",
+      "accepted_receipt_sha256": "68751e0811cdd928e6ae79415cc12a1e7c9c90312bffa3d14a1d128b1382b905",
+      "terminal_sha256": "7691cfedf473351135c3471844d9c07ca392ee06a95f08950ba830a96b2fa3fd",
+      "compiler_completed": "2026-10-16T23:41:39.310358+00:00",
+      "compiler_log_sha256": "8164a68a7e64b4e0c07a7d78d8f0bdb3d8b31b14e79f940aa53dade3214c9ced",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "setup_sha256": "1ea615915e4bb2243b7cd0256ce5c18415051d2809e7cef04d0cca5187c3c17d",
+      "actual_imports_sha256": "40a323cb2a03ea71b8d61f2f2c540a1bafc876683bd41dbdcb17f3ed7b163e2a",
+      "verified_artifact_facets": 14,
+      "source_remote_identical": true
+    },
+    {
+      "source": "RequestProject/Archimedean/ChartStokes.lean",
+      "source_sha256": "e6d15cd54dc27914f3a27002dd76ffa6dc11faebe8debd880d36d3dd6ae4942d",
+      "remote_git_blob": "2cb290c3822a8111a778c214012b4ebe2ae7af2e",
+      "accepted_receipt_sha256": "153e9fbf324cb7a221dedb3df2ecbc221f2a36238d04407c7e86804ad4bca679",
+      "terminal_sha256": "07112b3a452e8965abab805860aa99d892f20671ac25581044adfcb2b5285996",
+      "compiler_completed": "2026-10-16T23:41:25.031247+00:00",
+      "compiler_log_sha256": "1b8737101c2482e4c0238483e9bb219c6e5e0a77110a8ad1a9da7444f9c389ba",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "setup_sha256": "35b795dd9391cb2d8adc20d42a32639e47f7b02f8f3fd53bc1f5ec9bc7922c94",
+      "actual_imports_sha256": "17b3ba0ea6f46b3e6cbb0ecb8fd92de73b564b58ac4dd87990cc44bd099d54dc",
+      "verified_artifact_facets": 14,
+      "source_remote_identical": true
+    },
+    {
+      "source": "RequestProject/Archimedean/ChartForms.lean",
+      "source_sha256": "a8275b717dd334dd47a2573bd14a2dfa2be02afe8c848d7c7fb89509cf0f33fd",
+      "remote_git_blob": "33f6fd77c9a0b1eefce778024f16e30052bf890f",
+      "accepted_receipt_sha256": "8ba01a4d241e670f2f627aa0ea9ea2ca2c18a0cd42028d30079fddb2be12e938",
+      "terminal_sha256": "98c87ba5471a3b02470e204d257bca90cf069c8c584eeba527f3ab13cd5cc68c",
+      "compiler_completed": "2026-10-16T23:41:15.074612+00:00",
+      "compiler_log_sha256": "41fa9e5f329976ea47ac62936ea302ed9ac03ef3cd844533bc48e79f4ce47d3d",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "setup_sha256": "9f270455cf244334425ac311ec43801be52c39d40243f0882cc099ec4c2c027e",
+      "actual_imports_sha256": "8e7eb03b34afeadf533ba73873abaa99db460fae4f7c27999ed5d97c173474b3",
+      "verified_artifact_facets": 14,
+      "source_remote_identical": true
+    },
+    {
+      "source": "RequestProject/Archimedean/ChartWirtinger.lean",
+      "source_sha256": "021b5dc64b9912fc3c24dde4f9599bec0ebf3233dcaec731391bec1d9b868e44",
+      "remote_git_blob": "1c53cfcf17c942c31f2aec003acf1e9b67c3502f",
+      "accepted_receipt_sha256": "78b61525dc85803f7888e5139197e8ad63c5feaa98a93ba38123049295f1ba15",
+      "terminal_sha256": "9e7575e1631ec8d2406973f6aa25a6758e7384dfc9d413ea769937e234838f73",
+      "compiler_completed": "2026-10-16T23:41:05.247147+00:00",
+      "compiler_log_sha256": "0e16acf163c3e93b12b7561d9bce36c2456fabfbc33b419e764bddd05e54f60a",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "setup_sha256": "23b9751facd2641257bc2333d5f3fe146271a68f51490784e4c812b298a32894",
+      "actual_imports_sha256": "9f2d0ab1e7b05c9e1218d31345af0d25d729aef59393a5c9fd291699eecd3508",
+      "verified_artifact_facets": 14,
+      "source_remote_identical": true
+    },
+    {
+      "source": "RequestProject/Archimedean/TestFunctionDerivative.lean",
+      "source_sha256": "d5dea392d6f62ea73001a5e29345732e263a766bcace4d4de89fa461757abc90",
+      "remote_git_blob": "99a26acc04a6384c7e3bbbb340b80292773a68e3",
+      "accepted_receipt_sha256": "76e9e6d45e2288e8982a682ae6375815744c140acd94db2372f774fd0940dde8",
+      "terminal_sha256": "56a0739edc727dbf99a2e0a29161d07a4d827ddadeab328910826a809b556518",
+      "compiler_completed": "2026-10-16T23:33:53.029344+00:00",
+      "compiler_log_sha256": "4484c5da0672bc9feb9779a2416ad1742647117c2ad672f1eec4d6ecc2638a19",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "setup_sha256": "31c07c81b17a592a9e01f0c93f95d1c949c112789ce90a73780e530326e23d44",
+      "actual_imports_sha256": "c20996f3174b35ce8123696bf04cb814f31f7b1c826ea5aec4c1cea6db75edd4",
+      "verified_artifact_facets": 14,
+      "source_remote_identical": true
+    },
+    {
+      "source": "RequestProject/Archimedean/Imported/EllipticPDE/LpTranslation.lean",
+      "source_sha256": "dac6d3f15b5131cc6db4b619245f6a4b49ef6f36d9bf87369fb3432da7c98a4d",
+      "remote_git_blob": "7a5f56a75159d5b12df127177f27e292a7ecd7a3",
+      "accepted_receipt_sha256": "18454cf1ab3a7481cd97bcf849d7b4ab2ac19240345a0a02faa3e2d1e2aa079a",
+      "terminal_sha256": "6f7faf6102def78276b7e374cb6639b90c92d7415d2584fc38b4371b00bc762a",
+      "compiler_completed": "2026-10-16T23:29:19.488861+00:00",
+      "compiler_log_sha256": "f7e265a419f67ffa7be19bc07c8056dccebd5c8826d4fc349030f63f54f2429f",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "setup_sha256": "81875323170b8d5fe243fa43e810cc5aa4366b0a9957d017d8efdd820187817f",
+      "actual_imports_sha256": "ff903135f1f3f722e087638a7361d2783e3f6db6ee8515ff1d420d69c7673120",
+      "verified_artifact_facets": 14,
+      "source_remote_identical": true
+    },
+    {
+      "source": "RequestProject/Archimedean/Imported/EllipticPDE/PoincareInequality.lean",
+      "source_sha256": "fc9d275497ce5998e3fddcb831a55d5678ff13e3e7f7a9a1ba10fe4ab8b859ea",
+      "remote_git_blob": "7c7b009555890157ad9f4e7e7d5b0ab0627f8913",
+      "accepted_receipt_sha256": "8ece77914c9230cda3ce6bf84b189c49c2c1ab58dad08e73a625cf1f04d0af71",
+      "terminal_sha256": "629d14084cc35b333a00bc67284c409e25c9da5b644d8e1568f4fefdc8d1b61e",
+      "compiler_completed": "2026-10-16T23:24:24.533544+00:00",
+      "compiler_log_sha256": "870a9400a73539c5d25711d4d99ce3001751a376b024f7a0adec6d440ed5322d",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "setup_sha256": "24c725f4a3c0275e34e9c257e522bc095b1b9181f464a00d970b54c1d65f4c22",
+      "actual_imports_sha256": "ac1924462b80bdf97ba7bc8e980c9201165c8461bbfe3f2b4520723af838865f",
+      "verified_artifact_facets": 14,
+      "source_remote_identical": true
+    }
+  ],
+  "unchanged_dependency_count": 10,
+  "active_project_source_count": 12,
+  "qualification_limits": "The ten existing modules have separate successful producer qualifications, not declaration-wide audits or a full branch build. Sources are identical to the remote parent.",
+  "history": {
+    "original_blocker": "All four Mathlib.MeasureTheory.Function.Holder runtime facets absent and not in pinned official manifest. No acquisition/extraction/artifact route performed.",
+    "adapted_gate_first_attempt_passed": true,
+    "source_review_header": "Earlier uncompiled-candidate header is preserved as historical preparation evidence and superseded by the executed gate and independent root acceptance.",
+    "no_new_assumptions": true,
+    "no_heartbeat_change": true,
+    "compiler_stderr_empty": true,
+    "setup_stderr": "Replayed existing ChartForms unused-simp warning; both setup calls exited zero."
+  },
+  "capacity": {
+    "ledger_sha256": "9204961cb3e04ad10a8a90b372ef4136a440778f94dc6a71d9eae544bed1026d",
+    "F_cap_bytes": 889192448,
+    "gate_cumulative_cap_bytes": 12582912,
+    "gate_actual_delta_bytes": 8163328,
+    "F_gate_terminal_used_bytes": 872222720,
+    "publication_tree_cap_bytes": 1048576,
+    "publication_tree_entire_allocation_charged_to_next_capacity_successor": true
+  },
+  "protected_remote_memo": {
+    "path": "docs/FALTINGS_HOSTILE_BISECTION_GAPS_2026-10-16.md",
+    "sha": "60ac80608bd8a4be09bb86bc0cb904bdb96957fd"
+  },
+  "previous_gap_sha256": "25d9b90b4a11d74958bfc4bc98ea9f2c660236da6b433aea46368462b51c1bad"
+}

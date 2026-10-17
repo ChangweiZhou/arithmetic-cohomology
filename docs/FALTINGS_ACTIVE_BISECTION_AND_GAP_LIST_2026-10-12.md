@@ -1,3 +1,34 @@
+## 2026-10-16 23:52 UTC: checked compact-chart multiplier prerequisite; T04 remains open
+
+The adapted `ChartL2CompactMultiplier` producer and its five-declaration axiom
+audit passed. The actual operator is multiplication by the compact-carrier
+indicator coefficient on complex L2. Its almost-everywhere formula, support
+property and reciprocal recovery retain their existing public signatures.
+The implementation now uses existing `MemLp.mul'`, `toLp` and the Lp norm
+bound in place of the unavailable packaged `holderL` owner. This closes that
+local compatibility blocker without a general Hölder reproof or added
+hypotheses. “Compact” describes the carrier, not operator compactness.
+
+Ten existing analytic dependency modules also have dated, independently
+executed producer qualifications; their sources are byte-identical to this
+branch and are not recopied. The receipt records those qualifications without
+claiming a full branch build or axiom audits of every declaration in them.
+
+**T04 remains open.** This prerequisite does not construct or normalize the
+measured L2 unit ball in actual finite-dimensional H0, its determinant volume
+form, or the canonical Arakelov measure. The separate ActualH0Volume draft
+remains local and uncompiled and is excluded. The T01/T02 metric/measure and
+C01–C03 analytic obligations in the [hostile-bisection memo](FALTINGS_HOSTILE_BISECTION_GAPS_2026-10-16.md)
+are unchanged. Arithmetic Riemann–Roch is not complete.
+
+See the [checked note](Faltings/CHART_L2_COMPACT_MULTIPLIER_CHECKED_2026-10-16.md),
+[compact receipt](../verification/faltings-chart-l2-compact-multiplier-20261016/CHECKED_RECEIPT.json)
+and [exact audit output](../verification/faltings-chart-l2-compact-multiplier-20261016/ActualH0ChartL2CompactMultiplierAudit.log).
+The memo/provenance commits through `eeeca68804fab256a4313b497b3be1b373958501`
+are preserved. Earlier ledger entries below are chronological history.
+
+---
+
 ## 2026-10-16 22:35 UTC: common-frame positive cancellation and full-fibre Euler increment checked
 
 For the actual full-fibre meeting ideal I_W and genuine LocallyRankOne L, the existing commonFrames inverse construction now gives a checked positive line P. Its literal restriction-unit kernel cancels to L, with the actual inclusion equal to the specified native ideal multiplication composite. These constructions work at any original base point.

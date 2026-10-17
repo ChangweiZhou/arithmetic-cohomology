@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ChartL2CompactMultiplier
+
+#print axioms ArithCoh.Archimedean.chartCompactCoefficient_memLp_top
+#print axioms ArithCoh.Archimedean.chartL2CompactMultiplier
+#print axioms ArithCoh.Archimedean.coeFn_chartL2CompactMultiplier
+#print axioms ArithCoh.Archimedean.chartL2CompactMultiplier_supported
+#print axioms ArithCoh.Archimedean.chartL2CompactMultiplier_inv_recover
