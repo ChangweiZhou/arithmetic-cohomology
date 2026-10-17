@@ -1,3 +1,31 @@
+## 2026-10-17 15:46 UTC: point-twisted residue normalization corrected and focused-checked
+
+The formal residue interface now normalizes `(omega tensor O(P))|P`, expressed
+as `fibScale (S.omega + P) P = 1`, rather than `omega|P`. Its checked
+multiplicative consequence is `fibScale S.omega P * fibScale P P = 1`;
+the additive consequence is `greenPair S.omega P + greenPair P P = 0`.
+Neither individual pairing term is forced to vanish.
+
+The exact corrected producer and its eight-name focused audit passed; all
+eight reports use only propext, Classical.choice and Quot.sound. The broader
+MuseMetricNormalizationGateAudit has only an explicitly UNCOMPILED/NOT EXECUTED
+compatibility update for the changed names. Its older output is not reused as
+validation of the updated file. The checked producer retains its historical
+pre-compilation comment to preserve the exact source hash; the dated scope
+note explains the later successful checks.
+
+This corrects a conditional statement. Actual residue construction/isometry,
+canonical metric/measure and self-intersection realization, original
+determinant comparison and arithmetic RR remain open. The earlier formal
+metric checkpoint is superseded only for this residue statement and its
+consequences. The protected hostile-bisection memo is unchanged, and the
+previous ledger follows byte-for-byte. No whole-branch or CI pass is claimed.
+
+See the [dated scope note](Faltings/POINT_TWISTED_RESIDUE_NORMALIZATION_CHECKED_2026-10-17.md)
+and [source-bound receipt](../verification/faltings-point-twisted-residue-20261017/CHECKED_RECEIPT.json).
+
+---
+
 ## 2026-10-17 01:08 UTC: canonical global ideal base-change map checked; IsIso remains open
 
 For a genuine commutative square, the actual immersion-ideal kernels now have

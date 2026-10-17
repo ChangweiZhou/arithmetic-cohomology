@@ -1,0 +1,280 @@
+{
+  "schema": "focused_point_twisted_residue_correction.v1",
+  "status": "PASSED: exact corrected conditional producer and eight-name focused audit; broader compatibility audit not executed",
+  "date": "2026-10-17",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/faltings-branch",
+  "expected_parent": "227ab6e934243387031fb3bea09e4855805d6548",
+  "base_tree": "90d67afc9c63127d9d1f7ac7e9838cfeb78953c4",
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "source": {
+    "path": "RequestProject/Faltings/Calculus/DetCohomologyGeometric.lean",
+    "sha256": "cb712524432b7b3d274b4b13449eaeb79bb873a2e85562e0ec82555d0a5b6599",
+    "git_blob": "dc3697ee1087c9551df8b9839d62097d4b3adf7f",
+    "compiled": true,
+    "bytes_unchanged_after_compilation": true,
+    "historical_comment": "The retained SOURCE-REVIEW CANDIDATE, NOT COMPILED comment describes preparation before the later successful checks. See the dated scope note."
+  },
+  "focused_audit": {
+    "path": "Verification/DetCohomologyGeometricResidueAudit.lean",
+    "sha256": "d4e413f01726b74bc19e96ceb6b9cd52c9dbcf4cee74a8e2d9ff62c37d8de870",
+    "git_blob": "6924ffe4da0a6dfa402c459be3229bd93cf34f7a",
+    "executed": true,
+    "report_count": 8,
+    "log": "verification/faltings-point-twisted-residue-20261017/DetCohomologyGeometricResidueAudit.log",
+    "log_sha256": "611682810f62e2083f6fdca3b591202bc1768f5d84058161a1fa4d55b43b22a8",
+    "validation_sha256": "81a079571187d049dfe31926f58f05a5cfdb767c1d1854292836afbf3f884348",
+    "reports": [
+      [
+        "ArithCoh.Faltings.Calculus.Formal.residueNorm_omega_add_point",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.fibScale_omega_mul_point",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.greenPair_omega_add_point",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.greenPair_adjunction",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.greenPair_self_eq_neg_omega",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "ArithCoh.Faltings.Calculus.Formal.FaltingsTheorem1Complete.toExistence",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "ArithCoh.Faltings.Calculus.Formal.FaltingsTheorem1Complete.residue_at_omega_add_point",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "ArithCoh.Faltings.Calculus.Formal.FaltingsTheorem1Complete.archimedean_det",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ]
+    ]
+  },
+  "compatibility_audit": {
+    "path": "Verification/MuseMetricNormalizationGateAudit.lean",
+    "sha256": "244083c27311b87bb35671811649abf0f761c7049e9bcf6e49502d51e4c182ea",
+    "executed": false,
+    "status": "UNCOMPILED COMPATIBILITY UPDATE; NOT EXECUTED",
+    "candidate_before_status_label_sha256": "e8b88c230eecabf74b80aebd7e5edcd08f0a5c72431bede9a7320fe62059c365",
+    "change_scope": "Replacement residue declaration names plus explicit unexecuted status comment. Earlier broader-audit logs do not validate these bytes."
+  },
+  "evidence": {
+    "terminal_sha256": "1187c2383a1601c3239bb892eed3208860038b0c5f1a075613bf018a744d21e8",
+    "producer_receipt_sha256": "56a59dba350481c036e18dab612ee682bcc3e67c3fe6db0563c4d0ee43343e16",
+    "final_postcheck_sha256": "5a1be719cb565566c2e045f2e08afb1e7743dda853f91acd07965af8142fa565",
+    "gate_completed_utc": "2026-10-17T15:46:57.821777+00:00",
+    "independent_root_acceptance": "2026-10-17 15:47 UTC: exact source, fourteen output hashes, both actual imported-facet sets, four lifecycle/log records and all eight standard-axiom reports accepted.",
+    "producer_actual_compiler_execution_sha256": "9079584bcf4b264c3d312946877397126f82b4fc5c531de53f2eb163ec4e20d7",
+    "audit_actual_compiler_execution_sha256": "fa6551459621051bb0111b195d9f63ddfa58c0bbe3710b54940c019afeb7d721",
+    "producer_actual_import_facets_sha256": "6bf3a48b418df49f0685e8600e1544e78e2fbe64b1f1eedb10314be7868efa55",
+    "audit_actual_import_facets_sha256": "2b73ad651a091b1e0779f08bf58d666d9ff011098d95bcbc07fc58950b9e306f",
+    "producer_own_setup_sha256": "cbcd430dc819cb4dee2be6c7160610790ce3d9893f6ac2410d403f8a50e09c5d",
+    "producer_generated_setup_sha256": "1c3bdcecbf01166260ba933fe453bddbfc7774e5fa83a5b77fb8d55242f3eece",
+    "audit_own_setup_sha256": "b369a09257bb4137b434ed9bbc2a17e7ecb17ab26ac3182dc9281c79e32ef4ba",
+    "producer_artifact_hashes": {
+      ".lake/build/ir/RequestProject/Faltings/Calculus/DetCohomologyGeometric.c": "5a6c76dabe03d930966d0318b073e9846ba11bd2de1791d7ba2cf0f5a4489721",
+      ".lake/build/ir/RequestProject/Faltings/Calculus/DetCohomologyGeometric.c.hash": "b5da135e08638e4022a6e04a8cd3a2a7038f66df3b2a09081575df6d6b1e3b73",
+      ".lake/build/ir/RequestProject/Faltings/Calculus/DetCohomologyGeometric.setup.json": "1c3bdcecbf01166260ba933fe453bddbfc7774e5fa83a5b77fb8d55242f3eece",
+      ".lake/build/lib/lean/RequestProject/Faltings/Calculus/DetCohomologyGeometric.ilean": "94c39bf373a1121381b68787958ec221bbb6cdf02308d65210120cab881607fb",
+      ".lake/build/lib/lean/RequestProject/Faltings/Calculus/DetCohomologyGeometric.ilean.hash": "6e460deba44800e55900cc70a128a32e0375347d7435792e1a93fff55afec818",
+      ".lake/build/lib/lean/RequestProject/Faltings/Calculus/DetCohomologyGeometric.ir": "6bd2d43911ad34fdf2d51080e702b18c193b69235f10707c39876b6d219f58c0",
+      ".lake/build/lib/lean/RequestProject/Faltings/Calculus/DetCohomologyGeometric.ir.hash": "66546cc957fa1336e8774d4ff585bb3e47d7a42c05ef473014a54adde3a18bdb",
+      ".lake/build/lib/lean/RequestProject/Faltings/Calculus/DetCohomologyGeometric.olean": "425ab47ae49ee783349f59b313bd6617da40f40b82adbc9bf5d57a8debe2d043",
+      ".lake/build/lib/lean/RequestProject/Faltings/Calculus/DetCohomologyGeometric.olean.hash": "74df4f4b9ed21955f67a0db09061e72d312ddc810616224e58f126ee5eb2d37b",
+      ".lake/build/lib/lean/RequestProject/Faltings/Calculus/DetCohomologyGeometric.olean.private": "ded97b8708710e81db2bf2f31a8764fe6b2fadf93d728dd0e9c4f7cbd73fbb48",
+      ".lake/build/lib/lean/RequestProject/Faltings/Calculus/DetCohomologyGeometric.olean.private.hash": "0d21d20447fef76bd16acbc5bef5d9cc2a0fb81f4467cb6d3471822244e93665",
+      ".lake/build/lib/lean/RequestProject/Faltings/Calculus/DetCohomologyGeometric.olean.server": "a9e943f0f6854539a99e759e05f882b54376988c9ff92878e12d78e4076b6bf3",
+      ".lake/build/lib/lean/RequestProject/Faltings/Calculus/DetCohomologyGeometric.olean.server.hash": "fdf709e739c47deb493ba1fefa5274d4600b1d4c1163bb0b8503d4725362b083",
+      ".lake/build/lib/lean/RequestProject/Faltings/Calculus/DetCohomologyGeometric.trace": "6bb7ffbc308f7256874db63ac27df9a590e0539110686224067d20aa412cfc95"
+    },
+    "artifacts_distributed": false,
+    "calls": [
+      {
+        "leaf": "producer",
+        "phase": "setup",
+        "started": "2026-10-17T15:41:32.409355+00:00",
+        "completed": "2026-10-17T15:41:46.684988+00:00",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 14.27562447503442,
+        "no_live_owned_processes": true,
+        "evidence_sha256": {
+          "verification/rr-residue-private-20261017T1530/producer/setup.lifecycle.json": "c58ecd2e98cdb6d615992b63fe562c2f67ede403d750964d8d4ef7c4bbd93cc7",
+          "verification/rr-residue-private-20261017T1530/producer/setup.stderr": "d00d7fccd251503b29b9d571d619c47e0718115def5cafbf756227050f6b4941",
+          "verification/rr-residue-private-20261017T1530/producer/setup.stdout": "cbcd430dc819cb4dee2be6c7160610790ce3d9893f6ac2410d403f8a50e09c5d"
+        }
+      },
+      {
+        "leaf": "producer",
+        "phase": "build",
+        "started": "2026-10-17T15:42:42.194746+00:00",
+        "completed": "2026-10-17T15:43:01.260629+00:00",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 19.065863361989614,
+        "no_live_owned_processes": true,
+        "evidence_sha256": {
+          "verification/rr-residue-private-20261017T1530/producer/build.lifecycle.json": "4255e5511700c9b43eba8a03cda82b45511b4ffc8f78e2b27c3a829553cf34a5",
+          "verification/rr-residue-private-20261017T1530/producer/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "verification/rr-residue-private-20261017T1530/producer/build.stdout": "b125684ec98ab5495e4af7001ec34830b59c00ebe9559968632ff08da6193629"
+        }
+      },
+      {
+        "leaf": "audit",
+        "phase": "setup",
+        "started": "2026-10-17T15:43:56.545291+00:00",
+        "completed": "2026-10-17T15:44:09.175083+00:00",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 12.62977266398957,
+        "no_live_owned_processes": true,
+        "evidence_sha256": {
+          "verification/rr-residue-private-20261017T1530/audit/setup.lifecycle.json": "37f753b8ef4cd9c4e6b4fd807465fddcb5c4f56b6b73ea89e357a2d17c8cfe1e",
+          "verification/rr-residue-private-20261017T1530/audit/setup.stderr": "b902fbeecbf657af0b5477e035d3344a7576adbb4bc023026e49dc2ce3ca3a02",
+          "verification/rr-residue-private-20261017T1530/audit/setup.stdout": "b369a09257bb4137b434ed9bbc2a17e7ecb17ab26ac3182dc9281c79e32ef4ba"
+        }
+      },
+      {
+        "leaf": "audit",
+        "phase": "build",
+        "started": "2026-10-17T15:45:01.850391+00:00",
+        "completed": "2026-10-17T15:45:20.432728+00:00",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 18.582317867025267,
+        "no_live_owned_processes": true,
+        "evidence_sha256": {
+          "verification/rr-residue-private-20261017T1530/audit/build.lifecycle.json": "d7355c43b57242654e2871fdd71305ed54938d370874f258fd307bceb98ab99c",
+          "verification/rr-residue-private-20261017T1530/audit/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "verification/rr-residue-private-20261017T1530/audit/build.stdout": "611682810f62e2083f6fdca3b591202bc1768f5d84058161a1fa4d55b43b22a8"
+        }
+      }
+    ],
+    "warnings": "Unused-variable and unused-section-variable linter warnings; both compiler stderr streams empty. No warning suppression or whole-branch acceptance.",
+    "retained_evidence": "Large setup/import records, private execution controls and compiled output files remain local. Their hashes bind this compact receipt to the accepted run."
+  },
+  "remote_project_dependencies": [
+    {
+      "path": "RequestProject/Faltings/Calculus/SurfaceData.lean",
+      "sha256": "560ac4d2942425878630a0a9106528526d12fd567ad2685c77fd6859941662a7",
+      "git_blob": "88601391b20423855b82581564fde0c26c6fa9f8",
+      "remote_git_blob": "88601391b20423855b82581564fde0c26c6fa9f8",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/CalcPairing.lean",
+      "sha256": "d4342cc19e1ee774675198b96c165e2816c0d028bf898329b3280f6e5f7816ef",
+      "git_blob": "61208da79c260c557815a4ec3d6b2749e305775b",
+      "remote_git_blob": "61208da79c260c557815a4ec3d6b2749e305775b",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/ArakelovSetup.lean",
+      "sha256": "2951994e47302d8db3395a2852d077708be62ae5c6ec51c94fb9aa75bf4ed41b",
+      "git_blob": "fd7e43a6edd4cb45a3eff5ba5ea2d5a508e7face",
+      "remote_git_blob": "fd7e43a6edd4cb45a3eff5ba5ea2d5a508e7face",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/MetrizedBundle.lean",
+      "sha256": "593cb27a16222aa091a69ea798fc6746bcddc07385674fbf2b80193925f777fc",
+      "git_blob": "c0fd8910368f019ea5a24675e84d3fd8fdba71b4",
+      "remote_git_blob": "c0fd8910368f019ea5a24675e84d3fd8fdba71b4",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/AdmissibleMetrics.lean",
+      "sha256": "9f7e218b055076e9270619131769a20593211fce1dead20a1aa9a2715b8f0da5",
+      "git_blob": "301dc7a89130f7fa18a0fb6a48cd7685ac5783c6",
+      "remote_git_blob": "301dc7a89130f7fa18a0fb6a48cd7685ac5783c6",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/DetCohomologyDefs.lean",
+      "sha256": "ae8f3c8e21f3247490f20d7cbe81ccc05f22b45cedf510c184dda1a91b5962cb",
+      "git_blob": "c538bf18c617eb5d1a3f3d57536ad34c67469b77",
+      "remote_git_blob": "c538bf18c617eb5d1a3f3d57536ad34c67469b77",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/Mumford/DetLatticeCore.lean",
+      "sha256": "fbad7a318cfe99158c978bc86c5a2f6d62c8c80074135b86e31cc7021e8dd73c",
+      "git_blob": "9bfc9c91e3ac1d9e1bc54c212ed357ab3b2b4bc7",
+      "remote_git_blob": "9bfc9c91e3ac1d9e1bc54c212ed357ab3b2b4bc7",
+      "matches": true
+    }
+  ],
+  "scope_note": {
+    "path": "docs/Faltings/POINT_TWISTED_RESIDUE_NORMALIZATION_CHECKED_2026-10-17.md",
+    "sha256": "c8a456af3da09701a98c933ad0c0268a05152e63b09bd1ff270f63c6ed9f33ab"
+  },
+  "gap_update": {
+    "path": "docs/FALTINGS_ACTIVE_BISECTION_AND_GAP_LIST_2026-10-12.md",
+    "previous_git_blob": "16ad497332c9011bf6d223eb495edeb981e38e50",
+    "previous_sha256": "9380d530cadf9f5a3e835423cf79588eb35db07604afb46611b80a994004fa56",
+    "new_sha256": "0cfb18d3628f36c544159d1f4d94e699d83c22778e7982bddb7fbbb2cde9bde8",
+    "previous_body_preserved_as_exact_suffix": true
+  },
+  "protected_memo": {
+    "path": "docs/FALTINGS_HOSTILE_BISECTION_GAPS_2026-10-16.md",
+    "git_blob": "60ac80608bd8a4be09bb86bc0cb904bdb96957fd",
+    "unchanged": true
+  },
+  "scope_limits": [
+    "Conditional point-twisted normalization and its formal multiplicative/additive adjunction consequences only.",
+    "Actual residue map and isometry, canonical Green/Bergman metric and measure, and genuine self-intersection/frame realization remain open.",
+    "Original determinant-insertion comparison and analytic/integral determinant realization remain open.",
+    "Full arithmetic Riemann–Roch and terminal Faltings theorems remain open.",
+    "Broader updated audit not executed; no whole-branch build or CI pass claimed."
+  ],
+  "publication_paths": [
+    "RequestProject/Faltings/Calculus/DetCohomologyGeometric.lean",
+    "Verification/DetCohomologyGeometricResidueAudit.lean",
+    "Verification/MuseMetricNormalizationGateAudit.lean",
+    "docs/Faltings/POINT_TWISTED_RESIDUE_NORMALIZATION_CHECKED_2026-10-17.md",
+    "docs/FALTINGS_ACTIVE_BISECTION_AND_GAP_LIST_2026-10-12.md",
+    "verification/faltings-point-twisted-residue-20261017/CHECKED_RECEIPT.json",
+    "verification/faltings-point-twisted-residue-20261017/DetCohomologyGeometricResidueAudit.log"
+  ]
+}

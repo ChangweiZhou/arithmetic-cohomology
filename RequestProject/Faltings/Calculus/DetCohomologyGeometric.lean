@@ -6,54 +6,27 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 
 /-!
-# Formal track — Theorem 1: geometric identification
+# Formal track: determinant and point-twisted residue interfaces
 
-**Paper reference**: Faltings 1984, §1–§2 (pp. 394–397), Theorem 1.
+SOURCE-REVIEW CANDIDATE, NOT COMPILED (2026-10-17).
 
-The abstract `DetSystem` in `DetCohomologyDefs.lean` packages the metric
-existence (properties i, ii, iii). This file supplies the three geometric
-identifications:
+Faltings 1984, printed p.392 and the horizontal RR step on p.406, use
+residue on `(omega tensor O(P))|P`, not on `omega|P`. Accordingly the
+residue-normalized fibre below is `fibScale (S.omega + P) P`.
+Multiplicativity gives the formal adjunction relation
+`greenPair S.omega P + greenPair P P = 0`; neither summand is forced
+individually to vanish.
 
-1. **Canonical-measure identification** (`CanonicalGreenData`): the fibre
-   metric `fibScale` is induced by the Arakelov Green function, identified
-   among all Green functions by the canonical normalization — zero mean
-   against the canonical probability measure `μ` (paper p. 397: "a certain
-   probability measure μ_v on X_v"; the `vol` in `M5ArakelovGreenData`).
-
-2. **Intrinsic residue norm** (`ResidueNormData`): the metric on the
-   canonical sheaf `ω_X` is the *unique* one for which the residue mappings
-   `res_P : ω_X[P] → ℂ` are isometries (paper p. 397: "There is then a
-   unique metric on ω_X for which the residue mappings are isometries").
-   This pins down `fibScale` at the canonical divisor intrinsically —
-   no arbitrary choice. Uniqueness is proved (`residueNorm_unique`).
-
-3. **Determinant-line comparison** (`DetLineComparison`): the formal metric
-   system `DetSystem.detScale` (archimedean data) and the geometric
-   `DetLattice` (finite-place lattice model, Mumford branch) combine into a
-   complete metrized determinant line; the comparison identifies the
-   archimedean norm with `detScale` and records the Arakelov-degree
-   compatibility.
-
-The analytic construction of the Green function from the Laplacian
-resolvent remains a named hypothesis (as in `M5ArakelovGreenData`); what is
-new here is that the *identifications* carry precise mathematical content
-rather than being left implicit.
-
-**Divisor-dependence fix (2026-10-16).** An earlier version of this file
-stated `fibScale_green : dd.fibScale D P = Real.exp (-(green P P))`, which
-makes the fibre metric *independent of the divisor* `D`. Combined with
-`residueNorm_unique` (`fibScale S.omega P = 1`) that forced
-`green P P = 0` for all points, hence `fibScale D P = 1` for *every*
-divisor — collapsing the divisor dependence that `DetSystem.add_point`
-(Theorem 1(iii)) needs: with `fibScale = 1` the determinant scale becomes
-point-twist invariant. The fix identifies the fibre metric through the
-**Green pairing** `greenPair D P` — the Arakelov intersection of the
-divisor `D` against the point `P`, linear in `D` — so
-`dd.fibScale D P = Real.exp (-(greenPair D P))` is genuinely
-divisor-dependent (`fibScale_add`: multiplicative in `D`). The residue
-normalization `residueNorm_unique` is kept, but is now a proper
-normalization *at the canonical divisor* (it forces
-`greenPair S.omega P = 0`), no longer a global collapse.
+This file contains CONDITIONAL scalar interfaces. `CanonicalGreenData`,
+`ResidueNormData`, `DetLineComparison`, and `FaltingsTheorem1Complete`
+are supplied data, not constructions from an arithmetic curve. In
+particular, there is no actual residue map in `ResidueNormData` and no
+proved analytic/integral determinant comparison in `DetLineComparison`.
+Attaching the actual point-twisted residue isometry, its Green metric,
+and the original determinant-insertion map remains independent work.
+The local Green pairing at a self-intersection also needs its genuine
+residue/frame realization; it is not an evaluation of a singular
+unregularized Green function on the diagonal.
 -/
 
 noncomputable section
@@ -114,44 +87,65 @@ public theorem CanonicalGreenData.fibScale_add
   rw [cg.fibScale_green (D1 + D2) P hP, cg.fibScale_green D1 P hP,
     cg.fibScale_green D2 P hP, cg.greenPair_add, neg_add, Real.exp_add]
 
-/-- The intrinsic residue norm.
+/-- Formal residue-normalization data for the point-TWISTED fibre.
 
-    Paper (p. 397): "There is then a unique metric on `ω_X` for which the
-    residue mappings are isometries." The residue `res_P : ω_X[P] → ℂ` is an
-    isomorphism of the fibre at `P`; requiring it to be an isometry pins the
-    metric on `ω_X` uniquely. `residueNorm P` is the norm of `res_P`;
-    `residue_isometry` says it equals 1; `fibScale_omega` says the fibre
-    metric at the canonical divisor *is* this norm. -/
+    The geometric source should be the residue isomorphism
+    `(omega tensor O(P))|P -> C`, with the tensor metric from omega and
+    O(P). `residueNorm P` represents the norm of its inverse image of 1.
+    The fields below do not construct that map or prove its isometry. -/
 public structure ResidueNormData (dd : DetData Div) where
   residueNorm : Div → ℝ
   residueNorm_pos : ∀ P, 0 < residueNorm P
-  /-- The residue maps are isometries: `‖res_P‖ = 1`. -/
+  /-- The residue-normalized vector has length one. -/
   residue_isometry : ∀ P, dd.isPoint P → residueNorm P = 1
-  /-- The fibre metric at the canonical divisor is the residue norm.
-      This is the intrinsic characterization — no arbitrary choice. -/
-  fibScale_omega : ∀ P, dd.isPoint P →
-    dd.fibScale S.omega P = residueNorm P
+  /-- The normalized vector belongs to `(omega tensor O(P))|P`. -/
+  fibScale_omega_add_point : ∀ P, dd.isPoint P →
+    dd.fibScale (S.omega + P) P = residueNorm P
 
-/-- The residue norm is canonical: the fibre metric at `ω` is
-    intrinsically `1` on every point. Any two residue-norm data agree. -/
-public theorem residueNorm_unique (r : ResidueNormData S dd)
+/-- Projection of the supplied normalization on the correct twisted fibre.
+This is not an existence or uniqueness theorem for actual metrics. -/
+public theorem residueNorm_omega_add_point (r : ResidueNormData S dd)
     (P : Div) (hP : dd.isPoint P) :
-    dd.fibScale S.omega P = 1 := by
-  rw [r.fibScale_omega P hP, r.residue_isometry P hP]
+    dd.fibScale (S.omega + P) P = 1 := by
+  rw [r.fibScale_omega_add_point P hP, r.residue_isometry P hP]
 
-/-- The residue normalization is a proper normalization *at the canonical
-    divisor*: it pins the Green pairing at `ω` to zero on points. This is
-    the residue-normalization content — it no longer collapses the fibre
-    metric globally, because `fibScale` depends on `D` through
-    `greenPair`. -/
-public theorem CanonicalGreenData.greenPair_omega
+/-- The two original-shape fibre factors are reciprocal, as required
+by the residue trivialization of omega(P)|P. -/
+public theorem CanonicalGreenData.fibScale_omega_mul_point
     (cg : CanonicalGreenData dd) (r : ResidueNormData S dd)
-    (P : Div) (hP : dd.isPoint P) : cg.greenPair S.omega P = 0 := by
-  have h1 := cg.fibScale_green S.omega P hP
-  have h2 := residueNorm_unique S r P hP
+    (P : Div) (hP : dd.isPoint P) :
+    dd.fibScale S.omega P * dd.fibScale P P = 1 := by
+  rw [← cg.fibScale_add S.omega P P hP]
+  exact residueNorm_omega_add_point S r P hP
+
+/-- Only the pairing with the SUM omega+P is forced to vanish. -/
+public theorem CanonicalGreenData.greenPair_omega_add_point
+    (cg : CanonicalGreenData dd) (r : ResidueNormData S dd)
+    (P : Div) (hP : dd.isPoint P) :
+    cg.greenPair (S.omega + P) P = 0 := by
+  have h1 := cg.fibScale_green (S.omega + P) P hP
+  have h2 := residueNorm_omega_add_point S r P hP
   rw [h2, ← Real.exp_zero] at h1
-  have h3 : -(cg.greenPair S.omega P) = 0 := Real.exp_injective h1.symm
+  have h3 : -(cg.greenPair (S.omega + P) P) = 0 :=
+    Real.exp_injective h1.symm
   exact neg_eq_zero.mp h3
+
+/-- Formal additive adjunction: the canonical and self terms cancel.
+Neither a zero canonical pairing nor a zero self-pairing is assumed. -/
+public theorem CanonicalGreenData.greenPair_adjunction
+    (cg : CanonicalGreenData dd) (r : ResidueNormData S dd)
+    (P : Div) (hP : dd.isPoint P) :
+    cg.greenPair S.omega P + cg.greenPair P P = 0 := by
+  rw [← cg.greenPair_add]
+  exact CanonicalGreenData.greenPair_omega_add_point S cg r P hP
+
+/-- The form of adjunction needed by the horizontal RR increment. -/
+public theorem CanonicalGreenData.greenPair_self_eq_neg_omega
+    (cg : CanonicalGreenData dd) (r : ResidueNormData S dd)
+    (P : Div) (hP : dd.isPoint P) :
+    cg.greenPair P P = -cg.greenPair S.omega P := by
+  have h := CanonicalGreenData.greenPair_adjunction S cg r P hP
+  linarith
 
 /-- Comparison with the actual determinant-cohomology line.
 
@@ -177,9 +171,8 @@ public structure DetLineComparison
       archimedean component of the actual determinant-cohomology line. -/
   comparison : ∀ B, archNorm (realize B) = sys.detScale B
 
-/-- Faltings Theorem 1, complete statement: the metric existence together
-    with the canonical-measure identification, the intrinsic residue norm,
-    and the determinant-line comparison. -/
+/-- Conditional package of the supplied formal interfaces. The historical
+name is retained; no actual geometric constructor is supplied here. -/
 public structure FaltingsTheorem1Complete
     (K : Type*) [Field K] [NumberField K] (dd : DetData Div) where
   thm1 : FaltingsTheorem1 S dd
@@ -187,22 +180,23 @@ public structure FaltingsTheorem1Complete
   residueData : ResidueNormData S dd
   comparison : DetLineComparison S K thm1.sys
 
-/-- The complete theorem projects to the abstract existence statement. -/
+/-- Project the supplied package to its abstract metric-system input. -/
 public def FaltingsTheorem1Complete.toExistence
     (K : Type*) [Field K] [NumberField K]
     (c : FaltingsTheorem1Complete S K dd) :
     FaltingsTheorem1 S dd :=
   c.thm1
 
-/-- The complete theorem determines the fibre metric at `ω` intrinsically. -/
-public theorem FaltingsTheorem1Complete.residue_at_omega
+/-- The package projects to normalization on omega(P)|P, not omega|P. -/
+public theorem FaltingsTheorem1Complete.residue_at_omega_add_point
     (K : Type*) [Field K] [NumberField K]
     (c : FaltingsTheorem1Complete S K dd)
     (P : Div) (hP : dd.isPoint P) :
-    dd.fibScale S.omega P = 1 :=
-  residueNorm_unique S c.residueData P hP
+    dd.fibScale (S.omega + P) P = 1 :=
+  residueNorm_omega_add_point S c.residueData P hP
 
-/-- The complete theorem identifies the archimedean determinant norm. -/
+/-- Project the supplied determinant-norm comparison; this does not
+construct the comparison for an actual geometric line. -/
 public theorem FaltingsTheorem1Complete.archimedean_det
     (K : Type*) [Field K] [NumberField K]
     (c : FaltingsTheorem1Complete S K dd) (B : MetrizedBundle Div) :

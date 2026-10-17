@@ -1,3 +1,13 @@
+/-!
+UNCOMPILED COMPATIBILITY UPDATE; NOT EXECUTED (2026-10-17).
+
+The residue declarations below have been updated to the corrected point-twisted
+normalization in DetCohomologyGeometric. This broader audit was not rerun.
+Only Verification/DetCohomologyGeometricResidueAudit.lean and its eight reports
+were executed for the correction. Historical output for the earlier version of
+this broader audit does not certify these updated bytes or all its imports.
+-/
+
 import RequestProject.Faltings.Calculus.DetCohomologyGeometric
 import RequestProject.Faltings.Calculus.FibreComponentGeometry
 
@@ -29,8 +39,11 @@ import RequestProject.Faltings.Calculus.FibreComponentGeometry
 #print axioms ArithCoh.Faltings.Calculus.Formal.AdmissibleTheory.adm_dual
 #print axioms ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.fibScale_eq_exp_neg
 #print axioms ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.fibScale_add
-#print axioms ArithCoh.Faltings.Calculus.Formal.residueNorm_unique
-#print axioms ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.greenPair_omega
+#print axioms ArithCoh.Faltings.Calculus.Formal.residueNorm_omega_add_point
+#print axioms ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.fibScale_omega_mul_point
+#print axioms ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.greenPair_omega_add_point
+#print axioms ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.greenPair_adjunction
+#print axioms ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.greenPair_self_eq_neg_omega
 #print axioms ArithCoh.Faltings.Calculus.Formal.FaltingsTheorem1Complete.toExistence
-#print axioms ArithCoh.Faltings.Calculus.Formal.FaltingsTheorem1Complete.residue_at_omega
+#print axioms ArithCoh.Faltings.Calculus.Formal.FaltingsTheorem1Complete.residue_at_omega_add_point
 #print axioms ArithCoh.Faltings.Calculus.Formal.FaltingsTheorem1Complete.archimedean_det

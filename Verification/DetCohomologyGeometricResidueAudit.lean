@@ -1,0 +1,10 @@
+import RequestProject.Faltings.Calculus.DetCohomologyGeometric
+
+#print axioms ArithCoh.Faltings.Calculus.Formal.residueNorm_omega_add_point
+#print axioms ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.fibScale_omega_mul_point
+#print axioms ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.greenPair_omega_add_point
+#print axioms ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.greenPair_adjunction
+#print axioms ArithCoh.Faltings.Calculus.Formal.CanonicalGreenData.greenPair_self_eq_neg_omega
+#print axioms ArithCoh.Faltings.Calculus.Formal.FaltingsTheorem1Complete.toExistence
+#print axioms ArithCoh.Faltings.Calculus.Formal.FaltingsTheorem1Complete.residue_at_omega_add_point
+#print axioms ArithCoh.Faltings.Calculus.Formal.FaltingsTheorem1Complete.archimedean_det
