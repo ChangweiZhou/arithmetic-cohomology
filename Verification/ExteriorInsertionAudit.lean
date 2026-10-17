@@ -1,0 +1,21 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ExteriorExactRows
+import RequestProject.Archimedean.ComplexPointInsertion.ExteriorContraction
+
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.exteriorMapEquiv_upperShear
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.rowExteriorOfBases_basis_independent
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.rowExteriorOfBases_section_independent
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.rowExteriorOfBases_detVector
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.rowAdaptedBasis_left
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.rowAdaptedBasis_right
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.rowExterior
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.rowExterior_eq
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.firstImageRow
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.middleImageRow
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.lastImageRow
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.topExteriorEvaluationEquiv_toLinearMap
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.topExteriorEvaluationEquiv_tmul
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.dualTensorExteriorContraction_apply
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.dualExteriorCancellation_apply
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.dualExteriorCancellation_tmul
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.fiveTermExteriorMap
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.fiveTermExteriorMap_tmul
