@@ -1,3 +1,31 @@
+## 2026-10-17 01:08 UTC: canonical global ideal base-change map checked; IsIso remains open
+
+For a genuine commutative square, the actual immersion-ideal kernels now have
+a checked global pullback map, constructed by kernel preservation and the
+pullback/pushforward adjunction. Its inclusion-normalization equation and
+uniqueness are proved. The map specializes to the original horizontal meeting
+and original full vertical fibre, with a checked native affine one-tensor
+formula on the adjoint side.
+
+This closes construction and normalization of the global map. It does not
+prove that the map is an isomorphism. Transport of the adjoint-side tensor
+formula to the restricted pullback sheaf, global IsIso, and identification of
+the original-surface Cartier positive twist remain separate open steps.
+No flatness, reducedness, local-isomorphism or desired-IsIso premise is added.
+The original full fibre is retained. Individual-component/cycle comparisons,
+actual-H0/canonical-volume obligations and full arithmetic RR remain open.
+
+One producer and its exact four-name audit passed; each audited theorem uses
+only propext, Classical.choice and Quot.sound. Four earlier failed checks and
+their source/setup evidence are preserved by hash. All 39 dependency sources
+already match this branch; no dependency or compatibility files are recopied.
+The [hostile-bisection memo](FALTINGS_HOSTILE_BISECTION_GAPS_2026-10-16.md) is
+unchanged. See the [dated scope note](Faltings/ORIGINAL_IDEAL_BASE_CHANGE_MAP_CHECKED_2026-10-17.md)
+and [compact receipt](../verification/faltings-original-ideal-base-change-map-20261017/CHECKED_RECEIPT.json).
+Earlier entries below remain chronological history.
+
+---
+
 ## 2026-10-17 00:25 UTC: checked determinant normalization and reciprocal-integral bridge
 
 Two analytic modules and their focused two-declaration audits are checked.
