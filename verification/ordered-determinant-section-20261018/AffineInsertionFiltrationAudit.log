@@ -1,0 +1,49 @@
+'ArithCoh.DRR.Divisor.restrictQuot_H1_subsingleton_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.DRR.Divisor.insertionCokernel_H1_subsingleton_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.DRR.Divisor.insertionCokernel_H1_subsingleton_over_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.DRR.Divisor.pushforwardInsertionFiltration_g_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.DRR.Divisor.pushforwardInsertionFiltration_shortExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.DRR.Divisor.pushforwardInsertionFiltration_leftIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.DRR.Divisor.pushforwardInsertionFiltration_left_locallyRankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.DRR.Divisor.insertionCokernel_H1_subsingleton_over_affine : ∀ {X D : AlgebraicGeometry.Scheme} (ι : D ⟶ X)
+  [AlgebraicGeometry.IsClosedImmersion ι]
+  [hExtX : CategoryTheory.HasExt (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat)]
+  [hExtD : CategoryTheory.HasExt (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥D) AddCommGrpCat)]
+  [hInjD : CategoryTheory.EnoughInjectives (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥D) AddCommGrpCat)]
+  (N : X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne N →
+    ∀ (π : X ⟶ D),
+      CategoryTheory.CategoryStruct.comp ι π = CategoryTheory.CategoryStruct.id D →
+        ∀ (U : D.Opens),
+          AlgebraicGeometry.IsAffineOpen U →
+            Subsingleton
+              ↑((ArithCoh.Curves.modAb
+                      (CategoryTheory.Limits.cokernel (ArithCoh.DRR.Divisor.insertionSequence ι N).f)).H'
+                  1 ((TopologicalSpace.Opens.map π.base).obj U))
+@ArithCoh.DRR.Divisor.pushforwardInsertionFiltration_shortExact : ∀ {X B : AlgebraicGeometry.Scheme} (π : X ⟶ B)
+  (s : B ⟶ X) [AlgebraicGeometry.IsClosedImmersion s],
+  CategoryTheory.CategoryStruct.comp s π = CategoryTheory.CategoryStruct.id B →
+    ∀ [hExtX : CategoryTheory.HasExt (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat)]
+      [hExtB : CategoryTheory.HasExt (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥B) AddCommGrpCat)]
+      [hInjB : CategoryTheory.EnoughInjectives (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥B) AddCommGrpCat)]
+      {N M : X.Modules},
+      ArithCoh.RelativeCanonical.LocallyRankOne N →
+        ∀ (j : N ⟶ M) [CategoryTheory.Mono j], (ArithCoh.DRR.Divisor.pushforwardInsertionFiltration π s j).ShortExact
+@ArithCoh.DRR.Divisor.pushforwardInsertionFiltration_leftIso : {X B : AlgebraicGeometry.Scheme} →
+  (π : X ⟶ B) →
+    (s : B ⟶ X) →
+      [AlgebraicGeometry.IsClosedImmersion s] →
+        CategoryTheory.CategoryStruct.comp s π = CategoryTheory.CategoryStruct.id B →
+          {N M : X.Modules} →
+            ArithCoh.RelativeCanonical.LocallyRankOne N →
+              (j : N ⟶ M) →
+                (ArithCoh.DRR.Divisor.pushforwardInsertionFiltration π s j).X₁ ≅
+                  (AlgebraicGeometry.Scheme.Modules.pullback s).obj N

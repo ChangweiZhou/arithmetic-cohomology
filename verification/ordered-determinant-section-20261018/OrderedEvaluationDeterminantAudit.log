@@ -1,0 +1,197 @@
+'ArithCoh.Archimedean.OrderedFamily.descendedAlgebraicH0_kernel_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.descendedAlgebraicH0_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedH0_smul_as_topSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedH0AlgebraicLineSectionEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedH0AlgebraicLineSectionEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedH0AlgebraicLineSectionEquiv_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedH0AlgebraicLineSectionEquiv_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedH0_complexLine_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedEvaluationExterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedEvaluationExterior_eq_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedEvaluationSourceFreeIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.descendedOrderedEvaluationExterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.globalFreeFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.descendedEvaluationSourceFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.descendedEvaluationQuotientFrames' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.descendedEvaluationCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.descendedEvaluationCover_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.descendedEvaluationCover_iSup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.descendedEvaluationQuotientFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.determinant_locallyRankOne_of_frames' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.descendedEvaluationSourceDet_locallyRankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.descendedEvaluationQuotientDet_locallyRankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedEvaluationDeterminantSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedEvaluationDeterminantSection_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Mumford.OriginalConormal.determinantLineIntrinsicExteriorIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Mumford.OriginalConormal.determinantLineChangeAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.OrderedFamily.descendedAlgebraicH0_finite : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (L : C.X.Modules),
+      ArithCoh.RelativeCanonical.LocallyRankOne L →
+        FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexFibreAlgebraicLineSection C σ L)
+@ArithCoh.Archimedean.OrderedFamily.orderedH0AlgebraicLineSectionEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (L : C.X.Modules) →
+            ↑(ArithCoh.Archimedean.OrderedFamily.orderedH0 C σ (ArithCoh.Archimedean.complexLine C σ L)) ≃ₗ[ℂ]
+              ArithCoh.Archimedean.ComplexFibreAlgebraicLineSection C σ L
+@ArithCoh.Archimedean.OrderedFamily.orderedH0_complexLine_finite : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (L : C.X.Modules),
+      ArithCoh.RelativeCanonical.LocallyRankOne L →
+        FiniteDimensional ℂ ↑(ArithCoh.Archimedean.OrderedFamily.orderedH0 C σ (ArithCoh.Archimedean.complexLine C σ L))
+@ArithCoh.Archimedean.OrderedFamily.orderedEvaluationSourceFreeIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (r : ℕ) →
+            (E : (ArithCoh.Archimedean.complexFibre C σ).Modules) →
+              [FiniteDimensional ℂ ↑(ArithCoh.Archimedean.OrderedFamily.orderedH0 C σ E)] →
+                ArithCoh.Archimedean.OrderedFamily.orderedEvaluationSource C σ r E ≅
+                  SheafOfModules.free (Fin (Module.finrank ℂ ↑(ArithCoh.Archimedean.OrderedFamily.orderedH0 C σ E)))
+@ArithCoh.Archimedean.OrderedFamily.descendedEvaluationSourceFrame : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+            (L : C.X.Modules) →
+              ArithCoh.RelativeCanonical.LocallyRankOne L →
+                ArithCoh.RelativeCanonical.ModuleRankFrameOn
+                  (ArithCoh.Archimedean.OrderedFamily.orderedEvaluationSource C σ
+                    (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L)
+                    (ArithCoh.Archimedean.complexLine C σ L))
+                  ⊤ (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L)
+@ArithCoh.Archimedean.OrderedFamily.descendedEvaluationQuotientFrames : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (L : C.X.Modules),
+      ArithCoh.RelativeCanonical.LocallyRankOne L →
+        ∀ (x : ↥(ArithCoh.Archimedean.OrderedFamily.descendedEvaluationBase C σ L)),
+          ∃ U,
+            x ∈ U ∧
+              Nonempty
+                (ArithCoh.RelativeCanonical.ModuleRankFrameOn
+                  (ArithCoh.Archimedean.OrderedFamily.orderedQuotient C σ
+                    (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L)
+                    (ArithCoh.Archimedean.complexLine C σ L))
+                  U (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L))
+@ArithCoh.Archimedean.OrderedFamily.descendedEvaluationSourceDet_locallyRankOne : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (L : C.X.Modules),
+      ArithCoh.RelativeCanonical.LocallyRankOne L →
+        ArithCoh.RelativeCanonical.LocallyRankOne
+          (AlgebraicGeometry.Scheme.Modules.det (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L)
+            (ArithCoh.Archimedean.OrderedFamily.orderedEvaluationSource C σ
+              (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L)
+              (ArithCoh.Archimedean.complexLine C σ L)))
+@ArithCoh.Archimedean.OrderedFamily.descendedEvaluationQuotientDet_locallyRankOne : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (L : C.X.Modules),
+      ArithCoh.RelativeCanonical.LocallyRankOne L →
+        ArithCoh.RelativeCanonical.LocallyRankOne
+          (AlgebraicGeometry.Scheme.Modules.det (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L)
+            (ArithCoh.Archimedean.OrderedFamily.orderedQuotient C σ
+              (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L)
+              (ArithCoh.Archimedean.complexLine C σ L)))
+@ArithCoh.Archimedean.OrderedFamily.orderedEvaluationDeterminantSection : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (L : C.X.Modules) →
+            AlgebraicGeometry.Scheme.Modules.det (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L)
+                (ArithCoh.Archimedean.OrderedFamily.orderedEvaluationSource C σ
+                  (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L)
+                  (ArithCoh.Archimedean.complexLine C σ L)) ⟶
+              AlgebraicGeometry.Scheme.Modules.det (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L)
+                (ArithCoh.Archimedean.OrderedFamily.orderedQuotient C σ
+                  (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L)
+                  (ArithCoh.Archimedean.complexLine C σ L))
+@ArithCoh.Archimedean.OrderedFamily.orderedEvaluationDeterminantSection_eq : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (L : C.X.Modules),
+  ArithCoh.Archimedean.OrderedFamily.orderedEvaluationDeterminantSection C σ L =
+    (AlgebraicGeometry.Scheme.Modules.exteriorPower (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationBase C σ L)
+          (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L)).map
+      (ArithCoh.Archimedean.OrderedFamily.orderedEvaluation C σ
+        (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L) (ArithCoh.Archimedean.complexLine C σ L))
+@ArithCoh.Mumford.OriginalConormal.determinantLineIntrinsicExteriorIso : {X : AlgebraicGeometry.Scheme} →
+  {F : X.Modules} →
+    {n : ℕ} →
+      {ι : Type} →
+        (U : ι → X.Opens) →
+          (A : (i : ι) → ArithCoh.RelativeCanonical.ModuleRankFrameOn F (U i) n) →
+            ⨆ i, U i = ⊤ →
+              ((PresheafOfModules.sheafification (CategoryTheory.CategoryStruct.id X.ringCatSheaf.val)).obj
+                  ((AlgebraicGeometry.Scheme.Modules.presheafExteriorPower X n).obj F.val) ≅
+                ArithCoh.RelativeCanonical.determinantLine U A)
+def ArithCoh.Archimedean.OrderedFamily.orderedEvaluationDeterminantSection : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (L : C.X.Modules) →
+            AlgebraicGeometry.Scheme.Modules.det (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L)
+                (ArithCoh.Archimedean.OrderedFamily.orderedEvaluationSource C σ
+                  (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L)
+                  (ArithCoh.Archimedean.complexLine C σ L)) ⟶
+              AlgebraicGeometry.Scheme.Modules.det (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L)
+                (ArithCoh.Archimedean.OrderedFamily.orderedQuotient C σ
+                  (ArithCoh.Archimedean.OrderedFamily.descendedEvaluationRank C σ L)
+                  (ArithCoh.Archimedean.complexLine C σ L)) :=
+fun {K} [Field K] [NumberField K] C σ L => ArithCoh.Archimedean.OrderedFamily.descendedOrderedEvaluationExterior C σ L

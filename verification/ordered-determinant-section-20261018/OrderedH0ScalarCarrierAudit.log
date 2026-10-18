@@ -1,0 +1,57 @@
+@orderedH0_smul_as_topSection : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : (complexFibre C σ).Modules) (a : ℂ) (s : ↑(orderedH0 C σ E)),
+  (have this := a • s;
+    this) =
+    (ConcreteCategory.hom (affineSectionScalarMap (complexFibreMap C σ) ⊤)) a •
+      have this := s;
+      this
+@orderedH0AlgebraicLineSectionEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (L : C.X.Modules) → ↑(orderedH0 C σ (complexLine C σ L)) ≃ₗ[ℂ] ComplexFibreAlgebraicLineSection C σ L
+@orderedH0AlgebraicLineSectionEquiv_apply : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (L : C.X.Modules) (s : ↑(orderedH0 C σ (complexLine C σ L))),
+  (have this := (orderedH0AlgebraicLineSectionEquiv C σ L) s;
+    this) =
+    have this := s;
+    this
+@orderedH0AlgebraicLineSectionEquiv_symm_apply : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (L : C.X.Modules) (s : ComplexFibreAlgebraicLineSection C σ L),
+  (have this := (orderedH0AlgebraicLineSectionEquiv C σ L).symm s;
+    this) =
+    have this := s;
+    this
+@orderedH0AlgebraicLineSectionEquiv_restrict : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (L : C.X.Modules) (U : (complexFibre C σ).Opens)
+  (s : ↑(orderedH0 C σ (complexLine C σ L))),
+  (ConcreteCategory.hom ((complexLine C σ L).presheaf.map (homOfLE ⋯).op))
+      ((orderedH0AlgebraicLineSectionEquiv C σ L) s) =
+    (ConcreteCategory.hom ((complexLine C σ L).presheaf.map (homOfLE ⋯).op))
+      (have this := s;
+      this)
+@orderedH0_complexLine_finite : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  SmoothOfRelativeDimension 1 (genericFibreMap C) →
+    ∀ (L : C.X.Modules), LocallyRankOne L → FiniteDimensional ℂ ↑(orderedH0 C σ (complexLine C σ L))
+'ArithCoh.Archimedean.OrderedFamily.orderedH0_smul_as_topSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedH0AlgebraicLineSectionEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedH0AlgebraicLineSectionEquiv_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedH0_complexLine_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.OrderedFamily.orderedH0AlgebraicLineSectionEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (L : C.X.Modules) → ↑(orderedH0 C σ (complexLine C σ L)) ≃ₗ[ℂ] ComplexFibreAlgebraicLineSection C σ L :=
+fun {K} [Field K] [NumberField K] C σ L =>
+  { toFun := fun s => s, map_add' := ⋯, map_smul' := ⋯, invFun := fun s => s, left_inv := ⋯, right_inv := ⋯ }

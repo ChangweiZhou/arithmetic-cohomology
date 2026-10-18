@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.OrderedFamily.DescendedAlgebraicH0Finite
+
+#check @ArithCoh.Archimedean.OrderedFamily.descendedAlgebraicH0_kernel_injective
+#check @ArithCoh.Archimedean.OrderedFamily.descendedAlgebraicH0_finite
+#print axioms ArithCoh.Archimedean.OrderedFamily.descendedAlgebraicH0_kernel_injective
+#print axioms ArithCoh.Archimedean.OrderedFamily.descendedAlgebraicH0_finite

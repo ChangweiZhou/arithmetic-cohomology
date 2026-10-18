@@ -1,0 +1,44 @@
+import RequestProject.Archimedean.OrderedFamily.OrderedEvaluationDeterminantSection
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#print axioms ArithCoh.Archimedean.OrderedFamily.descendedAlgebraicH0_kernel_injective
+#print axioms ArithCoh.Archimedean.OrderedFamily.descendedAlgebraicH0_finite
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedH0_smul_as_topSection
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedH0AlgebraicLineSectionEquiv
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedH0AlgebraicLineSectionEquiv_apply
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedH0AlgebraicLineSectionEquiv_symm_apply
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedH0AlgebraicLineSectionEquiv_restrict
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedH0_complexLine_finite
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedEvaluationExterior
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedEvaluationExterior_eq_restriction
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedEvaluationSourceFreeIso
+#print axioms ArithCoh.Archimedean.OrderedFamily.descendedOrderedEvaluationExterior
+#print axioms ArithCoh.Archimedean.OrderedFamily.globalFreeFrame
+#print axioms ArithCoh.Archimedean.OrderedFamily.descendedEvaluationSourceFrame
+#print axioms ArithCoh.Archimedean.OrderedFamily.descendedEvaluationQuotientFrames
+#print axioms ArithCoh.Archimedean.OrderedFamily.descendedEvaluationCover
+#print axioms ArithCoh.Archimedean.OrderedFamily.descendedEvaluationCover_mem
+#print axioms ArithCoh.Archimedean.OrderedFamily.descendedEvaluationCover_iSup
+#print axioms ArithCoh.Archimedean.OrderedFamily.descendedEvaluationQuotientFrame
+#print axioms ArithCoh.Archimedean.OrderedFamily.determinant_locallyRankOne_of_frames
+#print axioms ArithCoh.Archimedean.OrderedFamily.descendedEvaluationSourceDet_locallyRankOne
+#print axioms ArithCoh.Archimedean.OrderedFamily.descendedEvaluationQuotientDet_locallyRankOne
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedEvaluationDeterminantSection
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedEvaluationDeterminantSection_eq
+#print axioms ArithCoh.Mumford.OriginalConormal.determinantLineIntrinsicExteriorIso
+#print axioms ArithCoh.Mumford.OriginalConormal.determinantLineChangeAtlas
+#check @ArithCoh.Archimedean.OrderedFamily.descendedAlgebraicH0_finite
+#check @ArithCoh.Archimedean.OrderedFamily.orderedH0AlgebraicLineSectionEquiv
+#check @ArithCoh.Archimedean.OrderedFamily.orderedH0_complexLine_finite
+#check @ArithCoh.Archimedean.OrderedFamily.orderedEvaluationSourceFreeIso
+#check @ArithCoh.Archimedean.OrderedFamily.descendedEvaluationSourceFrame
+#check @ArithCoh.Archimedean.OrderedFamily.descendedEvaluationQuotientFrames
+#check @ArithCoh.Archimedean.OrderedFamily.descendedEvaluationSourceDet_locallyRankOne
+#check @ArithCoh.Archimedean.OrderedFamily.descendedEvaluationQuotientDet_locallyRankOne
+#check @ArithCoh.Archimedean.OrderedFamily.orderedEvaluationDeterminantSection
+#check @ArithCoh.Archimedean.OrderedFamily.orderedEvaluationDeterminantSection_eq
+#check @ArithCoh.Mumford.OriginalConormal.determinantLineIntrinsicExteriorIso
+#print ArithCoh.Archimedean.OrderedFamily.orderedEvaluationDeterminantSection
