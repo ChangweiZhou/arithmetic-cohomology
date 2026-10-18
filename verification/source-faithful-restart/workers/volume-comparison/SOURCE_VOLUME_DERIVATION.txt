@@ -1,0 +1,512 @@
+OBLIGATION 4: THE PARTICULAR NATIVE q-PILOT AND THE FINAL VOLUME COMPARISON
+Source-faithful restart, 2026-10-18
+
+Scope and verdict
+-----------------
+This pass uses the actual source argument, not a scalar or BPS replacement
+model. It gives a source-conditional endpoint reduction and constructs the
+actual nonarchimedean hull-approximant families used in that reduction.
+
+The fixed native q-volume is no longer an unexplained free normalization:
+III Remark3.9.4(iv)-(v), pp124-125, supplies its vertical interpretation,
+conditional on the accepted log-Kummer theorems. Nor is an independent IPL
+map needed: worker1 reconstructed the prescribed map from the actual Kummer
+conjugations. These are real corrections to earlier formulations.
+
+The decisive source application is still unverified. It must realize the
+originally marked q-pilot in the SAME synchronized, BOUNDED formal output
+that arises from actual hulls/hull-approximants. Merely constructing the
+ambient local-global cQ3 category, or its faithful forgetting functor, does
+not supply that realization or its numerical bound.
+
+This is a remaining verification obligation in this reconstruction. It is
+not a proof of an omission, contradiction, or irreparable gap in IUT.
+
+1. Genuine upstream inputs and their exact scope
+----------------------------------------------
+Fix the actual initial Theta-data of I Definition3.1 and the actual
+LGP-Gaussian log-theta-lattice of III Definition3.8(iii). Keep the original
+Theta-link from (0,0) to (1,0), its q-pilot, and its whole gluing.
+
+U1. The actual reconstruction and its Ind1-3 equivariance are supplied
+conditionally by III Theorem3.11(i)-(iii), pp153-159, and the exact preceding
+statements listed in workers/descent-ipl/SOURCE_RECONSTRUCTION.txt.
+The prescribed IPL is the composite in III Remark3.11.1(iii), pp160-161.
+Worker1's calculation uses Remark3.10.2, p152, where the relevant arrows are
+CONSTRUCTED by Kummer conjugation. It does not assume another diagram of
+unrelated maps commutes.
+
+U2. The vertical numerical interpretation of the particular native q-monoid
+comes from III Remark3.9.4(iv), p124, including its actual O_k^x x q^N and
+the normalized realified semi-simplification maps. Paragraph(v), pp124-125,
+specifies tensor-degree normalizations. III Proposition3.9(iv) and the final
+portion of Theorem3.11(ii) supply the accepted vertical log-volume
+compatibility. III Remark3.12.2(iv)-(v), pp192-195, explains its q-side use.
+These are statements about the native q-column, not horizontal preservation
+of arithmetic degree under an arbitrary Theta-link.
+
+NORMALIZATION WARNING: the q in III3.9.4(iv) is the UNDERLINED local q_v,
+the selected 2*l-th root of the original Tate parameter. It must not be
+silently replaced by the unrooted Tate parameter. The local field-degree
+weights, tensor-degree factors of3.9.4(v), procession normalization, and the
+positive determinant tensor power M remain part of the same computation.
+
+U3. III Remark3.9.5(iii)-(iv), pp128-129, defines Phi(P), Xi(P) and the hull
+of their possible regions. III3.9.5(vii), Ob3-1-1/2, pp131-133, requires
+weighted determinant powers AND division by the determinant of the
+structure sheaf; Ob3-2 defines M. Ob4, pp133-134, discusses tensor roots and
+twists; Ob5-6, pp134-135, specifies the WHOLE family and its hull.
+These normalizations cannot be replaced by a freely chosen degree map.
+
+U4. II Definition4.9(viii), p158, is the actual pilot-object definition.
+The local O^triangleright monoid generators at bad places, together with
+ALL localization maps rho_v and the global realified Frobenioid, determine
+a well-defined global pilot object up to isomorphism. This is more data
+than one abstract generator of N. It applies WITHIN the specified whole
+glued arithmetic collection; it does not identify degrees across two
+independently interpreted arithmetic holomorphic structures.
+
+No new Lean axiom represents U1-U4. They are the explicitly authorized,
+source-bound upstream inputs of this paper-level derivation. In particular
+the disputed final simultaneous-intertwining consequence of III3.9.5(ix)
+is NOT inserted as an additional accepted input.
+
+2. The precise target already bounded by the hull
+------------------------------------------------
+Let P_B be the actual whole family of possible output regions, with all
+Ind1-3 possibilities retained. Its relevant holomorphic hull is phi(P_B).
+The source uses either hulls contained in that hull, or their normalized
+determinant/hull-approximant interpretation. After the prescribed
+normalizations, the final numerical target is the lower ray
+
+    R_{<= -|log(Theta)|}.
+
+This is a statement about the arithmetic realization of the output family.
+It is NOT the assertion that the object set of an abstract cQ3 category is
+that lower ray. In cQ3, a local structure arrow is a linear FROBENIOID arrow
+modulo Aut(B_v), with its genuine base and rational-function data. It is
+not automatically a literal lattice inclusion in one global trivialization.
+The lc-gl definition also does not on its own contain a single global
+structure arrow into a fixed global determinant object.
+
+Consequently, the actual hull realization, local/global arithmetic degree
+comparison, and exact normalization must be retained when interpreting
+cQ3 numerically. One may use the source's expressly permitted restriction
+to objects arising from hull-approximants (III p141), provided the
+construction and its marking really land in that restriction.
+
+3. Genuine checked work: actual Phi(P), Xi(P)
+--------------------------------------------
+ActualHullApproximants.lean uses the ACTUAL finite nonarchimedean tensor
+packet of completions of a number field and its maximal-order integral
+structure. It constructs the least hull from the existing arithmetic
+existence theorem LocalConstruct.exists_leastHull_finite. Its log-volume is
+the actual normalized Haar componentVol, not a scalar stand-in for a pilot.
+
+It implements exactly the source definitions for an admissible region P:
+
+    Phi(P) = {H a hull | H subset phi(P), mu(P) <= mu(H)};
+    Xi(P)  = {H a hull | H subset phi(P), mu(H) = mu(P)}.
+
+The upper bound mu(H) <= mu(phi(P)) follows from actual Haar-measure
+monotonicity and the literal hull containment. The checked consequences are:
+
+  - the constructed hull contains P and is the least such hull;
+  - mu(P) <= mu(phi(P));
+  - phi(P) belongs to Phi(P), so Phi(P) is nonempty;
+  - Xi(P) is a subset of Phi(P), without assuming Xi(P) is nonempty;
+  - every Phi(P) element has log-volume between those of P and phi(P);
+  - union Phi(P) = phi(P), as in III3.9.5(iv).
+
+This covers ONE actual finite packet. It does not assert a global
+determinant realization, arbitrary whole-family admissibility, the exact
+archimedean tensor region, or q-pilot membership. Those remain separate
+application obligations; no arithmetic stand-in has been used for them.
+
+4. Why exact equality to a raw output is unnecessary
+---------------------------------------------------
+LANA_report_202607.tex lines2506-2545 proposes an eta^q = eta^anab_S target
+for a suitable S. This is a stronger witness-oriented formulation than is
+needed by III Corollary3.12(xi-f), p184. The latter expressly allows an
+approximate construction, and only concludes membership of the FIXED
+q-volume in the hull-bound lower ray.
+
+III3.9.5(v)-(vi), pp129-130, also treats formal inverse systems, including
+formally empty intersections, in the quotient. These cannot be silently
+replaced by an actual element of an ordinary empty set. Nor may one infer
+that a raw un-hulled output has exactly the native q-degree.
+
+A literal marked q-object occurring in the bounded cQ3 realization would
+be sufficient. It is not imposed as necessary here: the source's formal
+quotient/hull-approximant realization is also allowed, with its actual
+numerical interpretation established before a lower-ray conclusion is made.
+
+5. Endpoint identification, once the ACTUAL marked realization is supplied
+-------------------------------------------------------------------------
+Suppose the preceding source construction has actually been performed on
+the original glued data through cQ3 and the synchronized q-column shifts,
+including the bounded hull realization described in section2. This
+sentence names the outstanding application to be proved; it is NOT a new
+hypothesis inserted into Lean and declared to solve the problem.
+
+The final endpoint would then follow by this source-specific chain:
+
+  E1. The original q-side whole arithmetic collection retains its local
+      monoid generators and rho_v localizations, rather than replacing
+      them with independently chosen copies.
+
+  E2. Within that q-side collection, II4.9(viii) identifies the global
+      pilot determined by those very data with the original q-pilot up to
+      isomorphism. This removes any need for a second arbitrary IPL map.
+      For a formal hull-approximant realization, this statement must be
+      interpreted in the specified formal quotient with the retained
+      marking, not promoted without proof to a literal raw-output witness.
+
+  E3. U2 and U3 compute its particular normalized numerical value as
+      -|log(q)|. The q-side O^x ambiguity is removed by hulls and the
+      choice of logarithmic conjugate by vertical log-volume compatibility,
+      exactly as III3.12.2(v), pp194-195, explains. Worker3 proves the native
+      finite-packet unit-absorption portion. This does not manufacture E1.
+
+  E4. The bounded hull realization from section2 puts that interpreted
+      value in the permitted lower ray. Membership in the lower ray is,
+      by definition, the final inequality. No additional real-number
+      arithmetic difficulty remains after E1-E3 and that realization.
+
+This is why obligation4 is NOT a demand for a new mysterious q-normalizing
+map after the complete preceding marked construction. The substantial
+unverified work is ensuring that construction has exactly E1-E3 together
+with the bounded realization; its preservation cannot be inferred from a
+common ambient category alone.
+
+6. The exact first remaining source inference
+---------------------------------------------
+The next inference to verify is:
+
+  The original fixed glued Theta/q pair, after the ACTUAL hull/determinant
+  formal quotient and the all-integer synchronized log shifts, defines a
+  marked output in the bounded hull/hull-approximant realization, whose
+  local generator and localization data are still the prescribed native
+  q-side data in its whole arithmetic collection.
+
+This is a statement about the actual image of a particular marked
+construction, not about existence of arbitrary local arrows, arbitrary
+Galois/unit actions, or two independently chosen q maps. The first further
+verification gate is therefore the MARKED ARITHMETIC REALIZATION of cQ3,
+with the log-shift synchronization, not a second numerical calibration.
+
+Exact source places claiming this inference:
+
+  - III3.9.5(ix), pp143-144: the stated closed loop up to formal quotient
+    indeterminacies, before forgetting units/Galois groups;
+  - III Corollary3.12(xi-d)-(xi-f), pp183-184: passage from linked
+    possibilities to construction/approximation of the fixed input volume;
+  - III3.12.2(ii), (eitw)-(fitw), pp188-189: the displayed AND relation is
+    claimed to descend through the specific subquotient operations;
+  - March2024 Stp7-8, pp151-154: refined labels, all-integer translation,
+    synchronized monodromy indeterminacies and passage to volume;
+  - March2024 FxGl/NoCmpIss/Englf, pp155-156: the original glued segment
+    remains fixed while the Theta-side possibilities enlarge to engulf q.
+
+The March explanation supplies an intended argument for this inference,
+not an admission of a missing theorem. Taking that very final consequence
+as an additional hypothesis would not independently verify it. Conversely,
+our not yet completing its marked arithmetic realization is not evidence
+that no such realization can be built.
+
+7. What changed relative to earlier critical-path language
+---------------------------------------------------------
+  - Native q-volume interpretation has an exact upstream source and cannot
+    be dismissed as arbitrary scalar rescaling.
+  - IPL coherence of the prescribed un-hulled path is obtained by actual
+    Kummer conjugation; no unrelated map-comparison gate is introduced.
+  - Exact raw-output equality is not required.
+  - cQ3's category by itself is NOT a numerical downset.
+  - The remaining test is whether the marked whole construction lands in
+    the actual BOUNDED realization after synchronization, with its native
+    q data. This combines the arithmetic parts of obligations2-3 with the
+    endpoint of obligation4; it is not four independent conjectural gaps.
+
+8. Verification and limits
+--------------------------
+The adjacent verify.py reproduces only this worker's scoped Lean module
+and axiom audit, records hashes of sources and source PDFs, and checks for
+unproved declarations. It does not run lake build or certify full IUT.
+The source-first endpoint argument above is conditional PAPER reasoning,
+not a kernel-checked instance of the actual IUT multiradial algorithm.
+
+Complete relevant pages visually inspected in this pass: III pp124-125,
+141-144,183-184,188-189; II p158; March pp153-156. Complete text also read:
+III pp128-135,192-195 and March pp150-156. Temporary page renders are
+removed after inspection; the original source PDFs remain unchanged.
+
+
+8. Arithmetic determinant/Haar bridge and exact integration boundary
+--------------------------------------------------------------------
+The continued implementation now proves the actual p-adic Haar modulus
+from the closed integral ball, the p-scaling theorem, and the valuation
+decomposition a=u*p^n. It then proves the actual finite-dimensional formula
+
+    map(f, mu) = |det(f)^(-1)|_p * mu
+
+for a Q_p-linear endomorphism with nonzero determinant, first on diagonal
+matrices and transvections, then by matrix factorization and an actual
+finite-dimensional basis. These are ordinary arithmetic statements about
+Q_p and Haar measures. They do not interpret a prime-strip or q-pilot as a
+scalar model.
+
+ActualHullDeterminantVolume.lean applies this formula to multiplication
+by a unit a of the EXISTING number-field tensor packet T. The determinant
+is the actual Algebra.norm(Q_p,a). For the maximal order I it derives
+
+    mu(a I) = |Norm(T/Q_p,a)|_p * mu(I),
+    componentVol(a I) = log |Norm(T/Q_p,a)|_p / [T:Q_p].
+
+Thus the maximal-order denominator is preserved until it cancels by its
+proved positive finite Haar measure. This is an arithmetic proof of the
+normalization, not an assumption identifying a desired q-degree. The same
+formula computes the volume of the constructed least hull and explicitly
+bounds every actual Phi(P) approximant by its determinant-logarithmic
+volume. Worker2 separately retains the actual determinant lattice and its
+baseline, constructs the selected completion F0 action and its genuine
+ring-of-integers lattice, and proves norm transitivity; the actual tower
+norm identity relates that relative determinant to this absolute formula.
+The top exterior determinant fractional-ideal construction, exact weights,
+common M, and root twists are still being completed by that worker.
+
+This does NOT assert a numerical measure for a formally empty intersection
+in the source's formal inverse systems. The source's formal quotient and
+its interpretation must be constructed before it can be used there. It
+also does not assert the archimedean or weighted global packet assembly.
+
+The ARITHMETIC collection type originally uninstantiated in this pass was
+
+    SourceFrobenioidFormalQuotient.DecoratedCollections
+      P B realify localize.
+
+Its general definition requires local presentations
+P_v : L_v -> Elem(Phi_v), the genuine normalized determinant objects B_v,
+local realification functors L_v -> R_v, and global localization functors
+G -> R_v. A collection then contains one genuine global object, all local
+structure-orbit objects, and ALL isomorphisms rho_v between their images.
+
+The upstream global realified arithmetic category already exists:
+Iut/Frobenioid/Global.lean, GlobalRealified K, with ArithDiv, actual
+principal divisors, the product-formula degree, and ofBundle. Its Pt base
+is the explicit source-sanctioned trivial-Galois base of IUT I Example3.5,
+not an excuse for erasing the local Galois base. Root is porting this
+mathematical body for the matching primary cache. The remaining claim is
+therefore NOT that no global arithmetic category exists anywhere.
+
+An actual nonarchimedean instance is NOW CONSTRUCTED in section11 below,
+including all localization isomorphisms. The following source-specific
+connections remain, rather than an absence of the arithmetic category:
+
+  (a) integration of the prescribed q-split local categories on the
+      actual Galois/finite-extension base. The actual ordinary local
+      Galois categories and the CORRECT fixed-prequotient own-torsion
+      quotient now exist. ActualLocalRealification additionally supplies
+      their same-base FrdI realification (see section10 below). Their
+      source-specific q-split/hull-determinant use is still to be assembled;
+  (b) B_v as the prescribed selected-field, weighted, common-M determinant
+      of the actual hull, divided by the determinant of its structure
+      sheaf, with the specified tensor-root/twist interpretation;
+  (c) identification of the PARTICULAR original global q-pilot and its
+      q-root markings under the native localization functors. The native
+      p-generator law and its actual completion-degree/ramification scale
+      are NOW PROVED in ActualNativeLocalization (section11). That does
+      not by itself prove the complete original q-pilot localization law,
+      whose source weights and2*l-th-root data must be kept together.
+
+The arithmetic hull and norm/measure results advance (b), root's actual
+finite-field embedding system advances (a), and worker3's genuine native
+q-root monoid supplies part of (c). None is replaced by a toy structure.
+Once these are assembled, one can state and test the source's marked
+formal-output preservation and all-integer synchronization on the SAME
+objects. At present the immediate obstruction is unfinished foundational
+construction/instantiation. No failed mathematical implication has been
+proved by finding that this infrastructure is unfinished.
+
+
+9. Scoped verification and artifact interpretation
+-------------------------------------------------
+The actual scoped command from the project directory is
+
+  python3 verification/source-faithful-restart/workers/volume-comparison/verify.py --reuse-compiled
+
+The three new source modules were compiled individually, in dependency
+order, with matching primary Mathlib, LEAN_NUM_THREADS=2, the worker
+directory in LEAN_PATH, relaxedAutoImplicit=false, and warn.sorry=true.
+The command above reuses those unchanged standalone compilations and
+freshly runs both unique audit modules. Omit --reuse-compiled to reproduce
+all scoped compilations. The driver never invokes lake build.
+
+verification-result.json records exact Lean commands, source and olean
+hashes, Mathlib/toolchain identity, the recursive actual Iut arithmetic
+source closure, paper hashes, the report hash, and the audited axioms.
+The expected audit is30 declarations:12 actual Phi/Xi lemmas and18
+scalar/matrix/tensor determinant-volume lemmas. Only propext,
+Classical.choice, and Quot.sound are allowed. The driver rejects custom
+axioms, opaque declarations, sorry, and admit in owned Lean source.
+
+A successful scoped check establishes these bounded arithmetic results.
+It does not mark obligation4 or Corollary3.12 complete, and it does not
+justify a full project build under the user's stated success condition.
+
+
+10. Continued construction: actual local realification (supersedes the
+    previously unbuilt ordinary local realification part of section8)
+---------------------------------------------------------------------
+FrdI Proposition5.3, p103, has been read in text and as a complete rendered
+page. Its realification retains the base category, realifies the divisor
+monoid, and uses the REAL SPAN of the actual principal-divisor image for
+rational functions. This is the exact operation now implemented.
+
+ActualLocalRealification.lean compiles the genuine model realification
+functor on the SAME OrbitObj(Gal(PadicAlgCl p/K)) base. Every open subgroup
+and base arrow remains literally the same; Frobenius degree is retained.
+A rational function maps by its actual principal divisor. Its B/divB API
+also applies to the correct objectwise roots-of-unity quotient.
+
+ActualLocalPrincipalSpan.lean proves, rather than assumes, that the actual
+rational prime p has ord(p)=1, is fixed by every genuine G_K automorphism,
+and occurs in EVERY fixed PREQUOTIENT bGal stage. The real span of the
+actual principal-divisor image therefore equals R at every stage. This
+justifies the target real rational-function coordinate for the arithmetic
+instance; no q-pilot numerical calibration was introduced.
+
+Worker3's ActualGaloisMuFrobenioid constructs each fixed PREQUOTIENT
+rational-function group modulo its OWN full torsion, and descends its
+actual divisor. ActualLocalMuRealification.lean compiles the exact triangle
+
+    actualQuotientFunctor ; muRealify = actualRealify.
+
+The equality is definitional. The actual p class has divisor1 and remains
+nonzero after this quotient, and its actual principal-divisor span remains
+R at every H. There is no substitution of invariants of an ambient torsion
+quotient for the quotient of fixed prequotient invariants.
+
+ActualGlobalLocalCoordinate.lean compiles a genuine functor from the actual
+GlobalRealified(F) to this actual local realification, landing at the top
+object of the FULL Galois orbit base. Both arithmetic-divisor and rational
+function coordinates are the actual finite-place coordinate multiplied by
+an EXPLICIT positive factor c; Frobenius degree is retained.
+
+This parameterized functor is NOT asserted to be the native rho_v for an
+arbitrary c. IUT I Example3.5(i), p84, prescribes the factor involving
+1/[K_v:(F_mod)_v], and the conversion from discrete ord_w (ord_w(p)=e_w)
+to spectral p-adic ord (ord(p)=1) is also required. Their derivation and
+matching completion-field specialization have NOW BEEN COMPLETED for the
+native p-generator law in section11 below. The original q-pilot equality
+remains separate; d and2*l cannot be absorbed into one another.
+
+All four new source modules compile separately with the matching cache.
+verify-local-realification.py freshly audits23 declarations and binds the
+complete non-Mathlib imported source closure. Its result is stored in
+local-realification-result.json, separately from the earlier30-declaration
+determinant/Haar audit. These constructions provide real type inputs for
+cQ3; they do not assert the weighted global B_v, original rho_v marking,
+or the final synchronized bounded-realization theorem.
+
+
+11. Native rho and an ACTUAL nonarchimedean DecoratedCollections object
+--------------------------------------------------------------------
+ActualNativeLocalization.lean now derives the scale from genuine data:
+
+    c_w = 1 / ([L_z:F_w] * e_w).
+
+The degree is root's actual completionAlgebra/localDegree, not a free
+number. The actual principal residue characteristic has discrete divisor
+coefficient e_w, proved with valued_residueChar and the actual principal
+Arakelov bundle. Positivity of d and e proves c_w>0. The source assignment
+
+    log_mod(p) -> (1/d) log_Phi(p)
+
+is checked both on the supported p-divisor and on the ACTUAL principal
+divisor at w; the local log_Phi(p)=1 was already proved from the spectral
+norm. This source assignment determines c_w uniquely. The resulting
+nativeLocalize functor uses the actual completionImage(prime,z). Its
+12-declaration scoped audit passed with only standard Lean axioms.
+
+This is the p-generator normalization of IUT I Example3.5(i), p84 (full
+text and rendered page inspected), not the full original q-pilot equality.
+The latter must jointly account for the source root parameter2*l, the
+upstairs local field and the global degree weights. No missing factor is
+absorbed by definition into q.
+
+ActualNonarchGlobalCollection.lean now COMPILES an arithmetic instance of
+
+    DecoratedCollections presentation muObject realification localization.
+
+The data are actual number fields L/F, actual chosen places z(w) over every
+finite w, actual ordinary PAdicGalois.FrobPf determinant objects B_w at
+the top orbit, and finite support of THEIR actual divisor coordinates.
+The chosen-place residue-characteristic equality is derived from the
+genuine lies-over relation. B_w is mapped by actualQuotientFunctor;
+Object.target retains its entire Aut(B_w) structure orbit. The one global
+object is explicitly constructed in GlobalRealified(F), with
+
+    alpha_w = (muObject(B_w)).alpha / c_w,   alpha_infinity = 0.
+
+Finite support constructs its actual Finsupp arithmetic divisor. For EVERY
+w, multiplication by the proved nonzero c_w recovers the exact actual
+local divisor. Equality of base and realified alpha constructs the actual
+localization isomorphism via eqToIso. No rho compatibility/isomorphism is
+a new input hypothesis, and no local object is replaced by a scalar model.
+
+The available worker2 determinantObject families are literal admissible
+inputs with top base by reflexivity. Source weights/common global M,
+formal roots and archimedean members still have to provide THEIR prescribed
+family and identify it with the actual multiradial construction. This
+constructor handles a restricted nonarchimedean family with arch0; it does
+not assert arbitrary global Xi/hull-approximant assembly.
+
+Most importantly, producing this genuine glued object does NOT prove that
+the original q GLOBAL object, with original localizations, occurs in the
+particular bounded Theta-derived all-integer log/Ind1-3 formal family.
+Worker3's MARKED_ALL_LOG_BRIDGE.txt states that exact remaining source
+application, allowing the approximation authorized by xi-f. Existence of
+our glued object is real progress on its input types, not a replacement
+for source-family membership or the final inequality.
+
+The nonarch collection's unique11-declaration audit has now PASSED. Together
+with the12 native-localization declarations, this continuation adds23
+audited arithmetic declarations using only propext, Classical.choice, and
+Quot.sound. Exact successful commands, current source/olean hashes and
+input-kernel bindings are in native-localization-result.json and
+nonarch-collection-result.json. No older checks or whole-project build
+were repeated for this continuation.
+
+12. Genuine archimedean arithmetic and all-place integration (new bounded pass)
+
+ActualArchimedeanCAF.lean (44 declarations), ActualArchDeterminantMetric.lean
+(14), ActualArchGlobalLocalization.lean (34) compiled. Fresh unique
+ActualArchIntegrationAudit checked all92 with only propext/Classical.choice/
+Quot.sound. No sorry/admit/opaque/customaxiom declarations; no whole build.
+Previous30+23+12+11 scoped audit evidence is preserved:168 owned audited
+declarations total. Exact commands, source/kernel hashes and environment
+bindings: arch-integration-result.json. Executed verification command:
+  python3 verification/source-faithful-restart/workers/volume-comparison/verify-arch-integration.py
+
+Strongest actual endpoint is ActualArchGlobalLocalization.determinantCollection:
+actual nonarch local mu Frobenioids and actual complex TOP EXTERIOR determinant
+objects are glued across ALL finite/infinite places into one actual
+GlobalRealified F object with every localization isomorphism PROVED.
+Arch coordinates are supplied by true determinant metrics and need not vanish.
+Native arch degree is finrank_(actual v.Completion) C through the genuine
+completion embedding; actual completion isomorphisms derive cases2/1.
+The actual complex exp covering/deck lattice, radius-pi log-shell surjection
+onto the actual circle, full4sign exponential squares and XOR composition,
+own-prequotient full-mu unit-image kernel and realification triangle all check.
+Actual determinant line is its true exterior power; real Haar uses
+det_R=norm(det_C)^2, with no volume calibration hypothesis.
+
+This is an arithmetic gluing CONSTRUCTOR, not an identification with the
+source's unprovided original globally glued Theta/hull/approximant family.
+Actual D_v Aut-holomorphic/cuspidal CAF reconstruction and co-holomorphicization
+remain unconstructed. Even taking those upstream statements as accepted,
+actual source tensor/hull/determinant maps, weights/common M/root twists,
+original whole global gluing and all-log/Ind synchronized marked realization
+still need to instantiate the checked arithmetic operations. No q-volume
+membership/comparison hypothesis was added. Full Corollary3.12 remains open.
+Exact source boundary: ARCH_INTEGRATION_RESULT.txt.

@@ -1,0 +1,59 @@
+{
+  "scope": "3 general categorical source constructions; no arithmetic APT/IPL/SHE instance, Corollary 3.12, or full IUT build",
+  "baseline_verification_sha256": "e344f6a119a6daee32bdd6e7f4a841e113cc4d089ec41927e38d6dace5a7d1f3",
+  "baseline_sources_unchanged": true,
+  "lean_toolchain": "leanprover/lean4:v4.32.0",
+  "records": [
+    {
+      "module": "SourceFunctorialDescent",
+      "exit_code": 0,
+      "log": "SourceFunctorialDescent.log",
+      "source_sha256": "8ac1d75d5a991e813788d8bee7aaaaca648417fd4ceb0ceeb65e7c5d816cde89"
+    },
+    {
+      "module": "SourceFunctorialDescentAudit",
+      "exit_code": 0,
+      "log": "SourceFunctorialDescentAudit.log",
+      "audited_declarations": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "SourceLocalGlobalCollections",
+      "exit_code": 0,
+      "log": "SourceLocalGlobalCollections.log",
+      "source_sha256": "60a155ab35a95ee27e3dc405522c9bdee5b151bcf00bbe4ece366e68e4f0a281"
+    },
+    {
+      "module": "SourceLocalGlobalCollectionsAudit",
+      "exit_code": 0,
+      "log": "SourceLocalGlobalCollectionsAudit.log",
+      "audited_declarations": 13,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "SourceIPLPath",
+      "exit_code": 0,
+      "log": "SourceIPLPath.log",
+      "source_sha256": "3e628b96b5005b357fb99721e90539efbd6eb80277f12050e387435a1f7ad22b"
+    },
+    {
+      "module": "SourceIPLPathAudit",
+      "exit_code": 0,
+      "log": "SourceIPLPathAudit.log",
+      "audited_declarations": 5,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}

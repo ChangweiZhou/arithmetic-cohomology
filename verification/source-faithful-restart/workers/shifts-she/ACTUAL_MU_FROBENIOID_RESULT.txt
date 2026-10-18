@@ -1,0 +1,50 @@
+ACTUAL OBJECTWISE MU LOCAL FROBENIOID — CHECKED CONSTRUCTION
+2026-10-18
+
+Source: IUT II Definition 4.9(i),(iii),(iv), the image-of-prequotient-invariants
+rule, and the genuine Galois local model of FrdII Example 1.1. This is an
+arithmetic categorical prerequisite, not a Corollary 3.12 proof.
+
+ActualGaloisMuFrobenioid.lean has compiled cleanly. All29 named declarations
+passed axiom audit (mu-frobenioid-verification-result.json), using only
+propext, Classical.choice and Quot.sound. No new axioms/sorry/admit.
+
+INPUTS ACTUALLY RETAINED
+The actual base category is OrbitObj(GK), where GK is the actual absolute
+Galois group PadicAlgCl(p) ≃ₐ[K] PadicAlgCl(p), with its Krull topology.
+The rational functions BEFORE quotient are the actual H-fixed prequotient
+field-unit groups, filtered by ord membership in the chosen actual real
+value subgroup Gamma. The native divisor is ord=-log_p(norm).
+
+CONSTRUCTED
+1. At EACH actual orbit object A, quotient B(A) by its OWN full torsion.
+   Pullbacks are induced by actual prequotient pullbacks; they are injective,
+   bijective for FSM arrows, and obey identity and composition.
+2. Native real divisor kills torsion and hence descends, preserving values.
+3. The image of prequotient fixed units equals the descended divisor kernel.
+4. The own-stage quotient injects into the ambient quotient as the IMAGE of
+   prequotient invariant functions. No equality with postquotient invariants
+   is assumed or asserted.
+5. The source Model construction gives the actual local mu Frobenioid.
+   The quotientFunctor retains each actual base object, base arrow, divisor
+   object, Frobenius degree and zero divisor; only u is sent to its own-stage
+   mu class.
+
+CROSS-WORKER INTEGRATION
+Worker volume-comparison has instantiated this construction in
+ActualLocalMuRealification.lean: canonical local realification factors
+exactly through the own-stage mu quotient. Its actual p function survives
+with divisor1 at every orbit object, so actual principal-divisor span is R.
+See that worker's own audit for its declarations. Those results are not
+counted as part of this worker's29-declaration module.
+
+REMAINING
+The genuine normalized q-root marking is NOW connected to its actual orbit
+function, pilot/divisor object and effective endomorphism; its own mu split
+q monoid and local marked natural diagram are also checked and audited.
+See ACTUAL_LOCAL_Q_FROBENIOID_RESULT.txt and consolidated200-declaration record.
+The global native marked cQ3 realization and its prescribed localizations,
+the full refined HDD labels, and synchronization across ALL genuine log
+shifts still require construction/application of exact upstream statements.
+Nothing here proves simultaneous bounded q interpretation, SHE, Cor3.12
+or ABC. Galois transport, including integer iterates, is not a log-link.

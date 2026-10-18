@@ -1,0 +1,59 @@
+ORIGINAL WEIGHTED COFINITE SUPPORT: COMPILE AND SCOPED AXIOM AUDIT PASS
+
+Application source:
+  ../descent-ipl/ActualInitialThetaWeightedCofinite.lean
+
+This bounded pass corrects/exports the assigned original-data application,
+not the full Corollary3.12 route. It supplies seven checked theorems:
+  normalizedIdeal_one
+  coefficient_norm_one
+  originalBlock_norm
+  originalWeighted_norm
+  originalWeighted_divisor_zero
+  allFinite_divisor_zero
+  allFinite_support
+plus the actual selected-completion residue-characteristic instance.
+
+The proof follows the original actual objects:
+1. At odd unramified places, the literal source p*^-1 log image of FULL
+   fixed-prequotient units equals the true completion integer ring. This is
+   proved in ActualNativeUnramifiedLogShell, using NativeLogarithm's pinned
+   series and actual finite-residue prime-to-p principal-unit reduction.
+2. ActualInitialThetaWeightedGoodHull derives the least Gaussian/full-Ind2
+   hull = maximal order, retaining every original root choice.
+3. An unchanged integral hull gives normalized relative determinant ideal1.
+   Fractional ideal equality yields a TRUE selected-completion integer unit.
+4. ActualInitialThetaWeightedIntegralNorm maps integral elements into the
+   closure spectral unit ball. Applying this to a unit and its inverse gives
+   norm1; no residue-cardinality/spectral numeric isometry is asserted.
+5. Every original block coefficient has norm1; the exact original integer-
+   weighted product has norm1, hence its native divisor is0.
+6. The original all-prime family is supported on the actual finite bad,
+   ramified and characteristic2 exception set. No finite-support premise is
+   added and no primes are filled by zero as a construction shortcut.
+
+Retained explicit inputs:
+  original InitialThetaData, TwoTorsionRational, GaussianLabel;
+  QPilotInputs (finite bad locus and positive residue degrees);
+  NativeLogarithm at every rational prime, the already identified genuine
+  upstream native-log analytic/reconstruction input.
+No new upstream assumption, shell equality assumption, hull triviality
+assumption, support assumption, or target comparison is introduced here.
+
+Edits to delegated source are only explicit parameter inclusion of QI/hp,
+the native residue-characteristic Fact, and formatting. Earlier supporting
+IntegralNorm correction preserves its concrete arithmetic statement.
+
+OUT OF SCOPE / STILL UNPROVED:
+  complete original Kummer/Ind1/noninvertible-Ind3/all-integer source family;
+  application to original retained horizontal Lambda and refined labels;
+  source-prescribed original marked q family membership/approximation;
+  final Corollary3.12 comparison and ABC.
+This gives finite support of the original Gaussian/Ind2 weighted subfamily,
+not finite support/compatibility of the still-unimplemented entire R_LGP.
+No full lake build is run.
+
+Verification: CLI export exit0 with empty compiler log; fresh audit8 entries
+(7theorems+native prime instance) all depend only on propext, Classical.choice
+and Quot.sound. Hash-bound record: ActualNativeWeightedCofiniteVerification.json.
+No own Lean/LSP process remains running.

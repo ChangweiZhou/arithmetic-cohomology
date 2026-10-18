@@ -1,0 +1,547 @@
+{
+  "completed_at": "2026-10-18T19:20:10.814766+00:00",
+  "scope": "Actual same-base local realification and correct fixed-stage-mu commuting triangle; explicitly parameterized global coordinate functor, not yet native rho_v normalization or marked cQ3 realization",
+  "records": [
+    {
+      "module": "ActualLocalRealification",
+      "source_sha256": "f7f1aada6c2d4f725fb5dce9178dd8e66fc6cbc4eab41d01f955ea9ff0cdca48",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison",
+        "-DrelaxedAutoImplicit=false",
+        "-Dwarn.sorry=true",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualLocalRealification.lean",
+        "-o",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualLocalRealification.olean"
+      ],
+      "reused_prior_scoped_compilation": true,
+      "reused_just_completed_axiom_audit": false,
+      "exit_code": 0,
+      "olean_sha256": "129a80d1e2088236d2364f54d0c57f717afec2a35843536a14deb8a4ba2c5834"
+    },
+    {
+      "module": "ActualLocalPrincipalSpan",
+      "source_sha256": "b9183a4fc11f6193da569ac4e1c4aaeae261c08d8fadb7653b4501647dc50e37",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison",
+        "-DrelaxedAutoImplicit=false",
+        "-Dwarn.sorry=true",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualLocalPrincipalSpan.lean",
+        "-o",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualLocalPrincipalSpan.olean"
+      ],
+      "reused_prior_scoped_compilation": true,
+      "reused_just_completed_axiom_audit": false,
+      "exit_code": 0,
+      "olean_sha256": "be0d7575236231b9cf5c8f3e6f58b4fea9411d152ae6511393c23278d6779d59"
+    },
+    {
+      "module": "ActualGlobalLocalCoordinate",
+      "source_sha256": "154aafd59f5f3c21d77e5b63968af536f4306abc60907b08add07b3a6b25fba0",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison",
+        "-DrelaxedAutoImplicit=false",
+        "-Dwarn.sorry=true",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualGlobalLocalCoordinate.lean",
+        "-o",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualGlobalLocalCoordinate.olean"
+      ],
+      "reused_prior_scoped_compilation": true,
+      "reused_just_completed_axiom_audit": false,
+      "exit_code": 0,
+      "olean_sha256": "4210d3f19f4662aa450440e839d96f9ddad26424eb26d22864a8ddeb7acc91ce"
+    },
+    {
+      "module": "ActualLocalMuRealification",
+      "source_sha256": "33f3d47a4ce6f390af495c3e1661d29cadcc43980000bfafdfab99d57ef17151",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison",
+        "-DrelaxedAutoImplicit=false",
+        "-Dwarn.sorry=true",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualLocalMuRealification.lean",
+        "-o",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualLocalMuRealification.olean"
+      ],
+      "reused_prior_scoped_compilation": true,
+      "reused_just_completed_axiom_audit": false,
+      "exit_code": 0,
+      "olean_sha256": "4e8c71c72ad831b1856ef39b02494edc306a9bcc0688ab1b8a0d483e33aaf31c"
+    },
+    {
+      "module": "ActualLocalRealificationAudit",
+      "source_sha256": "6ac848fbaa32d7f29d1e8329eb300faba7e855d04344bd510ee2a5d83a52fd62",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison",
+        "-DrelaxedAutoImplicit=false",
+        "-Dwarn.sorry=true",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualLocalRealificationAudit.lean"
+      ],
+      "reused_prior_scoped_compilation": false,
+      "reused_just_completed_axiom_audit": true,
+      "exit_code": 0
+    }
+  ],
+  "audited_declarations": 23,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_bindings": {
+    "ActualLocalRealificationAudit": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualLocalRealificationAudit.lean",
+      "source_sha256": "6ac848fbaa32d7f29d1e8329eb300faba7e855d04344bd510ee2a5d83a52fd62"
+    },
+    "ActualGlobalLocalCoordinate": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualGlobalLocalCoordinate.lean",
+      "source_sha256": "154aafd59f5f3c21d77e5b63968af536f4306abc60907b08add07b3a6b25fba0"
+    },
+    "ActualGlobalRealified": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/ActualGlobalRealified.lean",
+      "source_sha256": "bbedadc6029393f4ed779940c82c0043a41804dcaa82a8464294de6707e90e31"
+    },
+    "ActualArithmeticFractionalIdeal": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/ActualArithmeticFractionalIdeal.lean",
+      "source_sha256": "e08a4ee875c41e0232e44079281809ab0a0e41bec479b4c726192d731269f656"
+    },
+    "ActualArithmeticLineBundle": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/ActualArithmeticLineBundle.lean",
+      "source_sha256": "d5796103c302e308ac5ab9393d71a6b3eb9a64bff5bf6418f6ec887f12d4be73"
+    },
+    "Iut.Concrete.LocalConstruct.Integral": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Concrete/LocalConstruct/Integral.lean",
+      "source_sha256": "4d4565975ce446d1f15ac4893ff8535449011e0ec7728ea40a98b0d60a60bd6a"
+    },
+    "Iut.Concrete.LocalConstruct.Packet": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Concrete/LocalConstruct/Packet.lean",
+      "source_sha256": "192bedd1d56d25d49df5e410bac3e53f813a3b84e77c3c0174c4eb6fe5f47b1b"
+    },
+    "Iut.Concrete.LocalTheory": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Concrete/LocalTheory.lean",
+      "source_sha256": "e3e4c9db67a8e69f6a0e818f6d503f785a7c4f2b4a210853c01c7922de109403"
+    },
+    "Iut.Cor312.Statement": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/Statement.lean",
+      "source_sha256": "26ae504b38e02d3df5626b2af5850f118a089f176cad9e35b78fc6a96703e44e"
+    },
+    "Iut.Cor312.RightHandSide": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/RightHandSide.lean",
+      "source_sha256": "3bb1a972b8b3d20c06b25a5729507f1317e4d700115642a009224b9618a6a82a"
+    },
+    "Iut.Cor312.LogVolume": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/LogVolume.lean",
+      "source_sha256": "79f0f12f1c82d6a0b6b83a42197527542fa946e9a5bb8dd4fd3572fd88edaf15"
+    },
+    "Iut.Cor312.Container": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/Container.lean",
+      "source_sha256": "218a9a5afecf007f13119537c8e8826eba47958d923682d1c91befca8003ab3a"
+    },
+    "Iut.Cor312.PacketPresentation": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/PacketPresentation.lean",
+      "source_sha256": "acb70ab583caca3ff85064bb8dc3b23991150937356df2e545b73213609e8972"
+    },
+    "Iut.Cor312.RationalPlace": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/RationalPlace.lean",
+      "source_sha256": "1aa27b7930fda145d566b3b34780d3b2e9ff8cac8db79ab0e284c209ff1b4af3"
+    },
+    "Iut.Cor312.Procession": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/Procession.lean",
+      "source_sha256": "9a69b33a65a6754617b11f612531b048594a5c74da1edd344c14828ad7bb52f4"
+    },
+    "Iut.Cor312.ContainerHull": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/ContainerHull.lean",
+      "source_sha256": "fe449dedeab6c33724f362f4c34e58a2dd07295e652f1ab8136116cb43cf5467"
+    },
+    "Iut.Cor312.HolomorphicHull": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/HolomorphicHull.lean",
+      "source_sha256": "a35b4af42da5a643992551c94a7681962d3f504c5d8380e9d2df1dcf45547fde"
+    },
+    "Iut.Cor312.ThetaData.Basic": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/ThetaData/Basic.lean",
+      "source_sha256": "4bac6a309ec34b41a2cc4c5c0148c5a463c0a8b4bcd01a6c4726f1854d683563"
+    },
+    "Iut.Cor312.ThetaData.TateFamily": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/ThetaData/TateFamily.lean",
+      "source_sha256": "373a7a1e2a874cc4ee070da81fa748c45226e255894f13c6a33f82bcc57f4af1"
+    },
+    "Iut.Cor312.ThetaData.AdmissiblePrime": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/ThetaData/AdmissiblePrime.lean",
+      "source_sha256": "964a1edc1a7e46101e00b60d34920007542c76c6cdee52516e0ae26e0a6e5e59"
+    },
+    "TateCurvesTheta": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta.lean",
+      "source_sha256": "140aa20e7856fe319acc1f17128e5fd07e3fcf23366f9a1028ce14565829fd2e"
+    },
+    "TateCurvesTheta.Uniformization": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Uniformization.lean",
+      "source_sha256": "5fd28383989adb59d5d5c5318c1a8e8528e2f3578caf5770d8f6fe0c36328469"
+    },
+    "TateCurvesTheta.AnalyticQuotient": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/AnalyticQuotient.lean",
+      "source_sha256": "0ad5914f2175b1ad53701c3d44a55167588c1f17c71c49ecc4bb29463efe1836"
+    },
+    "TateCurvesTheta.Theta.WeightSpace": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/WeightSpace.lean",
+      "source_sha256": "a91ffc5fc6e4801eb685416341722234207a2731029192488bb3906eeb23fbf3"
+    },
+    "TateCurvesTheta.Theta.ThetaProdGlobalLaurent": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/ThetaProdGlobalLaurent.lean",
+      "source_sha256": "a389143fc24c25d6007cdda4d9e739fa7fed07aa8d2aec98de1deb7cece1987c"
+    },
+    "TateCurvesTheta.Theta.ThetaProdLaurent": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/ThetaProdLaurent.lean",
+      "source_sha256": "1b5bc0852d3eedef99454c6202ea4f483f72cd6cfc2bc83b7442145a7b1a0681"
+    },
+    "TateCurvesTheta.Theta.Divisor": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/Divisor.lean",
+      "source_sha256": "b69a7647b9b4c2951c9d3621687d2531f0e5a9c8cb59ba076826400a08f01d8a"
+    },
+    "TateCurvesTheta.Theta.Product": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/Product.lean",
+      "source_sha256": "085d89ff57b1d4c00a5f5257d8ea1e2711a824253133b5aa73ebffa6f53c4e3e"
+    },
+    "TateCurvesTheta.Theta.Periodicity": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/Periodicity.lean",
+      "source_sha256": "2d2951d73e1bdfcfbe2e67ef4d4a926fb066583497f1d3a66a31bfe24da8d699"
+    },
+    "TateCurvesTheta.Theta.Basic": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/Basic.lean",
+      "source_sha256": "1c12ea0f3e5156cfb2972464da1f40583857d2f0be40ea1557ba54e2532bb669"
+    },
+    "TateCurvesTheta.QParameter.Basic": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/QParameter/Basic.lean",
+      "source_sha256": "5bfb31d316cb847372945449cc291a5643c85a2c7dcf47411480b9395886070d"
+    },
+    "TateCurvesTheta.Theta.Uniqueness": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/Uniqueness.lean",
+      "source_sha256": "07c23ecd48c7a0c60a891fea66a8eb55ba7ae334e7dd022852cf49904ba83bd2"
+    },
+    "TateCurvesTheta.Theta.FactorSeries": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/FactorSeries.lean",
+      "source_sha256": "2f35fd4442abdc8ced184f45dec54f7c7f6472357568a067f9cbc877cc0489ca"
+    },
+    "TateCurvesTheta.Theta.LaurentUnitSphere": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/LaurentUnitSphere.lean",
+      "source_sha256": "a5ca09745ac27cbee6928d4c89b1a5d1176152977c851fc2a93f465a48e04a83"
+    },
+    "TateCurvesTheta.Theta.LaurentSphere": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/LaurentSphere.lean",
+      "source_sha256": "5dddfac80b496fc6ba30a70cef0e09809398b587a4395cf2555051b298a47dc9"
+    },
+    "TateCurvesTheta.Theta.LaurentSphereReduce": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/LaurentSphereReduce.lean",
+      "source_sha256": "b747e7abb674330d4533371111c9bfb552ef1016ae036369ed53b5699d42ded2"
+    },
+    "TateCurvesTheta.Analysis.StrassmannSphere": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Analysis/StrassmannSphere.lean",
+      "source_sha256": "1691c899e0ef25257082c301d2c42e06c9c34e8ac06d44055e430c502a75a0cd"
+    },
+    "TateCurvesTheta.Analysis.Strassmann": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Analysis/Strassmann.lean",
+      "source_sha256": "6a7c7d7451ec3c52337dff2d5913dc300f5bbb514556a6b8653f2d297208dd73"
+    },
+    "TateCurvesTheta.Analysis.UltrametricSum": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Analysis/UltrametricSum.lean",
+      "source_sha256": "badf1289e007c79ec21e014cddddc5b27e888e0b2f105847fed4a28d429c4642"
+    },
+    "TateCurvesTheta.Analysis.MaxTerm": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Analysis/MaxTerm.lean",
+      "source_sha256": "570e1eb8c7c173c33a826f91a4b0fef757680105048358952da33a6adbeeac91"
+    },
+    "TateCurvesTheta.Theta.Durfee": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/Durfee.lean",
+      "source_sha256": "b22178dccb9cdd3ea8a317465ff5e80dc3df40c2bb738d5b830e54ec6d710ed0"
+    },
+    "TateCurvesTheta.Theta.QBinomial": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/QBinomial.lean",
+      "source_sha256": "1a1acaa5c66b3b7f5239bb4f4745fd6c874cc44b3758359123eaf628c35f24cd"
+    },
+    "TateCurvesTheta.Theta.Normalization": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/Normalization.lean",
+      "source_sha256": "1c254bc6aa797287b1efddd9eb2e5ffab8e67f28006020bcafdf93116856c677"
+    },
+    "TateCurvesTheta.Theta.TripleProduct": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/TripleProduct.lean",
+      "source_sha256": "177f793d37583ad6a757df8c8624795eeb08e725208377c6fe58fc4b18209d31"
+    },
+    "TateCurvesTheta.Theta.StrictDominant": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/StrictDominant.lean",
+      "source_sha256": "6b2409581d813a532bb7047e2765fc1c1ac09ac02dde7070c22dbae77a320c3c"
+    },
+    "TateCurvesTheta.Theta.LaurentUnique": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/LaurentUnique.lean",
+      "source_sha256": "7e0e83b37c13b1a5f944331c53d23b87d282f42389a7f3cc0ec151f222cf9680"
+    },
+    "TateCurvesTheta.Theta.SeriesZero": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/SeriesZero.lean",
+      "source_sha256": "f02386042890d0067509ae4bf2b9c974d12c4847a6f0e166c25757fd31a9b6e2"
+    },
+    "TateCurvesTheta.Theta.RatioAnnulus": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/RatioAnnulus.lean",
+      "source_sha256": "753c3c98745a1c044ec9d425a1f096f19af985c6d937fa3a9e04345689dcf995"
+    },
+    "TateCurvesTheta.Theta.FactorReciprocal": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/FactorReciprocal.lean",
+      "source_sha256": "6624d85fea2d61e8b36665c1e3ab46b6856e503625cca1f85f34f80f58c60296"
+    },
+    "TateCurvesTheta.Theta.PuncturedProduct": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/PuncturedProduct.lean",
+      "source_sha256": "ba10c9a4419bbbb7cb6b435c0b7ebfaac4040ac4b21e3fe9a7aec99eb3f61aa5"
+    },
+    "TateCurvesTheta.TateCurve.Parametrization": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/Parametrization.lean",
+      "source_sha256": "5ba278487e5eafcfbbe8de943edd8c0e3e788065422a3af7e9770cdd71094fd1"
+    },
+    "TateCurvesTheta.TateCurve.Weierstrass": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/Weierstrass.lean",
+      "source_sha256": "dd4afe6a7bc566caf181abad3563141c5375c02ea3ccff4333e91e7329c54d61"
+    },
+    "TateCurvesTheta.Theta.Inversion": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Theta/Inversion.lean",
+      "source_sha256": "c03b8a26f9fde5377bcd0f2619d044132c338cca691277ef3032fa1537c63133"
+    },
+    "TateCurvesTheta.TateCurve.WeierstrassIdentity": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/WeierstrassIdentity.lean",
+      "source_sha256": "7c82af39a21168be9df9cb33014a1265647ea504c207b434c7e601b87ba95d84"
+    },
+    "TateCurvesTheta.TateCurve.TateUniformization": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/TateUniformization.lean",
+      "source_sha256": "53372c6a3b68884cd412bc834d292bb815b2b7d6f89e598250cd59fa6e4c53d5"
+    },
+    "TateCurvesTheta.TateCurve.SurjectivitySphere": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/SurjectivitySphere.lean",
+      "source_sha256": "52fc69888b4249095b8158e399afdf2a618e10e27c27fa3b4be2ea183354e65a"
+    },
+    "TateCurvesTheta.TateCurve.SphereBounds": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/SphereBounds.lean",
+      "source_sha256": "31bfafff2ec6194a4d0d141d764438366ac9decbe6bb86a372e9ed85918a1bcd"
+    },
+    "TateCurvesTheta.TateCurve.Discriminant": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/Discriminant.lean",
+      "source_sha256": "27b248dfb7d2cb99e5fec34c9a2d194c7a082d98082e4aa31f44b1188216cb25"
+    },
+    "TateCurvesTheta.TateCurve.A6Series": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/A6Series.lean",
+      "source_sha256": "a1287f60a3d78d0d830542ca022a68d46c1e3d625a6d4230db5528dda7fbeff2"
+    },
+    "TateCurvesTheta.TateCurve.GroupLaw": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/GroupLaw.lean",
+      "source_sha256": "6b8d3d21efa12f683cef4f1b83a38b9d433a44614088feab4c862dd897d73ac4"
+    },
+    "TateCurvesTheta.TateCurve.LargePointParametrization": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/LargePointParametrization.lean",
+      "source_sha256": "9329bfada38d1fbc67693462881ec2877c7d3d94e5d66d2958ba4ce10f7cc16c"
+    },
+    "TateCurvesTheta.TateCurve.TatePointOnCurve": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/TatePointOnCurve.lean",
+      "source_sha256": "538d203ebc87b95548eee52ea79916bb0eeb3176fe16786470bd2fd41821c944"
+    },
+    "TateCurvesTheta.TateCurve.TatePointMem": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/TatePointMem.lean",
+      "source_sha256": "72512f6665c846dacf42548d44de2ba3ed5ab36ba877fc6ab478e257afdcb620"
+    },
+    "TateCurvesTheta.TateCurve.EisensteinSeries": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/EisensteinSeries.lean",
+      "source_sha256": "55e3289b6c1f6c1c2902bbc5dc4ed2e6382eecc4d23ff6149fb5bf4ca166988f"
+    },
+    "TateCurvesTheta.TateCurve.EisensteinKernels": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/EisensteinKernels.lean",
+      "source_sha256": "b7735321e26637596df20414db45fc3eb31772da05ba092b845045a02d1ba0a8"
+    },
+    "TateCurvesTheta.TateCurve.DefectVanishing": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/DefectVanishing.lean",
+      "source_sha256": "e2e8e6bb191ccba47af6e1a3595082b4c3de17f68fbba5ccee7d8d3424a811f0"
+    },
+    "TateCurvesTheta.TateCurve.DefectAnnulusLaurent": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/DefectAnnulusLaurent.lean",
+      "source_sha256": "f05669a584dbd1021b828bbb0d5c499ec54c28021153be8cccddacff32894890"
+    },
+    "TateCurvesTheta.TateCurve.CoordinateAnnulusLaurentY": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/CoordinateAnnulusLaurentY.lean",
+      "source_sha256": "53c49dcc143f66c3968244edaf583836d3b7928e3d799478ccbca8bc00dd2c12"
+    },
+    "TateCurvesTheta.TateCurve.CoordinateExpansion": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/CoordinateExpansion.lean",
+      "source_sha256": "ea6812887b969b79af91bbbe87cfa604b80ab834a6c3552bf4d25135d5322e5b"
+    },
+    "TateCurvesTheta.TateCurve.CoordinateAnnulusLaurent": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/CoordinateAnnulusLaurent.lean",
+      "source_sha256": "fe786be31fcb6650ebb84725b850f969713dadb0099c288aef93278b34f46351"
+    },
+    "TateCurvesTheta.Arithmetic.DivisorConvolution": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Arithmetic/DivisorConvolution.lean",
+      "source_sha256": "4520bd73162d0f9bd30422186dd3bcf7d85790e2ddc94497357dda86e2c7b4ce"
+    },
+    "TateCurvesTheta.TateCurve.IntegralModel": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/IntegralModel.lean",
+      "source_sha256": "cedabfea40ea66198dfcc98a3200d4a0da662bd14d42baf80871488ac4b7a084"
+    },
+    "TateCurvesTheta.TateCurve.CoordinateInversion": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/CoordinateInversion.lean",
+      "source_sha256": "baf7e48c3c82a5986033592d028da61867fbdc412fb20ea06eb21b40c7eaa16a"
+    },
+    "TateCurvesTheta.TateCurve.AdditionLaw": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/AdditionLaw.lean",
+      "source_sha256": "cabb41a4cea457f42c6ffb040dad218b7440b05f6c4bdedea12b58a3d270b3a4"
+    },
+    "TateCurvesTheta.TateCurve.PointMap": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/PointMap.lean",
+      "source_sha256": "a3fa4b9add429cc5f1f200b25d306fee7a6e896e3702aa26707595f095459267"
+    },
+    "TateCurvesTheta.TateCurve.Quotient": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/Quotient.lean",
+      "source_sha256": "084c8fcd2cb470387e4a3839ebf225a225331e06a7addea569c8470f6b31a6cf"
+    },
+    "TateCurvesTheta.TateCurve.AbelStep": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/AbelStep.lean",
+      "source_sha256": "2d7685251e8f8edbd9f982c259302a9a0062962a56aa79ca868b5524b3be6e01"
+    },
+    "TateCurvesTheta.TateCurve.DefectCoeffBaseChange": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/DefectCoeffBaseChange.lean",
+      "source_sha256": "20bd45dd87ab0bcbb6d8445a39e52509ab2f102c1e1f33681cee5b95a8517717"
+    },
+    "TateCurvesTheta.QParameter.BaseChange": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/QParameter/BaseChange.lean",
+      "source_sha256": "f6cb5643c467c79a74d39d3b05fbd8b012f7954267f87585336deca38ad08dca"
+    },
+    "TateCurvesTheta.TateCurve.SurjectivityAnnulus": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/SurjectivityAnnulus.lean",
+      "source_sha256": "095fd6e835a803c8fa9c46e51787c9d58b50c6b9c6eaafa50a2862605c58de49"
+    },
+    "TateCurvesTheta.TateCurve.SplitReduction": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/SplitReduction.lean",
+      "source_sha256": "f19f01f62f819613c8ac5980f45d1e9e5b24df0e6ecdf1eca7e180c744d26d57"
+    },
+    "TateCurvesTheta.TateCurve.JInvariant": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/JInvariant.lean",
+      "source_sha256": "01709c4ca94989d87a9d4811e2bb0f1498f0fa66578cc35b9396fecad1a3f735"
+    },
+    "TateCurvesTheta.TateCurve.CoordinateBaseChange": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/TateCurve/CoordinateBaseChange.lean",
+      "source_sha256": "693bead8bf06c23cfa6e55f4d865cc118be2ad41c636c662029909316a84944b"
+    },
+    "TateCurvesTheta.QParameter.PrimeToOrder": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/QParameter/PrimeToOrder.lean",
+      "source_sha256": "fd520262871878a1cbfc7f00fc54e689f8308dd113dc9e9746951ac412a82c32"
+    },
+    "TateCurvesTheta.QParameter.NormalizedOrder": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/QParameter/NormalizedOrder.lean",
+      "source_sha256": "f5c5250bdb458532d141773595abd024383f648ffd30c1ce7a6c9fc74111ee45"
+    },
+    "TateCurvesTheta.QParameter.JParametrization": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/QParameter/JParametrization.lean",
+      "source_sha256": "34836957a559a28c2ac1341ddc64c21ea08489ce22740a6b1e9128bec6fab8e5"
+    },
+    "TateCurvesTheta.QParameter.Characterization": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/QParameter/Characterization.lean",
+      "source_sha256": "b236f73b2c0b6785d1d3b6e80c0c01ff58f1f6292776ac1959895d829c2061d9"
+    },
+    "TateCurvesTheta.Basic": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.lake/packages/tate-curves-theta/TateCurvesTheta/Basic.lean",
+      "source_sha256": "e7116541ed51dc3a3c379f1f6555a558c04a5c9a0ab3a5e9b5cf0a897f88bb6a"
+    },
+    "Iut.Cor312.ThetaData.GlobalField": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/ThetaData/GlobalField.lean",
+      "source_sha256": "8570120aef25328035ff4b4768248fc2ba924e1f83922bb4a9ab919f0cb95c35"
+    },
+    "Iut.Cor312.ThetaData.Places": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/ThetaData/Places.lean",
+      "source_sha256": "89f2ac970ed85ad962dd69e0bd29fe1ea2323d67f0a69acb2b1cfdb7a626a415"
+    },
+    "Iut.Cor312.ThetaData.PlacesOver": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/ThetaData/PlacesOver.lean",
+      "source_sha256": "b4c47252d45299fe83fc6bf23657d046362c44d18dad1c4ec15850a0437c63d2"
+    },
+    "Iut.Cor312.ThetaData.TateStructure": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/ThetaData/TateStructure.lean",
+      "source_sha256": "b9b5b39a2bc18f7354f25f48d542fb5c4fa42da54afdc40c22ea2b5542a3245a"
+    },
+    "Iut.Cor312.ThetaData.PointMap": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/ThetaData/PointMap.lean",
+      "source_sha256": "9ae2050c53e47f0c325622e031ee6db86f9e8b7512b98c874831dd47c5867eb9"
+    },
+    "Iut.Cor312.ThetaData.LocalConditions": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/ThetaData/LocalConditions.lean",
+      "source_sha256": "1f727114faa89a67829793eb184d7db492687aabe2c6d89fd78c2f260f7903d6"
+    },
+    "Iut.Cor312.ThetaData.Orbicurve": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/ThetaData/Orbicurve.lean",
+      "source_sha256": "b21404347fe9ea6557bf72421328bfd9e522a66c912b8c97d94dbe09a1259b0b"
+    },
+    "Iut.Cor312.LeftHandSide": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Cor312/LeftHandSide.lean",
+      "source_sha256": "26cf7edac5af17959e1f4635af8f9c77b368e22a8755df662f8b2f968500857f"
+    },
+    "SourceFrobenioidModelFrobenioid": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/SourceFrobenioidModelFrobenioid.lean",
+      "source_sha256": "b449286267a4c23f5d81f83ae97d7786b3bfc9525fbdadfdd10d2d406e49a6a6"
+    },
+    "SourceFrobenioidModel": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/SourceFrobenioidModel.lean",
+      "source_sha256": "f95160003f462d216c9abbd254db00513a6aa104b3f943495a2a5b7f9d09e55c"
+    },
+    "SourceFrobenioidDefs": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/SourceFrobenioidDefs.lean",
+      "source_sha256": "318c5c4a10cb0ce599ca49e5ee2467a63c1739b5f9ff90a70dd3ff16c5e17562"
+    },
+    "SourceFrobenioidBasic": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/SourceFrobenioidBasic.lean",
+      "source_sha256": "5fef16831b9aaf7871a0197aa5a41695a06c766ca4e7c64b47b438bfa6bb0c63"
+    },
+    "ActualLocalRealification": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualLocalRealification.lean",
+      "source_sha256": "f7f1aada6c2d4f725fb5dce9178dd8e66fc6cbc4eab41d01f955ea9ff0cdca48"
+    },
+    "ActualPAdicGaloisFrobenioid": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/ActualPAdicGaloisFrobenioid.lean",
+      "source_sha256": "7645edd24e3f9b3486223fa25f060b118179095c40ede85c2529acf28e99c71f"
+    },
+    "ActualGaloisFrobenioidModel": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/ActualGaloisFrobenioidModel.lean",
+      "source_sha256": "8cdee1872e94d1d50774f944e49ae5ba9b1eca541ff8ef5b45e6ef1700b5ace6"
+    },
+    "SourceFrobenioidOrbitBase": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/SourceFrobenioidOrbitBase.lean",
+      "source_sha256": "bcc6abff88177b42dd8ca4c8f65c68dd99b18503549fe62e446937970cff8e5b"
+    },
+    "ActualLocalMuRealification": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualLocalMuRealification.lean",
+      "source_sha256": "33f3d47a4ce6f390af495c3e1661d29cadcc43980000bfafdfab99d57ef17151"
+    },
+    "ActualGaloisMuFrobenioid": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualGaloisMuFrobenioid.lean",
+      "source_sha256": "a7669a3b806b8865c201723fa922fa71921a77a26a642e25dfdefac061eeabe7"
+    },
+    "ActualLocalPrincipalSpan": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualLocalPrincipalSpan.lean",
+      "source_sha256": "b9183a4fc11f6193da569ac4e1c4aaeae261c08d8fadb7653b4501647dc50e37"
+    }
+  },
+  "lean_toolchain": "leanprover/lean4:v4.32.0",
+  "mathlib_commit": "81a5d257c8e410db227a6665ed08f64fea08e997",
+  "paper": {
+    "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/references/FrdI.pdf",
+    "sha256": "8e5ac14e3aadb457ee4edde81a325b64b060cefb14712d70cf2ca66b373aaf53",
+    "source_binding": "Proposition5.3, p103 (text and full rendered page inspected)"
+  },
+  "full_lake_build": false,
+  "report_path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/SOURCE_VOLUME_DERIVATION.txt",
+  "report_sha256": "e201f0794067a5b58be69c1d3e0e9f0e09af70de158a1b7f7eb571b20f0f9811",
+  "post_audit_source_freshness": "All16 imported source-faithful-restart port/source modules have matching existing oleans newer than their source; all107 source bindings passed placeholder scan.",
+  "report_metadata_updated_at": "2026-10-18T19:44:51.167967+00:00",
+  "report_metadata_note": "Prose report updated for separately checked native-localization/nonarch-collection continuation; previous Lean source/olean checks unchanged."
+}

@@ -1,0 +1,16 @@
+import ActualNativeLocalization
+
+/-! Scoped native-rho audit; no unrelated modules are recompiled. -/
+
+#print axioms Iut.SourceFaithful.ActualNativeLocalization.residueChar_ne_zero
+#print axioms Iut.SourceFaithful.ActualNativeLocalization.principal_residueChar_ord
+#print axioms Iut.SourceFaithful.ActualNativeLocalization.principal_residueChar_coordinate
+#print axioms Iut.SourceFaithful.ActualNativeLocalization.pDivisor_coordinate
+#print axioms Iut.SourceFaithful.ActualNativeLocalization.pDivisor_principal_coordinate
+#print axioms Iut.SourceFaithful.ActualNativeLocalization.nativeScale_pos
+#print axioms Iut.SourceFaithful.ActualNativeLocalization.nativeScale_generator
+#print axioms Iut.SourceFaithful.ActualNativeLocalization.nativeScale_unique
+#print axioms Iut.SourceFaithful.ActualNativeLocalization.nativeLocalize
+#print axioms Iut.SourceFaithful.ActualNativeLocalization.nativeLocalize_pDivisor
+#print axioms Iut.SourceFaithful.ActualNativeLocalization.nativeLocalize_principal_residueChar
+#print axioms Iut.SourceFaithful.ActualNativeLocalization.nativeLocalize_source_assignment

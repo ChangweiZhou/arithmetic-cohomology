@@ -1,0 +1,11 @@
+import QuadraticCoverFibres
+
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.fibre_s_sq
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.fibre_t_sq
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.base_nonzero
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.fibre_nonzero
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.fibre_eq_or_involution
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.fibre_involution_ne
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.fibreOfRoot
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.fibre_nonempty
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.fibre_exactly_two

@@ -1,0 +1,15 @@
+import CollapsedHull
+import CompatibleAssignments
+
+#print axioms IutPaperRoute.collapsed_fibre_iff
+#print axioms IutPaperRoute.image_eq_collapsed_singleton_iff
+#print axioms IutPaperRoute.actual_empty_image
+#print axioms IutPaperRoute.pilot_class_iff_bound
+#print axioms IutPaperRoute.comparison_of_pointed_quotient
+#print axioms IutPaperRoute.positive_tensor_power_iff
+#print axioms IutPaperRoute.separate_assignments_exist
+#print axioms IutPaperRoute.common_assignment_iff_bound
+#print axioms IutPaperRoute.compatible_construction_iff_bound
+#print axioms IutPaperRoute.common_assignment_iff_pointed_quotient
+#print axioms IutPaperRoute.toy_height_bound
+#print axioms IutPaperRoute.hull_comparison_without_exact_output

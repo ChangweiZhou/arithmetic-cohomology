@@ -1,0 +1,103 @@
+{
+  "automation_id": "iut-worker-health-and-recovery",
+  "enabled": true,
+  "checked_at": "2026-10-18T23:02:51.345532+00:00",
+  "check_source": "Three actual capacity-error notifications received during user-authorized branch snapshot",
+  "check_interval_seconds": 120,
+  "overdue_after_seconds": 360,
+  "workers": {
+    "hull-quotient": {
+      "agent": "/root/critical_hull_quotient",
+      "runtime_state": "errored",
+      "reason": "Selected model is at capacity. Please try a different model. Saved source snapshot pending; no progress/completion inferred.",
+      "checked_at": "2026-10-18T23:02:51.345532+00:00"
+    },
+    "shifts-she": {
+      "agent": "/root/critical_shifts_she",
+      "runtime_state": "errored",
+      "reason": "Selected model is at capacity. Please try a different model. Saved source snapshot pending; no progress/completion inferred.",
+      "checked_at": "2026-10-18T23:02:51.345532+00:00"
+    },
+    "volume-comparison": {
+      "agent": null,
+      "runtime_state": "not_assigned",
+      "reason": "Historical completed arch component; this agent now owns global integration.",
+      "checked_at": "2026-10-18T23:01:16.121255+00:00"
+    },
+    "descent-ipl": {
+      "agent": "/root/restart_genuine_inventory",
+      "runtime_state": "errored",
+      "reason": "Selected model is at capacity. Please try a different model. Saved source snapshot pending; no progress/completion inferred.",
+      "checked_at": "2026-10-18T23:02:51.345532+00:00"
+    }
+  },
+  "incidents": [
+    {
+      "agent": "/root/critical_hull_quotient",
+      "error": "Selected model is at capacity. Please try a different model.",
+      "attempts": 1,
+      "outcome": "recovered",
+      "retry_at": "2026-10-18T21:28:16.116803+00:00",
+      "confirmed_at": "2026-10-18T21:28:16.116803+00:00"
+    },
+    {
+      "agent": "/root/critical_shifts_she",
+      "error": "Selected model is at capacity. Please try a different model.",
+      "detected_at": "2026-10-18T22:06:45.490346+00:00",
+      "attempts": 1,
+      "outcome": "recovered",
+      "retry_timestamps": [
+        "2026-10-18T22:07:21.672505+00:00"
+      ],
+      "confirmed_at": "2026-10-18T22:07:21.672505+00:00"
+    },
+    {
+      "agent": "/root/critical_hull_quotient",
+      "error": "Selected model is at capacity. Please try a different model.",
+      "detected_at": "2026-10-18T22:51:14.771852+00:00",
+      "attempts": 1,
+      "retry_timestamps": [
+        "2026-10-18T22:51:39.065200+00:00"
+      ],
+      "outcome": "recovered",
+      "confirmed_at": "2026-10-18T22:51:39.065200+00:00"
+    },
+    {
+      "agent": "/root/critical_hull_quotient",
+      "error": "Selected model is at capacity. Please try a different model.",
+      "detected_at": "2026-10-18T23:02:51.345532+00:00",
+      "attempts": 0,
+      "retry_timestamps": [],
+      "outcome": "failure_recorded"
+    },
+    {
+      "agent": "/root/critical_shifts_she",
+      "error": "Selected model is at capacity. Please try a different model.",
+      "detected_at": "2026-10-18T23:02:51.345532+00:00",
+      "attempts": 0,
+      "retry_timestamps": [],
+      "outcome": "failure_recorded"
+    },
+    {
+      "agent": "/root/restart_genuine_inventory",
+      "error": "Selected model is at capacity. Please try a different model.",
+      "detected_at": "2026-10-18T23:02:51.345532+00:00",
+      "attempts": 0,
+      "retry_timestamps": [],
+      "outcome": "failure_recorded"
+    }
+  ],
+  "proof_status": "unverified",
+  "monitor_observation": {
+    "checked_at": "2026-10-18T22:29:36.438689+00:00",
+    "server": "Both endpoints HTTP200",
+    "browser": "Existing tab11 marked deliverable this heartbeat."
+  },
+  "coordination_observation": {
+    "checked_at": "2026-10-18T22:00:37.724367+00:00",
+    "hull": "Actual node overlap and genuine source geometry.",
+    "shifts": "New normalization files only: source uniform M/root arithmetic across places.",
+    "integration": "Global export/audit and original marked application; no normalization file overlap.",
+    "root": "Four weighted modules audit already complete64; no duplicate worker or full build."
+  }
+}

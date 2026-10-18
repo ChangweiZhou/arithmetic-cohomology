@@ -1,0 +1,10 @@
+import ActualInitialThetaWeightedCofinite
+
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCofinite.nativePrime
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCofinite.normalizedIdeal_one
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCofinite.coefficient_norm_one
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCofinite.originalBlock_norm
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCofinite.originalWeighted_norm
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCofinite.originalWeighted_divisor_zero
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCofinite.allFinite_divisor_zero
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCofinite.allFinite_support

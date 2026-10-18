@@ -1,0 +1,69 @@
+GEOMETRIC COVER IMPLEMENTATION — 2026-10-18
+
+Main result
+  ActualTwoTorsionCover.etale and geometric_fibre_exactly_two concern
+  the actual affine coordinate ring of a given elliptic Weierstrass
+  curve W over K. The only input conditions are characteristic != 2,
+  the actual equation W.Equation e d, and 2*d+a1*e+a3=0, expressing a
+  selected affine two-torsion point. No invertibility of x-e on the
+  entire base, scalar comparison, or desired IUT conclusion is assumed.
+
+Files
+  UnramifiedQuadraticCover.lean
+    Two-variable quotient algebra, universal property, integrality,
+    finite module structure, generator swap and sign involution.
+  QuadraticCoverCharts.lean
+    Explicit standard etale charts on D(f), D(g); their inverse maps;
+    etaleness of the whole covering when f,g generate the unit ideal.
+  QuadraticCoverFibres.lean
+    Fibre points constructed over algebraically closed fields; every
+    fibre has exactly two distinct points, exchanged by the involution.
+  ActualWeierstrassCover.lean
+    Binding to Mathlib's actual affine curve coordinate ring, its
+    polynomial equation and normalized quartic covering equation.
+  WeierstrassTwoTorsionNormalization.lean
+    Actual admissible coordinate change, coefficient identities and
+    nonsingularity/ellipticity consequences at a two-torsion point.
+  ActualTwoTorsionCover.lean
+    Construction directly on the original affine curve, using its
+    shifted coordinate functions. The selected two-torsion point is
+    explicitly shown to belong to the second chart.
+  ActualTateQuotientMaps.lean
+    Continuous maps between actual Tate analytic quotients for s^2=q,
+    both composites equal to [2], and exact dual kernel {1,[s]}.
+  ActualTateQuotientKernels.lean
+    The covering kernel {1,[-1]} and its fibres. Nontriviality of [-1]
+    in characteristic different from 2. Surjectivity of the covering on
+    K-points is proved over algebraically closed K in the preceding file.
+  ActualTateCurveMaps.lean
+    The maps on the actual Weierstrass Tate-curve point groups, via genuine
+    Tate uniformization with its membership input proved. The actual
+    nonzero two-torsion point (X_q(s),Y_q(s)), its dual-kernel description,
+    and the covering algebra instantiated at that point. Its etaleness,
+    two-point geometric fibres, and chart at the selected point are checked.
+    The inherited norm(2)=1 and 12!=0 restrictions are explicit.
+
+Verification
+  python3 verification/source-faithful-restart/verify.py
+  Recompiles all fifteen modules and audits the named declarations in
+  one combined Lean process. Independent per-module audit files remain.
+  See verification-result.json for completed results and source hashes.
+  This uses the primary checkout's matching Mathlib/Lean cache. It is
+  not a full build of the newer upstream IUT checkout.
+
+Exact limit
+  A finite etale double cover on E minus O is now checked. Its specific
+  instance on the actual Tate curve at its actual dual-kernel point is
+  also checked, together with the covering and dual maps of the point
+  groups. A point-group map is not yet a morphism of algebraic curves.
+  The coordinate pullback identification with E_sqrt(q) -> E_q, geometric
+  connectedness, and its integration into the tempered category with
+  projective models and Galois/deck actions are not yet checked.
+  The infinite formal covering still needs a structure sheaf and the
+  global theta function with compatible root coverings / line bundles /
+  trivializations. The global theta class and geometric mono-theta
+  environment are not constructed by the finite covering alone.
+
+  Corollary 3.12's full BPS, descent, hull/determinant quotient and
+  simultaneous-intertwining passage remain unproved. The present
+  finite-cover result neither establishes nor refutes that passage.

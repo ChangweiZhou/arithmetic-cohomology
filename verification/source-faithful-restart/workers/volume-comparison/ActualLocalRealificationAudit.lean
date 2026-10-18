@@ -1,0 +1,28 @@
+import ActualLocalMuRealification
+import ActualGlobalLocalCoordinate
+
+/-! Unique audit of actual local realification and its arithmetic bridges. -/
+
+#print axioms Iut.SourceFaithful.ActualLocalRealification.realified_isFrobenioid
+#print axioms Iut.SourceFaithful.ActualLocalRealification.realify
+#print axioms Iut.SourceFaithful.ActualLocalRealification.realify_base
+#print axioms Iut.SourceFaithful.ActualLocalRealification.realify_map_base
+#print axioms Iut.SourceFaithful.ActualLocalRealification.realify_map_deg
+#print axioms Iut.SourceFaithful.ActualLocalRealification.realify_map_rational
+#print axioms Iut.SourceFaithful.ActualLocalRealification.actualRealify
+#print axioms Iut.SourceFaithful.ActualLocalPrincipalSpan.primeElement_ord
+#print axioms Iut.SourceFaithful.ActualLocalPrincipalSpan.primeElement_fixed
+#print axioms Iut.SourceFaithful.ActualLocalPrincipalSpan.primeRational_divisor
+#print axioms Iut.SourceFaithful.ActualLocalPrincipalSpan.principalSpan_eq_top
+#print axioms Iut.SourceFaithful.ActualLocalPrincipalSpan.gammaZ_one
+#print axioms Iut.SourceFaithful.ActualLocalPrincipalSpan.gammaQ_one
+#print axioms Iut.SourceFaithful.ActualGlobalLocalCoordinate.coordinateFunctor
+#print axioms Iut.SourceFaithful.ActualGlobalLocalCoordinate.coordinateFunctor_base
+#print axioms Iut.SourceFaithful.ActualGlobalLocalCoordinate.coordinateFunctor_divisor
+#print axioms Iut.SourceFaithful.ActualGlobalLocalCoordinate.coordinateFunctor_degree
+#print axioms Iut.SourceFaithful.ActualGlobalLocalCoordinate.coordinateFunctor_rational
+#print axioms Iut.SourceFaithful.ActualLocalMuRealification.muRealify
+#print axioms Iut.SourceFaithful.ActualLocalMuRealification.realify_after_mu
+#print axioms Iut.SourceFaithful.ActualLocalMuRealification.muPrimeRational_divisor
+#print axioms Iut.SourceFaithful.ActualLocalMuRealification.muPrimeRational_ne_zero
+#print axioms Iut.SourceFaithful.ActualLocalMuRealification.muPrincipalSpan_eq_top

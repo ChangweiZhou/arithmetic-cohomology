@@ -1,0 +1,31 @@
+import ActualGaloisMuFrobenioid
+
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.MuObj
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.muMap
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.muPullback
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.muPullback_mk
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.torsion_comap_pullback
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.muPullback_injective
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.muPullback_bijective_of_fsm
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.muGrpOn
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.muQuotient
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.bGalMu
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.torsion_le_ker_real_div
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.divGalMu
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.divGalMu_mk
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.prequotientUnits
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.muUnitImage
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.muUnitImage_eq_ker_div
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.fixedAmbientInclusion
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.fixedAmbientInclusion_injective
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.fixedAmbientMuMap
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.fixedAmbientMuMap_injective
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.GaloisMuModel
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.galoisMuModel_isFrobenioid
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.quotientFunctor
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.quotientFunctor_obj_base
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.quotientFunctor_obj_divisor
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.actualBMu
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.ActualFrobMu
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.actualFrobMu_isFrobenioid
+#print axioms Iut.SourceFaithful.ActualGaloisMuFrobenioid.actualQuotientFunctor

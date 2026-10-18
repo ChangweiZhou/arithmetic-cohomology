@@ -1,0 +1,65 @@
+THE SPECIFIED IPL COMPOSITE — SOURCE-LEVEL DERIVATION
+2026-10-18
+
+Source: IUT III Remark 3.10.2, p.152, and Remark 3.11.1(iii), pp.160–161.
+Convention: IUT I Section 0, p.33.
+
+Use the paper's actual BPS objects, including units and localization data.
+Suppress the fixed n and write the lower (n,m) row and upper (n,circle) row:
+
+   env' --a'--> gau' --b'--> LGP' --c'--> lgp'
+     ^            ^            ^            ^
+     ke           kg           kL           kl
+     |            |            |            |
+   env  --a---> gau  --b---> LGP  --c---> lgp
+
+The lower arrows are specified in II Corollary 4.10(ii) and III Proposition
+3.7(iii)–(iv). The Kummer arrows and upper arrows are those specified in III
+Propositions 2.1 and 3.10(i). They are not new arbitrary comparison maps.
+
+Remark 3.11.1(iii)'s IPL path starts at lower LGP, inverts b and a, takes ke,
+then takes the three upper arrows. For coherent representatives of the source
+diagram, with composition written in order of traversal, it is
+
+   b^{-1}; a^{-1}; ke; a'; b'; c'.
+
+The three commutative squares give
+
+   ke; a' = a; kg,
+   kg; b' = b; kL,
+   kL; c' = c; kl.
+
+Hence, for such coherent representatives, the composite is
+
+   b^{-1}; a^{-1}; a; kg; b'; c'
+ = b^{-1}; kg; b'; c'
+ = b^{-1}; b; kL; c'
+ = kL; c'
+ = c; kl.
+
+For categories the source works with natural-isomorphism classes of
+equivalences, so the displayed identities are interpreted in that convention.
+One must then pass to the specified full poly-isomorphism/orbit data.
+
+CAUTION ABOUT FULL POLY-ISOMORPHISMS
+
+A full poly-isomorphism is the SET OF ALL isomorphisms, not one chosen
+isomorphism. In a category, if A and B are isomorphic, the setwise composite
+of all A->B isomorphisms and all B->A isomorphisms is the set of ALL
+automorphisms of A. It is not generally the singleton containing id_A.
+
+The cancellation calculation above does not license choosing every arrow
+independently, forgetting the remaining automorphism action, or identifying
+pointwise representatives of root-of-unity orbits. A formal translation must
+retain the class/orbit structure and the original gluing.
+
+WHAT THIS IDENTIFICATION DOES AND DOES NOT SUPPLY
+
+This identifies the author's specified linking path in the actual diagram.
+It does not construct the diagram in Lean, prove equality of native q/theta
+degrees, establish descent of the theta reconstruction along a bare forgetful
+map, or prove that the q-pilot belongs to an ordinary set of theta outputs.
+
+The further claimed passage is through the actual formal local-global
+quotient and synchronized log-shifts described in SOURCE_LEDGER.txt, item6.
+No new qRecovery assumption is introduced here.

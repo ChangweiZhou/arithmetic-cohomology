@@ -1,0 +1,71 @@
+ACTUAL LOCAL q MARKING IN THE GENUINE GALOIS FROBENIOID
+2026-10-18 — bounded local pass COMPLETE; all7 modules200 declarations audited
+
+Sources: IUT II Definition4.9(i),(iii),(iv),(viii), IUT III
+Remark3.9.4(iv), and the actual Galois model of FrdII Example1.1.
+No source-conditioned proof of the final simultaneous bounded realization
+is substituted for the actual arithmetic construction here.
+
+ALREADY CHECKED AND AUDITED (see q-frobenioid-verification-result.json)
+ActualQFrobenioidMarking.lean puts the selected normalized root into its
+actual finite root field's open fixing-subgroup orbit. Its rootFunction is
+an actual H-fixed PREQUOTIENT field function. The condition ord in gammaQ
+is proved for EVERY actual algebraic p-adic field unit by the parent
+ActualLocalFieldRealization.ord_mem_gammaQ, not an ad hoc filter premise.
+
+The N-th root equation is exact in the prequotient function group:
+  N • rootFunction = baseFunction(Q).
+Here N is retained, with source specialization N=2*l. For EVERY actual
+G-equivariant orbit-base arrow f between actual root-field orbits,
+  pb(f, rootMu(Y)) = rootMu(X),
+where rootMu uses EACH object's OWN torsion quotient. Proof: the difference
+of the actual prequotient pullback and the target root is killed by N.
+No independent comparison map or compatibility hypothesis is introduced.
+
+The actual nativePilot has divisor computed from that actual root, and
+pilotTrivialization uses that particular rootFunction. After correct own
+mu quotient its function is rootMu. After the genuine source realification
+its divisor and principal q function are the actual native root divisor.
+The effective degree1 q endomorphism has positive divisor when the actual
+base parameter Q has norm<1. No logarithmic volume normalization is chosen
+here: local-global degree weights and Haar conventions remain explicit
+work owned by the other workers.
+
+NEW LOCAL SPLIT-q CONSTRUCTION (compile and31-declaration audit passed)
+ActualFixedStageQMonoid.lean constructs actual fixed prequotient units U_H
+as native divisor kernel and actual q functions of divisor n*div(q), n>=0.
+It proves the literal source splitting U_H x Nat ≃ qMonoid_H, and retains
+the true unit root cocycle pb(q_Y)-q_X along EVERY actual orbit-base arrow.
+The cocycle is killed by N in the OWN fixed unit group, hence is genuine
+prescribed root-of-unity ambiguity. The OWN-stage mu q monoid is defined
+as IMAGE of that prequotient q monoid. Its unit image x Nat splitting and
+all base pullbacks are constructed with checked identity/composition and
+marked generator preservation. No invariant-of-ambient-quotient shortcut.
+
+ACTUAL MARKED DIAGRAM (compile and18-declaration audit passed)
+ActualMarkedQFunctor.lean packages actual q-divisor/trivial objects and
+actual q function into a natural diagram in the local own-mu Frobenioid,
+before numerical operations, retaining all actual root-orbit base arrows.
+It also constructs an actual marked cover of EVERY original open orbit
+by intersecting open subgroups and taking the actual finite fixed field.
+
+SCOPE LIMITS THAT MUST BE RETAINED
+The q-root splitting is on genuine root-containing covers. A q-root class
+in ambient mu invariants does NOT by itself descend to B(H)/mu(B(H)) at
+an arbitrary original H; these groups must remain distinct. The cover
+construction does not assert that all-embedding categories are filtered.
+
+This closes actual local marked arithmetic prerequisites, not the global
+marked cQ3 object. Still needed: the prescribed global Frobenioid object
+and its actual localizations, full refined labels and original glued pair,
+actual tensor/hull realization with source volume weights, and its
+synchronized transport along ALL genuine logarithmic links. All-integer
+Galois transport is NOT a log-link. No SHE, Corollary3.12 or ABC is proved
+by the local results in this directory.
+
+FINAL VERIFICATION
+All7 own modules compile; all200 named declarations pass axiom audits.
+Only propext, Classical.choice and Quot.sound occur. No custom axioms,
+sorry/admit or unverified opaque declarations. The consolidated record is
+worker-verification-result.json. No full lake build was run; full route
+success condition is not met by this bounded local result.

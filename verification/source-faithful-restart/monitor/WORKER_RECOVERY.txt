@@ -1,0 +1,53 @@
+WORKER HEALTH AND RECOVERY — USER AUTHORIZED 2026-10-18
+
+Automation: iut-worker-health-and-recovery (heartbeat in this chat, every2min).
+Requires the computer and Codex app to remain running. Scheduling is not a
+real-time guarantee and cannot prevent provider capacity outages.
+
+1. Observe collaboration.list_agents ACTUAL runtime state. Do not infer
+   alive/healthy from status.json or a recently touched source file.
+2. Atomically update worker-health.json. Preserve incident/retry history.
+   Required top-level fields: automation_id, enabled, checked_at (UTC ISO),
+   check_interval_seconds=120, overdue_after_seconds=360, workers, incidents.
+   workers keys: hull-quotient, shifts-she, volume-comparison, descent-ipl.
+   Each row: agent, runtime_state, reason, checked_at. Runtime states:
+     running, errored, retrying, unavailable, completed, not_assigned.
+   Mapping now:
+     hull-quotient -> /root/critical_hull_quotient
+     shifts-she -> /root/critical_shifts_she
+     descent-ipl -> /root/restart_genuine_inventory (actual global job)
+     volume-comparison -> completed historical arch pass, not_assigned.
+3. On transient capacity/service error in an unfinished authorized job,
+   FIRST publish errored + actual reason. Update its report accordingly.
+   Then followup_task the SAME saved agent with its current job/checkpoint.
+   Never discard code, change models, spawn duplicate/replacement agents,
+   alter mathematical assumptions, or re-run passing builds for recovery.
+4. At most TWO recovery attempts PER INCIDENT, spaced at least2min apart.
+   Record agent, initial error/time, retry timestamps, attempts, outcome.
+   Only mark running after an actual runtime observation confirms it.
+   If still failing after2attempts, leave error visible and alert user.
+5. If runtime tools cannot see these saved agents, record unavailable and
+   report that observation failure. Do not pretend healthy or auto-spawn.
+6. A running agent with no meaningful activity for10min gets ONE compact
+   status request. Compiler silence/file age alone is not proof of failure;
+   do not interrupt a long compiler blindly. Recheck next scheduled run.
+7. Leave unchanged observations quiet. Report recovery, exhausted attempts,
+   unavailable runtime visibility, required user action or true job finish.
+8. When all current jobs complete, record EXACT component/proof scope and
+   pause this heartbeat via automation_update using its id/full fields.
+   No new research jobs or goals. Corollary3.12 remains unverified unless
+   its actual complete source-specific proof has passed end to end.
+
+The website shows overdue runtime observation after6min as UNKNOWN for a
+reported running worker. A recorded error overrides the old Running report.
+This monitor does not claim that a generic capacity outage is preventable.
+
+9. Preserve the user-facing browser monitor across EVERY turn, including
+   heartbeat turns. In-app agent-created tab marks are turn-scoped: obtain
+   the existing http://127.0.0.1:8765/ tab and call markDeliverable before
+   ending the turn. Use cua listTabs for browser2 and bind the observed tab;
+   do not reuse stale handles. If the existing tab is missing, check actual
+   HTTP reachability before blaming the server; reopen only the dashboard
+   requested by the user and markDeliverable. No extra monitor/server or
+   research jobs are needed. A responsive server with a missing tab is a
+   browser-tab lifecycle issue, not a server crash.

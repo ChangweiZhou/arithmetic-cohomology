@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IUT · Critical path monitor</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">MOCHIZUKI PROJECT <span> / </span> WORKSPACE MONITOR</div>
+    <div class="heading"><h1>Four workers.<br>One critical path.</h1><div class="connection"><span id="connection" class="badge neutral">Connecting</span><p id="connection-time">Reading local worker files…</p></div></div>
+    <p class="intro">Follow the reconstruction toward Corollary 3.12. Worker activity, checked results and arithmetic proof obligations are tracked separately.</p>
+    <p id="worker-health" class="muted">Checking automatic worker recovery…</p>
+  </header>
+
+  <section class="proof-banner" aria-label="Overall proof status">
+    <span class="marker amber"></span><div><strong>Corollary 3.12 · unverified</strong><p id="proof-note">A completed worker pass does not mean the corresponding arithmetic step is proved.</p></div>
+  </section>
+
+  <section class="overview" aria-label="Worker overview">
+    <div><span id="running-count" class="number">—</span><span>active reports</span></div>
+    <div><span id="completed-count" class="number">—</span><span>assigned tasks finished</span></div>
+    <div><span id="audit-count" class="number">—</span><span>declarations in recorded worker audits</span></div>
+  </section>
+
+  <section aria-labelledby="path-heading">
+    <div class="section-heading"><h2 id="path-heading">The conditional critical path</h2><span class="muted">Checked tools and their open applications</span></div>
+    <p class="route-note">Exact genuine upstream statements are accepted inputs. Re-proving all earlier IUT is a separate question, not a gate on this route.</p>
+    <div class="tools" aria-label="Available checked tools">
+      <article class="tool-card"><span class="tool-state">CHECKED · SCOPED LOCAL TOOL</span><h3>Gaussian / Ind2 hull and determinant</h3><p>Actual original arithmetic subfamily reaches a least hull and local cQ3 determinant. The whole source output family remains to be bound.</p></article>
+      <article class="tool-card"><span class="tool-state">CHECKED · COMPLETE GLOBAL CONSTRUCTOR</span><h3>All-place arithmetic assembly</h3><p>Supplied actual local determinants and arch metrics give one global object with every localization isomorphism. Original-family input and marking identification remain open.</p></article>
+    </div>
+    <ol class="path" id="path">
+      <li><span>INPUT</span><strong>Theorem 3.11</strong><small>Accepted upstream</small></li>
+      <li data-state="open"><span>01 · BIND</span><strong>Whole original Θ-family</strong><small>Representation / application open</small></li>
+      <li data-state="open"><span>02 · APPLY</span><strong>Original marked global object</strong><small>Use checked global tool; source inputs / gluing open</small></li>
+      <li data-state="open"><span>03 · COMPARE</span><strong>All-log fixed-q realization</strong><small>Prescribed Ind1–3 comparison open</small></li>
+      <li><span>THEN</span><strong>Corollary 3.12</strong><small>Conditional on the fixed-q degree bound</small></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="workers-heading">
+    <div class="section-heading"><h2 id="workers-heading">Worker desk</h2><div class="controls"><span id="refresh-label" class="muted">Refreshes every 2 seconds</span><button id="pause" type="button" aria-pressed="false">Pause</button><button id="refresh" type="button">Refresh now</button></div></div>
+    <p class="muted guidance">“Assigned task finished” means that worker finished its stated component. The proof can still have open obligations below. A reassigned worker returns to Running. Reports older than 10 minutes are marked stale.</p>
+    <div id="workers" class="workers"><p>Loading worker reports…</p></div>
+  </section>
+  <footer><span>Local files · read-only · no external services</span><span id="last-read">No successful read yet</span></footer>
+</main>
+<template id="worker-template">
+  <article class="worker">
+    <div class="worker-top"><span class="worker-number"></span><span class="worker-state badge"></span></div>
+    <h3></h3><p class="phase"></p><p class="summary"></p>
+    <div class="audit"></div>
+    <div class="remaining"><span class="label">OPEN WORK TOWARD THE PROOF</span><p></p></div>
+    <div class="timestamps"><span class="update-age"></span><span class="artifact-age"></span></div>
+    <p class="runtime-note muted"></p>
+    <details><summary>Evidence and working files <span class="file-count"></span></summary><p class="evidence-note muted">Files and audit results are read directly from this worker’s directory.</p><ul class="files"></ul></details>
+  </article>
+</template>
+</body>
+</html>

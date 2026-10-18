@@ -1,0 +1,117 @@
+ARCHIMEDEAN INTEGRATION: EXACT SCOPE AND SOURCE BOUNDARY
+
+This records a bounded arithmetic-component implementation. It is not a
+verification of the whole source prime-strip, the original marked output
+family, Corollary3.12, or ABC. Final scoped audit metadata is in
+arch-integration-result.json when the current checks complete.
+
+1. SOURCE CHECKED
+IUT I Example3.4(i)-(ii), pp80-81, is not just a norm Frobenioid: it includes
+the actual Aut-holomorphic orbispace D_v and the CAF reconstructed from it,
+with Kummer inclusion κ_v. Remark3.4.2, p82, reformulates this via an
+Aut-holomorphic structure and co-holomorphicization. AbsTopIII Definition2.1,
+pp50-52, specifies holomorphic automorphism groups on EVERY connected open,
+a co-orientation/co-holomorphicization sheaf, and actual analytic finite-group
+orbisurface charts. Definition4.1(i), p101, uses the genuine universal
+exponential covering. Proposition5.8(iv)-(vi), pp140-141, reconstructs the
+mono-analytic split-log diagram and independent signs on its two factors.
+IUT III1.2(v),(vii), pp30-33, and Remark1.2.2(ii), p36, specify the radius-π
+disc log-shell, inclusion of O^▷, and circle coverage by exp. Theorem3.11(ii)
+(a), Ind3, pp155-156, uses surjections at arch places, rather than invertible
+Ind3 maps.
+
+The IUTI80 and III33 pages were rendered and visually inspected. Upstream
+Iut/Frobenioid/Arch.lean explicitly omits D_v and κ_v; it was NOT imported or
+credited as a full source strip here.
+
+2. ACTUAL COMPLEX ARITHMETIC / OWN MU / KUMMER
+ActualArchimedeanCAF.lean uses actual ℂ, its units and topology, actual
+norm≤1 nonzero monoid and its continuous injective Kummer inclusion.
+The ordinary Frobenioid contains ALL actual complex rational functions.
+The full torsion quotient is of the actual prequotient group; prequotient
+norm-one units are taken first and their image is proved equal to the
+kernel of the descended divisor. Realification after that quotient equals
+ordinary realification literally. Actual exp(-r) realizes EVERY real
+principal divisor, so the realified principal span is not assigned by fiat.
+
+The same module uses Mathlib's ACTUAL complex exponential covering and
+its exact deck lattice 2πiZ; proves radius-π log-shell coverage of the actual
+unit circle via the actual complex logarithm and |arg|≤π; proves inclusion
+of O^▷ into that disc; and checks all four sign choices {id,conj,-conj,-id}
+with the corresponding actual conjugation/inversion operations on ℂ×.
+The log-shell is invariant under those choices. Actual Nth-power Kummer
+coverings retain their exact roots-of-unity kernels. These signs belong
+to the mono-analytic covering/log diagram; radial inversion is NOT called
+an automorphism of the integral complex-field monoid or its Frobenioid.
+
+3. TRUE TOP EXTERIOR LINE / METRIC / HAAR
+ActualArchDeterminantMetric.lean constructs DetLine(E) LITERALLY as the top
+exterior power of a genuine finite-dimensional complex normed space E.
+Its actual basis-determinant coordinate is proved bijective. The pulled-back
+line metric and the actual induced exterior-power map satisfy
+  metric(detLineMap(e)x) = |det_C(e)| metric(x).
+Thus an actual complex linear determinant map, not an assigned real number,
+produces its actual inverse-determinant Frobenioid object. Its divisor is
+log|det_C(e)|. Restriction to real scalars is proved to have determinant
+|det_C(e)|², and the true Haar pushforward formula follows with this factor.
+The baseline coordinate/line is retained in the metric transformation law.
+
+E and e must still be supplied by the source-prescribed arch tensor/hull
+family. This module does NOT identify an arbitrary E/e with those source
+objects, and does NOT substitute the primary project's projective tensor
+unit ball for the source's prescribed complex summand integral structures.
+
+4. NATIVE ARCH LOCALIZATION AND ALL-PLACE ASSEMBLY
+ActualArchGlobalLocalization.lean embeds the ACTUAL infinite completion
+v.Completion into ℂ. Its local degree is the actual finrank over that
+completion; degree2 at real places and degree1 at complex places are derived
+from the genuine completion isomorphisms with ℝ/ℂ and their commuting maps.
+The native arch rho factor is1/that actual degree, rather than a fitted scale.
+IUTI§0 p36 sets p_v=exp(1). With the genuine divisor convention -log(norm),
+its divisor is -1; this sign is retained rather than pretending exp(1) is
+an effective integral element.
+
+The all-place arithmetic collection uses the finite-place objects and
+source-native finite localizations from ActualNonarchGlobalCollection,
+plus prescribed ACTUAL arch Frobenioid objects. One global arithmetic
+object has the required finite coordinates and actual arch coordinates
+A_v.alpha/archScale_v. EVERY localization isomorphism is proved by object
+equality; finite and infinite members share this SAME whole global object.
+The entire Aut(B_v) structure-poly orbit remains stored. Nonzero prescribed
+arch coordinates are proved nonzero in the global object. The determinant
+specialization supplies arch objects from the actual exterior determinant
+maps of paragraph3, and computes their exact global arch coordinates.
+
+This is a genuine arithmetic GLUING CONSTRUCTOR. It constructs a global
+object from the supplied actual local objects. It does NOT claim that this
+is an unprovided original globally glued object from the Θ construction,
+nor prove its isomorphism to that original object or membership in Φ/Ξ.
+
+5. FIRST SOURCE-SPECIFIC INPUTS STILL NOT CONSTRUCTED
+A full F-prime-strip application needs the actual D_v Aut-holomorphic
+orbispace, its CAF reconstruction via holomorphic elliptic cuspidalization,
+and the compatible Kummer/co-holomorphicization data. The actual complex
+coordinate arithmetic above does not supply those objects. This is a
+concrete missing foundational construction, not evidence that its source
+mathematics is false.
+
+Even accepting those upstream results, the source application must provide
+its actual complex tensor direct summands, integral metrics, hull/formal
+approximant family, selected determinant maps with the prescribed weights,
+common M and root twists, and the source original whole global gluing.
+The all-integer refined-log family with Ind1/2/3 and cQ3 then has to be
+instantiated on those SAME marked objects. The one-step true complex
+surjection above does not establish this iterated synchronized provenance.
+
+Only after that can the particular native q marking's normalized global
+volume be shown to belong to/approach the source's required hull lower ray.
+We do not demand equality to a raw algorithm output when the source only
+needs approximation, and do not add that membership as a hypothesis.
+No failed genuine arithmetic instance, contradiction, or disproof of IUT
+has been obtained.
+
+FINAL CHECK RESULT
+Fresh unique audit passed92 declarations, only Classical.choice, Quot.sound, propext.
+Exact executed command: python3 verification/source-faithful-restart/workers/volume-comparison/verify-arch-integration.py
+Source/olean hashes, exact Lean commands and dependency bindings: arch-integration-result.json.
+Previous11+12 audits and all previous30+23 checks preserved. No full lake build.

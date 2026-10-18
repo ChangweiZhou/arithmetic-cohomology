@@ -1,0 +1,116 @@
+{
+  "scope": "Exact general cQ3 source constructions; arithmetic determinant/localization and IUT action identifications remain open",
+  "verified_at": "2026-10-18T18:26:35.664332+00:00",
+  "modules": [
+    {
+      "module": "SourceFrobenioidBasic",
+      "source_sha256": "5fef16831b9aaf7871a0197aa5a41695a06c766ca4e7c64b47b438bfa6bb0c63",
+      "returncode": 0,
+      "log": "verification/source-faithful-restart/workers/hull-quotient/SourceFrobenioidBasic.log"
+    },
+    {
+      "module": "SourceFrobenioidDefs",
+      "source_sha256": "318c5c4a10cb0ce599ca49e5ee2467a63c1739b5f9ff90a70dd3ff16c5e17562",
+      "returncode": 0,
+      "log": "verification/source-faithful-restart/workers/hull-quotient/SourceFrobenioidDefs.log"
+    },
+    {
+      "module": "SourceFrobenioidStructurePoly",
+      "source_sha256": "89c1f68a76ca999bcfdad74966adeb1c2d9653f89183f518be3a9c32783cba25",
+      "returncode": 0,
+      "log": "verification/source-faithful-restart/workers/hull-quotient/SourceFrobenioidStructurePoly.log"
+    },
+    {
+      "module": "SourceFrobenioidPullbackActions",
+      "source_sha256": "c9535adec86265d17a388d330a9338b5c9b1321618b970aa3cc71cca1c00576b",
+      "returncode": 0,
+      "log": "verification/source-faithful-restart/workers/hull-quotient/SourceFrobenioidPullbackActions.log"
+    },
+    {
+      "module": "SourceFrobenioidFormalQuotient",
+      "source_sha256": "4d029b8c9dac9ef69a3757685efec43c3ad3b725981b21c677c58d96db7aad25",
+      "returncode": 0,
+      "log": "verification/source-faithful-restart/workers/hull-quotient/SourceFrobenioidFormalQuotient.log"
+    }
+  ],
+  "audit": {
+    "module": "CombinedAudit",
+    "source_sha256": "80065352103a209ec217c2df791c1cdc4696e639900468947ad1fc2dfeb1ff96",
+    "returncode": 0,
+    "log": "verification/source-faithful-restart/workers/hull-quotient/CombinedAudit.log"
+  },
+  "audited_declarations": 48,
+  "declarations": [
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.targetOrbit",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.mem_targetOrbit",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.self_mem_targetOrbit",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.postcompose_mem_targetOrbit",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.targetOrbit_eq_of_mem",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.mem_targetOrbit_linear",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.structurePoly_nonempty",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.structurePoly_linear",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.structurePoly_postcompose",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.structurePoly_eq_orbit",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.Hom",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.image_structurePoly",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.hom_linear",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.forget",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.forget_aut_injective",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.ofLinear",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.target",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.targetAut",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.targetAut_injective",
+    "Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.forget_targetAut",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.pullback_ext",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.symm",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.liftHom",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.liftHom_comp",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.liftHom_base",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.lift",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.comp",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.liftHom_comp_pair",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.refl",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.liftHom_refl",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.structureLift",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.structureLift_base",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.BaseDeckAut",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.baseDeckDatum",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.baseDeck_structureLift_injective",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.SourceUnitAut",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.unitDatum",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.unit_structureLift_injective",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.unit_lift_isUnit",
+    "Iut.SourceFaithful.SourceFrobenioidPullbackActions.unit_lift_naturality",
+    "Iut.SourceFaithful.SourceFrobenioidFormalQuotient.DecoratedCollections",
+    "Iut.SourceFaithful.SourceFrobenioidFormalQuotient.OrdinaryCollections",
+    "Iut.SourceFaithful.SourceFrobenioidFormalQuotient.forgetDecoration",
+    "Iut.SourceFaithful.SourceFrobenioidFormalQuotient.forgetDecoration_global",
+    "Iut.SourceFaithful.SourceFrobenioidFormalQuotient.forgetDecoration_localization",
+    "Iut.SourceFaithful.SourceFrobenioidFormalQuotient.forgetDecoration_aut_injective"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ported_source_bindings": [
+    {
+      "source": "/Users/pencilbard/.codex/worktrees/cor312-upstream/Mochizuki project/Iut/Frobenioid/Basic.lean",
+      "source_sha256": "5fef16831b9aaf7871a0197aa5a41695a06c766ca4e7c64b47b438bfa6bb0c63",
+      "copy": "SourceFrobenioidBasic.lean",
+      "copy_sha256": "5fef16831b9aaf7871a0197aa5a41695a06c766ca4e7c64b47b438bfa6bb0c63",
+      "modification": "none"
+    },
+    {
+      "source": "/Users/pencilbard/.codex/worktrees/cor312-upstream/Mochizuki project/Iut/Frobenioid/Defs.lean",
+      "source_sha256": "debd6eb0d6b0614b974269ae3e22657075ff3e08eb52ba284f75a91f8445a320",
+      "copy": "SourceFrobenioidDefs.lean",
+      "copy_sha256": "318c5c4a10cb0ce599ca49e5ee2467a63c1739b5f9ff90a70dd3ff16c5e17562",
+      "modification": "import path only"
+    }
+  ],
+  "local_global_source_sha256": "60a155ab35a95ee27e3dc405522c9bdee5b151bcf00bbe4ece366e68e4f0a281",
+  "lean_toolchain": "leanprover/lean4:v4.32.0"
+}

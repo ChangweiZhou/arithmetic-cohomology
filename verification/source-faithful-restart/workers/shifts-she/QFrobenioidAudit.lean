@@ -1,0 +1,28 @@
+import ActualQFrobenioidMarking
+
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.NativeB
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.NativeDiv
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.rootOrbit
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.baseFunction
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.baseFunction_pullback
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.rootFunction
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.rootFunction_nsmul
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.rootMu
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.rootMu_pullback
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.rootDivisor
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.rootDivisor_eq_ord
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.rootDivisor_nsmul
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.rootDivisor_independent
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.rootMu_divisor
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.nativePilot
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.nativeTrivial
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.pilotTrivialization
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.pilotTrivialization_function
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.muPilotTrivialization_function
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.realifiedPilot_divisor
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.realifiedPilotTrivialization_function
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.root_norm_lt_one
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.rootDivisor_pos
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.effectiveQEndomorphism
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.effectiveQEndomorphism_divisor
+#print axioms Iut.SourceFaithful.ActualQFrobenioidMarking.muEffectiveQEndomorphism_divisor

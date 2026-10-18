@@ -1,0 +1,106 @@
+Corollary 3.12: upstream-assumed experiment, 17 October 2026
+
+Target upstream commit: 0fdaadca72db4e95854ad3daa4fc9fb6a42d7726
+Isolated checkout:
+/Users/pencilbard/.codex/worktrees/cor312-upstream/Mochizuki project
+
+MATHEMATICAL STATUS
+
+FOLLOW-UP (18 October): The paper-based experiment in
+../paper-route-20261018/ corrects an overstrong aspect of this reconstruction:
+an actual algorithm output with exactly the native q-degree is not necessary
+for the source's hull/formal-quotient comparison. Its ordinary quotient and
+scalar final-step lemmas have now been compiled and audited. The actual
+geometric closed-loop compatibility remains unproved. See PAPER_ROUTE.txt
+there for the precise scope; the older drafts below remain uncompiled.
+
+CLARIFICATION (18 October): Mochizuki's actual skeletal Lean project has not
+been obtained, inspected or compiled in this attempt. The supplied April PDF
+describes that code and says on p.3 that it was not yet ready for public release
+at that time; its Section 4 gives explanatory diagrams rather than Lean source.
+The files in this directory are our independent reconstruction. Their failure
+to complete the comparison is not evidence of a defect in his actual code.
+No current claim about whether his code has subsequently been released is made.
+
+The genuine comparison has not been proved. Source inspection of the current
+abstract Thm311Package exposes an insufficiency: its family constructor accepts
+ell=7, logQ=14, a=1, V=0, R=-2, since the required coupling is -14/3 <= -2.
+The desired -a <= R is false. UpstreamInsufficiency.lean drafts this instance;
+the new Lean file has NOT been compiled or kernel-checked in this attempt.
+This is a countermodel of those abstract contracts, not a counterexample
+realized by genuine initial theta-data and not a refutation of IUT or ABC.
+
+The fallback has not been completed from a faithful statement of Mochizuki's
+upstream theorems either. The conditional code below explicitly assumes a
+native calibration, but has not shown that this assumption follows from those
+upstream statements as opposed to supplying the disputed final compatibility.
+The user's permission to assume upstream theorems does not remove the need to
+state them faithfully. The conditional interface is a diagnostic result.
+
+MochizukiFinalStep.lean drafts a conditional final deduction. It assumes
+realization soundness, a single-Ind1-image hull bound, and a compatible native
+q-realization. The q-class is fixed by the repository's independently built
+qRegion, including its normalized log-volume formula. These assumptions imply
+the concrete Corollary 3.12 variant and then the unchanged ClassicalABC.
+The single-image condition must also be justified independently. The repository
+proves that this variant implies the larger literal union-over-labels reading;
+it does not prove the reverse implication needed to use the latter for ABC.
+
+MochizukiTriangles.lean expands this into an abstract diagram skeleton inspired
+by pp.10-11 of Mochizuki's April 2026 report. Defining HDD=hullDet o dsc and
+assuming descent compatibility makes a triangle commute. Native-output
+compatibility, normalized native readout and the SHE endpoint identification
+remain explicit additional assumptions. Some object equalities are stronger
+than the report's possible up-to-isomorphism readings. No actual HDD/SHE
+algorithm or instance of these contracts is constructed here. This is not an
+exact formalization or verification of the published proof.
+
+ConditionalAudit.lean drafts an honesty check: the existence of arbitrary
+UpstreamData satisfying the three contracts is equivalent to the original
+concrete variant. Its argument has been reviewed, but the Lean proof has not
+been compiled. Thus postulating an instance is not new unconditional
+progress. A substantive application must independently fix the actual
+construction and prove its contracts, particularly native degree calibration.
+
+The repository's current theta-region model uses factorwise lattice
+automorphisms of tensor log-shells. The older fixed-ring-automorphism collapse
+does not settle this updated model.
+
+SCOPE OF THE EXISTING ABC IMPLICATION
+
+Source inspection finds that the encoded implication has Cor312VariantHolds as its only mathematical
+hypothesis. Its final ClassicalABC definition is the usual coprime positive
+natural-number radical inequality. All encoded intermediate inputs on that
+path are supplied by the repository.
+
+This does not certify that the entire published pre-3.12 theory has been
+formalized. In particular, IsThetaRootModel currently aliases the graph-line
+predicate (Iut/Anabelian/Local.lean:52); its genuine fundamental-group/Kummer
+characterization remains listed as shell #37 in Plans/MultiradialTarget.md.
+The provenance of genuine multiradial reconstruction and its identification
+with the concrete regions also remains a separate obligation.
+
+VERIFICATION
+
+The selected current-revision dependency build was interrupted with SIGINT
+(exit 130). It had reported no compilation errors before interruption. A
+substantial dependency chain remained after the mathematical review had
+already established that neither requested proof was completed.
+
+No new experiment module was compiled, and Audit.lean's #print axioms commands
+were NOT run. All five new Lean files are unverified drafts. Human mathematical
+and source review must not be confused with a kernel audit. verify.sh passes
+a shell syntax check and records how to resume verification on the pinned
+checkout after building the selected dependencies.
+
+The full default lake build was NOT started, in accordance with the user's
+condition. Successful compilation of the abstract conditional wrapper would
+not have been counted as completion of either mathematical proof. The cancelled
+build's caffeinate guard exited successfully; no wake guard remains.
+
+The partial build log is verification/selected-build-partial.log. No successful
+current-revision build is claimed. The older full build in the primary checkout
+does not verify this newer revision or these new drafts.
+
+No existing tracked source was edited. No theorem or upstream claim was added
+as an axiom; all unproved inputs in this experiment are explicit arguments.

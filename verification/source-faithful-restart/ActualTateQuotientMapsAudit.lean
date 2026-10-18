@@ -1,0 +1,20 @@
+import ActualTateQuotientMaps
+
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.root_power
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.source_powers_map
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.target_powers_le
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.covering
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.dual
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.covering_mk
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.dual_mk
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.dual_covering
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.covering_dual
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.covering_continuous
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.dual_continuous
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.dual_surjective
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.root_notMem_target
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.dualKernelPoint
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.dualKernelPoint_ne_one
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.dualKernelPoint_sq
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.dual_eq_one_iff
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.covering_surjective

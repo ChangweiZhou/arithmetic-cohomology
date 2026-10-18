@@ -1,0 +1,331 @@
+SOURCE LEDGER — 2026-10-18
+
+Sources retained in the project
+  references/iut1.pdf: IUT I, Section 0, Definitions 3.1 and 5.2.
+  references/AbsTopIII.pdf: November2015; Section0 p28, Definition3.1
+                      pp66–67, for the ind-topological local unit system.
+  references/iut2.pdf: IUT II, Example 1.8(iv), Definition 4.9,
+                      Corollary 4.10.
+  references/iut3.pdf: IUT III, especially Propositions 3.5, 3.7, 3.9, 3.10,
+                      Theorem 3.11, Remarks 3.9.5, 3.10.2, 3.11.1,
+                      Corollary 3.12 and Remark 3.12.2.
+  references/Essential_Logical_Structure_of_IUT.pdf:
+                      March 2024, especially pp.140–154 and 163–164.
+  /Users/pencilbard/Downloads/Formalization of IUT (2026-04).pdf:
+                      April 2026, especially pp.9–11.
+
+The April report describes skeletal Lean work. Its actual Lean sources have
+not been obtained in this workspace. Diagrams in the report are not a checked
+Lean implementation of their arithmetic objects.
+
+0. Exact categorical conventions
+
+  FOLLOW-UP: SourceFunctorialDescent.lean implements the general definition
+  of descent in the March explanation Section3.9, pp140-142, as an actual
+  natural isomorphism of functors. Its gluing-transport lemmas are general
+  categorical consequences, not an instance of IUT's arithmetic descent.
+  Descent.prescribed_link_iff explicitly leaves agreement with the source's
+  prescribed IPL link as an application obligation.
+
+  SourceLocalGlobalCollections.lean implements the general category in III
+  Remark3.9.5(ix), cQ3, lc-gl1-3, pp141-142, retaining localization squares.
+  It does not supply its actual Frobenioid inputs, local structure-poly-
+  morphism categories, or the full formal quotient relationship.
+
+  SourceIPLPath.lean checks the diagram identity in SOURCE_DERIVATION.txt
+  and its separate full-poly-isomorphism computation. The actual arithmetic
+  diagram remains an application obligation. Verification of these three
+  components is recorded separately in critical-path-verification.json.
+
+  IUT I Section 0, p.33, calls a natural-isomorphism class of equivalences an
+  isomorphism of categories. SourceCategoryIsomorphisms.lean implements that
+  quotient on real Mathlib categories and proves that composition and inverse
+  descend. SourcePolymorphisms.lean implements the definition of a
+  polymorphism as a subset of a hom-set, with all pairwise composites and the
+  full set of isomorphisms. Its full-loop theorem retains all automorphisms.
+  These are the source's general definitions, not arithmetic replacements.
+  They do not instantiate a prime-strip or prove an arithmetic comparison.
+
+1. Exact local unit input
+
+  IUT II Definition 4.9(i), p.154, uses the units of an algebraic closure,
+  their full torsion subgroup, the quotient by that subgroup, and the actual
+  Galois action. Example 1.8(iv), p.39, defines Ism using G-equivariant
+  automorphisms of an ind-topological module that preserve, for each open
+  subgroup H, the image of the H-invariant PREQUOTIENT units.
+
+  ActualGaloisUnits.lean implements the algebraic portion using PadicAlgCl p,
+  its norm-one units, the quotient by full torsion, actual field-induced
+  Galois actions, and the indexed unit images of intermediate fields. Its
+  source comments and audit specify its exact verified scope.
+
+  It also defines the image of H-invariant prequotient units for each actual
+  subgroup H, proves that this image lies in the quotient invariants, and
+  identifies its prequotient units and quotient image with those of the
+  actual fixed field. No converse inclusion is assumed.
+
+  ActualLocalUnitSystem.lean now implements the full actual finite-extension
+  presentation with quotient topologies, continuous injective transitions,
+  directedness, joint coverage, compact stages, Galois transport, and exact
+  correspondence with open-subgroup lattices.
+  ActualLocalIsometries.lean implements the underlying automorphism group
+  with explicit stage-continuity in both directions, Galois equivariance,
+  lattice preservation, and the native same-lattice-image orbit criterion.
+  ActualArchimedeanUnits.lean implements the circle's finite-torsion quotient
+  system, a countable cofinal factorial sequence, compact Hausdorff stages,
+  compatible continuous surjections, and simultaneous inversion ambiguity,
+  as required for the native unit portion of II4.9(v).
+
+  The nonarchimedean countable cofinal presentation, full joint Galois-action
+  continuity in the ind-category, compact topology on Ism, reconstruction
+  from an abstract Galois group, and further prime-strip data still remain.
+  Nor is the family of intermediate-field unit images silently identified
+  with all invariants after quotienting by roots of unity.
+
+2. Actual globally realified prime-strip (BPS)
+
+  IUT II Definition 4.9(vii)–(viii), p.158, requires a family of the specified
+  local objects, isomorphic to the actual standard local constructions, and
+  the globally realified tuple. The latter invokes IUT I Definition 5.2(iv),
+  pp.134–135. Its conditions require:
+    (a) the global category with the stated realified Frobenioid structure;
+    (b) its prime set in the source's sense;
+    (c) a bijection from that prime set to the specified places;
+    (d) the local prime-strip family;
+    (e) the topological-monoid localization identifications;
+    (f) an isomorphism of the entire collection with the specified standard
+        arithmetic collection, not just unrelated component isomorphisms.
+  For the enhanced II version, replace the local family as directed there.
+  The generators at bad places plus localization data determine a pilot
+  object of negative arithmetic degree, up to isomorphism.
+
+  Nonarchimedean units and their genuine Galois actions cannot be replaced by
+  base-field units with a trivial action. The archimedean construction in II
+  Definition 4.9(v), p.157, retains an inductive system of finite torsion
+  quotients and the indicated inversion ambiguity; it is not supplied by
+  treating the circle modulo all torsion as a single topological substitute.
+
+3. Input and output of the actual multiradial construction
+
+  Fix the original initial Theta-data and LGP-Gaussian log-theta-lattice.
+  Keep its q-pilot at (1,0), theta-pilot at (0,0), and the original full
+  poly-isomorphism of prime-strips in the Theta-link.
+
+  III Theorem 3.11(i) reconstructs a whole collection:
+    (a) the mono-analytic tensor packets and their normalized log-volumes;
+    (b) splitting monoids and their distinguished-factor actions;
+    (c) embedded global number fields as sets, and the indicated non-realified
+        and realified MOD/mod Frobenioids and localization data.
+  It is not merely a real-valued output region.
+
+  Ind1 is the automorphism ambiguity of the entire procession. Ind2 uses
+  the specified Ism actions on each summand of each tensor factor, with the
+  specified archimedean analogue. Ind3 consists of the stated inclusions at
+  nonarchimedean places and surjections at archimedean places. Ind3 is not
+  just another group action. Along vertical log-links the MOD Frobenioids
+  have the stated compatibility; the mod Frobenioids generally do not.
+  Root-of-unity orbits and whole embedded number fields must be retained.
+
+4. Descent and gluing
+
+  The April report's first triangle uses a BPS plus the 0-column, glued on
+  the WHOLE underlying BPS. Its second triangle uses a BPS plus etHT, glued
+  on the specified ETALE/GROUP portion. These are different input types.
+  The descended output must retain the reconstruction's linking data.
+
+  The particular IPL path is the composite of III Remark 3.11.1(iii) in
+  Remark 3.10.2's grid; see SOURCE_DERIVATION.txt. An unspecified BPS
+  isomorphism does not substitute for it.
+
+5. Hull, determinant, formal quotient
+
+  III Remark 3.9.5(v)–(ix) requires the actual holomorphic hull,
+  hull-approximants, weighted determinant and tensor-power normalization.
+  Its (cQ3) construction includes:
+    - local Frobenioid objects with structure poly-morphisms to the actual
+      determinant hull;
+    - morphisms compatible with those poly-morphisms;
+    - local-global collections, including the global realified object and
+      localization isomorphisms;
+    - the corresponding ordinary local-global collections and their formal
+      diagram/stack quotient relationship;
+    - compatible faithful Galois and Frobenius-like unit actions, obtained
+      using pullbacks;
+    - tensor-power and log-iterate indeterminacies.
+  A set quotient of scalar values would not implement this construction.
+
+6. The shift and claimed comparison
+
+  March 2024 Stp7, pp.151–153: an application has input at (1,m) and output
+  at (1,m+1). Refined labels remain distinct during Stp1–6. The construction
+  considers all integer m, composite refinements, and diagonal synchronization.
+
+  III Theorem 3.11(ii), final paragraph p.156, DOES assert precise
+  compatibility of the relevant log-volumes along log-links. Proposition
+  3.9(iii)–(iv) and Remark 3.9.6 give the indicated arithmetic-degree and
+  product-formula normalizations. These supply vertical compatibility, not
+  native arithmetic-degree preservation across the horizontal Theta-link.
+
+  The central source claim still not translated here is the passage from the
+  actual formal quotient, IPL, and synchronized shifts to a simultaneous
+  Theta-intertwining ON THE FIXED q-intertwined prime-strip. This conclusion
+  is explicitly asserted in III Remark 3.9.5(ix), pp.143–144, and restated in
+  Remark 3.12.2(eitw,fitw), pp.188–189. The March document explains it through
+  Stp7–8 and FrgInv/GluDt, pp.163–164. This is not an omission acknowledged
+  by its author; it is a claimed inference we have not verified on its
+  actual objects. The repository's missing constructions do not by themselves
+  prove a gap in the published mathematics.
+
+  In the April report, “3.11.5” denotes the reorganized package consisting of
+  3.11 plus Remark 3.9.5. HDD is (hull+det) composed with dsc; the fourth
+  triangle specializes this via SHE. This definitional composition does not
+  independently establish the simultaneous-intertwining claim.
+
+7. Checkout audit and limits
+
+  Primary checkout audited:
+    a36b42b9a221e1baaf434bb76c85b3a0dfbf33a7
+  Updated upstream checkout audited:
+    /Users/pencilbard/.codex/worktrees/cor312-upstream/Mochizuki project
+    0fdaadca72db4e95854ad3daa4fc9fb6a42d7726
+
+  The updated source explicitly documents these limits:
+    Iut/EtaleTheta/TemperedCovering.lean:
+      its header says the double cover is not constructed, but this header
+      is superseded in part by TemperedDouble.lean and must not be used as
+      the inventory of current coverage.
+    Iut/EtaleTheta/TemperedDouble.lean and the dependency's
+    Andre/TateObjectDouble.lean:
+      an actual double-cover construction exists under DoubleData, requiring
+      2 and x-e to be units. It works on a suitable smaller open curve, but
+      does not construct the isogeny cover across the two-torsion point of
+      the original once-punctured elliptic curve. The dependency's header
+      explicitly explains that the Kummer coordinate presentation fails
+      there even though the actual isogeny is etale. A general finite-level
+      construction is therefore present; the missing part is its extension
+      to the required original geometric setting.
+    Iut/EtaleTheta/KummerClass.lean:
+      the global class on the required tempered group is not available;
+      restrictions to points and germs are formalized.
+      Its header's statement that the double-cover group itself is wholly
+      unavailable is likewise too broad in light of TemperedDouble.lean.
+    Iut/EtaleTheta/README.md, scope S2':
+      the library of tempered coverings supplies finite etale algebras,
+      projective models, and topological coverings of special fibres. It
+      does not supply the structure sheaf on the relevant infinite formal
+      covering, the global theta function there, its root coverings, or the
+      theta line bundles and compatible trivializations needed to construct
+      the global class. EtTh Lemma1.2 and Proposition1.3 are the relevant
+      original source constructions; point/germ restrictions do not replace
+      them.
+    Iut/Frobenioid/Tempered.lean:
+      the theta instance uses divisor data with omitted cusps and no actual
+      full meromorphic-function group on universal infinite coverings;
+      its divisor map is injective, unlike the source's nontrivial unit kernel.
+      TateTheta.lean does add a unit factor and prove the corresponding
+      kernel identity for a partial refinement. It still does not supply
+      the full meromorphic-function group and all geometric divisor data.
+    Iut/HodgeTheater/PrimeStrip.lean:
+      explicitly simplified prime-strip data omit or replace Galois action,
+      archimedean Kummer, prime bijection, and localization data needed here.
+
+  These modules are not imported as implementations of the full source
+  objects. Genuine local reconstruction, analytic theta, Galois-action,
+  fundamental-group, and hull results may be reused only within their
+  individually verified scope. Similar names are insufficient evidence.
+
+8. Actual algebraic double-cover construction (2026-10-18)
+
+  Source binding: the updated dependency Andre/TateObjectDouble.lean,
+  lines 13-24, describes the required two-isogeny cover by adjoining
+  sqrt(x-e), where e is the x-coordinate of the selected rational
+  two-torsion point. It explains exactly why its existing single-equation
+  presentation only handles the x-e invertible open. This is a local
+  algebraic prerequisite of the EtTh section 1 construction, not the
+  entire EtTh Lemma 1.2 / Proposition 1.3 construction.
+
+  New implementation uses the ACTUAL Mathlib affine coordinate ring of
+  the given Weierstrass curve. For a selected affine two-torsion point
+  (e,d), it sets
+    u = x-e, v = y-d+(a1/2)u,
+    A = a2+3e+(a1/2)^2, B = a4+2e*a2+3e^2-a1*d,
+    g = u^2+A*u+B.
+  It proves v^2=u*g from the actual coordinate-ring equation and the
+  point/two-torsion equations. The nonzero coefficient B follows from
+  ellipticity via an actual admissible Weierstrass coordinate change.
+  The covering algebra is
+    R[S,T]/(S^2-u, T^2-g, ST-v).
+  Finiteness follows from integrality of its two generators. On D(u)
+  and D(g), explicit algebra isomorphisms identify its localizations
+  with standard etale quadratic charts. The two charts cover the base
+  since g-u(u+A)=B is invertible. This proves etaleness on the whole
+  original affine curve, including the selected two-torsion point.
+  The simultaneous sign involution is checked, and every geometric
+  fibre is proved to have exactly two distinct points.
+
+  This is an algebraic cover with the required local square-root chart.
+  No identification with the specified analytic Tate isogeny, geometric
+  connectedness/normalization characterization, projective-model or
+  tempered-object integration, or infinite theta-root construction is
+  claimed. Those remain required source bindings. In particular, no
+  abstract cocycle or scalar interface replaces the global theta class.
+  No upstream theorem was introduced as an axiom in these new modules.
+
+9. Actual Tate specialization and dual point-group maps (2026-10-18)
+
+  The official EtTh paper is now saved as references/EtTh.pdf with a
+  layout-preserving text extraction and provenance hash. Section 1,
+  pp.12-20, constructs the root-cover tower over the fields K_N and
+  defines the doubled covering via the 2N levels. Proposition1.4 uses
+  the actual square-root coordinate U=Ü^2. The upstream dependency
+  Andre/TateObjectDouble.lean, lines13-24, identifies the relevant finite
+  Tate isogeny as E_s -> E_q, [u] -> [u^2], where s^2=q, and its dual
+  kernel as the point [s] on E_q.
+
+  ActualTateQuotientMaps uses the dependency's genuine TateParameter,
+  actual subgroups generated by s and q, their quotient groups and
+  quotient topologies. It constructs both maps, proves continuity,
+  composition=[2], and identifies the dual kernel. ActualTateQuotientKernels
+  identifies the covering kernel and fibres. No abstract quotient object
+  replaces these actual analytic uniformization quotients.
+
+  ActualTateCurveMaps reuses the genuine theorems
+    TateParameter.tateUniformization
+    TateParameter.tatePoint_mem'
+  from tate-curves-theta at revision ca6c2279d3cea0690cdb01328e727118d5485d68.
+  The three direct binding files were also compared with the updated
+  checkout's dependency revision d1fba94861c886b671f4137ab35e24b7474c9e00:
+  their only differences are copyright/author headers. This is a source
+  comparison, not a claim that the updated checkout was rebuilt here.
+  The membership premise to uniformization is DISCHARGED by tatePoint_mem',
+  not assumed as a new seam. Both upstream theorems were axiom-audited and
+  depend only on the standard Lean axioms. Their direct source files and
+  the quotient bridge are hashed in the expanded verifier.
+
+  The maps are transferred to the actual Weierstrass curve point groups.
+  The dual-kernel point represented by s is nonzero and doubles to zero.
+  Its series coordinates e=X_q(s), d=Y_q(s) satisfy the actual curve
+  equation and 2*d+a1*e+a3=0. These proved facts instantiate the previously
+  checked finite etale algebra directly on E_q, with its two-point
+  geometric fibres and its second chart at (e,d).
+
+  Restrictions inherited from this uniformization implementation:
+    K complete nonarchimedean, norm(2)=1, 12!=0, and a chosen s in K
+    with s^2=q. The source supplies such roots after its indicated field
+    extensions; this pass does not construct those field extensions or
+    erase the choice of root. Covering surjectivity on K-points additionally
+    requires algebraic closedness in the proved statement.
+
+  Exact outstanding identification: construct the algebraic/analytic
+  morphism whose uniformization is [u] -> [u^2], and prove its coordinate
+  pullback agrees with the finite covering algebra, including extension
+  across the selected point. Group homomorphisms and matching kernel sizes
+  alone are not substituted for this geometric proof. Geometric connectedness,
+  projective-model / tempered-category / Galois integration, and the
+  infinite formal theta-root construction remain separate obligations.
+
+Present conclusion
+  This restart has not proved Corollary 3.12 or ABC. Even assuming genuine
+  upstream theorems does not remove the need to define their actual objects
+  and operators. The new checks establish only the explicitly scoped source
+  definitions and their stated elementary consequences.

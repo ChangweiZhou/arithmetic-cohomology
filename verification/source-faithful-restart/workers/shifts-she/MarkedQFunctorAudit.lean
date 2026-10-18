@@ -1,0 +1,20 @@
+import ActualMarkedQFunctor
+
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.RootOrbitObj
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.rootOrbitCategory
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.rootBaseFunctor
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.rootBaseFunctor_faithful
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.trivialFunctor
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.pilotFunctor
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.markedTrivialization
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.pilotFunctor_base
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.pilotFunctor_map_base
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.markedTrivialization_function
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.realifiedPilotFunctor
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.realifiedPilotFunctor_divisor
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.realifiedPilotFunctor_map_base
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.chosenRootOrbit
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.MarkedCoverStage
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.markedCoverStage
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.markedCover
+#print axioms Iut.SourceFaithful.ActualMarkedQFunctor.markedCover_surjective

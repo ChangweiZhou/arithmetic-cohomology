@@ -1,0 +1,10 @@
+import WeierstrassTwoTorsionNormalization
+
+#print axioms Iut.SourceFaithful.WeierstrassTwoTorsionNormalization.change
+#print axioms Iut.SourceFaithful.WeierstrassTwoTorsionNormalization.normalized
+#print axioms Iut.SourceFaithful.WeierstrassTwoTorsionNormalization.a1
+#print axioms Iut.SourceFaithful.WeierstrassTwoTorsionNormalization.a3
+#print axioms Iut.SourceFaithful.WeierstrassTwoTorsionNormalization.a6
+#print axioms Iut.SourceFaithful.WeierstrassTwoTorsionNormalization.a4_ne_zero
+#print axioms Iut.SourceFaithful.WeierstrassTwoTorsionNormalization.point_neg
+#print axioms Iut.SourceFaithful.WeierstrassTwoTorsionNormalization.normalized_cover_etale

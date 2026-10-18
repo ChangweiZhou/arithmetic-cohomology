@@ -1,0 +1,71 @@
+{
+  "status": "pass",
+  "completed_at": "2026-10-18T18:57:55.244753+00:00",
+  "scope": "11 prescribed IPL calculations plus actual finite-local-field embedding, unit/rational-function and root-marking transport. No global marked cQ3 realization or Corollary3.12 proof.",
+  "named_declarations_audited": 50,
+  "records": [
+    {
+      "module": "KummerDefinedIPL",
+      "exit_code": 0,
+      "source_sha256": "a45675983aeccad5ca194b33e750954312cae97be8035c3183657021b9133767",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl",
+        "-DrelaxedAutoImplicit=false",
+        "-Dwarn.sorry=true",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/KummerDefinedIPL.lean",
+        "-o",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/KummerDefinedIPL.olean"
+      ]
+    },
+    {
+      "module": "ActualLocalEmbeddingSystem",
+      "exit_code": 0,
+      "source_sha256": "23519bfa8b77fd565a3cda38752cd64285190ba210acb08c12461652b3a7cf80",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl",
+        "-DrelaxedAutoImplicit=false",
+        "-Dwarn.sorry=true",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/ActualLocalEmbeddingSystem.lean",
+        "-o",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/ActualLocalEmbeddingSystem.olean"
+      ]
+    },
+    {
+      "module": "LocalEmbeddingCombinedAudit",
+      "exit_code": 0,
+      "source_sha256": "a15869cc99c54fe4ae3eecfba61860382b3481ff9d1a4c73d9761564fe6e9780",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl",
+        "-DrelaxedAutoImplicit=false",
+        "-Dwarn.sorry=true",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalEmbeddingCombinedAudit.lean"
+      ]
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_bindings": {
+    "verification/source-faithful-restart/ActualGaloisUnits.lean": "d7e94037018cb5a927b08bd275f67a3c704e9b07d6e9322464c2a8890a593b66",
+    "verification/source-faithful-restart/ActualLocalUnitSystem.lean": "b264eace4fe7c49e52b3f4cb2803f6a228fb349f762d7d58bcfa9abced108eb7",
+    "verification/source-faithful-restart/SourceIPLPath.lean": "3e628b96b5005b357fb99721e90539efbd6eb80277f12050e387435a1f7ad22b",
+    "verification/source-faithful-restart/SourceFunctorialDescent.lean": "8ac1d75d5a991e813788d8bee7aaaaca648417fd4ceb0ceeb65e7c5d816cde89",
+    "references/iut2.pdf": "180bfa6aaddc4ae37af37acaad51f61e0a47b33b8255ad3169e28a970ae39b7c",
+    "references/iut3.pdf": "9a7ee3c77b1c7717210c0613eb39b6844649d0040dc3d9e1be7d544f8f91a0b9",
+    "references/FrdI.pdf": "8e5ac14e3aadb457ee4edde81a325b64b060cefb14712d70cf2ca66b373aaf53"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.32.0",
+  "mathlib_commit": "81a5d257c8e410db227a6665ed08f64fea08e997",
+  "full_lake_build": false
+}

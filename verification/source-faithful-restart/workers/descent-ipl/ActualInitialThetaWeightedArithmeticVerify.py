@@ -1,0 +1,27 @@
+import pathlib,re,json,hashlib,subprocess,os,datetime,sys
+root=pathlib.Path.cwd(); out=root/'verification/source-faithful-restart/workers/descent-ipl'
+modules={
+ 'ActualInitialThetaWeightedGoodHull':'Iut.SourceFaithful.ActualInitialThetaWeightedGoodHull',
+ 'ActualInitialThetaWeightedArch':'Iut.SourceFaithful.ActualInitialThetaWeightedArch',
+ 'ActualInitialThetaWeightedArchLines':'Iut.SourceFaithful.ActualInitialThetaWeightedArchLines'}
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+bindings={m:{'source_sha256':digest(out/(m+'.lean')),'olean_sha256':digest(out/(m+'.olean'))} for m in modules}
+pattern=re.compile(r'^(?:(?:noncomputable|local)\s+)?(?:def|abbrev|theorem|lemma|instance)\s+([^\s(:\n]+)',re.M)
+names=[]
+for m,ns in modules.items():
+ for n in pattern.findall((out/(m+'.lean')).read_text()):
+  if n!=':': names.append(ns+'.'+n)
+audit=out/'ActualInitialThetaWeightedArithmeticAudit.lean'
+audit.write_text('\n'.join('import '+m for m in modules)+'\n\n'+'\n'.join('#print axioms '+n for n in names)+'\n')
+env=os.environ.copy();env['LEAN_NUM_THREADS']='1';env['XDG_CACHE_HOME']=str(root/'.cache-home');env['LEAN_PATH']=':'.join(str(root/'verification/source-faithful-restart'/p) for p in ['workers/descent-ipl','workers/volume-comparison','workers/shifts-she','workers/hull-quotient',''])
+cmd=['lake','env','lean','--root='+str(out),'-DrelaxedAutoImplicit=false','-Dwarn.sorry=true',str(audit)]
+log=out/'ActualInitialThetaWeightedArithmeticAudit.log'
+with log.open('w') as f:r=subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,env=env)
+text=log.read_text(); allowed={'propext','Classical.choice','Quot.sound'};found=set()
+for block in re.findall(r'depends on axioms:\s*\[([^\]]*)\]',text,re.S): found.update(x.strip() for x in block.split(',') if x.strip())
+unchanged=all(bindings[m]['source_sha256']==digest(out/(m+'.lean')) and bindings[m]['olean_sha256']==digest(out/(m+'.olean')) for m in modules)
+passed=r.returncode==0 and unchanged and not(found-allowed) and 'error:' not in text and 'sorryAx' not in text
+result={'state':'pass' if passed else 'failed','checked_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'scope':'NEW original Gaussian/Ind2 good hull and actual arch completion-tensor hull/weighted exterior lines only; no whole U or fixed-q comparison claim','declaration_count':len(names),'declarations':names,'axioms':sorted(found),'only_standard_axioms':not bool(found-allowed),'sources_oleans_unchanged':unchanged,'bindings':bindings,'command':cmd,'exit_code':r.returncode,'log':str(log),'audit_sha256':digest(audit)}
+(out/'ActualInitialThetaWeightedArithmeticVerification.json').write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps({k:result[k] for k in ['state','declaration_count','axioms','sources_oleans_unchanged','exit_code']}),flush=True)
+sys.exit(0 if passed else 1)
