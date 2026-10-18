@@ -1,0 +1,35 @@
+import RequestProject.Archimedean.ThetaFamily.AbelPeriodFiniteGeneration
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.abelFiniteTransitionValues_finite
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelFiniteTransitionValues_finite
+#check @ArithCoh.Archimedean.ThetaFamily.abelFiniteTransitionSpan_fg
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelFiniteTransitionSpan_fg
+#check @ArithCoh.Archimedean.ThetaFamily.abelFiniteTransitionSpan_le_periods
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelFiniteTransitionSpan_le_periods
+#check @ArithCoh.Archimedean.ThetaFamily.compactAbelPeriodTransition_mem_span
+#print axioms ArithCoh.Archimedean.ThetaFamily.compactAbelPeriodTransition_mem_span
+#check @ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift_mkQ_eq
+#print axioms ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift_mkQ_eq
+#check @ArithCoh.Archimedean.ThetaFamily.abelCoverQuotientValue_eq
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCoverQuotientValue_eq
+#check @ArithCoh.Archimedean.ThetaFamily.exists_abelFiniteCoverPathSubdivision
+#print axioms ArithCoh.Archimedean.ThetaFamily.exists_abelFiniteCoverPathSubdivision
+#check @ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_mkQ_eq
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_mkQ_eq
+#check @ArithCoh.Archimedean.ThetaFamily.abelFiniteTransitionSpan_eq_periods
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelFiniteTransitionSpan_eq_periods
+#check @ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods_fg
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods_fg
+#check @ArithCoh.Archimedean.ThetaFamily.abelFiniteTransitionValues
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelFiniteTransitionValues
+#check @ArithCoh.Archimedean.ThetaFamily.abelFiniteTransitionSpan
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelFiniteTransitionSpan
+#check @ArithCoh.Archimedean.ThetaFamily.abelCoverQuotientValue
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCoverQuotientValue
+#print ArithCoh.Archimedean.ThetaFamily.abelFiniteTransitionValues
+#print ArithCoh.Archimedean.ThetaFamily.abelFiniteTransitionSpan
+#print ArithCoh.Archimedean.ThetaFamily.abelCoverQuotientValue
