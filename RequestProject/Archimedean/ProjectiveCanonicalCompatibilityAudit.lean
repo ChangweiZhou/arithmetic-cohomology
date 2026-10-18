@@ -1,0 +1,14 @@
+import RequestProject.Archimedean.ProjectiveCanonicalSheafNormalization
+set_option pp.universes true
+set_option pp.proofs true
+set_option pp.explicit true
+set_option pp.fullNames true
+set_option pp.maxSteps 1000000
+#print axioms ArithCoh.Projective.projectiveCanonicalSheafIso_coordinate_generator
+#check ArithCoh.Projective.projectiveCanonicalSheafIso_coordinate_generator
+#print axioms ArithCoh.Geom.chartCoordinateSheafificationIso_unit_apply
+#check ArithCoh.Geom.chartCoordinateSheafificationIso_unit_apply
+#print axioms ArithCoh.Archimedean.moduleTopExteriorSection_restrict
+#check ArithCoh.Archimedean.moduleTopExteriorSection_restrict
+#print axioms ArithCoh.Projective.projectiveCanonicalDifferentialSection_transition
+#check ArithCoh.Projective.projectiveCanonicalDifferentialSection_transition

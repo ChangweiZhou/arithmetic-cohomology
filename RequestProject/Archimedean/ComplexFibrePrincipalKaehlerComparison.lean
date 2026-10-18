@@ -1,6 +1,6 @@
 import RequestProject.Archimedean.IteratedEtaleKaehler
-import RequestProject.Archimedean.AffinePrincipalKaehlerTensorBasis
-import RequestProject.Archimedean.ComplexFibreLocalAdjunctionExistence
+import RequestProject.Archimedean.ComplexFibreChartSections
+import RequestProject.Archimedean.AffinePointRestriction
 
 /-! On the actual two-step principal neighborhood, the final Kähler module
 is identified with the original iterated scalar extension. Both étale

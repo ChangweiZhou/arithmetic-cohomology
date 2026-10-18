@@ -1,6 +1,10 @@
-import Mathlib.AlgebraicGeometry.Modules.Sheaf
-import Mathlib.Topology.Sheaves.LocallySurjective
-import Mathlib.CategoryTheory.Sites.LocallyBijective
+module
+
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.Topology.Sheaves.LocallySurjective
+public import Mathlib.CategoryTheory.Sites.LocallyBijective
+
+@[expose] public section
 
 /-! A map bijective on every subopen of a genuine open cover is locally
 bijective, hence becomes an isomorphism under actual sheafification. -/
