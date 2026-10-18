@@ -1,0 +1,22 @@
+import RequestProject.Archimedean.ThetaFamily.AbelRealPeriodFullness
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.complexDualRealPart_apply
+#print axioms ArithCoh.Archimedean.ThetaFamily.complexDualRealPart_apply
+#check @ArithCoh.Archimedean.ThetaFamily.complexDualRealPart_injective
+#print axioms ArithCoh.Archimedean.ThetaFamily.complexDualRealPart_injective
+#check @ArithCoh.Archimedean.ThetaFamily.complexDualRealPart_surjective
+#print axioms ArithCoh.Archimedean.ThetaFamily.complexDualRealPart_surjective
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodGroup_real_span_eq_top
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodGroup_real_span_eq_top
+#check @ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods_real_span_eq_top
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods_real_span_eq_top
+#check @ArithCoh.Archimedean.ThetaFamily.complexDualRealPart
+#print axioms ArithCoh.Archimedean.ThetaFamily.complexDualRealPart
+#check @ArithCoh.Archimedean.ThetaFamily.complexDualRealPartEquiv
+#print axioms ArithCoh.Archimedean.ThetaFamily.complexDualRealPartEquiv
+#print ArithCoh.Archimedean.ThetaFamily.complexDualRealPart
+#print ArithCoh.Archimedean.ThetaFamily.complexDualRealPartEquiv
