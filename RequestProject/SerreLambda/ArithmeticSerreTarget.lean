@@ -1,7 +1,7 @@
 module
 
 public import RequestProject.SerreLambda.LineInverseFrames
-public import RequestProject.RelativeCanonical.ArithmeticAdjunctionLine
+public import RequestProject.RelativeCanonical.OriginalRelativeAdjunctionLineCore
 
 /-! The actual geometric Serre target is fixed independently of the S3B
 resolution and Ext coordinates: the existing adjunction candidate tensored

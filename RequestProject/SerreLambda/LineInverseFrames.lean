@@ -1,6 +1,6 @@
 module
 
-public import RequestProject.RelativeCanonical.TensorLocalFrames
+public import RequestProject.RelativeCanonical.TensorLocalFramesCore
 public import RequestProject.ProjectiveTwists.FiniteChartTrivial
 
 /-! The inverse of an actual framed line sheaf, with a genuine tensor evaluation
