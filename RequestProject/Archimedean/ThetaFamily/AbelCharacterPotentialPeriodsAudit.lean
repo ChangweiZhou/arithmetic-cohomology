@@ -1,0 +1,13 @@
+import RequestProject.Archimedean.ThetaFamily.AbelCharacterPotentialPeriods
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum_eq
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum_eq
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum_integer
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum_integer
+#print ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum

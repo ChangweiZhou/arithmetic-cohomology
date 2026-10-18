@@ -1,0 +1,101 @@
+@ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] →
+              (D : ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover C σ hSmooth) →
+                (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+                  (↥(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ) →
+                    (γ : Path p p) →
+                      {n : ℕ} →
+                        (t : ℕ → ↑(Set.Icc 0 1)) →
+                          (d : Fin n → ↥D.disks) →
+                            Monotone t →
+                              (∀ (j : Fin n),
+                                  Set.MapsTo (⇑γ) (Set.Icc (t ↑j) (t (↑j + 1)))
+                                    (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth
+                                      (↑(d j)).outer)) →
+                                ℝ
+'ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum_eq : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover C σ hSmooth)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (χ : ↥(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ) (γ : Path p p) {n : ℕ}
+  (t : ℕ → ↑(Set.Icc 0 1)) (d : Fin n → ↥D.disks),
+  t 0 = 0 →
+    t n = 1 →
+      ∀ (hm : Monotone t)
+        (hd :
+          ∀ (j : Fin n),
+            Set.MapsTo (⇑γ) (Set.Icc (t ↑j) (t (↑j + 1)))
+              (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth (↑(d j)).outer)),
+        ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum C σ hSmooth D p χ γ t d hm hd =
+          χ
+            ⟨ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ,
+              (ArithCoh.Archimedean.ThetaFamily.mem_abelIntegralPeriods_iff C σ hSmooth p
+                    (ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ)).mpr
+                (Exists.intro γ rfl)⟩
+'ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum_integer : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover C σ hSmooth)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (χ : ↥(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℤ) (γ : Path p p) {n : ℕ}
+  (t : ℕ → ↑(Set.Icc 0 1)) (d : Fin n → ↥D.disks),
+  t 0 = 0 →
+    t n = 1 →
+      ∀ (hm : Monotone t)
+        (hd :
+          ∀ (j : Fin n),
+            Set.MapsTo (⇑γ) (Set.Icc (t ↑j) (t (↑j + 1)))
+              (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth (↑(d j)).outer)),
+        ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum C σ hSmooth D p
+            ((Int.castAddHom ℝ).toIntLinearMap ∘ₗ χ) γ t d hm hd =
+          ↑(χ
+              ⟨ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ,
+                (ArithCoh.Archimedean.ThetaFamily.mem_abelIntegralPeriods_iff C σ hSmooth p
+                      (ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ)).mpr
+                  (Exists.intro γ rfl)⟩)
+'ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum_integer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] →
+              (D : ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover C σ hSmooth) →
+                (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+                  (↥(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ) →
+                    (γ : Path p p) →
+                      {n : ℕ} →
+                        (t : ℕ → ↑(Set.Icc 0 1)) →
+                          (d : Fin n → ↥D.disks) →
+                            Monotone t →
+                              (∀ (j : Fin n),
+                                  Set.MapsTo (⇑γ) (Set.Icc (t ↑j) (t (↑j + 1)))
+                                    (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth
+                                      (↑(d j)).outer)) →
+                                ℝ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] D p χ γ
+    {n} t d hm hd =>
+  ∑ j,
+    (ArithCoh.Archimedean.ThetaFamily.abelCharacterRealPotential C σ hSmooth D p χ (d j)
+        ⟨γ (t (↑j + 1)),
+          ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum._proof_2 C σ hSmooth D p γ t d hm hd j⟩ -
+      ArithCoh.Archimedean.ThetaFamily.abelCharacterRealPotential C σ hSmooth D p χ (d j)
+        ⟨γ (t ↑j),
+          ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum._proof_3 C σ hSmooth D p γ t d hm hd j⟩)

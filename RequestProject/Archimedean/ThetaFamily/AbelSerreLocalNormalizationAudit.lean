@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ThetaFamily.AbelSerreLocalNormalization
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+#check @ArithCoh.Archimedean.ThetaFamily.abelLocalDbar_wedge_eq_differential_wedge
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelLocalDbar_wedge_eq_differential_wedge
+#check @ArithCoh.Archimedean.ThetaFamily.abelNormalizedExponential_fderiv
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelNormalizedExponential_fderiv

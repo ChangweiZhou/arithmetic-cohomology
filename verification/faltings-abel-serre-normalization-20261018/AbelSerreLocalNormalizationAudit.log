@@ -1,0 +1,16 @@
+ArithCoh.Archimedean.ThetaFamily.abelLocalDbar_wedge_eq_differential_wedge : ∀ (f : ℂ → ℂ) (z t : ℂ),
+  ArithCoh.Archimedean.orientedCoefficient
+      (ArithCoh.Archimedean.wedgeOne (ArithCoh.Archimedean.localDbarForm f z) (ArithCoh.Archimedean.form10 t)) =
+    ArithCoh.Archimedean.orientedCoefficient
+      (ArithCoh.Archimedean.wedgeOne (fderiv ℝ f z) (ArithCoh.Archimedean.form10 t))
+'ArithCoh.Archimedean.ThetaFamily.abelLocalDbar_wedge_eq_differential_wedge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Archimedean.ThetaFamily.abelNormalizedExponential_fderiv : ∀ (f : ℂ → ℂ) (z : ℂ),
+  DifferentiableAt ℝ f z →
+    (2 * ↑Real.pi * Complex.I * Complex.exp (2 * ↑Real.pi * Complex.I * f z))⁻¹ •
+        fderiv ℝ (fun w => Complex.exp (2 * ↑Real.pi * Complex.I * f w)) z =
+      fderiv ℝ f z
+'ArithCoh.Archimedean.ThetaFamily.abelNormalizedExponential_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
