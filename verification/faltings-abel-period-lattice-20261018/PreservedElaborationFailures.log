@@ -1,0 +1,139 @@
+=== RequestProject.Archimedean.ThetaFamily.AbelIntegerRealBasis source f245f579323f29d2e8590d00c06c86b1d4a7ecf5488b46fe192c9cd6e4bf10f9 ===
+RequestProject/Archimedean/ThetaFamily/AbelIntegerRealBasis.lean:40:34: error(lean.unknownIdentifier): Unknown constant `Set.image_range`
+RequestProject/Archimedean/ThetaFamily/AbelIntegerRealBasis.lean:40:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelIntegerRealBasis source 608309941d801b398000128a7975c5d53510805ebb14eed22b097a4caedc7cd4 ===
+RequestProject/Archimedean/ThetaFamily/AbelIntegerRealBasis.lean:36:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.ThetaFamily.abelIntegerBasis_span`:
+  [ConnectedSpace (ComplexRationalPoint C σ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ConnectedSpace (ComplexRationalPoint C σ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/Archimedean/ThetaFamily/AbelIntegerRealBasis.lean:83:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun i => (abelRealPeriodBasis C σ hSmooth p) i
+in the target expression
+  abelIntegralPeriods C σ hSmooth p = span ℤ (range ⇑(abelRealPeriodBasis C σ hSmooth p))
+
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+p : ComplexRationalPoint C σ
+he : (fun i => (abelRealPeriodBasis C σ hSmooth p) i) = fun i => ↑((abelIntegerPeriodBasisData C σ hSmooth p).snd i)
+⊢ abelIntegralPeriods C σ hSmooth p = span ℤ (range ⇑(abelRealPeriodBasis C σ hSmooth p))
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelPeriodLattice source 70fa53b0273a5f7068b5b1e5e9b62c5a33d5d449fc67f54540b1a51284a0ae44 ===
+RequestProject/Archimedean/ThetaFamily/AbelPeriodLattice.lean:37:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => map (↑ℤ ↑(abelDualToNormedEquiv C σ hSmooth)) _a = span ℤ (range ⇑(abelNormedRealPeriodBasis C σ hSmooth p))
+Error: Application type mismatch: The argument
+  abelIntegerPeriodBasisData C σ hSmooth p
+has type
+  (n : ℕ) × Basis (Fin n) ℤ ↥(abelIntegralPeriods C σ hSmooth p)
+but is expected to have type
+  (n : ℕ) × Basis (Fin n) ℤ ↥_a
+in the application
+  (abelIntegerPeriodBasisData C σ hSmooth p).fst
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+p : ComplexRationalPoint C σ
+⊢ map (↑ℤ ↑(abelDualToNormedEquiv C σ hSmooth)) (abelIntegralPeriods C σ hSmooth p) =
+    span ℤ (range ⇑(abelNormedRealPeriodBasis C σ hSmooth p))
+RequestProject/Archimedean/ThetaFamily/AbelPeriodLattice.lean:51:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelPeriodLattice source 598f0e01d17b6337d5920e3d20c530c3790d470b0de1b0878308f17271b14517 ===
+RequestProject/Archimedean/ThetaFamily/AbelPeriodLattice.lean:42:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  map ?f (span ?m.114 ?s)
+in the target expression
+  (fun L => map (↑ℤ ↑(abelDualToNormedEquiv C σ hSmooth)) L) (span ℤ (range ⇑(abelRealPeriodBasis C σ hSmooth p))) =
+    span ℤ (range ⇑(abelNormedRealPeriodBasis C σ hSmooth p))
+
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+p : ComplexRationalPoint C σ
+hmap :
+  (fun L => map (↑ℤ ↑(abelDualToNormedEquiv C σ hSmooth)) L) (abelIntegralPeriods C σ hSmooth p) =
+    (fun L => map (↑ℤ ↑(abelDualToNormedEquiv C σ hSmooth)) L) (span ℤ (range ⇑(abelRealPeriodBasis C σ hSmooth p)))
+⊢ (fun L => map (↑ℤ ↑(abelDualToNormedEquiv C σ hSmooth)) L) (span ℤ (range ⇑(abelRealPeriodBasis C σ hSmooth p))) =
+    span ℤ (range ⇑(abelNormedRealPeriodBasis C σ hSmooth p))
+RequestProject/Archimedean/ThetaFamily/AbelPeriodLattice.lean:55:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelPeriodLattice source cbf56ca4d74177fd08167cadf922cb72951c28670b666ab85983bd301295bae8 ===
+RequestProject/Archimedean/ThetaFamily/AbelPeriodLattice.lean:56:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DiscreteTopology ↥(span ℤ (range ⇑(abelNormedRealPeriodBasis C σ hSmooth p)))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/AbelPeriodLattice.lean:60:17: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelPeriodLattice source 46894b77b851e517db6a2e8626a749788d2b64378e666d9c10f77b3e80d86669 ===
+RequestProject/Archimedean/ThetaFamily/AbelPeriodLattice.lean:64:17: error: Application type mismatch: The argument
+  abelNormedIntegralPeriods C σ hSmooth p
+has type
+  @Submodule ℤ (AbelNormedPeriodSpace C σ hSmooth) Int.instSemiring ContinuousLinearMap.addCommMonoid
+    (AddCommGroup.toIntModule (AbelNormedPeriodSpace C σ hSmooth))
+but is expected to have type
+  @Submodule ℤ ?m.21 Int.instSemiring NormedAddCommGroup.toENormedAddCommMonoid.toAddCommMonoid
+    (AddCommGroup.toIntModule ?m.21)
+in the application
+  @IsZLattice ℝ Real.normedField ?m.21 ?m.22 ?m.23 (abelNormedIntegralPeriods C σ hSmooth p)
+RequestProject/Archimedean/ThetaFamily/AbelPeriodLattice.lean:73:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelPeriodLattice source 0bd389d3f336815f3432b5f4bb820686195e55e6e925a3f9124ca6f28b393101 ===
+RequestProject/Archimedean/ThetaFamily/AbelPeriodLattice.lean:65:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => IsZLattice ℝ _a
+Error: Application type mismatch: The argument
+  abelNormedIntegralPeriods_discreteTopology C σ hSmooth p
+has type
+  DiscreteTopology ↥(abelNormedIntegralPeriods C σ hSmooth p)
+but is expected to have type
+  DiscreteTopology ↥_a
+in the application
+  @IsZLattice ℝ Real.normedField (AbelNormedPeriodSpace C σ hSmooth) ContinuousLinearMap.toNormedAddCommGroup
+    ContinuousLinearMap.toNormedSpace _a ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+p : ComplexRationalPoint C σ
+⊢ IsZLattice ℝ (abelNormedIntegralPeriods C σ hSmooth p)
+RequestProject/Archimedean/ThetaFamily/AbelPeriodLattice.lean:73:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelPeriodLattice source 3f8fb7644124a08b919dba605bcd5f603ec1a15f9bee4d696dcbdf5ba45504eb ===
+RequestProject/Archimedean/ThetaFamily/AbelPeriodLattice.lean:71:2: error: Type mismatch
+  IsZLattice.span_top
+has type
+  span ℝ ↑?m.42 = ⊤
+but is expected to have type
+  span ℝ ↑(abelNormedIntegralPeriods C σ hSmooth p) = ⊤

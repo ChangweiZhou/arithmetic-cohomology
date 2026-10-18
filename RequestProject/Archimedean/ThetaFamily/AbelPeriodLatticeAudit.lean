@@ -1,0 +1,60 @@
+import RequestProject.Archimedean.ThetaFamily.AbelPeriodLattice
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodCharacters_finiteDimensional
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodCharacters_finiteDimensional
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodCharacters_finrank_le
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodCharacters_finrank_le
+#check @ArithCoh.Archimedean.ThetaFamily.abelIntegerPeriodBasisData
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelIntegerPeriodBasisData
+#check @ArithCoh.Archimedean.ThetaFamily.abelIntegerBasis_span
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelIntegerBasis_span
+#check @ArithCoh.Archimedean.ThetaFamily.abelIntegerBasis_real_span
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelIntegerBasis_real_span
+#check @ArithCoh.Archimedean.ThetaFamily.abelIntegerBasis_card_le
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelIntegerBasis_card_le
+#check @ArithCoh.Archimedean.ThetaFamily.abelRealBasisOfIntegerBasis
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelRealBasisOfIntegerBasis
+#check @ArithCoh.Archimedean.ThetaFamily.abelRealBasisOfIntegerBasis_apply
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelRealBasisOfIntegerBasis_apply
+#check @ArithCoh.Archimedean.ThetaFamily.abelRealPeriodBasis
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelRealPeriodBasis
+#check @ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods_eq_span_realBasis
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods_eq_span_realBasis
+#check @ArithCoh.Archimedean.ThetaFamily.AbelNormedPeriodSpace
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelNormedPeriodSpace
+#check @ArithCoh.Archimedean.ThetaFamily.abelDualToNormedEquiv
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelDualToNormedEquiv
+#check @ArithCoh.Archimedean.ThetaFamily.abelDualToNormedEquiv_apply
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelDualToNormedEquiv_apply
+#check @ArithCoh.Archimedean.ThetaFamily.abelNormedIntegralPeriods
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelNormedIntegralPeriods
+#check @ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriodsNormedEquiv
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriodsNormedEquiv
+#check @ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriodsNormedEquiv_coe
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriodsNormedEquiv_coe
+#check @ArithCoh.Archimedean.ThetaFamily.mem_abelNormedIntegralPeriods_iff
+#print axioms ArithCoh.Archimedean.ThetaFamily.mem_abelNormedIntegralPeriods_iff
+#check @ArithCoh.Archimedean.ThetaFamily.abelNormedRealPeriodBasis
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelNormedRealPeriodBasis
+#check @ArithCoh.Archimedean.ThetaFamily.abelNormedIntegralPeriods_eq_span_basis
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelNormedIntegralPeriods_eq_span_basis
+#check @ArithCoh.Archimedean.ThetaFamily.abelNormedIntegralPeriods_discreteTopology
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelNormedIntegralPeriods_discreteTopology
+#check @ArithCoh.Archimedean.ThetaFamily.abelNormedIntegralPeriods_isZLattice
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelNormedIntegralPeriods_isZLattice
+#check @ArithCoh.Archimedean.ThetaFamily.abelNormedIntegralPeriods_real_span_eq_top
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelNormedIntegralPeriods_real_span_eq_top
+#check @ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods_finrank_eq
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods_finrank_eq
+#print ArithCoh.Archimedean.ThetaFamily.abelIntegerPeriodBasisData
+#print ArithCoh.Archimedean.ThetaFamily.abelRealBasisOfIntegerBasis
+#print ArithCoh.Archimedean.ThetaFamily.abelRealPeriodBasis
+#print ArithCoh.Archimedean.ThetaFamily.AbelNormedPeriodSpace
+#print ArithCoh.Archimedean.ThetaFamily.abelDualToNormedEquiv
+#print ArithCoh.Archimedean.ThetaFamily.abelNormedIntegralPeriods
+#print ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriodsNormedEquiv
+#print ArithCoh.Archimedean.ThetaFamily.abelNormedRealPeriodBasis
