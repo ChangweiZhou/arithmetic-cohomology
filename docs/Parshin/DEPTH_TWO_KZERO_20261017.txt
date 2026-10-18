@@ -1,0 +1,82 @@
+DEPTH-TWO: THE ACTUAL k=0 FIBRE AND THE COMPATIBILITY-ORBIT BOUNDARY
+
+Source: RESEARCH_NOTE (12).md and parshin_depth_two_kzero_20261017.zip.
+Parent: codex/parshin-branch@5bd7f8b59ca95196436ba584d41d89666efd1d2b.
+
+The concrete finite calculation uses the preceding 576 actual subgroups in
+(Z/4)^6, not newly chosen kernels. It tests all 63 saturated candidate elliptic
+lines, including mixed Gaussian directions. The partition is 464 kernels with
+no principal direction, 72 with one, and 40 with three. The latter directions
+are pairwise orthogonal. These are kernel counts, not isomorphism-class counts
+or arithmetic orbit weights.
+
+Formal completeness is separated into the binary glue obstruction excluding
+index four for primitive parity, the pullback/torsion norm bound, and exhaustive
+bounded integer vectors up to Gaussian units with the required degree filter.
+The geometric passage from actual elliptic subvarieties to these Gaussian
+lattice vectors and the polarization-degree formula remains an explicit input.
+The realization interface assigns finite labels only to PRINCIPAL target
+elliptic subvarieties; higher-degree elliptic subvarieties are not forced into
+the finite list. Divisibility of the intersection order by sixteen supplies
+the principal-image degree options 1,2,4. The degree filter is essential: the norm bound alone would include degree-three
+or degree-eight source lines which cannot become principal in this quotient.
+
+The rational symplectic source/target basis changes, integral change matrices,
+target lattice inclusions in both directions, A-period inverse, normalized
+period identities, and a positive quadratic-form decomposition are certified.
+The source equation satisfies the displayed binary Fermat identity. Identifying
+this marked polarized lattice with the actual Fermat Jacobian uses the stated
+HLP input; equality of elliptic j-invariants is never used as a substitute.
+
+IMPORTANT SOURCE CORRECTION
+The archived theta checker did not perform only exact integer arithmetic.
+Python evaluates (-1)**negative_integer as a float. The sign expression thus
+contaminated 28 archived interval rows, whose endpoints included decimal strings.
+All original manifest files remain unchanged. corrected/check_theta.py replaces
+that expression with integer parity and asserts that final endpoints are ints.
+Its 36 corrected interval rows reproduce byte-for-byte and retain the same
+strict 11/20 partial-component bound and hence the stated 1/2 full-theta margin
+when the analytic tail estimate applies. No float endpoints are imported into
+Lean. The correction does not change the 464/72/40 lattice partition.
+
+Lean verifies the corrected integer endpoint inequalities, completeness of the
+36 even characteristics, rational tail arithmetic and the implication from
+sound partial-sum enclosures and an analytic tail to nonvanishing of chi18.
+The rational interval replay is exact Python. Soundness of those intervals as
+enclosures of the actual analytic theta sums and the infinite Gaussian tail
+are named premises of ThetaRealization; they are not silently replaced by
+recorded positive endpoints. Torelli, chi18's divisor criterion, and openness
+on the packet-cover component are separately named geometric premises.
+
+Ten supplied U-fixing symplectic transformations are checked on the actual
+subgroups. Explicit words prove their three generated orbits have size 192,
+with colors (144,8,40), (160,32,0), (160,32,0). Each contains bad kernels.
+An explicit word from every kernel reaches a bad one. Thus no nonempty subset
+closed under these ten transformations consists entirely of good kernels.
+These are compatibility transformations, not identified family monodromy.
+No conclusion about the true arithmetic bad-fiber proportion is asserted.
+
+The same K_* at position zero is good at k=0 and remains a member of the
+preceding all-cusp packet. The open-nonvanishing passage to a generic point is proved in the actual
+Mathlib topology API. The geometric and analytic interfaces state exactly
+what is needed to conclude that its selected k=0 quotient and generic quotient
+are nonhyperelliptic. No generic replacement equation, Serre square class,
+field discriminant, node thickness, full Petri divisor, BMY score or Ceresa
+coefficient is constructed here.
+
+Verification: see the adjacent .verification.json and .focused-check.txt.
+Only focused modules are compiled. No full repository build is claimed.
+Reproduce with the dependency environment described by
+scripts/depth_two_packet_requirements.txt and run:
+  python scripts/verify_depth_two_kzero.py
+The verifier reproduces archived outputs, reproduces the corrected exact theta
+certificate, checks deterministic generated Lean data, compiles the focused
+modules and recursively audits their axioms.
+
+Verified result: 95/95 focused entries passed; 196 named theorems.
+RequestProject/Parshin/DepthTwoKZero/KernelAudit.lean
+DEPTH_TWO_KZERO_DECLARATIONS 1104
+DEPTH_TWO_KZERO_THEOREMS_WITH_AUXILIARIES 968
+DEPTH_TWO_KZERO_AXIOMS [propext, Quot.sound, Classical.choice]
+DEPTH_TWO_KZERO_KERNEL_PASSED
+

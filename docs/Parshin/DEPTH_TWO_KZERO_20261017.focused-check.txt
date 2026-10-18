@@ -1,0 +1,230 @@
+Source verification
+check_kzero.py: PASS
+check_theta.py: PASS
+kzero_certificate.json: byte-identical
+period_certificate.json: byte-identical
+compatibility_orbits.json: byte-identical
+theta_certificate.json: byte-identical
+{
+  "all_checks": "PASS",
+  "new_lattice_check_groups": 29,
+  "elliptic_lines_exhausted": 63,
+  "packet_kernels": 576,
+  "partition": [
+    464,
+    72,
+    40
+  ],
+  "even_theta_constants_certified": 36,
+  "theta_modulus_lower_bound": "1/2",
+  "seconds": 2.718,
+  "scope": "Exact computational certificates plus separately written geometric/analytic proofs; no Lean invocation or BMY score."
+}
+{
+  "source_manifest_entries": 20,
+  "source_reproduction": "byte-identical",
+  "correction": "Replace negative-power sign exponentiation with integer parity and assert exact-int endpoints.",
+  "corrected_theta_reproduction": "byte-identical",
+  "corrected_rows": 28,
+  "even_characteristics": 36,
+  "corrected_theta_sha256": "cf532aaf90bbb0fe9fea07d551cb7a01d9ee21fbd0247c3ea44f0a64feadda2f",
+  "original_theta_sha256": "8fcdbfd38664ef41ab65d2ca862a14dcedaf5b14f8314d54525378e19909e79e",
+  "claim_boundary": "Exact Python interval calculation; analytic theta-sum interpretation and infinite-tail soundness are explicit Lean interface premises."
+}
+
+Generator
+Generated kzero membership blocks, actual orbit words and corrected integer theta endpoints
+
+RequestProject/Parshin/DepthTwoKZero/Data.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Lattice.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Period.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/FiniteFacts.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/ThetaData.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/OrbitData.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part1.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part0.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part2.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part3.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part4.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part5.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part6.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part7.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part8.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part9.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part10.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part11.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part12.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part13.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part14.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part15.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part16.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part17.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part18.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part20.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part19.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part22.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part21.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part23.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part24.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part26.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part25.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part27.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part28.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part29.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part30.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part31.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part32.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part34.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part33.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts/Part35.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/BoundedChecks/Part0.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/BoundedChecks/Part1.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/BoundedChecks/Part2.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/BoundedChecks/Part3.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/BoundedChecks/Part4.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part1.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part0.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part2.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part3.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part5.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part4.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part6.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part7.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part9.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part8.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part11.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part10.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part12.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part13.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part14.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part15.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part16.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part17.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part18.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part19.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part21.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part20.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part22.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part23.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part24.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part25.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part26.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part27.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part28.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part29.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part30.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part32.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part31.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part33.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part34.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/TransportChecks/Part35.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Transport.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Counts.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Completeness.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/IntegerEnumeration.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/GaussianClassification.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/LineLattice.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Orbits.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/AnalyticBounds.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/ThetaBridge.lean
+Reused identical successful source from 2026-10-18T02:25:26.632487+00:00
+RequestProject/Parshin/DepthTwoKZero/Geometry.lean
+
+RequestProject/Parshin/DepthTwoKZero.lean
+
+RequestProject/Parshin/DepthTwoKZero/KernelAudit.lean
+DEPTH_TWO_KZERO_DECLARATIONS 1104
+DEPTH_TWO_KZERO_THEOREMS_WITH_AUXILIARIES 968
+DEPTH_TWO_KZERO_AXIOMS [propext, Quot.sound, Classical.choice]
+DEPTH_TWO_KZERO_KERNEL_PASSED
