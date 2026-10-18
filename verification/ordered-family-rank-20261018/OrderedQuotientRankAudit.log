@@ -1,0 +1,73 @@
+'ArithCoh.Archimedean.OrderedFamily.familySection_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.iteratedInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.iteratedInclusion_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.iteratedKernel_locallyRankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.iteratedSupportedQuotient_locallyRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedParameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedSections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedSections_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedQuotient_locallyRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.OrderedFamily.iteratedSupportedQuotient_locallyRank : ∀ {X B : AlgebraicGeometry.Scheme}
+  (π : X ⟶ B) [AlgebraicGeometry.IsSeparated π] [AlgebraicGeometry.SmoothOfRelativeDimension 1 π]
+  [CategoryTheory.HasExt (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat)]
+  [CategoryTheory.HasExt (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥B) AddCommGrpCat)]
+  [CategoryTheory.EnoughInjectives (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥B) AddCommGrpCat)]
+  (E : X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne E →
+    ∀ (ss : List (ArithCoh.Archimedean.OrderedFamily.FamilySection π)) (x : ↥B),
+      ∃ U,
+        x ∈ U ∧
+          Nonempty
+            (ArithCoh.RelativeCanonical.ModuleRankFrameOn
+              (ArithCoh.Archimedean.OrderedFamily.iteratedSupportedQuotient π E ss) U ss.length)
+@ArithCoh.Archimedean.OrderedFamily.orderedQuotient_locallyRank : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (r : ℕ) (E : (ArithCoh.Archimedean.complexFibre C σ).Modules),
+      ArithCoh.RelativeCanonical.LocallyRankOne E →
+        ∀ (x : ↥(ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).left),
+          ∃ U,
+            x ∈ U ∧
+              Nonempty
+                (ArithCoh.RelativeCanonical.ModuleRankFrameOn
+                  (ArithCoh.Archimedean.OrderedFamily.orderedQuotient C σ r E) U r)
+def ArithCoh.Archimedean.OrderedFamily.iteratedInclusion : {X B : AlgebraicGeometry.Scheme} →
+  (π : X ⟶ B) →
+    (E : X.Modules) →
+      (ss : List (ArithCoh.Archimedean.OrderedFamily.FamilySection π)) →
+        ArithCoh.Archimedean.OrderedFamily.iteratedKernel π E ss ⟶ E :=
+fun {X B} π E x =>
+  List.brecOn x fun x f =>
+    (match (motive :=
+        (x : List (ArithCoh.Archimedean.OrderedFamily.FamilySection π)) →
+          List.below x → (ArithCoh.Archimedean.OrderedFamily.iteratedKernel π E x ⟶ E))
+        x with
+      | [] => fun x => CategoryTheory.CategoryStruct.id E
+      | s :: ss => fun x =>
+        CategoryTheory.CategoryStruct.comp
+          (ArithCoh.DRR.Divisor.insertionSequence (↑s) (ArithCoh.Archimedean.OrderedFamily.iteratedKernel π E ss)).f
+          x.1)
+      f
+def ArithCoh.Archimedean.OrderedFamily.orderedQuotient : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (r : ℕ) →
+            (ArithCoh.Archimedean.complexFibre C σ).Modules →
+              (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).left.Modules :=
+fun {K} [Field K] [NumberField K] C σ r E =>
+  ArithCoh.Archimedean.OrderedFamily.iteratedSupportedQuotient
+    (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ r)
+    (ArithCoh.Archimedean.OrderedFamily.orderedCoefficient C σ r E)
+    (ArithCoh.Archimedean.OrderedFamily.orderedSections C σ r)
