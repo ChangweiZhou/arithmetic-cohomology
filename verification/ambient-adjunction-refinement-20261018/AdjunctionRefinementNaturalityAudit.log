@@ -1,0 +1,150 @@
+'ArithCoh.Archimedean.conormalAdjunctionSourceMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.inverseDualExterior_mapBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.conormalWedgeEquiv_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.conormalWedgeEquiv_symm_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.conormalTensorAdjunction_natural_mappedBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.conormalTensorAdjunction_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.scalarExtensionExteriorMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.scalarExtensionExteriorMap_tmul_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.topExteriorScalarExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.topExteriorScalarExtension_tmul_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.topExteriorScalarExtension_basis_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.topExteriorDualScalarExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.topExteriorDualScalarExtension_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.topExteriorDualScalarExtension_basis_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.scalarExtendedConormalAdjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.scalarExtendedAdjunctionSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.scalarExtendedAdjunctionSource_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.conormalTensorAdjunction_scalarExtension_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.conormalTensorAdjunction_scalarExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.SamePresentationCommonRefinement.actual_common_scalar_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.SamePresentationCommonRefinement.actualCommonExtensionComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.SamePresentationCommonRefinement.actualCommonExtensionComparison_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.SamePresentationCommonRefinement.actualCommonNestedExtensionComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.SamePresentationCommonRefinement.actualCommonNestedExtensionComparison_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.conormalTensorAdjunction_natural : ∀ {R : Type u_1} {N : Type u_2} {M : Type u_3} {Q : Type u_4}
+  {N' : Type u_5} {M' : Type u_6} {Q' : Type u_7} [inst : CommRing R] [inst_1 : AddCommGroup N] [inst_2 : Module R N]
+  [inst_3 : AddCommGroup M] [inst_4 : Module R M] [inst_5 : AddCommGroup Q] [inst_6 : Module R Q]
+  [inst_7 : AddCommGroup N'] [inst_8 : Module R N'] [inst_9 : AddCommGroup M'] [inst_10 : Module R M']
+  [inst_11 : AddCommGroup Q'] [inst_12 : Module R Q'] {n : ℕ} (f : N →ₗ[R] M) (b : Module.Basis (Fin n) R N)
+  (g : M →ₗ[R] Q) (hExact : Function.Exact ⇑f ⇑g) (hg : Function.Surjective ⇑g) (q : Module.Basis (Fin 1) R Q)
+  (e : M ≃ₗ[R] N × Q) (hf : ∀ (x : N), e (f x) = (x, 0)) (he : ∀ (x : M), g x = (e x).2) (f' : N' →ₗ[R] M')
+  (g' : M' →ₗ[R] Q') (hExact' : Function.Exact ⇑f' ⇑g') (hg' : Function.Surjective ⇑g') (q' : Module.Basis (Fin 1) R Q')
+  (e' : M' ≃ₗ[R] N' × Q') (hf' : ∀ (x : N'), e' (f' x) = (x, 0)) (he' : ∀ (x : M'), g' x = (e' x).2) (eN : N ≃ₗ[R] N')
+  (eM : M ≃ₗ[R] M') (eQ : Q ≃ₗ[R] Q'),
+  (∀ (x : N), eM (f x) = f' (eN x)) →
+    (∀ (x : M), eQ (g x) = g' (eM x)) →
+      ∀ (b' : Module.Basis (Fin n) R N'),
+        ↑(ArithCoh.Archimedean.conormalTensorAdjunction f' b' g' hExact' hg' q' e' hf' he') ∘ₗ
+            ArithCoh.Archimedean.conormalAdjunctionSourceMap n eN eM =
+          ↑eQ ∘ₗ ↑(ArithCoh.Archimedean.conormalTensorAdjunction f b g hExact hg q e hf he)
+@ArithCoh.Archimedean.topExteriorScalarExtension_tmul_wedge : ∀ {R : Type u_1} {S : Type u_2} {M : Type u_3}
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : AddCommGroup M] [inst_4 : Module R M]
+  {n : ℕ} (b : Module.Basis (Fin n) R M) (s : S) (v : Fin n → M),
+  (ArithCoh.Archimedean.topExteriorScalarExtension b) (s ⊗ₜ[R] (exteriorPower.ιMulti R n) v) =
+    s • (exteriorPower.ιMulti S n) fun j => 1 ⊗ₜ[R] v j
+@ArithCoh.Archimedean.conormalTensorAdjunction_scalarExtension_lift : ∀ {R : Type u_1} {S : Type u_2} {N : Type u_3}
+  {M : Type u_4} {Q : Type u_5} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S]
+  [inst_3 : AddCommGroup N] [inst_4 : Module R N] [inst_5 : AddCommGroup M] [inst_6 : Module R M]
+  [inst_7 : AddCommGroup Q] [inst_8 : Module R Q] {n : ℕ} (f : N →ₗ[R] M) (b : Module.Basis (Fin n) R N) (g : M →ₗ[R] Q)
+  (hExact : Function.Exact ⇑f ⇑g) (hg : Function.Surjective ⇑g) (q : Module.Basis (Fin 1) R Q) (e : M ≃ₗ[R] N × Q)
+  (hf : ∀ (x : N), e (f x) = (x, 0)) (he : ∀ (x : M), g x = (e x).2) (s : S) (φ : Module.Dual R ↥(⋀[R]^n N)) (x : M),
+  (ArithCoh.Archimedean.scalarExtendedConormalAdjunction f b g q e hf he)
+      ((ArithCoh.Archimedean.scalarExtendedAdjunctionSource b q e)
+        (s ⊗ₜ[R] (φ ⊗ₜ[R] (exteriorPower.ιMulti R (n + 1)) (Fin.snoc (fun j => f (b j)) x)))) =
+    s ⊗ₜ[R]
+      (ArithCoh.Archimedean.conormalTensorAdjunction f b g hExact hg q e hf he)
+        (φ ⊗ₜ[R] (exteriorPower.ιMulti R (n + 1)) (Fin.snoc (fun j => f (b j)) x))
+@ArithCoh.Archimedean.conormalTensorAdjunction_scalarExtension : ∀ {R : Type u_1} {S : Type u_2} {N : Type u_3}
+  {M : Type u_4} {Q : Type u_5} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S]
+  [inst_3 : AddCommGroup N] [inst_4 : Module R N] [inst_5 : AddCommGroup M] [inst_6 : Module R M]
+  [inst_7 : AddCommGroup Q] [inst_8 : Module R Q] {n : ℕ} (f : N →ₗ[R] M) (b : Module.Basis (Fin n) R N) (g : M →ₗ[R] Q)
+  (hExact : Function.Exact ⇑f ⇑g) (hg : Function.Surjective ⇑g) (q : Module.Basis (Fin 1) R Q) (e : M ≃ₗ[R] N × Q)
+  (hf : ∀ (x : N), e (f x) = (x, 0)) (he : ∀ (x : M), g x = (e x).2),
+  ↑(ArithCoh.Archimedean.scalarExtendedConormalAdjunction f b g q e hf he) ∘ₗ
+      ArithCoh.Archimedean.scalarExtendedAdjunctionSource b q e =
+    LinearMap.baseChange S ↑(ArithCoh.Archimedean.conormalTensorAdjunction f b g hExact hg q e hf he)
+@ArithCoh.Archimedean.SamePresentationCommonRefinement.actual_common_scalar_map : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  {T T' : CommRingCat} (f : ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C σ i ⟶ T)
+  (f' : ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C σ i ⟶ T')
+  [inst_2 : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map f)]
+  [inst_3 : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map f')]
+  (W : (ArithCoh.Archimedean.complexFibre C σ).Opens) (hW : AlgebraicGeometry.IsAffineOpen W)
+  (hRange :
+    W ≤
+      AlgebraicGeometry.Scheme.Hom.opensRange
+        (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C σ i f))
+  (hRange' :
+    W ≤
+      AlgebraicGeometry.Scheme.Hom.opensRange
+        (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C σ i f')),
+  CategoryTheory.CategoryStruct.comp f
+      (ArithCoh.Archimedean.CommonAdjunctionAnalyticRefinement.commonRefinementRingMap
+        (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C σ i f) W hW hRange) =
+    CategoryTheory.CategoryStruct.comp f'
+      (ArithCoh.Archimedean.CommonAdjunctionAnalyticRefinement.commonRefinementRingMap
+        (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C σ i f') W hW hRange')
+@ArithCoh.Archimedean.SamePresentationCommonRefinement.actualCommonNestedExtensionComparison_naturality : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)) {T T' : CommRingCat} (W : (ArithCoh.Archimedean.complexFibre C σ).Opens)
+  (hW : AlgebraicGeometry.IsAffineOpen W) {S S' : CommRingCat}
+  (a : ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C σ i ⟶ S) (b : S ⟶ T)
+  (a' : ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C σ i ⟶ S') (b' : S' ⟶ T')
+  [inst_2 : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CategoryTheory.CategoryStruct.comp a b))]
+  [inst_3 : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CategoryTheory.CategoryStruct.comp a' b'))]
+  (hNested :
+    W ≤
+      AlgebraicGeometry.Scheme.Hom.opensRange
+        (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C σ i
+          (CategoryTheory.CategoryStruct.comp a b)))
+  (hNested' :
+    W ≤
+      AlgebraicGeometry.Scheme.Hom.opensRange
+        (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C σ i
+          (CategoryTheory.CategoryStruct.comp a' b')))
+  {M N : ModuleCat ↑(ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C σ i)} (u : M ⟶ N),
+  CategoryTheory.CategoryStruct.comp
+      ((ModuleCat.extendScalars
+            (CommRingCat.Hom.hom
+              (ArithCoh.Archimedean.CommonAdjunctionAnalyticRefinement.commonRefinementRingMap
+                (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C σ i
+                  (CategoryTheory.CategoryStruct.comp a b))
+                W hW hNested))).map
+        ((ModuleCat.extendScalars (CommRingCat.Hom.hom b)).map
+          ((ModuleCat.extendScalars (CommRingCat.Hom.hom a)).map u)))
+      ((ArithCoh.Archimedean.SamePresentationCommonRefinement.actualCommonNestedExtensionComparison C σ i W hW a b a' b'
+              hNested hNested').hom.app
+        N) =
+    CategoryTheory.CategoryStruct.comp
+      ((ArithCoh.Archimedean.SamePresentationCommonRefinement.actualCommonNestedExtensionComparison C σ i W hW a b a' b'
+              hNested hNested').hom.app
+        M)
+      ((ModuleCat.extendScalars
+            (CommRingCat.Hom.hom
+              (ArithCoh.Archimedean.CommonAdjunctionAnalyticRefinement.commonRefinementRingMap
+                (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C σ i
+                  (CategoryTheory.CategoryStruct.comp a' b'))
+                W hW hNested'))).map
+        ((ModuleCat.extendScalars (CommRingCat.Hom.hom b')).map
+          ((ModuleCat.extendScalars (CommRingCat.Hom.hom a')).map u)))
