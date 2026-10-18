@@ -1,0 +1,42 @@
+import RequestProject.Archimedean.ThetaFamily.AbelPeriodAtlas
+import RequestProject.Archimedean.ThetaFamily.AbelPeriodChartTransitions
+import RequestProject.Archimedean.ThetaFamily.AbelPeriodComplexManifold
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodProjection_isCoveringMap
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodProjection_isCoveringMap
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodChartData
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodChartData
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodChart
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodChart
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodChart_mem_source
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodChart_mem_source
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodChart_symm
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodChart_symm
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodProjection_chart
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodProjection_chart
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodTorus_chartedSpace
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodTorus_chartedSpace
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodChartTransition
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodChartTransition
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodChartTransition_sub_mem
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodChartTransition_sub_mem
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodChartDifference
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodChartDifference
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodChartDifference_continuous
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodChartDifference_continuous
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodChartTransition_locally_translation
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodChartTransition_locally_translation
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodChartTransition_contDiffOn
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodChartTransition_contDiffOn
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodTorus_complexManifold
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodTorus_complexManifold
+#print ArithCoh.Archimedean.ThetaFamily.abelPeriodChartData
+#print ArithCoh.Archimedean.ThetaFamily.abelPeriodChart
+#print ArithCoh.Archimedean.ThetaFamily.abelPeriodTorus_chartedSpace
+#print ArithCoh.Archimedean.ThetaFamily.abelPeriodChartTransition
+#print ArithCoh.Archimedean.ThetaFamily.abelPeriodChartDifference
+#print ArithCoh.Archimedean.ThetaFamily.abelPeriodTorus_complexManifold

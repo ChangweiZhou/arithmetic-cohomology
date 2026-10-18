@@ -1,0 +1,25 @@
+import RequestProject.Archimedean.ThetaFamily.AbelLocalNormedAnalytic
+import RequestProject.Archimedean.ThetaFamily.AbelMapHolomorphic
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.localAbelNormedLift
+#print axioms ArithCoh.Archimedean.ThetaFamily.localAbelNormedLift
+#check @ArithCoh.Archimedean.ThetaFamily.localAbelNormedLift_apply
+#print axioms ArithCoh.Archimedean.ThetaFamily.localAbelNormedLift_apply
+#check @ArithCoh.Archimedean.ThetaFamily.localAbelNormedLift_contDiffOn
+#print axioms ArithCoh.Archimedean.ThetaFamily.localAbelNormedLift_contDiffOn
+#check @ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelNormedLift
+#print axioms ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelNormedLift
+#check @ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelNormedLift_contDiffOn
+#print axioms ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelNormedLift_contDiffOn
+#check @ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelNormedLift_eq
+#print axioms ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelNormedLift_eq
+#check @ArithCoh.Archimedean.ThetaFamily.abelCurve_complexManifold
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCurve_complexManifold
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodMap_contMDiff
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodMap_contMDiff
+#print ArithCoh.Archimedean.ThetaFamily.localAbelNormedLift
+#print ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelNormedLift
