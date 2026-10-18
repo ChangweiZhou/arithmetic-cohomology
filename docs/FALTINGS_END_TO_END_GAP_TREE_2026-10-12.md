@@ -107,6 +107,33 @@ their auxiliary H1-transfer continuation is paused.
   `Moduli.DetCohomology` takes its Cech family as input and gives a Picard-class
   assignment; it is not an already constructed relative R-pushforward family
   for this product.
+- **Fresh cross-branch applicability check (2026-10-18):** Muse's head remained
+  `8e9047f83e6c031bdd469a84be60438e2a07f350`, with no commits or file changes
+  relative to the earlier inspected pin. The refreshed check read 429 permitted
+  sources (the 169-source Muse delta plus the Faltings, Moduli, Curves, Reuse and
+  RelativeCanonical owners). Its decisive consumer,
+  [`NeronTateReal.toThetaHeightData`](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/8e9047f83e6c031bdd469a84be60438e2a07f350/RequestProject/Faltings/NeronTateReal.lean#L417-L440),
+  explicitly takes `hThetaDegree`, the determinant-versus-negative-theta
+  identity, and assigns that premise to the output field. The comment identifies
+  this as the geometric comparison still to be proved; the declaration does not
+  type its arbitrary point x as an actual Abel image. The positive quotient-group
+  algebra and Gaussian theta-term estimates remain reusable. The refreshed scope
+  found no concrete curve `CurveDivisorData` or `SiegelMatrix` constructor,
+  no Poincare family, and no classifying morphism. This is a scoped source result,
+  not a claim to have proved absence from every repository file.
+  Wentworth's freshly checked head was
+  `4b9e348c6bd88198c38ff8967ef8281131123a79`; the targeted review covered 17
+  relevant Lean owners and two route/reuse documents.
+  [`WentworthConstants_Bosonization.faltings_delta_formula`](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/4b9e348c6bd88198c38ff8967ef8281131123a79/RequestProject/Archimedean/WentworthConstants_Bosonization.lean#L92-L98)
+  takes `bosonizationAgIdentity`; its `BosonizationData` supplies the positive
+  real `thetaFactor` and `detImOmega`.
+  [`WentworthWiring.deltaF_via_wentworth`](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/4b9e348c6bd88198c38ff8967ef8281131123a79/RequestProject/Archimedean/WentworthWiring.lean#L39-L58)
+  additionally takes `faltingsBridge`, which the source explicitly restates
+  rather than proves. Its genuine sewn-curve parameter geometry, normalization
+  ledger and period-limit deductions are reusable, but the inspected consumers
+  do not provide the original curve's Picard/Poincare classification or the
+  required determinant-to-theta family comparison. Neither audit is a new build
+  certification or an exhaustive whole-branch absence claim.
 - **M, the actual geometric bridge:** construct a genuine complex Picard/Jacobian
   target with its Poincare line bundle and the holomorphic classifying map for
   the already constructed family. With a chosen base point, the precise
@@ -122,7 +149,9 @@ their auxiliary H1-transfer continuation is paused.
 This is a substantial missing geometric application/construction in the
 formalization, not a gap in Faltings's paper. No new conditional theorem or
 peripheral proof is counted as completing 2D, and no arithmetic RR completion is
-claimed.
+claimed. There is currently no verified next small producer for this actual
+geometric bridge in the inspected APIs; proof work stops here rather than
+substituting an auxiliary construction.
 
 ### 2E. Additional comparison required by DRR/Jorgenson, not by the recursive RR construction
 
