@@ -1,0 +1,45 @@
+import RequestProject.Archimedean.ThetaFamily.AbelRealPeriodSeparation
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.realAbelPathIntegral_eq_of_zero_periods
+#check @ArithCoh.Archimedean.ThetaFamily.connectedComplexFibre_pathConnectedSpace
+#check @ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_eq_of_path
+#check @ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_base
+#check @ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_add_increment
+#check @ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.image_ball_eq_domain
+#check @ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.isPathConnected_domain
+#check @ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_local_formula
+#check @ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_continuous
+#check @ArithCoh.Archimedean.ThetaFamily.realPart_eqOn_of_isMaxOn
+#check @ArithCoh.Archimedean.ThetaFamily.derivative_eq_zero_of_realPart_isMaxOn
+#check @ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_chart_isMaxOn
+#check @ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_eq_on_disk_of_max
+#check @ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_eq_base
+#check @ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_eq_zero
+#check @ArithCoh.Archimedean.ThetaFamily.holomorphicForm_eq_zero_of_real_periods
+#check @ArithCoh.Archimedean.ThetaFamily.exists_loop_real_period_ne_zero
+#check @ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive
+
+#print axioms ArithCoh.Archimedean.ThetaFamily.realAbelPathIntegral_eq_of_zero_periods
+#print axioms ArithCoh.Archimedean.ThetaFamily.connectedComplexFibre_pathConnectedSpace
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_eq_of_path
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_base
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_add_increment
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.image_ball_eq_domain
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.isPathConnected_domain
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_local_formula
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_continuous
+#print axioms ArithCoh.Archimedean.ThetaFamily.realPart_eqOn_of_isMaxOn
+#print axioms ArithCoh.Archimedean.ThetaFamily.derivative_eq_zero_of_realPart_isMaxOn
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_chart_isMaxOn
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_eq_on_disk_of_max
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_eq_base
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_eq_zero
+#print axioms ArithCoh.Archimedean.ThetaFamily.holomorphicForm_eq_zero_of_real_periods
+#print axioms ArithCoh.Archimedean.ThetaFamily.exists_loop_real_period_ne_zero
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive
+
+#print ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive

@@ -1,0 +1,156 @@
+=== RequestProject.Archimedean.ThetaFamily.AbelRealPrimitive source f8d45a55cef2869be6d34d83bf9a1078120940311b4f92ef111cd041009c8cfa ===
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitive.lean:40:4: error(lean.unknownIdentifier): Unknown identifier `add_neg_eq_sub`
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitive.lean:39:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelRealPrimitive source 03f6abe0fe8417976b040b8e6dda331939bfd84df07041f53006eacde712f949 ===
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitive.lean:39:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ((abelPathIntegral C σ hSmooth γ - abelPathIntegral C σ hSmooth δ) ω).re = 0
+but is expected to have type
+  ((abelPathIntegral C σ hSmooth γ) ω).re = ((abelPathIntegral C σ hSmooth δ) ω).re
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitive.lean:47:39: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelRealPrimitive source b30e871840cda51a85c270779a79cb7d9b9f68c97c7117a267c8399a9e154507 ===
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitive.lean:47:39: error(lean.unknownIdentifier): Unknown identifier `hSmooth`
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitive.lean:49:4: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelRealPrimitive source c420d95cc67e602242985c1052e5e5c329a0488e7c10e4d9b89f786c178008a4 ===
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitive.lean:50:4: error: Type mismatch
+  ChartedSpace.locPathConnectedSpace ℂ
+has type
+  ∀ (M : Type ?u.1831) [inst : TopologicalSpace ℂ] [inst_1 : TopologicalSpace M] [ChartedSpace ℂ M]
+    [LocPathConnectedSpace ℂ], LocPathConnectedSpace M
+but is expected to have type
+  LocPathConnectedSpace (ComplexRationalPoint C σ)
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitive.lean:51:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelRealPrimitive source 3080785a07301a7929b739e0f87c162c4c25a95f2cf638940407cbb53bede540 ===
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitive.lean:51:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  PathConnectedSpace (ComplexRationalPoint C σ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitive.lean:61:33: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelRealPrimitive source 33741cb80a4d9992671c4422cb2a7acdce54e3e9f2ffef42cfee0275933625bc ===
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitive.lean:61:33: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  PathConnectedSpace (ComplexRationalPoint C σ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitive.lean:64:8: warning: declaration uses `sorry`
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitive.lean:86:11: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelRealPrimitiveLocal source beedd3d4c983ce5be8058105a51e5e3e0bf4f715cece7fcfdd797e12f2c56ad2 ===
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitiveLocal.lean:38:4: error: Type mismatch: After simplification, term
+  hz
+ has type
+  z ∈ ball D.center D.radius
+but is expected to have type
+  ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart).symm z ∈
+    ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart) ⁻¹' ball D.center D.radius
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitiveLocal.lean:77:4: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelRealPrimitiveLocal source 2ea2aa72c4b55e5e212714d876e908b7f4990fa44c25f81098ae47e81c5ad894 ===
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitiveLocal.lean:77:4: error: Application type mismatch: The argument
+  D.positive
+has type
+  0 < D.radius
+but is expected to have type
+  ball ?m.76 ?m.77 ⊆ (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart).target
+in the application
+  holomorphicFormLocalPrimitive_analyticOnNhd C σ hSmooth ω D.chart D.positive
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitiveLocal.lean:72:54: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelRealPrimitiveLocal source a61733bae70723f8a543d49a06b717653f1fce2de512c549c933d0645f3c32bb ===
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitiveLocal.lean:83:24: error(lean.invalidField): Invalid field `sub_const`: The environment does not contain `Function.sub_const`, so it is not possible to project the field `sub_const` from an expression
+  ContinuousOn.comp hP
+    (ContinuousOn.mono
+      (OpenPartialHomeomorph.continuousOn
+        (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart))
+      inter_subset_left)
+    fun x h => h.right
+of type
+  ∀
+    x ∈
+      (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart).source ∩ fun x =>
+        ball D.center D.radius
+          (↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart) x),
+    ContinuousWithinAt
+      (holomorphicFormLocalPrimitive C σ hSmooth ω D.chart D.center ∘
+        ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart))
+      ((complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart).source ∩ fun x =>
+        ball D.center D.radius
+          (↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart) x))
+      x
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelRealPrimitiveLocal source 1c796e06afdf697f345f20b54fe8cc508f28a74561d283a635fc6819b4ea4abf ===
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitiveLocal.lean:83:48: error(lean.invalidField): Invalid field `re`: The environment does not contain `Function.re`, so it is not possible to project the field `re` from an expression
+  ContinuousOn.sub
+    (ContinuousOn.comp hP
+      (ContinuousOn.mono
+        (OpenPartialHomeomorph.continuousOn
+          (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart))
+        inter_subset_left)
+      fun x h => h.right)
+    continuousOn_const
+of type
+  ∀
+    x ∈
+      (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart).source ∩ fun x =>
+        ball D.center D.radius
+          (↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart) x),
+    ContinuousWithinAt
+      (fun x =>
+        (holomorphicFormLocalPrimitive C σ hSmooth ω D.chart D.center ∘
+              ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart))
+            x -
+          ?m.253)
+      ((complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart).source ∩ fun x =>
+        ball D.center D.radius
+          (↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart) x))
+      x
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelRealPrimitiveMaximum source f4999be4ed51f58ccf2be36b7ee33cd7a1fcbdded82c0b1fd86e444892bbcc1e ===
+RequestProject/Archimedean/ThetaFamily/AbelRealPrimitiveMaximum.lean:49:2: error: linarith failed to find a contradiction
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+p : ComplexRationalPoint C σ
+ω : ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth
+hperiod : ∀ (γ : Path p p), ((abelPathIntegral C σ hSmooth γ) ω).re = 0
+q₀ : ComplexRationalPoint C σ
+hmax : ∀ (q : ComplexRationalPoint C σ), abelRealPrimitive C σ hSmooth p ω q ≤ abelRealPrimitive C σ hSmooth p ω q₀
+D : AbelChartDisk C σ hSmooth
+hq₀ : q₀ ∈ AbelChartDisk.domain C σ hSmooth D
+z : ℂ
+hz : z ∈ ball D.center D.radius
+hq :
+  ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart).symm z ∈
+    AbelChartDisk.domain C σ hSmooth D
+hf :
+  abelRealPrimitive C σ hSmooth p ω
+      (↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart).symm z) =
+    abelRealPrimitive C σ hSmooth p ω q₀ +
+      ((holomorphicFormLocalPrimitive C σ hSmooth ω D.chart D.center z).re -
+        (holomorphicFormLocalPrimitive C σ hSmooth ω D.chart D.center
+            (↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart) q₀)).re)
+hm :
+  abelRealPrimitive C σ hSmooth p ω
+      (↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart).symm z) ≤
+    abelRealPrimitive C σ hSmooth p ω q₀
+⊢ False
+failed
