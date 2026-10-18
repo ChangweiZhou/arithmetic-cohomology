@@ -1,0 +1,75 @@
+import RequestProject.Archimedean.ThetaFamily.AbelCharacterLinearity
+import RequestProject.Archimedean.ThetaFamily.AbelDolbeaultDimension
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.openScalarExtension_apply
+#print axioms ArithCoh.Archimedean.ThetaFamily.openScalarExtension_apply
+#check @ArithCoh.Archimedean.ThetaFamily.openScalarExtension_contDiffOn
+#print axioms ArithCoh.Archimedean.ThetaFamily.openScalarExtension_contDiffOn
+#check @ArithCoh.Archimedean.ThetaFamily.openScalarExtension_analyticOnNhd
+#print axioms ArithCoh.Archimedean.ThetaFamily.openScalarExtension_analyticOnNhd
+#check @ArithCoh.Archimedean.ThetaFamily.openScalarInFrame_isLocallyConstant
+#print axioms ArithCoh.Archimedean.ThetaFamily.openScalarInFrame_isLocallyConstant
+#check @ArithCoh.Archimedean.ThetaFamily.locallyConstantUnitRepresentative_analytic
+#print axioms ArithCoh.Archimedean.ThetaFamily.locallyConstantUnitRepresentative_analytic
+#check @ArithCoh.Archimedean.ThetaFamily.openLocallyConstantUnitSection_apply
+#print axioms ArithCoh.Archimedean.ThetaFamily.openLocallyConstantUnitSection_apply
+#check @ArithCoh.Archimedean.ThetaFamily.openLocallyConstantUnitSection_dbar
+#print axioms ArithCoh.Archimedean.ThetaFamily.openLocallyConstantUnitSection_dbar
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterTransition_isLocallyConstant
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterTransition_isLocallyConstant
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterCochain_apply
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterCochain_apply
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterCochain_scalar_im_zero
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterCochain_scalar_im_zero
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterCochain_dbar
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterCochain_dbar
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterCochain_cocycle
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterCochain_cocycle
+#check @ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover.iSup_opens
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover.iSup_opens
+#check @ArithCoh.Archimedean.ThetaFamily.exists_abelSmoothDiskCover
+#print axioms ArithCoh.Archimedean.ThetaFamily.exists_abelSmoothDiskCover
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterPrimitive_coboundary
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterPrimitive_coboundary
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterPrimitive_coefficient
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterPrimitive_coefficient
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterPrimitive_dbar_compatible
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterPrimitive_dbar_compatible
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultForm_restrict
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultForm_restrict
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultClass_zero_residuals
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultClass_zero_residuals
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterRealPotential_add
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterRealPotential_add
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterRealPotential_smul
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterRealPotential_smul
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterPrimitive_add
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterPrimitive_add
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterPrimitive_smul
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterPrimitive_smul
+#check @ArithCoh.Archimedean.ThetaFamily.abelGlobalOne_ext
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelGlobalOne_ext
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultForm_add
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultForm_add
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultForm_smul
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultForm_smul
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultMap_apply
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultMap_apply
+#check @ArithCoh.Archimedean.ThetaFamily.abelUnitDolbeaultH1_finiteDimensional
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelUnitDolbeaultH1_finiteDimensional
+#check @ArithCoh.Archimedean.ThetaFamily.abelUnitDolbeaultH1_real_finrank_eq_dualForms
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelUnitDolbeaultH1_real_finrank_eq_dualForms
+#print ArithCoh.Archimedean.ThetaFamily.openLocallyConstantUnitSection
+#print ArithCoh.Archimedean.ThetaFamily.abelCharacterTransition
+#print ArithCoh.Archimedean.ThetaFamily.abelCharacterCochain
+#print ArithCoh.Archimedean.ThetaFamily.abelSmoothDiskCover
+#print ArithCoh.Archimedean.ThetaFamily.abelCharacterPrimitive
+#print ArithCoh.Archimedean.ThetaFamily.abelCharacterRealPotential
+#print ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultForm
+#print ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultClass
+#print ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultFormMap
+#print ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultMap

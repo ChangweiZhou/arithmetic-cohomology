@@ -1,0 +1,630 @@
+=== RequestProject.Archimedean.ThetaFamily.LocallyConstantOpenScalar source f4c91e3904635181d231e3a4ea50762028ce6b1a4a8bab7662babc5be14e5812 ===
+RequestProject/Archimedean/ThetaFamily/LocallyConstantOpenScalar.lean:17:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℂ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℂ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/LocallyConstantOpenScalar.lean:17:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.LocallyConstantOpenScalar source a2129f70f33297e543f28e0268253513b0ab366e4d22247e99388d9d94bd6348 ===
+RequestProject/Archimedean/ThetaFamily/LocallyConstantOpenScalar.lean:18:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (z ∈ U)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/LocallyConstantOpenScalar.lean:21:53: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.OpenLocallyConstantUnitSection source 6d04e882485e29ce7c19b3708acf09d6a7f6ee8453ed403ce1360b9d760c20c4 ===
+RequestProject/Archimedean/ThetaFamily/OpenLocallyConstantUnitSection.lean:41:24: error(lean.invalidField): Invalid field `continuous_restrict`: The environment does not contain `Function.continuous_restrict`, so it is not possible to project the field `continuous_restrict` from an expression
+  ContinuousOn.mono
+    (OpenPartialHomeomorph.continuousOn
+      (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).symm)
+    fun x h => ?m.120
+of type
+  ∀ x ∈ ?m.117,
+    ContinuousWithinAt ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).symm ?m.117 x
+RequestProject/Archimedean/ThetaFamily/OpenLocallyConstantUnitSection.lean:41:18: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.OpenLocallyConstantUnitSection source df8b1141dad418b4688b80a6e654913796f73b8000a512196b4e45a9cfed6508 ===
+RequestProject/Archimedean/ThetaFamily/OpenLocallyConstantUnitSection.lean:87:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟨↑(φ j).symm (↑(φ j) (↑(φ i).symm z)), ⋯⟩
+in the target expression
+  complexFibreLineFrameCoefficient C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i j z *
+        complexFibreCanonicalUnitCoefficient C σ hSmooth j
+          (↑((complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).symm.trans
+                (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j))
+            z) *
+      u ⟨↑(φ i).symm ↑⟨z, ⋯⟩, ⋯⟩ =
+    complexFibreLineFrameCoefficient C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i j z *
+      (complexFibreCanonicalUnitCoefficient C σ hSmooth j (↑(φ j) (↑(φ i).symm z)) *
+        u
+          ⟨↑(φ j).symm
+              ↑⟨↑((complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) U i).symm.trans
+                        (complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) U j))
+                    z,
+                  ⋯⟩,
+            ⋯⟩)
+
+case refine_2
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+U : ComplexFibreAnalyticOpen C σ
+u : ↥U → ℂ
+hu : IsLocallyConstant u
+φ : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf) →
+  OpenPartialHomeomorph (ComplexRationalPoint C σ) ℂ :=
+  complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+i j : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)
+z : ℂ
+hz :
+  z ∈
+    ((complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) U i).symm.trans
+        (complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) U j)).source
+hunit :
+  complexFibreCanonicalUnitCoefficient C σ hSmooth i z =
+    complexFibreLineFrameCoefficient C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i j z *
+      complexFibreCanonicalUnitCoefficient C σ hSmooth j
+        (↑((complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).symm.trans
+              (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j))
+          z)
+he : ⟨↑(φ j).symm (↑(φ j) (↑(φ i).symm z)), ⋯⟩ = ⟨↑(φ i).symm z, ⋯⟩
+⊢ complexFibreLineFrameCoefficient C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i j z *
+        complexFibreCanonicalUnitCoefficient C σ hSmooth j
+          (↑((complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).symm.trans
+                (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j))
+            z) *
+      u ⟨↑(φ i).symm ↑⟨z, ⋯⟩, ⋯⟩ =
+    complexFibreLineFrameCoefficient C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i j z *
+      (complexFibreCanonicalUnitCoefficient C σ hSmooth j (↑(φ j) (↑(φ i).symm z)) *
+        u
+          ⟨↑(φ j).symm
+              ↑⟨↑((complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) U i).symm.trans
+                        (complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) U j))
+                    z,
+                  ⋯⟩,
+            ⋯⟩)
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterCocycle source 2952154b86152420cc615989e584103b47af8f8ee13f36b8c4d8972655668c9e ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterCocycle.lean:103:60: error: unsolved goals
+case a.h.h
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+ι : Type
+p : ComplexRationalPoint C σ
+χ : ↥(abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ
+D : ι → AbelChartDisk C σ hSmooth
+i j k : ι
+a : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)
+z :
+  { z //
+    z ∈
+      (complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (abelDiskOpen C σ hSmooth (D i) ⊓ abelDiskOpen C σ hSmooth (D j) ⊓ abelDiskOpen C σ hSmooth (D k)) a).target }
+⊢ complexFibreCanonicalUnitCoefficient C σ hSmooth a ↑⟨↑z, ⋯⟩ *
+          ↑(χ
+              (abelPeriodTransition C σ hSmooth p (D i) ?a.h.h.E✝
+                ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z, ⋯⟩)) +
+        complexFibreCanonicalUnitCoefficient C σ hSmooth a ↑⟨↑z, ⋯⟩ *
+          ↑(χ
+              (abelPeriodTransition C σ hSmooth p ?a.h.h.E✝ (D j)
+                ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z, ⋯⟩)) +
+      complexFibreCanonicalUnitCoefficient C σ hSmooth a ↑⟨↑z, ⋯⟩ *
+        ↑(χ
+            (abelPeriodTransition C σ hSmooth p (D j) (D k)
+              ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z, ⋯⟩)) =
+    complexFibreCanonicalUnitCoefficient C σ hSmooth a ↑⟨↑z, ⋯⟩ *
+      ↑(χ
+          (abelPeriodTransition C σ hSmooth p (D i) (D k)
+            ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z, ⋯⟩))
+
+case a.h.h.E
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+ι : Type
+p : ComplexRationalPoint C σ
+χ : ↥(abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ
+D : ι → AbelChartDisk C σ hSmooth
+i j k : ι
+a : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)
+z :
+  { z //
+    z ∈
+      (complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (abelDiskOpen C σ hSmooth (D i) ⊓ abelDiskOpen C σ hSmooth (D j) ⊓ abelDiskOpen C σ hSmooth (D k)) a).target }
+⊢ AbelChartDisk C σ hSmooth
+
+case a.h.h.hD
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+ι : Type
+p : ComplexRationalPoint C σ
+χ : ↥(abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ
+D : ι → AbelChartDisk C σ hSmooth
+i j k : ι
+a : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)
+z :
+  { z //
+    z ∈
+      (complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (abelDiskOpen C σ hSmooth (D i) ⊓ abelDiskOpen C σ hSmooth (D j) ⊓ abelDiskOpen C σ hSmooth (D k)) a).target }
+⊢ ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z ∈
+    AbelChartDisk.domain C σ hSmooth (D i)
+
+case a.h.h.hE
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+ι : Type
+p : ComplexRationalPoint C σ
+χ : ↥(abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ
+D : ι → AbelChartDisk C σ hSmooth
+i j k : ι
+a : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)
+z :
+  { z //
+    z ∈
+      (complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (abelDiskOpen C σ hSmooth (D i) ⊓ abelDiskOpen C σ hSmooth (D j) ⊓ abelDiskOpen C σ hSmooth (D k)) a).target }
+⊢ ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z ∈
+    AbelChartDisk.domain C σ hSmooth ?a.h.h.E✝
+
+case a.h.h.hF
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+ι : Type
+p : ComplexRationalPoint C σ
+χ : ↥(abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ
+D : ι → AbelChartDisk C σ hSmooth
+i j k : ι
+a : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)
+z :
+  { z //
+    z ∈
+      (complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (abelDiskOpen C σ hSmooth (D i) ⊓ abelDiskOpen C σ hSmooth (D j) ⊓ abelDiskOpen C σ hSmooth (D k)) a).target }
+⊢ ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z ∈
+    AbelChartDisk.domain C σ hSmooth (D j)
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterPrimitive source 894f5389953b4295fb0a260cb921487ef14b6830efa4144eab3a6f3f434bc894 ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterPrimitive.lean:35:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/AbelCharacterPrimitive.lean:74:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterPrimitive source ab71fc59230462a56da7cc57a1aeabf2548938ea226240e35e98ecb88e3d5075 ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterPrimitive.lean:75:2: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.169 ?m.166 = Finset.sum ?m.169 ?m.167
+with the goal
+  -∑ x,
+        (complexFibreSmoothLineZeroEval C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (AbelSmoothDiskCover.opens C σ hSmooth D i) a z)
+          ((complexFibreLineZeroSupportedExtend C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+              (AbelSmoothDiskCover.opens C σ hSmooth D i) (AbelSmoothDiskCover.opens C σ hSmooth D x) (D.weight x) ⋯ ⋯)
+            (abelCharacterCochain C σ hSmooth p χ (↑i).outer (↑x).outer)) =
+    complexFibreCanonicalUnitCoefficient C σ hSmooth a ↑z *
+      ↑(-∑ x,
+            if h :
+                ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z ∈
+                  AbelSmoothDiskCover.opens C σ hSmooth D x then
+              D.weight x (↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z) *
+                χ
+                  (abelPeriodTransition C σ hSmooth p (↑i).outer (↑x).outer
+                    ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z, ⋯⟩)
+            else 0)
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.169, ?m.166 x = ?m.167 x) → Finset.sum ?m.169 ?m.166 = Finset.sum ?m.169 ?m.167
+
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+D : AbelSmoothDiskCover C σ hSmooth
+p : ComplexRationalPoint C σ
+χ : ↥(abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ
+i : ↥D.disks
+a : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)
+z :
+  ↑(complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i) a).target
+x : ComplexRationalPoint C σ :=
+  ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z
+⊢ -∑ x,
+        (complexFibreSmoothLineZeroEval C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (AbelSmoothDiskCover.opens C σ hSmooth D i) a z)
+          ((complexFibreLineZeroSupportedExtend C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+              (AbelSmoothDiskCover.opens C σ hSmooth D i) (AbelSmoothDiskCover.opens C σ hSmooth D x) (D.weight x) ⋯ ⋯)
+            (abelCharacterCochain C σ hSmooth p χ (↑i).outer (↑x).outer)) =
+    complexFibreCanonicalUnitCoefficient C σ hSmooth a ↑z *
+      ↑(-∑ x,
+            if h :
+                ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z ∈
+                  AbelSmoothDiskCover.opens C σ hSmooth D x then
+              D.weight x (↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z) *
+                χ
+                  (abelPeriodTransition C σ hSmooth p (↑i).outer (↑x).outer
+                    ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z, ⋯⟩)
+            else 0)
+RequestProject/Archimedean/ThetaFamily/AbelCharacterPrimitive.lean:73:41: warning: This simp argument is unused:
+  map_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [abelCharacterRealPotential, map_n̵e̵g̵,̵ ̵m̵a̵p̵_̵sum, mul_neg, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ThetaFamily/AbelCharacterPrimitive.lean:73:50: warning: This simp argument is unused:
+  map_sum
+
+Hint: Omit it from the simp argument list.
+  simp only [abelCharacterRealPotential, map_neg, ma̵p̵_̵s̵um̵,̵ ̵m̵u̵l_neg, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ThetaFamily/AbelCharacterPrimitive.lean:73:59: warning: This simp argument is unused:
+  mul_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [abelCharacterRealPotential, map_neg, map_sum, m̵u̵l̵_̵n̵e̵g̵,̵ ̵Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ThetaFamily/AbelCharacterPrimitive.lean:73:68: warning: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  simp only [abelCharacterRealPotential, map_neg, map_sum, mul_neg,̵ ̵F̵i̵n̵s̵e̵t̵.̵m̵u̵l̵_̵s̵u̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterPrimitive source 70b7ae651bfc6d0e5e3cf39d86a46df1537a1c76d359508b5449cea7bb6ab3bc ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterPrimitive.lean:78:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((complexFibreLineZeroSupportedExtend C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (AbelSmoothDiskCover.opens C σ hSmooth D i) (AbelSmoothDiskCover.opens C σ hSmooth D j) ?m.211 ?m.212 ?m.213)
+        ?m.214)
+    a z
+in the target expression
+  (complexFibreSmoothLineZeroEval C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i) a z)
+      ((complexFibreLineZeroSupportedExtend C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (AbelSmoothDiskCover.opens C σ hSmooth D i) (AbelSmoothDiskCover.opens C σ hSmooth D j) (D.weight j) ⋯ ⋯)
+        (abelCharacterCochain C σ hSmooth p χ (↑i).outer (↑j).outer)) =
+    complexFibreCanonicalUnitCoefficient C σ hSmooth a ↑z *
+      ↑(if h :
+            ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z ∈
+              AbelSmoothDiskCover.opens C σ hSmooth D j then
+          D.weight j (↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z) *
+            χ
+              (abelPeriodTransition C σ hSmooth p (↑i).outer (↑j).outer
+                ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z, ⋯⟩)
+        else 0)
+
+case pos
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+D : AbelSmoothDiskCover C σ hSmooth
+p : ComplexRationalPoint C σ
+χ : ↥(abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ
+i : ↥D.disks
+a : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)
+z :
+  ↑(complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i) a).target
+x : ComplexRationalPoint C σ :=
+  ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z
+j : ↥D.disks
+a✝ : j ∈ Finset.univ
+hj : x ∈ AbelSmoothDiskCover.opens C σ hSmooth D j
+⊢ (complexFibreSmoothLineZeroEval C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i) a z)
+      ((complexFibreLineZeroSupportedExtend C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (AbelSmoothDiskCover.opens C σ hSmooth D i) (AbelSmoothDiskCover.opens C σ hSmooth D j) (D.weight j) ⋯ ⋯)
+        (abelCharacterCochain C σ hSmooth p χ (↑i).outer (↑j).outer)) =
+    complexFibreCanonicalUnitCoefficient C σ hSmooth a ↑z *
+      ↑(if h :
+            ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z ∈
+              AbelSmoothDiskCover.opens C σ hSmooth D j then
+          D.weight j (↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z) *
+            χ
+              (abelPeriodTransition C σ hSmooth p (↑i).outer (↑j).outer
+                ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z, ⋯⟩)
+        else 0)
+RequestProject/Archimedean/ThetaFamily/AbelCharacterPrimitive.lean:82:8: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterPrimitive source c48e6750f3dc83f0e81f0100119dfa86067cdf081d570571c74034bdf20cf021 ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterPrimitive.lean:79:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((complexFibreLineZeroSupportedExtend C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (AbelSmoothDiskCover.opens C σ hSmooth D i) (AbelSmoothDiskCover.opens C σ hSmooth D j) ?m.212 ?m.213 ?m.214)
+        ?m.215)
+    a z
+in the target expression
+  { toFun := fun f => ↑f a z, map_zero' := ⋯, map_add' := ⋯ }
+      ((complexFibreLineZeroSupportedExtend C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (AbelSmoothDiskCover.opens C σ hSmooth D i) (AbelSmoothDiskCover.opens C σ hSmooth D j) (D.weight j) ⋯ ⋯)
+        (abelCharacterCochain C σ hSmooth p χ (↑i).outer (↑j).outer)) =
+    complexFibreCanonicalUnitCoefficient C σ hSmooth a ↑z *
+      ↑(if h :
+            ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z ∈
+              AbelSmoothDiskCover.opens C σ hSmooth D j then
+          D.weight j (↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z) *
+            χ
+              (abelPeriodTransition C σ hSmooth p (↑i).outer (↑j).outer
+                ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z, ⋯⟩)
+        else 0)
+
+case pos
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+D : AbelSmoothDiskCover C σ hSmooth
+p : ComplexRationalPoint C σ
+χ : ↥(abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ
+i : ↥D.disks
+a : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)
+z :
+  ↑(complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i) a).target
+x : ComplexRationalPoint C σ :=
+  ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z
+j : ↥D.disks
+a✝ : j ∈ Finset.univ
+hj : x ∈ AbelSmoothDiskCover.opens C σ hSmooth D j
+⊢ { toFun := fun f => ↑f a z, map_zero' := ⋯, map_add' := ⋯ }
+      ((complexFibreLineZeroSupportedExtend C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (AbelSmoothDiskCover.opens C σ hSmooth D i) (AbelSmoothDiskCover.opens C σ hSmooth D j) (D.weight j) ⋯ ⋯)
+        (abelCharacterCochain C σ hSmooth p χ (↑i).outer (↑j).outer)) =
+    complexFibreCanonicalUnitCoefficient C σ hSmooth a ↑z *
+      ↑(if h :
+            ↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z ∈
+              AbelSmoothDiskCover.opens C σ hSmooth D j then
+          D.weight j (↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z) *
+            χ
+              (abelPeriodTransition C σ hSmooth p (↑i).outer (↑j).outer
+                ⟨↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm ↑z, ⋯⟩)
+        else 0)
+RequestProject/Archimedean/ThetaFamily/AbelCharacterPrimitive.lean:83:8: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterDolbeault source 9926431daf5a4c43c23ed9d14e4a2b12003f5d5d311b544329384033c981558d ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterDolbeault.lean:38:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (complexFibreOpenLineDbar ?C ?σ ?hSmooth (SheafOfModules.unit (ProjectiveFlatRelativeCurve.X ?C).ringCatSheaf)
+      (abelDiskOpen ?C ?σ ?hSmooth ?D ⊓ abelDiskOpen ?C ?σ ?hSmooth ?E))
+    (abelCharacterCochain ?C ?σ ?hSmooth ?p ?χ ?D ?E)
+in the target expression
+  (complexFibreOpenLineDbar C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i ⊓ AbelSmoothDiskCover.opens C σ hSmooth D j))
+      (abelCharacterCochain C σ hSmooth p χ (↑i).outer (↑j).outer) =
+    (complexFibreOpenLineDbar C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i ⊓ AbelSmoothDiskCover.opens C σ hSmooth D j))
+      ((complexFibreOpenLineZeroRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) ⋯)
+          (abelCharacterPrimitive C σ hSmooth D p χ j) -
+        (complexFibreOpenLineZeroRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) ⋯)
+          (abelCharacterPrimitive C σ hSmooth D p χ i))
+
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+D : AbelSmoothDiskCover C σ hSmooth
+p : ComplexRationalPoint C σ
+χ : ↥(abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ
+i j : ↥D.disks
+hc :
+  (complexFibreOpenLineDbar C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i ⊓ AbelSmoothDiskCover.opens C σ hSmooth D j))
+      (abelCharacterCochain C σ hSmooth p χ (↑i).outer (↑j).outer) =
+    (complexFibreOpenLineDbar C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i ⊓ AbelSmoothDiskCover.opens C σ hSmooth D j))
+      ((complexFibreOpenLineZeroRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) ⋯)
+          (abelCharacterPrimitive C σ hSmooth D p χ j) -
+        (complexFibreOpenLineZeroRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) ⋯)
+          (abelCharacterPrimitive C σ hSmooth D p χ i))
+⊢ (ConcreteCategory.hom
+        ((complexFibreSmoothLineOnePresheaf C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)).map
+          (Opens.infLELeft (AbelSmoothDiskCover.opens C σ hSmooth D i) (AbelSmoothDiskCover.opens C σ hSmooth D j)).op))
+      ((fun i =>
+          (complexFibreOpenLineDbar C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+              (AbelSmoothDiskCover.opens C σ hSmooth D i))
+            (abelCharacterPrimitive C σ hSmooth D p χ i))
+        i) =
+    (ConcreteCategory.hom
+        ((complexFibreSmoothLineOnePresheaf C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)).map
+          (Opens.infLERight (AbelSmoothDiskCover.opens C σ hSmooth D i)
+              (AbelSmoothDiskCover.opens C σ hSmooth D j)).op))
+      ((fun i =>
+          (complexFibreOpenLineDbar C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+              (AbelSmoothDiskCover.opens C σ hSmooth D i))
+            (abelCharacterPrimitive C σ hSmooth D p χ i))
+        j)
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterDolbeault source 062de53a250915caa387eccb2cef08c85334ebb776885b3c139ad3c2d27c7b21 ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterDolbeault.lean:40:13: error: don't know how to synthesize implicit argument `g`
+  @LinearMap.congr_fun ℂ ℂ
+    (↥(complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i)))
+    (↥(complexFibreOpenSmoothLineOneSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i ⊓ ?m.188)))
+    Complex.instSemiring Complex.instSemiring
+    (complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i)).addCommMonoid
+    (complexFibreOpenSmoothLineOneSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i ⊓ ?m.188)).addCommMonoid
+    (complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i)).module
+    (complexFibreOpenSmoothLineOneSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i ⊓ ?m.188)).module
+    (RingHom.id ℂ)
+    (complexFibreOpenLineOneRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) inf_le_left ∘ₗ
+      complexFibreOpenLineDbar C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i))
+    (complexFibreOpenLineDbar C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i ⊓ ?m.188) ∘ₗ
+      complexFibreOpenLineZeroRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) inf_le_left)
+    (complexFibreOpenLineDbar_restrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+      (AbelSmoothDiskCover.opens C σ hSmooth D i) inf_le_left)
+    (abelCharacterPrimitive C σ hSmooth D p χ i)
+context:
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+D : AbelSmoothDiskCover C σ hSmooth
+p : ComplexRationalPoint C σ
+χ : ↥(abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ
+i j : ↥D.disks
+hc :
+  (complexFibreOpenLineDbar C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i ⊓ AbelSmoothDiskCover.opens C σ hSmooth D j))
+      (abelCharacterCochain C σ hSmooth p χ (↑i).outer (↑j).outer) =
+    (complexFibreOpenLineDbar C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i ⊓ AbelSmoothDiskCover.opens C σ hSmooth D j))
+      ((complexFibreOpenLineZeroRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) ⋯)
+          (abelCharacterPrimitive C σ hSmooth D p χ j) -
+        (complexFibreOpenLineZeroRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) ⋯)
+          (abelCharacterPrimitive C σ hSmooth D p χ i))
+hc0 :
+  0 =
+    (complexFibreOpenLineDbar C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (AbelSmoothDiskCover.opens C σ hSmooth D i ⊓ AbelSmoothDiskCover.opens C σ hSmooth D j))
+        ((complexFibreOpenLineZeroRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) ⋯)
+          (abelCharacterPrimitive C σ hSmooth D p χ j)) -
+      (complexFibreOpenLineDbar C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (AbelSmoothDiskCover.opens C σ hSmooth D i ⊓ AbelSmoothDiskCover.opens C σ hSmooth D j))
+        ((complexFibreOpenLineZeroRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) ⋯)
+          (abelCharacterPrimitive C σ hSmooth D p χ i))
+⊢ ↥(complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i)) →ₗ[ℂ]
+    ↥(complexFibreOpenSmoothLineOneSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (AbelSmoothDiskCover.opens C σ hSmooth D i ⊓ ?m.188))
+RequestProject/Archimedean/ThetaFamily/AbelCharacterDolbeault.lean:40:13: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterLinearity source 05ebb5b7bdf51e92c300a582605e208938e2e98c46e79d2a322cd277af1cc393 ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterLinearity.lean:86:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.ThetaFamily.abelGlobalOne_ext`:
+  [ConnectedSpace (ComplexRationalPoint C σ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ConnectedSpace (ComplexRationalPoint C σ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/Archimedean/ThetaFamily/AbelCharacterLinearity.lean:109:43: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/AbelCharacterLinearity.lean:111:4: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterLinearity source 2e27670e58271203fee78544e0672310e71456180aa7689a0e72b7e18a5552d2 ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterLinearity.lean:86:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.ThetaFamily.abelGlobalOne_ext`:
+  [ConnectedSpace (ComplexRationalPoint C σ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ConnectedSpace (ComplexRationalPoint C σ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/Archimedean/ThetaFamily/AbelCharacterLinearity.lean:121:6: error: failed to synthesize
+  HSMul ℝ ↥(complexFibreOpenSmoothLineOneSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) ⊤) ?m.51
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/AbelCharacterLinearity.lean:134:4: warning: declaration uses `sorry`
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterLinearity source 3b661d91bca3d0f83efea3b06bacba495fa316ecc65457436a7eb1c97a7e1ef2 ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterLinearity.lean:86:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.ThetaFamily.abelGlobalOne_ext`:
+  [ConnectedSpace (ComplexRationalPoint C σ)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ConnectedSpace (ComplexRationalPoint C σ)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RequestProject/Archimedean/ThetaFamily/AbelCharacterLinearity.lean:121:7: error: failed to synthesize
+  HSMul ℝ ↥(complexFibreOpenSmoothLineOneSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) ⊤) ?m.64
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/AbelCharacterLinearity.lean:133:33: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterLinearity source 89cefe4faca22c36c556d95a8ed13fbb4e4bc2cd1a8e08fcfd6f95e652d91087 ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterLinearity.lean:27:2: error: failed to synthesize
+  IsScalarTower ℝ ℂ (ComplexFibreOpenLineTargetFormFamily C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) U)
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/AbelCharacterLinearity.lean:35:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterDolbeaultAudit source 453978983638ee5cd8db42fedffc4565c318f753a5e67ea161fd99beef0884d2 ===
+ArithCoh.Archimedean.ThetaFamily.openScalarExtension_apply : ∀ (U : Set ℂ) (u : ↑U → ℂ) (z : ↑U),
+  ArithCoh.Archimedean.ThetaFamily.openScalarExtension U u ↑z = u z
+RequestProject/Archimedean/ThetaFamily/AbelCharacterDolbeaultAudit.lean:11:0: error: cannot use `#print axioms` in a `module`; consider temporarily removing the `module` header or placing the command in a separate file
+ArithCoh.Archimedean.ThetaFamily.openScalarExtension_contDiffOn : ∀ (U : Set ℂ),
+  IsOpen U →
+    ∀ (u : ↑U → ℂ), IsLocallyConstant u → ContDiffOn ℝ (↑⊤) (ArithCoh.Archimedean.ThetaFamily.openScalarExtension U u) U
+RequestProject/Archimedean/ThetaFamily/AbelCharacterDolbeaultAudit.lean:13:0: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
