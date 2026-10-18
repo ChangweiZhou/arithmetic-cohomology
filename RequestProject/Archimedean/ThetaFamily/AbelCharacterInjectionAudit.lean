@@ -1,0 +1,30 @@
+import RequestProject.Archimedean.ThetaFamily.AbelCharacterInjection
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.abelLocallyHarmonic_eq_base
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelLocallyHarmonic_eq_base
+#check @ArithCoh.Archimedean.ThetaFamily.abelUnitSectionScalar_continuous
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelUnitSectionScalar_continuous
+#check @ArithCoh.Archimedean.ThetaFamily.abelUnitSectionScalar_coefficient
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelUnitSectionScalar_coefficient
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterResidual_analytic
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterResidual_analytic
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterResidual_im_eq
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterResidual_im_eq
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterResidual_eq_constant
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterResidual_eq_constant
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterRealPotential_coboundary
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterRealPotential_coboundary
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultClass_zero_constants
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultClass_zero_constants
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacter_eq_zero_of_transition_coboundary
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacter_eq_zero_of_transition_coboundary
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultMap_injective
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultMap_injective
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodCharacterH1Map_injective
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodCharacterH1Map_injective
+#print ArithCoh.Archimedean.ThetaFamily.abelUnitSectionScalar
+#print ArithCoh.Archimedean.ThetaFamily.abelPeriodCharacterH1Map
