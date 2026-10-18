@@ -1,0 +1,292 @@
+@ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.centerPoint_mem : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth),
+  ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.centerPoint C σ hSmooth D ∈
+    ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D
+'ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.centerPoint_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift_eq_integral : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth)
+  (q : ↑(ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D))
+  (γ : Path (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.centerPoint C σ hSmooth D) ↑q),
+  Set.range ⇑γ ⊆ ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D →
+    ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift C σ hSmooth p D q =
+      ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth
+        ((ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.basePath C σ hSmooth p D).trans γ)
+'ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift_eq_anchoredPath : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth)
+  (q : ↑(ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D)),
+  ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift C σ hSmooth p D q =
+    ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth
+      (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.anchoredPath C σ hSmooth p D q)
+'ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift_eq_anchoredPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift_increment : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth)
+  (x y : ↑(ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D)) (γ : Path ↑x ↑y),
+  Set.range ⇑γ ⊆ ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D →
+    ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift C σ hSmooth p D y -
+        ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift C σ hSmooth p D x =
+      ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ
+'ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift_increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_coe : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (D E : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth)
+  (q :
+    ↑(ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D ∩
+        ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth E)),
+  ↑(ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition C σ hSmooth p D E q) =
+    ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift C σ hSmooth p E ⟨↑q, q.property.right⟩ -
+      ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift C σ hSmooth p D ⟨↑q, q.property.left⟩
+'ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_self : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth)
+  (q :
+    ↑(ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D ∩
+        ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D)),
+  ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition C σ hSmooth p D D q = 0
+'ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_swap : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (D E : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth)
+  (q :
+    ↑(ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D ∩
+        ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth E)),
+  ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition C σ hSmooth p E D ⟨↑q, ⟨q.property.right, q.property.left⟩⟩ =
+    -ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition C σ hSmooth p D E q
+'ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_cocycle : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (D E F : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth)
+  (q : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (hD : q ∈ ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D)
+  (hE : q ∈ ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth E)
+  (hF : q ∈ ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth F),
+  ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition C σ hSmooth p D F ⟨q, ⟨hD, hF⟩⟩ =
+    ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition C σ hSmooth p D E ⟨q, ⟨hD, hE⟩⟩ +
+      ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition C σ hSmooth p E F ⟨q, ⟨hE, hF⟩⟩
+'ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_cocycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_eq_of_path : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (D E : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth)
+  (x y :
+    ↑(ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D ∩
+        ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth E))
+  (γ : Path ↑x ↑y),
+  Set.range ⇑γ ⊆
+      ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D ∩
+        ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth E →
+    ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition C σ hSmooth p D E y =
+      ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition C σ hSmooth p D E x
+'ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_eq_of_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_isLocallyConstant : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (D E : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth),
+  IsLocallyConstant (ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition C σ hSmooth p D E)
+'ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_isLocallyConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.compactAbelPeriodTransition_range_finite : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (D E : ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk C σ hSmooth),
+  (Set.range (ArithCoh.Archimedean.ThetaFamily.compactAbelPeriodTransition C σ hSmooth p D E)).Finite
+'ArithCoh.Archimedean.ThetaFamily.compactAbelPeriodTransition_range_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.centerPoint : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth → ArithCoh.Archimedean.ComplexRationalPoint C σ
+'ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.centerPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.basePath : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] →
+              (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+                (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth) →
+                  Path p (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.centerPoint C σ hSmooth D)
+'ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.basePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] →
+              ArithCoh.Archimedean.ComplexRationalPoint C σ →
+                (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth) →
+                  ↑(ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D) →
+                    ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ
+'ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.anchoredPath : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] →
+              (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+                (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth) →
+                  (q : ↑(ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D)) → Path p ↑q
+'ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.anchoredPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] →
+              (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+                (D E : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth) →
+                  ↑(ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D ∩
+                        ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth E) →
+                    ↥(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p)
+'ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.compactAbelPeriodTransition : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] →
+              (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+                (D E : ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk C σ hSmooth) →
+                  ↑(ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.core C σ hSmooth D ∩
+                        ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.core C σ hSmooth E) →
+                    ↥(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p)
+'ArithCoh.Archimedean.ThetaFamily.compactAbelPeriodTransition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.centerPoint : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth →
+              ArithCoh.Archimedean.ComplexRationalPoint C σ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth D =>
+  ↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart).symm
+    D.center
+def ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.basePath : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] →
+              (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+                (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth) →
+                  Path p (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.centerPoint C σ hSmooth D) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] p D =>
+  PathConnectedSpace.somePath p (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.centerPoint C σ hSmooth D)
+def ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] →
+              ArithCoh.Archimedean.ComplexRationalPoint C σ →
+                (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth) →
+                  ↑(ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D) →
+                    ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] p D q =>
+  ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth
+      (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.basePath C σ hSmooth p D) +
+    ArithCoh.Archimedean.ThetaFamily.localAbelChartIncrement C σ hSmooth D.chart D.positive D.subordinate
+      (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.centerPoint_mem C σ hSmooth D)
+      (ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift._proof_1 C σ hSmooth D q)
+def ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.anchoredPath : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] →
+              (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+                (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth) →
+                  (q : ↑(ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D)) → Path p ↑q :=
+fun {K} [Field K] [NumberField K] C σ hSmooth [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] p D q =>
+  (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.basePath C σ hSmooth p D).trans
+    (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.anchoredPath._proof_1 C σ hSmooth D q).somePath
+def ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] →
+              (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+                (D E : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth) →
+                  ↑(ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D ∩
+                        ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth E) →
+                    ↥(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] p D E
+    q =>
+  ⟨ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift C σ hSmooth p E
+        ⟨↑q, ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition._proof_3 C σ hSmooth D E q⟩ -
+      ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift C σ hSmooth p D
+        ⟨↑q, ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition._proof_4 C σ hSmooth D E q⟩,
+    ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition._proof_1 C σ hSmooth p D E q⟩
+def ArithCoh.Archimedean.ThetaFamily.compactAbelPeriodTransition : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] →
+              (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+                (D E : ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk C σ hSmooth) →
+                  ↑(ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.core C σ hSmooth D ∩
+                        ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.core C σ hSmooth E) →
+                    ↥(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] p D E
+    x =>
+  ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition C σ hSmooth p D.outer E.outer
+    ⟨↑x, ArithCoh.Archimedean.ThetaFamily.compactAbelPeriodTransition._proof_1 C σ hSmooth D E x⟩

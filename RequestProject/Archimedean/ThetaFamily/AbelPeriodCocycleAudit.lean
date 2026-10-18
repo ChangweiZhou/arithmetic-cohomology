@@ -1,0 +1,46 @@
+import RequestProject.Archimedean.ThetaFamily.AbelPeriodCocycleLocalConstancy
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.centerPoint_mem
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.centerPoint_mem
+#check @ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift_eq_integral
+#print axioms ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift_eq_integral
+#check @ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift_eq_anchoredPath
+#print axioms ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift_eq_anchoredPath
+#check @ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift_increment
+#print axioms ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift_increment
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_coe
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_coe
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_self
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_self
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_swap
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_swap
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_cocycle
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_cocycle
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_eq_of_path
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_eq_of_path
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_isLocallyConstant
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition_isLocallyConstant
+#check @ArithCoh.Archimedean.ThetaFamily.compactAbelPeriodTransition_range_finite
+#print axioms ArithCoh.Archimedean.ThetaFamily.compactAbelPeriodTransition_range_finite
+#check @ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.centerPoint
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.centerPoint
+#check @ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.basePath
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.basePath
+#check @ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift
+#print axioms ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift
+#check @ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.anchoredPath
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.anchoredPath
+#check @ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition
+#check @ArithCoh.Archimedean.ThetaFamily.compactAbelPeriodTransition
+#print axioms ArithCoh.Archimedean.ThetaFamily.compactAbelPeriodTransition
+#print ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.centerPoint
+#print ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.basePath
+#print ArithCoh.Archimedean.ThetaFamily.anchoredLocalAbelLift
+#print ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.anchoredPath
+#print ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition
+#print ArithCoh.Archimedean.ThetaFamily.compactAbelPeriodTransition
