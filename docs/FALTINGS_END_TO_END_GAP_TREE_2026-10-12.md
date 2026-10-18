@@ -67,6 +67,63 @@ Updated at Faltings `40c1aabb` (2026-10-12 13:50 UTC). The other paper branches 
 - **P:** `Theorem1ThetaCurvatureAlgebra.theorem1_theta_curvature_algebra` is among the freshly checked finite-sum identities.
 - **M:** actual theta/Abel–Jacobi determinant line comparison, the geometric curvature equality, and presentation independence on original line bundles. Use the actual Chern forms on the original multi-point family and the theta pullback to prove the recursively constructed metric descends to isometric line bundles, with all residue and volume constants fixed. Constant-rescaling compatibility follows from the original curve RR Euler characteristic and the insertion increment. This completes the Faltings metric itself, without adding spectral prerequisites.
 
+#### 2026-10-18 applicability checkpoint: actual 2D geometry remains open
+
+This checkpoint records progress against the existing 2D obligation; it does not
+replace the RR-first roadmap. The original argument on printed pp.395–397 retains
+both cohomology degrees in `lambda(E) = det H0(E) tensor det H1(E)^(-1)`.
+An acyclicity assumption on the auxiliary E is not required by that argument.
+The evaluation-matrix and affine coefficient-base-change packets are useful
+checked supporting constructions, but they do not establish theta descent and
+their auxiliary H1-transfer continuation is paused.
+
+- **P, actual family already constructed:** `OrderedFamily.iteratedKernel` and
+  `iteratedKernel_locallyRankOne`, specialized by `orderedCoefficient` and
+  `orderedSections`, give the literal line-sheaf family O(E minus the ordered
+  graph sum) over the actual complex-curve product, including collisions.
+  No new family of line sheaves or product-ideal construction is required here.
+- **P, limited one-graph attachment:** [the checked one-graph packet](../verification/faltings-one-graph-20261018/CHECKED.json)
+  constructs the actual pushed diagonal insertion cokernel isomorphism with E,
+  proves the original quotient-projection square, and pulls this isomorphism to
+  the actual point fibre. `oneGraphPointInsertion` then precomposes the existing
+  original point-insertion map with that fibre isomorphism, retaining the finite
+  H0/H1 seeds. Its tensor formula is this explicit definition. It does not compare
+  two independently constructed relative determinant-of-cohomology insertion
+  maps. Even a one-graph relative cohomological-determinant/base-change comparison
+  is not certified by this packet. See [the exact scope note](FALTINGS_ONE_GRAPH_QUOTIENT_SCOPE_2026-10-18.md).
+- **Reusable exact algebra:** `lineInverse`, `lineInverseEvaluation` and the
+  existing tensor/inverse coherence operate on actual line sheaves.
+  `FiniteHermitian.AcyclicTransport.acyclicTrivialization_basis_independent`
+  and `acyclicTrivialization_symm_one` supply canonical acyclic-section algebra
+  once the genuine differential and its invertibility are identified.
+- **Bounded reuse finding:** Muse's `JacobianReal.Pic` and `abelJacobi` are
+  quotients of finite point divisors by principal-divisor data supplied in
+  `CurveDivisorData`; the inspected permitted sources do not instantiate this
+  data on the original curve or compare that quotient with actual line sheaves.
+  `ThetaDivisorReal.riemannTheta` and `thetaDivisor` give a series and its zero
+  set, not a descended theta line. Jorgenson's
+  `originalJacobiThetaSquaredNorm_add_lattice` gives genuine elliptic scalar
+  theta-norm periodicity, not the arbitrary-curve Abel map or Poincare family.
+  `Moduli.DetCohomology` takes its Cech family as input and gives a Picard-class
+  assignment; it is not an already constructed relative R-pushforward family
+  for this product.
+- **M, the actual geometric bridge:** construct a genuine complex Picard/Jacobian
+  target with its Poincare line bundle and the holomorphic classifying map for
+  the already constructed family. With a chosen base point, the precise
+  universal-family comparison uses the rigidification of that family by the
+  inverse of its restriction along the base-point section; an unrecorded line
+  factor from the parameter base must not be dropped. Then construct the
+  actual relative cohomological determinant comparison with the pullback of
+  O(-Theta), preserving canonical 1 on the acyclic locus, and prove the Chern
+  curvature/descent statement. The inspected current APIs do not supply this
+  geometric target or classification. A set-theoretic quotient or a theorem
+  taking the desired comparison as a premise would not close this gap.
+
+This is a substantial missing geometric application/construction in the
+formalization, not a gap in Faltings's paper. No new conditional theorem or
+peripheral proof is counted as completing 2D, and no arithmetic RR completion is
+claimed.
+
 ### 2E. Additional comparison required by DRR/Jorgenson, not by the recursive RR construction
 
 - **P:** the actual analytic oriented perfect Serre pairing, independently defined integrated H0/H1 determinant norm, actual full degree-one zeta norm and constant-metric transport already exist. Do not reconstruct a second spectral norm.
