@@ -1,0 +1,172 @@
+ArithCoh.Archimedean.ThetaFamily.abelLeftHalf_coe : ∀ (t : ↑unitInterval),
+  ↑(ArithCoh.Archimedean.ThetaFamily.abelLeftHalf t) = ↑t / 2
+ArithCoh.Archimedean.ThetaFamily.abelRightHalf_coe : ∀ (t : ↑unitInterval),
+  ↑(ArithCoh.Archimedean.ThetaFamily.abelRightHalf t) = (↑t + 1) / 2
+ArithCoh.Archimedean.ThetaFamily.abelLeftHalf_monotone : Monotone ArithCoh.Archimedean.ThetaFamily.abelLeftHalf
+ArithCoh.Archimedean.ThetaFamily.abelRightHalf_monotone : Monotone ArithCoh.Archimedean.ThetaFamily.abelRightHalf
+ArithCoh.Archimedean.ThetaFamily.abelLeftHalf_zero : ArithCoh.Archimedean.ThetaFamily.abelLeftHalf 0 = 0
+ArithCoh.Archimedean.ThetaFamily.abelRightHalf_one : ArithCoh.Archimedean.ThetaFamily.abelRightHalf 1 = 1
+ArithCoh.Archimedean.ThetaFamily.abelHalf_seam : ArithCoh.Archimedean.ThetaFamily.abelLeftHalf 1 =
+  ArithCoh.Archimedean.ThetaFamily.abelRightHalf 0
+ArithCoh.Archimedean.ThetaFamily.abelLeftHalf_le_rightHalf : ∀ (a b : ↑unitInterval),
+  ArithCoh.Archimedean.ThetaFamily.abelLeftHalf a ≤ ArithCoh.Archimedean.ThetaFamily.abelRightHalf b
+@ArithCoh.Archimedean.ThetaFamily.path_trans_abelLeftHalf : ∀ {X : Type u_1} [inst : TopologicalSpace X] {p q r : X}
+  (γ : Path p q) (δ : Path q r) (t : ↑unitInterval), (γ.trans δ) (ArithCoh.Archimedean.ThetaFamily.abelLeftHalf t) = γ t
+@ArithCoh.Archimedean.ThetaFamily.path_trans_abelRightHalf : ∀ {X : Type u_1} [inst : TopologicalSpace X] {p q r : X}
+  (γ : Path p q) (δ : Path q r) (t : ↑unitInterval),
+  (γ.trans δ) (ArithCoh.Archimedean.ThetaFamily.abelRightHalf t) = δ t
+@ArithCoh.Archimedean.ThetaFamily.exists_abelLeftHalf_preimage : ∀ {a b u : ↑unitInterval},
+  u ∈ Set.Icc (ArithCoh.Archimedean.ThetaFamily.abelLeftHalf a) (ArithCoh.Archimedean.ThetaFamily.abelLeftHalf b) →
+    ∃ t ∈ Set.Icc a b, ArithCoh.Archimedean.ThetaFamily.abelLeftHalf t = u
+@ArithCoh.Archimedean.ThetaFamily.exists_abelRightHalf_preimage : ∀ {a b u : ↑unitInterval},
+  u ∈ Set.Icc (ArithCoh.Archimedean.ThetaFamily.abelRightHalf a) (ArithCoh.Archimedean.ThetaFamily.abelRightHalf b) →
+    ∃ t ∈ Set.Icc a b, ArithCoh.Archimedean.ThetaFamily.abelRightHalf t = u
+ArithCoh.Archimedean.ThetaFamily.abelConcatTimes_left : ∀ (t s : ℕ → ↑unitInterval) (n : ℕ),
+  t n = 1 →
+    s 0 = 0 →
+      ∀ {k : ℕ},
+        k ≤ n →
+          ArithCoh.Archimedean.ThetaFamily.abelConcatTimes t s n k = ArithCoh.Archimedean.ThetaFamily.abelLeftHalf (t k)
+ArithCoh.Archimedean.ThetaFamily.abelConcatTimes_right : ∀ (t s : ℕ → ↑unitInterval) (n k : ℕ),
+  ArithCoh.Archimedean.ThetaFamily.abelConcatTimes t s n (n + k) = ArithCoh.Archimedean.ThetaFamily.abelRightHalf (s k)
+ArithCoh.Archimedean.ThetaFamily.abelConcatTimes_monotone : ∀ (t s : ℕ → ↑unitInterval) (n : ℕ),
+  Monotone t → Monotone s → Monotone (ArithCoh.Archimedean.ThetaFamily.abelConcatTimes t s n)
+ArithCoh.Archimedean.ThetaFamily.abelConcatTimes_first : ∀ (t s : ℕ → ↑unitInterval) (n : ℕ),
+  t 0 = 0 → t n = 1 → s 0 = 0 → ArithCoh.Archimedean.ThetaFamily.abelConcatTimes t s n 0 = 0
+ArithCoh.Archimedean.ThetaFamily.abelConcatTimes_last : ∀ (t s : ℕ → ↑unitInterval) (n m : ℕ),
+  s m = 1 → ArithCoh.Archimedean.ThetaFamily.abelConcatTimes t s n (n + m) = 1
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.concat_left_subordinate : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q r : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ : Path p q} {δ : Path q r}
+  (S : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ)
+  (T : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth δ) (i : Fin S.length),
+  Set.MapsTo (⇑(γ.trans δ))
+    (Set.Icc (ArithCoh.Archimedean.ThetaFamily.abelConcatTimes S.time T.time S.length ↑i)
+      (ArithCoh.Archimedean.ThetaFamily.abelConcatTimes S.time T.time S.length (↑i + 1)))
+    (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth (S.disk i))
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.concat_right_subordinate : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q r : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ : Path p q} {δ : Path q r}
+  (S : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ)
+  (T : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth δ) (j : Fin T.length),
+  Set.MapsTo (⇑(γ.trans δ))
+    (Set.Icc (ArithCoh.Archimedean.ThetaFamily.abelConcatTimes S.time T.time S.length (S.length + ↑j))
+      (ArithCoh.Archimedean.ThetaFamily.abelConcatTimes S.time T.time S.length (S.length + ↑j + 1)))
+    (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth (T.disk j))
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.append_increment_left : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q r : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ : Path p q} {δ : Path q r}
+  (S : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ)
+  (T : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth δ) (i : Fin S.length),
+  (S.append T).segmentIncrement (Fin.castAdd T.length i) = S.segmentIncrement i
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.append_increment_right : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q r : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ : Path p q} {δ : Path q r}
+  (S : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ)
+  (T : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth δ) (j : Fin T.length),
+  (S.append T).segmentIncrement (Fin.natAdd S.length j) = T.segmentIncrement j
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.append_sum : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q r : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ : Path p q} {δ : Path q r}
+  (S : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ)
+  (T : ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth δ), (S.append T).sum = S.sum + T.sum
+@ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_trans : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q r : ArithCoh.Archimedean.ComplexRationalPoint C σ} (γ : Path p q) (δ : Path q r),
+  ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth (γ.trans δ) =
+    ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ +
+      ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth δ
+ArithCoh.Archimedean.ThetaFamily.abelIntervalHalf : ↑unitInterval
+ArithCoh.Archimedean.ThetaFamily.abelLeftHalf : ↑unitInterval → ↑unitInterval
+ArithCoh.Archimedean.ThetaFamily.abelRightHalf : ↑unitInterval → ↑unitInterval
+ArithCoh.Archimedean.ThetaFamily.abelConcatTimes : (ℕ → ↑unitInterval) → (ℕ → ↑unitInterval) → ℕ → ℕ → ↑unitInterval
+@ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.append : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)} →
+            {p q r : ArithCoh.Archimedean.ComplexRationalPoint C σ} →
+              {γ : Path p q} →
+                {δ : Path q r} →
+                  ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ →
+                    ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth δ →
+                      ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth (γ.trans δ)
+'ArithCoh.Archimedean.ThetaFamily.abelLeftHalf_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelRightHalf_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelLeftHalf_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelRightHalf_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelLeftHalf_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelRightHalf_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelHalf_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelLeftHalf_le_rightHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.path_trans_abelLeftHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.path_trans_abelRightHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.exists_abelLeftHalf_preimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.exists_abelRightHalf_preimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelConcatTimes_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelConcatTimes_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelConcatTimes_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelConcatTimes_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelConcatTimes_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.concat_left_subordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.concat_right_subordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.append_increment_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.append_increment_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.append_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelIntervalHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelLeftHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelRightHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelConcatTimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.abelIntervalHalf : ↑unitInterval :=
+⟨1 / 2, ArithCoh.Archimedean.ThetaFamily.abelIntervalHalf._proof_1⟩
+def ArithCoh.Archimedean.ThetaFamily.abelLeftHalf : ↑unitInterval → ↑unitInterval :=
+fun t => ArithCoh.Archimedean.ThetaFamily.abelIntervalHalf * t
+def ArithCoh.Archimedean.ThetaFamily.abelRightHalf : ↑unitInterval → ↑unitInterval :=
+fun t => unitInterval.symm (ArithCoh.Archimedean.ThetaFamily.abelLeftHalf (unitInterval.symm t))
+def ArithCoh.Archimedean.ThetaFamily.abelConcatTimes : (ℕ → ↑unitInterval) →
+  (ℕ → ↑unitInterval) → ℕ → ℕ → ↑unitInterval :=
+fun t s n k =>
+  if k < n then ArithCoh.Archimedean.ThetaFamily.abelLeftHalf (t k)
+  else ArithCoh.Archimedean.ThetaFamily.abelRightHalf (s (k - n))
+def ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.append : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)} →
+            {p q r : ArithCoh.Archimedean.ComplexRationalPoint C σ} →
+              {γ : Path p q} →
+                {δ : Path q r} →
+                  ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth γ →
+                    ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth δ →
+                      ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth (γ.trans δ) :=
+fun {K} [Field K] [NumberField K] {C} {σ} {hSmooth} {p q r} {γ} {δ} S T =>
+  { time := ArithCoh.Archimedean.ThetaFamily.abelConcatTimes S.time T.time S.length, length := S.length + T.length,
+    first := ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.append._proof_2 S T,
+    last := ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.append._proof_3 S T,
+    monotone := ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.append._proof_4 S T,
+    disk := Fin.append S.disk T.disk,
+    subordinate := ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision.append._proof_1 S T }

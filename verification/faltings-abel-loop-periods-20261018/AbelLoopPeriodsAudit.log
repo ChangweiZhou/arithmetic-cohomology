@@ -1,0 +1,128 @@
+@ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_refl : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth (Path.refl p) = 0
+@ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_symm : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} (γ : Path p q),
+  ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ.symm =
+    -ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ
+@ArithCoh.Archimedean.ThetaFamily.abelLoopClassIntegral_mk : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (γ : Path p p),
+  ArithCoh.Archimedean.ThetaFamily.abelLoopClassIntegral C σ hSmooth p (Path.Homotopic.Quotient.mk γ) =
+    ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ
+@ArithCoh.Archimedean.ThetaFamily.abelPeriodHom_loop : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (γ : Path p p),
+  (ArithCoh.Archimedean.ThetaFamily.abelPeriodHom C σ hSmooth p)
+      (Additive.ofMul (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ))) =
+    ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ
+@ArithCoh.Archimedean.ThetaFamily.mem_abelPeriodGroup_iff : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (v : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ),
+  v ∈ ArithCoh.Archimedean.ThetaFamily.abelPeriodGroup C σ hSmooth p ↔
+    ∃ γ, ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ = v
+@ArithCoh.Archimedean.ThetaFamily.mem_abelIntegralPeriods_iff : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (v : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ),
+  v ∈ ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p ↔
+    ∃ γ, ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ = v
+@ArithCoh.Archimedean.ThetaFamily.abelLoopClassIntegral : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              Path.Homotopic.Quotient p p →
+                ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ
+@ArithCoh.Archimedean.ThetaFamily.abelPeriodHom : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              Additive (FundamentalGroup (ArithCoh.Archimedean.ComplexRationalPoint C σ) p) →+
+                ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ
+@ArithCoh.Archimedean.ThetaFamily.abelPeriodGroup : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ArithCoh.Archimedean.ComplexRationalPoint C σ →
+              AddSubgroup (ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ)
+@ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ArithCoh.Archimedean.ComplexRationalPoint C σ →
+              Submodule ℤ (ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ)
+'ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelLoopClassIntegral_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelPeriodHom_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.mem_abelPeriodGroup_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.mem_abelIntegralPeriods_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelLoopClassIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelPeriodHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelPeriodGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.abelLoopClassIntegral : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              Path.Homotopic.Quotient p p →
+                ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p =>
+  Quotient.lift (ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth) fun x x_1 h =>
+    ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_eq_of_homotopic C σ hSmooth h
+def ArithCoh.Archimedean.ThetaFamily.abelPeriodHom : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              Additive (FundamentalGroup (ArithCoh.Archimedean.ComplexRationalPoint C σ) p) →+
+                ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p =>
+  { toFun := fun a => ArithCoh.Archimedean.ThetaFamily.abelLoopClassIntegral C σ hSmooth p (Additive.toMul a).toPath,
+    map_zero' := ArithCoh.Archimedean.ThetaFamily.abelPeriodHom._proof_1 C σ hSmooth p,
+    map_add' := fun a b => ArithCoh.Archimedean.ThetaFamily.abelPeriodHom._proof_2 C σ hSmooth p a b }
+def ArithCoh.Archimedean.ThetaFamily.abelPeriodGroup : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ArithCoh.Archimedean.ComplexRationalPoint C σ →
+              AddSubgroup (ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p => (ArithCoh.Archimedean.ThetaFamily.abelPeriodHom C σ hSmooth p).range
+def ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ArithCoh.Archimedean.ComplexRationalPoint C σ →
+              Submodule ℤ (ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p =>
+  AddSubgroup.toIntSubmodule (ArithCoh.Archimedean.ThetaFamily.abelPeriodGroup C σ hSmooth p)
