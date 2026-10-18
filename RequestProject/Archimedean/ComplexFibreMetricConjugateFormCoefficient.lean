@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Archimedean.ComplexFibreIntegratedFormCompletion
 public import RequestProject.Archimedean.ComplexFibreSmoothLineMetric
+public import RequestProject.Archimedean.ComplexFibreGlobalChartTestFormPairing
 
 /-!
 # Metric conjugation of original smooth line-valued one-forms
@@ -29,40 +30,6 @@ variable {K : Type} [Field K] [NumberField K]
 
 local instance metricConjugateFormPointTopology :
     TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
-
-/-- The original anti-complex form descent, evaluated at the coordinate vector
-one, on every genuine chart overlap. -/
-theorem complexFibreOriginalFormCoefficient_transition
-    (ω : complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤)
-    (i j : ComplexFibreLineFrameChartIndex C σ L) {z : ℂ}
-    (hz : z ∈ ((complexFibreLineFrameChart C σ hSmooth L i).symm.trans
-      (complexFibreLineFrameChart C σ hSmooth L j)).source) :
-    complexFibreOriginalFormCoefficient C σ hSmooth L ω i z =
-      complexFibreLineFrameCoefficient C σ hSmooth L i j z *
-        (complexFibreOriginalFormCoefficient C σ hSmooth L ω j
-          (((complexFibreLineFrameChart C σ hSmooth L i).symm.trans
-            (complexFibreLineFrameChart C σ hSmooth L j)) z) *
-          star (deriv ((complexFibreLineFrameChart C σ hSmooth L i).symm.trans
-            (complexFibreLineFrameChart C σ hSmooth L j)) z)) := by
-  classical
-  let φ := complexFibreLineFrameChart C σ hSmooth L
-  let T := (φ i).symm.trans (φ j)
-  have hi : z ∈ (φ i).target := hz.1
-  have ht : T z ∈ (φ j).target := (φ j).map_source hz.2
-  rw [complexFibreOriginalFormCoefficient, dif_pos hi,
-    complexFibreOriginalFormCoefficient, dif_pos ht]
-  have hform := ω.property.2.2 i j z
-    ⟨⟨hz.1, mem_univ _⟩, ⟨hz.2, mem_univ _⟩⟩
-  have h := congrArg (fun F : ℂ →L[ℝ] ℂ => F 1) hform
-  change ω.val i ⟨z, hz.1, mem_univ _⟩ 1 =
-    complexFibreLineFrameCoefficient C σ hSmooth L i j z *
-      (ω.val j ⟨T z, ht, mem_univ _⟩ ((fderiv ℝ T z) 1)) at h
-  rw [(complexFibreFrameTransition_hasDerivAt C σ hSmooth L i j hz).complexToReal_fderiv.fderiv] at h
-  change ω.val i ⟨z, hz.1, mem_univ _⟩ 1 =
-    complexFibreLineFrameCoefficient C σ hSmooth L i j z *
-      (ω.val j ⟨T z, ht, mem_univ _⟩ (deriv T z * 1)) at h
-  rw [ω.property.2.1 j ⟨T z, ht, mem_univ _⟩ (deriv T z) 1] at h
-  simpa only [mul_comm (star (deriv T z))] using h
 
 variable (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
 

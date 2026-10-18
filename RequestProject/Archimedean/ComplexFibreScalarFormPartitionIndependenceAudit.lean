@@ -1,0 +1,38 @@
+import RequestProject.Archimedean.ComplexFibreScalarFormPartitionIndependence
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormPairingDensity
+#check @ArithCoh.Archimedean.complexFibreScalarFormPairingDensity
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormPairingDensity_zero_outside
+#check @ArithCoh.Archimedean.complexFibreScalarFormPairingDensity_zero_outside
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormPairingDensity_continuousOn
+#check @ArithCoh.Archimedean.complexFibreScalarFormPairingDensity_continuousOn
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormPairingDensity_transition
+#check @ArithCoh.Archimedean.complexFibreScalarFormPairingDensity_transition
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormReceivingDensity
+#check @ArithCoh.Archimedean.complexFibreScalarFormReceivingDensity
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormReceivingDensity_integrable
+#check @ArithCoh.Archimedean.complexFibreScalarFormReceivingDensity_integrable
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormReceivingDensity_partition_integral
+#check @ArithCoh.Archimedean.complexFibreScalarFormReceivingDensity_partition_integral
+
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedScalarFormPairing_partition_independent
+#check @ArithCoh.Archimedean.complexFibreIntegratedScalarFormPairing_partition_independent
+
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedScalarFormPairing_nonneg
+#check @ArithCoh.Archimedean.complexFibreIntegratedScalarFormPairing_nonneg
+
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedScalarFormPairing_eq_zero_iff
+#check @ArithCoh.Archimedean.complexFibreIntegratedScalarFormPairing_eq_zero_iff
+
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedScalarFormPairing_pos
+#check @ArithCoh.Archimedean.complexFibreIntegratedScalarFormPairing_pos

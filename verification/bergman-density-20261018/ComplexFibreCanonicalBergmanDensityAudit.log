@@ -1,0 +1,465 @@
+'ArithCoh.Archimedean.complexLinearFunctional_orthonormalBasis_energy_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexLinearFunctional_orthonormalBasis_energy_independent : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E] {ι : Type u_2} {κ : Type u_3} [inst_2 : Fintype ι]
+  [inst_3 : Fintype κ] (b : OrthonormalBasis ι ℂ E) (c : OrthonormalBasis κ ℂ E) (f : E →ₗ[ℂ] ℂ),
+  ∑ a, Complex.normSq (f (b a)) = ∑ a, Complex.normSq (f (c a))
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreHolomorphicOneFormEvaluation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (P :
+                ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth
+                  (SheafOfModules.unit C.X.ringCatSheaf)) →
+              ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf) →
+                ℂ → ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P →ₗ[ℂ] ℂ
+'ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (P :
+                ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth
+                  (SheafOfModules.unit C.X.ringCatSheaf)) →
+              {ι : Type u_1} →
+                [inst_2 : Fintype ι] →
+                  OrthonormalBasis ι ℂ
+                      (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P) →
+                    ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf) →
+                      ℂ → ℝ
+'ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_nonneg : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  {ι : Type u_1} [inst_2 : Fintype ι]
+  (b : OrthonormalBasis ι ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (z : ℂ),
+  0 ≤ ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis C σ hSmooth P b i z
+'ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_zero_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_zero_outside : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  {ι : Type u_1} [inst_2 : Fintype ι]
+  (b : OrthonormalBasis ι ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)),
+  ∀ z ∉ (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target,
+    ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis C σ hSmooth P b i z = 0
+'ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_basis_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_basis_independent : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  {ι : Type u_1} {κ : Type u_2} [inst_2 : Fintype ι] [inst_3 : Fintype κ]
+  (b : OrthonormalBasis ι ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P))
+  (c : OrthonormalBasis κ ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (z : ℂ),
+  ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis C σ hSmooth P b i z =
+    ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis C σ hSmooth P c i z
+'ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_pos_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_pos_iff : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  {ι : Type u_1} [inst_2 : Fintype ι]
+  (b : OrthonormalBasis ι ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P)),
+  0 < Module.finrank ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P) →
+    ∀ (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (z : ℂ),
+      0 < ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis C σ hSmooth P b i z ↔ ∃ form, ↑form i z ≠ 0
+'ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_transition : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  {ι : Type u_1} [inst_2 : Fintype ι]
+  (b : OrthonormalBasis ι ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P))
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) {z : ℂ},
+  z ∈
+      ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).symm.trans
+          (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            j)).source →
+    ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis C σ hSmooth P b i z =
+      Complex.normSq
+          (deriv
+            (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                      i).symm.trans
+                (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j)))
+            z) *
+        ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis C σ hSmooth P b j
+          (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                      i).symm.trans
+                (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j))
+            z)
+'ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_smooth : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  {ι : Type u_1} [inst_2 : Fintype ι]
+  (b : OrthonormalBasis ι ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)),
+  ContDiffOn ℝ (↑⊤) (ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis C σ hSmooth P b i)
+    (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target
+'ArithCoh.Archimedean.complexFibreSupportedHolomorphicOneFormPairingDensity_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreSupportedHolomorphicOneFormPairingDensity_self : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (form : ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P) (i : ↥P.frames) (z : ℂ),
+  ArithCoh.Archimedean.complexFibreSupportedHolomorphicOneFormPairingDensity C σ hSmooth P form form i z =
+    ↑(ArithCoh.Archimedean.complexFibrePartitionChartWeight C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P i z *
+        Complex.normSq (↑form (↑i) z))
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormDiagonal_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreHolomorphicOneFormDiagonal_integrable : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (form : ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P) (i : ↥P.frames),
+  MeasureTheory.Integrable
+    (fun z =>
+      ArithCoh.Archimedean.complexFibrePartitionChartWeight C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P i z *
+        Complex.normSq (↑form (↑i) z))
+    MeasureTheory.volume
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormDiagonal_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreHolomorphicOneFormDiagonal_integral : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (form : ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P),
+  ∑ i,
+      ∫ (z : ℂ),
+        ArithCoh.Archimedean.complexFibrePartitionChartWeight C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P i z *
+          Complex.normSq (↑form (↑i) z) =
+    (ArithCoh.Archimedean.complexFibreHolomorphicOneFormPairing C σ hSmooth P form form).re
+'ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_supported_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_supported_integrable : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  {ι : Type u_1} [inst_2 : Fintype ι]
+  (b : OrthonormalBasis ι ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P))
+  (i : ↥P.frames),
+  MeasureTheory.Integrable
+    (fun z =>
+      ArithCoh.Archimedean.complexFibrePartitionChartWeight C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P i z *
+        ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis C σ hSmooth P b (↑i) z)
+    MeasureTheory.volume
+'ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_integral_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_integral_one : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  {ι : Type u_1} [inst_2 : Fintype ι]
+  (b : OrthonormalBasis ι ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P)),
+  0 < Module.finrank ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P) →
+    ∑ i,
+        ∫ (z : ℂ),
+          ArithCoh.Archimedean.complexFibrePartitionChartWeight C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P i
+              z *
+            ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis C σ hSmooth P b (↑i) z =
+      1
+'ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (P :
+                ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth
+                  (SheafOfModules.unit C.X.ringCatSheaf)) →
+              [FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P)] →
+                ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf) → ℂ → ℝ
+'ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity_eq_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity_eq_basis : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  {ι : Type u_1} [inst_2 : Fintype ι]
+  [inst_3 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P)]
+  (b : OrthonormalBasis ι ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (z : ℂ),
+  ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity C σ hSmooth P i z =
+    ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis C σ hSmooth P b i z
+'ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity_nonneg : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  [inst_2 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P)]
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (z : ℂ),
+  0 ≤ ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity C σ hSmooth P i z
+'ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity_transition : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  [inst_2 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P)]
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) {z : ℂ},
+  z ∈
+      ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).symm.trans
+          (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            j)).source →
+    ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity C σ hSmooth P i z =
+      Complex.normSq
+          (deriv
+            (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                      i).symm.trans
+                (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j)))
+            z) *
+        ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity C σ hSmooth P j
+          (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                      i).symm.trans
+                (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j))
+            z)
+'ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity_smooth : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  [inst_2 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P)]
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)),
+  ContDiffOn ℝ (↑⊤) (ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity C σ hSmooth P i)
+    (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target
+'ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity_integral_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity_integral_one : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  [inst_2 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P)],
+  0 < Module.finrank ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P) →
+    ∑ i,
+        ∫ (z : ℂ),
+          ArithCoh.Archimedean.complexFibrePartitionChartWeight C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P i
+              z *
+            ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity C σ hSmooth P (↑i) z =
+      1
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormPartitionIsometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreHolomorphicOneFormPartitionIsometry : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (P Q :
+                ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth
+                  (SheafOfModules.unit C.X.ringCatSheaf)) →
+              ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P ≃ₗᵢ[ℂ]
+                ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth Q
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormPartitionIsometry_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreHolomorphicOneFormPartitionIsometry_coefficient : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P Q : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (ω : ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (z : ℂ),
+  ↑((ArithCoh.Archimedean.complexFibreHolomorphicOneFormPartitionIsometry C σ hSmooth P Q) ω) i z = ↑ω i z
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormPartitionIsometry_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreHolomorphicOneFormPartitionIsometry_finrank : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P Q : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)),
+  Module.finrank ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P) =
+    Module.finrank ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth Q)
+'ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_partition_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis_partition_transport : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P Q : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  {ι : Type u_1} [inst_2 : Fintype ι]
+  (b : OrthonormalBasis ι ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (z : ℂ),
+  ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis C σ hSmooth Q
+      (b.map (ArithCoh.Archimedean.complexFibreHolomorphicOneFormPartitionIsometry C σ hSmooth P Q)) i z =
+    ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis C σ hSmooth P b i z
+'ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity_partition_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity_partition_independent : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P Q : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  [inst_2 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P)]
+  [inst_3 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth Q)]
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (z : ℂ),
+  ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity C σ hSmooth P i z =
+    ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity C σ hSmooth Q i z
+'ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+            ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf) → ℂ → ℝ
+'ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_eq_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_eq_partition : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (z : ℂ),
+  ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity C σ hSmooth i z =
+    ArithCoh.Archimedean.complexFibreNonnegativeBergmanDensity C σ hSmooth P i z
+'ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_eq_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_eq_basis : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  {ι : Type u_1} [inst_2 : Fintype ι]
+  (b : OrthonormalBasis ι ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (z : ℂ),
+  ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity C σ hSmooth i z =
+    ArithCoh.Archimedean.complexFibreBergmanDensityOfBasis C σ hSmooth P b i z
+'ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_nonneg : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (z : ℂ),
+  0 ≤ ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity C σ hSmooth i z
+'ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_pos_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_pos_iff : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)),
+  0 < Module.finrank ℂ (ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth) →
+    ∀ (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (z : ℂ),
+      0 < ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity C σ hSmooth i z ↔ ∃ form, ↑form i z ≠ 0
+'ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_zero_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_zero_outside : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)),
+  ∀ z ∉ (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target,
+    ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity C σ hSmooth i z = 0
+'ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_smooth : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)),
+  ContDiffOn ℝ (↑⊤) (ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity C σ hSmooth i)
+    (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target
+'ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_transition : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) {z : ℂ},
+  z ∈
+      ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).symm.trans
+          (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            j)).source →
+    ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity C σ hSmooth i z =
+      Complex.normSq
+          (deriv
+            (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                      i).symm.trans
+                (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j)))
+            z) *
+        ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity C σ hSmooth j
+          (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                      i).symm.trans
+                (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j))
+            z)
+'ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_supported_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_supported_integrable : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (i : ↥P.frames),
+  MeasureTheory.Integrable
+    (fun z =>
+      ArithCoh.Archimedean.complexFibrePartitionChartWeight C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P i z *
+        ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity C σ hSmooth (↑i) z)
+    MeasureTheory.volume
+'ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_integral_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity_integral_one : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)),
+  0 < Module.finrank ℂ (ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth) →
+    ∑ i,
+        ∫ (z : ℂ),
+          ArithCoh.Archimedean.complexFibrePartitionChartWeight C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P i
+              z *
+            ArithCoh.Archimedean.complexFibreCanonicalBergmanDensity C σ hSmooth (↑i) z =
+      1
+'ArithCoh.Archimedean.complexFibreUnitCorrectedHolomorphicOneForms_finiteDimensional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreUnitCorrectedHolomorphicOneForms_finiteDimensional : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)),
+  FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth)
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormEnergySection_finiteDimensional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreHolomorphicOneFormEnergySection_finiteDimensional : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)),
+  FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection C σ hSmooth P)
