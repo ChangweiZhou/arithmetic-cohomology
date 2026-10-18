@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexPointInsertion.DistinctPointKernelSwap
+
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.DistinctPointKernelSwap.restricted_inclusion_isIso
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.DistinctPointKernelSwap.crossRestriction_isIso
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.DistinctPointKernelSwap.swap
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.DistinctPointKernelSwap.swap_hom_inclusion
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.DistinctPointKernelSwap.swap_inv_inclusion

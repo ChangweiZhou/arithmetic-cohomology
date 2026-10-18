@@ -1,0 +1,128 @@
+{
+  "status": "PASSED_FRESH_BOUNDED_FOCUSED",
+  "lean": "4.28.0",
+  "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "parent_commit": "17f90a0432a4c3bfc271104f2d10ddcc9aa49f2d",
+  "scope": "Actual geometric distinct-point kernel swap and both literal composite-inclusion triangles only. No determinant comparison, canonical Green metric norm interchange, or full Riemann-Roch claim.",
+  "project_source_count": 8,
+  "limits": {
+    "timeout_seconds": 180,
+    "threads": 1,
+    "memory_MB": 6500,
+    "maxHeartbeats": 200000,
+    "synthInstance.maxHeartbeats": 20000
+  },
+  "sources": [
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.DistinctPointKernelSwapAudit",
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/DistinctPointKernelSwapAudit.lean",
+      "source_sha256": "b1da74f0400c4e93460f7afd69e74f42defee36950470f110be0d652115678c9",
+      "git_blob_sha": "8cf6756cdb6c4d30da406987374c5eadffcce28b",
+      "project_imports": [
+        "RequestProject.Archimedean.ComplexPointInsertion.DistinctPointKernelSwap"
+      ],
+      "local_artifact_sha256": "d472e4f447da2764f47dbbaef764ad10de145eca5f741a86dfd817fc9c2470e8",
+      "build_exit_code": 0,
+      "elapsed_seconds": 7.85,
+      "compiler_log_sha256": "8cc7c5a4b7d84751c7a3d3e18cbeb38574be29184fe6d516f1e4d2704ef28462",
+      "maxErrors": 1
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.DistinctPointKernelSwap",
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/DistinctPointKernelSwap.lean",
+      "source_sha256": "6dbcc1570559445d58cf4c76ee0f311c34a46df6d3fe542f9cc097cd0e509942",
+      "git_blob_sha": "f512a52ba8532d58dc7f4b41d44954cfe78c9bc6",
+      "project_imports": [
+        "RequestProject.Archimedean.ComplexPointInsertion.GenericPairedKernelSwap",
+        "RequestProject.Archimedean.ComplexPointInsertion.OffSupportPullbackTransport",
+        "RequestProject.Archimedean.ComplexPointInsertion.KernelSections"
+      ],
+      "local_artifact_sha256": "b89811e702807b1192fd8c04c303c488d8b335c148e558eccf627fa91e2edc0c",
+      "build_exit_code": 0,
+      "elapsed_seconds": 42.25,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxErrors": 1
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.GenericPairedKernelSwap",
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/GenericPairedKernelSwap.lean",
+      "source_sha256": "0b9b82b4bb67d61a02624548e0bcf6de8cd12b2b2b8a409d1edc630756090717",
+      "git_blob_sha": "ecf91d620ac3d4fd5fbe7c9a4b613ae87eea880f",
+      "project_imports": [
+        "RequestProject.DRR.Divisor.InsertionKernel"
+      ],
+      "local_artifact_sha256": "fa1c4591d5a5960259832396768b7556770978ea70cdb118f9a6c095a6b0cbf1",
+      "build_exit_code": 0,
+      "elapsed_seconds": 4.07,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxErrors": 1
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionKernel",
+      "path": "RequestProject/DRR/Divisor/InsertionKernel.lean",
+      "source_sha256": "0be927960a245a0b174fbaad9f5f8bce4bb39356d9109686f3d16e0e28a21ccb",
+      "git_blob_sha": "5baad3b07a020dc3f0563963b173691d80d3354a",
+      "project_imports": [],
+      "local_artifact_sha256": "57e0f79ff1949fcfd128ea74d3f9772037649078e4ad1a14e81d554727261c46",
+      "build_exit_code": 0,
+      "elapsed_seconds": 1.72,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxErrors": null
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.OffSupportPullbackTransport",
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/OffSupportPullbackTransport.lean",
+      "source_sha256": "ffdf49b12a2dba27f91308289a4334d5d1a255017e9cdb9a381ce5ce0798dae6",
+      "git_blob_sha": "7aadf227aa975ce68049bfbca4331d39104eff27",
+      "project_imports": [
+        "RequestProject.Archimedean.ComplexPointInsertion.OffSupportSections"
+      ],
+      "local_artifact_sha256": "11686f2035b0aa1effdeade963fbe977e0aa4d5cf73427c4d623294cead98265",
+      "build_exit_code": 0,
+      "elapsed_seconds": 2.1,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxErrors": 1
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.OffSupportSections",
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/OffSupportSections.lean",
+      "source_sha256": "575a0b868721c761e10dcbd7c7e0dc5801c5d8974c24ddb49e8cb2c41cb5d5e4",
+      "git_blob_sha": "961ff033ac01fc78fd7ca782cc1f622c696262f1",
+      "project_imports": [
+        "RequestProject.DRR.Divisor.InsertionKernel",
+        "RequestProject.RelativeCanonical.GeometricComplexSectionSupport"
+      ],
+      "local_artifact_sha256": "7c4f5386ba5bb3caf5925d5b4d7ff7691984ff9b47240fd60dafbf1b7727f2a8",
+      "build_exit_code": 0,
+      "elapsed_seconds": 2.44,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxErrors": 1
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.GeometricComplexSectionSupport",
+      "path": "RequestProject/RelativeCanonical/GeometricComplexSectionSupport.lean",
+      "source_sha256": "e7572cf43bea3135d4b8d6d561346b8789f5c2f6d57258f849467f85b83b5083",
+      "git_blob_sha": "4a08ba14df02c0174b419610906966288cf93bcb",
+      "project_imports": [],
+      "local_artifact_sha256": "b1066e368dbf61bc03ffd3aea715f16b2729016a4a52af0ea41586bb4508ba24",
+      "build_exit_code": 0,
+      "elapsed_seconds": 2.05,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxErrors": 1
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.KernelSections",
+      "path": "RequestProject/Archimedean/ComplexPointInsertion/KernelSections.lean",
+      "source_sha256": "176cf559469be4fc4890e5d94bc8ec83cf6738eb58eca9ed3451d0862b8509b5",
+      "git_blob_sha": "78133f6e5eece2711d570f6fa4bc5d707c125548",
+      "project_imports": [
+        "RequestProject.DRR.Divisor.InsertionKernel"
+      ],
+      "local_artifact_sha256": "22456139ed0ad857138e89b62d2382d0f555ee1c6e04393ec925f0e3e78ccb10",
+      "build_exit_code": 0,
+      "elapsed_seconds": 1.96,
+      "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "maxErrors": 1
+    }
+  ]
+}
