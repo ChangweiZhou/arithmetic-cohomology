@@ -1,0 +1,176 @@
+@holomorphicFormLocalPrimitive_add : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (ω η : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) {c z : ℂ}
+  {r : ℝ},
+  0 < r →
+    Metric.ball c r ⊆
+        (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target →
+      z ∈ Metric.ball c r →
+        holomorphicFormLocalPrimitive C σ hSmooth (ω + η) i c z =
+          holomorphicFormLocalPrimitive C σ hSmooth ω i c z + holomorphicFormLocalPrimitive C σ hSmooth η i c z
+@holomorphicFormLocalPrimitive_smul : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (a : ℂ)
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) {c z : ℂ}
+  {r : ℝ},
+  0 < r →
+    Metric.ball c r ⊆
+        (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target →
+      z ∈ Metric.ball c r →
+        holomorphicFormLocalPrimitive C σ hSmooth (a • ω) i c z = a * holomorphicFormLocalPrimitive C σ hSmooth ω i c z
+@localAbelDualLift : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) →
+              {c : ℂ} →
+                {r : ℝ} →
+                  0 < r →
+                    Metric.ball c r ⊆
+                        (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                            (SheafOfModules.unit C.X.ringCatSheaf) i).target →
+                      ↑(Metric.ball c r) →
+                        ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ
+@localAbelDualLift_apply : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) {c : ℂ} {r : ℝ}
+  (hr : 0 < r)
+  (hB :
+    Metric.ball c r ⊆
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target)
+  (z : ↑(Metric.ball c r)) (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  (localAbelDualLift C σ hSmooth i hr hB z) ω = holomorphicFormLocalPrimitive C σ hSmooth ω i c ↑z
+@localAbelDualLift_center : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) {c : ℂ} {r : ℝ}
+  (hr : 0 < r)
+  (hB :
+    Metric.ball c r ⊆
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target),
+  localAbelDualLift C σ hSmooth i hr hB ⟨c, Metric.mem_ball_self hr⟩ = 0
+@localAbelDualLift_evaluation_analytic : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) {c : ℂ} {r : ℝ}
+  (hr : 0 < r)
+  (hB :
+    Metric.ball c r ⊆
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target)
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  ∃ f,
+    AnalyticOnNhd ℂ f (Metric.ball c r) ∧ ∀ (z : ↑(Metric.ball c r)), (localAbelDualLift C σ hSmooth i hr hB z) ω = f ↑z
+@localAbelDualLift_overlap_vector : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) {ci cj : ℂ}
+  {ri rj : ℝ} (hri : 0 < ri) (hrj : 0 < rj)
+  (hi :
+    Metric.ball ci ri ⊆
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target)
+  (hj :
+    Metric.ball cj rj ⊆
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).target)
+  (W : Set ℂ),
+  IsOpen W →
+    IsPreconnected W →
+      ∀ (hWi : W ⊆ Metric.ball ci ri),
+        W ⊆
+            ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                      i).symm.trans
+                (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                  j)).source →
+          ∀
+            (hWj :
+              Set.MapsTo
+                (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                          i).symm.trans
+                    (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                      j)))
+                W (Metric.ball cj rj))
+            {z₀ : ℂ} (hz₀ : z₀ ∈ W) (z : ↑W),
+            localAbelDualLift C σ hSmooth i hri hi ⟨↑z, hWi z.property⟩ =
+              localAbelDualLift C σ hSmooth j hrj hj
+                  ⟨↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                                i).symm.trans
+                          (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                            (SheafOfModules.unit C.X.ringCatSheaf) j))
+                      ↑z,
+                    hWj z.property⟩ +
+                (localAbelDualLift C σ hSmooth i hri hi ⟨z₀, hWi hz₀⟩ -
+                  localAbelDualLift C σ hSmooth j hrj hj
+                    ⟨↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                                  (SheafOfModules.unit C.X.ringCatSheaf) i).symm.trans
+                            (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                              (SheafOfModules.unit C.X.ringCatSheaf) j))
+                        z₀,
+                      hWj hz₀⟩)
+@localAbelDualLift_overlap_difference : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) {ci cj : ℂ}
+  {ri rj : ℝ} (hri : 0 < ri) (hrj : 0 < rj)
+  (hi :
+    Metric.ball ci ri ⊆
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target)
+  (hj :
+    Metric.ball cj rj ⊆
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).target)
+  (W : Set ℂ),
+  IsOpen W →
+    IsPreconnected W →
+      ∀ (hWi : W ⊆ Metric.ball ci ri),
+        W ⊆
+            ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                      i).symm.trans
+                (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                  j)).source →
+          ∀
+            (hWj :
+              Set.MapsTo
+                (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                          i).symm.trans
+                    (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                      j)))
+                W (Metric.ball cj rj))
+            (z w : ↑W),
+            localAbelDualLift C σ hSmooth i hri hi ⟨↑z, hWi z.property⟩ -
+                localAbelDualLift C σ hSmooth j hrj hj
+                  ⟨↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                                i).symm.trans
+                          (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                            (SheafOfModules.unit C.X.ringCatSheaf) j))
+                      ↑z,
+                    hWj z.property⟩ =
+              localAbelDualLift C σ hSmooth i hri hi ⟨↑w, hWi w.property⟩ -
+                localAbelDualLift C σ hSmooth j hrj hj
+                  ⟨↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                                i).symm.trans
+                          (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                            (SheafOfModules.unit C.X.ringCatSheaf) j))
+                      ↑w,
+                    hWj w.property⟩
+'ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.localAbelDualLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.localAbelDualLift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.localAbelDualLift_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.localAbelDualLift_evaluation_analytic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.localAbelDualLift_overlap_vector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.localAbelDualLift_overlap_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

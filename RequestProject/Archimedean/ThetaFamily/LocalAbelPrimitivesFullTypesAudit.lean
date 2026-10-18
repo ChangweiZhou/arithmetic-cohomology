@@ -1,0 +1,24 @@
+import RequestProject.Archimedean.ThetaFamily.LocalAbelPrimitives
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive
+#print axioms ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive
+
+#check @ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_center
+#print axioms ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_center
+
+#check @ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_hasDerivAt
+#print axioms ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_hasDerivAt
+
+#check @ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_analyticOnNhd
+#print axioms ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_analyticOnNhd
+
+#check @ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_exists_disk
+#print axioms ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_exists_disk
+
+#check @ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_overlap_add_constant
+#print axioms ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_overlap_add_constant
+

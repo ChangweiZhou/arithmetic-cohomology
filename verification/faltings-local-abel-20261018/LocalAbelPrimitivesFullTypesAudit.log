@@ -1,0 +1,101 @@
+@ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →
+              ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf) →
+                ℂ → ℂ → ℂ
+'ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_center : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (c : ℂ),
+  ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive C σ hSmooth ω i c c = 0
+'ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_hasDerivAt : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) {c z : ℂ}
+  {r : ℝ},
+  Metric.ball c r ⊆
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target →
+    z ∈ Metric.ball c r →
+      HasDerivAt (ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive C σ hSmooth ω i c) (↑ω i z) z
+'ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_analyticOnNhd : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) {c : ℂ} {r : ℝ},
+  Metric.ball c r ⊆
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target →
+    AnalyticOnNhd ℂ (ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive C σ hSmooth ω i c) (Metric.ball c r)
+'ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_analyticOnNhd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_exists_disk : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) {c : ℂ},
+  c ∈ (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target →
+    ∃ r,
+      0 < r ∧
+        Metric.ball c r ⊆
+            (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                i).target ∧
+          AnalyticOnNhd ℂ (ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive C σ hSmooth ω i c)
+              (Metric.ball c r) ∧
+            ∀ z ∈ Metric.ball c r,
+              HasDerivAt (ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive C σ hSmooth ω i c) (↑ω i z) z
+'ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_exists_disk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_overlap_add_constant : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth)
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) {ci cj : ℂ}
+  {ri rj : ℝ},
+  Metric.ball ci ri ⊆
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target →
+    Metric.ball cj rj ⊆
+        (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).target →
+      ∀ (W : Set ℂ),
+        IsOpen W →
+          IsPreconnected W →
+            W ⊆ Metric.ball ci ri →
+              W ⊆
+                  ((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                            i).symm.trans
+                      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                        (SheafOfModules.unit C.X.ringCatSheaf) j)).source →
+                Set.MapsTo
+                    (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                              (SheafOfModules.unit C.X.ringCatSheaf) i).symm.trans
+                        (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                          (SheafOfModules.unit C.X.ringCatSheaf) j)))
+                    W (Metric.ball cj rj) →
+                  ∃ a,
+                    ∀ z ∈ W,
+                      ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive C σ hSmooth ω i ci z =
+                        ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive C σ hSmooth ω j cj
+                            (↑((ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                                        (SheafOfModules.unit C.X.ringCatSheaf) i).symm.trans
+                                  (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                                    (SheafOfModules.unit C.X.ringCatSheaf) j))
+                              z) +
+                          a
+'ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_overlap_add_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

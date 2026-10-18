@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ThetaFamily.LocalAbelPrimitives
+
+#print axioms ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive
+#print axioms ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_center
+#print axioms ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_hasDerivAt
+#print axioms ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_analyticOnNhd
+#print axioms ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_exists_disk
+#print axioms ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive_overlap_add_constant

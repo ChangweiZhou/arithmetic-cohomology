@@ -1,0 +1,52 @@
+@localAbelChartDisk : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+            ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf) →
+              ℂ → ℝ → Set (ArithCoh.Archimedean.ComplexRationalPoint C σ)
+@localAbelChartDisk_isOpen : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (c : ℂ) (r : ℝ),
+  IsOpen (localAbelChartDisk C σ hSmooth i c r)
+@localAbelChartIncrement : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) →
+              {c : ℂ} →
+                {r : ℝ} →
+                  0 < r →
+                    Metric.ball c r ⊆
+                        (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                            (SheafOfModules.unit C.X.ringCatSheaf) i).target →
+                      {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} →
+                        p ∈ localAbelChartDisk C σ hSmooth i c r →
+                          q ∈ localAbelChartDisk C σ hSmooth i c r →
+                            ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ
+@localAbelChartIncrement_eq_of_path : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) {ci cj : ℂ}
+  {ri rj : ℝ} (hri : 0 < ri) (hrj : 0 < rj)
+  (hi :
+    Metric.ball ci ri ⊆
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target)
+  (hj :
+    Metric.ball cj rj ⊆
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).target)
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} (γ : Path p q)
+  (hγi : Set.range ⇑γ ⊆ localAbelChartDisk C σ hSmooth i ci ri)
+  (hγj : Set.range ⇑γ ⊆ localAbelChartDisk C σ hSmooth j cj rj),
+  localAbelChartIncrement C σ hSmooth i hri hi (hγi (Path.source_mem_range γ)) (hγi (Path.target_mem_range γ)) =
+    localAbelChartIncrement C σ hSmooth j hrj hj (hγj (Path.source_mem_range γ)) (hγj (Path.target_mem_range γ))
+'ArithCoh.Archimedean.ThetaFamily.localAbelChartDisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.localAbelChartDisk_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.localAbelChartIncrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.localAbelChartIncrement_eq_of_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
