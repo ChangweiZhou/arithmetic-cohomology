@@ -1,6 +1,6 @@
 module
 
-public import RequestProject.SerreLambda.S3BSerreTwoTermHomotopy
+public import RequestProject.SerreLambda.TwoTermCochainHomotopyCore
 
 /-! Literal two-term maps and homotopies commute with passage to the actual
 cochain complexes and with translation. These are the small adapters needed
@@ -99,3 +99,4 @@ theorem twoTermMapOfExtension_extend (c : ℤ) (f : TwoTermHom dP dQ) :
   rw [h, twoTermHomOfCochainMap_map]
 
 end ArithCoh.SerreLambda
+

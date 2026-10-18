@@ -1,0 +1,48 @@
+{
+  "recorded_utc": "2026-10-12T12:44:29.484460+00:00",
+  "status": "Exact read-only source/body comparison, not a compilation claim",
+  "original_path": "RequestProject/Archimedean/ComplexFibreMinimalHeatZetaInterface.lean",
+  "original_sha256": "6671b0a4cb1f53867b1345988a75e4a2646e0f0fb7e9fceb5757e46aa76e15db",
+  "new_path": "RequestProject/Jorgenson/ForwardHeatZetaInterface.lean",
+  "new_sha256": "6174464ed43ba01cc206e98f239f8165acf9d57ba656b92fd1c16a4c86f7ad0c",
+  "frozen_source_binding_sha256": "e556c871b16ea82fb83cf0df303aeeb6cdb05047ec5244aebff79f9ed1a3f499",
+  "old_namespace": "ArithCoh.Archimedean.HeatZetaBridge",
+  "new_namespace": "ArithCoh.Jorgenson.ForwardHeatZeta",
+  "body_start_marker": "variable {\u03b9 : Type*}",
+  "old_body_stop_marker": "/-- The logarithm of the *positive* determinant factor:",
+  "new_body_stop_marker": "end ArithCoh.Jorgenson.ForwardHeatZeta",
+  "identical_body_bytes": 4477,
+  "identical_body_sha256": "92951df8db3369e62e5c7f397b0b14d28881da0bc7a682aaffa4fe54900d0ddb",
+  "proof_and_statement_body_byte_equality": true,
+  "old_imports": [
+    "RequestProject.Archimedean.ComplexFibreIntegratedHeatSpectralGrowth",
+    "RequestProject.Archimedean.ComplexFibreIntegratedHeatDiagonalTrace",
+    "Mathlib.Analysis.Calculus.Deriv.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+    "Mathlib.Topology.Algebra.InfiniteSum.Order"
+  ],
+  "new_imports": [
+    "Mathlib.Analysis.Calculus.Deriv.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Exp",
+    "Mathlib.Topology.Algebra.InfiniteSum.Order",
+    "Mathlib.Data.Fintype.Card",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "removed_imports": [
+    "RequestProject.Archimedean.ComplexFibreIntegratedHeatSpectralGrowth",
+    "RequestProject.Archimedean.ComplexFibreIntegratedHeatDiagonalTrace"
+  ],
+  "added_imports": [
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Analysis.SpecialFunctions.Exp",
+    "Mathlib.Data.Fintype.Card",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "declaration_changes": "Only namespace relocation; every extracted statement, definition and proof body is byte-identical. Additional scalar norm-correction section and all geometric declarations are omitted, not replaced. Original source unchanged.",
+  "project_imports": [],
+  "old_full_project_closure": 418,
+  "new_project_closure": 1,
+  "repair": "One explicit real-power import after the first focused check identified its missing instance. All extracted statement/proof body bytes remain identical."
+}

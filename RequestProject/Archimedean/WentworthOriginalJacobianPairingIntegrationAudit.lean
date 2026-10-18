@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.ComplexFibreChartComplexJacobian
+import RequestProject.Archimedean.ComplexFibreLineMetricPairing
+
+#print axioms ArithCoh.Archimedean.complexFibreFrameTransition_real_jacobian
+#print axioms ArithCoh.Archimedean.complexFibreFrameTransition_complex_integral_image
+#print axioms ArithCoh.Archimedean.complexFibreFrameTransition_complex_integrable_image_iff
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricPairing_pos
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricPairing_transition
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricPairing_section_invariant

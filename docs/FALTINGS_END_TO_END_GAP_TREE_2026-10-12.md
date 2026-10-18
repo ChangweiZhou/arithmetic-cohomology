@@ -1,0 +1,132 @@
+# Faltings: backward-bisected end-to-end proof gaps
+
+Source: Faltings, *Calculus on arithmetic surfaces*, Annals 119 (1984), 387–424,
+[doi:10.2307/2007043](https://doi.org/10.2307/2007043). Printed page numbers below.
+This updates the RR-first roadmap using Faltings `5cccc448` and main `a3bb75af`.
+It does not equate a buildable conditional theorem with the paper's geometric theorem.
+
+## Status and acceptance
+
+- **P — proved producer:** a genuine narrower result with retained successful proof evidence.
+- **C — conditional consumer:** useful reduction, but its named geometric premises remain to be produced. Its own compiler status is separate.
+- **U — unvalidated candidate:** a concrete retained proof draft; no successful current source-bound check is being claimed here.
+- **M — missing mathematics:** the actual geometric producer is not supplied by the cited reduction.
+
+The 18 calculation repairs and empty starter at `5cccc448` passed 19 bounded source checks and 63 standard-only axiom reports. The subsequent permitted full build passed 58 additional source invocations, then stopped while loading an import environment at the unchanged virtual-memory cap. The complete permitted scope has **not** passed. The scope excludes all Parshin paths and dependent roots; this report does not inspect or resume that project. Historical 'uncompiled' comments are not proof receipts, and published source alone is not a successful current check.
+
+## 1. First endpoint: Theorem 3, arithmetic RR (pp.405–406)
+
+Target: the original covolume/torsion arithmetic Euler characteristic satisfies
+`chi(L) = <L,L-omega>/2 + chi(O)` on the original arithmetic surface.
+
+Split the induction into four independently testable predecessors:
+
+1. **Horizontal increment.** The original determinant insertion must be volume-exact, with its actual quotient fibre metric. This reduces to Theorem 1 below, arithmetic rank-one volume/degree identification, and residue adjunction. **M** for the assembled original increment.
+2. **Vertical increment.** Original component cohomology exactness, finite-field curve RR, component adjunction, and the genuine intersection-length weights. **M** for the original increment. Finite-flat horizontal divisors do not cover this case.
+3. **Infinite-place increment.** Actual determinant metric scaling plus ordinary curve RR must match the original infinite-fibre intersection convention. Existing integrated metric-scaling producers are reusable; the original arithmetic determinant/metric comparison is still needed. **M** for the assembled increment.
+4. **Generation/decomposition.** Produce the finite horizontal/vertical/infinite sequence representing each original Arakelov divisor, and its invariance under the actual principal relations. **M**.
+
+**C:** `NoetherToRRReverse.rr_of_three_local_insertion_rules_global` derives RR from these three rules and `hDecompose`; it does not construct them. `RRVariation.rrQuadratic_add` and `rrQuadratic_vertical_step` prove only the numerical increment algebra. A source-preserving extraction of that algebra into a non-Parshin module is prepared, with its checks pending.
+
+**Next vertical leaf, separately from the analytic critical path:** the retained draft `ForwardVerticalFibreStalkArtinian.originalHorizontalVertical_localLength_finite_of_fibreKernel` still takes `originalHorizontalVertical_kernelBaseChangeCondition`. The affine kernel is explicitly drafted in `ForwardVerticalTensorKernel.originalAffineVerticalTensor_ker`, and the first original surface-to-horizontal quotient is drafted in `ForwardVerticalStalkQuotientComparison.originalHorizontalVertical_surfaceQuotientEquivHorizontalQuotient`. These are **U**, not completed geometric length results. The next **M** is the exact affine-to-original-stalk base-change kernel identification; then transport finite length and the true residue cardinality. Individual vertical component multiplicities remain a further leaf. **P, newly synchronized:** main's THIRTEENTH receipt verifies `ForwardCartierIdealAtlas` (actual generator-independent ideal pairing), `ForwardResidueFieldDegree` (original residue cardinality/degree formula), and `ForwardTransverseCartierIntersection` (actual multiplicity one under genuine transversality). Reuse those exact finite-weight producers; they do not identify the general horizontal/vertical stalk kernel.
+
+## 2. Theorem 1: the metric prerequisite of horizontal RR (pp.395–397)
+
+Split it into four branches, rather than treating 'the determinant metric' as one opaque gap.
+
+### 2A. Canonical area and admissible curvature
+
+- **P:** the actual scalar Green construction, reciprocity, and positive smooth Cartier coefficient for a supplied positive smooth area. Main now includes `ComplexFibreCartierGreenWeightExistence.complexFibre_exists_positive_smooth_cartierGreenWeight` and `Theorem1OriginalGreenResidueCovariance.originalGreenResidue_actualChart_change` byte-identically to the Faltings inputs.
+- **U:** `Theorem1CanonicalBergmanEvaluation.complexFibreOmegaH0Eval_parseval` and its Riesz/interpolation/kernel companions on actual integrated H0. The corrected main bytes are staged; this report does not assert their pending current check passed.
+- **M:** identify actual `omegaAdj` evaluation with intrinsic differential coefficients and its metric with `(i/2) integral omega wedge conjugate(eta)`; identify dimension with genus; prove evaluation nonzero at every point for positive genus. These produce the exact smooth positive genus-normalized canonical area. Fixed auxiliary A,H Parseval is insufficient.
+
+### 2B. Original point-fibre metric
+
+Updated at Faltings `40c1aabb` (2026-10-12 13:50 UTC). The other paper branches below retain their individually stated evidence dates.
+
+- **P:** the original Cartier equation and literal identity `G = |t| H`, with H smooth and strictly positive through the pole, are produced. The global Green specialization to the actual fibre norm remains a separate attachment.
+- **P:** `GeometricComplexPointFibre` and its section/unit/evaluation companions construct the actual sheaf-pullback point carrier and its genuine local coordinates. The original Cartier frame transitions, restriction laws and common-open comparisons are proved. The pole datum and positive Hermitian core are produced from the original smooth curve, without a supplied local equation or derivative-nonzero premise; their regular-part argument remains explicit.
+- **P:** the actual dual-sheaf point fibre is identified with the linear dual of the actual original fibre, preserving literal original-section evaluation. `GeometricComplexPointDualComparisonOfFrame_independent`, `_restrict` and `_overlap` prove independence from both frame and neighbourhood, using an actual constructed common open. The [overlap checkpoint](FALTINGS_ORIGINAL_POINT_DUAL_OVERLAP_2026-10-12.md), commit `b98a21f1`, retains four checks and five ordinary standard-only reports.
+- **P:** `cartierCanonicalDualSection` is the original ideal inclusion as a global section of the actual local-Hom sheaf. `cartierCanonicalDualPoint_comparison` identifies its genuine point value with the independently constructed ideal-inclusion functional. `cartierCanonicalDualPoint_coordinates` proves that its coefficient is the literal original Cartier equation evaluated at the original point. The [canonical-section checkpoint](FALTINGS_ORIGINAL_CANONICAL_DUAL_2026-10-12.md), commit `40c1aabb`, retains five checks and six ordinary reports over the exact 35-source project closure.
+- **U, next small producer:** package the chart-free point-dual comparison using the proved original Cartier-frame existence and overlap theorem, then prove that the original canonical O(p) section has intrinsic coordinate one off p. The reciprocal positive-weight dual Hermitian core is drafted, with its scalar H still explicit.
+- **M:** specialize the ideal/dual cores to the actual global Green function off p and its regular part at p; prove agreement on a neighbourhood through the pole and local positive smooth coefficient laws on the original complex-fibre line. An arbitrary complex point divisor is not assumed to descend from an arithmetic line. A pointwise family alone does not prove an intrinsic smooth Hermitian metric. The ideal frame norm is `|c| / H`; the dual frame norm is `|c_dual| H`, so the actual canonical section must have norm G. No final insertion isometry is used to define the point metric.
+
+### 2C. The original insertion maps and recursive Faltings metric
+
+**Critical-path correction from printed pp.396–397:** Faltings fixes one norm on `lambda(O)` and recursively transports it along the **canonical original** point-insertion maps using the independently defined Green point-fibre norms. He then proves order independence and descent. The Faltings RR proof does **not** first identify this norm with a pre-existing integrated L2 or Quillen norm. Transport along one arbitrary equivalence would omit the essential coherence/descent proof and is not a substitute.
+
+- **P:** `DRR.Divisor.arithmeticInsertion` is the original integral determinant equivalence retaining H1 and torsion. **U in the current recovered acceptance record:** `Theorem1ActualInsertionScalarDefect.arithmeticInsertion_fieldExtension` / `_tmul` are concrete scalar-extension formulas; their exact focused acceptance is not supplied by the 19-source repair receipt.
+- **Reusable generic producer, geometric application open:** `DRR.InsertionMaps.FiltrationTwoTerm.canonicalInsertionMap_filtration` proves the actual two-term determinant map equality from four original exact sequences and their two degreewise filtration squares. `twoTermInsertionMap_filtration` derives the degree-one signs; no sign equality is assumed. Existing curve kernel/model-change coherence is narrower than the two-point geometric square.
+- First **M** leaf: construct those actual compatible exact-sequence/filtration squares for two point insertions on the original complex curve, and identify the quotient factors with the original point fibres, including the coincident-point jet/residue case. Prove compatibility with the original arithmetic determinant under the relevant base change for horizontal arithmetic divisors.
+- Next **M**: combine that map coherence with actual Green reciprocity and the pole-fibre norm to prove adjacent-swap and insertion/cancellation invariance. This makes the recursively defined Faltings norm independent of an ordered divisor presentation. Its descent to isometric line bundles is the separate theta step below.
+
+### 2D. Normalization and descent
+
+- **P:** Green reciprocity gives the original finite repeated-point recurrence.
+- **C:** `Theorem1OriginalGreenFrameInsertion.originalGreen_fr_detInsertion_isometry` is proved for chosen scalar determinant frames; it explicitly does not identify them with `arithmeticInsertion`. The newly synchronized `FaltingsTheorem1OriginalGreenInsertionAudit` is supported by main's ELEVENTH checked-subset receipt (exact source SHA256 `c645689c5019f44b90c1d0d1e27911abf2c7594132bd3bfc09592ed1f06628d9`), despite its retained older unrun comment. Its six reported endpoints certify the reciprocity/residue/framed recurrence layer, leaving the original determinant-map and fibre-norm attachments above open.
+- **P:** `Theorem1ThetaCurvatureAlgebra.theorem1_theta_curvature_algebra` is among the freshly checked finite-sum identities.
+- **M:** actual theta/Abel–Jacobi determinant line comparison, the geometric curvature equality, and presentation independence on original line bundles. Use the actual Chern forms on the original multi-point family and the theta pullback to prove the recursively constructed metric descends to isometric line bundles, with all residue and volume constants fixed. Constant-rescaling compatibility follows from the original curve RR Euler characteristic and the insertion increment. This completes the Faltings metric itself, without adding spectral prerequisites.
+
+### 2E. Additional comparison required by DRR/Jorgenson, not by the recursive RR construction
+
+- **P:** the actual analytic oriented perfect Serre pairing, independently defined integrated H0/H1 determinant norm, actual full degree-one zeta norm and constant-metric transport already exist. Do not reconstruct a second spectral norm.
+- **C:** `Theorem1ActualAnalyticSerreGaga.theorem1_gagaComparisonData_from_actual_analytic_serre` consumes actual dual-H0 identification, algebraic perfect pairing, trace/cup-product naturality and H0 algebraization/rank data. It is one precise route to the original algebraic/analytic determinant comparison; the analytic perfect pairing is already produced.
+- **M:** produce the actual comparison and its insertion square, and then compare the independently constructed Faltings and Quillen metrics with their exact universal constants. The original cohomological/holomorphic determinant attachment is relevant to theta descent, but equality to a spectral norm is an additional theorem. Keep it separate from the Faltings-first RR chain.
+
+## 3. Theorem 2 and RR effectiveness (pp.398–400, 406–407)
+
+**C:** `Section3VolumeReverse.sectionUnitBallVolume_lower_of_smoothing` derives the final epsilon–degree estimate from two-scale bounds `-log V(d) <= E(n)d^2+C(n)d` and arbitrarily small E(n).
+
+Bisected **M** leaves: construct V as the actual L2 unit-ball Haar volume in Theorem 1's determinant normalization; prove the Green/theta smoothing estimate; prove the small-energy limit. For the RR corollary, attach the original integral section lattice and the correctly normalized Minkowski convex body. Neither this volume theorem nor effectiveness is required to prove the RR identity itself.
+
+## 4. Theorems 4–5: Hodge/height and canonical positivity (pp.408–410)
+
+Theorem 4 splits into original vertical geometry and original theta-height geometry:
+
+- **M:** the actual component intersection matrix, weighted fibre relation, connected-fibre radical, and the global orthogonal decomposition. Abstract graph/matrix identities alone do not supply these objects.
+- **C:** `RRToHodgeReverse.hodge_height_identity_of_rr_theta` / `hodge_index_nonpos_of_rr_theta` require actual RR, the metrized determinant/theta degree identity, quadratic Neron–Tate growth, and height nonnegativity.
+- **M:** produce the original Picard/theta metric comparison and canonical height identification, then the stated signature and numerical-triviality quotient.
+
+Theorem 5 splits into: genuine metric section adjunction; Theorem 4; RR effectiveness; and descent from section decompositions after field extension to arbitrary effective divisors. `canonical_section_bound_of_rr_theta` and `CanonicalSquareNonnegativeReverse.canonical_square_nonneg_of_rational_effective_bounds` are **C** numerical consumers. The original section adjunction and effectivity inputs remain **M**.
+
+## 5. Theorems 6–7: Noether and the elliptic formula (pp.411–419)
+
+Theorem 6 has three genuinely separate comparisons:
+
+1. Original global Mumford/determinant line isomorphism with the actual finite boundary. This is the algebraic Mumford stream's reusable target, not a supplied Picard-class equality.
+2. Actual node charts and their global multiplicities, identifying the finite correction with node count times log residue cardinality.
+3. Exact archimedean norm comparison, identifying its residual term with Faltings's delta invariant under Theorem 1's normalization, including the universal constant.
+
+**P, newly synchronized:** `DRR.Noether.TorsionNodeDeterminant.cotangentNodeCokernelEquiv` identifies the original standard-node cotangent cokernel with the quotient by its actual node equation; the THIRTEENTH receipt verifies its source. Its determinant class is derived from the actual projective presentation. Global sheaf/complex gluing, the generic Mumford-section normalization and arithmetic degree remain to be attached. All three global attachments above remain **M** for the paper endpoint. The retained `NoetherReverse.noether_chiOmega_of_node_comparison` is **C**: it explicitly requires `hIntegral`, `hNorm`, `hChiOmega`, and `hOmegaSquare`. Its current dependency chain is excluded from compilation; it is not scheduled here.
+
+Theorem 7 then splits into **M** original genus-one canonical/discriminant geometry and **M** normalized eta/theta/Green computations, leading to the exact `(2 pi)^12 ||Delta||` archimedean term. Jorgenson and Wentworth can supply proved normalization interfaces once their own actual comparison gates close; a convention-sensitive scalar formula is not enough. No genus-one endpoint is certified by the present files.
+
+## 6. Theorem 8: arithmetic divisor Dirichlet series (pp.419–423)
+
+This is not spectral zeta. Work backwards from convergence and the positive leading-pole limit:
+
+1. **C:** `DivisorZetaGlobalPoleFromPacking.global_positive_divisor_pole_of_uniform_section_packing` derives the global Tannery envelope from shell counts, termwise Epstein control and a class Gaussian. It still requires actual classwise pole limits, exact shell-series partition and the actual class lattice.
+2. **P:** freshly checked pieces include actual unit-orbit selection, dyadic partition algebra, Haar packing, Gaussian summability, ideal-class residue, and the correct rescaling convention. `DivisorZetaFullLatticeUnitDivergence.full_lattice_unit_invariant_weight_diverges` prevents replacing the unit quotient by a divergent full section sum.
+3. **P:** main's FOURTEENTH receipt now verifies `DivisorZetaGeometricH0UnitOrbit.originalCurveIntegralH0_finite`, `_torsionFree`, and `originalCurveH0UnitOrbitCechEquiv`, putting the action on original HR H0. It also verifies `DivisorZetaGeometricShellCount`'s genuine Haar-ball positivity and dyadic packing substep. **U:** `DivisorZetaActualUnitEpstein.arithmeticUnitOrbit_Epstein_term_of_Green` and `DivisorZetaFixedClassFromUnitOrbits.fixedClass_unitOrbitSeries_summable_of_Green` are retained concrete candidates, not accepted original zeta geometry.
+4. First **M** geometric leaf: actual effective Cartier divisors modulo the specified exceptional vertical components correspond exactly to nonzero original sections modulo integral units. Then produce the realified H0 lattice with the exact weighted L2 norm, Green-product comparison, and unit covariance.
+5. First **M** analytic pole leaf: the fixed-class *unit-reduced original Green series* has the required positive pole with its exact coefficient. A rank-one number-field ideal class pole does not prove this for general H0 rank. The actual Mellin/tail drafts reduce some analytic substeps; the non-diagonal Fourier-dual/covolume identity and sufficiently sharp original Green comparison still need attachment. Reuse the existing lattice Poisson and official unit-fundamental-domain machinery rather than rebuild them.
+6. Remaining **M** global leaf: actual finite-rank arithmetic class quotient, representative decomposition, and uniform Hodge/Jensen coercive estimate. These feed the explicit shell consumer, not an assumed global majorant.
+
+The irreducible-divisor corollary additionally needs original divisor splitting and multiplicative weights. `IrreducibleDivisorPoleReverse` is a checked reduction from positive total pole and negligible reducibles, not a proof of the geometric reducible bound.
+
+## 7. Theorem 9: covering density (pp.423–424)
+
+Split (a) and (b):
+
+- **C:** `DivisorZetaBadImageDensity.theorem9a_fixedClass_of_bad_locus_summable` requires a summable bad-image subseries. First **M**: the actual finite-cover image-degeneration locus is a proper K-star-invariant algebraic subvariety, with its dimension-saving section-lattice estimate. Attach the actual irreducible fixed-class divisors and Theorem 8 pole.
+- **P:** `ClosedPointResidueDegree` proves the field-tower degree calculation; `DivisorZetaCoverDensity` proves the strict numerical pole gap (both freshly checked).
+- **C:** `DivisorZetaCoverPushforward.theorem9b_fixedResidueDegree_of_divisor_lifts` needs actual lifts/recovery and the intersection projection formula. **U:** `DivisorZetaAllResidueDegrees.theorem9b_all_small_residue_degrees_conditional` removes a finite-index-set assumption, not the geometric lift obligation.
+- **M:** original cover divisor/lift construction, exact height projection and Riemann–Hurwitz attachment, then Theorem 8 estimates. These are distinct from the scalar inequality `mu^2 < degree(cover)`.
+
+## Next smallest critical-path proof and reuse
+
+The immediate mathematical leaf is **2B**, the original point-fibre coordinate/transition construction, using the already-built canonical sheaf-pullback unit comparison. It needs no new Green PDE and no large determinant restoration. The next actual coefficient-evaluation equality is the decisive norm-descent gate.
+
+The build repair was bisected to the two imports of `ComplexFibrePrincipalKaehlerBasis`; the complete artifact exists, and the process reached the virtual-memory cap while loading the environment. Narrowing the sole umbrella import in `TwoChartGluing`, with the original mathematical lines preserved, has passed its own source check. The narrow affected-descendant continuation has now passed: 19 source checks across the two captured attempts, ending in the original principal Kähler basis. The exact import-only changes and logs accompany this map. The first point-fibre check localized two numeral-type errors in the actual unit-endomorphism coefficient theorem; its repaired source and the fibre consumers remain unvalidated. These are validation boundaries, separate from the mathematical leaves above. No new broad build is scheduled under the current small-check policy.
+
+Parallel reuse is precise: original algebraic adjunction/Serre/Mumford comparisons support the relevant geometric maps; Wentworth and Jorgenson supply their actual determinant-normalization and delta/Quillen comparisons when proved. Those latter spectral comparisons are additional cross-stream goals, not prerequisites imposed on the recursive Faltings RR construction. None is silently assumed. The original Faltings point-metric, theta descent, global arithmetic geometry, and divisor-series attachments remain owned by this stream.

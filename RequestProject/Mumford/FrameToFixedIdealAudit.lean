@@ -1,0 +1,6 @@
+import RequestProject.Mumford.ExteriorFrameToFixedIdeal
+
+#print axioms ArithCoh.Mumford.FiniteNormSquare.frameToFixedIdeal_apply
+#print axioms ArithCoh.Mumford.FiniteNormSquare.frameTransitionScalar_coordinate
+#print axioms ArithCoh.Mumford.FiniteNormSquare.frameToFixedIdeal_naturality
+#print axioms ArithCoh.Mumford.FiniteNormSquare.exteriorFrameToFixedIdeal_naturality

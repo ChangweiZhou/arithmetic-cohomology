@@ -1,0 +1,18 @@
+import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNFourierTransport
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.radialReflect_contDiff
+#print axioms ArithCoh.Archimedean.WentworthCollar.dx_radialReflectField
+#print axioms ArithCoh.Archimedean.WentworthCollar.dy_radialReflectField
+#print axioms ArithCoh.Archimedean.WentworthCollar.laplace_radialReflectField
+#print axioms ArithCoh.Archimedean.WentworthCollar.decayingModePart_value
+#print axioms ArithCoh.Archimedean.WentworthCollar.decayingModePart_contDiff
+#print axioms ArithCoh.Archimedean.WentworthCollar.decayingModePart_laplace
+#print axioms ArithCoh.Archimedean.WentworthCollar.decayingModePart_boundary
+#print axioms ArithCoh.Archimedean.WentworthCollar.decayingModePart_dx
+#print axioms ArithCoh.Archimedean.WentworthCollar.decayingModePart_exterior_normal
+#print axioms ArithCoh.Archimedean.WentworthCollar.skewFlux_decayingMode_eq
+#print axioms ArithCoh.Archimedean.WentworthCollar.decayingModeRobinComponent_transport
+#print axioms ArithCoh.Archimedean.WentworthCollar.decayingModeRobinComponent_abs_le
+#print axioms ArithCoh.Archimedean.complexFibreRealHarmonicExterior_fourierRobin_transport
+#print axioms ArithCoh.Archimedean.complexFibreRealHarmonicExterior_fourierRobin_abs_le

@@ -1,0 +1,55 @@
+ArithCoh.Archimedean.kaehlerPullbackMap_unit_d.{u} {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
+  {X Y : AlgebraicGeometry.Scheme} (gY : Y ⟶ AlgebraicGeometry.Spec { carrier := A, commRing := inst✝ })
+  (gX : X ⟶ AlgebraicGeometry.Spec { carrier := B, commRing := inst✝¹ }) (i : X ⟶ Y)
+  (hi :
+    CategoryTheory.CategoryStruct.comp i gY =
+      CategoryTheory.CategoryStruct.comp gX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
+  (U : Y.Opens) (a : ↑(Y.presheaf.obj (Opposite.op U))) :
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Hom.kaehlerPullbackMap gY gX i hi)
+          ((TopologicalSpace.Opens.map i.base).obj U)))
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
+            ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
+              (AlgebraicGeometry.Scheme.Hom.kaehler gY))
+            U))
+        (AlgebraicGeometry.Scheme.Hom.kaehlerToSections gY U (AnthropicKaehlerPullback.OmegaPull.dK gY U a))) =
+    AlgebraicGeometry.Scheme.Hom.kaehlerToSections gX ((TopologicalSpace.Opens.map i.base).obj U)
+      (AnthropicKaehlerPullback.OmegaPull.dK gX ((TopologicalSpace.Opens.map i.base).obj U)
+        ((CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app i U)) a))
+ArithCoh.Archimedean.closedImmersionKaehlerProjection_surjective.{u} {A B : Type u} [CommRing A] [CommRing B]
+  [Algebra A B] {X Y : AlgebraicGeometry.Scheme} (gY : Y ⟶ AlgebraicGeometry.Spec { carrier := A, commRing := inst✝ })
+  (gX : X ⟶ AlgebraicGeometry.Spec { carrier := B, commRing := inst✝¹ }) (i : X ⟶ Y)
+  (hi :
+    CategoryTheory.CategoryStruct.comp i gY =
+      CategoryTheory.CategoryStruct.comp gX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
+  [AlgebraicGeometry.IsClosedImmersion i] (U : Y.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
+  Function.Surjective
+    ⇑(CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Hom.kaehlerPullbackMap gY gX i hi)
+          ((TopologicalSpace.Opens.map i.base).obj U)))
+ArithCoh.Archimedean.closedImmersionKaehlerProjection_locallySurjective.{u} {A B : Type u} [CommRing A] [CommRing B]
+  [Algebra A B] {X Y : AlgebraicGeometry.Scheme} (gY : Y ⟶ AlgebraicGeometry.Spec { carrier := A, commRing := inst✝ })
+  (gX : X ⟶ AlgebraicGeometry.Spec { carrier := B, commRing := inst✝¹ }) (i : X ⟶ Y)
+  (hi :
+    CategoryTheory.CategoryStruct.comp i gY =
+      CategoryTheory.CategoryStruct.comp gX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
+  [AlgebraicGeometry.IsClosedImmersion i] :
+  CategoryTheory.Presheaf.IsLocallySurjective (Opens.grothendieckTopology ↥X)
+    ((SheafOfModules.toSheaf X.ringCatSheaf).map (AlgebraicGeometry.Scheme.Hom.kaehlerPullbackMap gY gX i hi)).val
+ArithCoh.Archimedean.closedImmersionKaehlerProjection_epi.{u} {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
+  {X Y : AlgebraicGeometry.Scheme} (gY : Y ⟶ AlgebraicGeometry.Spec { carrier := A, commRing := inst✝ })
+  (gX : X ⟶ AlgebraicGeometry.Spec { carrier := B, commRing := inst✝¹ }) (i : X ⟶ Y)
+  (hi :
+    CategoryTheory.CategoryStruct.comp i gY =
+      CategoryTheory.CategoryStruct.comp gX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))))
+  [AlgebraicGeometry.IsClosedImmersion i] :
+  CategoryTheory.Epi (AlgebraicGeometry.Scheme.Hom.kaehlerPullbackMap gY gX i hi)
+'ArithCoh.Archimedean.kaehlerPullbackMap_unit_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.closedImmersionKaehlerProjection_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.closedImmersionKaehlerProjection_locallySurjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.closedImmersionKaehlerProjection_epi' depends on axioms: [propext, Classical.choice, Quot.sound]

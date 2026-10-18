@@ -1,0 +1,12 @@
+ArithCoh.Jorgenson.ForwardThetaGaussian.squareGaussian_largeTime (s : ℝ) (hs : 1 ≤ s) :
+  ∑' (m : Fin 2 → ℤ), finiteLatticeGaussian 2 (fun x => 0) s m - 1 ≤
+    (2 / (1 - Real.exp (-Real.pi))) ^ 2 * Real.exp (-Real.pi * (s - 1))
+'ArithCoh.Jorgenson.ForwardThetaGaussian.squareGaussian_largeTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardThetaGaussian.squareGaussian_smallTime_twoTerm (s : ℝ) (hs : 0 < s) (hs1 : s ≤ 1) :
+  |∑' (m : Fin 2 → ℤ), finiteLatticeGaussian 2 (fun x => 0) s m - 1 / s| ≤
+    2 * (2 / (1 - Real.exp (-Real.pi))) ^ 2 * Real.exp Real.pi / Real.pi ^ 2 * s
+'ArithCoh.Jorgenson.ForwardThetaGaussian.squareGaussian_smallTime_twoTerm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

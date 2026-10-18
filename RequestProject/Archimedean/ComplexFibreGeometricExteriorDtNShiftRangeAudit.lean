@@ -1,0 +1,11 @@
+import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNShiftRange
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.GeometricShiftRange.graphSum_lower
+#print axioms ArithCoh.Archimedean.GeometricShiftRange.graphSum_antilipschitz
+#print axioms ArithCoh.Archimedean.GeometricShiftRange.graphSum_closedRange
+#print axioms ArithCoh.Archimedean.GeometricShiftRange.graphSum_surjective_of_dense
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNClosedShiftGraph_positive
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNClosedShiftGraph_closed_range
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNClosedShiftGraph_surjective_of_dense

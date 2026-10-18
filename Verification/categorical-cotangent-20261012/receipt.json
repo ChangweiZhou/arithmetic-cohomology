@@ -1,0 +1,91 @@
+{
+  "status": "checked producer and direct audit",
+  "session": 7034,
+  "captured_exit": 0,
+  "captured_at_utc": "2026-10-12T04:36:34.229002+00:00",
+  "sources": [
+    {
+      "relative": "RequestProject/Archimedean/CommRingKaehlerMapSurjective.lean",
+      "sha256": "a8d276a391466d41f0c2e333cfc894ce4dbb58ba314278247baa410962bf5031"
+    },
+    {
+      "relative": "Verification/CommRingKaehlerMapSurjectiveAudit.lean",
+      "sha256": "5acbb65dca5e8192cb81a71dd028a4566211c64a9b46e292c55104915b6e7fa9"
+    }
+  ],
+  "wrapper_receipts": [
+    {
+      "started_at_utc": "2026-10-12T04:35:35.297291+00:00",
+      "finished_at_utc": "2026-10-12T04:35:37.722808+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/CommRingKaehlerMapSurjective.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/CommRingKaehlerMapSurjective.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/CommRingKaehlerMapSurjective.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/CommRingKaehlerMapSurjective.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/CommRingKaehlerMapSurjective.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/CommRingKaehlerMapSurjective.lean": "a8d276a391466d41f0c2e333cfc894ce4dbb58ba314278247baa410962bf5031"
+      },
+      "source_unchanged": true,
+      "seconds": 2.425,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4964376,
+        "VmSize": 4964376,
+        "VmHWM": 2667328,
+        "VmRSS": 2667328
+      },
+      "peak_child_rss_kb": 2677536
+    },
+    {
+      "started_at_utc": "2026-10-12T04:35:38.831976+00:00",
+      "finished_at_utc": "2026-10-12T04:35:41.007440+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/CommRingKaehlerMapSurjectiveAudit.lean"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/CommRingKaehlerMapSurjectiveAudit.lean": "5acbb65dca5e8192cb81a71dd028a4566211c64a9b46e292c55104915b6e7fa9"
+      },
+      "source_unchanged": true,
+      "seconds": 2.175,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4661252,
+        "VmSize": 4595716,
+        "VmHWM": 2634752,
+        "VmRSS": 2634752
+      },
+      "peak_child_rss_kb": 2638836
+    }
+  ],
+  "axiom_reports": 1,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "purpose": "Missing literal categorical differential-surjectivity input for the preserved original closed-immersion cotangent projection; no added geometric hypotheses.",
+  "limits": {
+    "attempts": 2,
+    "wall_seconds_each": 180,
+    "virtual_memory_mib": 6500
+  },
+  "publisher": "/root/prove_mumford_isomorphism",
+  "original_global_projection_status": "The literal categorical surjectivity input is checked. The preserved global geometric consumer remains to be restored and checked separately."
+}

@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.OriginalAffineGeneratorCoordinates
+import RequestProject.Archimedean.OriginalLocalCoordinateSection
+
+#print axioms ArithCoh.Archimedean.originalIdealAffineTildeIso_kernel_coordinate
+#print axioms ArithCoh.Archimedean.originalAffineKaehlerTildeIso_original_differential_coordinate
+#print axioms ArithCoh.Archimedean.originalLocalCoordinateSquare_unit_section

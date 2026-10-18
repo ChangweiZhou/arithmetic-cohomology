@@ -1,0 +1,31 @@
+import RequestProject.RelativeCanonical.ArithmeticConormalIntrinsicNormalization
+import RequestProject.RelativeCanonical.ArithmeticConormalIntrinsicAtlasCoherence
+import RequestProject.RelativeCanonical.ArithmeticAdjunctionActualTopDifferentials
+
+/-!
+# Focused original integral conormal determinant / adjunction audit
+
+Only source preparation: deliberately not executed. Intended for future
+small-import Lean checks and transitive axiom inspection on these
+SPECIFIC original-geometric endpoints. The proofs in this package
+are uncompiled candidates; DO NOT mark them accepted from this file.
+-/
+
+#check @ArithCoh.RelativeCanonical.determinantFrame_eq_topExteriorBasisCoordinate
+#check @ArithCoh.RelativeCanonical.sectionFrameBasis_restrict
+#check @ArithCoh.RelativeCanonical.conormalExteriorFrame_coordinate_cocycle
+#check @ArithCoh.RelativeCanonical.determinantLineIntrinsicExteriorIso
+#check @ArithCoh.RelativeCanonical.arithmeticConormalIntrinsicExteriorIso
+#check @ArithCoh.RelativeCanonical.determinantLineChangeAtlas_comp
+#check @ArithCoh.RelativeCanonical.determinantLineIntrinsicExteriorIso_generator_one
+#check @ArithCoh.RelativeCanonical.projectiveAmbientTopDifferentialsCanonicalIso
+#check @ArithCoh.RelativeCanonical.arithmeticIntrinsicConormalNormalEvaluationIso
+#check @ArithCoh.RelativeCanonical.arithmeticAdjunctionActualTopDifferentialsIso
+
+#print axioms ArithCoh.RelativeCanonical.determinantLineIntrinsicExteriorIso
+#print axioms ArithCoh.RelativeCanonical.arithmeticConormalIntrinsicExteriorIso
+#print axioms ArithCoh.RelativeCanonical.determinantLineChangeAtlas_comp
+#print axioms ArithCoh.RelativeCanonical.determinantLineIntrinsicExteriorIso_generator_one
+#print axioms ArithCoh.RelativeCanonical.projectiveAmbientTopDifferentialsCanonicalIso
+#print axioms ArithCoh.RelativeCanonical.arithmeticIntrinsicConormalNormalEvaluationIso
+#print axioms ArithCoh.RelativeCanonical.arithmeticAdjunctionActualTopDifferentialsIso

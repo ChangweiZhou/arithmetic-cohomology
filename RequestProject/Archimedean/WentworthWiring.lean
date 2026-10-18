@@ -30,7 +30,7 @@ There is no mathematical disagreement between the sources — only different
 normalizations, now fully reconciled (addendum §4).
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 namespace ArithCoh.Archimedean.Wentworth
 

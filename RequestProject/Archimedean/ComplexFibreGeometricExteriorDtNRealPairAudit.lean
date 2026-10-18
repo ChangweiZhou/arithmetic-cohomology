@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNRealPair
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothExteriorScaledNormal_mem_realBoundary
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRelation_components_real

@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreExteriorCutoffAnnulusOne
+
+#print axioms ArithCoh.Archimedean.complexFibreOriginalOpenAnnulus_isOpen
+#print axioms ArithCoh.Archimedean.complexFibreOriginalOpenAnnulus_subset_closedExterior
+#print axioms ArithCoh.Archimedean.complexFibreExteriorCutoff_one_on_openAnnulus

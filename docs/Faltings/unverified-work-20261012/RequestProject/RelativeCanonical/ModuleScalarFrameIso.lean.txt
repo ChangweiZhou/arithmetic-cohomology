@@ -1,0 +1,65 @@
+module
+
+public import RequestProject.RelativeCanonical.LineCoordinates
+
+/-!
+# Scalar frames as genuine module-sheaf isomorphisms
+
+This is a new reconstruction after loss of the unpublished workspace. It has
+not been kernel-checked. It is a prerequisite for placing the Cartier Green
+weight on the original point-pullback fibre in Faltings Theorem 1(iii).
+No line isomorphism is assumed: the map is built from the existing scalar
+coordinates on every subopen and their proved restriction compatibility.
+-/
+
+@[expose] public noncomputable section
+set_option autoImplicit false
+
+open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+open ArithCoh.Curves ArithCoh.Geom
+
+namespace ArithCoh.RelativeCanonical
+variable {X : Scheme.{0}} {F : X.Modules} {U : X.Opens}
+
+/-- Actual over-open sheaf isomorphism induced by natural scalar coordinates. -/
+def ModuleTrivialOn.overUnitIso (A : ModuleTrivialOn F U) :
+    F.over U ≅ SheafOfModules.unit (X.ringCatSheaf.over U) :=
+  (SheafOfModules.fullyFaithfulForget _).preimageIso
+    (PresheafOfModules.isoMk
+      (fun W => (A.e W.unop.left W.unop.hom.le).toModuleIso)
+      (by
+        intro W V f
+        ext s
+        exact A.res W.unop.left V.unop.left W.unop.hom.le f.unop.left.le s))
+
+/-- The isomorphism retains the literal original scalar coordinate. -/
+theorem ModuleTrivialOn.overUnitIso_hom_apply
+    (A : ModuleTrivialOn F U) (W : X.Opens) (hW : W ≤ U) (s : Γ(F, W)) :
+    A.overUnitIso.hom.val.app (op (Over.mk (homOfLE hW))) s = A.e W hW s := rfl
+
+/-- An actual isomorphism on the open scheme, through the canonical over/open
+equivalence. This does not replace the original module sheaf by a coordinate
+model. -/
+def ModuleTrivialOn.restrictionUnitIso (A : ModuleTrivialOn F U) :
+    F.restrict U.ι ≅ SheafOfModules.unit U.toScheme.ringCatSheaf :=
+  ((Scheme.Modules.overFunctorEquiv U).app F).symm ≪≫
+    (Scheme.Modules.overEquiv U).functor.mapIso A.overUnitIso ≪≫
+    (Scheme.Modules.overEquiv U).functor.mapIso
+      (U.sheafOfModulesEquivOverInverseUnit X.ringCatSheaf).symm ≪≫
+    (Scheme.Modules.overEquiv U).counitIso.app
+      (SheafOfModules.unit U.toScheme.ringCatSheaf)
+
+/-- The actual over-open frame change is multiplication by the independently
+defined scalar transition on every common subopen. -/
+theorem ModuleTrivialOn.overUnitIso_transition_apply
+    (A B : ModuleTrivialOn F U) (W : X.Opens) (hW : W ≤ U) (c : Γ(X, W)) :
+    (B.overUnitIso.inv ≫ A.overUnitIso.hom).val.app
+        (op (Over.mk (homOfLE hW))) c =
+      lineTransition A B W hW hW * c := by
+  change A.e W hW ((B.e W hW).symm c) =
+    lineTransition A B W hW hW * c
+  simpa only [LinearEquiv.apply_symm_apply] using
+    (lineTransition_apply A B W hW hW ((B.e W hW).symm c))
+
+end ArithCoh.RelativeCanonical
+

@@ -1,0 +1,40 @@
+ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_isClosed.{u_1, u_2} {ι : Type u_1} {E : Type u_2}
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] (e : HilbertBasis ι ℂ E) (μ : ι → ℂ) : IsClosed ↑(diagonalGraph e μ)
+ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_zero_fst.{u_1, u_2} {ι : Type u_1} {E : Type u_2}
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] (e : HilbertBasis ι ℂ E) (μ : ι → ℂ) (p : E × E)
+  (hp : p ∈ diagonalGraph e μ) (hzero : p.1 = 0) : p.2 = 0
+ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_basis_pair.{u_1, u_2} {ι : Type u_1} {E : Type u_2}
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] (e : HilbertBasis ι ℂ E) (μ : ι → ℂ) (i : ι) :
+  (e i, μ i • e i) ∈ diagonalGraph e μ
+ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_graph.{u_1, u_2} {ι : Type u_1} {E : Type u_2}
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] (e : HilbertBasis ι ℂ E) (μ : ι → ℂ) :
+  (diagonalOperator e μ).graph = diagonalGraph e μ
+ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_isClosed.{u_1, u_2} {ι : Type u_1} {E : Type u_2}
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] (e : HilbertBasis ι ℂ E) (μ : ι → ℂ) : (diagonalOperator e μ).IsClosed
+ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_dense_domain.{u_1, u_2} {ι : Type u_1} {E : Type u_2}
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] (e : HilbertBasis ι ℂ E) (μ : ι → ℂ) :
+  Dense ↑(diagonalOperator e μ).domain
+ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_finite_span_closure.{u_1, u_2} {ι : Type u_1} {E : Type u_2}
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] (e : HilbertBasis ι ℂ E) (μ : ι → ℂ) :
+  (Submodule.span ℂ (Set.range fun i => (e i, μ i • e i))).topologicalClosure = diagonalGraph e μ
+'ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_isClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_zero_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_basis_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_isClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_dense_domain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_finite_span_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

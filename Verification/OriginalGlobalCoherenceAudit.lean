@@ -1,0 +1,7 @@
+import RequestProject.ClosedImmersion.GlobalCoherence
+
+#print axioms ArithCoh.ClosedImmersion.affineChartTildeIso
+#print axioms ArithCoh.ClosedImmersion.affineChartOverlapIso_cocycle
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_pushforward_isQuasicoherent
+#print axioms ArithCoh.ClosedImmersion.finiteAffineOverPresentation
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_pushforward_isFinitePresentation

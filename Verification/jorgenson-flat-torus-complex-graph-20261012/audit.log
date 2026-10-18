@@ -1,0 +1,10 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Graph_eq_image (a b : ℝ) (hb : b ≠ 0) :
+  flatComplexC2Graph a b hb = ⇑(flatComplexL2PairHomeomorph a b hb) '' flatTorusC2Graph a b
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Graph_eq_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Graph_closure (a b : ℝ) (hb : b ≠ 0) :
+  closure (flatComplexC2Graph a b hb) = ⇑(flatComplexL2PairHomeomorph a b hb) '' ↑(flatTorusClosedLaplacian a b).graph
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Graph_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -2,7 +2,7 @@ name: DRR M2 geometric derived spectral zeta
 on:
   push:
     branches:
-      - codex/drr-m2-derived-zeta-scaling-20261010
+      - codex/drr-branch
     paths:
       - 'RequestProject/Archimedean/ComplexFibreAreaScalingDerivedZeta.lean'
       - 'RequestProject/Archimedean/ComplexFibreAreaScalingDerivedZetaAudit.lean'
@@ -24,7 +24,7 @@ jobs:
         with:
           auto-config: false
           build: true
-          build-args: '--no-cache RequestProject.Archimedean.ComplexFibreAreaScalingDerivedZetaAudit'
+          build-args: 'RequestProject.Archimedean.ComplexFibreAreaScalingDerivedZetaAudit'
           use-mathlib-cache: true
           test: false
           lint: false

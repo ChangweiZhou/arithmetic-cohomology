@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardHeatSpectralGap
+
+open ArithCoh.Jorgenson.ForwardHeatZeta
+
+#print axioms SpectralControl.exists_positive_gap
+#print axioms SpectralControl.positive_heat_decay
+#print axioms SpectralControl.exists_positive_heat_decay

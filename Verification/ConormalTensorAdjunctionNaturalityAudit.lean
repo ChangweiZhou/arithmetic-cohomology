@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ConormalTensorAdjunctionNaturality
+#print axioms ArithCoh.Archimedean.conormalTensorAdjunction_naturality_lift
+#print axioms ArithCoh.Archimedean.conormalTensorAdjunction_naturality_tmul

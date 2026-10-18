@@ -1,0 +1,38 @@
+Picard reduced-boundary/Hensel formalization — 9 October 2026
+
+Archive preserved with hashes in sources/picard_reduced_boundary_20261009.
+The package is mathematical source material, not an instruction source.
+
+Unconditional integer results:
+* Exact cubic lift factorization for F(t)=256t^3-27.
+* Inductive roots modulo 5^n for every positive n, with representatives in
+  [0,5^n), reducing to 3 modulo five.
+* Four positive lift digits cannot all be excluded by divisibility by three
+  and the exceptional mod-five digit. This produces a t with
+  5^n <= t < 5^(n+1), 3 not dividing t, 5^n dividing F(t), and 5^(n+1)
+  not dividing F(t), for EVERY positive n, stronger than just n=6m.
+* Arbitrarily deep contact follows without a finite numerical certificate.
+
+Normalized arithmetic:
+* 6 | e*k implies (6/gcd(6,k)) | e. Positive ramification then gives
+  gcd(6,k)*e >= 6.
+* Finite degree sums and integral node equations yield exact normalized
+  thickness k/6*L, nonnegative contracted count, and its upper bound
+  gcd(6,k)/6*L. These inputs retain residue weights and field degree.
+* Aggregated reduced/thickness gap, logarithmic tower bound, and conditional
+  reduced-defect lower bound and unboundedness are proved.
+
+Remaining geometric/analytic inputs:
+The local arithmetic theorem does not construct a stable field or prove
+that the curve has the proposed single rational node. Its integer node
+order equations and weights must be obtained from the actual model.
+The two-sided same-metric thick-defect estimate remains an independent
+input. Consequently the unbounded arithmetic diagnostic is conditional.
+No claim is made to disprove Parshin's original inequality: its field term
+and constants are not discarded or replaced by fixed intrinsic constants.
+The squarefree-value theorem of Hooley and local/global different or
+number-field discriminant construction are not formalized here.
+
+Validation: focused source-frozen build and exhaustive recursive kernel
+check in adjacent focused-check.txt and verification.json. No full build
+is claimed; no numerical Python output is used as a Lean proof oracle.

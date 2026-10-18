@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.WentworthJumpModelRiemannSpecialValues
+
+#print axioms ArithCoh.Jorgenson.ForwardRiemannZetaScalar.hasDerivAt_riemannZeta_zero
+#print axioms ArithCoh.Archimedean.Wentworth.jumpModel_riemannZeta_zero_re
+#print axioms ArithCoh.Archimedean.Wentworth.jumpModel_riemannZeta_deriv_zero_re
+#print axioms ArithCoh.Archimedean.Wentworth.jumpModelLogDet_actualRiemann_eq_logPi
+#print axioms ArithCoh.Archimedean.Wentworth.jumpModelNormalizedDet_actualRiemann_eq_half

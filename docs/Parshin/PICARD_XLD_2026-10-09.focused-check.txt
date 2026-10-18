@@ -1,0 +1,182 @@
+⚠ [3106/3117] Replayed RequestProject.Parshin.FermatTameNormalization.KummerAlgebra
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:23:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerPolynomial_monic`:
+  [Nontrivial F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:45:0: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerRoot_pow`:
+  [Nontrivial F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nontrivial F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:69:2: `AdjoinRoot.liftHom` has been deprecated: Use `AdjoinRoot.liftAlgHom` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {S : Type u_2} →
+      {T : Type u_3} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : CommRing T] →
+              [inst_3 : Algebra S R] →
+                [inst_4 : Algebra S T] →
+                  (p : Polynomial R) → (i : R →ₐ[S] T) → (x : T) → Polynomial.eval₂ (↑i) x p = 0 → AdjoinRoot p →ₐ[S] T
+instead of
+  {R : Type u_1} →
+    {S : Type u_2} →
+      [inst : CommRing R] →
+        (f : Polynomial R) →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → (Polynomial.aeval x) f = 0 → AdjoinRoot f →ₐ[R] S
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:77:2: `AdjoinRoot.liftHom_root` has been deprecated: Use `AdjoinRoot.liftAlgHom_root` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]
+    [inst_3 : Algebra S R] [inst_4 : Algebra S T] (p : Polynomial R) (i : R →ₐ[S] T) (x : T)
+    (h : Polynomial.eval₂ (↑i) x p = 0), (AdjoinRoot.liftAlgHom p i x h) (AdjoinRoot.root p) = x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] (f : Polynomial R) [inst_1 : CommRing S] {a : S}
+    [inst_2 : Algebra R S] (hfx : (Polynomial.aeval a) f = 0), (AdjoinRoot.liftHom f a hfx) (AdjoinRoot.root f) = a
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:111:2: `AdjoinRoot.liftHom` has been deprecated: Use `AdjoinRoot.liftAlgHom` instead
+
+Note: The updated constant has a different type:
+  {R : Type u_1} →
+    {S : Type u_2} →
+      {T : Type u_3} →
+        [inst : CommRing R] →
+          [inst_1 : CommRing S] →
+            [inst_2 : CommRing T] →
+              [inst_3 : Algebra S R] →
+                [inst_4 : Algebra S T] →
+                  (p : Polynomial R) → (i : R →ₐ[S] T) → (x : T) → Polynomial.eval₂ (↑i) x p = 0 → AdjoinRoot p →ₐ[S] T
+instead of
+  {R : Type u_1} →
+    {S : Type u_2} →
+      [inst : CommRing R] →
+        (f : Polynomial R) →
+          [inst_1 : CommRing S] → [inst_2 : Algebra R S] → (x : S) → (Polynomial.aeval x) f = 0 → AdjoinRoot f →ₐ[R] S
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:118:2: `AdjoinRoot.liftHom_root` has been deprecated: Use `AdjoinRoot.liftAlgHom_root` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {S : Type u_2} {T : Type u_3} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T]
+    [inst_3 : Algebra S R] [inst_4 : Algebra S T] (p : Polynomial R) (i : R →ₐ[S] T) (x : T)
+    (h : Polynomial.eval₂ (↑i) x p = 0), (AdjoinRoot.liftAlgHom p i x h) (AdjoinRoot.root p) = x
+instead of
+  ∀ {R : Type u_1} {S : Type u_2} [inst : CommRing R] (f : Polynomial R) [inst_1 : CommRing S] {a : S}
+    [inst_2 : Algebra R S] (hfx : (Polynomial.aeval a) f = 0), (AdjoinRoot.liftHom f a hfx) (AdjoinRoot.root f) = a
+warning: RequestProject/Parshin/FermatTameNormalization/KummerAlgebra.lean:116:8: automatically included section variable(s) unused in theorem `ArithCoh.Parshin.FermatTameNormalization.kummerBaseChange_root`:
+  [IsDomain R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3112/3117] Replayed RequestProject.Parshin.PicardXLB2.Overlap
+warning: RequestProject/Parshin/PicardXLB2/Overlap.lean:18:47: This simp argument is unused:
+  ofMul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [̵o̵f̵M̵u̵l̵_̵m̵u̵l̵,̵o̵f̵M̵u̵l̵_̵p̵o̵w̵,̵o̵f̵M̵u̵l̵_̵i̵n̵v̵,̵o̵f̵M̵u̵l̵_̵o̵n̵e̵]̵[̲o̲f̲M̲u̲l̲_̲m̲u̲l̲,̲ ̲o̲f̲M̲u̲l̲_̲p̲o̲w̲,̲ ̲o̲f̲M̲u̲l̲_̲i̲n̲v̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardXLB2/Overlap.lean:22:47: This simp argument is unused:
+  ofMul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [̵o̵f̵M̵u̵l̵_̵m̵u̵l̵,̵o̵f̵M̵u̵l̵_̵p̵o̵w̵,̵o̵f̵M̵u̵l̵_̵i̵n̵v̵,̵o̵f̵M̵u̵l̵_̵o̵n̵e̵]̵[̲o̲f̲M̲u̲l̲_̲m̲u̲l̲,̲ ̲o̲f̲M̲u̲l̲_̲p̲o̲w̲,̲ ̲o̲f̲M̲u̲l̲_̲i̲n̲v̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardXLB2/Overlap.lean:39:47: This simp argument is unused:
+  ofMul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [̵o̵f̵M̵u̵l̵_̵m̵u̵l̵,̵o̵f̵M̵u̵l̵_̵p̵o̵w̵,̵o̵f̵M̵u̵l̵_̵i̵n̵v̵,̵o̵f̵M̵u̵l̵_̵o̵n̵e̵]̵[̲o̲f̲M̲u̲l̲_̲m̲u̲l̲,̲ ̲o̲f̲M̲u̲l̲_̲p̲o̲w̲,̲ ̲o̲f̲M̲u̲l̲_̲i̲n̲v̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardXLB2/Overlap.lean:38:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PicardXLB2/Overlap.lean:39:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PicardXLB2/Overlap.lean:44:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PicardXLB2/Overlap.lean:45:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PicardXLB2/Overlap.lean:56:47: This simp argument is unused:
+  ofMul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [̵o̵f̵M̵u̵l̵_̵m̵u̵l̵,̵o̵f̵M̵u̵l̵_̵p̵o̵w̵,̵o̵f̵M̵u̵l̵_̵i̵n̵v̵,̵o̵f̵M̵u̵l̵_̵o̵n̵e̵]̵[̲o̲f̲M̲u̲l̲_̲m̲u̲l̲,̲ ̲o̲f̲M̲u̲l̲_̲p̲o̲w̲,̲ ̲o̲f̲M̲u̲l̲_̲i̲n̲v̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardXLB2/Overlap.lean:55:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PicardXLB2/Overlap.lean:56:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PicardXLB2/Overlap.lean:61:56: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/PicardXLB2/Overlap.lean:62:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3113/3117] Replayed RequestProject.Parshin.PicardXLD.TailJacobian
+warning: RequestProject/Parshin/PicardXLD/TailJacobian.lean:22:18: This simp argument is unused:
+  MvPolynomial.pderiv_mul
+
+Hint: Omit it from the simp argument list.
+  simp [̵t̵a̵i̵l̵P̵l̵a̵n̵e̵,̵M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵p̵d̵e̵r̵i̵v̵_̵X̵]̵[̲t̲a̲i̲l̲P̲l̲a̲n̲e̲,̲ ̲M̲v̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲p̲d̲e̲r̲i̲v̲_̲p̲o̲w̲,̲ ̲M̲v̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲p̲d̲e̲r̲i̲v̲_̲X̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardXLD/TailJacobian.lean:22:42: This simp argument is unused:
+  MvPolynomial.pderiv_pow
+
+Hint: Omit it from the simp argument list.
+  simp [̵t̵a̵i̵l̵P̵l̵a̵n̵e̵,̵M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵p̵d̵e̵r̵i̵v̵_̵m̵u̵l̵,̵M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵p̵d̵e̵r̵i̵v̵_̵p̵o̵w̵,̵M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵p̵d̵e̵r̵i̵v̵_̵X̵]̵[̲t̲a̲i̲l̲P̲l̲a̲n̲e̲,̲ ̲M̲v̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲p̲d̲e̲r̲i̲v̲_̲m̲u̲l̲,̲ ̲M̲v̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲p̲d̲e̲r̲i̲v̲_̲X̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3114/3117] Replayed RequestProject.Parshin.PicardXLD.TailScaling
+warning: RequestProject/Parshin/PicardXLD/TailScaling.lean:24:27: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/PicardXLD/TailScaling.lean:25:41: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/PicardXLD/TailScaling.lean:24:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/PicardXLD/TailScaling.lean:25:41: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [3115/3117] Built RequestProject.Parshin.PicardXLD.MainCoverEquations (18s)
+warning: RequestProject/Parshin/PicardXLD/MainCoverEquations.lean:46:19: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  simp [̵m̵u̵l̵_̵c̵o̵m̵m̵,̵m̵u̵l̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵m̵u̵l̵_̵a̵s̵s̵o̵c̵]̵[̲m̲u̲l̲_̲c̲o̲m̲m̲,̲ ̲m̲u̲l̲_̲a̲s̲s̲o̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Parshin/PicardXLD/MainCoverEquations.lean:46:33: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  simp [̵m̵u̵l̵_̵c̵o̵m̵m̵,̵m̵u̵l̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵m̵u̵l̵_̵a̵s̵s̵o̵c̵]̵[̲m̲u̲l̲_̲c̲o̲m̲m̲,̲ ̲m̲u̲l̲_̲l̲e̲f̲t̲_̲c̲o̲m̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3116/3117] Built RequestProject.Parshin.PicardXLD (28s)
+ℹ [3117/3117] Built RequestProject.Parshin.PicardXLD.Audit (81s)
+info: RequestProject/Parshin/PicardXLD/Audit.lean:8:0: PICARD_XLD_MODULE RequestProject.Parshin.PicardXLD.MainNormalization 3
+info: RequestProject/Parshin/PicardXLD/Audit.lean:8:0: PICARD_XLD_MODULE RequestProject.Parshin.PicardXLD.MainCoverBasis 10
+info: RequestProject/Parshin/PicardXLD/Audit.lean:8:0: PICARD_XLD_MODULE RequestProject.Parshin.PicardXLD.GenericMain 15
+info: RequestProject/Parshin/PicardXLD/Audit.lean:8:0: PICARD_XLD_MODULE RequestProject.Parshin.PicardXLD.TailJacobian 6
+info: RequestProject/Parshin/PicardXLD/Audit.lean:8:0: PICARD_XLD_MODULE RequestProject.Parshin.PicardXLD.TailScaling 14
+info: RequestProject/Parshin/PicardXLD/Audit.lean:8:0: PICARD_XLD_MODULE RequestProject.Parshin.PicardXLD.MainCoverEquations 13
+info: RequestProject/Parshin/PicardXLD/Audit.lean:8:0: PICARD_XLD_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Parshin/PicardXLD/Audit.lean:8:0: PICARD_XLD_TOTAL_MODULES 6
+info: RequestProject/Parshin/PicardXLD/Audit.lean:8:0: PICARD_XLD_TOTAL_DECLARATIONS 61
+info: RequestProject/Parshin/PicardXLD/Audit.lean:8:0: PICARD_XLD_KERNEL_PASSED
+Build completed successfully (3117 jobs).

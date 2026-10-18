@@ -1,0 +1,95 @@
+Prym–Petri étale-cover experiment: verified algebraic layer
+11 October 2026; codex/parshin-branch
+
+INPUT AND GEOMETRIC BOUNDARY
+This formalizes the exact combinatorial, polynomial, linear-coefficient and
+numerical implications of the pasted research and shipped note fe86605,
+with f5e6a04's revised thickness audit. The pasted document is preserved as
+source material, not an instruction file. The algebra is checked over the
+coefficient rings stated in each theorem; the explicit curve example uses
+Q or a characteristic-zero field. Geometric analytic claims are NOT silently
+promoted to integral arithmetic statements.
+
+PARTITION AND ALL-CHANNEL DISCRIMINANT THEOREMS
+Partitions.lean defines the actual finite sets of branch partitions for eight
+labels: 28 two-element blocks and 35 four-element blocks containing label 0.
+The latter convention gives a unique representative modulo complement.
+All permitted nonempty proper even block sizes are 2,4,6. Counts and the
+fifteen-fold multiplicity of every unordered pair are checked by kernel
+finite computation, without native_decide.
+
+Reordering a finite double product proves the full all-channel identity over
+any commutative ring, not just for the example. Each root discriminant is
+the product of squared differences for the pairs in its block. The product
+of both block discriminants equals the channel's same-block pair product.
+The product over all 35 channels is the full eight-root discriminant to
+power 15. No distinctness hypothesis is needed for this polynomial identity.
+This is the monic root-form identity; it is not an identification with a
+stable minimal discriminant, conductor or archimedean modular norm.
+
+EXPLICIT CURVE-EQUATION CERTIFICATES
+ExplicitExample.lean proves coprimality and separability of x^4-1 and
+x^4-x-1 via exact Bezout witnesses, rather than relying on a symbolic
+package's output. It proves the transverse quartic substitution and all
+three canonical quadratic equations under the displayed square-root
+relations. It checks the binary-quartic I,J values and j arithmetic.
+It additionally checks nonvanishing two-by-two Jacobian minors at every
+affine point of the explicit cover and a nonvanishing three-by-three
+minor for its canonical infinity points.
+
+These are equation-level nonvanishing certificates. The scheme-theoretic
+Jacobian criterion, projective normalization, smooth proper curve objects,
+étaleness, genus, canonical-sheaf identification, and complete-intersection
+interpretation have NOT been newly constructed as Lean geometry.
+
+PRYM NORMAL RESPONSE AND PRESERVED DEPTH
+NormalDirection.lean builds the six-coordinate bicanonical coefficient
+model: five old canonical-product coordinates and one missing normal.
+The canonical-product image is proved to equal the kernel of the normal
+projection. The balanced Prym multiplication sends its mixed product to 1
+in this same normal quotient; its two pure squares project to zero.
+The unbalanced quadratic A, xA, x^2A products lie entirely in the old image.
+Thus these displayed multiplication formulas provide exactly the old
+one-dimensional normal response, not a second normal coordinate.
+
+The identification of this model with actual H^0(C,2K), the Prym
+codifferential and relative deformation/period maps is still a geometric
+producer obligation. The local unit identity z_P=u*tau is not assumed as
+an unconditional new theorem. Instead, actual power-series order theorems
+prove that multiplication by a unit PRESERVES any contact depth N, once
+that integral unit comparison is supplied. No complex period formula is
+used to deduce an unproved p-adic integral unit.
+
+SIGNED NOETHER DESCENT
+Descent.lean derives the precise signed transfer from the two stated
+Noether identities and the stated isogeny height identity, all as explicit
+hypotheses. It retains c3 and c5 separately. If W5<=3*T5+C5,
+T5-T3<=3*hP+Ccomp and |e|<=E, then it proves
+ W3<=3*T3+C5+4*Ccomp+12*E+c3-c5.
+For E=log(32)/2 the error is 6*log(32). A separate theorem retains any
+genus-five slack in the compensation gate. Neither a genus-five BMY bound
+nor the compensation estimate is proved or hidden as a theorem input object.
+The actual degree-32 isogeny and the Faltings/Noether geometric inputs are
+not newly formalized here; their arithmetic consequences are checked.
+
+REMAINING SCOPE
+Not proved: geometric classification of J[2] and all its étale covers;
+relative Prym/Petri or period constructions; actual polarized Prym splitting;
+analytic theta-node plumbing; uniform integral comparison at bad/dyadic
+places or across the separating boundary; a stable-thickness identity;
+independent contact-depth control; or an arithmetic BMY theorem.
+The verified algebra supports the paper's first-order mechanism audit and
+states the exact missing signed compensation condition. It is not an
+end-to-end proof of the entire geometric research note.
+
+REPRODUCTION
+Run focused lake env lean checks for the four modules under
+RequestProject/Parshin/PrymPetriEtale: Partitions.lean, ExplicitExample.lean,
+NormalDirection.lean and Descent.lean. Each theorem has a recursive axiom
+report. No whole-project build is necessary.
+
+VERIFICATION
+All four focused Lean checks exited 0. All 36 new theorems were recursively
+audited: only propext, Classical.choice and Quot.sound, with no sorryAx.
+The supplementary source guard passed across 3,485 source files. No full
+Lake build was run. SHA-256 source and receipt provenance accompanies this note.

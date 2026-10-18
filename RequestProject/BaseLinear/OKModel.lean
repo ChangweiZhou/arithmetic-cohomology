@@ -1,5 +1,9 @@
 module
 
+public import RequestProject.BaseLinear.GeometricProjectiveModelCore
+
+public import RequestProject.BaseLinear.FlatSectionRingCore
+
 public import RequestProject.BaseLinear.SchemeAction
 public import RequestProject.BaseLinear.ProjectiveModel
 public import RequestProject.Curves.RelativeCurve
@@ -62,81 +66,12 @@ def TwoTermHomotopy.restrictZ {f g : TwoTermHom dP dQ} (H : TwoTermHomotopy f g)
 
 end RestrictScalars
 
-/-- A module which is flat over a Dedekind domain is torsion-free. -/
-theorem isTorsionFree_of_flat_dedekind {R M : Type*} [CommRing R] [IsDedekindDomain R]
-    [AddCommGroup M] [Module R M] [Module.Flat R M] : Module.IsTorsionFree R M := by
-  rw [Submodule.isTorsionFree_iff_torsion_eq_bot, ← IsDedekindDomain.flat_iff_torsion_eq_bot]
-  infer_instance
-
-/-- Torsion-freeness descends along injective linear maps. -/
-theorem isTorsionFree_of_injective {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
-    [AddCommGroup N] [Module R N] [Module.IsTorsionFree R N] (g : M →ₗ[R] N)
-    (hg : Function.Injective g) : Module.IsTorsionFree R M :=
-  ⟨fun r hr a b hab => hg ((Module.IsTorsionFree.isSMulRegular hr)
-    (by simp only [← map_smul]; exact congrArg g hab))⟩
-
 end ArithCoh
 
 namespace ArithCoh.Curves
 
-/-! ### Torsion-freeness from flatness -/
-
-section Flat
-
-variable {X : Scheme.{u}} {R : Type u} [CommRing R]
-
-/-- **Flatness gives flat section rings.** If `f : X → Spec R` is flat, `Γ(U, 𝒪_X)` is a flat
-`R`-module (through `baseHom f`) for every affine open `U`. -/
-theorem flat_ΓR_of_flat (f : X ⟶ Spec (CommRingCat.of R)) [Flat f] {U : X.Opens}
-    (hU : IsAffineOpen U) : Module.Flat R (ΓR (baseHom f) U) := by
-  have hφ := HasRingHomProperty.appLE @Flat f inferInstance ⟨⊤, isAffineOpen_top _⟩ ⟨U, hU⟩
-    (by simp)
-  have e : baseSecHom (baseHom f) U = (f.appLE ⊤ U (by simp)).hom.comp
-      (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom := by
-    ext r
-    simp only [baseSecHom, baseHom, resO, RingHom.comp_apply, Scheme.Hom.appLE]
-    rfl
-  have hiso : (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom.Flat :=
-    RingHom.Flat.of_bijective (ConcreteCategory.bijective_of_isIso _)
-  have := RingHom.Flat.comp hiso hφ
-  rw [← e] at this
-  exact this
-
-/-- **Torsion-freeness from flatness** (over a Dedekind base). -/
-theorem isTorsionFree_ΓR_of_flat [IsDedekindDomain R] (f : X ⟶ Spec (CommRingCat.of R)) [Flat f]
-    {U : X.Opens} (hU : IsAffineOpen U) : Module.IsTorsionFree R (ΓR (baseHom f) U) := by
-  haveI := flat_ΓR_of_flat f hU
-  exact isTorsionFree_of_flat_dedekind
-
-end Flat
-
 /-! ### Finite projective models of the `R`-linear Čech complex -/
 
-section Dedekind
-
-variable {X : Scheme.{u}} {R : Type u} [CommRing R] (φ : R →+* Γ(X, ⊤)) {L : X.Modules}
-  {𝔘 : FiniteAffineCover X}
-
-/-- `H⁰` of the `R`-linear Čech complex is `R`-torsion-free if the rings `Γ(Uᵢ, 𝒪_X)` are (the
-local frames embed `H⁰` into `∏ Γ(Uᵢ, 𝒪_X)`, `R`-linearly). -/
-theorem cechComplexR_H0_torsionFree (A : LineBundleAtlas L 𝔘)
-    (htf : ∀ i, Module.IsTorsionFree R (ΓR φ (𝔘.U i))) :
-    Module.IsTorsionFree R (TwoTermH0 (cechComplexR φ L 𝔘)) := by
-  haveI := htf
-  refine isTorsionFree_of_injective ((frameC0R φ A).toLinearMap ∘ₗ (LinearMap.ker _).subtype) ?_
-  exact (frameC0R φ A).injective.comp Subtype.val_injective
-
-/-- **Existence of finite projective geometric models** over a Dedekind domain `R`: given finite
-`H⁰(X, L)`, `H¹(X, L)` over `R` (with their canonical `R`-module structures) and `R`-torsion-free
-section rings on the cover. -/
-theorem exists_projectiveGeomModel [IsDedekindDomain R] (A : LineBundleAtlas L 𝔘)
-    (h0 : Module.Finite R (HR φ L 0)) (h1 : Module.Finite R (HR φ L 1))
-    (htf : ∀ i, Module.IsTorsionFree R (ΓR φ (𝔘.U i))) :
-    Nonempty (FiniteProjectiveModel R (cechComplexR φ L 𝔘)) :=
-  exists_finiteProjectiveModel (Module.Finite.equiv (cechComplexR_H0_sheaf φ L 𝔘).symm)
-    (cechComplexR_H0_torsionFree φ A htf) (Module.Finite.equiv (cechComplexR_H1_sheaf φ A).symm)
-
-end Dedekind
 
 /-! ### (B9) The geometric `𝓞_K`-model -/
 

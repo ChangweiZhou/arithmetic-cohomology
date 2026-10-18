@@ -71,7 +71,7 @@ theorem originalFiniteBasePrime_isClosedImmersion
     IsClosedImmersion
       ((Spec (CommRingCat.of (𝓞 K))).fromSpecResidueField
         (originalFiniteBasePrime v)) :=
-  (isClosed_singleton_iff_isClosedImmersion).mp
+  isClosed_singleton_iff_isClosedImmersion.mp
     (originalFiniteBasePrime_isClosed v)
 
 /-- The TRUE fibre inclusion X_v -> X is a closed immersion,

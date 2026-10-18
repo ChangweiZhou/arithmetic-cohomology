@@ -32,9 +32,8 @@ All Lean source is unverified WIP.
 
 set_option autoImplicit false
 noncomputable section
-open scoped BigOperators ENNReal
+open scoped BigOperators ENNReal NumberField nonZeroDivisors
 
-open NumberField
 namespace ArithCoh.Faltings.Calculus
 
 /-- Free action implies EVERY orbit has precisely the group elements
@@ -96,14 +95,10 @@ theorem finiteUnitAction_full_tsum_eq_card_mul_orbits
     (∑' x : X, w x) =
       ∑' p : MulAction.orbitRel.Quotient G X × G,
         w (e p) := by
-          simpa using (e.tsum_eq w).symm
+          exact (e.tsum_eq w).symm
     _ = ∑' q : MulAction.orbitRel.Quotient G X,
         ∑' u : G, w (u • Quotient.out q) := by
-          change (∑' p : MulAction.orbitRel.Quotient G X × G,
-            w (p.2 • Quotient.out p.1)) = _
-          exact ENNReal.tsum_prod
-            (f := fun (q : MulAction.orbitRel.Quotient G X) (u : G) =>
-              w (u • Quotient.out q))
+          exact ENNReal.tsum_prod (f := fun q u => w (e (q, u)))
     _ = ∑' q : MulAction.orbitRel.Quotient G X,
         ∑' _u : G, w (Quotient.out q) := by
           apply tsum_congr

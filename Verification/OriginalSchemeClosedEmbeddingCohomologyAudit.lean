@@ -1,0 +1,8 @@
+import RequestProject.ClosedImmersion.SchemeClosedEmbeddingCohomologyCore
+#print axioms ArithCoh.ClosedImmersion.sectionsEquiv_restrict
+#print axioms ArithCoh.ClosedImmersion.sectionsLinearEquiv
+#print axioms ArithCoh.ClosedImmersion.baseAct_pushforward
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_sheafH_overBase_linearEquiv
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_sheafH_smul
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_sheafH_over_linearEquiv

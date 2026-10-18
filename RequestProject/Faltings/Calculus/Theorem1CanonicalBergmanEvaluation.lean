@@ -35,11 +35,10 @@ mu=(i/2g) sum omega_j wedge conj(omega_j), still prove:
   * local Jacobian covariance of the resulting positive density;
   * equality of its area mass to one with the canonical wedge norm;
   * identification with the area data in normalized original Green.
-Focused compiler and recursive kernel-audit receipts record acceptance separately.
+This is a SOURCE-level WIP and is not kernel-checked.
 -/
 
 set_option autoImplicit false
-set_option maxHeartbeats 1600000
 noncomputable section
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical
@@ -52,40 +51,28 @@ variable {K : Type} [Field K] [NumberField K]
   (hSmooth : SmoothOfRelativeDimension 1
     (genericFibreMap C.toProjectiveFlatRelativeCurve))
 
+local notation "X" => C.toProjectiveFlatRelativeCurve
+local notation "ω" => omegaAdj C
 
-variable (P : ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C))
+variable
+  (P : ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C))
   (A : ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C))
-  (H : ComplexFibreSmoothLineCoefficientMetric C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C))
+  (H : ComplexFibreSmoothLineCoefficientMetric C.toProjectiveFlatRelativeCurve σ hSmooth
+    (omegaAdj C))
 
+local instance canonicalBergmanH0FiniteDimensional :
+    FiniteDimensional ℂ (ComplexFibreIntegratedH0 X σ hSmooth ω P A H) :=
+  complexFibreLineDolbeaultH0_finiteDimensional X σ hSmooth ω P A H
 
-include C σ hSmooth P A H
-
--- Pin the genuine integrated metric: the reducible H0 carrier erases P,A,H.
-local instance bergmanH0AddCommGroup : AddCommGroup (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) :=
-  complexFibreIntegratedH0AddCommGroup C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H
-local instance bergmanH0Module : Module ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) :=
-  complexFibreIntegratedH0Module C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H
-local instance bergmanH0NormedAddCommGroup : NormedAddCommGroup (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) :=
-  complexFibreIntegratedH0NormedAddCommGroup C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H
-local instance bergmanH0InnerProductSpace : InnerProductSpace ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) :=
-  complexFibreIntegratedH0InnerProductSpace C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H
-local instance bergmanH0FiniteDimensional : FiniteDimensional ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) :=
-  complexFibreLineDolbeaultH0_finiteDimensional C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H
-
-local instance bergmanH0NormedSpace : NormedSpace ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) :=
-  (complexFibreIntegratedH0InnerProductSpace C.toProjectiveFlatRelativeCurve σ hSmooth
-    (omegaAdj C) P A H).toNormedSpace
-local instance bergmanH0CompleteSpace : CompleteSpace (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) :=
-  FiniteDimensional.complete ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H)
-local instance bergmanEvaluationNormedAddCommGroup : NormedAddCommGroup ((ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
+local instance canonicalBergmanH0CompleteSpace :
+    CompleteSpace (ComplexFibreIntegratedH0 X σ hSmooth ω P A H) :=
+  FiniteDimensional.complete ℂ _
 
 /-- A genuine bounded functional: continuity is DEDUCED from the
-already-proved finite dimensionality of original holomorphic H0. -/
+already-proved finite dimensionality of original holomorphic (ComplexFibreIntegratedH0 X σ hSmooth ω P A H). -/
 noncomputable def complexFibreOmegaH0EvalContinuous
-    (i : ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ (omegaAdj C)) (z : ℂ) :
-    (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ :=
+    (i : ComplexFibreLineFrameChartIndex X σ ω) (z : ℂ) :
+    (ComplexFibreIntegratedH0 X σ hSmooth ω P A H) →L[ℂ] ℂ :=
   LinearMap.toContinuousLinearMap
     (complexFibreOmegaH0Eval C σ hSmooth P A H i z)
 
@@ -93,33 +80,32 @@ noncomputable def complexFibreOmegaH0EvalContinuous
 evaluation. It is constructed via the existing complex Hilbert dual
 equivalence, not independently supplied. -/
 noncomputable def complexFibreOmegaH0EvalRiesz
-    (i : ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ (omegaAdj C)) (z : ℂ) : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) :=
-  (InnerProductSpace.toDual ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H)).symm
-    ((complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ))
+    (i : ComplexFibreLineFrameChartIndex X σ ω) (z : ℂ) : (ComplexFibreIntegratedH0 X σ hSmooth ω P A H) :=
+  (InnerProductSpace.toDual ℂ (ComplexFibreIntegratedH0 X σ hSmooth ω P A H)).symm
+    (complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z)
 
 theorem complexFibreOmegaH0EvalRiesz_inner
-    (i : ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ (omegaAdj C)) (z : ℂ)
-    (v : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H)) :
-    ⟪(complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H)), v⟫_ℂ =
+    (i : ComplexFibreLineFrameChartIndex X σ ω) (z : ℂ)
+    (v : (ComplexFibreIntegratedH0 X σ hSmooth ω P A H)) :
+    ⟪complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z, v⟫_ℂ =
       complexFibreOmegaH0Eval C σ hSmooth P A H i z v := by
-  exact InnerProductSpace.toDual_symm_apply (𝕜 := ℂ) (E := (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))
-    (x := v) (y := (complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ))
+  exact InnerProductSpace.toDual_symm_apply
 
 /-- An independent numerical description of the original geometric
 evaluation operator's norm, with no chosen orthonormal frame. -/
 theorem complexFibreOmegaH0Eval_parseval
-    (g : ℕ) (b : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))
-    (i : ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ (omegaAdj C)) (z : ℂ) :
+    (g : ℕ) (b : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 X σ hSmooth ω P A H))
+    (i : ComplexFibreLineFrameChartIndex X σ ω) (z : ℂ) :
     (∑ j : Fin g,
         Complex.normSq
           (complexFibreOmegaH0Eval C σ hSmooth P A H i z (b j))) =
-      ‖(complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ)‖ ^ 2 := by
-  let ℓ := (complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ)
-  let u := (complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))
-  have hEval (v : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H)) : ℓ v = ⟪u, v⟫_ℂ := by
+      ‖complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z‖ ^ 2 := by
+  let ℓ := complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z
+  let u := complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z
+  have hEval (v : (ComplexFibreIntegratedH0 X σ hSmooth ω P A H)) : ℓ v = ⟪u, v⟫_ℂ := by
     exact (complexFibreOmegaH0EvalRiesz_inner C σ hSmooth P A H i z v).symm
   have hNorm : ‖u‖ = ‖ℓ‖ := by
-    exact (InnerProductSpace.toDual ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H)).symm.norm_map ℓ
+    exact (InnerProductSpace.toDual ℂ (ComplexFibreIntegratedH0 X σ hSmooth ω P A H)).symm.norm_map ℓ
   change (∑ j : Fin g, Complex.normSq (ℓ (b j))) = ‖ℓ‖ ^ 2
   calc
     (∑ j : Fin g, Complex.normSq (ℓ (b j))) =
@@ -131,11 +117,11 @@ theorem complexFibreOmegaH0Eval_parseval
     _ = ‖ℓ‖ ^ 2 := by rw [hNorm]
 
 /-- The true dualizing-sheaf Bergman diagonal is independent of the
-choice of integrated-H0 orthonormal basis. This is the exact missing
+choice of integrated-(ComplexFibreIntegratedH0 X σ hSmooth ω P A H) orthonormal basis. This is the exact missing
 basis-invariance premise for the canonical measure construction. -/
 theorem complexFibreOmegaH0DiagonalDensity_basis_independent
-    (g : ℕ) (b b' : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))
-    (i : ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ (omegaAdj C)) (z : ℂ) :
+    (g : ℕ) (b b' : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 X σ hSmooth ω P A H))
+    (i : ComplexFibreLineFrameChartIndex X σ ω) (z : ℂ) :
     complexFibreOmegaH0DiagonalDensity C σ hSmooth P A H g b i z =
       complexFibreOmegaH0DiagonalDensity C σ hSmooth P A H g b' i z := by
   unfold complexFibreOmegaH0DiagonalDensity
@@ -146,10 +132,10 @@ theorem complexFibreOmegaH0DiagonalDensity_basis_independent
 only possible vanishing is *failure of geometric point evaluation*,
 not a spurious choice of orthonormal basis. -/
 theorem complexFibreOmegaH0DiagonalDensity_eq_evalNorm
-    (g : ℕ) (b : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))
-    (i : ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ (omegaAdj C)) (z : ℂ) :
+    (g : ℕ) (b : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 X σ hSmooth ω P A H))
+    (i : ComplexFibreLineFrameChartIndex X σ ω) (z : ℂ) :
     complexFibreOmegaH0DiagonalDensity C σ hSmooth P A H g b i z =
-      ‖(complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ)‖ ^ 2 /
+      ‖complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z‖ ^ 2 /
         (g : ℝ) := by
   unfold complexFibreOmegaH0DiagonalDensity
   rw [complexFibreOmegaH0Eval_parseval C σ hSmooth P A H g b i z]
@@ -159,14 +145,16 @@ of the original Bergman density. Geometric basepoint freeness is
 the next producer, not an assumption that the density is positive. -/
 theorem complexFibreOmegaH0DiagonalDensity_pos_of_eval_ne_zero
     (g : ℕ) (hg : 0 < g)
-    (b : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))
-    (i : ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ (omegaAdj C)) (z : ℂ)
-    (hEval : (complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ) ≠ 0) :
+    (b : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 X σ hSmooth ω P A H))
+    (i : ComplexFibreLineFrameChartIndex X σ ω) (z : ℂ)
+    (hEval : complexFibreOmegaH0EvalContinuous
+      C σ hSmooth P A H i z ≠ 0) :
     0 < complexFibreOmegaH0DiagonalDensity C σ hSmooth P A H g b i z := by
   rw [complexFibreOmegaH0DiagonalDensity_eq_evalNorm]
   have hNorm : 0 <
-      ‖(complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ)‖ :=
-    (norm_pos_iff (a := (complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ))).mpr hEval
+      ‖complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z‖ :=
+    (norm_nonneg _).lt_of_ne
+      (fun h => hEval ((ContinuousLinearMap.opNorm_zero_iff (f := _)).mp h.symm))
   have hG : (0 : ℝ) < (g : ℝ) := by exact_mod_cast hg
   exact div_pos (sq_pos_of_pos hNorm) hG
 
@@ -177,8 +165,8 @@ A point-evaluation exact sequence is not merely an abstract short exact
 sequence: its quotient carries a norm determined by the original L2
 geometry. For any nonzero Riesz vector u, the Cauchy-Schwarz equality
 case constructs the least-norm preimage of an assigned point value.
-Specializing u to the actual omega H0 evaluation above computes its
-quotient norm from the genuine integrated H0 metric.
+Specializing u to the actual omega (ComplexFibreIntegratedH0 X σ hSmooth ω P A H) evaluation above computes its
+quotient norm from the genuine integrated (ComplexFibreIntegratedH0 X σ hSmooth ω P A H) metric.
 
 This is the first analytic evaluation input toward a Bergman/Green
 insertion anomaly; it does NOT assume or prove a determinant
@@ -188,8 +176,6 @@ the appropriate torsion/Faltings correction.
 -/
 
 section EvaluationInterpolation
-
-omit C σ hSmooth P A H
 
 variable {V : Type*} [NormedAddCommGroup V]
   [InnerProductSpace ℂ V]
@@ -236,38 +222,40 @@ theorem rieszLeastNormLift_minimal
   have hcs : ‖t‖ ≤ ‖u‖ * ‖v‖ := by
     simpa only [hv] using norm_inner_le_norm (𝕜 := ℂ) u v
   rw [rieszLeastNormLift_norm u hu t]
-  exact (div_le_iff₀ hp).mpr (by simpa [mul_comm] using hcs)
+  exact (div_le_iff₀ hp).mpr (by rwa [mul_comm] at hcs)
 
 end EvaluationInterpolation
 
 /-- A point interpolation vector constructed from the original
-Riesz representation of the actual canonical H0 evaluation. -/
+Riesz representation of the actual canonical (ComplexFibreIntegratedH0 X σ hSmooth ω P A H) evaluation. -/
 noncomputable def complexFibreOmegaH0LeastNormLift
-    (i : ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ (omegaAdj C)) (z t : ℂ) : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) :=
+    (i : ComplexFibreLineFrameChartIndex X σ ω) (z t : ℂ) : (ComplexFibreIntegratedH0 X σ hSmooth ω P A H) :=
   rieszLeastNormLift
-    ((complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))) t
+    (complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z) t
 
 /-- Exact original cohomology evaluation and minimality. The sole
 geometric input is NONZERO evaluation at the requested point; no
 global basepoint-freeness or theta metric is assumed. -/
 theorem complexFibreOmegaH0LeastNormLift_minimal
-    (i : ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ (omegaAdj C)) (z t : ℂ)
-    (hEval : (complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ) ≠ 0) :
+    (i : ComplexFibreLineFrameChartIndex X σ ω) (z t : ℂ)
+    (hEval : complexFibreOmegaH0EvalContinuous
+      C σ hSmooth P A H i z ≠ 0) :
     complexFibreOmegaH0Eval C σ hSmooth P A H i z
-      ((complexFibreOmegaH0LeastNormLift C σ hSmooth P A H i z t : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))) = t
+      (complexFibreOmegaH0LeastNormLift C σ hSmooth P A H i z t) = t
     ∧
-    (∀ v : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H),
+    (∀ v : (ComplexFibreIntegratedH0 X σ hSmooth ω P A H),
       complexFibreOmegaH0Eval C σ hSmooth P A H i z v = t →
-      ‖(complexFibreOmegaH0LeastNormLift C σ hSmooth P A H i z t : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))‖ ≤ ‖v‖) := by
-  let u := (complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))
-  let ℓ := (complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ)
+      ‖complexFibreOmegaH0LeastNormLift C σ hSmooth P A H i z t‖ ≤ ‖v‖) := by
+  let u := complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z
+  let ℓ := complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z
   have hNorm : ‖u‖ = ‖ℓ‖ :=
-    (InnerProductSpace.toDual ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H)).symm.norm_map ℓ
+    (InnerProductSpace.toDual ℂ (ComplexFibreIntegratedH0 X σ hSmooth ω P A H)).symm.norm_map ℓ
   have hu : u ≠ 0 := by
     apply norm_pos_iff.mp
     rw [hNorm]
-    exact (norm_pos_iff (a := (complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ))).mpr hEval
-  have hRiesz (v : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H)) : ℓ v = ⟪u, v⟫_ℂ :=
+    exact (norm_nonneg _).lt_of_ne
+      (fun h => hEval ((ContinuousLinearMap.opNorm_zero_iff (f := _)).mp h.symm))
+  have hRiesz (v : (ComplexFibreIntegratedH0 X σ hSmooth ω P A H)) : ℓ v = ⟪u, v⟫_ℂ :=
     (complexFibreOmegaH0EvalRiesz_inner
       C σ hSmooth P A H i z v).symm
   constructor
@@ -284,19 +272,22 @@ theorem complexFibreOmegaH0LeastNormLift_minimal
 of the evaluation operator norm. This is the rigorous Hilbert
 source of the Bergman insertion factor, NOT a postulated metric. -/
 theorem complexFibreOmegaH0LeastNormLift_norm
-    (i : ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ (omegaAdj C)) (z t : ℂ)
-    (hEval : (complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ) ≠ 0) :
-    ‖(complexFibreOmegaH0LeastNormLift C σ hSmooth P A H i z t : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))‖ =
+    (i : ComplexFibreLineFrameChartIndex X σ ω) (z t : ℂ)
+    (hEval : complexFibreOmegaH0EvalContinuous
+      C σ hSmooth P A H i z ≠ 0) :
+    ‖complexFibreOmegaH0LeastNormLift C σ hSmooth P A H i z t‖ =
       ‖t‖ /
-        ‖(complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ)‖ := by
-  let u := (complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))
-  let ℓ := (complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ)
+        ‖complexFibreOmegaH0EvalContinuous
+          C σ hSmooth P A H i z‖ := by
+  let u := complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z
+  let ℓ := complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z
   have hNorm : ‖u‖ = ‖ℓ‖ :=
-    (InnerProductSpace.toDual ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H)).symm.norm_map ℓ
+    (InnerProductSpace.toDual ℂ (ComplexFibreIntegratedH0 X σ hSmooth ω P A H)).symm.norm_map ℓ
   have hu : u ≠ 0 := by
     apply norm_pos_iff.mp
     rw [hNorm]
-    exact (norm_pos_iff (a := (complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ))).mpr hEval
+    exact (norm_nonneg _).lt_of_ne
+      (fun h => hEval ((ContinuousLinearMap.opNorm_zero_iff (f := _)).mp h.symm))
   change ‖rieszLeastNormLift u t‖ = ‖t‖ / ‖ℓ‖
   rw [rieszLeastNormLift_norm u hu t, hNorm]
 
@@ -311,12 +302,12 @@ differential-geometric identification with the canonical (1,1)-form,
 rather than arbitrary integrated A,H, remains open.
 -/
 
-/-- The genuine canonical-H0 two-point evaluation kernel, in the
-existing chosen analytic sheaf frames and the true integrated H0
+/-- The genuine canonical-(ComplexFibreIntegratedH0 X σ hSmooth ω P A H) two-point evaluation kernel, in the
+existing chosen analytic sheaf frames and the true integrated (ComplexFibreIntegratedH0 X σ hSmooth ω P A H)
 orthonormal basis. No postulated Green kernel appears here. -/
 noncomputable def complexFibreOmegaH0BergmanKernel
-    (g : ℕ) (b : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))
-    (i j : ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ (omegaAdj C))
+    (g : ℕ) (b : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 X σ hSmooth ω P A H))
+    (i j : ComplexFibreLineFrameChartIndex X σ ω)
     (z w : ℂ) : ℂ :=
   ∑ k : Fin g,
     complexFibreOmegaH0Eval C σ hSmooth P A H i z (b k) *
@@ -325,14 +316,14 @@ noncomputable def complexFibreOmegaH0BergmanKernel
 /-- The full two-point Bergman kernel is the intrinsic Riesz
 inner product, hence independent of the orthonormal basis. -/
 theorem complexFibreOmegaH0BergmanKernel_eq_riesz
-    (g : ℕ) (b : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))
-    (i j : ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ (omegaAdj C))
+    (g : ℕ) (b : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 X σ hSmooth ω P A H))
+    (i j : ComplexFibreLineFrameChartIndex X σ ω)
     (z w : ℂ) :
     complexFibreOmegaH0BergmanKernel C σ hSmooth P A H g b i j z w =
-      ⟪(complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H)),
-        (complexFibreOmegaH0EvalRiesz C σ hSmooth P A H j w : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))⟫_ℂ := by
-  let u := (complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))
-  let v := (complexFibreOmegaH0EvalRiesz C σ hSmooth P A H j w : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))
+      ⟪complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z,
+        complexFibreOmegaH0EvalRiesz C σ hSmooth P A H j w⟫_ℂ := by
+  let u := complexFibreOmegaH0EvalRiesz C σ hSmooth P A H i z
+  let v := complexFibreOmegaH0EvalRiesz C σ hSmooth P A H j w
   have hLeft (k : Fin g) :
       complexFibreOmegaH0Eval C σ hSmooth P A H i z (b k) =
         ⟪u, b k⟫_ℂ :=
@@ -342,7 +333,7 @@ theorem complexFibreOmegaH0BergmanKernel_eq_riesz
         ⟪b k, v⟫_ℂ := by
     rw [← complexFibreOmegaH0EvalRiesz_inner
       C σ hSmooth P A H j w (b k)]
-    exact inner_conj_symm (𝕜 := ℂ) (b k) v
+    exact inner_conj_symm (b k) v
   unfold complexFibreOmegaH0BergmanKernel
   calc
     (∑ k : Fin g,
@@ -355,38 +346,40 @@ theorem complexFibreOmegaH0BergmanKernel_eq_riesz
     _ = ⟪u, v⟫_ℂ := b.sum_inner_mul_inner u v
 
 theorem complexFibreOmegaH0BergmanKernel_basis_independent
-    (g : ℕ) (b b' : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))
-    (i j : ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ (omegaAdj C))
+    (g : ℕ) (b b' : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 X σ hSmooth ω P A H))
+    (i j : ComplexFibreLineFrameChartIndex X σ ω)
     (z w : ℂ) :
     complexFibreOmegaH0BergmanKernel C σ hSmooth P A H g b i j z w =
       complexFibreOmegaH0BergmanKernel C σ hSmooth P A H g b' i j z w := by
-  rw [complexFibreOmegaH0BergmanKernel_eq_riesz C σ hSmooth P A H,
-    complexFibreOmegaH0BergmanKernel_eq_riesz C σ hSmooth P A H]
+  rw [complexFibreOmegaH0BergmanKernel_eq_riesz,
+    complexFibreOmegaH0BergmanKernel_eq_riesz]
 
 /-- Exact Hermitian symmetry at the level of the ACTUAL original
 two-point omega section evaluation, for any chosen ON basis. -/
 theorem complexFibreOmegaH0BergmanKernel_hermitian
-    (g : ℕ) (b : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))
-    (i j : ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ (omegaAdj C))
+    (g : ℕ) (b : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 X σ hSmooth ω P A H))
+    (i j : ComplexFibreLineFrameChartIndex X σ ω)
     (z w : ℂ) :
     complexFibreOmegaH0BergmanKernel C σ hSmooth P A H g b i j z w =
       star (complexFibreOmegaH0BergmanKernel C σ hSmooth P A H g b j i w z) := by
-  rw [complexFibreOmegaH0BergmanKernel_eq_riesz C σ hSmooth P A H,
-    complexFibreOmegaH0BergmanKernel_eq_riesz C σ hSmooth P A H]
+  rw [complexFibreOmegaH0BergmanKernel_eq_riesz,
+    complexFibreOmegaH0BergmanKernel_eq_riesz]
   exact (inner_conj_symm _ _).symm
 
 /-- In one actual local frame, the diagonal is precisely the
 operator-norm square of section evaluation (not an arbitrary area). -/
 theorem complexFibreOmegaH0BergmanKernel_diagonal
-    (g : ℕ) (b : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H))
-    (i : ComplexFibreLineFrameChartIndex C.toProjectiveFlatRelativeCurve σ (omegaAdj C))
+    (g : ℕ) (b : OrthonormalBasis (Fin g) ℂ (ComplexFibreIntegratedH0 X σ hSmooth ω P A H))
+    (i : ComplexFibreLineFrameChartIndex X σ ω)
     (z : ℂ) :
     complexFibreOmegaH0BergmanKernel C σ hSmooth P A H g b i i z z =
-      ((‖(complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ)‖ : ℂ) ^ 2) := by
+      ((‖complexFibreOmegaH0EvalContinuous
+        C σ hSmooth P A H i z‖ : ℂ) ^ 2) := by
   rw [complexFibreOmegaH0BergmanKernel_eq_riesz,
     inner_self_eq_norm_sq_to_K]
   congr 1
-  exact congrArg (fun r : ℝ => (r : ℂ)) ((InnerProductSpace.toDual ℂ (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H)).symm.norm_map
-    ((complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z : (ComplexFibreIntegratedH0 C.toProjectiveFlatRelativeCurve σ hSmooth (omegaAdj C) P A H) →L[ℂ] ℂ)))
+  exact congrArg (fun r : ℝ => (r : ℂ))
+    ((InnerProductSpace.toDual ℂ (ComplexFibreIntegratedH0 X σ hSmooth ω P A H)).symm.norm_map
+      (complexFibreOmegaH0EvalContinuous C σ hSmooth P A H i z))
 
 end ArithCoh.Archimedean

@@ -1,0 +1,84 @@
+{
+  "at_utc": "2026-10-12T06:55:19.708614+00:00",
+  "session": 20159,
+  "captured_exit": 0,
+  "checks": [
+    {
+      "started_at_utc": "2026-10-12T06:54:23.289539+00:00",
+      "finished_at_utc": "2026-10-12T06:54:34.595565+00:00",
+      "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthPlaneChartTest.lean",
+        "-o",
+        "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthPlaneChartTest.olean",
+        "-i",
+        "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthPlaneChartTest.ilean",
+        "-c",
+        "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthPlaneChartTest.c",
+        "--setup",
+        "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthPlaneChartTest.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthPlaneChartTest.lean": "f280fb88d72643e498a5a861e55f3717c32517f6e8a55c2ef217950a273b4e8b"
+      },
+      "source_unchanged": true,
+      "seconds": 11.306,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4409200,
+        "VmSize": 4409200,
+        "VmHWM": 1714492,
+        "VmRSS": 1712268
+      },
+      "peak_child_rss_kb": 1714492
+    },
+    {
+      "started_at_utc": "2026-10-12T06:54:46.163458+00:00",
+      "finished_at_utc": "2026-10-12T06:54:56.163567+00:00",
+      "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "RequestProject/Archimedean/WentworthPlaneChartTestAudit.lean",
+        "--setup",
+        "/workspace/shared/wentworth-robin-reflection-20261012T0417/plane-chart-tests-0624/WentworthPlaneChartTestAudit.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthPlaneChartTestAudit.lean": "efe000e9d58cbd1e61714406f11aa95ced4671cb7848535678f6915fec01d1a2"
+      },
+      "source_unchanged": true,
+      "seconds": 10.0,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5382536,
+        "VmSize": 5317024,
+        "VmHWM": 3286452,
+        "VmRSS": 3286452
+      },
+      "peak_child_rss_kb": 3286380
+    }
+  ],
+  "binding_sha256": "eed266ad4d5996280505686efe3dd6c4d8bb0578588b58843d530bf6b7e158aa",
+  "files": {
+    "WentworthPlaneChartTest.compiler.log": "b5713f4f17685cd8fc7f523189e31f098eefe9ec3812900cbb570fccc80e2021",
+    "WentworthPlaneChartTestAudit.setup.json": "23004de83ed022d95ac12f689107ba42f7b87a3fea47c4dc0d9be7844fbf1cea",
+    "WentworthPlaneChartTestAudit.compiler.log": "1427dad0ef924fa6c5e4b1437e0d248a754a327d5fa60590513b6c46c680f8f9",
+    "run.log": "77648522d5e448e377ac83814ece740e1d095115edff416c7eeda4510e5df8b1",
+    "BINDING.json": "eed266ad4d5996280505686efe3dd6c4d8bb0578588b58843d530bf6b7e158aa",
+    "WentworthPlaneChartTest.setup.artifacts.json": "d4375e66e4ef82a0eef58378a98332bcc95197f3a55b4ff2195e68a048ef6363",
+    "WentworthPlaneChartTest.setup.stderr": "bf05ee630bbb12b76a6b7dcadaa4d14918d83ec2b095878c20ab585d25c0d539",
+    "WentworthPlaneChartTestAudit.setup.artifacts.json": "c97e5cb5fa7c6e342adb55dffb318bd13e67194ece78e6dcc1d7e7882a72e952",
+    "WentworthPlaneChartTest.setup.json": "b01263fe79194f7895ffe1041dea3c1d8030c886c3cae4080634dc11b0184cae",
+    "WentworthPlaneChartTestAudit.setup.stderr": "6dc7bff8391562bd579b1695c1028a8218c33a1657b042e0df664f3c3176f858",
+    "check_plane_chart_tests_0624.sh": "de3988aae1e2210218ba701118acc55cafda4cad1ce7256ea65d517638d2d7cd"
+  },
+  "marker_clear": true,
+  "standard_only_reports": 3
+}

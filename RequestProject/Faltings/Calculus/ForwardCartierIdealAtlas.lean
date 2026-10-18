@@ -30,13 +30,13 @@ then prove finite support/properness. These do not follow from a
 mere projective-flat input. Diagonal self-intersection continues to
 use the independent adjunction / Green regular part, not A/(f,f).
 
-Source draft only; pinned Lean typecheck/kernel audit still required.
+Typechecked with the pinned Lean 4.28.0/Mathlib toolchain on 2026-10-14
+(qualified `intersectionIdeal`, `simp` for the diagonal case).
 -/
 
 set_option autoImplicit false
 noncomputable section
 open AlgebraicGeometry NumberField
-open ArithCoh.Mumford.SurfaceCartierIntersection
 open ArithCoh.Curves
 open scoped BigOperators
 
@@ -80,7 +80,7 @@ theorem schemeCartierPairIdeal_eq_sup
     (equation : Prime → (z : Z) → X.presheaf.stalk (point z))
     (hEquation : ∀ p z, Ideal.span {equation p z} = ideals p z)
     (p q : Prime) (z : Z) :
-    intersectionIdeal (X.presheaf.stalk (point z))
+    ArithCoh.Mumford.SurfaceCartierIntersection.intersectionIdeal (X.presheaf.stalk (point z))
         (equation p z) (equation q z) =
       ideals p z ⊔ ideals q z := by
   change Ideal.span {equation p z, equation q z} =
@@ -110,7 +110,7 @@ theorem schemeCartierIdealIntersectionLength_eq
   change
     Module.length (X.presheaf.stalk (point z))
       ((X.presheaf.stalk (point z)) ⧸
-        intersectionIdeal (X.presheaf.stalk (point z))
+        ArithCoh.Mumford.SurfaceCartierIntersection.intersectionIdeal (X.presheaf.stalk (point z))
           (equation p z) (equation q z)) =
     Module.length (X.presheaf.stalk (point z))
       ((X.presheaf.stalk (point z)) ⧸ (ideals p z ⊔ ideals q z))

@@ -1,0 +1,52 @@
+{
+  "audit": "Verification/JorgensonFlatTorusHeatGrowthAudit.lean",
+  "audit_sha256": "ffeab97ca6585cd8f2a2d8621eb3368d56d128788b4c326dea2b7037c9f14300",
+  "method": "Genuine Lake setup-file --no-build on the exact ordinary-import audit header after its producer supplied normal artifacts and trace.",
+  "commands": "bash local-tools/run_flat_heat_growth_attempt02.sh attempt02\nProducer and audit setup via genuine setup-file-no-build.sh; explicit one-target build; audit via check-file.sh.\n",
+  "setup_exit": 0,
+  "json_validation_exit": 0,
+  "setup_sha256": "a7393960d7c98ca0c86efc349fbb0da8f4e7866c811b3c4a09caff99f2e38280",
+  "setup_bytes": 1546329,
+  "setup_top_level_keys": [
+    "dynlibs",
+    "importArts",
+    "isModule",
+    "name",
+    "options",
+    "plugins"
+  ],
+  "bounded_audit_exit": 0,
+  "terminal": {
+    "captured_utc": "2026-10-12T09:02:48.666260+00:00",
+    "session": 52779,
+    "source_and_config_unchanged": true,
+    "source_checks": {
+      "RequestProject/Jorgenson/ForwardFiniteGaussianPoisson.lean": true,
+      "RequestProject/Jorgenson/ForwardFiniteLatticeGaussian.lean": true,
+      "RequestProject/Jorgenson/ForwardFlatTorusFourierModes.lean": true,
+      "RequestProject/Jorgenson/ForwardFlatTorusHeatGrowth.lean": true,
+      "RequestProject/Jorgenson/ForwardFlatTorusHeatSummability.lean": true,
+      "RequestProject/Jorgenson/ForwardJacobiSeries.lean": true,
+      "RequestProject/Jorgenson/ForwardThetaGaussian.lean": true,
+      "RequestProject/Jorgenson/ForwardThetaSchur.lean": true,
+      "Verification/JorgensonFlatTorusHeatGrowthAudit.lean": true,
+      "lakefile.toml": true,
+      "lake-manifest.json": true,
+      "lean-toolchain": true
+    },
+    "bounded_compiler_invocations": 2,
+    "passed_sources": [
+      "/workspace/shared/jorgenson-recovery-20261012T0222/RequestProject/Jorgenson/ForwardFlatTorusHeatGrowth.lean",
+      "/workspace/shared/jorgenson-recovery-20261012T0222/Verification/JorgensonFlatTorusHeatGrowthAudit.lean"
+    ],
+    "failed_sources": [],
+    "build_exit": 0,
+    "audit_exit": 0,
+    "producer_setup_exit": 0
+  },
+  "producer_no_build_preflight": {
+    "source_sha256": "f6322522205a71496881a71a1699db4a7ef4a7127af2f2e65fa6362794dcba4c",
+    "header_sha256": "c24f94e9b7c9d1e8a04e04315fad4de24ef8d1f1a7f21b748e9f24b912b2618f",
+    "setup_sha256": "1ccb2c81f9507b645c2e3239e070a830ba7a0d98fa10f698a6a0c6f94476b129"
+  }
+}

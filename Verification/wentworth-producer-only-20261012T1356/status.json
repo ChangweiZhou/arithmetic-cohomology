@@ -1,0 +1,92 @@
+{
+  "at": "2026-10-12T13:59:27.817784+00:00",
+  "canonical_branch": "codex/wentworth-branch",
+  "last_fully_audited_published_head": "0b113f42e4dc9e0b38ef1c20ce33f30715dd61a3",
+  "scope": "Status and captured compiler evidence only; no new Lean proof source",
+  "producer_only": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalAreaPositiveChartAE",
+      "source_sha256": "16138c73c550afb5e2d7413e7f480a530510604a43424e9f7f31b780d76d7dc1",
+      "captured_session": 20888,
+      "producer_exit": 0,
+      "ordinary_audit": "Pending exact narrow-lineage check",
+      "fully_accepted_for_publication": false,
+      "proof_source_added_in_this_commit": false,
+      "receipt": "verification/wentworth-producer-only-20261012T1356/area-receipt.json"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarDirichletStability",
+      "source_sha256": "56f62140fe17072f670ef2ff406805d272e94a7eaf1ee89d8bf4b8cbb0183377",
+      "captured_session": 7653,
+      "producer_exit": 0,
+      "ordinary_audit": "Pending exact narrow-lineage check",
+      "fully_accepted_for_publication": false,
+      "proof_source_added_in_this_commit": false,
+      "receipt": "verification/wentworth-producer-only-20261012T1356/density-receipt.json"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarL2Multiplier",
+      "source_sha256": "a31a1e7e0e96ffda7ad197a1f404586a02acb636c8c4c113f63ba7eb0f2d344a",
+      "captured_session": 7653,
+      "producer_exit": 0,
+      "ordinary_audit": "Pending exact narrow-lineage check",
+      "fully_accepted_for_publication": false,
+      "proof_source_added_in_this_commit": false,
+      "receipt": "verification/wentworth-producer-only-20261012T1356/density-receipt.json"
+    }
+  ],
+  "inherited_source_setting": {
+    "module": "ComplexFibreScalarDirichletStability",
+    "maxHeartbeats": 8000000,
+    "newly_introduced": false,
+    "external_time_limit_seconds": 180,
+    "external_memory_limit_mib": 6500
+  },
+  "uncompiled_drafts": [
+    "ComplexFibreScalarAreaFiniteCoordinatesSmooth",
+    "ComplexFibreScalarAreaFiniteCoordinatesAE",
+    "ComplexFibreAdaptedFramePartition",
+    "ComplexFibreGeometricExteriorDtNPartitionTransport"
+  ],
+  "remaining_endpoints": [
+    "Actual completed-coordinate representative identification",
+    "Real L2 density of actual harmonic exterior traces",
+    "Original H1 boundary domain and geometric normal-trace graph core",
+    "Actual determinant gluing and evaluated constants needed for Proposition3.5, Corollary3.6, Proposition5.1 and Theorem1.3"
+  ],
+  "no_full_branch_acceptance_claim": true,
+  "backup_uploads_and_availability_checks": "User-paused; current local captures are not durable-upload evidence",
+  "evidence_sha256": {
+    "verification/wentworth-producer-only-20261012T1356/area-receipt.json": "54aea7b6ef01986f0e7781968c5e3858c981658260e614b6661d9d5bcdf44567",
+    "verification/wentworth-producer-only-20261012T1356/area-source-binding.json": "6d1231d2def12fcf324326592489362cc13da68b00ccb2ebedf9d5ce5685c6a0",
+    "verification/wentworth-producer-only-20261012T1356/area-compiler.log": "a9bb1679d5a7118348e4da9c2306f897e06db032e0f10f3a563ddfa09d3b39dc",
+    "verification/wentworth-producer-only-20261012T1356/density-receipt.json": "80bd5a687fa6de4259b19596563adc8db90c71e634625051a568acff11963987",
+    "verification/wentworth-producer-only-20261012T1356/density-source-binding.json": "e95ed32e4056f1ce4df0beaa48a89057b11f197a1e3e13c0ba79315a100dd309",
+    "verification/wentworth-producer-only-20261012T1356/stability-compiler.log": "3944851d5813581bc1a2e8c0374143a7082a64e3392c03d4d68a615e3a69e1bb",
+    "verification/wentworth-producer-only-20261012T1356/multiplier-compiler.log": "a4a66178c3777e3bea5e581b25416acf5a6184eb4ca7322f9dd7527bb5b94107"
+  },
+  "canonical_source_reconciliation": {
+    "verified_head": "090d3af6f4856ea283bc8a37265838a3f87a85cb",
+    "files": {
+      "ComplexFibreScalarDirichletStability": {
+        "remote_sha256": "79bf6f4a683fd249fecdcc254b284aa48708cf257cef92e2c7c8a8f091ec8054",
+        "local_sha256": "56f62140fe17072f670ef2ff406805d272e94a7eaf1ee89d8bf4b8cbb0183377",
+        "equal": false
+      },
+      "ComplexFibreScalarL2Multiplier": {
+        "remote_sha256": "a31a1e7e0e96ffda7ad197a1f404586a02acb636c8c4c113f63ba7eb0f2d344a",
+        "local_sha256": "a31a1e7e0e96ffda7ad197a1f404586a02acb636c8c4c113f63ba7eb0f2d344a",
+        "equal": true
+      }
+    },
+    "remaining_audit_pending_proof_delta": [
+      "New ComplexFibreGlobalAreaPositiveChartAE source",
+      "Exact inherited-main replacement of ComplexFibreScalarDirichletStability"
+    ],
+    "already_canonical_exact": [
+      "ComplexFibreScalarL2Multiplier"
+    ]
+  },
+  "inactive_source_snapshot_manifest": "docs/DRR/unverified-work-20261012/MANIFEST.json",
+  "inactive_source_snapshot_count": 11
+}

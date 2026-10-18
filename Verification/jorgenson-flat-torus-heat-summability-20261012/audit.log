@@ -1,0 +1,21 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusCoercivity_pos (a b : ℝ) : 0 < flatTorusCoercivity a b
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusEigenvalue_coercive (a b u v : ℝ) (hb : b ≠ 0) :
+  flatTorusCoercivity a b * (u ^ 2 + v ^ 2) ≤ flatTorusEigenvalue a b u v
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusEigenvalue_nonneg (a b u v : ℝ) : 0 ≤ flatTorusEigenvalue a b u v
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusEigenvalue_eq_zero_iff (a b u v : ℝ) (hb : b ≠ 0) :
+  flatTorusEigenvalue a b u v = 0 ↔ u = 0 ∧ v = 0
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourierHeat_summable (a b t : ℝ) (hb : b ≠ 0) (ht : 0 < t) :
+  Summable fun k => Real.exp (-t * flatTorusEigenvalue a b ↑(k 0) ↑(k 1))
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusCoercivity_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusEigenvalue_coercive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusEigenvalue_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusEigenvalue_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourierHeat_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

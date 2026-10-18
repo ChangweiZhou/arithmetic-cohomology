@@ -1,0 +1,7 @@
+import RequestProject.Mumford.OriginalS6DivisorH0ChartCore
+
+#print axioms ArithCoh.RelativeCanonical.identityRegularImmersionAtlas
+#print axioms ArithCoh.DRR.Divisor.RelEffCartierDivisor.isAffine
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalRestrictedIntrinsicChartEquiv_change
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.quotientH0ToChartSections_factor
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.quotientH0ToChartSections_eq_intrinsic

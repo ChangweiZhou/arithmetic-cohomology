@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNBoundedFormSymmetry
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorBoundedFourierDefect_real_symmetric
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorBoundedFourierDefect_skewForm_zero

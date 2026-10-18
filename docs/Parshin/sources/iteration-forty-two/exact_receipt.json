@@ -1,0 +1,683 @@
+{
+  "title": "Parshin Experiment XLII -- finite-place certificate",
+  "scope": "exact odd-prime stable nodes and global field discrimination, NOT full Arakelov BMY",
+  "discriminant": {
+    "symmetric": "2^16*t^6*H5(t)*H8(t)^2",
+    "asymmetric": "2^17*3*t^6*H21(t)",
+    "H5": "512*t**5 - 64*t**3 + 144*t**2 - 52*t - 1",
+    "H8": "524288*t**8 + 32768*t**6 + 65536*t**5 + 9216*t**4 - 4608*t**3 - 1408*t**2 - 128*t - 3",
+    "H21": "461689330549653504*t**21 + 81757485618167808*t**18 - 8816983743135744*t**17 + 3343941277581312*t**15 - 436257008123904*t**14 - 221194305404928*t**13 + 38681280774144*t**12 - 3393309376512*t**11 - 6722974384128*t**10 - 314914111488*t**9 + 341090500608*t**8 + 60618571776*t**7 - 388104192*t**6 - 1144192256*t**5 - 141769728*t**4 - 8045632*t**3 - 228984*t**2 - 3058*t - 15"
+  },
+  "factors": {
+    "symmetric_p13": {
+      "H5": {
+        "3011": 1,
+        "63097": 1
+      },
+      "H8": {
+        "433": 1,
+        "988130667533": 1
+      }
+    },
+    "symmetric_p7": {
+      "H5": {
+        "8589923": 1
+      },
+      "H8": {
+        "17": 2,
+        "10475408477": 1
+      }
+    },
+    "asymmetric_p13": {
+      "H21": {
+        "599087": 1,
+        "190416709093346302639824391725607681": 1
+      }
+    }
+  },
+  "nodes": [
+    {
+      "p": 13,
+      "q": 3011,
+      "type": "fixed",
+      "valuation_of_factor": 1,
+      "u_root": 1337,
+      "reduced_second_derivative": 1003,
+      "parameter_derivative": 1401,
+      "hessian": 1554,
+      "node_count": 1,
+      "residue_rational": true
+    },
+    {
+      "p": 13,
+      "q": 63097,
+      "type": "fixed",
+      "valuation_of_factor": 1,
+      "u_root": 25510,
+      "reduced_second_derivative": 36223,
+      "parameter_derivative": 21078,
+      "hessian": 12481,
+      "node_count": 1,
+      "residue_rational": true
+    },
+    {
+      "p": 13,
+      "q": 433,
+      "type": "moving",
+      "valuation_of_factor": 1,
+      "u_root": 400,
+      "reduced_second_derivative": 161,
+      "parameter_derivative": 223,
+      "w": 28,
+      "w_legendre": -1,
+      "node_count": 2,
+      "residue_rational": false
+    },
+    {
+      "p": 13,
+      "q": 988130667533,
+      "type": "moving",
+      "valuation_of_factor": 1,
+      "u_root": 921335155446,
+      "reduced_second_derivative": 844625878304,
+      "parameter_derivative": 426034943230,
+      "w": 562203068857,
+      "w_legendre": -1,
+      "node_count": 2,
+      "residue_rational": false
+    },
+    {
+      "p": 7,
+      "q": 8589923,
+      "type": "fixed",
+      "valuation_of_factor": 1,
+      "u_root": 6505416,
+      "reduced_second_derivative": 3917111,
+      "parameter_derivative": 6139116,
+      "hessian": 3689959,
+      "node_count": 1,
+      "residue_rational": true
+    },
+    {
+      "p": 7,
+      "q": 10475408477,
+      "type": "moving",
+      "valuation_of_factor": 1,
+      "u_root": 2468525042,
+      "reduced_second_derivative": 5103000502,
+      "parameter_derivative": 1407999134,
+      "w": 1697539904,
+      "w_legendre": 1,
+      "node_count": 2,
+      "residue_rational": true
+    },
+    {
+      "p": 7,
+      "q": 17,
+      "type": "two conjugate A2 cusps",
+      "u": 12,
+      "w": 7,
+      "squareclass": -1,
+      "discriminant_valuation": 4
+    }
+  ],
+  "exceptional_polynomial_contacts": [
+    {
+      "p": 7,
+      "hits": {
+        "H8_repeat": "17"
+      }
+    },
+    {
+      "p": 29,
+      "hits": {
+        "H5_repeat": "7"
+      }
+    },
+    {
+      "p": 41,
+      "hits": {
+        "H8_repeat": "17"
+      }
+    },
+    {
+      "p": 43,
+      "hits": {
+        "H5_repeat": "833"
+      }
+    },
+    {
+      "p": 71,
+      "hits": {
+        "H5_repeat": "7"
+      }
+    },
+    {
+      "p": 109,
+      "hits": {
+        "H8_repeat": "17"
+      }
+    },
+    {
+      "p": 113,
+      "hits": {
+        "H5_repeat": "7"
+      }
+    },
+    {
+      "p": 127,
+      "hits": {
+        "H5_repeat": "7"
+      }
+    },
+    {
+      "p": 137,
+      "hits": {
+        "H5_repeat": "37"
+      }
+    },
+    {
+      "p": 179,
+      "hits": {
+        "H5_repeat": "17"
+      }
+    },
+    {
+      "p": 197,
+      "hits": {
+        "H5_repeat": "7"
+      }
+    },
+    {
+      "p": 211,
+      "hits": {
+        "H5_repeat": "259",
+        "H8_repeat": "17"
+      }
+    },
+    {
+      "p": 239,
+      "hits": {
+        "H5_repeat": "49"
+      }
+    }
+  ],
+  "higher_discriminants": {
+    "disc_H5": "-20296822676938293248",
+    "disc_H8": "-799965632439426913145732583414387174193546194187190272",
+    "resultant_H5_H8": "-1732091672791609250486068585894510592"
+  },
+  "number_fields": {
+    "K0": "Q(sqrt(5))",
+    "K1": "Q(sqrt(5),sqrt(13))",
+    "disc_K0": 5,
+    "disc_K1": 4225,
+    "odd_node_N0_approx": 101.83178919414833,
+    "odd_node_N1_approx": 94.13694112176371,
+    "field_d0_approx": 0.8047189562170501,
+    "field_d1_approx": 2.0871936349478184,
+    "weighted_cost0_approx": 308.7142434073132,
+    "weighted_cost1_approx": 290.75959790508244,
+    "weighted_saving_exact": "7*log(13)",
+    "weighted_saving_approx": 17.954645502230758
+  },
+  "random_cohort": [
+    {
+      "id": 1,
+      "quartic": "6*x**4 - 5*x**3*y + 4*x**2*y**2 - 7*x*y**3 - 3*y**2*z**2 + 2*x*z**3 + 6*y*z**3",
+      "raw_resultant": "1365144480639598911851083818074112",
+      "v_2_3_5": {
+        "2": 27,
+        "3": 10,
+        "5": 0
+      }
+    },
+    {
+      "id": 2,
+      "quartic": "-6*x**3*y + 9*x**3*z + 2*x*y**2*z + 8*y**3*z + 10*x**2*z**2 - 9*y**2*z**2 + x*z**3 - y*z**3",
+      "raw_resultant": "13020522261165134562749054976",
+      "v_2_3_5": {
+        "2": 31,
+        "3": 6,
+        "5": 0
+      }
+    },
+    {
+      "id": 3,
+      "quartic": "-4*x**4 + 6*x**3*y - 2*y**4 - 7*y**3*z + 5*x**2*z**2 - 4*y**2*z**2 - 3*y*z**3",
+      "raw_resultant": "135078371927701672564522745856",
+      "v_2_3_5": {
+        "2": 32,
+        "3": 2,
+        "5": 0
+      }
+    },
+    {
+      "id": 4,
+      "quartic": "6*x**3*y - 3*x**2*y**2 - 7*y**4 + 9*x**2*y*z - 3*x*y**2*z - 7*y**2*z**2 - 3*y*z**3 - 4*z**4",
+      "raw_resultant": "271814507807362237702625166360576",
+      "v_2_3_5": {
+        "2": 34,
+        "3": 20,
+        "5": 0
+      }
+    },
+    {
+      "id": 5,
+      "quartic": "-5*x**4 + 10*x*y**3 - 6*y**4 + 10*x*y**2*z + 3*y**3*z + 7*x**2*z**2 + 2*x*y*z**2 - 3*z**4",
+      "raw_resultant": "812388114083070928556693913600000",
+      "v_2_3_5": {
+        "2": 22,
+        "3": 3,
+        "5": 5
+      }
+    },
+    {
+      "id": 6,
+      "quartic": "8*y**4 - 9*x**3*z - 10*x**2*y*z - 3*y**3*z - 10*x**2*z**2 - 2*x*z**3 - y*z**3 - 6*z**4",
+      "raw_resultant": "72762190985552354833100337903009005568",
+      "v_2_3_5": {
+        "2": 29,
+        "3": 9,
+        "5": 0
+      }
+    }
+  ],
+  "pratt_certificates": {
+    "2": {
+      "factorization": {},
+      "witness": 1
+    },
+    "3": {
+      "factorization": {
+        "2": 1
+      },
+      "witness": 2
+    },
+    "5": {
+      "factorization": {
+        "2": 2
+      },
+      "witness": 2
+    },
+    "7": {
+      "factorization": {
+        "2": 1,
+        "3": 1
+      },
+      "witness": 3
+    },
+    "11": {
+      "factorization": {
+        "2": 1,
+        "5": 1
+      },
+      "witness": 2
+    },
+    "13": {
+      "factorization": {
+        "2": 2,
+        "3": 1
+      },
+      "witness": 2
+    },
+    "17": {
+      "factorization": {
+        "2": 4
+      },
+      "witness": 3
+    },
+    "19": {
+      "factorization": {
+        "2": 1,
+        "3": 2
+      },
+      "witness": 2
+    },
+    "23": {
+      "factorization": {
+        "2": 1,
+        "11": 1
+      },
+      "witness": 5
+    },
+    "29": {
+      "factorization": {
+        "2": 2,
+        "7": 1
+      },
+      "witness": 2
+    },
+    "31": {
+      "factorization": {
+        "2": 1,
+        "3": 1,
+        "5": 1
+      },
+      "witness": 3
+    },
+    "37": {
+      "factorization": {
+        "2": 2,
+        "3": 2
+      },
+      "witness": 2
+    },
+    "43": {
+      "factorization": {
+        "2": 1,
+        "3": 1,
+        "7": 1
+      },
+      "witness": 3
+    },
+    "47": {
+      "factorization": {
+        "2": 1,
+        "23": 1
+      },
+      "witness": 5
+    },
+    "53": {
+      "factorization": {
+        "2": 2,
+        "13": 1
+      },
+      "witness": 2
+    },
+    "59": {
+      "factorization": {
+        "2": 1,
+        "29": 1
+      },
+      "witness": 2
+    },
+    "113": {
+      "factorization": {
+        "2": 4,
+        "7": 1
+      },
+      "witness": 3
+    },
+    "139": {
+      "factorization": {
+        "2": 1,
+        "3": 1,
+        "23": 1
+      },
+      "witness": 2
+    },
+    "173": {
+      "factorization": {
+        "2": 2,
+        "43": 1
+      },
+      "witness": 2
+    },
+    "239": {
+      "factorization": {
+        "2": 1,
+        "7": 1,
+        "17": 1
+      },
+      "witness": 7
+    },
+    "251": {
+      "factorization": {
+        "2": 1,
+        "5": 3
+      },
+      "witness": 6
+    },
+    "313": {
+      "factorization": {
+        "2": 3,
+        "3": 1,
+        "13": 1
+      },
+      "witness": 10
+    },
+    "347": {
+      "factorization": {
+        "2": 1,
+        "173": 1
+      },
+      "witness": 2
+    },
+    "433": {
+      "factorization": {
+        "2": 4,
+        "3": 3
+      },
+      "witness": 5
+    },
+    "503": {
+      "factorization": {
+        "2": 1,
+        "251": 1
+      },
+      "witness": 5
+    },
+    "859": {
+      "factorization": {
+        "2": 1,
+        "3": 1,
+        "11": 1,
+        "13": 1
+      },
+      "witness": 2
+    },
+    "1451": {
+      "factorization": {
+        "2": 1,
+        "5": 2,
+        "29": 1
+      },
+      "witness": 2
+    },
+    "1583": {
+      "factorization": {
+        "2": 1,
+        "7": 1,
+        "113": 1
+      },
+      "witness": 5
+    },
+    "1879": {
+      "factorization": {
+        "2": 1,
+        "3": 1,
+        "313": 1
+      },
+      "witness": 6
+    },
+    "2081": {
+      "factorization": {
+        "2": 5,
+        "5": 1,
+        "13": 1
+      },
+      "witness": 3
+    },
+    "2689": {
+      "factorization": {
+        "2": 7,
+        "3": 1,
+        "7": 1
+      },
+      "witness": 19
+    },
+    "2903": {
+      "factorization": {
+        "2": 1,
+        "1451": 1
+      },
+      "witness": 5
+    },
+    "3011": {
+      "factorization": {
+        "2": 1,
+        "5": 1,
+        "7": 1,
+        "43": 1
+      },
+      "witness": 2
+    },
+    "3659": {
+      "factorization": {
+        "2": 1,
+        "31": 1,
+        "59": 1
+      },
+      "witness": 2
+    },
+    "5077": {
+      "factorization": {
+        "2": 2,
+        "3": 3,
+        "47": 1
+      },
+      "witness": 2
+    },
+    "7517": {
+      "factorization": {
+        "2": 2,
+        "1879": 1
+      },
+      "witness": 2
+    },
+    "17419": {
+      "factorization": {
+        "2": 1,
+        "3": 1,
+        "2903": 1
+      },
+      "witness": 3
+    },
+    "63097": {
+      "factorization": {
+        "2": 3,
+        "3": 1,
+        "11": 1,
+        "239": 1
+      },
+      "witness": 5
+    },
+    "489631": {
+      "factorization": {
+        "2": 1,
+        "3": 1,
+        "5": 1,
+        "19": 1,
+        "859": 1
+      },
+      "witness": 3
+    },
+    "599087": {
+      "factorization": {
+        "2": 1,
+        "59": 1,
+        "5077": 1
+      },
+      "witness": 5
+    },
+    "699217": {
+      "factorization": {
+        "2": 4,
+        "3": 1,
+        "7": 1,
+        "2081": 1
+      },
+      "witness": 23
+    },
+    "907433": {
+      "factorization": {
+        "2": 3,
+        "31": 1,
+        "3659": 1
+      },
+      "witness": 3
+    },
+    "1768313": {
+      "factorization": {
+        "2": 3,
+        "7": 2,
+        "13": 1,
+        "347": 1
+      },
+      "witness": 3
+    },
+    "1850033": {
+      "factorization": {
+        "2": 4,
+        "43": 1,
+        "2689": 1
+      },
+      "witness": 3
+    },
+    "5444599": {
+      "factorization": {
+        "2": 1,
+        "3": 1,
+        "907433": 1
+      },
+      "witness": 3
+    },
+    "8589923": {
+      "factorization": {
+        "2": 1,
+        "11": 1,
+        "53": 2,
+        "139": 1
+      },
+      "witness": 2
+    },
+    "10475408477": {
+      "factorization": {
+        "2": 2,
+        "13": 1,
+        "37": 1,
+        "5444599": 1
+      },
+      "witness": 2
+    },
+    "988130667533": {
+      "factorization": {
+        "2": 2,
+        "47": 1,
+        "7517": 1,
+        "699217": 1
+      },
+      "witness": 2
+    },
+    "18247534538254624633": {
+      "factorization": {
+        "2": 3,
+        "3": 1,
+        "31": 1,
+        "503": 1,
+        "1583": 1,
+        "17419": 1,
+        "1768313": 1
+      },
+      "witness": 5
+    },
+    "190416709093346302639824391725607681": {
+      "factorization": {
+        "2": 8,
+        "3": 2,
+        "5": 1,
+        "489631": 1,
+        "1850033": 1,
+        "18247534538254624633": 1
+      },
+      "witness": 7
+    }
+  },
+  "limitations": [
+    "wild dyadic stable model is not computed",
+    "archimedean Faltings delta and Arakelov canonical self-intersection are not computed",
+    "full original Parshin deficit is not certified",
+    "externally sourced random quartic reduction labels are discovery data only"
+  ]
+}

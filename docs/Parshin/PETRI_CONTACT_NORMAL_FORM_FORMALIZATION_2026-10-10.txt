@@ -1,0 +1,67 @@
+PETRI CONTACT NORMAL FORM — exact Lean scope
+
+Source archive: PETRI_CONTACT_NORMAL_FORM_20261010.zip, preserved byte-for-byte
+under sources/petri_contact_normal_form_20261010. All supplied SHA256SUMS
+match. The supplied finite SymPy regressions are provenance only; the new
+proofs quantify over all coefficients and all contact orders.
+
+New producers and constructions:
+
+1. DividedSections constructs scaling and reduction maps on an actual
+module F. Vanishing in F/(sF) is equivalent to existence of a division;
+regular scaling gives uniqueness. Torsion-free modules over a domain
+supply this regularity for nonzero s. No global sheaf reduction or
+cohomology/base-change is asserted by this module.
+
+2. SchurFactorization handles a general 4+2 block matrix [O B; C D],
+with an invertible O and arbitrary C. Vanishing of every Schur entry in
+R/(s) constructs L with D-C O^{-1}B=sL. Its determinant is then
+  det(O) s^2 det(L).
+The premise is vanishing on the entire Cartier quotient. Rank four
+at a single closed point is not substituted for that premise.
+
+3. Preparation derives residue order one from h0 in the maximal ideal
+and h1 a unit, over a complete local coefficient ring. Existing proved
+Weierstrass preparation constructs a monic degree-one polynomial, hence
+  h=u(w-phi),  phi in the maximal ideal, u a formal-series unit.
+This does not assume a prepared polynomial or a normal form. A further
+proved lemma places phi in any boundary ideal containing h0.
+Completeness is a named coefficient-ring condition, not a Petri conclusion.
+
+4. ContactArcs constructs actual substitution algebra homomorphisms
+  k[[s,tau,z1,z2,z3,z4]] -> k[[pi]],
+  s |-> pi^n, tau |-> a pi^m, zi |-> 0,
+for all n,m>0, over any field k. All formal series are included.
+For any formal unit u and a nonzero coefficient a, the pulled-back
+section u*s^2*tau has exact formal order 2n+m. Actual arc orders are
+unbounded at thickness one, and no real linear-in-thickness bound can
+hold uniformly for these formal-ring arcs.
+
+5. Cokernel constructs the six-coordinate map diag(I4,s,s*tau), an
+actual quotient equivalence with R/(s) x R/(s*tau), and its extended
+length 2 ord(s)+ord(tau) under the stated regularity conditions.
+
+6. ArcLengths proves ord(pi)=1 from the actual simple maximal-ideal
+quotient of k[[pi]]. The constructed normal-form cokernel consequently
+has exact finite length 2n+m for s=pi^n, tau=a*pi^m, for every n,m.
+This is a module-length theorem, not only a symbolic determinant identity.
+
+Not proved in this checkpoint:
+- actual miniversal stable genus-three family and its global Hodge lifts;
+- actual relative bicanonical principal-part and Wronskian comparison;
+- geometric production of the invertible ordinary block and boundary-wide
+  Schur vanishing, or transport of the constructed normal-form map to Petri;
+- the general six-variable formal coordinate automorphism tau=h(s,w,z);
+- actual smooth generic curve, nonhyperellipticity or algebraization of
+  the pulled-back geometric family;
+- any number-field inequality or global metric/height comparison.
+
+Thus the no-local-bound theorem is certified for the actual formal normal-
+form ring/maps. Its application to genuine stable curves still depends
+on the geometric producers listed above; it is not asserted unconditionally.
+No special genus-three modular-form theorem or Petri divisor formula is used.
+No new Input structure assumes any missing geometric result.
+
+Verification: companion focused-check.txt and verification.json. Recursive
+kernel/axiom audit, static source scan, source/config/compiler hash freeze;
+default producer budgets. No full-repository Lake build claimed.

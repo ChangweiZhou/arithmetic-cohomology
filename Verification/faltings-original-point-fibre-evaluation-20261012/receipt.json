@@ -1,0 +1,396 @@
+{
+  "schema": "faltings-original-point-fibre-evaluation-v1",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/faltings-branch",
+  "expected_parent": "03bcf3a5be313274fe8a596f32b2f50b6df65ace",
+  "created_utc": "2026-10-12T05:06:39.985246+00:00",
+  "scope": "Original sheaf-pullback fibre and canonical scalar coordinates; actual same-open frame transition; literal original scheme coefficient evaluation",
+  "source_checks": [
+    {
+      "path": "RequestProject/RelativeCanonical/GeometricComplexPointFibre.lean",
+      "sha256": "8da5a02cbb8838ea126a1399662935f525436d27d3243e2dcca2762ed2088fe7",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T04:41:26.457826+00:00",
+        "finished_at_utc": "2026-10-12T04:41:29.387903+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/RelativeCanonical/GeometricComplexPointFibre.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/RelativeCanonical/GeometricComplexPointFibre.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/RelativeCanonical/GeometricComplexPointFibre.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/RelativeCanonical/GeometricComplexPointFibre.lean": "8da5a02cbb8838ea126a1399662935f525436d27d3243e2dcca2762ed2088fe7"
+        },
+        "source_unchanged": true,
+        "seconds": 2.93,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4458556,
+          "VmSize": 4458556,
+          "VmHWM": 1709664,
+          "VmRSS": 1709664
+        },
+        "peak_child_rss_kb": 1716776
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean",
+          "sha256": "6f4caf5dbeca68d58e0373178f8aa05ae8bb70adeb683a7765bfc690b5f9f37d",
+          "bytes": 93216
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.ilean",
+          "sha256": "d4d86061894e76122126e1d864c50fe2734713139b0dd1fdaf7b734cc36b2a81",
+          "bytes": 13319
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean.private",
+          "sha256": "a44a30a24929e5edc4cd90f5616ddfa03469431eaba1790feb53cf56100f005d",
+          "bytes": 10424
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean.server",
+          "sha256": "507166b6996aac39c8e91a9c96e26b31e5459af90a2d3eb30f8aa9ada669ad1f",
+          "bytes": 5200
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/GeometricComplexPointFrameChange.lean",
+      "sha256": "c4c1a208a1d99551d1a8e831271b4d26c8def95cd8644a5a67409a57be449f30",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T04:46:51.536031+00:00",
+        "finished_at_utc": "2026-10-12T04:47:03.954123+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/RelativeCanonical/GeometricComplexPointFrameChange.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFrameChange.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFrameChange.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/RelativeCanonical/GeometricComplexPointFrameChange.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/RelativeCanonical/GeometricComplexPointFrameChange.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/RelativeCanonical/GeometricComplexPointFrameChange.lean": "c4c1a208a1d99551d1a8e831271b4d26c8def95cd8644a5a67409a57be449f30"
+        },
+        "source_unchanged": true,
+        "seconds": 12.418,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4458648,
+          "VmSize": 4458648,
+          "VmHWM": 1844616,
+          "VmRSS": 1844616
+        },
+        "peak_child_rss_kb": 1849008
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFrameChange.olean",
+          "sha256": "75d16a109eec923c7257367def55d48211e8da6a3572180453bbbaa0520ab53d",
+          "bytes": 215176
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFrameChange.ilean",
+          "sha256": "ad97b7c78d49ee7d9f27f8b64d62264e05431b3be6c96ab7898cb29de76b91fe",
+          "bytes": 11771
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFrameChange.olean.private",
+          "sha256": "446d86501fd28ab425570270b0354f16513174831f0f03314b1169c370a4e7fe",
+          "bytes": 97176
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFrameChange.olean.server",
+          "sha256": "2528e418116760534583aa0eaa870167891c9675cf1026fae90f869b11bfcf74",
+          "bytes": 4512
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/PullbackUnitEndomorphism.lean",
+      "sha256": "30e9a5fafa6ba6f5bb2cbe48d8363ccc179de639c9d6d347d9ce1f6a9e8fdb91",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T04:36:16.635172+00:00",
+        "finished_at_utc": "2026-10-12T04:36:19.916101+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.lean": "30e9a5fafa6ba6f5bb2cbe48d8363ccc179de639c9d6d347d9ce1f6a9e8fdb91"
+        },
+        "source_unchanged": true,
+        "seconds": 3.281,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4369240,
+          "VmSize": 4369240,
+          "VmHWM": 1634552,
+          "VmRSS": 1634552
+        },
+        "peak_child_rss_kb": 1641648
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.olean",
+          "sha256": "8d2cec01e81a65724b0d8370695f31cd73deea46b785b6aebd3503353e3631e7",
+          "bytes": 116584
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.ilean",
+          "sha256": "66fbcfb464c4b887c224c8b8956ac113cec04f750bec75cfc144bb63bd3f9c99",
+          "bytes": 10344
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.olean.private",
+          "sha256": "5a61e3e580640a080bc67f175878af12abe31e5a5e1b0ea5af59b19a17ad7453",
+          "bytes": 67592
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.olean.server",
+          "sha256": "43228ef13f93c5ac1892dbe7f7bdd1a68affe9572454b02edbba4618b94735e0",
+          "bytes": 4552
+        }
+      ]
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.lean",
+      "sha256": "2183440ac90247528661176f4111c9904667e702726f8d2da807b6d033d4bd5f",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T05:04:19.378898+00:00",
+        "finished_at_utc": "2026-10-12T05:04:23.282573+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.lean": "2183440ac90247528661176f4111c9904667e702726f8d2da807b6d033d4bd5f"
+        },
+        "source_unchanged": true,
+        "seconds": 3.904,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4458764,
+          "VmSize": 4458764,
+          "VmHWM": 1735744,
+          "VmRSS": 1735744
+        },
+        "peak_child_rss_kb": 1741764
+      },
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.olean",
+          "sha256": "4372f1beb0f9e3e08c5e9fbf622e7eeb11f11e14bfde7345cc6cd1d8e1ffc743",
+          "bytes": 112176
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.ilean",
+          "sha256": "c21f5f65ddd49202de223670e9dd526f236280a8df9a2a987d63311cd4c6109b",
+          "bytes": 15519
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.olean.private",
+          "sha256": "347c6005ac2a6a5e4dc22b961b96c49ae54c62bec08b6a18b5abdad4d6af1569",
+          "bytes": 44408
+        },
+        {
+          "path": ".lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.olean.server",
+          "sha256": "4e0bd86990517a2700883ff25da850ac2d1c048531d669a68650706f577ca165",
+          "bytes": 4728
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "source": "Verification/GeometricComplexPointEvaluationAudit.lean",
+    "sha256": "758198bcead657fe553c710f86c512d83acdbe393a1748c62486c83294c4e025",
+    "compiler_receipt": {
+      "started_at_utc": "2026-10-12T05:04:24.820025+00:00",
+      "finished_at_utc": "2026-10-12T05:04:46.039246+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/GeometricComplexPointEvaluationAudit.lean"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/Verification/GeometricComplexPointEvaluationAudit.lean": "758198bcead657fe553c710f86c512d83acdbe393a1748c62486c83294c4e025"
+      },
+      "source_unchanged": true,
+      "seconds": 21.219,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5311380,
+        "VmSize": 5311380,
+        "VmHWM": 3234068,
+        "VmRSS": 3234068
+      },
+      "peak_child_rss_kb": 3233776
+    },
+    "log_sha256": "00797ddee24f6c70c7a05fd78dcd273a58305962817519d790b714ac65ce5a8b",
+    "reports": [
+      {
+        "declaration": "ArithCoh.RelativeCanonical.pointPullbackFrameIso",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.RelativeCanonical.geometricComplexPointFibreCoordinates_injective",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.RelativeCanonical.pointPullbackFrameIso_change",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.RelativeCanonical.geometricComplexPointFrameTransition_apply",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.RelativeCanonical.geometricComplexPointFrameTransition_ne_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.RelativeCanonical.pullbackUnitEndomorphism_square",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.RelativeCanonical.pullbackUnitEndomorphism_apply_map",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.RelativeCanonical.pullbackUnitEndomorphism_apply_one",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.RelativeCanonical.geometricComplexUnitFibreIso_inv_apply",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.RelativeCanonical.geometricComplexUnitFibreIso_hom_apply",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.RelativeCanonical.geometricComplexUnitEndomorphismScalar_eq",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.RelativeCanonical.geometricComplexUnitEndomorphismScalar_pullback",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  "limits": {
+    "seconds_per_file": 180,
+    "address_space_mib": 6500,
+    "compiler_threads": 1
+  },
+  "reuse_project_input": {
+    "path": "RequestProject/RelativeCanonical/PullbackUnit.lean",
+    "sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a"
+  },
+  "full_branch_build_passed": false,
+  "not_yet_claimed": [
+    "Original Cartier equation to local sheaf-frame specialization",
+    "Cross-open compatibility of these coordinates",
+    "Green fibre norm descent",
+    "Original determinant insertion isometry",
+    "Any complete paper theorem"
+  ],
+  "draft_header_note": "Retained source headers describe the pre-check preparation stage; the exact source-bound successful checks and twelve recursive reports in this receipt supersede that historical status."
+}

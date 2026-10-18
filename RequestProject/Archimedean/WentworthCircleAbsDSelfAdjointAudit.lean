@@ -1,0 +1,8 @@
+
+import RequestProject.Archimedean.WentworthCircleAbsDSelfAdjoint
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDPartial_formalSelfAdjoint
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDPartial_isSelfAdjoint
+#print axioms ArithCoh.Archimedean.WentworthCircle.absDPartial_adjoint_eq

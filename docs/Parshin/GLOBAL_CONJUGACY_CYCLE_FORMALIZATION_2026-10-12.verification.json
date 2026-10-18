@@ -1,0 +1,123 @@
+{
+  "status": "verified_focused_formalization",
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "proof_modules": 7,
+  "lean_files_including_umbrella_and_audit": 9,
+  "named_theorem_count": 85,
+  "named_theorem_counts": {
+    "RequestProject/Parshin/GlobalConjugacy/ActualReconstruction.lean": 2,
+    "RequestProject/Parshin/GlobalConjugacy/CanonicalCycleAlgebra.lean": 24,
+    "RequestProject/Parshin/GlobalConjugacy/ConductorBudget.lean": 7,
+    "RequestProject/Parshin/GlobalConjugacy/QuadraticConjugacy.lean": 6,
+    "RequestProject/Parshin/GlobalConjugacy/RawScalar.lean": 20,
+    "RequestProject/Parshin/GlobalConjugacy/SourceAutomorphism.lean": 7,
+    "RequestProject/Parshin/GlobalConjugacy/SourceSymmetry.lean": 19
+  },
+  "audited_declarations": 311,
+  "audited_theorems_with_auxiliaries": 252,
+  "recursive_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "kernel_audit_passed": true,
+  "exact_checks": 60,
+  "archive_hashes_verified": 13,
+  "generator_reproduces_byte_for_byte": true,
+  "python_scripts_compile": true,
+  "focused_compilation": {
+    "source": {
+      "exit_code": 0,
+      "path": "docs/Parshin/sources/global_conjugacy_cycle_20261012/source_compile.log"
+    },
+    "automorphism": {
+      "exit_code": 0,
+      "path": "docs/Parshin/sources/global_conjugacy_cycle_20261012/automorphism_compile.log"
+    },
+    "raw": {
+      "exit_code": 0,
+      "path": "docs/Parshin/sources/global_conjugacy_cycle_20261012/raw_compile.log"
+    },
+    "quadratic": {
+      "exit_code": 0,
+      "path": "docs/Parshin/sources/global_conjugacy_cycle_20261012/quadratic_compile.log"
+    },
+    "conductor": {
+      "exit_code": 0,
+      "path": "docs/Parshin/sources/global_conjugacy_cycle_20261012/conductor_compile.log"
+    },
+    "cycle": {
+      "exit_code": 0,
+      "path": "docs/Parshin/sources/global_conjugacy_cycle_20261012/cycle_compile.log"
+    },
+    "actual": {
+      "exit_code": 0,
+      "path": "docs/Parshin/sources/global_conjugacy_cycle_20261012/actual_compile.log"
+    },
+    "umbrella": {
+      "exit_code": 0,
+      "path": "docs/Parshin/sources/global_conjugacy_cycle_20261012/umbrella_compile.log"
+    }
+  },
+  "full_repository_build_run": false,
+  "input_archive_sha256": "f616089e021241c38d2a80a0d9f2166816cbf8d52a5610e3ae5c8ad38626fe3b",
+  "source_note_sha256": "259f3af1417acc2aea3bf7b85954f2ab1e98739b48f54945876cdaca0ffbe917",
+  "mathematical_sources_not_additional_instructions": true,
+  "external_inputs": [
+    "Concrete Q(i) coefficient-field realization and degree facts; source/quad irreducibility (source irreducibility and charts independently checked by exact computer algebra)",
+    "Factored-inventory identification with full raw HSS formula is exact computer algebra, not a Lean theorem",
+    "Local character conductor laws and conductor-discriminant theorem; prior degree96 field inventory",
+    "Deninger--Murre Chow realization, polarized maps, Poincare and projection-formula identities"
+  ],
+  "not_claimed": [
+    "Actual Chow category implemented in Lean",
+    "Primitive NS divisor constructed",
+    "Equality of actual source and target curves/cycles",
+    "Regulator height upper bound",
+    "Complete BMY score",
+    "New maximal-order computation"
+  ],
+  "dependency_sha256": {
+    "scripts/genus3_gluing_formula.py": "d43d75ad5284ea12778aa0f3bf60c0d2bdef5eb2b971e7a9ceef6d2db2ed97b1",
+    "RequestProject/Parshin/Bidirectional.lean": "07b8406d8b51913dade977d9b1f4732d1f0fda931d5dae550f541cf7233e52db"
+  },
+  "sha256": {
+    "RequestProject/Parshin/GlobalConjugacy/ActualReconstruction.lean": "d4c1a0696a33efcfa7f75cb13537940ac2445311c73cbda170e55dc5004b952b",
+    "RequestProject/Parshin/GlobalConjugacy/CanonicalCycleAlgebra.lean": "82f61cce6761fcb5726e622ad15ae33ade10218c73cb144e32f183461a712de9",
+    "RequestProject/Parshin/GlobalConjugacy/ConductorBudget.lean": "979e3dc70f51753bfdda4bf576043f519de2eb186fd26a81e1594e88a8e38fc3",
+    "RequestProject/Parshin/GlobalConjugacy/QuadraticConjugacy.lean": "ab506ef3972951df77aba69654be3154a684b860869ffc9f593e65814ba17bd9",
+    "RequestProject/Parshin/GlobalConjugacy/RawScalar.lean": "22073a6b6ee2af3f6c93a37712ac97fa27b7e1a1e1eaf22f390baf887ba2c61c",
+    "RequestProject/Parshin/GlobalConjugacy/SourceAutomorphism.lean": "719c09d91bd4b796f1c7e226d45ec4aad3fffe417f1de197e064bfa64b970f67",
+    "RequestProject/Parshin/GlobalConjugacy/SourceSymmetry.lean": "dac6f578a8d3d4c3983389b195a110d9e6c4417fa7cc8310dd8502a010c4a191",
+    "RequestProject/Parshin/GlobalConjugacy.lean": "4a7f878d4b96cdba35df04598a00bea589ae89b36d0e05b257e04456e9c0e9e0",
+    "RequestProject/Parshin/GlobalConjugacy/KernelAudit.lean": "2bed8346b7eac54e53a5269016fae24ae0e1220135da2627897bcf7dd850a7a0",
+    "scripts/check_global_conjugacy_cycle.py": "4b1438bb1a687dbf2e8d2772435434c1726b6745455c9d229cdce8b9396dd2c9",
+    "scripts/generate_global_conjugacy.py": "7a0b72a9f341d9132b5661b49e6ea5ff688d9665438e4dc69500cbb04eb6c113",
+    "docs/Parshin/GLOBAL_CONJUGACY_CYCLE_FORMALIZATION_2026-10-12.txt": "c946d4b005c30d97cf3d395c63f19ffe9cb9576cce8d76da57280756f309b36a",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/actual_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/attachment/README.txt": "72eaec67e93b03ac18edffda3777678e4fecc3cb33fe72230d79f8ab1ebeb76b",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/attachment/RESEARCH_NOTE.md": "259f3af1417acc2aea3bf7b85954f2ab1e98739b48f54945876cdaca0ffbe917",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/attachment/SHA256.json": "cfa9fa9c5e6f341b2da43d0b52b08a2fcbab7a3cd6c322a632fcc08087b56df9",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/attachment/check_conjugacy.py": "17f99aedb4b1e30bd985415bf5ad4d21fe72fd6e8a3f21d0b05edeb65498e32e",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/attachment/check_cycle_algebra.py": "80108a7d146b29495ae097e9ba06a9d85bcb56473a02d0a84499fe783a19303d",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/attachment/conjugacy.log": "a80f7d2891cf9c47b0c9d1369d996a5aa212e8f0b2a0ab62f1b539ae28d34bc4",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/attachment/conjugacy_results.json": "610679a8eb7c9abb393682cfaa1812b6461a1fda93cb4f521fc65ad994e45e36",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/attachment/cycle_algebra.log": "184c0d9f23cfcf16fe3ff13fd11c17a731f1d8c499990b5c77db539f8dba5682",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/attachment/cycle_algebra_results.json": "b346394f5f3ca506e9612bd76efc07c922ceb0212e1c04a5bcf4b630bf1f17d1",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/attachment/gluing_formula.py": "05c4bdf9c5b11d2895e0a81ffccc08288ee7527371d75dc16b472200f4f8e29c",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/attachment/inputs/gluing_variants.json": "2582ba862b85e533b1cd4355a34ea136d8bb9c36bb3048e03d06c4139199a7b9",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/attachment/raw_conjugacy.log": "bc0222837c9c57ffa085208459975bb6b00b481bf8bc82a87a76afbf344797ce",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/attachment/raw_conjugacy.py": "68ca120349cc8ed4983f0e5cc586e2b0abeb18552a2a66437af83fb99f0fa5bc",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/attachment/raw_conjugacy_results.json": "d7336e7fddac81b0324228a82a9c5552afce14ace7b6c87eb99282d53228fd19",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/automorphism_compile.log": "651946b55d5bb9352a42efb174b87759995f8c69690153cc01ee1edcafba1e9e",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/conductor_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/cycle_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/exact_checks.json": "b86a224fd257f68d1d392026a70d00dd8e7d3864276a08fad497336f246b5cc5",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/exact_checks.log": "b86a224fd257f68d1d392026a70d00dd8e7d3864276a08fad497336f246b5cc5",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/kernel_audit.log": "0829349657d8bcba49426c058c7f5d2e96b267a5e3f0cb6a0ee0faa875971d3f",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/quadratic_compile.log": "0254f6280c77a1b4412937f900267a61d7d9fb7a230fbd3a81fd7935ba1af94c",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/raw_compile.log": "1317f2bb8b33badc71022fc21b2f896dcb377ab92df55abf2a8f747e2136f8a4",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/source_compile.log": "44234f9b378d2c75d104466727c1cc13094a4c90d2f851c7c3531090bca9ba71",
+    "docs/Parshin/sources/global_conjugacy_cycle_20261012/umbrella_compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

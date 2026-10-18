@@ -1,0 +1,62 @@
+import RequestProject.Archimedean.ComplexFibreOriginalPoleDatum
+import RequestProject.RelativeCanonical.CartierGeometricPointDualGreenMetric
+import RequestProject.RelativeCanonical.CartierCanonicalDualAtPole
+
+/-! The dual of the actual original point ideal carries its regularized
+positive Hermitian core at the original pole itself. The chart, equation,
+regularity, point containment and positive coefficient all come from the
+original smooth curve. The regular part is specialized to Green separately. -/
+noncomputable section
+set_option autoImplicit false
+open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
+open AlgebraicGeometry.Scheme.Modules
+open ArithCoh.Curves ArithCoh.RelativeCanonical
+namespace ArithCoh.Archimedean
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+
+/-- The carrier is the original point pullback of O(p), with no
+identification of a separately selected scalar fibre supplied as data. -/
+def complexFibreOriginalDualPoleHermitianFromCurve
+    (p : ComplexRationalPoint C σ) (R : ℂ → ℂ) :
+    InnerProductSpace.Core ℂ
+      (GeometricComplexPointFibre (dual p.val.ker.toModules) p.val) :=
+  let d := complexFibreOriginalPoleDatum C σ hSmooth p
+  let W := (complexFibre C σ).basicOpen d.a
+  let i := (complexFibre C σ).basicOpen_le d.a
+  cartierGeometricPointDualHermitianCore p.val.ker
+    (complexFibrePrincipalCartierOpen C σ hSmooth p W d.a rfl)
+    d.equation d.regular d.ideal_eq p.val
+    (complexFibreOriginalPole_principal_range C σ hSmooth p W i d.a rfl d.r d.zero_mem)
+    (chartCartierGreenNormCoefficient R
+      (dslope (fun z => complexFibrePrincipalChartEvaluationAlgHom C σ hSmooth p
+        W i d.a rfl d.r z d.equation) 0) 0)
+    (complexFibreOriginalPole_normCoefficient_pos C σ hSmooth p
+      W i d.a rfl d.r d.zero_mem d.equation d.ideal_eq R)
+
+/-- The original canonical section is the zero vector at the pole. Its
+vanishing is a consequence of the literal original kernel ideal. -/
+theorem complexFibreOriginalDualPoleCanonical_zero
+    (p : ComplexRationalPoint C σ) :
+    cartierCanonicalDualPoint p.val.ker p.val = 0 := by
+  let d := complexFibreOriginalPoleDatum C σ hSmooth p
+  let W := (complexFibre C σ).basicOpen d.a
+  let i := (complexFibre C σ).basicOpen_le d.a
+  exact cartierCanonicalDualPoint_at_pole p.val
+    (complexFibrePrincipalCartierOpen C σ hSmooth p W d.a rfl)
+    d.equation d.regular d.ideal_eq
+    (complexFibreOriginalPole_principal_range C σ hSmooth p W i d.a rfl d.r d.zero_mem)
+
+/-- The positive pole metric gives the original canonical section length
+zero; it does not obtain vanishing by assigning a degenerate fibre norm. -/
+theorem complexFibreOriginalDualPoleHermitian_canonical_norm
+    (p : ComplexRationalPoint C σ) (R : ℂ → ℂ) :
+    letI := complexFibreOriginalDualPoleHermitianFromCurve C σ hSmooth p R
+    letI : NormedAddCommGroup
+        (GeometricComplexPointFibre (dual p.val.ker.toModules) p.val) :=
+      InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℂ)
+    ‖cartierCanonicalDualPoint p.val.ker p.val‖ = 0 := by
+  rw [complexFibreOriginalDualPoleCanonical_zero, norm_zero]
+
+end ArithCoh.Archimedean

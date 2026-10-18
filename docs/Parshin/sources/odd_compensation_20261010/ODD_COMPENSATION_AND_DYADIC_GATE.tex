@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.07in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\PP}{\mathbf P}
+\title{Odd-Prime Compensation on the Double-Conic Pencil\\
+\large Exact Stable-Place Geometry, a Sharp Finite Bound, and the Dyadic Lattice Gate}
+\author{Mathematical iteration and audit note}
+\date{10 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The primitive genus-three Petri contact cannot be bounded by boundary thickness
+prime by prime, as shown by the geometric witnesses in the supplied note.
+For the rational double-conic pencil we instead prove an exact computation at
+all odd places after an explicit at-most-quadratic extension and obtain the
+sharp global odd finite-place bound
+\(H_{\mathrm{odd}}\leq D_{0,\mathrm{odd}}/4\).
+We also exhibit the nonreduced nature of the naive dyadic models and give
+an exact lattice-determinant formula that isolates the remaining dyadic
+correction, including the cancellation of an unbounded elementary term.
+These are paper-level proofs and symbolic regression checks, \emph{not}
+Lean verification or a global arithmetic BMY inequality.
+\end{abstract}
+
+\section{Statement and conventions}
+Fix coprime nonzero integers \(u,v\), put
+\[
+ a=\frac uv,\qquad Q=4u^4-v^4,\qquad
+ C_a:\quad (XZ-Y^2)^2=a^2(X^4+Z^4)\subset\PP^2_{\QQ}.
+\]
+Since \(4a^4\neq1\) for rational \(a\neq0\), the generic curve is a smooth
+nonhyperelliptic plane quartic of genus three. Write
+\(m_{\mathrm{odd}}=|m|/2^{v_2(m)}\) for any nonzero integer \(m\).
+All arithmetic local degrees below are normalized by the number-field degree.
+Thus an ordinary node of thickness \(n\) at a rational odd prime contributes
+\(n\log p\) to the corresponding \(\Delta_0\)-degree; after extension both
+thickness and residue-degree weights are accounted for.
+The primitive Petri contribution is
+\(H=\operatorname{Ind}-2D_1\), and \(D_0\) is the nonseparating boundary degree.
+
+\begin{theorem}[Actual odd stable-place formula and compensation]\label{thm:odd}
+Let \(K=\QQ(\sqrt{v/u})\). At every odd place over \(K\), the curve \(C_a\)
+has a stable model. More precisely, after normalizing the local contributions,
+\[
+ \boxed{H_{\mathrm{odd}}=\log u_{\mathrm{odd}},\qquad
+ D_{0,\mathrm{odd}}=2\log Q_{\mathrm{odd}},\qquad D_{1,\mathrm{odd}}=0.}
+ \tag{1}
+\]
+These formulas are preserved after any further finite extension, including
+one required to achieve stable reduction at places above \(2\). Moreover,
+\[
+ \boxed{H_{\mathrm{odd}}\leq \frac14D_{0,\mathrm{odd}},\qquad
+ H_{\mathrm{odd}}-2D_{0,\mathrm{odd}}
+ \leq-\frac74D_{0,\mathrm{odd}}.}\tag{2}
+\]
+The coefficient \(1/4\) is asymptotically sharp on this pencil.
+\end{theorem}
+
+\section{Geometric proof of the odd-place formula}
+The supplied binary-quartic note establishes, via the two monic equations,
+the finite locally free covering of \(\PP^1\), the actual global-section
+lattices, the relative dualizing isomorphism \(\omega\simeq\OO(1)\), and
+\[
+ \coker\bigl(\Sym^2H^0(\omega)\longrightarrow H^0(\omega^2)\bigr)
+ \simeq R/(a)\tag{3}
+\]
+for the weighted model
+\[
+ \mathcal C_{\mathrm{wt}}=
+ \Proj\!\frac{R[X,Z,U,Y]}
+ {(U^2-X^4-Z^4,\ Y^2-XZ+aU)},\qquad
+ \deg(X,Y,Z,U)=(1,1,1,2).
+\]
+For completeness the crucial module identity is
+\[
+ R[X,Z,U,Y]/(\cdots)=R[X,Z]\oplus R[X,Z]Y
+ \oplus R[X,Z]U\oplus R[X,Z]YU.
+\]
+It computes the actual section modules on the two Proj charts, not merely
+abstract graded pieces. It is not, by itself, a statement of stable reduction.
+
+\begin{lemma}[Odd local classification]\label{lem:local}
+For any odd rational prime \(p\) the following exhaustive cases hold:
+\begin{center}
+\begin{tabular}{@{}p{.17\linewidth}p{.56\linewidth}p{.19\linewidth}@{}}
+\toprule
+Condition & stable special fibre & nonzero local term (normalized)\\
+\midrule
+\(p\mid u\) & smooth hyperelliptic weighted fibre & \(H_p=v_p(u)\log p\)\\
+\(p\mid Q\) & two nonseparating nodes of thickness \(v_p(Q)\) & \(D_{0,p}=2v_p(Q)\log p\)\\
+\(p\mid v\) & smooth quartic after adjoining \(\sqrt{v/u}\) & none\\
+otherwise & smooth plane quartic & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+At every odd place \(D_{1,p}=0\).
+\end{lemma}
+\begin{proof}
+If \(p\mid u\), then \(a\in p\ZZ_p\), and the special weighted fibre has
+\(XZ=Y^2\) and \(U^2=X^4+Z^4\). On the \(X=1\) chart it becomes
+\(t^2=1+y^8\). Its two partial derivatives \(2t\) and \(-8y^7\)
+cannot simultaneously vanish on the curve in odd characteristic; the
+\(Z=1\) chart handles infinity. This smooth genus-three fibre has ample
+relative dualizing sheaf. Thus the weighted model is stable, and (3) gives
+\(\operatorname{Ind}_p=v_p(a)=v_p(u)\), with no boundary component.
+
+Suppose \(p\mid Q\). As \((u,v)=1\), for odd \(p\) both \(u,v\) are units.
+On \(X=1\) write
+\[
+ F(y,z)=(z-y^2)^2-a^2(1+z^4).
+\]
+Since \(F_y=-4y(z-y^2)\), the equations \(F=F_y=F_z=0\) force
+\(y=0\): the other possibility \(z=y^2\) forces \(z=0\) from \(F_z\)
+and then contradicts \(F=0\). The remaining critical condition is
+\(z=z_0\), \(z_0^2=(2a^2)^{-1}\). Both signs of \(z_0\) are defined
+after an unramified quadratic residue extension if necessary. At either
+critical point,
+\[
+ F(0,z_0)=-\frac{4a^4-1}{4a^2},\qquad
+ \left(F_{yy},F_{zz},F_{yz}\right)=(-4z_0,-4,0).
+\]
+The Hessian determinant \(16z_0\) is a unit at every odd \(p\),
+\emph{including \(p=3\)}. The formal critical-coordinate change and
+completion of squares (division only by \(2\) and units) give
+\(rs=(4a^4-1)\cdot\mathrm{unit}\). Since \(v_p(v)=0\), the thickness
+of each node is \(v_p(Q)\). On \(X=0\) the special plane equation is
+\(Y^4-a^2Z^4\), so \(F_Y=4Y^3\), \(F_Z=-4a^2Z^3\) exclude further
+projective singular points. The curve has exactly two distinct geometric
+ordinary nodes. It is integral: if a plane quartic were reducible, a
+nontrivial decomposition of degrees \(d\) and \(4-d\) would have at least
+\(d(4-d)\geq3\) intersections by B\'ezout; with only two ordinary nodes
+and no other singularities that is impossible. Its dualizing sheaf
+\(\OO(1)\) is ample, so this nodal plane quartic is stable; both nodes
+are nonseparating. Degree-two canonical multiplication in a plane quartic
+is an integral isomorphism (its equation first appears in degree four),
+so its Petri contribution is zero.
+
+If \(p\mid v\), let \(b=v/u\in p\ZZ_p\) and adjoin \(s\) with \(s^2=b\).
+On the generic fibre change coordinates to \(T=sY\), obtaining
+\[
+ (bXZ-T^2)^2=X^4+Z^4.\tag{4}
+\]
+Modulo the uniformizer this is \(T^4=X^4+Z^4\), smooth because
+\(4T^3,-4X^3,-4Z^3\) do not vanish simultaneously in projective
+space in odd characteristic. The model is a smooth plane quartic, stable
+with Petri an isomorphism. Adjoining \(s\) is in general necessary and
+has degree at most two, so no stable model over the unextended original
+\(\QQ_p\) is asserted in this case.
+
+If \(p\nmid uvQ\), \(a\) is a unit and the preceding Jacobian calculation
+proves that the plane model is smooth. Finally \(\gcd(u,Q)=1\), and an odd
+prime dividing \(v\) cannot divide \(Q\). The cases are disjoint.
+The one global quadratic extension \(K=\QQ(\sqrt{v/u})\) works for every
+odd denominator prime simultaneously. In each further extension, both
+local index lengths and node thicknesses scale by ramification indices,
+while the weighted sum of local degrees divides by the global extension
+degree. Thus the normalized contributions are exactly those listed.
+\end{proof}
+
+Summing the contributions in Lemma~\ref{lem:local} gives (1).
+The prime \(2\) has deliberately not been included in this classification.
+
+\section{Proof of compensation and the sharp Pell sequence}
+\begin{lemma}[Odd-part factorization]\label{lem:oddpart}
+For coprime nonzero \(u,v\), the integer \(Q=4u^4-v^4\neq0\) satisfies
+\[
+ \boxed{Q_{\mathrm{odd}}\geq u^2\geq u_{\mathrm{odd}}^2.}\tag{5}
+\]
+If \(M=\max(2|u|,|v|)\), then also
+\[
+ \boxed{Q_{\mathrm{odd}}\geq M^2/4.}\tag{6}
+\]
+\end{lemma}
+\begin{proof}
+If \(v\) is odd, then \(Q\) is odd, and
+\[
+ Q_{\mathrm{odd}}=|2u^2-v^2|(2u^2+v^2)\geq2u^2+v^2.
+\]
+The first factor is a nonzero odd integer. This is at least \(u^2\)
+and at least \(\max(2|u|,|v|)^2/2\).
+If \(v\) is even, \(u\) is odd. Write \(v=2w\); then
+\[
+ Q=4(u^2-2w^2)(u^2+2w^2),\qquad
+ Q_{\mathrm{odd}}=|u^2-2w^2|(u^2+2w^2)
+ \geq u^2+2w^2.
+\]
+The first factor is again a nonzero odd integer, so \(v_2(Q)=2\)
+exactly. The lower bound is at least \(u^2\) and at least \(M^2/4\).
+\end{proof}
+
+Taking logarithms in (5), and using (1), gives
+\(H_{\mathrm{odd}}=\log u_{\mathrm{odd}}
+\leq\frac12\log Q_{\mathrm{odd}}
+=\frac14D_{0,\mathrm{odd}}\), completing the inequality in
+Theorem~\ref{thm:odd}. The height-sized form (6) also gives
+\[
+ \boxed{D_{0,\mathrm{odd}}\geq4\log M-4\log2.}\tag{7}
+\]
+This statement concerns an explicit polynomial height \(M\), not the
+Faltings metric on \(\lambda\).
+
+\begin{lemma}[Sharpness]\label{lem:pell}
+There exist infinitely many coprime pairs \((u,v)\) satisfying
+\[\frac{H_{\mathrm{odd}}}{D_{0,\mathrm{odd}}}\longrightarrow\frac14.\]
+\end{lemma}
+\begin{proof}
+Set \((u_0,v_0)=(1,2)\) and iterate
+\[
+ u_{n+1}=3u_n+2v_n,\qquad v_{n+1}=4u_n+3v_n.
+\]
+Multiplication by \(3+2\sqrt2\) preserves
+\(v_n^2-2u_n^2=2\), and produces odd \(u_n\), even \(v_n\) with
+\(u_n\to\infty\). A common divisor divides \(2\), hence coprimality
+follows from \(u_n\) being odd. Direct factorization gives
+\[
+ Q_n=-4(2u_n^2+1),\quad
+ H_{\mathrm{odd}}=\log u_n,\quad
+ D_{0,\mathrm{odd}}=2\log(2u_n^2+1),
+\]
+so the ratio tends to \(1/4\). Also \(M=2u_n\) eventually, making the
+leading coefficient 4 in (7) asymptotically sharp.
+\end{proof}
+
+\section{The corrected logarithmic ledger}
+The previous note defined
+\[
+ J=\log\max\left(1,\frac{|v|}{2|u|}\right),\quad
+ M=\max(2|u|,|v|),\quad
+ \Lambda_\infty=\log\frac{M^4}{|Q|},
+\]
+and
+\[
+ B_2=-\log2-v_2(u)\log2+\tfrac14v_2(Q)\log2.
+\]
+An additional exact simplification is
+\[
+ \boxed{\frac14\Lambda_\infty-J
+ =\log(2|u|)-\frac14\log|Q|.}\tag{8}
+\]
+Indeed \(J=\log(M/(2|u|))\). Combining (8) with the definition of
+\(B_2\) yields, without analytic estimates,
+\[
+ \frac14\Lambda_\infty-J+B_2
+  =H_{\mathrm{odd}}-\frac18D_{0,\mathrm{odd}}
+  \leq\frac18D_{0,\mathrm{odd}}.\tag{9}
+\]
+Therefore it is unnecessarily strong to try to bound
+\(\Lambda_\infty/4\) by \(2\delta+L\) \emph{separately} on this pencil.
+The odd-prime boundary already carries sufficient arithmetic
+compensation, with the explicit margin (2).
+
+Note also the exact two-case formula
+\[
+ \boxed{B_2=
+ \begin{cases}
+ -(1+v_2(u))\log2,&v\text{ odd},\\
+ -\frac12\log2,&v\text{ even}.
+ \end{cases}}\tag{10}
+\]
+In particular \(B_2\) is bounded \emph{above} but not in absolute value:
+\(u=2^k,v=1\) makes it tend to \(-\infty\).
+
+\section{The dyadic model is nonreduced; the exact lattice gate}
+\begin{lemma}[Why the naive models do not compute the stable dyadic index]
+\label{lem:nonreduced}
+For integral \(a\in\ZZ_2\), the weighted model above has a nonreduced
+special fibre. If \(v\) is even, the infinity plane-quartic model (4)
+after adjoining \(\sqrt b\) also has a nonreduced special fibre.
+\end{lemma}
+\begin{proof}
+In characteristic two the weighted relation reads
+\[
+ U^2-X^4-Z^4=(U+(X+Z)^2)^2.
+\]
+On \(X=1\), the nonzero function \(u_0+(1+z)^2\) has square zero;
+its nonvanishing follows from the monic \(R[z]\)-basis
+\(\{1,y,u_0,yu_0\}\) of that chart. Thus the fibre is nonreduced.
+For (4), the equation at \(b=0\) reduces to
+\((T+X+Z)^4=0\), also nonreduced. Neither fibre is stable.
+\end{proof}
+
+\begin{lemma}[Exact two-lattice determinant identity]\label{lem:lattice}
+Let \(R\) be a DVR, \(E_0,E_{\rm st}\) rank-three lattices in the same
+three-dimensional generic vector space, and \(F_0,F_{\rm st}\)
+rank-six lattices in its quadratic target. Let \(\nu\) be the same
+generic multiplication map in both models. If
+\(e_{\rm st}=e_0A\) and \(f_{\rm st}=f_0B\) for
+\(A\in\mathrm{GL}_3(K)\), \(B\in\mathrm{GL}_6(K)\), then
+\[
+ \boxed{v(\det\nu_{\rm st})=
+ v(\det\nu_0)+4v(\det A)-v(\det B).}\tag{11}
+\]
+\end{lemma}
+\begin{proof}
+The matrix is \(B^{-1}\nu_0\Sym^2(A)\), and
+\(\det\Sym^2(A)=(\det A)^4\) in rank three.
+Taking determinants and valuations gives (11).
+\end{proof}
+
+Pass to a sufficiently large finite extension of \(\QQ_2\) with stable
+reduction, and use valuations normalized by \(v_2(2)=1\). Write
+\(d_{i,2}\) for normalized stable boundary multiplicities.
+If \(v\) is odd, compare the actual stable lattices to the weighted
+model lattices and set
+\[
+ \Gamma_2=4v_2(\det A)-v_2(\det B)-2d_{1,2}.
+\]
+The model Petri determinant equals \(\pm a\), so its valuation is
+\(k=v_2(u)\). Lemma~\ref{lem:lattice} and (10) give
+\[
+ H_2=(k+\Gamma_2)\log2,\qquad
+ \boxed{H_2+B_2=(\Gamma_2-1)\log2.}\tag{12}
+\]
+The unbounded elementary term \(k\log2\) cancels \emph{exactly}.
+No bound on \(\Gamma_2\) is asserted.
+
+If \(v\) is even, compare instead to the infinity quartic (4), whose
+quadratic Petri map is the identity even though its dyadic special fibre
+is nonreduced. With
+\(\Gamma_2^\infty=4v_2(\det A)-v_2(\det B)-2d_{1,2}\),
+\[
+ \boxed{H_2+B_2=(\Gamma_2^\infty-\tfrac12)\log2.}\tag{13}
+\]
+For an extension of the global number field, these local identities
+are to be read with field-degree-normalized sums over all places over 2.
+
+\section{Exact residual and what remains}
+Use the supplied conventions \(L=-A\), and define
+\(\mathcal R=H-2D_0-2\delta-L\). Algebraically the odd-place ledger gives
+\[
+ H_{\mathrm{odd}}+J=\frac18D_{0,\mathrm{odd}}
+  +\frac14\Lambda_\infty+B_2.
+\]
+Consequently, once the true stable and metric identifications are in place,
+\begin{equation}
+\boxed{\begin{aligned}
+\mathcal R={}&-\frac{15}{8}D_{0,\mathrm{odd}}
+  +\left(\frac14\Lambda_\infty-J-2\delta-L\right)\\
+ &+(B_2+H_2)-2D_{0,2}.
+\end{aligned}}\tag{14}
+\end{equation}
+Here \(B_2+H_2\) can be replaced by (12) or (13). The independent
+odd-place bound gives a simpler, weaker but useful upper estimate:
+\[
+ \boxed{\mathcal R\leq-\frac74D_{0,\mathrm{odd}}
+ +(H_2-2D_{0,2})-2\delta-L.}\tag{15}
+\]
+The original target's field constant remains to be added in its prescribed
+normalization; no new local contact quantity or modified target is introduced.
+
+\textbf{Proved here at paper level:} the complete odd-place stable geometry
+on this pencil, including the two-node computation at \(p=3\); the sharp
+finite compensation bound; the characteristic-two nonreduced obstruction;
+and the exact two-lattice dyadic bookkeeping formulas.
+
+\textbf{Open:} explicit stable models at 2, the comparison determinant
+\(\Gamma_2\) or \(\Gamma_2^\infty\), the actual \(D_{0,2}\), and
+uniform analysis of the signed metric term \(2\delta+L\) at the requisite
+field normalization. No global arithmetic BMY theorem or Lean verification
+follows from (14)--(15). The separating-tail example in the supplied note
+remains independently unverified.
+
+\paragraph{Reproducibility and provenance.}
+The companion Python 3 checker tests exact odd-part inequalities
+on 24,463 coprime pairs \(1\leq u,v\leq200\), the Pell recurrence,
+and the symbolic node critical value and Hessian. These are regression checks,
+not an adversarial scheme-theoretic verifier. The mathematical inputs are
+the supplied binary-quartic geometry note and the Parshin support certificate
+at repository commit \texttt{c557f3c}. See the Markdown report for
+file paths and source links. No new Lean build or repository write is claimed.
+
+\end{document}

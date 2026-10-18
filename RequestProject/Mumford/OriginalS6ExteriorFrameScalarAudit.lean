@@ -1,0 +1,5 @@
+import RequestProject.Mumford.OriginalS6ExteriorFrameScalarCore
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.frameTransitionScalar_exteriorMap_eq_det
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.exteriorTransition_scalarExtension
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.exteriorTransition_scalarExtension_toK

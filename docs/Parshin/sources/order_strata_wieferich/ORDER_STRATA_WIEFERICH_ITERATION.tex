@@ -1,0 +1,479 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Parshin--Petri research iteration: primitive-order strata and
+Wieferich
+excess}\label{parshinpetri-research-iteration-primitive-order-strata-and-wieferich-excess}
+
+\textbf{Research date:} 9 October 2026 (US Eastern).\\
+\textbf{Pinned GitHub state:}
+\texttt{ChangweiZhou/arithmetic-cohomology}, Parshin branch at
+\texttt{49e9bc1} and main branch at \texttt{f1df985} (initial
+inspection).\\
+\textbf{Target:} the original genus-three hyperelliptic-height problem
+and the specific weighted radical lower bound for four linear sequences.
+This iteration proves \textbf{new project-level number-theoretic
+consequences of classical theorems}, not a genus-three height theorem or
+an unconditional linear radical bound.
+
+\subsection{1. Repository absorption and proof
+boundaries}\label{repository-absorption-and-proof-boundaries}
+
+The newest Parshin commit at initial inspection is \texttt{49e9bc1}
+(\emph{Theorem B from a stable Picard model}), whose report and
+verification receipt show 92 new declarations checked in a focused Lean
+audit, after \texttt{65f7770} (\emph{Picard invariant normalization})
+and \texttt{28fedc6} (\emph{StablePacketBridge}, with 32 audited
+declarations). Among the useful established algebra are:
+
+\begin{itemize}
+\tightlist
+\item
+  the plane/stable packet transition determinant \texttt{s\^{}6} and the
+  associated Gram transition \texttt{s\^{}12} (at the abstract matrix
+  level);
+\item
+  stable-model Hodge/Petri basis-lifting and separating-node cokernel
+  linear algebra, \textbf{conditioned on actual geometric pushforward
+  identifications};
+\item
+  the \texttt{CompactPlucker.RadicalExcess} exact decomposition of total
+  log-size into weighted radical, repeated-prime excess and exceptional
+  \texttt{S} cost.
+\end{itemize}
+
+The repository explicitly leaves the actual global stable-model
+realization, geometric dualizing pushforwards, Hermitian metric
+comparisons and the signed height estimate unresolved. No full
+independent Lean build was run in this iteration. These prerequisites
+are \textbf{not} silently considered solved.
+
+\textbf{End-of-iteration refresh:} the Parshin head advanced to
+\texttt{df79226} (\emph{FixedSExcess}, 70 newly audited declarations),
+proving the fixed-\texttt{S} valuation identities, separation and the
+reduction conditional on an explicitly supplied Yu theorem. This is
+complementary to our new primitive-order/Wieferich decomposition and
+does not yet include a Bang--Zsigmondy producer. \texttt{main}
+separately advanced to \texttt{3ae3153} for DRR/Mumford work. Neither
+update claims the original radical or hyperelliptic-height inequality.
+
+\subsection{2. Definitions}\label{definitions}
+
+Put \texttt{S=\{2,3,5\}} and, for \texttt{N\textgreater{}=1},
+
+\[
+A_1(N)=5^N-1,\quad A_2(N)=3\cdot5^N+1,\quad
+A_3(N)=2\cdot5^N+1,\quad A_4(N)=5^{N+1}+3,
+\]
+
+and define
+
+\[
+R_N=2\log\operatorname{rad}_S A_1(N)
++6\log\operatorname{rad}_S A_2(N)
++\log\operatorname{rad}_S A_3(N)
++4\log\operatorname{rad}_S A_4(N).
+\]
+
+Here \texttt{rad\_S(m)} is the product of its \textbf{distinct} prime
+divisors outside \texttt{S}, and \texttt{tau(N)} denotes the number of
+positive divisors of \texttt{N}.
+
+For every prime \texttt{q\textgreater{}=7} put \texttt{d\_q=ord\_q(5)}.
+We only consider \texttt{q} for which \texttt{d\_q\textbar{}N}. Define
+the \textbf{intrinsic base-5 Wieferich excess}
+
+\[
+\mathcal W_5(N)=
+\sum_{\substack{q\ge7\ \mathrm{prime}\\d_q\mid N}}
+\bigl(v_q(5^{d_q}-1)-1\bigr)\log q
+\]
+
+and the \textbf{index-lifting excess}
+
+\[
+\mathcal J_5(N)=
+\sum_{\substack{q\ge7\ \mathrm{prime}\\d_q\mid N}}v_q(N)\log q.
+\]
+
+Both are finite, nonnegative sums.
+
+\subsection{3. Theorem A: a divisor-sensitive unconditional radical
+bound}\label{theorem-a-a-divisor-sensitive-unconditional-radical-bound}
+
+\textbf{Theorem A.} For every integer \texttt{N\textgreater{}=2},
+
+\[
+\boxed{R_N\ge\tau(N)\log N-2\log2.}\tag{A}
+\]
+
+Writing \texttt{N\_odd=N/2\^{}\{v\_2(N)\}}, the following refinement is
+also valid:
+
+\[
+\boxed{
+R_N\ge \tau(N)\log N
++2\bigl(\tau(N_{\rm odd})-1-\mathbf1_{2\mid N}\bigr)\log2.
+}\tag{A+}
+\]
+
+\textbf{Proof.} Bang--Zsigmondy gives, for every divisor
+\texttt{d\textbar{}N} with \texttt{d\textgreater{}=3}, a primitive prime
+divisor \texttt{q\_d} of \texttt{5\^{}d-1}. Neither exception of the
+theorem applies to \texttt{(5,1)} at any such \texttt{d}. Then
+
+\[
+\operatorname{ord}_{q_d}(5)=d,
+\qquad q_d\equiv1\pmod d,
+\qquad q_d\ge d+1.
+\]
+
+Distinct \texttt{d} give distinct \texttt{q\_d}. They divide
+\texttt{5\^{}N-1}, and none belongs to \texttt{S} because
+\texttt{ord\_2(5)=1}, \texttt{ord\_3(5)=2}, while \texttt{5} cannot
+divide \texttt{5\^{}N-1}. Hence
+
+\[
+R_N\ge2\sum_{\substack{d\mid N\\d\ge3}}\log(d+1)
+\ge2\sum_{d\mid N}\log d-2\mathbf1_{2\mid N}\log2.
+\]
+
+The divisor-pairing identity
+\texttt{sum\_\{d\textbar{}N\}\ log\ d\ =\ tau(N)\ log(N)/2} proves (A)
+(and even the version with an indicator rather than a fixed subtractive
+constant). For \textbf{odd} divisors \texttt{d\textgreater{}=3}, every
+\texttt{q\_d} is odd and satisfies \texttt{2d\textbar{}q\_d-1}, so
+\texttt{q\_d\textgreater{}=2d+1}; add \texttt{log\ 2} for every such odd
+divisor to obtain (A+). QED.
+
+\textbf{Consequences.} If \texttt{N=2\^{}k}, (A) reads
+
+\[
+R_{2^k}\ge[k(k+1)-2]\log2,
+\]
+
+recovering our earlier ad hoc power-of-two argument as a special case of
+a universal theorem. If \texttt{N} has \texttt{k} \emph{distinct} prime
+factors, \texttt{tau(N)\textgreater{}=2\^{}k}, hence
+
+\[
+R_N\ge2^k\log N-2\log2.
+\]
+
+For the primorial
+\texttt{N\_k=\textbackslash{}prod\_\{j\textbackslash{}le\ k\}p\_j}, the
+prime number theorem yields
+
+\[
+R_{N_k}\ge\exp\left((\log2+o(1))
+\frac{\log N_k}{\log\log N_k}\right).
+\]
+
+This grows faster than any fixed power of \texttt{log\ N\_k}, though it
+remains sublinear in \texttt{N\_k}. It complements the Stewart--Yu lower
+bound from the previous round, which remains stronger for exponents with
+few divisors (notably primes).
+
+\subsection{\texorpdfstring{4. Theorem B: all squarefullness in
+\texttt{5\^{}N-1} splits into two
+mechanisms}{4. Theorem B: all squarefullness in 5\^{}N-1 splits into two mechanisms}}\label{theorem-b-all-squarefullness-in-5n-1-splits-into-two-mechanisms}
+
+\textbf{Theorem B (exact).} For every \texttt{N\textgreater{}=1}, the
+excess of repeated primes outside \texttt{S} in the first sequence has
+the decomposition
+
+\[
+\boxed{
+\sum_{\substack{q\ge7\\q\mid 5^N-1}}
+\bigl(v_q(5^N-1)-1\bigr)\log q
+=\mathcal W_5(N)+\mathcal J_5(N).
+}\tag{B1}
+\]
+
+Moreover,
+
+\[
+\boxed{0\le\mathcal J_5(N)\le\log N.}\tag{B2}
+\]
+
+A prime \texttt{q\textgreater{}=7} dividing \texttt{5\^{}N-1} has
+multiplicity greater than one \textbf{if and only if}
+
+\[
+\boxed{
+q\mid N\quad\text{or}\quad 5^{q-1}\equiv1\pmod{q^2}.
+}\tag{B3}
+\]
+
+The second alternative is the \textbf{base-5 Wieferich} condition.
+
+\textbf{Proof.} Put \texttt{d=ord\_q(5)\textbar{}N}. Since \texttt{q} is
+odd, lifting the exponent gives
+
+\[
+v_q(5^N-1)=v_q(5^d-1)+v_q(N/d).
+\]
+
+Because \texttt{d\textbar{}q-1}, we have
+\texttt{q\textbackslash{}nmid\ d}, hence \texttt{v\_q(N/d)=v\_q(N)};
+subtract one and sum to obtain (B1). Each prime appearing in
+\texttt{J\_5(N)} divides \texttt{N}, and its coefficient is at most
+\texttt{v\_q(N)}, so \texttt{J\_5(N)\textless{}=log\ N}, proving (B2).
+
+Write \texttt{q-1=d\ m}, where \texttt{q\textbackslash{}nmid\ m}. A
+second use of LTE gives
+
+\[
+v_q(5^{q-1}-1)=v_q(5^d-1),
+\]
+
+so \texttt{v\_q(5\^{}d-1)\textgreater{}1} is exactly the Wieferich
+condition. Combining it with the first equality proves (B3). QED.
+
+\textbf{Important examples.} At \texttt{N=42}, \texttt{ord\_7(5)=6}, and
+\texttt{v\_7(5\^{}\{42\}-1)=2} whereas \texttt{v\_7(5\^{}6-1)=1}: the
+square is caused solely by \texttt{7\textbar{}N}. Conversely,
+\texttt{q=20771} is a base-5 Wieferich prime, with
+\texttt{ord\_q(5)=10385}, \texttt{q\textbackslash{}nmid10385}, and
+\texttt{q\^{}2\textbar{}5\^{}\{10385\}-1}: this is a genuinely intrinsic
+square, not index lifting. All assertions were checked by exact modular
+arithmetic.
+
+\subsection{5. A sharp one-factor acceptance
+criterion}\label{a-sharp-one-factor-acceptance-criterion}
+
+The exceptional valuations are explicit:
+
+\[
+v_2(5^N-1)=2+v_2(N),\qquad
+v_3(5^N-1)=\begin{cases}1+v_3(N),&2\mid N,\\0,&2\nmid N.
+\end{cases}
+\]
+
+Thus the removed \texttt{S}-part is at most \texttt{12N}, and the
+trivial index-lift correction is at most \texttt{N}. Since
+\texttt{5\^{}N-1\textgreater{}=4\textbackslash{}cdot5\^{}\{N-1\}},
+Theorem B yields an \textbf{explicit, unconditional inequality}
+
+\[
+\boxed{
+R_N\ge 2N\log5-2\mathcal W_5(N)-4\log N-2\log15.
+}\tag{C}
+\]
+
+The unknown \(\mathcal W_5(N)\) is the \emph{only} unsolved multiplicity
+term on the right. It is supported on base-5 Wieferich primes whose
+multiplicative orders divide \texttt{N}.
+
+Therefore, if for some fixed \texttt{epsilon\textgreater{}0} one could
+prove
+
+\[
+\mathcal W_5(N)\le(1-\epsilon)N\log5
+\quad\text{for all sufficiently large }N,
+\]
+
+then \textbf{the first of the four sequences alone} would prove
+
+\[
+\boxed{R_N\ge2\epsilon N\log5-O(\log N),}
+\]
+
+solving the original test-family question. Conversely, a hypothetical
+subsequence for which \texttt{R\_N=o(N)} forces
+
+\[
+\boxed{\mathcal W_5(N)\ge(1-o(1))N\log5.}
+\]
+
+This is a stringent \textbf{necessary condition} for failure of every
+proposed positive linear radical bound: almost the whole exponential
+size of \texttt{5\^{}N-1} would have to be carried by powers of base-5
+Wieferich primes.
+
+\textbf{No unconditional estimate \(\mathcal W_5(N)=o(N)\) is supplied
+here.} This is the remaining arithmetic difficulty, not a proven bound.
+The other three shifted factors remain additional sources of radical and
+potential squarefull costs, so a future proof need not resolve
+\(\mathcal W_5\) alone.
+
+\subsection{6. Exact regression and proof-quality
+audit}\label{exact-regression-and-proof-quality-audit}
+
+The attached Python verifier factors selected values of
+\texttt{5\^{}N-1}, checks \texttt{ord\_q(5)} and both valuations
+\emph{for every prime factor}, certifies the two exceptional mechanisms,
+checks all inequalities, and factors several complete weighted
+four-factor samples. It asserts all enumerated factors are prime, and
+checks exact integer identities before reporting log values. This is a
+\textbf{finite regression}, not a proof of Bang--Zsigmondy, LTE or any
+bound for all \texttt{N}.
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+\texttt{N}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\texttt{tau(N)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+bound (A+)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\texttt{2\ log\ rad\_S(5\^{}N-1)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Wieferich excess
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+index-lift excess
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3 & 2 & 3.584 & 6.868 & 0 & 0 \\
+6 & 4 & 7.167 & 10.760 & 0 & 0 \\
+12 & 6 & 14.909 & 28.687 & 0 & 0 \\
+30 & 8 & 29.982 & 88.013 & 0 & 0 \\
+42 & 8 & 32.674 & 122.748 & 0 & 1.946 \\
+60 & 12 & 51.905 & 183.193 & 0 & 0 \\
+\end{longtable}
+
+No original genus-three inequality is inferred from these numerical
+values. The \textbf{proof of (A), (B), (C)} is the mathematical argument
+above, using the cited published theorems.
+
+\subsection{7. New grand-strategy
+decision}\label{new-grand-strategy-decision}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Preserve \textbf{two distinct active routes}. Geometry: realize the
+  existing primitive packet on actual stable curves and prove a
+  \emph{one-sided} adelic comparison. Arithmetic: bound the Wieferich
+  excess and/or exploit the three additional linear factors. Do not
+  conflate the two routes.
+\item
+  Focus arithmetic experiments on \textbf{prime and nearly prime
+  exponents}. When \texttt{tau(N)} is large, Theorem A already supplies
+  many forced primes; a potential hard sequence has low divisor
+  complexity or abnormally large primitive Wieferich excess.
+\item
+  Do not conclude the 2026 paper \emph{Prime ideal divisors of
+  parametric recurrence sequences} gives an exponential radical bound
+  for our sequences: its Theorems 2.1--2.2 assume a \texttt{k}-term
+  parametric family with specified triple-root nonexceptionality and
+  exclude finitely many roots-of-unity parameters. Our two-term
+  fixed-base sequences do \textbf{not} meet those hypotheses; in fact
+  its displayed radical lower bound is a power of \texttt{n} rather than
+  an exponential in \texttt{n} (https://arxiv.org/html/2602.06667v2).
+\item
+  A genuine advance beyond this iteration must prove an aggregate
+  inequality like
+  \texttt{W\_5(N)\ \textless{}=\ (1-epsilon)\ N\ log\ 5}, or an
+  independent bound on the total four-form excess, rather than another
+  exact determinant identity.
+\end{enumerate}
+
+\subsubsection{References}\label{references}
+
+\begin{itemize}
+\tightlist
+\item
+  Bang--Zsigmondy theorem and its precise exceptions, Theorem 13 of
+  \href{https://www.maths.ed.ac.uk/~chris/papers/n_squared6.pdf}{\emph{The
+  divisibility of powers by powers}}.
+\item
+  Keith Conrad,
+  \href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/integersradical.pdf}{\emph{The
+  Radical of an Integer}}, on generalized Wieferich primes.
+\item
+  Stewart--Yu, \emph{On the abc conjecture}, 2001, Theorem 2 (used in
+  the preceding iteration; not needed to prove A--C).
+\item
+  Darsana N. and S. S. Rout,
+  \href{https://arxiv.org/html/2602.06667v2}{\emph{Prime ideal divisors
+  of parametric recurrence sequences}}, 2026, Theorems 2.1--2.2.
+\item
+  \href{https://github.com/ChangweiZhou/arithmetic-cohomology/tree/codex/parshin-ramification}{GitHub
+  checkpoint: Parshin branch}.
+\end{itemize}
+
+\end{document}

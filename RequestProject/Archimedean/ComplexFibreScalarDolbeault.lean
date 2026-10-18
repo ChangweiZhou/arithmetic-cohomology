@@ -184,3 +184,4 @@ theorem complexFibreScalarDbarForm_overlap
     (complexFibreScalarInChart C σ hSmooth f q) z hz hq)
 
 end ArithCoh.Archimedean
+

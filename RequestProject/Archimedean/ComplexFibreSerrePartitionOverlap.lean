@@ -82,8 +82,7 @@ theorem complexFibreSerreWedge_twoPartitions_overlap_integral
         complexFibreSerreWedgeCoefficient C σ hSmooth L α t i.val z := by
       apply setIntegral_congr_fun hs
       intro z hz
-      change (Q.weight j (φi.symm z) : ℂ) * _ =
-        (Q.weight j (φj.symm (T z)) : ℂ) * _
+      simp only
       rw [hpoint z (hsub hz)]
     _ = ∫ z in T '' s,
           (Q.weight j (φj.symm z) : ℂ) *

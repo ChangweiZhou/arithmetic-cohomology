@@ -1,0 +1,93 @@
+Focused elliptic sections and denominator fibres — 2026-10-13
+
+Scope
+This package formalizes the explicit algebra and exact selected ledger in the
+supplied focused-sections/denominator iteration. Its mathematical boundary is
+visible: equations and coefficient certificates do not construct a proper
+stable model, identify a Ceresa extraction, or prove genus-3 BMY.
+
+Elliptic side
+EllipticSections defines the actual Mathlib Weierstrass curve
+  Y^2 = X^3 + 81(z^2-48)^2 X
+and actual nonsingular Mathlib points R1 and R2 under the stated pole exclusions
+and k^2=-z(z^2+144)/(z^2+16). Their equations, discriminant, translated-coordinate
+formulas, translated equation and formal parameter are kernel checked.
+QuotientMaps checks all three maps from the explicit character equation to
+E9, E9 and Eminus48, the differential multipliers, the determinant 13824 and
+linear independence. DifferentialNumerators verifies the polynomial quotient
+rule numerators. DescentIdentities checks the character equation and the exact
+untwisting identities relating the first two maps to R1 and R2, as well as
+spanning of their three differential coefficient vectors.
+CurvePolynomials supplies explicit Bezout certificates, separability and degrees
+7, 5 and 2 for the character/source/eta polynomials, branch disjointness, and
+separability/degree-six certificates for the two normalization sextics.
+HeightMaps supplies coprime numerator/denominator pairs and exact degrees
+2, 6, 3, 8, 8. The supplied exact checker derives these pairs from the actual
+quotient/addition formulas; the Lean module certifies the displayed polynomial
+pairs. It does not prove an absolute/canonical-height comparison theorem.
+ArithmeticConsequences verifies the distinct point counts 8 and 2 over F5,
+the exact source denominator factorization, and positivity of a^2+3b^2 for
+nonzero rational coefficients. Its infinite-order lemma is an explicit formal
+log interface, not a construction of the analytic 17-adic logarithm.
+
+Denominator side
+CuspCertificates stores the finite jets derived from the supplied HSS rational
+coefficients. Lean verifies the FULL weighted substitution identities
+  sourceJet(i,m,m^3*x,center+m^2*y) = m^6*tail + m^7*remainder,
+under i^2=-1. The minus branch has the essential center
+  1/2 + (-1/2-2i/3)m.
+Thus vanishing below order six follows from an actual substitution identity,
+not from assuming that its coefficients vanish. Lean also checks the two
+normalization substitutions/discriminant identities and weighted overlap m.
+NormalizationUnits connects the displayed cubic discriminants to the actual
+tails, checks their nonzero rational norm identities and numerator/denominator
+coprimality with 17 and 90040339. Normalization Bezout constants are likewise
+coprime to those primes. No proper blowup or stable model is constructed here.
+The 57-check source script independently derives the jets from the original
+HSS coefficients and checks smooth-limit minors and twist/scalar orders.
+
+Ledger and result
+DenominatorLedger proves the normalized six-label identities
+  previous tricuspidal contribution = 1/4,
+  new pair contribution = 1/3,
+  combined coefficient = 7/12.
+Its six-label theorem states the local thickness inputs explicitly. Interpreting
+them as actual normalized stable-model contributions remains the geometric
+argument of the source note. At 90040339 the proposed complete ledger is
+D0'=0, D1'=(7/12)log(90040339). At 17 the two J labels remain unresolved;
+the known contribution is (7/12)log(17), with unknown nonnegative remainder.
+
+For A=229*1091*11471254229291 and P=17*90040339, Lean proves
+  A^3 < P^7
+and applies strict monotonicity of the real logarithm to obtain
+  log(A) - (7/3)(log(17)+log(90040339)) < 0.
+The diagnostic subtotal is -6.848186547952608. The new D1 contribution is
+7.049660561015091 and its ordinary-score penalty is -28.198642244060363.
+Only the strict sign and exact formulas are certified by Lean; the decimal
+approximations are diagnostics from the rerun. This selected boundary subtotal
+is not the full source-minus-target BMY score. No field-discriminant cost is
+charged again in this ledger.
+
+Verification and reproducibility
+Run, using Python with SymPy:
+  python scripts/generate_focused_sections_certificates.py
+  python scripts/generate_focused_cusp_certificates.py
+  python scripts/generate_focused_normalization_units.py
+  python scripts/verify_focused_sections_denominator.py
+The focused runner compiles only this package, including its umbrella and
+kernel audit. It reruns both supplied exact checkers in a temporary copy,
+checks every supplied manifest hash, and compares the regenerated JSON outputs
+byte for byte with the preserved attachment. See the adjacent verification JSON
+and focused-check transcript for theorem counts, exit codes and source hashes.
+The audit rejects all axioms except propext, Classical.choice and Quot.sound.
+No full repository build is claimed.
+
+Outstanding geometry, stated without replacement assumptions
+The actual Q_e(source) and Q_e(target) have not been identified with a combination
+of R1 and R2. The paper-level Jacobian isogeny and rationalized rank-two result
+over Q(z,k) are not Lean theorems in this package; no assertion is made about
+rank over a larger reconstruction field or integral saturation. Actual 17-adic
+formal-group membership/log construction and canonical-height comparison are
+also outside this package. Proper stable modifications, normalized thickness
+interpretation, exceptional J branches at 17, other places and rigorous metric
+terms remain necessary for a complete geometric/global conclusion.

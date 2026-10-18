@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNCore
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothExteriorScaledNormalAt
+#print axioms ArithCoh.Archimedean.complexFibreRealSmoothTrace_eq_roundDisk
+#print axioms ArithCoh.Archimedean.complexFibreRealHarmonicExterior_laplacian_zero_outside_closedDisk
+#print axioms ArithCoh.Archimedean.complexFibreSmoothExteriorScaledNormal_mean_zero
+#print axioms ArithCoh.Archimedean.complexFibreSmoothExteriorScaledNormal_green
+#print axioms ArithCoh.Archimedean.complexFibreSmoothExteriorScaledNormal_nonneg

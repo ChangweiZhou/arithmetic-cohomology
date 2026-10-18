@@ -8,8 +8,8 @@ to remove identity comparisons on its two sides. -/
 
 @[expose] public section
 namespace ArithCoh.SerreLambda
-variable {R A B : Type*} [CommRing R]
-  [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
+variable {R A B : Type*} [Semiring R]
+  [AddCommMonoid A] [Module R A] [AddCommMonoid B] [Module R B]
 
 theorem linearEquivSandwich_eq_of_refl (e : A ≃ₗ[R] B)
     (u : A ≃ₗ[R] A) (v : B ≃ₗ[R] B)

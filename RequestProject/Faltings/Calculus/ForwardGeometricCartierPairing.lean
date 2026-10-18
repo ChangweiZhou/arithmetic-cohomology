@@ -132,10 +132,11 @@ theorem originalCartierMeetingIntrinsicKernel_symm
       ideals selfFinite green p q =
     originalCartierMeetingIntrinsicKernel C E F hZero
       ideals selfFinite green q p := by
+  dsimp only [originalCartierMeetingIntrinsicKernel]
   letI : Finite (originalCartierIntersectionScheme C E F) :=
     originalCartierIntersection_finite C E F hZero
-  letI : Fintype (originalCartierIntersectionScheme C E F) := Fintype.ofFinite _
-  unfold originalCartierMeetingIntrinsicKernel
+  letI : Fintype (originalCartierIntersectionScheme C E F) :=
+    Fintype.ofFinite _
   exact schemeCartierIdealResidueTotalKernel_symm C.X
     (originalCartierIntersectionImmersion C E F)
     ideals selfFinite green hGreen p q

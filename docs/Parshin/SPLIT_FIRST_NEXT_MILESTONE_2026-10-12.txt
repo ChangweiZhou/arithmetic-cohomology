@@ -1,0 +1,214 @@
+Next-milestone calculation for the existing split-first candidate
+
+The unmixed moving-cusp calculation is completed. The reconstruction square
+class now has a complete prime-ideal inventory, and the specified degree-96
+field has a computed maximal-order discriminant. All twelve complex places
+have numerical periods and exploratory Faltings-delta estimates. The complete
+rigorous BMY comparison is not yet finished: remaining stable curve models
+and rigorous analytic error enclosures are still required. No completed score
+or candidate rejection is claimed.
+
+1. UNMIXED CUSP RESOLUTION
+
+Use the same global root labels as the earlier construction. At an unmixed
+place set e=1/m(q), h=m(r1)/m(q), and beta=m(qminus). Then e/epsilon is a unit.
+After removing the unit in the involution twist over an unramified extension,
+the plane family is e^4 F_HSS(X/e,Y,Z), with a=-(h+1)/e and b=h/e^2.
+
+Its limit is an ordinary cusp at [0:1:0]. The quadratic term there is
+h*(beta+1)^2 X^2; the cubic term is 2*beta*(1-beta^2)*h^2 Z^3.
+The genus-two normalization has equation
+
+  w^2=4*beta*h*(beta-1)*(beta+1)^2
+       *(-X^2+h)*(beta*h+X^2)*(beta*h+2*X^2-h).
+
+Its discriminant is 2^27*beta^11*h^25*(beta-1)^11*(beta+1)^32.
+Substituting e=s^2, X=s^3*x, Y=1, Z=s^2*z gives a smooth elliptic tail
+at order s^6. Its cubic discriminant is
+4*beta^4*h^3*(beta-1)^4*(beta+1)^4*(h-1)^4.
+
+For the actual globally labelled roots at all three cusp primes, h satisfies
+h^2-h+1/16=0, beta satisfies beta^2-beta+1=0, and all these factors are units.
+Both signs of i were checked, including residue-degree-two cases at the two
+larger cusp primes. The tail j is 16*(h^2+14*h+1)^3/(h*(h-1)^4); it is not
+silently identified with the earlier Prym tail's j=54000.
+
+On the overlap, xi=X/Z and tau=z/x satisfy xi*tau=s exactly. There is one
+separating node, joining the smooth genus-two normalization to the elliptic
+tail. Since epsilon has valuation 2 in the cubic stabilization and e is a
+unit times epsilon, this node has length 1 there, or normalized length 1/3.
+The reconstruction square class has valuation -8 in this unmixed chart,
+which is even; the maximal-order inventory independently confirms the -8
+values at the unmixed cusp places. No additional ramification index is
+required at these odd primes.
+
+Thus the moving-cusp target contribution is the source contribution divided
+by four, now by a node-chart calculation rather than decomposability alone:
+
+  source moving D1 = 14.166479126384344
+  target moving D1 = 3.541619781596086
+  moving saving    = 10.624859344788257
+  4*moving saving  = 42.49943737915303.
+
+The script has 30 exact labelled checks. Unmixed.lean verifies the displayed
+quadratic normalization, cusp/tail coefficient identities, node overlap and
+ledger algebra. Proper stable modification and gluing of these geometric
+charts are external mathematical interpretation, not a Lean-built scheme.
+
+2. COMPLETE RECONSTRUCTION SQUARE-CLASS AND FIELD INVENTORY
+
+For q a chosen quartic root, z is the rational function
+  z=-16*(q-2)^2*(q+1)^2/((q^2+2)*(q^2+8*q-2)).
+Its degree-12 defining equation is u^2*N(q)^2-v^2*D(q)=0, with N,D as in the
+earlier rational-root calculation. This reparametrizes the current candidate;
+it is not a new search. Over Q(q), sigma=A(q)+i*B(q). Its norm over i factors
+as
+
+  84934656*(q-2)^6*(q+1)^12*(q^2-10*q-2)^6
+   *(7*q^2+8*q-8)^2*(q^3+8*q^2+10*q+12)^2
+   *(q^4+2*q^2-4*q+2)^2
+   /((q^2+2*q-2)^8*(q^2+2*q+10)^8
+     *(13*q^4-8*q^3+24*q^2+16*q+52)^4).
+
+The resultant norms reproduce the previous exact degree-24 rational norm.
+PARI/GP 2.19.0 was built in temporary storage from the official archive,
+with the published SHA256 checked. Maximal orders give
+
+  Disc(Q(q)) = -2^32*3^16*A_cusp^8,
+  Disc(L)    =  2^66*3^32*A_cusp^16,
+  log|Disc(L)|/24 = 31.703929384199347,
+
+where A_cusp=229*1091*11471254229291. These are field discriminants, not
+power-basis discriminants. All primes used in the factorization were proved
+prime by PARI isprime, including the largest cofactors.
+
+The prime-ideal data for sigma include e, f, v(sigma), v(t^2) for every prime
+above the entire support. They reconstruct the rational norm exactly. The
+denominator of sigma in the maximal integral basis is supported on the same
+certified list; outside it sigma is integral, so the norm calculation proves
+there are no omitted local zeros or poles.
+
+The ordered-Prym quadratic has relative discriminant norm 16. The sigma
+quadratic's dyadic discriminant norm exponent is 34. The t*sqrt(sigma)
+quadratic has the same dyadic exponent 34 and the same odd discriminant
+norm factors. Integral square scaling was used before relative-order
+calculations; an unscaled nonintegral polynomial is not an accepted receipt.
+
+t is nonsquare. Odd sigma valuations at primes where t is unramified make
+the two square classes independent. Consequently [K':Q]=96, not merely
+at most 96. With D_sigma the recorded relative discriminant norm,
+the V4 conductor-discriminant identity yields the exact absolute integer
+
+  Disc(K') = Disc(L)^4 * 16 * D_sigma^2,
+  log|Disc(K')|/96 = 51.86416979789231.
+
+This completes the discriminant of the specified reconstruction tower. It
+does not establish that every curve stable model is already defined over
+that tower at the remaining fixed primes. Any further stabilization still
+needs its own field cost.
+
+The original four good-source reconstruction primes are joined by
+  181039, 228503057, 1100307193,
+  135564380381231656683402169,
+  12027485956815760321908996631823473,
+  66804619968154389319555396691129249,
+  574237287997404796571226293417066211802912698843916877.
+
+At their thirteen individual places, the independent Hensel checker verifies
+valuation one, a nonsingular conic, a squarefree quartic branch polynomial,
+and disjointness from projection ramification. Together with the original
+seven places this gives twenty explicitly checked smooth hyperelliptic stable
+models at eleven rational primes, with zero nodes there. Their measured
+normalized hyperelliptic contact and reconstruction different contribution
+are 17.26843612792635, replacing the earlier partial measurement 0.818922.
+The corresponding selected H-(9/4)d entries equal -21.58554515990794.
+This remains a selected finite ledger, not the whole H or whole score.
+
+3. ALL-PLACE ARCHIMEDEAN CALCULATION
+
+The period code integrates the actual four-sheeted bielliptic covers. A lifted
+eight-ray star gives twelve ramification edges, nine graph cycles and a
+three-dimensional intersection radical. Symplectic reduction gives genus
+three periods. Projective coordinate conditioning and adaptive root transport
+were necessary; initially failed diagnostics were rejected and corrected.
+
+All twelve complex-conjugate pairs are included. Each accepted matrix has
+positive imaginary part and passes symmetry/radical-period diagnostics.
+The mean log absolute sigma independently matches log|Norm(sigma)|/24.
+All twelve target periods were recomputed at integration orders 384 and 640;
+period_convergence.json records their changes. The source periods were also checked. These
+diagnostics do not constitute certified period error enclosures.
+
+For each matrix, Frobenius' theta section is computed from the nullspace of
+the value and six Hessian jets of the eight second-order theta functions.
+Its magnitude is normalized at nonzero real half-periods by the product of
+the sixteen specified even theta constants. The seven normalization values
+agree; the theta L2 integral is checked against 2^(-3/2).
+
+de Jong's Theorem A gives delta_F from the two normalized logarithmic theta
+integrals. Halton quadrature at 2048 and 8192 points per complex place gives
+  source delta estimate      -24.632062375263096
+  target mean delta estimate -22.15136306012047
+  difference estimate         2.480699315142626.
+
+The largest change between those two sample counts is about 0.03124. It is
+not a rigorous error bound. Singular logarithmic integrands, Fourier tails,
+period errors and numerical jet cancellation all need certified enclosures
+before these values enter a theorem or an admitted score.
+
+4. THE SCORE GATE AND WHAT STILL PREVENTS COMPLETION
+
+The degree-64 isogeny gives |Delta h_F| <= log(64)/2, hence the rigorous
+height-score allowance is 6*log(64)=24.953298500158027, using the external
+polarized-isogeny identification. Against source field Q, the measured
+moving boundary, full specified reconstruction field, and exploratory metric
+values give a partial center -123.01586927509439. Allowing the full height
+interval gives [-147.9691677752524,-98.06257077493636]. These endpoints
+omit other boundary entries and use an uncertified metric estimate; they
+are not completed bounds. If the source field is instead the cubic K1,
+its normalized discriminant is 30.259872758032795 and the corresponding
+partial interval is [-57.18954950115403,-7.282952500837979]. The baseline
+must be stated; base-changing both curves to a common field cancels that
+field difference and is a different comparison.
+
+Known remaining curve-model work includes 2,3,17,90040339. At the latter
+two primes, the source is smooth but the genus-two Prym presentation develops
+two three-point clusters. The reconstruction inventory contains both odd
+and even positive/negative valuations. The moving-cusp one-cluster formula
+does not assign node lengths there. Additional denominator charts above
+29,57073,1333901,15554501,49904681 must also be admitted geometrically;
+an unramified field or unit norm does not prove smooth curve reduction.
+
+The actual omitted boundary term is
+  4*(D_source_fixed-D_target_outside_moving_cusps).
+The remaining metric-error term is
+  -4*(actual_mean_delta_difference-exploratory_difference).
+Any extra stabilization contributes its actual negative field term.
+None has been set to zero. The negative numerical partial gate is evidence
+to prioritize completion, not a certified rejection of this candidate.
+
+REPRODUCTION
+
+Python: use Python 3.12 with SymPy 1.14, NumPy and mpmath.
+  python scripts/finish_split_first_unmixed.py
+  gp -fq < docs/Parshin/sources/split_first_milestone_20261012/field.gp
+  gp -fq < docs/Parshin/sources/split_first_milestone_20261012/inventory.gp
+  gp -fq < docs/Parshin/sources/split_first_milestone_20261012/relative-scaled.gp
+  gp -fq < docs/Parshin/sources/split_first_milestone_20261012/composite.gp
+  gp -fq < docs/Parshin/sources/split_first_milestone_20261012/odd-labels.gp
+Save the labelled GP output to the corresponding .log files, then run:
+  python scripts/check_additional_split_first_places.py
+  python scripts/split_first_archimedean.py
+  python scripts/check_split_first_delta.py
+Lean: compile Unmixed.lean, then run UnmixedAudit.lean.
+
+Primary sources:
+  HSS formulas: https://arxiv.org/pdf/2005.03587
+  delta integrals: https://arxiv.org/pdf/1911.01087 (Theorem A and Section 5)
+  field routines: https://pari.math.u-bordeaux.fr/dochtml/html/General_number_fields.html
+  conductor-discriminant: https://www.jmilne.org/math/CourseNotes/CFT.pdf
+  official PARI release/hash: https://pari.math.u-bordeaux.fr/download.html
+
+Verification: all ten Unmixed declarations and recursive dependencies passed
+the Lean 4.28.0 standard-axiom audit (propext, Quot.sound, Classical.choice).
+No sorry or native_decide is used. Numerical estimates remain unadmitted.

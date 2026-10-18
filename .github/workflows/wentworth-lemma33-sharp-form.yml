@@ -1,0 +1,28 @@
+name: Wentworth 3.3 sharp form-domain energy
+on:
+  push:
+    branches: [codex/wentworth-branch]
+    paths:
+      - 'RequestProject/Archimedean/WentworthLemma33SharpForm*.lean'
+      - '.github/workflows/wentworth-lemma33-sharp-form.yml'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check full infinite Fourier sharp Green tangent summation
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.WentworthLemma33SharpFormAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

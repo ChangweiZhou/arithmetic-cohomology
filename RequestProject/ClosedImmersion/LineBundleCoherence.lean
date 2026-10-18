@@ -2,7 +2,7 @@ module
 
 public import RequestProject.ClosedImmersion.FinitePresentation
 public import RequestProject.ClosedImmersion.OpenRestriction
-public import RequestProject.Curves.FiniteAffineCover
+public import RequestProject.Curves.FiniteAffineCoverCore
 
 /-! Finite-presentation and quasicoherence from actual local frames.
 No affine-section or cohomology-finiteness conclusion is assumed. -/

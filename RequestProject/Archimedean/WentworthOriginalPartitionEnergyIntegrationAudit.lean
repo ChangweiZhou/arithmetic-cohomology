@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibrePartitionEnergy
+
+#print axioms ArithCoh.Archimedean.complexFibrePartitionCoefficientTest_dbar_split
+#print axioms ArithCoh.Archimedean.complexFibreFiniteL2Coordinates_injective
+#print axioms ArithCoh.Archimedean.complexFibreFiniteL2Coordinates_rellich
+#print axioms ArithCoh.Archimedean.exists_complexFibrePartitionDbarError_energy_bound
+#print axioms ArithCoh.Archimedean.exists_complexFibrePartition_localGarding_bound
+#print axioms ArithCoh.Archimedean.complexFibreFiniteL2Coordinates_rellich_of_original_dbar

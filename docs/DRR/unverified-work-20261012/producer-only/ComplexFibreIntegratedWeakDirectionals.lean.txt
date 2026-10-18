@@ -1,0 +1,50 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreIntegratedGlobalGraph
+public import RequestProject.Archimedean.ChartDbarClosedDirectional
+
+set_option autoImplicit false
+
+/-! Genuine weak directional derivatives of the original global graph's
+localized coefficients. The derivative input includes the actual partition
+error, as produced by the original recovery map. -/
+@[expose] public noncomputable section
+open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace MeasureTheory Set
+open ArithCoh.Curves
+open scoped ContDiff Topology Distributions InnerProductSpace
+namespace ArithCoh.Archimedean
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
+local instance : TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+
+/-- Every original completed global graph element has genuine L² weak
+partial derivatives in each localized coefficient chart, with the exact
+energy of its recovered dbar derivative. -/
+theorem complexFibreIntegratedGlobalGraph_exists_weak_directionals
+    (g : complexFibreIntegratedGlobalGraph C σ hSmooth L P A H) (i : P.frames) :
+    let q := complexFibreIntegratedGlobalGraphRecovery C σ hSmooth L P A H g.val
+    ∃ gx gy : ChartL2,
+      (∀ t : 𝓓((⊤ : Opens ℂ), ℂ),
+        inner ℂ gx (chartTestL2 t) =
+          -inner ℂ (q.1 i) (chartTestL2 (chartDirectional ⊤ 1 t))) ∧
+      (∀ t : 𝓓((⊤ : Opens ℂ), ℂ),
+        inner ℂ gy (chartTestL2 t) =
+          -inner ℂ (q.1 i) (chartTestL2 (chartDirectional ⊤ Complex.I t))) ∧
+      ‖gx‖ ^ 2 + ‖gy‖ ^ 2 = 4 * ‖q.2 i‖ ^ 2 := by
+  dsimp only
+  let q : (P.frames → ChartL2) × (P.frames → ChartL2) :=
+    complexFibreIntegratedGlobalGraphRecovery C σ hSmooth L P A H g.val
+  have hq : q ∈ complexFibreFiniteLocalizedGraph C σ hSmooth L P :=
+    complexFibreIntegratedGlobalGraphRecovery_mem C σ hSmooth L P A H g
+  have hi : (q.1 i, q.2 i) ∈ chartDbarClosedGraph :=
+    complexFibreFiniteLocalizedGraph_component_mem C σ hSmooth L P (q := q) hq i
+  exact chartDbarClosedGraph_exists_weak_directionals (p := (q.1 i, q.2 i)) hi
+
+end ArithCoh.Archimedean
+end

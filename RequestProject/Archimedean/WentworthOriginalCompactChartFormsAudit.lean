@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreGlobalAreaCompactChart
+import RequestProject.Archimedean.ComplexFibreScalarUnitFormEquivalence
+
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_compact_chart_integral
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_closedDisk_integral
+#print axioms ArithCoh.Archimedean.complexFibreScalarFormToUnitCore_apply
+#print axioms ArithCoh.Archimedean.complexFibreScalarUnitFormCoreEquiv
+#print axioms ArithCoh.Archimedean.complexFibreScalarUnitFormCoreEquiv_dbar

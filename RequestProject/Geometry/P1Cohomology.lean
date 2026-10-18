@@ -1,6 +1,9 @@
 module
 
 public import RequestProject.Geometry.P1Cech
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Mathlib.LinearAlgebra.Quotient.Basic
 
 /-!
 # Čech cohomology of `O(n) ⊗ M` on `ℙ¹_R`: explicit coefficient computation (G1–G3)

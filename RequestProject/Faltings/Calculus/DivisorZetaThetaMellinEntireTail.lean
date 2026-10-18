@@ -98,8 +98,9 @@ theorem nonzeroLatticeThetaLargeTail_isBigO_atTop :
         Real.exp (-Real.pi*m^2*(t-1)) =
       C * Real.exp (-a*t) := by
     dsimp [C,a]
-    conv_rhs => rw [mul_assoc, ← Real.exp_add]
-    congr 2 <;> ring
+    rw [mul_assoc (nonzeroLatticeThetaReal L 1), ← Real.exp_add]
+    congr 2
+    ring
   have hReal : nonzeroLatticeThetaReal L t ≤
       C * Real.exp (-a*t) := by
     calc

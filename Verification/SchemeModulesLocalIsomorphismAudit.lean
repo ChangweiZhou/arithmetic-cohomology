@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.SchemeModulesLocalIsomorphism
+
+#print axioms ArithCoh.Archimedean.schemeModules_isIso_of_stalks
+#print axioms ArithCoh.Archimedean.schemeModules_isIso_of_openCover

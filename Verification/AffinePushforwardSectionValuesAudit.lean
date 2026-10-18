@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.AffinePushforwardSectionValues
+
+#print axioms ArithCoh.Archimedean.affinePushforwardSectionsNatIso_hom_value

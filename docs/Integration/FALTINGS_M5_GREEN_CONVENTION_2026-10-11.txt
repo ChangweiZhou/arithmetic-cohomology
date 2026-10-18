@@ -1,0 +1,82 @@
+FALTINGS–M5 GREEN INTERFACE REPAIR
+11 October 2026
+
+Branch: codex/faltings-branch. No Parshin or main changes are part of this
+repair. The active Faltings branch contained an unverified JK residual
+bridge at 6834389. The repair keeps the original M5 data fields, argument
+order, geometric point type and existing Faltings declaration names.
+
+THE CONVENTIONS
+
+M5's supplied spectral inverse kernel: g.
+Faltings additive logarithm: -g.
+Faltings multiplicative factor, off diagonal: exp(-g).
+JK squared-distance additive conversion expression: 2g.
+Residual squared expression, off diagonal: exp(2g) distance^2, equivalently
+(distance / exp(-g))^2.
+
+M5GreenConvention is the shared conversion API. It proves mean-zero
+preservation, the exact log identity and the inverse-square identity.
+M5GreenSpectralConvention verifies the sign directly against the existing
+spectral eigenfunction inversion: the Faltings log acts by -eigval.
+These conversion identities do not assert that an arbitrary supplied
+spectral operator has the geometric PDE/measure normalization of either
+paper. That operator comparison remains a separate analytic obligation.
+
+COEFFICIENT VERSUS REGULAR PART
+
+The rho argument of the residual bridge is the logarithm of the positive
+multiplicative leading coefficient. It is not the JK additive regular
+part. If the M5 additive regular part is r, the coefficient is exp(-r),
+so rho=-r and the residual squared expression is exp(2r)=exp(-2rho).
+No equality with the independently supplied M5 line metric is inferred.
+
+DIAGONAL REGRESSION
+
+m5GreenExtend(P,P)=0 is an integration representative. Thus exp of its
+negative is 1. The multiplicative Green extension at P=P is instead 0.
+The new regression proves that these are different. Neither value is the
+regular part or the tangent-fibre norm. Finite distinct-point insertions
+may use the off-diagonal conversion. Repeated points still require the
+independent residue/frame datum, and no logarithm of the singular diagonal
+is substituted for that datum.
+
+CONSUMERS
+
+M5GreenFiniteMetricBridge now imports the shared adapter and proves that
+its existing factor is exactly the shared factor, including the diagonal.
+The legacy names and numerical insertion formulas are preserved.
+The JK residual bridge reuses the shared inverse-square theorem rather
+than duplicating its exponential algebra. It derives the reciprocal-square
+limit from an explicit positive leading coefficient, then proves the
+actual complex-fibre chart transition law with the squared modulus of
+the derivative. The legacy JKResidualBridgeDraft path remains for import
+compatibility and is included in the Faltings workbench root.
+
+SOURCE CONTRACT CORRECTIONS
+
+M5ArakelovGreenData actually contains symmetry, zero mean, a supplied
+probability measure and a separately supplied coefficient metric. It does
+not contain a scalar PDE, canonical measure construction, unit logarithmic
+pole, or compatibility of that metric with the kernel. Its old module
+comments blurred those boundaries. The comments now describe the fields
+accurately. The spectral constructor's eigenmode theorem is likewise
+identified as spectral inversion, not a proof of the geometric Green PDE.
+
+In a geometric Faltings specialization, vol must be independently
+identified with the canonical probability measure mu_can. The residual
+Arakelov area form mu_Ar is a different object. This change introduces no
+assumed Green singularity and does not construct the actual cotangent
+sheaf metric or Faltings determinant-line insertion isometry.
+
+VERIFICATION
+
+Focused Lake builds passed for M5GreenConvention, M5GreenSpectralConvention,
+JKResidualBridgeDraft and M5RepeatedPointMetricBridge, including the shared
+finite-metric and actual-chart dependencies. No whole-project or Faltings
+root build was run. scripts/check_source.py passed with no proof escapes.
+
+An additional recursive axiom audit was not completed: private imports
+rechecked the large geometry closure, while public imports exposed opaque
+proofs as axiom-like constants. That misconfigured audit is excluded from
+this repair; no successful recursive axiom audit is claimed.

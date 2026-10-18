@@ -1,0 +1,334 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=0.91in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{booktabs,tabularx,enumitem}
+\usepackage{xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,
+ pdfauthor={Independent arithmetic geometry research note},
+ pdftitle={Genus-three Parshin iteration XXXIV: stable banana boundary and Hodge cost}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.43em}
+\setlist{topsep=3pt,itemsep=2pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\CC}{\mathbf C}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\disc}{\operatorname{Disc}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Hdg}{\mathrm{Hdg}}
+\newcommand{\Ar}{\mathrm{Ar}}
+\newcommand{\Ocal}{\mathcal O}
+\begin{document}
+\begin{center}
+{\Large\bfseries The archimedean price of simultaneous}\\[1pt]
+{\Large\bfseries discriminant squares in genus three}\\[5pt]
+{\large Stable two-elliptic reduction, Hodge frames, and a Parshin stress test}\\[5pt]
+{\small Independent research iteration XXXIV --- 9 October 2026}
+\end{center}
+\begin{abstract}
+In the preceding iteration, a nonisotrivial plane-quartic family acquired two independent squared four-node discriminant components, cutting the reduced finite-place \emph{upper bound} from weighted degree $47$ to $31$. Here we compute the previously missing degeneration at the \emph{archimedean} parameter $t=\infty$. After the ramified substitution $t=z^{-4}$ and a local toroidal modification, its semistable central fibre contains two elliptic curves $v^2=u^4+1$ and two two-pointed rational bridges. Stabilization yields two elliptic components joined at two nodes of thickness $2$ over $z$; the normalized graph lengths are $(1/2,1/2)$. The graph has $\delta_\Gamma=1$, $\eps_\Gamma=5/9$, and one period-vanishing cycle. The finite-plane adjunction residue basis has stable transition exponents $(7,8,7)$ over $z$, giving $\deg\lambda=11/2$ and the analytic Hodge norm $\det G\asymp t^{-11}\log t$. De Jong's semistable degeneration theorem then gives $\delta_F=(14/9)\log t-6\log\log t+O(1)$. Under an explicitly isolated bounded-small-prime comparison, arithmetic Noether predicts $W=(157/9)\log t+O(1)$, \emph{not} the naive geometric $\kappa$-degree $18$; their difference is precisely the graph epsilon $5/9$. The same infinity model and a general Hodge exponent $3j+5/2$ apply to the higher Chebyshev--Cassini hierarchy, without asserting its finite fibres are nodal. This is a geometric/analytic boundary calculation and a conditional arithmetic corollary, not an unconditional general Parshin inequality.
+\end{abstract}
+
+\section{Question and the fixed arithmetic family}
+Write $Q=XZ-Y^2$ and $G=X^4+Y^4+Z^4$. The first genuine two-square specialization of the two-parameter Ciani family is
+\begin{equation}
+ C_t:\quad F_t=(t^3-t+1)Q^2-G-(t-1)X^2Z^2=0,
+ \qquad t\ge2,\ t\in\ZZ.\label{eq:family}
+\end{equation}
+Every such fibre is a smooth nonhyperelliptic plane quartic of genus three. The normalized primitive discriminant, as recorded and algebraically checked in iteration XXXIII, is
+\begin{equation}
+\disc(F_t)=2^{28}\,[t(t^2-2)]^2
+[(t+2)(t^2-2t+2)]^2[t(t^2-1)]
+(t^2-t-1)^8(t^2+t-1)^8.\label{eq:disc}
+\end{equation}
+The full finite-parameter discriminant divisor on $\PP^1_t\setminus\{\infty\}$ has degree $47$; the weighted distinct-root polynomial packet has degree $31$. At integer specializations, the radical of a squared factor counts each prime once, whereas its stable-node thickness counts the full valuation. These are genuinely different invariants. The preceding source report states and justifies the geometric nodality and thickness comparison for primes $p\ge7$ on a chosen arithmetic progression \cite{XXXIII,RepoXXIX}.
+
+\textbf{Unresolved in iteration XXXIII:} the plane special fibre at $t=\infty$ is a nonreduced double conic, so its stable graph, Hodge frame, and delta-invariant could not be read from \eqref{eq:disc}. We now calculate these, first over $\CC((1/t))$, where residue-characteristic complications are absent.
+
+\section{An explicit semistable model at $t=\infty$}
+Set $s=t^{-1}$ and $A(s)=1-s^2+s^3$. After clearing the denominators in \eqref{eq:family},
+\begin{equation}
+ s^3F_{1/s}=A(s)Q^2-s^2(1-s)X^2Z^2-s^3G.\label{eq:naive}
+\end{equation}
+The naive central fibre is $Q^2=0$. Introduce a weight-two coordinate $w$ by $Q=sw$. The following weighted complete intersection agrees with \eqref{eq:family} for $s\ne0$:
+\begin{equation}
+ \begin{cases}
+ Q=sw,\\
+ A(s)w^2=(1-s)X^2Z^2+sG,
+ \end{cases}
+ \qquad [X:Y:Z:w]\in\PP(1,1,1,2).\label{eq:weighted}
+\end{equation}
+At $s=0$ it has $Q=0$ and $w^2=X^2Z^2$. It consists of two rational curves
+\begin{equation}
+ R_+:(Q=0,\ w=XZ),\qquad R_-:(Q=0,\ w=-XZ),\label{eq:rational}
+\end{equation}
+meeting at $P_L=[0:0:1:0]$ and $P_R=[1:0:0:0]$. Each intersection has multiplicity two, not one. Thus \eqref{eq:weighted} itself is \emph{not} semistable.
+
+\begin{proposition}[Elliptic tails and semistable plumbing]\label{prop:model}
+After the base change $s=z^4$, local weighted blowups at $P_L$ and $P_R$ give a semistable model over $\CC[[z]]$. Its central fibre consists of two smooth elliptic components $E_L,E_R$, each isomorphic to the smooth completion of
+\begin{equation}\label{eq:elliptic}
+ \eta^2=\xi^4+1,
+\end{equation}
+and the two rational bridges $R_+,R_-$ of \eqref{eq:rational}. Each of the four attachment points is an ordinary node with smoothing parameter $z$ up to a unit. The dual graph is $K_{2,2}$, with elliptic components on one side and rational bridges on the other. After contracting the two unstable rational bridges, the stable graph has two genus-one vertices joined by two parallel edges, each of thickness $2$ over $\CC[[z]]$.
+\end{proposition}
+\begin{proof}
+We give the local charts, including the node parameter, rather than infer the stable type from the plane discriminant. On $Z=1$, write $x=X/Z$, $y=Y/Z$. The first equation of \eqref{eq:weighted} gives $x=y^2+sw$. At $P_L$ make the substitution
+\begin{equation}\label{eq:ellchart}
+ s=z^4,\qquad y=z\xi,\qquad w=z^2\eta,
+ \qquad x=z^2\xi^2+z^6\eta.
+\end{equation}
+Dividing the second equation by $z^4$ yields the regular equation
+\begin{equation}\label{eq:ellresidue}
+ A(z^4)\eta^2=(1-z^4)(\xi^2+z^4\eta)^2
+ +(z^2\xi^2+z^6\eta)^4+z^4\xi^4+1.
+\end{equation}
+At $z=0$ this becomes \eqref{eq:elliptic}. Its derivative with respect to $\eta$ and the derivative with respect to $\xi$ have no common zero on the curve; the smooth projective completion is a genus-one double cover of $\PP^1$ branched at four simple roots. The same substitution on the chart $X=1$, interchanging $X$ and $Z$, constructs $E_R$.
+
+For the attachment at infinity of $E_L$, use the coordinates $y$, $v=z/y$ and $r=w/y^2$ wherever $y\ne0$. Write $z=yv$ and $x=y^2(1+z^4r)$. After dividing the second weighted equation by $y^4$, its left-minus-right side is
+\begin{equation}\label{eq:plumbfunc}
+ A(z^4)r^2-(1-z^4)(1+z^4r)^2
+ -v^4\bigl[x^4+y^4+1\bigr].
+\end{equation}
+At $y=v=0$ the equation is $r^2-1=0$. Around either solution $r=\pm1$, the derivative $2r$ is invertible. Hence the formal implicit-function theorem eliminates $r$, leaving the transverse local smoothing
+\begin{equation}
+ yv=z.\label{eq:node}
+\end{equation}
+There are two such points, one for each sign, above $P_L$, and two above $P_R$. Away from the two centres, the central fibre consists of the disjoint smooth loci of $R_\pm$. The displayed exceptional and overlap charts are the local toroidal resolution of the two tacnodal points; gluing these standard affine modifications gives the asserted semistable fibre.
+
+Each $R_\pm$ has exactly two nodes and genus zero, so it is contracted in the stable model. The two local equations $uv=z$ in series become $uv=z^2$ after contraction. Hence the final graph has the claimed two thickness-two edges. Its arithmetic genus is $1+1+(2-2+1)=3$, matching that of the generic plane quartic.
+\end{proof}
+\begin{remark}[Why the fourth root is necessary]
+The local tacnodal slice $w^2=y^4+s$ has weight ratio $y\sim s^{1/4}$ and $w\sim s^{1/2}$. Thus the $z^4=s$ change is the natural semistable base change. The characteristic-zero calculation is separate from any unverified good reduction at primes $2,3,5$.
+\end{remark}
+
+\section{The Hodge lattice at infinity}
+Let $\alpha_X,\alpha_Y,\alpha_Z$ denote the canonical plane adjunction residue differentials obtained by multiplying $dy/(\partial F_t/\partial x)$ by $X,Y,Z$ respectively on $Z=1$. Set $s=z^4$ as above and put
+\begin{equation}
+ H_s(x,y,w)=A(s)w^2-(1-s)x^2-s(x^4+y^4+1).
+\end{equation}
+The Jacobian of the complete intersection $x-y^2-sw=0$, $H_s=0$ in $(x,w)$ is
+\begin{equation}
+ J=2A(s)w-2s(1-s)x-4s^2x^3.
+\end{equation}
+Since $F_t=s^{-1}H_s(x,y,(x-y^2)/s)$, direct differentiation gives
+\begin{equation}\label{eq:residuecompare}
+ \frac{dy}{\partial F_t/\partial x}=s^2\frac{dy}{J}.
+\end{equation}
+On the elliptic chart \eqref{eq:ellchart}, $J=2z^2\eta+O(z^6)$ and $dy=z\,d\xi$. Consequently,
+\begin{equation}
+ \alpha_Z=z^7\left(\frac{d\xi}{2\eta}+O(z)\right),
+ \qquad
+ \alpha_Y=z^8\left(\frac{\xi\,d\xi}{2\eta}+O(z)\right),
+ \qquad
+ \alpha_X=O(z^9).
+\end{equation}
+On the right tail the roles of $X$ and $Z$ are interchanged; on each bridge $R_\pm$, the limiting form $z^{-8}\alpha_Y$ has nonzero simple residues at its two nodes.
+
+\begin{proposition}[Normalized Hodge frame]\label{prop:hodge}
+The three sections
+\begin{equation}\label{eq:stablebasis}
+ \beta_X=z^{-7}\alpha_X,\qquad
+ \beta_Y=z^{-8}\alpha_Y,\qquad
+ \beta_Z=z^{-7}\alpha_Z
+\end{equation}
+are a frame of the limiting dualizing Hodge bundle after the semistable fourth-root base change. Their restrictions span the two holomorphic elliptic differentials and the one-dimensional residue-cycle differential, respectively. Thus
+\begin{equation}
+ \alpha_X\wedge\alpha_Y\wedge\alpha_Z
+ =z^{22}\,\beta_X\wedge\beta_Y\wedge\beta_Z,\qquad
+ \boxed{\deg\lambda=\frac{22}{4}=\frac{11}{2}}.\label{eq:lambdadegree}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The elliptic-chart asymptotics show that $\beta_Z$ restricts to the nonzero holomorphic differential $d\xi/(2\eta)$ on $E_L$, while $\beta_X$ similarly restricts to the nonzero holomorphic differential on $E_R$. The restriction of $\beta_Y$ on either tail is $\xi\,d\xi/(2\eta)$; it has simple poles at the two points above $\xi=\infty$. On the bridge, $J\to\pm2y^2$ and $z^{-8}\alpha_Y\to\pm dy/(2y)$, giving the required opposite node residues. The normalization exact sequence for the dualizing sheaf then shows that these three global limiting forms are independent and span $H^0(\omega)$ (dimension $3$). The wedge comparison is immediate, and division by the ramification degree $4$ gives the rational Hodge degree of the map to the stable moduli stack.
+\end{proof}
+
+\begin{corollary}[Actual analytic Hodge growth]\label{cor:hodge}
+As real $t\to+\infty$, the Hodge Gram determinant of the original plane residue basis satisfies
+\begin{equation}\label{eq:gram}
+ \boxed{\det G_{\rm plane}(t)=c\,t^{-11}\log t\,(1+o(1)),\qquad c>0.}
+\end{equation}
+Consequently the \emph{archimedean Hodge-line} contribution to the Faltings height is
+\begin{equation}\label{eq:hodgeheight}
+ -\frac12\log\det G_{\rm plane}(t)
+ =\frac{11}{2}\log t-\frac12\log\log t+O(1).
+\end{equation}
+\end{corollary}
+\begin{proof}
+By the normalized period theorem for a semistable family with one graph cycle, the Gram determinant of an integral limiting Hodge frame grows as a positive constant times $-\log|z|$. The cycle differential $\beta_Y$ has a nonzero residue, so the coefficient is strictly positive. Apply \eqref{eq:stablebasis}, whose squared determinant multiplier is $|z|^{44}=t^{-11}$. Since $-\log|z|=(\log t)/4$, the constant $1/4$ is absorbed into $c$. The height formula follows.
+\end{proof}
+
+\section{Exact graph epsilon and the missing archimedean cost}
+The stable graph of Proposition~\ref{prop:model} has two genus-one vertices and two parallel edges of thickness $2$ on the $z$-base. On the original $s$-scale (i.e., after division by ramification degree $4$),
+\begin{equation}\label{eq:lengths}
+ \ell_1=\ell_2=\frac12,\qquad \delta_\Gamma=\ell_1+\ell_2=1,
+ \qquad b_1(\Gamma)=1.
+\end{equation}
+For a two-edge banana graph with genus-one vertices, the standard tau--theta calculation, already verified algebraically in the project repository, gives \cite{RepoXXV}
+\begin{equation}\label{eq:epsilon}
+ \eps_\Gamma(a,b)
+ =\frac29(a+b)+\frac43\frac{ab}{a+b},\qquad
+ \boxed{\eps_\Gamma(1/2,1/2)=\frac59}.
+\end{equation}
+By de Jong's theorem on Faltings delta in semistable degeneration \cite[Theorem~1.1]{deJong2019}, and the one-cycle period growth,
+\begin{equation}\label{eq:delta}
+ \boxed{\delta_F(C_t)
+ =\left(1+\frac59\right)\log t-6\log\log t+O(1)
+ =\frac{14}{9}\log t-6\log\log t+O(1).}
+\end{equation}
+The $-6\log\log t$ term is not negligible if one seeks a bounded-error arithmetic formula. It is precisely of the size needed to cancel the $-\frac12\log\log t$ in \eqref{eq:hodgeheight} after multiplication by $12$.
+
+\section{Consistency: Mumford, hyperelliptic, and Arakelov}
+The singular finite-parameter divisor of the algebraic family is nodal in characteristic zero, with total stable boundary degree $47$, entirely in $\delta_0$. The stable limit at infinity contributes $(2+2)/4=1$ more to $\delta_0$. By Proposition~\ref{prop:hodge},
+\begin{equation}\label{eq:modulidegrees}
+\boxed{\deg\lambda=\frac{11}{2},\quad
+       \deg\delta_0=48,\quad
+       \deg\delta_1=0,\quad
+       \deg\kappa_1=12\cdot\frac{11}{2}-48=18.}
+\end{equation}
+The genus-three hyperelliptic divisor class $[\overline H_3]=9\lambda-\delta_0-3\delta_1$ \cite{Esteves} gives
+\begin{equation}
+\boxed{\deg\overline H_3=9\cdot\frac{11}{2}-48=\frac32.}
+\end{equation}
+This fraction is expected: the stable model exists after a fourth-root base change, and the corresponding pullback divisor has integral multiplicity $6$.
+
+\textbf{Independent modular cross-check.} The plane discriminant has degree $47$. By the normalized Klein formula, $\chi'_{18}$ is the square of the primitive discriminant in the plane Hodge frame (up to a fixed nonzero normalization). On the $z$-base, that scalar has pole order $2\cdot47\cdot4=376$ at infinity; the Hodge-frame transformation has order $18\cdot22=396$. The residual zero order is
+\begin{equation}
+ \boxed{396-376=20\text{ on the }z\text{-base},\quad 20/4=5\text{ on the }s\text{-base}.}
+\end{equation}
+The modular divisor identity then reads $5=2(3/2)+2(1)$, as required by the hyperelliptic intersection and the normalized boundary thickness.
+
+Now compare the geometric $\deg\kappa_1=18$ with the actual \emph{Arakelov metric} on the canonical bundle. The semistable degeneration theory \cite[Theorem~1.4(a)]{deJong2019} gives a Lear correction of $\eps_\Gamma=5/9$ to the naive canonical Deligne-pairing extension. Thus a slope of $18-5/9=157/9$ is natural. The next section makes precise what is needed to turn this heuristic identification into an arithmetic statement about rational specializations.
+
+\section{Arithmetic specializations: a conditional, sharply quantified theorem}
+Restrict $t$ to $t\equiv227\pmod{360}$, as in iteration XXXIII. At $p\ge7$, the integral plane model has ordinary nodal stable fibres, with actual thickness sum equal to the valuations of \eqref{eq:disc}. The weighted finite boundary satisfies
+\begin{equation}\label{eq:finite}
+ D_{\ge7}^{\rm thick}(C_t)=47\log t+O(1),\qquad
+ R_{\ge7}^{\rm red}(C_t)\le31\log t+O(1).
+\end{equation}
+For $p=2,3,5$, the progression fixes bounded valuations of every displayed discriminant factor; however, those valuations alone do \emph{not} construct the stable models or their Hodge lattices. Introduce the following explicit remaining geometric comparison:
+\begin{quote}
+\textbf{Small-prime gate (SP).} At $p=2,3,5$, the normalized stable discriminant and the local discrepancy between the plane Hodge determinant frame and the stable Hodge frame are bounded, uniformly as $t$ varies in the progression. All terms are measured in one fixed normalization and after permissible finite stable-reduction extensions.
+\end{quote}
+This is what should be deduced from a continuous stable-stack model metric or from a direct bounded local model comparison; it is not a theorem of the current GitHub package.
+
+\begin{theorem}[Arithmetic family asymptotics \emph{conditional on (SP)}]\label{thm:arithmetic}
+Assume (SP), the odd-prime stable-model identification in \eqref{eq:finite}, and the standard arithmetic Noether formula in the normalization compatible with \eqref{eq:delta}. Then, as $t\to+\infty$ through $t\equiv227\pmod{360}$,
+\begin{equation}\label{eq:height}
+\boxed{h_F(C_t)=\frac{11}{2}\log t-\frac12\log\log t+O(1),}
+\end{equation}
+\begin{equation}\label{eq:arith}
+\boxed{D_{\rm thick}(C_t)=47\log t+O(1),\qquad
+       W_{\Ar}(C_t)=\frac{157}{9}\log t+O(1).}
+\end{equation}
+In particular,
+\begin{equation}
+\boxed{W_{\Ar}(C_t)-3D_{\rm thick}(C_t)
+=-\frac{1112}{9}\log t+O(1).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+By (SP), the finite part of the Hodge height differs by $O(1)$ from the plane-frame height; \eqref{eq:hodgeheight} proves \eqref{eq:height}. The same gate, together with \eqref{eq:finite}, gives the full finite stable boundary. The normalized Noether identity has the form $12h_F=W_{\Ar}+D_{\rm thick}+\delta_F+O(1)$, where the $O(1)$ is the fixed genus-three convention constant. Substitute \eqref{eq:height} and \eqref{eq:delta}. The log-log terms cancel:
+\[
+12\left(-\tfrac12\log\log t\right)-\left(-6\log\log t\right)=0.
+\]
+The linear coefficient is $12(11/2)-47-14/9=157/9$, proving \eqref{eq:arith}.
+\end{proof}
+
+\textbf{Horikawa consistency.} By the Klein identity and \eqref{eq:gram}, the archimedean Petersson norm of $\chi'_{18}$ has profile
+\[
+\log\|\chi'_{18}(C_t)\|_{\infty}
+=-5\log t+9\log\log t+O(1).
+\]
+Consequently the archimedean Horikawa remainder
+\[
+\Phi_\infty=12\log(2\pi)-\delta_F-\tfrac23\log\|\chi'_{18}\|_\infty
+\]
+has the independent profile $\Phi_\infty=\frac{16}{9}\log t+O(1)$: its log-log term cancels too. With $H_{\rm finite}=O(1)$ and $D_0=47\log t+O(1)$, the conditional Horikawa identity gives
+\[
+W-3D=\tfrac43(H_{\rm finite}-2D_0)+\Phi_\infty
+=\left(-\tfrac83\,47+\tfrac{16}{9}\right)\log t+O(1)
+=-\tfrac{1112}{9}\log t+O(1),
+\]
+independently matching Theorem~\ref{thm:arithmetic}. This is a valuable normalization regression, not a second independent geometric proof of (SP).
+
+\section{Does the double-square mechanism approach Parshin's bound?}
+Parshin's original finite cost counts \emph{reduced} singularities, not the multiplicity-weighted discriminant. We must also retain the archimedean Faltings delta and base-field contribution \cite{Parshin}. Suppose for diagnostic purposes that the normalized coefficient-$3$ inequality uses the same $\delta_F$ convention and a reduced finite cost $R_{\rm red}$. The profiles above give
+\[
+W-3\bigl(R_{\rm red}+\delta_F\bigr)
+=\frac{115}{9}\log t-3R_{\rm red}+18\log\log t+O(1).
+\]
+Thus a \emph{necessary} condition for an unbounded positive defect along this family would be a sequence satisfying
+\begin{equation}\label{eq:threshold}
+ \boxed{\liminf_{t\to\infty}\frac{R_{\rm red}(C_t)}{\log t}
+ \le\frac{115}{27}\approx4.2593}
+\end{equation}
+(up to the convention-dependent changes in an exact Parshin formulation). Current arithmetic results furnish only the much weaker \emph{upper} bound $R_{\ge7}\le31\log t+O(1)$, not a matching lower bound. No bound near \eqref{eq:threshold} has been demonstrated, and no general Parshin inequality or counterexample follows.
+
+This is the first completed \emph{archimedean stress test} of the new Ciani family. The saving of $16$ in the reduced finite polynomial degree is real, but it is not free: the infinity stable graph produces a linear delta cost of $14/9$ and an epsilon correction of $5/9$. Neither the elementary discriminant savings nor the graph positivity is the missing global one-sided arithmetic inequality.
+
+\section{Extension to the Chebyshev--Cassini hierarchy}
+Let $S_0=1$, $S_1=t$, $S_{j+1}=tS_j-S_{j-1}$ and $n_j(t)=1+S_jS_{j+1}$, $b_j(t)=t-1$, $j\ge1$, as in the previous iteration. Put $d_j=2j+1$ and $A_j(s)=s^{d_j}n_j(s^{-1})$, so $A_j(0)=1$. The reciprocal equation is
+\begin{equation}
+ A_j(s)Q^2-s^{2j}(1-s)X^2Z^2-s^{2j+1}G=0.
+\end{equation}
+Set $Q=s^jw$. The weighted family becomes
+\begin{equation}\label{eq:jhierarchy}
+ Q=s^jw,\qquad A_j(s)w^2=(1-s)X^2Z^2+sG.
+\end{equation}
+Crucially, after $s=z^4$, its elliptic tails have the \emph{same} leading equation \eqref{eq:elliptic}, and the node overlap still has $yv=z$. Thus the stable banana graph at infinity, and the normalized $\delta_\Gamma=1$, $\eps_\Gamma=5/9$, are independent of $j$. The plane residue relation generalizes to
+\[
+ \frac{dy}{\partial F_{n_j,b_j}/\partial x}=s^{j+1}\frac{dy}{J_j},
+ \qquad J_j=2A_j(s)w+s^j\frac{\partial H_j}{\partial x}.
+\]
+The limiting Hodge-frame exponents are
+\begin{equation}
+ (4j+3,\ 4j+4,\ 4j+3),\qquad
+\boxed{\deg\lambda\big|_{t=\infty}=\frac{12j+10}{4}=3j+\frac52.}
+\end{equation}
+Consequently the \emph{archimedean} canonical plane-basis Gram determinant satisfies
+\begin{equation}
+ \boxed{\det G_j(t)\asymp t^{-(6j+5)}\log t,}
+\end{equation}
+for fixed $j$ as $t\to\infty$. The same $\delta_F$ leading coefficients apply for all $j$. This does \emph{not} imply a global finite stable-boundary degree $13d_j+8$, or an arithmetic height theorem for higher $j$: certain \emph{finite} parameter fibres of the hierarchy have tacnodes and require their own stable resolution. That limitation is essential.
+
+\section{Proof-status table and next mathematical test}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{0.32\linewidth}p{0.21\linewidth}X@{}}\toprule
+Claim & Status & Source or outstanding gate\\\midrule
+Elliptic tails $\eta^2=\xi^4+1$ and banana graph & Local geometric proof & Explicit rescaling and overlap $yv=z$; standard toroidal gluing\\
+Edge lengths $(1/2,1/2)$ and $\eps=5/9$ & Calculated & Node thickness; verified tau--theta graph identity\\
+Hodge frame exponents $(7,8,7)$ & Explicit residue computation & Weighted Jacobian and normalization sequence\\
+$\delta_F=\frac{14}{9}\log t-6\log\log t+O(1)$ & Classical analytic theorem applied & de Jong Theorem 1.1 to the computed graph\\
+$\deg(\lambda,\delta,\kappa)=(11/2,48,18)$ & Geometric pullback calculation & Relative dualizing, node divisor and Mumford relation\\
+$W=(157/9)\log t+O(1)$ for integer $t$ & Conditional & Needs verified bounded stable-frame and boundary comparisons at $2,3,5$\\
+Uniform general-genus arithmetic BMY & Open & Needs genuinely new adelic one-sided inequality\\\bottomrule
+\end{tabularx}
+\end{center}
+
+The next highest-value task is \emph{not} another radical upper bound: it is the explicit $2$-adic stable-lattice or canonical model-metric comparison for the progression $t\equiv227\pmod{360}$. An independent second task is to create a new genus-three family whose \emph{actual} reduced arithmetic node cost is demonstrably near the threshold $115/27$, rather than only bounded above by $31$. Both are concrete, falsifiable mathematical problems.
+
+\section*{Reproducibility and primary references}
+The accompanying SymPy audit verifies the reciprocal equations and local elliptic chart for $j=1,\ldots,5$; the node overlap is checked by the displayed exact $r^2-1$ equation and implicit-function criterion. It also checks the Hodge exponents, normalized edge lengths, graph epsilon, and all degree and slope identities. These checks do not constitute a computer proof of semistable toroidal gluing or de Jong's analytic theorem.
+\begin{thebibliography}{9}
+\bibitem{Parshin} A. N. Parshin, \emph{On the application of ramified coverings in the theory of Diophantine equations}, Math. USSR-Sb. \textbf{66} (1990), 249--264, especially formula (10). \url{https://doi.org/10.1070/SM1990V066N01ABEH001171}.
+\bibitem{deJong2019} R. de Jong, \emph{Faltings delta-invariant and semistable degeneration}, J. Differential Geom. \textbf{111} (2019), 241--301, Theorems 1.1, 1.4 and formula (1.6). \url{https://arxiv.org/pdf/1511.06567}.
+\bibitem{Esteves} E. Esteves, \emph{The stable hyperelliptic locus in genus 3}, J. Pure Appl. Algebra \textbf{220} (2016), 761--767, Theorem 1. \url{https://arxiv.org/pdf/1310.5561}.
+\bibitem{HM} J. Harris and I. Morrison, \emph{Moduli of Curves}, Graduate Texts in Mathematics 187, Springer, 1998; see stable reduction of tacnodes and double conics. See also the freely distributed moduli notes: \url{https://sites.math.washington.edu/~jarod/moduli-versions/moduli-5-21-24.pdf}.
+\bibitem{RepoXXV} ChangweiZhou/arithmetic-cohomology, \emph{Iteration XXV: integral packets and signed finite-graph tests}; $\texttt{Banana.lean}$ and its audited $\eps$ identity. \url{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/codex/parshin-ramification/RequestProject/Parshin/IterationTwentyFive/Banana.lean}.
+\bibitem{XXXIII} Independent research iteration XXXIII, \emph{Simultaneous four-node discriminant squares and a Chebyshev--Pell hierarchy}, 9 October 2026, accompanying source and verification.
+\bibitem{RepoXXIX} ChangweiZhou/arithmetic-cohomology, \emph{Iteration XXIX: concrete singular-fibre census}. \url{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/main/docs/GENUS3_ITERATION29_2026-10-09.md}.
+\end{thebibliography}
+\end{document}

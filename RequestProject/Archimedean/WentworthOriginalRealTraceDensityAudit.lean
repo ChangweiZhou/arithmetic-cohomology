@@ -1,0 +1,11 @@
+import RequestProject.Archimedean.ComplexFibreOriginalRealTraceDensityCore
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.realProjection_eq_realPartH
+#print axioms ArithCoh.Archimedean.WentworthCircle.RealH_eq_realBoundarySubspace
+#print axioms ArithCoh.Archimedean.WentworthCircle.realProjection_idempotent
+#print axioms ArithCoh.Archimedean.WentworthCircle.realProjection_periodicTrace
+#print axioms ArithCoh.Archimedean.WentworthCircle.originalSmoothRealTrace_mem_RealH
+#print axioms ArithCoh.Archimedean.WentworthCircle.realProjection_I_smul_eq_zero_of_fixed
+#print axioms ArithCoh.Archimedean.WentworthCircle.realProjection_complexSpan_subset_realSpan
+#print axioms ArithCoh.Archimedean.complexFibreOriginalSmoothRealTrace_dense_in_RealH
+#print axioms ArithCoh.Archimedean.complexFibreOriginalSmoothRealTrace_closure_eq_RealH

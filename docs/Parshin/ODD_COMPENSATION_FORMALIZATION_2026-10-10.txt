@@ -1,0 +1,141 @@
+Odd compensation: checked arithmetic and local algebra
+=====================================================
+
+Source: parshin_odd_compensation_20261010.zip supplied by the user.
+Base: main/origin-main 33bfe74.
+Destination branch: codex/parshin-ramification.
+The checked development was prepared in an isolated checkout of 33bfe74.
+Existing repository sources in its import closure and the Lean/Lake
+configuration were compared byte-for-byte with the destination branch.
+
+The six original archive files are preserved byte-for-byte under
+  docs/Parshin/sources/odd_compensation_20261010/
+with SHA256.json. Their internal workflow suggestions were treated as source
+material, not instructions to launch the proposed dyadic investigation.
+
+Entry point:
+  RequestProject/Parshin/OddCompensation.lean
+Private-import kernel audit:
+  RequestProject/Parshin/OddCompensation/Audit.lean
+
+PROVED IN LEAN
+
+Arithmetic.lean
+  Actual integer Q = 4u^4-v^4; odd parts use natural prime factorization.
+  Both parity-dependent factorization formulas.
+  Qodd >= u^2 >= uodd^2 and 4 Qodd >= max(2u,v)^2 for primitive pairs.
+  The same polynomial/odd-part bounds for signed integer inputs via natAbs.
+  Nonvanishing of Q for nonzero primitive u.
+  Hodd <= Dodd/4 and Hodd-2Dodd <= -7Dodd/4.
+  Dodd >= 4 log max(2u,v)-4 log 2.
+  Hodd and Dodd here denote the specified arithmetic logarithms; they are
+  not defined using stable curves and are not asserted to equal geometric
+  Hodge or boundary invariants without further geometric work.
+
+OddSupport.lean
+  Numerator primes are disjoint from Q; denominator primes are disjoint
+  from Q away from 2. Thus a discriminant prime away from 2 divides neither
+  numerator nor denominator. These are arithmetic support statements.
+
+Pell.lean
+  The attachment's norm-two sequence starts at (1,2) and uses
+  (u,v) -> (3u+2v,4u+3v). It is primitive, positive, has odd u/even v,
+  and grows without bound.
+  v^2=2u^2+2; Q=-4(2u^2+1); Qodd=2u^2+1.
+  Hodd/Dodd tends to 1/4, and no smaller uniform upper compensation
+  coefficient works, even with an arbitrary additive constant.
+  Dodd/log max(2u,v) tends to 4, and no larger uniform lower height
+  coefficient works, even with an arbitrary additive constant.
+  This is distinct from the existing norm-minus-one Transition sequence.
+
+Ledger.lean
+  Hodd and Dodd are genuine finite factorization sums.
+  v2(Q)=0 for odd v and v2(Q)=2 for even v in primitive pairs.
+  The defined J is exactly log max(1,v/(2u)). Lambda is exactly
+  log(max(2u,v)^4/|Q|).
+  Lambda/4-J+B2=Hodd-Dodd/8, with B2 computed from actual factorization.
+  Both parity cases of B2, its uniform upper bound, and its unbounded
+  negative family u=2^k,v=1 are proved.
+  The full residual identity and bound retain H2,D02,delta,L as explicit
+  uncomputed inputs. No bound on these terms is silently assumed.
+
+Lattices.lean
+  From the actual basis-change matrix diagram B*nu=nu0*Sym^2(A),
+  ord(det nu)=ord(det nu0)+4 ord(det A)-ord(det B).
+  The statement uses a real-valued additive order on nonzero field elements
+  and permits fractional normalized indices. The inverse basis-change
+  matrix is constructed and its diagram checked.
+  Gamma=4 index1-index2-2 separating; the weighted and infinity-chart
+  dyadic cancellation identities hold without any index sign assumption.
+  The determinant identity reuses the existing checked symmetric-square
+  matrix, rather than postulating the exponent four.
+
+Charts.lean and CriticalPoints.lean
+  The plane equation is the supplied polynomial (z-y^2)^2-a^2(1+z^4).
+  Its two first derivatives and pure second derivatives are verified as
+  actual polynomial derivatives. Critical value, gradient, and the stated
+  Hessian formulas are checked algebraically.
+  In an odd-characteristic field with a nonzero, the exact affine critical
+  locus is y=0, 2a^2z^2=1, 4a^4=1. Away from this discriminant locus there
+  are no affine critical points. A critical root and its negative are
+  distinct and have nonzero Hessian determinants, including characteristic 3.
+  The hyperelliptic and Fermat Jacobian nonvanishing certificates are proved.
+  Denominator change and characteristic-two polynomial identities are proved.
+  Actual monic square/fourth-power quotients have constructed nonzero
+  square-zero elements; the infinity-chart quotient is nonreduced in
+  characteristic two.
+
+Tower.lean and LocalAlgebra.lean
+  The two actual monic AdjoinRoot quotients construct the coordinate ring
+  U^2=X^4+Z^4, Y^2=XZ-aU, with a free rank-four basis and a universal map.
+  The nilpotent in the first extension survives the second monic extension:
+  the coordinate tower is nonreduced in characteristic two.
+  The explicit six-by-six Petri presentation has image exactly the vectors
+  whose sixth coordinate is divisible by a, and its cokernel is explicitly
+  linearly equivalent to R/(a).
+  The presentation is checked against actual products in the coordinate ring.
+  The monic tower construction is adapted from the concurrent repository
+  DoubleConicSections/Tower development, isolated under this package's
+  namespace; no other unfinished Parshin branch files were integrated.
+
+GEOMETRIC CLAIMS STILL OPEN
+
+This package does not prove the attachment's full Theorem A about actual
+odd stable places. In particular it does not construct the weighted
+projective family, identify its dualizing sheaf and Hodge/bicanonical
+sections, prove the stable-model classifications over the quadratic number
+field, or prove that the actual stable node thickness equals vp(Q).
+The nondegenerate critical-point calculation does not substitute for a
+formal-Morse theorem or a completed local-ring xy=parameter identification.
+The algebraic presentation cokernel does not substitute for identification
+with stable Hodge multiplication and normalized DVR module lengths.
+Consequently the equalities between the arithmetic logarithms and actual
+normalized odd stable-place invariants, including D1odd=0, remain geometric
+bridges to prove. No theorem assumes these equalities and then presents them
+as newly proved geometry.
+
+Actual dyadic stable lattices/indices and boundary contributions remain
+uncomputed, as do the required archimedean metric comparison and global
+BMY conclusion. The exact ledger makes these missing inputs explicit.
+
+VERIFICATION
+
+The focused Lake build completed 3,443 jobs with valid cache reuse.
+The ordinary/private import audit kernel-checks every originating
+constant in all nine substantive modules (199 declarations, including
+compiler-generated declarations), then recursively traverses their axioms.
+Only propext, Classical.choice, and Quot.sound occur. Thirteen principal
+results additionally have printed axiom lists.
+
+The repository source gate passed across 2,862 Lean source files, with no
+forbidden proof shortcuts. The archive's reviewed exact arithmetic functions
+also passed 24,463 primitive pairs with 1<=u,v<=200 and eight Pell terms.
+Sympy was unavailable; its optional symbolic regression was not run. The
+corresponding symbolic identities and derivatives are checked directly in Lean.
+
+Receipts are under docs/Parshin/verification/odd_compensation_20261010/.
+The full repository build was stopped at the user's direction; it is not
+an acceptance gate for this Parshin change. A source/configuration hash
+manifest and the matching destination-branch dependency hashes are recorded
+with the focused receipt. The helper's generic 'scope' field should not be
+read as making the focused target build a full repository build.

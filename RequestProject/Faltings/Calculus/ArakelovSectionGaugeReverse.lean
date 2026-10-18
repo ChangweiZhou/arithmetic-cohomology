@@ -69,17 +69,17 @@ with the actual degree is conditional; principal invariance follows
 without a separate intersection-vanishing premise. -/
 theorem arakelovPairingReverse_section_principal_invariant
     (kernel : Prime → Prime → ℝ) (degree : Prime → ℝ)
-    (sectionDivisor : OriginalFormalDivisor K Prime)
+    (sec : OriginalFormalDivisor K Prime)
     (pullback : OriginalFormalDivisor K Prime → MetrizedFractionalLine K)
     (hSection : ∀ E : OriginalFormalDivisor K Prime,
-      arakelovPairingReverse kernel degree E sectionDivisor =
+      arakelovPairingReverse kernel degree E sec =
         sectionPullbackArakelovIntersection pullback E)
     (D principal : OriginalFormalDivisor K Prime)
     (x : K) (hx : x ≠ 0)
     (hPullback :
       pullback (D + principal) = (pullback D).transport x hx) :
-    arakelovPairingReverse kernel degree (D + principal) sectionDivisor =
-      arakelovPairingReverse kernel degree D sectionDivisor := by
+    arakelovPairingReverse kernel degree (D + principal) sec =
+      arakelovPairingReverse kernel degree D sec := by
   calc
     _ = sectionPullbackArakelovIntersection pullback (D + principal) :=
       hSection (D + principal)
@@ -88,25 +88,25 @@ theorem arakelovPairingReverse_section_principal_invariant
     _ = _ := (hSection D).symm
 
 /-- By the separately derived symmetry of the full arithmetic kernel,
-sectionwise principal invariance holds with the sectionDivisor in the FIRST
+sectionwise principal invariance holds with the section in the FIRST
 argument as well. -/
 theorem arakelovPairingReverse_section_principal_invariant_right
     (kernel : Prime → Prime → ℝ) (degree : Prime → ℝ)
     (hKernel : ∀ p q, kernel p q = kernel q p)
-    (sectionDivisor : OriginalFormalDivisor K Prime)
+    (sec : OriginalFormalDivisor K Prime)
     (pullback : OriginalFormalDivisor K Prime → MetrizedFractionalLine K)
     (hSection : ∀ E : OriginalFormalDivisor K Prime,
-      arakelovPairingReverse kernel degree E sectionDivisor =
+      arakelovPairingReverse kernel degree E sec =
         sectionPullbackArakelovIntersection pullback E)
     (D principal : OriginalFormalDivisor K Prime)
     (x : K) (hx : x ≠ 0)
     (hPullback :
       pullback (D + principal) = (pullback D).transport x hx) :
-    arakelovPairingReverse kernel degree sectionDivisor (D + principal) =
-      arakelovPairingReverse kernel degree sectionDivisor D := by
-  rw [arakelovPairingReverse_symm kernel degree hKernel sectionDivisor (D + principal)]
-  rw [arakelovPairingReverse_symm kernel degree hKernel sectionDivisor D]
+    arakelovPairingReverse kernel degree sec (D + principal) =
+      arakelovPairingReverse kernel degree sec D := by
+  rw [arakelovPairingReverse_symm kernel degree hKernel sec (D + principal)]
+  rw [arakelovPairingReverse_symm kernel degree hKernel sec D]
   exact arakelovPairingReverse_section_principal_invariant
-    kernel degree sectionDivisor pullback hSection D principal x hx hPullback
+    kernel degree sec pullback hSection D principal x hx hPullback
 
 end ArithCoh.Faltings.Calculus

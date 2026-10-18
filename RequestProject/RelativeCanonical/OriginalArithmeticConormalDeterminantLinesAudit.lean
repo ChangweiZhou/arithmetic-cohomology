@@ -1,0 +1,9 @@
+import RequestProject.RelativeCanonical.OriginalArithmeticConormalDeterminantLines
+
+#print axioms ArithCoh.RelativeCanonical.frameTransitionMatrix_comp
+#print axioms ArithCoh.RelativeCanonical.frameTransitionMatrix_res
+#print axioms ArithCoh.RelativeCanonical.determinant_normal_transition
+#print axioms ArithCoh.Mumford.OriginalConormal.conormalCoordinates
+#print axioms ArithCoh.Mumford.OriginalConormal.arithmeticConormalDeterminant_locallyRankOne
+#print axioms ArithCoh.Mumford.OriginalConormal.arithmeticNormalDeterminant_locallyRankOne
+#print axioms ArithCoh.Mumford.OriginalConormal.arithmeticConormalNormal_transition

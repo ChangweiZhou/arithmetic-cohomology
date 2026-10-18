@@ -73,13 +73,12 @@ theorem smallResidue_tsum_partition
       ∑' p : (Σ μ : {μ : ℕ // μ ∈ smallResidueDegrees m},
         {D : BaseDiv // relativeDegree D = μ.val}),
           weight (e.symm p).val := by
-      exact
-        (e.symm.tsum_eq (fun E : {D : BaseDiv //
+      exact (e.symm.tsum_eq (fun E : {D : BaseDiv //
           relativeDegree D ∈ smallResidueDegrees m} => weight E.val)).symm
     _ = ∑' μ : {μ : ℕ // μ ∈ smallResidueDegrees m},
         ∑' E : {D : BaseDiv // relativeDegree D = μ.val},
           weight E.val := by
-      exact ENNReal.tsum_sigma (fun (μ : {μ : ℕ // μ ∈ smallResidueDegrees m}) (E : {D : BaseDiv //
-        relativeDegree D = μ.val}) => weight E.val)
+      rw [ENNReal.tsum_sigma']
+      rfl
 
 end ArithCoh.Faltings.Calculus

@@ -1,0 +1,439 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Parshin / Petri iteration: a non-collapsing complex Plücker
+packet}\label{parshin-petri-iteration-a-non-collapsing-complex-pluxfccker-packet}
+
+\textbf{Snapshot:} 9 October 2026; research head \texttt{a009fce}.
+\textbf{Target:} the original hyperelliptic height bound using
+\textbf{reduced} node support, plus the four-factor weighted radical.
+\textbf{Status:} a complex evaluation theorem for one family and exact
+radical/excess identities. No universal Arakelov inequality.
+
+\subsection{Executive result}\label{executive-result}
+
+The last \texttt{UnitCentre} iteration proved, in Lean, that one
+projection from the Eisenstein point gives finite-free 12-dimensional
+quotient-fibre algebras and primitive canonical/quadratic evaluation
+matrices over the entire parameter ring. The unresolved question was
+whether auxiliary fibre discriminants of size \texttt{a\^{}6}
+necessarily impose a logarithmically growing \textbf{archimedean
+evaluation loss}. They do \textbf{not} for the natural \emph{pointwise
+Fubini--Study evaluation metric} on this pencil.
+
+Let \texttt{rho} satisfy \texttt{rho\^{}2-rho+1=0} and choose its
+embedding \texttt{rho=e\^{}\{i*pi/3\}}. For positive real \texttt{a},
+define
+
+\[
+F_a=(a+1)(XZ-Y^2)^2+a(X^4+Y^4+Z^4),\qquad
+\pi=[Y:X-\rho Z].
+\]
+
+On the chart \texttt{T=X-rho\ Z=1}, the three chosen fibres have base
+values \texttt{b\ in\ \{0,1,rho\}} and points
+\texttt{{[}1+rho\ z:b:z{]}}. Write \texttt{Z\_\{a,b\}} for the four
+roots in \texttt{z} of \texttt{F\_a(1+rho\ z,b,z)=0}, with
+multiplicities. For sufficiently large \texttt{a}, all twelve are
+distinct.
+
+\textbf{Theorem (compact-core Plücker non-collapse).} Let
+\texttt{E\_1(a)} be the \texttt{12\ x\ 3} matrix with rows
+
+\[
+\frac{(1,b,z)}{(1+|b|^2+|z|^2)^{1/2}},
+\]
+
+and let \texttt{E\_2(a)} be the \texttt{12\ x\ 6} matrix with rows
+
+\[
+\frac{(1,b,b^2,z,bz,z^2)}{1+|b|^2+|z|^2},
+\qquad (b,z)\in\bigcup_b\{b\}\times Z_{a,b}.
+\]
+
+For \texttt{r=3,6}, define the \textbf{complete} Plücker norm
+
+\[
+\mathsf P_r(E)=\left(\sum_{|I|=r}|\det E_I|^2\right)^{1/2}
+=\sqrt{\det(E^*E)}.
+\]
+
+Then \texttt{mathsf\ P\_3(E\_1(a))} and \texttt{mathsf\ P\_6(E\_2(a))}
+have \textbf{strictly positive finite limits} as
+\texttt{a\ -\textgreater{}\ +infinity}. In particular there are positive
+constants \texttt{c\_i,C\_i} and \texttt{a\_0} such that
+
+\[
+0<c_i\le\mathsf P(E_i(a))\le C_i\quad (a\ge a_0),
+\]
+
+and the correlated complex ratio
+
+\[
+\boxed{\mathcal A(a)=\log\mathsf P_6(E_2(a))-4\log\mathsf P_3(E_1(a))=O(1)}
+\]
+
+converges. This is a genuine \textbf{one-sided norm bound} on an
+explicitly defined geometric evaluation packet, not an Arakelov height
+bound for the stable Hodge line.
+
+\subsubsection{Proof (exact minors and separated limiting
+roots)}\label{proof-exact-minors-and-separated-limiting-roots}
+
+The normalized quartic \texttt{F\_a/a} tends to the \emph{smooth}
+limiting plane quartic
+\texttt{F\_infty=(XZ-Y\^{}2)\^{}2+(X\^{}4+Y\^{}4+Z\^{}4)}. Its
+restriction to the chosen fibre is the cubic
+
+\[
+\begin{aligned}
+H_b(z)={}&(2\rho-4)z^3+(6\rho-5-2\rho b^2)z^2\\
+&+(4\rho-2b^2)z+(1+2b^4).
+\end{aligned}
+\]
+
+Direct exact computation in \texttt{Q{[}rho{]}} gives
+
+\[
+\operatorname{disc}(H_0)=12\rho,\quad
+\operatorname{disc}(H_1)=36(71\rho-29),\quad
+\operatorname{disc}(H_\rho)=-720\rho.
+\]
+
+All are nonzero. For each \texttt{b}, three roots of the quartic remain
+bounded and converge, individually after labelling, to the three
+distinct roots of \texttt{H\_b}. A fourth root escapes linearly with
+\texttt{a}, with the same leading coefficient in all three fibres (this
+also follows from the already formalized \texttt{UnitCentre.Infinity}
+scaling). The normalized rows therefore have limits, even for the three
+escaping points (which tend projectively to the common smooth centre).
+
+Take all three bounded limiting roots \texttt{z\_0,z\_1,z\_2} above
+\texttt{b=0}, any two distinct bounded roots \texttt{w\_0,w\_1} above
+\texttt{b=1}, and one bounded root \texttt{v\_0} above \texttt{b=rho}.
+For the six quadratic evaluation rows the determinant is the exact
+polynomial identity
+
+\[
+\boxed{
+\det\begin{pmatrix}
+1&0&0&z_0&0&z_0^2\\
+1&0&0&z_1&0&z_1^2\\
+1&0&0&z_2&0&z_2^2\\
+1&1&1&w_0&w_0&w_0^2\\
+1&1&1&w_1&w_1&w_1^2\\
+1&\rho&\rho^2&v_0&\rho v_0&v_0^2
+\end{pmatrix}
+=\rho(\rho-1)(w_0-w_1)\prod_{i<j}(z_i-z_j).}
+\]
+
+Since \texttt{rho(rho-1)=-1} and the limiting cubic roots are distinct,
+this minor is nonzero. Its Fubini--Study row denominators remain bounded
+above and below, hence the \textbf{normalized} minor converges to a
+nonzero limit. For degree one, two distinct \texttt{b=0} bounded roots
+and one \texttt{b=1} bounded root yield determinant \texttt{z\_0-z\_1},
+again nonzero. The complete Plücker norms dominate these minors.
+Conversely every normalized degree-one or degree-two row has Euclidean
+norm at most one, so Cauchy--Binet/Hadamard gives
+\texttt{P\_r\ \textless{}=\ sqrt(binomial(12,r))}. As the whole row
+multiset admits a projective limit, both complete norms converge. QED.
+
+The nonzero-minor computation is independent of the specific value of
+the selected \texttt{b=rho} root; it \textbf{does not choose different
+global rational sections} at individual primes. It merely bounds the one
+globally specified Plücker vector at the complex embeddings.
+
+\subsection{The coordinate artifact, and its precise
+limitation}\label{the-coordinate-artifact-and-its-precise-limitation}
+
+The three \textbf{unnormalized} auxiliary fibre discriminants have
+logarithmic size \texttt{6\ log\ a\ +\ O(1)} each, or
+\texttt{18\ log\ a\ +\ O(1)} in total. An affine splitting-point
+evaluation uses rows \texttt{(1,b,z)} and
+\texttt{(1,b,b\^{}2,z,bz,z\^{}2)} \emph{without} projective
+denominators. For these matrices, a direct escaped-root/row-wedge
+argument yields
+
+\[
+\log\mathsf P_3(E_1^{\rm aff})=\log a+O(1),\qquad
+\log\mathsf P_6(E_2^{\rm aff})=3\log a+O(1),
+\]
+
+hence \texttt{log\ P\_6\ -\ 4\ log\ P\_3\ =\ -log\ a\ +\ O(1)} in the
+\textbf{affine} frame. The same ratio has a finite limit in the
+projectively normalized frame. Thus a growing fibre discriminant alone
+is \emph{not} an intrinsic lower-bound obstruction for an evaluation
+determinant.
+
+The independent numerical check (full Cauchy--Binet norm, all twelve
+roots) illustrates the distinction:
+
+\clearpage
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+\texttt{a}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\texttt{log\ P\_3(E\_1\^{}FS)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\texttt{log\ P\_6(E\_2\^{}FS)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\texttt{log\ P\_6\ -\ 4\ log\ P\_3} (FS)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Same ratio (affine)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+25 & 1.636373 & -1.052073 & -7.597565 & -10.653540 \\
+125 & 1.637184 & -1.047437 & -7.596175 & -12.275901 \\
+625 & 1.637343 & -1.046547 & -7.595919 & -13.887987 \\
+3125 & 1.637374 & -1.046371 & -7.595869 & -15.497957 \\
+15625 & 1.637381 & -1.046336 & -7.595859 & -17.107501 \\
+\end{longtable}
+
+These decimals are a regression check only. The non-collapse theorem is
+proved by the explicit nonzero limiting minor.
+
+This is \textbf{not} proof that the original cover-coordinate Cauchy
+estimate has \texttt{O(1)} slack: near the escaping point the map
+\texttt{pi} degenerates in the limiting presentation, and its coordinate
+discs and \texttt{d\ pi} can have parameter-dependent factors. The
+pointwise projective metric and the Hodge/Arakelov metrics are uniformly
+comparable along this particular smooth compact \textbf{complex} family
+after normalizing its defining equation, but transporting that
+comparison to the original \emph{integral} stable Hodge lattice is still
+a separate theorem. The \texttt{UnitCentre} packet is algebraically
+primitive on the singular plane model; it is not the stable Hodge
+lattice at five. Moreover, a complete Plücker norm is a global vector
+norm, not a globally chosen scalar minor.
+
+\textbf{Mechanism distilled from earlier work:} combine
+\texttt{UnitCentre}'s globally primitive unsplit finite algebra,
+\texttt{Envelope}'s full-minor norm, and the compact smooth limit. This
+supplies one new \textbf{analytic one-sided non-collapse estimate}. It
+helps eliminate an incorrectly diagnosed archimedean obstruction
+\emph{for this family}, but supplies no bound on the reduced radical.
+
+\subsection{The arithmetic obstruction isolated
+exactly}\label{the-arithmetic-obstruction-isolated-exactly}
+
+For \texttt{x=5\^{}N}, set
+
+\[
+L_1=x-1,\quad L_2=3x+1,\quad L_3=2x+1,\quad L_4=5x+3,
+\quad (w_1,w_2,w_3,w_4)=(2,6,1,4).
+\]
+
+Let \texttt{S=\{2,3,5\}}, and define the weighted radical
+\texttt{R\_N\ =\ sum\_i\ w\_i\ log\ rad\_S(L\_i)}. Define the
+\textbf{repeated-prime excess}
+
+\[
+E_N=\sum_{i=1}^4 w_i\sum_{q\notin S}\bigl(v_q(L_i)-1\bigr)_+\log q
+\]
+
+and the exceptional contribution
+\texttt{E\_\{S,N\}\ =\ sum\_i\ w\_i\ sum\_\{p\ in\ S\}\ v\_p(L\_i)\ log\ p}.
+Integer factorization then gives the \emph{exact} equality
+
+\[
+\boxed{R_N=\sum_{i=1}^4w_i\log L_i-E_N-E_{S,N}
+=13N\log5+O(1)-E_N-E_{S,N}.}
+\]
+
+The six determinants \texttt{u\_i\ v\_j\ -\ u\_j\ v\_i} for the linear
+forms \texttt{u\_i\ x+v\_i} are \texttt{4,3,8,1,4,1} up to signs, so
+distinct \texttt{L\_i} have no common prime outside \texttt{\{2,3\}}.
+That disjointness is useful bookkeeping but \textbf{does not bound} the
+repeated-prime excess \texttt{E\_N}.
+
+For exactly the seven values in the user's original table
+(\texttt{N=3,6,9,12,15,18,20}), exact integer factorization shows
+\textbf{\texttt{E\_N=0}}. All of their discrepancy from the maximal
+\texttt{13N\ log5+O(1)} arises at 2 and 3, not from any nonexceptional
+squared prime factor. This was not recognized in our earlier
+interpretations of the numerical table. It also does not persist for
+every N: \texttt{7\^{}2\ \textbar{}\ (5*5\^{}7+3)} and
+\texttt{19\^{}2\ \textbar{}\ (2*5\^{}14+1)}.
+
+This gives an unambiguous number-theoretic milestone: for the original
+requested \texttt{R\_N\ \textgreater{}=\ cN} it is enough (and, up to
+the explicit exceptional term, equivalent) to prove that
+\texttt{E\_N\ +\ E\_\{S,N\}} consumes \textbf{less than the full}
+\texttt{13\ N\ log\ 5} by a fixed positive linear proportion. Our
+existing determinant/Noether constructions compute
+\textbf{multiplicities}; they do not yet give this bound on excess
+multiplicities.
+
+\subsection{Assessment of Claude's
+feedback}\label{assessment-of-claudes-feedback}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Agreed:} Parshin's original formula (10) uses
+  contracted/reduced node count. The \texttt{3(D-R)} correction is
+  mandatory. The new analytic lemma does not weaken this obstruction.
+\item
+  \textbf{Agreed:} \texttt{chi\textquotesingle{}\_18}/Noether are global
+  degree identities, not conductor estimates. The rigorous primitive
+  ledger uses de Jong 9.3 and the actual Petri index; 9.6 is explicitly
+  sketched in the published source. Retain \texttt{PicardXLH}'s Petri
+  calculation for the Picard calibration.
+\item
+  \textbf{Refinement:} a claim that the \textbf{particular normalized
+  Plücker norm} must shrink as \texttt{q\^{}\{-c\ k\}} is not invariant
+  under changing the evaluation targets' metric/trivialization. The
+  present theorem gives a counterdiagnostic: it stays bounded below as
+  \texttt{a} tends to infinity, including \texttt{a=(q\^{}k-1)/3} along
+  appropriate integral sequences when the complex family is smooth.
+  Arithmetic compensation must be sought in the \textbf{whole} adelic
+  line, including point heights, different/codifferent, and
+  plane-to-stable lattice transitions. This does not contradict the
+  product formula.
+\item
+  \textbf{Agreed, with qualification:} the Picard
+  discriminant/fixed-field compensation table is a minimal-ramification
+  local diagnostic, not a numerical bound uniform over all global
+  semistable fields. The new Picard Hensel towers are a useful stress
+  test, but not the missing bound for the original four sequences.
+\item
+  \textbf{Process:} keep the Picard thickness paper as calibration and
+  pause new detector families. Only make a new Lean branch when the
+  mathematical step changes an \emph{input producer}, not merely a
+  consumer of the desired inequality.
+\end{enumerate}
+
+\subsection{Single next acceptance
+gate}\label{single-next-acceptance-gate}
+
+\textbf{Construct one geometrically identified, metrized determinant
+comparison} between the universal \emph{plane} \texttt{UnitCentre}
+packet and the \emph{stable} Hodge/Petri evaluation modules. Use the
+compact-core theorem to bound its true intrinsic complex exterior norm.
+Then calculate its remaining finite divisor, particularly the stable
+double-conic transition at five and the nodal strata, and check the
+\textbf{signed} inequality
+
+\[
+12\mathcal E\stackrel{?}{\le}D_{\rm thick}+3R_{\rm contracted}+4\delta_\infty+
+C_0d(K)+C_1.
+\]
+
+At no stage infer this inequality from a unit minor or from an assumed
+\texttt{hGlobal}. Stop if a positive conductor-excess term remains. In
+parallel, keep \texttt{E\_N} as the explicit purely arithmetic
+bottleneck: no new Picard calculation should be counted as progress on
+it.
+
+\subsection{Verification and boundary}\label{verification-and-boundary}
+
+\texttt{verify\_compact\_plucker.py} checks exact polynomial identities
+in \texttt{Q{[}rho{]}}, cubic discriminants, the two selected
+determinants, complex normalized/affine full Plücker masses for
+\texttt{a=25,125,625,3125,15625}, and exact radical/excess decomposition
+for the seven original sample exponents. A JSON receipt records the
+computations. The proof of non-collapse is the argument above, not the
+numerical tests. \textbf{No fresh Lean kernel proof, stable-model metric
+adapter, general height inequality, or radical theorem is claimed.}
+GitHub was inspected read-only and remains unchanged by this iteration.
+
+\subsubsection{Repository sources}\label{repository-sources}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/codex/parshin-ramification/docs/Parshin/UNIT_CENTRE_2026-10-09.txt}{\texttt{UnitCentre}
+  checkpoint}: actual finite-free quotient packet and primitive minors.
+\item
+  \href{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/codex/parshin-ramification/docs/Parshin/THICKNESS_ERRATUM_2026-10-09.md}{\texttt{ThicknessErratum}
+  checkpoint}: correct reduced/thickness ledger and witness target.
+\item
+  \href{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/codex/parshin-ramification/docs/Parshin/PRYM_DOUBLE_CONIC.md}{\texttt{PrymDoubleConic}
+  checkpoint}: same interior-contact family, conditional global
+  comparison.
+\item
+  \href{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/codex/parshin-ramification/docs/Parshin/PRYM_KERNEL_COMPARISON.md}{\texttt{PrymKernelComparison}
+  checkpoint}: genuine Hermitian quotient/norm identities.
+\end{itemize}
+
+\end{document}

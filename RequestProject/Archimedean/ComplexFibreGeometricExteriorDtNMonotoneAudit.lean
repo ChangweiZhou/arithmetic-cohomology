@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNMonotone
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRealOperator_green
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRealOperator_monotone

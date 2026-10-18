@@ -1,0 +1,21 @@
+J_CI = det d(g1,g2)/d(y,u) = -4*u*y
+F_y on curve (z - y^2 = a u): -4*a*u*y   ratio F_y / J_CI = a
+=> plane form G dz/F_y = (1/a) * CI form G dz/J_CI; plane frame X^Y^Z = a^-3 * CI frame
+
+u in terms of (w,z,nu): nu**2*z - w**2  ;  -(w^2 - nu^2 z) = nu**2*z - w**2
+  CI form 1 dz/J_CI  =  (nu) * Fermat-model form 1 dz/F'_w
+  CI form y dz/J_CI  =  (1) * Fermat-model form w dz/F'_w
+  CI form z dz/J_CI  =  (nu) * Fermat-model form z dz/F'_w
+  => CI frame X^Y^Z = ( nu**2 ) * (Fermat-model frame X^W^Z)
+  ord_nu = 2, i.e. ord_mu = 1 on the orbifold chart (mu = nu^2): a ZERO of order 1 at a=infinity
+
+Twist: phi(x:w:z) = (x : w/nu : z); sigma(phi) = (x : -w/nu : z);
+  phi^-1 o sigma(phi) = (x:w:z) -> (x:-w:z) = iota, which preserves F': True
+  iota on H^0(omega) of the Fermat fibre (forms dz/F'_w, w dz/F'_w, z dz/F'_w): [-1, 1, -1] (nontrivial)
+
+Petri matrix det in CI frames: -a
+
+weighted-line form, chart sigma=1 recovers XZ - Y^2 - aU: True
+chart alpha=1, sigma=0: -Yhat^2 = U, U^2 = X^4+Z^4  ->  Yhat^4 = X^4 + Z^4 (Fermat)
+eliminated: (sigma^2 XZ - Yhat^2)^2 = alpha^2 (X^4+Z^4); with c = sigma^2, Yhat^2 = c Y^2
+a(4a^4-1)^2 * v^9 with a=u/v : u*(2*u**2 - v**2)**2*(2*u**2 + v**2)**2  (degree-9 form)

@@ -1,6 +1,12 @@
 module
 
+public import RequestProject.BaseLinear.FrameZeroCoordinatesCore
+
+public import RequestProject.BaseLinear.SectionRingScalarCore
+public import RequestProject.BaseLinear.SchemeCechComplexCore
+
 public import RequestProject.BaseLinear.SheafAction
+public import RequestProject.BaseLinear.SchemeActionCore
 public import RequestProject.Curves.Refinement
 
 /-!
@@ -68,119 +74,19 @@ open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace Limits ArithCoh.
 
 variable {X : Scheme.{u}} {R : Type u} [CommRing R]
 
-/-! ### The structure map -/
+/-! The original base-ring action and derived-cohomology carrier are re-exported from
+`SchemeActionCore`; the remaining Čech declarations below are unchanged. -/
 
-/-- **The ring map `R → Γ(X, 𝒪_X)` of a scheme over `Spec R`.** -/
-def baseHom (f : X ⟶ Spec (CommRingCat.of R)) : R →+* Γ(X, ⊤) :=
-  f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
-
-variable (φ : R →+* Γ(X, ⊤))
-
-/-- The image `φ(r)|_W ∈ Γ(W, 𝒪_X)`. -/
-def baseSec (W : X.Opens) (r : R) : Γ(X, W) := resO le_top (φ r)
-
-lemma resO_baseSec {W W' : X.Opens} (h : W' ≤ W) (r : R) :
-    resO h (baseSec φ W r) = baseSec φ W' r := by
-  simp [baseSec]
-
-/-- `r ↦ φ(r)|_W` is a ring map. -/
-def baseSecHom (W : X.Opens) : R →+* Γ(X, W) := (resO le_top).comp φ
-
-lemma baseSecHom_apply (W : X.Opens) (r : R) : baseSecHom φ W r = baseSec φ W r := rfl
-
-variable (L : X.Modules)
-
-/-- Multiplication by `φ(r)|_W` on `Γ(W, L)`. -/
-def baseSmulSec (r : R) (W : X.Opens) : Γ(L, W) →+ Γ(L, W) :=
-  DistribSMul.toAddMonoidHom _ (baseSec φ W r)
-
-/-- **The base-ring action on `L`**: `r` acts by the sheaf endomorphism "multiplication by
-`φ(r)`". -/
-def baseAct (r : R) : modAb L ⟶ modAb L :=
-  ⟨{ app := fun W => AddCommGrpCat.ofHom (baseSmulSec φ L r W.unop)
-     naturality := fun W W' i => by
-       ext s
-       have h := Scheme.Modules.map_smul L i.unop (baseSec φ W.unop r) s
-       rw [resO_map, resO_baseSec] at h
-       exact h.symm }⟩
-
-lemma baseAct_app (r : R) (W : X.Opens) (s : Γ(L, W)) :
-    (baseAct φ L r).val.app (op W) s = baseSec φ W r • s := rfl
-
-/-- **`baseAction φ L`**: the `R`-action on the abelian sheaf underlying `L` by multiplication with
-the images of `r` in `Γ(𝒪_X)`. -/
-def baseAction : SheafRAction R (modAb L) where
-  act := baseAct φ L
-  act_one := by
-    apply Sheaf.hom_ext; ext W s
-    refine (baseAct_app φ L 1 W.unop s).trans ?_
-    rw [← baseSecHom_apply, map_one, one_smul]
-    rfl
-  act_mul r s := by
-    apply Sheaf.hom_ext; ext W x
-    refine (baseAct_app φ L (r * s) W.unop x).trans ?_
-    rw [← baseSecHom_apply, map_mul, mul_smul]
-    rfl
-  act_add r s := by
-    apply Sheaf.hom_ext; ext W x
-    refine (baseAct_app φ L (r + s) W.unop x).trans ?_
-    rw [← baseSecHom_apply, map_add, add_smul]
-    rfl
-
-/-- **`H^j(X, L)` as an `R`-module**: Mathlib's derived-functor cohomology `(modAb L).H' j ⊤`
-with `r` acting through the sheaf endomorphism `baseAct φ L r`. -/
-abbrev HR (j : ℕ) : Type u := RH.{u, u} (baseAction φ L) j ⊤
-
-/-! ### The `R`-linear Čech complex of `L` -/
+variable (φ : R →+* Γ(X, ⊤)) (L : X.Modules)
 
 variable (𝔘 : FiniteAffineCover X)
-
-/-- **(B5) The actual Čech complex of `L` on `𝔘`, `R`-linearly**: `C⁰(𝔘, L) →ₗ[R] Ž¹(𝔘, L)`. -/
-abbrev cechComplexR : RC0 (baseAction φ L) 𝔘.U →ₗ[R] RZ1 (baseAction φ L) 𝔘.U :=
-  cechD0ZR (baseAction φ L) 𝔘.U
-
-/-- **(B6)** `restrictScalars ℤ` of the `R`-linear Čech complex is the Round-4C `cechComplex`. -/
-theorem cechComplexR_restrictScalars :
-    (cechComplexR φ L 𝔘).restrictScalars ℤ = cechComplex L 𝔘 := rfl
-
-/-- **(B3), degree 0, schemes.** `ker(cechComplexR) ≃ₗ[R] H⁰(X, L)`. -/
-def cechComplexR_H0_sheaf : TwoTermH0 (cechComplexR φ L 𝔘) ≃ₗ[R] HR φ L 0 :=
-  cechH0_linearEquiv (baseAction φ L) 𝔘.le_top' 𝔘.top_le
-
-variable {L 𝔘} in
-/-- **(B3), degree 1, schemes.** For `L` trivialised on `𝔘`,
-`coker(cechComplexR) ≃ₗ[R] H¹(X, L)`; the underlying additive map is the Round-4C
-`cover_cechH1_equiv`. -/
-def cechComplexR_H1_sheaf (A : LineBundleAtlas L 𝔘) : TwoTermH1 (cechComplexR φ L 𝔘) ≃ₗ[R] HR φ L 1 :=
-  cechH1_linearEquiv (baseAction φ L) 𝔘.le_top' 𝔘.top_le
-    (fun i => affine_vanishing_H1 (𝔘.isAffine i) (A i))
-
-variable {L 𝔘} in
-/-- The underlying additive map of `cechComplexR_H1_sheaf` is the Round-4C one. -/
-theorem cechComplexR_H1_sheaf_apply (A : LineBundleAtlas L 𝔘) (x : TwoTermH1 (cechComplexR φ L 𝔘)) :
-    cechComplexR_H1_sheaf φ A x = cechComplex_H1_sheaf A x := rfl
-
-/-- The underlying additive map of `cechComplexR_H0_sheaf` is the Round-4C one. -/
-theorem cechComplexR_H0_sheaf_apply (x : TwoTermH0 (cechComplexR φ L 𝔘)) :
-    cechComplexR_H0_sheaf φ L 𝔘 x = cechComplex_H0_sheaf L 𝔘 x := rfl
 
 /-! ### The coordinate complex is `R`-linear -/
 
 section Coordinates
 
-/-- `Γ(W, 𝒪_X)` as an `R`-module through `φ`. -/
-def ΓR (_φ : R →+* Γ(X, ⊤)) (W : X.Opens) : Type u := Γ(X, W)
-
-instance (W : X.Opens) : CommRing (ΓR φ W) := inferInstanceAs (CommRing Γ(X, W))
-instance (W : X.Opens) : Algebra R (ΓR φ W) := (baseSecHom φ W).toAlgebra
-
-lemma ΓR_smul_def {W : X.Opens} (r : R) (a : ΓR φ W) :
-    r • a = (@HMul.hMul _ _ _ instHMul (baseSec φ W r) a : Γ(X, W)) := rfl
-
 variable {κ : Type u} (W : κ → X.Opens)
 
-/-- Coordinate `0`-cochains as an `R`-module. -/
-abbrev RCoord0 : Type u := ∀ i, ΓR φ (W i)
 /-- Coordinate `1`-cochains as an `R`-module. -/
 abbrev RCoord1 : Type u := ∀ i j, ΓR φ (W i ⊓ W j)
 /-- Coordinate `2`-cochains as an `R`-module. -/
@@ -240,16 +146,6 @@ abbrev trivializedCechComplexR (A : ∀ i, ModuleTrivialOn L (W i)) :
 theorem trivializedCechComplexR_coe (A : ∀ i, ModuleTrivialOn L (W i)) (f : RCoord0 φ W) :
     ((trivializedCechComplexR φ A f : RCoord1 φ W) : CoordC1 W) =
       (TrivializedLineBundleCechComplex A f : CoordC1 W) := rfl
-
-/-- The local frames identify the actual `0`-cochains of `L` with coordinate cochains,
-`R`-linearly. -/
-def frameC0R (A : ∀ i, ModuleTrivialOn L (W i)) : RC0 (baseAction φ L) W ≃ₗ[R] RCoord0 φ W :=
-  { frameC0 A with
-    map_smul' := fun r b => by
-      ext i
-      change (A i).e (W i) le_rfl ((baseAct φ L r).val.app (op (W i)) (b i)) =
-        baseSec φ (W i) r * (A i).e (W i) le_rfl (b i)
-      rw [baseAct_app, LinearEquiv.map_smul, smul_eq_mul] }
 
 /-- The local frames identify the actual `1`-cochains with coordinate cochains, `R`-linearly. -/
 def frameC1R (A : ∀ i, ModuleTrivialOn L (W i)) : RC1 (baseAction φ L) W ≃ₗ[R] RCoord1 φ W :=

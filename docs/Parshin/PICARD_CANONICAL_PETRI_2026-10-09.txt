@@ -1,0 +1,48 @@
+Canonical Picard Petri-to-Deligne cancellation — 9 October 2026
+
+Source: a23e1a0, the user-linked canonical Petri/Deligne memo, preserved
+unchanged in sources/picard_canonical_petri_20261009 with source hash.
+
+Proved producers:
+1. Given an actual R-linear determinant map d:A tensor L -> F and an actual
+   comparison phi:F tensor Dual(L) equiv K, construct the cancellation map
+   A -> K. Prove it is independent of the chosen trivialization L equiv R.
+   Prove target naturality. This is an actual tensor-module map, not merely
+   a Picard-class equality and not a structure containing the desired result.
+2. Construct the actual dual-frame and tensor-coordinate equivalences.
+   Construct the chart determinant map with the known Petri coefficient s^2.
+   Prove cancellation produces s^2 in the remaining line coordinate, even
+   when cancellation uses a different frame of L.
+3. A coefficient equation for a genuinely supplied rank-one map identifies
+   its cokernel with R/(s^2), removing arbitrary unit factors by an actual
+   quotient equivalence. Derive length = 2 Ring.ord(s) from Mathlib's
+   exact-sequence theorem for nonzerodivisors. Prove equality with the
+   existing two-copy Petri cokernel length, without Fitting invariance.
+4. Prove finite generation, annihilation by s^2, and injectivity over a
+   domain when s is nonzero, for maps with the proved local coefficient.
+
+Acceptance boundary:
+This is the algebraic C-line producer, NOT the global geometric C-line gate.
+A, L, F and K here are actually supplied modules, not yet the geometric
+lambda_1^3, lambda_1, lambda_2 and Deligne pairing on a constructed stable
+family. The geometric determinant map d and Deligne comparison phi still
+must be constructed and identified; their geometric identifications are
+not replaced by assumptions bearing the names of the desired conclusions.
+The chart map uses the existing s^2 Petri determinant and does not prove
+that a global geometric Petri multiplication has this chart matrix.
+
+Still open:
+Actual proper stable scheme, completed local node realization, relative
+Hodge/bicanonical sheaves and their geometric Petri map; functorial global
+identification det(Sym^2 E)=lambda_1^4 and the determinant-of-cohomology
+Deligne comparison on that family; localization and gluing of the local
+map into global j_nu; identification of Ring.ord with normalized DVR
+valuation and global finite arithmetic degree; integral Sigma realization
+and actual canonical Hermitian metric ratio/continuity. No isometry,
+Noether input, genus-three modular-form theorem or arithmetic BMY bound is
+claimed. Sparkie's separate PicardDelignePetri handles the conditional
+arithmetic ledger and analytic compactness consumers.
+
+Validation: frozen focused Lake build and whole-declaration recursive kernel
+audit in adjacent focused-check.txt and verification.json. No full repository
+rebuild is claimed.

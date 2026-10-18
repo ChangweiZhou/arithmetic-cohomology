@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibrePrincipalCartierInclusion
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalCartierInclusion_eq
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalCartierFrameNorm_eq_inclusion_ratio

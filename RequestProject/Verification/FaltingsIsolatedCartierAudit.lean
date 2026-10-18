@@ -1,6 +1,6 @@
-import RequestProject.Faltings.Calculus.ForwardCartierIsolatedIntersection
 import RequestProject.Faltings.Calculus.ForwardProjectiveNoetherianStalk
 import RequestProject.Faltings.Calculus.ForwardResidueIsolatedIntersection
+import RequestProject.Faltings.Calculus.ForwardCartierIsolatedIntersection
 
 /-!
 # Focused Lean audit: Faltings 1984 §2 highest-leverage finite-length gap

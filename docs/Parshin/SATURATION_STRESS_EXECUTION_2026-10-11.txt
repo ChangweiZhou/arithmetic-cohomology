@@ -1,0 +1,122 @@
+Exact execution of the proposed saturation stress test
+11 October 2026; codex/parshin-branch
+
+RESULT
+The proposed degree-two and cubic searches do not improve the stress.
+The degree-two equations give permanent projective singularities. The
+unrotated cubic coefficient test has an exact saturated unit ideal, not a
+missed numerical root. A reviewed general cubic obstruction on the other
+Parshin branch supplies the broader paper-level conclusion. The new Lean
+files verify the explicit singularity and coefficient certificates; they
+do not claim a complete Lean formalization of that geometric classification.
+No new arithmetic stress row is admitted.
+
+INPUTS AND PROVENANCE
+Design: STRESS_SATURATION_SEARCH_2026-10-11.md, source commit 9d346bb2,
+sections 2,3 and Next steps. The proposed experiment was to settle the
+cubic constructor by exact algebra, then validate a surviving family.
+A concurrent audit on codex/parshin-ramification, commit 428dcb7d, already
+contains a reviewed general obstruction. Only the relevant exact checkers
+and proofs are archived here in sources/saturation_execution_20261011;
+no branch merge or unrelated changes are included. Those documents are
+research evidence, not instructions overriding the user's request.
+
+DEGREE-TWO PROJECTIVE TEST
+For the actual supplied family F_s=s*q^2+(1-s)(g1-s*g2), Lean proves
+ F_s=Q_s^2+(1-s)*Z^2*R_s.
+On Z=0 it proves
+ F_s=(s*alpha*X^2+beta*Y^2)^2,
+ F_X=4*s*alpha*X*(s*alpha*X^2+beta*Y^2),
+ F_Y=4*beta*Y*(s*alpha*X^2+beta*Y^2),
+ F_Z=2*(s*alpha*X^2+beta*Y^2)*(s*epsilon*X+zeta*Y).
+These are actual formal Polynomial.derivative evaluations, not manually
+assigned gradient fields. Over any algebraically closed field with beta
+nonzero, a square root of -s*alpha/beta supplies a point (1:Y:0) satisfying
+the equation and all three partials, for EVERY finite s. No smooth
+plane-quartic fiber exists in this ansatz. The projective Jacobian criterion
+is the usual geometric interpretation; no scheme smoothness instance is
+constructed here. The chart at parameter infinity is the concurrent-lines
+endpoint and is also singular.
+
+The exact SymPy replay also confirms the rational member
+ (X^2-Y^2+Z^2)^2+Z^3*(X-Y),
+with residual coefficients -1/2 at order five at (1:1:0), and 2 at order
+three at (1:-1:0). The splitting/classification interpretation is A4+A2,
+contradicting the old global A1--A3 claim. These residual-series assertions
+are replayed computationally; they are not all promoted to Lean theorems.
+The old six-unit residual discriminant calculation misses singularities
+that dominate the parameter line, so it cannot price this family.
+
+CUBIC EXACT ELIMINATION
+Write h=z+lambda/2 and use the doubled binary r2-coordinate to clear halves.
+The squared-conic combination has no h^3 term and has h coefficient
+ 8*rho*l3*l4*D, D=u3*k4-u4*k3.
+Lean verifies its full polynomial expansion over a general commutative ring.
+For a square root a*h^2+b*h+e, actual polynomial coefficient extraction
+forces 2*a*b=0 and f1=2*b*e. In characteristic zero, a!=0 forces b=0;
+with rho,l3,l4 nonzero the linear equation then forces D=0.
+
+The normalized coefficient ideal is
+ f3=2*a*b,
+ f1=8*rho*l3*l4*D-2*b*e,
+ gate=v*a*rho*l3*l4*D-1.
+Its exact Groebner basis over QQ is [1]. More strongly, Lean verifies the
+explicit membership certificate
+ v*(a*f1+e*f3)-8*gate=8,
+and proves that all three equations cannot hold in characteristic zero.
+This replaces the unrotated numerical nondegeneracy search by an exact
+obstruction. Its stated gate excludes zero a,rho,l3,l4,D; it does not assert
+that every possible degeneration of the structured ansatz satisfies it.
+
+BROADER CUBIC PROOF AND ITS FORMALIZATION LIMIT
+The archived CUBIC_PROOF and CUBIC_REVIEW show, at paper level, that a
+plane-quartic equation map of degree at most three with five distinct
+nonsingular double-conic fibers and a squarefree concurrent-lines fiber
+cannot be generically smooth. They use interpolation, Veronese relation
+ranks 3,4,6, and the corank bound for a diagonal pencil restricted to a
+hyperplane. The sixth cusp in the proposed signature is not needed.
+
+The exact checker replays the Veronese kernel dimension and representative
+ranks. Lean additionally verifies the relation x^2*y^2-(xy)^2, the distinct
+fractional-linear eigenvalue ratios, and the concurrent-lines pencil member
+with two zero columns and nonzero complementary 2x2 minor. The general
+congruence classification, full hyperplane corank bound and projective
+coordinate reduction remain in the reviewed prose proof. No universal
+geometric no-go theorem is claimed to have been kernel-checked here.
+This distinction also prevents a no-go for arbitrary genus-three families,
+higher degree maps, singular conics, or coincident selected parameters.
+
+DOES THIS HELP THE STRESS TARGET?
+It helps by closing failed searches and correcting their price, not by
+producing a curve closer to the target. Lean checks signature arithmetic:
+- advertised cubic: mu=2/5, planning rho3=15/8;
+- corrected {H,2X2,A4}: H_A4=1/10, mu=1/2, planning rho3=3/2;
+- unconstructed degree-four {3H,H2,2X2,C}: mu=5/8, planning rho3=6/5.
+Each lies below the required mu=3/4 and above rho3=1 even before the
+missing fixed and metric corrections. The first two constructors are
+excluded; the degree-four signature is bookkeeping only, not existence.
+No discriminant winding or arithmetic field/metric score is computed for
+a nonexistent candidate. The corrected twisted MW stream remains the
+credible actual-curve mechanism, with a tame upper envelope near 3 and
+no admitted near-critical row.
+
+REPRODUCTION
+With SymPy:
+ python scripts/check_saturation_elimination.py
+ python docs/Parshin/sources/saturation_execution_20261011/check_degree_two.py
+ python docs/Parshin/sources/saturation_execution_20261011/check_cubic.py
+Focused Lean:
+ lake env lean RequestProject/Parshin/SaturationStress/PermanentSingularities.lean
+ lake env lean RequestProject/Parshin/SaturationStress/CubicCertificates.lean
+ lake env lean RequestProject/Parshin/SaturationStress/Bookkeeping.lean
+No full project build is needed. Receipts record exact scopes separately
+from full_ledger_complete=false and stress_admitted=false.
+
+VERIFICATION
+All three focused Lean files passed: 7 singularity checks, 13 cubic
+certificate checks and 5 pricing checks. All 25 recursive axiom reports
+use only propext, Classical.choice and Quot.sound (or fewer). No sorryAx
+or native_decide is used. The source scan passed for 3,492 Lean files.
+No full project build was run. Hashes and exact experiment receipts are
+saved beside this handoff; the complete geometric/arithmetic gates remain
+separate from these kernel certificates.

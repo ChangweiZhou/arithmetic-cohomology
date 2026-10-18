@@ -1,0 +1,97 @@
+import RequestProject.Archimedean.ComplexFibreOriginalExtensionCoordinate
+import RequestProject.Archimedean.OriginalAffineConormalDifferentialFormula
+import RequestProject.Archimedean.OriginalAffineKaehlerProjectionFormula
+
+/-!
+# Original cotangent arrows under the constructed target-open transport
+
+UNCOMPILED source candidate. Both equations concern the actual original
+sheaf arrows, through their already checked affine module coordinates.
+The transport is the extension morphism constructed from the actual chart
+preimage equality. No comparison map, commuting square, smoothness or
+injectivity premise is supplied.
+
+The conormal equation specializes Mathlib's extension-morphism naturality.
+The projection equation is proved on original differentiated sections by
+the existing cotangent-space extensionality theorem. No unavailable
+geometry prerequisite is rebuilt for this source-only checkpoint.
+-/
+
+noncomputable section
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
+open ArithCoh.Curves ArithCoh.Projective
+open scoped TensorProduct
+
+namespace ArithCoh.Archimedean
+
+attribute [local instance] SMulCommClass.of_commMonoid
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (j : Fin (C.dimension + 1))
+
+local notation "U" => complexProjectiveAmbientChartOpen C σ j
+local notation "i" => complexFibreProjectiveEmbedding C σ
+local notation "gY" =>
+  pullback.snd (structureMap (𝓞 K) C.dimension) (complexArithmeticBaseMap K σ)
+local notation "gX" => complexFibreMap C σ
+local notation "A₀" => Γ(complexFibre C σ, i ⁻¹ᵁ U)
+local notation "A₁" => Γ(complexFibre C σ, complexFibreCurveChartOpen C σ j)
+
+local instance originalArrowAmbientAlgebra : Algebra ℂ Γ(complexProjectiveAmbient C σ, U) :=
+  gY.sectionsAlgebra U
+
+local instance originalArrowPreimageAlgebra : Algebra ℂ A₀ :=
+  gX.sectionsAlgebra _
+
+local instance originalArrowCurveAlgebra : Algebra ℂ A₁ :=
+  gX.sectionsAlgebra _
+
+local instance originalArrowTargetAlgebra : Algebra A₀ A₁ :=
+  (complexFibreOriginalSectionTargetEquiv C σ j).toRingHom.toAlgebra
+
+local instance originalArrowTargetTower : IsScalarTower ℂ A₀ A₁ :=
+  IsScalarTower.of_algebraMap_eq fun z =>
+    ((complexFibreOriginalSectionTargetEquiv C σ j).commutes z).symm
+
+local instance originalArrowClosed : IsClosedImmersion i :=
+  complexFibreProjectiveEmbedding_isClosedImmersion C σ
+
+local notation "Q₀" => originalClosedImmersionAffineExtension gY gX i
+  (complexFibreProjectiveEmbedding_base C σ) U (complexProjectiveAmbientChart_isAffine C σ j)
+local notation "Q₁" => complexFibreOriginalReindexedExtension C σ j
+local notation "T" => complexFibreOriginalExtensionTargetTransport C σ j
+
+/-- The literal original conormal differential commutes with the constructed
+transport from its original preimage section ring to the named curve chart. -/
+theorem complexFibreOriginalConormal_target_naturality (x : Q₀.Cotangent) :
+    Algebra.Extension.CotangentSpace.map T
+        (originalAffineConormalDifferentialModule gY gX i
+          (complexFibreProjectiveEmbedding_base C σ) U
+          (complexProjectiveAmbientChart_isAffine C σ j) x) =
+      Q₁.cotangentComplex (Algebra.Extension.Cotangent.map T x) := by
+  rw [originalAffineConormalDifferentialModule_eq_cotangentComplex]
+  exact Algebra.Extension.CotangentSpace.map_cotangentComplex T x
+
+/-- The literal original Kähler projection commutes with the same constructed
+transport. Its target map is the differential of the actual section-algebra
+equivalence, with its scalar tower derived from that equivalence. -/
+theorem complexFibreOriginalProjection_target_naturality (x : Q₀.CotangentSpace) :
+    KaehlerDifferential.map ℂ ℂ A₀ A₁
+        (originalAffineKaehlerProjectionModule gY gX i
+          (complexFibreProjectiveEmbedding_base C σ) U
+          (complexProjectiveAmbientChart_isAffine C σ j) x) =
+      Q₁.toKaehler (Algebra.Extension.CotangentSpace.map T x) := by
+  have h : (KaehlerDifferential.map ℂ ℂ A₀ A₁) ∘ₗ Q₀.toKaehler =
+      Q₁.toKaehler.restrictScalars A₀ ∘ₗ Algebra.Extension.CotangentSpace.map T := by
+    apply extensionCotangentSpace_hom_ext Q₀
+    intro a
+    simp only [LinearMap.comp_apply, LinearMap.coe_restrictScalars,
+      Algebra.Extension.CotangentSpace.map_tmul, map_one,
+      Algebra.Extension.toKaehler, KaehlerDifferential.mapBaseChange_tmul,
+      KaehlerDifferential.map_D, one_smul]
+    exact congrArg (KaehlerDifferential.D ℂ A₁) (T.algebraMap_toRingHom a).symm
+  rw [originalAffineKaehlerProjectionModule_eq_toKaehler]
+  exact DFunLike.congr_fun h x
+
+end ArithCoh.Archimedean

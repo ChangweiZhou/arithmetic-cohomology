@@ -2,6 +2,7 @@ module
 
 public import RequestProject.DRR.Divisor.CurveCrossEffect
 public import RequestProject.RelativeCanonical.LineRepresentation
+public import RequestProject.DRR.Divisor.AffineCommonFramesCore
 
 /-!
 # CUBE-H6 (a): the positive twist `N(D)` and its insertion formula
@@ -66,34 +67,7 @@ lemma unitFrameCocycle_transition (i j : ι) :
 
 end Cocycles
 
-section Frames
-
-variable {X : Scheme.{0}}
-
-/-- **A common trivialising cover** for two line bundles. -/
-structure CommonFrames (F G : X.Modules) where
-  /-- The cover, indexed by the points of `X`. -/
-  U : X → X.Opens
-  mem : ∀ x, x ∈ U x
-  /-- Frames of `F`. -/
-  A : ∀ x, ModuleTrivialOn F (U x)
-  /-- Frames of `G`. -/
-  B : ∀ x, ModuleTrivialOn G (U x)
-
-/-- A common trivialising cover exists for two line bundles. -/
-def commonFrames (F G : X.Modules) (hF : LocallyRankOne F) (hG : LocallyRankOne G) :
-    CommonFrames F G :=
-  let hF' := ArithCoh.SerreLambda.localFrames_of_locallyRankOne F hF
-  let hG' := ArithCoh.SerreLambda.localFrames_of_locallyRankOne G hG
-  { U := fun x => (hF' x).choose ⊓ (hG' x).choose
-    mem := fun x => ⟨(hF' x).choose_spec.1, (hG' x).choose_spec.1⟩
-    A := fun x => (hF' x).choose_spec.2.some.mono inf_le_left
-    B := fun x => (hG' x).choose_spec.2.some.mono inf_le_right }
-
-lemma CommonFrames.iSup_eq_top {F G : X.Modules} (c : CommonFrames F G) : (⨆ x, c.U x) = ⊤ :=
-  top_unique fun x _ => Opens.mem_iSup.mpr ⟨x, c.mem x⟩
-
-end Frames
+/-! The actual common-frame cover is re-exported from `AffineCommonFramesCore`. -/
 
 section Twist
 

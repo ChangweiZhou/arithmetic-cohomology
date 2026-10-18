@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Geometry.P1Charts
+public import Mathlib
 
 /-!
 # Round 4E: `ℙ¹_R → Spec R` is proper and flat

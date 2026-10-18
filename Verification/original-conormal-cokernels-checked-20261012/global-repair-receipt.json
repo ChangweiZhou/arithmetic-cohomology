@@ -1,0 +1,85 @@
+{
+  "started_utc": "2026-10-12T15:55:56.745879+00:00",
+  "captured_utc": "2026-10-12T15:56:31.077827+00:00",
+  "results": [
+    {
+      "source": "RequestProject/Archimedean/OriginalGlobalConormalCokernel.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "Verification/IncomingOriginalGlobalCokernel1552.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    }
+  ],
+  "compiler_rows": [
+    {
+      "started_at_utc": "2026-10-12T15:56:06.340832+00:00",
+      "finished_at_utc": "2026-10-12T15:56:15.598737+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalGlobalConormalCokernel.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalGlobalConormalCokernel.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalGlobalConormalCokernel.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalGlobalConormalCokernel.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalGlobalConormalCokernel.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalGlobalConormalCokernel.lean": "a2d02aeae0046650ad0545808021605b934202b4e147204e11c9e614686adf66"
+      },
+      "source_unchanged": true,
+      "seconds": 9.258,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5862272,
+        "VmSize": 5797812,
+        "VmHWM": 3237860,
+        "VmRSS": 3237860
+      },
+      "peak_child_rss_kb": 3237324
+    },
+    {
+      "started_at_utc": "2026-10-12T15:56:22.161993+00:00",
+      "finished_at_utc": "2026-10-12T15:56:30.971416+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/IncomingOriginalGlobalCokernel1552.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/incoming-global-cokernel-1555/ordinary-audit.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/IncomingOriginalGlobalCokernel1552.lean": "57a1604c75787cd99a372358a3ce33885fb3e400edfdf91721b5f48f3ea33d2d"
+      },
+      "source_unchanged": true,
+      "seconds": 8.809,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5419968,
+        "VmSize": 5354432,
+        "VmHWM": 3236740,
+        "VmRSS": 3236740
+      },
+      "peak_child_rss_kb": 3240420
+    }
+  ],
+  "producer_passed": true,
+  "ordinary_audit_passed": true,
+  "incoming_source_commit": "fb382cd545bd7c031d7de5904f65f39113a71209",
+  "source_options": "No source-local resource option in either unchanged incoming producer. Existing 180-second/6500-MiB caps."
+}

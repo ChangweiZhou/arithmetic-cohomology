@@ -1,0 +1,30 @@
+import RequestProject.Parshin.DoubleConicSections.KaehlerFrame
+import RequestProject.Parshin.DoubleConicSections.KaehlerTangentLift
+import RequestProject.Parshin.DoubleConicSections.OverlapRelations
+import RequestProject.Parshin.DoubleConicSections.JacobianFiveAdic
+
+#print axioms ArithCoh.Parshin.DoubleConicSections.chart_discriminant_bezout
+#print axioms ArithCoh.Parshin.DoubleConicSections.chart_transition_multiplier_identity
+#print axioms ArithCoh.Parshin.DoubleConicSections.chart_derivation_transition_cross
+#print axioms ArithCoh.Parshin.DoubleConicSections.chart_jacobian_unit_of_scalar_inverses
+#print axioms ArithCoh.Parshin.DoubleConicSections.chart_derivation_one_coefficient
+#print axioms ArithCoh.Parshin.DoubleConicSections.chart_all_derivations_one_coefficient
+
+#print axioms ArithCoh.Parshin.DoubleConicSections.opposite_chart_relations_from_inverse
+#print axioms ArithCoh.Parshin.DoubleConicSections.opposite_chart_roundtrip_from_inverse
+
+#print axioms ArithCoh.Parshin.DoubleConicSections.overlap_universal_coordinate_certificate
+#print axioms ArithCoh.Parshin.DoubleConicSections.five_not_dvd_discriminant
+#print axioms ArithCoh.Parshin.DoubleConicSections.z5_discriminant_unit
+#print axioms ArithCoh.Parshin.DoubleConicSections.z5_chart_jacobian_bezout
+
+#print axioms ArithCoh.Parshin.DoubleConicSections.z5_chart_derivation_one_coefficient
+
+#print axioms ArithCoh.Parshin.DoubleConicSections.kaehler_frame_unique_of_scalar_inverses
+#print axioms ArithCoh.Parshin.DoubleConicSections.z5_kaehler_frame_unique
+#print axioms ArithCoh.Parshin.DoubleConicSections.kaehler_candidate_satisfies
+
+#print axioms ArithCoh.Parshin.DoubleConicSections.dual_u_relation
+#print axioms ArithCoh.Parshin.DoubleConicSections.dual_y_relation
+
+#print axioms ArithCoh.Parshin.DoubleConicSections.tangentChartHom

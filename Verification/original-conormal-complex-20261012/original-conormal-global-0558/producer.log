@@ -1,0 +1,27 @@
+⚠ [2491/2535] Replayed RequestProject.Reuse.AnthropicKaehlerPullback
+warning: RequestProject/Reuse/AnthropicKaehlerPullback.lean:62:0: automatically included section variable(s) unused in theorem `AnthropicKaehlerPullback.OmegaPull.unit1_apply`:
+  [CommRing A]
+  [Algebra A B]
+  hφ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommRing A] [Algebra A B] hφ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [2679/2691] Built RequestProject.Archimedean.OriginalConormalDifferentialComplex (4.1s)
+⚠ [2717/2722] Replayed RequestProject.ClosedImmersion.CoherenceDescent
+warning: RequestProject/ClosedImmersion/CoherenceDescent.lean:40:0: automatically included section variable(s) unused in theorem `SheafOfModules.IsFinitePresentation.of_coversTop`:
+  [HasBinaryProducts C]
+  [HasPullbacks C]
+  [HasSheafify J AddCommGrpCat]
+  [J.WEqualsLocallyBijective AddCommGrpCat]
+  [J.HasSheafCompose (forget₂ RingCat AddCommGrpCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [HasBinaryProducts
+  C] [HasPullbacks
+  C] [HasSheafify J
+  AddCommGrpCat] [J.WEqualsLocallyBijective
+  AddCommGrpCat] [J.HasSheafCompose (forget₂ RingCat AddCommGrpCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [2722/2722] Built RequestProject.Archimedean.OriginalIdealSectionsNormalization (5.3s)
+Build completed successfully (2722 jobs).

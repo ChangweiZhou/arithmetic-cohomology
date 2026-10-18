@@ -1,0 +1,265 @@
+{
+  "schema": "faltings-mv-sections-cleanup-v1",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/faltings-branch",
+  "expected_parent": "195398206cefd721e21f7674c561ec72e6b3c313",
+  "at": "2026-10-12T11:07:33.602537+00:00",
+  "checks": [
+    {
+      "path": "RequestProject/Geometry/P1Charts.lean",
+      "source_sha256": "d7829c972163784ea9443a518739a121288c057dbf6ba518bd5006288f1b192d",
+      "setup_sha256": "1f1243ba05a69cf8d073bf90c37737425caaf7a749249db784ae418196c779c4",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T10:42:12.753079+00:00",
+        "finished_at_utc": "2026-10-12T10:42:19.944274+00:00",
+        "cwd": "/workspace/shared/faltings-green-narrow-20261012T0913",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/RequestProject/Geometry/P1Charts.lean",
+          "-o",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/lib/lean/RequestProject/Geometry/P1Charts.olean",
+          "-i",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/lib/lean/RequestProject/Geometry/P1Charts.ilean",
+          "-c",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/ir/RequestProject/Geometry/P1Charts.c",
+          "--setup",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/ir/RequestProject/Geometry/P1Charts.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-green-narrow-20261012T0913/RequestProject/Geometry/P1Charts.lean": "d7829c972163784ea9443a518739a121288c057dbf6ba518bd5006288f1b192d"
+        },
+        "source_unchanged": true,
+        "seconds": 7.191,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4488752,
+          "VmSize": 4424280,
+          "VmHWM": 1695936,
+          "VmRSS": 1695936
+        },
+        "peak_child_rss_kb": 1695152
+      }
+    },
+    {
+      "path": "RequestProject/SheafCohomology/MayerVietorisSections.lean",
+      "source_sha256": "ae7b21403db37491fadc70cb9194b4c035bdf2ff846bf6b648db75712dd46954",
+      "setup_sha256": "f663761887385ef333d73207903785c5041467c814d270ae90d43975d3795766",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T11:02:53.731304+00:00",
+        "finished_at_utc": "2026-10-12T11:03:04.360300+00:00",
+        "cwd": "/workspace/shared/faltings-green-narrow-20261012T0913",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/RequestProject/SheafCohomology/MayerVietorisSections.lean",
+          "-o",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/lib/lean/RequestProject/SheafCohomology/MayerVietorisSections.olean",
+          "-i",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/lib/lean/RequestProject/SheafCohomology/MayerVietorisSections.ilean",
+          "-c",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/ir/RequestProject/SheafCohomology/MayerVietorisSections.c",
+          "--setup",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/ir/RequestProject/SheafCohomology/MayerVietorisSections.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-green-narrow-20261012T0913/RequestProject/SheafCohomology/MayerVietorisSections.lean": "ae7b21403db37491fadc70cb9194b4c035bdf2ff846bf6b648db75712dd46954"
+        },
+        "source_unchanged": true,
+        "seconds": 10.629,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4196376,
+          "VmSize": 4131928,
+          "VmHWM": 1449940,
+          "VmRSS": 1449940
+        },
+        "peak_child_rss_kb": 1449220
+      }
+    },
+    {
+      "path": "Verification/FaltingsMayerVietorisSectionsAudit.lean",
+      "source_sha256": "ae0b202a9fbd3325a2f22d9f9f89d66a607eaa568204d18dd6a73eaffd2fb0d4",
+      "setup_sha256": "a56724d976323ae85fba4311af8f641ffed9e3baab9c70dffe11b635115ff373",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T11:03:08.970711+00:00",
+        "finished_at_utc": "2026-10-12T11:03:19.617584+00:00",
+        "cwd": "/workspace/shared/faltings-green-narrow-20261012T0913",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "Verification/FaltingsMayerVietorisSectionsAudit.lean",
+          "--setup",
+          "build-logs/inputs10-FaltingsMayerVietorisSectionsAudit.setup.json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-green-narrow-20261012T0913/Verification/FaltingsMayerVietorisSectionsAudit.lean": "ae0b202a9fbd3325a2f22d9f9f89d66a607eaa568204d18dd6a73eaffd2fb0d4"
+        },
+        "source_unchanged": true,
+        "seconds": 10.647,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4762848,
+          "VmSize": 4697312,
+          "VmHWM": 2651508,
+          "VmRSS": 2651508
+        },
+        "peak_child_rss_kb": 2653344
+      }
+    },
+    {
+      "path": "RequestProject/SheafCohomology/TwoOpenSections.lean",
+      "source_sha256": "b10485c0550532a03bba8b294027aa9ced41da2e17d169e14e20b4e6f7f78d38",
+      "setup_sha256": "71f3a891cf09175b2a67f000e2bd8c913e124968c63cb12a5d509917315aeffc",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T10:51:06.801600+00:00",
+        "finished_at_utc": "2026-10-12T10:51:10.987153+00:00",
+        "cwd": "/workspace/shared/faltings-green-narrow-20261012T0913",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/RequestProject/SheafCohomology/TwoOpenSections.lean",
+          "-o",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/lib/lean/RequestProject/SheafCohomology/TwoOpenSections.olean",
+          "-i",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/lib/lean/RequestProject/SheafCohomology/TwoOpenSections.ilean",
+          "-c",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/ir/RequestProject/SheafCohomology/TwoOpenSections.c",
+          "--setup",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/ir/RequestProject/SheafCohomology/TwoOpenSections.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-green-narrow-20261012T0913/RequestProject/SheafCohomology/TwoOpenSections.lean": "b10485c0550532a03bba8b294027aa9ced41da2e17d169e14e20b4e6f7f78d38"
+        },
+        "source_unchanged": true,
+        "seconds": 4.185,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4203160,
+          "VmSize": 4203160,
+          "VmHWM": 1441288,
+          "VmRSS": 1441288
+        },
+        "peak_child_rss_kb": 1441504
+      }
+    },
+    {
+      "path": "RequestProject/Geometry/P1Twist.lean",
+      "source_sha256": "41bba8ff25aa81255ed03776352e0cefec93626432ff3d68d711c8eb6549b1e8",
+      "setup_sha256": "3ba564e99d242f2ef47f2b70bd1fd9429e755dbdc6876b16fe47ca0df998ff06",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T11:03:26.202830+00:00",
+        "finished_at_utc": "2026-10-12T11:03:37.277481+00:00",
+        "cwd": "/workspace/shared/faltings-green-narrow-20261012T0913",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/RequestProject/Geometry/P1Twist.lean",
+          "-o",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/lib/lean/RequestProject/Geometry/P1Twist.olean",
+          "-i",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/lib/lean/RequestProject/Geometry/P1Twist.ilean",
+          "-c",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/ir/RequestProject/Geometry/P1Twist.c",
+          "--setup",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/ir/RequestProject/Geometry/P1Twist.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-green-narrow-20261012T0913/RequestProject/Geometry/P1Twist.lean": "41bba8ff25aa81255ed03776352e0cefec93626432ff3d68d711c8eb6549b1e8"
+        },
+        "source_unchanged": true,
+        "seconds": 11.074,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4425096,
+          "VmSize": 4425096,
+          "VmHWM": 1674576,
+          "VmRSS": 1674576
+        },
+        "peak_child_rss_kb": 1674332
+      }
+    },
+    {
+      "path": "RequestProject/Geometry/P1TwistSections.lean",
+      "source_sha256": "043c9b57a8f382bc33b8b3e85a11c4511695d0c06c4bab36a70c69f61abdac9d",
+      "setup_sha256": "d09273f95527d94fbd20425c2e32b53dc8acd82af664eb3d95c13ebb4e450516",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T11:03:45.449220+00:00",
+        "finished_at_utc": "2026-10-12T11:04:04.433708+00:00",
+        "cwd": "/workspace/shared/faltings-green-narrow-20261012T0913",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/RequestProject/Geometry/P1TwistSections.lean",
+          "-o",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/lib/lean/RequestProject/Geometry/P1TwistSections.olean",
+          "-i",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/lib/lean/RequestProject/Geometry/P1TwistSections.ilean",
+          "-c",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/ir/RequestProject/Geometry/P1TwistSections.c",
+          "--setup",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/ir/RequestProject/Geometry/P1TwistSections.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-green-narrow-20261012T0913/RequestProject/Geometry/P1TwistSections.lean": "043c9b57a8f382bc33b8b3e85a11c4511695d0c06c4bab36a70c69f61abdac9d"
+        },
+        "source_unchanged": true,
+        "seconds": 18.984,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4555436,
+          "VmSize": 4425428,
+          "VmHWM": 1695672,
+          "VmRSS": 1695672
+        },
+        "peak_child_rss_kb": 1694660
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "path": "RequestProject/Geometry/P1Charts.lean",
+      "old_git_blob": "5d626e952ef0844e320a23f1314f32276766b371",
+      "new_git_blob": "0c7257e558511b10d6a6898a5fcbf2865103cb43",
+      "old_sha256": "102c612d788c488d26cb2c7a0ab304b1250ab8d3c4bd18e5d99a11f2f4d18404",
+      "new_sha256": "d7829c972163784ea9443a518739a121288c057dbf6ba518bd5006288f1b192d",
+      "statement_and_hypotheses_unchanged": true,
+      "change": "Add the precise official ProjectiveSpectrum import; mathematical body unchanged."
+    },
+    {
+      "path": "RequestProject/SheafCohomology/MayerVietorisSections.lean",
+      "old_git_blob": "1286ccc01e9fba5fb2334a7b1971208eb112caa1",
+      "new_git_blob": "e58957e10e34c5c59b13859cdedff5d79bc65d32",
+      "old_sha256": "6b13088d324f4fb5a549684e1f742a1f9f930826e52b412e8b7f1f2170d72a0f",
+      "new_sha256": "ae7b21403db37491fadc70cb9194b4c035bdf2ff846bf6b648db75712dd46954",
+      "statement_and_hypotheses_unchanged": true,
+      "change": "Add the precise official topological Mayer-Vietoris import, and specialize the existing rewrite explicitly to the same square, sheaf and elements."
+    }
+  ],
+  "ordinary_standard_only_reports": 3,
+  "source_closure_count": 16,
+  "full_branch_build_passed": false,
+  "global_green_narrow_lineage_complete": false,
+  "limits": {
+    "seconds_per_source": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1
+  }
+}

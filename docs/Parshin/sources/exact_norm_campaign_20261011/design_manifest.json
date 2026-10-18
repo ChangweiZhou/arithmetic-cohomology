@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "purpose": "design_only",
+  "execution_performed": false,
+  "target": {
+    "kind": "full_stable_thickness",
+    "field_coefficient": "3",
+    "score": "H - 2*D0 - 2*delta_F - Petri_norm - 9/4*d_L",
+    "scale": "1 + max(0,h_F)",
+    "minimum_J_over_scale": "1/4"
+  },
+  "constructor": {
+    "name": "paired_sixth_norm_factor_allocation",
+    "family": "q^2 = a^2*(f0+c*X^2*Z^2)",
+    "alpha_ratio": ["1/10", "1/9"],
+    "a_square_ratio": ["1", "2"],
+    "kappa": [-1],
+    "chunk_log_weights": [1, 1, 2, 2],
+    "chunk_labels": ["C", "D", "E", "F"],
+    "chunk_gate": "pairwise coprime; coprime to 6*T0",
+    "fixed_source_twist_is_infinite_stream": false,
+    "quartic_output_status": "algebraic_seed_only"
+  },
+  "planned_pressure": [
+    {"ratio_ceiling": "4", "minimum_log_U_over_log_s": "9/64", "status": "construction_milestone"},
+    {"ratio_ceiling": "2", "minimum_log_U_over_log_s": "17/32", "status": "construction_milestone"},
+    {"ratio_ceiling": "5/4", "minimum_log_U_over_log_s": "1", "status": "construction_milestone"},
+    {"ratio_ceiling": "11/10", "minimum_log_U_over_log_s": "103/88", "status": "strong_stress_target"},
+    {"ratio_ceiling": "51/50", "minimum_log_U_over_log_s": "523/408", "status": "principal_stress_target"},
+    {"ratio_ceiling": "1", "minimum_log_U_over_log_s": "21/16", "status": "critical_scale"}
+  ],
+  "finite_budgets": {
+    "source_seeds_per_scale": 128,
+    "allocations_per_seed": 4096,
+    "materialized_divisors_per_seed": 65536,
+    "factorization_wall_seconds_per_seed": 30,
+    "frontier_rows_per_scale": 20,
+    "coefficient_bit_caps": [64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384],
+    "intrinsic_height_bins_required": 3
+  },
+  "admission": {
+    "strong_band": "abs(rho3-1) <= 1/10",
+    "principal_band": "abs(rho3-1) <= 1/50",
+    "adverse_band": "rho3 < 1",
+    "error_fraction_of_band_times_J": "1/10",
+    "uniform_constants_required": true,
+    "require_complete_different": true,
+    "require_actual_stable_lattices": true,
+    "require_all_embeddings": true,
+    "construction_milestone_completes_stress": false
+  },
+  "required_producers": [
+    "stable_atlas_u_v_B_P_s",
+    "primitive_Petri_at_s",
+    "effective_2_3_neighborhoods",
+    "explicit_fixed_field_K0",
+    "whole_discriminant_of_K0_sqrt_s",
+    "compact_delta_and_Petri_metric_bounds",
+    "intrinsic_height_comparison"
+  ],
+  "failure_classes": [
+    "capacity_exclusion",
+    "divisor_budget_exhausted",
+    "allocation_budget_exhausted",
+    "no_quartic_denominator",
+    "lost_primitive_contact",
+    "support_intersection_without_chart",
+    "incomplete_local_model",
+    "incomplete_metric_or_different",
+    "outside_stress_band"
+  ],
+  "controls": {
+    "three_conic_generic_predicted_ratio": "16",
+    "old_cusp_squarefree_predicted_ratio": "15/2",
+    "lattes_degrees": [25, 49, 121],
+    "lattes_limit_predicted_ratio": "33/8",
+    "control_is_principal_stress": false
+  }
+}

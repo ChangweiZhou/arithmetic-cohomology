@@ -1,0 +1,21 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexFourierBasis_apply (a b : ℝ) (hb : b ≠ 0) (k : FlatTorusFrequency) :
+  (flatComplexFourierBasis a b hb) k = (flatComplexQuotientL2Equiv a b hb) (UnitAddTorus.mFourierLp 2 k)
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexFourierBasis_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexFourierBasis_inner (a b : ℝ) (hb : b ≠ 0) (k : FlatTorusFrequency)
+  (f : ↥(FlatComplexQuotientL2 a b hb)) :
+  inner ℂ ((flatComplexFourierBasis a b hb) k) f =
+    inner ℂ (UnitAddTorus.mFourierLp 2 k) ((flatComplexQuotientL2Equiv a b hb).symm f)
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexFourierBasis_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Graph_closure_mem (a b : ℝ) (hb : b ≠ 0)
+  (f g : ↥(FlatComplexQuotientL2 a b hb)) :
+  (f, g) ∈ closure (flatComplexC2Graph a b hb) ↔
+    ∀ (k : FlatTorusFrequency),
+      inner ℂ ((flatComplexFourierBasis a b hb) k) g =
+        ↑(flatTorusEigenvalue a b ↑(k 0) ↑(k 1)) * inner ℂ ((flatComplexFourierBasis a b hb) k) f
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Graph_closure_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

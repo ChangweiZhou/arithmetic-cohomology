@@ -1,0 +1,50 @@
+✔ [2329/2339] Built RequestProject.Mumford.CartierPowerFrame (4.2s)
+✔ [2331/2340] Built RequestProject.Mumford.FiniteNormSquare (22s)
+✔ [2336/2340] Built RequestProject.Mumford.PrincipalConormalFrame (2.3s)
+⚠ [2338/2341] Built RequestProject.Mumford.PrincipalConormalUnit (2.1s)
+warning: RequestProject/Mumford/PrincipalConormalUnit.lean:78:2: 'change ((u * v : Aˣ) : A) • equationClass f = (u : A) • ((v : A) • equationClass f)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ℹ [2339/2351] Built RequestProject.Mumford.PrincipalConormalUnitAudit (3.4s)
+info: RequestProject/Mumford/PrincipalConormalUnitAudit.lean:4:0: 'ArithCoh.Mumford.PrincipalConormalUnit.equationIdeal_unit' depends on axioms: [propext, Quot.sound]
+info: RequestProject/Mumford/PrincipalConormalUnitAudit.lean:5:0: 'ArithCoh.Mumford.PrincipalConormalUnit.unitEquationElement' depends on axioms: [propext, Quot.sound]
+info: RequestProject/Mumford/PrincipalConormalUnitAudit.lean:6:0: 'ArithCoh.Mumford.PrincipalConormalUnit.unitEquationElement_val' depends on axioms: [propext, Quot.sound]
+info: RequestProject/Mumford/PrincipalConormalUnitAudit.lean:7:0: 'ArithCoh.Mumford.PrincipalConormalUnit.unitEquationClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RequestProject/Mumford/PrincipalConormalUnitAudit.lean:8:0: 'ArithCoh.Mumford.PrincipalConormalUnit.unitEquationClass_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RequestProject/Mumford/PrincipalConormalUnitAudit.lean:9:0: 'ArithCoh.Mumford.PrincipalConormalUnit.unitEquationClass_cancel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RequestProject/Mumford/PrincipalConormalUnitAudit.lean:10:0: 'ArithCoh.Mumford.PrincipalConormalUnit.unitEquationClass_cocycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RequestProject/Mumford/PrincipalConormalUnitAudit.lean:11:0: 'ArithCoh.Mumford.PrincipalConormalUnit.conormalFrame_unit_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2396/2397] Building RequestProject.Mumford.LocalFiniteNormSquare (5.2s)
+trace: .> LEAN_PATH=/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/Cli/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/build/lib/lean:/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean /workspace/shared/proof-runtime-20261012T0224/bounded-toolchain/bin/lean /workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/LocalFiniteNormSquare.lean -o /workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/LocalFiniteNormSquare.olean -i /workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/LocalFiniteNormSquare.ilean -c /workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/LocalFiniteNormSquare.c --setup /workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/LocalFiniteNormSquare.setup.json --json
+error: RequestProject/Mumford/LocalFiniteNormSquare.lean:65:10: typeclass instance problem is stuck
+  Module.Invertible ?m.85 P
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, third, and fifth type arguments to `Module.Invertible` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: RequestProject/Mumford/LocalFiniteNormSquare.lean:76:8: failed to synthesize instance of type class
+  Module.Free B P
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: RequestProject/Mumford/LocalFiniteNormSquare.lean:82:8: typeclass instance problem is stuck
+  Module.Invertible B ?m.85
+
+Note: Lean will not try to resolve this typeclass instance problem because the second, fourth, and fifth type arguments to `Module.Invertible` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: RequestProject/Mumford/LocalFiniteNormSquare.lean:94:8: failed to synthesize instance of type class
+  Module.Free B P
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Lean exited with code 1
+Some required targets logged failures:
+- RequestProject.Mumford.LocalFiniteNormSquare
+error: build failed

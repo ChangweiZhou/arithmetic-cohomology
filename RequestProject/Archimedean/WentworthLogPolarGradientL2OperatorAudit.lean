@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.WentworthLogPolarGradientL2Operator
+#print axioms ArithCoh.Archimedean.WentworthCollar.coeFn_logGradientL2_normal
+#print axioms ArithCoh.Archimedean.WentworthCollar.coeFn_logGradientL2_angular
+#print axioms ArithCoh.Archimedean.WentworthCollar.norm_logGradientL2_le
+#print axioms ArithCoh.Archimedean.WentworthCollar.continuous_logGradientL2

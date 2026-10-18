@@ -1,6 +1,5 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import RequestProject.Faltings.Calculus.DivisorZetaCoverDensity
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib
 
 /-!
 # Faltings 1984, §8: finite residue-degree union in Theorem 9(b)

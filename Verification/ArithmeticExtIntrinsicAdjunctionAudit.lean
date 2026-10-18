@@ -1,0 +1,12 @@
+import RequestProject.RelativeCanonical.ArithmeticExtIntrinsicAdjunction
+
+/-! Original Yoneda fundamental class vs intrinsic exterior/ambient forms.
+SOURCE-ONLY verification handoff: not compiled or executed. -/
+
+#check @ArithCoh.RelativeCanonical.arithmeticIntrinsicConormalYonedaEvaluation
+#check @ArithCoh.RelativeCanonical.arithmeticYonedaIntrinsicConormalEvaluation
+#check @ArithCoh.RelativeCanonical.arithmeticOriginalTopExtActualTopDifferentialsIso
+#check @ArithCoh.RelativeCanonical.arithmeticOriginalYonedaProjectiveAdjunctionIso
+
+#print axioms ArithCoh.RelativeCanonical.arithmeticIntrinsicConormalYonedaEvaluation
+#print axioms ArithCoh.RelativeCanonical.arithmeticOriginalYonedaProjectiveAdjunctionIso

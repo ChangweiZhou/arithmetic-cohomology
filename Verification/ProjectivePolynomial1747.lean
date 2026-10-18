@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ProjectiveCoordinatePolynomialEquiv
+
+#print axioms ArithCoh.Projective.projectiveCoordinatePolynomialEquiv
+#print axioms ArithCoh.Projective.projectiveCoordinatePolynomialEquiv_X
+#print axioms ArithCoh.Projective.projectiveCoordinatePolynomialEquiv_symm

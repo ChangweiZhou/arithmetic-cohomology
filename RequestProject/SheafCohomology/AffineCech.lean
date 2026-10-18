@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Geometry.TwoChartGluing
+public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
 /-!
 # Vanishing of Čech `H¹` of the structure sheaf on a standard affine cover

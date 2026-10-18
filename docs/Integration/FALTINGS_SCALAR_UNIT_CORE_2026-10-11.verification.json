@@ -1,0 +1,151 @@
+{
+  "status": "focused local kernel checks and selected recursive axiom audit passed",
+  "checked_at_utc": "2026-10-11T06:05:01.268962+00:00",
+  "base_commit": "c00fbc5a7b96abbbf33a52939ff1bc2e93ea2507",
+  "branch": "codex/faltings-branch",
+  "lean": "4.28.0",
+  "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "threads": 1,
+  "memory_mb": 6500,
+  "timeout_seconds_per_source": 180,
+  "source_scan": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreScalarUnitCore.lean",
+      "sha256": "ec80ee8823157226b952e7cf417a25348f4e1412034abbd6d25f19e2be1c3740",
+      "git_blob_sha1": "f0b9c7ca3a52bf0a8a5154c1b119e49373c31c2d",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreUnitScalarReconstruction.lean",
+      "sha256": "e7823cb373580c65589260eccd9286f88bb709c5b7725d16da4fcceb5bb71183",
+      "git_blob_sha1": "175f68594426b7e3a734728eb363b0d3699daa9e",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreCanonicalScalarPairing.lean",
+      "sha256": "f41fcc8c78156a3140789c46646fe966de251517901e29e61f22183c8353d1de",
+      "git_blob_sha1": "a1cfbbc9f99d993e25ae7397b01eaae5b9a99e96",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreCanonicalScalarPairingAudit.lean",
+      "sha256": "55c533b273fdd77231cc0390431db765c4a52aeed11375f1eb68d7fa14ac0c6b",
+      "git_blob_sha1": "b60addf1d13ce86fb3089d3f8f441e90dea1dcbe",
+      "proof_escape_matches": []
+    }
+  ],
+  "checks": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreWirtingerCovariance",
+      "source_sha256": "d0fb2a298e3fe821b9bfcccac88d943d450607c8ea4f84d2cdb797273e95cf52",
+      "exit_code": 0,
+      "seconds": 4.2264424720051466,
+      "finished_at_utc": "2026-10-11T05:40:01.283445+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarDolbeault",
+      "source_sha256": "ab82a20be419d651002b757f048c80122feeaa7e556691f4ac6586782eca0aca",
+      "exit_code": 0,
+      "seconds": 5.234834131988464,
+      "finished_at_utc": "2026-10-11T05:40:06.518921+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothScalarDolbeault",
+      "source_sha256": "6a46c3489fd72d9ee5e3e4f73ec94c75fb9de518daa8dbc9932aa57826cc4750",
+      "exit_code": 0,
+      "seconds": 7.5849104469962185,
+      "finished_at_utc": "2026-10-11T05:40:14.104446+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalScalarDolbeault",
+      "source_sha256": "c1030978fbaa6f6bd812dbe1448deb3954a8fe57b5fa0f4866130b49f6745de6",
+      "exit_code": 0,
+      "seconds": 6.532863900996745,
+      "finished_at_utc": "2026-10-11T05:40:20.637853+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarUnitCore",
+      "source_sha256": "ec80ee8823157226b952e7cf417a25348f4e1412034abbd6d25f19e2be1c3740",
+      "exit_code": 0,
+      "seconds": 7.937542333005695,
+      "finished_at_utc": "2026-10-11T05:48:35.028571+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreUnitScalarReconstruction",
+      "source_sha256": "e7823cb373580c65589260eccd9286f88bb709c5b7725d16da4fcceb5bb71183",
+      "exit_code": 0,
+      "seconds": 7.535827636995236,
+      "finished_at_utc": "2026-10-11T05:51:06.833794+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.ComplexFibreCanonicalScalarPairing",
+      "source_sha256": "f41fcc8c78156a3140789c46646fe966de251517901e29e61f22183c8353d1de",
+      "exit_code": 0,
+      "seconds": 8.087178859990672,
+      "finished_at_utc": "2026-10-11T06:04:27.934854+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.ComplexFibreCanonicalScalarPairingAudit",
+      "source_sha256": "55c533b273fdd77231cc0390431db765c4a52aeed11375f1eb68d7fa14ac0c6b",
+      "exit_code": 0,
+      "seconds": 14.006973647003178,
+      "finished_at_utc": "2026-10-11T06:04:41.942279+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    }
+  ],
+  "audit_endpoints": 4,
+  "audit_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Actual global smooth scalar / original canonical unit-line smooth-core equivalence, literal dbar intertwining, and exact integrated mixed scalar pairing identity.",
+  "not_claimed": [
+    "canonical probability area construction",
+    "scalar L2/closed generator identification",
+    "normalized Green kernel or regular part",
+    "determinant insertion isometry",
+    "whole-project build",
+    "Faltings-root build",
+    "hosted CI"
+  ],
+  "source_pdf": {
+    "title": "Calculus on arithmetic surfaces",
+    "author": "Gerd Faltings",
+    "year": 1984,
+    "doi": "10.2307/2007043",
+    "pages_visually_verified": [
+      392,
+      393,
+      394
+    ],
+    "sha256": "1b6637e294c1d7de109f1c6180d138e295c66f6768ffd194d5aeac21113623a5"
+  }
+}

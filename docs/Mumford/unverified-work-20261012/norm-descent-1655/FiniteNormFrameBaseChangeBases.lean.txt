@@ -1,0 +1,68 @@
+module
+
+public import RequestProject.Mumford.FiniteNormFrameBaseChange
+public import Mathlib.LinearAlgebra.TensorProduct.Basis
+
+/-!
+# Actual frame bases in the finite norm square after scalar extension
+
+The canonical module and tensor carriers identify the bases from extended
+coefficient frames with the scalar extensions of the original frame bases.
+These are equalities of actual bases, retaining the normalization needed
+for the determinant square rather than only its line class.
+
+This source is pending a focused kernel check.
+-/
+
+@[expose] public section
+noncomputable section
+open scoped TensorProduct
+
+namespace ArithCoh.Mumford.FiniteNormSquare
+
+variable {R S B P Q : Type*} [CommRing R] [CommRing S] [CommRing B]
+  [Algebra R S] [Algebra R B]
+  [AddCommGroup P] [Module B P] [Module R P] [IsScalarTower R B P]
+  [AddCommGroup Q] [Module B Q] [Module R Q] [IsScalarTower R B Q] {n : ℕ}
+
+attribute [local instance] Algebra.TensorProduct.rightAlgebra
+
+/-- The actual carrier sends the extended coefficient-frame basis to the
+scalar extension of the original basis. -/
+theorem algebraFrameBaseChange_basis (b : Module.Basis (Fin n) R B)
+    (e : P ≃ₗ[B] B) :
+    (frameBasis (b.baseChange S) (algebraFrameBaseChange e)).map
+        (algebraModuleBaseChange (R := R) (S := S) (B := B)) =
+      (frameBasis b e).baseChange S := by
+  ext i
+  simp only [frameBasis, Module.Basis.map_apply, Module.Basis.baseChange_apply]
+  apply (LinearEquiv.baseChange R S _ _ (e.restrictScalars R)).injective
+  have h := congrArg
+    (fun u : ((S ⊗[R] B) ⊗[B] P) ≃ₗ[S] S ⊗[R] B =>
+      u ((algebraFrameBaseChange e).symm ((1 : S) ⊗ₜ[R] b i)))
+    (algebraFrameBaseChange_underlying (R := R) (S := S) e)
+  simpa only [LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply,
+    LinearEquiv.baseChange_tmul] using h.symm
+
+/-- The tensor carrier has the corresponding equality for the tensor
+frame basis, with the original product over B retained. -/
+theorem algebraTensorFrameBaseChange_basis (b : Module.Basis (Fin n) R B)
+    (e : P ≃ₗ[B] B) (f : Q ≃ₗ[B] B) :
+    (frameBasis (b.baseChange S)
+        (tensorFrame (algebraFrameBaseChange e) (algebraFrameBaseChange f))).map
+          (algebraModuleTensorBaseChange (R := R) (S := S) (B := B)).symm =
+      (frameBasis b (tensorFrame e f)).baseChange S := by
+  ext i
+  simp only [frameBasis, Module.Basis.map_apply, Module.Basis.baseChange_apply]
+  apply (LinearEquiv.baseChange R S _ _
+    ((tensorFrame e f).restrictScalars R)).injective
+  have h := congrArg
+    (fun u : (S ⊗[R] (P ⊗[B] Q)) ≃ₗ[S] S ⊗[R] B =>
+      u ((algebraModuleTensorBaseChange (R := R) (S := S) (B := B)).symm
+        ((tensorFrame (algebraFrameBaseChange e) (algebraFrameBaseChange f)).symm
+          ((1 : S) ⊗ₜ[R] b i))))
+    (algebraModuleTensorBaseChange_frame (R := R) (S := S) e f)
+  simpa only [LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply,
+    LinearEquiv.baseChange_tmul] using h.symm
+
+end ArithCoh.Mumford.FiniteNormSquare

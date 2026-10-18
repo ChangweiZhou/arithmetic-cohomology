@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreDirichletRealTraceConvergence
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreDirichletRealTraceApproximationChoice
+#print axioms ArithCoh.Archimedean.complexFibreDirichletRealTraceApproximationChoice_spec
+#print axioms ArithCoh.Archimedean.complexFibreDirichletRealTraceApproximationChoice_tendsto

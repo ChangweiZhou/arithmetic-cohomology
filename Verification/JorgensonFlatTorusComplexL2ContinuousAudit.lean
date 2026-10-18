@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.ForwardFlatTorusComplexL2Continuous
+
+open ArithCoh.Jorgenson.ForwardFlatTorus
+
+#check flatComplexQuotient_compact
+#print axioms flatComplexQuotient_compact
+#check flatComplexQuotientArea_probability
+#print axioms flatComplexQuotientArea_probability
+#check flatComplexQuotientL2Equiv_continuous
+#print axioms flatComplexQuotientL2Equiv_continuous

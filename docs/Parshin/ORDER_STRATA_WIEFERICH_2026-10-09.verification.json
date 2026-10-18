@@ -1,0 +1,900 @@
+{
+  "archive_hashes": {
+    "docs/Parshin/sources/order_strata_wieferich/NEXT_GATE.md": "b1e41bbe7cb9e6da52dd06e662749bb24e973295d0a265dd4bb66cfae888086e",
+    "docs/Parshin/sources/order_strata_wieferich/ORDER_STRATA_WIEFERICH_ITERATION.md": "6b5b11d70bf0c2e7fba2e072fc357a1cac330ff0590883c3d9d1f1ecb495bc5d",
+    "docs/Parshin/sources/order_strata_wieferich/ORDER_STRATA_WIEFERICH_ITERATION.pdf": "f372fb6725256740ee949bfc35a1597f6ad216ec17bb68b1e17583e6bff3c518",
+    "docs/Parshin/sources/order_strata_wieferich/ORDER_STRATA_WIEFERICH_ITERATION.tex": "a00ecb5c442a486e310697b5bd43477eba902c2a106ba520adc97f77406f0f20",
+    "docs/Parshin/sources/order_strata_wieferich/README.md": "52f834febabaabee11dae4e20972e7718b95e1aa377aa59fe454ff85301ef3af",
+    "docs/Parshin/sources/order_strata_wieferich/SHA256SUMS.txt": "3f7434efacf67b8208fb07e43d6fdfca29aaf27a0fca3791d25d037324d3b0f3",
+    "docs/Parshin/sources/order_strata_wieferich/verification_receipt.json": "fc817fb32349d8560ddad622b650319c447d6efbeb279174d7964f54f1632aea",
+    "docs/Parshin/sources/order_strata_wieferich/verification_stdout.txt": "c344ac577ea5c1aa06ae0f8281f75e6bf86fcd21bcfe862fabe18725b33db720",
+    "docs/Parshin/sources/order_strata_wieferich/verify_order_strata.py": "d074eb582810bb7cdad45902e730de9c277fd1baddebdcbda0b47cadcc5d5c9f"
+  },
+  "command": [
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lake",
+    "--no-cache",
+    "build",
+    "RequestProject.Parshin.OrderStrataWieferich.Audit"
+  ],
+  "compiler_execution_chain_sha256": {
+    "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean": "2974847fff2e2621502841f4c2dbac4035b4847d6060a4f2087cbc0d04005e37",
+    "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain/bin/lean": "595a77bc244129a9813321373d0004090e89d9c9332dd7a96c459741ddfe56d8",
+    "/private/tmp/parshin-sparkie-merge-prep/compile-runtime/lean": "49a2c594bab8b8c0d453aa72094c98d61f7d36890b0b9b9230bc14b7520ac046"
+  },
+  "compiler_threads": 1,
+  "completed_at_utc": "2026-10-10T03:46:29.102205+00:00",
+  "config_hashes": {
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "environment": {
+    "LAKE_OVERRIDE_LEAN": "true",
+    "LEAN_NUM_THREADS": "1",
+    "LEAN_SYSROOT": "/Users/pencilbard/Documents/arithmetic_cohomology/.verification/fixed-model-build/toolchain"
+  },
+  "exact_verifier": {
+    "copied_verifier_sha256": "d074eb582810bb7cdad45902e730de9c277fd1baddebdcbda0b47cadcc5d5c9f",
+    "only_verifier_adaptation": "None: byte-identical temporary copy",
+    "original_verifier_sha256": "d074eb582810bb7cdad45902e730de9c277fd1baddebdcbda0b47cadcc5d5c9f",
+    "receipt": {
+      "four_factor_checks": [
+        {
+          "N": 3,
+          "S_cost": 20.79441542,
+          "moving_excess": 0.0,
+          "weighted_radical": 55.71929618
+        },
+        {
+          "N": 6,
+          "S_cost": 29.06006558,
+          "moving_excess": 0.0,
+          "weighted_radical": 110.19884974
+        },
+        {
+          "N": 7,
+          "S_cost": 20.79441542,
+          "moving_excess": 7.7836406,
+          "weighted_radical": 131.6034037
+        },
+        {
+          "N": 12,
+          "S_cost": 27.67377122,
+          "moving_excess": 0.0,
+          "weighted_radical": 237.12111569
+        },
+        {
+          "N": 14,
+          "S_cost": 26.86284101,
+          "moving_excess": 2.94443898,
+          "weighted_radical": 276.83299264
+        },
+        {
+          "N": 20,
+          "S_cost": 25.47654664,
+          "moving_excess": 0.0,
+          "weighted_radical": 406.69988315
+        },
+        {
+          "N": 30,
+          "S_cost": 29.06006558,
+          "moving_excess": 0.0,
+          "weighted_radical": 612.34329283
+        }
+      ],
+      "status": "PASS",
+      "table": [
+        {
+          "N": 1,
+          "index_lift_excess": 0.0,
+          "log_lower": 0.0,
+          "prime_count_outside_S": 0,
+          "primes": [],
+          "refined_lower": 0.0,
+          "tau": 1,
+          "twice_log_rad_5N_minus_1": 0.0,
+          "wieferich_excess": 0.0
+        },
+        {
+          "N": 2,
+          "index_lift_excess": 0.0,
+          "log_lower": 0.0,
+          "prime_count_outside_S": 0,
+          "primes": [],
+          "refined_lower": 0.0,
+          "tau": 2,
+          "twice_log_rad_5N_minus_1": 0.0,
+          "wieferich_excess": 0.0
+        },
+        {
+          "N": 3,
+          "index_lift_excess": 0.0,
+          "log_lower": 2.197225,
+          "prime_count_outside_S": 1,
+          "primes": [
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 3,
+              "q": 31
+            }
+          ],
+          "refined_lower": 3.583519,
+          "tau": 2,
+          "twice_log_rad_5N_minus_1": 6.867974,
+          "wieferich_excess": 0.0
+        },
+        {
+          "N": 4,
+          "index_lift_excess": 0.0,
+          "log_lower": 2.772589,
+          "prime_count_outside_S": 1,
+          "primes": [
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 4,
+              "q": 13
+            }
+          ],
+          "refined_lower": 2.772589,
+          "tau": 3,
+          "twice_log_rad_5N_minus_1": 5.129899,
+          "wieferich_excess": 0.0
+        },
+        {
+          "N": 6,
+          "index_lift_excess": 0.0,
+          "log_lower": 5.780744,
+          "prime_count_outside_S": 2,
+          "primes": [
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 6,
+              "q": 7
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 3,
+              "q": 31
+            }
+          ],
+          "refined_lower": 7.167038,
+          "tau": 4,
+          "twice_log_rad_5N_minus_1": 10.759795,
+          "wieferich_excess": 0.0
+        },
+        {
+          "N": 7,
+          "index_lift_excess": 0.0,
+          "log_lower": 3.89182,
+          "prime_count_outside_S": 1,
+          "primes": [
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 7,
+              "q": 19531
+            }
+          ],
+          "refined_lower": 5.278115,
+          "tau": 2,
+          "twice_log_rad_5N_minus_1": 19.759516,
+          "wieferich_excess": 0.0
+        },
+        {
+          "N": 8,
+          "index_lift_excess": 0.0,
+          "log_lower": 6.931472,
+          "prime_count_outside_S": 2,
+          "primes": [
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 4,
+              "q": 13
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 8,
+              "q": 313
+            }
+          ],
+          "refined_lower": 6.931472,
+          "tau": 4,
+          "twice_log_rad_5N_minus_1": 16.622305,
+          "wieferich_excess": 0.0
+        },
+        {
+          "N": 12,
+          "index_lift_excess": 0.0,
+          "log_lower": 13.523146,
+          "prime_count_outside_S": 4,
+          "primes": [
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 6,
+              "q": 7
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 4,
+              "q": 13
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 3,
+              "q": 31
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 12,
+              "q": 601
+            }
+          ],
+          "refined_lower": 14.90944,
+          "tau": 6,
+          "twice_log_rad_5N_minus_1": 28.686883,
+          "wieferich_excess": 0.0
+        },
+        {
+          "N": 15,
+          "index_lift_excess": 0.0,
+          "log_lower": 10.832201,
+          "prime_count_outside_S": 5,
+          "primes": [
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 5,
+              "q": 11
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 3,
+              "q": 31
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 5,
+              "q": 71
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 15,
+              "q": 181
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 15,
+              "q": 1741
+            }
+          ],
+          "refined_lower": 14.991084,
+          "tau": 4,
+          "twice_log_rad_5N_minus_1": 45.510549,
+          "wieferich_excess": 0.0
+        },
+        {
+          "N": 20,
+          "index_lift_excess": 0.0,
+          "log_lower": 16.588099,
+          "prime_count_outside_S": 6,
+          "primes": [
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 5,
+              "q": 11
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 4,
+              "q": 13
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 20,
+              "q": 41
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 5,
+              "q": 71
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 10,
+              "q": 521
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 20,
+              "q": 9161
+            }
+          ],
+          "refined_lower": 17.974394,
+          "tau": 6,
+          "twice_log_rad_5N_minus_1": 56.635114,
+          "wieferich_excess": 0.0
+        },
+        {
+          "N": 24,
+          "index_lift_excess": 0.0,
+          "log_lower": 24.038136,
+          "prime_count_outside_S": 6,
+          "primes": [
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 6,
+              "q": 7
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 4,
+              "q": 13
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 3,
+              "q": 31
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 8,
+              "q": 313
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 12,
+              "q": 601
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 24,
+              "q": 390001
+            }
+          ],
+          "refined_lower": 25.424431,
+          "tau": 8,
+          "twice_log_rad_5N_minus_1": 65.927099,
+          "wieferich_excess": 0.0
+        },
+        {
+          "N": 30,
+          "index_lift_excess": 0.0,
+          "log_lower": 25.823285,
+          "prime_count_outside_S": 9,
+          "primes": [
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 6,
+              "q": 7
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 5,
+              "q": 11
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 3,
+              "q": 31
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 30,
+              "q": 61
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 5,
+              "q": 71
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 15,
+              "q": 181
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 10,
+              "q": 521
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 15,
+              "q": 1741
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 30,
+              "q": 7621
+            }
+          ],
+          "refined_lower": 29.982168,
+          "tau": 8,
+          "twice_log_rad_5N_minus_1": 88.012943,
+          "wieferich_excess": 0.0
+        },
+        {
+          "N": 36,
+          "index_lift_excess": 0.0,
+          "log_lower": 30.865376,
+          "prime_count_outside_S": 9,
+          "primes": [
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 6,
+              "q": 7
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 4,
+              "q": 13
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 9,
+              "q": 19
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 3,
+              "q": 31
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 36,
+              "q": 37
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 12,
+              "q": 601
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 9,
+              "q": 829
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 18,
+              "q": 5167
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 36,
+              "q": 6597973
+            }
+          ],
+          "refined_lower": 33.637965,
+          "tau": 9,
+          "twice_log_rad_5N_minus_1": 103.742679,
+          "wieferich_excess": 0.0
+        },
+        {
+          "N": 42,
+          "index_lift_excess": 1.94591,
+          "log_lower": 28.515063,
+          "prime_count_outside_S": 10,
+          "primes": [
+            {
+              "exponent": 2,
+              "index": 1,
+              "intrinsic": 0,
+              "order": 6,
+              "q": 7
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 14,
+              "q": 29
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 3,
+              "q": 31
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 42,
+              "q": 43
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 42,
+              "q": 127
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 21,
+              "q": 379
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 14,
+              "q": 449
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 7,
+              "q": 19531
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 42,
+              "q": 7603
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 21,
+              "q": 519499
+            }
+          ],
+          "refined_lower": 32.673946,
+          "tau": 8,
+          "twice_log_rad_5N_minus_1": 122.747632,
+          "wieferich_excess": 0.0
+        },
+        {
+          "N": 48,
+          "index_lift_excess": 0.0,
+          "log_lower": 37.325716,
+          "prime_count_outside_S": 9,
+          "primes": [
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 6,
+              "q": 7
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 4,
+              "q": 13
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 16,
+              "q": 17
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 3,
+              "q": 31
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 8,
+              "q": 313
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 12,
+              "q": 601
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 16,
+              "q": 11489
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 24,
+              "q": 390001
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 48,
+              "q": 152587500001
+            }
+          ],
+          "refined_lower": 38.71201,
+          "tau": 10,
+          "twice_log_rad_5N_minus_1": 141.793824,
+          "wieferich_excess": 0.0
+        },
+        {
+          "N": 60,
+          "index_lift_excess": 0.0,
+          "log_lower": 47.74584,
+          "prime_count_outside_S": 15,
+          "primes": [
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 6,
+              "q": 7
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 5,
+              "q": 11
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 4,
+              "q": 13
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 3,
+              "q": 31
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 20,
+              "q": 41
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 30,
+              "q": 61
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 5,
+              "q": 71
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 15,
+              "q": 181
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 10,
+              "q": 521
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 12,
+              "q": 601
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 15,
+              "q": 1741
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 60,
+              "q": 2281
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 30,
+              "q": 7621
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 20,
+              "q": 9161
+            },
+            {
+              "exponent": 1,
+              "index": 0,
+              "intrinsic": 0,
+              "order": 60,
+              "q": 69566521
+            }
+          ],
+          "refined_lower": 51.904723,
+          "tau": 12,
+          "twice_log_rad_5N_minus_1": 183.192923,
+          "wieferich_excess": 0.0
+        }
+      ],
+      "wieferich_example": {
+        "order": 10385,
+        "prime": 20771
+      }
+    },
+    "scope": "Finite exact arithmetic regression; logarithmic inequalities are floating point checks, not universal proofs.",
+    "status": "PASS",
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"theorem_inputs\": [\n    \"Bang-Zsigmondy (external)\",\n    \"LTE (external)\"\n  ],\n  \"checked_N\": 16,\n  \"unit_tests\": [\n    \"42 index-lifting\",\n    \"20771 base-5 Wieferich\"\n  ],\n  \"summary\": [\n    {\n      \"N\": 1,\n      \"tau\": 1,\n      \"log_lower\": 0.0,\n      \"refined_lower\": 0.0,\n      \"twice_log_rad_5N_minus_1\": 0.0,\n      \"wieferich_excess\": 0.0,\n      \"index_lift_excess\": 0.0,\n      \"prime_count_outside_S\": 0\n    },\n    {\n      \"N\": 2,\n      \"tau\": 2,\n      \"log_lower\": 0.0,\n      \"refined_lower\": 0.0,\n      \"twice_log_rad_5N_minus_1\": 0.0,\n      \"wieferich_excess\": 0.0,\n      \"index_lift_excess\": 0.0,\n      \"prime_count_outside_S\": 0\n    },\n    {\n      \"N\": 3,\n      \"tau\": 2,\n      \"log_lower\": 2.197225,\n      \"refined_lower\": 3.583519,\n      \"twice_log_rad_5N_minus_1\": 6.867974,\n      \"wieferich_excess\": 0.0,\n      \"index_lift_excess\": 0.0,\n      \"prime_count_outside_S\": 1\n    },\n    {\n      \"N\": 4,\n      \"tau\": 3,\n      \"log_lower\": 2.772589,\n      \"refined_lower\": 2.772589,\n      \"twice_log_rad_5N_minus_1\": 5.129899,\n      \"wieferich_excess\": 0.0,\n      \"index_lift_excess\": 0.0,\n      \"prime_count_outside_S\": 1\n    },\n    {\n      \"N\": 6,\n      \"tau\": 4,\n      \"log_lower\": 5.780744,\n      \"refined_lower\": 7.167038,\n      \"twice_log_rad_5N_minus_1\": 10.759795,\n      \"wieferich_excess\": 0.0,\n      \"index_lift_excess\": 0.0,\n      \"prime_count_outside_S\": 2\n    },\n    {\n      \"N\": 7,\n      \"tau\": 2,\n      \"log_lower\": 3.89182,\n      \"refined_lower\": 5.278115,\n      \"twice_log_rad_5N_minus_1\": 19.759516,\n      \"wieferich_excess\": 0.0,\n      \"index_lift_excess\": 0.0,\n      \"prime_count_outside_S\": 1\n    },\n    {\n      \"N\": 8,\n      \"tau\": 4,\n      \"log_lower\": 6.931472,\n      \"refined_lower\": 6.931472,\n      \"twice_log_rad_5N_minus_1\": 16.622305,\n      \"wieferich_excess\": 0.0,\n      \"index_lift_excess\": 0.0,\n      \"prime_count_outside_S\": 2\n    },\n    {\n      \"N\": 12,\n      \"tau\": 6,\n      \"log_lower\": 13.523146,\n      \"refined_lower\": 14.90944,\n      \"twice_log_rad_5N_minus_1\": 28.686883,\n      \"wieferich_excess\": 0.0,\n      \"index_lift_excess\": 0.0,\n      \"prime_count_outside_S\": 4\n    },\n    {\n      \"N\": 15,\n      \"tau\": 4,\n      \"log_lower\": 10.832201,\n      \"refined_lower\": 14.991084,\n      \"twice_log_rad_5N_minus_1\": 45.510549,\n      \"wieferich_excess\": 0.0,\n      \"index_lift_excess\": 0.0,\n      \"prime_count_outside_S\": 5\n    },\n    {\n      \"N\": 20,\n      \"tau\": 6,\n      \"log_lower\": 16.588099,\n      \"refined_lower\": 17.974394,\n      \"twice_log_rad_5N_minus_1\": 56.635114,\n      \"wieferich_excess\": 0.0,\n      \"index_lift_excess\": 0.0,\n      \"prime_count_outside_S\": 6\n    },\n    {\n      \"N\": 24,\n      \"tau\": 8,\n      \"log_lower\": 24.038136,\n      \"refined_lower\": 25.424431,\n      \"twice_log_rad_5N_minus_1\": 65.927099,\n      \"wieferich_excess\": 0.0,\n      \"index_lift_excess\": 0.0,\n      \"prime_count_outside_S\": 6\n    },\n    {\n      \"N\": 30,\n      \"tau\": 8,\n      \"log_lower\": 25.823285,\n      \"refined_lower\": 29.982168,\n      \"twice_log_rad_5N_minus_1\": 88.012943,\n      \"wieferich_excess\": 0.0,\n      \"index_lift_excess\": 0.0,\n      \"prime_count_outside_S\": 9\n    },\n    {\n      \"N\": 36,\n      \"tau\": 9,\n      \"log_lower\": 30.865376,\n      \"refined_lower\": 33.637965,\n      \"twice_log_rad_5N_minus_1\": 103.742679,\n      \"wieferich_excess\": 0.0,\n      \"index_lift_excess\": 0.0,\n      \"prime_count_outside_S\": 9\n    },\n    {\n      \"N\": 42,\n      \"tau\": 8,\n      \"log_lower\": 28.515063,\n      \"refined_lower\": 32.673946,\n      \"twice_log_rad_5N_minus_1\": 122.747632,\n      \"wieferich_excess\": 0.0,\n      \"index_lift_excess\": 1.94591,\n      \"prime_count_outside_S\": 10\n    },\n    {\n      \"N\": 48,\n      \"tau\": 10,\n      \"log_lower\": 37.325716,\n      \"refined_lower\": 38.71201,\n      \"twice_log_rad_5N_minus_1\": 141.793824,\n      \"wieferich_excess\": 0.0,\n      \"index_lift_excess\": 0.0,\n      \"prime_count_outside_S\": 9\n    },\n    {\n      \"N\": 60,\n      \"tau\": 12,\n      \"log_lower\": 47.74584,\n      \"refined_lower\": 51.904723,\n      \"twice_log_rad_5N_minus_1\": 183.192923,\n      \"wieferich_excess\": 0.0,\n      \"index_lift_excess\": 0.0,\n      \"prime_count_outside_S\": 15\n    }\n  ],\n  \"original_four_factor_checks\": [\n    {\n      \"N\": 3,\n      \"weighted_radical\": 55.71929618,\n      \"S_cost\": 20.79441542,\n      \"moving_excess\": 0.0\n    },\n    {\n      \"N\": 6,\n      \"weighted_radical\": 110.19884974,\n      \"S_cost\": 29.06006558,\n      \"moving_excess\": 0.0\n    },\n    {\n      \"N\": 7,\n      \"weighted_radical\": 131.6034037,\n      \"S_cost\": 20.79441542,\n      \"moving_excess\": 7.7836406\n    },\n    {\n      \"N\": 12,\n      \"weighted_radical\": 237.12111569,\n      \"S_cost\": 27.67377122,\n      \"moving_excess\": 0.0\n    },\n    {\n      \"N\": 14,\n      \"weighted_radical\": 276.83299264,\n      \"S_cost\": 26.86284101,\n      \"moving_excess\": 2.94443898\n    },\n    {\n      \"N\": 20,\n      \"weighted_radical\": 406.69988315,\n      \"S_cost\": 25.47654664,\n      \"moving_excess\": 0.0\n    },\n    {\n      \"N\": 30,\n      \"weighted_radical\": 612.34329283,\n      \"S_cost\": 29.06006558,\n      \"moving_excess\": 0.0\n    }\n  ]\n}"
+  },
+  "exit_code": 0,
+  "head_at_end": "a847f0553f5743dc77f54ccca62714d945752a42",
+  "head_at_start": "a847f0553f5743dc77f54ccca62714d945752a42",
+  "jobs": 3124,
+  "kernel_audit": {
+    "all_new_declarations_kernel_checked": true,
+    "axioms": "[propext, Classical.choice, Quot.sound]",
+    "declarations": 52,
+    "module_counts": {
+      "RequestProject.Parshin.OrderStrataWieferich.Actual": 10,
+      "RequestProject.Parshin.OrderStrataWieferich.Bound": 7,
+      "RequestProject.Parshin.OrderStrataWieferich.Criteria": 8,
+      "RequestProject.Parshin.OrderStrataWieferich.Ledger": 5,
+      "RequestProject.Parshin.OrderStrataWieferich.Orders": 4,
+      "RequestProject.Parshin.OrderStrataWieferich.Primitive": 10,
+      "RequestProject.Parshin.OrderStrataWieferich.Valuations": 8
+    }
+  },
+  "local_import_closure_hashes": {
+    "RequestProject/Parshin/CompactPlucker/RadicalExcess.lean": "c16e2b659cc33269a8bd32562ce12dbfa048afbba55e4e52d43d37fbf7cc05ae",
+    "RequestProject/Parshin/FixedSExcess.lean": "9c013fb027945aa99fc4a9082c9c31aed252290ac84bc0d49c3509f44c2e14fb",
+    "RequestProject/Parshin/FixedSExcess/Exceptional.lean": "14ded99423cf62e68c5dbad34466b5cdfc49437c4c0f131e690baa34f9d7a3b0",
+    "RequestProject/Parshin/FixedSExcess/LTE.lean": "5185c018468e9529f513a6b5a82191a6a8c406db32194f731574b0f25f97c664",
+    "RequestProject/Parshin/FixedSExcess/Reduction.lean": "53f7ec7b6d0db6694006ab9826b10fb1fccfb864918e4432ff71bc9a7c3f552c",
+    "RequestProject/Parshin/FixedSExcess/Separation.lean": "e7bbde8d4946b3f24f779b8754df0cae94817dfc94c1b7e894e48e67e9cb14ec",
+    "RequestProject/Parshin/FixedSExcess/Size.lean": "c24d6b79a96423100d9d068026ee49564bc9cf79f5b5af8e14e0125f68f6f15e",
+    "RequestProject/Parshin/FixedSExcess/Support.lean": "9fec17569da1b8e185f7240ffb24f9ae454d3ed651ca1262e73dc487022b5cc2",
+    "RequestProject/Parshin/FixedSExcess/YuInput.lean": "985324954c6472bf57dee5fc42335e138f397577c417c0a0a745129f373243a5",
+    "RequestProject/Parshin/IterationForty/IntegralDiscriminant.lean": "f6920dd0bb53e6319fbfdd40a50bf12b83211f7c4a3e86f5a61c93ac284c7b3c",
+    "RequestProject/Parshin/IterationForty/QuarticAlgebra.lean": "1f0cb8f7de98c0d542a2c95ee9de7d932e09dc42ff8659fe5a34c0fe27beecba",
+    "RequestProject/Parshin/MovingPrime/Cyclotomic.lean": "5288271ebe29f81ecce238c7e8709b325c279e7860db5f1fd1a848f38afaa239",
+    "RequestProject/Parshin/MovingPrime/RadicalLadder.lean": "965e1321931c7d31f9fcc05c1e634095faf70a9fd8e122abbd320ed5174a7fce",
+    "RequestProject/Parshin/OrderStrataWieferich.lean": "591c7ace914f6dcb45dc58063f056a139eed3927d2ec86ee23a8d64e91c75707",
+    "RequestProject/Parshin/OrderStrataWieferich/Actual.lean": "9de5f68bebfdaff824954411da7f47b673b103e0f8966795685c609f9927269a",
+    "RequestProject/Parshin/OrderStrataWieferich/Audit.lean": "55d9f5a2c31b3a01118237549113dae504ba371bc1264dc4741254689c79d8aa",
+    "RequestProject/Parshin/OrderStrataWieferich/Bound.lean": "f260f7b75351798a3561c78600933ae2625c67f449fa512560f9529d08c159c2",
+    "RequestProject/Parshin/OrderStrataWieferich/Criteria.lean": "cab8f61a1e5a7c960fe37c5722f5d2d673cf42a35147fdb52ccfd2ee40a12ff9",
+    "RequestProject/Parshin/OrderStrataWieferich/Ledger.lean": "677fd5e77733cf07861070ac7a8e061a56f7d887959208c2ed9b5bc77a66e5a0",
+    "RequestProject/Parshin/OrderStrataWieferich/Orders.lean": "45c8380e5439764ac96bb5b19a158c0b3969ed1a810c3f358473a28618757707",
+    "RequestProject/Parshin/OrderStrataWieferich/Primitive.lean": "1e7bf6469d185874bf6af20c48e7e37dcbe0d5885f5a805277fc7fd03f590685",
+    "RequestProject/Parshin/OrderStrataWieferich/Valuations.lean": "aa23e6f6d8e3ca81394c66793beb173587c54a48e0ceefaa6795e0c421e531fa"
+  },
+  "log": "docs/Parshin/ORDER_STRATA_WIEFERICH_2026-10-09.focused-check.txt",
+  "log_sha256": "c6378deaa3bd02135f58a6231890cbbde883f4723f345424a1dad4434793dcaf",
+  "maximum_compiler_processes": 2,
+  "passed": true,
+  "scope": "Internal odd-prime LTE and actual residue-field order excess split, finite index cost bound and explicit first-factor radical bound. Divisor-sensitive estimate is conditional on an explicit unproved primitive-order producer. Proportional Wieferich saving and global height inequality remain open.",
+  "source_config_compiler_hashes_unchanged": true,
+  "source_scan": {
+    "files": 22,
+    "forbidden_proof_escapes": 0
+  },
+  "started_at_utc": "2026-10-10T03:45:17.933591+00:00"
+}

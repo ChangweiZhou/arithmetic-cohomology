@@ -35,11 +35,11 @@ local instance realDiskEnergyMeasurable : MeasurableSpace (ComplexRationalPoint 
   borel (ComplexRationalPoint C σ)
 local instance realDiskEnergyBorel : BorelSpace (ComplexRationalPoint C σ) := ⟨rfl⟩
 
-variable (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
   (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
 
-include C σ hSmooth P A
-
+include P A in
 /-- An original smooth real scalar has at most four times its global
 unpartitioned Dolbeault energy in any actual contained Euclidean disk.
 The factor 4 is the proved local Wirtinger normalization. -/
@@ -62,6 +62,7 @@ theorem complexFibreSmoothRealScalar_roundDisk_energy_le
   simp only [Complex.sub_re, Complex.ofReal_re] at hExterior
   linarith
 
+include P A in
 /-- For arbitrary complex smooth data, its actual real part satisfies the
 same geometric disk-gradient bound by the ORIGINAL complex Dolbeault energy.
 This is the smooth geometric precursor of the real completed-graph H¹ bound. -/

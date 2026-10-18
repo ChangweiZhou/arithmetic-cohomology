@@ -1,0 +1,10 @@
+import RequestProject.Mumford.OriginalS6ReferenceCoordinatesCore
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.canonicalReferenceIndexEquiv_independent
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalLocalReferenceScalar_ne_zero
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalLocalReferenceScalar_det
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalLocalReferenceScalar_detIdeal
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalLocalReferenceChangeScalar_ne_zero
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalLocalReferenceScalar_change
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalLocalReferenceChangeScalar_trans
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalLocalReferenceChangeScalar_fixedFin

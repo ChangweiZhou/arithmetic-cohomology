@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ProjectivePolynomialScalarExtension
+
+#print axioms ArithCoh.Projective.projectiveChartScalarExtensionEquiv
+#print axioms ArithCoh.Projective.projectiveChartScalarExtensionEquiv_coordinate

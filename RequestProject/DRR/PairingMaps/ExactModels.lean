@@ -78,8 +78,11 @@ def insertionPairing (A B C D E F : IntegralModel.{u,v,w} R K)
     (S : Exact A B C) (T : Exact D E F)
     (s0 : S.row0.Section) (s1 : S.row1.Section)
     (t0 : T.row0.Section) (t1 : T.row1.Section) :
-    CrossEffectLine R A.line B.line D.line E.line ≃ₗ[R] Module.Dual R C.line ⊗[R] F.line :=
-  crossEffect (insert A B C S s0 s1) (insert D E F T t0 t1)
+    CrossEffectLine R A.line B.line D.line E.line ≃ₗ[R]
+      Module.Dual R C.line ⊗[R] F.line :=
+  crossEffect (R := R) (A := A.line) (B := B.line) (C := C.line)
+    (D := D.line) (E := E.line) (F := F.line)
+    (insert A B C S s0 s1) (insert D E F T t0 t1)
 
 theorem insertionPairing_section_independent (A B C D E F : IntegralModel.{u,v,w} R K)
     (S : Exact A B C) (T : Exact D E F)
@@ -97,8 +100,10 @@ def canonicalPairing (A B C D E F : IntegralModel.{u,v,w} R K)
     (S : Exact A B C) (T : Exact D E F)
     [Module.Projective R C.term0] [Module.Projective R C.term1]
     [Module.Projective R F.term0] [Module.Projective R F.term1] :
-    CrossEffectLine R A.line B.line D.line E.line ≃ₗ[R] Module.Dual R C.line ⊗[R] F.line :=
-  crossEffect (canonicalInsert A B C S) (canonicalInsert D E F T)
+    CrossEffectLine R A.line B.line D.line E.line ≃ₗ[R]
+      Module.Dual R C.line ⊗[R] F.line :=
+  crossEffect (R := R) (A := A.line) (B := B.line) (C := C.line)
+    (D := D.line) (E := E.line) (F := F.line) (canonicalInsert A B C S) (canonicalInsert D E F T)
 
 theorem canonicalPairing_eq_insertionPairing (A B C D E F : IntegralModel.{u,v,w} R K)
     (S : Exact A B C) (T : Exact D E F)

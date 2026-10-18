@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreLineOneL2Pairing
+
+#print axioms ArithCoh.Archimedean.complexFibreLineL2Pairing_conj_symm
+#print axioms ArithCoh.Archimedean.complexFibreLineL2Pairing_pos
+#print axioms ArithCoh.Archimedean.complexFibreLineDolbeaultComplex_d_zero_one
+#print axioms ArithCoh.Archimedean.complexFibreGlobalLine01Dbar_eq_zero
+#print axioms ArithCoh.Archimedean.complexFibreLineOneL2Pairing_conj_symm
+#print axioms ArithCoh.Archimedean.complexFibreLineOneL2Pairing_pos

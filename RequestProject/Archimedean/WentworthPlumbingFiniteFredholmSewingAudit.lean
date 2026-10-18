@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.WentworthPlumbingFiniteFredholmSewing
+
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.angleExchangeHaarIsometry_involutive
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.angleExchangeHaar_rankOne_pairing
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.angleExchangeHaar_finite_pairing_det
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.angleExchangeHaar_finite_fredholm_matrix_det

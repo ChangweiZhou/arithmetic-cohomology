@@ -1,0 +1,41 @@
+MOVING PRIME — exact proof scope
+
+Source package: PARSHIN_MOVING_PRIME_BUNDLE.zip, archived unchanged under
+sources/moving_prime_20261009. Finite Python samples are provenance only.
+
+Triples constructs the four actual positive coprime additive triples for
+N>0 and proves that their abc product has exactly the original form's
+prime support outside S={2,3,5}.
+
+Cyclotomic constructs an odd prime divisor of 5^(2^r)+1 from its odd half.
+For every such prime q, Lean proves orderOf(5 mod q)=2^(r+1), hence
+2^(r+1)+1<=q. Distinct levels force distinct primes. For r>=1 these primes
+avoid S. If their order divides N, they divide the actual sequence 5^N-1.
+
+RadicalLadder injects the selected distinct primes into the actual natural
+factorization support. It proves, for k>=2, N>0 and 2^k|N:
+
+  [k(k+1)-2] log 2 <= weightedRadical N.
+
+This includes N=2^k and is unconditional. No prime witnesses, support
+identities, order bounds or radical comparison are supplied as hypotheses.
+
+StewartYu records Theorem 2 as an explicit proposition parameter, not an
+axiom. It verifies all primitive-triple and small-prime hypotheses and
+specializes the published estimate with p'<=3 to the four actual sequences.
+The published arithmetic theorem itself is NOT proved in Lean here.
+Primary source, checked 2026-10-09:
+https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/s0012-7094-01-10815-6.pdf
+C. L. Stewart and K. Yu, On the abc conjecture, II, Duke Math. J.108 (2001),
+169–181, Theorem 2, pp.170–171.
+
+Not formalized: full Stewart–Yu theorem; super-logarithmic asymptotic
+inversion, liminf and effective constants; the resulting eventual excess
+saving; linear-in-N radical growth; global stable Hodge/metric comparison.
+These must not be inferred from the focused kernel audit. The result is
+an elementary subsequence estimate, not arithmetic genus-three BMY.
+
+Resultant separation and fixed-S valuations are separate existing/peer
+work and are not duplicated or modified by this checkpoint.
+Validation: companion focused-check.txt and verification.json; focused
+build only, default producer budgets, source/config/compiler hash freeze.

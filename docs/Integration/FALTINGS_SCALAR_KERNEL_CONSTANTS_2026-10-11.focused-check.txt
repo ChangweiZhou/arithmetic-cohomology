@@ -1,0 +1,169 @@
+Lean4.28.0; Mathlib8f9d9cff6bd728b17a24e163c9402775d9e6a365
+Single exclusive compiler lane; -j1 -M6500;180seconds/source; default proof limits.
+Strict gate rejects sorry diagnostics, PANIC, errors and nonstandard audit output. Exact source hashes and receipts accompany this log.
+
+MODULE RequestProject.Archimedean.ComplexFibreScalarPositiveKernelCarrier
+SHA256 fc7f17ab71002b12f7101f0d2b94e02145e430a857a8a9fb0b6beb57b12d5904
+EXIT 0; ELAPSED 7.086093361998792s; FINISHED 2026-10-11T09:40:37.346637+00:00
+
+
+MODULE RequestProject.Archimedean.ComplexFibreScalarHolomorphicConstants
+SHA256 966087e22e2fb400f79b37bd441c78e7cc0b08c3a52588f65a9898e2d6e1be99
+EXIT 0; ELAPSED 4.576803533011116s; FINISHED 2026-10-11T09:46:53.786908+00:00
+
+
+MODULE RequestProject.Archimedean.ComplexFibreScalarPositiveKernel
+SHA256 52a743403560acc9b94ee3fae389702779d2ad81f3aefb53f8c76889b0d10333
+EXIT 0; ELAPSED 22.97496811399469s; FINISHED 2026-10-11T09:53:36.319291+00:00
+
+
+MODULE RequestProject.Verification.ComplexFibreScalarPositiveKernelAudit
+SHA256 8d312b443eb24b9500fe55d36d3ed057d5be5f6e407f018f6d78aa4bc00e8ee7
+EXIT 0; ELAPSED 57.27368851499341s; FINISHED 2026-10-11T09:54:33.593472+00:00
+@complexFibreComplexManifold : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)),
+  IsManifold (modelWithCornersSelf ℂ ℂ) 1 (ComplexRationalPoint C σ)
+'ArithCoh.Archimedean.complexFibreComplexManifold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@complexFibreSmoothScalar_mdifferentiable_of_dbar_zero : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (f : ↥(complexFibreSmoothScalarSubmodule C σ hSmooth)),
+  (complexFibreGlobalScalarDbar C σ hSmooth) f = 0 →
+    MDifferentiable (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) ↑f
+'ArithCoh.Archimedean.complexFibreSmoothScalar_mdifferentiable_of_dbar_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@complexFibreSmoothScalar_isLocallyConstant_of_dbar_zero : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (f : ↥(complexFibreSmoothScalarSubmodule C σ hSmooth)),
+  (complexFibreGlobalScalarDbar C σ hSmooth) f = 0 → IsLocallyConstant ↑f
+'ArithCoh.Archimedean.complexFibreSmoothScalar_isLocallyConstant_of_dbar_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@complexFibreSmoothScalar_eq_const_of_dbar_zero : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)),
+  PreconnectedSpace (ComplexRationalPoint C σ) →
+    ∀ (f : ↥(complexFibreSmoothScalarSubmodule C σ hSmooth)),
+      (complexFibreGlobalScalarDbar C σ hSmooth) f = 0 → ∃ c, ↑f = fun x => c
+'ArithCoh.Archimedean.complexFibreSmoothScalar_eq_const_of_dbar_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@complexFibreSmoothScalarConstant_dbar : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) (c : ℂ),
+  (complexFibreGlobalScalarDbar C σ hSmooth) (complexFibreSmoothScalarConstant C σ hSmooth c) = 0
+'ArithCoh.Archimedean.complexFibreSmoothScalarConstant_dbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@complexFibreSmoothScalar_dbar_zero_iff_constant : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)),
+  PreconnectedSpace (ComplexRationalPoint C σ) →
+    ∀ (f : ↥(complexFibreSmoothScalarSubmodule C σ hSmooth)),
+      (complexFibreGlobalScalarDbar C σ hSmooth) f = 0 ↔ ∃ c, f = complexFibreSmoothScalarConstant C σ hSmooth c
+'ArithCoh.Archimedean.complexFibreSmoothScalar_dbar_zero_iff_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@complexFibreScalarClosedDbar_zero_exists_smooth : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (u : ↥(MeasureTheory.Lp ℂ 2 (complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A))),
+  (u, 0) ∈ (complexFibreScalarClosedDbar C σ hSmooth P A).graph →
+    ∃ f, (complexFibreSmoothScalarToAreaL2 C σ hSmooth P A) f = u ∧ (complexFibreGlobalScalarDbar C σ hSmooth) f = 0
+'ArithCoh.Archimedean.complexFibreScalarClosedDbar_zero_exists_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@complexFibreScalarClosedDbar_zero_exists_locallyConstant : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (u : ↥(MeasureTheory.Lp ℂ 2 (complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A))),
+  (u, 0) ∈ (complexFibreScalarClosedDbar C σ hSmooth P A).graph →
+    ∃ f, (complexFibreSmoothScalarToAreaL2 C σ hSmooth P A) f = u ∧ IsLocallyConstant ↑f
+'ArithCoh.Archimedean.complexFibreScalarClosedDbar_zero_exists_locallyConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@complexFibreScalarPositiveDbar_graph_zero_iff_dbar : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (u : ↥(MeasureTheory.Lp ℂ 2 (complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A))),
+  (u, 0) ∈ (complexFibreScalarPositiveDbar C σ hSmooth P A).graph ↔
+    (u, 0) ∈ (complexFibreScalarClosedDbar C σ hSmooth P A).graph
+'ArithCoh.Archimedean.complexFibreScalarPositiveDbar_graph_zero_iff_dbar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@complexFibreScalarAreaL2Constants_ae : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)) (c : ℂ),
+  ↑↑((complexFibreScalarAreaL2Constants C σ hSmooth P A)
+          c) =ᵐ[complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A]
+    fun x => c
+'ArithCoh.Archimedean.complexFibreScalarAreaL2Constants_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+@complexFibreScalarAreaL2Constants_mem_dbar_graph : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)) (c : ℂ),
+  ((complexFibreScalarAreaL2Constants C σ hSmooth P A) c, 0) ∈ (complexFibreScalarClosedDbar C σ hSmooth P A).graph
+'ArithCoh.Archimedean.complexFibreScalarAreaL2Constants_mem_dbar_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@complexFibreScalarClosedDbar_graph_zero_iff_constant : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)),
+  PreconnectedSpace (ComplexRationalPoint C σ) →
+    ∀
+      (u :
+        ↥(MeasureTheory.Lp ℂ 2 (complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A))),
+      (u, 0) ∈ (complexFibreScalarClosedDbar C σ hSmooth P A).graph ↔
+        ∃ c, u = (complexFibreScalarAreaL2Constants C σ hSmooth P A) c
+'ArithCoh.Archimedean.complexFibreScalarClosedDbar_graph_zero_iff_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@complexFibreScalarPositiveDbar_graph_zero_iff_constant : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)),
+  PreconnectedSpace (ComplexRationalPoint C σ) →
+    ∀
+      (u :
+        ↥(MeasureTheory.Lp ℂ 2 (complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A))),
+      (u, 0) ∈ (complexFibreScalarPositiveDbar C σ hSmooth P A).graph ↔
+        ∃ c, u = (complexFibreScalarAreaL2Constants C σ hSmooth P A) c
+'ArithCoh.Archimedean.complexFibreScalarPositiveDbar_graph_zero_iff_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@complexFibreScalarPositiveDbar_eq_zero_iff_constant : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)),
+  PreconnectedSpace (ComplexRationalPoint C σ) →
+    ∀ (u : ↥(complexFibreScalarPositiveDbar C σ hSmooth P A).domain),
+      ↑(complexFibreScalarPositiveDbar C σ hSmooth P A) u = 0 ↔
+        ∃ c, ↑u = (complexFibreScalarAreaL2Constants C σ hSmooth P A) c
+'ArithCoh.Archimedean.complexFibreScalarPositiveDbar_eq_zero_iff_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@complexFibreScalarPositiveKernel_eq_constants : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)),
+  PreconnectedSpace (ComplexRationalPoint C σ) →
+    complexFibreScalarPositiveKernel C σ hSmooth P A = (complexFibreScalarAreaL2Constants C σ hSmooth P A).range
+'ArithCoh.Archimedean.complexFibreScalarPositiveKernel_eq_constants' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+

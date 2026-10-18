@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.WentworthCircleAbsDAdjointPair
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.coeff_eq_inner_mode
+#print axioms ArithCoh.Archimedean.WentworthCircle.absD_adjoint_pair_forces_graph
+#print axioms ArithCoh.Archimedean.WentworthCircle.absD_adjoint_pair_iff_graph

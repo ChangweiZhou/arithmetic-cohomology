@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.ForwardSpinPhysicalOddGeometricC2Core
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalFourierC2Mode_dolbeault_toLp
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalOddGeometricC2Graph_subset_closedFourier
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalOddModePair_mem_geometricC2
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalOddGeometricC2Graph_closure_subset

@@ -20,8 +20,8 @@ an actual O_K-linear equivalence
 on the project's original arithmetic determinant lines, not a Picard
 class equation, a generic choice of basis, or an assumed isomorphism.
 
-This constructs one actual map needed for CP1 from the original curve,
-rather than supplying a comparison as a new hypothesis. It does NOT construct the
+This fixes one concrete factor and its geometric normalization in the
+Mumford generic-section construction (CP1). It does NOT construct the
 generic Mumford isomorphism λ(O)^12 -> <ω,ω> ⊗ O(Δ), and claims no
 trivialization or global Mumford result.
 

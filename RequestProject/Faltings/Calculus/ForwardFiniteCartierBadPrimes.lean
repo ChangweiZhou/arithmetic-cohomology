@@ -53,15 +53,14 @@ theorem numberField_badBasePrimes_finite
     (a : 𝓞 K) (ha : a ≠ 0) :
     {y : Spec (CommRingCat.of (𝓞 K)) | a ∈ y.asIdeal}.Finite := by
   have hI : (Ideal.span {a} : Ideal (𝓞 K)) ≠ 0 := by
-    change (Ideal.span {a} : Ideal (𝓞 K)) ≠ ⊥
-    intro hbot
-    exact ha (Ideal.span_singleton_eq_bot.mp hbot)
+    rw [Ne, Ideal.zero_eq_bot, Ideal.span_singleton_eq_bot]
+    exact ha
   have hFactor :
       {v : HeightOneSpectrum (𝓞 K) | a ∈ v.asIdeal}.Finite := by
     simpa only [← Ideal.dvd_span_singleton] using
       (Ideal.finite_factors hI)
-  letI : Finite {v : HeightOneSpectrum (𝓞 K) // a ∈ v.asIdeal} :=
-    Set.finite_coe_iff.mpr hFactor
+  haveI : Finite {v : HeightOneSpectrum (𝓞 K) // a ∈ v.asIdeal} :=
+    hFactor.to_subtype
   let embed :
       {y : Spec (CommRingCat.of (𝓞 K)) // a ∈ y.asIdeal} →
         {v : HeightOneSpectrum (𝓞 K) // a ∈ v.asIdeal} := by
@@ -78,10 +77,9 @@ theorem numberField_badBasePrimes_finite
     apply PrimeSpectrum.ext
     exact congrArg (fun v : {v : HeightOneSpectrum (𝓞 K) // a ∈ v.asIdeal} =>
       v.1.asIdeal) h
-  haveI : Finite {y : Spec (CommRingCat.of (𝓞 K)) // a ∈ y.asIdeal} :=
+  haveI hfin : Finite {y : Spec (CommRingCat.of (𝓞 K)) // a ∈ y.asIdeal} :=
     Finite.of_injective embed hinj
-  exact Set.finite_coe_iff.mp
-    (inferInstance : Finite {y : Spec (CommRingCat.of (𝓞 K)) // a ∈ y.asIdeal})
+  exact Set.finite_coe_iff.mp hfin
 
 /-- The ACTUAL morphism from the fibre-product intersection of two
 DRR relative effective Cartier divisors to Spec(O_K). -/

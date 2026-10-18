@@ -1,0 +1,20 @@
+{
+  "status": "CHECKED original geometric two-insertion cokernel filtration",
+  "endpoints": [
+    "ArithCoh.DRR.Divisor.doubleInsertionCokernel_shortExact",
+    "ArithCoh.DRR.Divisor.doubleInsertionCokernel_first_\u03c0",
+    "ArithCoh.DRR.Divisor.doubleInsertionCokernel_second_\u03c0"
+  ],
+  "actual_maps": "The original kernel inclusions N(-F)(-E) \u2192 N(-F) \u2192 N, defined by the pullback/pushforward adjunction units.",
+  "proved": "The first insertion cokernel embeds in the composite cokernel, with quotient the second insertion cokernel. Both maps are identified on the literal original cokernel projections.",
+  "standard_only_reports": 4,
+  "scope": "Two new producer modules and one ordinary audit; no other project prerequisites.",
+  "facade_change": "Insertion.lean only re-exports the exact moved definitions. All prior imports and remaining declaration bytes are unchanged, as independently compared in definition-extraction.json. This broad facade was not compiled in this bounded gate.",
+  "open": "Finite Cech quotient models, determinant filtration transport, arbitrary-line-bundle presentation and global Mumford/DRR are not supplied by this result.",
+  "drafts_excluded": [
+    "ChainMapImageFiltration.lean",
+    "CurveDoubleInsertionFiltration.lean"
+  ],
+  "toolchain": "Lean4.28.0",
+  "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
+}

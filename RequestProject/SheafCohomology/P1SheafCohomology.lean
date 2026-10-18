@@ -1,8 +1,13 @@
 module
 
+public import RequestProject.SheafCohomology.AbelianSheafExt
+
 public import RequestProject.SheafCohomology.SchemeCech
 public import RequestProject.SheafCohomology.MayerVietorisSections
 public import RequestProject.Geometry.P1ActualCech
+public import Mathlib.Algebra.Category.ModuleCat.AB
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
 
 /-!
 # Round 3B: actual sheaf cohomology of `O(n)` on `ℙ¹_R = Proj R[X₀,X₁]`
@@ -28,14 +33,6 @@ universe u
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace ArithCoh.Geom ArithCoh.SheafCoh
 
-/-- The category of abelian groups `AddCommGrpCat.{u}` is a Grothendieck abelian category. This is
-transported from `ModuleCat.{u} (ULift ℤ)`. It provides injective resolutions (and hence
-`HasExt`) for abelian sheaves. -/
-instance ArithCoh.SheafCoh.addCommGrpCat_isGrothendieckAbelian :
-    IsGrothendieckAbelian.{u} AddCommGrpCat.{u} :=
-  IsGrothendieckAbelian.of_equivalence
-    ((ModuleCat.restrictScalarsEquivalenceOfRingEquiv (ULift.ringEquiv (R := ℤ))).symm.trans
-      (forget₂ (ModuleCat.{u} ℤ) AddCommGrpCat.{u}).asEquivalence)
 
 namespace ArithCoh.P1Geom
 

@@ -1,0 +1,65 @@
+⚠ [3103/3128] Replayed RequestProject.Parshin.CianiSkeletalAudit.Denominator
+warning: RequestProject/Parshin/CianiSkeletalAudit/Denominator.lean:41:68: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/CianiSkeletalAudit/Denominator.lean:41:68: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Parshin/CianiSkeletalAudit/Denominator.lean:58:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/CianiSkeletalAudit/Denominator.lean:58:52: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3104/3128] Replayed RequestProject.Parshin.CianiFullThickness.Moving
+warning: RequestProject/Parshin/CianiFullThickness/Moving.lean:31:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Parshin/CianiFullThickness/Moving.lean:31:83: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3105/3128] Replayed RequestProject.Parshin.CianiFullThickness.Size
+warning: RequestProject/Parshin/CianiFullThickness/Size.lean:29:31: unused variable `hP`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3121/3128] Replayed RequestProject.Parshin.CianiSkeletalAudit.Arithmetic
+warning: RequestProject/Parshin/CianiSkeletalAudit/Arithmetic.lean:24:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [3122/3128] Replayed RequestProject.Parshin.CianiFullThickness.DenominatorBudgets
+warning: RequestProject/Parshin/CianiFullThickness/DenominatorBudgets.lean:20:18: `Int.cast_natAbs` has been deprecated: Use `Nat.cast_natAbs` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.cast_natAbs` to `Nat.cast_natAbs x`).
+warning: RequestProject/Parshin/CianiFullThickness/DenominatorBudgets.lean:78:33: `Int.cast_natAbs` has been deprecated: Use `Nat.cast_natAbs` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.cast_natAbs` to `Nat.cast_natAbs x`).
+⚠ [3123/3128] Replayed RequestProject.Parshin.CianiFullThickness.ModularCost
+warning: RequestProject/Parshin/CianiFullThickness/ModularCost.lean:12:35: unused variable `hY`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3125/3128] Built RequestProject.Parshin.CianiFullThickness.QuotientAlgebra (27s)
+warning: RequestProject/Parshin/CianiFullThickness/QuotientAlgebra.lean:90:6: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Parshin/CianiFullThickness/QuotientAlgebra.lean:90:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [3126/3128] Built RequestProject.Parshin.CianiFullThickness.Consumer (27s)
+✔ [3127/3128] Built RequestProject.Parshin.CianiFullThickness (51s)
+ℹ [3128/3128] Built RequestProject.Parshin.CianiFullThickness.Audit (234s)
+info: RequestProject/Parshin/CianiFullThickness/Audit.lean:8:0: CIANI_FULL_THICKNESS_MODULE RequestProject.Parshin.CianiFullThickness.Rotation 21
+info: RequestProject/Parshin/CianiFullThickness/Audit.lean:8:0: CIANI_FULL_THICKNESS_MODULE RequestProject.Parshin.CianiFullThickness.Moving 5
+info: RequestProject/Parshin/CianiFullThickness/Audit.lean:8:0: CIANI_FULL_THICKNESS_MODULE RequestProject.Parshin.CianiFullThickness.Size 8
+info: RequestProject/Parshin/CianiFullThickness/Audit.lean:8:0: CIANI_FULL_THICKNESS_MODULE RequestProject.Parshin.CianiFullThickness.LogBudget 3
+info: RequestProject/Parshin/CianiFullThickness/Audit.lean:8:0: CIANI_FULL_THICKNESS_MODULE RequestProject.Parshin.CianiFullThickness.Constants 21
+info: RequestProject/Parshin/CianiFullThickness/Audit.lean:8:0: CIANI_FULL_THICKNESS_MODULE RequestProject.Parshin.CianiFullThickness.Ledger 6
+info: RequestProject/Parshin/CianiFullThickness/Audit.lean:8:0: CIANI_FULL_THICKNESS_MODULE RequestProject.Parshin.CianiFullThickness.DenominatorBudgets 10
+info: RequestProject/Parshin/CianiFullThickness/Audit.lean:8:0: CIANI_FULL_THICKNESS_MODULE RequestProject.Parshin.CianiFullThickness.ModularCost 4
+info: RequestProject/Parshin/CianiFullThickness/Audit.lean:8:0: CIANI_FULL_THICKNESS_MODULE RequestProject.Parshin.CianiFullThickness.Transport 40
+info: RequestProject/Parshin/CianiFullThickness/Audit.lean:8:0: CIANI_FULL_THICKNESS_MODULE RequestProject.Parshin.CianiFullThickness.QuotientAlgebra 24
+info: RequestProject/Parshin/CianiFullThickness/Audit.lean:8:0: CIANI_FULL_THICKNESS_MODULE RequestProject.Parshin.CianiFullThickness.Consumer 4
+info: RequestProject/Parshin/CianiFullThickness/Audit.lean:8:0: CIANI_FULL_THICKNESS_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Parshin/CianiFullThickness/Audit.lean:8:0: CIANI_FULL_THICKNESS_TOTAL_MODULES 11
+info: RequestProject/Parshin/CianiFullThickness/Audit.lean:8:0: CIANI_FULL_THICKNESS_TOTAL_DECLARATIONS 146
+info: RequestProject/Parshin/CianiFullThickness/Audit.lean:8:0: CIANI_FULL_THICKNESS_KERNEL_PASSED
+Build completed successfully (3128 jobs).

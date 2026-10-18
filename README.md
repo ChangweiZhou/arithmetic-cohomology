@@ -1,121 +1,104 @@
+This project was edited by [Aristotle](https://aristotle.harmonic.fun).
+
+To cite Aristotle:
+- Tag @Aristotle-Harmonic on GitHub PRs/issues
+- Add as co-author to commits:
+```
+Co-authored-by: Aristotle (Harmonic) <aristotle-harmonic@harmonic.fun>
+```
+
 # Arithmetic cohomology
 
-## Current main status, 2026-10-12
+Lean 4 formalization of the arithmetic-cohomology manuscript
+(`zhou_arithmetic_cohomology.tex`), pinned to Lean 4.28.0 and Mathlib
+(`lean-toolchain`, `lakefile.toml`, `lake-manifest.json`).
 
-Start with the [current main status and evidence index](docs/CURRENT_MAIN_STATUS.md)
-and [current workflow](docs/CURRENT_WORKFLOW.md). Main includes the later
-checked DRR, Faltings, Wentworth and theta subsets, and the exact recovered
-affine Kähler normalization sources. The integration is partial: the full
-repository build and an end-to-end arithmetic DRR proof remain incomplete.
+## Where to start
 
-The dated integration and checkpoint descriptions below are historical records.
-Their source-level hypotheses and verification limits remain relevant; their
-implementation order is superseded by the current workflow.
+| Topic | Entry point |
+| --- | --- |
+| Current status and evidence index | [docs/CURRENT_MAIN_STATUS.md](docs/CURRENT_MAIN_STATUS.md) |
+| Working procedure | [docs/CURRENT_WORKFLOW.md](docs/CURRENT_WORKFLOW.md) |
+| Repository repair log (gap-list bisection) | [docs/Integration/GAP_LIST_BISECTION_2026-10-16.md](docs/Integration/GAP_LIST_BISECTION_2026-10-16.md) |
+| Temporary integration branch notes | [docs/Integration/TEMP_BRANCH_2026-10-13.md](docs/Integration/TEMP_BRANCH_2026-10-13.md) |
+| DRR proof boundaries | `docs/DRR/` |
+| Comparator specification | [docs/COMPARATOR.md](docs/COMPARATOR.md) |
+| Original iteration plan | [docs/ITERATIONS.md](docs/ITERATIONS.md) |
 
-## Second main integration, 2026-10-10
+All other dated reports in `docs/` and receipts in `Verification/` are
+historical records. Their source-level hypotheses and verification limits remain
+relevant; their implementation order is superseded by the current workflow.
 
-New Wentworth, Faltings and full degree-one spectral work is integrated and
-verified. See [the second integration report](docs/MAIN_INTEGRATION_ROUND2_2026-10-10.txt)
-and [its build and audit summary](verification/main-integration-20261010-round2/summary.json).
+## Source layout
 
-## Main integration, 2026-10-10
+All Lean sources live under `RequestProject/` and are built by the single Lake
+library `RequestProject` (glob `RequestProject.+`). Top-level directories by area:
 
-The current source integration and build evidence are recorded in
-[the main integration report](docs/MAIN_INTEGRATION_2026-10-10.txt) and
-[its verification summary](verification/main-integration-20261010/summary.json).
-This includes the later Serre, Mumford, Faltings, DRR and spectral developments.
-The earlier checkpoint descriptions below are preserved as historical context;
-current DRR proof boundaries are documented under `docs/DRR/`.
+- `Curves`, `Projective*`, `PN*`, `SheafCohomology`, `TwistGeneration`,
+  `ClosedImmersion`, `RelativeCanonical`, `BaseLinear`, `Lattice`, `NumberField`,
+  `Geometry`, `Arith`: algebraic-geometric foundations and finiteness.
+- `SerreLambda`, `FiniteHermitian`, `Reuse`, `Round4E`: Serre duality, finite
+  Hermitian models and earlier rounds.
+- `DRR`, `Mumford`, `Moduli`, `Vasiu`: arithmetic Deligne–Riemann–Roch,
+  Mumford isomorphism and moduli inputs.
+- `Archimedean`, `Faltings`, `Jorgenson`: analytic (Green, Wentworth, theta,
+  Faltings delta, Jorgenson) inputs.
+- `Integration`, `Verification`, `Audit.lean`, `Main.lean`: integration facades
+  and axiom-audit endpoints.
+- `Parshin`: maintained on its own branch; excluded from repository cleanup.
 
-Lean formalization of the arithmetic-cohomology manuscript, starting from
-Aristotle's Round 4D delivery. The preserved upstream reports document the scope
-and assumptions of each previous round.
+The top-level `Verification/` directory (capital V) holds historical receipts and
+standalone audit files; it is not part of the Lake library. Older documents refer
+to it as `verification/`.
 
-## Mathematical boundary recorded on 2026-10-10
+## Mathematical boundary
 
-The delivered development constructs base-ring-linear finite projective models,
-model-independent compact-cone duality and detailed projective-line calculations.
-**Status correction (2026-10-10).** The S4/C7 arithmetic-curve development
-has since proved `arithmeticCurve_H0_finite` and `arithmeticCurve_H1_finite`
-under its specified projective arithmetic-curve geometry, without separately
-postulating these cohomology finiteness statements
-(`docs/S4_C7_CHECKPOINT4.md`). The original sentence that the current
-arithmetic-curve endpoint still assumes H⁰/H¹ finiteness was obsolete.
-This is not a theorem for every arbitrary proper curve. The genuine
-complex-fibre weak L² H¹ cokernel is also finite by the checked adjoint
-graph-compactness construction
-(`docs/DRR_ACTUAL_ADJOINT_FINITE_H1_2026-10-09.md`).
+The S4/C7 arithmetic-curve development proves `arithmeticCurve_H0_finite` and
+`arithmeticCurve_H1_finite` under its specified projective arithmetic-curve
+geometry (`docs/S4_C7_CHECKPOINT4.md`); this is not a theorem for every proper
+curve. The complex-fibre weak L² H¹ cokernel is finite by the checked adjoint
+graph-compactness construction (`docs/DRR_ACTUAL_ADJOINT_FINITE_H1_2026-10-09.md`).
 
-Full geometric DRR remains open: arbitrary-line Deligne pairings and
-CUBE/VAR canonical isomorphisms; embedding-independent dualizing line;
-integral Mumford/discriminant gluing; determinant-lattice/GAGA transport;
-and actual Quillen/Arakelov/Bott–Chern metric normalization are
-separate from these accepted finiteness endpoints.
+Full geometric DRR remains open: arbitrary-line Deligne pairings and CUBE/VAR
+canonical isomorphisms; an embedding-independent dualizing line; integral
+Mumford/discriminant gluing; determinant-lattice/GAGA transport; and actual
+Quillen/Arakelov/Bott–Chern metric normalization. Many modules state the missing
+analytic or geometric input as explicit named hypotheses; those hypotheses are
+part of each theorem's statement and are not proved.
 
-The original iteration plan is preserved in [docs/ITERATIONS.md](docs/ITERATIONS.md).
-[Round 4E-A projective geometry](docs/ROUND4E_A.md) records an early prerequisite
-checkpoint; the subsequent arithmetic-curve finiteness result is described above.
-For present work, use the [current workflow](docs/CURRENT_WORKFLOW.md).
-[The comparator specification](docs/COMPARATOR.md) remains separate from Lean
-builds and listed axiom audits; none of those checks alone is a comparator pass.
-
-## Historical projective-twist checkpoint
-
-The checked twisting-sheaf core is now available in `RequestProject/ProjectiveTwists`:
-actual `O(n)` on the existing Proj, genuine integer-degree localizations, coordinate
-frames, `O(0)`, and natural coordinate/product/triple section comparisons.
-
-[Iteration 2 status](docs/ITERATION_2_CORE_STATUS.md) distinguishes the recovered
-pre-interruption evidence from new checks. Fresh post-recovery checkpoints are
-under [verification/iteration-2-fresh](verification/iteration-2-fresh).
-The N=1 comparison, regressions, and complete endpoint axiom audit are still
-separate open gates until their fresh receipts pass. This does not establish C7
-or an external comparator pass.
-
-## Reproduce
-
-The project pins Lean 4.28.0 and Mathlib in `lean-toolchain`, `lakefile.toml` and
-`lake-manifest.json`. With that toolchain installed:
+## Build
 
 ```sh
 lake exe cache get
+lake build
+```
+
+`lake build` compiles the whole `RequestProject` library. The status of the
+full build, and the list of modules repaired to reach it, are recorded in the
+[repair log](docs/Integration/GAP_LIST_BISECTION_2026-10-16.md).
+
+Additional checks:
+
+```sh
 python3 -m unittest discover -s tests
 python3 scripts/check_source.py
 lake env python3 scripts/build_sequential.py
 python3 scripts/check_axioms.py RequestProject/Audit.lean \
   .verification/logs/RequestProject.Audit.log
-if test -f RequestProject/Round4E/ProjectiveGeometryAudit.lean; then
-  python3 scripts/check_axioms.py RequestProject/Round4E/ProjectiveGeometryAudit.lean \
-    .verification/logs/RequestProject.Round4E.ProjectiveGeometryAudit.log
-fi
-if test -f RequestProject/Round4E/Audit.lean; then
-  python3 scripts/check_axioms.py RequestProject/Round4E/Audit.lean \
-    .verification/logs/RequestProject.Round4E.Audit.log
-fi
 ```
 
-The sequential build compiles every local Lean module with one process and one
-Lean thread. It requires already-built dependencies and writes fresh logs and a
-machine-readable status file under `.verification/`. The standard Lake target is
-also available via `lake build`; its scheduling is separate from the capped
-sequential build. Neither command is a semantic comparator.
-
-Source scanning rejects common proof escapes; unit tests include rejection tests.
-Axiom validation requires every requested receipt, rejects unexpected receipts,
-and permits only `propext`, `Classical.choice`, and `Quot.sound`. It audits the
-listed declarations, not every possible declaration in the environment.
+`scripts/build_sequential.py` compiles every module with one process and one
+Lean thread and writes logs plus a status file under `.verification/`. Source
+scanning rejects common proof escapes. Axiom validation permits only `propext`,
+`Classical.choice` and `Quot.sound`, and audits the listed declarations only.
+None of these commands is a semantic comparator.
 
 ## Provenance
 
 The initial source archive was
 `358e1428-5d94-4cbc-acb8-d1514de27bae-aristotle (6).tar.gz`, SHA-256
-`20b5b6e82f5a9ccccfc0b3d2c19468171e67dff06b42fd354d559f0f73d41a27`.
-It contained 158 files, including 142 Lean files and 27,842 Lean source lines.
-The original source hashes are in
-[docs/aristotle-source-manifest.json](docs/aristotle-source-manifest.json).
-The imported `ARISTOTLE_SUMMARY.md`, round reports and `AXIOM_AUDIT.txt` are
-preserved upstream evidence; fresh validation is recorded separately.
-
-The original project was edited by [Aristotle](https://aristotle.harmonic.fun).
-The import records the original contributor attribution:
-`Aristotle (Harmonic) <aristotle-harmonic@harmonic.fun>`.
+`20b5b6e82f5a9ccccfc0b3d2c19468171e67dff06b42fd354d559f0f73d41a27`
+(158 files, 142 Lean files, 27,842 Lean source lines). Original source hashes are
+in [docs/aristotle-source-manifest.json](docs/aristotle-source-manifest.json).
+The imported `ARISTOTLE_SUMMARY.md`, round reports and
+`docs/history/AXIOM_AUDIT.txt` are preserved upstream evidence; fresh validation is recorded separately.

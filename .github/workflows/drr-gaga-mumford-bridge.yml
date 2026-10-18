@@ -3,10 +3,12 @@ name: DRR GAGA Mumford absolute bridge
 on:
   push:
     branches:
-      - claude/drr-gap-attack-20261010
+      - codex/drr-branch
     paths:
       - 'RequestProject/Archimedean/GagaFiniteRankBridge.lean'
+      - 'RequestProject/Archimedean/GagaSerreDualityBridge.lean'
       - 'RequestProject/DRR/MumfordAbsoluteBridge.lean'
+      - 'RequestProject/DRR/MumfordCechBridge.lean'
       - 'RequestProject/DRR/GagaMumfordBridgeAudit.lean'
       - '.github/workflows/drr-gaga-mumford-bridge.yml'
       - 'lean-toolchain'
@@ -43,7 +45,9 @@ jobs:
           set -euo pipefail
           if grep -nE '(^|[^A-Za-z])(sorry|admit)([^A-Za-z]|$)' \
                RequestProject/Archimedean/GagaFiniteRankBridge.lean \
-               RequestProject/DRR/MumfordAbsoluteBridge.lean; then
+               RequestProject/Archimedean/GagaSerreDualityBridge.lean \
+               RequestProject/DRR/MumfordAbsoluteBridge.lean \
+               RequestProject/DRR/MumfordCechBridge.lean; then
             echo "Found proof escape in bridge source"
             exit 1
           fi

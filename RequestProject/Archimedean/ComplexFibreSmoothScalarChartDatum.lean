@@ -88,7 +88,6 @@ theorem complexFibreSmoothScalarChartDatum_apply
     (complexFibreSmoothScalarChartDatum
       C σ hSmooth j b hBj u hu).val
       ((complexFibreLineFrameChart C σ hSmooth O j).symm z) = u z := by
-  classical
   let f := complexFibreSmoothScalarChartDatum
     C σ hSmooth j b hBj u hu
   let τ := complexFibreSmoothScalarChartDatumTest
@@ -113,9 +112,7 @@ theorem complexFibreSmoothScalarChartDatum_apply
       (complexFibreGlobalChartTest C σ hSmooth O j τ).val
         j ⟨z, hzt, mem_univ _⟩ =
         complexFibreCanonicalUnitCoefficient C σ hSmooth j z * u z := by
-    rw [complexFibreGlobalChartTest_apply_self]
-    · exact htest
-    · exact hzt
+    exact (complexFibreGlobalChartTest_apply_self C σ hSmooth O j τ z hzt).trans htest
   have hcoeff :
       complexFibreCanonicalUnitCoefficient C σ hSmooth j z *
         f.val ((complexFibreLineFrameChart C σ hSmooth O j).symm z) =
@@ -123,8 +120,7 @@ theorem complexFibreSmoothScalarChartDatum_apply
     have hs :=
       complexFibreScalarOpenUnitCore_coefficient
         C σ hSmooth f j z hzt
-    rw [hcore] at hs
-    rw [complexFibreOriginalLineCoefficient, dif_pos hzt] at hs
+    rw [hcore, complexFibreOriginalLineCoefficient, dif_pos hzt] at hs
     change (complexFibreGlobalChartTest C σ hSmooth O j τ).val
       j ⟨z, hzt, mem_univ _⟩ =
       complexFibreCanonicalUnitCoefficient C σ hSmooth j z *

@@ -1,0 +1,10 @@
+import RequestProject.TwistGeneration.StandardGenerators
+import RequestProject.TwistGeneration.AffineOpenEpimorphisms
+import RequestProject.TwistGeneration.FiniteTwistSums
+
+#print axioms ArithCoh.TwistGeneration.standardSections_finite
+#print axioms ArithCoh.TwistGeneration.exists_standard_generators
+#print axioms ArithCoh.TwistGeneration.epi_restrict_of_affine_sections
+#print axioms ArithCoh.TwistGeneration.epi_of_affine_cover_sections
+#print axioms ArithCoh.TwistGeneration.twistSum_isQuasicoherent
+#print axioms ArithCoh.TwistGeneration.twistSum_isFinitePresentation

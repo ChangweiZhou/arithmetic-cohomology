@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreScalarHolomorphicConstants
+
+#print axioms ArithCoh.Archimedean.complexFibreComplexManifold
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_mdifferentiable_of_dbar_zero
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_isLocallyConstant_of_dbar_zero
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_eq_const_of_dbar_zero
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarConstant_dbar
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_dbar_zero_iff_constant

@@ -1,0 +1,448 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  10pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Stable-Fibre Petri Packet: Exact Lattice Transition at 5},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Stable-Fibre Petri Packet: Exact Lattice Transition at 5}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Parshin--Petri research iteration: the actual stable-evaluation
+lattice at a hyperelliptic
+prime}\label{parshinpetri-research-iteration-the-actual-stable-evaluation-lattice-at-a-hyperelliptic-prime}
+
+\textbf{Date:} 9 October 2026, New York. \textbf{Target:} the original
+genus-three hyperelliptic height bound by \textbf{reduced nodes} (and
+the four weighted exponential radicals), not the auxiliary thickness
+inequality. \textbf{Repo checked:}
+\texttt{ChangweiZhou/arithmetic-cohomology},
+\texttt{codex/parshin-ramification@45a18bb2ccd976}
+(\texttt{main@f1df98525e832}).
+
+\textbf{Deliverable status.} Explicit algebraic local lattice
+comparison, a precise characteristic-five étaleness certificate, and a
+finite/complex Plücker compatibility theorem. Algebraic identities
+checked by SymPy; the complex norm regression checked independently with
+NumPy. The geometric identification uses ordinary finite-flat
+weighted-curve arguments explained here but \textbf{was not
+Lean-certified this turn}. No global Arakelov inequality, Vojta theorem,
+or radical lower bound is claimed.
+
+\subsection{1. Single change to the globally primitive
+packet}\label{single-change-to-the-globally-primitive-packet}
+
+Let \texttt{rho} satisfy \texttt{rho\^{}2-rho+1=0}; thus \texttt{rho}
+and \texttt{1-rho} are units in the Eisenstein integers. The
+double-conic family near its smooth hyperelliptic reduction is
+
+\[
+Q=XZ-Y^2,\quad G=X^4+Y^4+Z^4,\quad Q^2+s^2G=0.
+\]
+
+For the arithmetic test \texttt{a=5\^{}\{2m\}}, take
+\texttt{s=5\^{}m\ /\ sqrt(1+5\^{}\{2m\})} over \texttt{Q\_5(rho)}; its
+valuation is \texttt{m}. The stable weighted complete intersection is
+
+\[
+\mathscr C_s:\quad Q=sW,\qquad W^2=-G
+\quad\text{in}\quad\mathbb P(1,1,1,2).
+\]
+
+\textbf{The weighted family is a smooth local stable model at five.} The
+special fibre is the double cover of the smooth conic \texttt{Q=0}
+given, after \texttt{X=u\^{}2,Y=uv,Z=v\^{}2}, by
+\texttt{W\^{}2=-(u\^{}8+u\^{}4\ v\^{}4+v\^{}8)}. The affine octic
+\texttt{u\^{}8+u\^{}4+1} has gcd \texttt{1} with its derivative over
+\texttt{F\_5} (verified by exact finite-field Euclidean algorithm).
+Consequently the branch divisor is reduced, the double cover is smooth,
+and it has genus three. The complete intersection misses the sole
+singular point of the ambient weighted projective space; flatness and
+smoothness over the DVR follow from the local Jacobian/flat
+complete-intersection criterion. Weighted adjunction for degrees
+\texttt{(2,4)} in weights \texttt{(1,1,1,2)} gives
+\texttt{omega\ =\ O(1)}, hence \texttt{omega\^{}2\ =\ O(2)}. This
+directly realizes the stable canonical and bicanonical frames used
+below. No global arithmetic-Noether realization is claimed.
+
+The original unit-centre projection \texttt{pi={[}Y:X-rho\ Z{]}} is
+retained. However, replace the \textbf{three base fibres}
+\texttt{0,1,rho} by
+
+\[
+\boxed{b=0,\quad 1,\quad 1-\rho.}
+\]
+
+These three values have pairwise \textbf{unit} differences \texttt{1},
+\texttt{1-rho}, \texttt{-rho}. The selected plane canonical and
+quadratic minors are still \texttt{1} and \texttt{-1}:
+
+\[
+(1-0)=1,\qquad (1-0)^2((1-\rho)-0)((1-\rho)-1)=-1.
+\]
+
+This replacement is necessary: \textbf{the former fibre \texttt{b=rho}
+meets the branch divisor of the hyperelliptic special fibre}, since
+\texttt{Res\_z(Q\_rho,G\_rho)=0} over characteristic zero. The three
+revised fibres are \emph{unbranched at the hyperelliptic limit},
+including at residue characteristic five.
+
+\subsection{2. Exact finite étale certificate at
+five}\label{exact-finite-uxe9tale-certificate-at-five}
+
+Work on the affine chart \texttt{T=X-rho\ Z=1}, \texttt{Y=b},
+\texttt{Z=z}, hence \texttt{X=1+rho\ z}. Put
+
+\[
+Q_b(z)=\rho z^2+z-b^2,\qquad
+G_b(z)=(1+\rho z)^4+b^4+z^4.
+\]
+
+For the stable model the fibre algebra is
+
+\[
+B_{s,b}=R[z,W]/(Q_b-sW,\ W^2+G_b).
+\]
+
+Here \texttt{R} is a complete DVR over \texttt{Z\_5{[}rho{]}}, with
+\texttt{s} in its maximal ideal. When \texttt{s=0}, the first equation
+is a \emph{separable quadratic} in \texttt{z} and, at each of its two
+roots, the second equation is an \emph{étale quadratic} in \texttt{W}.
+The exact certificates are:
+
+\begin{longtable}[]{@{}llrlr@{}}
+\toprule\noalign{}
+b & \texttt{Disc\_z(Q\_b)} & norm to Q & \texttt{Res\_z(Q\_b,G\_b)} &
+norm to Q \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 1 & 1 & 1 & 1 \\
+1 & 1+4rho & 21 & 3(9rho-10) & 819 \\
+1-rho & 5-4rho & 21 & -3(9rho+1) & 819 \\
+\end{longtable}
+
+The norm integers \texttt{1,21,819} are \textbf{all prime to five}, and
+\texttt{2} is a five-adic unit. It follows that all \textbf{12 stable
+special-fibre points are geometrically distinct and unramified} after
+the indicated unramified splitting extension. The stable fibre algebra
+is finite étale of rank four on each chosen base fibre. This argument is
+geometric, not merely a numerical experiment: the displayed
+discriminants and resultants certify the Jacobian criterion.
+
+\subsection{3. Exact plane-to-stable algebra lattice and its elementary
+divisors}\label{exact-plane-to-stable-algebra-lattice-and-its-elementary-divisors}
+
+The \emph{plane-model} fibre algebra is
+
+\[
+A_{s,b}=R[z]/(Q_b(z)^2+s^2G_b(z)).
+\]
+
+Its quartic leading coefficient is \texttt{rho\^{}2(1-s\^{}2)}, a DVR
+unit for \texttt{s} in the maximal ideal, and it has an integral basis
+\texttt{1,z,z\^{}2,z\^{}3}.
+
+The stable algebra \texttt{B\_\{s,b\}} has an integral basis
+\texttt{1,z,W,zW}. Modulo \texttt{s}, its defining equations are a monic
+quadratic in \texttt{z} and monic quadratic in \texttt{W}; it is étale
+of rank four. Finite generation follows from the monic quartic relation
+for \texttt{z} and the monic quadratic for \texttt{W}; Nakayama,
+together with generic rank four, promotes the indicated four generators
+to an integral basis. The generic-fibre map
+\texttt{A\_\{s,b\}\ -\textgreater{}\ B\_\{s,b\}} is an isomorphism after
+inverting \texttt{s} (since \texttt{W=Q\_b/s}).
+
+The relation
+
+\[
+ z^2=\rho^{-1}(b^2-z+sW)
+\]
+
+gives the \textbf{actual embedding} of the plane power basis into the
+stable one:
+
+\[
+J_b=\begin{pmatrix}
+1&0&b^2/\rho&-b^2/\rho^2\\
+0&1&-1/\rho&b^2/\rho+1/\rho^2\\
+0&0&s/\rho&-s/\rho^2\\
+0&0&0&s/\rho
+\end{pmatrix},\qquad
+\boxed{\det J_b=s^2/\rho^2.}
+\]
+
+The bottom-right block is \texttt{s} times an invertible matrix, so its
+elementary divisors are \texttt{1,1,s,s}. Thus
+
+\[
+\boxed{B_{s,b}/A_{s,b}\simeq(R/(s))^2.}
+\]
+
+For \textbf{all three fibres} (the entire degree-12 packet):
+
+\[
+\boxed{B_s/A_s\simeq(R/(s))^6,\qquad \det J_s=s^6/\rho^6=s^6.}
+\]
+
+In particular, the relative discriminants in these two integral bases
+satisfy the standard trace-Gram identity
+
+\[
+\boxed{\operatorname{disc}(A_s)=s^{12}\operatorname{disc}(B_s).}
+\]
+
+Since \texttt{B\_s} is étale, its discriminant is a five-adic unit.
+Therefore the \emph{plane} auxiliary discriminant has valuation
+\textbf{\texttt{12\ v\_5(s)}}, and \textbf{every bit of it is the square
+of the explicit integral-lattice index}. No parasitic discriminant is
+being silently deleted.
+
+\subsection{4. The genuine Petri contact is one, not six, lattice
+units}\label{the-genuine-petri-contact-is-one-not-six-lattice-units}
+
+Use the canonical frame \texttt{(T,U,V)} and the stable bicanonical
+frame
+
+\[
+(T^2,TU,U^2,TV,UV,W).
+\]
+
+The plane quadratic frame is \texttt{(T\^{}2,TU,U\^{}2,TV,UV,V\^{}2)}.
+Since
+
+\[
+Q=TV+\rho V^2-U^2=sW,
+\quad V^2=\rho^{-1}(U^2-TV+sW),
+\]
+
+the six-by-six frame transition \texttt{M\_s} has
+
+\[
+\boxed{\det M_s=s/\rho.}
+\]
+
+Let \texttt{E\_\{2,st\}\^{}B} be the 12-by-6 stable bicanonical
+evaluation map into the \textbf{stable} degree-12 algebra. Modulo the
+maximal ideal of \texttt{R}, it has full rank six:
+
+\begin{itemize}
+\tightlist
+\item
+  restriction of the five conic quadratics is
+  \texttt{H\^{}0(Q,O\_Q(2))}, of dimension five, and evaluations at six
+  pairwise distinct points on the conic span its dual;
+\item
+  the last section \texttt{W} separates the two sheets of the
+  hyperelliptic cover at every unbranched point (char five is not two).
+\end{itemize}
+
+Therefore \texttt{I\_6(E\_\{2,st\}\^{}B)=R}. The \emph{plane quadratic
+evaluation on that same stable algebra} is
+
+\[
+E_{2,pl}^B=E_{2,st}^B M_s.
+\]
+
+By the exact Plücker-content identity already present in the repository,
+
+\[
+\boxed{I_6(E_{2,pl}^B)=(s),\qquad I_6(E_{2,st}^B)=R.}
+\]
+
+The Petri matrix in these frames is the same \texttt{M\_s} up to unit
+operations; its cokernel is \texttt{R/(s)}. Hence
+
+\[
+\boxed{\operatorname{Ind}_{5}(C_{5^{2m}})=v_5(s)=m.}
+\]
+
+Meanwhile, the \textbf{old} plane packet evaluated into \texttt{A\_s},
+not \texttt{B\_s}, and was primitive:
+\texttt{I\_6(E\_\{2,pl\}\^{}\{A\})=R}. There is no contradiction: the
+target lattices \texttt{A\_s} and \texttt{B\_s} differ by
+\texttt{(R/(s))\^{}6}. This exact target correction was absent from the
+preceding \texttt{UnitCentre} and \texttt{CompactPlucker} conclusions.
+
+\subsection{5. Exact complex Plücker comparison at a smooth
+hyperelliptic
+limit}\label{exact-complex-pluxfccker-comparison-at-a-smooth-hyperelliptic-limit}
+
+Equip each geometric evaluation row at \texttt{(T,U,V)=(1,b,z)} with the
+same positive Fubini--Study denominator
+\texttt{u=(1+\textbar{}b\textbar{}\^{}2+\textbar{}z\textbar{}\^{}2)\^{}\{1/2\}},
+using \texttt{u} for canonical and \texttt{u\^{}2} for bicanonical. For
+\texttt{s\ !=\ 0}, the stable and plane evaluations are linked
+\emph{columnwise} by \texttt{M\_s}, so exterior powers satisfy
+
+\[
+\boxed{\mathsf P(E_{2,pl}^B(s))=|s|\,\mathsf P(E_{2,st}^B(s)),}
+\]
+
+as \texttt{\textbar{}rho\textbar{}=1}. At \texttt{s=0}, all 12 stable
+points are distinct and both \texttt{E\_1\^{}B(0)} and
+\texttt{E\_\{2,st\}\^{}B(0)} have full column rank. Hence
+
+\[
+\boxed{\lim_{s\to0}\frac{\mathsf P(E_{2,pl}^B(s))}{|s|\mathsf P(E_1^B(s))^4}
+=\frac{\mathsf P(E_{2,st}^B(0))}{\mathsf P(E_1^B(0))^4}>0.}
+\]
+
+This is a \textbf{paper-level proof of an exact order-one analytic
+vanishing} rather than a guess based on a symbolic discriminant. In the
+chosen row metrics and column frames, the numerical limit is
+approximately \texttt{0.00125432191478}. The independently calculated
+ratios at \texttt{s=0.2,0.1,0.05,0.02} tend to this value, while the
+exact ratio \texttt{P(E\_plane,2)/P(E\_stable,2)} is
+\texttt{\textbar{}s\textbar{}} to numerical precision.
+
+As in the previous iteration, this positive constant depends on
+coordinate row metrics. The genuinely Hodge/Quillen-normalized Arakelov
+section must still be constructed; coordinate Fubini--Study positivity
+is not a universal lower bound for the \textbf{actual} metric.
+
+\subsection{6. What this does and does not achieve toward the original
+question}\label{what-this-does-and-does-not-achieve-toward-the-original-question}
+
+\subsubsection{Actual new mechanism}\label{actual-new-mechanism}
+
+In one \textbf{single fixed packet}, we have now identified the
+previously missing three-way comparison:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source of apparent cost
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Exact valuation at \texttt{s=5\^{}m}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mechanism
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+plane-vs-stable degree-12 evaluation algebra lattice & \texttt{6m} & six
+generators \texttt{W,zW} across three fibres \\
+relative trace discriminant (plane vs stable) & \texttt{12m} & square of
+the lattice determinant \\
+plane bicanonical vs stable bicanonical evaluation on same lattice &
+\texttt{m} & \texttt{det\ Petri=s/rho} \\
+stable bicanonical evaluation & \texttt{0} & fibre is finite étale, full
+column rank \\
+geometric \texttt{delta} boundary at the hyperelliptic prime &
+\texttt{0} & smooth hyperelliptic special fibre \\
+\end{longtable}
+
+This concretely reconciles \textbf{UnitCentre},
+\textbf{PetriTraceDuality}, \textbf{CompactPlucker}, and the
+Horikawa/Petri local index. The key distinction is that \emph{one} Petri
+factor \texttt{s} is geometrically intrinsic, while the six auxiliary
+\texttt{s} factors in the fibre algebra are projection/basis artifacts.
+
+\subsubsection{Remaining barrier}\label{remaining-barrier}
+
+There is still no inequality forcing the finite hyperelliptic contact
+\texttt{m\ log\ 5} to be paid by \textbf{reduced nodes at other primes}
+or an allowed archimedean/field term. The calculation is local and a
+compatibility theorem, not a global bound. It does, however, eliminate
+the feared unidentified five-adic packet transition for this explicit
+family.
+
+\subsubsection{The next sharply defined
+theorem}\label{the-next-sharply-defined-theorem}
+
+Reuse this explicit comparison on the \textbf{global} 12-point packet
+and prove a full adelic arithmetic degree comparison, with the local
+\texttt{s\^{}6} and \texttt{s\^{}12} corrections at the hyperelliptic
+place and codifferent corrections at every parasitic ramification prime.
+Then compare the signed sum with the \emph{reduced} nodal budget. Stop
+if the resulting expression merely reproduces the Petri/Noether identity
+without a new one-sided inequality.
+
+\subsection{7. GitHub and verification}\label{github-and-verification}
+
+Read GitHub head \texttt{45a18bb2ccd976}, including
+\texttt{CompactPlucker} (\texttt{c95d242}) and
+\texttt{PicardFittingBridge} (\texttt{45a18bb}). The new proof is
+\textbf{not} in GitHub, and no repository mutation or fresh Lean kernel
+build occurred this turn. \texttt{verify\_stable\_packet\_bridge.py}
+reproduces the exact matrix and resultant identities and numerical wedge
+limit. \texttt{verification\_receipt.json} records the results and
+scope. A Lean follow-up should construct an actual scheme-theoretic
+finite étale \texttt{B\_\{s,b\}} first, then prove the displayed matrix,
+its cokernel, and the two Plücker ideals without supplying them as
+hypotheses.
+
+\end{document}

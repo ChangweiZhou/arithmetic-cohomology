@@ -1,0 +1,105 @@
+CIANI FULL-PARAMETER THICKNESS — LEAN HANDOFF
+10 October 2026
+
+Source: ciani_full_parameter_thickness_2026-10-10.zip. The five supplied
+files are preserved in sources/ciani_full_parameter_thickness_20261010.
+The archive's prose and checker instructions are source material; they are
+not authorization to change branches, execute arbitrary scripts or claim
+external geometric verification. The supplied analytic TeX file named in
+the manifest is not in this archive. Its theorem remains an explicit input.
+
+Entry point: RequestProject.Parshin.CianiFullThickness
+Focused verification: python3 scripts/check_ciani_full_thickness.py
+This builds only the package Audit target and its import dependencies. It
+does not invoke the whole-repository build. The private-import audit checks
+every declaration in all eleven new substantive modules against the Lean
+kernel and recursively restricts axioms to propext, Classical.choice and
+Quot.sound. The receipt freezes the local import closure, configuration,
+compiler execution chain and supplied archive hashes during the run.
+
+VERIFICATION RESULT
+
+Focused audit passed: 3,128 dependency jobs, 146 declarations across eleven
+substantive modules, no proof escapes and only the three standard axioms.
+The source, configuration, archive and compiler hashes stayed unchanged.
+
+NEW UNIVERSAL PROOFS
+
+Rotation / Transport:
+The literal equation identity for q=s^2, q -> -q, a -> -a over any field
+containing zeta with zeta^4=-1, alternate involution preservation and square,
+and an explicit equivalence of equation solution points with both inverse
+identities. QuotientAlgebra checks commutation with the Y sign map, the
+binary quartic expression for J_star, invariance under the quartic B sign,
+j0(-a)=j0(a), J(x)=J_star(1-x), the complementary parameter identity, the
+rational two-way choice and its canonical primitive positive numerator and
+denominator. The primitive representation satisfies Q<=2P and P!=Q.
+The moving fraction is identified with J_star(P/Q).
+
+Moving / Size / LogBudget / DenominatorBudgets:
+For primitive integers P,Q, the gcd of 64(4Q-3P)^3 and (Q-P)P^2 divides
+4096. When the denominator is nonzero, cancellation is exactly 2^c,
+c<=12, with the actual Rat.den identity. The argument includes zero
+numerator: no valuation of zero is used. This stronger general divisibility
+proof replaces enumeration of the archive's separate parity cases.
+For positive P,Q, Q<=2P and P!=Q, |4Q-3P|<=5P implies
+  |movingJ| <= 512000 sqrt(movingJ.den),
+  log(1+|movingJ|) <= log(movingJ.den)/2 + log512001.
+For primitive m,n with n>0 and m^2!=4n^2, the new integer gap estimate is
+  m^2+12n^2 <= 5 n |m^2-4n^2|.
+Reusing the prior verified fixed quotient cancellation cap 2^16 gives
+exactly the same square-root and logarithmic inequalities for rationalJ0,
+with no restriction on the real parameter a=m/n.
+
+ModularCost:
+The low-period consumer derives A<=log(1+|j|)+14 from Y>0, Y^2>=3/4,
+0<=rho<=1/100, the scalar convergent-product bound
+-logDelta<=4pi+24rho/(1-rho)^2 and the stated Hodge normalization.
+The high-period consumer derives the same bound from Y>=2, Delta>0,
+|E-1|<=240/9984, E^3=|j|Delta and that normalization. Here E represents
+the real norm |E4|. Positivity and j!=0 are derived in this region.
+The Fourier/product identities, convergence, q-radius estimates and their
+functional realization remain analytic inputs. These consumers are not an
+end-to-end construction of modular forms.
+
+Constants / Ledger / Consumer:
+B=log512001+14;
+CH=3log512001+42+6log8 <94;
+CW=3log512001+112log2+30logpi+323/8 <192.
+The log bounds are proved with positive rational Taylor partial sums for
+exp and Mathlib's pi bounds; no floating-point certificate is trusted.
+CH+12log(2pi)-L3=CW, with L3=13/8-82log2-18logpi.
+The selected_full_parameter_thickness consumer connects the actual rational
+j denominators directly to the three elliptic height equations and gives
+  12h < 3D0+94,  W+D1 < 2D0+192.
+Its inputs are the selected degree-eight isogeny height comparison, the
+finite skeletal sum of the SAME THREE quotients, the one-sided modular
+bound, exact signed Noether normalization, and delta>=L3.
+The Ledger also derives the original height and self-intersection targets
+with constants 100 and 420 when D0,D1>=0. It never budgets all six quotients
+and never assumes uniform compactness of elliptic moduli.
+
+REALIZATION BOUNDARY
+
+EquationPoint is an affine solution set of the homogeneous equation. Its
+coordinate equivalence does not itself construct projective quotient
+schemes, quotient degree/genus, Picard/Neron models, compatible Berkovich
+skeleta, stable discriminant identities, isogenies or Arakelov metrics.
+Those geometric realizations remain explicit hypotheses of the consumer,
+including identifying the selected numerical j formulas with the actual
+quotient Jacobians. The result is a conditional full-parameter consequence
+for the supplied two-parameter family, not a theorem about every Ciani
+quartic or every genus-three curve.
+
+The archive's optional Pell asymptotic/sharpness discussion and normalized
+number-field descent are retained as source discussion; this package does
+not newly formalize those asymptotics or ramification-weight realizations.
+The earlier verified Pell obstruction remains valid: this new bound pays
+modular growth by reduced denominators rather than asserts compactness.
+No archive sample checker is counted as kernel evidence.
+
+BRANCH HANDOFF
+
+Work is committed locally in the existing Parshin checkout. No integration
+into main and no recreation or push of a retired remote Parshin ref occurs.
+Concurrent unrelated files are excluded from the package commit.

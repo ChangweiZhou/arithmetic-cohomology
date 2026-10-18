@@ -1,0 +1,5 @@
+import RequestProject.TwistGeneration.ProjectiveKernels
+
+#print axioms ArithCoh.ClosedImmersion.projectiveSpace_isLocallyNoetherian
+#print axioms ArithCoh.TwistGeneration.twistSum_kernel_isQuasicoherent
+#print axioms ArithCoh.TwistGeneration.twistSum_kernel_isFinitePresentation

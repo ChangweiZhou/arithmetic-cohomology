@@ -1,5 +1,8 @@
 module
 
+public import RequestProject.SheafCohomology.SheafActionCohomologyCore
+public import RequestProject.PNCohomology.ModuleFiniteExactCore
+
 public import RequestProject.BaseLinear.SheafAction
 
 /-!
@@ -29,38 +32,10 @@ namespace ArithCoh.SheafCoh
 
 variable {X : TopCat.{u}} {R : Type u} [CommRing R]
 
-/-- Finiteness of the middle term of an exact sequence `A → B → C` of modules over a Noetherian
-ring, when `A` and `C` are finite. -/
-theorem module_finite_of_exact [IsNoetherianRing R] {A B C : Type*} [AddCommGroup A] [Module R A]
-    [AddCommGroup B] [Module R B] [AddCommGroup C] [Module R C] [Module.Finite R A]
-    [Module.Finite R C] (f : A →ₗ[R] B) (g : B →ₗ[R] C)
-    (h : LinearMap.range f = LinearMap.ker g) : Module.Finite R B := by
-  haveI : IsNoetherian R A := isNoetherian_of_isNoetherianRing_of_finite R A
-  haveI : IsNoetherian R C := isNoetherian_of_isNoetherianRing_of_finite R C
-  haveI : IsNoetherian R B := isNoetherian_of_range_eq_ker f g h
-  infer_instance
+/-! The original finite-module argument is re-exported from its pure core. -/
 
 variable [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
 
-section Maps
-
-variable {F G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}}
-  (ρF : SheafRAction R F) (ρG : SheafRAction R G)
-
-/-- A morphism of sheaves commuting with the `R`-actions induces an `R`-linear map on sheaf
-cohomology. -/
-def H'mapR (ψ : F ⟶ G) (hψ : ∀ r, ρF.act r ≫ ψ = ψ ≫ ρG.act r) (q : ℕ) (U : Opens X) :
-    RH ρF q U →ₗ[R] RH ρG q U where
-  toFun := H'map ψ q U
-  map_add' := map_add _
-  map_smul' r x := by
-    change H'map ψ q U (H'map (ρF.act r) q U x) = H'map (ρG.act r) q U (H'map ψ q U x)
-    rw [← H'map_comp, ← H'map_comp, hψ]
-
-lemma H'mapR_apply (ψ : F ⟶ G) (hψ : ∀ r, ρF.act r ≫ ψ = ψ ≫ ρG.act r) (q : ℕ) (U : Opens X)
-    (x : RH ρF q U) : H'mapR ρF ρG ψ hψ q U x = H'map ψ q U x := rfl
-
-end Maps
 
 section ShortExact
 

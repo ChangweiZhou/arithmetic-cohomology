@@ -159,8 +159,8 @@ noncomputable def positivePairDegreeSigmaEquiv :
         · omega
         · omega⟩,
       (⟨p.val.1, rfl⟩, ⟨p.val.2, by
-        change degree p.val.2 = d - degree p.val.1
         obtain ⟨_, _, hTotal⟩ := p.property
+        show degree p.val.2 = d - degree p.val.1
         omega⟩)⟩
   invFun p :=
     ⟨(p.2.1.val, p.2.2.val), by
@@ -179,7 +179,8 @@ noncomputable def positivePairDegreeSigmaEquiv :
     rfl
   right_inv := by
     rintro ⟨⟨j, hj⟩, ⟨⟨A, hA⟩, ⟨B, hB⟩⟩⟩
-    cases hA
+    change degree A = j at hA
+    subst hA
     rfl
 
 /-- Exact Tonelli decomposition of the positive-pair sum into the
@@ -208,15 +209,12 @@ theorem positive_pair_tsum_eq_degree_convolution
         ∑' p : {A : Div // degree A = j.val} ×
           {B : Div // degree B = d - j.val},
           weight p.1.val * weight p.2.val := by
-          exact ENNReal.tsum_sigma
-            (fun (j : {j : ℕ // j ∈ properDegreeSplits d})
-              (p : {A : Div // degree A = j.val} ×
-              {B : Div // degree B = d - j.val}) =>
-              weight p.1.val * weight p.2.val)
+          rw [ENNReal.tsum_sigma']
+          rfl
     _ = _ := by
       apply tsum_congr
       intro j
-      rw [ENNReal.tsum_prod' ]
+      rw [ENNReal.tsum_prod']
       simp_rw [ENNReal.tsum_mul_left]
       rw [ENNReal.tsum_mul_right]
 

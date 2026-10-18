@@ -1,0 +1,85 @@
+{
+  "started_utc": "2026-10-12T15:36:18.318431+00:00",
+  "captured_utc": "2026-10-12T15:37:03.770663+00:00",
+  "results": [
+    {
+      "source": "RequestProject/Archimedean/OriginalAffineConormalDifferentialFormula.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "Verification/IncomingOriginalConormalFormula1531.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    }
+  ],
+  "compiler_rows": [
+    {
+      "started_at_utc": "2026-10-12T15:36:31.288528+00:00",
+      "finished_at_utc": "2026-10-12T15:36:46.181186+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineConormalDifferentialFormula.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineConormalDifferentialFormula.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineConormalDifferentialFormula.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineConormalDifferentialFormula.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineConormalDifferentialFormula.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineConormalDifferentialFormula.lean": "2f75833c583225361989505e5c01ed7bb0fbe3ee2eaeb2c120dc6c1ba5a40159"
+      },
+      "source_unchanged": true,
+      "seconds": 14.892,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5786200,
+        "VmSize": 5720676,
+        "VmHWM": 3219448,
+        "VmRSS": 3219448
+      },
+      "peak_child_rss_kb": 3228080
+    },
+    {
+      "started_at_utc": "2026-10-12T15:36:50.885895+00:00",
+      "finished_at_utc": "2026-10-12T15:37:03.706817+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/IncomingOriginalConormalFormula1531.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/incoming-conormal-1535/ordinary-audit.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/IncomingOriginalConormalFormula1531.lean": "52a0de540e16a3935b8246970eaeb46ee7b152aa1d472d7c84506bafc99d5e45"
+      },
+      "source_unchanged": true,
+      "seconds": 12.82,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5417964,
+        "VmSize": 5352440,
+        "VmHWM": 3204972,
+        "VmRSS": 3204972
+      },
+      "peak_child_rss_kb": 3204608
+    }
+  ],
+  "producer_passed": true,
+  "ordinary_audit_passed": true,
+  "incoming_source_commit": "7387b3df5897416a9f1fccd808d0cea86412a598",
+  "source_options": "Unchanged incoming source has local maxRecDepth4096. No option added or raised by this check."
+}

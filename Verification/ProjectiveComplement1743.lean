@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ProjectiveCoordinateComplementGeneration
+
+#print axioms ArithCoh.Projective.coordinateFraction_self
+#print axioms ArithCoh.Projective.coordinateFractions_complement_adjoin_top

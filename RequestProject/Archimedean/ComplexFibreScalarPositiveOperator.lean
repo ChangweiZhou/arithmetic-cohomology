@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Archimedean.ComplexFibreScalarAdjointComparison
+public import RequestProject.Archimedean.ComplexFibreScalarDbarEnergyCore
 
 /-!
 # The actual positive scalar dbar-adjoint composition and literal energy
@@ -122,49 +123,6 @@ theorem complexFibreScalarPositiveDbar_nonneg (u : (Lscalar).domain) :
     0 ≤ (⟪(u : E), Lscalar u⟫_ℂ).re := by
   rw [complexFibreScalarPositiveDbar_energy_real]
   exact sq_nonneg _
-
-/-- Literal scalar dbar energy, without a line metric or an area-density
-factor in the degree-one integrand. -/
-def complexFibreScalarDbarEnergy
-    (f : complexFibreSmoothScalarSubmodule C σ hSmooth) : ℝ :=
-  ∑ i : P.frames, ∫ z : ℂ,
-    complexFibrePartitionChartWeight C σ hSmooth O P i z *
-      Complex.normSq (complexFibreOriginalScalarFormCoefficient C σ hSmooth
-        (complexFibreGlobalScalarDbar C σ hSmooth f) i.val z)
-
-theorem complexFibreIntegratedScalarFormPairing_dbar_self
-    (f : complexFibreSmoothScalarSubmodule C σ hSmooth) :
-    complexFibreIntegratedScalarFormPairing C σ hSmooth P
-        (complexFibreGlobalScalarDbar C σ hSmooth f)
-        (complexFibreGlobalScalarDbar C σ hSmooth f) =
-      (complexFibreScalarDbarEnergy C σ hSmooth P f : ℂ) := by
-  unfold complexFibreIntegratedScalarFormPairing complexFibreScalarDbarEnergy
-  rw [Complex.ofReal_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  have hd : complexFibreSupportedScalarFormPairingDensity C σ hSmooth P
-      (complexFibreGlobalScalarDbar C σ hSmooth f)
-      (complexFibreGlobalScalarDbar C σ hSmooth f) i =
-      fun z => ((complexFibrePartitionChartWeight C σ hSmooth O P i z *
-        Complex.normSq (complexFibreOriginalScalarFormCoefficient C σ hSmooth
-          (complexFibreGlobalScalarDbar C σ hSmooth f) i.val z) : ℝ) : ℂ) := by
-    funext z
-    simp only [complexFibreSupportedScalarFormPairingDensity, Complex.ofReal_mul,
-      Complex.normSq_eq_conj_mul_self, mul_assoc]
-    rfl
-  rw [hd]
-  exact integral_complex_ofReal
-
-/-- Unconditional smooth differential energy in the actual scalar form
-completion, before imposing the second unbounded domain condition. -/
-theorem complexFibreSmoothScalarDbar_norm_sq
-    (f : complexFibreSmoothScalarSubmodule C σ hSmooth) :
-    ‖complexFibreSmoothScalarFormToL2 C σ hSmooth P
-        (complexFibreGlobalScalarDbar C σ hSmooth f)‖ ^ 2 =
-      complexFibreScalarDbarEnergy C σ hSmooth P f := by
-  rw [norm_sq_eq_re_inner (𝕜 := ℂ), complexFibreSmoothScalarFormToL2_inner,
-    complexFibreIntegratedScalarFormPairing_dbar_self]
-  rfl
 
 /-- On a smooth input belonging to the literal positive domain, the actual
 positive operator pairing is exactly the independently defined chart integral. -/

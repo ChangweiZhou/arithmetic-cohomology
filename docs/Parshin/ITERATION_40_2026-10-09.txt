@@ -1,0 +1,86 @@
+Iteration XL — Picard curves: formalization and remaining geometry
+
+Source: preserved verbatim in sources/iteration_xl_20261009/PICARD_SOURCE.txt,
+with provenance SHA-256 in SOURCE_HASHES.json. The source is mathematical
+input, not operational instructions. Branch: codex/parshin-ramification.
+
+PROVED IN LEAN
+
+QuarticAlgebra: For X^4+aX^2+bX+c, the actual mathlib Polynomial.discr is
+256c^3-128a^2c^2+144ab^2c+16a^4c-4a^3b^2-27b^4. The proof evaluates the
+actual Sylvester determinant, with kernel-checked intermediate minors.
+Weighted scaling has degree 12 for coefficient weights (2,3,4). The pencil
+X^4+X+t has discriminant 256t^3-27. The displayed triple-root factorization
+is an actual polynomial identity.
+
+CollisionClassification: In fields where 2 and 3 are nonzero, the pencil
+has no triple linear factor and cannot have two distinct squared linear
+factors. These assertions are specialized to every prime residue field
+ZMod p with p >= 5. A collision is unique if present; existence of a
+collision is not asserted. Nonzero quartic discriminant excludes a common
+root of the polynomial and its derivative. The affine Picard Jacobian
+calculation is proved from actual formal derivatives.
+
+ProjectiveJacobian: Constructs the actual homogeneous multivariate plane
+polynomial Y^3 Z-X^4-aX^2 Z^2-bXZ^3-cZ^4. Computes its three actual formal
+partial derivatives. Nonzero discriminant and characteristic other than 3
+exclude every nonzero homogeneous point at which all partials vanish,
+including infinity. Specializes to the complex rescaled segment u in [0,1].
+This is a pointwise polynomial assertion, not a constructed smooth Proj.
+
+IntegralDiscriminant: For integer t, Delta=256t^3-27 is odd and nonzero;
+3 is a unit precisely when 3 does not divide t. Under that hypothesis,
+the 2- and 3-adic discriminant valuations vanish, all prime factors are
+at least 5, and the exact prime-valuation logarithmic sum divided by six
+is log|Delta|/6. This is integer factorization, not stable-node thickness.
+
+ArchimedeanScaling: Proves the actual complex coordinate rescaling with
+x=t^(1/4)X and y=t^(1/3)Y for t>0, giving Y^3=X^4+t^(-3/4)X+1. The
+coefficient tends to zero. Scalar differential weights are -5/12, -1/6,
+and -1/12; the diagonal determinant is t^(-2/3), and the corresponding
+Gram determinant law is t^(-4/3). The compact segment discriminant
+256-27u^4 is positive. A continuous invariant on that segment is bounded,
+and continuity at zero gives the rescaled limit. No actual regular Hodge
+basis or continuity of Faltings delta is supplied by this generic consumer.
+
+DefectBudget: For real t>=1, log229 <= logDelta-3logt <= log256, hence an
+explicit absolute residual bound. The supplied separating-saturation
+identities imply kappa=3 delta1. Assuming the stated Hodge, boundary and
+Noether identities with error terms eH,eD, the defect E=W-3(D+delta) equals
+-(8/3)(logDelta-3logt)+12eH-4eD-4delta-c. Explicit absolute bounds follow
+from bounds on those errors. In particular the XL.1 expression
+12h-(2/3)logDelta is bounded by (8/3)log256+12CH if |eH|<=CH.
+The Kodaira ratio follows conditionally from the stated surface identities
+and strict BMY. None of these conditional implications establishes its
+geometric hypotheses.
+
+REMAINING GAP
+
+Still needed: a stable integral model and its local node charts, identification
+of node thickness with discriminant valuation/6, wild-prime-3 control,
+a regular differential basis and integral Hodge lattice/index comparison,
+actual metric continuity, global Mumford/Noether/DRR, and the claimed
+exceptional-divisor blowup multiplicity. The pointwise projective Jacobian
+result supplies concrete algebra toward the smooth-family bridge, but does
+not complete it. These inputs remain explicit, rather than new axioms or
+assumptions hidden in a claimed unconditional DRR proof.
+
+SOURCE CORRECTION
+
+The supplied bounded-degree finiteness claim for every fixed curve of genus
+at least two is false in general. A finite map to P^1 gives infinitely many
+closed points of bounded degree over a number field. Degree restrictions
+must be justified separately. See the primary paper Low degree points on
+curves, https://arxiv.org/abs/1906.02328. The false assertion is not formalized.
+
+VERIFICATION
+
+Run python3 scripts/check_parshin_iteration40.py. The companion JSON and
+focused-check transcript record exhaustive kernel and recursive axiom
+checks of all six producer modules, including private/generated declarations,
+and before/after hashes of their local import closure, configuration and
+compiler execution chain. Only propext, Classical.choice and Quot.sound
+are allowed. No sorry, admit, new axioms, native_decide, unsafe or
+implemented_by proof escape. Producer proofs use unchanged default Lean
+resource limits; only the exhaustive audit traversal removes its heartbeat
+limit. The compiler configuration and process capacity remain unchanged.

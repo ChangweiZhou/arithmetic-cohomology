@@ -1,0 +1,32 @@
+name: Picard node closure / fraction-field instance
+on:
+  push:
+    branches:
+      - codex/parshin-branch
+    paths:
+      - "RequestProject/Parshin/PicardCompletedIntegralClosure/**"
+      - ".github/workflows/picard-node-closure.yml"
+      - "lean-toolchain"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build focused completed Picard node and recursive axiom audit
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: "--no-cache RequestProject.Parshin.PicardCompletedIntegralClosure.FractionFieldInstanceAudit"
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

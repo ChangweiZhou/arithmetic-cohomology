@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibrePrincipalCartierHermitian
+#print axioms ArithCoh.RelativeCanonical.geometricFibreWeightedHermitianCore
+#print axioms ArithCoh.RelativeCanonical.geometricFibreWeightedHermitianCore_norm
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalCartierPoleHermitianCore
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalCartierPoleHermitianCore_norm

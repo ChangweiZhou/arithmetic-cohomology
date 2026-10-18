@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.WentworthRealProjectionSpan
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.realProjection_I_smul_eq_zero_of_fixed
+#print axioms ArithCoh.Archimedean.WentworthCircle.realProjection_complex_smul
+#print axioms ArithCoh.Archimedean.WentworthCircle.realProjection_I_complex_smul
+#print axioms ArithCoh.Archimedean.WentworthCircle.realProjection_complexSpan_subset_realSpan

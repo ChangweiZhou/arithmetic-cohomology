@@ -1,0 +1,32 @@
+import RequestProject.Jorgenson.ForwardFlatTorusClosedLaplacian
+
+open ArithCoh.Jorgenson.ForwardFlatTorus
+
+#check flatTorusPolynomial_L2
+#check flatTorusDifferentialPolynomial_L2
+#check flatTorusDifferentialPair_eq
+#check flatTorusDifferentialCore_eq
+#check flatTorusDifferentialCore_closure
+#check flatTorusClosedLaplacian_eq_diagonal
+#check flatTorusClosedLaplacian_graph
+#check flatTorusClosedLaplacian_mem_graph
+#check flatTorusClosedLaplacian_isClosed
+#check flatTorusClosedLaplacian_dense_domain
+#check flatTorusClosedLaplacian_selfAdjoint
+#print axioms flatTorusPolynomial_L2
+#print axioms flatTorusDifferentialPolynomial_L2
+#print axioms flatTorusDifferentialPair_eq
+#print axioms flatTorusDifferentialCore_eq
+#print axioms flatTorusDifferentialCore_closure
+#print axioms flatTorusClosedLaplacian_eq_diagonal
+#print axioms flatTorusClosedLaplacian_graph
+#print axioms flatTorusClosedLaplacian_mem_graph
+#print axioms flatTorusClosedLaplacian_isClosed
+#print axioms flatTorusClosedLaplacian_dense_domain
+#print axioms flatTorusClosedLaplacian_selfAdjoint
+
+example : IsSelfAdjoint (flatTorusClosedLaplacian 0 1) :=
+  flatTorusClosedLaplacian_selfAdjoint 0 1
+
+example : (flatTorusClosedLaplacian 0 1).IsClosed :=
+  flatTorusClosedLaplacian_isClosed 0 1

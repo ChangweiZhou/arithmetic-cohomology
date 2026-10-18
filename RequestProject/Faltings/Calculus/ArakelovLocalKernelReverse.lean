@@ -30,9 +30,8 @@ principal divisor evaluation are independent predecessor obligations.
 
 set_option autoImplicit false
 noncomputable section
-open scoped BigOperators
+open scoped BigOperators NumberField
 
-open NumberField
 namespace ArithCoh.Faltings.Calculus
 
 variable {K : Type*} [Field K] [NumberField K]
@@ -89,7 +88,7 @@ theorem localCartierMultiplicity_symmetric
         (hLength p q hpq z).symm
       _ = finiteCartierIntersectionLength (A z) (equation q z) (equation p z) :=
         finiteCartierIntersectionLength_swap (A z) (equation p z) (equation q z)
-      _ = _ := hLength q p (fun h => hpq h.symm) z
+      _ = _ := hLength q p hpq.symm z
   exact_mod_cast h
 
 /-- Finite arithmetic symmetry works also ON THE DIAGONAL because
@@ -110,7 +109,7 @@ theorem finiteArithmeticKernel_symm_of_Cartier
   · subst q
     rfl
   · unfold finiteArithmeticKernel
-    rw [if_neg hpq, if_neg (fun h => hpq h.symm)]
+    rw [if_neg hpq, if_neg (Ne.symm hpq)]
     apply Finset.sum_congr rfl
     intro z _
     rw [localCartierMultiplicity_symmetric

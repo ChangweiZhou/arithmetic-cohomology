@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreHarmonicExteriorRealTraceApproximation
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletEuler_smoothExteriorTrace_exists
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletSmoothExteriorTrace_approx_exists

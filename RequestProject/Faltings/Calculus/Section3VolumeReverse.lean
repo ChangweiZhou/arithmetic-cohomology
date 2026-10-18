@@ -58,7 +58,7 @@ theorem sectionUnitBallVolume_lower_of_smoothing
     exact_mod_cast (show (1 : ℝ) ≤ (d : ℝ) by linarith)
   have hdom : 2 * c ≤ ε * (d : ℝ) := by
     have hlt : 2 * c / ε < (d : ℝ) := by linarith
-    simpa [mul_comm] using le_of_lt ((div_lt_iff₀ hε).mp hlt)
+    linarith [(div_lt_iff₀ hε).mp hlt]
   have hcostBound :
       cost n * (d : ℝ) ≤ (ε / 2) * (d : ℝ)^2 := by
     have h1 := mul_le_mul_of_nonneg_right hcost (le_of_lt hdpos)

@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreRealExteriorMixedFluxSymmetry
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_realExterior_mixedNormalFlux_symm

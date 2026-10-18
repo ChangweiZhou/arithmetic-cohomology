@@ -1,0 +1,85 @@
+{
+  "started_utc": "2026-10-12T16:11:09.918475+00:00",
+  "captured_utc": "2026-10-12T16:11:32.588617+00:00",
+  "results": [
+    {
+      "source": "RequestProject/Archimedean/OriginalConormalAffineCotangentExact.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "Verification/IncomingOriginalSmoothInjectivity1605.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    }
+  ],
+  "compiler_rows": [
+    {
+      "started_at_utc": "2026-10-12T16:11:16.282851+00:00",
+      "finished_at_utc": "2026-10-12T16:11:22.223013+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalConormalAffineCotangentExact.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalConormalAffineCotangentExact.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalConormalAffineCotangentExact.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalConormalAffineCotangentExact.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalConormalAffineCotangentExact.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalConormalAffineCotangentExact.lean": "f031b0ff7fee06b202b6c294153ae7ffe28920fee20f6e9f9bb64900dcab0382"
+      },
+      "source_unchanged": true,
+      "seconds": 5.94,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5649328,
+        "VmSize": 5584844,
+        "VmHWM": 3141388,
+        "VmRSS": 3141388
+      },
+      "peak_child_rss_kb": 3141060
+    },
+    {
+      "started_at_utc": "2026-10-12T16:11:26.918086+00:00",
+      "finished_at_utc": "2026-10-12T16:11:32.456517+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/IncomingOriginalSmoothInjectivity1605.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/incoming-smooth-injectivity-1611/ordinary-audit.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/IncomingOriginalSmoothInjectivity1605.lean": "1d162909d255666721dee0209e6350a74570ab29ef3a37895f31359a3cc2eaa0"
+      },
+      "source_unchanged": true,
+      "seconds": 5.538,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5280868,
+        "VmSize": 5215344,
+        "VmHWM": 3085724,
+        "VmRSS": 3085724
+      },
+      "peak_child_rss_kb": 3085416
+    }
+  ],
+  "producer_passed": true,
+  "ordinary_audit_passed": true,
+  "incoming_source_commit": "594cebb86ca0b7b8fb0780d9dbe821fecd557a6b",
+  "source_options": "No source-local resource override; 180 seconds / 6500 MiB / one thread."
+}

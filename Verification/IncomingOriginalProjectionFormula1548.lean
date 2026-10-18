@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.OriginalAffineKaehlerProjectionFormula
+
+#print axioms ArithCoh.Archimedean.originalAffineKaehlerProjectionModule_tmul_D
+#print axioms ArithCoh.Archimedean.originalAffineKaehlerProjectionModule_eq_toKaehler

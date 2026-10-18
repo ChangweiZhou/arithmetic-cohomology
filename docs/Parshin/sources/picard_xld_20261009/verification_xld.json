@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "scope": "Exact symbolic and ramification-order checks; geometric proper stable model and Hodge pushforward remain external",
+  "baseline_commit": "c717ea8b50d70b2545983882bba040799afd9620",
+  "source_correction": "D(C)=3*C*M/E, not 3*C^2/E unless M=C (not generally true)",
+  "main_curve": "u^3=z*H(z)^2",
+  "main_genus": 2,
+  "main_differentials": [
+    "dz/u",
+    "H(z)*dz/u^2"
+  ],
+  "main_orders": [
+    {
+      "point": "z=0",
+      "ord_z": 3,
+      "ord_H": 0,
+      "ord_u": 1,
+      "ord_dz": 2,
+      "ord_theta2": 1,
+      "ord_theta3": 0
+    },
+    {
+      "point": "H first root",
+      "ord_z": 0,
+      "ord_H": 3,
+      "ord_u": 2,
+      "ord_dz": 2,
+      "ord_theta2": 0,
+      "ord_theta3": 1
+    },
+    {
+      "point": "H second root",
+      "ord_z": 0,
+      "ord_H": 3,
+      "ord_u": 2,
+      "ord_dz": 2,
+      "ord_theta2": 0,
+      "ord_theta3": 1
+    },
+    {
+      "point": "z=infinity",
+      "ord_z": -3,
+      "ord_H": -6,
+      "ord_u": -5,
+      "ord_dz": -4,
+      "ord_theta2": 1,
+      "ord_theta3": 0
+    }
+  ],
+  "main_canonical_divisors": [
+    "P(z=0)+P(infinity)",
+    "P(H root 1)+P(H root 2)"
+  ],
+  "tail_curve": "Y^3=beta*(X^2-1)",
+  "tail_genus": 1,
+  "tail_differential": "dX/Y^2",
+  "tail_orders": [
+    {
+      "point": "X=1",
+      "ord_X": 0,
+      "ord_Y": 1,
+      "ord_dX": 2,
+      "ord_theta1": 0
+    },
+    {
+      "point": "X=-1",
+      "ord_X": 0,
+      "ord_Y": 1,
+      "ord_dX": 2,
+      "ord_theta1": 0
+    },
+    {
+      "point": "X=infinity",
+      "ord_X": -3,
+      "ord_Y": -2,
+      "ord_dX": -4,
+      "ord_theta1": 0
+    }
+  ],
+  "node_jacobian": [
+    [
+      "beta**2",
+      "0"
+    ],
+    [
+      "0",
+      "1"
+    ]
+  ],
+  "frame_det": "s",
+  "chi9_order_in_units_of_ord_s": 3,
+  "checks": {
+    "main_differential_rational_reduction": 1,
+    "normalization_syzygies": 2,
+    "tail_scaling": 4,
+    "kummer_place_orders": 7,
+    "riemann_hurwitz": 3,
+    "frame_determinant": 1,
+    "node_jacobian": 2,
+    "quartic_discriminant": 1
+  }
+}

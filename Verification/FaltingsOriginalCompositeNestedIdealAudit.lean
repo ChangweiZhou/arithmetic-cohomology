@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.OriginalCompositeNestedIdealSequence
+
+#print axioms ArithCoh.Archimedean.compositeKernelShortComplex
+#print axioms ArithCoh.Archimedean.compositeKernelShortComplex_shortExact
+#print axioms ArithCoh.Archimedean.originalCompositeNestedIdealSequence
+#print axioms ArithCoh.Archimedean.originalCompositeNestedIdealSequence_shortExact

@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreSmoothHarmonicExteriorTraceApprox
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.exists_complexFibreSmoothHarmonicExterior_realTrace_approx
+#print axioms ArithCoh.Archimedean.exists_complexFibreSmoothHarmonicExterior_realTrace_approx_short

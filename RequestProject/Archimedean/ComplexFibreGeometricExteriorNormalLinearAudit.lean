@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreGeometricExteriorNormalLinear
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothExteriorScaledNormalAt_add
+#print axioms ArithCoh.Archimedean.complexFibreSmoothExteriorScaledNormalAt_real_smul
+#print axioms ArithCoh.Archimedean.complexFibreSmoothExteriorScaledNormalLinearMap

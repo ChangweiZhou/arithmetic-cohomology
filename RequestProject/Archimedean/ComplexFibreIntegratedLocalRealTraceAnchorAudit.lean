@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreIntegratedLocalRealTraceAnchor
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.exists_complexFibreIntegratedLocalRealTraceAnchor

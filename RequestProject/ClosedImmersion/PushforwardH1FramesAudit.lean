@@ -1,0 +1,5 @@
+import RequestProject.ClosedImmersion.PushforwardH1
+import RequestProject.ClosedImmersion.LocalFrameQuasicoherent
+
+#print axioms ArithCoh.ClosedImmersion.pushforwardAb_H1_subsingleton
+#print axioms ArithCoh.ClosedImmersion.isQuasicoherent_of_localRankOneFrames

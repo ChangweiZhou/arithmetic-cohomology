@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreOriginalRealTraceFourierSpan
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreOriginalRealTrace_modePart_mem_complexSpan
+#print axioms ArithCoh.Archimedean.complexFibreOriginalRealTrace_mode_mem_complexSpan
+#print axioms ArithCoh.Archimedean.complexFibreOriginalRealTrace_complexSpan_dense

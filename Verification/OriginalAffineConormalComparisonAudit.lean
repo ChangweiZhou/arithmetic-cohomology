@@ -1,0 +1,11 @@
+import RequestProject.Archimedean.OriginalAffineConormalDifferentialFormula
+import RequestProject.Archimedean.OriginalAffineKaehlerProjectionFormula
+
+/-! SOURCE-ONLY pending proof audit. Intentionally not executed. -/
+
+#check @ArithCoh.Archimedean.originalAffineConormalDifferentialModule_mk
+#check @ArithCoh.Archimedean.originalAffineConormalDifferentialModule_eq_cotangentComplex
+#check @ArithCoh.Archimedean.originalAffineKaehlerProjectionModule_tmul_D
+#check @ArithCoh.Archimedean.originalAffineKaehlerProjectionModule_eq_toKaehler
+#print axioms ArithCoh.Archimedean.originalAffineConormalDifferentialModule_eq_cotangentComplex
+#print axioms ArithCoh.Archimedean.originalAffineKaehlerProjectionModule_eq_toKaehler

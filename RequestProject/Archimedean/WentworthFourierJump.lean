@@ -1,7 +1,11 @@
 module
 
 public import RequestProject.Archimedean.ZetaScalingLaw
-public import Mathlib.Tactic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # Wentworth 2008 §3: modewise Neumann jump calculations

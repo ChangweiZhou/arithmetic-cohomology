@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.ComplexFibreGlobalAreaMeasure
+
+#print axioms ArithCoh.Archimedean.complexFibreLineMetric_localGraph_bounds
+#print axioms ArithCoh.Archimedean.complexFibre_constructedLineMetric_localRellich
+#print axioms ArithCoh.Archimedean.complexFibrePartitionChartWeight_contDiff
+#print axioms ArithCoh.Archimedean.complexFibrePartitionChartWeight_hasCompactSupport
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_isFiniteMeasure
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_lintegral
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_univ

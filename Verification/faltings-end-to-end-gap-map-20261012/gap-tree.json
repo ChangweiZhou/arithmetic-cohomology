@@ -1,0 +1,125 @@
+{
+  "method": "Backward split from all nine paper theorem targets to independently testable original producers",
+  "all_major_endpoints_closed": false,
+  "endpoints": [
+    {
+      "id": "F1",
+      "target": "Determinant metric",
+      "status": "M: original paper endpoint not closed",
+      "children": [
+        "canonical_area",
+        "point_fibre_metric",
+        "actual_insertion_coherence",
+        "theta_descent"
+      ]
+    },
+    {
+      "id": "F2",
+      "target": "Unit-ball volume",
+      "status": "M: original paper endpoint not closed",
+      "children": [
+        "F1",
+        "actual_Haar_volume",
+        "theta_Green_smoothing"
+      ]
+    },
+    {
+      "id": "F3",
+      "target": "Arithmetic Riemann\u2013Roch",
+      "status": "M: original paper endpoint not closed",
+      "children": [
+        "F1",
+        "horizontal_increment",
+        "vertical_increment",
+        "infinite_increment",
+        "original_divisor_decomposition"
+      ]
+    },
+    {
+      "id": "F4",
+      "target": "Hodge index and heights",
+      "status": "M: original paper endpoint not closed",
+      "children": [
+        "F3",
+        "actual_fibre_matrix",
+        "theta_height_comparison"
+      ]
+    },
+    {
+      "id": "F5",
+      "target": "Canonical positivity",
+      "status": "M: original paper endpoint not closed",
+      "children": [
+        "F4",
+        "F2",
+        "F3",
+        "metric_section_adjunction",
+        "effective_divisor_descent"
+      ]
+    },
+    {
+      "id": "F6",
+      "target": "Arithmetic Noether",
+      "status": "M: original paper endpoint not closed",
+      "children": [
+        "F1",
+        "global_Mumford_isomorphism",
+        "original_node_boundary",
+        "archimedean_delta_normalization"
+      ]
+    },
+    {
+      "id": "F7",
+      "target": "Genus-one explicit formula",
+      "status": "M: original paper endpoint not closed",
+      "children": [
+        "F6",
+        "original_Tate_discriminant",
+        "eta_theta_Green_normalization"
+      ]
+    },
+    {
+      "id": "F8",
+      "target": "Arithmetic divisor zeta",
+      "status": "M: original paper endpoint not closed",
+      "children": [
+        "F3",
+        "F4",
+        "effective_divisor_unit_orbits",
+        "original_H0_lattice_metric",
+        "unit_reduced_fixed_class_pole",
+        "uniform_arithmetic_class_geometry"
+      ]
+    },
+    {
+      "id": "F9",
+      "target": "Covering density",
+      "status": "M: original paper endpoint not closed",
+      "children": [
+        "F8",
+        "actual_bad_image_locus",
+        "actual_cover_lifts",
+        "intersection_projection",
+        "Riemann_Hurwitz"
+      ]
+    }
+  ],
+  "immediate_critical_leaf": {
+    "parent": "F1/point_fibre_metric",
+    "candidate": "GeometricComplexPointFibre",
+    "status": "U",
+    "next_missing_equality": "Actual pullback fibre frame change scalar equals evaluated Cartier dual transition; combine with actual Green coefficient covariance."
+  },
+  "validation_blocker": "PrincipalKaehlerBasis import environment at unchanged6500MiB cap; two-import bisection queued",
+  "source_binding": "SOURCE_BINDING.json",
+  "additional_cross_stream_interface": {
+    "target": "Faltings versus Quillen determinant metric comparison",
+    "status": "M",
+    "not_a_prerequisite_for_recursive_Faltings_RR_metric": true,
+    "inputs": [
+      "actual_algebraic_analytic_determinant_comparison",
+      "actual_insertion_square",
+      "universal_normalization_constant"
+    ]
+  }
+}

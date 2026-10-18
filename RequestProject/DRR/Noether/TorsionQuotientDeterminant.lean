@@ -26,9 +26,9 @@ upgrade class-level determinants to canonically trivialized K-lines.
 @[expose] public section
 noncomputable section
 
-universe u
-
 namespace ArithCoh.DRR.Noether
+
+universe u
 
 variable {R : Type u} [CommRing R] [IsDomain R] [IsDedekindDomain R]
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
@@ -49,7 +49,7 @@ noncomputable def idealQuotientPresentation (I : Ideal R) :
 /-- The existing determinant construction applied to the *actual*
 quotient R/I, not a formal discriminant class or a free coefficient. -/
 theorem modDet_idealQuotient (I : Ideal R) :
-    ArithCoh.DRR.modDet (R := R) K (R ⧸ I) =
+    ArithCoh.DRR.modDet K (R ⧸ I) =
       ArithCoh.DRR.stClass R K R * (ArithCoh.DRR.stClass R K I)⁻¹ := by
   simpa only [ArithCoh.DRR.Presentation.cls] using
     (ArithCoh.DRR.modDet_eq K (idealQuotientPresentation (R := R) I))
@@ -61,7 +61,7 @@ theorem modDet_binaryProduct
     [AddCommGroup Y] [Module R Y] [Module.Finite R Y] :
     ArithCoh.DRR.modDet (R := R) K (X × Y) =
       ArithCoh.DRR.modDet (R := R) K X * ArithCoh.DRR.modDet (R := R) K Y := by
-  apply ArithCoh.DRR.modDet_exact (R := R) K (LinearMap.inl R X Y) (LinearMap.snd R X Y)
+  apply ArithCoh.DRR.modDet_exact K (LinearMap.inl R X Y) (LinearMap.snd R X Y)
   · exact LinearMap.inl_injective
   · exact LinearMap.snd_surjective
   · exact LinearMap.exact_iff.mpr (by rw [LinearMap.range_inl])
@@ -69,7 +69,7 @@ theorem modDet_binaryProduct
 /-- The first nontrivial finite-support regression: two real quotient
 modules at possibly equal or different bad primes. -/
 theorem modDet_twoIdealQuotients (I J : Ideal R) :
-    ArithCoh.DRR.modDet (R := R) K ((R ⧸ I) × (R ⧸ J)) =
+    ArithCoh.DRR.modDet K ((R ⧸ I) × (R ⧸ J)) =
       (ArithCoh.DRR.stClass R K R * (ArithCoh.DRR.stClass R K I)⁻¹) *
       (ArithCoh.DRR.stClass R K R * (ArithCoh.DRR.stClass R K J)⁻¹) := by
   rw [modDet_binaryProduct (K := K), modDet_idealQuotient (K := K),

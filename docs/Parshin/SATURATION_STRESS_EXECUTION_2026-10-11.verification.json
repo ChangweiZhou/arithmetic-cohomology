@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-11",
+  "branch": "codex/parshin-branch",
+  "design_commit": "9d346bb2",
+  "research_audit_commit": "428dcb7d",
+  "lean_version": "4.28.0",
+  "modules": {
+    "PermanentSingularities": {
+      "focused_lean_passed": true,
+      "recursive_axiom_checks": 7
+    },
+    "CubicCertificates": {
+      "focused_lean_passed": true,
+      "recursive_axiom_checks": 13
+    },
+    "Bookkeeping": {
+      "focused_lean_passed": true,
+      "recursive_axiom_checks": 5
+    }
+  },
+  "total_recursive_axiom_checks": 25,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_guard": {
+    "gate": "source_scan",
+    "files_scanned": 3492,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "saturated_slice_groebner_basis": [
+    "1"
+  ],
+  "degree_two_projective_partial_certificate": true,
+  "general_cubic_geometric_classification_kernel_checked": false,
+  "general_cubic_proof_status": "Reviewed paper proof archived; exact algebraic components kernel-checked",
+  "full_ledger_complete": false,
+  "stress_admitted": false,
+  "near_critical_row_admitted": false,
+  "full_project_build_run": false,
+  "sha256": {
+    "RequestProject/Parshin/SaturationStress/PermanentSingularities.lean": "9e6bb9a84be79cc244cb74c6de79a1903831ca573353721e0083e39ae52b8576",
+    "RequestProject/Parshin/SaturationStress/CubicCertificates.lean": "28ce5d8ced7844954973255d84e4cee75368361243caa2fc6b661f722d543e48",
+    "RequestProject/Parshin/SaturationStress/Bookkeeping.lean": "4d1378e030ef1663fd14633524a6cb4576ed9e288118be9efe489d2f2801d0d3",
+    "docs/Parshin/sources/saturation_execution_20261011/check_cubic.py": "5a9c44d3012e42f45b0fc75f03a9c162a01739574e4f39219ae18374ed4d3079",
+    "docs/Parshin/sources/saturation_execution_20261011/degree-two.receipt.json": "7f8c11cc46171bef555f61cd1e84544f06acd8da95e34b7f24eec89608b4248f",
+    "docs/Parshin/sources/saturation_execution_20261011/CUBIC_PROOF.txt": "ee75fbb1ce6a0a6d8d189b96ac30eaaf626f3d8ecf1f2b5c3045f532eeb0b7d4",
+    "docs/Parshin/sources/saturation_execution_20261011/PROVENANCE.json": "edbbc765da97c86177ad2b1b52eb9dec4f4ab15769239cd2692b8f3dc4444e81",
+    "docs/Parshin/sources/saturation_execution_20261011/elimination.receipt.json": "6f09e32f688c38fcc24a22c27c3265983a841ddfccb40fc64ab0befd7d1835b0",
+    "docs/Parshin/sources/saturation_execution_20261011/CUBIC_REVIEW.txt": "fcf8135d19fe1d88d877c73837a133d9345b5afb58cea232ccf715a582433a87",
+    "docs/Parshin/sources/saturation_execution_20261011/cubic.receipt.json": "91cb9d8941860568e6624bf3e41416c3341fc9f45320d805ff73c64d77a073a5",
+    "docs/Parshin/sources/saturation_execution_20261011/DEGREE_TWO_PROOF.txt": "025be7565a29a5d349ad6572669e0b091686fff57ce8ee30d69d59c88cfbff9f",
+    "docs/Parshin/sources/saturation_execution_20261011/check_degree_two.py": "a1e954a40e92464f01dfa5ba6454663ab632e99ee55fb1e357a19ee99cf58dae",
+    "scripts/check_saturation_elimination.py": "5b30011769d79519e63e319105a3c05183f4a68039e7e25088d865024770c87f"
+  }
+}

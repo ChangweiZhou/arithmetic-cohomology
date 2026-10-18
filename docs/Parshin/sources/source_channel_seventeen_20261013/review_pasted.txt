@@ -1,0 +1,410 @@
+**This iteration reaches the actual source-cycle extraction, rather than merely constructing points that might represent it.** I obtain the paper-level conclusion
+\[
+\boxed{
+Q_e(C_k)=cR_1,\qquad c\in\mathbf Q^\times,
+}
+\]
+over the specified source function field. The coefficient is not yet evaluated, but its nonvanishing follows from an independent Frobenius-divisor calculation—not from fitting a height or BMY contribution.
+
+On the stress side, I resolved the remaining branches above \(17\). They have **smooth hyperelliptic reduction, with no additional nodes**. Together with the previous work, this closes the nodal accounting at both denominator primes \(17\) and \(90040339\).
+
+I reviewed the new head **`770fadc0`**. Its receipt reports 117 named Lean theorems and 95 reproduced checks, while explicitly retaining the geometric cycle identification and exceptional \(17\)-adic branches as unresolved. The results below are new paper-level deductions with **151 exact computational checks**; no new Lean build or repository modification was made.  
+
+## 1. Front: identify the source extraction up to a nonzero rational constant
+
+Keep the source function field
+\[
+K=\mathbf Q(z,k),\qquad
+k^2=-\frac{z(z^2+144)}{z^2+16},
+\]
+and
+\[
+\eta=3(z^2-48).
+\]
+
+The real-multiplication divisor constructed previously selects
+\[
+E_\eta:\quad Y^2=X^3+81(z^2-48)^2X.
+\]
+
+Last round established, at paper level,
+\[
+E_\eta(K)\otimes\mathbf Q
+=\mathbf QR_1\oplus\mathbf QR_2,
+\]
+where
+\[
+R_1=(-144z,\;108k(z^2+16)).
+\]
+That result alone did not identify either section with the actual cycle extraction. The formalization correctly preserved that distinction. RESEARCH_NOTE RESEARCH_NOTE
+
+The extraction remains the previously defined one:
+\[
+Q_e(C_k)=\frac1{64}(u_C)_*(v_C^*D_e),
+\]
+where
+\[
+(u_C,v_C)=f\circ\kappa_C,\qquad
+\kappa_C(P)=[4P-K_C],
+\]
+and \(f:J(C_k)\to E\times J(B_z)\) is the actual split-first map.
+
+The new argument has three steps: **descent, symmetry, and nonvanishing**.
+
+### Descent: the ordered-Prym ambiguity does not change the extraction
+
+The auxiliary parameter satisfies
+\[
+t^2=\frac{16(z-4)^2}{z^2+16}.
+\]
+Changing \(t\) to \(-t\) exchanges the two quadratic factors used in the allowable-Prym construction.
+
+I tracked that exchange on the actual allowable-cover coordinates:
+\[
+(x_1,x_2,x_3)\longmapsto(-x_3,x_2,-x_1).
+\]
+It acts as the identity on the source normalization and changes the normalized genus-two correspondence only by its hyperelliptic sign. Because \(D_e\) is symmetric, its pullback—and therefore the extraction—is unchanged.
+
+The \(\kappa=\sqrt{\eta}\) conjugation, on the other hand, changes \(D_e\) to \(-D_e\). Thus the point descends to the quadratic twist:
+\[
+\boxed{Q_e(C_k)\in E_\eta(K)\otimes\mathbf Q.}
+\]
+
+This uses the functorial allowable-Prym construction, with the coordinate and quadric-net transformations tracked explicitly. It does not assume descent merely because the final sextic has coefficients in \(K\). The geometric construction used is the Ritzenthaler–Romagny one already underlying the repository’s Prym equation. [arXiv](https://arxiv.org/html/1612.07033)
+
+For specialization, the descent can be handled after clearing powers of two: the divisor normalization, canonical-map normalization, and sign ambiguities introduce no odd denominator.
+
+### Symmetry: the second section cannot occur
+
+There is an actual family isomorphism
+\[
+\boxed{
+(z,k;X,Y,Z)\longmapsto
+(-z,-ik;\,-2Z,(1+i)Y,X).
+}
+\tag{1}
+\]
+It preserves \(\eta\).
+
+On the fixed elliptic quotient, it induces multiplication by \(-i\) on degree-zero divisor classes. On the genus-two factor, the corresponding isomorphism is
+\[
+(x,W)\longmapsto
+\left(-\frac2x,\frac{2(1+i)W}{x^3}\right).
+\]
+
+The latter intertwines the actual real-multiplication endomorphism. In the differential matrices from the preceding construction, this is the exact identity
+\[
+N_{-z}J=JN_z,
+\qquad
+J=
+\begin{pmatrix}0&1\\-2&0\end{pmatrix}.
+\]
+Consequently,
+\[
+Q_e(-z,-ik)=[-i]Q_e(z,k).
+\]
+
+But the two known sections transform differently:
+\[
+R_1(-z,-ik)=[-i]R_1(z,k),
+\]
+\[
+R_2(-z,-ik)=[i]R_2(z,k).
+\]
+
+Since descent allows us to write
+\[
+Q_e=aR_1+bR_2,
+\]
+the covariance forces \(b=0\). Thus
+\[
+\boxed{Q_e=cR_1,\qquad c\in\mathbf Q.}
+\tag{2}
+\]
+
+At this point \(c=0\) is still possible. The symmetry calculation must not be used to assume otherwise.
+
+## 2. An independent Frobenius calculation proves \(c\ne0\)
+
+Use the good finite specialization
+\[
+p=43,\qquad z=2,\qquad k=21,\qquad \kappa=13.
+\]
+
+I counted the source curve both directly as a plane quartic and independently through its elliptic quotient. The exact results are:
+
+| Curve | Points over \(\mathbf F_{43}\) | Points over \(\mathbf F_{43^2}\) |
+|---|---:|---:|
+| Source \(C\) | \(44\) | \(2104\) |
+| Elliptic quotient \(E\) | \(44\) | \(1936\) |
+| Genus-two factor \(B_z\) | \(44\) | \(2018\) |
+
+The Prym Frobenius polynomial is therefore
+\[
+P_B(T)=T^4+84T^2+43^2.
+\]
+It is irreducible and ordinary. If \(F\) is Frobenius and \(V=43/F\), then
+\[
+\boxed{(F+V)^2=[2].}
+\tag{3}
+\]
+
+Tate’s endomorphism theorem identifies the \(\mathbf F_{43}\)-endomorphism algebra here with the degree-four Frobenius field. Its Rosati-fixed subfield is \(\mathbf Q(\sqrt2)\). Therefore the descended real-multiplication endomorphism is \(F+V\) or \(-(F+V)\). This is an endomorphism identification, not an inference from equal differential matrices. [European Digital Mathematics Library](https://eudml.org/doc/141848)
+
+On the elliptic factor \(F+V=0\), because its trace is zero. Hence, on the whole source Jacobian,
+\[
+\boxed{
+f_B^\dagger e_Bf_B=\pm2(F+V).
+}
+\tag{4}
+\]
+The factor two follows from \(f_Bf_B^\dagger=[2]\).
+
+### Turn the endomorphism into the actual divisor being extracted
+
+For the canonical degree-one class \(e_0=K_C/4\), the Poincaré-line calculation gives
+\[
+i_{e_0}^*L_{F+V}
+=
+(p+1)e_0-\sum_{P\in C(\mathbf F_p)}P.
+\tag{5}
+\]
+
+This is the useful connection: the endomorphism defining the primitive divisor becomes an explicitly summable divisor on the source curve.
+
+The powers in the canonical extraction cancel correctly. Pulling a symmetric divisor back by \([4]\) multiplies it by \(16\); pushing a degree-zero class on the elliptic curve by \([4]\) multiplies it by \(4\). These cancel the original factor \(1/64\). Thus (5), followed by the actual elliptic quotient, computes the relevant extraction up to the sign in (4) and two-primary ambiguities.
+
+For the explicit quotient isomorphism to
+\[
+E:y^2=x^3+9x,
+\]
+the two points at infinity map to \(O\) and
+\[
+T=(4,-10).
+\]
+The canonical divisor relation gives
+\[
+\pi_*e_0=\frac{O+T}{2}.
+\]
+
+Now let
+\[
+S_1=\sum_{P\in C(\mathbf F_{43})}\pi(P).
+\]
+Exact group-law summation gives
+\[
+\boxed{
+S_1=(10,31),\qquad \operatorname{ord}(S_1)=22,
+}
+\]
+while \(T\) has order \(11\). Therefore
+\[
+\pi_*\left(44e_0-\sum P\right)
+=22T-S_1=-S_1.
+\]
+By (4), the odd-primary part of the actual extraction is
+\[
+\boxed{\pm2S_1\ne0.}
+\tag{6}
+\]
+
+The use of Frobenius correspondences to detect a cycle through a finite-field divisor has a precedent in the nonvanishing arguments of Laga–Shnidman. Their Picard-family height theorem is **not** being applied to this different family. [arXiv](https://arxiv.org/html/2312.12965v2)
+
+### Why a finite-field calculation proves generic nonvanishing here
+
+A nonzero reduction does not ordinarily prove that a point has infinite order. Here there is an additional argument.
+
+After adjoining \(\kappa\), \(E_\eta\) becomes the constant curve \(E\). A torsion section on the geometrically connected parameter cover is constant. Anti-invariance under \(\kappa\mapsto-\kappa\) then requires
+\[
+P=-P.
+\]
+Thus the torsion of \(E_\eta(K)\) is two-primary.
+
+The actual extraction has an integral representative after clearing a power of two. If \(Q_e=0\) in \(E_\eta(K)\otimes\mathbf Q\), that representative would be two-primary torsion. Its good reduction could not have the nonzero order-\(11\) component in (6).
+
+Therefore
+\[
+\boxed{
+Q_e(C_k)=cR_1,\qquad c\in\mathbf Q^\times.
+}
+\tag{7}
+\]
+
+**This is the new front-side result.** The nonzero point is attached to the actual cycle extraction; it is no longer merely a convenient point on the right elliptic curve.
+
+## 3. What this gives—and what it still does not give
+
+The independent height calculation from the previous round now applies to the source extraction:
+\[
+\boxed{
+\widehat h(Q_e(C_k))
+=c^2h(z)+O(1)
+=\frac{2c^2}{3}h(k)+O(1).
+}
+\tag{8}
+\]
+That height calculation came from explicit maps to a fixed elliptic curve, not from rearranging the BMY account. RESEARCH_NOTE
+
+There are three remaining limits.
+
+**The exact \(c\) is unknown.** The finite calculation constrains a reduction of the extraction; it does not justify guessing \(c=2\), \(-2\), or any other rational value.
+
+**This identifies the source component, not the replacement component.** The replacement is defined through additional kernel and reconstruction data. Its extraction cannot automatically be placed in the same two-dimensional section space.
+
+**This is one component of the regulator.** The remaining rank-eight part has not vanished, and a bound for the complete Gross–Schoen or Ceresa height does not follow from (8).
+
+Nevertheless, we have crossed an important boundary: **an actual projected cycle now has a nonzero elliptic-height realization on the source family.**
+
+## 4. Back: the remaining \(17\)-adic branches are smooth hyperelliptic
+
+The previous work left precisely the labels
+\[
+q=-1-3i,\qquad q=-1+3i
+\]
+unresolved over \(17\). The large denominator prime \(90040339\) had already been completed. RESEARCH_NOTE
+
+At \(17\), take both roots \(i=4,13\). For each corresponding label \(q_0\), set
+\[
+m=q-q_0.
+\]
+The actual arithmetic source equation gives
+\[
+\frac{m}{17}=t\pmod{17},
+\qquad t^2=3.
+\]
+Thus the relevant residue field is \(\mathbf F_{17^2}\), not \(\mathbf F_{17}\).
+
+There are four degree-two places in the degree-24 coefficient field. Their combined normalized weight is
+\[
+\frac8{24}=\frac13.
+\]
+
+### The first arithmetic correction changes the interpretation of the special fibre
+
+Use the integral quartic charts already derived:
+\[
+q_0=-1-3i:\quad x=mX,\ y=mY,\quad F/m^6,
+\]
+\[
+q_0=-1+3i:\quad x=X/m^2,\ y=Y/m,\quad m^{12}F.
+\]
+
+Write the normalized quartic as
+\[
+aX^4+H_2(Y,Z)X^2+H_4(Y,Z).
+\]
+Set
+\[
+Q=2aX^2+H_2,\qquad G=H_2^2-4aH_4.
+\]
+
+Using the actual coefficients modulo \(17^2\), including the first \(m\)-term, I find at all four places:
+
+\[
+v(G)=1,
+\]
+the conic \(Q=0\) is nonsingular, and \(G/17\) is squarefree with branch roots disjoint from the ramification of the conic’s projection.
+
+For example, at \(i=4,\ q_0=-1-3i\),
+\[
+Q=9X^2+9Y^2+6Z^2,
+\]
+and
+\[
+\frac G{17}
+=(1+15t)Y^4+(12+10t)Y^2Z^2+(4+9t)Z^4,
+\qquad t^2=3.
+\]
+
+The analogous certificates pass for the other three places.
+
+### Raw reconstruction orders are not canonical contact orders
+
+The raw \(\sigma\)-orders are \(7\) and \(-13\), matching the existing maximal-order inventory. 
+
+After the retained coordinate normalization, the relevant parameter \(\tau\) has order one: the even factors \(m^6\) and \(m^{-14}\) must first be removed in their actual charts.
+
+Over the already-priced reconstruction quadratic, the model is
+\[
+\boxed{
+Q=\sqrt{\tau}\,U,\qquad U^2=G/\tau.
+}
+\tag{9}
+\]
+
+Its special fibre is a smooth double cover of a nonsingular conic branched at eight distinct points. Therefore it is a **smooth hyperelliptic genus-three curve**, not a nodal curve.
+
+The canonical Petri determinant has order one in the ramified uniformizer. Consequently the four places contribute
+\[
+\boxed{
+D_0'=D_1'=0,\qquad
+H_{\mathrm{selected}}=\frac{\log17}{6}
+=0.4722022240\ldots .
+}
+\tag{10}
+\]
+
+Their reconstruction-different contribution is the same, but **that different was already included in the degree-96 field inventory**. It is not a new field charge.
+
+The selected contact–field combination is
+\[
+H_{\mathrm{selected}}-\frac94d_{\mathrm{selected}}
+=
+-\frac5{24}\log17
+=-0.5902527800\ldots .
+\]
+This is a selected contribution, not the whole BMY score.
+
+## 5. Both denominator primes now have complete nodal budgets
+
+Combining the new result with the earlier four labels gives
+\[
+\boxed{
+D'_0(17)=0,\qquad D'_1(17)=\frac7{12}\log17.
+}
+\]
+The corresponding formula at \(90040339\) was already established. Hence
+\[
+\boxed{
+D'_{1,\mathrm{two\ denominators}}
+=
+\frac7{12}\bigl(\log17+\log90040339\bigr)
+=
+12.3369059818\ldots .
+}
+\tag{11}
+\]
+
+This is now an equality for the nodal contributions at those two rational primes, rather than the previous lower bound with an unresolved \(17\)-adic remainder.
+
+The earlier selected boundary subtotal
+\[
+42.4994373792-4(12.3369059818)
+=
+-6.8481865480\ldots
+\]
+is unchanged: the newly resolved places add hyperelliptic contact, not nodes. The formalization had already proved the strict negativity of that selected subtotal from an exact integer/logarithm inequality. 
+
+This does not complete the stress row. The remaining \(2\)- and \(3\)-adic models, other exceptional charts, and rigorous metric enclosures still matter. But **neither denominator prime should remain on the unresolved nodal-model list**.
+
+## 6. The next iteration is now a narrower comparison
+
+On the front, the task is no longer to find an arbitrary non-torsion section or to assume that the extraction descends. It is to **compute the normalization \(c\)** in (7), then compare the actual replacement’s extraction with the source under the specified correspondences. The finite-field computation gives a consistency test for that normalization, not permission to infer it from one congruence.
+
+On the back, the remaining work is outside the two denominator fibres just completed. A new reconstruction-field calculation or another kernel census would duplicate finished work. The next useful stress milestone is a rigorous one-sided score enclosure using the remaining stable models and analytic errors.
+
+The two sides now meet more concretely:
+
+\[
+\boxed{
+\begin{aligned}
+\text{Front: }&\text{the source’s actual elliptic cycle component is nonzero;}\\
+\text{Back: }&\text{the formerly ambiguous denominator reductions are classified.}
+\end{aligned}}
+\]
+
+The source component’s height genuinely grows with the parameter. Whether that growth explains part of the contact compensation—or merely accounts for another growing contribution—requires the exact coefficient and target comparison. **No compensation coefficient has been selected to make the BMY expression work.**
+
+RESEARCH_NOTE.md[Research note with the descent, Frobenius and stable-model arguments](sandbox:/mnt/data/continuation_20261013/RESEARCH_NOTE.md) · parshin_source_channel_and_seventeen_20261013.zip[Reproducible package: 151 exact checks, results, inputs and hashes](sandbox:/mnt/data/parshin_source_channel_and_seventeen_20261013.zip)
+
+The checks certify the displayed algebra, finite-field arithmetic and local coefficient calculations. The geometric deductions are written out separately in the note; they are not presented as newly Lean-verified results or as a completed BMY theorem.

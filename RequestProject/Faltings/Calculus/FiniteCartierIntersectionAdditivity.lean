@@ -44,8 +44,7 @@ theorem finiteCartier_cancel_mod_second (f g d a : A)
   have hπd : π d = 0 :=
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_singleton d))
   have hπ : π (g * a) = π (c * (f * g)) := by
-    rw [← he]
-    simp only [map_add, map_mul, hπd, mul_zero, add_zero]
+    rw [← he, map_add, map_mul π e d, hπd, mul_zero, add_zero]
   have hcancel : π a = π (c * f) := by
     apply hg.left
     change π g * π a = π g * π (c * f)
@@ -160,11 +159,9 @@ theorem finiteCartierProduct_exact (f g d : A) :
     Function.Exact (finiteCartierProductMultiplication A f g d)
       (finiteCartierProductProjection A f g d) := by
   rw [LinearMap.exact_iff]
-  symm
   apply le_antisymm
-  · intro x hx
-    obtain ⟨y, hy⟩ := hx
-    rw [← hy]
+  swap
+  · rintro x ⟨y, rfl⟩
     exact LinearMap.mem_ker.mpr
       (LinearMap.congr_fun (finiteCartierProduct_comp_eq_zero A f g d) y)
   · intro x hx

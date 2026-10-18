@@ -112,7 +112,7 @@ theorem schemeResidueFinitePrimeKernel_symm
   · subst q
     rfl
   · unfold schemeResidueFinitePrimeKernel
-    rw [if_neg hpq, if_neg (fun h => hpq h.symm)]
+    rw [if_neg hpq, if_neg (Ne.symm hpq)]
     apply Finset.sum_congr rfl
     intro z _
     rw [schemeCartierMultiplicity_symm X point equation p q z]

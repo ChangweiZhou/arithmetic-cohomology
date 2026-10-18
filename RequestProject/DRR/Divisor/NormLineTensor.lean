@@ -1,6 +1,8 @@
 module
 
 public import RequestProject.DRR.Divisor.PullbackChart
+public import RequestProject.DRR.Divisor.H0LinearSectionsCore
+public import RequestProject.DRR.Divisor.AffineCommonFramesCore
 public import RequestProject.DRR.Divisor.AffineChartSections
 public import RequestProject.DRR.Divisor.NormMultiplicative
 public import RequestProject.ClosedImmersion.ProjectivePushforward
@@ -48,85 +50,10 @@ attribute [local instance] RestrictScalars.moduleOrig
 
 namespace ArithCoh.DRR.Divisor
 
-section Frames
+/-! Finite affine common frames are re-exported from `AffineCommonFramesCore`. -/
 
-variable {X : Scheme.{0}}
-
-/-- **Finite affine common frames** for two line bundles. -/
-structure AffineCommonFrames (F G : X.Modules) where
-  /-- The finite index type. -/
-  ι : Type
-  [fintype : Fintype ι]
-  /-- The affine cover. -/
-  U : ι → X.Opens
-  affine : ∀ i, IsAffineOpen (U i)
-  cover : (⨆ i, U i) = ⊤
-  /-- Frames of `F`. -/
-  A : ∀ i, ModuleTrivialOn F (U i)
-  /-- Frames of `G`. -/
-  B : ∀ i, ModuleTrivialOn G (U i)
-
-/-- On a quasi-compact scheme, two line bundles have finite affine common frames. -/
-def affineCommonFrames [CompactSpace X] (F G : X.Modules) (hF : LocallyRankOne F)
-    (hG : LocallyRankOne G) : AffineCommonFrames F G :=
-  let c := commonFrames F G hF hG
-  have h : ∀ x : X, ∃ W : X.Opens, IsAffineOpen W ∧ x ∈ W ∧ W ≤ c.U x := fun x => by
-    obtain ⟨W, hW, hxW, hWU⟩ := (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) (c.mem x)
-    exact ⟨W, hW, hxW, hWU⟩
-  let W : X → X.Opens := fun x => (h x).choose
-  have hW : ∀ x, IsAffineOpen (W x) ∧ x ∈ W x ∧ W x ≤ c.U x := fun x => (h x).choose_spec
-  have hfin := isCompact_univ.elim_finite_subcover (fun x => (W x : Set X)) (fun x => (W x).2)
-    (fun x _ => Set.mem_iUnion.mpr ⟨x, (hW x).2.1⟩)
-  let t : Finset X := hfin.choose
-  have ht : (Set.univ : Set X) ⊆ ⋃ x ∈ t, (W x : Set X) := hfin.choose_spec
-  { ι := t
-    fintype := inferInstance
-    U := fun x => W x.1
-    affine := fun x => (hW x.1).1
-    cover := by
-      apply top_unique
-      intro y _
-      obtain ⟨x, hx, hyx⟩ := Set.mem_iUnion₂.mp (ht (Set.mem_univ y))
-      exact Opens.mem_iSup.mpr ⟨⟨x, hx⟩, hyx⟩
-    A := fun x => (c.A x.1).mono (hW x.1).2.2
-    B := fun x => (c.B x.1).mono (hW x.1).2.2 }
-
-end Frames
-
-section H0
-
-variable {R : Type} [CommRing R] {Y : Scheme.{0}} (φ : R →+* Γ(Y, ⊤))
-
-/-- Degree-zero cohomology is global sections, with the target written as `Γ(F, ⊤)`. -/
-def H0Sec (F : Y.Modules) : HR φ F 0 ≃+ Γ(F, ⊤) := H0AddEquiv (modAb F) ⊤
-
-/-- `H⁰ ≃ sections` intertwines the `R`-action with multiplication by `φ(r)`. -/
-lemma H0Sec_smul (F : Y.Modules) (r : R) (x : HR φ F 0) :
-    H0Sec φ F (r • x) = baseSec φ ⊤ r • H0Sec φ F x := by
-  have h := H0AddEquiv_comp_mk₀ (⊤ : Y.Opens) (x : (modAb F).H' 0 ⊤) (baseAct φ F r)
-  rw [baseAct_app] at h
-  exact h
-
-variable [Algebra R Γ(Y, ⊤)]
-
-/-- **`H⁰(Y, F) ≅ Γ(Y, F)` as `R`-modules**, `R` acting on sections through `φ`. -/
-def H0LinearEquiv (hφ : ∀ r, algebraMap R Γ(Y, ⊤) r = φ r) (F : Y.Modules) :
-    HR φ F 0 ≃ₗ[R] RestrictScalars R Γ(Y, ⊤) Γ(F, ⊤) where
-  toFun x := (RestrictScalars.addEquiv R Γ(Y, ⊤) Γ(F, ⊤)).symm (H0Sec φ F x)
-  invFun y := (H0Sec φ F).symm (RestrictScalars.addEquiv R Γ(Y, ⊤) Γ(F, ⊤) y)
-  map_add' x y := by simp only [map_add]
-  map_smul' r x := by
-    rw [RingHom.id_apply, H0Sec_smul, ← RestrictScalars.addEquiv_symm_map_algebraMap_smul,
-      hφ, baseSec, resO_refl]
-  left_inv x := by simp
-  right_inv y := by simp
-
-end H0
-
-/-- `RestrictScalars R S M ≃ M` as `S`-modules. -/
-def rsLinearEquiv (R S M : Type*) [CommSemiring R] [Semiring S] [Algebra R S] [AddCommMonoid M]
-    [Module S M] : RestrictScalars R S M ≃ₗ[S] M :=
-  { RestrictScalars.addEquiv R S M with map_smul' := fun _ _ => rfl }
+/-! The original H0/sections and scalar-restriction equivalences are re-exported
+unchanged from `H0LinearSectionsCore`. -/
 
 section NormClass
 

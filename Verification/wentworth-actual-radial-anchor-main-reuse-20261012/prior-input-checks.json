@@ -1,0 +1,272 @@
+{
+  "status": "Four source successes and exact pre-admission recursive source bindings reconciled; ordinary annulus audit queued separately",
+  "main_head": "6c80a553a5042bda35c0864f91a40042325870d8",
+  "sources": {
+    "RequestProject/Archimedean/WentworthLogPolarAnnulusTraceEnergy.lean": {
+      "sha256": "c837db87cb49667d3e7d40a19d261f76f516201f28d88c43e1026de270be4c9c",
+      "matches_current_main": true,
+      "compiler": {
+        "started_at_utc": "2026-10-12T10:25:01.845151+00:00",
+        "finished_at_utc": "2026-10-12T10:25:06.637653+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthLogPolarAnnulusTraceEnergy.lean",
+          "-o",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthLogPolarAnnulusTraceEnergy.olean",
+          "-i",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthLogPolarAnnulusTraceEnergy.ilean",
+          "-c",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthLogPolarAnnulusTraceEnergy.c",
+          "--setup",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthLogPolarAnnulusTraceEnergy.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthLogPolarAnnulusTraceEnergy.lean": "c837db87cb49667d3e7d40a19d261f76f516201f28d88c43e1026de270be4c9c"
+        },
+        "source_unchanged": true,
+        "seconds": 4.792,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4544372,
+          "VmSize": 4479916,
+          "VmHWM": 1676064,
+          "VmRSS": 1676064
+        },
+        "peak_child_rss_kb": 1675440
+      },
+      "pre_admission_closure_bindings": [
+        {
+          "path": "/workspace/shared/wentworth-full-build-20261012T0236/build-logs/trace-build-02-source-binding.json",
+          "sha256": "96cedecdf7e0af7826b64a2abfe7b717edd7120a9e650242f19a0cf43109aeb9"
+        },
+        {
+          "path": "/workspace/shared/wentworth-robin-reflection-20261012T0417/density-annulus-inputs-1003/BINDING.json",
+          "sha256": "ab70afab2a41f31a0ee294b45d4e02b5f354d22b0e8e95963b3ebe4bc67cb38f"
+        }
+      ],
+      "source_closure_sha256": {
+        "RequestProject/Archimedean/WentworthLogPolarAnnulusTraceEnergy.lean": "c837db87cb49667d3e7d40a19d261f76f516201f28d88c43e1026de270be4c9c",
+        "RequestProject/Archimedean/WentworthRoundDiskRadialTraceEnergy.lean": "b05fc05bb0cad772e82b477e0f0c72c4af8bffa274d3754cb9f3d5bd54c67570",
+        "RequestProject/Archimedean/WentworthLogPolarAngularEnergy.lean": "2e8f894bcfe6a63241af1d423950a761f5218d720f54c1f0c92a4fab2054dbf9",
+        "RequestProject/Archimedean/WentworthLogPolarRadialEnergyIntegral.lean": "e8f299132964969a1e36036879e60c32ab0f8c08c09e921336297ba38bce4515",
+        "RequestProject/Archimedean/WentworthLogPolarRadialCauchy.lean": "e4ff21a38b546fb60f716cec9745e1228e75a8783e5c305e9715357f88fea555",
+        "RequestProject/Archimedean/WentworthLogPolarRadialFTC.lean": "0cb839ba4d077e17dccb173153ccab9f4d2c2f72f7ab6ee9ce2a52ae9d407b04",
+        "RequestProject/Archimedean/WentworthLogPolarRadialEnergy.lean": "82ecae738fd52052a1cd5d0f8dd6c5bbd9c05c3e45a66de67aba21be77a2c2d0",
+        "RequestProject/Archimedean/WentworthLogPolarEnergy.lean": "b44d469de352677b439a2b12c61a7f187593e2ad49d714f1367391b440ed55a5",
+        "RequestProject/Archimedean/WentworthLogPolarDifferential.lean": "d1d125fdff61ff8291cc61de97a06a1c6534dbbf64a297b97cf60eb1cc760e19",
+        "RequestProject/Archimedean/WentworthCollarRadialTrace.lean": "9fd59ae87aacf1a88134f27156a9a92a098a323e4a278366d92ac1509bbe6d0d",
+        "RequestProject/Archimedean/WentworthCollarGreen.lean": "7e41abd602630958549e28f3d22e98fe3673414bd31a33c15c0dbb1f131be7df",
+        "RequestProject/Archimedean/WentworthCollarGreenRectangle.lean": "4c2a5483f0a92e1bdc54139a4e7f9c6a0c23bdb409ce6a4795081be789cf71c4",
+        "RequestProject/Archimedean/WentworthCollarDifferential.lean": "285bfca68ea605b549b554ce53685a548c878bab19940f1dec8594273175e38b",
+        "RequestProject/Archimedean/WentworthCircleFourier.lean": "bb06e47ba7e90fdd86b64cbf10cff12df10a7dab845398f65a47998ead9f4c6a",
+        "RequestProject/Archimedean/WentworthCirclePeriodicTrace.lean": "0a5929489407d8f2d76cce76ca4617dcc9966818c98bb66e865a91f1378b865f",
+        "RequestProject/Archimedean/WentworthCircleTraceLinear.lean": "7a7c8023c4e63e4cbf460e115880e63202ce9e242eb35a90307e24b85175068b",
+        "RequestProject/Archimedean/WentworthRoundDiskTraceGreen.lean": "69478abe36672f41bfec558690435e92a128ad6d9c04d1673a31a59f04acee62",
+        "RequestProject/Archimedean/WentworthDiskGreen.lean": "b74d04ca560ece83de95a8ed5e5275d21d9f432bef7073ce8985b6ef56003d36",
+        "RequestProject/Archimedean/WentworthDiskExhaustion.lean": "1ee71257c28eeccdf5c5a7b28acf6862f35a8ccded939bca83bae54e1ee29f04",
+        "RequestProject/Archimedean/WentworthLogPolarAnnulus.lean": "ed3fe97bc475096612ea814db35387291c43a24961ccdebd3a0eae1bcdd5bc1d",
+        "RequestProject/Archimedean/WentworthLogPolarIntegral.lean": "9fd256d9700bbb361edb79149264eac5c49fc1730512bee17479ba22cc87cc00",
+        "RequestProject/Archimedean/WentworthLogPolarJacobian.lean": "9aaaceb7eeed4600179b92766cc6db5a9a6ead0e8d5cb6933315fdf4bd3429e7",
+        "RequestProject/Archimedean/WentworthLogPolarLaplacian.lean": "6a9026a6033098ca2ceac8918cd4a43f1e44910c193fbda6c9dc34eb17138fdb",
+        "RequestProject/Archimedean/WentworthLogPolarPartials.lean": "ff377eac75b15cc1d9c4654bed04a1d72e6dc3a64475f120afe2001bf0341167",
+        "RequestProject/Archimedean/WentworthAnnulusGreen.lean": "fd62bfad42d184e61b558032f67271e2c3bbc856805229acaefa1660456f3500",
+        "RequestProject/Archimedean/WentworthCollarGreenShift.lean": "704c532142ce7ef849fc3d6d5d74f054e61853412cbc51a24fbfefe088b7bac5",
+        "RequestProject/Archimedean/WentworthSmallCircleFlux.lean": "83ed5ad1559139ae0069b548be34b4ef2070ec99fb111b89fe70413fe52899aa",
+        "RequestProject/Archimedean/WentworthCollarExteriorGreen.lean": "edff0a181fd24a2842224134d82ed5d17f01eee4b8a7a4949a0d0f00c0b4560d"
+      }
+    },
+    "RequestProject/Archimedean/WentworthRoundDiskRadialTraceEnergy.lean": {
+      "sha256": "b05fc05bb0cad772e82b477e0f0c72c4af8bffa274d3754cb9f3d5bd54c67570",
+      "matches_current_main": true,
+      "compiler": {
+        "started_at_utc": "2026-10-12T03:40:27.022908+00:00",
+        "finished_at_utc": "2026-10-12T03:40:30.198528+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthRoundDiskRadialTraceEnergy.lean",
+          "-o",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthRoundDiskRadialTraceEnergy.olean",
+          "-i",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthRoundDiskRadialTraceEnergy.ilean",
+          "-c",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthRoundDiskRadialTraceEnergy.c",
+          "--setup",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthRoundDiskRadialTraceEnergy.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthRoundDiskRadialTraceEnergy.lean": "b05fc05bb0cad772e82b477e0f0c72c4af8bffa274d3754cb9f3d5bd54c67570"
+        },
+        "source_unchanged": true,
+        "seconds": 3.175,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4405052,
+          "VmSize": 4405052,
+          "VmHWM": 1699684,
+          "VmRSS": 1698004
+        },
+        "peak_child_rss_kb": 1704884
+      },
+      "pre_admission_closure_bindings": [
+        {
+          "path": "/workspace/shared/wentworth-full-build-20261012T0236/build-logs/trace-build-01-source-binding.json",
+          "sha256": "6a5358569560485c12de23c0a14805842703cb358df851ced3b5d4929e090cb6"
+        }
+      ],
+      "source_closure_sha256": {
+        "RequestProject/Archimedean/WentworthRoundDiskRadialTraceEnergy.lean": "b05fc05bb0cad772e82b477e0f0c72c4af8bffa274d3754cb9f3d5bd54c67570",
+        "RequestProject/Archimedean/WentworthLogPolarAngularEnergy.lean": "2e8f894bcfe6a63241af1d423950a761f5218d720f54c1f0c92a4fab2054dbf9",
+        "RequestProject/Archimedean/WentworthLogPolarRadialEnergyIntegral.lean": "e8f299132964969a1e36036879e60c32ab0f8c08c09e921336297ba38bce4515",
+        "RequestProject/Archimedean/WentworthLogPolarRadialCauchy.lean": "e4ff21a38b546fb60f716cec9745e1228e75a8783e5c305e9715357f88fea555",
+        "RequestProject/Archimedean/WentworthLogPolarRadialFTC.lean": "0cb839ba4d077e17dccb173153ccab9f4d2c2f72f7ab6ee9ce2a52ae9d407b04",
+        "RequestProject/Archimedean/WentworthLogPolarRadialEnergy.lean": "82ecae738fd52052a1cd5d0f8dd6c5bbd9c05c3e45a66de67aba21be77a2c2d0",
+        "RequestProject/Archimedean/WentworthLogPolarEnergy.lean": "b44d469de352677b439a2b12c61a7f187593e2ad49d714f1367391b440ed55a5",
+        "RequestProject/Archimedean/WentworthLogPolarDifferential.lean": "d1d125fdff61ff8291cc61de97a06a1c6534dbbf64a297b97cf60eb1cc760e19",
+        "RequestProject/Archimedean/WentworthCollarRadialTrace.lean": "9fd59ae87aacf1a88134f27156a9a92a098a323e4a278366d92ac1509bbe6d0d",
+        "RequestProject/Archimedean/WentworthCollarGreen.lean": "7e41abd602630958549e28f3d22e98fe3673414bd31a33c15c0dbb1f131be7df",
+        "RequestProject/Archimedean/WentworthCollarGreenRectangle.lean": "4c2a5483f0a92e1bdc54139a4e7f9c6a0c23bdb409ce6a4795081be789cf71c4",
+        "RequestProject/Archimedean/WentworthCollarDifferential.lean": "285bfca68ea605b549b554ce53685a548c878bab19940f1dec8594273175e38b",
+        "RequestProject/Archimedean/WentworthCircleFourier.lean": "bb06e47ba7e90fdd86b64cbf10cff12df10a7dab845398f65a47998ead9f4c6a",
+        "RequestProject/Archimedean/WentworthCirclePeriodicTrace.lean": "0a5929489407d8f2d76cce76ca4617dcc9966818c98bb66e865a91f1378b865f",
+        "RequestProject/Archimedean/WentworthCircleTraceLinear.lean": "7a7c8023c4e63e4cbf460e115880e63202ce9e242eb35a90307e24b85175068b",
+        "RequestProject/Archimedean/WentworthRoundDiskTraceGreen.lean": "69478abe36672f41bfec558690435e92a128ad6d9c04d1673a31a59f04acee62",
+        "RequestProject/Archimedean/WentworthDiskGreen.lean": "b74d04ca560ece83de95a8ed5e5275d21d9f432bef7073ce8985b6ef56003d36",
+        "RequestProject/Archimedean/WentworthDiskExhaustion.lean": "1ee71257c28eeccdf5c5a7b28acf6862f35a8ccded939bca83bae54e1ee29f04",
+        "RequestProject/Archimedean/WentworthLogPolarAnnulus.lean": "ed3fe97bc475096612ea814db35387291c43a24961ccdebd3a0eae1bcdd5bc1d",
+        "RequestProject/Archimedean/WentworthLogPolarIntegral.lean": "9fd256d9700bbb361edb79149264eac5c49fc1730512bee17479ba22cc87cc00",
+        "RequestProject/Archimedean/WentworthLogPolarJacobian.lean": "9aaaceb7eeed4600179b92766cc6db5a9a6ead0e8d5cb6933315fdf4bd3429e7",
+        "RequestProject/Archimedean/WentworthLogPolarLaplacian.lean": "6a9026a6033098ca2ceac8918cd4a43f1e44910c193fbda6c9dc34eb17138fdb",
+        "RequestProject/Archimedean/WentworthLogPolarPartials.lean": "ff377eac75b15cc1d9c4654bed04a1d72e6dc3a64475f120afe2001bf0341167",
+        "RequestProject/Archimedean/WentworthAnnulusGreen.lean": "fd62bfad42d184e61b558032f67271e2c3bbc856805229acaefa1660456f3500",
+        "RequestProject/Archimedean/WentworthCollarGreenShift.lean": "704c532142ce7ef849fc3d6d5d74f054e61853412cbc51a24fbfefe088b7bac5",
+        "RequestProject/Archimedean/WentworthSmallCircleFlux.lean": "83ed5ad1559139ae0069b548be34b4ef2070ec99fb111b89fe70413fe52899aa",
+        "RequestProject/Archimedean/WentworthCollarExteriorGreen.lean": "edff0a181fd24a2842224134d82ed5d17f01eee4b8a7a4949a0d0f00c0b4560d"
+      }
+    },
+    "RequestProject/Archimedean/WentworthLogPolarAngularEnergy.lean": {
+      "sha256": "2e8f894bcfe6a63241af1d423950a761f5218d720f54c1f0c92a4fab2054dbf9",
+      "matches_current_main": true,
+      "compiler": {
+        "started_at_utc": "2026-10-12T03:39:50.388433+00:00",
+        "finished_at_utc": "2026-10-12T03:39:53.415347+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthLogPolarAngularEnergy.lean",
+          "-o",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthLogPolarAngularEnergy.olean",
+          "-i",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthLogPolarAngularEnergy.ilean",
+          "-c",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthLogPolarAngularEnergy.c",
+          "--setup",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthLogPolarAngularEnergy.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthLogPolarAngularEnergy.lean": "2e8f894bcfe6a63241af1d423950a761f5218d720f54c1f0c92a4fab2054dbf9"
+        },
+        "source_unchanged": true,
+        "seconds": 3.027,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4465892,
+          "VmSize": 4400368,
+          "VmHWM": 1692552,
+          "VmRSS": 1691728
+        },
+        "peak_child_rss_kb": 1700680
+      },
+      "pre_admission_closure_bindings": [
+        {
+          "path": "/workspace/shared/wentworth-full-build-20261012T0236/build-logs/trace-build-01-source-binding.json",
+          "sha256": "6a5358569560485c12de23c0a14805842703cb358df851ced3b5d4929e090cb6"
+        }
+      ],
+      "source_closure_sha256": {
+        "RequestProject/Archimedean/WentworthLogPolarAngularEnergy.lean": "2e8f894bcfe6a63241af1d423950a761f5218d720f54c1f0c92a4fab2054dbf9",
+        "RequestProject/Archimedean/WentworthLogPolarRadialEnergyIntegral.lean": "e8f299132964969a1e36036879e60c32ab0f8c08c09e921336297ba38bce4515",
+        "RequestProject/Archimedean/WentworthLogPolarRadialCauchy.lean": "e4ff21a38b546fb60f716cec9745e1228e75a8783e5c305e9715357f88fea555",
+        "RequestProject/Archimedean/WentworthLogPolarRadialFTC.lean": "0cb839ba4d077e17dccb173153ccab9f4d2c2f72f7ab6ee9ce2a52ae9d407b04",
+        "RequestProject/Archimedean/WentworthLogPolarRadialEnergy.lean": "82ecae738fd52052a1cd5d0f8dd6c5bbd9c05c3e45a66de67aba21be77a2c2d0",
+        "RequestProject/Archimedean/WentworthLogPolarEnergy.lean": "b44d469de352677b439a2b12c61a7f187593e2ad49d714f1367391b440ed55a5",
+        "RequestProject/Archimedean/WentworthLogPolarDifferential.lean": "d1d125fdff61ff8291cc61de97a06a1c6534dbbf64a297b97cf60eb1cc760e19",
+        "RequestProject/Archimedean/WentworthCollarRadialTrace.lean": "9fd59ae87aacf1a88134f27156a9a92a098a323e4a278366d92ac1509bbe6d0d",
+        "RequestProject/Archimedean/WentworthCollarGreen.lean": "7e41abd602630958549e28f3d22e98fe3673414bd31a33c15c0dbb1f131be7df",
+        "RequestProject/Archimedean/WentworthCollarGreenRectangle.lean": "4c2a5483f0a92e1bdc54139a4e7f9c6a0c23bdb409ce6a4795081be789cf71c4",
+        "RequestProject/Archimedean/WentworthCollarDifferential.lean": "285bfca68ea605b549b554ce53685a548c878bab19940f1dec8594273175e38b",
+        "RequestProject/Archimedean/WentworthCircleFourier.lean": "bb06e47ba7e90fdd86b64cbf10cff12df10a7dab845398f65a47998ead9f4c6a",
+        "RequestProject/Archimedean/WentworthCirclePeriodicTrace.lean": "0a5929489407d8f2d76cce76ca4617dcc9966818c98bb66e865a91f1378b865f"
+      }
+    },
+    "RequestProject/Archimedean/WentworthLogPolarRadialFTC.lean": {
+      "sha256": "0cb839ba4d077e17dccb173153ccab9f4d2c2f72f7ab6ee9ce2a52ae9d407b04",
+      "matches_current_main": true,
+      "compiler": {
+        "started_at_utc": "2026-10-12T03:39:38.655031+00:00",
+        "finished_at_utc": "2026-10-12T03:39:41.278908+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthLogPolarRadialFTC.lean",
+          "-o",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthLogPolarRadialFTC.olean",
+          "-i",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthLogPolarRadialFTC.ilean",
+          "-c",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthLogPolarRadialFTC.c",
+          "--setup",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthLogPolarRadialFTC.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthLogPolarRadialFTC.lean": "0cb839ba4d077e17dccb173153ccab9f4d2c2f72f7ab6ee9ce2a52ae9d407b04"
+        },
+        "source_unchanged": true,
+        "seconds": 2.624,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4391944,
+          "VmSize": 4326456,
+          "VmHWM": 1677224,
+          "VmRSS": 1676192
+        },
+        "peak_child_rss_kb": 1685216
+      },
+      "pre_admission_closure_bindings": [
+        {
+          "path": "/workspace/shared/wentworth-full-build-20261012T0236/build-logs/trace-build-01-source-binding.json",
+          "sha256": "6a5358569560485c12de23c0a14805842703cb358df851ced3b5d4929e090cb6"
+        }
+      ],
+      "source_closure_sha256": {
+        "RequestProject/Archimedean/WentworthLogPolarRadialFTC.lean": "0cb839ba4d077e17dccb173153ccab9f4d2c2f72f7ab6ee9ce2a52ae9d407b04",
+        "RequestProject/Archimedean/WentworthLogPolarRadialEnergy.lean": "82ecae738fd52052a1cd5d0f8dd6c5bbd9c05c3e45a66de67aba21be77a2c2d0",
+        "RequestProject/Archimedean/WentworthLogPolarEnergy.lean": "b44d469de352677b439a2b12c61a7f187593e2ad49d714f1367391b440ed55a5",
+        "RequestProject/Archimedean/WentworthLogPolarDifferential.lean": "d1d125fdff61ff8291cc61de97a06a1c6534dbbf64a297b97cf60eb1cc760e19",
+        "RequestProject/Archimedean/WentworthCollarRadialTrace.lean": "9fd59ae87aacf1a88134f27156a9a92a098a323e4a278366d92ac1509bbe6d0d",
+        "RequestProject/Archimedean/WentworthCollarGreen.lean": "7e41abd602630958549e28f3d22e98fe3673414bd31a33c15c0dbb1f131be7df",
+        "RequestProject/Archimedean/WentworthCollarGreenRectangle.lean": "4c2a5483f0a92e1bdc54139a4e7f9c6a0c23bdb409ce6a4795081be789cf71c4",
+        "RequestProject/Archimedean/WentworthCollarDifferential.lean": "285bfca68ea605b549b554ce53685a548c878bab19940f1dec8594273175e38b",
+        "RequestProject/Archimedean/WentworthCircleFourier.lean": "bb06e47ba7e90fdd86b64cbf10cff12df10a7dab845398f65a47998ead9f4c6a",
+        "RequestProject/Archimedean/WentworthCirclePeriodicTrace.lean": "0a5929489407d8f2d76cce76ca4617dcc9966818c98bb66e865a91f1378b865f"
+      }
+    }
+  }
+}

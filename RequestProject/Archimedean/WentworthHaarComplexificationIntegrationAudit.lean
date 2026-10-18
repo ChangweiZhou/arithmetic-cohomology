@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.WentworthHaarRealOperatorRealityCore
+
+#print axioms ArithCoh.Archimedean.WentworthCircle.realPartH_idempotent
+#print axioms ArithCoh.Archimedean.WentworthCircle.realBoundarySubspace_isClosed
+#print axioms ArithCoh.Archimedean.WentworthCircle.periodicTrace_mem_realBoundarySubspace
+#print axioms ArithCoh.Archimedean.WentworthCircle.realHaarOperatorComplexification_apply
+#print axioms ArithCoh.Archimedean.WentworthCircle.realHaarOperatorComplexification_opNorm_le
+#print axioms ArithCoh.Archimedean.WentworthCircle.haarReal_add_I_im
+#print axioms ArithCoh.Archimedean.WentworthCircle.realHaarOperatorComplexification_of_real
+#print axioms ArithCoh.Archimedean.WentworthCircle.realHaarOperatorComplexification_unique

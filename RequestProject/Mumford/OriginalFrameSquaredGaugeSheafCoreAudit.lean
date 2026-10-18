@@ -1,0 +1,9 @@
+import RequestProject.Mumford.OriginalFrameSquaredGaugeSheafCore
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.sheafifyUnderlyingIso_natural
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.chartTensorIso_natural_of_presheaf
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalLineFrameSquareChartIso
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalFrameSquareGauge_chartMul
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalFrameSquareGauge_presheafNatural
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalFrameSquareGauge_chartTensorNatural
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalFrameSquareGauge_eq_intrinsic

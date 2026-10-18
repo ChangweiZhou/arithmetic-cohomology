@@ -34,38 +34,30 @@ Lean compiler/kernel verification is pending.
 
 set_option autoImplicit false
 noncomputable section
+open scoped ENNReal
 
 open NumberField NumberField.Units
-open scoped BigOperators ENNReal
+open scoped BigOperators
 
 namespace ArithCoh.Faltings.Calculus
 
 /-- Positive Dirichlet unit rank forces the ACTUAL ring-of-integers
-unit group to be infinite, using the existing Mathlib freeness and
-unit-rank calculation; no custom 'infinite unit' axiom. -/
+unit group to be infinite, using the uniqueness part of Mathlib's
+Dirichlet unit theorem; no custom 'infinite unit' axiom. -/
 theorem numberField_units_infinite_of_positive_rank
     (K : Type*) [Field K] [NumberField K]
-    (hrank : 0 < Units.rank K) : Infinite ((𝓞 K)ˣ) := by
-  classical
-  have hLrank : 0 < Module.finrank ℤ (unitLattice K) := by
-    rw [NumberField.Units.unitLattice_rank]
-    exact hrank
-  haveI : Nontrivial (unitLattice K) :=
-    Module.nontrivial_of_finrank_pos hLrank
-  haveI : Infinite (unitLattice K) :=
-    Module.Free.infinite ℤ (unitLattice K)
-  let unitLog : (𝓞 K)ˣ → unitLattice K := fun u =>
-    ⟨logEmbedding K (Additive.ofMul u),
-      Submodule.mem_map_of_mem (by trivial)⟩
-  have hSurj : Function.Surjective unitLog := by
-    intro y
-    have hy := y.property
-    change y.val ∈ Submodule.map (logEmbedding K).toIntLinearMap ⊤ at hy
-    obtain ⟨x, _, hxy⟩ := Submodule.mem_map.mp hy
-    refine ⟨x.toMul, ?_⟩
-    apply Subtype.ext
-    exact hxy
-  exact Infinite.of_surjective unitLog hSurj
+    (hrank : 0 < NumberField.Units.rank K) : Infinite ((𝓞 K)ˣ) := by
+  haveI : Nonempty (Fin (NumberField.Units.rank K)) := ⟨⟨0, hrank⟩⟩
+  refine Infinite.of_injective
+    (fun e : Fin (NumberField.Units.rank K) → ℤ =>
+      ∏ i, (fundSystem K i) ^ (e i)) ?_
+  intro e₁ e₂ h
+  obtain ⟨ζe, -, huniq⟩ :=
+    exist_unique_eq_mul_prod K (∏ i, (fundSystem K i) ^ (e₁ i))
+  have h₁ := huniq (1, e₁) (by simp)
+  have h₂ := huniq (1, e₂)
+    (by simp only [OneMemClass.coe_one, one_mul]; exact h)
+  exact congrArg Prod.snd (h₁.trans h₂.symm)
 
 /-- If the original H^0 lattice is torsion-free at a nonzero section,
 then its actual number-field integral-unit orbit is infinite and
@@ -75,7 +67,7 @@ hypothesis that the series diverges. -/
 theorem originalUnitInvariantGreen_fullSectionSeries_diverges
     {K : Type*} [Field K] [NumberField K]
     {M : Type*} [AddCommGroup M] [Module (𝓞 K) M]
-    (hrank : 0 < Units.rank K)
+    (hrank : 0 < NumberField.Units.rank K)
     (f : {x : M // x ≠ 0})
     (hTorsionFreeAt : ∀ a : (𝓞 K),
       a • (f.val : M) = 0 → a = 0)

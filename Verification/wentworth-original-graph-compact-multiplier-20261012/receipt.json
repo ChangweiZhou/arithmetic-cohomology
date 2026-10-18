@@ -1,0 +1,92 @@
+{
+  "at_utc": "2026-10-12T12:34:58.813841+00:00",
+  "parent": "ad800b7736ef47646001b7af3f387f79da87eb8c",
+  "captured_session": 9506,
+  "enclosing_turn_exit": 0,
+  "selected_checks_exit": [
+    0,
+    0
+  ],
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/ChartDbarClosedCompactMultiplier.lean",
+      "source_sha256": "354f3cf292bf40517e9916d9bb1adc0b8b4d3fafdc00e5a677dc455e4c7b9dd5",
+      "compiler": {
+        "started_at_utc": "2026-10-12T12:27:03.388911+00:00",
+        "finished_at_utc": "2026-10-12T12:27:09.886599+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/ChartDbarClosedCompactMultiplier.lean",
+          "-o",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/ChartDbarClosedCompactMultiplier.olean",
+          "-i",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/ChartDbarClosedCompactMultiplier.ilean",
+          "-c",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/ChartDbarClosedCompactMultiplier.c",
+          "--setup",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/ChartDbarClosedCompactMultiplier.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/ChartDbarClosedCompactMultiplier.lean": "354f3cf292bf40517e9916d9bb1adc0b8b4d3fafdc00e5a677dc455e4c7b9dd5"
+        },
+        "source_unchanged": true,
+        "seconds": 6.497,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4419588,
+          "VmSize": 4419588,
+          "VmHWM": 1705868,
+          "VmRSS": 1705868
+        },
+        "peak_child_rss_kb": 1705168
+      },
+      "axiom_reports": 0,
+      "log": "verification/wentworth-original-graph-compact-multiplier-20261012/logs/ChartDbarClosedCompactMultiplier.log",
+      "log_sha256": "30f0ba122be0b7a1827a68d69f6ddc7a247ccfff7b3749a655816c29bd74b5b7"
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartDbarClosedCompactMultiplierAudit.lean",
+      "source_sha256": "dc9c86d2728870168898f18486995162333839b0a0c6925e638b089f399d17a3",
+      "compiler": {
+        "started_at_utc": "2026-10-12T12:27:22.990249+00:00",
+        "finished_at_utc": "2026-10-12T12:27:32.552387+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "RequestProject/Archimedean/ChartDbarClosedCompactMultiplierAudit.lean",
+          "--setup",
+          "/workspace/shared/wentworth-robin-reflection-20261012T0417/compact-graph-multiplier-1209/ChartDbarClosedCompactMultiplierAudit.setup.json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/ChartDbarClosedCompactMultiplierAudit.lean": "dc9c86d2728870168898f18486995162333839b0a0c6925e638b089f399d17a3"
+        },
+        "source_unchanged": true,
+        "seconds": 9.562,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5336308,
+          "VmSize": 5270784,
+          "VmHWM": 3277108,
+          "VmRSS": 3277108
+        },
+        "peak_child_rss_kb": 3276892
+      },
+      "axiom_reports": 3,
+      "log": "verification/wentworth-original-graph-compact-multiplier-20261012/logs/ChartDbarClosedCompactMultiplierAudit.log",
+      "log_sha256": "549cb3b2ff61f6cccb77a8769ccf6f384371c0b622ccc666b36c3f35ebdb0ba5"
+    }
+  ],
+  "source_count": 17,
+  "new_checked_sources": 2,
+  "standard_only_reports": 3,
+  "scope": "Actual compact smooth multiplication preserves the independently closed original dbar graph with the literal Leibniz coefficient",
+  "full_branch_acceptance": false
+}

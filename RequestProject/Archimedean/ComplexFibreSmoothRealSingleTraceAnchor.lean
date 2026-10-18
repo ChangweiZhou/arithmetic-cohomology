@@ -3,6 +3,7 @@ module
 public import RequestProject.Archimedean.ComplexFibreUniformRealAreaAnchor
 public import RequestProject.Archimedean.ComplexFibreSmoothRealTraceDifference
 public import RequestProject.Archimedean.ComplexFibreSmoothScalarCircleTraceEnergyBound
+public import RequestProject.Archimedean.ComplexFibreSmoothRealCircleTraceCore
 
 set_option autoImplicit false
 
@@ -34,36 +35,23 @@ open WentworthCollar
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local instance smoothRealSingleTraceTopology :
     TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
 
-
-/-- An original smooth real circle trace, not a trace difference.
-The real-projection map is only REAL-linear as required. -/
-def complexFibreSmoothScalarRealCircleTraceAt
-    (j : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf))
-    (b : ℝ)
-    (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
-      (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).target) :
-    complexFibreSmoothScalarSubmodule C σ hSmooth →ₗ[ℝ]
-      WentworthCircle.H :=
-  (complexFibreScalarCircleTraceLinearMap C σ hSmooth j b hBj b).comp
-    (complexFibreSmoothScalarRealProjectionLinear C σ hSmooth)
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth O)
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth O)
 
 /-- The actual original real smooth circle trace has a bound against
 the full original scalar graph norm with a constant depending only on
 the fixed geometry, the averaging radii, and the original density,
 not on the datum f. In particular, the zero Fourier mode is included. -/
 theorem exists_complexFibreSmoothScalarRealCircleTraceAt_graph_bound
-    (P : ComplexFibreFiniteFramePartition C σ hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
-    (A : ComplexFibreSmoothAreaDensity C σ hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
-    (j : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf))
+    (j : ComplexFibreLineFrameChartIndex C σ O)
     (a c b : ℝ) (hac : a < c) (hcb : c < b)
     (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
-      (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).target) :
+      (complexFibreLineFrameChart C σ hSmooth O j).target) :
     ∃ M : ℝ, 0 ≤ M ∧
       ∀ f : complexFibreSmoothScalarSubmodule C σ hSmooth,
         ‖complexFibreSmoothScalarRealCircleTraceAt C σ hSmooth j b hBj f‖ ≤
@@ -74,15 +62,15 @@ theorem exists_complexFibreSmoothScalarRealCircleTraceAt_graph_bound
   let k : ℝ := Real.exp (2 * a) * (c - a)
   let α : ℝ := 2 * (2 * Real.pi)⁻¹
   let β : ℝ := α * (b - a)
-  let valueCoeff : ℝ := α / (m * k)
+  let λ : ℝ := α / (m * k)
   let ν : ℝ := 4 * β
-  let Q : ℝ := max valueCoeff ν
+  let Q : ℝ := max λ ν
   have hk : 0 < k := mul_pos (Real.exp_pos _) (sub_pos.mpr hac)
   have hα : 0 < α := by dsimp [α]; positivity
   have hβ : 0 < β := mul_pos hα (sub_pos.mpr (hac.trans hcb))
-  have hvalueCoeff : 0 ≤ valueCoeff := div_nonneg hα.le (mul_nonneg hm.le hk.le)
+  have hλ : 0 ≤ λ := div_nonneg hα.le (mul_nonneg hm.le hk.le)
   have hν : 0 ≤ ν := mul_nonneg (by norm_num) hβ.le
-  have hQ : 0 ≤ Q := hvalueCoeff.trans (le_max_left valueCoeff ν)
+  have hQ : 0 ≤ Q := hλ.trans (le_max_left λ ν)
   refine ⟨Real.sqrt Q, Real.sqrt_nonneg _, ?_⟩
   intro f
   let r := complexFibreSmoothScalarRealPart C σ hSmooth f
@@ -112,11 +100,7 @@ theorem exists_complexFibreSmoothScalarRealCircleTraceAt_graph_bound
       Real.exp (2 * a) * ((c - a) *
         (2 * (2 * Real.pi)⁻¹ * ((b - a) *
           (∫ z in roundAnnulus a b, energy u z)))) at h
-    change (Real.exp (2 * a) * (c - a)) * ‖roundDiskTrace u hu b‖ ^ 2 ≤
-      (2 * (2 * Real.pi)⁻¹) * (∫ z in roundAnnulus a c, (u z) ^ 2) +
-      (Real.exp (2 * a) * (c - a)) *
-        ((2 * (2 * Real.pi)⁻¹) * (b - a)) *
-          (∫ z in roundAnnulus a b, energy u z)
+    change k * T ≤ α * V + k * β * E
     convert h using 1 <;> ring
   have hVdiv : V ≤ m⁻¹ * J := by
     have h := (le_div_iff₀ hm).mpr (by nlinarith [hV] : V * m ≤ J)
@@ -125,30 +109,30 @@ theorem exists_complexFibreSmoothScalarRealCircleTraceAt_graph_bound
       _ = m⁻¹ * J := by ring
   have hJ : 0 ≤ J := sq_nonneg _
   have hD : 0 ≤ D := by
-    change 0 ≤ complexFibreScalarDbarEnergy C σ hSmooth P f
     rw [← complexFibreScalarSmoothFormDbar_norm_sq C σ hSmooth P f]
     exact sq_nonneg _
   have hScaled :
-      T ≤ valueCoeff * J + ν * D := by
+      T ≤ λ * J + ν * D := by
     have hUpper :
-        k * T ≤ k * (valueCoeff * J + ν * D) := by
+        k * T ≤ k * (λ * J + ν * D) := by
       calc
         k * T ≤ α * V + k * β * E := hAnchor
         _ ≤ α * (m⁻¹ * J) + k * β * (4 * D) :=
           add_le_add
             (mul_le_mul_of_nonneg_left hVdiv hα.le)
             (mul_le_mul_of_nonneg_left hE (mul_nonneg hk.le hβ.le))
-        _ = k * (valueCoeff * J + ν * D) := by
-          dsimp [valueCoeff, ν]
+        _ = k * (λ * J + ν * D) := by
+          dsimp [λ, ν]
           field_simp [hm.ne', hk.ne']
+          ring
     exact (mul_le_mul_iff_of_pos_left hk).mp hUpper
   have hMax :
-      valueCoeff * J + ν * D ≤ Q * (J + D) := by
+      λ * J + ν * D ≤ Q * (J + D) := by
     calc
-      valueCoeff * J + ν * D ≤ Q * J + Q * D :=
+      λ * J + ν * D ≤ Q * J + Q * D :=
         add_le_add
-          (mul_le_mul_of_nonneg_right (le_max_left valueCoeff ν) hJ)
-          (mul_le_mul_of_nonneg_right (le_max_right valueCoeff ν) hD)
+          (mul_le_mul_of_nonneg_right (le_max_left λ ν) hJ)
+          (mul_le_mul_of_nonneg_right (le_max_right λ ν) hD)
       _ = Q * (J + D) := by ring
   have hGraph :
       ‖complexFibreScalarSmoothGraphCore C σ hSmooth P A f‖ ^ 2 =

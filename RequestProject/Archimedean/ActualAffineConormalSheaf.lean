@@ -1,10 +1,14 @@
-import RequestProject.Archimedean.AffineModuleSectionComparison
-import RequestProject.Archimedean.AffineQuasicoherentRestriction
-import RequestProject.RelativeCanonical.ConormalSheaf
-import RequestProject.RelativeCanonical.AffinePullback
-import Mathlib.Algebra.Category.ModuleCat.Kernels
-import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+module
+
+public import RequestProject.Archimedean.AffineModuleSectionComparison
+public import RequestProject.Archimedean.AffineQuasicoherentRestriction
+public import RequestProject.RelativeCanonical.ConormalSheaf
+public import RequestProject.RelativeCanonical.AffinePullback
+public import Mathlib.Algebra.Category.ModuleCat.Kernels
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+
+@[expose] public section
 
 /-! The affine model of the original kernel ideal and its actual pullback.
 The restriction and kernel comparisons are the maps used in IdealSections,

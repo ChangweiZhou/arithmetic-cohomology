@@ -1,0 +1,7 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalFibreSectionKernel
+#print axioms ArithCoh.Faltings.Calculus.ringPushout_kernel_of_surjective
+#print axioms ArithCoh.Faltings.Calculus.affinePullback_appTop_isPushout
+#print axioms ArithCoh.Faltings.Calculus.affineClosedPullback_appTop_kernel
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalFibreSection_kernel
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalFibreSectionQuotientEquiv
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalFibreSectionQuotientEquiv_mk

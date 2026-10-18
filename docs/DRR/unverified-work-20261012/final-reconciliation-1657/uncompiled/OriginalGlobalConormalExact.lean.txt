@@ -1,0 +1,27 @@
+import RequestProject.Archimedean.OriginalGlobalConormalCokernel
+import Mathlib.CategoryTheory.Abelian.Exact
+
+/-! Exactness of the original global conormal differential and cotangent
+projection, obtained from the cokernel structure constructed on the actual
+original objects. -/
+
+noncomputable section
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace ArithCoh.Archimedean
+variable {k : Type} [CommRing k] {X Y : Scheme}
+  (gY : Y ⟶ Spec (CommRingCat.of k))
+  (gX : X ⟶ Spec (CommRingCat.of k)) (i : X ⟶ Y)
+  (hi : i ≫ gY = gX) [IsClosedImmersion i]
+
+def originalGlobalConormalShortComplex : ShortComplex X.Modules :=
+  ShortComplex.mk (originalConormalDifferential gY i)
+    (originalSameBaseKaehlerProjection gY gX i hi)
+    (originalConormalDifferential_projection_zero gY gX i
+      (originalSameBaseKaehlerProjection_square gY gX i hi))
+
+theorem originalGlobalConormalShortComplex_exact :
+    (originalGlobalConormalShortComplex gY gX i hi).Exact :=
+  ShortComplex.exact_of_g_is_cokernel _
+    (originalGlobalConormalIsCokernel gY gX i hi)
+
+end ArithCoh.Archimedean

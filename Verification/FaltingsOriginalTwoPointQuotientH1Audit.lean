@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibreOriginalTwoPointQuotientH1
+
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPointInsertionFiltration_total_H1_subsingleton

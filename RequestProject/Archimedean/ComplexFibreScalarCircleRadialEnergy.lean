@@ -1,8 +1,8 @@
 module
 
 public import RequestProject.Archimedean.ComplexFibreScalarCircleMass
-public import RequestProject.Archimedean.ComplexFibreSmoothScalarRealLaplacian
 public import RequestProject.Archimedean.WentworthLogPolarRadialEnergyIntegral
+public import RequestProject.Archimedean.ComplexFibreSmoothScalarRealPointwise
 
 set_option autoImplicit false
 

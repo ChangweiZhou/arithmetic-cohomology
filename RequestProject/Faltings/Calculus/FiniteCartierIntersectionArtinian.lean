@@ -1,8 +1,7 @@
 module
 
 public import RequestProject.Faltings.Calculus.FiniteCartierIntersection
-public import Mathlib.RingTheory.HopkinsLevitzki
-public import Mathlib.RingTheory.Length
+public import Mathlib
 
 /-!
 # Faltings 1984, §2: proper Cartier intersections have finite length
@@ -26,9 +25,11 @@ does not assert finite length on the invalid diagonal (f,f).
 -/
 
 set_option autoImplicit false
-@[expose] public noncomputable section
+@[expose] public section
+noncomputable section
 
 namespace ArithCoh.Faltings.Calculus
+
 open ArithCoh.Mumford.SurfaceCartierIntersection
 
 /-- Source §2 finiteness of an original two-Cartier intersection from
@@ -42,9 +43,7 @@ theorem finiteCartierIntersectionLength_ne_top_of_zeroDim
     finiteCartierIntersectionLength A f g ≠ ⊤ := by
   let I : Ideal A := intersectionIdeal A f g
   letI : Ring.KrullDimLE 0 (A ⧸ I) := hDim
-  haveI : IsNoetherianRing (A ⧸ I) :=
-    isNoetherianRing_of_surjective A (A ⧸ I) (Ideal.Quotient.mk I)
-      (Ideal.Quotient.mk_surjective)
+  haveI : IsNoetherianRing (A ⧸ I) := inferInstance
   haveI : IsArtinianRing (A ⧸ I) :=
     IsNoetherianRing.isArtinianRing_of_krullDimLE_zero
   have hQuotient : Function.Surjective

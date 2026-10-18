@@ -7,10 +7,10 @@ especially the middle geometric map, remain abstract in these proofs. -/
 
 @[expose] public section
 namespace ArithCoh.SerreLambda
-variable {R A A' P Q B B' : Type*} [CommRing R]
-  [AddCommGroup A] [Module R A] [AddCommGroup A'] [Module R A']
-  [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
-  [AddCommGroup B] [Module R B] [AddCommGroup B'] [Module R B']
+variable {R A A' P Q B B' : Type*} [CommSemiring R]
+  [AddCommMonoid A] [Module R A] [AddCommMonoid A'] [Module R A']
+  [AddCommMonoid P] [Module R P] [AddCommMonoid Q] [Module R Q]
+  [AddCommMonoid B] [Module R B] [AddCommMonoid B'] [Module R B']
 
 theorem linearEquivSandwich_source
     (r : A ≃ₗ[R] A') (a' : A' ≃ₗ[R] P) (a : A ≃ₗ[R] P)

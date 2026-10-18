@@ -11,18 +11,10 @@ run_cmd do
   let env ← getEnv
   if env.header.isModule then
     throwError "DRR_INSERTION_REQUIRES_PRIVATE_IMPORT_MODE"
-  let modules : Array Name := #[
-    `RequestProject.DRR.InsertionMaps.ExactRow,
-    `RequestProject.DRR.InsertionMaps.Tensor,
-    `RequestProject.DRR.InsertionMaps.TwoTerm,
-    `RequestProject.DRR.InsertionMaps.Naturality,
-    `RequestProject.DRR.InsertionMaps.BaseChange,
-    `RequestProject.DRR.InsertionMaps.Connecting,
-    `RequestProject.DRR.InsertionMaps.Filtration,
-    `RequestProject.DRR.InsertionMaps.FiltrationTwoTerm,
-    `RequestProject.DRR.InsertionMaps.SubmoduleFiltration,
-    `RequestProject.DRR.InsertionMaps.SubcomplexFiltration
-  ]
+  -- Every imported implementation module under `DRR.InsertionMaps`,
+  -- including the split `*Core` modules behind the public facades.
+  let modules : Array Name := env.allImportedModuleNames.filter fun m =>
+    (`RequestProject.DRR.InsertionMaps).isPrefixOf m
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let mut counts := Array.replicate modules.size 0
   let mut selected : Array Name := #[]
@@ -36,9 +28,9 @@ run_cmd do
           counts := counts.set! i (counts[i]! + 1)
           selected := selected.push name
   for i in [:modules.size] do
-    if counts[i]! == 0 then
-      throwError m!"DRR_INSERTION_EMPTY_MODULE {modules[i]!}"
     logInfo m!"DRR_INSERTION_MODULE {modules[i]!} {counts[i]!}"
+  if selected.isEmpty then
+    throwError "DRR_INSERTION_NO_DECLARATIONS"
   let traverse : Lean.CollectAxioms.M Unit := do
     for name in selected do
       Lean.CollectAxioms.collect name

@@ -1,0 +1,9 @@
+# Actual exterior continuation: checked geometric scope
+
+The original globally smooth real scalar fields harmonic on the geometric exterior form an actual real submodule. Their genuine probability-Haar circle traces define a real-linear relation. The proved compact-cap Green sign gives vertical uniqueness and norm contraction, so the inner-to-outer trace map is constructed as a continuous real-linear operator on its actual inner trace range. It agrees with the original outer trace and preserves the literal zero Fourier coefficient. Its unique extension to the closure of that range is still a norm-one contraction and preserves that coefficient.
+
+This is the inverse-direction restriction relevant to Wentworth 2008 Lemmas 3.3–3.4. It is not an everywhere-defined inward continuation. The real trace range is a subspace of complex circle L2; density in the real-valued subspace and subsequent complexification remain open. No arbitrary L2 exterior Dirichlet solvability, geometric full-domain DtN, jump determinant limit, or completed bosonization formula is asserted.
+
+The publication adds exactly 36 checked Wentworth source/audit files and 18 source-identical dependencies from verified Faltings commit e20e777df1ed7b621f1e1ac2bf989474201eba7b. The receipt has 45 source-matched checks, 64 standard-only recursive axiom reports and a 326-module exact source union. Previously accepted sources and their artifacts were reused unchanged. Lean 4.28.0, pinned Mathlib, one thread, 6500 MB and 180 seconds per source; no whole-repository build or hosted CI was requested.
+
+Next: actual disk-constrained energy minimization, exterior local weak harmonic regularity and real-boundary trace density, leading to the geometric operator identity in Proposition 3.5 and determinant limit in Corollary 3.6. The [paper roadmap](WENTWORTH_PAPER_CRITICAL_PATH_2026-10-11.md) gives all remaining branches through the main theorems.

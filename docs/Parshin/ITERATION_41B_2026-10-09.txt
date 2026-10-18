@@ -1,0 +1,70 @@
+Round 41b — Picard chi9 and fixed-field obstruction
+2026-10-09
+
+Identity and scope
+This round is named 41b at the user's request. It is distinct from
+IterationFortyOne (the earlier Gamma-integral benchmark). Source material is
+archived unchanged under docs/Parshin/sources/iteration41b with SHA256 hashes.
+The Python/JSON computations are provenance, never Lean proof oracles.
+
+New actual producers
+1. NodeChart: the substitution x=z^3 A, y=z^2 A, s=zv produces
+   z^6(A^3-A^2-v^6). The actual polynomial derivative at (A,v)=(1,0)
+   is one. For every prime and every p-adic v of norm <1, Hensel's
+   theorem produces the unique nearby branch A, proves A is a unit,
+   and proves the Jacobian has norm one. The tail coordinates satisfy
+   Y^3=X^2+1. Cleared tangent-coordinate identities derive the three
+   candidate differential coefficients; their regular ring expressions
+   invert only A, not z or v.
+2. ThreeAdicDiscriminant: for every integer t the actual integer
+   discriminant 256t^3-27 has 3-adic valuation 0, 3 or 4. For t=3u
+   the valuation is exactly 4 when u=1 mod 3 and 3 otherwise.
+   Exhaustive residue-ring proofs modulo 9 and 3 are kernel checked.
+   The scalar expression -3^9(256t^3-27)^2 has valuation 9, 15 or 17.
+3. Ramification: an integral smoothing order n=e k/6 implies 6 divides
+   e k. The least admissible index 6/gcd(6,k) divides every admissible
+   index and is itself admissible. The normalized different bound
+   follows from the actual divisibility and the separate input d>=e-1.
+4. SexticTwists: for any nonzero natural N whose prime-factorization
+   exponents outside a fixed finite S are multiples of six, construct
+   N=m z^6, with nonzero m,z and m in an explicitly defined finite set.
+   This decomposition is proved, not packaged as a requested hypothesis.
+5. ModularBudget: the proposed discriminant-square/frame-nine expression
+   is invariant under the actual weighted coordinate scaling. Its local
+   factorization after s^6 collision gives order three. Compactness of
+   a continuous nonvanishing norm gives bounded logarithms. Explicit
+   chi9 and same-model Noether hypotheses give the defect identity and
+   bounded-error estimate.
+
+What is still conditional or absent
+The node chart is not a globally glued stable curve. The p-adic branch is
+pointwise, not an analytic family or a scheme-level etale isomorphism.
+No regular relative-dualizing sheaf or global differential basis is
+constructed. Thus the stable-node thickness and the Hodge-frame comparison
+are not yet geometric conclusions of this round.
+
+The scalar plane-discriminant expression is not identified here with an
+actual ternary resultant. The expression is not identified here with a
+geometric chi9 section. Its divisor, integral normalization, metric descent
+and global arithmetic degree comparisons remain external. The integer
+3-adic census does not itself prove a result for every parameter in Z_3,
+or construct the compact stable-moduli classifying map or its metrics.
+
+The finite-twist producer is elementary and unconditional on its stated
+factorization inputs. The final finite-parameter consumer explicitly requires
+finiteness of each twist fiber. No smooth projective genus-four twist model,
+Riemann--Hurwitz realization or Faltings theorem is constructed. Consequently
+we do not claim unconditional fixed-number-field finiteness or a completed
+Parshin/BMY inequality. No new structure simply assumes the geometric result.
+
+Validation
+PASS: focused Lake build completed successfully (3,119 jobs). All 52
+declarations across five producer modules passed the recursive kernel audit;
+only propext, Quot.sound and Classical.choice occur. The nine-file local
+source closure and all frozen input/config/compiler hashes stayed unchanged.
+No forbidden proof tokens were found. Receipts are recorded in
+../GENUS3_ITERATION41B_2026-10-09.focused-check.txt and its verification JSON.
+The gate freezes the entire local import closure, archived inputs, build
+configuration and compiler/wrapper hashes, and checks forbidden proof tokens.
+No full-repository rebuild was undertaken for this round. Peer work was
+preserved on the existing shared branch.

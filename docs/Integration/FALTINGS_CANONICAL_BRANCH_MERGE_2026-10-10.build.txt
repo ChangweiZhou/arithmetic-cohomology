@@ -1,0 +1,402 @@
+⚠ [2484/2588] Replayed RequestProject.ClosedImmersion.CoherenceDescent
+warning: RequestProject/ClosedImmersion/CoherenceDescent.lean:40:0: automatically included section variable(s) unused in theorem `SheafOfModules.IsFinitePresentation.of_coversTop`:
+  [HasBinaryProducts C]
+  [HasPullbacks C]
+  [HasSheafify J AddCommGrpCat]
+  [J.WEqualsLocallyBijective AddCommGrpCat]
+  [J.HasSheafCompose (forget₂ RingCat AddCommGrpCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [HasBinaryProducts
+  C] [HasPullbacks
+  C] [HasSheafify J
+  AddCommGrpCat] [J.WEqualsLocallyBijective
+  AddCommGrpCat] [J.HasSheafCompose (forget₂ RingCat AddCommGrpCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8052/8192] Replayed RequestProject.Archimedean.PolynomialDerivative
+warning: RequestProject/Archimedean/PolynomialDerivative.lean:41:32: This simp argument is unused:
+  pderiv_C
+
+Hint: Omit it from the simp argument list.
+  simp [polynomialFDeriv_apply,̵ ̵p̵d̵e̵r̵i̵v̵_̵C̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Archimedean/PolynomialDerivative.lean:97:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.polynomialMapFDeriv_apply`:
+  [Fintype σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Archimedean/PolynomialDerivative.lean:109:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.polynomialMapFDeriv_single`:
+  [Fintype σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8053/8192] Replayed RequestProject.Archimedean.PolynomialJacobian
+warning: RequestProject/Archimedean/PolynomialJacobian.lean:39:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.coordinateInclusion_single`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Archimedean/PolynomialJacobian.lean:54:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.eval_presentationPolynomial`:
+  [Fintype ι]
+  [Fintype σ]
+  [DecidableEq ι]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype σ] [DecidableEq ι] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Archimedean/PolynomialJacobian.lean:75:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.hasFDerivAt_presentationEquations`:
+  [DecidableEq ι]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8054/8192] Replayed RequestProject.Archimedean.PresentationComplement
+warning: RequestProject/Archimedean/PresentationComplement.lean:41:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.presentationIndexEquiv_inl`:
+  [Fintype ι]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Archimedean/PresentationComplement.lean:45:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.presentationIndexEquiv_inr`:
+  [Fintype ι]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Archimedean/PresentationComplement.lean:55:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.presentationCoordinateSplit_fst`:
+  [Fintype ι]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Archimedean/PresentationComplement.lean:60:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.presentationCoordinateSplit_snd`:
+  [Fintype ι]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Archimedean/PresentationComplement.lean:65:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.presentationCoordinateSplit_symm_complement`:
+  [Fintype ι]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Archimedean/PresentationComplement.lean:72:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.presentationCoordinateSplit_symm_selected`:
+  [Fintype ι]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Archimedean/PresentationComplement.lean:78:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.coordinateInclusion_apply_selected`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Archimedean/PresentationComplement.lean:84:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.coordinateInclusion_apply_complement`:
+  [Fintype ι]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Archimedean/PresentationComplement.lean:89:29: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [coordinateInclusion, P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hi, Ne.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Archimedean/PresentationComplement.lean:104:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.presentationComplement_card`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8055/8192] Replayed RequestProject.Archimedean.PolynomialComplementImplicit
+warning: RequestProject/Archimedean/PolynomialComplementImplicit.lean:30:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.presentationPolynomials_complex`:
+  [Fintype ι]
+  [Fintype σ]
+  [DecidableEq ι]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype σ] [DecidableEq ι] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Archimedean/PolynomialComplementImplicit.lean:56:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.contDiff_presentationComplementFamily`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Archimedean/PolynomialComplementImplicit.lean:105:25: This simp argument is unused:
+  add_comm
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵a̵d̵d̵_̵c̵o̵m̵m̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Archimedean/PolynomialComplementImplicit.lean:132:38: This simp argument is unused:
+  add_comm
+
+Hint: Omit it from the simp argument list.
+  simp [presentationComplementFamily,̵ ̵a̵d̵d̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8056/8192] Replayed RequestProject.Archimedean.ImplicitZeroSliceChart
+warning: RequestProject/Archimedean/ImplicitZeroSliceChart.lean:85:4: 'change (e (implicitZeroSliceInverse e z0 u).val).1 = u' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8068/8192] Replayed RequestProject.Archimedean.ChartForms
+warning: RequestProject/Archimedean/ChartForms.lean:73:16: This simp argument is unused:
+  map_mul
+
+Hint: Omit it from the simp argument list.
+  simp [form01,̵ ̵m̵a̵p̵_̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8087/8192] Replayed RequestProject.Archimedean.AntiComplexTwoFormVanishing
+warning: RequestProject/Archimedean/AntiComplexTwoFormVanishing.lean:106:16: This simp argument is unused:
+  map_mul
+
+Hint: Omit it from the simp argument list.
+  simp [form01,̵ ̵m̵a̵p̵_̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Archimedean/AntiComplexTwoFormVanishing.lean:106:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8113/8355] Replayed RequestProject.ProjectiveTwists.CoordinateRatios
+warning: RequestProject/ProjectiveTwists/CoordinateRatios.lean:53:35: unused variable `hk`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8122/8355] Replayed RequestProject.Archimedean.AlgebraicFibres
+warning: RequestProject/Archimedean/AlgebraicFibres.lean:69:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.complexArithmeticBaseMap_eq_spec`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8136/8355] Replayed RequestProject.Archimedean.ProjectiveCoordinateGeneration
+warning: RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean:64:13: This simp argument is unused:
+  SubmonoidClass.coe_finset_prod
+
+Hint: Omit it from the simp argument list.
+  simp only [̵S̵u̵b̵m̵o̵n̵o̵i̵d̵C̵l̵a̵s̵s̵.̵c̵o̵e̵_̵f̵i̵n̵s̵e̵t̵_̵p̵r̵o̵d̵,̵ ̵S̵u̵b̵m̵o̵n̵o̵i̵d̵C̵l̵a̵s̵s̵.̵c̵o̵e̵_̵p̵o̵w̵,̵[̲S̲u̲b̲m̲o̲n̲o̲i̲d̲C̲l̲a̲s̲s̲.̲c̲o̲e̲_̲p̲o̲w̲,̲ pow_one, Finset.prod_pow_eq_pow_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8154/8355] Replayed RequestProject.Archimedean.ComplexFibreSmoothAreaDensity
+warning: RequestProject/Archimedean/ComplexFibreSmoothAreaDensity.lean:165:20: unused variable `z`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/Archimedean/ComplexFibreSmoothAreaDensity.lean:166:24: unused variable `z`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8195/8355] Replayed RequestProject.Archimedean.ComplexFibreHolomorphicLineSheaf
+warning: RequestProject/Archimedean/ComplexFibreHolomorphicLineSheaf.lean:426:6: 'change
+  ComplexFibreLineZeroHolomorphic C σ hSmooth L
+    ((complexFibreOpenLineZeroTopEquiv C σ hSmooth L)
+      ((complexFibreOpenLineZeroTopEquiv C σ hSmooth L).symm f.val))' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8198/8355] Replayed RequestProject.Archimedean.ChartCauchySquareBoundary
+warning: RequestProject/Archimedean/ChartCauchySquareBoundary.lean:80:15: This simp argument is unused:
+  ← Complex.ofReal_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [← C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵p̵o̵w̵,̵ ̵←̵ ̵Complex.ofReal_add, ← Complex.ofReal_inv, ← Complex.ofReal_mul, Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲Complex.ofReal_im]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Archimedean/ChartCauchySquareBoundary.lean:80:59: This simp argument is unused:
+  ← Complex.ofReal_inv
+
+Hint: Omit it from the simp argument list.
+  simp only [← Complex.ofReal_pow, ← Complex.ofReal_add, ← C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵i̵n̵v̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵←̵ ̵Complex.ofReal_mul, Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲Complex.ofReal_im]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Archimedean/ChartCauchySquareBoundary.lean:81:28: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  simp only [← Complex.ofReal_pow, ← Complex.ofReal_add, ← Complex.ofReal_inv,
+        ← Complex.ofReal_mul, Complex.ofReal_r̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Archimedean/ChartCauchySquareBoundary.lean:81:47: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  simp only [← Complex.ofReal_pow, ← Complex.ofReal_add, ← Complex.ofReal_inv,
+        ← Complex.ofReal_mul, Complex.ofReal_re,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵i̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8202/8355] Replayed RequestProject.Archimedean.ChartCauchySquareLimit
+warning: RequestProject/Archimedean/ChartCauchySquareLimit.lean:23:6: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [add_re, ofReal_re, mul_re, I_re, mul_zero, ofReal_im, I_im,
+  ̵  ̵ ̵ ̵ ̵ ̵z̵e̵r̵o̵_̵m̵u̵l̵,̵ ̵sub_zero, add_zero,
+  ̲  ̲ ̲ ̲ ̲ ̲add_im, mul_im, mul_one, zero_add] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Archimedean/ChartCauchySquareLimit.lean:81:48: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Archimedean/ChartCauchySquareLimit.lean:81:48: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RequestProject/Archimedean/ChartCauchySquareLimit.lean:81:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8203/8355] Replayed RequestProject.Archimedean.ChartCauchyFundamentalIdentity
+warning: RequestProject/Archimedean/ChartCauchyFundamentalIdentity.lean:42:56: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8229/8355] Replayed RequestProject.Archimedean.ChartDpartialEnergy
+warning: RequestProject/Archimedean/ChartDpartialEnergy.lean:30:8: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  simp [̵C̵o̵m̵p̵l̵e̵x̵.̵s̵t̵a̵r̵_̵d̵e̵f̵,̵ ̵m̵a̵p̵_̵m̵u̵l̵,̵[̲m̲a̲p̲_̲m̲u̲l̲,̲ map_add, map_inv₀, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Archimedean/ChartDpartialEnergy.lean:30:26: This simp argument is unused:
+  map_mul
+
+Hint: Omit it from the simp argument list.
+  simp [Complex.star_def, map_m̵u̵l̵,̵ ̵m̵ap̵_̵a̵dd, map_inv₀, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Archimedean/ChartDpartialEnergy.lean:30:35: This simp argument is unused:
+  map_add
+
+Hint: Omit it from the simp argument list.
+  simp [Complex.star_def, map_mul, map_a̵d̵d̵,̵ ̵m̵a̵p̵_̵inv₀, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Archimedean/ChartDpartialEnergy.lean:30:44: This simp argument is unused:
+  map_inv₀
+
+Hint: Omit it from the simp argument list.
+  simp [Complex.star_def, map_mul, map_add, m̵a̵p̵_̵i̵n̵v̵₀̵,̵ ̵sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8231/8355] Replayed RequestProject.Archimedean.ChartWeightedAdjointEnergy
+warning: RequestProject/Archimedean/ChartWeightedAdjointEnergy.lean:86:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RequestProject/Archimedean/ChartWeightedAdjointEnergy.lean:178:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8235/8355] Replayed RequestProject.Archimedean.ChartDbarWeakCommutation
+warning: RequestProject/Archimedean/ChartDbarWeakCommutation.lean:34:43: This simp argument is unused:
+  star_star
+
+Hint: Omit it from the simp argument list.
+  simp only [star_neg, star_mul, star_sub, s̵t̵a̵r̵_̵s̵t̵a̵r̵,̵ ̵map_inv₀,
+  ̵  ̵ ̵ ̵Complex.star_def, Complex.conj_ofNat,
+  ̲  ̲ ̲ ̲Complex.conj_I,
+  ̵  ̵ ̵ ̵localDbar, dbarCoefficient_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RequestProject/Archimedean/ChartDbarWeakCommutation.lean:65:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8245/8355] Replayed RequestProject.Archimedean.ChartWeakDbarDivision
+warning: RequestProject/Archimedean/ChartWeakDbarDivision.lean:120:13: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵u̵l̵_̵z̵e̵r̵o̵,̵ ̵z̵e̵r̵o̵_̵m̵u̵l̵,̵[̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ integral_zero] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8248/8355] Replayed RequestProject.Archimedean.Imported.EllipticPDE.CompactFiniteDimension
+warning: RequestProject/Archimedean/Imported/EllipticPDE/CompactFiniteDimension.lean:47:0: automatically included section variable(s) unused in theorem `ContinuousLinearMap.finite_dimensional_eigenspace`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: RequestProject/Archimedean/Imported/EllipticPDE/CompactFiniteDimension.lean:56:15: This simp argument is unused:
+  Module.End.mem_eigenspace_iff
+
+Hint: Omit it from the simp argument list.
+  simp [S, M̵o̵d̵u̵l̵e̵.̵E̵n̵d̵.̵m̵e̵m̵_̵e̵i̵g̵e̵n̵s̵p̵a̵c̵e̵_̵i̵f̵f̵,̵ ̵LinearMap.mem_ker, ContinuousLinearMap.one_def, sub_eq_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8254/8355] Replayed RequestProject.ClosedImmersion.RestrictionPushforward
+warning: RequestProject/ClosedImmersion/RestrictionPushforward.lean:29:52: This simp argument is unused:
+  CommRingCat.id_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [Scheme.Opens.ι_appIso, Iso.refl_inv,̵ ̵C̵o̵m̵m̵R̵i̵n̵g̵C̵a̵t̵.̵i̵d̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8268/8355] Replayed RequestProject.ClosedImmersion.DerivedAdjunction
+warning: RequestProject/ClosedImmersion/DerivedAdjunction.lean:40:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: RequestProject/ClosedImmersion/DerivedAdjunction.lean:44:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8333/8355] Replayed RequestProject.RelativeCanonical.DeterminantLocalFrame
+warning: RequestProject/RelativeCanonical/DeterminantLocalFrame.lean:21:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8355/8355] Built RequestProject.Archimedean.ComplexFibreOmegaH0PointEvaluation (39s)
+warning: RequestProject/Archimedean/ComplexFibreOmegaH0PointEvaluation.lean:53:14: declaration uses `sorry`
+warning: RequestProject/Archimedean/ComplexFibreOmegaH0PointEvaluation.lean:60:15: declaration uses `sorry`
+warning: RequestProject/Archimedean/ComplexFibreOmegaH0PointEvaluation.lean:49:18: declaration uses `sorry`
+warning: RequestProject/Archimedean/ComplexFibreOmegaH0PointEvaluation.lean:71:18: declaration uses `sorry`
+warning: RequestProject/Archimedean/ComplexFibreOmegaH0PointEvaluation.lean:72:13: unused variable `b`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/Archimedean/ComplexFibreOmegaH0PointEvaluation.lean:73:5: unused variable `i`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/Archimedean/ComplexFibreOmegaH0PointEvaluation.lean:73:49: unused variable `z`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/Archimedean/ComplexFibreOmegaH0PointEvaluation.lean:74:5: unused variable `j`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/Archimedean/ComplexFibreOmegaH0PointEvaluation.lean:79:8: declaration uses `sorry`
+warning: RequestProject/Archimedean/ComplexFibreOmegaH0PointEvaluation.lean:80:13: unused variable `b`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/Archimedean/ComplexFibreOmegaH0PointEvaluation.lean:81:5: unused variable `i`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/Archimedean/ComplexFibreOmegaH0PointEvaluation.lean:81:49: unused variable `z`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RequestProject/Archimedean/ComplexFibreOmegaH0PointEvaluation.lean:83:2: 'unfold complexFibreOmegaH0DiagonalDensity' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Archimedean/ComplexFibreOmegaH0PointEvaluation.lean:84:2: 'exact div_nonneg (Finset.sum_nonneg (fun _ _ => Complex.normSq_nonneg _)) (Nat.cast_nonneg _)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RequestProject/Archimedean/ComplexFibreOmegaH0PointEvaluation.lean:84:2: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Build completed successfully (8355 jobs).

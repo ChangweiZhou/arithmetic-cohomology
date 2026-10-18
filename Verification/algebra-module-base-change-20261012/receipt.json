@@ -1,0 +1,89 @@
+{
+  "status": "Accepted actual scalar-extension carrier",
+  "session": 31196,
+  "terminal_exit_code": 0,
+  "captured_at_utc": "2026-10-12T14:07:19.898886+00:00",
+  "source_sha256": {
+    "RequestProject/Mumford/AlgebraModuleBaseChange.lean": "37357c7fdfbb3a1a7e8472a55eaa82a501cba31659d50a7322eb92f619d268c2",
+    "RequestProject/Mumford/AlgebraModuleBaseChangeAudit.lean": "4ab6dd543986cbe51eb5c946166cf6f65b8fba10f4ab394d781689846d303ffa"
+  },
+  "successful_source_invocations": [
+    {
+      "started_at_utc": "2026-10-12T14:03:36.603986+00:00",
+      "finished_at_utc": "2026-10-12T14:03:47.707435+00:00",
+      "cwd": "/workspace/shared/mumford-recovery-20261012T0227",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/AlgebraModuleBaseChange.lean",
+        "-o",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/AlgebraModuleBaseChange.olean",
+        "-i",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/AlgebraModuleBaseChange.ilean",
+        "-c",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/AlgebraModuleBaseChange.c",
+        "--setup",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/AlgebraModuleBaseChange.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/AlgebraModuleBaseChange.lean": "37357c7fdfbb3a1a7e8472a55eaa82a501cba31659d50a7322eb92f619d268c2"
+      },
+      "source_unchanged": true,
+      "seconds": 11.103,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 3992160,
+        "VmSize": 3927676,
+        "VmHWM": 1193964,
+        "VmRSS": 1193964
+      },
+      "peak_child_rss_kb": 1195352
+    },
+    {
+      "started_at_utc": "2026-10-12T14:03:51.024912+00:00",
+      "finished_at_utc": "2026-10-12T14:03:55.031343+00:00",
+      "cwd": "/workspace/shared/mumford-recovery-20261012T0227",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "RequestProject/Mumford/AlgebraModuleBaseChangeAudit.lean",
+        "--setup",
+        "verification/algebra-module-base-change-20261012/audit-02.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/AlgebraModuleBaseChangeAudit.lean": "4ab6dd543986cbe51eb5c946166cf6f65b8fba10f4ab394d781689846d303ffa"
+      },
+      "source_unchanged": true,
+      "seconds": 4.006,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4144844,
+        "VmSize": 4144844,
+        "VmHWM": 2102636,
+        "VmRSS": 2102636
+      },
+      "peak_child_rss_kb": 2106428
+    }
+  ],
+  "own_header_setup_sha256": "be342bb19429a66726e6b7dd1b18fe73122294a58944d0a32be04a383b230092",
+  "setup_protocol": "Genuine Lake --no-cache --no-build setup-file for the exact audit; full setup preserved locally and regenerate from source/header plus pinned configs",
+  "audit_reports": 4,
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "evidence_sha256": {
+    "producer-02.log": "3b9eadf1725d8ba5b0f96d6d2a9c390dc07a03f427f959c670b584b76d847946",
+    "producer-02.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "audit-02.log": "bb7f2d7025ca810628d61d111c9a1675f7f431cd570a40320223a77a6ea01b31",
+    "audit-02.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "audit-02.setup-summary.json": "f6a5bfba51d11c90abb5b9651b4e9748bf30e143575b6f4cc6f0e9a9f5ae832b",
+    "source-binding-02.json": "1a8c9cd76b44906662782abfacf99a107b639026ccefb57f4ea1992f645b7d68"
+  },
+  "remaining": "Actual full finite norm-square base-change diagram, global integral descent, original divisor H0 attachment and global Mumford section remain open"
+}

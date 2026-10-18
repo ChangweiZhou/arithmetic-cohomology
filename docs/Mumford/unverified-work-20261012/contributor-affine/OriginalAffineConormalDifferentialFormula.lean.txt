@@ -1,0 +1,91 @@
+import RequestProject.Archimedean.OriginalAffineConormalUnitValues
+import RequestProject.Archimedean.OriginalAffineDifferentialUnitValues
+import RequestProject.Archimedean.OriginalAffineConormalDifferentialModule
+
+/-! The genuine geometric conormal differential has the literal cotangent
+complex formula for the original affine structural surjection. -/
+
+noncomputable section
+open AlgebraicGeometry CategoryTheory
+open scoped TensorProduct
+namespace ArithCoh.Archimedean
+variable {k : Type} [CommRing k] {X Y : Scheme}
+  (gY : Y ⟶ Spec (CommRingCat.of k))
+  (gX : X ⟶ Spec (CommRingCat.of k)) (i : X ⟶ Y)
+  (hi : i ≫ gY = gX) [IsClosedImmersion i]
+  (U : Y.Opens) (hU : IsAffineOpen U)
+
+theorem originalAffineConormalDifferentialModule_mk
+    (a : RingHom.ker (i.app U).hom) :
+    letI := gY.sectionsAlgebra U
+    letI := gX.sectionsAlgebra (i ⁻¹ᵁ U)
+    let P := originalClosedImmersionAffineExtension gY gX i hi U hU
+    originalAffineConormalDifferentialModule gY gX i hi U hU
+      (Algebra.Extension.Cotangent.mk a) =
+      (1 : Γ(X, i ⁻¹ᵁ U)) ⊗ₜ[P.Ring]
+        KaehlerDifferential.D k P.Ring (a.val : P.Ring) := by
+  letI := gY.sectionsAlgebra U
+  letI := gX.sectionsAlgebra (i ⁻¹ᵁ U)
+  let P := originalClosedImmersionAffineExtension gY gX i hi U hU
+  let d := originalAffineConormalDifferentialModule gY gX i hi U hU
+  let e := originalClosedConormalAffineCotangentIso gY gX i hi U hU
+  let eΩ := originalClosedAffineCotangentSpaceIso gY gX i hi U hU
+  let δ := (Scheme.Modules.restrictFunctor (hU.preimage i).fromSpec).map
+    (originalConormalDifferential gY i)
+  have hm : e.hom ≫ (tilde.functor Γ(X, i ⁻¹ᵁ U)).map d = δ ≫ eΩ.hom := by
+    dsimp only [d, e, eΩ, δ]
+    rw [originalAffineConormalDifferentialModule_map]
+    simp only [← Category.assoc, Iso.hom_inv_id, Category.id_comp]
+  let s := originalAffinePullbackUnitSection i U hU
+    (ArithCoh.RelativeCanonical.immersionIdealSheaf i)
+    ((originalIdealSectionsIso i U).inv a)
+  have hv := congrArg (fun f => (Scheme.Modules.Hom.app f ⊤) s) hm
+  simp only [Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply] at hv
+  dsimp only [s, e, eΩ, δ] at hv
+  have hu := originalClosedConormalAffineCotangentIso_unit_section gY gX i hi U hU a
+  have hd := originalAffineConormalDifferential_unitSection
+    (i := i) (U := U) (hU := hU) (gY := gY) a
+  dsimp only [AnthropicKaehlerPullback.OmegaPull.dK,
+    CommRingCat.KaehlerDifferential.d, CommRingCat.KaehlerDifferential.D,
+    ModuleCat.Derivation.d, ModuleCat.Derivation.mk] at hd
+  have ha := originalClosedAffineCotangentSpaceIso_differential_unit_section
+    gY gX i hi U hU a.val
+  have hleft := congrArg
+    (fun x => ((tilde.functor Γ(X, i ⁻¹ᵁ U)).map d).app ⊤ x) hu
+  have hright := congrArg
+    (fun x => (originalClosedAffineCotangentSpaceIso gY gX i hi U hU).hom.app ⊤ x) hd
+  have hn := affineTilde_map_unit_section (B := Γ(X, i ⁻¹ᵁ U)) d
+    (Algebra.Extension.Cotangent.mk a)
+  have hr := hright.trans ha
+  have hc := hleft.symm.trans (hv.trans hr)
+  have hresult := hn.symm.trans hc
+  apply (tilde.isoTop (R := Γ(X, i ⁻¹ᵁ U))
+    (ModuleCat.of Γ(X, i ⁻¹ᵁ U) P.CotangentSpace)).toLinearEquiv.injective
+  exact hresult
+
+theorem originalAffineConormalDifferentialModule_eq_cotangentComplex :
+    letI := gY.sectionsAlgebra U
+    letI := gX.sectionsAlgebra (i ⁻¹ᵁ U)
+    originalAffineConormalDifferentialModule gY gX i hi U hU =
+      ModuleCat.ofHom
+        (originalClosedImmersionAffineExtension gY gX i hi U hU).cotangentComplex := by
+  letI := gY.sectionsAlgebra U
+  letI := gX.sectionsAlgebra (i ⁻¹ᵁ U)
+  apply ModuleCat.hom_ext
+  apply LinearMap.ext
+  intro x
+  obtain ⟨a, rfl⟩ := Algebra.Extension.Cotangent.mk_surjective x
+  exact (originalAffineConormalDifferentialModule_mk gY gX i hi U hU a).trans
+    ((originalClosedImmersionAffineExtension gY gX i hi U hU).cotangentComplex_mk a).symm
+
+theorem originalAffineConormalDifferentialModule_exact_toKaehler :
+    letI := gY.sectionsAlgebra U
+    letI := gX.sectionsAlgebra (i ⁻¹ᵁ U)
+    Function.Exact (originalAffineConormalDifferentialModule gY gX i hi U hU)
+      (originalClosedImmersionAffineExtension gY gX i hi U hU).toKaehler := by
+  letI := gY.sectionsAlgebra U
+  letI := gX.sectionsAlgebra (i ⁻¹ᵁ U)
+  rw [originalAffineConormalDifferentialModule_eq_cotangentComplex]
+  exact (originalClosedImmersionAffineExtension gY gX i hi U hU).exact_cotangentComplex_toKaehler
+
+end ArithCoh.Archimedean

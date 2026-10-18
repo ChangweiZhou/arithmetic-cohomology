@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardSpinPhysicalOddHilbertBasis
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalOddFourierIndex_injective
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalOddFourierBasis_orthonormal
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalOddFourierBasis_orthogonal_eq_bot
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalOddHilbertBasis
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalOddHilbertBasis_apply

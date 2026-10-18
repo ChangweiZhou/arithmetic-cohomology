@@ -1,14 +1,6 @@
 import RequestProject.DRR.Divisor.CurveInsertionMaps
 import RequestProject.DRR.InsertionMaps.BaseChange
 import Mathlib.Analysis.Normed.Field.Basic
-import Lean.LibrarySuggestions.Basic
-
--- Lean 4.28 suggestion-index export times out on this geometric theorem's
--- type. Exclude only its retrieval metadata; kernel checking is unchanged.
-run_cmd Lean.modifyEnv fun env =>
-  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "arithmeticInsertion_fieldExtension_tmul"
-
-set_option maxHeartbeats 8000000
 
 /-!
 # Faltings 1984, Theorem 1(iii): actual determinant-insertion scalar defect

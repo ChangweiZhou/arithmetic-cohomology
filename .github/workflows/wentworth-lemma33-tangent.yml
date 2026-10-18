@@ -1,0 +1,28 @@
+name: Wentworth 3.3 Green energy tangent
+on:
+  push:
+    branches: [codex/wentworth-branch]
+    paths:
+      - 'RequestProject/Archimedean/WentworthLemma33EnergyTangent*.lean'
+      - '.github/workflows/wentworth-lemma33-tangent.yml'
+      - 'lean-toolchain'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the Green tangent bound and recursive axioms
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.WentworthLemma33EnergyTangentAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

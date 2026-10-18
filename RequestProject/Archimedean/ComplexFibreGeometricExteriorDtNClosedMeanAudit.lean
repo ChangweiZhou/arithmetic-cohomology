@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNClosedMean
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRealOperator_closure_normal_mean_zero
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRealOperator_closure_shift_coeff_zero

@@ -1,0 +1,44 @@
+import RequestProject.Archimedean.ComplexFibreMultiplicativeGreen
+import RequestProject.Archimedean.ComplexFibreOriginalOffPoleTrivialization
+import RequestProject.RelativeCanonical.GeometricFibreWeightedHermitian
+
+/-! The original Green function gives the intrinsic off-pole Hermitian norm
+on the original ideal point fibre. The scalar trivialization is the actual
+ideal inclusion, proved bijective by the original curve geometry. -/
+noncomputable section
+set_option autoImplicit false
+open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
+open ArithCoh.Curves ArithCoh.RelativeCanonical
+namespace ArithCoh.Archimedean
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+local instance offPoleGreenHermitianPointTopology :
+    TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth
+    (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
+  (p q : ComplexRationalPoint C σ) (hne : q ≠ p)
+
+/-- The original point-pullback carrier has a Hermitian structure with the
+literal constructed global Green denominator. Its positivity is proved. -/
+def complexFibreOffPoleGreenHermitianCore :
+    InnerProductSpace.Core ℂ (GeometricComplexPointFibre p.val.ker.toModules q.val) :=
+  geometricFibreWeightedHermitianCore p.val.ker.toModules q.val
+    (complexFibreOriginalOffPoleTrivialization C σ hSmooth p q hne)
+    (complexFibreMultiplicativeGreen C σ hSmooth P A hConnected p q)
+    (complexFibreMultiplicativeGreen_pos C σ hSmooth P A hConnected p q hne)
+
+/-- The norm is the absolute value of the original ideal inclusion divided by
+the actual global Green function. No chart coefficient is supplied. -/
+theorem complexFibreOffPoleGreenHermitianCore_norm
+    (v : GeometricComplexPointFibre p.val.ker.toModules q.val) :
+    letI := complexFibreOffPoleGreenHermitianCore C σ hSmooth P A hConnected p q hne
+    letI : NormedAddCommGroup (GeometricComplexPointFibre p.val.ker.toModules q.val) :=
+      InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℂ)
+    ‖v‖ = ‖cartierGeometricPointInclusion p.val.ker q.val v‖ /
+      complexFibreMultiplicativeGreen C σ hSmooth P A hConnected p q := by
+  exact geometricFibreWeightedHermitianCore_norm _ _ _ _ _ v
+
+end ArithCoh.Archimedean

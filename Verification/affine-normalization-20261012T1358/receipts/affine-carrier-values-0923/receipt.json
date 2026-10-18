@@ -1,0 +1,83 @@
+{
+  "started_utc": "2026-10-12T09:27:22.750055+00:00",
+  "captured_utc": "2026-10-12T09:27:50.543436+00:00",
+  "results": [
+    {
+      "source": "RequestProject/Archimedean/OriginalAffineCoordinateCarrierComparison.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "Verification/OriginalAffineCoordinateValuesAudit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    }
+  ],
+  "compiler_rows": [
+    {
+      "started_at_utc": "2026-10-12T09:27:28.609880+00:00",
+      "finished_at_utc": "2026-10-12T09:27:34.820417+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineCoordinateCarrierComparison.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineCoordinateCarrierComparison.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineCoordinateCarrierComparison.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineCoordinateCarrierComparison.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineCoordinateCarrierComparison.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineCoordinateCarrierComparison.lean": "7c94735daaae7f9dedb577fabb52bbff6fd397ceea0f843a8d673d97ee18529b"
+      },
+      "source_unchanged": true,
+      "seconds": 6.21,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5643220,
+        "VmSize": 5643220,
+        "VmHWM": 3333332,
+        "VmRSS": 3333332
+      },
+      "peak_child_rss_kb": 3332812
+    },
+    {
+      "started_at_utc": "2026-10-12T09:27:39.551842+00:00",
+      "finished_at_utc": "2026-10-12T09:27:50.460197+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/OriginalAffineCoordinateValuesAudit.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/affine-carrier-values-0923/coordinate-values-audit.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/OriginalAffineCoordinateValuesAudit.lean": "6597b8d22bace647636f88d2015e86cf848c74052c0a64f3f5e20fee987a13cc"
+      },
+      "source_unchanged": true,
+      "seconds": 10.908,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5421740,
+        "VmSize": 5421740,
+        "VmHWM": 3324412,
+        "VmRSS": 3324412
+      },
+      "peak_child_rss_kb": 3324036
+    }
+  ],
+  "carrier_producer_passed": true,
+  "audit_passed": true
+}

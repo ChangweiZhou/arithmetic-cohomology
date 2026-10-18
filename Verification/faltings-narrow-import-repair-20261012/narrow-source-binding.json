@@ -1,0 +1,344 @@
+{
+  "root": "RequestProject.Archimedean.ComplexFibrePrincipalKaehlerBasis",
+  "changed_source": "RequestProject.Geometry.TwoChartGluing",
+  "changed_sha256": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9",
+  "preserved_mathematics": true,
+  "project_closure_size": 51,
+  "necessarily_recompiled_changed_descendants": [
+    "RequestProject.Geometry.TwoChartGluing",
+    "RequestProject.Geometry.TwoChartMorphisms",
+    "RequestProject.Geometry.TwoChartCharts",
+    "RequestProject.ProjectiveTwists.FiniteChartGluing",
+    "RequestProject.ProjectiveTwists.CoordinateRatios",
+    "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+    "RequestProject.ProjectiveTwists.CoordinateOverlap",
+    "RequestProject.ProjectiveTwists.FiniteChartTrivial",
+    "RequestProject.ProjectiveTwists.PNTwist",
+    "RequestProject.RelativeCanonical.PullbackLocalFrames",
+    "RequestProject.Archimedean.AlgebraicFibres",
+    "RequestProject.Archimedean.ComplexFibreAffinePoints",
+    "RequestProject.Archimedean.ComplexFibreSmoothPresentation",
+    "RequestProject.Archimedean.ComplexFibreLocalChart",
+    "RequestProject.Archimedean.ComplexFibreRegularChart",
+    "RequestProject.Archimedean.ComplexFibreChosenChart",
+    "RequestProject.Archimedean.ComplexFibreChartKaehlerEvaluation",
+    "RequestProject.Archimedean.ComplexFibrePrincipalChartKaehlerEvaluation",
+    "RequestProject.Archimedean.ComplexFibrePrincipalKaehlerBasis"
+  ],
+  "source_binding": {
+    "RequestProject.Archimedean.ComplexFibrePrincipalKaehlerBasis": {
+      "sha256": "5b2c37a99b18ead4f7d8f99cb290b7256271cc27d43cbaeb82427b8f2cb3fb0a",
+      "deps": [
+        "RequestProject.Archimedean.ComplexFibrePrincipalChartKaehlerEvaluation",
+        "RequestProject.Reuse.AnthropicKaehlerSmoothBasis"
+      ]
+    },
+    "RequestProject.Archimedean.ComplexFibrePrincipalChartKaehlerEvaluation": {
+      "sha256": "c4e639b4a12332eb007998af6bb811675d5b9a7ad42069d5ee5ebf24606c8b73",
+      "deps": [
+        "RequestProject.Archimedean.ComplexFibreChartKaehlerEvaluation",
+        "RequestProject.Archimedean.PrincipalChartAnalytic"
+      ]
+    },
+    "RequestProject.Archimedean.ComplexFibreChartKaehlerEvaluation": {
+      "sha256": "5de4be7ff5271445858b38322d04f2523ad6053039b8dca26683b3d57f9200ed",
+      "deps": [
+        "RequestProject.Archimedean.ComplexFibreChosenChart"
+      ]
+    },
+    "RequestProject.Archimedean.ComplexFibreChosenChart": {
+      "sha256": "480bc64a27d952df077c9fe41c2225572f89bbde3291741043aa2b1803a69e0b",
+      "deps": [
+        "RequestProject.Archimedean.ComplexFibreRegularChart"
+      ]
+    },
+    "RequestProject.Archimedean.ComplexFibreRegularChart": {
+      "sha256": "a4b3e1ff4b1a97986f4966930999ed714f78262bff9909a7f285b9db73ecf2a2",
+      "deps": [
+        "RequestProject.Archimedean.ComplexFibreLocalChart",
+        "RequestProject.Archimedean.AffineChartCoordinate"
+      ]
+    },
+    "RequestProject.Archimedean.ComplexFibreLocalChart": {
+      "sha256": "1d288a0bb328782859450b42cc4c94d6b8e0478484b216ddc6e852f8e7a2a2b9",
+      "deps": [
+        "RequestProject.Archimedean.ComplexFibreSmoothPresentation",
+        "RequestProject.Archimedean.PolynomialZeroLocusChart"
+      ]
+    },
+    "RequestProject.Archimedean.ComplexFibreSmoothPresentation": {
+      "sha256": "2143c902b890fc2a15c6817b5800ec9795eeeaf764173b7cca11b2b3de469490",
+      "deps": [
+        "RequestProject.Archimedean.ComplexFibreAffinePoints",
+        "RequestProject.Archimedean.SmoothAffinePointPresentation"
+      ]
+    },
+    "RequestProject.Archimedean.ComplexFibreAffinePoints": {
+      "sha256": "2d28ffd13c017bc64697fbb177faebd2e85b0d1a59d4154da1959317b28843b3",
+      "deps": [
+        "RequestProject.Archimedean.AlgebraicFibres",
+        "RequestProject.Archimedean.AffineSectionPresentation"
+      ]
+    },
+    "RequestProject.Archimedean.AlgebraicFibres": {
+      "sha256": "a3601bd8d99487b21b4b3758501fc0ff972badf4248404a1cfceb87125d7582a",
+      "deps": [
+        "RequestProject.Round4E.ProjectiveCurve",
+        "RequestProject.RelativeCanonical.PullbackLocalFrames"
+      ]
+    },
+    "RequestProject.Round4E.ProjectiveCurve": {
+      "sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+      "deps": [
+        "RequestProject.Round4E.ProjectiveSpaceCover"
+      ]
+    },
+    "RequestProject.Round4E.ProjectiveSpaceCover": {
+      "sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+      "deps": [
+        "RequestProject.Round4E.GradedPieces"
+      ]
+    },
+    "RequestProject.Round4E.GradedPieces": {
+      "sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+      "deps": []
+    },
+    "RequestProject.RelativeCanonical.PullbackLocalFrames": {
+      "sha256": "b71d05cc59d20fec0036b59805fa9f0f68540671ca493787f25d2de31a80c599",
+      "deps": [
+        "RequestProject.RelativeCanonical.PullbackUnit",
+        "RequestProject.ProjectiveTwists.PNTwist"
+      ]
+    },
+    "RequestProject.RelativeCanonical.PullbackUnit": {
+      "sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a",
+      "deps": []
+    },
+    "RequestProject.ProjectiveTwists.PNTwist": {
+      "sha256": "1dca2630ec3483dae564720a04dfa65d0638a1a9149efdaf20151cf0815d3540",
+      "deps": [
+        "RequestProject.ProjectiveTwists.CoordinateOverlap",
+        "RequestProject.ProjectiveTwists.FiniteChartTrivial"
+      ]
+    },
+    "RequestProject.ProjectiveTwists.CoordinateOverlap": {
+      "sha256": "ce8bd2c3e44b095b1bda96f8113a04a74b1e5afa86aeb79f114c86b459ca3747",
+      "deps": [
+        "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+        "RequestProject.ProjectiveTwists.IntersectionFrame"
+      ]
+    },
+    "RequestProject.ProjectiveTwists.BasicSectionLocalization": {
+      "sha256": "1ff8a432f6ebf81b6e71a328fa33cad5f32bbecbec73319bf69009d16349d1e5",
+      "deps": [
+        "RequestProject.ProjectiveTwists.CoordinateRatios",
+        "RequestProject.ProjectiveTwists.LocalizationRestriction"
+      ]
+    },
+    "RequestProject.ProjectiveTwists.CoordinateRatios": {
+      "sha256": "bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650",
+      "deps": [
+        "RequestProject.Round4E.ProjectiveSpaceCover",
+        "RequestProject.ProjectiveTwists.FiniteChartGluing"
+      ]
+    },
+    "RequestProject.ProjectiveTwists.FiniteChartGluing": {
+      "sha256": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68",
+      "deps": [
+        "RequestProject.Geometry.TwoChartCharts"
+      ]
+    },
+    "RequestProject.Geometry.TwoChartCharts": {
+      "sha256": "beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81",
+      "deps": [
+        "RequestProject.Geometry.TwoChartMorphisms"
+      ]
+    },
+    "RequestProject.Geometry.TwoChartMorphisms": {
+      "sha256": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c",
+      "deps": [
+        "RequestProject.Geometry.TwoChartGluing"
+      ]
+    },
+    "RequestProject.Geometry.TwoChartGluing": {
+      "sha256": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9",
+      "deps": []
+    },
+    "RequestProject.ProjectiveTwists.LocalizationRestriction": {
+      "sha256": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076",
+      "deps": [
+        "RequestProject.ProjectiveTwists.LocalizedDegree"
+      ]
+    },
+    "RequestProject.ProjectiveTwists.LocalizedDegree": {
+      "sha256": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b",
+      "deps": []
+    },
+    "RequestProject.ProjectiveTwists.IntersectionFrame": {
+      "sha256": "50691c6e4caa9de85a3904610fcf8979746023481f507368b5aa989dc831340b",
+      "deps": [
+        "RequestProject.ProjectiveTwists.CoordinateFrame",
+        "RequestProject.ProjectiveTwists.LocalizationRestriction"
+      ]
+    },
+    "RequestProject.ProjectiveTwists.CoordinateFrame": {
+      "sha256": "9a3f46662810f82ec48f6e40bb332dcd8a762ee82b070360339053cf7bc54d85",
+      "deps": [
+        "RequestProject.ProjectiveTwists.LocalizedDegree"
+      ]
+    },
+    "RequestProject.ProjectiveTwists.FiniteChartTrivial": {
+      "sha256": "377e6c28c439c785e7172389ad4bdbe8a8e48e6c266fb5b753c3e03a77075be6",
+      "deps": [
+        "RequestProject.ProjectiveTwists.FiniteChartGluing"
+      ]
+    },
+    "RequestProject.Archimedean.AffineSectionPresentation": {
+      "sha256": "3d17055269e48ad5f3d48d811139d3746a5d68ce20d582e1d7b74f62c7f3b827",
+      "deps": [
+        "RequestProject.Archimedean.AffineSchemePoint",
+        "RequestProject.Archimedean.PresentationPointHomeomorph"
+      ]
+    },
+    "RequestProject.Archimedean.AffineSchemePoint": {
+      "sha256": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+      "deps": [
+        "RequestProject.Archimedean.AffineComplexPoint"
+      ]
+    },
+    "RequestProject.Archimedean.AffineComplexPoint": {
+      "sha256": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+      "deps": []
+    },
+    "RequestProject.Archimedean.PresentationPointHomeomorph": {
+      "sha256": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+      "deps": [
+        "RequestProject.Archimedean.AffineComplexPoint"
+      ]
+    },
+    "RequestProject.Archimedean.SmoothAffinePointPresentation": {
+      "sha256": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+      "deps": [
+        "RequestProject.Archimedean.SmoothAffinePresentation"
+      ]
+    },
+    "RequestProject.Archimedean.SmoothAffinePresentation": {
+      "sha256": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+      "deps": [
+        "RequestProject.Archimedean.AffineSchemePoint"
+      ]
+    },
+    "RequestProject.Archimedean.PolynomialZeroLocusChart": {
+      "sha256": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+      "deps": [
+        "RequestProject.Archimedean.PolynomialComplementImplicit",
+        "RequestProject.Archimedean.ImplicitZeroSliceChart",
+        "RequestProject.Archimedean.PresentationPointHomeomorph"
+      ]
+    },
+    "RequestProject.Archimedean.PolynomialComplementImplicit": {
+      "sha256": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+      "deps": [
+        "RequestProject.Archimedean.PresentationComplement"
+      ]
+    },
+    "RequestProject.Archimedean.PresentationComplement": {
+      "sha256": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+      "deps": [
+        "RequestProject.Archimedean.PolynomialJacobian"
+      ]
+    },
+    "RequestProject.Archimedean.PolynomialJacobian": {
+      "sha256": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+      "deps": [
+        "RequestProject.Archimedean.PolynomialDerivative"
+      ]
+    },
+    "RequestProject.Archimedean.PolynomialDerivative": {
+      "sha256": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+      "deps": []
+    },
+    "RequestProject.Archimedean.ImplicitZeroSliceChart": {
+      "sha256": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+      "deps": []
+    },
+    "RequestProject.Archimedean.AffineChartCoordinate": {
+      "sha256": "28e370f5b5165e90b172c614d4b3887ad54324898394121fe8d552a6fa8eb235",
+      "deps": [
+        "RequestProject.Archimedean.PolynomialZeroLocusChart"
+      ]
+    },
+    "RequestProject.Archimedean.PrincipalChartAnalytic": {
+      "sha256": "cb3c1d99a53e84295f0c1f4c3bdc1727918dc66c4f5828d17fbbfb786caa3542",
+      "deps": [
+        "RequestProject.Archimedean.AffineSchemeChartRestriction",
+        "RequestProject.Archimedean.PrincipalAffinePoints"
+      ]
+    },
+    "RequestProject.Archimedean.AffineSchemeChartRestriction": {
+      "sha256": "600a4d374490a76bac4d0ec4f620b11ad5c00e12069bf5a0d91b91e8adf4bcda",
+      "deps": [
+        "RequestProject.Archimedean.AffinePointRestriction"
+      ]
+    },
+    "RequestProject.Archimedean.AffinePointRestriction": {
+      "sha256": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+      "deps": [
+        "RequestProject.Archimedean.AffineSchemePoint"
+      ]
+    },
+    "RequestProject.Archimedean.PrincipalAffinePoints": {
+      "sha256": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7",
+      "deps": [
+        "RequestProject.Archimedean.PrincipalAffinePointEquiv"
+      ]
+    },
+    "RequestProject.Archimedean.PrincipalAffinePointEquiv": {
+      "sha256": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+      "deps": [
+        "RequestProject.Archimedean.AffinePointRestriction",
+        "RequestProject.Archimedean.SmoothAffinePointPresentation"
+      ]
+    },
+    "RequestProject.Reuse.AnthropicKaehlerSmoothBasis": {
+      "sha256": "cd4e65a0e4e56540311f927e18c589d95d0207b9b68a9410b812c521a84ac4f5",
+      "deps": [
+        "RequestProject.Reuse.AnthropicKaehlerAffineSections"
+      ]
+    },
+    "RequestProject.Reuse.AnthropicKaehlerAffineSections": {
+      "sha256": "b81609d49b81597d6b8ef13ba3e0c755ebb68ab4f59501b30a3cf994974c8aea",
+      "deps": [
+        "RequestProject.Reuse.AnthropicKaehlerModule",
+        "RequestProject.Reuse.AnthropicModuleLocalizationGlue"
+      ]
+    },
+    "RequestProject.Reuse.AnthropicKaehlerModule": {
+      "sha256": "eecd08aae0c3b4b76a5131cd7f8901da20dfc4316a52891550c84b8768b33d50",
+      "deps": [
+        "RequestProject.Reuse.AnthropicModuleExteriorPower"
+      ]
+    },
+    "RequestProject.Reuse.AnthropicModuleExteriorPower": {
+      "sha256": "16aa59b039d485691dfc138467729e17ca0627699221cdd23319272348bdf5bc",
+      "deps": [
+        "RequestProject.Reuse.AnthropicPresheafExteriorPower"
+      ]
+    },
+    "RequestProject.Reuse.AnthropicPresheafExteriorPower": {
+      "sha256": "6232c4d9135da1e3db18caa6ebd1d50185e0a58c42a45c504b69fbabc48f82ba",
+      "deps": []
+    },
+    "RequestProject.Reuse.AnthropicModuleLocalizationGlue": {
+      "sha256": "452fb65300923e1c65416e62a04d2564544b7e374308da56907414997e7761c7",
+      "deps": []
+    }
+  },
+  "prior_bisection_receipt": "/workspace/shared/faltings-full-build-20261012T0226/build-logs/principal-kaehler-import-bisection-20261012T0338/receipt.json",
+  "second_changed_source": "RequestProject.Geometry.TwoChartCharts",
+  "second_import_repair": "Explicit Scheme.Opens restriction and commutative-ring sheaf two-open equalizer interfaces, both previously hidden by Mathlib umbrella",
+  "completed_families": [
+    "RequestProject.Geometry.TwoChartGluing",
+    "RequestProject.Geometry.TwoChartMorphisms"
+  ]
+}

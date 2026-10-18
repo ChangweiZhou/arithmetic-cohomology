@@ -35,8 +35,8 @@ final §8 divisor-zeta theorem.
 
 set_option autoImplicit false
 noncomputable section
+open scoped NumberField
 
-open NumberField
 namespace ArithCoh.Faltings.Calculus
 
 open ArithCoh.Faltings

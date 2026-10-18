@@ -79,7 +79,7 @@ theorem longitudinalTrace_real_smul_smooth (r : ℝ)
       (fun x θ => by
         change r * u (x, θ + 2 * Real.pi) =
           r * u (x, θ)
-        exact congrArg (fun value : ℝ => r * value) (hper x θ)) b =
+        rw [show u (x, θ + 2 * Real.pi) = u (x, θ) from hper x θ]) b =
       r • longitudinalTrace u hu hper b := by
   change periodicTrace (fun θ => dx (r • u) (b, θ)) _ _ =
       r • periodicTrace (fun θ => dx u (b, θ)) _ _

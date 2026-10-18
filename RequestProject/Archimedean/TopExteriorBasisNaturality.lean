@@ -1,5 +1,9 @@
-import RequestProject.Archimedean.TopExteriorBasisCoordinate
-import RequestProject.Reuse.AnthropicPresheafExteriorPower
+module
+
+public import RequestProject.Archimedean.TopExteriorBasisCoordinate
+public import RequestProject.Reuse.AnthropicPresheafExteriorPower
+
+@[expose] public section
 
 /-! Coordinates on the genuine top exterior power commute with restrictions
 whenever the actual bases do. No global frame is assumed. -/

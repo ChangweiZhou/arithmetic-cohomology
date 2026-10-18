@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.WentworthRadialOddTests
+#print axioms ArithCoh.Archimedean.WentworthCollar.radialOddTest_contDiff
+#print axioms ArithCoh.Archimedean.WentworthCollar.radialOddTest_hasCompactSupport
+#print axioms ArithCoh.Archimedean.WentworthCollar.radialOddTest_reflect
+#print axioms ArithCoh.Archimedean.WentworthCollar.radialOddTest_exists_boundary_bound

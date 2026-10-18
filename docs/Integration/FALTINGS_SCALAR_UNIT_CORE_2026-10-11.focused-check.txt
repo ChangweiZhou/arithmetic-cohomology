@@ -1,0 +1,86 @@
+Lean4.28.0; Mathlib8f9d9cff6bd728b17a24e163c9402775d9e6a365
+Single exclusive compiler lane; -j1 -M6500;180seconds/source; no raised heartbeats.
+Sources and execution receipts are pinned in the accompanying verification JSON.
+
+MODULE RequestProject.Archimedean.ComplexFibreWirtingerCovariance
+SHA256 d0fb2a298e3fe821b9bfcccac88d943d450607c8ea4f84d2cdb797273e95cf52
+EXIT 0; ELAPSED 4.2264424720051466s; FINISHED 2026-10-11T05:40:01.283445+00:00
+
+
+MODULE RequestProject.Archimedean.ComplexFibreScalarDolbeault
+SHA256 ab82a20be419d651002b757f048c80122feeaa7e556691f4ac6586782eca0aca
+EXIT 0; ELAPSED 5.234834131988464s; FINISHED 2026-10-11T05:40:06.518921+00:00
+
+
+MODULE RequestProject.Archimedean.ComplexFibreSmoothScalarDolbeault
+SHA256 6a46c3489fd72d9ee5e3e4f73ec94c75fb9de518daa8dbc9932aa57826cc4750
+EXIT 0; ELAPSED 7.5849104469962185s; FINISHED 2026-10-11T05:40:14.104446+00:00
+
+
+MODULE RequestProject.Archimedean.ComplexFibreGlobalScalarDolbeault
+SHA256 c1030978fbaa6f6bd812dbe1448deb3954a8fe57b5fa0f4866130b49f6745de6
+EXIT 0; ELAPSED 6.532863900996745s; FINISHED 2026-10-11T05:40:20.637853+00:00
+
+
+MODULE RequestProject.Archimedean.ComplexFibreScalarUnitCore
+SHA256 ec80ee8823157226b952e7cf417a25348f4e1412034abbd6d25f19e2be1c3740
+EXIT 0; ELAPSED 7.937542333005695s; FINISHED 2026-10-11T05:48:35.028571+00:00
+
+
+MODULE RequestProject.Archimedean.ComplexFibreUnitScalarReconstruction
+SHA256 e7823cb373580c65589260eccd9286f88bb709c5b7725d16da4fcceb5bb71183
+EXIT 0; ELAPSED 7.535827636995236s; FINISHED 2026-10-11T05:51:06.833794+00:00
+
+
+MODULE RequestProject.Archimedean.ComplexFibreCanonicalScalarPairing
+SHA256 f41fcc8c78156a3140789c46646fe966de251517901e29e61f22183c8353d1de
+EXIT 0; ELAPSED 8.087178859990672s; FINISHED 2026-10-11T06:04:27.934854+00:00
+
+
+MODULE RequestProject.Archimedean.ComplexFibreCanonicalScalarPairingAudit
+SHA256 55c533b273fdd77231cc0390431db765c4a52aeed11375f1eb68d7fa14ac0c6b
+EXIT 0; ELAPSED 14.006973647003178s; FINISHED 2026-10-11T06:04:41.942279+00:00
+ArithCoh.Archimedean.complexFibreScalarToUnitCore {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) :
+  ↥(complexFibreSmoothScalarSubmodule C σ hSmooth) →ₗ[ℂ]
+    ↥(complexFibreSmoothLineZeroSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+ArithCoh.Archimedean.complexFibreScalarUnitCoreEquiv {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C)) :
+  ↥(complexFibreSmoothScalarSubmodule C σ hSmooth) ≃ₗ[ℂ]
+    ↥(complexFibreSmoothLineZeroSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+ArithCoh.Archimedean.complexFibreScalarToUnitCore_dbar {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (f : ↥(complexFibreSmoothScalarSubmodule C σ hSmooth))
+  (i : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (z : ℂ)
+  (hz : z ∈ (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) i).target) :
+  ↑((complexFibreGlobalLineDbar C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+          ((complexFibreScalarToUnitCore C σ hSmooth) f))
+      i ⟨z, hz⟩ =
+    complexFibreCanonicalUnitCoefficient C σ hSmooth i z • complexFibreScalarDbarForm C σ hSmooth (↑f) i.center z
+ArithCoh.Archimedean.complexFibreIntegratedLinePairing_scalar {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (f g : ↥(complexFibreSmoothScalarSubmodule C σ hSmooth)) :
+  complexFibreIntegratedLinePairing C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A
+      (complexFibreCanonicalUnitMetric C σ hSmooth) ((complexFibreScalarOpenUnitCoreEquiv C σ hSmooth) f)
+      ((complexFibreScalarOpenUnitCoreEquiv C σ hSmooth) g) =
+    ∑ i,
+      ∫ (z : ℂ),
+        complexFibrePartitionChartWeight C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P i z •
+          (↑(A.weight (↑i) z) *
+              star (↑f (↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) ↑i).symm z)) *
+            ↑g (↑(complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) ↑i).symm z))
+'ArithCoh.Archimedean.complexFibreScalarUnitCoreEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreScalarToUnitCore_dbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreCanonicalUnitMetric_scalar_pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedLinePairing_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+

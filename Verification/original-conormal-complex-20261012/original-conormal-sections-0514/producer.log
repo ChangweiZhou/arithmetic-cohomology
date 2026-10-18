@@ -1,0 +1,84 @@
+✔ [2386/2493] Built RequestProject.Archimedean.OriginalImmersionIdealSectionValues (3.6s)
+⚠ [2492/2493] Replayed RequestProject.Reuse.AnthropicKaehlerPullback
+warning: RequestProject/Reuse/AnthropicKaehlerPullback.lean:62:0: automatically included section variable(s) unused in theorem `AnthropicKaehlerPullback.OmegaPull.unit1_apply`:
+  [CommRing A]
+  [Algebra A B]
+  hφ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommRing A] [Algebra A B] hφ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✖ [2493/2493] Building RequestProject.Archimedean.OriginalConormalDifferentialSections (4.1s)
+trace: .> LEAN_PATH=/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/Cli/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/build/lib/lean:/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean /workspace/shared/proof-runtime-20261012T0224/bounded-toolchain/bin/lean /workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalConormalDifferentialSections.lean -o /workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalConormalDifferentialSections.olean -i /workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalConormalDifferentialSections.ilean -c /workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalConormalDifferentialSections.c --setup /workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalConormalDifferentialSections.setup.json --json
+error: RequestProject/Archimedean/OriginalConormalDifferentialSections.lean:32:54: unsolved goals
+A : Type u
+inst✝ : CommRing A
+X Y : Scheme
+gY : Y ⟶ Spec { carrier := A, commRing := inst✝ }
+i : X ⟶ Y
+U : Y.Opens
+a b : ↑Γ(Y, U)
+⊢ (originalConormalUnitLinear gY i U)
+        ((CommRingCat.KaehlerDifferential.D ((Scheme.Hom.constToPresheaf gY).app (op U))).d a) +
+      (originalConormalUnitLinear gY i U)
+        ((CommRingCat.KaehlerDifferential.D ((Scheme.Hom.constToPresheaf gY).app (op U))).d b) =
+    originalConormalSectionDerivative gY i U a + originalConormalSectionDerivative gY i U b
+error: RequestProject/Archimedean/OriginalConormalDifferentialSections.lean:40:58: unsolved goals
+A : Type u
+inst✝ : CommRing A
+X Y : Scheme
+gY : Y ⟶ Spec { carrier := A, commRing := inst✝ }
+i : X ⟶ Y
+U : Y.Opens
+a b : ↑Γ(Y, U)
+⊢ a •
+        (originalConormalUnitLinear gY i U)
+          ((CommRingCat.KaehlerDifferential.D ((Scheme.Hom.constToPresheaf gY).app (op U))).d b) +
+      b •
+        (originalConormalUnitLinear gY i U)
+          ((CommRingCat.KaehlerDifferential.D ((Scheme.Hom.constToPresheaf gY).app (op U))).d a) =
+    a • originalConormalSectionDerivative gY i U b + b • originalConormalSectionDerivative gY i U a
+error: RequestProject/Archimedean/OriginalConormalDifferentialSections.lean:48:9: failed to synthesize instance of type class
+  HSMul ↑Γ(X, i ⁻¹ᵁ U) ↑((targetSheaf gY i).val.obj (op U)) ?m.48
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: RequestProject/Archimedean/OriginalConormalDifferentialSections.lean:57:19: unsolved goals
+A : Type u
+inst✝ : CommRing A
+X Y : Scheme
+gY : Y ⟶ Spec { carrier := A, commRing := inst✝ }
+i : X ⟶ Y
+U : Y.Opens
+a : ↑Γ(Y, U)
+x : ↑Γ(immersionIdealSheaf i, U)
+⊢ a • originalConormalSectionDerivative gY i U ((originalImmersionIdealValue i U) x) =
+    (RingHom.id ↑Γ(Y, U)) a • originalConormalSectionDerivative gY i U ((originalImmersionIdealValue i U) x)
+error: RequestProject/Archimedean/OriginalConormalDifferentialSections.lean:69:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ConcreteCategory.hom
+      (((Scheme.Modules.pullback i ⋙ Scheme.Modules.pushforward i).obj (Scheme.Hom.kaehler gY)).val.map f.op))
+    ((ConcreteCategory.hom (η.val.app (op U))) ?x)
+in the target expression
+  (ConcreteCategory.hom ((targetSheaf gY i).presheaf.map f.op))
+      ((ConcreteCategory.hom (Scheme.Modules.Hom.app η U)) (Scheme.Hom.kaehlerToSections gY U (OmegaPull.dK gY U a))) =
+    (ConcreteCategory.hom (Scheme.Modules.Hom.app η V))
+      (Scheme.Hom.kaehlerToSections gY V (OmegaPull.dK gY V ((ConcreteCategory.hom (Y.presheaf.map f.op)) a)))
+
+A : Type u
+inst✝ : CommRing A
+X Y : Scheme
+gY : Y ⟶ Spec { carrier := A, commRing := inst✝ }
+i : X ⟶ Y
+U V : Y.Opens
+f : V ⟶ U
+a : ↑Γ(Y, U)
+η : (𝟭 Y.Modules).obj (Scheme.Hom.kaehler gY) ⟶
+  (Scheme.Modules.pullback i ⋙ Scheme.Modules.pushforward i).obj (Scheme.Hom.kaehler gY) :=
+  (Scheme.Modules.pullbackPushforwardAdjunction i).unit.app (Scheme.Hom.kaehler gY)
+⊢ (ConcreteCategory.hom ((targetSheaf gY i).presheaf.map f.op))
+      ((ConcreteCategory.hom (Scheme.Modules.Hom.app η U)) (Scheme.Hom.kaehlerToSections gY U (OmegaPull.dK gY U a))) =
+    (ConcreteCategory.hom (Scheme.Modules.Hom.app η V))
+      (Scheme.Hom.kaehlerToSections gY V (OmegaPull.dK gY V ((ConcreteCategory.hom (Y.presheaf.map f.op)) a)))
+error: Lean exited with code 1
+Some required targets logged failures:
+- RequestProject.Archimedean.OriginalConormalDifferentialSections
+error: build failed

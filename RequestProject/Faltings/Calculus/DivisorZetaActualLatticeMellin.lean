@@ -76,13 +76,9 @@ theorem nonzeroLatticeGaussianTheta_summable
   have hreal :
       Summable (fun v : {v : L // v ≠ 0} =>
         Real.exp (-Real.pi*‖v.val‖^2*t)) := by
-    have heq : (fun v : {v : L // v ≠ 0} =>
-        Real.exp (-Real.pi*‖v.val‖^2*t)) =
-        (fun v : {v : L // v ≠ 0} =>
-          Real.exp (-(Real.pi*t)*‖v.val‖^2)) := funext hpointwise
-    rw [heq]
-    exact hs
-  exact (RCLike.summable_ofReal ℂ).2 hreal
+    refine hs.congr fun v => ?_
+    exact (hpointwise v).symm
+  exact Complex.summable_ofReal.mpr hreal
 
 /-- The precise original-dimension threshold for the Mellin
 summability requirement, DERIVED from the pinned lattice
@@ -95,18 +91,14 @@ theorem nonzeroLatticeMellin_power_summable
     linarith
   have h := (ZLattice.summable_norm_rpow
     L (-(2*z.re)) hpow).subtype (fun v : L => v ≠ 0)
-  have heq : (fun v : {v : L // v ≠ 0} =>
-      (1 : ℝ) / (‖v.val‖^2)^z.re) =
-      (fun v : {v : L // v ≠ 0} => ‖v.val‖^(-(2*z.re))) := by
-    funext v
-    have hnorm : 0 ≤ ‖v.val‖ := norm_nonneg _
-    have hid : (‖v.val‖^2)^z.re =
-        ‖v.val‖^(2*z.re) := by
-      rw [← Real.rpow_natCast]
-      exact (Real.rpow_mul hnorm (2:ℝ) z.re).symm
-    rw [hid, one_div, ← Real.rpow_neg hnorm]
-  rw [heq]
-  exact h
+  refine h.congr fun v => ?_
+  have hnorm : 0 ≤ ‖v.val‖ := norm_nonneg _
+  have hid : (‖v.val‖^2)^z.re =
+      ‖v.val‖^(2*z.re) := by
+    rw [← Real.rpow_natCast]
+    exact (Real.rpow_mul hnorm (2:ℝ) z.re).symm
+  rw [hid, one_div, ← Real.rpow_neg hnorm]
+  rfl
 
 /-- THE actual theta→Mellin→Epstein equality, derived from the
 proved Mathlib termwise Gaussian Mellin identity and actual
@@ -149,6 +141,9 @@ theorem nonzeroLatticeGaussianTheta_hasSum_Mellin
     (q := fun v => ‖v.val‖^2)
     (F := nonzeroLatticeGaussianTheta L)
     (s := z) hq hzpos hF hs
-  simpa only [mul_one, Complex.ofReal_pow] using hMellin
+  convert hMellin using 1
+  funext v
+  push_cast
+  ring
 
 end ArithCoh.Faltings.Calculus

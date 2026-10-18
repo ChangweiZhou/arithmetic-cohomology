@@ -3,6 +3,7 @@ module
 public import RequestProject.Archimedean.ComplexFibreScalarRealChartExtension
 public import RequestProject.Archimedean.WentworthComplexDiskIntegral
 public import RequestProject.Archimedean.ComplexFibreSmoothScalarLaplacian
+public import RequestProject.Archimedean.ComplexFibreScalarRealDiskPointwise
 
 set_option autoImplicit false
 
@@ -20,25 +21,6 @@ variable {K : Type} [Field K] [NumberField K]
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local instance scalarRealDiskIntegralsTopology : TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
-
-/-- The actual Cartesian field is constructed from the original scalar,
-original chart and a proved compact cutoff; it is not supplied as boundary data. -/
-def complexFibreScalarRealDiskField
-    (f : complexFibreSmoothScalarSubmodule C σ hSmooth)
-    (j : ComplexFibreLineFrameChartIndex C σ O) (b : ℝ)
-    (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
-      (complexFibreLineFrameChart C σ hSmooth O j).target) : Plane → ℝ :=
-  complexFibreScalarRealChartExtension C σ hSmooth f j
-    (Metric.closedBall 0 (Real.exp b)) (isCompact_closedBall _ _) hBj ∘ complexCoordinate
-
-theorem complexFibreScalarRealDiskField_smooth
-    (f : complexFibreSmoothScalarSubmodule C σ hSmooth)
-    (j : ComplexFibreLineFrameChartIndex C σ O) (b : ℝ)
-    (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
-      (complexFibreLineFrameChart C σ hSmooth O j).target) :
-    ContDiff ℝ 2 (complexFibreScalarRealDiskField C σ hSmooth f j b hBj) :=
-  (contDiff_infty.mp (complexFibreScalarRealChartExtension_smooth C σ hSmooth f j
-    (Metric.closedBall 0 (Real.exp b)) (isCompact_closedBall _ _) hBj) 2).comp_continuousLinearMap
 
 theorem complexFibreScalarRealDisk_bulk_integral
     (f : complexFibreSmoothScalarSubmodule C σ hSmooth) (hf : ∀ p, (f.val p).im = 0)

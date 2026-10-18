@@ -1,0 +1,117 @@
+{
+  "started_utc": "2026-10-12T11:20:26.265029+00:00",
+  "captured_utc": "2026-10-12T11:21:28.456714+00:00",
+  "results": [
+    {
+      "source": "Verification/AffineChartConversionDiagnostic.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 1
+    },
+    {
+      "source": "RequestProject/Archimedean/OriginalAffineProjectionUnitSections.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "Verification/OriginalAffineProjectionUnitSectionsAudit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    }
+  ],
+  "compiler_rows": [
+    {
+      "started_at_utc": "2026-10-12T11:20:40.812625+00:00",
+      "finished_at_utc": "2026-10-12T11:21:10.194977+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/AffineChartConversionDiagnostic.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/affine-chart-carrier-values-1111/conversion-diagnostic.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/AffineChartConversionDiagnostic.lean": "1420248552a3db3f573baab955278e915b6947213e21563d58648b76bbfa6750"
+      },
+      "source_unchanged": true,
+      "seconds": 29.382,
+      "exit_code": 1,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5530048,
+        "VmSize": 5530048,
+        "VmHWM": 3329516,
+        "VmRSS": 3329516
+      },
+      "peak_child_rss_kb": 3329180
+    },
+    {
+      "started_at_utc": "2026-10-12T11:21:15.756722+00:00",
+      "finished_at_utc": "2026-10-12T11:21:19.491397+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineProjectionUnitSections.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineProjectionUnitSections.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineProjectionUnitSections.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineProjectionUnitSections.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineProjectionUnitSections.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineProjectionUnitSections.lean": "7fe92d222dd1f526a05c6aa3aae02dff2fade8f34cb26b0d3499da987a27874e"
+      },
+      "source_unchanged": true,
+      "seconds": 3.735,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5784676,
+        "VmSize": 5784676,
+        "VmHWM": 3307748,
+        "VmRSS": 3307748
+      },
+      "peak_child_rss_kb": 3316096
+    },
+    {
+      "started_at_utc": "2026-10-12T11:21:24.017194+00:00",
+      "finished_at_utc": "2026-10-12T11:21:28.396224+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/OriginalAffineProjectionUnitSectionsAudit.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/affine-chart-carrier-values-1111/projection-unit-audit.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/OriginalAffineProjectionUnitSectionsAudit.lean": "647180503ab0bfa9d11360ea6b38432e49fcb81f44e92bfd552854e6e981cfd8"
+      },
+      "source_unchanged": true,
+      "seconds": 4.379,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5268596,
+        "VmSize": 5268596,
+        "VmHWM": 3289140,
+        "VmRSS": 3288800
+      },
+      "peak_child_rss_kb": 3289140
+    }
+  ],
+  "conversion_diagnostic_passed": false,
+  "projection_unit_passed": true,
+  "projection_unit_audit_passed": true
+}

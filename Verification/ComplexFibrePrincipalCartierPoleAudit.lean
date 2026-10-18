@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibrePrincipalCartierPole
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalCartierPoint_zero
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalCartier_kernel_zero

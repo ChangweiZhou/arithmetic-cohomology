@@ -1,0 +1,8 @@
+import RequestProject.Mumford.FiniteNormGeometricMultiplication
+
+-- Staged ONLY; do not execute under the no-compilation instruction.
+#check ArithCoh.Mumford.FiniteNormSquare.localNormSquareAlongMultiplication
+#check ArithCoh.Mumford.FiniteNormSquare.actualChartNormSquare
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localNormSquareAlongMultiplication_basis_independent
+#print axioms ArithCoh.Mumford.FiniteNormSquare.localNormSquareAlongMultiplication_generator
+#print axioms ArithCoh.Mumford.FiniteNormSquare.actualChartNormSquare_basis_independent

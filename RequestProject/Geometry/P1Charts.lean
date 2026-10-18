@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Geometry.P1Scheme
 public import RequestProject.Geometry.TwoChartGluing
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
 
 /-!
 # The standard charts of `ℙ¹_R = Proj R[X₀,X₁]` at the level of schemes and sections

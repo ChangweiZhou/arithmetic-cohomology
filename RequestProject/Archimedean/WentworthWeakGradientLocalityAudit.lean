@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.WentworthWeakGradientLocality
+#print axioms ArithCoh.Archimedean.WentworthCollar.planeWeakDirectional_zero_on_open
+#print axioms ArithCoh.Archimedean.WentworthCollar.chartDbarClosedGraph_exists_real_plane_weak_partials_zero_on_open

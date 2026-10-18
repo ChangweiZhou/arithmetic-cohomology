@@ -88,7 +88,7 @@ noncomputable def arithmeticUnitOrbitsOfLinearEquiv
     change u • b = a at hu
     apply MulAction.orbitRel_apply.mpr
     refine ⟨u, ?_⟩
-    change u • nonzeroSectionLinearEquiv e b = nonzeroSectionLinearEquiv e a
+    beta_reduce
     rw [← nonzeroSectionLinearEquiv_units e u b, hu])
   invFun := Quotient.map (nonzeroSectionLinearEquiv e.symm) (by
     intro a b hab
@@ -97,7 +97,7 @@ noncomputable def arithmeticUnitOrbitsOfLinearEquiv
     change u • b = a at hu
     apply MulAction.orbitRel_apply.mpr
     refine ⟨u, ?_⟩
-    change u • nonzeroSectionLinearEquiv e.symm b = nonzeroSectionLinearEquiv e.symm a
+    beta_reduce
     rw [← nonzeroSectionLinearEquiv_units e.symm u b, hu])
   left_inv := by
     intro q

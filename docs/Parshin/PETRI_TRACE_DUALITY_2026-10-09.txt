@@ -1,0 +1,94 @@
+Petri trace duality — universal monogenic residue pairing
+Source: PARSHIN_TRACE_DUALITY_BUNDLE.zip, received October 9, 2026.
+Branch: codex/parshin-ramification.
+
+The original eight bundle files are preserved byte-for-byte in
+  docs/Parshin/sources/petri_trace_duality_20261009/
+SOURCE_HASHES.json records archive and extracted-file SHA256 hashes.
+The original symbolic verifier/receipt are external source evidence, not Lean
+certificates. Attached next-gate instructions are treated as source material.
+
+New actual algebra producers:
+- QuarticAlgebra constructs AdjoinRoot of an arbitrary monic quartic over a
+  nontrivial commutative ring, with its actual power basis. The residue map
+  is the third coordinate functional, not a supplied perfect pairing.
+  Its small-power values and quotient-relation recurrence are proved.
+- ResidueDuality identifies every entry of the actual multiplication/residue
+  Gram matrix, proves its determinant is one, constructs an equivalence
+  with Hom_R(A,R), and proves the equivalence is precisely u -> tau(u * -).
+  Multiple roots and all residue characteristics are permitted.
+- IntrinsicTrace computes the actual root multiplication matrix, evaluates
+  the formal polynomial derivative at the quotient root, and proves
+  Algebra.trace(g)=tau(f'(root)*g) for every g in the actual quotient.
+- Discriminant derives the actual trace Gram factorization K D_f and
+  Algebra.discr(power basis)=det D_f universally. For even quartics it
+  computes the actual trace Gram and proves equality with the existing
+  kernel-proved Polynomial.discr, namely 16 C (B²-4C)². The universal
+  identification with Polynomial.discr for quartics with a cubic term
+  is not asserted; the universal intrinsic discriminant identity is proved.
+- ParasiticPrime instantiates the actual even quotient at B=-104/51,
+  C=529/51: its intrinsic trace discriminant is the exact rational
+  79802062240000/345025251, with padicValRat 23 equal to two. Its actual
+  residue Gram determinant is one and has valuation zero. The residue
+  equivalence is constructed for this ramified algebra.
+- PacketDuality constructs the residue equivalence of the actual product
+  of three quartic fibres, and identifies its pairing as the sum of the
+  three coefficient/residue pairings.
+
+New swapped projection and evaluation producers:
+- Projection uses a unit l=a, rather than l=2a+1, for the projection [Y:Z].
+  The monic quotient root satisfies the original plane equation; the centre
+  value is a; the product at b=0,1,2 has an actual rank-twelve basis and
+  finite module. No splitting or etaleness hypothesis is imposed.
+- Evaluation proves that actual quotient monomial evaluations 1,b,x and
+  1,b,b²,x,bx,x² have the source power-basis blocks. Their selected maximal
+  minors are one and two, independent of the parameter.
+- PluckerPacket assembles the twelve-row maps, proves the selected
+  submatrix identities, full canonical content top unconditionally, full
+  quadratic content top when two is a unit, and complete content under
+  composition by a supplied Petri matrix.
+- IntegralBase derives units two and five from the actual localization
+  condition IsLocalization.Away (10:Z) R, constructs the unit a=5^(2m),
+  and instantiates both primitive packets over this base.
+
+Kernel-checkable smoothness regression:
+- SmoothRegression computes actual formal affine partials modulo 23,
+  supplies an explicit ten-term coefficient Bezout certificate for the
+  Jacobian ideal, proves this ideal is top, and excludes affine critical
+  points over every coefficient field extension. It also computes the
+  actual homogeneous infinity partials specialized to Z=0.
+- The reduced homogeneous/affine polynomials are the a=25 reduction.
+  These are polynomial/Jacobian statements; an actual smooth projective
+  scheme and stable arithmetic model are not constructed here.
+
+Remaining geometric and arithmetic producers:
+- Glue the two monic affine projection charts on the actual projective
+  plane quartic; construct its inverse-image finite flat Cartier divisor.
+- Derive relative plane adjunction and actual cohomology/base-change bases;
+  identify these algebra evaluations with omega and omega² restriction.
+- Identify the linear-dual algebra equivalence with a scheme-relative
+  finite-flat dualizing sheaf and residue trace map.
+- Establish all stable-model and lattice transitions, especially the
+  nonreduced plane double conic at five and its stable hyperelliptic model.
+- Construct a positive Hermitian metric and compatible integral transport;
+  retain the arithmetic frame factor a at five. A perfect algebraic pairing
+  supplies no positivity or global height estimate by itself.
+- Prove the signed, invariant finite/archimedean determinant degree and
+  relate it to reduced boundary support. No radical/conductor bound follows
+  from the constant unit minors or the trace-versus-residue identity alone.
+- The source's archimedean fibre-discriminant positivity/compact root
+  separation and the universal polynomial/intrinsic discriminant comparison
+  beyond even quartics are not new claims of this checkpoint.
+- Mumford, Noether and DRR remain open.
+
+Verification command: python3 scripts/check_petri_trace_duality.py
+The focused receipt and full build log accompany this report. The audit
+checks every public/private/generated declaration owned by eleven producers,
+recursively collects dependencies, and allows only propext, Classical.choice,
+Quot.sound. Producer proofs use default resource limits. Source, configuration
+and compiler-execution-chain hashes are frozen around the final build.
+
+Verified result: PASS; eleven modules, 178 recursively kernel-checked
+declarations, 3,126 focused Lake jobs; 19-file local source closure.
+Only propext, Classical.choice, Quot.sound; zero forbidden proof escapes;
+source, configuration and compiler-execution-chain hashes unchanged.

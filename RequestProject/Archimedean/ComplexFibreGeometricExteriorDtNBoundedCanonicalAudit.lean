@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNBoundedCanonical
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorBoundedFourierDefect_outerRadius_independent

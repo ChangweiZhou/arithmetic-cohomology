@@ -1,0 +1,95 @@
+{
+  "status": "INACTIVE UNCOMPILED PRESERVATION ONLY",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/mumford-branch",
+  "reconciled_base_head": "4f59046f798ea58d6f2ffc85c56adc37c5358130",
+  "prepared_utc": "2026-10-12T16:56:08.034426+00:00",
+  "files": [
+    {
+      "source_path": "RequestProject/Mumford/AlgebraModuleBaseChangeNaturality.lean",
+      "path": "docs/Mumford/unverified-work-20261012/norm-descent-1655/AlgebraModuleBaseChangeNaturality.lean.txt",
+      "sha256": "b343b50a728540ea36b40c466f167c6f57edd12d00fb4e7c8f82a2eaa71a747c",
+      "git_blob": "311aa8816c494d6382f129b8139db9a58e397efc",
+      "bytes": 2694,
+      "status": "UNCOMPILED exact current draft; no successful check of these bytes",
+      "direct_imports": [
+        "RequestProject.Mumford.AlgebraModuleBaseChange"
+      ]
+    },
+    {
+      "source_path": "RequestProject/Mumford/AlgebraModuleTensorBaseChange.lean",
+      "path": "docs/Mumford/unverified-work-20261012/norm-descent-1655/AlgebraModuleTensorBaseChange.lean.txt",
+      "sha256": "233c8a4f188b76e3b4a601e8809028c9de48c161ec4f7590e6a394f42c071123",
+      "git_blob": "6e367e6d928142f1df9bce648f199f30d1ba6b8f",
+      "bytes": 2882,
+      "status": "UNCOMPILED exact current draft; no successful check of these bytes",
+      "direct_imports": [
+        "RequestProject.Mumford.AlgebraModuleBaseChangeNaturality"
+      ]
+    },
+    {
+      "source_path": "RequestProject/Mumford/FiniteNormFrameBaseChange.lean",
+      "path": "docs/Mumford/unverified-work-20261012/norm-descent-1655/FiniteNormFrameBaseChange.lean.txt",
+      "sha256": "ef33c50f1e6c6e3d5c9828b660f11da28f57b911de600cb63ae92fa17ff0adad",
+      "git_blob": "36a02391ecf4c07f5e881085ed2fddb24f5c8083",
+      "bytes": 2905,
+      "status": "UNCOMPILED exact current draft; no successful check of these bytes",
+      "direct_imports": [
+        "RequestProject.Mumford.AlgebraModuleTensorBaseChange",
+        "RequestProject.Mumford.FiniteNormSquare"
+      ]
+    },
+    {
+      "source_path": "RequestProject/Mumford/FiniteNormFrameBaseChangeBases.lean",
+      "path": "docs/Mumford/unverified-work-20261012/norm-descent-1655/FiniteNormFrameBaseChangeBases.lean.txt",
+      "sha256": "97440b2b1cda17dd86cb45a0e785d53fbaa0ef581ed3fcdbd0c6ee68360d6798",
+      "git_blob": "1506932e6d127d55f8c490eea6d2c8ed160bfda3",
+      "bytes": 2997,
+      "status": "UNCOMPILED exact current draft; no successful check of these bytes",
+      "direct_imports": [
+        "RequestProject.Mumford.FiniteNormFrameBaseChange",
+        "Mathlib.LinearAlgebra.TensorProduct.Basis"
+      ]
+    },
+    {
+      "source_path": "RequestProject/Mumford/FiniteTensorExteriorTransportCoordinates.lean",
+      "path": "docs/Mumford/unverified-work-20261012/norm-descent-1655/FiniteTensorExteriorTransportCoordinates.lean.txt",
+      "sha256": "a2940edc7d80ed9cef62ea61a0ff21dd2d145a8db70b4742e45f4d79c2e328f9",
+      "git_blob": "c7594083e8447e2174b3ce59f0396f53ca6efd2d",
+      "bytes": 2602,
+      "status": "UNCOMPILED exact current draft; no successful check of these bytes",
+      "direct_imports": [
+        "RequestProject.Mumford.FiniteNormSquare"
+      ]
+    },
+    {
+      "source_path": "RequestProject/Mumford/FiniteNormSquareBaseChange.lean",
+      "path": "docs/Mumford/unverified-work-20261012/norm-descent-1655/FiniteNormSquareBaseChange.lean.txt",
+      "sha256": "f2f742bfcc35da5382565727a77f895654edffa71d81744ce8fc54b6f8bb514a",
+      "git_blob": "06f3584ea55b2200ba564eb5fe79719175e5d52d",
+      "bytes": 5519,
+      "status": "UNCOMPILED exact current draft; no successful check of these bytes",
+      "direct_imports": [
+        "RequestProject.Mumford.FiniteNormFrameBaseChangeBases",
+        "RequestProject.Mumford.FiniteTensorExteriorBaseChangeCoordinates",
+        "RequestProject.Mumford.FiniteTensorExteriorTransportCoordinates"
+      ]
+    }
+  ],
+  "no_active_import_changes": true,
+  "no_compilation_performed_for_this_checkpoint": true,
+  "inventory_check": "These six exact current source hashes were absent from all blobs at a3c64294 and had no successful source-unchanged invocation in the shared compiler log. Earlier versions remain untouched in norm-descent/.",
+  "already_preserved_audit": {
+    "path": "docs/Mumford/unverified-work-20261012/norm-descent/AlgebraModuleBaseChangeNaturalityAudit.lean.txt",
+    "sha256": "aa2549ebe8dfa29348164b4cce6580dc57faaada027d44d1f7f2f5b8c0a23b7a",
+    "status": "Exact current audit snapshot already present; gated and uncompiled, not duplicated."
+  },
+  "separately_checked_source": "FiniteTensorExteriorBaseChangeCoordinates and its ordinary audit were already published at e0e64ed56cb65cb62565b4dc174eedfe6c56704d and are not duplicated here.",
+  "remaining_gate": "Check the repaired scalar-extension carrier naturality and native algebra-module tensor transport, then the actual frame/base-change identities and full finite norm-square commuting diagram. The resulting local diagram still needs original geometric quotient-H0 attachment, localization/gluing, same-section order comparison and scalar normalization for global Mumford.",
+  "direct_import_inventory_only": "No transitive dependency acceptance or proof correctness is asserted. Dependency names referencing these candidates denote other inactive snapshots until separately checked.",
+  "owned_directory_inventory": {
+    "scope": "238 immediate RequestProject/Mumford/*.lean sources in the active Mumford workspace; protected names excluded before reading.",
+    "result": "Each exact current source is either already present as an active or historical inactive blob on the branch, or is one of these six current snapshots.",
+    "separate_geometric_pair": "The two owned DRR Cech drafts and exact handoff were preserved at4f59046f798ea58d6f2ffc85c56adc37c5358130."
+  }
+}

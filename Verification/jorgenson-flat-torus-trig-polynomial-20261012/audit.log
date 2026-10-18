@@ -1,0 +1,56 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.hasDerivAt_flatPlanePolynomial_x.{u_1} {ι : Type u_1} (s : Finset ι) (u v : ι → ℝ)
+  (c : ι → ℂ) (x y : ℝ) :
+  HasDerivAt (fun r => flatPlanePolynomial s u v c r y)
+    (flatPlanePolynomial s u v (fun i => c i * flatFrequency (u i)) x y) x
+ArithCoh.Jorgenson.ForwardFlatTorus.hasDerivAt_flatPlanePolynomial_y.{u_1} {ι : Type u_1} (s : Finset ι) (u v : ι → ℝ)
+  (c : ι → ℂ) (x y : ℝ) :
+  HasDerivAt (fun r => flatPlanePolynomial s u v c x r)
+    (flatPlanePolynomial s u v (fun i => c i * flatFrequency (v i)) x y) y
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_x.{u_1} {ι : Type u_1} (s : Finset ι) (u v : ι → ℝ)
+  (c : ι → ℂ) (x y : ℝ) :
+  deriv (fun r => flatPlanePolynomial s u v c r y) x =
+    flatPlanePolynomial s u v (fun i => c i * flatFrequency (u i)) x y
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_y.{u_1} {ι : Type u_1} (s : Finset ι) (u v : ι → ℝ)
+  (c : ι → ℂ) (x y : ℝ) :
+  deriv (fun r => flatPlanePolynomial s u v c x r) y =
+    flatPlanePolynomial s u v (fun i => c i * flatFrequency (v i)) x y
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_xx.{u_1} {ι : Type u_1} (s : Finset ι) (u v : ι → ℝ)
+  (c : ι → ℂ) (x y : ℝ) :
+  deriv (fun r => deriv (fun z => flatPlanePolynomial s u v c z y) r) x =
+    flatPlanePolynomial s u v (fun i => c i * flatFrequency (u i) ^ 2) x y
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_yy.{u_1} {ι : Type u_1} (s : Finset ι) (u v : ι → ℝ)
+  (c : ι → ℂ) (x y : ℝ) :
+  deriv (fun r => deriv (fun z => flatPlanePolynomial s u v c x z) r) y =
+    flatPlanePolynomial s u v (fun i => c i * flatFrequency (v i) ^ 2) x y
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_xy.{u_1} {ι : Type u_1} (s : Finset ι) (u v : ι → ℝ)
+  (c : ι → ℂ) (x y : ℝ) :
+  deriv (fun r => deriv (fun z => flatPlanePolynomial s u v c r z) y) x =
+    flatPlanePolynomial s u v (fun i => c i * (flatFrequency (v i) * flatFrequency (u i))) x y
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusLaplacian_polynomial.{u_1} {ι : Type u_1} (a b : ℝ) (s : Finset ι)
+  (u v : ι → ℝ) (c : ι → ℂ) (x y : ℝ) :
+  flatTorusLaplacian a b (flatPlanePolynomial s u v c) x y =
+    flatPlanePolynomial s u v (fun i => c i * ↑(flatTorusEigenvalue a b (u i) (v i))) x y
+'ArithCoh.Jorgenson.ForwardFlatTorus.hasDerivAt_flatPlanePolynomial_x' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.hasDerivAt_flatPlanePolynomial_y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_x' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_xx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_yy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPlanePolynomial_deriv_xy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusLaplacian_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

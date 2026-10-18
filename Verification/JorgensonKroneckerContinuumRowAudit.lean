@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.ForwardKroneckerRowIntegral
+
+open ArithCoh.Jorgenson.ForwardKronecker
+
+#print axioms rowGammaGaussian_nonneg
+#print axioms rowGammaGaussian_integral_x
+#print axioms rowGammaGaussian_integrable
+#print axioms rowGammaGaussian_integral_t
+#print axioms reciprocalQuadratic_integrable
+#print axioms reciprocalQuadratic_integral

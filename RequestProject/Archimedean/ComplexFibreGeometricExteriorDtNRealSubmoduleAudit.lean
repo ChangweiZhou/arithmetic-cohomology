@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNRealSubmodule
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreRealHarmonicExteriorSpace_mono
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRelation_smul_mem
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRelation_add_mem
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRelation_zero_mem
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNSubmodule

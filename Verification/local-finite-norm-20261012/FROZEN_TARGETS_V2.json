@@ -1,0 +1,107 @@
+{
+  "status": "REVISED FROZEN SOURCES BEFORE RETRY; first attempt failed with retained log",
+  "at_utc": "2026-10-12T03:19:56.651444+00:00",
+  "head": "3f3e0070511aea12b1b3a21246711ecaeda790ab",
+  "targets": [
+    "RequestProject.Mumford.FiniteNormSquare",
+    "RequestProject.Mumford.PrincipalConormalUnitAudit",
+    "RequestProject.Mumford.LocalFiniteNormSquareAudit"
+  ],
+  "topological_order": [
+    "RequestProject.Mumford.FiniteNormSquare",
+    "RequestProject.Mumford.CartierPowerFrame",
+    "RequestProject.Mumford.PrincipalConormalFrame",
+    "RequestProject.Mumford.PrincipalConormalUnit",
+    "RequestProject.Mumford.PrincipalConormalUnitAudit",
+    "RequestProject.Mumford.LocalFiniteNormSquare",
+    "RequestProject.Mumford.LocalFiniteNormSquareAudit"
+  ],
+  "sources": [
+    {
+      "module": "RequestProject.Mumford.FiniteNormSquare",
+      "path": "RequestProject/Mumford/FiniteNormSquare.lean",
+      "sha256": "e5bc09e3ad2da4e2064ca023a87c70ebae1e9168ea0b39e479354a18ccdd162b",
+      "git_blob_sha1": "52c2da94df9c6003c118136e5072e2e04596bcc2",
+      "imports": [
+        "Mathlib.LinearAlgebra.ExteriorPower.Basic",
+        "Mathlib.LinearAlgebra.TensorProduct.Tower",
+        "Mathlib.RingTheory.Artinian.Module",
+        "Mathlib.RingTheory.Norm.Defs",
+        "Mathlib.RingTheory.PicardGroup"
+      ]
+    },
+    {
+      "module": "RequestProject.Mumford.PrincipalConormalUnitAudit",
+      "path": "RequestProject/Mumford/PrincipalConormalUnitAudit.lean",
+      "sha256": "d94899357f4c55855078ba6c0fe5300eb4535a37647e50d23a586bc4c5c6ef01",
+      "git_blob_sha1": "98e63aa3c0e258de3658606de2ad08fbbda7d835",
+      "imports": [
+        "RequestProject.Mumford.PrincipalConormalUnit"
+      ]
+    },
+    {
+      "module": "RequestProject.Mumford.PrincipalConormalUnit",
+      "path": "RequestProject/Mumford/PrincipalConormalUnit.lean",
+      "sha256": "813fc40bfacb5ba9adde5b4e29e12bb19cdc51cb77b6f0a503720522a5306439",
+      "git_blob_sha1": "f1d0d9c3f897d804081d8f7c3d0f2a36a6f2c6b7",
+      "imports": [
+        "RequestProject.Mumford.PrincipalConormalFrame"
+      ]
+    },
+    {
+      "module": "RequestProject.Mumford.PrincipalConormalFrame",
+      "path": "RequestProject/Mumford/PrincipalConormalFrame.lean",
+      "sha256": "de94bba359941ac91f7ab667c4185e4fd1315e2d8d61caf53e2b943d6d41af41",
+      "git_blob_sha1": "e74408af99ec4f7fde7978816399c933f94bb762",
+      "imports": [
+        "RequestProject.Mumford.CartierPowerFrame",
+        "Mathlib.RingTheory.Ideal.Cotangent",
+        "Mathlib.LinearAlgebra.Dual.Defs"
+      ]
+    },
+    {
+      "module": "RequestProject.Mumford.CartierPowerFrame",
+      "path": "RequestProject/Mumford/CartierPowerFrame.lean",
+      "sha256": "323f44706f87f695f9794b635ed14a4fd1335ec47fe027560ce3f24a03d6ad6d",
+      "git_blob_sha1": "e7a334d703cee9ebbb73a616161979c7caf4c51c",
+      "imports": [
+        "Mathlib.RingTheory.Ideal.Operations",
+        "Mathlib.LinearAlgebra.Quotient.Basic"
+      ]
+    },
+    {
+      "module": "RequestProject.Mumford.LocalFiniteNormSquareAudit",
+      "path": "RequestProject/Mumford/LocalFiniteNormSquareAudit.lean",
+      "sha256": "7679869fccb96bb1fc8d6de34db2235f0687b9a3566b9e45acd991554b108ccb",
+      "git_blob_sha1": "dbb05c7a945885f6afb317794d2232ae51f6640f",
+      "imports": [
+        "RequestProject.Mumford.LocalFiniteNormSquare"
+      ]
+    },
+    {
+      "module": "RequestProject.Mumford.LocalFiniteNormSquare",
+      "path": "RequestProject/Mumford/LocalFiniteNormSquare.lean",
+      "sha256": "d2803e816b9bde34636d0589b5f8f40a62a6a20cdecc0cce0eaacf241e064948",
+      "git_blob_sha1": "0d9f563eaf51d544cccec79347286a7cb22f29b9",
+      "imports": [
+        "RequestProject.Mumford.FiniteNormSquare",
+        "Mathlib.RingTheory.QuasiFinite.Basic",
+        "Mathlib.RingTheory.Ideal.GoingUp",
+        "Mathlib.LinearAlgebra.Dimension.Free"
+      ]
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_revision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "limits": {
+    "one_compiler": true,
+    "memory_mb": 6500,
+    "seconds_per_source": 180
+  },
+  "revision": 2,
+  "config_sha256": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  }
+}

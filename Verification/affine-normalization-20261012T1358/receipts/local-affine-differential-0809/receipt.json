@@ -1,0 +1,159 @@
+{
+  "started_utc": "2026-10-12T08:12:23.940743+00:00",
+  "captured_utc": "2026-10-12T08:13:16.801448+00:00",
+  "results": [
+    {
+      "source": "RequestProject/Archimedean/OriginalLocalPullbackUnit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "Verification/OriginalLocalPullbackUnitsAudit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "RequestProject/Archimedean/OriginalAffineConormalDifferentialModule.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "Verification/OriginalAffineConormalDifferentialModuleAudit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    }
+  ],
+  "compiler_rows": [
+    {
+      "started_at_utc": "2026-10-12T08:12:30.015900+00:00",
+      "finished_at_utc": "2026-10-12T08:12:35.796777+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalLocalPullbackUnit.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalLocalPullbackUnit.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalLocalPullbackUnit.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalLocalPullbackUnit.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalLocalPullbackUnit.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalLocalPullbackUnit.lean": "b05bb7cbcc1921109086d34a1d1522fb5af51293762b27cc59670db37f648939"
+      },
+      "source_unchanged": true,
+      "seconds": 5.781,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5493372,
+        "VmSize": 5493372,
+        "VmHWM": 3038968,
+        "VmRSS": 3038968
+      },
+      "peak_child_rss_kb": 3040544
+    },
+    {
+      "started_at_utc": "2026-10-12T08:12:41.418950+00:00",
+      "finished_at_utc": "2026-10-12T08:12:50.043675+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/OriginalLocalPullbackUnitsAudit.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/local-affine-differential-0809/local-pullback-audit.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/OriginalLocalPullbackUnitsAudit.lean": "08d8c9e60283d02516068a25f616ea341dc98c9eeab086154228b945da91f9ae"
+      },
+      "source_unchanged": true,
+      "seconds": 8.625,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5116624,
+        "VmSize": 5051088,
+        "VmHWM": 3011180,
+        "VmRSS": 3011180
+      },
+      "peak_child_rss_kb": 3012548
+    },
+    {
+      "started_at_utc": "2026-10-12T08:12:56.516205+00:00",
+      "finished_at_utc": "2026-10-12T08:13:02.257829+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineConormalDifferentialModule.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineConormalDifferentialModule.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineConormalDifferentialModule.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineConormalDifferentialModule.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineConormalDifferentialModule.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineConormalDifferentialModule.lean": "f04730127eba88fab01cc21fa6020934ccf392e4726cd993193aec947236eec1"
+      },
+      "source_unchanged": true,
+      "seconds": 5.741,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5715592,
+        "VmSize": 5715592,
+        "VmHWM": 3312336,
+        "VmRSS": 3312336
+      },
+      "peak_child_rss_kb": 3320108
+    },
+    {
+      "started_at_utc": "2026-10-12T08:13:06.934054+00:00",
+      "finished_at_utc": "2026-10-12T08:13:16.748155+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/OriginalAffineConormalDifferentialModuleAudit.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/local-affine-differential-0809/affine-differential-audit.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/OriginalAffineConormalDifferentialModuleAudit.lean": "ebb67745b9e4708852531def1d574555518fcacce86a0d54a73f40d48ed202eb"
+      },
+      "source_unchanged": true,
+      "seconds": 9.814,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5412528,
+        "VmSize": 5346992,
+        "VmHWM": 3312952,
+        "VmRSS": 3312952
+      },
+      "peak_child_rss_kb": 3314904
+    }
+  ],
+  "local_unit_pair_passed": true,
+  "affine_differential_pair_passed": true,
+  "session": 81221,
+  "overall_exit": 0,
+  "status": "Four checks passed: local unit transport, generic equality-unit audit, actual original affine differential module map and literal sheaf transport equation. Five recursive axiom reports standard-only."
+}

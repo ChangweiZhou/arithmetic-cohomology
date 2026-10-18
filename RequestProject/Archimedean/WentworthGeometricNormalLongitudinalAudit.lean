@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.WentworthGeometricNormalLongitudinal
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.innerNormalTrace_eq_neg_inv_longitudinalTrace
+#print axioms ArithCoh.Archimedean.WentworthCollar.exteriorScaledNormal_eq_neg_longitudinalTrace
+#print axioms ArithCoh.Archimedean.complexFibreSmoothExteriorScaledNormalAt_eq_neg_longitudinal

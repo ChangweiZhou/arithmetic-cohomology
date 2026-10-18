@@ -40,8 +40,7 @@ noncomputable def cotangentNodeMultiplicity : Z → ℕ :=
   fun z => e z * Module.finrank
     (𝓞 K ⧸ (v z).asIdeal) (S z ⧸ Ideal.span {t z})
 
-include ht
-
+include ht in
 /-- The already-defined packet of actual nodal cotangent corrections
 is the previously identified finite prime-correction product. -/
 theorem cotangentBoundary_eq_nodeBoundary :
@@ -54,6 +53,7 @@ theorem cotangentBoundary_eq_nodeBoundary :
   simpa only [cotangentNodeMultiplicity] using
     (cotangentCorrection_eq (v z).asIdeal (v z).ne_bot (t z) (ht z) (e z))
 
+include ht in
 /-- **Actual local-model correction = O(Delta) at the integral lattice
 level**, with no independent hBoundary input. -/
 theorem cotangentBoundary_discriminant_lattice :
@@ -64,6 +64,7 @@ theorem cotangentBoundary_discriminant_lattice :
   rw [cotangentBoundary_eq_nodeBoundary v S t ht e]
   exact nodeBoundaryLine_lattice v (cotangentNodeMultiplicity v S t e)
 
+include ht in
 /-- Arithmetic degree of that same original cotangent correction packet,
 with thickness and residue degree as computed in the algebraic local model. -/
 theorem cotangentBoundary_discriminant_degree :

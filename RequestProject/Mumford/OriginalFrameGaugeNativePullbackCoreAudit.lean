@@ -1,0 +1,8 @@
+import RequestProject.Mumford.OriginalFrameGaugeNativePullbackCore
+
+#print axioms ArithCoh.Mumford.OriginalFrameSquare.pullbackFrameGauge_cocycle
+#print axioms ArithCoh.Mumford.OriginalFrameSquare.pullbackFrameGauge_squared_cocycle
+#print axioms ArithCoh.Mumford.OriginalFrameSquare.pullbackFrameChartGauge_mul
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalPulledFrameGaugeSheafHom_app
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalPullbackChartAdj_frameGauge_natural
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalPullbackChartIso_frameGauge_natural

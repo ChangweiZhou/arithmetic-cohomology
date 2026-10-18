@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreMixedRealDiskGreen
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarRealDisk_mixed_bulk_integral
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_green_mixed_roundDisk

@@ -1,0 +1,7 @@
+# The original canonical divisor section on the actual point fibre
+
+The canonical global section of the actual dual ideal sheaf is now constructed from the original ideal inclusion. Its value on the genuine point pullback is identified with the independently constructed original ideal functional. The local coefficient is exactly the original regular Cartier equation evaluated by the original scheme-valued point, including at points on the divisor.
+
+The proof first turns a genuine sheaf morphism into its section of the actual local-Hom sheaf and proves literal evaluation and restriction formulas. The already checked evaluation-preserving dual comparison then transports that section. Four producers and one ordinary recursive audit pass under the unchanged limits; the [receipt](../verification/faltings-original-canonical-dual-20261012/receipt.json) binds all five checks to exact source, setup and artifact hashes. All six ordinary reports use only propext, Classical.choice and Quot.sound. The complete project closure has thirty-five sources.
+
+This closes the original canonical-section identification following the [point-dual overlap theorem](FALTINGS_ORIGINAL_POINT_DUAL_OVERLAP_2026-10-12.md). The positive Green coefficient must still be attached to the resulting actual O(p) fibre norm, followed by intrinsic smooth metric descent, insertion coherence and theta descent. The [full-paper roadmap](FALTINGS_END_TO_END_GAP_TREE_2026-10-12.md) records the remaining major theorems.

@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreOriginalPointInsertionFiltration
+
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPointInsertionFiltration_shortExact
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPointInsertionFiltration_first_π
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPointInsertionFiltration_second_π

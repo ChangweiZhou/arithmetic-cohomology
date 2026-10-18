@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ComplexFibreSmoothAreaDensity
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothLineCoefficientMetric
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricWeight_pos
+#print axioms ArithCoh.Archimedean.complexFibreLineMetricWeight_transition
+#print axioms ArithCoh.Archimedean.complexFibreSmoothAreaDensity
+#print axioms ArithCoh.Archimedean.complexFibreAreaDensityWeight_pos
+#print axioms ArithCoh.Archimedean.complexFibreAreaDensityWeight_transition
+#print axioms ArithCoh.Archimedean.complexFibreLineArea_density_invariant
+#print axioms ArithCoh.Archimedean.complexFibreLineDbar_density_invariant

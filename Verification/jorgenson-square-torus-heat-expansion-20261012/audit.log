@@ -1,0 +1,12 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.squareTorusFourierHeat_eq_gaussian (t : ℝ) :
+  ∑' (k : Fin 2 → ℤ), Real.exp (-t * flatTorusEigenvalue 0 1 ↑(k 0) ↑(k 1)) =
+    ∑' (k : Fin 2 → ℤ), ArithCoh.Jorgenson.ForwardThetaGaussian.finiteLatticeGaussian 2 (fun x => 0) (4 * Real.pi * t) k
+'ArithCoh.Jorgenson.ForwardFlatTorus.squareTorusFourierHeat_eq_gaussian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.squareTorusFourierHeat_twoTerm (t : ℝ) (ht : 0 < t) (ht1 : t ≤ 1 / (4 * Real.pi)) :
+  |∑' (k : Fin 2 → ℤ), Real.exp (-t * flatTorusEigenvalue 0 1 ↑(k 0) ↑(k 1)) - 1 / (4 * Real.pi) / t - 0| ≤
+    8 * (2 / (1 - Real.exp (-Real.pi))) ^ 2 * Real.exp Real.pi / Real.pi * t
+'ArithCoh.Jorgenson.ForwardFlatTorus.squareTorusFourierHeat_twoTerm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

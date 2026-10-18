@@ -1,0 +1,3454 @@
+{
+  "created_at_utc": "2026-10-11T12:53:50.884646+00:00",
+  "wentworth_published_prerequisite": "989c515b82fc777606739677d70c110c2dc48fb3",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "standard_axiom_reports": 64,
+  "scope": "Actual original exterior energy equals minus quarter the actual disk outward flux. Genuine circle L2 pairing has physical arclength factor2pi exp(b), opposite exterior normal, and derived nonnegative radius-scaled pairing. Original scalar Laplacian is proved local under actual geometric germs; a genuine harmonic exterior extension is constructed from smooth exterior data. Constant-one global Green and exact disk divergence derive the actual exterior normal zero Fourier mode. The actual cap Green sign and literal collar PDE prove circle L2 norm contraction. Finally arbitrary real exterior data smooth on an open neighborhood of the closed inner cap satisfy outer angular mass <= inner angular mass, evaluated only on the supplied datum; its global extension is constructed inside the proof. Actual cap harmonic continuation also preserves the genuine constant Fourier coefficient between the two circles, using actual collar mean conservation and the derived geometric zero bulk. The original smooth real harmonic exterior fields form an actual real vector space. Their literal circle traces are real-linear, and their paired-trace range is the geometric continuation graph. The cap estimate gives vertical uniqueness, hence a constructed continuous real-linear inner-to-outer restriction map on the actual inner trace range with operator norm at most one. The map agrees with original outer traces and preserves the constant Fourier mode, in particular mean-zero data. It extends uniquely to a continuous real-linear contraction on the closure of the actual inner trace range; the extension still preserves the literal constant Fourier coefficient. Relative density is proved only in this range closure.",
+  "hypotheses": "Original global C\u221e real scalar; closed coordinate disk contained in actual chart; its constructed smooth scalar Laplacian vanishes on the geometric exterior; original finite frame partition and smooth positive area density explicit. The published separate extension construction starts from exterior data smooth on an open neighborhood of the closed exterior. Its harmonic assembly is checked, with the supplied literal local Laplacian vanishing on the exterior. No normal zero-mode assumption is supplied. For the final mass estimate, exterior harmonicity is given literally on the closed exterior of the inner open disk, including its boundary; the closed outer disk is contained in the original chart, and logarithmic radii satisfy a <= b.",
+  "limits": "No density of the smooth harmonic inner trace range in full circle L2, arbitrary L2 or Sobolev exterior Dirichlet solvability, bounded exterior DtN construction, one-sided real model identification, bosonization determinant or DRR completion is claimed.",
+  "hosted_ci_started": false,
+  "whole_repository_build": false,
+  "status": "passed_focused_local_publication_released",
+  "base_commit": "989c515b82fc777606739677d70c110c2dc48fb3",
+  "published_faltings_input_commit": "e20e777df1ed7b621f1e1ac2bf989474201eba7b",
+  "branch": "codex/wentworth-branch",
+  "checked_sources": 45,
+  "unique_source_union": 326,
+  "source_union_note": "326 is the union of the former 307 input entries and all checked-root source snapshots. Counts describe the exact checked closure, not 326 fresh compiler invocations.",
+  "new_source_files": 54,
+  "new_wentworth_consumer_audit_files": 36,
+  "exact_previously_published_faltings_inputs": 18,
+  "unchanged_wentworth_sources": 272,
+  "frozen_local_receipt_sha256": "71711b50ae6b04f0a61fb7cea83f7d7edcce0f3b7a2b38a3d96409f43932ab96",
+  "checks": [
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorGreenBulk",
+      "source_sha256": "d316f5efcec84956a498dfd3b7c127cd54fec21af2afd96d664646c75db20a9c",
+      "exit_code": 0,
+      "seconds": 6.282363439997425,
+      "finished_at_utc": "2026-10-11T10:38:35.410028+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "17c5965acaef435e002af3746c5169f8c9edf2e1248a57ff5d2c21bad5d7c4ec",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "a9d1745ce6e68173abe55af081fc2af8fbef0e5152023b63a114690f84a579fc"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "cb6fd9fb5f7fdb027d89c7f1449052aee724d8d1394ce34107e1b9ee286dd7f4"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "08a7f728f43991577019ad920e6910b3b0d90aba1a695e1096035ea6503e04de"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "4d2d5745b413ef8abb305ac719dfc31edd936a91abdf3c297130854042381bf6"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarExteriorGreenBulk.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarExteriorGreenBulk.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorGreenBulkAudit",
+      "source_sha256": "6afbf424f3981990f821fa56847f897b6c2c5aef08c4931482580c2ac729bcd7",
+      "exit_code": 0,
+      "seconds": 12.397289835993433,
+      "finished_at_utc": "2026-10-11T10:38:47.807861+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e369266128e3895fea6bfe6c10806076d64663d43c31c2a4fd9c37eb3fb1214a",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "aa2ae4237dc4e05e7ee5b2f24d435763e022717db2296d415ad3954ee88bbaa2"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarExteriorGreenBulkAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarExteriorGreenBulkAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarRealDiskIntegrals",
+      "source_sha256": "54bd35c47b091f8aecbee413f49850c194971a92dcb34cab718a4cfc475cbe36",
+      "exit_code": 0,
+      "seconds": 5.529269573002239,
+      "finished_at_utc": "2026-10-11T11:04:13.258102+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "54a2eb2b4f18587e8feca102fdcb328cbd5749f2a99552bab4a4eb6a570f6167"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "983006cc645a4643c93ab199ef71999a0a096eec62f6ba91fb29e26e464f949b"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "361c4b2406e345e5740f804a9c759f68c11897793352dc4703822284b2691e04"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "eb966027a1fab70987adc01645f71a242c0043b85de0ea55b0ffe2663d44b3f0"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarRealDiskIntegrals.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarRealDiskIntegrals.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarRealDiskIntegralsAudit",
+      "source_sha256": "696c7cf84055e8010ed5d4a74084575bef1f5483ce8d1a136a3ca60c101653f9",
+      "exit_code": 0,
+      "seconds": 13.600200136002968,
+      "finished_at_utc": "2026-10-11T11:04:26.858839+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "34829226f7c0d06d4aab4ca98bf3bf4b06bb84aa562d0e598299156373c45aa8",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "a14faffb4ef6de0cbd599cca9634d5d6cd97eb30f161d71d4415d7d8d85378f1"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarRealDiskIntegralsAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarRealDiskIntegralsAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorGreenFlux",
+      "source_sha256": "11d01b96a0b3c5fb64ce96f91c57e19811af9e130f6a713e816a67eaff3fa44b",
+      "exit_code": 0,
+      "seconds": 6.338534643989988,
+      "finished_at_utc": "2026-10-11T11:14:05.433973+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "8e1fc62e5532b4732700a5ef97c440c2956acdda685ac943356a4e7f9a81daf7"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "f1af6e6a4783345a8f73f9cede3e1ec884394ddc8833edbc531366187cc66d7d"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "14255c749bdab822caf77747b3b44c364f7c66f64d44aee5d62ee91956f73486"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "3454b1394c62b8505dba351b86898a0594b0e2be298948855b39b8e34d5980e2"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarExteriorGreenFlux.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarExteriorGreenFlux.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorGreenFluxAudit",
+      "source_sha256": "bb20b00f48abcb8f93004b127dc0d4e654891582447571119bc5f365fe554a58",
+      "exit_code": 0,
+      "seconds": 13.91019959100231,
+      "finished_at_utc": "2026-10-11T11:14:19.344740+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "90e1a07da89488de03137e10107269bf1ceb4044ab5e4282efea924150bbeed2",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "440d99e05a93c3eeecd6039e134814d4b3bf5ef0955438223b4df88e1f817e70"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarExteriorGreenFluxAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarExteriorGreenFluxAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorCircleGreen",
+      "source_sha256": "67741e5d6fbc33f78c0cd1740985dcb1b00056a12dcd7e0a5724197668898082",
+      "exit_code": 0,
+      "seconds": 6.632986416996573,
+      "finished_at_utc": "2026-10-11T11:19:15.593129+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "0b5ffc894341377ee09d673b2f22abf120d210411e1479198157532f02079749",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "0d7ce092fec9ade22837ceb7278e646df64876f2e083825c196dacac5701b053"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "b26dba6ec9bfc9e3af337e9139799ea45bbf35a06a0b948bd33c1a0056efbbad"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "5d00fbb72049674754235c5966620d7e84e1848cb052b1baf5828ab3f1f15181"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "4bf90e7c7778d5c06af436578affc31f105bdd5af555cbfd33265949a72238e7"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarExteriorCircleGreen.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarExteriorCircleGreen.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorCircleGreenAudit",
+      "source_sha256": "d6a059e0be86bb1fd8e08a865678f4fbeaca8210630c39633a07d877c7b28cb8",
+      "exit_code": 0,
+      "seconds": 13.456188698997721,
+      "finished_at_utc": "2026-10-11T11:19:29.049823+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e96c04c245104631f8ecb846cedcfff9535170271c5e377b92ffe0344d6e4dd1",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "c777a3d050b0bc14a2b7d5fa36d41416b161b087a4c80f78a30adcefdfca4250"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarExteriorCircleGreenAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarExteriorCircleGreenAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarLaplacianLocality",
+      "source_sha256": "a7f65d8c19b37e6c7893621f5494ebc65ba62197a36e078a9ce1da9be36a0d35",
+      "exit_code": 0,
+      "seconds": 5.683791527990252,
+      "finished_at_utc": "2026-10-11T11:19:34.766212+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "76930887b492a41abf49055453bcc438e1dab64b98dfdf192d858f64593a180a"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "5707054fa7b83b2d456c148264b5588e99ebf4deadbce10d2aed1d7c3232c1f5"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "7180329d72b4a2bed56b8657b7bb4471bf81b6d293a80a7d50026b75a6a59a0e"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "3832a10abd69c183dd463dfb8f4146f04c0712ad80ee7667c83be905f7e2fdc2"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarLaplacianLocality.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarLaplacianLocality.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarLaplacianLocalityAudit",
+      "source_sha256": "2827aba2b3174bad250c0387192f372d178103e65e442cfd3484ec0b3dea647a",
+      "exit_code": 0,
+      "seconds": 9.341465325007448,
+      "finished_at_utc": "2026-10-11T11:19:44.108186+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "ba1826d61147c30fc955e7d5b66ce1f408f044172666038a6bdee30a2785a682",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "065c7ca64da78d6887ddf07f20bafb6f4f77b5a5c8b772e1605bb93e99db9031"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarLaplacianLocalityAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarLaplacianLocalityAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarHarmonicExteriorExtension",
+      "source_sha256": "981d6fa7f7d6ec304e17ae9a438957f7685ce780fcba77859c90ba230a55809e",
+      "exit_code": 0,
+      "seconds": 5.228265622004983,
+      "finished_at_utc": "2026-10-11T11:22:35.329783+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "2a7e2c8c4dcba3bfd194075f26e9b997120c9fccfce9c99c1160afc9436b40f2"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "5bff78a9dd39c8bed3e2c4bdf185099de43da7da6972c789423fa2eb240322ab"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "9801d5dd0022c173ec1924e0b398b3c37320c04ea523e9c6b328c869d93ff30b"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "f5cb70878586b96620b8c1b7a2dcb0b6e253cb0a3fd9a99df7716aee98192787"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarHarmonicExteriorExtension.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarHarmonicExteriorExtension.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarHarmonicExteriorExtensionAudit",
+      "source_sha256": "35f63eb2ffc3bf62b9f8ac78f85a3c476746aecd03cd43ed9723f944ccc9e4c8",
+      "exit_code": 0,
+      "seconds": 7.835472926002694,
+      "finished_at_utc": "2026-10-11T11:22:43.165823+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "d6503eae704939da9ea855566dd546226716e6f26ca034f949056073902ebf47",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "b2f4da709e7f6b3e03dbd92523864dc8dbe8cbb7dfc15b7782461759fdc8df2c"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarHarmonicExteriorExtensionAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarHarmonicExteriorExtensionAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorLaplacianIntegral",
+      "source_sha256": "684d5204cdec6070d2907a06be9f616f5c7ea7d02e7437b5022cade4fa718752",
+      "exit_code": 0,
+      "seconds": 6.58384434999607,
+      "finished_at_utc": "2026-10-11T11:22:49.784497+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "2a2b59c8cff18597c8d0e9551a8ea9ba1559a565e5eae7a459e8e36e4c48e55e"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "60b97784055545d282351c37a2f21c41ef830d0ae6607641ed9a35bce4e629f8"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "cd04d397d9d4593f17929c3431d7948795f3a4f9f8d99b05404e28032ce7e02f"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "13f183bc2dd48f9ecf49f16f955d6e9e5c27713ca6bbfb6b65d939e7d6199221"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarExteriorLaplacianIntegral.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarExteriorLaplacianIntegral.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorLaplacianIntegralAudit",
+      "source_sha256": "138c2296bc8d2c30f478e6d45c9fabcdf007a9f5390a8f1a5da4ce6cd20067b0",
+      "exit_code": 0,
+      "seconds": 12.349544227006845,
+      "finished_at_utc": "2026-10-11T11:23:02.134979+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "d014870e18e6319e486db34a5022dad14ab588c1babb73c89faaf5d26829f2d0",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "bc053d223b088494cd7cfad51ff096cbb233b4c44dae752a49d8dad7fc0aef0e"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarExteriorLaplacianIntegralAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarExteriorLaplacianIntegralAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthDiskNormalZeroMode",
+      "source_sha256": "d8848724b257cc30fc45a5a5eec4f03fc7ed9e4e19d565bb297c013dece3a966",
+      "exit_code": 0,
+      "seconds": 2.7228471010021167,
+      "finished_at_utc": "2026-10-11T11:31:49.066318+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "2c009e5b57bc5db528a946e9fb65fe4ec745a755e2bfbe9ff3ae939cee24d62f",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "d030946ce5ad0966efed7b5390250e1a79be560477b4e01744e28a2026b1c49e"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "4d82b364fe67ddbed5a5328e71c76e3a4dea58cbba79251f50da2642880bd0d9"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "9dd47857646a413385f7fadd4d6fec77b4608c07aa7f451f0a755be5392c5ebe"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "9d34b819586752fa40932ff5fbd08651617a6a89f285dee129880f131e2cb6d9"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/WentworthDiskNormalZeroMode.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/WentworthDiskNormalZeroMode.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthDiskNormalZeroModeAudit",
+      "source_sha256": "0c84f17c4ce6f7cfe1f0aeb51a018f918ac776fa9312850dbc8f15a78f389194",
+      "exit_code": 0,
+      "seconds": 8.337971105007455,
+      "finished_at_utc": "2026-10-11T11:31:57.404855+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "c8761e43c6afaa8bbe61b392444d3ab6d1276b5b97c2f479772ddd55958f8c38",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "3b376cfb10f0f50a22ebfaaa6a72d924c85f11363ce1142542b036663962af9b"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/WentworthDiskNormalZeroModeAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/WentworthDiskNormalZeroModeAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorNormalZero",
+      "source_sha256": "3443a090fe466ee2e1dd262ad4e26888abd8f4976baded68ba8e564fc22f4451",
+      "exit_code": 0,
+      "seconds": 6.386327194006299,
+      "finished_at_utc": "2026-10-11T11:32:03.791748+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "b212b12826debf29cfa6f84b78b6eb9d89b473feb4daf59b9c126ecdf379fef3"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "49167435055fcd46a2f452cabdf8d9d804a320d8f5a3726659fbbf421f2932d4"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "4825c994e4eae1aca2702b839cc05d1c43f896b50d4a10330233ab3167918fa9"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "9e2557d987fc5a41003b13250e4eaeddd6525ef4be486330b2a7a322b0f1d0cc"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarExteriorNormalZero.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarExteriorNormalZero.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorNormalZeroAudit",
+      "source_sha256": "f85db6ae1ca171bb0cf4768eec95e7d81fa4b7784ba48c210a0ce3b557b5c9b9",
+      "exit_code": 0,
+      "seconds": 12.853233207992162,
+      "finished_at_utc": "2026-10-11T11:32:16.645565+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "80cd9476c0f809f57a65b21a8a9815d2b2ad3ccef44112e22e0efcf23fc0915d",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "db919f1affd9f795aa5f8bce50ee7ef336536435e15499670f37b376fe2a043a"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarExteriorNormalZeroAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarExteriorNormalZeroAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorCollarHarmonic",
+      "source_sha256": "8912d6855b85b2954ed8129626f0f0a0cc6810a6a97ca5f56e736b20521ffd16",
+      "exit_code": 0,
+      "seconds": 5.982425192007213,
+      "finished_at_utc": "2026-10-11T11:41:00.484889+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "9eaa2e0a5644959cab90124af8a410a41fbc0352317e4880d41d3c8a9ecde32a"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "ff3811e6fb5a4f94a714b1fbc7d9e8496cb9ad4f878c7249d0e9a6fbd948ef0c"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "b444ec8a237450dc46e475fb4420462afc21484a6363df6f0e2ca975ce749ece"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "01c94bfcdd8c1f982819958ac3419bb59df353287a389cdba9f833b02ee7d6f5"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarExteriorCollarHarmonic.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarExteriorCollarHarmonic.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorCollarEstimate",
+      "source_sha256": "3ccced0940974179aba73473442938a490fe9779ed31f857713e3536bd742d0e",
+      "exit_code": 0,
+      "seconds": 5.078738433003309,
+      "finished_at_utc": "2026-10-11T11:43:10.120897+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "cd4accbfd098c232d4d9f832f013b9b99ee9ef28bd00cf14282345d0a6d11c6e"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "bb0ad1e42ab601cc9784c912a381bcc14c0231aa271d6f1a1a9c2673053d0b90"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "2b333c51f684dc00ae28cb17be712b164b0ffcd53aa085c7b1b073a8b4172efe"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "59935ed33eb70beb225a6417f9676a1aaf4630e9aaed28b35eee7634f2378275"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarExteriorCollarEstimate.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarExteriorCollarEstimate.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorCollarEstimateAudit",
+      "source_sha256": "e41b51fbe2f0ef81b8500f92e3002f421692af5998562522963afee3c316e623",
+      "exit_code": 0,
+      "seconds": 15.158651516001555,
+      "finished_at_utc": "2026-10-11T11:43:25.280078+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "d48bfe595f7ebba6064cd6c2064a7183643baa0ab7c4bdac3e588028f80d4e7a",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "4e063a3c712e9a679fee834197ea51678bf54f68f6fd812df434a51194f8d89d"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarExteriorCollarEstimateAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarExteriorCollarEstimateAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarCircleMass",
+      "source_sha256": "c2daaec207e6d2436d421ef4128687d60e8151b69f171c21b2bce0321c650c10",
+      "exit_code": 0,
+      "seconds": 6.684831001999555,
+      "finished_at_utc": "2026-10-11T11:51:45.077323+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "cecc53a452dbb2869de34f27f331629b9eef81639fac04bf48fb9d282c567101"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "3f4d79534a434d60c6c6bf4b6fd5c1bebb89b21bcc9261d3c9d338e9fd012e3b"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "521249921873562d6835923c5ed2949d7c9aa368a0096fa3af0f2e3e2b073800"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "168cdffc902a8df24fdd4025387c6e8561b3581886a266ece69011a1a969f5cf"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarCircleMass.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarCircleMass.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorDatumCircleMass",
+      "source_sha256": "780f1c57aa2791a80695ff11f218a091567759d93f289926dd89e381c886c376",
+      "exit_code": 0,
+      "seconds": 5.430219368005055,
+      "finished_at_utc": "2026-10-11T11:54:23.216321+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "faf79c1d840c344248264d182ac507f6fdd747c6252fb6cf9c61e206edfad70a"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "14c7a625d13cd8380a90a5501689460baad36a71c8df8015902d7b808adf585e"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "a85e924ba59eedc65a6e9b27cacc946295a32f46a9cf33e88ddd45585ba41acc"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "65e67e798eee55cf8b133c22f3c45e739e299b12b7eabe4f99bb7b72400ada48"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreExteriorDatumCircleMass.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreExteriorDatumCircleMass.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorDatumCircleMassAudit",
+      "source_sha256": "f714a258972ebe1bae914e79cea5a4bdd3034bbf22663212bcf140ea5d06a869",
+      "exit_code": 0,
+      "seconds": 19.470481786003802,
+      "finished_at_utc": "2026-10-11T11:54:42.687435+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "923099e790610c252c7cfc374a8e5551d48621de062abc2dd41f837f85f1a488",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "1e094f478703445a2f1df98c9ed95300500116930f55d71a8abbcf495228aad9"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreExteriorDatumCircleMassAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreExteriorDatumCircleMassAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCollarMean",
+      "source_sha256": "f8f0784ea7591ac768b6e970e68b8464df45ce54b3b78daf6a25cb1f66978596",
+      "exit_code": 0,
+      "seconds": 2.621976534006535,
+      "finished_at_utc": "2026-10-11T11:51:53.268853+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "a448286867dba0358f05f79f0c66b627b4dcc733b2337aec7b0052327f575c4e"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "86e1baeb2c2a33c3c877ddf834b67181570ed27a398f5e8164f7f55b26032b4b"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "cbd78ff0c8ca851ab70196479e58e2e252be336ca11284b3d22e0d5750873f94"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "b08c919fac768efd470857e03bc9942edf12f1ea1d93656c87f4d04dd4c1a590"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/WentworthCollarMean.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/WentworthCollarMean.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCollarMeanAudit",
+      "source_sha256": "2621c6f977533d4b0e4109d472ffeac9bc915425b88c0c4b8b5648762d6bd998",
+      "exit_code": 0,
+      "seconds": 6.884305797007983,
+      "finished_at_utc": "2026-10-11T11:54:49.604774+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "1d218194a4c5ccc74596149c4c5d160b83cf7ff93cafcba8b536dd846f09fe8f",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "e8a7622a00c11a6cc9c35f40a959b0240ee0d90e8a8e1a72512dc8283b4461d5"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/WentworthCollarMeanAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/WentworthCollarMeanAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthDiskMeanConservation",
+      "source_sha256": "47feb3c65c7078d227923e35f5af1df4ba41533be6a780b9ec86da461655fe79",
+      "exit_code": 0,
+      "seconds": 2.2708238030027132,
+      "finished_at_utc": "2026-10-11T11:54:51.876142+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "47d7c01bac16818d676749345001d17dc8da527894c0be8e811b9b232a363952"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "f0ddbd805fcdd5d86844fce3651b82eb7352955c26e6cf2169aadc70fd0b300e"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "50ba7eaac204e8f74078f780fd8715a0576a673d7edd93575c3da2b89097821a"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "530690ab37ff5295538c7bbadfdbcbec7f429959d97e22b125a68bc3c56df835"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/WentworthDiskMeanConservation.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/WentworthDiskMeanConservation.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthDiskMeanConservationAudit",
+      "source_sha256": "80645d2ea0f5ec57bd40f2d9876d23d1230c3ba89eb2d15c0d8f155210b4ce3e",
+      "exit_code": 0,
+      "seconds": 5.980058108994854,
+      "finished_at_utc": "2026-10-11T11:57:59.485571+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "dde52126aad57e6c6aeb9acccd4aeaa4b5da652e90466395d254004cc8864030",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "4533d1024bc89ed76c18d0e6a10970e5862071ae83b9f5b5afc5cc3c8cc0eb35"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/WentworthDiskMeanConservationAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/WentworthDiskMeanConservationAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorCircleMean",
+      "source_sha256": "373e36cf2adc9640587baae17617df528a87c43523dd9d6578b7c73287536966",
+      "exit_code": 0,
+      "seconds": 5.479173544008518,
+      "finished_at_utc": "2026-10-11T11:58:04.965638+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "0a9c901b44922087a8c1aa9ce6f4257e2d04ded7afb78dafb282bc993066b072"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "4be25f5e3c1d032ab8062c051449e136b00a9c25b1f2d0a2293c33913d487de5"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "94f220d458e8a41b121f4d42dc761b0e18c08c3c97ddd0ca11c3c740c847dd2e"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "dab00fa2b879bcb93c06e6ee816e750000740566582e2b73cc913fd9945e69d6"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarExteriorCircleMean.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarExteriorCircleMean.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorCircleMeanAudit",
+      "source_sha256": "2c292c75297c417dbb6926787608cd460f0ceee8788244d63676a6dac3f56c8d",
+      "exit_code": 0,
+      "seconds": 8.990297981988988,
+      "finished_at_utc": "2026-10-11T11:58:13.956532+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "6765e5b7ff7f681c3a8d2a70d3aac8a2b6c9df37101cb1c2ca6c6cf1b1d3cdde",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "9af7f16a2915dfed27372d9328b5016c02d7596c8830c319e637c768e3d41f1c"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarExteriorCircleMeanAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarExteriorCircleMeanAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothScalarLaplacianLinear",
+      "source_sha256": "bbdc4a5d78828e0e038480f147973dc4569a08dd7421710804d8d5a952394a3f",
+      "exit_code": 0,
+      "seconds": 10.348634167996352,
+      "finished_at_utc": "2026-10-11T12:08:17.967802+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "98240fe24eb51c925626356ced373f06b588774232390af18bfb45fe7be7d63c"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "7d3a76c56130c5f7d79a1ff66f2bbe31ee45a00dd3b703eff4fa2c014d472298"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "64f9120f69f0e6a057f41a97c4e346447437ad292d1d7fd552e69108498a64c2"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "3cc00945b1c0cfaf8c49dc57cbab5e9c7f892045f8c6e749fcdd406ee0811a9c"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreSmoothScalarLaplacianLinear.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreSmoothScalarLaplacianLinear.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothScalarLaplacianLinearAudit",
+      "source_sha256": "ff511d193b88aef8d1045d8524675808e0fadeb3f5fa61f22b27cf2c73662138",
+      "exit_code": 0,
+      "seconds": 12.751189640010125,
+      "finished_at_utc": "2026-10-11T12:08:30.719538+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "f00d2cdee0b94b11a71b036578a2e3eda76a687fc2e916fa6894ed6e865e09a6",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "a9a6d0eea7488e40fcb2ceaae91d44a3e86cb5579d3def2c3814664ef984b81d"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreSmoothScalarLaplacianLinearAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreSmoothScalarLaplacianLinearAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreRealHarmonicExteriorSpace",
+      "source_sha256": "58fa1b55a5caa0bd83a69e42918e8b7f6624394770c8686a1cf613c8f042cec6",
+      "exit_code": 0,
+      "seconds": 6.385150279995287,
+      "finished_at_utc": "2026-10-11T12:17:08.430614+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "a2db11e12eb5e7c5034c4503f647e38654c22a121fd05f8a876a6ce933d904b4"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "1f9fe4d714ba336af27e92fbcfe5d08e8739c86c476b2d5e6b6c84a39d1753a9"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "d04066809852600057667e3cd8e91601c60527a16883c11617da96a8b31109a5"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "92cd490b931bceabe79ed2054837865f5c22da2481bdb08b6624ea827a993269"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreRealHarmonicExteriorSpace.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreRealHarmonicExteriorSpace.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreRealHarmonicExteriorSpaceAudit",
+      "source_sha256": "14ab084e0a6afcd2aa04aef62271ecfd90e7ce91e092ca540556db0dca5094e3",
+      "exit_code": 0,
+      "seconds": 12.905770675992244,
+      "finished_at_utc": "2026-10-11T12:17:21.337031+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "fda1194b17717c0e3cb71371d6aafeae4a65511028eb50a95ea46ecafeee7232",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "77c3b53abb3fa8deb42efa7a6f26ef07787effbdb4cdd790ca58276a67799bcf"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreRealHarmonicExteriorSpaceAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreRealHarmonicExteriorSpaceAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleTraceLinear",
+      "source_sha256": "7a7c8023c4e63e4cbf460e115880e63202ce9e242eb35a90307e24b85175068b",
+      "exit_code": 0,
+      "seconds": 2.8229534860001877,
+      "finished_at_utc": "2026-10-11T12:17:24.195629+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "40c6e37b4119559a195d89caa24b1e7c5ab8fda9bc674b162efd7f4232fb7589"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "e1f11729bfd1db53637afd18138234715a9b8f6fba5ce7b0bfa2a74bf32cd568"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "84da6bedd89adaa01350ad75a456f1bd51edc50e2e248e685e0510397fd0f1fb"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "56d8139a3d6e450741d43c5807784a8586f2946e0bfac19a500dd106142ee7b8"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/WentworthCircleTraceLinear.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/WentworthCircleTraceLinear.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleTraceLinearAudit",
+      "source_sha256": "d758f8a0d54cba22e0c00d4fc4483a35c6988b009d104db954b356151c68bfd9",
+      "exit_code": 0,
+      "seconds": 5.9323681100067915,
+      "finished_at_utc": "2026-10-11T12:17:30.128524+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "34c01cd3fbb3830104e51518e15dc0f72fedb9a1d7abd1a6b9950269ed49c07e",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "05ca9ae7cb7d4e84c94a3a734680c9c315e4f54907212a9270c58accd901ee5e"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/WentworthCircleTraceLinearAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/WentworthCircleTraceLinearAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarCircleTraceLinear",
+      "source_sha256": "78ed2146847a37162c9fbc11700261a9134ecadc620d705ed76bc6728ed9a0fd",
+      "exit_code": 0,
+      "seconds": 6.130722503992729,
+      "finished_at_utc": "2026-10-11T12:22:50.921326+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "0515e1347d9fdc900c76edb1e56cd1e8e2b638b43d7722e51420aeec8466429b"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "2126d016cc7eb26d1d9a19246ab3823305b1444b1dbac6b94a7b28597892da62"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "c45805e21217b5618cd49c725c09c7e0cc87d3811fc419c5e4e3cd182ea741ef"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "90e5156db1b8785142ee67baf945db7f6991c06bec18c7a76538eed5c2d1f26f"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarCircleTraceLinear.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarCircleTraceLinear.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarCircleTraceLinearAudit",
+      "source_sha256": "adf0de3dd3c94ed9a67da9fe701606cd8c31f9b161201dcddbe64861d4ca6adc",
+      "exit_code": 0,
+      "seconds": 14.060549387009814,
+      "finished_at_utc": "2026-10-11T12:32:20.565423+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "3b721a566a8e0214353022e2365b389a464380958ab65f90c4363aa29bbb1f74",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "16dc8f8100d3b4663a9d469705f5334282efadf59de0781bad9b49a1d3eef30c"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreScalarCircleTraceLinearAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreScalarCircleTraceLinearAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorContinuationGraph",
+      "source_sha256": "bfa9e7973c0b5d72c80033fd363fb207c230fc4f5ddb95498d817ff8b38a1592",
+      "exit_code": 0,
+      "seconds": 6.634961846997612,
+      "finished_at_utc": "2026-10-11T12:27:11.651355+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "cff7828b89a5ef711ee58817907370791acb6e9cea2dffed294cbfb62fd65740"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "2e10f3ad56595b20d88722d83d61cf0d2ef871b134c687cb4bb54468ca7da7d9"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "f5f16ddb419f2ba8df8aad0bfc5bd6b442d17917383a03779a2451bc47c5f924"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "3b7435b815419bcfd58925767d2cfc6984e3999f711043dba204a359f97089cc"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreExteriorContinuationGraph.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreExteriorContinuationGraph.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorContinuationRestriction",
+      "source_sha256": "16f9af13896bb207ef65f4b7107c3f28767ed9c13422e98844e54d315c8718f4",
+      "exit_code": 0,
+      "seconds": 9.050004339995212,
+      "finished_at_utc": "2026-10-11T12:31:29.117434+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "8d52ace60a1a6e12487d4479834318acda987571e3e4ea18930636c1e234dcd5"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "b8d8aaca334aae2145d0abdec78830c91c1f14a88bb7a759f1973636e61140e6"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "bc6777c1d0e2a277c1dced695edc68a01a0c4da1261b8e715a433ab755445bb4"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "f0336e363bf42e51698477b8000be5a6423b887cd687dfb2af8823f519ae5644"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreExteriorContinuationRestriction.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreExteriorContinuationRestriction.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorContinuationRestrictionAudit",
+      "source_sha256": "f7b89dae00eb059169d2008ef3da8fd52fe06b64ab5a5abc6382ef82c985922f",
+      "exit_code": 0,
+      "seconds": 37.38620374099992,
+      "finished_at_utc": "2026-10-11T12:32:06.504193+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "b5cc9f04460939110539debc6556fc45e6d460ec063cda5510df4fb7fa5172a0",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "9f4f5dff8d1151dbe2681cb4dcb58fe62e0c9962f4cd8f01542cc46b6afb13d2"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreExteriorContinuationRestrictionAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreExteriorContinuationRestrictionAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorContinuationGeometry",
+      "source_sha256": "9fb60e8ee634f19ccf69868b7f7f309913b371e8483535443525b90b6390d44c",
+      "exit_code": 0,
+      "seconds": 9.09174619600526,
+      "finished_at_utc": "2026-10-11T12:32:29.657817+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "3028453bada7e1b66735a474129f1a05fe7b8580aa9bf2536492905d988e22fe"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "d7ea3ce4e84e12b7895165b6cccf104f4705d105b488e108cee42c767eb3d1be"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "2d9e5d5dae5804a465a7962a306465d3033e17533240a6a9cae1b473a3e4d12c"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "73a5f72d68d04407e0aefc022e65051d4eb1a269456e7595ff85b88c32db270f"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreExteriorContinuationGeometry.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreExteriorContinuationGeometry.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorContinuationGeometryAudit",
+      "source_sha256": "79f9276b25a4912dcbbf4feaf154ceab24565078fad5d7645fdce30bfc710486",
+      "exit_code": 0,
+      "seconds": 32.162176604004344,
+      "finished_at_utc": "2026-10-11T12:41:41.099515+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "96fdce6b3bbd4ad13513d9838268e7422034f0eb4ead244c3667b696e8f76c1d",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "cef8e7201b1a6eb3048cabf9f0b43bd101cd6215047fab89106c88f9498c0e99"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreExteriorContinuationGeometryAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreExteriorContinuationGeometryAudit.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorContinuationClosure",
+      "source_sha256": "d0d239508ae2298a28928a3cce744672b22698cbc3c3067fe98b5c57a88d5880",
+      "exit_code": 0,
+      "seconds": 16.67025999899488,
+      "finished_at_utc": "2026-10-11T12:52:11.744300+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "65ee6e64d0cf8c42e74210114c8ed8c53b9b63cafc58a024ec1df267dfa39faf"
+        },
+        {
+          "kind": ".olean.private",
+          "sha256": "14aaf8266557c6d5018076d3219aeecc2d8060642ed8889a0e07ae36828ec988"
+        },
+        {
+          "kind": ".olean.server",
+          "sha256": "551ead44838f3bfb7fe6c398b84eb719f1af11b185eb40d87b070f779e22e770"
+        },
+        {
+          "kind": ".ir",
+          "sha256": "4bfe7a45bf1c4b53780446e69af89239061165a92bbfba65e502bdb59c165fb5"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreExteriorContinuationClosure.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreExteriorContinuationClosure.log"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorContinuationClosureAudit",
+      "source_sha256": "723402dd3818fba4c3d68a9872952ae337e793b3d09c4a9f9f83c026a336ba3d",
+      "exit_code": 0,
+      "seconds": 36.99073874000169,
+      "finished_at_utc": "2026-10-11T12:52:48.735645+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "log_sha256": "213d912c9be43996085d90dd49f252402d441891195335c90c76f423b2b5ef74",
+      "artifacts": [
+        {
+          "kind": ".olean",
+          "sha256": "72993842d822111a32a162d9ad3a105a5d63e8754de811ae35d2ff2bbc53c7bd"
+        }
+      ],
+      "source_path": "RequestProject/Archimedean/ComplexFibreExteriorContinuationClosureAudit.lean",
+      "log": "verification/wentworth-actual-exterior-continuation-20261011/logs/ComplexFibreExteriorContinuationClosureAudit.log"
+    }
+  ],
+  "source_union": [
+    {
+      "module": "RequestProject.Archimedean.AffineChartCoordinate",
+      "path": "RequestProject/Archimedean/AffineChartCoordinate.lean",
+      "sha256": "28e370f5b5165e90b172c614d4b3887ad54324898394121fe8d552a6fa8eb235",
+      "git_blob_sha": "aeae9a170612cb3f0deeecccf0c1cd7978e3f5f4",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineComplexPoint",
+      "path": "RequestProject/Archimedean/AffineComplexPoint.lean",
+      "sha256": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+      "git_blob_sha": "a9b79b8d27055b812b03d96f7ffe10ca8bbbdcbf",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineGeneratorPoint",
+      "path": "RequestProject/Archimedean/AffineGeneratorPoint.lean",
+      "sha256": "ff961a7ca1f92b5f5e98273857a360a1602871acc2b495f9e0bc490f4501a982",
+      "git_blob_sha": "df2571a36b56c4ce0b5277e51532410d5bb6acb2",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffinePointRestriction",
+      "path": "RequestProject/Archimedean/AffinePointRestriction.lean",
+      "sha256": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+      "git_blob_sha": "6ad3b0e7537a2ec941a92ddb78635c09652c5a57",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffinePointTensorTopology",
+      "path": "RequestProject/Archimedean/AffinePointTensorTopology.lean",
+      "sha256": "6dd8379f97fc8b7cfada8747e6bde7efab2b43b3ad2699cf5c3abab65e4315a0",
+      "git_blob_sha": "fd86d78cced8925e5ba434f6fa3cac7fe03e122f",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemeChartRestriction",
+      "path": "RequestProject/Archimedean/AffineSchemeChartRestriction.lean",
+      "sha256": "600a4d374490a76bac4d0ec4f620b11ad5c00e12069bf5a0d91b91e8adf4bcda",
+      "git_blob_sha": "a6e340d0fbd2204317b3d46271628c67010289b5",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemePoint",
+      "path": "RequestProject/Archimedean/AffineSchemePoint.lean",
+      "sha256": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+      "git_blob_sha": "93f83ade027f470fd9698cde571eceb54628cd05",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSectionPresentation",
+      "path": "RequestProject/Archimedean/AffineSectionPresentation.lean",
+      "sha256": "3d17055269e48ad5f3d48d811139d3746a5d68ce20d582e1d7b74f62c7f3b827",
+      "git_blob_sha": "73d3af7a346571a00eb85a868c837ba65c6f6a48",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.AlgebraicFibres",
+      "path": "RequestProject/Archimedean/AlgebraicFibres.lean",
+      "sha256": "a3601bd8d99487b21b4b3758501fc0ff972badf4248404a1cfceb87125d7582a",
+      "git_blob_sha": "57fcf66a94e26952eec547b318bbe4230a9786d2",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.AntiComplexTwoFormVanishing",
+      "path": "RequestProject/Archimedean/AntiComplexTwoFormVanishing.lean",
+      "sha256": "518da32f12cc0d5df010db4f478e25e7c8da4b958631b839edda17195b114bd6",
+      "git_blob_sha": "96e02774f271ff9fd3e964899a45f5398e63cee3",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyAnnulus",
+      "path": "RequestProject/Archimedean/ChartCauchyAnnulus.lean",
+      "sha256": "78efdef5b0566ad77092867730619df5fa2ddc9db26b42d7e1e516f11fafe071",
+      "git_blob_sha": "a0dc22d78d9bc14b7e82dd2dd39616ea34f8822f",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyArea",
+      "path": "RequestProject/Archimedean/ChartCauchyArea.lean",
+      "sha256": "9a27f3b6ea6992e1b705e08509be0d1ad04c07edd6652e1b5b0485636c5b80be",
+      "git_blob_sha": "221fa24f1686f4c87749016cd7f1dd70b1ec6169",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyFundamental",
+      "path": "RequestProject/Archimedean/ChartCauchyFundamental.lean",
+      "sha256": "2cb21b2663f12d24fe2c7449725110f73b03c7dd32b0c9b57d346be84fd771fb",
+      "git_blob_sha": "dcf2c9b5a7256e8aa856fa52089e4c9776d7caba",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyFundamentalIdentity",
+      "path": "RequestProject/Archimedean/ChartCauchyFundamentalIdentity.lean",
+      "sha256": "297426a708cfb6f0f85e68af330406adbf8850719aa1bbf3208504ddf84bf2eb",
+      "git_blob_sha": "af0650b2832e5a6522c3650209ee262aaf31ea0e",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyKernel",
+      "path": "RequestProject/Archimedean/ChartCauchyKernel.lean",
+      "sha256": "098a7409951bfcf0faac69e220bfc32f0372e19addb75c2d946aceda396eb39d",
+      "git_blob_sha": "68580aad976c90cafa10be2dc7bd27b4821d582c",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyRightInverse",
+      "path": "RequestProject/Archimedean/ChartCauchyRightInverse.lean",
+      "sha256": "492d75263095214797d2588326534b66493e0811b30bef54b57322ad11772bb4",
+      "git_blob_sha": "b845ff48f46116842e6501f4977606baca67fc7b",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchySquareBoundary",
+      "path": "RequestProject/Archimedean/ChartCauchySquareBoundary.lean",
+      "sha256": "b57210e16da477d94a94312d39038cf3a0471a62943af53b59e64429a5fc1624",
+      "git_blob_sha": "e4e62af7bb91e2607d36fdffa383e11a6a78a995",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchySquareLimit",
+      "path": "RequestProject/Archimedean/ChartCauchySquareLimit.lean",
+      "sha256": "e32abece5a4262cecf449f8718bd956a4419b3661e728d70e2911daf7b94a256",
+      "git_blob_sha": "e881feb4be9422f2771c25ef20950ce3965ba4de",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyWirtinger",
+      "path": "RequestProject/Archimedean/ChartCauchyWirtinger.lean",
+      "sha256": "de8ab993f6b38afb29a3324a9adffdc43718d0e5aadb2846f7cdf41f1d1e57aa",
+      "git_blob_sha": "01791cd253ef44fb5c896852c6d9b59a3e80d6f1",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartClosedGraphRellich",
+      "path": "RequestProject/Archimedean/ChartClosedGraphRellich.lean",
+      "sha256": "620e5ef389190f0a66ea3cd4d24d339a3b8b98372af7abbe269fcc794871744f",
+      "git_blob_sha": "be6a933686e7b0650b3879fbfa318e51e26066da",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCompactTargetCutoff",
+      "path": "RequestProject/Archimedean/ChartCompactTargetCutoff.lean",
+      "sha256": "a94f0832929d9a2e0c0436241a850f1a2d75e64bab1e9408c431790fd069dee1",
+      "git_blob_sha": "1a74059625959585f085866c3544dd7e468ab7d2",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartComplementaryWirtingerCovariance",
+      "path": "RequestProject/Archimedean/ChartComplementaryWirtingerCovariance.lean",
+      "sha256": "acaca7b806500d279c58a5ce5195cd224f73f9bf61c4187465ca835a7c1e994d",
+      "git_blob_sha": "0ca9e09d5f09e1862d63cfe845cbefad46656daa",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCutoffEnergy",
+      "path": "RequestProject/Archimedean/ChartCutoffEnergy.lean",
+      "sha256": "4dd019bd7e6b7551ad9c267d0dc7283232466b80c66b860745be463b99106972",
+      "git_blob_sha": "7e2705e61336e24b1f45a7c41bfe8233bd1e7be3",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartDbarAdjoint",
+      "path": "RequestProject/Archimedean/ChartDbarAdjoint.lean",
+      "sha256": "b66e8f14f22457bddbca841ef23260dbcc1f4bec705e89248ec3d47f7e55b96e",
+      "git_blob_sha": "e9211340515929804cdf228bf066cb4babda3c07",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartDbarClosure",
+      "path": "RequestProject/Archimedean/ChartDbarClosure.lean",
+      "sha256": "781bc863b5a3f2b76b05d7e89885855fd5d20907dacbbb56efb8ff726a1a768c",
+      "git_blob_sha": "31e81e010199ece5ed3c4343335c51f635562969",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartDbarEnergy",
+      "path": "RequestProject/Archimedean/ChartDbarEnergy.lean",
+      "sha256": "0ff462ce85284595e363396e435e08629f84595d508216e1b7f6fd897d16d56a",
+      "git_blob_sha": "12920661818dc25b60a46ed130edf264e59aff69",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartDbarKernel",
+      "path": "RequestProject/Archimedean/ChartDbarKernel.lean",
+      "sha256": "ae4f7ea0cd160c1673ce76ed25d14fa7ccb8e237f09df16dd97210566e12a427",
+      "git_blob_sha": "00a01105609d6255a8e9a92d583c7005f00a9177",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartDbarTranslation",
+      "path": "RequestProject/Archimedean/ChartDbarTranslation.lean",
+      "sha256": "8bc6c0962085dec2197bb7778800d89160303707adf6ab1e079e70a724455c2a",
+      "git_blob_sha": "e04641f56b123efc07c47c8054463568d3fcc6c9",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartDpartialEnergy",
+      "path": "RequestProject/Archimedean/ChartDpartialEnergy.lean",
+      "sha256": "faa1e95a0a586c715a198114fd6b2c91621de6194bf6f3f3f631cddc34b0b41a",
+      "git_blob_sha": "0f238e0896b5067f64c66a5f1322ff3c7f2df488",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartForms",
+      "path": "RequestProject/Archimedean/ChartForms.lean",
+      "sha256": "a8275b717dd334dd47a2573bd14a2dfa2be02afe8c848d7c7fb89509cf0f33fd",
+      "git_blob_sha": "33f6fd77c9a0b1eefce778024f16e30052bf890f",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartFrameDbarCovariance",
+      "path": "RequestProject/Archimedean/ChartFrameDbarCovariance.lean",
+      "sha256": "d4fc428f63c89f207ef66cfb83b3a791994d87c2a2bf09a508f73769240ee4b7",
+      "git_blob_sha": "4959934ae626bb9e700e7cad15da912419b9ebd3",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartL2",
+      "path": "RequestProject/Archimedean/ChartL2.lean",
+      "sha256": "e07e10ee2278afdc8140579555bd4b9752ba73fa05c82f2476f6382167875df4",
+      "git_blob_sha": "f48d2cf2755ba7eba361f8e038f6829e3e733668",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartL2Support",
+      "path": "RequestProject/Archimedean/ChartL2Support.lean",
+      "sha256": "a4f4033f07b91810d7a09b5ec4a92a6ceab4862aa340c08c557d6c96b3586352",
+      "git_blob_sha": "16ed5aa73414ba9a6adcb70954ac278bc35d9892",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartLineTransitions",
+      "path": "RequestProject/Archimedean/ChartLineTransitions.lean",
+      "sha256": "86c2ace8af69fa6067779ef941f52a3e772f4e4f0c924843e4a41c042c5f5223",
+      "git_blob_sha": "c3e2e4f427ed4cceddb8d0d006dde4f867046dcb",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartLocalDolbeaultSolvability",
+      "path": "RequestProject/Archimedean/ChartLocalDolbeaultSolvability.lean",
+      "sha256": "3aaaa3ea7c6fe22f79dd1151f4b695189d3e0913f4484957d958ebd321842fe5",
+      "git_blob_sha": "6615849bb01e1d4a4b857beb8348126c5f4f8692",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartMetricEnergy",
+      "path": "RequestProject/Archimedean/ChartMetricEnergy.lean",
+      "sha256": "f3d84a468cb93fd566d8b5c2d4ee626d5d4c628168cb0925b376406bb546f44c",
+      "git_blob_sha": "2a7449712d818b65cdd6b1a5b1a7a5c63bbf8fab",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartRellich",
+      "path": "RequestProject/Archimedean/ChartRellich.lean",
+      "sha256": "b60fcbdbec60a63ab8f91728220157ffc09be7a7e8615f62686063c31f991d76",
+      "git_blob_sha": "9a171681a5f1e1aa6f00535e6ca3655fb5a9ae03",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartScalarAdjointCovariance",
+      "path": "RequestProject/Archimedean/ChartScalarAdjointCovariance.lean",
+      "sha256": "7168c13275933e93f29df188d0ceda229a4e4774bc301fd5480b6626873d8e36",
+      "git_blob_sha": "23676aea4fe95c71978e60155242497d064a0701",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartSmoothCoefficientAdjoint",
+      "path": "RequestProject/Archimedean/ChartSmoothCoefficientAdjoint.lean",
+      "sha256": "591dca5aeccc43fae1cac9afeff3c6b58c3534f841092304b5f46880346d44bf",
+      "git_blob_sha": "c5e2aa61f4ece5b42ecf650adaa67a304c3db9fe",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartSmoothCompactLocalization",
+      "path": "RequestProject/Archimedean/ChartSmoothCompactLocalization.lean",
+      "sha256": "7c122f5df3ddc7323c6296cfbf52e17d69102a7945e69d2d4926ec3052043196",
+      "git_blob_sha": "c7c9d301cec74194e87aac8e69a97e99f7c9d3bf",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartStokes",
+      "path": "RequestProject/Archimedean/ChartStokes.lean",
+      "sha256": "e6d15cd54dc27914f3a27002dd76ffa6dc11faebe8debd880d36d3dd6ae4942d",
+      "git_blob_sha": "2cb290c3822a8111a778c214012b4ebe2ae7af2e",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartSupportedCoefficientTest",
+      "path": "RequestProject/Archimedean/ChartSupportedCoefficientTest.lean",
+      "sha256": "5e571b3326d0fcb26d3f3086ac3fd13ec50517e1a96253b99978aaa2802c9f0a",
+      "git_blob_sha": "6bc0e955100b2c007781040f605098fa11848ea8",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWeightedAdjointEnergy",
+      "path": "RequestProject/Archimedean/ChartWeightedAdjointEnergy.lean",
+      "sha256": "50ddf8795cb76b49374160fdd2bac36fffefbbc86559aab7aad114e405f45520",
+      "git_blob_sha": "d9479d4a97a066967ca2057d51dba8e12c9651d0",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWeightedDbarAdjoint",
+      "path": "RequestProject/Archimedean/ChartWeightedDbarAdjoint.lean",
+      "sha256": "e33d972450dd9a2f57cb04c62354a5921fa4478ebd1c8c80422d9712417f4cba",
+      "git_blob_sha": "ba45cc1e2875faf7f2895d11243ba4617655ef41",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWirtinger",
+      "path": "RequestProject/Archimedean/ChartWirtinger.lean",
+      "sha256": "021b5dc64b9912fc3c24dde4f9599bec0ebf3233dcaec731391bec1d9b868e44",
+      "git_blob_sha": "1c53cfcf17c942c31f2aec003acf1e9b67c3502f",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWirtingerCovariance",
+      "path": "RequestProject/Archimedean/ChartWirtingerCovariance.lean",
+      "sha256": "0dd425da98f89ed8ac650c70b4f35c07123024cf031a4aad5ed2fab4a4449617",
+      "git_blob_sha": "d3a27e994972371111e18464266f4bfe7b128fc4",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWirtingerLaplacian",
+      "path": "RequestProject/Archimedean/ChartWirtingerLaplacian.lean",
+      "sha256": "c75d403f68da9a22e19fbb08de58d49d1407840f5c6adfba16f4b0fd86261b5d",
+      "git_blob_sha": "814e38b21d6207d331db8397541fc50f8018e97d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.CommonPrincipalChartTransition",
+      "path": "RequestProject/Archimedean/CommonPrincipalChartTransition.lean",
+      "sha256": "8e241a96602581aa642e5983b583975a33939a2bd2e658deb30bb583a251a518",
+      "git_blob_sha": "3b26eb21138023b1c8f74d9302846b578f579ae3",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.CommonPrincipalPoint",
+      "path": "RequestProject/Archimedean/CommonPrincipalPoint.lean",
+      "sha256": "1dca17779abd3964064c04fba3f7ab2516b7ff4f724be2493bd661e7f8dcc83f",
+      "git_blob_sha": "64e16c0b6c03b01fbe962b83e4158ead54fcc20a",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAffinePoints",
+      "path": "RequestProject/Archimedean/ComplexFibreAffinePoints.lean",
+      "sha256": "2d28ffd13c017bc64697fbb177faebd2e85b0d1a59d4154da1959317b28843b3",
+      "git_blob_sha": "c8b5fba861f7132f71260bb6bd58f2f3041900c0",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreBoundedCoordinates",
+      "path": "RequestProject/Archimedean/ComplexFibreBoundedCoordinates.lean",
+      "sha256": "0e71bda25737e43de6275ddc4cf3239ef187cade7090e9f52b16b8a56395172a",
+      "git_blob_sha": "0b1410f893316077d3381093e5bd1cfaadeaf891",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreCanonicalScalarPairing",
+      "path": "RequestProject/Archimedean/ComplexFibreCanonicalScalarPairing.lean",
+      "sha256": "f41fcc8c78156a3140789c46646fe966de251517901e29e61f22183c8353d1de",
+      "git_blob_sha": "a1cfbbc9f99d993e25ae7397b01eaae5b9a99e96",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreCanonicalUnitMetric",
+      "path": "RequestProject/Archimedean/ComplexFibreCanonicalUnitMetric.lean",
+      "sha256": "4fbacc32dfa8c20dc877b994bd40da7261b24293ae67af416a88448ccef1d294",
+      "git_blob_sha": "2c7f894f87f6930706e7bf2d17cbe32716006fc4",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartComplexJacobian",
+      "path": "RequestProject/Archimedean/ComplexFibreChartComplexJacobian.lean",
+      "sha256": "e56e203fc31510bfaa94122a12f344b1beb79887c7684d7f5c5c12b1f7f4c49e",
+      "git_blob_sha": "d0f835a6eb00e63d958a61e8c531f71c8b0cc3b0",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartJacobian",
+      "path": "RequestProject/Archimedean/ComplexFibreChartJacobian.lean",
+      "sha256": "1b7668d2d18d8c7aa7d320621fd61498a92c5b891ce87c1887743891352e6914",
+      "git_blob_sha": "28ebfdc0050ce039138b8b120c745b1131dab001",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartSections",
+      "path": "RequestProject/Archimedean/ComplexFibreChartSections.lean",
+      "sha256": "d65f53046cd18299c051797146d50861af6c7f017932d2819e440c2134132eb1",
+      "git_blob_sha": "4c3b79946374a414a2f1b8808f61fa06acb8bd20",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartTensor",
+      "path": "RequestProject/Archimedean/ComplexFibreChartTensor.lean",
+      "sha256": "9734491d8fcb4629704c1a0c3c526de535972b561648dc6ce16e99606b640791",
+      "git_blob_sha": "7fa0866669033ec6f63a415ef89c3021e88e0bfe",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartedSpace",
+      "path": "RequestProject/Archimedean/ComplexFibreChartedSpace.lean",
+      "sha256": "319db8714d998a2d5a597d985afcf42d21e536f33d433aaf96ccb6cc9b4970bc",
+      "git_blob_sha": "716b538d35b84192d70452cd5b398df4cd6441df",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChosenChart",
+      "path": "RequestProject/Archimedean/ComplexFibreChosenChart.lean",
+      "sha256": "480bc64a27d952df077c9fe41c2225572f89bbde3291741043aa2b1803a69e0b",
+      "git_blob_sha": "4095e6eeb557f839c935ce3dbd3ee598bfdd9731",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreCompact",
+      "path": "RequestProject/Archimedean/ComplexFibreCompact.lean",
+      "sha256": "af8a4c646ef02c04d499e19ab6055f856486f3e4a555f4991502193bcfc97d38",
+      "git_blob_sha": "b3598a41b35d8c34a3268058cd9271598cdddca5",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreCoordinateOverlaps",
+      "path": "RequestProject/Archimedean/ComplexFibreCoordinateOverlaps.lean",
+      "sha256": "8887b25e5744c4994b9b3717981adc6a20dd3718f4a391a5300d9c9d0a0d9907",
+      "git_blob_sha": "dfa026e770bfa46fb298a90fd652718204d56a8c",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorContinuationClosure",
+      "path": "RequestProject/Archimedean/ComplexFibreExteriorContinuationClosure.lean",
+      "sha256": "d0d239508ae2298a28928a3cce744672b22698cbc3c3067fe98b5c57a88d5880",
+      "git_blob_sha": "c91e49aed2eb0827e6aa75253f71d07704d5195d",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorContinuationClosureAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreExteriorContinuationClosureAudit.lean",
+      "sha256": "723402dd3818fba4c3d68a9872952ae337e793b3d09c4a9f9f83c026a336ba3d",
+      "git_blob_sha": "27670e10b06e33130da44e4fac878e4018792e4b",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorContinuationGeometry",
+      "path": "RequestProject/Archimedean/ComplexFibreExteriorContinuationGeometry.lean",
+      "sha256": "9fb60e8ee634f19ccf69868b7f7f309913b371e8483535443525b90b6390d44c",
+      "git_blob_sha": "f35a3027c41b81ae8d80a08cad64a719720781db",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorContinuationGeometryAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreExteriorContinuationGeometryAudit.lean",
+      "sha256": "79f9276b25a4912dcbbf4feaf154ceab24565078fad5d7645fdce30bfc710486",
+      "git_blob_sha": "43d0088fa0e5a47117d641ad9a09679a8a23f331",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorContinuationGraph",
+      "path": "RequestProject/Archimedean/ComplexFibreExteriorContinuationGraph.lean",
+      "sha256": "bfa9e7973c0b5d72c80033fd363fb207c230fc4f5ddb95498d817ff8b38a1592",
+      "git_blob_sha": "576c321ce40261d405777cdebd30095c4197fe7a",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorContinuationRestriction",
+      "path": "RequestProject/Archimedean/ComplexFibreExteriorContinuationRestriction.lean",
+      "sha256": "16f9af13896bb207ef65f4b7107c3f28767ed9c13422e98844e54d315c8718f4",
+      "git_blob_sha": "9098da0775141c94d9d33e7ecf752f2118348ac7",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorContinuationRestrictionAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreExteriorContinuationRestrictionAudit.lean",
+      "sha256": "f7b89dae00eb059169d2008ef3da8fd52fe06b64ab5a5abc6382ef82c985922f",
+      "git_blob_sha": "9064114ca26b9be37acdb0dc28e714e0ada213fc",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorDatumCircleMass",
+      "path": "RequestProject/Archimedean/ComplexFibreExteriorDatumCircleMass.lean",
+      "sha256": "780f1c57aa2791a80695ff11f218a091567759d93f289926dd89e381c886c376",
+      "git_blob_sha": "bff56c023d5a75d6cfe5aa9fc3554556877d7ccb",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreExteriorDatumCircleMassAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreExteriorDatumCircleMassAudit.lean",
+      "sha256": "f714a258972ebe1bae914e79cea5a4bdd3034bbf22663212bcf140ea5d06a869",
+      "git_blob_sha": "b770a706b65edf2255e8a7f61906939d52d52488",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFiniteCoefficientReconstruction",
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteCoefficientReconstruction.lean",
+      "sha256": "d856d389fd4c0a03b259e1f680abbbe0048b182d0756f768989d511a43fd1518",
+      "git_blob_sha": "ca60a5bac39980efe0e46fe9455516914a5c0651",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFiniteFormReconstruction",
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteFormReconstruction.lean",
+      "sha256": "1183a7d369aa1e8d49fd5fabf447ff99178c7d904b41bc165d2c64f004dc39da",
+      "git_blob_sha": "4090de0b469bce532fb44713bb2eb690122959fa",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFiniteFramePartition",
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteFramePartition.lean",
+      "sha256": "146df5cf21863346c0106e36e7e0b8c187525b7f759403d7c58bb944528b5dc2",
+      "git_blob_sha": "2c58dbf3ee057d674e7fd6f783662f6d7282a26c",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFiniteGlobalDbar",
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteGlobalDbar.lean",
+      "sha256": "f83fa4ecf46e22af84bd5a871427028e5d827046dd0a7f5799075d1d039049a4",
+      "git_blob_sha": "8da37e63c8e2c63b49e8e4b5c6ca144a5100f85f",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFiniteL2Coordinates",
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteL2Coordinates.lean",
+      "sha256": "0a40988c14a5b34cd9c076e727f959ac75125509c810af57b74696a5b5f70f2c",
+      "git_blob_sha": "aba3c9270bd4b7ba92de9a7191d554ade9b6061d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFiniteLocalizedGraph",
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteLocalizedGraph.lean",
+      "sha256": "183f1704cc6294eef2a07e2dfbcc47616e8d98f1e75d82423ef1da9175b285a1",
+      "git_blob_sha": "feb50a3ce6e3e1082e4875fc2a86ad49b838075c",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFiniteOverlapTransport",
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteOverlapTransport.lean",
+      "sha256": "dbf3ce25cbf548c85bf5b83e3384fe16436c76621565b8474f1a51c001c5a9fb",
+      "git_blob_sha": "7b87303cbf7515375743cd7b2f77c3e05ae39f4c",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFormAdjointCutoff",
+      "path": "RequestProject/Archimedean/ComplexFibreFormAdjointCutoff.lean",
+      "sha256": "4c6fe3f7625232a2ae272caf8bee3a7a441a7f93f14acce40c47a9cf3a996a9a",
+      "git_blob_sha": "0425edf740fddbfd7362de740278dc7c22c48c49",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFormCutoffBound",
+      "path": "RequestProject/Archimedean/ComplexFibreFormCutoffBound.lean",
+      "sha256": "ff526a5f4dc1515e16d11d01cbba60e0cc3406f6bc9e13687c09c755e2b8e73a",
+      "git_blob_sha": "678a82f49fa490e5c6955d4086dcb02a4406118f",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFrameCoordinateDerivatives",
+      "path": "RequestProject/Archimedean/ComplexFibreFrameCoordinateDerivatives.lean",
+      "sha256": "1e08a99ce1109de4a8f1574ab6cf0f7d82d276c9788e71ea6843ddfa92d431bf",
+      "git_blob_sha": "1f157038c6cc08d781aec57eeea27e5c70775be0",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalAreaChartIntegral",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalAreaChartIntegral.lean",
+      "sha256": "878496bcfddc935f401c2739b7afb3551b9e09ae5572a88508b07e49d43d879f",
+      "git_blob_sha": "27b0354e43b5ab28ee10767d9567563ce41fd442",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalAreaCompactChart",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalAreaCompactChart.lean",
+      "sha256": "03457230d372f1a57e8d73b19662e85b79cc14497cd04f27f9250e49fa7b467d",
+      "git_blob_sha": "515a2b5dd7240c3609ff9428ed123f8367b7ec46",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalAreaIntegral",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalAreaIntegral.lean",
+      "sha256": "619ddb3a83588528b906bfdf5b313ac7cfb2732ea641820af4208111f62ba9a3",
+      "git_blob_sha": "cacb99ec0872b8b12413818d584da6ac9b1d7c6d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalAreaMeasure",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalAreaMeasure.lean",
+      "sha256": "02b68af7ff19aaa3c2e3a3e821c629dc69abc5ae0b7a4de4285e7f6063b6da17",
+      "git_blob_sha": "4824eacdedade19d2a7e909823d98095546db5b5",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalAreaSetIntegral",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalAreaSetIntegral.lean",
+      "sha256": "433c586d395f64d528453d2ca96d59cf07b6981994cbe8cbb06ec959bc2e7860",
+      "git_blob_sha": "509d54492a52f56ab773838f8d5eec6f36cdec7d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalChartTestDecomposition",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalChartTestDecomposition.lean",
+      "sha256": "ac335b9a1a63c84bd24288c74e3771062ad1c2825d02fb3cae2658b24d405112",
+      "git_blob_sha": "e68aaf9e133ef2177ec3d1ea52daf695e0e31aaf",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalChartTestFormPairing",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalChartTestFormPairing.lean",
+      "sha256": "71d314efda04ae39fa04c86a0a60d0be4b01c5b79b3e5bdafdac4acc90e520e3",
+      "git_blob_sha": "04dff3af45404519c34d53c083bee6f62247b180",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalChartTestPairing",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalChartTestPairing.lean",
+      "sha256": "b613081b6658040eae0a8d89839236864c28e1da0d7d2f6b380593aec646ae70",
+      "git_blob_sha": "d9e3b1e7dfa04e629cf72cf7e89351029dce933e",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalChartTests",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalChartTests.lean",
+      "sha256": "17840e8cfb877ccb9f336f3804bf37fa6120a93acce7728d4f249a140727907a",
+      "git_blob_sha": "c2e35a657adfeb62c0a210e757f0687ea7501722",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalLineDbar",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalLineDbar.lean",
+      "sha256": "488ee1a45c50cc5a9745db84e5b1fb365f55b019e45432cfe75127b39ee060cb",
+      "git_blob_sha": "c9ba13f64d30b831f4537146567e70c8d75acdbf",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalScalarDolbeault",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalScalarDolbeault.lean",
+      "sha256": "c1030978fbaa6f6bd812dbe1448deb3954a8fe57b5fa0f4866130b49f6745de6",
+      "git_blob_sha": "2291f44aef812fd92a12183f73121866e940fa07",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalTransitions",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalTransitions.lean",
+      "sha256": "a7abda7f8d9fff81fc0e0c15b3199484387f72b6424918f3ff8ad90560ecf548",
+      "git_blob_sha": "104da9c28145df2a64b0c453cbe7eed3fbe38091",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGradedLineDolbeault",
+      "path": "RequestProject/Archimedean/ComplexFibreGradedLineDolbeault.lean",
+      "sha256": "17309ff6c020454246ca00f8d8d271c9b374a6d92b93e6b2abec3b08c9c78ce7",
+      "git_blob_sha": "2213e62875e57148c1ded458e2551a665389e992",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreHausdorff",
+      "path": "RequestProject/Archimedean/ComplexFibreHausdorff.lean",
+      "sha256": "23df1466f33bc85304ff2d2d449be3946428e0aab6361e7e136d5b7e452bdd2d",
+      "git_blob_sha": "e073510ff41e6b3ed286555c252e060cbd727d38",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedAdjointGraph",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedAdjointGraph.lean",
+      "sha256": "f23d9fc67c223ade1dd44ba927359d54b146d79398bb91219745a18be82e799f",
+      "git_blob_sha": "0e8b9655e485dfaa25bdde72afb9d7755cc0edd2",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedDbarOperator",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedDbarOperator.lean",
+      "sha256": "a93dc3fef3b10a7a1c17b7e8cf26d85b84bc78fa9ca3cf33e2d091fcf21a6bdc",
+      "git_blob_sha": "e92dcaf63fc2cc15d6da33f1b7de006867e367bd",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedFiniteEquivalence",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFiniteEquivalence.lean",
+      "sha256": "d70c90737a5008f2c6cc8dbf291430c047cc6dfcc19842aa8dadb29e8e11076c",
+      "git_blob_sha": "33bf3f82679eebda738c1d5f1008577dc097fd17",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedFiniteFormEquivalence",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFiniteFormEquivalence.lean",
+      "sha256": "90f9c86d50ec128d30c954b7f5acb98746c6f9b97a8a10f92f4f45dc4f32baca",
+      "git_blob_sha": "426f6b99c1f229a07f9fb68670b9ad265a6b2a71",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedFiniteFormNorms",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFiniteFormNorms.lean",
+      "sha256": "91f8e4c956ac272d3e0c7cd19650f8deb69fdd2f151cc4ff4f96a07f8da90e95",
+      "git_blob_sha": "952f20bc694cb2257d9c07728a3522cec0408d18",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedFiniteNorms",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFiniteNorms.lean",
+      "sha256": "b6081dc4a073730e145545c390a75fc0a1609e9a3688130bb9f97f5bcff66f88",
+      "git_blob_sha": "cda201ca675cbfa7791df54f1ab5c5f53c4e66f2",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedFormCompletion",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFormCompletion.lean",
+      "sha256": "7ed173a700394aeaad58f76c5673af19f56041f5b941f48c24f8af7b1da590d6",
+      "git_blob_sha": "ae753dbdcb6f1d5ea12477989c95b8f073aa1da8",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedGlobalClosedRange",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedGlobalClosedRange.lean",
+      "sha256": "b384257f3729b27cd55f8930ac7210775d67d516646c2ab09e7962540ec9b84a",
+      "git_blob_sha": "b7fb58799ce82a9e16d05926ccb87415644f18ca",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedGlobalGraph",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedGlobalGraph.lean",
+      "sha256": "5e27190190e6ad13822e0d2f2db455b85f3141552730bdead5d0a50bdbb13f7a",
+      "git_blob_sha": "cdae0537b150c9dd82daebffeed5fbb4c4396907",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedLineEnergy",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedLineEnergy.lean",
+      "sha256": "53310ed0ba12677b6e52d2d1aad7d5c4eb05c06fa9425e5c17886b49570d8a00",
+      "git_blob_sha": "4e246a58996380101aa08ba202d9753ebb6fba61",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedLinePairing",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedLinePairing.lean",
+      "sha256": "9a51767eb9a2add794dcbf904338c6526a2c7239082bcb9ecd9a4478e5f037cd",
+      "git_blob_sha": "fb792e2c57bff6f1e281edde5220942612bde487",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedWeakAdjoint",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedWeakAdjoint.lean",
+      "sha256": "dcdf2ab399f87d90a33f7809b14f38bef6c5eb00e5625ea9b1ac4f3fdf625c29",
+      "git_blob_sha": "3af549303802364f1c9b293b0c4598e442b246dd",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedWeakResolvent",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedWeakResolvent.lean",
+      "sha256": "23cabc2fb06554f0281f043d8041c27cfccc6e6759b06686d476b24775088ef2",
+      "git_blob_sha": "0134703c59601c924a67d92cbfdb88f228684857",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineDescentSheaves",
+      "path": "RequestProject/Archimedean/ComplexFibreLineDescentSheaves.lean",
+      "sha256": "49f0432fd38b8757a4313f4a53594e9833f564a487b09b2355e6350c9f407190",
+      "git_blob_sha": "3107224d0a2accafcbc339167a6fbdbad1d85a1c",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineEnergyChangeVariables",
+      "path": "RequestProject/Archimedean/ComplexFibreLineEnergyChangeVariables.lean",
+      "sha256": "97c95197016097e4f611e473b989ed71570e7fca3af0047de3bb3ecda39194dc",
+      "git_blob_sha": "6fb4dfd0ba5a261500a9b8d03b691d1a8729b79a",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineEnergyDefinite",
+      "path": "RequestProject/Archimedean/ComplexFibreLineEnergyDefinite.lean",
+      "sha256": "291e10d234cf2cc00c13291a7126064fc5f37661725f7522d085be1d8554b005",
+      "git_blob_sha": "f3c2d4fc6c493e5457e926dc4139623dcb390d60",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineFrameCharts",
+      "path": "RequestProject/Archimedean/ComplexFibreLineFrameCharts.lean",
+      "sha256": "552ea7e417178024be612bdf097513cb3769f6f6a26402015b3ae4d3870b59f9",
+      "git_blob_sha": "71fbfb1ed4bc2da0a2b6a92584d1bb60d02f1d8d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineFrameCoefficients",
+      "path": "RequestProject/Archimedean/ComplexFibreLineFrameCoefficients.lean",
+      "sha256": "9ad96ec9bfe1383880ff02e6ba067f56c83b9df224d6b1aa3c856deca9173016",
+      "git_blob_sha": "38b89c99a9ba37aae553ba78f2b97755f6d4401a",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineL2Completion",
+      "path": "RequestProject/Archimedean/ComplexFibreLineL2Completion.lean",
+      "sha256": "e5a602e48d199159bb86d9c0e5122adf17617f410d1069918ef9e967aac9342a",
+      "git_blob_sha": "b8d720e6ad5ce41e80c95e6d00d859e4b9645348",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineL2Pairing",
+      "path": "RequestProject/Archimedean/ComplexFibreLineL2Pairing.lean",
+      "sha256": "7619561caf1ed1f15ad09087409c725b20f4abe6aa6f4d5b8930620c509d8ec8",
+      "git_blob_sha": "b92a5a0fc6cb8e440d4471a8504705603ec9f86d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineMetricLocalBounds",
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricLocalBounds.lean",
+      "sha256": "859da8e831e5911b69829f05e00aec36e160a078ceb504bfaa6895005c921c01",
+      "git_blob_sha": "96f93b418ad0e4b9877f48abd0275d0f1f431fc4",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineMetricPairing",
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricPairing.lean",
+      "sha256": "c18626cfa49380c333b4cfb4d2465462085388e21385f0f7a67cb38ea0f6d35d",
+      "git_blob_sha": "22d162bdeb5e435145aa461b7368d2d2a1884666",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineOneL2Hilbert",
+      "path": "RequestProject/Archimedean/ComplexFibreLineOneL2Hilbert.lean",
+      "sha256": "c04c89aabf7bb75e1dddf98e7260e22d01d9dd30c947dc34a9c2f273ecfb92c0",
+      "git_blob_sha": "5732a67d3dddf6e6264bb3845bff04676961f6c5",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineOneL2Pairing",
+      "path": "RequestProject/Archimedean/ComplexFibreLineOneL2Pairing.lean",
+      "sha256": "7ac7c3519f10dde1a32dcf7e8aa941bc160af0a7ed338db8e0d6ccfffc9bb9f5",
+      "git_blob_sha": "41b00a006722789e2e7c23358c757a956c7ddc88",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLinePairingChangeVariables",
+      "path": "RequestProject/Archimedean/ComplexFibreLinePairingChangeVariables.lean",
+      "sha256": "aae861ad88439d1316b420952c33aaf7cbabec08aed9ca6e24cc85c486bf4a56",
+      "git_blob_sha": "5731e31a36829f9a1a15422146f76e01aaf91566",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineTransitions",
+      "path": "RequestProject/Archimedean/ComplexFibreLineTransitions.lean",
+      "sha256": "bb67ce34497c3b0db9cc38a2f2f5aa2d428c5fd54ad33d098b987c024cdeffef",
+      "git_blob_sha": "b5eafd3ff7d71e2daa429b1cb06a71bf737425fc",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLocalChart",
+      "path": "RequestProject/Archimedean/ComplexFibreLocalChart.lean",
+      "sha256": "1d288a0bb328782859450b42cc4c94d6b8e0478484b216ddc6e852f8e7a2a2b9",
+      "git_blob_sha": "5a51a2cb2ab7b3cfdb83b6cabaf6259bba8d7707",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreOpenLineDbar",
+      "path": "RequestProject/Archimedean/ComplexFibreOpenLineDbar.lean",
+      "sha256": "b9fbab8252158a2b22175b1c2e739ad05752ab63fe540f365d19b1fafe51ab78",
+      "git_blob_sha": "aa3fc5ce74f8022cda9ebc1e8bd83d0735850edb",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreOpenLineDescent",
+      "path": "RequestProject/Archimedean/ComplexFibreOpenLineDescent.lean",
+      "sha256": "165ec7b2bcbcbf65d562798dd2a6bd2633c3b4f0cbf9b73e4f808e2b28c263de",
+      "git_blob_sha": "6e2ddec7001cb368d80e22226353d6379c799c58",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreOpenLineLocalDolbeault",
+      "path": "RequestProject/Archimedean/ComplexFibreOpenLineLocalDolbeault.lean",
+      "sha256": "d0f931469e34d1a2f84dbca75540aa9e90e0c18b4119fb35dd69d957374a21b7",
+      "git_blob_sha": "d42bd61ba8cb39f9651581593e2c8ebe6a11529d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreOriginalPatchEnergy",
+      "path": "RequestProject/Archimedean/ComplexFibreOriginalPatchEnergy.lean",
+      "sha256": "86af866ff58ae277ce00a79b5bf49552fb8b5842204986d3b08ab4f5d85ee583",
+      "git_blob_sha": "2d63dffbbb25fb61a27d838ea45f8753b7d379e0",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePartitionChartSupport",
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionChartSupport.lean",
+      "sha256": "8b55481544a67e8215fa5e02ce4635c0bed60aa60e81dff0f72fe837bce131e1",
+      "git_blob_sha": "caf053033f3d2afa89dfb9f3abe2eb069df621d6",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePartitionCoefficientTest",
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionCoefficientTest.lean",
+      "sha256": "5146fa9938aeef50de5b49b4d133cddb81add453ac2e84aefd2df74a89571ebc",
+      "git_blob_sha": "b093da1d8b624a16171b0931bde2b0e35a54bcf8",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePartitionDbar",
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionDbar.lean",
+      "sha256": "83cc31046ed6bf077f9f85b1b309b38d7c8ac4ed3ba81ef304f0afdf673147a9",
+      "git_blob_sha": "b4b0dcce236c053c81082e48a0798902827fbf22",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePartitionEnergy",
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionEnergy.lean",
+      "sha256": "016720e253f2581fe5e74d80e58493d98eb6abd84a6e006ccebaf5a8264851d1",
+      "git_blob_sha": "72ba441bd3c481fc3b69f7373b1e980152159392",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePartitionErrorBound",
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionErrorBound.lean",
+      "sha256": "c7805716cbbf46b4ce92ee413bcbaed0b3e49de4d94056ed6657a922b571e156",
+      "git_blob_sha": "55bbfd1f68953964c75fde1cdf7ed57f1b897a99",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePartitionFormTest",
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionFormTest.lean",
+      "sha256": "569bbf6cde3ef529f1d767e73110d1a843f0a4bb9f3266b345e3896986a7c618",
+      "git_blob_sha": "c6b3e4ed5058f1648f16cec724eacb567b07bb90",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePointLineTransitions",
+      "path": "RequestProject/Archimedean/ComplexFibrePointLineTransitions.lean",
+      "sha256": "3adfb19c58d65144844483ed94eff45dd87e040b226916937fc13e3e04f2ca2a",
+      "git_blob_sha": "58b9c304f32a6a2bb4cfb3d821ee297b48597e4c",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePointTopology",
+      "path": "RequestProject/Archimedean/ComplexFibrePointTopology.lean",
+      "sha256": "00e7e37db2e8be993b1c7b0810e594f33ecfd88fbf1225e832732774628432f3",
+      "git_blob_sha": "c988f9a49fc241c112dde753bb66097196895c95",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreRealHarmonicExteriorSpace",
+      "path": "RequestProject/Archimedean/ComplexFibreRealHarmonicExteriorSpace.lean",
+      "sha256": "58fa1b55a5caa0bd83a69e42918e8b7f6624394770c8686a1cf613c8f042cec6",
+      "git_blob_sha": "b63a50db36a9f0c7b1356ece888c195fea0d46ff",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreRealHarmonicExteriorSpaceAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreRealHarmonicExteriorSpaceAudit.lean",
+      "sha256": "14ab084e0a6afcd2aa04aef62271ecfd90e7ce91e092ca540556db0dca5094e3",
+      "git_blob_sha": "d811ea5dadd6bdc5e4e86f36bac4cd95022d69a5",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreRegularChart",
+      "path": "RequestProject/Archimedean/ComplexFibreRegularChart.lean",
+      "sha256": "a4b3e1ff4b1a97986f4966930999ed714f78262bff9909a7f285b9db73ecf2a2",
+      "git_blob_sha": "1c84859b4931a1bbe0ce2207a2b8b96e03bf239e",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarAdjointComparison",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarAdjointComparison.lean",
+      "sha256": "ddc49df867d854cb35e2ee8b2e510c06987524bbe802ef29aaff3922d7a67712",
+      "git_blob_sha": "5206adad66709b624bcce4ffeebb0ca5f2ccf6b9",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarAreaL2",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarAreaL2.lean",
+      "sha256": "86106245a04122efd8cd2013cac2bd190a2a979529cd6ecbbb66acfb1462cc9f",
+      "git_blob_sha": "ea13944c9cf62d024f28e9590b08a2d768ba7f05",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarAreaL2Density",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarAreaL2Density.lean",
+      "sha256": "a45ba00c8f7560f6c8646909031772300a9a6e3905d41c0887dfe5ddaa228316",
+      "git_blob_sha": "46df141215f652d1827284a34fb286c034e7d2e5",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarAreaL2Equivalence",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarAreaL2Equivalence.lean",
+      "sha256": "a94707ba8e11f7c735a95f90f99ec8d98feb9776d45cfeabe6558639a5a0d2a6",
+      "git_blob_sha": "45be149473891c14c364900c56367337b1c7c362",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarCircleMass",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarCircleMass.lean",
+      "sha256": "c2daaec207e6d2436d421ef4128687d60e8151b69f171c21b2bce0321c650c10",
+      "git_blob_sha": "4bab138a3645e186fbc2f31896a1444b2e83cfaa",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarCircleTraceLinear",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarCircleTraceLinear.lean",
+      "sha256": "78ed2146847a37162c9fbc11700261a9134ecadc620d705ed76bc6728ed9a0fd",
+      "git_blob_sha": "15a934ada74f9cfd6c3196ea7bf312862517c710",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarCircleTraceLinearAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarCircleTraceLinearAudit.lean",
+      "sha256": "adf0de3dd3c94ed9a67da9fe701606cd8c31f9b161201dcddbe64861d4ca6adc",
+      "git_blob_sha": "60baafabe0d4e26fbe91349d28ad458c55f4062f",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarClosedDbar",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarClosedDbar.lean",
+      "sha256": "5ba5d9f092f01f13b12b2f5c541c9d816e7963a8832845b6e2a1d9c7ae109504",
+      "git_blob_sha": "0cd8f40c7f8b377fde84b4cd7114630cb07b4a81",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarClosedGraph",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarClosedGraph.lean",
+      "sha256": "5676cad9051c4707dec38302073940499e0a5055ca2c55a44c23b0873160a087",
+      "git_blob_sha": "b8adb669823b8a3a03580b6609d86d5a6c64293c",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarCompactChartExtension",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarCompactChartExtension.lean",
+      "sha256": "05b7a0d41e1853d451177cb58e60801381f27f69e91b2e1c5a7959ac1402e956",
+      "git_blob_sha": "5e9e885668bb0ed4807f38c00f5d93c9acf0b2d1",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarCoordinateExteriorExtension",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarCoordinateExteriorExtension.lean",
+      "sha256": "ed96fadeb9f369fe365a0abc730a4db4d18820b5f18b5b636bc66b443f0d58e4",
+      "git_blob_sha": "cf99564bcda8ce3c7f6aac1892de3bc3293592d4",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarDolbeault",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarDolbeault.lean",
+      "sha256": "ab82a20be419d651002b757f048c80122feeaa7e556691f4ac6586782eca0aca",
+      "git_blob_sha": "e4d12712c8b12571dfb3cc3ce446deda0bb921eb",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorCircleGreen",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarExteriorCircleGreen.lean",
+      "sha256": "67741e5d6fbc33f78c0cd1740985dcb1b00056a12dcd7e0a5724197668898082",
+      "git_blob_sha": "6783ad4a849943ceddbe7346a209308dfef43dde",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorCircleGreenAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarExteriorCircleGreenAudit.lean",
+      "sha256": "d6a059e0be86bb1fd8e08a865678f4fbeaca8210630c39633a07d877c7b28cb8",
+      "git_blob_sha": "ddab2d0f325cee531194a92d2c534161cd29d9f4",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorCircleMean",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarExteriorCircleMean.lean",
+      "sha256": "373e36cf2adc9640587baae17617df528a87c43523dd9d6578b7c73287536966",
+      "git_blob_sha": "fce25fb9c3713b01a96a550ddc5c20623d0b6ada",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorCircleMeanAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarExteriorCircleMeanAudit.lean",
+      "sha256": "2c292c75297c417dbb6926787608cd460f0ceee8788244d63676a6dac3f56c8d",
+      "git_blob_sha": "0ad17d9376e898e83c0af7d3f0cf7fc7b5ca2931",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorCollarEstimate",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarExteriorCollarEstimate.lean",
+      "sha256": "3ccced0940974179aba73473442938a490fe9779ed31f857713e3536bd742d0e",
+      "git_blob_sha": "729748c20c9c18b93ebbcb03db29d59281957cc1",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorCollarEstimateAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarExteriorCollarEstimateAudit.lean",
+      "sha256": "e41b51fbe2f0ef81b8500f92e3002f421692af5998562522963afee3c316e623",
+      "git_blob_sha": "f9ef7029ff91a7cb7f0df51d0d99c1903ccde133",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorCollarHarmonic",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarExteriorCollarHarmonic.lean",
+      "sha256": "8912d6855b85b2954ed8129626f0f0a0cc6810a6a97ca5f56e736b20521ffd16",
+      "git_blob_sha": "2cf88661eb1e2c5b09eaa6c08ba85312ac5bb022",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorExtension",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarExteriorExtension.lean",
+      "sha256": "b675e649ce2cce326fc94efe7422b9306c46ab538050ff71a68840ce95259025",
+      "git_blob_sha": "634614554038e1ade624fdbf6d8250fdf7740823",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorGreenBulk",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarExteriorGreenBulk.lean",
+      "sha256": "d316f5efcec84956a498dfd3b7c127cd54fec21af2afd96d664646c75db20a9c",
+      "git_blob_sha": "12837b4af998d84612e6c77c152cfba204491ae8",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorGreenBulkAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarExteriorGreenBulkAudit.lean",
+      "sha256": "6afbf424f3981990f821fa56847f897b6c2c5aef08c4931482580c2ac729bcd7",
+      "git_blob_sha": "bff6139bdd8d52bebd0b39cdcf8209b0e765cbb9",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorGreenFlux",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarExteriorGreenFlux.lean",
+      "sha256": "11d01b96a0b3c5fb64ce96f91c57e19811af9e130f6a713e816a67eaff3fa44b",
+      "git_blob_sha": "35c57f355b3249003c66037f4e4ecef7b73a666a",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorGreenFluxAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarExteriorGreenFluxAudit.lean",
+      "sha256": "bb20b00f48abcb8f93004b127dc0d4e654891582447571119bc5f365fe554a58",
+      "git_blob_sha": "3762868412f517f143c69fc0fd817b95f3e13b7d",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorLaplacianIntegral",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarExteriorLaplacianIntegral.lean",
+      "sha256": "684d5204cdec6070d2907a06be9f616f5c7ea7d02e7437b5022cade4fa718752",
+      "git_blob_sha": "0c6db53816e8137d7e2cb6d748a602f1bb66db5d",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorLaplacianIntegralAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarExteriorLaplacianIntegralAudit.lean",
+      "sha256": "138c2296bc8d2c30f478e6d45c9fabcdf007a9f5390a8f1a5da4ce6cd20067b0",
+      "git_blob_sha": "853b6325d0933dbe9d586902b95da18f344af81e",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorNormalZero",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarExteriorNormalZero.lean",
+      "sha256": "3443a090fe466ee2e1dd262ad4e26888abd8f4976baded68ba8e564fc22f4451",
+      "git_blob_sha": "e69967de730fdb4ee2ad6adbd7ae83e8c523edfa",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarExteriorNormalZeroAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarExteriorNormalZeroAudit.lean",
+      "sha256": "f85db6ae1ca171bb0cf4768eec95e7d81fa4b7784ba48c210a0ce3b557b5c9b9",
+      "git_blob_sha": "b8334b534954236dce53d891f5eb693050a4cd08",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarFormCutoff",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarFormCutoff.lean",
+      "sha256": "e9d09cad51198233c293a15f5922c762dddc80e3a34cb6e5088f8b91428b82c9",
+      "git_blob_sha": "b188a30a102c75bf34e8032189cc1a2a3eb98ac0",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarFormEnergyCoefficient",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarFormEnergyCoefficient.lean",
+      "sha256": "73c9442c6fedad70f7bef067a9aa42946616821fbb2fc24751f1f9e680e00477",
+      "git_blob_sha": "59c3e82f5b8ad0b11699c3a37a19a66f2098b3b7",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarFormEnergyDensity",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarFormEnergyDensity.lean",
+      "sha256": "fc6366001f1f0d8ba7e78abc01bf59dc9fe51ebf8d4140dfb4119527d4e27014",
+      "git_blob_sha": "fc0fe9703c89e5d2e6984691b746585d041fab44",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarFormEnergyIntegral",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarFormEnergyIntegral.lean",
+      "sha256": "1d201805d93ab76996fdd1a66d37f9ab6a730942d5f4d3ed77ec479038abf390",
+      "git_blob_sha": "8d4f81dc8a9fdf93cca5c8193d9f7b97ca1f4cc6",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarFormExteriorEnergy",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarFormExteriorEnergy.lean",
+      "sha256": "4b2e12e9d89177ba7153db3ef5c9bdea7d198e71740adb199f836d7f2037ff38",
+      "git_blob_sha": "655baa4db7083ba58b86c741233976f818f995b4",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarFormL2Completion",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarFormL2Completion.lean",
+      "sha256": "d4f192f3cc267d86901ff656cf79070cd43949f7df610e917b43ce0a15083308",
+      "git_blob_sha": "97f0c95118257caa743ef989271edd7c45e539d9",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarFormPairing",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarFormPairing.lean",
+      "sha256": "d9b6ab830235ae98a8eaf783a521c7ed24a5ba069a568c8cadf9e4280e106c16",
+      "git_blob_sha": "5659fb8d86a930e42be05aec36af04082e089e64",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarHarmonicExteriorExtension",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarHarmonicExteriorExtension.lean",
+      "sha256": "981d6fa7f7d6ec304e17ae9a438957f7685ce780fcba77859c90ba230a55809e",
+      "git_blob_sha": "afef6a50e06130dfb5b5f46be73b45c8c9da00ce",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarHarmonicExteriorExtensionAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarHarmonicExteriorExtensionAudit.lean",
+      "sha256": "35f63eb2ffc3bf62b9f8ac78f85a3c476746aecd03cd43ed9723f944ccc9e4c8",
+      "git_blob_sha": "f4caee7f0f4ab241c6bfdf9f5bd452d6639d83d9",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarHolomorphicConstants",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarHolomorphicConstants.lean",
+      "sha256": "966087e22e2fb400f79b37bd441c78e7cc0b08c3a52588f65a9898e2d6e1be99",
+      "git_blob_sha": "e43e3e6c06262e1c13590a90e14ff6baddbdb5f1",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarLaplacianLocality",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarLaplacianLocality.lean",
+      "sha256": "a7f65d8c19b37e6c7893621f5494ebc65ba62197a36e078a9ce1da9be36a0d35",
+      "git_blob_sha": "b29b3e9a77f508e10bfba1a60039e3978183f0eb",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarLaplacianLocalityAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarLaplacianLocalityAudit.lean",
+      "sha256": "2827aba2b3174bad250c0387192f372d178103e65e442cfd3484ec0b3dea647a",
+      "git_blob_sha": "b28c2e0cb337bc6d03cb3a77415238b420773ca7",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarPositiveOperator",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarPositiveOperator.lean",
+      "sha256": "506b54b93c006106301a543a1becd4d4324abf14124508f08d75f69551b2e7b1",
+      "git_blob_sha": "ba20e48ee5d76000e2cfcb5f93d7af69fe68a52a",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarRealChartExtension",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarRealChartExtension.lean",
+      "sha256": "b40093947a69c21834bd346381d91b27d0dfe3a6d0bb999151676e58439952a9",
+      "git_blob_sha": "62ca9d70ffbb1fb7bf40ad3a442bba040b1f31ed",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarRealDiskIntegrals",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarRealDiskIntegrals.lean",
+      "sha256": "54bd35c47b091f8aecbee413f49850c194971a92dcb34cab718a4cfc475cbe36",
+      "git_blob_sha": "d6bb1479c8dca883c10d9d25142a705b6a61cced",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarRealDiskIntegralsAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarRealDiskIntegralsAudit.lean",
+      "sha256": "696c7cf84055e8010ed5d4a74084575bef1f5483ce8d1a136a3ca60c101653f9",
+      "git_blob_sha": "ef07739eb9a1f19885d9d5bff791d7ad8641b322",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarUnitCore",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarUnitCore.lean",
+      "sha256": "ec80ee8823157226b952e7cf417a25348f4e1412034abbd6d25f19e2be1c3740",
+      "git_blob_sha": "f0b9c7ca3a52bf0a8a5154c1b119e49373c31c2d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarUnitFormCore",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarUnitFormCore.lean",
+      "sha256": "157ac4634b75ebca5f91cf5b68b3d106faf03e179fd9c2efd8547b1936ba484e",
+      "git_blob_sha": "cea96871b5f4ef652c4e00b128fcea987f6f5bee",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarUnitFormEquivalence",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarUnitFormEquivalence.lean",
+      "sha256": "6f4efacd90f0b8523bcd81c5e008672ded245853d01842e1f5beedf65bb4573b",
+      "git_blob_sha": "e49fd3d3d060509dbfffd51c267eefe2c75ffb3c",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarUnitFormL2Equivalence",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarUnitFormL2Equivalence.lean",
+      "sha256": "34bb36cd6bda5f90026c802b8301d2cf32cfa38f2088419bddcd3a78f163e833",
+      "git_blob_sha": "fa386b233d7836e4a3f6a47288679fe44a8d444e",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothAreaDensity",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothAreaDensity.lean",
+      "sha256": "1f92308264b63c967919a3d60e7314d04cce5c66cce6a55fa024f8bc1668d112",
+      "git_blob_sha": "60e53d5bf83195346fdabbc4a64c5ce1671e3697",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothLineDescent",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothLineDescent.lean",
+      "sha256": "a1b5f96e32ce500e97d26b3daba81f371bcc0b9435a9262b818b50802c167856",
+      "git_blob_sha": "4ae06ad1a0808d5d1bdefe1118d46b6d80ed891c",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothLineMetric",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothLineMetric.lean",
+      "sha256": "4d0c00cea6e7aa4621ca567300d0b5b6114c573b937839b0c6bed83ef749330d",
+      "git_blob_sha": "683956c7b41d8f3bb1243926f1289a8f9efb0bf7",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothPartitions",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothPartitions.lean",
+      "sha256": "1458736f439f8197313e9fde048f7548cbd9365f57b0fd1eeb95fe06113df4ac",
+      "git_blob_sha": "f510b16d49c09ee0b5d4c9e79f48c87f32f4af6b",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothPresentation",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothPresentation.lean",
+      "sha256": "2143c902b890fc2a15c6817b5800ec9795eeeaf764173b7cca11b2b3de469490",
+      "git_blob_sha": "06866a6d7aa0698805cbe2ac2a5860d7210c2474",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothScalarAdjointDomain",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothScalarAdjointDomain.lean",
+      "sha256": "0a4a2dbb4c6c2b602c0329c3692d0c3e86480f90a5295d947825f8774894c4eb",
+      "git_blob_sha": "5ea6f2b672824c6672e98a12998cefac204dee38",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothScalarAdjointPairing",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothScalarAdjointPairing.lean",
+      "sha256": "cea867fb19d44b28a9d6a7522a4128cbba795063ef211efc3e792e0fdfead488",
+      "git_blob_sha": "71a30568d534855c03c6608271afb77ee1496477",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothScalarDolbeault",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothScalarDolbeault.lean",
+      "sha256": "6a46c3489fd72d9ee5e3e4f73ec94c75fb9de518daa8dbc9932aa57826cc4750",
+      "git_blob_sha": "c58c2cc6b4c33f49ecd68fd2470e48a3159e2ae0",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothScalarFormalAdjoint",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothScalarFormalAdjoint.lean",
+      "sha256": "edcfb9f8d2ef97a0560cdd6edc89a4838c970cde928c164789ec0b3e776258b2",
+      "git_blob_sha": "c80eed3036bf1b8172f1cbf64f6f39cbc8260fb2",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothScalarGreenIdentity",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothScalarGreenIdentity.lean",
+      "sha256": "5cc4e4903ce38e11b3f2bece5e64dae7d6ef006a1aaca225eda8d386c9bc8f65",
+      "git_blob_sha": "552e05789f0ee014bed54ea51c30015659be0a1d",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothScalarLaplacian",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothScalarLaplacian.lean",
+      "sha256": "764d80e59b85dd359e489c3a4b5b6a00cfe694e96a9dce09f70d9f75f1e6105d",
+      "git_blob_sha": "66d53804460c6aa4b7a6d1874b8ea44295b5ca34",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothScalarLaplacianLinear",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothScalarLaplacianLinear.lean",
+      "sha256": "bbdc4a5d78828e0e038480f147973dc4569a08dd7421710804d8d5a952394a3f",
+      "git_blob_sha": "87ae3013f8741e0585582c26330c0163985a27b5",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothScalarLaplacianLinearAudit",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothScalarLaplacianLinearAudit.lean",
+      "sha256": "ff511d193b88aef8d1045d8524675808e0fadeb3f5fa61f22b27cf2c73662138",
+      "git_blob_sha": "edf83eb878418c1a4a3a85e7dae7ba6034654594",
+      "provenance": "not_published"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSupportedDensityPartition",
+      "path": "RequestProject/Archimedean/ComplexFibreSupportedDensityPartition.lean",
+      "sha256": "4dad805d4e7961b3a99eeb06fb6b2dd32a381c9dd8c37f71ea06d165e86bbdb8",
+      "git_blob_sha": "ca40237a5f2b513e1e58502bdada99555b9e196d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSupportedLineExtension",
+      "path": "RequestProject/Archimedean/ComplexFibreSupportedLineExtension.lean",
+      "sha256": "a2e50f14c99d14dea4ea1f6061a5fba5d8a8ee4dcf604aa8fd5f702e64454941",
+      "git_blob_sha": "c643649f63f3a13f9ab7e27e42d7739e739757b0",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreUnitLineBridge",
+      "path": "RequestProject/Archimedean/ComplexFibreUnitLineBridge.lean",
+      "sha256": "28b73e7b9fa3f0e36af9fe4065b637975f83684b7d1587d200ef8ddbb04889fa",
+      "git_blob_sha": "bf358ecc7d54a2ccf7b1923881a5ad1955f27252",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreUnitScalarReconstruction",
+      "path": "RequestProject/Archimedean/ComplexFibreUnitScalarReconstruction.lean",
+      "sha256": "e7823cb373580c65589260eccd9286f88bb709c5b7725d16da4fcceb5bb71183",
+      "git_blob_sha": "175f68594426b7e3a734728eb363b0d3699daa9e",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreWirtingerCovariance",
+      "path": "RequestProject/Archimedean/ComplexFibreWirtingerCovariance.lean",
+      "sha256": "d0fb2a298e3fe821b9bfcccac88d943d450607c8ea4f84d2cdb797273e95cf52",
+      "git_blob_sha": "22f621f9d6afb42efd6f0716281fce8120e710a5",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.GlobalPointAffineTopology",
+      "path": "RequestProject/Archimedean/GlobalPointAffineTopology.lean",
+      "sha256": "a6395d5a5ce901ba609b6a72054ebb45f7a4b2f53d5b1a7d167e501798ffc8d4",
+      "git_blob_sha": "e2f1fb281d688635dd9fd5b78bbe0b1f8849740a",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.GlobalPointHausdorff",
+      "path": "RequestProject/Archimedean/GlobalPointHausdorff.lean",
+      "sha256": "7dc03b5dd3d2d36606a873a7a3f6caabc496a01290ab3e121a6b10e47c0fa555",
+      "git_blob_sha": "e2d7efe234360583ef1158231d27bea7d12c3b5c",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.GlobalSchemePoint",
+      "path": "RequestProject/Archimedean/GlobalSchemePoint.lean",
+      "sha256": "d602d9ba7ae7dc6af0aa2ab8b8b319f7058ce54c6d1afa6eda6885a429ef2a93",
+      "git_blob_sha": "2c2880597d64672f6970d743e6fdd8638bb1eef5",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.HilbertCompactGraphEstimate",
+      "path": "RequestProject/Archimedean/HilbertCompactGraphEstimate.lean",
+      "sha256": "7157dda4c74cfe0192130a66e25931060499228ec3de52f65af925ecfc98f5bd",
+      "git_blob_sha": "61f3eb92251a36c84dc479fa6326c52e4f26a947",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ImplicitZeroSliceChart",
+      "path": "RequestProject/Archimedean/ImplicitZeroSliceChart.lean",
+      "sha256": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+      "git_blob_sha": "1f4550abe3923d5a416165273f2bfdccb495e9ff",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.Imported.EllipticPDE.CompactClosedRange",
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/CompactClosedRange.lean",
+      "sha256": "2a00bbb8b6cd5a1579e7402645d9e0c85c0ab32328295edb85ab50f70f224c87",
+      "git_blob_sha": "5cfaab7436badf8c8f6b19538c61587f5a3d4896",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.Imported.EllipticPDE.FrechetKolmogorov",
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/FrechetKolmogorov.lean",
+      "sha256": "7346c29a1ed4f6344a4d4b0557956a2357ca68fe63a346ff1c85194ea808343c",
+      "git_blob_sha": "8d8232b217d535f37157b2a90dcc1b3a66938742",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.Imported.EllipticPDE.LpTranslation",
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/LpTranslation.lean",
+      "sha256": "dac6d3f15b5131cc6db4b619245f6a4b49ef6f36d9bf87369fb3432da7c98a4d",
+      "git_blob_sha": "7a5f56a75159d5b12df127177f27e292a7ecd7a3",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.Imported.EllipticPDE.PoincareInequality",
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/PoincareInequality.lean",
+      "sha256": "fc9d275497ce5998e3fddcb831a55d5678ff13e3e7f7a9a1ba10fe4ab8b859ea",
+      "git_blob_sha": "7c7b009555890157ad9f4e7e7d5b0ab0627f8913",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.Imported.EllipticPDE.Translation",
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/Translation.lean",
+      "sha256": "4f063d469329fab9d1c0d2c37b82130a618f0e1639252e1a4402212f31a43583",
+      "git_blob_sha": "b46c5feeedee936453009c490d1afea816fd11cd",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.LinearPMapUnitaryGraphComparison",
+      "path": "RequestProject/Archimedean/LinearPMapUnitaryGraphComparison.lean",
+      "sha256": "086ca74c5773a03b77b65e75a7b8d1309d3c608780c62e075dd6103a0c8500d1",
+      "git_blob_sha": "4bcad9b4e813a32a58802043da68cda6eb006f9a",
+      "provenance": "exact_published_faltings"
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalCurveSectionGeneration",
+      "path": "RequestProject/Archimedean/OriginalCurveSectionGeneration.lean",
+      "sha256": "39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8",
+      "git_blob_sha": "ed4faf9c879fbd14fdb137ba82c486748b509e06",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialComplementImplicit",
+      "path": "RequestProject/Archimedean/PolynomialComplementImplicit.lean",
+      "sha256": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+      "git_blob_sha": "e9998a4654ab23541958fa4100d76787035e110a",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialDerivative",
+      "path": "RequestProject/Archimedean/PolynomialDerivative.lean",
+      "sha256": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+      "git_blob_sha": "a431104b2027cbf783a89935c721e093e15125e6",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialJacobian",
+      "path": "RequestProject/Archimedean/PolynomialJacobian.lean",
+      "sha256": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+      "git_blob_sha": "7490c2b8a212710f84485e43321d4539d24e898f",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialZeroLocusChart",
+      "path": "RequestProject/Archimedean/PolynomialZeroLocusChart.lean",
+      "sha256": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+      "git_blob_sha": "5f660c2649e2513ec3ec28626b6b042e4045dbc5",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.PresentationComplement",
+      "path": "RequestProject/Archimedean/PresentationComplement.lean",
+      "sha256": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+      "git_blob_sha": "d74c03a1e973742db8072336a6d612b0a739c889",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.PresentationPointHomeomorph",
+      "path": "RequestProject/Archimedean/PresentationPointHomeomorph.lean",
+      "sha256": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+      "git_blob_sha": "fb64d04e94e32f936bb1e941952b76d512fe3584",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalAffinePointEquiv",
+      "path": "RequestProject/Archimedean/PrincipalAffinePointEquiv.lean",
+      "sha256": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+      "git_blob_sha": "e384aefb11fc95c21c4df34dc79446fa70b3a2dc",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalAffinePoints",
+      "path": "RequestProject/Archimedean/PrincipalAffinePoints.lean",
+      "sha256": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7",
+      "git_blob_sha": "551d4abc10dcbea9b82207fd1bf295721f958b35",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalChartAnalytic",
+      "path": "RequestProject/Archimedean/PrincipalChartAnalytic.lean",
+      "sha256": "cb3c1d99a53e84295f0c1f4c3bdc1727918dc66c4f5828d17fbbfb786caa3542",
+      "git_blob_sha": "a6667661ddc77f54844d4d8dc055fd0308f3328d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveCoordinateGeneration",
+      "path": "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean",
+      "sha256": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+      "git_blob_sha": "f8e5684fa24dc85b6b85ae472689f7d7838ce2c0",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveSectionGeneration",
+      "path": "RequestProject/Archimedean/ProjectiveSectionGeneration.lean",
+      "sha256": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+      "git_blob_sha": "7ac0829edbeefd9a3e362dd8b236c14e02797c77",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.SmoothAffinePointPresentation",
+      "path": "RequestProject/Archimedean/SmoothAffinePointPresentation.lean",
+      "sha256": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+      "git_blob_sha": "793df3d0c0e7b78b276bca303ac16a608a5098b5",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.SmoothAffinePresentation",
+      "path": "RequestProject/Archimedean/SmoothAffinePresentation.lean",
+      "sha256": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+      "git_blob_sha": "6562217566c3f89d6de57ba09c16aeb1849501e8",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.TestFunctionDerivative",
+      "path": "RequestProject/Archimedean/TestFunctionDerivative.lean",
+      "sha256": "d5dea392d6f62ea73001a5e29345732e263a766bcace4d4de89fa461757abc90",
+      "git_blob_sha": "99a26acc04a6384c7e3bbbb340b80292773a68e3",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthAnnulusGreen",
+      "path": "RequestProject/Archimedean/WentworthAnnulusGreen.lean",
+      "sha256": "fd62bfad42d184e61b558032f67271e2c3bbc856805229acaefa1660456f3500",
+      "git_blob_sha": "4d6f4904c937afb6cd0e86b61248099d0803ae90",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthBilinearCollar",
+      "path": "RequestProject/Archimedean/WentworthBilinearCollar.lean",
+      "sha256": "2b3b58236416059b2d2597c9bae4c1a6241c6904a7176fd481e95dd5a121a826",
+      "git_blob_sha": "cf62a2b73e7b92f75217822ee7cc32ab82e7bca3",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthBilinearDifferential",
+      "path": "RequestProject/Archimedean/WentworthBilinearDifferential.lean",
+      "sha256": "7dd9e7cfc162b397f357a412f24c155f11b5f4ea6966c64937630902702dc7a7",
+      "git_blob_sha": "f04fc35ffde14ba817bf00ab26f92e8fa774a222",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthBilinearDiskGreen",
+      "path": "RequestProject/Archimedean/WentworthBilinearDiskGreen.lean",
+      "sha256": "322c85cd31c1cf543c69d7bc752a976bf496cb63090e3378fb79354fc1d82938",
+      "git_blob_sha": "1f5a6dda9d48c4b4a9de16c4ec6d2f4b7ea76a02",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthBilinearDiskTrace",
+      "path": "RequestProject/Archimedean/WentworthBilinearDiskTrace.lean",
+      "sha256": "24658c6ac2437d75bdad1e8b3243f0cb257e9e339b873820c5d979860a221dfa",
+      "git_blob_sha": "b96aa9d6e6b563fe6aa31bc6f93420b0e8c0fd3d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthBilinearLogPolar",
+      "path": "RequestProject/Archimedean/WentworthBilinearLogPolar.lean",
+      "sha256": "1d10cf336e68d616fcadce3a26adcf7c1303f816b9b612789801d6b48fbc6bd7",
+      "git_blob_sha": "0257e60f0fca7bd6963d10cd0802851f618616d0",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthBilinearRectangle",
+      "path": "RequestProject/Archimedean/WentworthBilinearRectangle.lean",
+      "sha256": "decdde8eff4241b5f5613a5e3b825bc408cf13e329c2a3a470490e941712aa9e",
+      "git_blob_sha": "4f3ac1adafc7ad8f3fc1f8d27f51e206c18fd153",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthBilinearSmallFlux",
+      "path": "RequestProject/Archimedean/WentworthBilinearSmallFlux.lean",
+      "sha256": "0f3e0f9a4612dbeff142e182a31d9c871dd40ecb4611d348d243d8b6dffced03",
+      "git_blob_sha": "c210dd591d6092f2293e498ab4667e96d61f5479",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCartesianHarmonic",
+      "path": "RequestProject/Archimedean/WentworthCartesianHarmonic.lean",
+      "sha256": "05c89a6dab2a1e584fc95f2de8a54ea693b72b529ec9c81c912f45ee2b931e8f",
+      "git_blob_sha": "86011bd7a2fffc5cc6db41a11911143cef9e67b4",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleAbsD",
+      "path": "RequestProject/Archimedean/WentworthCircleAbsD.lean",
+      "sha256": "f88ea9a83520428039bbf0429b9c34b4da5fe03a0030340e00239cf1f3338a20",
+      "git_blob_sha": "fbab5cd2fb9a6a2ba85317860f4143d61c2e9fd9",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleAbsDGraph",
+      "path": "RequestProject/Archimedean/WentworthCircleAbsDGraph.lean",
+      "sha256": "b6da1dd9485b4cdbf78544a522cca374583aefacdcf680cfe3b5147cfce542dd",
+      "git_blob_sha": "9c73291137d2480432ab2657ec2bdbbc9052be91",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleDiskModes",
+      "path": "RequestProject/Archimedean/WentworthCircleDiskModes.lean",
+      "sha256": "da4f5e2a16b950baf38e6997f89d5349375be2d4a6b67dad8c20697e5d14ef4e",
+      "git_blob_sha": "b1c01e7a3e8ac00db0ec0860c389845c546cacbd",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleFourier",
+      "path": "RequestProject/Archimedean/WentworthCircleFourier.lean",
+      "sha256": "bb06e47ba7e90fdd86b64cbf10cff12df10a7dab845398f65a47998ead9f4c6a",
+      "git_blob_sha": "88f290bbb109242d632bce34ddd24ad9452cf409",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCirclePeriodicTrace",
+      "path": "RequestProject/Archimedean/WentworthCirclePeriodicTrace.lean",
+      "sha256": "0a5929489407d8f2d76cce76ca4617dcc9966818c98bb66e865a91f1378b865f",
+      "git_blob_sha": "277765ae5d80f29af97fda29759bf1d31fc897e8",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleTraceLinear",
+      "path": "RequestProject/Archimedean/WentworthCircleTraceLinear.lean",
+      "sha256": "7a7c8023c4e63e4cbf460e115880e63202ce9e242eb35a90307e24b85175068b",
+      "git_blob_sha": "7805922d6b762eac787a40d30f2cae65e509e288",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleTraceLinearAudit",
+      "path": "RequestProject/Archimedean/WentworthCircleTraceLinearAudit.lean",
+      "sha256": "d758f8a0d54cba22e0c00d4fc4483a35c6988b009d104db954b356151c68bfd9",
+      "git_blob_sha": "295c201c627fa685ed92956a85aff96326b991e1",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCollarBoundaryMass",
+      "path": "RequestProject/Archimedean/WentworthCollarBoundaryMass.lean",
+      "sha256": "103621644950ccd5c5de11f668ad4ea411d02a8e7e45430bdb47b1d39e0c40af",
+      "git_blob_sha": "655db6df9b762a44119aee654d399e3f5c30c0f2",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCollarDifferential",
+      "path": "RequestProject/Archimedean/WentworthCollarDifferential.lean",
+      "sha256": "285bfca68ea605b549b554ce53685a548c878bab19940f1dec8594273175e38b",
+      "git_blob_sha": "080144381f59703fcd3e2031e31d043aedd8bff4",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCollarExteriorGreen",
+      "path": "RequestProject/Archimedean/WentworthCollarExteriorGreen.lean",
+      "sha256": "edff0a181fd24a2842224134d82ed5d17f01eee4b8a7a4949a0d0f00c0b4560d",
+      "git_blob_sha": "f6e91a783a30c3169f7a09e66d91f2c9b0348517",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCollarGreen",
+      "path": "RequestProject/Archimedean/WentworthCollarGreen.lean",
+      "sha256": "7e41abd602630958549e28f3d22e98fe3673414bd31a33c15c0dbb1f131be7df",
+      "git_blob_sha": "0231252280a5b35f9dfa9cf6e3509d0bc0c228bf",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCollarGreenRectangle",
+      "path": "RequestProject/Archimedean/WentworthCollarGreenRectangle.lean",
+      "sha256": "4c2a5483f0a92e1bdc54139a4e7f9c6a0c23bdb409ce6a4795081be789cf71c4",
+      "git_blob_sha": "b2273b4c447f52868804ec390ff40e2b381d0a2e",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCollarGreenShift",
+      "path": "RequestProject/Archimedean/WentworthCollarGreenShift.lean",
+      "sha256": "704c532142ce7ef849fc3d6d5d74f054e61853412cbc51a24fbfefe088b7bac5",
+      "git_blob_sha": "9770074c17d9ce6957b6491ebf1562372d24e372",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCollarL2Estimate",
+      "path": "RequestProject/Archimedean/WentworthCollarL2Estimate.lean",
+      "sha256": "368817dff50549a72503bf05a569304088c6ee5220d755612517b255e0a8d1de",
+      "git_blob_sha": "8e0b98a6e71b84a3e25d2af22bce88648737181d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCollarMean",
+      "path": "RequestProject/Archimedean/WentworthCollarMean.lean",
+      "sha256": "f8f0784ea7591ac768b6e970e68b8464df45ce54b3b78daf6a25cb1f66978596",
+      "git_blob_sha": "057a3555200838532c4e31893b8c0677261a9cf0",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCollarMeanAudit",
+      "path": "RequestProject/Archimedean/WentworthCollarMeanAudit.lean",
+      "sha256": "2621c6f977533d4b0e4109d472ffeac9bc915425b88c0c4b8b5648762d6bd998",
+      "git_blob_sha": "d7c7fe57fad7ae6e1f6f52d51670618745e612f3",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCollarRadialTrace",
+      "path": "RequestProject/Archimedean/WentworthCollarRadialTrace.lean",
+      "sha256": "9fd59ae87aacf1a88134f27156a9a92a098a323e4a278366d92ac1509bbe6d0d",
+      "git_blob_sha": "b9c1ecb2afc2c14bfd857d47f6c8adaa7aefe0e8",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthComplexDiskIntegral",
+      "path": "RequestProject/Archimedean/WentworthComplexDiskIntegral.lean",
+      "sha256": "a8cd2978853809b7d33f4c1969b4912fd767d9ec6e0bc5fe47b11cafdfff6f8c",
+      "git_blob_sha": "2be38d0698067ac0bc44ff70d877a2829138b14a",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthDiskExhaustion",
+      "path": "RequestProject/Archimedean/WentworthDiskExhaustion.lean",
+      "sha256": "1ee71257c28eeccdf5c5a7b28acf6862f35a8ccded939bca83bae54e1ee29f04",
+      "git_blob_sha": "fd78c32ed91f18c54d5ad3fb21336abc1f5c4278",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthDiskGreen",
+      "path": "RequestProject/Archimedean/WentworthDiskGreen.lean",
+      "sha256": "b74d04ca560ece83de95a8ed5e5275d21d9f432bef7073ce8985b6ef56003d36",
+      "git_blob_sha": "acaed54fb0c24289bf8765d8412c800ae74431a6",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthDiskMeanConservation",
+      "path": "RequestProject/Archimedean/WentworthDiskMeanConservation.lean",
+      "sha256": "47feb3c65c7078d227923e35f5af1df4ba41533be6a780b9ec86da461655fe79",
+      "git_blob_sha": "4afe1a20b93edf0745ede5f630e410569cea0c00",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthDiskMeanConservationAudit",
+      "path": "RequestProject/Archimedean/WentworthDiskMeanConservationAudit.lean",
+      "sha256": "80645d2ea0f5ec57bd40f2d9876d23d1230c3ba89eb2d15c0d8f155210b4ce3e",
+      "git_blob_sha": "652cc0f1c0e0c42783262b966599ae6036f2a0f1",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthDiskModeCartesian",
+      "path": "RequestProject/Archimedean/WentworthDiskModeCartesian.lean",
+      "sha256": "72bf4811318d62d3d582c1ba6b16ec70dbfe67427b939eca8977f53ff8c378af",
+      "git_blob_sha": "95474b36689c2f38e1d22b63786aa3dd4f4c4375",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthDiskModePartPolar",
+      "path": "RequestProject/Archimedean/WentworthDiskModePartPolar.lean",
+      "sha256": "716e04cce4c411f2c9fbe2b908d4324e49348337558cee000a7140c584803c50",
+      "git_blob_sha": "d79f0bb94e55bd8d92207a71bdd0ac24561cff62",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthDiskModePartTrace",
+      "path": "RequestProject/Archimedean/WentworthDiskModePartTrace.lean",
+      "sha256": "503d060a64dfdc0f29b2aa8a016b8a10f4358115ec053363dabbe3848bfe2877",
+      "git_blob_sha": "f9dd1851799b78fb1fa20bc6bd4b2c740fb20eb6",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthDiskNormalZeroMode",
+      "path": "RequestProject/Archimedean/WentworthDiskNormalZeroMode.lean",
+      "sha256": "d8848724b257cc30fc45a5a5eec4f03fc7ed9e4e19d565bb297c013dece3a966",
+      "git_blob_sha": "c65802770519fb7596fde9a13c96c14e29156ff1",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthDiskNormalZeroModeAudit",
+      "path": "RequestProject/Archimedean/WentworthDiskNormalZeroModeAudit.lean",
+      "sha256": "0c84f17c4ce6f7cfe1f0aeb51a018f918ac776fa9312850dbc8f15a78f389194",
+      "git_blob_sha": "dd3eb3cb479fdc12456eb0adfc94d37a544ab938",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthLogPolarAnnulus",
+      "path": "RequestProject/Archimedean/WentworthLogPolarAnnulus.lean",
+      "sha256": "ed3fe97bc475096612ea814db35387291c43a24961ccdebd3a0eae1bcdd5bc1d",
+      "git_blob_sha": "5b439e583fd9324d32526da3ed10a847e6d9acdb",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthLogPolarDifferential",
+      "path": "RequestProject/Archimedean/WentworthLogPolarDifferential.lean",
+      "sha256": "d1d125fdff61ff8291cc61de97a06a1c6534dbbf64a297b97cf60eb1cc760e19",
+      "git_blob_sha": "75911c3744932dae0c6cf82a6f2bfd1a8f072caa",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthLogPolarEnergy",
+      "path": "RequestProject/Archimedean/WentworthLogPolarEnergy.lean",
+      "sha256": "b44d469de352677b439a2b12c61a7f187593e2ad49d714f1367391b440ed55a5",
+      "git_blob_sha": "86098a640074b05f829595a4036e7653a9dde22a",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthLogPolarIntegral",
+      "path": "RequestProject/Archimedean/WentworthLogPolarIntegral.lean",
+      "sha256": "9fd256d9700bbb361edb79149264eac5c49fc1730512bee17479ba22cc87cc00",
+      "git_blob_sha": "3b92fa89bc55d9ea4396845f5a893423f67aa6e3",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthLogPolarJacobian",
+      "path": "RequestProject/Archimedean/WentworthLogPolarJacobian.lean",
+      "sha256": "9aaaceb7eeed4600179b92766cc6db5a9a6ead0e8d5cb6933315fdf4bd3429e7",
+      "git_blob_sha": "4de42b5c1ec9ca685360531d022ec733d00941fa",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthLogPolarLaplacian",
+      "path": "RequestProject/Archimedean/WentworthLogPolarLaplacian.lean",
+      "sha256": "6a9026a6033098ca2ceac8918cd4a43f1e44910c193fbda6c9dc34eb17138fdb",
+      "git_blob_sha": "94f7d119a8647fb04d3bb2a54e808096b48a310d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthLogPolarPartials",
+      "path": "RequestProject/Archimedean/WentworthLogPolarPartials.lean",
+      "sha256": "ff377eac75b15cc1d9c4654bed04a1d72e6dc3a64475f120afe2001bf0341167",
+      "git_blob_sha": "487a23434700a591fc5e3f93f503d28808827ff5",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthRoundDiskTraceGreen",
+      "path": "RequestProject/Archimedean/WentworthRoundDiskTraceGreen.lean",
+      "sha256": "69478abe36672f41bfec558690435e92a128ad6d9c04d1673a31a59f04acee62",
+      "git_blob_sha": "3fdd8ec6a6f7f97cae2581295769592c1b7e406a",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthScalarCoordinateEnergy",
+      "path": "RequestProject/Archimedean/WentworthScalarCoordinateEnergy.lean",
+      "sha256": "10f1b9f091316f116c979bd3e000fb4f6646965231bb98b6374c986bf262d2a9",
+      "git_blob_sha": "3a1cd69e23f73534fec4519d5f304863fd0f78cc",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthScalarCoordinateLaplacian",
+      "path": "RequestProject/Archimedean/WentworthScalarCoordinateLaplacian.lean",
+      "sha256": "8e345131d38167168b107b05b9b69a153df87f1ce9b784a112f9b3da2e67e534",
+      "git_blob_sha": "035746a8bda877e28eda18dc380faaa554f238dd",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthSmallCircleFlux",
+      "path": "RequestProject/Archimedean/WentworthSmallCircleFlux.lean",
+      "sha256": "83ed5ad1559139ae0069b548be34b4ef2070ec99fb111b89fe70413fe52899aa",
+      "git_blob_sha": "0c3546693e5fc1cdbe674f709f8b92493cc2196c",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.CoherenceDescent",
+      "path": "RequestProject/ClosedImmersion/CoherenceDescent.lean",
+      "sha256": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41",
+      "git_blob_sha": "ee07be346cd1ab0db4f5ddc481c650eac77f5859",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.FinitePresentation",
+      "path": "RequestProject/ClosedImmersion/FinitePresentation.lean",
+      "sha256": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+      "git_blob_sha": "620bf01aa62e5c96a2ad9bfca5505e612cfb9617",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.OpenRestriction",
+      "path": "RequestProject/ClosedImmersion/OpenRestriction.lean",
+      "sha256": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+      "git_blob_sha": "9ab537377c17cf834a372bfba5842d01c92e64bc",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Curves.FiniteAffineCover",
+      "path": "RequestProject/Curves/FiniteAffineCover.lean",
+      "sha256": "36622718041da54ba03c739b12a49babbf97a958e3e91445afe389f072c751e9",
+      "git_blob_sha": "056d9db2a21c98bc1e18875dab35711adf7c0a77",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Curves.FiniteCech",
+      "path": "RequestProject/Curves/FiniteCech.lean",
+      "sha256": "34a6acb67e71bbdfbfbc236eb17f9ff09d18618bf7a0595812e6cae2367ddafb",
+      "git_blob_sha": "e1ac1fc85da6f7940bc25cec3ccf6119d1b781b8",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Curves.H1Coker",
+      "path": "RequestProject/Curves/H1Coker.lean",
+      "sha256": "39173d56a92b724d8e0876f523fc31c69c65c8492f355d5ce17dd26cafcbf372",
+      "git_blob_sha": "44795c69d5596ef9d326766e654509db6d04737d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.PulledUnitFrame",
+      "path": "RequestProject/Faltings/Calculus/PulledUnitFrame.lean",
+      "sha256": "277749579443d1dcbc2502a5d0f2f3a8272547877c138e784b59fc8ed0a32ef4",
+      "git_blob_sha": "3e4798dd4c78339e76d53e3b4e4584440a6736a8",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.StructureSheafUnitMetric",
+      "path": "RequestProject/Faltings/Calculus/StructureSheafUnitMetric.lean",
+      "sha256": "7f99b1ff849c4af27b9a4eb3869adc8fad85a8ce7f70f95a5c47ee466fc6e87d",
+      "git_blob_sha": "762d85625f224ff5325155e1562670bd8522af7a",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.TopologicalOpensFinal",
+      "path": "RequestProject/Faltings/Calculus/TopologicalOpensFinal.lean",
+      "sha256": "2b8d3cd56761900e93bc02b610cea6c9853430e54a2f1a605578502d467c9aac",
+      "git_blob_sha": "bbdbd1df7bf050a2458136f5ea3a464e34ae012e",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Geometry.MayerVietorisBridge",
+      "path": "RequestProject/Geometry/MayerVietorisBridge.lean",
+      "sha256": "094be755af2a5b9254e9b383f9affd27f3e249027fd319b44356df6f7dd8d7f4",
+      "git_blob_sha": "ab3bdecbb4490a10e80a90b35891acabf50afb8d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Geometry.P1ActualCech",
+      "path": "RequestProject/Geometry/P1ActualCech.lean",
+      "sha256": "804d6a0e3af815b3b491abed0d73f6a83716f0f7ff38630fb5e5de79ff21da8d",
+      "git_blob_sha": "1262f9dc84406dd7385ca998e2136b407a22f103",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Geometry.P1Cech",
+      "path": "RequestProject/Geometry/P1Cech.lean",
+      "sha256": "5e257c0a4da6c2ba182a76269c489565a58836dbec2a4fefa8b75d53666eac2a",
+      "git_blob_sha": "2737a18905b13cef02fff8adad1e22234ccb0ff3",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Geometry.P1Charts",
+      "path": "RequestProject/Geometry/P1Charts.lean",
+      "sha256": "102c612d788c488d26cb2c7a0ab304b1250ab8d3c4bd18e5d99a11f2f4d18404",
+      "git_blob_sha": "5d626e952ef0844e320a23f1314f32276766b371",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Geometry.P1Laurent",
+      "path": "RequestProject/Geometry/P1Laurent.lean",
+      "sha256": "b929bd09ebe2b3397ce98ee4915fc3cd9369edc47693a640cfaa9d98703be51d",
+      "git_blob_sha": "0386ec2aeee6316dd6f54dc835517eed36f0c223",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Geometry.P1Scheme",
+      "path": "RequestProject/Geometry/P1Scheme.lean",
+      "sha256": "ea99faae9005fee91f6229f949bcf2005e9618e32990a84766bedc4b6b1626db",
+      "git_blob_sha": "0e761f434f83c70ab4232a2581e2f3e9fe7500cb",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Geometry.P1Twist",
+      "path": "RequestProject/Geometry/P1Twist.lean",
+      "sha256": "41bba8ff25aa81255ed03776352e0cefec93626432ff3d68d711c8eb6549b1e8",
+      "git_blob_sha": "7736b3bbcd0f5d9473351e47ef2730152bda82c5",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Geometry.P1TwistSections",
+      "path": "RequestProject/Geometry/P1TwistSections.lean",
+      "sha256": "043c9b57a8f382bc33b8b3e85a11c4511695d0c06c4bab36a70c69f61abdac9d",
+      "git_blob_sha": "5f5c27adb0d0f703e5f7d68b289b237a63154df6",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartCharts",
+      "path": "RequestProject/Geometry/TwoChartCharts.lean",
+      "sha256": "fb2890d0f9ff8ca4bec224360a25026a2d71e4a790ccd27a646e3032ef085237",
+      "git_blob_sha": "7036d87121c1936c5ceb69acb4799a0036a84304",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartGluing",
+      "path": "RequestProject/Geometry/TwoChartGluing.lean",
+      "sha256": "29c65108a34b499dabf9563dba272c1bda666f8736d8453572434e93a2262ca1",
+      "git_blob_sha": "aeda7d86db3fe25a6f98e539033e76456d852c1d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartMorphisms",
+      "path": "RequestProject/Geometry/TwoChartMorphisms.lean",
+      "sha256": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c",
+      "git_blob_sha": "e3eff11dc780f050a0e28060069ccd988ebbfa3f",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+      "path": "RequestProject/ProjectiveTwists/BasicSectionLocalization.lean",
+      "sha256": "1ff8a432f6ebf81b6e71a328fa33cad5f32bbecbec73319bf69009d16349d1e5",
+      "git_blob_sha": "c7e7a2453f45aa5d7f855d772f91d8a6c0edee1e",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateFrame",
+      "path": "RequestProject/ProjectiveTwists/CoordinateFrame.lean",
+      "sha256": "9a3f46662810f82ec48f6e40bb332dcd8a762ee82b070360339053cf7bc54d85",
+      "git_blob_sha": "be054af2331ed7f608637468ece8cc3c6d746470",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateOverlap",
+      "path": "RequestProject/ProjectiveTwists/CoordinateOverlap.lean",
+      "sha256": "ce8bd2c3e44b095b1bda96f8113a04a74b1e5afa86aeb79f114c86b459ca3747",
+      "git_blob_sha": "7ba57cc7df6bfc178922c81b4049efdeca3015e2",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateRatios",
+      "path": "RequestProject/ProjectiveTwists/CoordinateRatios.lean",
+      "sha256": "bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650",
+      "git_blob_sha": "b871e181b44d7a24dd70823b03bc79d0da6b73bb",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.FiniteChartGluing",
+      "path": "RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+      "sha256": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68",
+      "git_blob_sha": "248ebfeda6dc5ee305dee4809e19514bfd0a1caf",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.FiniteChartTrivial",
+      "path": "RequestProject/ProjectiveTwists/FiniteChartTrivial.lean",
+      "sha256": "377e6c28c439c785e7172389ad4bdbe8a8e48e6c266fb5b753c3e03a77075be6",
+      "git_blob_sha": "201aa5a9f2f8bb341d3ab003f2180d67fb57b3b0",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.IntersectionFrame",
+      "path": "RequestProject/ProjectiveTwists/IntersectionFrame.lean",
+      "sha256": "50691c6e4caa9de85a3904610fcf8979746023481f507368b5aa989dc831340b",
+      "git_blob_sha": "ac3353c28a5e532bdceabc8bdea7e8ea04aa41a7",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizationRestriction",
+      "path": "RequestProject/ProjectiveTwists/LocalizationRestriction.lean",
+      "sha256": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076",
+      "git_blob_sha": "9bf525452c07438f16b6c24f17b3d1d939048327",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizedDegree",
+      "path": "RequestProject/ProjectiveTwists/LocalizedDegree.lean",
+      "sha256": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b",
+      "git_blob_sha": "b08827ad03c16489b30e06c2d66e5aea66163a64",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwist",
+      "path": "RequestProject/ProjectiveTwists/PNTwist.lean",
+      "sha256": "1dca2630ec3483dae564720a04dfa65d0638a1a9149efdaf20151cf0815d3540",
+      "git_blob_sha": "24904f883cc2359c2fda91cf57c69368d8f3efe7",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.FreeSheafSections",
+      "path": "RequestProject/RelativeCanonical/FreeSheafSections.lean",
+      "sha256": "e820db61bffd74e0c8af4360e380d0f760e0adabdd2b0b2b180aba203bda935a",
+      "git_blob_sha": "a52814d8a2cc3366adc411bcfd0204dedd55557b",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LineCoordinates",
+      "path": "RequestProject/RelativeCanonical/LineCoordinates.lean",
+      "sha256": "d6b7bdbaef84c11c8262511a6dff708871a5141bcc22cfffa440665a4e2d6fa2",
+      "git_blob_sha": "129c283920e2252a245b4d43853d24842959433f",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LineTransitionIdentities",
+      "path": "RequestProject/RelativeCanonical/LineTransitionIdentities.lean",
+      "sha256": "b8e0ef692866d11da23828630af16177b0975fa42300e8d16377c5ba0e470876",
+      "git_blob_sha": "d6e58c8901b36335ba1d6f6ed7be386ce3d9eb5c",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ModuleRankFrames",
+      "path": "RequestProject/RelativeCanonical/ModuleRankFrames.lean",
+      "sha256": "f57da235c415bbc9e40604bb5700d52070fa056483896337fe8b4a064b045757",
+      "git_blob_sha": "5b2d955afb5871c082766b685c01346b14e8365b",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackLocalFrames",
+      "path": "RequestProject/RelativeCanonical/PullbackLocalFrames.lean",
+      "sha256": "b71d05cc59d20fec0036b59805fa9f0f68540671ca493787f25d2de31a80c599",
+      "git_blob_sha": "a1764693db1980d996b6537340b922e961c0df50",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackUnit",
+      "path": "RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a",
+      "git_blob_sha": "fdf56442e927983544d604d460014213dc137d5d",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Round4E.GradedPieces",
+      "path": "RequestProject/Round4E/GradedPieces.lean",
+      "sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+      "git_blob_sha": "c649c9c3ee987d52cade4b6ac975e631fe06e7e9",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "path": "RequestProject/Round4E/ProjectiveCurve.lean",
+      "sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+      "git_blob_sha": "469c47b92927df902d12029d6840804be5223320",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveSpaceCover",
+      "path": "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+      "git_blob_sha": "9696ddfe7cb3d69ac5c094b964b275d11980ea44",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.AffineCech",
+      "path": "RequestProject/SheafCohomology/AffineCech.lean",
+      "sha256": "c3b9355722e22443d939adf1b149c0982df18ae424238c99829926e4044ce22f",
+      "git_blob_sha": "a23d6e605dcfbd491a8f375306466c1008df535b",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.AffineCech2",
+      "path": "RequestProject/SheafCohomology/AffineCech2.lean",
+      "sha256": "6153a6215616a690ef33542244af534f75af288b6aaa5758c63af89b5f7c1e8c",
+      "git_blob_sha": "18303fb4da5d424e935986e08559eee59b16da21",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.CechCriterion",
+      "path": "RequestProject/SheafCohomology/CechCriterion.lean",
+      "sha256": "ddaf9a3f8d36005c8a324340c993ca53cc9b423fdfb3591d83245689c921d220",
+      "git_blob_sha": "6c4ae4ac892ae6884cea03374dfef83a1bcf2740",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.Flasque",
+      "path": "RequestProject/SheafCohomology/Flasque.lean",
+      "sha256": "116ecd646480d993bd86e0e74dfdf7385538a07bf03eb4793414d75e011b86df",
+      "git_blob_sha": "acd4147f20ae9790a6e99b515890a257222697ea",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H0Sections",
+      "path": "RequestProject/SheafCohomology/H0Sections.lean",
+      "sha256": "61bc4e9c703d7ccd182c929299008caaa1760a8f42c7bb1d1eb010729344d500",
+      "git_blob_sha": "7def85872f94abd43ccc935a82a39d6cfde31449",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H1Criterion",
+      "path": "RequestProject/SheafCohomology/H1Criterion.lean",
+      "sha256": "9af575b6b31b06278f898eb522f1d5118ca3c7a99f91ad578faf31134e2e8ee0",
+      "git_blob_sha": "b4ef000b2195a06a7295a04aeb53fc3e813df439",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H2Vanishing",
+      "path": "RequestProject/SheafCohomology/H2Vanishing.lean",
+      "sha256": "b5f1714aa8f61de5f8df7225bc9de22f4a56de12d02c781a79885308b825cf77",
+      "git_blob_sha": "7a96d2c767ca816737e07509ad6d4a258d1acec4",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.MayerVietorisSections",
+      "path": "RequestProject/SheafCohomology/MayerVietorisSections.lean",
+      "sha256": "6b13088d324f4fb5a549684e1f742a1f9f930826e52b412e8b7f1f2170d72a0f",
+      "git_blob_sha": "1286ccc01e9fba5fb2334a7b1971208eb112caa1",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.P1SheafCohomology",
+      "path": "RequestProject/SheafCohomology/P1SheafCohomology.lean",
+      "sha256": "d85085a7453ba35f9a1d216c1e6cacd3978ca8e449b48e5d0f423ba596bd81f6",
+      "git_blob_sha": "98fd41ee37a7638b8b522a6480e64ff3dd2899e4",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.SchemeCech",
+      "path": "RequestProject/SheafCohomology/SchemeCech.lean",
+      "sha256": "ed67c8ae6343ed6cb575a7a1199f3e617f2ab16f2e7ad3221477f122a80ceea8",
+      "git_blob_sha": "8179cfb278fdb504215a43307c3099efc5c40108",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.TwoOpenSections",
+      "path": "RequestProject/SheafCohomology/TwoOpenSections.lean",
+      "sha256": "b10485c0550532a03bba8b294027aa9ced41da2e17d169e14e20b4e6f7f78d38",
+      "git_blob_sha": "c1498eee87f6644b737cbac35054f37f70b74da0",
+      "provenance": "already_wentworth"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.CoordinateBasicOpen",
+      "path": "RequestProject/TwistGeneration/CoordinateBasicOpen.lean",
+      "sha256": "94216096e436a5801bb583d36495efd0a7af3912966f3f8eddd4bd8e19801846",
+      "git_blob_sha": "2fb5a9d5f3b18b7747a74b25878903cdb5bcd3fe",
+      "provenance": "already_wentworth"
+    }
+  ],
+  "release_scope": "Only the 18 source-identical published Faltings dependencies and 36 final checked Wentworth consumer/audit sources; no unrelated arithmetic source bundle or unaccepted draft."
+}

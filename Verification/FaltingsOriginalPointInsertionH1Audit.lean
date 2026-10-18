@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreOriginalPointInsertionH1
+
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPoint_isClosedImmersion
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPointCokernel_H1_subsingleton
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPointInsertionFiltration_last_H1_subsingleton

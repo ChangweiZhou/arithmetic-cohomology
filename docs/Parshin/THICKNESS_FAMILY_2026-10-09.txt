@@ -1,0 +1,31 @@
+Thickness family source formalization (2026-10-09)
+
+Source: PARSHIN_THICKNESS_FAMILY_BUNDLE.zip; original files and SHA256 receipt
+in sources/thickness_family_20261009/.
+
+Polynomial producers: weighted complete-intersection equations imply the
+quartic equation; conic substitution gives the central branch octic;
+the octic and its formal derivative have no common zero over any
+characteristic-zero field; noncentral y=0 critical points force t=+/-1/2;
+the t=-3/2 fibre factors into two conics when alpha^2=-3;
+the arithmetic parameter offset equals (3a+1)/(2(a+1)).
+
+Uniform consumers: explicit error bounds propagate height comparison,
+thickness comparison, bounded archimedean delta and arithmetic Noether
+to W=5L+bounded error, signed margin=-34L+bounded error and slope 5/13.
+These theorems quantify over arbitrary index types and use uniform constants.
+The Petri/Mumford degree calculation is explicitly conditional numerical
+arithmetic, not construction of the line bundles or their degrees.
+
+Remaining gaps: global stable weighted scheme and classifying map;
+complete singular census with nonseparating nodes and smoothing multiplicity;
+actual boundary degree26 and Hodge degree3; specialization absolute Weil
+height identification; proper-model metric comparison uniform over varying
+quadratic fields; arithmetic Noether and Mumford isomorphism realization.
+The end-to-end asymptotic theorem and general DRR are not proved here.
+No finite sample checks are presented as universal thickness statements.
+
+Verification: scripts/check_thickness_family.py audits every declaration
+owned by the two producer modules and recursively checks their axioms;
+source/config/compiler hashes are frozen during verification. The JSON
+receipt and focused build log record the actual result.

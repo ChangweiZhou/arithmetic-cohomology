@@ -1,6 +1,9 @@
 module
 
 public import RequestProject.SerreLambda.FiniteModelShiftedDualNaturality
+public import RequestProject.SerreLambda.CommonCechFiniteModel
+public import RequestProject.SerreLambda.FullCechTruncation
+public import RequestProject.BaseLinear.FiniteProjectiveModelComparisonCore
 
 /-! The S4 comparison commutes, by an actual homotopy, with each model's
 original map into the full geometric Čech complex. This is the input to

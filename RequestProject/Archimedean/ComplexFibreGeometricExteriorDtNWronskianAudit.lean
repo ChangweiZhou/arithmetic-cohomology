@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNWronskian
+import RequestProject.Archimedean.WentworthHarmonicCollarWronskianHaar
+set_option autoImplicit false
+#print axioms ArithCoh.Archimedean.WentworthCollar.periodic_harmonic_mixedWronskian_const
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundAnnulus_harmonic_mixedWronskian_const
+#print axioms ArithCoh.Archimedean.WentworthCollar.roundAnnulus_harmonic_HaarWronskian_const
+#print axioms ArithCoh.Archimedean.complexFibreRealHarmonicExterior_mixedWronskian_const

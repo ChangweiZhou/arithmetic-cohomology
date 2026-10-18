@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.SchemeModulesLocalColimit
+
+#print axioms ArithCoh.Archimedean.schemeModules_isColimit_of_openCover

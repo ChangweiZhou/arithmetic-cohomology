@@ -57,7 +57,7 @@ theorem arithmeticDivisorTerm_le_balancedEpstein
   have hIdentity :
       (s * r * k / 2) * (2 * (lambda / k + C)) =
         (s * r) * lambda + (s * r) * k * C := by
-    field_simp [ne_of_gt hk] <;> ring
+    field_simp [ne_of_gt hk]
   rw [hIdentity] at hProd
   have hExp : -(s * r) * lambda ≤
       (s * r) * k * C - (s * r * k / 2) * Real.log (S / k) := by

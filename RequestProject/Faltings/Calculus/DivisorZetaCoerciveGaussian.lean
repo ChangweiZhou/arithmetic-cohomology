@@ -49,7 +49,8 @@ theorem divisorClass_lambda_coercive
         kappa * size ^ 2 - B * size =
           (kappa / 2) * size ^ 2 - B ^ 2 / (2 * kappa) +
             (kappa * size - B) ^ 2 / (2 * kappa) := by
-      field_simp [ne_of_gt hk] <;> ring
+      field_simp [ne_of_gt hk]
+      ring
     rw [hIdentity]
     exact le_add_of_nonneg_right
       (div_nonneg hSquare (by positivity))
@@ -65,8 +66,7 @@ theorem divisorClass_lambda_coercive
               I.pair D₀ D₀ + d * I.pair ω D₀) := by
       linarith [hHodge, hLinear, hConstant]
     linarith [hComplete, hLower, hCross]
-  exact (div_le_iff₀ (by positivity : 0 < 2 * g * d)).2 (by
-    simpa [mul_comm, mul_left_comm, mul_assoc] using hNum)
+  exact (div_le_iff₀ (by positivity : 0 < 2 * g * d)).2 (hNum.trans_eq (mul_comm _ _))
 
 /-- The actual Dirichlet summand inherits an explicit Gaussian
 majorant after completing the square. This only requires s*r ≥ 0

@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardHeatSpectralCounting
+
+open ArithCoh.Jorgenson.ForwardHeatZeta
+
+#print axioms SpectralControl.boundedIndex_finite
+#print axioms SpectralControl.boundedIndex_heat_bound
+#print axioms SpectralControl.boundedIndex_card_le

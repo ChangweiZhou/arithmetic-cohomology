@@ -3,6 +3,7 @@ module
 public import RequestProject.Mumford.PlaneUnimodularResidue
 public import RequestProject.Mumford.PlaneSmoothJacobian
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
 
 /-!
 # Actual adjunction for a smooth affine plane curve

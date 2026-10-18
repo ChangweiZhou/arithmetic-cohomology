@@ -1,0 +1,74 @@
+{
+  "arithmetic_pairs_checked": 24463,
+  "max_u_v": 200,
+  "minimum_checked_Qodd_over_M_squared": {
+    "numerator": 17,
+    "denominator": 36,
+    "u": 3,
+    "v": 4
+  },
+  "symbolic_node": {
+    "critical_value": "-(2*a**2 - 1)*(2*a**2 + 1)/(4*a**2)",
+    "Hessian_yy": "-4*z0",
+    "Hessian_zz": "-4",
+    "Hessian_det": "16*z0"
+  },
+  "pell": [
+    {
+      "k": 0,
+      "u": 1,
+      "v": 2,
+      "Q_odd": 3
+    },
+    {
+      "k": 1,
+      "u": 7,
+      "v": 10,
+      "Q_odd": 99
+    },
+    {
+      "k": 2,
+      "u": 41,
+      "v": 58,
+      "Q_odd": 3363
+    },
+    {
+      "k": 3,
+      "u": 239,
+      "v": 338,
+      "Q_odd": 114243
+    },
+    {
+      "k": 4,
+      "u": 1393,
+      "v": 1970,
+      "Q_odd": 3880899
+    },
+    {
+      "k": 5,
+      "u": 8119,
+      "v": 11482,
+      "Q_odd": 131836323
+    },
+    {
+      "k": 6,
+      "u": 47321,
+      "v": 66922,
+      "Q_odd": 4478554083
+    },
+    {
+      "k": 7,
+      "u": 275807,
+      "v": 390050,
+      "Q_odd": 152139002499
+    }
+  ],
+  "verified_assertions": [
+    "Qodd>=u^2",
+    "4 Qodd>=M^2",
+    "v2(Q)=0 or 2",
+    "odd-part factorization",
+    "critical value and unit Hessian",
+    "Pell sharpness identity"
+  ]
+}

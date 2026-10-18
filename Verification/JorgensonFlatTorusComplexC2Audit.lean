@@ -1,0 +1,12 @@
+import RequestProject.Jorgenson.ForwardFlatTorusComplexC2
+
+open ArithCoh.Jorgenson.ForwardFlatTorus
+
+#check flatComplexQuotientHomeomorph_symm_vec
+#print axioms flatComplexQuotientHomeomorph_symm_vec
+#check FlatComplexC2Derivatives.toTorus
+#print axioms FlatComplexC2Derivatives.toTorus
+#check flatComplexC2Laplacian_toTorus
+#print axioms flatComplexC2Laplacian_toTorus
+#check flatComplexC2Laplacian_cover
+#print axioms flatComplexC2Laplacian_cover

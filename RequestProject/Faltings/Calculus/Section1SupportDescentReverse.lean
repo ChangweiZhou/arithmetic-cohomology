@@ -49,12 +49,10 @@ theorem finiteKernelPair_congr_on_support
   unfold finiteKernelPair Finsupp.sum
   apply Finset.sum_congr rfl
   intro p hp
-  change (D p : ℝ) * (∑ q ∈ E.support, (E q : ℝ) * kernel₁ p q) =
-    (D p : ℝ) * (∑ q ∈ E.support, (E q : ℝ) * kernel₂ p q)
+  dsimp only
   congr 1
   apply Finset.sum_congr rfl
   intro q hq
-  change (E q : ℝ) * kernel₁ p q = (E q : ℝ) * kernel₂ p q
   rw [h p hp q hq]
 
 /-- Generic-fibre degrees only read their input on finite support. -/
@@ -66,7 +64,7 @@ theorem finiteGenericDegree_congr_on_support
   unfold finiteGenericDegree Finsupp.sum
   apply Finset.sum_congr rfl
   intro p hp
-  change (D p : ℝ) * degree₁ p = (D p : ℝ) * degree₂ p
+  dsimp only
   rw [h p hp]
 
 /-- This is the actual conditional chart-INDEPENDENCE theorem for the

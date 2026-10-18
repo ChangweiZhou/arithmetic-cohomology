@@ -1,0 +1,32 @@
+⚠ [2506/2590] Replayed RequestProject.ProjectiveTwists.CoordinateRatios
+warning: RequestProject/ProjectiveTwists/CoordinateRatios.lean:53:35: unused variable `hk`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2507/2590] Replayed RequestProject.Archimedean.ProjectiveCoordinateGeneration
+warning: RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean:64:13: This simp argument is unused:
+  SubmonoidClass.coe_finset_prod
+
+Hint: Omit it from the simp argument list.
+  simp only [̵S̵u̵b̵m̵o̵n̵o̵i̵d̵C̵l̵a̵s̵s̵.̵c̵o̵e̵_̵f̵i̵n̵s̵e̵t̵_̵p̵r̵o̵d̵,̵ ̵S̵u̵b̵m̵o̵n̵o̵i̵d̵C̵l̵a̵s̵s̵.̵c̵o̵e̵_̵p̵o̵w̵,̵[̲S̲u̲b̲m̲o̲n̲o̲i̲d̲C̲l̲a̲s̲s̲.̲c̲o̲e̲_̲p̲o̲w̲,̲ pow_one, Finset.prod_pow_eq_pow_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2961/2979] Replayed RequestProject.Archimedean.AlgebraicFibres
+warning: RequestProject/Archimedean/AlgebraicFibres.lean:69:0: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.complexArithmeticBaseMap_eq_spec`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3106/3109] Built RequestProject.Archimedean.ComplexFibreProjectiveEmbedding (5.9s)
+⚠ [3132/3140] Replayed RequestProject.Reuse.AnthropicKaehlerPullback
+warning: RequestProject/Reuse/AnthropicKaehlerPullback.lean:62:0: automatically included section variable(s) unused in theorem `AnthropicKaehlerPullback.OmegaPull.unit1_apply`:
+  [CommRing A]
+  [Algebra A B]
+  hφ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommRing A] [Algebra A B] hφ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3138/3140] Built RequestProject.Archimedean.ComplexFibreCotangentProjection (3.7s)
+✔ [3140/3140] Built RequestProject.Archimedean.ComplexFibreCotangentEpimorphism (3.3s)
+Build completed successfully (3140 jobs).

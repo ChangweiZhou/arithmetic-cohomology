@@ -1,0 +1,31 @@
+name: DRR isolated original Laplacian eigenvalue scaling
+on:
+  push:
+    branches:
+      - codex/drr-branch
+    paths:
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingLaplacianEigen.lean'
+      - 'RequestProject/Archimedean/ComplexFibreAreaScalingLaplacianEigenAudit.lean'
+      - '.github/workflows/drr-m2-eigen-isolated.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check original unbounded Laplacian eigenvalue scaling and axiom closure
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Archimedean.ComplexFibreAreaScalingLaplacianEigenAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

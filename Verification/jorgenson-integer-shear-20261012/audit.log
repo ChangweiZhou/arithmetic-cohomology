@@ -1,0 +1,63 @@
+ArithCoh.Jorgenson.ForwardHumbert.integerShiftThetaTerm_phase (B D : ℂ) (r : ℤ) (p : ℤ × ℤ) :
+  integerShiftThetaTerm B D r p = adaptedThetaTerm B D p * (-1) ^ (r * p.1 * p.2)
+ArithCoh.Jorgenson.ForwardHumbert.integerShiftThetaTerm_norm (B D : ℂ) (r : ℤ) (p : ℤ × ℤ) :
+  ‖integerShiftThetaTerm B D r p‖ = ‖adaptedThetaTerm B D p‖
+ArithCoh.Jorgenson.ForwardHumbert.integerShiftTheta_sector_summable (B D : ℂ) (r : ℤ) (hB : 0 < B.im) (hD : 0 < D.im) :
+  (Summable fun p => integerShiftThetaTerm B D r (parityLatticeEquiv (Sum.inl p))) ∧
+    Summable fun p => integerShiftThetaTerm B D r (parityLatticeEquiv (Sum.inr p))
+ArithCoh.Jorgenson.ForwardHumbert.integerShiftTheta_summable (B D : ℂ) (r : ℤ) (hB : 0 < B.im) (hD : 0 < D.im) :
+  Summable (integerShiftThetaTerm B D r)
+ArithCoh.Jorgenson.ForwardHumbert.integerShiftTheta_odd_sector_zero (B D : ℂ) (r : ℤ) (hB : 0 < B.im) (hD : 0 < D.im)
+  (hr : Odd r) : ∑' (p : ℤ × ℤ), integerShiftThetaTerm B D r (parityLatticeEquiv (Sum.inr p)) = 0
+ArithCoh.Jorgenson.ForwardHumbert.integerShiftTheta_factorization_even (B D : ℂ) (r : ℤ) (hB : 0 < B.im) (hD : 0 < D.im)
+  (hr : Even r) :
+  integerShiftTheta B D r =
+    (∑' (n : ℤ), oneThetaThreeTerm B n) * ∑' (n : ℤ), oneThetaThreeTerm D n +
+      (∑' (n : ℤ), oneThetaTwoTerm B n) * ∑' (n : ℤ), oneThetaTwoTerm D n
+ArithCoh.Jorgenson.ForwardHumbert.integerShiftTheta_factorization_odd (B D : ℂ) (r : ℤ) (hB : 0 < B.im) (hD : 0 < D.im)
+  (hr : Odd r) : integerShiftTheta B D r = (∑' (n : ℤ), oneThetaThreeTerm B n) * ∑' (n : ℤ), oneThetaThreeTerm D n
+ArithCoh.Jorgenson.ForwardHumbert.integerShiftTheta_factorization (B D : ℂ) (r : ℤ) (hB : 0 < B.im) (hD : 0 < D.im) :
+  integerShiftTheta B D r =
+    (∑' (n : ℤ), oneThetaThreeTerm B n) * ∑' (n : ℤ), oneThetaThreeTerm D n +
+      if Even r then (∑' (n : ℤ), oneThetaTwoTerm B n) * ∑' (n : ℤ), oneThetaTwoTerm D n else 0
+ArithCoh.Jorgenson.ForwardHumbert.integerShiftTheta_jacobi_factorization (B D : ℂ) (r : ℤ) (hB : 0 < B.im)
+  (hD : 0 < D.im) :
+  integerShiftTheta B D r =
+    jacobiTheta₂ 0 B * jacobiTheta₂ 0 D +
+      if Even r then
+        Complex.exp (↑Real.pi * Complex.I * B / 4) * jacobiTheta₂ (B / 2) B *
+          (Complex.exp (↑Real.pi * Complex.I * D / 4) * jacobiTheta₂ (D / 2) D)
+      else 0
+'ArithCoh.Jorgenson.ForwardHumbert.integerShiftThetaTerm_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardHumbert.integerShiftThetaTerm_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardHumbert.integerShiftTheta_sector_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardHumbert.integerShiftTheta_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardHumbert.integerShiftTheta_odd_sector_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardHumbert.integerShiftTheta_factorization_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardHumbert.integerShiftTheta_factorization_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardHumbert.integerShiftTheta_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardHumbert.integerShiftTheta_jacobi_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Verification/JorgensonIntegerShearAudit.lean:30:19: warning: unused variable `hB`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Verification/JorgensonIntegerShearAudit.lean:30:35: warning: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

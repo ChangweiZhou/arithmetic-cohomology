@@ -21,7 +21,7 @@ geometric theorem. It uses no spectral-zeta machinery.
 -/
 
 set_option autoImplicit false
-@[expose] public noncomputable section
+public noncomputable section
 
 namespace ArithCoh.Faltings.Calculus
 

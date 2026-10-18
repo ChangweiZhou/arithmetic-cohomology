@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardHilbertDiagonalAdjointSquare
+
+#print axioms ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_adjoint_complex
+#print axioms ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_adjoint_complex
+#print axioms ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_star_mul_iff
+#print axioms ArithCoh.Jorgenson.ForwardHilbertDiagonal.closedOperator_graph_eq_diagonal
+#print axioms ArithCoh.Jorgenson.ForwardHilbertDiagonal.closedOperator_adjoint_composition_graph

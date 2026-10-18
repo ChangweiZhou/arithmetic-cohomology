@@ -147,8 +147,7 @@ theorem transverseArithmeticLocalWeight
   norm_num
 
 
-attribute [local instance] Classical.propDecidable
-
+open Classical in
 /-- Explicit finite arithmetic prime-pair formula for a chart where
 the original Cartier equations are either disjoint or transverse at
 every selected closed point. In the transverse case the coefficient

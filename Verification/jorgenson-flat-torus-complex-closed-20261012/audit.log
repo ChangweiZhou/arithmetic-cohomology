@@ -1,0 +1,34 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2_span_closure (a b : ℝ) (hb : b ≠ 0) :
+  (Submodule.span ℂ (flatComplexC2Graph a b hb)).topologicalClosure =
+    ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph (flatComplexFourierBasis a b hb) fun k =>
+      ↑(flatTorusEigenvalue a b ↑(k 0) ↑(k 1))
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2_span_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexClosedLaplacian_eq_diagonal (a b : ℝ) (hb : b ≠ 0) :
+  flatComplexClosedLaplacian a b hb =
+    ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator (flatComplexFourierBasis a b hb) fun k =>
+      ↑(flatTorusEigenvalue a b ↑(k 0) ↑(k 1))
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexClosedLaplacian_eq_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexClosedLaplacian_graph (a b : ℝ) (hb : b ≠ 0) :
+  ↑(flatComplexClosedLaplacian a b hb).graph = closure (flatComplexC2Graph a b hb)
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexClosedLaplacian_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexClosedLaplacian_isClosed (a b : ℝ) (hb : b ≠ 0) :
+  (flatComplexClosedLaplacian a b hb).IsClosed
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexClosedLaplacian_isClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexClosedLaplacian_dense_domain (a b : ℝ) (hb : b ≠ 0) :
+  Dense ↑(flatComplexClosedLaplacian a b hb).domain
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexClosedLaplacian_dense_domain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexClosedLaplacian_selfAdjoint (a b : ℝ) (hb : b ≠ 0) :
+  IsSelfAdjoint (flatComplexClosedLaplacian a b hb)
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexClosedLaplacian_selfAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

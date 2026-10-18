@@ -1,0 +1,66 @@
+import RequestProject.Archimedean.OriginalAffineConormalDifferentialFormula
+import RequestProject.Archimedean.OriginalAffineKaehlerProjectionFormula
+import RequestProject.Archimedean.OriginalConormalDifferentialComplex
+import RequestProject.Archimedean.ExtensionCotangentTildeCokernel
+
+/-! The original affine conormal sequence has its actual cotangent
+projection as a cokernel. Both comparison squares come from the produced
+geometric module formulas. -/
+
+noncomputable section
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace ArithCoh.Archimedean
+variable {k : Type} [CommRing k] {X Y : Scheme}
+  (gY : Y ⟶ Spec (CommRingCat.of k))
+  (gX : X ⟶ Spec (CommRingCat.of k)) (i : X ⟶ Y)
+  (hi : i ≫ gY = gX) [IsClosedImmersion i]
+  (U : Y.Opens) (hU : IsAffineOpen U)
+
+def originalAffineConormalCofork :
+    CokernelCofork
+      ((Scheme.Modules.restrictFunctor (hU.preimage i).fromSpec).map
+        (originalConormalDifferential gY i)) :=
+  CokernelCofork.ofπ
+    ((Scheme.Modules.restrictFunctor (hU.preimage i).fromSpec).map
+      (originalSameBaseKaehlerProjection gY gX i hi)) (by
+        rw [← Functor.map_comp]
+        rw [originalSameBaseKaehlerProjection,
+          originalConormalDifferential_projection_zero, Functor.map_zero])
+
+def originalAffineConormalIsCokernel :
+    IsColimit (originalAffineConormalCofork gY gX i hi U hU) := by
+  letI := gY.sectionsAlgebra U
+  letI := gX.sectionsAlgebra (i ⁻¹ᵁ U)
+  let P := originalClosedImmersionAffineExtension gY gX i hi U hU
+  let T := tilde.functor Γ(X, i ⁻¹ᵁ U)
+  let eI := originalClosedConormalAffineCotangentIso gY gX i hi U hU
+  let eΩ := originalClosedAffineCotangentSpaceIso gY gX i hi U hU
+  let eX := affineOpenKaehlerTildeIso gX (hU.preimage i).fromSpec
+    (originalAffineChart_over gX (i ⁻¹ᵁ U) (hU.preimage i))
+  let δ := (Scheme.Modules.restrictFunctor (hU.preimage i).fromSpec).map
+    (originalConormalDifferential gY i)
+  let π := (Scheme.Modules.restrictFunctor (hU.preimage i).fromSpec).map
+    (originalSameBaseKaehlerProjection gY gX i hi)
+  have hd : T.map (ModuleCat.ofHom P.cotangentComplex) =
+      eI.inv ≫ δ ≫ eΩ.hom := by
+    rw [← originalAffineConormalDifferentialModule_eq_cotangentComplex
+      gY gX i hi U hU]
+    exact originalAffineConormalDifferentialModule_map gY gX i hi U hU
+  have hp : T.map (ModuleCat.ofHom P.toKaehler) =
+      eΩ.inv ≫ π ≫ eX.inv := by
+    rw [← originalAffineKaehlerProjectionModule_eq_toKaehler
+      gY gX i hi U hU]
+    exact originalAffineKaehlerProjectionModule_map gY gX i hi U hU
+  refine IsCokernel.ofIso
+    (f := T.map (ModuleCat.ofHom P.cotangentComplex))
+    (extensionCotangentTildeIsCokernel P)
+    (originalAffineConormalCofork gY gX i hi U hU)
+    eI.symm eΩ.symm eX ?_ ?_
+  · change eI.inv ≫ δ = T.map (ModuleCat.ofHom P.cotangentComplex) ≫ eΩ.inv
+    rw [hd]
+    simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id]
+  · change eΩ.inv ≫ π = T.map (ModuleCat.ofHom P.toKaehler) ≫ eX.hom
+    rw [hp]
+    simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
+
+end ArithCoh.Archimedean

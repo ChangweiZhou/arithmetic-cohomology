@@ -184,9 +184,7 @@ theorem reverse_node_rr_theta_to_arithmetic_class_gaussian
     ((kappa / 2) * size^2 -
       (B^2 / (2 * kappa) + C)) /
       (2 * g * (Fintype.card ι : ℝ)) ≤ lambdaHeight := by
-  let I : AdditiveIntersection
-      (FormalArakelovDivisor Prime (NumberField.InfinitePlace K)) :=
-    arakelovInfinityExtension (K := K) finiteI degree
+  let I := arakelovInfinityExtension (K := K) finiteI degree
   let finiteDelta : ℝ :=
     ∑ z : Z,
       (e z * Module.finrank (𝓞 K ⧸ nodes z)

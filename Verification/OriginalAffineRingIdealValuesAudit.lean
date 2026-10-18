@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.OriginalAffineRingCoordinateValues
+import RequestProject.Archimedean.OriginalIdealAffineCoordinateValues
+
+#print axioms ArithCoh.Archimedean.originalAffineSectionsRingEquiv_value
+#print axioms ArithCoh.Archimedean.originalIdealAffineTildeIso_section_value

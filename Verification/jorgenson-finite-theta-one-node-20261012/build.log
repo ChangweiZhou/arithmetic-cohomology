@@ -1,0 +1,23 @@
+⚠ [2086/2166] Replayed RequestProject.Jorgenson.ForwardThetaSchur
+warning: RequestProject/Jorgenson/ForwardThetaSchur.lean:73:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2911/2914] Replayed RequestProject.Jorgenson.ForwardFiniteLatticeGaussian
+warning: RequestProject/Jorgenson/ForwardFiniteLatticeGaussian.lean:30:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [2913/2914] Replayed RequestProject.Jorgenson.ForwardFiniteThetaDomination
+warning: RequestProject/Jorgenson/ForwardFiniteThetaDomination.lean:49:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2914/2914] Built RequestProject.Jorgenson.ForwardFiniteThetaOneNode (4.9s)
+info: RequestProject/Jorgenson/ForwardFiniteThetaOneNode.lean:92:54: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: RequestProject/Jorgenson/ForwardFiniteThetaOneNode.lean:92:45: 'congr 1' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Build completed successfully (2914 jobs).

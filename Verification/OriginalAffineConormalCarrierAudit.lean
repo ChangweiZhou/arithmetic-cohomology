@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.OriginalClosedConormalAffineCotangent
+import RequestProject.Archimedean.OriginalPullbackUnitNaturality
+
+#print axioms ArithCoh.Archimedean.originalClosedImmersionAffineExtension_ker
+#print axioms ArithCoh.Archimedean.originalClosedConormalAffineCotangentIso
+#print axioms ArithCoh.Archimedean.originalPullbackComp_unit
+#print axioms ArithCoh.Archimedean.originalRestrictPullback_unit_section

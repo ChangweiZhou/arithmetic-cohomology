@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ProjectiveChartSectionKaehlerBasis
+
+#print axioms ArithCoh.Projective.basicSectionRingEquiv_sectionsAlgebra
+#print axioms ArithCoh.Projective.projectiveChartSectionAlgEquiv
+#print axioms ArithCoh.Projective.projectiveChartSectionAlgEquiv_coordinateSection
+#print axioms ArithCoh.Projective.coordinateSection_exists_baseKaehlerBasis

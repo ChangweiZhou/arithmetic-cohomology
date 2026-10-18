@@ -1,0 +1,69 @@
+Parshin Szpiro shadow — Lean formalization, 9 October 2026
+Source: PARSHIN_SZPIRO_SHADOW_20261009.zip. Original four files and SHA256
+checksums are preserved under sources/szpiro_shadow_20261009.
+
+Five proved producer modules:
+
+Companion constructs the actual WeierstrassCurve with a4=-4t,a6=1 and the
+other coefficients zero. Its actual c4,c6 and discriminant are 192t,-864
+and 16(256t^3-27). Nonzero discriminant proves IsElliptic over a
+characteristic-zero field; the actual j invariant is 442368t^3/(256t^3-27).
+For integer t>=1 the Picard discriminant is positive. A prime p>=5 dividing
+it cannot divide t. The displayed (0,1) equation is verified; an affine
+point object and the limiting j statement are not constructed here.
+
+FunctionField proves the unconditional characteristic-zero polynomial
+result for the ACTUAL UniqueFactorizationMonoid.radical. For any polynomial
+P of positive degree,
+  natDegree(radical(256P^3-27)) >= 2*natDegree(P)+1.
+No radical-degree estimate is assumed. Coprimality of 256P^3-27 and P is
+proved; cancellation gives divRadical(256P^3-27) divides P'. Its degree is
+at most deg(P)-1, while radical times divRadical is the original polynomial
+of degree 3deg(P). This proves D1 without importing Mason--Stothers or
+postulating a gcd identity. The equality/sharpness examples are not proved.
+
+Defect proves the exact Szpiro defect formula for discriminant16Delta and
+conductor2^f*rad, and the exact C3 comparison given the balanced Picard
+identity. The latter is an explicit premise, whose algebraic reduction is
+already in ParshinFirstPass. If 2<=f<=4 and |A|<=C, |dsmall|<=B, the
+comparison error is at most C+10log2+3B. A generic theorem proves the
+EQUIVALENCE of uniform upper bounds under a uniform absolute error bound.
+Together with ParshinFirstPass.radical_estimate_iff, this is the conditional
+exact-exponent6 reduction, not a proof of Szpiro or Parshin.
+
+Thresholds proves min(a,b)*logRad <= effectiveCost <= max(a,b)*logRad from
+0<=dbad<=logRad, then the necessary max threshold and sufficient min
+threshold with all bounded error inputs visible. Set a=c1,b=4c2 for C5.
+It also proves that pointwise a_w<=C*e_w plus actual normalized degree
+weights bounds the different average by C. A uniform local-extension bound
+is still a required input; a global degree bound is not substituted for it.
+
+PowerFree uses actual integer prime-factor multiplicities, defining the
+prime radical as their product. If every multiplicity is <=B and n!=0,
+then n<=rad(n)^B; the sixth-power-free specialization is B=5. The two
+sample discriminants F(1),F(2) have gcd1. No density or Hooley theorem is
+silently inferred from this finite calculation.
+
+Remaining obligations:
+- Actual elliptic minimality at all primes, multiplicative reduction,
+  conductor N=2^f2*radDelta and the Tate/Ogg f2 range2..4.
+- Actual different-exponent/tameness and local norm identifications. The
+  arithmetic complement itself is proved in ParshinFirstPass, including
+  the adapter with actual Dedekind-extension e/f invariants.
+- Krasner local finite-isomorphism-class theorem and its uniform different
+  bound; construction/ramification of the candidate number field and actual
+  Picard stable model on that field.
+- Scheme/sheaf/metric Picard thick comparison and uniform geometric error.
+- Unconditional exact exponent6 Szpiro/radical estimate, Hooley density,
+  conditional abc specialization, and the function-field sharpness example.
+No full Parshin inequality, special genus3 divisor theorem or de Jong
+input is claimed. A 6+epsilon estimate is not claimed to prove exponent6.
+
+Verification: scripts/check_szpiro_shadow.py freezes the local source
+closure/config/compiler chain, audits every declaration owned by the five
+producers, and permits only propext,Classical.choice,Quot.sound. Adjacent
+JSON receipt and focused build log record the result. Default producer
+budgets are unchanged; only whole-environment audit traversal has unlimited
+heartbeats. The optional source Python regression was not rerun because
+SymPy is unavailable in the installed system and bundled Python runtimes.
+The supplied regression receipt remains source evidence, not a Lean proof.

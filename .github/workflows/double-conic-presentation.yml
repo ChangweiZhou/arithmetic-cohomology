@@ -1,0 +1,34 @@
+name: Double-conic actual Jacobian quotient
+on:
+  push:
+    branches:
+      - codex/parshin-branch
+    paths:
+      - 'RequestProject/Parshin/DoubleConicSections/JacobianPresentation.lean'
+      - 'RequestProject/Parshin/DoubleConicSections/JacobianPresentationAudit.lean'
+      - 'RequestProject/Parshin/DoubleConicSections/KaehlerFrame.lean'
+      - '.github/workflows/double-conic-presentation.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile actual-chart quotient and audit axioms
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Parshin.DoubleConicSections.JacobianPresentationAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

@@ -1,0 +1,70 @@
+Picard Deligne/Petri route without arithmetic Noether
+Source: PICARD_DELIGNE_PETRI_NO_NOETHER.zip, 9 October 2026.
+All original bundle files are archived byte-for-byte with separate SHA256 hashes.
+The source's Python receipt is source data, not evidence of a Lean build.
+
+Producer scope
+Arithmetic proves the degree cancellation of a four-term Deligne pairing
+identity and relative duality; exact elimination of the Petri, Deligne metric
+ratio, and ninth-section degree identities; anomaly consistency with the older
+Noether expression; finite-place normalization yielding Petri=2D, Sigma=3D.
+The degree identities are premises. No arithmetic Noether theorem is imported
+or assumed. The Deligne/L2 comparison scalar B is retained and need not vanish.
+
+SymmetricMetric constructs the actual six-by-nine quotient and nine-by-six
+symmetric lift matrices. They compose to the identity; the tensor Gram normal
+equation proves minimum energy over every lift when the tensor Gram is positive
+definite. The resulting diagonal six-dimensional Gram determinant is
+(abc)^4/8. Actual symmetric-square basis transport preserves this determinant
+formula. Its determinant-line norm ratio is sqrt(8)*sqrt(g2)/g1^2, equivalently
+2*sqrt(2)*sqrt(g2)/g1^2, and is positive for positive determinants. Orthogonal
+coordinates and positive tensor Gram are explicit; no geometric Petri product
+frame or intrinsic L2 metric identification is created by naming a matrix.
+The rank-three symmetric-square determinant theorem is reused unchanged from
+Horikawa/SymmetricSquare, rather than reproved with a larger resource limit.
+
+CompactFamily proves positivity of the explicit compact-family discriminant
+256-27 epsilon^4, with lower bound 229; positivity/continuity of the explicit
+ninth-section norm in a supplied positive continuous Hodge Gram determinant;
+continuity of B-logP-logS/3-3delta; and its uniform arithmetic defect bound and
+finite limit, derived from compactness and the three same-family identities.
+The actual parameter t^(-3/4) lies in [0,1] for t>=1 and tends to zero within
+that interval. Actual intrinsic metric functions are not yet instantiated.
+
+QuadraticRate derives vanishing derivative at zero from evenness and a genuine
+uniform quadratic remainder from Taylor's theorem plus compactness, for an
+even globally C2 real function. It proves epsilon^2=t^(-3/2) and the explicit
+corresponding error estimate. This calculus producer requires an even C2
+extension of the actual metric profile; it does not assert that extension
+exists. The source's local smooth intrinsic family must supply that input.
+
+Rescaling proves the displayed affine equation substitution for a^4=t,b^3=t,
+t*epsilon=a; the discriminant rescaling; the wedge scalar of the three rational
+Hodge forms; and exact cancellation in Delta^2 Omega^9. These are field-valued
+coordinate identities. They do not identify coordinate rings, rational forms,
+Hodge determinant sheaves or intrinsic norms under a geometric curve isomorphism.
+The fixed factor 3^(-18) is unchanged by this cancellation.
+
+Growth proves D(t)>=log(t)/2 and D(t)->infinity for the explicit scalar
+D=log(256t^3-27)/6. A general finite-defect/divergent-denominator lemma
+produces slope one; realizing the scalar D as actual geometric thickness
+and the total denominator as 3(D+delta) remains necessary.
+
+Remaining acceptance gates
+A: actual global proper flat stable curve, including tame normalization descent,
+wild prime3 and regular-resolution/Deligne pairing comparison.
+B: actual relative dualizing sheaf, rank3/rank6 pushforwards, integral bases and
+geometric Petri map with the proved local Smith matrix.
+C1: actual determinant-of-cohomology Deligne pairing equivalence and duality.
+C2: actual compatible Deligne/L2 metrics, rescaling, positivity/continuity/C2
+and evenness of the intrinsic same-family quantities.
+C3: rational-section arithmetic degree identities on those actual metrized lines.
+Neither the unconditional Picard inequality nor DRR/Mumford/Noether is proved
+by this conditional reduction. Thickness is not reduced or contracted node count.
+
+Verification: scripts/check_picard_deligne_petri.py scans the complete local
+import closure for proof escapes, freezes sources/configuration/compiler and
+archive hashes, and checks every declaration originating in all six producer
+modules with recursive axiom collection. Only propext, Classical.choice and
+Quot.sound are allowed. Producers retain default resource limits; audit traversal
+alone is unbounded. The JSON receipt and focused log record the actual result.

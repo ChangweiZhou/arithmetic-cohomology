@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.KaehlerBasisAlgEquiv
+
+#print axioms ArithCoh.Archimedean.exists_kaehlerBasis_of_algEquiv

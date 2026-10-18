@@ -1,0 +1,150 @@
+{
+  "schema": "faltings-p1-cohomology-cleanup-v1",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/faltings-branch",
+  "expected_parent": "f3f873df24b831ab5f62c04f561ecd1d07d725bd",
+  "at": "2026-10-12T11:50:01.421779+00:00",
+  "checks": [
+    {
+      "path": "RequestProject/Geometry/P1ActualCech.lean",
+      "source_sha256": "7c1047aa511ef2007230342c3a154453baad4ae07bfb84e80734d8c703c3d528",
+      "setup_sha256": "302608a886a4e492eb43db85e0dc297c8a0cff350d83f2b6d5794e3d49d9f87f",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T11:13:34.506175+00:00",
+        "finished_at_utc": "2026-10-12T11:13:41.462070+00:00",
+        "cwd": "/workspace/shared/faltings-green-narrow-20261012T0913",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/RequestProject/Geometry/P1ActualCech.lean",
+          "-o",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/lib/lean/RequestProject/Geometry/P1ActualCech.olean",
+          "-i",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/lib/lean/RequestProject/Geometry/P1ActualCech.ilean",
+          "-c",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/ir/RequestProject/Geometry/P1ActualCech.c",
+          "--setup",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/ir/RequestProject/Geometry/P1ActualCech.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-green-narrow-20261012T0913/RequestProject/Geometry/P1ActualCech.lean": "7c1047aa511ef2007230342c3a154453baad4ae07bfb84e80734d8c703c3d528"
+        },
+        "source_unchanged": true,
+        "seconds": 6.956,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4493452,
+          "VmSize": 4427964,
+          "VmHWM": 1674548,
+          "VmRSS": 1674548
+        },
+        "peak_child_rss_kb": 1682388
+      }
+    },
+    {
+      "path": "RequestProject/SheafCohomology/P1SheafCohomology.lean",
+      "source_sha256": "bbdc091e1d315d192c3706c29d724e73141e367095edc3b89b13f95bab514841",
+      "setup_sha256": "ddace4c9e2e38ca2433dd00aef70ce624af562c90152e79c866a0c87ecbd7349",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T11:46:09.100205+00:00",
+        "finished_at_utc": "2026-10-12T11:46:34.571965+00:00",
+        "cwd": "/workspace/shared/faltings-green-narrow-20261012T0913",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/RequestProject/SheafCohomology/P1SheafCohomology.lean",
+          "-o",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/lib/lean/RequestProject/SheafCohomology/P1SheafCohomology.olean",
+          "-i",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/lib/lean/RequestProject/SheafCohomology/P1SheafCohomology.ilean",
+          "-c",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/ir/RequestProject/SheafCohomology/P1SheafCohomology.c",
+          "--setup",
+          "/workspace/shared/faltings-green-narrow-20261012T0913/.lake/build/ir/RequestProject/SheafCohomology/P1SheafCohomology.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-green-narrow-20261012T0913/RequestProject/SheafCohomology/P1SheafCohomology.lean": "bbdc091e1d315d192c3706c29d724e73141e367095edc3b89b13f95bab514841"
+        },
+        "source_unchanged": true,
+        "seconds": 25.472,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4551508,
+          "VmSize": 4487036,
+          "VmHWM": 1794356,
+          "VmRSS": 1794356
+        },
+        "peak_child_rss_kb": 1794120
+      }
+    },
+    {
+      "path": "Verification/FaltingsNarrowP1CohomologyAudit.lean",
+      "source_sha256": "6fbae50a54e29a47d2d59ebd9a28cf06078ebb17ee4f9fccd833e597d0750845",
+      "setup_sha256": "29f67ee779c9175d5f545e574aa4a06a0e560556d497bcab015dbd8584a291dd",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T11:46:38.963394+00:00",
+        "finished_at_utc": "2026-10-12T11:46:51.463860+00:00",
+        "cwd": "/workspace/shared/faltings-green-narrow-20261012T0913",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "Verification/FaltingsNarrowP1CohomologyAudit.lean",
+          "--setup",
+          "build-logs/inputs13-FaltingsNarrowP1CohomologyAudit.setup.json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-green-narrow-20261012T0913/Verification/FaltingsNarrowP1CohomologyAudit.lean": "6fbae50a54e29a47d2d59ebd9a28cf06078ebb17ee4f9fccd833e597d0750845"
+        },
+        "source_unchanged": true,
+        "seconds": 12.5,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5375524,
+          "VmSize": 5310000,
+          "VmHWM": 3276860,
+          "VmRSS": 3276860
+        },
+        "peak_child_rss_kb": 3277372
+      }
+    }
+  ],
+  "repairs": [
+    {
+      "path": "RequestProject/Geometry/P1ActualCech.lean",
+      "old_git_blob": "1262f9dc84406dd7385ca998e2136b407a22f103",
+      "new_git_blob": "91741d0c0239cd5dc231866ca1620c51a0d69ef1",
+      "old_sha256": "804d6a0e3af815b3b491abed0d73f6a83716f0f7ff38630fb5e5de79ff21da8d",
+      "new_sha256": "7c1047aa511ef2007230342c3a154453baad4ae07bfb84e80734d8c703c3d528",
+      "body_identical": true,
+      "statement_and_hypotheses_unchanged": true,
+      "change": "Add only the precise official HomologicalComplex import."
+    },
+    {
+      "path": "RequestProject/SheafCohomology/P1SheafCohomology.lean",
+      "old_git_blob": "98fd41ee37a7638b8b522a6480e64ff3dd2899e4",
+      "new_git_blob": "c4c2b159055676d8161a83db97f52790d3abd242",
+      "old_sha256": "d85085a7453ba35f9a1d216c1e6cacd3978ca8e449b48e5d0f423ba596bd81f6",
+      "new_sha256": "bbdc091e1d315d192c3706c29d724e73141e367095edc3b89b13f95bab514841",
+      "body_identical": true,
+      "statement_and_hypotheses_unchanged": true,
+      "change": "Add only the precise official module-category, sheaf Grothendieck-category and HasExt instance imports identified by declaration bisection."
+    }
+  ],
+  "ordinary_standard_only_reports": 4,
+  "source_closure_count": 20,
+  "full_branch_build_passed": false,
+  "global_green_narrow_lineage_complete": false,
+  "limits": {
+    "seconds_per_source": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1
+  }
+}

@@ -25,7 +25,6 @@ independent geometric obligations.
 -/
 
 noncomputable section
-
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical
 open ArithCoh.Archimedean.AffineSchemePoint

@@ -1,0 +1,39 @@
+{
+  "source": "/Users/pencilbard/Downloads/ABEL_JACOBI_YUAN_DGH_BRIDGE.md",
+  "branch": "codex/parshin-branch",
+  "target": "RequestProject.Parshin.AbelJacobiYuanDGH.Audit",
+  "result": "passed",
+  "lake_jobs": 3113,
+  "proof_modules": 9,
+  "audited_declarations_including_generated": 54,
+  "module_counts": {
+    "RequestProject.Parshin.AbelJacobiYuanDGH.Pairing": 8,
+    "RequestProject.Parshin.AbelJacobiYuanDGH.AbelPullback": 5,
+    "RequestProject.Parshin.AbelJacobiYuanDGH.Multipoint": 6,
+    "RequestProject.Parshin.AbelJacobiYuanDGH.CoordinateChange": 9,
+    "RequestProject.Parshin.AbelJacobiYuanDGH.DifferenceMap": 7,
+    "RequestProject.Parshin.AbelJacobiYuanDGH.CanonicalTranslation": 6,
+    "RequestProject.Parshin.AbelJacobiYuanDGH.CianiFactorization": 8,
+    "RequestProject.Parshin.AbelJacobiYuanDGH.PositiveIntersection": 4,
+    "RequestProject.Parshin.AbelJacobiYuanDGH.DGHConsumer": 1
+  },
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "scope": "Conditional rational-class/bilinear-pairing deductions; not an actual metrized Jacobian construction.",
+  "double_theta_normalization": "Polarization of Theta is 2*id; quotient polarizations are 2*P_i*N_i.",
+  "self_pairing_policy": "Difference-map self-pairing is derived by bilinear expansion from six adjunction/projection evaluations, not stored as a conclusion field.",
+  "remaining_geometric_inputs": [
+    "Actual integrable adelic Q-Picard groups and admissible metrics",
+    "Relative Jacobian and Poincare\u2013Deligne autoduality",
+    "Actual adjunction/projection identities and classifying morphisms",
+    "Rigidified symmetric polarization torsion kernel and canonical metric compatibility",
+    "Geometric nefness/bigness and Betti nondegeneracy",
+    "Controlled tuples in the DGH lower-bound locus"
+  ],
+  "full_repository_build_claimed": false,
+  "main_modified": false,
+  "remote_ci_policy": "Local focused build and exhaustive axiom audit; skip redundant remote CI on publication."
+}

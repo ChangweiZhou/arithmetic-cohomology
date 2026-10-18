@@ -1,0 +1,87 @@
+{
+  "at_utc": "2026-10-12T08:17:37.117831+00:00",
+  "session": 71164,
+  "captured_exit": 0,
+  "checks": [
+    {
+      "path": "RequestProject/Archimedean/WentworthChartRealEnergyPairing.lean",
+      "source_sha256": "39d93779c2809db9fbbbb870f60abd523c339c5bfcadc7bd71dcd089fe7c240a",
+      "compiler": {
+        "started_at_utc": "2026-10-12T08:16:13.488103+00:00",
+        "finished_at_utc": "2026-10-12T08:16:18.528430+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthChartRealEnergyPairing.lean",
+          "-o",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthChartRealEnergyPairing.olean",
+          "-i",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/lib/lean/RequestProject/Archimedean/WentworthChartRealEnergyPairing.ilean",
+          "-c",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthChartRealEnergyPairing.c",
+          "--setup",
+          "/workspace/shared/wentworth-full-build-20261012T0236/.lake/build/ir/RequestProject/Archimedean/WentworthChartRealEnergyPairing.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthChartRealEnergyPairing.lean": "39d93779c2809db9fbbbb870f60abd523c339c5bfcadc7bd71dcd089fe7c240a"
+        },
+        "source_unchanged": true,
+        "seconds": 5.04,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 4493060,
+          "VmSize": 4428576,
+          "VmHWM": 1672268,
+          "VmRSS": 1672268
+        },
+        "peak_child_rss_kb": 1671836
+      },
+      "axiom_reports": 0,
+      "log": "verification/wentworth-real-energy-pairing-20261012/logs/WentworthChartRealEnergyPairing.log",
+      "log_sha256": "d8ed7f0e4de1f90420fb345fa2e4cf70e4c30273f024d5ac282736eaaa769a43"
+    },
+    {
+      "path": "RequestProject/Archimedean/WentworthChartRealEnergyPairingAudit.lean",
+      "source_sha256": "b5c1dd17f729bac99ac73a2e15dfcb3c3b278045260e1c557b423b857452f766",
+      "compiler": {
+        "started_at_utc": "2026-10-12T08:16:31.704209+00:00",
+        "finished_at_utc": "2026-10-12T08:16:38.703235+00:00",
+        "cwd": "/workspace/shared/wentworth-full-build-20261012T0236",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "RequestProject/Archimedean/WentworthChartRealEnergyPairingAudit.lean",
+          "--setup",
+          "/workspace/shared/wentworth-robin-reflection-20261012T0417/real-energy-pairing-0721/WentworthChartRealEnergyPairingAudit.setup.json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/wentworth-full-build-20261012T0236/RequestProject/Archimedean/WentworthChartRealEnergyPairingAudit.lean": "b5c1dd17f729bac99ac73a2e15dfcb3c3b278045260e1c557b423b857452f766"
+        },
+        "source_unchanged": true,
+        "seconds": 6.999,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5223928,
+          "VmSize": 5223928,
+          "VmHWM": 3303120,
+          "VmRSS": 3303120
+        },
+        "peak_child_rss_kb": 3306360
+      },
+      "axiom_reports": 1,
+      "log": "verification/wentworth-real-energy-pairing-20261012/logs/WentworthChartRealEnergyPairingAudit.log",
+      "log_sha256": "144335d53e2f4e7abb69eba848d68140d2981b3526bc12addfff13b6e5b9a7ac"
+    }
+  ],
+  "source_count": 19,
+  "new_checked_sources": 2,
+  "standard_only_reports": 1,
+  "scope": "Same actual real weak derivatives compute the original chart energy pairing with exact factor four",
+  "full_branch_acceptance": false
+}

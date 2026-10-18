@@ -1,0 +1,12 @@
+A = s*v**2
+Disc(Q4) = -64*s**2*u**4*(r**2*u**4 - 2*r*s*u**2*v**2 - 432*s**2*u**4 + s**2*v**4)**2   matches -64 s^2 u^4 P^2: True
+Disc(Q2^2-4AQ4) = -262144*s**8*u**12*v**12*(r**2 - 432*s**2)**2   matches -2^18 s^8 u^12 v^12 B^2: True
+2^-8 A^-3 Disc(Q4) Disc(..)^2 = -17179869184*s**15*u**28*v**18*(r**2 - 432*s**2)**4*(r**2*u**4 - 2*r*s*u**2*v**2 - 432*s**2*u**4 + s**2*v**4)**2
+  support u: 28H+12D1+D0 = 28  vs exponent 28
+  support s: 28H+12D1+D0 = 15  vs exponent 15
+  support B: 28H+12D1+D0 = 4  vs exponent 4
+  support P: 28H+12D1+D0 = 2  vs exponent 2
+alpha^6 = r0+12 s0 sqrt3: True   r0^2-432 s0^2=(A^2-3b^2)^6: True
+sqrt3-part of (C+D sqrt3)^6 = 6*C*D*(C**2 + D**2)*(C**2 + 9*D**2)
+432 phi^4-1 factor: (1, [(110592*T**4 - 1, 2), (5283615080448*T**12 - 859963392*T**8 + 48816*T**4 - 1, 1)])
+I = c**2 - 432  J = -2*c*(c**2 - 432)  j = -4*(c**2 - 432)

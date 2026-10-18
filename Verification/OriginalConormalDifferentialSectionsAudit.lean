@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.OriginalConormalDifferentialSections
+
+#print axioms ArithCoh.Archimedean.originalImmersionIdealValue_image_zero
+#print axioms ArithCoh.Archimedean.originalImmersionIdealValue_restrict
+#print axioms ArithCoh.Archimedean.originalIdealDifferentialApp
+#print axioms ArithCoh.Archimedean.originalConormalSectionDerivative_restrict

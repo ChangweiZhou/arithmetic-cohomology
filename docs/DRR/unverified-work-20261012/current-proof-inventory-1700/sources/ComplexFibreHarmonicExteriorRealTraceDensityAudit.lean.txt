@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreHarmonicExteriorRealTraceDensity
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreActualSmoothRealHarmonicExteriorTraceSet
+#print axioms ArithCoh.Archimedean.complexFibreOriginalSmoothRealTrace_mem_closure_harmonicExterior
+#print axioms ArithCoh.Archimedean.complexFibreActualSmoothHarmonicExteriorRealTrace_dense

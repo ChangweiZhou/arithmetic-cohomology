@@ -1,0 +1,30 @@
+name: Double-conic tangent algebra hom generator images
+on:
+  push:
+    branches:
+      - codex/parshin-branch
+    paths:
+      - 'RequestProject/Parshin/DoubleConicSections/KaehlerTangentGeneratorImages.lean'
+      - 'RequestProject/Parshin/DoubleConicSections/KaehlerTangentGeneratorImagesAudit.lean'
+      - '.github/workflows/double-conic-tangent-generators.yml'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: '--no-cache RequestProject.Parshin.DoubleConicSections.KaehlerTangentGeneratorImagesAudit'
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

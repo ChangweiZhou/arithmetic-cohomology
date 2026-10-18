@@ -1,10 +1,13 @@
-import RequestProject.DRR.ArithmeticDRRIsometry_Lemma5
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
+module
+
+public import RequestProject.DRR.ArithmeticDRRScopedDegreeCore
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
 
 /-! The legacy universal IsometryDegreeBridge is impossible: on the same
 unit-norm line with mu=2, it gives 0=-log 2. Actual arithmetic degree
 is handled in the number-field Noether.Comparison module. -/
+@[expose] public section
 set_option autoImplicit false
 noncomputable section
 open ArithCoh.Archimedean

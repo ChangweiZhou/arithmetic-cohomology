@@ -147,8 +147,7 @@ theorem fixedClass_unitOrbitSeries_summable_of_Green
       calc
         (‖f.val‖^2)^(-(s*r*k/2)) =
           (‖f.val‖^(2:ℝ))^(-(s*r*k/2)) := by
-            exact congrArg (fun x : ℝ => x ^ (-(s*r*k/2)))
-              (Real.rpow_natCast ‖f.val‖ 2).symm
+            rw [Real.rpow_two]
         _ = ‖f.val‖^((2:ℝ)*(-(s*r*k/2))) :=
           (Real.rpow_mul (norm_nonneg _) _ _).symm
         _ = ‖f.val‖^exponent := by

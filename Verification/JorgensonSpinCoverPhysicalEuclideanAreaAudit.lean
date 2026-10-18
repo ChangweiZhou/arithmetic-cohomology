@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.ForwardSpinCoverPhysicalEuclideanArea
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalPeriodRealMatrix_det
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalPeriodCoordinatePi_matrix
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalPeriodCoordinatePi_map_volume
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalNormalizedPeriodMeasure_eq_euclidean

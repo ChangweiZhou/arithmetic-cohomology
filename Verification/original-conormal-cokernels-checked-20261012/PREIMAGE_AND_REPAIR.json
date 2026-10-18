@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "path": "RequestProject/Archimedean/OriginalAffineConormalCokernel.lean",
+      "preimage": {
+        "commit": "fb382cd545bd7c031d7de5904f65f39113a71209",
+        "git_blob": "70aea502a4e7c40d4212f51621085eafde5d6c5e",
+        "sha256": "b0590f9022dd54fc74586c971b6cd597f0e36c9f3ff6416f21103fe10b910fa0"
+      },
+      "checked_sha256": "b0590f9022dd54fc74586c971b6cd597f0e36c9f3ff6416f21103fe10b910fa0",
+      "source_diff": ""
+    },
+    {
+      "path": "RequestProject/Archimedean/OriginalGlobalConormalCokernel.lean",
+      "preimage": {
+        "commit": "fb382cd545bd7c031d7de5904f65f39113a71209",
+        "git_blob": "c9e6149387c3d0b5f952e5b0aec3e6a18eaab30b",
+        "sha256": "738e3c434cca98499a4554982c3858bc6e9708ccafb353d0cc2d0dea6d963093"
+      },
+      "checked_sha256": "a2d02aeae0046650ad0545808021605b934202b4e147204e11c9e614686adf66",
+      "source_diff": "--- incoming\n+++ checked\n@@ -100,8 +100,8 @@\n     (originalAffinePreimageMaps_cover i)\n   intro U\n   let R := Scheme.Modules.restrictFunctor (originalAffinePreimageMap i U)\n-  apply (CokernelCofork.isColimitMapCoconeEquiv\n-    (originalGlobalConormalCofork gY gX i hi) R).symm\n+  refine (CokernelCofork.isColimitMapCoconeEquiv\n+    (originalGlobalConormalCofork gY gX i hi) R).symm ?_\n   change IsColimit (originalAffineConormalCofork gY gX i hi U.1 U.2)\n   exact originalAffineConormalIsCokernel gY gX i hi U.1 U.2\n \n"
+    }
+  ],
+  "scope": "Affine source byte-identical to incoming. Global source changes only apply to refine on the explicit inverse colimit equivalence, supplying the local proof as its argument. Statements and all hypotheses remain unchanged.",
+  "resources": "180 seconds / 6500 MiB / one thread; no new source options or prerequisite builds."
+}

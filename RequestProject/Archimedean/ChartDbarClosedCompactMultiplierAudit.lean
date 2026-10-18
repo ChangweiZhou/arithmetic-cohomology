@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ChartDbarClosedCompactMultiplier
+
+#print axioms ArithCoh.Archimedean.chartCompactTestMultiplier_ae
+#print axioms ArithCoh.Archimedean.chartCompactTestProduct_dbarL2
+#print axioms ArithCoh.Archimedean.chartDbarClosedGraph_compactTestMul

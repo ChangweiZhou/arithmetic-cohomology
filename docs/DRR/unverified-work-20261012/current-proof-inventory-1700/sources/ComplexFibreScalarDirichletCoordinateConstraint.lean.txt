@@ -1,0 +1,76 @@
+module
+
+public import RequestProject.Archimedean.ComplexFibreScalarAreaFiniteCoordinatesAE
+public import RequestProject.Archimedean.ComplexFibreScalarDirichletVariation
+
+set_option autoImplicit false
+
+/-! Source-only candidate. The actual disk constraint in the original
+Dirichlet variation space forces the literal recovered finite chart input to
+vanish on the same disk wherever the actual partition weight is positive.
+No coordinate compatibility or zero-trace premise is added. -/
+@[expose] public noncomputable section
+open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace Set MeasureTheory
+open ArithCoh.Curves
+open scoped Topology
+namespace ArithCoh.Archimedean
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
+local instance : TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
+local instance : MeasurableSpace (ComplexRationalPoint C σ) :=
+  borel (ComplexRationalPoint C σ)
+local instance : BorelSpace (ComplexRationalPoint C σ) := ⟨rfl⟩
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth O)
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth O)
+  (j : ComplexFibreLineFrameChartIndex C σ O) (a : ℝ)
+local notation "H" => complexFibreCanonicalUnitMetric C σ hSmooth
+local notation "G" => complexFibreIntegratedGlobalGraph C σ hSmooth O P A H
+local notation "μ" => complexFibreGlobalAreaMeasure C σ hSmooth O P A
+local notation "B" => OpenPartialHomeomorph.symm
+  (complexFibreLineFrameChart C σ hSmooth O j) '' Metric.ball (0 : ℂ) (Real.exp a)
+local notation "Co" => complexFibreLineL2FiniteCoordinates C σ hSmooth O P A H
+local notation "Input" => complexFibreIntegratedGlobalGraphInput C σ hSmooth O P A H
+local notation "Scalar" => complexFibreScalarEnergyInput C σ hSmooth P A
+local notation "e" => complexFibreUnitLineScalarAreaL2Equiv C σ hSmooth P A
+
+/-- The proved area representative formula transports the original kernel
+constraint to the actual finite coefficient, on the same physical disk. -/
+theorem complexFibreScalarDirichletVariation_coordinate_zero
+    (v : G) (hv : v ∈ complexFibreScalarDirichletVariations C σ hSmooth P A j a)
+    (i : P.frames) :
+    ∀ᵐ z ∂(volume : Measure ℂ),
+      z ∈ (complexFibreLineFrameChart C σ hSmooth O i.val).target →
+      0 < P.weight i ((complexFibreLineFrameChart C σ hSmooth O i.val).symm z) →
+      (complexFibreLineFrameChart C σ hSmooth O i.val).symm z ∈ B →
+      Co (Input v) i z = 0 := by
+  have hr := (mem_complexFibreScalarDirichletVariations_iff C σ hSmooth P A j a v).mp hv
+  have hm : MeasurableSet {p | Scalar v p = 0} :=
+    measurableSet_eq_fun (Lp.stronglyMeasurable (Scalar v)).measurable measurable_const
+  have hz : ∀ᵐ p ∂μ, p ∈ B → Scalar v p = 0 := (ae_restrict_iff hm).mp hr
+  have hc := complexFibreScalarAreaFiniteCoordinates_zero_on_ae
+    C σ hSmooth P A (Scalar v) i B hz
+  have hinv : (e).symm (Scalar v) = Input v := (e).symm_apply_apply _
+  rw [hinv] at hc
+  exact hc
+
+/-- The same vanishing holds for the recovered input of the actual closed
+chart graph, the carrier used by the logarithmic weak-partial producer. -/
+theorem complexFibreScalarDirichletVariation_recovery_zero
+    (v : G) (hv : v ∈ complexFibreScalarDirichletVariations C σ hSmooth P A j a)
+    (i : P.frames) :
+    ∀ᵐ z ∂(volume : Measure ℂ),
+      z ∈ (complexFibreLineFrameChart C σ hSmooth O i.val).target →
+      0 < P.weight i ((complexFibreLineFrameChart C σ hSmooth O i.val).symm z) →
+      (complexFibreLineFrameChart C σ hSmooth O i.val).symm z ∈ B →
+      (complexFibreIntegratedGlobalGraphRecovery C σ hSmooth O P A H v.val).1 i z = 0 := by
+  have he : (complexFibreIntegratedGlobalGraphRecovery C σ hSmooth O P A H v.val).1 =
+      Co (Input v) :=
+    complexFibreIntegratedFiniteEquivalence_coordinates C σ hSmooth O P A H (Input v)
+  rw [he]
+  exact complexFibreScalarDirichletVariation_coordinate_zero C σ hSmooth P A j a v hv i
+
+end ArithCoh.Archimedean
+end

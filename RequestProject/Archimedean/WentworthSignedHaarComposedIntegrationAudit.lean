@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.WentworthSignedHaarRankOneAdjointCore
+
+#print axioms ArithCoh.Archimedean.WentworthForward.signedHaarTransferComposed_norm_le
+#print axioms ArithCoh.Archimedean.WentworthForward.signedHaarTransferComposed_summable
+#print axioms ArithCoh.Archimedean.WentworthForward.signedHaarTransferComposed_total_norm_le
+#print axioms ArithCoh.Archimedean.WentworthForward.signedHaarTransferComposed_linear_small_eps
+#print axioms ArithCoh.Archimedean.WentworthForward.signedHaarTransferComposed_rankOne_adjoint
+#print axioms ArithCoh.Archimedean.WentworthForward.signedHaarRankOneAdjoint_norm_le

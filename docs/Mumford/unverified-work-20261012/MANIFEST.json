@@ -1,0 +1,166 @@
+{
+  "created_utc": "2026-10-12T14:08:33.656230+00:00",
+  "status": "INACTIVE UNVERIFIED SOURCE PRESERVATION. These .lean.txt files are not Lean targets or accepted proofs.",
+  "files": [
+    {
+      "original_path": "RequestProject/Archimedean/OriginalAffineConormalDifferentialFormula.lean",
+      "snapshot_path": "docs/Mumford/unverified-work-20261012/contributor-affine/OriginalAffineConormalDifferentialFormula.lean.txt",
+      "sha256": "54665433d576b6a7a1653c8ba8910a58e1bc547e30820dcf5e84b631105722d1",
+      "status": "FAILED: exact 1345 source, default recursion failure joining hright and ha.",
+      "direct_imports": [
+        "RequestProject.Archimedean.OriginalAffineConormalUnitValues",
+        "RequestProject.Archimedean.OriginalAffineDifferentialUnitValues",
+        "RequestProject.Archimedean.OriginalAffineConormalDifferentialModule"
+      ],
+      "owner": "Mumford algebraic contributor"
+    },
+    {
+      "original_path": "RequestProject/Archimedean/OriginalAffineKaehlerProjectionValues.lean",
+      "snapshot_path": "docs/Mumford/unverified-work-20261012/contributor-affine/OriginalAffineKaehlerProjectionValues.lean.txt",
+      "sha256": "5d4a3206c98d6e0734ed02341b15b1cce3c715a544e71f37a966a418062ccff5",
+      "status": "FAILED: exact 1345 source, default recursion failure joining hv and hr.",
+      "direct_imports": [
+        "RequestProject.Archimedean.OriginalAffineKaehlerProjectionModule",
+        "RequestProject.Archimedean.OriginalAffineDifferentialUnitValues"
+      ],
+      "owner": "Mumford algebraic contributor"
+    },
+    {
+      "original_path": "prepared/followons-1329/OriginalAffineKaehlerProjectionFormula.lean",
+      "snapshot_path": "docs/Mumford/unverified-work-20261012/contributor-affine/OriginalAffineKaehlerProjectionFormula.lean.txt",
+      "sha256": "ff30dff21dd0efb6acb9753a1bdb14915e9c61459d0caca56de4bd3f9ab907a0",
+      "status": "UNCOMPILED: depends on the failed projection generator formula.",
+      "direct_imports": [
+        "RequestProject.Archimedean.OriginalAffineKaehlerProjectionValues",
+        "RequestProject.Archimedean.ExtensionCotangentSpaceHomExt"
+      ],
+      "owner": "Mumford algebraic contributor"
+    },
+    {
+      "original_path": "prepared/followons/OriginalAffineConormalCokernel.lean",
+      "snapshot_path": "docs/Mumford/unverified-work-20261012/contributor-affine/OriginalAffineConormalCokernel.lean.txt",
+      "sha256": "598c9c29e488f1387673e0f189dca1c655d7205ae588d6e5e4f5a5c7301de63c",
+      "status": "UNCOMPILED: depends on both missing actual arrow comparisons.",
+      "direct_imports": [
+        "RequestProject.Archimedean.OriginalAffineConormalDifferentialFormula",
+        "RequestProject.Archimedean.OriginalAffineKaehlerProjectionFormula",
+        "RequestProject.Archimedean.OriginalConormalDifferentialComplex",
+        "RequestProject.Archimedean.ExtensionCotangentTildeCokernel"
+      ],
+      "owner": "Mumford algebraic contributor"
+    },
+    {
+      "original_path": "prepared/followons-1329/SchemeModulesLocalIsomorphism.lean",
+      "snapshot_path": "docs/Mumford/unverified-work-20261012/contributor-affine/SchemeModulesLocalIsomorphism.lean.txt",
+      "sha256": "4c79f4265177842125c8b77f1ebc972d6de657d18c964b17ddb4b9a1f2e4689a",
+      "status": "UNCOMPILED: generic open-cover isomorphism criterion, queued independently.",
+      "direct_imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Topology.Sheaves.Stalks"
+      ],
+      "owner": "Mumford algebraic contributor"
+    },
+    {
+      "original_path": "Verification/OriginalAffineConormalFormulaAudit.lean",
+      "snapshot_path": "docs/Mumford/unverified-work-20261012/contributor-affine/OriginalAffineConormalFormulaAudit.lean.txt",
+      "sha256": "b6b96a2455eeef16c7d99b4e1a61cfd86304f416329d0ecaa78e2d90a484e757",
+      "status": "UNATTEMPTED AUDIT: conormal producer has not passed.",
+      "direct_imports": [
+        "RequestProject.Archimedean.OriginalAffineConormalDifferentialFormula"
+      ],
+      "owner": "Mumford algebraic contributor"
+    },
+    {
+      "original_path": "Verification/OriginalAffineKaehlerProjectionValuesAudit.lean",
+      "snapshot_path": "docs/Mumford/unverified-work-20261012/contributor-affine/OriginalAffineKaehlerProjectionValuesAudit.lean.txt",
+      "sha256": "54133cda7de24ca61bbe45b116a599e00a84e80022bfb5a52ff0b0c045bb022f",
+      "status": "UNATTEMPTED AUDIT: projection producer has not passed.",
+      "direct_imports": [
+        "RequestProject.Archimedean.OriginalAffineKaehlerProjectionValues"
+      ],
+      "owner": "Mumford algebraic contributor"
+    },
+    {
+      "original_path": "prepared/followons/OriginalAffineConormalCokernelAudit.lean",
+      "snapshot_path": "docs/Mumford/unverified-work-20261012/contributor-affine/OriginalAffineConormalCokernelAudit.lean.txt",
+      "sha256": "e85382c362fce22ed833da43827b859418fc46b1051bbc3d203a247a4b0f9832",
+      "status": "UNATTEMPTED AUDIT: cokernel producer has not passed.",
+      "direct_imports": [
+        "RequestProject.Archimedean.OriginalAffineConormalCokernel"
+      ],
+      "owner": "Mumford algebraic contributor"
+    },
+    {
+      "original_path": "RequestProject/Mumford/AlgebraModuleBaseChangeNaturality.lean",
+      "snapshot_path": "docs/Mumford/unverified-work-20261012/norm-descent/AlgebraModuleBaseChangeNaturality.lean.txt",
+      "sha256": "4a1eb04d11c3be59a875a7cc33bca2f2ccf169bfdf50370a6c91edd615a004fc",
+      "status": "UNCOMPILED candidate; no kernel acceptance claimed.",
+      "direct_imports": [
+        "RequestProject.Mumford.AlgebraModuleBaseChange"
+      ],
+      "owner": "Mumford norm/descent owner"
+    },
+    {
+      "original_path": "RequestProject/Mumford/AlgebraModuleBaseChangeNaturalityAudit.lean",
+      "snapshot_path": "docs/Mumford/unverified-work-20261012/norm-descent/AlgebraModuleBaseChangeNaturalityAudit.lean.txt",
+      "sha256": "aa2549ebe8dfa29348164b4cce6580dc57faaada027d44d1f7f2f5b8c0a23b7a",
+      "status": "UNCOMPILED candidate; no kernel acceptance claimed.",
+      "direct_imports": [
+        "RequestProject.Mumford.AlgebraModuleBaseChangeNaturality"
+      ],
+      "owner": "Mumford norm/descent owner"
+    },
+    {
+      "original_path": "RequestProject/Mumford/AlgebraModuleTensorBaseChange.lean",
+      "snapshot_path": "docs/Mumford/unverified-work-20261012/norm-descent/AlgebraModuleTensorBaseChange.lean.txt",
+      "sha256": "d15139691d6b4cd7adac55edbe565e87a8f1e5e7fd63ceb1b2bff5b9364f573a",
+      "status": "UNCOMPILED candidate; no kernel acceptance claimed.",
+      "direct_imports": [
+        "RequestProject.Mumford.AlgebraModuleBaseChangeNaturality"
+      ],
+      "owner": "Mumford norm/descent owner"
+    },
+    {
+      "original_path": "RequestProject/Mumford/FiniteNormFrameBaseChange.lean",
+      "snapshot_path": "docs/Mumford/unverified-work-20261012/norm-descent/FiniteNormFrameBaseChange.lean.txt",
+      "sha256": "4c7992f17431ad98f95b065608aecf8b934c2e970c4ab13520804cc813875c4a",
+      "status": "UNCOMPILED candidate; no kernel acceptance claimed.",
+      "direct_imports": [
+        "RequestProject.Mumford.AlgebraModuleTensorBaseChange",
+        "RequestProject.Mumford.FiniteNormSquare"
+      ],
+      "owner": "Mumford norm/descent owner"
+    },
+    {
+      "original_path": "RequestProject/Mumford/FiniteTensorExteriorBaseChangeCoordinates.lean",
+      "snapshot_path": "docs/Mumford/unverified-work-20261012/norm-descent/FiniteTensorExteriorBaseChangeCoordinates.lean.txt",
+      "sha256": "6a88b2c81a4ea50431ecbe87fea7a0e2c9da69a5d3c6531725c76b47653b3b3d",
+      "status": "UNCOMPILED candidate; no kernel acceptance claimed.",
+      "direct_imports": [
+        "RequestProject.Mumford.FiniteTensorExteriorBaseChange"
+      ],
+      "owner": "Mumford norm/descent owner"
+    },
+    {
+      "original_path": "prepared/followons-1413/SchemeModulesLocalColimit.lean",
+      "snapshot_path": "docs/Mumford/unverified-work-20261012/contributor-affine/SchemeModulesLocalColimit.lean.txt",
+      "sha256": "cad58fbbc589c1cee16d80d428f9bb59cae191704a74b370e93a08561a2bf6f3",
+      "status": "UNCOMPILED independent follow-on as frozen at14:13; no kernel acceptance claimed.",
+      "direct_imports": [
+        "RequestProject.Archimedean.SchemeModulesLocalIsomorphism",
+        "Mathlib.CategoryTheory.Adjunction.Limits"
+      ],
+      "owner": "Mumford algebraic contributor"
+    }
+  ],
+  "contributor_inventory_sha256": "1c895964f193e6c022f8f1d22ebf561c8f0c1fe02544c8e990c5090451c31aaf",
+  "remaining": [
+    "Actual finite norm-square scalar-extension compatibility",
+    "Global integral descent and original divisor H0 attachment",
+    "Generic Mumford section, its finite divisor orders and scalar normalization",
+    "Original conormal/cotangent algebraic-arrow identifications and exactness",
+    "Global normalized adjunction, overlap coherence and original dual-H0"
+  ],
+  "updated_utc": "2026-10-12T14:16:54.126681+00:00",
+  "historical_snapshot_note": "The14:04 contributor inventory is preserved exactly. Later changes or passing checks of different source bytes do not certify these snapshots."
+}

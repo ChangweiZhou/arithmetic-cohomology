@@ -1,0 +1,8 @@
+import RequestProject.PNSerreDuality.FiniteModelShiftedDual
+
+#print axioms ArithCoh.FiniteProjectiveModel.H0_equiv
+#print axioms ArithCoh.FiniteProjectiveModel.H1_equiv
+#print axioms ArithCoh.PNSerre.finiteProjectiveModelComplex_projective
+#print axioms ArithCoh.PNSerre.finiteProjectiveModelComplex_isKProjective
+#print axioms ArithCoh.PNSerre.finiteModelOriginalDifferential_coordinates
+#print axioms ArithCoh.PNSerre.finiteModelShiftedDual_d_eq_dualD

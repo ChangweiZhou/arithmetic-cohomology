@@ -1,0 +1,115 @@
+module
+
+public import RequestProject.Archimedean.GagaDeterminantTransport
+public import RequestProject.Archimedean.ComplexFibreIntegratedCohomologyDeterminant
+
+/-!
+# Original algebraic GAGA transport to the integrated determinant carrier
+
+The degreewise maps are the existing original GAGA maps followed by the
+inverse integrated-cohomology/sheaf comparisons. Their determinant uses
+the exterior map in degree zero and the inverse-dual exterior map in
+degree one. The target is the actual integrated determinant carrier used
+by the spectral norm, with its original partition, area and line metric.
+
+The original GAGA rank and Serre-trace inputs remain in
+`GagaSerreDeterminantInput`. This adapter does not prove those inputs,
+identify an integral S6 lattice, or assert a Quillen/Deligne isometry.
+
+Source candidate: no successful compiler or ordinary audit receipt yet.
+-/
+
+@[expose] public noncomputable section
+
+open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
+open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.FiniteHermitian
+open scoped TensorProduct
+
+namespace ArithCoh.Archimedean
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (L Ldual : C.X.Modules)
+
+local instance gagaIntegratedDeterminantPointTopology :
+    TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
+
+variable (D : GagaSerreDeterminantInput C σ hSmooth L Ldual)
+
+local notation "AH0" => (modAb (complexLine C σ L)).H' 0 ⊤
+local notation "AH1" => (modAb (complexLine C σ L)).H' 1 ⊤
+local notation "IH0" => ComplexFibreIntegratedH0 C σ hSmooth L D.P0 D.A0 D.H0
+local notation "IH1" => ComplexFibreIntegratedH1 C σ hSmooth L D.P0 D.A0 D.H0
+local notation "n0" => Module.finrank ℂ IH0
+local notation "n1" => Module.finrank ℂ IH1
+local notation "DetH" =>
+  ComplexFibreIntegratedCohomologyDeterminantLine C σ hSmooth L D.P0 D.A0 D.H0
+
+/-- The original H0 evaluation comparison lands in the integrated H0 carrier. -/
+def GagaSerreDeterminantInput.integratedH0Equiv : AH0 ≃ₗ[ℂ] IH0 :=
+  (D.h0Equiv C σ hSmooth L Ldual).trans
+    (complexFibreIntegratedH0EquivSheafH0 C σ hSmooth L D.P0 D.A0 D.H0).symm
+
+/-- The original H1 GAGA comparison lands in the integrated quotient carrier. -/
+def GagaSerreDeterminantInput.integratedH1Equiv : AH1 ≃ₗ[ℂ] IH1 :=
+  (D.h1Equiv C σ hSmooth L Ldual).trans
+    (complexFibreIntegratedH1EquivSheafH1 C σ hSmooth L D.P0 D.A0 D.H0 D.hL).symm
+
+local notation "e0" => D.integratedH0Equiv C σ hSmooth L Ldual
+local notation "e1" => D.integratedH1Equiv C σ hSmooth L Ldual
+
+/-- The exterior degree is the actual algebraic H0 rank, not supplied data. -/
+theorem GagaSerreDeterminantInput.integratedH0_finrank :
+    Module.finrank ℂ AH0 = n0 := e0.finrank_eq
+
+/-- The exterior degree is the actual algebraic H1 rank, not supplied data. -/
+theorem GagaSerreDeterminantInput.integratedH1_finrank :
+    Module.finrank ℂ AH1 = n1 := e1.finrank_eq
+
+/-- The original algebraic cohomological determinant, expressed in the
+equal integrated ranks to avoid an arbitrary identification with ℂ. -/
+abbrev GagaAlgebraicIntegratedDeterminantLine := DetLine n0 n1 AH0 AH1
+
+local notation "AlgDet" => GagaAlgebraicIntegratedDeterminantLine C σ hSmooth L Ldual D
+
+/-- The determinant of the two original GAGA comparisons, with its target
+equal to the independently defined integrated cohomology determinant. -/
+def gagaIntegratedDeterminantEquiv : AlgDet ≃ₗ[ℂ] DetH :=
+  detLineMap e0 e1
+
+/-- The degree-one factor is transported contravariantly by the inverse. -/
+@[simp] theorem gagaIntegratedDeterminantEquiv_tmul
+    (x : ⋀[ℂ]^n0 AH0) (φ : Module.Dual ℂ (⋀[ℂ]^n1 AH1)) :
+    gagaIntegratedDeterminantEquiv C σ hSmooth L Ldual D (x ⊗ₜ[ℂ] φ) =
+      exteriorMapEquiv n0 e0 x ⊗ₜ[ℂ]
+        (φ.comp (exteriorMapEquiv n1 e1).symm.toLinearMap) := rfl
+
+/-- The actual map factors through the holomorphic sheaf determinant and
+the existing integrated comparison. No commuting-square premise is added. -/
+theorem gagaIntegratedDeterminantEquiv_factorization :
+    gagaIntegratedDeterminantEquiv C σ hSmooth L Ldual D =
+      (detLineMap (n := n0) (m := n1)
+        (D.h0Equiv C σ hSmooth L Ldual)
+        (D.h1Equiv C σ hSmooth L Ldual)).trans
+      (detLineMap
+        (complexFibreIntegratedH0EquivSheafH0 C σ hSmooth L D.P0 D.A0 D.H0).symm
+        (complexFibreIntegratedH1EquivSheafH1
+          C σ hSmooth L D.P0 D.A0 D.H0 D.hL).symm) :=
+  detLineMap_trans
+    (D.h0Equiv C σ hSmooth L Ldual)
+    (D.h1Equiv C σ hSmooth L Ldual)
+    (complexFibreIntegratedH0EquivSheafH0 C σ hSmooth L D.P0 D.A0 D.H0).symm
+    (complexFibreIntegratedH1EquivSheafH1
+      C σ hSmooth L D.P0 D.A0 D.H0 D.hL).symm
+
+/-- This is a genuine one-dimensional determinant carrier. -/
+theorem gagaAlgebraicIntegratedDeterminantLine_finrank :
+    Module.finrank ℂ AlgDet = 1 := by
+  calc
+    Module.finrank ℂ AlgDet = Module.finrank ℂ DetH :=
+      (gagaIntegratedDeterminantEquiv C σ hSmooth L Ldual D).finrank_eq
+    _ = 1 := complexFibreIntegratedCohomologyDeterminant_finrank
+      C σ hSmooth L D.P0 D.A0 D.H0
+
+end ArithCoh.Archimedean

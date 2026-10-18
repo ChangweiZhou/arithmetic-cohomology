@@ -1,0 +1,125 @@
+{
+  "started_utc": "2026-10-12T11:27:40.827184+00:00",
+  "captured_utc": "2026-10-12T11:28:13.271874+00:00",
+  "results": [
+    {
+      "source": "RequestProject/Archimedean/OriginalAffineChartUnitSection.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "Verification/AffineTensorChartUnitsAudit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "RequestProject/Archimedean/OriginalAffineConormalUnitValues.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 1
+    }
+  ],
+  "compiler_rows": [
+    {
+      "started_at_utc": "2026-10-12T11:27:47.095072+00:00",
+      "finished_at_utc": "2026-10-12T11:27:52.448223+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineChartUnitSection.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineChartUnitSection.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineChartUnitSection.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineChartUnitSection.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineChartUnitSection.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineChartUnitSection.lean": "98e580c4529bebde761e2ecf8c130ef01c45205390da943331bab896099462f4"
+      },
+      "source_unchanged": true,
+      "seconds": 5.353,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5816776,
+        "VmSize": 5751264,
+        "VmHWM": 3285812,
+        "VmRSS": 3285812
+      },
+      "peak_child_rss_kb": 3295704
+    },
+    {
+      "started_at_utc": "2026-10-12T11:27:56.816184+00:00",
+      "finished_at_utc": "2026-10-12T11:28:02.303465+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/AffineTensorChartUnitsAudit.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/affine-chart-carrier-values-1126/tensor-chart-units-audit.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/AffineTensorChartUnitsAudit.lean": "f17644096581693155823b2d0e16d5b8774334070eeaea8e04f1bceb9dc7c997"
+      },
+      "source_unchanged": true,
+      "seconds": 5.487,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5385604,
+        "VmSize": 5320080,
+        "VmHWM": 3276900,
+        "VmRSS": 3276900
+      },
+      "peak_child_rss_kb": 3278756
+    },
+    {
+      "started_at_utc": "2026-10-12T11:28:08.077837+00:00",
+      "finished_at_utc": "2026-10-12T11:28:13.111219+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineConormalUnitValues.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineConormalUnitValues.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineConormalUnitValues.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineConormalUnitValues.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineConormalUnitValues.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineConormalUnitValues.lean": "8816797208f9946555e4f40f86468d7c22cf64d47015ff3de5eaef19b1efaf2d"
+      },
+      "source_unchanged": true,
+      "seconds": 5.033,
+      "exit_code": 1,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5858956,
+        "VmSize": 5793432,
+        "VmHWM": 3329400,
+        "VmRSS": 3329400
+      },
+      "peak_child_rss_kb": 3328772
+    }
+  ],
+  "chart_unit_passed": true,
+  "unit_audit_passed": true,
+  "conormal_unit_passed": false,
+  "differential_unit_passed": false
+}

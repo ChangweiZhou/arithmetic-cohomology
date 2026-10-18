@@ -1,0 +1,285 @@
+{
+  "status": "Checked native local finite-flat norm-square milestone; global Mumford isomorphism remains open",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/mumford-branch",
+  "base_head": "6d1df88ddce1ea445305f5d913f40ee188ef9270",
+  "captured_at_utc": "2026-10-12T05:25:55.963780+00:00",
+  "runtime": {
+    "lean": "4.28.0",
+    "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+    "memory_mb": 6500,
+    "seconds_per_source": 180,
+    "threads": 1
+  },
+  "proof_scope": [
+    "Actual scalar extension of the top exterior-power line, normalized on every wedge and independent of its integral basis",
+    "Scalar extension of the actual finite-algebra norm",
+    "Original determinant ideal commutes with scalar extension; exact native canonical-lattice coordinates",
+    "Actual top exterior line identified with the original determinant lattice, normalized on every wedge and basis-independent",
+    "Actual native finite-flat norm square derives local coefficient frames and finite algebra basis internally; all auxiliary integral bases cancel"
+  ],
+  "audit": {
+    "session": 96788,
+    "exit_code": 0,
+    "all_declarations_checked": 44,
+    "module_counts": {
+      "FiniteExteriorBaseChange": 11,
+      "FiniteNormBaseChange": 1,
+      "DeterminantIdealScalarExtension": 2,
+      "LocalDeterminantCoordinates": 4,
+      "FiniteExteriorDeterminantLattice": 13,
+      "LocalFiniteNormDeterminantLattice": 13
+    },
+    "explicit_endpoint_reports": 15,
+    "transitive_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "successful_source_invocations": {
+    "RequestProject/Mumford/FiniteExteriorBaseChange.lean": {
+      "started_at_utc": "2026-10-12T05:17:34.665750+00:00",
+      "finished_at_utc": "2026-10-12T05:17:39.511830+00:00",
+      "cwd": "/workspace/shared/mumford-recovery-20261012T0227",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/FiniteExteriorBaseChange.lean",
+        "-o",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/FiniteExteriorBaseChange.olean",
+        "-i",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/FiniteExteriorBaseChange.ilean",
+        "-c",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/FiniteExteriorBaseChange.c",
+        "--setup",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/FiniteExteriorBaseChange.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/FiniteExteriorBaseChange.lean": "7eb3b364092e06834a9edabcd5e77d60fb232f76decc7fd2d61b42ba7396b274"
+      },
+      "source_unchanged": true,
+      "seconds": 4.846,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4328872,
+        "VmSize": 4263348,
+        "VmHWM": 1624144,
+        "VmRSS": 1624144
+      },
+      "peak_child_rss_kb": 1632228
+    },
+    "RequestProject/Mumford/FiniteNormBaseChange.lean": {
+      "started_at_utc": "2026-10-12T05:12:16.204685+00:00",
+      "finished_at_utc": "2026-10-12T05:12:18.528774+00:00",
+      "cwd": "/workspace/shared/mumford-recovery-20261012T0227",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/FiniteNormBaseChange.lean",
+        "-o",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/FiniteNormBaseChange.olean",
+        "-i",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/FiniteNormBaseChange.ilean",
+        "-c",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/FiniteNormBaseChange.c",
+        "--setup",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/FiniteNormBaseChange.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/FiniteNormBaseChange.lean": "193b8f90e5ff350a68dcd3a1bd0f76b66a52c12f92ae0f4aeaf2d1aea2bc088d"
+      },
+      "source_unchanged": true,
+      "seconds": 2.324,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4061084,
+        "VmSize": 4061084,
+        "VmHWM": 1373148,
+        "VmRSS": 1372660
+      },
+      "peak_child_rss_kb": 1381216
+    },
+    "RequestProject/Mumford/DeterminantIdealScalarExtension.lean": {
+      "started_at_utc": "2026-10-12T04:53:36.161273+00:00",
+      "finished_at_utc": "2026-10-12T04:53:39.040027+00:00",
+      "cwd": "/workspace/shared/mumford-recovery-20261012T0227",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/DeterminantIdealScalarExtension.lean",
+        "-o",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/DeterminantIdealScalarExtension.olean",
+        "-i",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/DeterminantIdealScalarExtension.ilean",
+        "-c",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/DeterminantIdealScalarExtension.c",
+        "--setup",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/DeterminantIdealScalarExtension.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/DeterminantIdealScalarExtension.lean": "46796546366a9ccd7aaf52adddd5f63b0651886a35b830f6afc40d94371e4155"
+      },
+      "source_unchanged": true,
+      "seconds": 2.879,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4312956,
+        "VmSize": 4248508,
+        "VmHWM": 1567272,
+        "VmRSS": 1567272
+      },
+      "peak_child_rss_kb": 1566984
+    },
+    "RequestProject/Mumford/LocalDeterminantCoordinates.lean": {
+      "started_at_utc": "2026-10-12T05:12:12.729510+00:00",
+      "finished_at_utc": "2026-10-12T05:12:16.107446+00:00",
+      "cwd": "/workspace/shared/mumford-recovery-20261012T0227",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/LocalDeterminantCoordinates.lean",
+        "-o",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/LocalDeterminantCoordinates.olean",
+        "-i",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/LocalDeterminantCoordinates.ilean",
+        "-c",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/LocalDeterminantCoordinates.c",
+        "--setup",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/LocalDeterminantCoordinates.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/LocalDeterminantCoordinates.lean": "0f50619e212bce696939719fc96543562a1c36e94d194b036fd10e81082e1225"
+      },
+      "source_unchanged": true,
+      "seconds": 3.378,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4322236,
+        "VmSize": 4322236,
+        "VmHWM": 1563676,
+        "VmRSS": 1562072
+      },
+      "peak_child_rss_kb": 1570112
+    },
+    "RequestProject/Mumford/FiniteExteriorDeterminantLattice.lean": {
+      "started_at_utc": "2026-10-12T05:17:39.613790+00:00",
+      "finished_at_utc": "2026-10-12T05:17:43.140425+00:00",
+      "cwd": "/workspace/shared/mumford-recovery-20261012T0227",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/FiniteExteriorDeterminantLattice.lean",
+        "-o",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/FiniteExteriorDeterminantLattice.olean",
+        "-i",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/FiniteExteriorDeterminantLattice.ilean",
+        "-c",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/FiniteExteriorDeterminantLattice.c",
+        "--setup",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/FiniteExteriorDeterminantLattice.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/FiniteExteriorDeterminantLattice.lean": "0d2b846817fe40f165bd6e46fa7e06bb6b8d6c411512e034508343306d0900c4"
+      },
+      "source_unchanged": true,
+      "seconds": 3.526,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4405752,
+        "VmSize": 4341280,
+        "VmHWM": 1615140,
+        "VmRSS": 1615140
+      },
+      "peak_child_rss_kb": 1614708
+    },
+    "RequestProject/Mumford/LocalFiniteNormDeterminantLattice.lean": {
+      "started_at_utc": "2026-10-12T05:22:48.642929+00:00",
+      "finished_at_utc": "2026-10-12T05:22:54.832163+00:00",
+      "cwd": "/workspace/shared/mumford-recovery-20261012T0227",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/LocalFiniteNormDeterminantLattice.lean",
+        "-o",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/LocalFiniteNormDeterminantLattice.olean",
+        "-i",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/Mumford/LocalFiniteNormDeterminantLattice.ilean",
+        "-c",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/LocalFiniteNormDeterminantLattice.c",
+        "--setup",
+        "/workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/Mumford/LocalFiniteNormDeterminantLattice.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/LocalFiniteNormDeterminantLattice.lean": "ff7d46c1003605aac34a32d6184f3bc51dcff396e66138ae32dc3aa30e563275"
+      },
+      "source_unchanged": true,
+      "seconds": 6.189,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4350488,
+        "VmSize": 4350488,
+        "VmHWM": 1628472,
+        "VmRSS": 1628472
+      },
+      "peak_child_rss_kb": 1636920
+    },
+    "RequestProject/Mumford/NormScalarExtensionAudit.lean": {
+      "started_at_utc": "2026-10-12T05:23:19.466146+00:00",
+      "finished_at_utc": "2026-10-12T05:24:39.721899+00:00",
+      "cwd": "/workspace/shared/mumford-recovery-20261012T0227",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "RequestProject/Mumford/NormScalarExtensionAudit.lean"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-recovery-20261012T0227/RequestProject/Mumford/NormScalarExtensionAudit.lean": "df95b28f2e61f3dd5d34e772a5af803baccd70d4a3474d5bb2b47f0b42ed2a66"
+      },
+      "source_unchanged": true,
+      "seconds": 80.256,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5083536,
+        "VmSize": 5083536,
+        "VmHWM": 3063580,
+        "VmRSS": 3063580
+      },
+      "peak_child_rss_kb": 3063768
+    }
+  },
+  "retained_launcher_failure": {
+    "session": 66440,
+    "script_exit": 126,
+    "producer_exit": 0,
+    "cause": "check-file.sh was invoked directly without executable bit; same frozen audit then passed through bash as96788",
+    "preserved_local_log": "verification/norm-determinant-localization-20261012/strict-audit-01.log",
+    "preserved_local_exit": "verification/norm-determinant-localization-20261012/strict-audit-01.exit"
+  },
+  "remaining": [
+    "Compatibility of the actual local norm-square maps with localization and their global descent",
+    "Attach to original divisor H0 modules and quotient determinant lines",
+    "Construct the canonical generic Mumford section, prove its own finite orders, and normalize its scalar",
+    "End-to-end Mumford and DRR isomorphisms"
+  ]
+}

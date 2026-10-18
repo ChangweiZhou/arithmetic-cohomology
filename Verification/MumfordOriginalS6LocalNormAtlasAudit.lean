@@ -1,0 +1,33 @@
+/-!
+# Mumford original S6 local norm: narrow whole-map verification requests
+
+This file is an UNEXECUTED narrow verification consumer. It imports
+the exact original Q2/Q1-to-P/B atlas-independent local finite-flat
+norm map, checks the real endpoint types and requests their kernel
+axiom reports. It does NOT assert that any of these commands ran.
+-/
+
+import RequestProject.Mumford.OriginalS6ActualPositiveNormAtlasIndependence
+
+open ArithCoh.Mumford.OriginalS6Divisor
+
+#check originalDualFraction_eq_of_generator
+#check originalTensorDualFraction
+#check originalTensorDualFraction_eq_of_generator
+#check originalS6SourceTensorKCoordinate_allAtlases
+#check originalS6TargetTensorKCoordinate_allAtlases
+#check originalPositiveNorm_whole_KCoordinate_of_generator
+#check originalS6HeightOnePositiveNorm_fixedFrameGenerator
+#check originalS6HeightOnePositiveNorm_wholeKCoordinate
+#check originalS6TargetTensorKCoordinate_injective
+#check originalS6HeightOnePositiveNorm_allAtlases
+
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalDualFraction_eq_of_generator
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalTensorDualFraction_eq_of_generator
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalS6SourceTensorKCoordinate_allAtlases
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalS6TargetTensorKCoordinate_allAtlases
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalPositiveNorm_whole_KCoordinate_of_generator
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalS6HeightOnePositiveNorm_fixedFrameGenerator
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalS6HeightOnePositiveNorm_wholeKCoordinate
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalS6TargetTensorKCoordinate_injective
+#print axioms ArithCoh.Mumford.OriginalS6Divisor.originalS6HeightOnePositiveNorm_allAtlases

@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNShiftCoercive
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRealOperator_closure_shift_coercive
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRealOperator_closure_shift_kernel_zero

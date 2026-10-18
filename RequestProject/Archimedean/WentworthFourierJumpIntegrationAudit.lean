@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.WentworthFourierJump
+
+#print axioms ArithCoh.Archimedean.WentworthFourier.transfer_elimination
+#print axioms ArithCoh.Archimedean.WentworthFourier.fourier_transfer_elimination
+#print axioms ArithCoh.Archimedean.WentworthFourier.annulusUniversalMultiplier_error
+#print axioms ArithCoh.Archimedean.WentworthFourier.annulusUniversalMultiplier_ge
+#print axioms ArithCoh.Archimedean.WentworthFourier.annulusUniversalMultiplier_error_le
+#print axioms ArithCoh.Archimedean.WentworthFourier.universalCircleZeta_tsum
+#print axioms ArithCoh.Archimedean.WentworthFourier.universalCircleDeterminant_ratio_half

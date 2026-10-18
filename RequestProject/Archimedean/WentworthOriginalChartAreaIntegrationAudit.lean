@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreGlobalAreaChartIntegral
+
+#print axioms ArithCoh.Archimedean.complexFibreSupportedDensity_partition_integral
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_chart_setIntegral

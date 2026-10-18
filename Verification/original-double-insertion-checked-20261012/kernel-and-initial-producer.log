@@ -1,0 +1,22 @@
+✔ [2385/2388] Built RequestProject.DRR.Divisor.InsertionKernel (6.3s)
+✖ [2388/2388] Building RequestProject.DRR.Divisor.DoubleInsertionCokernel (5.6s)
+trace: .> LEAN_PATH=/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/Cli/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/batteries/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/Qq/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/aesop/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/packages/plausible/.lake/build/lib/lean:/workspace/shared/proof-runtime-20261012T0224/mathlib4/.lake/build/lib/lean:/workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean /workspace/shared/proof-runtime-20261012T0224/bounded-toolchain/bin/lean /workspace/shared/mumford-recovery-20261012T0227/RequestProject/DRR/Divisor/DoubleInsertionCokernel.lean -o /workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/DRR/Divisor/DoubleInsertionCokernel.olean -i /workspace/shared/mumford-recovery-20261012T0227/.lake/build/lib/lean/RequestProject/DRR/Divisor/DoubleInsertionCokernel.ilean -c /workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/DRR/Divisor/DoubleInsertionCokernel.c --setup /workspace/shared/mumford-recovery-20261012T0227/.lake/build/ir/RequestProject/DRR/Divisor/DoubleInsertionCokernel.setup.json --json
+error: RequestProject/DRR/Divisor/DoubleInsertionCokernel.lean:36:29: Invalid field `ShortExact`: The environment does not contain `CategoryTheory.ShortComplex.ShortExact`, so it is not possible to project the field `ShortExact` from an expression
+  cokernelFiltration f g
+of type `ShortComplex C`
+error: RequestProject/DRR/Divisor/DoubleInsertionCokernel.lean:37:45: Unknown identifier `f`
+error: RequestProject/DRR/Divisor/DoubleInsertionCokernel.lean:36:43: unsolved goals
+C : Type u
+inst✝² : Category.{v, u} C
+inst✝¹ : Abelian C
+B D : C
+g : B ⟶ D
+inst✝ : Mono g
+⊢ sorry
+error: RequestProject/DRR/Divisor/DoubleInsertionCokernel.lean:76:36: Invalid field `ShortExact`: The environment does not contain `CategoryTheory.ShortComplex.ShortExact`, so it is not possible to project the field `ShortExact` from an expression
+  doubleInsertionCokernel ι κ N
+of type `ShortComplex X.Modules`
+error: Lean exited with code 1
+Some required targets logged failures:
+- RequestProject.DRR.Divisor.DoubleInsertionCokernel
+error: build failed

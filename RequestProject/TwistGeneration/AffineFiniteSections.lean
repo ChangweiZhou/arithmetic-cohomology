@@ -1,7 +1,7 @@
 module
 
 public import RequestProject.TwistGeneration.LocalFinitePresentation
-public import RequestProject.ClosedImmersion.SectionModuleComparison
+public import RequestProject.ClosedImmersion.AffineOpenSectionsCore
 public import Mathlib.RingTheory.Localization.Finiteness
 
 /-! Finite actual affine section modules from Mathlib's sheaf finite-presentation predicate. -/

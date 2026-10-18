@@ -1,0 +1,72 @@
+{
+  "branch": "codex/parshin-branch",
+  "shipped_research_commit": "3ae9b89",
+  "research_merge": "0ba265c",
+  "focused_checks": [
+    {
+      "module": "RequestProject/Parshin/MixedChannelClutching/SeriesIdeals.lean",
+      "focused_lean_exit_code": 0,
+      "recursive_axiom_checks": 10,
+      "theorems": [
+        "ArithCoh.Parshin.MixedChannelClutching.slice_normalization",
+        "ArithCoh.Parshin.MixedChannelClutching.first_colon",
+        "ArithCoh.Parshin.MixedChannelClutching.horizontal_regular",
+        "ArithCoh.Parshin.MixedChannelClutching.second_colon",
+        "ArithCoh.Parshin.MixedChannelClutching.two_colons",
+        "ArithCoh.Parshin.MixedChannelClutching.saturation",
+        "ArithCoh.Parshin.MixedChannelClutching.raw_not_horizontal",
+        "ArithCoh.Parshin.MixedChannelClutching.completed_three_parameter_saturation",
+        "ArithCoh.Parshin.MixedChannelClutching.pair_unit_invariant",
+        "ArithCoh.Parshin.MixedChannelClutching.completed_once_not_saturated"
+      ]
+    },
+    {
+      "module": "RequestProject/Parshin/MixedChannelClutching/IntegralBoundary.lean",
+      "focused_lean_exit_code": 0,
+      "recursive_axiom_checks": 13,
+      "theorems": [
+        "ArithCoh.Parshin.MixedChannelClutching.integer_unit",
+        "ArithCoh.Parshin.MixedChannelClutching.boundary_denominators_units",
+        "ArithCoh.Parshin.MixedChannelClutching.quintic_expansion",
+        "ArithCoh.Parshin.MixedChannelClutching.derivative_at_attachment",
+        "ArithCoh.Parshin.MixedChannelClutching.derivative_series_unit",
+        "ArithCoh.Parshin.MixedChannelClutching.graded_elimination",
+        "ArithCoh.Parshin.MixedChannelClutching.residual_cleared",
+        "ArithCoh.Parshin.MixedChannelClutching.boundary_residual",
+        "ArithCoh.Parshin.MixedChannelClutching.boundary_tangent_normalization",
+        "ArithCoh.Parshin.MixedChannelClutching.elliptic_jet_residual",
+        "ArithCoh.Parshin.MixedChannelClutching.ee_endpoint_minors",
+        "ArithCoh.Parshin.MixedChannelClutching.ee_endpoint_nonzero",
+        "ArithCoh.Parshin.MixedChannelClutching.me_endpoint_determinant"
+      ]
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_guard": {
+    "gate": "source_scan",
+    "files_scanned": 3481,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "actual_relative_jacobian_constructed": false,
+  "actual_incidence_identified": false,
+  "actual_petri_comparison_proved": false,
+  "scope": "Power-series saturation, unit normalization and explicit integral boundary algebra. Geometric producers remain unformalized.",
+  "sha256": {
+    "RequestProject/Parshin/MixedChannelClutching/IntegralBoundary.lean": "3a1a86edc4144be1b36b0a148c7c5275b00cf2718dba86620b10de959405dea7",
+    "RequestProject/Parshin/MixedChannelClutching/SeriesIdeals.lean": "80a5619a17c561db9f40134dd4131a1b2da7bb4941ba2c82c5dac1def3e65724",
+    "docs/Parshin/sources/mixed_channel_clutching_20261011/CONSOLIDATED_RESEARCH.txt": "8faa6177121048617976555f43638acb0bd4fa149e44864773551f4ffae5b174",
+    "docs/Parshin/sources/mixed_channel_clutching_20261011/EE_RESEARCH.txt": "9d7ef7f07b931ee0611b4f626ba6a63a916f8c2cb62ce7de4125c58fcf5aa0b6",
+    "docs/Parshin/sources/mixed_channel_clutching_20261011/INDEPENDENT_REVIEW.txt": "aab8711fb14e87443ac43671c4c8be186f997c1efca97fc98c2851779ef3830a",
+    "docs/Parshin/sources/mixed_channel_clutching_20261011/ME_RESEARCH.txt": "85ae339ecf408aea5b6d10b4f0ab622c08ecae5ed013a4c248f4885252181527",
+    "docs/Parshin/MIXED_CHANNEL_CLUTCHING_FORMALIZATION_2026-10-11.txt": "210b1d000eec9857c024981ac85b1cf1047aeae1374500460d455c397bbbcb10",
+    "docs/Parshin/MIXED_CHANNEL_CLUTCHING_FORMALIZATION_2026-10-11.series-check.txt": "5bb47d58f960af87e26bd43a9b1354af0838ed9d20f732cabf1c889479394565",
+    "docs/Parshin/MIXED_CHANNEL_CLUTCHING_FORMALIZATION_2026-10-11.boundary-check.txt": "7804c37408c47ca9237132fa1f79f0a51268c9e546be91d46216cd0adcfa826e",
+    "docs/Parshin/MIXED_CHANNEL_CLUTCHING_FORMALIZATION_2026-10-11.source-guard.json": "0325e20793df0e7c013048d01a22b3271033d22f7d6a8f98094629b2e5eb0392"
+  }
+}

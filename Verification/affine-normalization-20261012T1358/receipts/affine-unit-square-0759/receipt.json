@@ -1,0 +1,126 @@
+{
+  "started_utc": "2026-10-12T08:00:25.961648+00:00",
+  "captured_utc": "2026-10-12T08:01:04.829406+00:00",
+  "results": [
+    {
+      "source": "RequestProject/Archimedean/OriginalAffineKaehlerUnit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "Verification/OriginalAffineKaehlerUnitAudit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "RequestProject/Archimedean/OriginalPullbackSquareUnit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 1
+    }
+  ],
+  "compiler_rows": [
+    {
+      "started_at_utc": "2026-10-12T08:00:31.659728+00:00",
+      "finished_at_utc": "2026-10-12T08:00:39.830513+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineKaehlerUnit.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineKaehlerUnit.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineKaehlerUnit.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineKaehlerUnit.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineKaehlerUnit.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineKaehlerUnit.lean": "8a0caf016da0e5363f143b43637f3a8570acdf7509359c43e5a33f791b8a91c7"
+      },
+      "source_unchanged": true,
+      "seconds": 8.169,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5580256,
+        "VmSize": 5514732,
+        "VmHWM": 3309320,
+        "VmRSS": 3309320
+      },
+      "peak_child_rss_kb": 3315960
+    },
+    {
+      "started_at_utc": "2026-10-12T08:00:44.607407+00:00",
+      "finished_at_utc": "2026-10-12T08:00:54.858090+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/OriginalAffineKaehlerUnitAudit.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/affine-unit-square-0759/kaehler-audit.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/OriginalAffineKaehlerUnitAudit.lean": "c38f124cec37881a49d94522df3374b2b426e90b016ed98d8d0bbe179d776761"
+      },
+      "source_unchanged": true,
+      "seconds": 10.251,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5359140,
+        "VmSize": 5293604,
+        "VmHWM": 3292144,
+        "VmRSS": 3292144
+      },
+      "peak_child_rss_kb": 3294212
+    },
+    {
+      "started_at_utc": "2026-10-12T08:01:01.557885+00:00",
+      "finished_at_utc": "2026-10-12T08:01:04.603954+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalPullbackSquareUnit.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalPullbackSquareUnit.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalPullbackSquareUnit.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalPullbackSquareUnit.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalPullbackSquareUnit.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalPullbackSquareUnit.lean": "a7b4afd654da5ab5a9963d6a7f8a336937337e9f019d8d07bbd6fb6614cfb8ca"
+      },
+      "source_unchanged": true,
+      "seconds": 3.046,
+      "exit_code": 1,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5411384,
+        "VmSize": 5345884,
+        "VmHWM": 3056540,
+        "VmRSS": 3056540
+      },
+      "peak_child_rss_kb": 3057880
+    }
+  ],
+  "kaehler_pair_passed": true,
+  "square_pair_passed": false,
+  "session": 54672,
+  "overall_exit": 1,
+  "status": "Actual Kaehler unit producer and two-report audit passed; square unit failed only final comp-id tactic, three calls. Retaining one bounded same-leaf retry, audit deferred."
+}

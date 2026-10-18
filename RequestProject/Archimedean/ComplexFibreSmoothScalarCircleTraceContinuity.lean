@@ -27,23 +27,23 @@ namespace ArithCoh.Archimedean
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local instance scalarCircleTraceContinuityTopology :
     TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
 
+include A in
 /-- A literal zero inner *geometric* circle trace yields an anchored
 outer trace bound in the correct complex probability-Haar L² norm.
 No arbitrary completed minimizer or supplied boundary operator is used. -/
 theorem complexFibreSmoothScalar_realPart_outerTrace_sq_le_of_inner_zero
-    (P : ComplexFibreFiniteFramePartition C σ hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
-    (A : ComplexFibreSmoothAreaDensity C σ hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
     (f : complexFibreSmoothScalarSubmodule C σ hSmooth)
-    (j : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (a b : ℝ)
+    (j : ComplexFibreLineFrameChartIndex C σ O) (a b : ℝ)
     (hab : a < b)
     (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
-      (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).target)
+      (complexFibreLineFrameChart C σ hSmooth O j).target)
     (hzero : complexFibreScalarCircleTraceLinearMap C σ hSmooth j b hBj a
       (complexFibreSmoothScalarRealPart C σ hSmooth f) = 0) :
     ‖complexFibreScalarCircleTraceLinearMap C σ hSmooth j b hBj b
@@ -54,18 +54,15 @@ theorem complexFibreSmoothScalar_realPart_outerTrace_sq_le_of_inner_zero
     complexFibreSmoothScalar_realPart_circleTrace_difference_energy_le
       C σ hSmooth P A f j a b hab hBj
 
+include P A in
 /-- Strong Haar-L² convergence of the actual original real circle traces
 towards the target circle, from smaller concentric radii. The analytic
 control is the previously proved global Dolbeault energy estimate. -/
 theorem complexFibreSmoothScalar_realPart_circleTrace_tendsto_outer
-    (P : ComplexFibreFiniteFramePartition C σ hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
-    (A : ComplexFibreSmoothAreaDensity C σ hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
     (f : complexFibreSmoothScalarSubmodule C σ hSmooth)
-    (j : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (b : ℝ)
+    (j : ComplexFibreLineFrameChartIndex C σ O) (b : ℝ)
     (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
-      (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).target) :
+      (complexFibreLineFrameChart C σ hSmooth O j).target) :
     Tendsto
       (fun a : ℝ => complexFibreScalarCircleTraceLinearMap
         C σ hSmooth j b hBj a
@@ -99,7 +96,7 @@ theorem complexFibreSmoothScalar_realPart_circleTrace_tendsto_outer
   have hSq : Tendsto (fun a : ℝ => ‖x a - y‖ ^ 2)
       (𝓝[<] b) (𝓝 0) :=
     squeeze_zero'
-      (Filter.Eventually.of_forall (fun a => sq_nonneg ‖x a - y‖))
+      (Eventually.of_forall (fun a => sq_nonneg ‖x a - y‖))
       hBound hBzero
   have hRoot := Real.continuous_sqrt.continuousAt.tendsto.comp hSq
   change Tendsto (fun a : ℝ => Real.sqrt (‖x a - y‖ ^ 2))

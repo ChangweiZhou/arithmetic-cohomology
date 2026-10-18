@@ -1,0 +1,39 @@
+{
+  "audit": "Verification/JorgensonFlatTorusFourierModesAudit.lean",
+  "audit_sha256": "f1cac243c5c3ccd5afb14fd3ffdb7c9896f918d8d17186cf43ef0b2346aa2243",
+  "method": "Genuine Lake setup-file --no-build on the exact ordinary-import audit header, after the single producer target supplied its normal artifacts and trace.",
+  "commands": "Only after explicit coordinator admission and source/config binding verification:\n\nbash /workspace/shared/proof-runtime-20261012T0224/full-build.sh RequestProject.Jorgenson.ForwardFlatTorusFourierModes\n\nOnly after producer success:\nbash /workspace/shared/proof-runtime-20261012T0224/setup-file-no-build.sh Verification/JorgensonFlatTorusFourierModesAudit.lean > AUDIT_SETUP.json 2> AUDIT_SETUP.log\nRequire setup exit 0 and valid JSON; hash and preserve exact metadata.\nbash /workspace/shared/proof-runtime-20261012T0224/check-file.sh Verification/JorgensonFlatTorusFourierModesAudit.lean --setup AUDIT_SETUP.json\n",
+  "setup_exit": 0,
+  "json_validation_exit": 0,
+  "setup_sha256": "6fc75d1c8bdd2e6fe4ddcd652dd9807f883aa94676bd4577aafca0fc38c303cc",
+  "setup_bytes": 1085063,
+  "setup_top_level_keys": [
+    "dynlibs",
+    "importArts",
+    "isModule",
+    "name",
+    "options",
+    "plugins"
+  ],
+  "bounded_audit_exit": 0,
+  "terminal": {
+    "captured_utc": "2026-10-12T07:19:10.859236+00:00",
+    "session": 22579,
+    "build_exit": 0,
+    "source_and_config_unchanged": true,
+    "source_checks": {
+      "RequestProject/Jorgenson/ForwardFlatTorusFourierModes.lean": true,
+      "Verification/JorgensonFlatTorusFourierModesAudit.lean": true,
+      "lakefile.toml": true,
+      "lake-manifest.json": true,
+      "lean-toolchain": true
+    },
+    "bounded_compiler_invocations": 2,
+    "passed_sources": [
+      "/workspace/shared/jorgenson-recovery-20261012T0222/RequestProject/Jorgenson/ForwardFlatTorusFourierModes.lean",
+      "/workspace/shared/jorgenson-recovery-20261012T0222/Verification/JorgensonFlatTorusFourierModesAudit.lean"
+    ],
+    "failed_sources": [],
+    "audit_exit": 0
+  }
+}

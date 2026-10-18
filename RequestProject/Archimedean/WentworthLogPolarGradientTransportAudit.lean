@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.WentworthLogPolarGradientTransport
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.logGradient_of_smooth
+#print axioms ArithCoh.Archimedean.WentworthCollar.logGradient_energy
+#print axioms ArithCoh.Archimedean.WentworthCollar.logGradient_memLp
+#print axioms ArithCoh.Archimedean.WentworthCollar.logGradient_integral_energy
+#print axioms ArithCoh.Archimedean.WentworthCollar.logGradient_integral_energy_le

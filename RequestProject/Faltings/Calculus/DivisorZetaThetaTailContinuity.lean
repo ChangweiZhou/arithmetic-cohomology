@@ -56,15 +56,11 @@ theorem nonzeroLatticeThetaReal_continuousOn_Ici
     have hh := (class_gaussian_summable_on_discrete_ZLattice
       L (Real.pi*a) (mul_pos Real.pi_pos ha)).subtype
         (fun v : L => v ≠ 0)
-    have heq : (fun v : {v:L // v ≠ 0} =>
-        Real.exp (-Real.pi*a*‖v.val‖^2)) =
-        (fun v : {v:L // v ≠ 0} =>
-          Real.exp (-(Real.pi*a)*‖v.val‖^2)) := by
-      funext v
-      congr 1
-      ring
-    rw [heq]
-    exact hh
+    convert hh using 1
+    funext v
+    simp only [Function.comp_apply]
+    congr 1
+    ring
   unfold nonzeroLatticeThetaReal
   apply continuousOn_tsum
     (u := fun v : {v:L // v ≠ 0} =>
@@ -91,12 +87,12 @@ theorem nonzeroLatticeThetaReal_continuousOn_Ioi :
       (Set.Ioi (0:ℝ)) := by
   apply continuousOn_of_forall_continuousAt
   intro t ht
-  have htpos : 0 < t := ht
   let a : ℝ := t/2
+  have ht0 : (0:ℝ) < t := ht
   have ha : 0 < a := by dsimp [a]; linarith
   have hat : a < t := by dsimp [a]; linarith
-  have hcont := nonzeroLatticeThetaReal_continuousOn_Ici L a ha
-  exact hcont.continuousAt (Ici_mem_nhds hat)
+  exact ContinuousOn.continuousAt
+    (nonzeroLatticeThetaReal_continuousOn_Ici L a ha) (Ici_mem_nhds hat)
 
 /-- Local integrability of the TRUE complex theta series
 and its 1_{t>=1} cutoff. Both are derived from the

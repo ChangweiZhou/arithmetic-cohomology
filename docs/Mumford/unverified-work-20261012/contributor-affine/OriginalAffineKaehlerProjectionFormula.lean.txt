@@ -1,0 +1,36 @@
+import RequestProject.Archimedean.OriginalAffineKaehlerProjectionValues
+import RequestProject.Archimedean.ExtensionCotangentSpaceHomExt
+
+/-! The actual affine geometric cotangent projection equals the canonical
+algebraic projection for the original structural extension. -/
+
+noncomputable section
+open AlgebraicGeometry CategoryTheory
+open scoped TensorProduct
+namespace ArithCoh.Archimedean
+variable {k : Type} [CommRing k] {X Y : Scheme}
+  (gY : Y ⟶ Spec (CommRingCat.of k))
+  (gX : X ⟶ Spec (CommRingCat.of k)) (i : X ⟶ Y)
+  (hi : i ≫ gY = gX) [IsClosedImmersion i]
+  (U : Y.Opens) (hU : IsAffineOpen U)
+
+theorem originalAffineKaehlerProjectionModule_eq_toKaehler :
+    letI := gY.sectionsAlgebra U
+    letI := gX.sectionsAlgebra (i ⁻¹ᵁ U)
+    originalAffineKaehlerProjectionModule gY gX i hi U hU =
+      ModuleCat.ofHom
+        (originalClosedImmersionAffineExtension gY gX i hi U hU).toKaehler := by
+  letI := gY.sectionsAlgebra U
+  letI := gX.sectionsAlgebra (i ⁻¹ᵁ U)
+  let P := originalClosedImmersionAffineExtension gY gX i hi U hU
+  apply ModuleCat.hom_ext
+  apply extensionCotangentSpace_hom_ext P
+  intro a
+  change originalAffineKaehlerProjectionModule gY gX i hi U hU
+      ((1 : Γ(X, i ⁻¹ᵁ U)) ⊗ₜ[P.Ring] KaehlerDifferential.D k P.Ring a) =
+    P.toKaehler ((1 : Γ(X, i ⁻¹ᵁ U)) ⊗ₜ[P.Ring] KaehlerDifferential.D k P.Ring a)
+  rw [originalAffineKaehlerProjectionModule_tmul_D]
+  simp only [Algebra.Extension.toKaehler, KaehlerDifferential.mapBaseChange_tmul,
+    KaehlerDifferential.map_D, one_smul]
+
+end ArithCoh.Archimedean

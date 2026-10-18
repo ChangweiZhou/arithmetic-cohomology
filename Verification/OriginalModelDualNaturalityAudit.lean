@@ -1,0 +1,8 @@
+import RequestProject.SerreLambda.FiniteModelShiftedDualNaturality
+
+#print axioms ArithCoh.SerreLambda.finiteModelCochainMap_input_coordinates
+#print axioms ArithCoh.SerreLambda.finiteModelCochainMap_output_coordinates
+#print axioms ArithCoh.SerreLambda.finiteModelDualMap_source_coordinates
+#print axioms ArithCoh.SerreLambda.finiteModelDualMap_target_coordinates
+#print axioms ArithCoh.SerreLambda.finiteModelShiftedDualTwoTermIso_naturality
+#print axioms ArithCoh.SerreLambda.finiteModelShiftedDualTwoTermIsoAt_naturality

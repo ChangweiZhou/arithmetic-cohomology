@@ -1,0 +1,5 @@
+import RequestProject.Jorgenson.ForwardSpinCoverPhysicalFourierBasis
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalFourierBasis
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalFourierBasis_apply
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalFourierBasis_inner

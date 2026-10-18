@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.AffineOpenSpecSections
+#print axioms ArithCoh.Archimedean.originalGammaSpec_inv_pullback
+#print axioms ArithCoh.Archimedean.originalOpen_ι_appTop_topIso
+#print axioms ArithCoh.Archimedean.originalRestrict_appTop_topIso
+#print axioms ArithCoh.Archimedean.actualOpenSpecSectionsRingEquiv_pullback

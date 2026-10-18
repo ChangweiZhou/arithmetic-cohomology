@@ -1,5 +1,9 @@
-import RequestProject.ClosedImmersion.AffineQuasicoherent
-import RequestProject.ClosedImmersion.CoherenceDescent
+module
+
+public import RequestProject.ClosedImmersion.AffineQuasicoherent
+public import RequestProject.ClosedImmersion.CoherenceDescent
+
+@[expose] public section
 
 /-! Restriction of actual quasicoherent module sheaves, isolated from unrelated
 power-denominator results. The proof is adapted from

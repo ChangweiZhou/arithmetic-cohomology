@@ -1,6 +1,7 @@
 module
 
-public import Mathlib
+public import Mathlib.CategoryTheory.Sites.SheafCohomology.MayerVietoris
+public import Mathlib.GroupTheory.QuotientGroup.Basic
 
 /-!
 # A general Mayer–Vietoris comparison in degree one (partial T12)

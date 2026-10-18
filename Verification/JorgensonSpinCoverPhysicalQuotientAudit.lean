@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardSpinCoverPhysicalQuotient
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalSecondPeriod_eq_reduced
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalPeriodLattice_mem_iff
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalCoordinatesHom_surjective
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalQuotientHomeomorph
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalDeckCoordinate_eq_halfTurn
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalDeck_twice_mem_lattice

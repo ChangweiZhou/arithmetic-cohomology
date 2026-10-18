@@ -1,0 +1,16 @@
+import RequestProject.Mumford.NodeIntrinsicUnitAdjunction
+
+/-! Focused audit requests; these commands are not verified until Lean compiles them. -/
+#print axioms ArithCoh.Mumford.NodeIntrinsicUnitAdjunction.sinv_mul_s
+#print axioms ArithCoh.Mumford.NodeIntrinsicUnitAdjunction.formsUnit_nodeDf
+#print axioms ArithCoh.Mumford.NodeIntrinsicUnitAdjunction.formsUnit_mem_conormal
+#print axioms ArithCoh.Mumford.NodeIntrinsicUnitAdjunction.conormalUnit_frame
+#print axioms ArithCoh.Mumford.NodeIntrinsicUnitAdjunction.alternatingUnit_frame
+#print axioms ArithCoh.Mumford.NodeIntrinsicUnitAdjunction.alternatingUnit_basisDet
+#print axioms ArithCoh.Mumford.NodeIntrinsicUnitAdjunction.tensorUnit_frame
+#print axioms ArithCoh.Mumford.NodeIntrinsicUnitAdjunction.tensorUnit_tmul
+#print axioms ArithCoh.Mumford.NodeIntrinsicUnitAdjunction.tensorUnit_generator
+#print axioms ArithCoh.Mumford.NodeIntrinsicUnitAdjunction.omegaFramePullback_dual_evaluation
+#print axioms ArithCoh.Mumford.NodeIntrinsicUnitAdjunction.omegaFramePullback_dual_tmul
+#print axioms ArithCoh.Mumford.NodeIntrinsicUnitAdjunction.omegaFramePullback_unique_of_tensor_evaluation
+#print axioms ArithCoh.Mumford.NodeIntrinsicUnitAdjunction.canonicalMap_intrinsic_unit_evaluation

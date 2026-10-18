@@ -3,6 +3,7 @@ module
 public import RequestProject.Archimedean.ChartRealLaplacian
 public import RequestProject.Archimedean.ComplexFibreSmoothScalarLaplacian
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import RequestProject.Archimedean.ComplexFibreSmoothScalarRealPointwise
 
 /-!
 # The actual smooth scalar Laplacian commutes with real projection
@@ -35,42 +36,6 @@ local instance smoothScalarRealPointMeasurableSpace :
     MeasurableSpace (ComplexRationalPoint C σ) := borel (ComplexRationalPoint C σ)
 local instance smoothScalarRealPointBorelSpace :
     BorelSpace (ComplexRationalPoint C σ) := ⟨rfl⟩
-
-/-- Pointwise real projection remains in the original global smooth carrier. -/
-def complexFibreSmoothScalarRealPart
-    (f : complexFibreSmoothScalarSubmodule C σ hSmooth) :
-    complexFibreSmoothScalarSubmodule C σ hSmooth := by
-  letI := complexFibreChartedSpace C σ hSmooth
-  refine ⟨fun p => scalarRealProjection (f.val p), ?_⟩
-  intro p
-  have hf := (contMDiffAt_iff (I := modelWithCornersSelf ℝ ℂ)
-    (I' := modelWithCornersSelf ℝ ℂ)).mp (f.property p)
-  refine (contMDiffAt_iff (I := modelWithCornersSelf ℝ ℂ)
-    (I' := modelWithCornersSelf ℝ ℂ)).mpr
-      ⟨scalarRealProjection.continuous.continuousAt.comp hf.1, ?_⟩
-  have hF : ContDiffWithinAt ℝ ∞ (complexFibreScalarInChart C σ hSmooth f.val p)
-      (Set.range (id : ℂ → ℂ)) ((complexFibreGlobalChartAt C σ hSmooth p) p) := hf.2
-  exact scalarRealProjection.contDiff.comp_contDiffWithinAt hF
-
-@[simp] theorem complexFibreSmoothScalarRealPart_apply
-    (f : complexFibreSmoothScalarSubmodule C σ hSmooth) (p : ComplexRationalPoint C σ) :
-    (complexFibreSmoothScalarRealPart C σ hSmooth f).val p = (f.val p).re := rfl
-
-/-- Reality is pointwise, on the original geometric points. -/
-theorem complexFibreSmoothScalarRealPart_im
-    (f : complexFibreSmoothScalarSubmodule C σ hSmooth) (p : ComplexRationalPoint C σ) :
-    ((complexFibreSmoothScalarRealPart C σ hSmooth f).val p).im = 0 := by
-  simp only [complexFibreSmoothScalarRealPart_apply, Complex.ofReal_im]
-
-theorem complexFibreSmoothScalarRealPart_eq_self
-    (f : complexFibreSmoothScalarSubmodule C σ hSmooth)
-    (hf : ∀ p, (f.val p).im = 0) :
-    complexFibreSmoothScalarRealPart C σ hSmooth f = f := by
-  apply Subtype.ext
-  funext p
-  apply Complex.ext
-  · rfl
-  · simpa only [complexFibreSmoothScalarRealPart_apply, Complex.ofReal_im] using (hf p).symm
 
 /-- Equality of actual chart functions determines an original scalar. -/
 theorem complexFibreSmoothScalar_ext_in_frame_charts

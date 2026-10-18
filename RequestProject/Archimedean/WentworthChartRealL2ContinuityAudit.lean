@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.WentworthChartRealL2Continuity
+#print axioms ArithCoh.Archimedean.WentworthCollar.coeFn_chartPlaneRealL2
+#print axioms ArithCoh.Archimedean.WentworthCollar.chartPlaneRealL2_test_ae
+#print axioms ArithCoh.Archimedean.WentworthCollar.chartTestPlaneReal_contDiff
+#print axioms ArithCoh.Archimedean.WentworthCollar.chartTestPlaneReal_hasCompactSupport
+#print axioms ArithCoh.Archimedean.WentworthCollar.chartTestPlaneReal_dx
+#print axioms ArithCoh.Archimedean.WentworthCollar.chartTestPlaneReal_dy
+#print axioms ArithCoh.Archimedean.WentworthCollar.tendsto_chartPlaneRealL2

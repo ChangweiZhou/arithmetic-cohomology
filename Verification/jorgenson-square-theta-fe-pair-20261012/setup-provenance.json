@@ -1,0 +1,53 @@
+{
+  "audit": "Verification/JorgensonSquareThetaFEPairAudit.lean",
+  "audit_sha256": "b09027bf6b71bcf380b9b3890bbd39f439f416061ccabbb31033d9c3bcaf9a4e",
+  "method": "Genuine Lake setup-file --no-build on the exact ordinary-import audit header after its producer supplied normal artifacts and trace.",
+  "commands": "bash local-tools/run_square_theta_fe_pair_attempt03.sh attempt03\n",
+  "setup_exit": 0,
+  "json_validation_exit": 0,
+  "setup_sha256": "8c451b45e188c562516d23aebb4304a30f496645817c056f4f2f67c02a47c0dc",
+  "setup_bytes": 1546797,
+  "setup_top_level_keys": [
+    "dynlibs",
+    "importArts",
+    "isModule",
+    "name",
+    "options",
+    "plugins"
+  ],
+  "bounded_audit_exit": 0,
+  "terminal": {
+    "captured_utc": "2026-10-12T13:38:00.722126+00:00",
+    "session": 6519,
+    "build_exit": 0,
+    "source_and_config_unchanged": true,
+    "source_checks": {
+      "RequestProject/Jorgenson/ForwardFiniteGaussianPoisson.lean": true,
+      "RequestProject/Jorgenson/ForwardFiniteLatticeGaussian.lean": true,
+      "RequestProject/Jorgenson/ForwardJacobiSeries.lean": true,
+      "RequestProject/Jorgenson/ForwardSquareGaussianExpansion.lean": true,
+      "RequestProject/Jorgenson/ForwardSquareThetaFEPair.lean": true,
+      "RequestProject/Jorgenson/ForwardThetaGaussian.lean": true,
+      "RequestProject/Jorgenson/ForwardThetaSchur.lean": true,
+      "Verification/JorgensonSquareThetaFEPairAudit.lean": true,
+      "lakefile.toml": true,
+      "lake-manifest.json": true,
+      "lean-toolchain": true
+    },
+    "bounded_compiler_invocations": 2,
+    "passed_sources": [
+      "/workspace/shared/jorgenson-recovery-20261012T0222/RequestProject/Jorgenson/ForwardSquareThetaFEPair.lean",
+      "/workspace/shared/jorgenson-recovery-20261012T0222/Verification/JorgensonSquareThetaFEPairAudit.lean"
+    ],
+    "failed_sources": [],
+    "bundle_interval_start": "2026-10-12T13:36:35.180058+00:00",
+    "bundle_interval_end": "2026-10-12T13:37:13.622740+00:00",
+    "audit_exit": 0
+  },
+  "reused_actual_producer": null,
+  "producer_no_build_preflight": {
+    "source_sha256": "5e372c58461cc4b74a7469d246a22a72484ce52cc540054a12c211784834ba0f",
+    "header_sha256": "ea453c408fe995bb81b3a10095cc006af5b0c2efb8a739c351117d4402264064",
+    "setup_sha256": "a88e0012db8b0461b3b4b292dfd8ff1f1667f8e422b5acb8b9aa6ee18ac53ccc"
+  }
+}

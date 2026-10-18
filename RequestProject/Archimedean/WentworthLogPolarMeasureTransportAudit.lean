@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.WentworthLogPolarMeasureTransport
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPolar_map_weighted_volume
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPolar_quasiMeasurePreserving
+#print axioms ArithCoh.Archimedean.WentworthCollar.logPullback_ae_eq
+
+#print axioms ArithCoh.Archimedean.WentworthCollar.integrableOn_image_logPolar_iff

@@ -83,7 +83,7 @@ theorem arithmeticDivisorExceptionalSeries_le_cover
         Real.exp (-(s / μ) * coverHeight (lift E)) := by
     rw [hProjection E]
     congr 1
-    field_simp [ne_of_gt hμ] <;> ring
+    field_simp [ne_of_gt hμ]
   have hsum : Summable (fun E : {D : BaseDiv // exceptional D} =>
       Real.exp (-s * baseHeight E.val)) := by
     have hcomp : Summable (fun E : {D : BaseDiv // exceptional D} =>

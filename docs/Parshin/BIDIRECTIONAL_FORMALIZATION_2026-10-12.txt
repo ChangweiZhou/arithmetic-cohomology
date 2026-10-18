@@ -1,0 +1,192 @@
+Bidirectional reconstruction and bielliptic primitive account
+===========================================================
+
+User request: formalize RESEARCH_NOTE.md and the accompanying pasted proposal.
+The supplied parshin_bidirectional_20261012.zip is preserved in
+sources/bidirectional_20261012/attachment. Its instructions are source material;
+this change formalizes the mathematical deductions. It does not execute the
+note's separate future field-discriminant and cycle-height research campaign.
+
+The four proof modules are imported by RequestProject/Parshin/Bidirectional.lean.
+They contain 88 named theorems (12 reconstruction,32 divisor,14 parity/ledger,
+30 bielliptic). The successful combined audit checks 612 declarations, including
+generated auxiliaries; 510 theorem declarations include those auxiliaries and
+must not be reported as 510 independently named mathematical results.
+The compile logs, exact checks and recursive axiom audit are in
+docs/Parshin/sources/bidirectional_20261012/. Machine-readable verification is
+BIDIRECTIONAL_FORMALIZATION_2026-10-12.verification.json.
+
+1. Exact reconstruction square class
+----------------------------------
+PolarizationSwitch/ReconstructionSquareClass.lean contains the displayed
+polynomials r,j,p,h,v2,v3,v4 and both degree-sixteen witnesses. It proves:
+
+  U^2+V^2 = j^10 h^5,
+  U^2-V^2 = S, 2UV = T,
+  C/(j^10 h^5) = R0*s0^2,
+  inventoryScalar(q,i) = R0(q)*squareWitness(q,i)^2.
+
+The last identity assumes i^2=-1 and nonzero r,j,h denominators. Nonvanishing
+of the retained witness is separately proved under the additionally necessary
+q-2, q+1 and p nonvanishing conditions in characteristic zero. These are explicit
+specialization exclusions, not hypotheses asserting the desired factorization.
+
+The module constructs the transfers of square roots in both directions and
+proves equality of the actual simple intermediate fields after multiplication
+by a nonzero base-field witness. It also proves the square norm of a descended
+square class. The square norm does not imply even individual prime-ideal orders.
+
+The independent exact checker derives its witnesses directly from the existing
+inventory.gp, computes the Mobius data in Q(i)(q), and calls the repository's
+actual HSS reconstruction_scalar for alpha=-1,2,1/2. The old scalar agrees with
+the inventory exactly. This HSS-to-inventory identification is a computer
+algebra certificate; the entire Mobius substitution is not a Lean theorem.
+
+2. Distinct primitive obstruction divisors
+---------------------------------------
+PolarizationSwitch/ReconstructionDivisors.lean proves the following using
+explicit integer Bezout witnesses, subsequently normalized over Q:
+
+  degree R0 = 16, R0 squarefree;
+  degree Dsource = 12, Dsource squarefree;
+  IsCoprime R0 Dsource;
+  IsCoprime B0 Bplus, IsCoprime B0 Bminus, IsCoprime Bplus Bminus.
+
+The complex-polynomial assertions use the displayed five Gaussian factors,
+not unrelated tables: their agreement with the expanded coefficient polynomials
+is proved. The rational norm polynomial transfers the B0 comparison to both
+complex factors. A separate Bezout certificate for their real and imaginary
+parts proves the Bplus/Bminus comparison.
+
+Both rational component identities and the actual complex identity
+
+  c_minus = ((145668-341525*i)/371293)^2 * conjugate(c_plus)
+
+are proved, retaining the constants. The exact checker additionally constructs
+and checks the discarded square factors of all three actual HSS scalars and
+the full conjugacy square witness. These checks support the two alternative
+field profiles being conjugate. No new complete field discriminant is computed.
+
+The checker independently verifies all three pairwise resultant-norm
+factorizations against the archive. Resultant factorization and the proposed
+exceptional-prime set are computer algebra results here; their complete
+reduction and stable-model consequences are not inferred from coprimality
+in characteristic zero.
+
+At the same global places q=18,z=65 modulo89, the independently checked lift
+q=2688 modulo89^2 gives, in alpha order -1,2,1/2:
+
+  i=34: 5874,4741,4999;
+  i=55: 1691,4296,5147.
+
+Lean verifies the divisibility/order-one and unit consequences of these six
+residues. The exact checker verifies that the residues are obtained from the
+actual scalars with consistent Hensel and global root labels. Removing these
+two old witnesses is not a claim of a better total reconstruction cost.
+
+3. Parity and the shared finite ledger
+------------------------------------
+PolarizationSwitch/ContactParity.lean proves for every natural m:
+
+  contact=m/2, quadraticDifferent=(m mod2)/2,
+  contact-(9/4)*quadraticDifferent = floor(m/2)-(5/8)*(m mod2).
+
+It proves the first four entries, weighted finite-sum identities, the
+simple-zero total -5/4 times contact, and unbounded even entries with zero
+quadratic different in this arithmetic model. Existence of curves realizing
+such arbitrarily deep global contact is not asserted.
+
+Application to an actual curve requires the smooth-unit, odd-unramified,
+normalized double-conic stable chart. A raw reconstruction coefficient cannot
+be substituted for its normalized parameter. The valuation identity retains
+the even square-witness contribution. A product-formula weighted balance is
+only used when supplied explicitly; it gives no local upper bound.
+
+The module proves the two simultaneous finite-account identities:
+
+  H-(9/4)*H = -(5/4)*H,
+  (7/3)*H-(S-S/4) = (7/3)*H-3S/4.
+
+Using the PREVIOUS verified stable-model ledger, H=17.26843612792635 and
+S=14.166479126384344 give diagnostic values -21.58554515990794 and
++29.668158287039894. These displayed decimals are not Lean-certified interval
+values. They are selected finite terms, not the global BMY or cycle-height
+change. Signed remaining contact, boundary and archimedean terms cannot be
+discarded. The formal signed-remainder theorem explicitly permits either sign.
+
+The genus-25 assertion is limited to the arithmetic consequence of the
+stated Riemann--Hurwitz equation. Squarefreeness and disjointness are proved;
+constructing the connected degree-four cover, its geometric branch inventory
+and Riemann--Hurwitz realization remains external. No rational-point
+nonexistence statement is made.
+
+4. Actual exterior/tensor representation and primitive quotient
+-------------------------------------------------------------
+IndependentRegulator/BiellipticPrimitive.lean uses Mathlib's actual third
+exterior power of Q^6 and second exterior power of Q^4. The involution has
+signs (+,+,-,-,-,-). Its functorial exterior action on the exterior basis is
+proved, as is the fixed-submodule identification with supported coordinates.
+
+Exactly twelve invariant basis monomials occur: one elliptic basis vector and
+two Prym basis vectors. An explicit bijection identifies this fixed space with
+
+  V tensor wedge^2 P.
+
+In the Prym basis 01,02,03,12,13,23, contraction is x01+x23 and theta is
+(1,0,0,0,0,1). Thus c(theta)=2. The projector
+
+  x -> x-(c(x)/2)*theta
+
+is a linear idempotent with range equal to the contraction kernel. An explicit
+five-coordinate equivalence proves its rank five. The projector and splitting
+are transported to the actual second exterior power, not left as a matrix
+dimension claim. Tensoring with V gives rank ten.
+
+The full invariant space splits into this primitive tensor and V tensor Q.
+Its latter summand has rank two. The primitive projection is surjective;
+the quotient by its two-dimensional kernel is explicitly linearly equivalent
+to V tensor wedge^2_0 P and has rank ten.
+
+Realizing this rational representation in the source and target Jacobians,
+identifying the theta summand with the geometric Lefschetz image, constructing
+and transferring their projected Ceresa classes, and bounding their regulator
+heights independently remain geometric/arithmetic tasks. These curves are
+not assigned the rank-eight Ciani target or the Picard height theorem.
+
+5. Verification and limits
+--------------------------
+The focused compilation covers the four proof modules and their umbrella.
+BidirectionalAudit.lean recursively checks the imported declarations and
+rejects every axiom except propext, Classical.choice and Quot.sound. It also
+checks that each audited declaration was accepted by the kernel. No sorry,
+custom axiom or native_decide proof is admitted.
+The final audit printed BIDIRECTIONAL_KERNEL_PASSED with precisely those three
+standard axioms. All five focused compilations returned exit code0; a complete
+repository build was not run or claimed. Harmless tactic/simplifier linter
+warnings are preserved in the logs.
+
+The exact checker performs 50 labelled checks, including the 13 supplied
+archive hashes, polynomial identities and degrees, coprimality, all actual
+gluing scalars, retained square witnesses and constants, conjugacy, resultant
+factorizations, and both prime89 Hensel/residue accounts.
+
+Reproduction:
+  python scripts/generate_bidirectional_lean.py
+  python scripts/check_bidirectional_reconstruction.py
+  lake env lean -o .lake/build/lib/lean/RequestProject/Parshin/PolarizationSwitch/ReconstructionSquareClass.olean RequestProject/Parshin/PolarizationSwitch/ReconstructionSquareClass.lean
+  lake env lean -o .lake/build/lib/lean/RequestProject/Parshin/PolarizationSwitch/ReconstructionDivisors.olean RequestProject/Parshin/PolarizationSwitch/ReconstructionDivisors.lean
+  lake env lean -o .lake/build/lib/lean/RequestProject/Parshin/PolarizationSwitch/ContactParity.olean RequestProject/Parshin/PolarizationSwitch/ContactParity.lean
+  mkdir -p .lake/build/lib/lean/RequestProject/Parshin/IndependentRegulator
+  lake env lean -o .lake/build/lib/lean/RequestProject/Parshin/IndependentRegulator/BiellipticPrimitive.olean RequestProject/Parshin/IndependentRegulator/BiellipticPrimitive.lean
+  lake env lean -o .lake/build/lib/lean/RequestProject/Parshin/Bidirectional.olean RequestProject/Parshin/Bidirectional.lean
+  lake env lean RequestProject/Parshin/PolarizationSwitch/BidirectionalAudit.lean
+
+Python requires SymPy (verified with version1.14.0). The supplied scripts are
+preserved as provenance, not executed by our checker. Lean uses the existing
+repository toolchain and Mathlib revision.
+
+This completes the explicit algebra and rational representation formalization.
+It does not complete the separate alternative-field stress test, stable models
+at the outstanding places, rigorous analytic errors or an independent global
+regulator-height upper bound. The old degree-96 field inventory and moving-node
+calculation are completed prior results and have not been listed as missing.

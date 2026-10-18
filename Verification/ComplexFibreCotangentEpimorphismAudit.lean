@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreCotangentEpimorphism
+
+#print axioms ArithCoh.Archimedean.closedImmersionKaehlerProjection_locallySurjective
+#print axioms ArithCoh.Archimedean.closedImmersionKaehlerProjection_epi
+#print axioms ArithCoh.Archimedean.complexFibreCotangentProjection_epi

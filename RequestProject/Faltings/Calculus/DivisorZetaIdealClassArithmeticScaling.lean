@@ -27,9 +27,8 @@ set_option autoImplicit false
 noncomputable section
 
 open Filter Topology
-open scoped Topology
+open scoped Topology NumberField
 
-open NumberField
 namespace ArithCoh.Faltings.Calculus
 
 variable (K : Type*) [Field K] [NumberField K]

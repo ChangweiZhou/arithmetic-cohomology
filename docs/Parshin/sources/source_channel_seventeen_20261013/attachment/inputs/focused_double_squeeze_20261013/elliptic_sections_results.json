@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "exact_checks": 38,
+  "checks": [
+    "explicit R1 on actual RM twist",
+    "explicit R2 on actual RM twist",
+    "elliptic quotient 1 literal equation",
+    "elliptic quotient 1 differential",
+    "elliptic quotient 2 literal equation",
+    "elliptic quotient 2 differential",
+    "elliptic quotient 3 literal equation",
+    "elliptic quotient 3 differential",
+    "R1 exact descent X coordinate",
+    "R1 exact descent Y coordinate",
+    "R2 exact descent X coordinate",
+    "R2 exact descent Y coordinate",
+    "three quotient differentials linearly independent",
+    "genus-three cover squarefree",
+    "genus-three cover degree seven",
+    "source double cover degree five squarefree",
+    "RM double cover has two distinct branch points",
+    "branch divisors disjoint",
+    "biquadratic cover RH genus five",
+    "E9 good at five",
+    "Eminus48 good at five",
+    "different Frobenius traces at five",
+    "coprime height coordinates 22",
+    "R1 fixed-elliptic x-map degree two",
+    "coprime height coordinates 24",
+    "R2 fixed-elliptic x-map degree six",
+    "coprime height coordinates 26",
+    "source height map degree three",
+    "coprime height coordinates 28",
+    "sum x-map degree eight",
+    "coprime height coordinates 30",
+    "difference x-map degree eight",
+    "actual denominator has order one at seventeen",
+    "cubic branch derivative unit",
+    "RM twist good on z-zero branch",
+    "translated X formula",
+    "translated Y/k formula",
+    "formal parameter valuation one"
+  ],
+  "source_function_field": "Q(z,k), k^2=-z(z^2+144)/(z^2+16)",
+  "RM_twist": "Y^2=X^3+81(z^2-48)^2 X",
+  "R1": [
+    "-144*z",
+    "k*(108*z**2 + 1728)"
+  ],
+  "R2": [
+    "-9216*z**3/(z**2 + 48)**2",
+    "-864*k*z*(z**2 + 16)*(z**4 - 32*z**2 + 2304)/(z**2 + 48)**3"
+  ],
+  "hyperelliptic_character_curve": "-3*z*(z**2 - 48)*(z**2 + 16)*(z**2 + 144)",
+  "quotient_maps": [
+    {
+      "x": "-48*z/(z**2 - 48)",
+      "y_coefficient": "12/(z**2 - 48)**2",
+      "elliptic_a4": 9
+    },
+    {
+      "x": "-3072*z**3/((z**2 - 48)*(z**2 + 48)**2)",
+      "y_coefficient": "-96*z*(z**4 - 32*z**2 + 2304)/((z**2 - 48)**2*(z**2 + 48)**3)",
+      "elliptic_a4": 9
+    },
+    {
+      "x": "-z*(z**2 + 144)/(3*(z**2 + 16))",
+      "y_coefficient": "(z**2 - 48)/(9*(z**2 + 16)**2)",
+      "elliptic_a4": -48
+    }
+  ],
+  "differential_matrix": "Matrix([[96, 0, 2], [0, -48, 0], [72, 0, -3/2]])",
+  "differential_determinant": "13824",
+  "arithmetic_specialization": "R1 is non-torsion by the good 17-adic formal-group argument in the note",
+  "rational_MW_span": "R1,R2 span the rationalized Mordell-Weil group over Q(z,k), by the geometric argument in the note",
+  "cycle_identification": "NOT established: neither Q_e(source) nor Q_e(target) is identified with R1, R2, or a combination",
+  "not_certified_by_script": [
+    "Chow correspondences",
+    "geometric Picard/Prym-map descent",
+    "height pairing with the actual Ceresa cycle",
+    "BMY bound",
+    "Lean verification"
+  ]
+}

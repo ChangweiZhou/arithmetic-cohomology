@@ -124,20 +124,16 @@ theorem nonzeroLatticeThetaReal_exponential_tail :
     have ha : 0 < Real.pi*t := mul_pos Real.pi_pos htpos
     have hh := (class_gaussian_summable_on_discrete_ZLattice
       L (Real.pi*t) ha).subtype (fun v : L => v ≠ 0)
-    have heq : (fun v : {v:L // v ≠ 0} =>
-        Real.exp (-Real.pi*t*‖v.val‖^2)) =
-        (fun v : {v:L // v ≠ 0} =>
-          Real.exp (-(Real.pi*t)*‖v.val‖^2)) := by
-      funext v
-      congr 1
-      ring
-    rw [heq]
-    exact hh
+    convert hh using 1
+    funext v
+    simp only [Function.comp_apply]
+    congr 1
+    ring
   have hBase : Summable (fun v : {v:L // v ≠ 0} =>
       Real.exp (-Real.pi*‖v.val‖^2)) := by
     have hh := (class_gaussian_summable_on_discrete_ZLattice
       L Real.pi Real.pi_pos).subtype (fun v : L => v ≠ 0)
-    simpa only [Function.comp_def] using hh
+    convert hh using 1
   let C : ℝ := Real.exp (-Real.pi*m^2*(t-1))
   have hMajor : Summable (fun v : {v:L // v ≠ 0} =>
       C*Real.exp (-Real.pi*‖v.val‖^2)) :=
@@ -149,7 +145,11 @@ theorem nonzeroLatticeThetaReal_exponential_tail :
       m t hm ht hMin v
   have hGlobal := hSeries.tsum_le_tsum hTerm hMajor
   unfold nonzeroLatticeThetaReal
-  rw [tsum_mul_left] at hGlobal
-  simpa only [C, mul_one] using hGlobal.trans_eq (mul_comm C _)
+  rw [show (∑' v : {v:L // v ≠ 0}, Real.exp (-Real.pi*1*‖v.val‖^2)) =
+      ∑' v : {v:L // v ≠ 0}, Real.exp (-Real.pi*‖v.val‖^2) by simp,
+    ← tsum_mul_right]
+  refine le_of_eq_of_le ?_ (le_of_le_of_eq hGlobal ?_)
+  · congr 1
+  · congr 1; funext v; ring
 
 end ArithCoh.Faltings.Calculus

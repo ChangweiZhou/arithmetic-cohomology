@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.ComplexFibreOriginalRealTraceFourierSpanCore
+
+#print axioms ArithCoh.Archimedean.diskMode_contDiff_infty
+#print axioms ArithCoh.Archimedean.complexFibreRealFourierPlaneDatum_contDiff
+#print axioms ArithCoh.Archimedean.complexFibreRealFourierSmoothScalar
+#print axioms ArithCoh.Archimedean.complexFibreRealFourierSmoothScalar_realCircleTrace_eq
+#print axioms ArithCoh.Archimedean.complexFibreOriginalRealTrace_modePart_mem_complexSpan
+#print axioms ArithCoh.Archimedean.complexFibreOriginalRealTrace_mode_mem_complexSpan
+#print axioms ArithCoh.Archimedean.complexFibreOriginalRealTrace_complexSpan_dense

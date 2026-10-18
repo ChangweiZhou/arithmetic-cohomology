@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNRelationSymmetry
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarRealCircleTraceAt_realPart
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRelation_mixed_symm

@@ -1,0 +1,19 @@
+import RequestProject.Mumford.PlaneSeparateAdjunctionTransport
+
+/-!
+Focused kernel/axiom audit requests. UNEXECUTED until Lean 4.28 + Mathlib
+compile the module. These print directives are not proof receipts.
+-/
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTransport.rescaledRegular
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTransport.formsTransport
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTransport.formsTransport_repr
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTransport.determinantTransport
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTransport.determinantTransport_frame
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTransport.determinantTransport_wedge
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTransport.conormalTransport
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTransport.conormalTransport_frame
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTransport.conormalTransport_equationClass
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTransport.normalTransport
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTransport.normalTransport_frame
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTransport.normalTransport_evaluation
+#print axioms ArithCoh.Mumford.PlaneSeparateAdjunctionTransport.adjunctionTransport_tmul

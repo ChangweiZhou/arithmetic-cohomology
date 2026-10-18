@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreScalarFormPairing
+
+#print axioms ArithCoh.Archimedean.complexFibreLineOneL2ToHilbert_denseRange
+#print axioms ArithCoh.Archimedean.complexFibreLineOneL2ToHilbert_inner
+#print axioms ArithCoh.Archimedean.complexFibreSmoothFormToL2_norm_sq
+#print axioms ArithCoh.Archimedean.complexFibreSmoothFormToL2_dbar_norm_sq
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedScalarFormPairing_eq_unitForm
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedScalarFormPairing_eq_unitInner

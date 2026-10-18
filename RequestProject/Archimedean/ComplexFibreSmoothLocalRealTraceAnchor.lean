@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 The LOCAL restricted area mass appears, not the full global L² mass.
 This is the genuinely useful form for an original disk-vanishing
-Dirichlet variation. The second term is (SheafOfModules.unit C.X.ringCatSheaf)(b-a) times the actual global
+Dirichlet variation. The second term is O(b-a) times the actual global
 dbar energy. In the eventual completed-graph argument, shrinking an
 interior annulus while using local L² convergence should force the
 boundary trace of a disk-vanishing variation to zero.
@@ -33,24 +33,23 @@ open WentworthCollar
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local instance smoothLocalRealAnchorTopology :
     TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
 
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth O)
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth O)
 
 /-- This is the real, LOCAL, original-geometry collar trace inequality.
 The area contribution is supported inside the SAME disk of radius exp b
 whose boundary trace is being evaluated; its geometry-dependent
 strictly positive multiplier m is chosen before f and a,c. -/
 theorem exists_complexFibreSmoothLocalRealTraceAnchor
-    (P : ComplexFibreFiniteFramePartition C σ hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
-    (A : ComplexFibreSmoothAreaDensity C σ hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
-    (j : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf))
+    (j : ComplexFibreLineFrameChartIndex C σ O)
     (b : ℝ)
     (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
-      (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).target) :
+      (complexFibreLineFrameChart C σ hSmooth O j).target) :
     ∃ m : ℝ, 0 < m ∧
       ∀ (a c : ℝ), a < c → c < b →
       ∀ f : complexFibreSmoothScalarSubmodule C σ hSmooth,
@@ -59,10 +58,10 @@ theorem exists_complexFibreSmoothLocalRealTraceAnchor
             C σ hSmooth j b hBj f‖ ^ 2 ≤
           2 * (2 * Real.pi)⁻¹ *
             (∫ p in
-              (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).symm ''
+              (complexFibreLineFrameChart C σ hSmooth O j).symm ''
                 Metric.closedBall (0 : ℂ) (Real.exp b),
               (f.val p).re ^ 2
-                ∂complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A) +
+                ∂complexFibreGlobalAreaMeasure C σ hSmooth O P A) +
           m * (Real.exp (2 * a) * (c - a)) *
             (8 * (2 * Real.pi)⁻¹ * (b - a) *
               complexFibreScalarDbarEnergy C σ hSmooth P f) := by
@@ -76,10 +75,10 @@ theorem exists_complexFibreSmoothLocalRealTraceAnchor
   have hu : ContDiff ℝ 2 u :=
     complexFibreScalarRealDiskField_smooth C σ hSmooth r j b hBj
   let L : ℝ := ∫ p in
-      (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).symm ''
+      (complexFibreLineFrameChart C σ hSmooth O j).symm ''
         Metric.closedBall (0 : ℂ) (Real.exp b),
       (f.val p).re ^ 2
-        ∂complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A
+        ∂complexFibreGlobalAreaMeasure C σ hSmooth O P A
   let V : ℝ := ∫ z in roundAnnulus a c, (u z) ^ 2
   let E : ℝ := ∫ z in roundAnnulus a b, energy u z
   let D : ℝ := complexFibreScalarDbarEnergy C σ hSmooth P f
@@ -108,11 +107,7 @@ theorem exists_complexFibreSmoothLocalRealTraceAnchor
       Real.exp (2 * a) * ((c - a) *
         (2 * (2 * Real.pi)⁻¹ * ((b - a) *
           (∫ z in roundAnnulus a b, energy u z)))) at h
-    change (Real.exp (2 * a) * (c - a)) * ‖roundDiskTrace u hu b‖ ^ 2 ≤
-      (2 * (2 * Real.pi)⁻¹) * (∫ z in roundAnnulus a c, (u z) ^ 2) +
-      (Real.exp (2 * a) * (c - a)) *
-        ((2 * (2 * Real.pi)⁻¹) * (b - a)) *
-          (∫ z in roundAnnulus a b, energy u z)
+    change k * T ≤ α * V + k * β * E
     convert h using 1 <;> ring
   have hScaled := mul_le_mul_of_nonneg_left hAnchor hm.le
   have hRight :

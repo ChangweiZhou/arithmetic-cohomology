@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibreSmoothLocalRealTraceAnchor
+
+#print axioms ArithCoh.Archimedean.exists_complexFibreSmoothLocalRealTraceAnchor

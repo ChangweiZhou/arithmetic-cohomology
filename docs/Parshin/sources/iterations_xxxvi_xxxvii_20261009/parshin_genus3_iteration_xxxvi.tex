@@ -1,0 +1,326 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Parshin / genus 3 --- Iteration XXXVI}\fancyhead[R]{\small Research audit, 9 October 2026}\fancyfoot[C]{\thepage}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem{problem}[proposition]{Problem}
+\newcommand{\Dfin}{\Delta_{\mathrm{fin}}}
+\newcommand{\redcost}{\mathfrak r}
+\newcommand{\absdelta}{\delta_{\mathrm{abs}}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\Mbar}{\overline{\mathcal M}_{3}}
+\title{\textbf{From Mumford--Noether to a Conductor-Sensitive Witness}\\[2mm]
+\large An independent audit of the arithmetic cohomology and Parshin programs\\[2mm]
+\normalsize Iteration XXXVI --- research note, source boundaries, and precise proof gates}
+\author{Research analysis for the arithmetic-cohomology project}
+\date{9 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We examine a read-only research assessment of the private repository
+\href{https://github.com/ChangweiZhou/arithmetic-cohomology}{arithmetic-cohomology}.
+The main correction is that the multipoint-evaluation condition
+$\beta_g<1/12$, while sufficient for a \emph{full-multiplicity}
+Bogomolov--Miyaoka--Yau-type bound, does not yield Parshin's more demanding
+reduced bad-fibre/conductor budget.  We derive the correct net-witness
+criterion $12\mathcal E-\Delta_{\rm fin}$, prove directly that the diagonal
+of the nodal self-product is non-Cartier, and identify a separate
+characteristic-two obstruction to the symmetric-square route.  Genus-three
+moduli relations supply an independent screening criterion for prospective
+stress-test families.  None of these statements is advertised as a proof of
+arithmetic BMY, nor as a Lean formalization of the missing geometric maps.
+\end{abstract}
+
+\section{Evidence and the exact objective}
+
+\textbf{Source hierarchy.} The controlling repository evidence is
+\href{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/main/docs/Parshin/README.md}{Parshin README},
+\href{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/main/docs/Parshin/sources/Parshin_BMY_multipoint_iteration_20261004.tex}{the original multipoint-evaluation draft},
+\href{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/main/docs/DRR_MUMFORD_NOETHER_BRIDGE_2026-10-08.txt}{the powered Noether bridge}, and the recent
+\href{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/codex/parshin-ramification/docs/DRR_MUMFORD_GEOMETRIC_PRODUCT_2026-10-09.txt}{geometric-product audit}.
+At the readout, \texttt{main} was at \texttt{f1df98525e8} and
+\texttt{codex/parshin-ramification} at \texttt{19f7d4043d2}.
+The quoted counts of files/tranches/days in the outside assessment are
+\emph{planning estimates}, not independently measured theorem completion.
+
+Fix a smooth geometrically connected genus-$g\ge2$ curve $C/K$ and
+normalize all arithmetic terms by $[K:\mathbb Q]$.  Write
+\begin{align}
+ e&=\widehat{\deg}\,\overline\omega^{\,2}/[K:\mathbb Q],
+ &h_F&=\widehat{\deg}\,\overline{\det f_*\omega}/[K:\mathbb Q],\\
+ \Dfin&=\frac1{[K:\mathbb Q]}\sum_{v\nmid\infty}\delta_v\log Nv,
+ &\redcost&=\frac1{[K:\mathbb Q]}\sum_{v\text{ geometrically bad}}\log Nv,\\
+ \delta_F&=\frac1{[K:\mathbb Q]}\sum_\sigma\delta_F(C_\sigma),
+ &\absdelta&=\frac1{[K:\mathbb Q]}\sum_\sigma|\delta_F(C_\sigma)|.
+\end{align}
+Here $\delta_v$ denotes the \emph{full} semistable discriminant multiplicity
+(sum of thicknesses); $\redcost$ is only a simplified reduced-support proxy.
+Neither is automatically the exact Artin conductor or Parshin's contracted-node
+cost.  Residue-field splitting, possible field extension, and base
+normalization matter.  We write $d(K)=\log|D_K|/[K:\mathbb Q]$.
+
+The draft freezes the numerical Noether normalization
+\begin{equation}\label{eq:noether}
+ 12h_F=e+\Dfin+\delta_F-4g\log(2\pi).
+\end{equation}
+This is a classical input in the paper, not a theorem constructed from
+actual arithmetic models by the current Lean code.  A ``delta'' defined
+as the norm \emph{defect} would make a version of this identity automatic,
+but identification with \emph{Faltings'} $\delta_F$ is an additional
+geometric/analytic theorem, indispensable for Wilms-type inequalities.
+
+\section{What the witness estimate does and does not imply}
+
+A legitimate multipoint witness consists of one global finite cover,
+evaluation points, and compatible analytic discs.  The draft defines
+\begin{equation}\label{eq:E}
+ \mathcal E(\pi,\mathbf P,\mathbf r)
+  =\sum_{j=1}^{g}D_j-I(\mathbf P)+R_\infty,
+\end{equation}
+where $I$ is the \emph{actual} integral evaluation cokernel length and
+$R_\infty$ the combined logarithmic inverse-disc-radius cost.  Its
+determinant comparison gives
+\begin{equation}\label{eq:witness}
+ h_F\le \mathcal E-\frac g2\log\pi,
+ \qquad
+ e\le12\mathcal E-\Dfin-\delta_F+c_g,
+ \quad c_g=4g\log2-2g\log\pi.
+\end{equation}
+The same evaluation points are used at all places; archimedean
+minimization separately at each embedding is not admissible.
+
+\begin{proposition}[Strict absorption is a thick-discriminant statement]\label{prop:thick}
+Suppose, uniformly in $C/K$, one can choose a legal witness with
+\[
+ \mathcal E\le\beta_g e+a_g\Dfin+b_g\absdelta
+                      +c_g'd(K)+d_g', \qquad \beta_g<1/12.
+\]
+Then the resulting bound for $e$ involves the \emph{full} $\Dfin$,
+not the reduced cost $\redcost$, unless a further independent
+comparison is supplied.
+\end{proposition}
+\begin{proof}
+Substitution into \eqref{eq:witness}, and
+$-\delta_F\le\absdelta$, gives
+\[
+ (1-12\beta_g)e\le(12a_g-1)\Dfin
+  +(12b_g+1)\absdelta+12c_g'd(K)+12d_g'+c_g.
+\]
+Since $1-12\beta_g>0$, division yields the claim.  No inequality
+relating $\Dfin$ to $\redcost$ has been used.\qedhere
+\end{proof}
+
+\begin{proposition}[A conductor-sensitive witness criterion]\label{prop:reduced}
+Assume each curve has a legal witness for which
+\begin{equation}\label{eq:netwitness}
+ \boxed{\quad12\mathcal E-\Dfin
+  \le A\redcost+(B-1)\absdelta+C\,d(K)+D.\quad}
+\end{equation}
+Then
+\begin{equation}\label{eq:conductor}
+ e\le A\redcost+B\absdelta+C\,d(K)+D+c_g.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply \eqref{eq:witness}, then
+$-\delta_F\le\absdelta$.\qedhere
+\end{proof}
+
+\textbf{This is a target, not a solution.}  In fact
+\eqref{eq:witness} rearranges to
+\[
+ 12\mathcal E-\Dfin\ge e+\delta_F-c_g.
+\]
+Therefore \eqref{eq:netwitness} is already a global arithmetic
+inequality of BMY strength.  Its merit is diagnostic: the correct witness
+objective is the \emph{correlated} combination
+$12\mathcal E-\Dfin$, not the evaluation cost alone, a raw determinant
+or a local minimum independently selected at each place.
+
+\begin{remark}[Distinct outputs of the program]
+\begin{enumerate}[leftmargin=1.6em]
+\item Numerical Noether for \emph{Faltings'} $\delta_F$ is a standard theorem
+and a separate formalization project.
+\item Proposition \ref{prop:thick} gives a conditional \emph{full multiplicity}
+BMY upper bound, still lacking the witness theorem.
+\item Proposition \ref{prop:reduced} is a stronger \emph{conductor-sensitive}
+criterion; replacing thicknesses with radical costs is a separate Diophantine
+step.  Neither route asserts the full original Parshin statement.
+\end{enumerate}
+\end{remark}
+
+\section{The geometric obstruction at \texorpdfstring{node $\times$ node}{node times node}}
+
+The latest Codex modules now construct actual product Cech maps, flat tensor
+comparisons and localized diagonal-conormal transformations.  Their formal
+Mumford isomorphism nevertheless still lacks the singular-fibre boundary.
+The following calculation explains why this is not a routine last line.
+
+\begin{lemma}[The nodal self-product diagonal is not Cartier]
+Let $k$ be a field, let $S=\Spec k[[t]]$, and use the regular semistable
+node $X=\Spec k[[t,x,y]]/(xy-t)$.  At the pair of nodes,
+the completed local ring of $X\times_S X$ is
+\[
+ A=k[[x,y,u,v]]/(xy-uv).
+\]
+The diagonal is cut out by $I=(x-u,y-v)$.  It is a height-one
+Weil divisor but is \emph{not} Cartier at the origin.
+\end{lemma}
+\begin{proof}
+Eliminate $t$ from $xy=t$ and $uv=t$.  Then
+$A/I\simeq k[[x,y]]$ has dimension two, while $A$ has dimension
+three, so the prime ideal $I$ has height one.
+At the maximal ideal $\mathfrak m=(x,y,u,v)$, both generators of $I$
+have independent nonzero linear terms in $\mathfrak m/\mathfrak m^2$.
+Because $\mathfrak m I\subset\mathfrak m^2$, they remain independent
+in $I/\mathfrak m I$.  Hence the minimal number of generators of the
+localized ideal $I_{\mathfrak m}$ is two.  An effective Cartier divisor
+has locally principal ideal, which is impossible here.\qedhere
+\end{proof}
+
+For a thicker node $xy=t^m$, the total-space singularity and product
+comparison are even less trivial.  A construction based on the symmetric
+square, its diagonal and a surface fourth difference must specify how it
+modifies the self-product near this codimension-one non-Cartier locus, and
+then compute the localized determinant/discriminant correction.  A
+formal determinant identity on smooth fibres alone does not supply it.
+
+\begin{lemma}[Characteristic-two splitting obstruction]
+Let $k$ have characteristic two and $V=k^2$.  On the span of
+$e_1\otimes e_2,e_2\otimes e_1$, let $\tau$ exchange the two tensors.
+Then $\tau\ne1$, but $(\tau-1)^2=0$.  Thus the usual integral
+splitting by $(1\pm\tau)/2$ is unavailable.
+\end{lemma}
+\begin{proof}
+In the given basis,
+$\tau=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+As $\tau^2=1$ and $2=0$, we have
+$(\tau-1)^2=\tau^2-2\tau+1=0$, whereas $\tau-1\ne0$.\qedhere
+\end{proof}
+
+This explains the second research risk in the pasted audit: one cannot
+blindly descend the \emph{smooth}, $2$-inverted symmetric-square proof
+to the integral arithmetic model at primes above $2$.  The repository's
+\href{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/main/docs/DRR_MUMFORD_NOETHER_BRIDGE_2026-10-08.txt}{powered Noether bridge}
+shows algebraically why a \emph{single actual powered comparison} could be
+sufficient for the \emph{numerical} degree formula.  It does not create
+that comparison, nor prove its metric anomaly vanishes.
+
+\section{Genus-three moduli: what a family slope actually measures}
+
+On $\Mbar$, the classical divisor relations are
+\begin{equation}\label{eq:moduli}
+ [\overline{\mathcal H}_3]=9\lambda-\delta_0-3\delta_1,
+ \qquad \kappa_1=12\lambda-\delta_0-\delta_1.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:horikawa}
+ \boxed{\kappa_1-3(\delta_0+\delta_1)
+   =\frac43\bigl([\overline{\mathcal H}_3]-2\delta_0\bigr).}
+\end{equation}
+This is the geometric origin of the Horikawa defect used throughout the
+repository.  It is a \emph{divisor-class equality}, not an arithmetic
+inequality for individual number-field fibres.  In particular, one still
+needs model metrics, actual height comparisons and the distinction
+between $\Dfin$ and the conductor-like reduced cost.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Proposed/test family & $\deg\lambda$ & $\deg\delta_0$ & $\deg H$ & $\deg\kappa_1$ & $\delta/\lambda$\\
+\midrule
+Double-conic pencil & $3$ & $26$ & $1$ & $10$ & $26/3$\\
+Ciani first-level family & $11/2$ & $48$ & $3/2$ & $18$ & $96/11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textit{Status:} these intersection numbers are the previously proposed
+geometric realizations for the specific families; their complete stack-level
+construction and arithmetic height realization are \emph{not} certified by
+the latest Parshin Lean audits.  We use them only as algebraic consistency
+checks on \eqref{eq:moduli}.
+
+For a family with $\delta_1=0$, the coefficient-three
+geometric danger is $\deg H>2\deg\delta_0$, not merely a
+small value of $\delta/\lambda$.  The examples in the table are nowhere
+near it.  Families over bases of genus $q\ge2$ must also retain the
+geometric base term $(2g-2)(2q-2)$ in classical BMY.  Smooth Kodaira
+fibrations with $\delta=0$ cannot be treated as counterexamples to the
+\emph{base-corrected} geometric inequality.
+
+\section{Research decision: one genuine mechanism and two handoffs}
+
+The current repository has valuable \emph{conditional deductions}
+(e.g., the Roth-assisted $77/225+\varepsilon$ atlas bound).
+Its own \href{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/main/docs/Parshin/COMPLETE_ATLAS.md}{atlas report}
+explicitly leaves the stable-family, actual metric, and remainder
+comparisons uninstantiated.  These should not be promoted to
+unconditional global estimates by a successful Lean compilation.
+
+\textbf{Research track:} for a geometrically realized genus-three family,
+measure the single \emph{net} witness functional
+\[
+ \mathcal Q_{\mathrm{best}}(C):=
+ \inf_{\text{globally legal }(\pi,\mathbf P,\mathbf r)}
+ \left(12\mathcal E(\pi,\mathbf P,\mathbf r)-\Dfin(C)\right)
+\]
+\emph{with all field extensions charged to the original base-field budget}.
+The goal is an independently proved upper estimate in reduced bad-fibre,
+archimedean and field-discriminant costs, not a restatement of
+Noether.  The infimum need not be attained; one sufficiently cheap
+witness suffices.  No permission is granted to choose independent
+minimizers at each place or to count a lattice cokernel twice.
+
+\textbf{Noether formalization track:} first produce an actual boundary
+order at node $\times$ node and handle the $2$-primary obstruction.
+For a numerical theorem one may use one powered comparison with its
+explicit norm defect rather than insist on a universal canonical root.
+Then compare that \emph{actual} defect with Faltings' invariant.  Global
+DRR for all $L$ is a distinct, lower-priority goal for this application.
+
+\textbf{Acceptance gates for the next project phase:}
+\begin{enumerate}[leftmargin=1.7em]
+\item One theorem about an actual arithmetic curve/model, not just
+plain real-number parameters \texttt{hNoether} and \texttt{hModular}.
+\item A boundary-length identity whose node $\times$ node local correction
+is geometrically constructed and whose residual characteristic-two terms
+are explicit.
+\item A witness estimate that targets the \emph{reduced} cost
+$\redcost$ (or a specified conductor), not merely $\Dfin$.
+\item A stress-test family passes the \emph{complete} Parshin defect
+and all normalization/gauge/field-discriminant checks before being
+considered evidence for or against a universal coefficient.
+\end{enumerate}
+
+\section*{Sources and reproducibility}
+\begin{enumerate}[leftmargin=1.5em]
+\item Project primary source: \url{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/main/docs/Parshin/sources/Parshin_BMY_multipoint_iteration_20261004.tex}.
+\item Project Noether route: \url{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/main/docs/DRR_MUMFORD_NOETHER_BRIDGE_2026-10-08.txt}.
+\item Project current product report: \url{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/codex/parshin-ramification/docs/DRR_MUMFORD_GEOMETRIC_PRODUCT_2026-10-09.txt}.
+\item E.~Esteves, \emph{The stable hyperelliptic locus in genus 3}, \url{https://arxiv.org/abs/1310.5561}.
+\item A.~Javanpeykar, \emph{Polynomial bounds for Arakelov invariants of Belyi curves}, \url{https://msp.org/ant/2014/8-1/ant-v8-n1-p04-s.pdf}.
+\item L.~Moret-Bailly, \emph{Hauteurs et classes de Chern sur les surfaces arithmetiques}, \url{https://smf.emath.fr/publications/hauteurs-et-classes-de-chern-sur-les-surfaces-arithmetiques}.
+\end{enumerate}
+The accompanying script \texttt{verify\_xxxvi.py} checks the exact Picard
+coefficient calculations, the algebra of the net-witness inequality, the
+characteristic-two involution and the two independent linear generators of
+the diagonal at node $\times$ node.  These checks \emph{do not} certify
+moduli-stack construction, Deligne pairing, Noether or a global Parshin
+bound.  No GitHub file was edited or committed in preparing this memo.
+\end{document}

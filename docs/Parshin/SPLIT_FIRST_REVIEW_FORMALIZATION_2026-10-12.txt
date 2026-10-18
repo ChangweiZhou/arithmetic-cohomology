@@ -1,0 +1,35 @@
+Formalization of /Users/pencilbard/Downloads/REVIEW.md
+
+Sources: RequestProject/Parshin/PolarizationSwitch/Review.lean and ReviewAudit.lean.
+
+Finite combinatorics proved by kernel evaluation (decide, not native_decide):
+the D4 rotation/reflection relations on six branch labels; all fifteen root
+pairs; five orbit sizes 1,4,4,2,4; mixed cluster counts 0,3,3,2,2 out of four;
+constancy on each orbit; the universal 3/4 cap and the selected pair attaining it.
+The field-theoretic identification with this D4 action and equal normalized
+place weights is external. The geometric exclusion of smooth reduction at
+unmixed places is external. This is not a node-thickness bound.
+
+Bookkeeping proved exactly over the reals, with no decimal approximations:
+the seven-place weighted logarithmic sum equals c_new; c_new is positive;
+assuming measured contact c_new, zero selected D0 and discriminant contribution
+at least c_new, the selected finite expression is at most -(5/4)c_new;
+the field penalty is at most -3*c_new; the source 3/4 and 1/4 contributions
+sum to the source contribution; repeating every conjugate place preserves
+normalized weight. A finite arithmetic counterexample establishes that an
+even norm valuation does not imply even local valuations.
+
+The remainder theorem explicitly gives both score signs after adding an
+unmeasured remainder. It prevents interpreting a negative selected contribution
+as a rejection of the candidate. It does not claim the actual remainder takes
+either value.
+
+Not formalized here: construction of number fields or Jacobian maps; D4 Galois
+identification from factorization certificates; maximal orders and different;
+the Petri/stable lattice identification; new node lengths; all embeddings'
+metrics; complete BMY score. The review's proposed future tasks are context,
+not additional instructions from the user. No new search was run.
+
+Verification: Lean 4.28.0 compilation passed. All 26 declarations and their
+recursive dependencies passed the standard-axiom audit: propext, Quot.sound,
+Classical.choice only. No sorry, admit or native_decide is used.

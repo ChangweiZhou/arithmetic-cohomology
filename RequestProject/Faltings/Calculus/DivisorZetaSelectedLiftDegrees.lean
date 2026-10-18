@@ -25,7 +25,7 @@ recovery map, residue extension and height projection remains open.
 
 set_option autoImplicit false
 noncomputable section
-open scoped BigOperators ENNReal
+open scoped ENNReal
 
 namespace ArithCoh.Faltings.Calculus
 
@@ -109,10 +109,7 @@ theorem selectedLowResidue_tsum_partition
         exact (e.symm.tsum_eq
           (fun E : {D : BaseDiv // exceptional D} => weight E.val)).symm
     _ = _ := by
-      exact ENNReal.tsum_sigma
-        (fun (μ : {μ : ℕ // μ ∈ smallResidueDegrees m})
-          (E : {D : {P : BaseDiv // exceptional P} //
-            selectedLowResidueDegree exceptional recover
-              coverRelativeDegree m hExists D = μ.val}) => weight E.val.val)
+      rw [ENNReal.tsum_sigma']
+      rfl
 
 end ArithCoh.Faltings.Calculus

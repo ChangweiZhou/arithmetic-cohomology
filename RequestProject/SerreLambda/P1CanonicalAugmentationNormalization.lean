@@ -100,6 +100,7 @@ attribute [local irreducible] commonCechFiniteModel arithmeticSerreTarget
   arithmeticSerreTargetFiniteModel p1AugmentationFiniteTrace
   arithmeticS3BSerreTwoTermComparison arithmeticS3BSerreTwoTermInverse
 
+set_option maxHeartbeats 1000000 in
 /-- Applying the independently constructed augmentation-residue trace to
 the actual canonical integral Serre line map gives the corrected ordinary
 dual determinant, as an equality of integral line maps for every O(n). -/

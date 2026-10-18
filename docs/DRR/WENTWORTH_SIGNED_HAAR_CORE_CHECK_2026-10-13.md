@@ -1,0 +1,11 @@
+# Checked actual signed-Haar transfer core — 2026-10-13
+
+The actual complex probability-Haar circle transfer series now passes through a seven-module project dependency chain instead of the old fifteen-module chain. This is an import/declaration extraction, not a replacement of the Hilbert space or a new conditional operator.
+
+Two existing scalar declarations, `transferAbsWeight` and `transferAbsWeight_nonneg`, moved verbatim to `WentworthFourierTransferScalarWeight`. The complete declaration body of `WentworthForwardSignedHaarNuclear` moved verbatim to `WentworthSignedHaarNuclearCore`, with unchanged qualified names, signed basis vectors, coefficients and proofs. The old `WentworthFourierTransferOperator` and `WentworthForwardSignedHaarNuclear` paths retain every original public import and re-export the cores. Those broad compatibility facades remain **UNCOMPILED**; their original imports were deliberately not rebuilt. Exact moved-body and unchanged-remainder comparisons are retained locally.
+
+The checked core constructs the original positive/negative Fourier rank-one projection pair at each nonzero frequency, proves the resulting operator-valued series and its block norms summable, bounds the total block-norm mass by 4ε/(1−ε)³ for 0 ≤ ε < 1, and identifies its action using the actual signed Haar Fourier coefficients. This is the actual two-sided Hilbert-space operator series. It does not identify a Schatten norm, Fredholm determinant or the complete geometric exterior transfer.
+
+Both producer checks passed in 2.025 and 5.172 seconds; the own-header ordinary audit passed in 14.638 seconds with six reports containing only `propext`, `Classical.choice` and `Quot.sound`. Five exact retained project families were reused, with zero prerequisite/facade builds and unchanged 180-second/source, 6500-MiB, one-thread limits. Detailed metadata remains local.
+
+The next actual-operator frontier is composition with the geometric continuation and separate individual rank-one mass/adjoint normalization. The incoming geometric DtN decomposition, Schatten/Fredholm identification, determinant gluing and paper normalization remain separate validation or mathematical obligations. The uncompiled one-sector Galerkin chain is bypassed by this narrow core, not declared accepted.

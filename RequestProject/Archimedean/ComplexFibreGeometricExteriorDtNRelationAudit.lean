@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNRelation
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRelation
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRelation_domain_eq
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRelation_domain_dense
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRelation_normal_mean_zero
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRelation_nonneg
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRelation_green

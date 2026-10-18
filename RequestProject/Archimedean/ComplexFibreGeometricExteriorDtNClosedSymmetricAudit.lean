@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNClosedSymmetric
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRealOperator_closure_symmetric
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorRealDtNRealOperator_closure_formalSelfAdjoint

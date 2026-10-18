@@ -1,0 +1,44 @@
+{
+  "status": "passed focused kernel and transitive axiom audit",
+  "recorded_at_utc": "2026-10-12T07:51:02.418402+00:00",
+  "baseline_commit": "9c8190d8c55b7933760c8584a1ddb6596038a7bd",
+  "scope": "One new producer with no project prerequisites and its standalone audit.",
+  "checks": 7,
+  "axiom_reports": 7,
+  "axiom_report_names": [
+    "ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_isClosed",
+    "ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_zero_fst",
+    "ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_basis_pair",
+    "ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_graph",
+    "ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_isClosed",
+    "ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_dense_domain",
+    "ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_finite_span_closure"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "examples": {
+    "zero_multiplier_graph_pair": "passed",
+    "zero_input_zero_output_pair": "passed"
+  },
+  "build_exit_code": 0,
+  "audit_exit_code": 0,
+  "resource_limits": {
+    "exclusive_lean_process": true,
+    "threads": 1,
+    "address_space_mb": 6500,
+    "per_source_wall_seconds": 180
+  },
+  "source_and_config_unchanged": true,
+  "hosted_ci_requested": false,
+  "parshin_dependency_count": 0,
+  "full_scoped_branch_build": "not passed; no repeat large build",
+  "remaining_inputs": [
+    "actual torus differential graph equality with the finite eigenpair span",
+    "real multiplier self-adjointness and geometric metric/domain identification",
+    "Kronecker-limit determinant evaluation and normalization constant"
+  ],
+  "historical_candidate_header": "Superseded only for the exact source hash in this accepted receipt."
+}

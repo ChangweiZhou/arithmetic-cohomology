@@ -1,0 +1,39 @@
+import RequestProject.RelativeCanonical.CartierCanonicalDualCoordinates
+import RequestProject.RelativeCanonical.GeometricFibreWeightedHermitian
+
+/-! The positive reciprocal frame weight gives a Hermitian structure on the
+actual dual-ideal point fibre. Its canonical section norm is derived from the
+literal original equation. The Green application must produce the weight. -/
+noncomputable section
+set_option autoImplicit false
+open AlgebraicGeometry CategoryTheory
+open AlgebraicGeometry.Scheme.Modules
+namespace ArithCoh.RelativeCanonical
+variable {X : Scheme.{0}} (I : X.IdealSheafData)
+  (p : Spec (CommRingCat.of ℂ) ⟶ X)
+  (U : X.affineOpens) (t : Γ(X, U.1))
+  (ht : t ∈ nonZeroDivisors Γ(X, U.1)) (hI : I.ideal U = Ideal.span {t})
+  (hp : Set.range p ⊆ (U.1 : Set X)) (H : ℝ) (hH : 0 < H)
+
+/-- The dual weight acts on the original O(D) point-pullback carrier. -/
+def cartierDualWeightedHermitianCore :
+    InnerProductSpace.Core ℂ (GeometricComplexPointFibre (dual I.toModules) p) :=
+  geometricFibreWeightedHermitianCore (dual I.toModules) p
+    (geometricComplexPointDualFrameCoordinates I.toModules p U.1
+      (cartierPointLift U p hp) (cartierPointLift_fac U p hp)
+      (I.regularEquationSection U t hI) (I.isFrameOn_regularEquationSection U ht hI))
+    H⁻¹ (inv_pos.mpr hH)
+
+/-- The exact norm of the original canonical section, with no pointwise
+value or norm identity supplied as a premise. -/
+theorem cartierDualWeightedHermitianCore_canonical_norm :
+    letI := cartierDualWeightedHermitianCore I p U t ht hI hp H hH
+    letI : NormedAddCommGroup (GeometricComplexPointFibre (dual I.toModules) p) :=
+      InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℂ)
+    ‖cartierCanonicalDualPoint I p‖ =
+      ‖(StructureSheaf.globalSectionsIso (CommRingCat.of ℂ)).inv
+        (p.appLE U.1 ⊤ (fun x _ => hp ⟨x, rfl⟩) t)‖ * H := by
+  rw [geometricFibreWeightedHermitianCore_norm,
+    cartierCanonicalDualPoint_coordinates, div_inv_eq_mul]
+
+end ArithCoh.RelativeCanonical

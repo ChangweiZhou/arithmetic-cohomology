@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.WentworthLogPolarL2Operator
+#print axioms ArithCoh.Archimedean.WentworthCollar.coeFn_logPullbackL2
+#print axioms ArithCoh.Archimedean.WentworthCollar.norm_logPullbackL2_le
+#print axioms ArithCoh.Archimedean.WentworthCollar.tendsto_logPullbackL2

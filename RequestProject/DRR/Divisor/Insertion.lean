@@ -1,5 +1,7 @@
 module
 
+public import RequestProject.DRR.Divisor.InsertionKernel
+public import RequestProject.DRR.Divisor.RelativeCartierCore
 public import RequestProject.DRR.Divisor.ClosedUnitEpi
 public import RequestProject.DRR.Divisor.SheafLambdaExact
 public import RequestProject.TwistGeneration.KernelLinearSequences
@@ -46,19 +48,6 @@ namespace ArithCoh.DRR.Divisor
 section Sequence
 
 variable {X D : Scheme.{u}} (ι : D ⟶ X)
-
-/-- **`N(-D)`**: the kernel of the restriction map `N ⟶ ι_* ι^* N`. -/
-abbrev twistDown (N : X.Modules) : X.Modules :=
-  kernel ((Scheme.Modules.pullbackPushforwardAdjunction ι).unit.app N)
-
-/-- The quotient `ι_* ι^* N`, supported on `D`. -/
-abbrev restrictQuot (N : X.Modules) : X.Modules :=
-  (Scheme.Modules.pushforward ι).obj ((Scheme.Modules.pullback ι).obj N)
-
-/-- **The insertion sequence** `0 ⟶ N(-D) ⟶ N ⟶ ι_* ι^* N ⟶ 0`: the actual kernel sequence of
-the unit of the pullback/pushforward adjunction. -/
-abbrev insertionSequence (N : X.Modules) : ShortComplex X.Modules :=
-  ShortComplex.kernelSequence ((Scheme.Modules.pullbackPushforwardAdjunction ι).unit.app N)
 
 /-- **The insertion sequence is short exact** for a closed immersion and a module locally
 isomorphic to `𝒪_X`. -/
@@ -112,30 +101,12 @@ section Divisor
 
 variable {R : Type} [CommRing R] {X : Scheme.{0}}
 
-/-- **An effective relative Cartier divisor finite flat over `S = Spec R`**: a closed subscheme
-`D ⊂ X`, finite and flat over `S`, whose ideal sheaf is invertible. -/
-structure RelEffCartierDivisor (p : X ⟶ Spec (CommRingCat.of R)) where
-  /-- The divisor, as a scheme. -/
-  D : Scheme.{0}
-  /-- Its closed immersion into `X`. -/
-  ι : D ⟶ X
-  [isClosedImmersion : IsClosedImmersion ι]
-  /-- `D` is finite over `S`. -/
-  [isFinite : IsFinite (ι ≫ p)]
-  /-- `D` is flat over `S`. -/
-  [flat : Flat (ι ≫ p)]
-  /-- The ideal sheaf of `D` is invertible: `D` is an effective Cartier divisor. -/
-  cartier : LocallyRankOne (immersionIdealSheaf ι)
-
-attribute [instance] RelEffCartierDivisor.isClosedImmersion RelEffCartierDivisor.isFinite
-  RelEffCartierDivisor.flat
+/-! The original finite-flat Cartier record and affine instance are re-exported
+from `RelativeCartierCore`. -/
 
 namespace RelEffCartierDivisor
 
 variable {p : X ⟶ Spec (CommRingCat.of R)} (E : RelEffCartierDivisor p)
-
-/-- The divisor is affine, being finite over the affine base. -/
-instance isAffine : IsAffine E.D := isAffine_of_isAffineHom (E.ι ≫ p)
 
 /-- The restriction of a line bundle to the divisor is quasi-coherent. -/
 theorem restrict_isQuasicoherent (N : X.Modules) (hN : LocallyRankOne N) :

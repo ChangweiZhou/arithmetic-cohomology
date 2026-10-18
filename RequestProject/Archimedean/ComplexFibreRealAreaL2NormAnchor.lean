@@ -25,6 +25,7 @@ namespace ArithCoh.Archimedean
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local instance scalarRealAreaNormTopology :
     TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
@@ -34,22 +35,21 @@ local instance scalarRealAreaNormMeasurable :
 local instance scalarRealAreaNormBorel :
     BorelSpace (ComplexRationalPoint C σ) := ⟨rfl⟩
 
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+local notation "μ" => complexFibreGlobalAreaMeasure C σ hSmooth O P A
 
 /-- The original smooth scalar area-L² squared norm is the integral
 of the literal complex squared modulus, for the actual area measure. -/
 theorem complexFibreSmoothScalar_areaL2_norm_sq_integral
-    (P : ComplexFibreFiniteFramePartition C σ hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
-    (A : ComplexFibreSmoothAreaDensity C σ hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
     (f : complexFibreSmoothScalarSubmodule C σ hSmooth) :
     ‖complexFibreSmoothScalarToAreaL2 C σ hSmooth P A f‖ ^ 2 =
-      ∫ p, Complex.normSq (f.val p) ∂(complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A) := by
+      ∫ p, Complex.normSq (f.val p) ∂μ := by
   have hf : Continuous f.val :=
     complexFibreSmoothScalar_continuous C σ hSmooth f
   have hInt : Integrable (fun p : ComplexRationalPoint C σ =>
-      star (f.val p) * f.val p) (complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A) :=
-    complexFibreGlobalAreaMeasure_integrable C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A
+      star (f.val p) * f.val p) μ :=
+    complexFibreGlobalAreaMeasure_integrable C σ hSmooth O P A
       (fun p => star (f.val p) * f.val p) (hf.star.mul hf)
   rw [norm_sq_eq_re_inner (𝕜 := ℂ),
     complexFibreSmoothScalarToAreaL2_inner,
@@ -57,31 +57,28 @@ theorem complexFibreSmoothScalar_areaL2_norm_sq_integral
   rw [← integral_re hInt]
   apply integral_congr_ae
   filter_upwards [] with p
-  have he := congrArg Complex.re
-    (Complex.normSq_eq_conj_mul_self (z := f.val p))
-  simpa only [Complex.ofReal_re, Complex.star_def] using he.symm
+  change (star (f.val p) * f.val p).re = _
+  rw [Complex.normSq_apply, Complex.mul_re, Complex.star_def,
+    Complex.conj_re, Complex.conj_im]
+  ring
 
 /-- The actual squared real scalar has no more global L² mass than
 the original complex scalar, without postulating real-L² contraction. -/
 theorem complexFibreSmoothScalar_realSq_integral_le_areaL2_norm_sq
-    (P : ComplexFibreFiniteFramePartition C σ hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
-    (A : ComplexFibreSmoothAreaDensity C σ hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
     (f : complexFibreSmoothScalarSubmodule C σ hSmooth) :
-    (∫ p, (f.val p).re ^ 2 ∂(complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A)) ≤
+    (∫ p, (f.val p).re ^ 2 ∂μ) ≤
       ‖complexFibreSmoothScalarToAreaL2 C σ hSmooth P A f‖ ^ 2 := by
   have hNormCont : Continuous (fun p : ComplexRationalPoint C σ =>
       Complex.normSq (f.val p)) :=
     Complex.continuous_normSq.comp
       (complexFibreSmoothScalar_continuous C σ hSmooth f)
   have hNormInt : Integrable (fun p : ComplexRationalPoint C σ =>
-      Complex.normSq (f.val p)) (complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A) := by
+      Complex.normSq (f.val p)) μ := by
     have hc : Continuous (fun p : ComplexRationalPoint C σ =>
         ((Complex.normSq (f.val p) : ℝ) : ℂ)) :=
       Complex.continuous_ofReal.comp hNormCont
     simpa only [Complex.ofReal_re] using
-      (complexFibreGlobalAreaMeasure_integrable C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A
+      (complexFibreGlobalAreaMeasure_integrable C σ hSmooth O P A
         (fun p => ((Complex.normSq (f.val p) : ℝ) : ℂ)) hc).re
   have hRealInt :=
     complexFibreSmoothScalar_realSq_global_integrable C σ hSmooth P A f
@@ -89,10 +86,10 @@ theorem complexFibreSmoothScalar_realSq_integral_le_areaL2_norm_sq
       (f.val p).re ^ 2 ≤ Complex.normSq (f.val p) := by
     intro p
     rw [Complex.normSq_apply]
-    nlinarith [sq_nonneg (f.val p).im]
+    nlinarith [mul_self_nonneg (f.val p).im]
   calc
-    (∫ p, (f.val p).re ^ 2 ∂(complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A)) ≤
-        ∫ p, Complex.normSq (f.val p) ∂(complexFibreGlobalAreaMeasure C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) P A) :=
+    (∫ p, (f.val p).re ^ 2 ∂μ) ≤
+        ∫ p, Complex.normSq (f.val p) ∂μ :=
       integral_mono hRealInt hNormInt hle
     _ = _ := (complexFibreSmoothScalar_areaL2_norm_sq_integral
       C σ hSmooth P A f).symm
@@ -101,18 +98,14 @@ theorem complexFibreSmoothScalar_realSq_integral_le_areaL2_norm_sq
 compact chart geometry, and the resulting unweighted original disk real
 mass is bounded by the actual scalar-area L² norm squared. -/
 theorem complexFibreSmoothScalar_realSq_closedDisk_le_areaL2
-    (P : ComplexFibreFiniteFramePartition C σ hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
-    (A : ComplexFibreSmoothAreaDensity C σ hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
     (f : complexFibreSmoothScalarSubmodule C σ hSmooth)
-    (j : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf))
+    (j : ComplexFibreLineFrameChartIndex C σ O)
     (b : ℝ)
     (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
-      (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).target) :
+      (complexFibreLineFrameChart C σ hSmooth O j).target) :
     ∃ c : ℝ, 0 < c ∧
       c * (∫ z in Metric.closedBall (0 : ℂ) (Real.exp b),
-        (f.val ((complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).symm z)).re ^ 2) ≤
+        (f.val ((complexFibreLineFrameChart C σ hSmooth O j).symm z)).re ^ 2) ≤
       ‖complexFibreSmoothScalarToAreaL2 C σ hSmooth P A f‖ ^ 2 := by
   obtain ⟨c, hc, hDisk⟩ :=
     complexFibreSmoothScalar_realSq_closedDisk_area_anchor

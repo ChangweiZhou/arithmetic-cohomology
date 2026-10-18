@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreIntegratedSmoothScalarGraphNorm
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarEnergyGraphOfSmooth_denseRange
+#print axioms ArithCoh.Archimedean.complexFibreScalarEnergyGraphOfSmooth_norm_sq
+#print axioms ArithCoh.Archimedean.complexFibreScalarEnergyGraphOfSmooth_input_norm
+#print axioms ArithCoh.Archimedean.complexFibreScalarEnergyGraphOfSmooth_derivative_norm_sq

@@ -1,0 +1,46 @@
+{
+  "audit": "Verification/JorgensonFiniteThetaPolarizationAudit.lean",
+  "audit_sha256": "d3194e9000cb38a31c95ffea958491306932f5875490683fcb9372485b3ddb75",
+  "method": "Genuine Lake setup-file --no-build on the exact ordinary-import audit header, after the single producer target supplied its normal artifacts and trace.",
+  "commands": "Only after explicit coordinator admission and source/config binding verification:\n\nbash /workspace/shared/proof-runtime-20261012T0224/full-build.sh RequestProject.Jorgenson.ForwardFiniteThetaPolarization\n\nOnly after producer success:\nbash /workspace/shared/proof-runtime-20261012T0224/setup-file-no-build.sh Verification/JorgensonFiniteThetaPolarizationAudit.lean > AUDIT_SETUP.json 2> AUDIT_SETUP.log\nRequire setup exit 0 and valid JSON; hash and preserve exact metadata.\nbash /workspace/shared/proof-runtime-20261012T0224/check-file.sh Verification/JorgensonFiniteThetaPolarizationAudit.lean --setup AUDIT_SETUP.json\n",
+  "setup_exit": 0,
+  "json_validation_exit": 0,
+  "setup_sha256": "832d4a526077dfe804e7420e19039c1e6878b1954f2a3b6e0a4d7f14002416e8",
+  "setup_bytes": 1546866,
+  "setup_top_level_keys": [
+    "dynlibs",
+    "importArts",
+    "isModule",
+    "name",
+    "options",
+    "plugins"
+  ],
+  "bounded_audit_exit": 0,
+  "terminal": {
+    "captured_utc": "2026-10-12T06:23:33.131726+00:00",
+    "session": 63744,
+    "build_exit": 0,
+    "source_and_config_unchanged": true,
+    "source_checks": {
+      "RequestProject/Jorgenson/ForwardThetaGaussian.lean": true,
+      "RequestProject/Jorgenson/ForwardThetaSchur.lean": true,
+      "RequestProject/Jorgenson/ForwardJacobiSeries.lean": true,
+      "RequestProject/Jorgenson/ForwardFiniteLatticeGaussian.lean": true,
+      "RequestProject/Jorgenson/ForwardFiniteThetaDomination.lean": true,
+      "RequestProject/Jorgenson/ForwardFiniteThetaOneNode.lean": true,
+      "RequestProject/Jorgenson/ForwardFinitePeriodCoercivity.lean": true,
+      "RequestProject/Jorgenson/ForwardFiniteThetaPolarization.lean": true,
+      "Verification/JorgensonFiniteThetaPolarizationAudit.lean": true,
+      "lakefile.toml": true,
+      "lake-manifest.json": true,
+      "lean-toolchain": true
+    },
+    "bounded_compiler_invocations": 2,
+    "passed_sources": [
+      "/workspace/shared/jorgenson-recovery-20261012T0222/RequestProject/Jorgenson/ForwardFiniteThetaPolarization.lean",
+      "/workspace/shared/jorgenson-recovery-20261012T0222/Verification/JorgensonFiniteThetaPolarizationAudit.lean"
+    ],
+    "failed_sources": [],
+    "audit_exit": 0
+  }
+}

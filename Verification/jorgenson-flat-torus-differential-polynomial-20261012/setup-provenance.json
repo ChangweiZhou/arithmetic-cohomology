@@ -1,0 +1,44 @@
+{
+  "audit": "Verification/JorgensonFlatTorusDifferentialPolynomialAudit.lean",
+  "audit_sha256": "e82511e1e89f265f08009d70b07c18a8ee04c79841dfdc0b8bfea60c74a8f547",
+  "method": "Genuine Lake setup-file --no-build on the exact ordinary-import audit header after its producer supplied normal artifacts and trace.",
+  "commands": "Only after explicit coordinator admission and source/config binding verification:\n\nbash /workspace/shared/proof-runtime-20261012T0224/full-build.sh RequestProject.Jorgenson.ForwardFlatTorusDifferentialPolynomial\n\nOnly after producer success:\nbash /workspace/shared/proof-runtime-20261012T0224/setup-file-no-build.sh Verification/JorgensonFlatTorusDifferentialPolynomialAudit.lean > AUDIT_SETUP.json 2> AUDIT_SETUP.log\nRequire setup exit 0 and valid JSON; hash and preserve exact metadata.\nbash /workspace/shared/proof-runtime-20261012T0224/check-file.sh Verification/JorgensonFlatTorusDifferentialPolynomialAudit.lean --setup AUDIT_SETUP.json\n",
+  "setup_exit": 0,
+  "json_validation_exit": 0,
+  "setup_sha256": "9382480ec1bced055cbe136beac04b218c40311d3b73f05aa2ee6bc7207c160e",
+  "setup_bytes": 1439394,
+  "setup_top_level_keys": [
+    "dynlibs",
+    "importArts",
+    "isModule",
+    "name",
+    "options",
+    "plugins"
+  ],
+  "bounded_audit_exit": 0,
+  "terminal": {
+    "captured_utc": "2026-10-12T08:19:54.516259+00:00",
+    "session": 15512,
+    "build_exit": 0,
+    "source_and_config_unchanged": true,
+    "source_checks": {
+      "RequestProject/Jorgenson/ForwardFlatTorusFourierModes.lean": true,
+      "RequestProject/Jorgenson/ForwardFlatTorusFourierBasis.lean": true,
+      "RequestProject/Jorgenson/ForwardFlatTorusTrigPolynomial.lean": true,
+      "RequestProject/Jorgenson/ForwardFlatTorusDifferentialPolynomial.lean": true,
+      "Verification/JorgensonFlatTorusDifferentialPolynomialAudit.lean": true,
+      "lakefile.toml": true,
+      "lake-manifest.json": true,
+      "lean-toolchain": true
+    },
+    "bounded_compiler_invocations": 2,
+    "passed_sources": [
+      "/workspace/shared/jorgenson-recovery-20261012T0222/RequestProject/Jorgenson/ForwardFlatTorusDifferentialPolynomial.lean",
+      "/workspace/shared/jorgenson-recovery-20261012T0222/Verification/JorgensonFlatTorusDifferentialPolynomialAudit.lean"
+    ],
+    "failed_sources": [],
+    "bundle_interval_start": "2026-10-12T08:19:29.141097+00:00",
+    "bundle_interval_end": "2026-10-12T08:19:54.516259+00:00",
+    "audit_exit": 0
+  }
+}

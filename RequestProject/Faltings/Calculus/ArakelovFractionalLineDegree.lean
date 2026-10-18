@@ -29,9 +29,7 @@ intersection pairing remain open.
 -/
 
 @[expose] public noncomputable section
-open NumberField
-set_option autoImplicit false
-open scoped Finset nonZeroDivisors
+open scoped Finset nonZeroDivisors NumberField
 
 namespace ArithCoh.Faltings.Calculus
 

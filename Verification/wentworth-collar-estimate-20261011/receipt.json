@@ -1,0 +1,85 @@
+{
+  "status": "passed_focused_local",
+  "checked_at_utc": "2026-10-11T06:42:50.487960+00:00",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/wentworth-branch",
+  "base_commit": "088616631d373b2da99dc120f1ade70311d1dd25",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "modules": [
+    {
+      "module": "RequestProject.Archimedean.WentworthCollarBoundaryMass",
+      "source_sha256": "103621644950ccd5c5de11f668ad4ea411d02a8e7e45430bdb47b1d39e0c40af",
+      "exit_code": 0,
+      "seconds": 2.420658821007237,
+      "finished_at_utc": "2026-10-11T06:41:30.347994+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "source": "RequestProject/Archimedean/WentworthCollarBoundaryMass.lean",
+      "log": "verification/wentworth-collar-estimate-20261011/WentworthCollarBoundaryMass.log",
+      "olean_sha256": "c797ccc81b01bb107020496dc90064ba9e227f887d5c1abb05c0cadf0b75eb85"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCollarL2Estimate",
+      "source_sha256": "368817dff50549a72503bf05a569304088c6ee5220d755612517b255e0a8d1de",
+      "exit_code": 0,
+      "seconds": 2.271634951001033,
+      "finished_at_utc": "2026-10-11T06:41:32.620254+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "source": "RequestProject/Archimedean/WentworthCollarL2Estimate.lean",
+      "log": "verification/wentworth-collar-estimate-20261011/WentworthCollarL2Estimate.log",
+      "olean_sha256": "040c139d29aeecd4b66afbf44015ae730be7ba2148c303d91c829004d02fc584"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCollarL2EstimateAudit",
+      "source_sha256": "e277f856f361a2dabb3cbc0b176c87dd974e9b23d360302faf916261b6110a44",
+      "exit_code": 0,
+      "seconds": 8.136072266002884,
+      "finished_at_utc": "2026-10-11T06:41:40.757210+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "source": "RequestProject/Archimedean/WentworthCollarL2EstimateAudit.lean",
+      "log": "verification/wentworth-collar-estimate-20261011/WentworthCollarL2EstimateAudit.log",
+      "olean_sha256": "0a624fde3da2f180a0c7073c70ff63ddb40b1fc1134852bd53d059c982455245"
+    }
+  ],
+  "axiom_endpoints": 4,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "whole_repository_build": false,
+  "hosted_ci_started": false,
+  "scope": "Actual smooth real finite-collar boundary L2 norm estimate derived from divergence of (u squared,0) and the proved Green identity. Assumes C2 regularity, literal coordinate harmonicity, angular periodicity and nonpositive outer flux. Does not attach a compact cap or construct continuation/Sobolev solutions.",
+  "unchanged_circle_dependencies": [
+    {
+      "source": "RequestProject/Archimedean/WentworthCircleFourier.lean",
+      "source_sha256": "bb06e47ba7e90fdd86b64cbf10cff12df10a7dab845398f65a47998ead9f4c6a"
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthCollarDifferential.lean",
+      "source_sha256": "285bfca68ea605b549b554ce53685a548c878bab19940f1dec8594273175e38b"
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthCollarGreenRectangle.lean",
+      "source_sha256": "4c2a5483f0a92e1bdc54139a4e7f9c6a0c23bdb409ce6a4795081be789cf71c4"
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthCollarGreen.lean",
+      "source_sha256": "7e41abd602630958549e28f3d22e98fe3673414bd31a33c15c0dbb1f131be7df"
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthCirclePeriodicTrace.lean",
+      "source_sha256": "0a5929489407d8f2d76cce76ca4617dcc9966818c98bb66e865a91f1378b865f"
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthCollarRadialTrace.lean",
+      "source_sha256": "9fd59ae87aacf1a88134f27156a9a92a098a323e4a278366d92ac1509bbe6d0d"
+    }
+  ]
+}

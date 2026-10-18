@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.OriginalAffineConormalDifferentialModule
+
+#print axioms ArithCoh.Archimedean.originalAffineConormalDifferentialModule
+#print axioms ArithCoh.Archimedean.originalAffineConormalDifferentialModule_map

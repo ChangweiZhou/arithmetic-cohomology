@@ -1,0 +1,10 @@
+module
+
+public import RequestProject.Archimedean.WentworthPlumbingHaarSewingSandwich
+public import RequestProject.Archimedean.WentworthGeometricTransferRankOneAdjoint
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+
+public import RequestProject.Archimedean.WentworthPlumbingHaarRankOneConjugationCore
+
+-- Compatibility facade preserving all original public imports.

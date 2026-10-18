@@ -1,0 +1,49 @@
+Arithmetic Weierstrass contact — formalization scope
+2026-10-10
+
+Source: the user's genus-two pointed-family argument supplied in chat.
+Namespace: ArithCoh.Parshin.ArithmeticWeierstrassContact.
+
+Proved from concrete equations:
+* F_r=x(x-1)(x-2)(x-3)(x-4)+r²; the marked point satisfies its equation;
+  F'_r(0)=24 and F''_r(0)=-100 over every commutative ring.
+* For every m>0 the reduction of F_(5^m) over F_5 is X^5-X,
+  its derivative is -1, and the polynomial is separable.
+* In the standard infinity chart v=y/x³, u=1/x, the displayed
+  infinity polynomial vanishes at u=0 and has derivative 1 there.
+  Scheme gluing is not asserted by these local polynomial statements.
+* A concrete order-two rational coordinate x(z), centered at y=r+z,
+  satisfies F_r(x(z))-(r+z)² divisible by z³.
+* The differential chain-rule coefficients yield the stated rational
+  principal-part matrix and Wronskian r/1728.
+* The denominators 12,144,864 are actual units in Z_5. The constructed
+  integral triangular linear map has an explicit, proved cokernel
+  equivalence with Z_5/(5^m). Its actual Module.length is m, for every m.
+  These lengths are unbounded. The integral Wronskian coefficient has
+  actual Ring.ord m; the unit denominator product equals 1728.
+
+No conclusions were supplied as geometric structure fields or new axioms.
+The generic triangular cokernel proof constructs the quotient map and
+proves its kernel and surjectivity, rather than assuming Smith form.
+
+Remaining geometric realization:
+1. Construct/glue the smooth proper relative genus-two hyperelliptic model
+   over Z_5, including its relative dualizing sheaf.
+2. Prove that dx/y and x dx/y form the global integral canonical basis.
+3. Identify the constructed coordinate/principal parts and integral map
+   with the actual geometric H^0(omega)->J^1_P(omega) evaluation.
+These are not premises hidden inside a purported end-to-end theorem;
+there is no such theorem in this module. In particular, the proved
+cokernel theorem presently concerns the explicitly constructed integral
+linear map. The paper's actual geometric jet-cokernel assertion still
+requires items 1–3. Neither genus-three Petri excess nor a BMY inequality
+is claimed.
+
+Validation: 3,176 focused Lake jobs passed; all 75 declarations in the
+four producer modules passed the exhaustive recursive axiom audit.
+Only propext, Classical.choice and Quot.sound occurred. The 18-file
+local source closure, configuration and compiler hashes stayed unchanged;
+static source scanning found no forbidden tokens. See
+see ARITHMETIC_WEIERSTRASS_CONTACT_2026-10-10.verification.json and
+ARITHMETIC_WEIERSTRASS_CONTACT_2026-10-10.focused-check.txt.
+No full-repository Lake build was requested or performed.

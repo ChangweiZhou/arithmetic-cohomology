@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.WentworthHaarPairingDeterminantMajorant
+
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.haar_pairing_det_norm_le_factorial_mass
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.haar_normalized_pairing_det_norm_le_mass
+#print axioms ArithCoh.Archimedean.WentworthPlumbingSeam.sewn_haar_normalized_pairing_det_norm_le_mass

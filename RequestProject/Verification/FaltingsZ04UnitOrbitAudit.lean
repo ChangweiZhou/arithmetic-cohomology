@@ -35,8 +35,6 @@ Do not import these drafts into RequestProject.Faltings.lean.
 
 #check NumberField.Units.sum_mult_mul_log
 #check NumberField.InfinitePlace.sum_mult_eq
-#check NumberField.Units.dirichletUnitTheorem.sum_logEmbedding_component
-#check NumberField.Units.dirichletUnitTheorem.w₀
 
 #print axioms ArithCoh.Faltings.Calculus.weightedInfiniteLogMass_unit_invariant
 #print axioms ArithCoh.Faltings.Calculus.weightedInfiniteLogMean_centered_sum_zero

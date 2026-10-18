@@ -1,0 +1,21 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourier_pullback (k : Fin 2 → ℤ) (x y : ℝ) :
+  flatTorusPullback (⇑(UnitAddTorus.mFourier k)) x y = flatPlaneWave (↑(k 0)) (↑(k 1)) x y
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourier_laplacian (a b : ℝ) (k : Fin 2 → ℤ) (x y : ℝ) :
+  flatTorusLaplacian a b (flatTorusPullback ⇑(UnitAddTorus.mFourier k)) x y =
+    ↑(flatTorusEigenvalue a b ↑(k 0) ↑(k 1)) * flatTorusPullback (⇑(UnitAddTorus.mFourier k)) x y
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourier_complete_eigenmodes (a b : ℝ) :
+  ∃ e,
+    ∀ (k : Fin 2 → ℤ),
+      e k = UnitAddTorus.mFourierLp 2 k ∧
+        ∀ (x y : ℝ),
+          flatTorusLaplacian a b (flatTorusPullback ⇑(UnitAddTorus.mFourier k)) x y =
+            ↑(flatTorusEigenvalue a b ↑(k 0) ↑(k 1)) * flatTorusPullback (⇑(UnitAddTorus.mFourier k)) x y
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourier_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourier_laplacian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourier_complete_eigenmodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

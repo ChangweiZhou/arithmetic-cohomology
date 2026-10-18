@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ExtensionCotangentQuotientSmooth
+
+#print axioms ArithCoh.Archimedean.quotientSmoothCotangentRetraction
+#print axioms ArithCoh.Archimedean.quotientSmoothCotangentRetraction_leftInverse
+#print axioms ArithCoh.Archimedean.extensionCotangentComplex_injective_of_quotientSmooth

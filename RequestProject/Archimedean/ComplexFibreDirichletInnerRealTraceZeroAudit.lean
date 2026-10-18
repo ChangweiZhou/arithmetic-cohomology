@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreDirichletInnerRealTraceZero
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarDirichletVariation_innerRealTrace_zero

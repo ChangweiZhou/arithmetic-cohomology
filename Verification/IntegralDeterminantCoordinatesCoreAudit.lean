@@ -1,0 +1,10 @@
+import RequestProject.SerreLambda.IntegralDeterminantCoordinatesCore
+
+#print axioms ArithCoh.SerreLambda.determinantScalar_prod
+#print axioms ArithCoh.SerreLambda.determinantScalar_fin_trans
+#print axioms ArithCoh.SerreLambda.determinantScalar_fin_prod
+#print axioms ArithCoh.SerreLambda.determinantScalar_fin_assoc
+#print axioms ArithCoh.SerreLambda.sign_finAddFlip_cast
+#print axioms ArithCoh.SerreLambda.determinantScalar_finProdBasis_prodComm
+#print axioms ArithCoh.SerreLambda.determinantScalar_fin_lastTwoSwap
+#print axioms ArithCoh.SerreLambda.determinantScalar_neg

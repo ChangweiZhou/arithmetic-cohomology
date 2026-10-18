@@ -28,7 +28,7 @@ not redefined here), the RR-adjusted Deligne data is an exact isometry.
 Named hypotheses used: `DeligneQuillenData` (Deligne's (9.1), [D] p. 175).
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 namespace ArithCoh.Archimedean.DeligneConstantMetric
 

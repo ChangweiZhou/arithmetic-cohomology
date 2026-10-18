@@ -1,9 +1,7 @@
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-
 public import RequestProject.Faltings.Calculus.DivisorZetaDyadicPoleFactor
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib
 
 /-!
 Faltings 1984, §8, pp.421–422: the dyadic SHELL exponent gap.
@@ -29,7 +27,7 @@ this concerns Faltings's original effective-divisor Dirichlet series.
 -/
 
 set_option autoImplicit false
-noncomputable section
+@[expose] public noncomputable section
 open scoped BigOperators
 
 namespace ArithCoh.Faltings.Calculus

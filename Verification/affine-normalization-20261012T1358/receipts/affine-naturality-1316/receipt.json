@@ -1,0 +1,125 @@
+{
+  "started_utc": "2026-10-12T13:20:01.985728+00:00",
+  "captured_utc": "2026-10-12T13:20:41.391104+00:00",
+  "results": [
+    {
+      "source": "RequestProject/Archimedean/AlgebraExtendScalarsSectionUnit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "Verification/AlgebraExtendScalarsSectionUnitAudit.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 0
+    },
+    {
+      "source": "RequestProject/Archimedean/OriginalAffineDifferentialUnitValues.lean",
+      "setup_exit": 0,
+      "compiler_attempted": true,
+      "compiler_exit": 1
+    }
+  ],
+  "compiler_rows": [
+    {
+      "started_at_utc": "2026-10-12T13:20:08.022185+00:00",
+      "finished_at_utc": "2026-10-12T13:20:14.610037+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/AlgebraExtendScalarsSectionUnit.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/AlgebraExtendScalarsSectionUnit.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/AlgebraExtendScalarsSectionUnit.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/AlgebraExtendScalarsSectionUnit.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/AlgebraExtendScalarsSectionUnit.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/AlgebraExtendScalarsSectionUnit.lean": "bfb533769370d4f3888321ad10accd214c34ec30dfa4a4be3232c531b6c091f9"
+      },
+      "source_unchanged": true,
+      "seconds": 6.588,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5560848,
+        "VmSize": 5496364,
+        "VmHWM": 3250688,
+        "VmRSS": 3250688
+      },
+      "peak_child_rss_kb": 3249952
+    },
+    {
+      "started_at_utc": "2026-10-12T13:20:18.650755+00:00",
+      "finished_at_utc": "2026-10-12T13:20:23.625893+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "Verification/AlgebraExtendScalarsSectionUnitAudit.lean",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/build-logs/affine-naturality-1316/scalar-extension-section-audit.setup.json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/Verification/AlgebraExtendScalarsSectionUnitAudit.lean": "e76fdf6eb3bc4beac518a39dcfd2718ffcbf86412895ab568e95509709205630"
+      },
+      "source_unchanged": true,
+      "seconds": 4.975,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5266008,
+        "VmSize": 5200472,
+        "VmHWM": 3147048,
+        "VmRSS": 3147048
+      },
+      "peak_child_rss_kb": 3148904
+    },
+    {
+      "started_at_utc": "2026-10-12T13:20:31.867463+00:00",
+      "finished_at_utc": "2026-10-12T13:20:41.208114+00:00",
+      "cwd": "/workspace/shared/mumford-adjunction-slice-20261012T0333",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineDifferentialUnitValues.lean",
+        "-o",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineDifferentialUnitValues.olean",
+        "-i",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/lib/lean/RequestProject/Archimedean/OriginalAffineDifferentialUnitValues.ilean",
+        "-c",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineDifferentialUnitValues.c",
+        "--setup",
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/.lake/build/ir/RequestProject/Archimedean/OriginalAffineDifferentialUnitValues.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/mumford-adjunction-slice-20261012T0333/RequestProject/Archimedean/OriginalAffineDifferentialUnitValues.lean": "9e56c84ace672c7a419416899fbe1a35aec088d16fcb98c2eafbc814d7131b5c"
+      },
+      "source_unchanged": true,
+      "seconds": 9.34,
+      "exit_code": 1,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5793568,
+        "VmSize": 5793568,
+        "VmHWM": 3329640,
+        "VmRSS": 3329552
+      },
+      "peak_child_rss_kb": 3329640
+    }
+  ],
+  "diagnostic_passed": false,
+  "scalar_section_unit_passed": true,
+  "ordinary_audit_passed": true,
+  "actual_ambient_audit_passed": false
+}

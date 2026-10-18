@@ -68,8 +68,13 @@ theorem originalCartierMeetingGenericDisjoint_iff_emptyGenericFibre
     (E F : RelEffCartierDivisor C.f) :
     originalCartierMeetingGenericDisjoint C E F ↔
       IsEmpty ((originalCartierMeetingToBase C E F).fiber
-        (⊥ : PrimeSpectrum (𝓞 K))) := by
-  unfold originalCartierMeetingGenericDisjoint Scheme.Hom.fiber
+        ((⊥ : PrimeSpectrum (𝓞 K)) : Spec (CommRingCat.of (𝓞 K)))) := by
+  change
+    (⊥ : PrimeSpectrum (𝓞 K)) ∉
+        Set.range (originalCartierMeetingToBase C E F) ↔
+      IsEmpty (pullback (C := Scheme) (originalCartierMeetingToBase C E F)
+        ((Spec (CommRingCat.of (𝓞 K))).fromSpecResidueField
+          ((⊥ : PrimeSpectrum (𝓞 K)) : Spec (CommRingCat.of (𝓞 K)))))
   rw [Scheme.isEmpty_pullback_iff,
     Scheme.range_fromSpecResidueField]
   exact Set.disjoint_singleton_right.symm

@@ -1,5 +1,10 @@
 module
 
+public import RequestProject.Curves.FiniteAffineCoverCore
+public import RequestProject.Curves.FiniteAffineComparisonCore
+
+public import RequestProject.Curves.ModuleAbSheaf
+
 public import RequestProject.Curves.FiniteCech
 public import RequestProject.SheafCohomology.H2Vanishing
 public import RequestProject.SheafCohomology.P1SheafCohomology
@@ -37,103 +42,12 @@ namespace ArithCoh.Curves
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace Limits ArithCoh.Geom
   ArithCoh.SheafCoh
 
-/-! ### (C1) affine intersections -/
-
-/-- **(C1)** In a separated scheme, the intersection of two affine opens is affine. -/
-theorem isAffineOpen_inf_of_isSeparated {X : Scheme.{u}} [X.IsSeparated] {U V : X.Opens}
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) : IsAffineOpen (U ⊓ V) := by
-  have : IsAffine U := hU
-  have : IsAffineHom U.ι := IsAffineHom.of_comp U.ι (terminal.from X)
-  have h := (hV.preimage U.ι).image_of_isOpenImmersion U.ι
-  convert h using 1
-  rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
-
-/-! ### Finite affine covers -/
-
-/-- **A finite affine open cover** of a scheme `X`: a finite index type `ι`, opens `U i`, each
-affine, whose union is `X`.  Nothing about cohomology is recorded here. -/
-structure FiniteAffineCover (X : Scheme.{u}) where
-  /-- The index type. -/
-  ι : Type u
-  /-- The index type is finite. -/
-  [finite : Finite ι]
-  /-- The opens of the cover. -/
-  U : ι → X.Opens
-  /-- Each open is affine. -/
-  isAffine : ∀ i, IsAffineOpen (U i)
-  /-- The opens cover `X`. -/
-  covers : iSup U = ⊤
-
-attribute [instance] FiniteAffineCover.finite
-
-namespace FiniteAffineCover
-
-variable {X : Scheme.{u}} (𝔘 : FiniteAffineCover X)
-
-lemma le_top' (i : 𝔘.ι) : 𝔘.U i ≤ ⊤ := le_top
-
-lemma top_le : (⊤ : X.Opens) ≤ iSup 𝔘.U := 𝔘.covers.ge
-
-/-- **(C1) for covers.** Pairwise intersections of members of a finite affine cover of a separated
-scheme are affine. -/
-theorem isAffine_inf [X.IsSeparated] (i j : 𝔘.ι) : IsAffineOpen (𝔘.U i ⊓ 𝔘.U j) :=
-  isAffineOpen_inf_of_isSeparated (𝔘.isAffine i) (𝔘.isAffine j)
-
-/-- Triple intersections of members of a finite affine cover of a separated scheme are affine. -/
-theorem isAffine_inf₃ [X.IsSeparated] (i j k : 𝔘.ι) :
-    IsAffineOpen (𝔘.U i ⊓ 𝔘.U j ⊓ 𝔘.U k) :=
-  isAffineOpen_inf_of_isSeparated (𝔘.isAffine_inf i j) (𝔘.isAffine k)
-
-end FiniteAffineCover
-
 /-! ### Trivialisations of `𝒪_X`-modules -/
 
 variable {X : Scheme.{u}}
 
-/-- The abelian sheaf underlying an `𝒪_X`-module. -/
-abbrev modAb (L : X.Modules) : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u} :=
-  (SheafOfModules.toSheaf X.ringCatSheaf).obj L
-
-/-- An `𝒪_X`-module `L` is **free of rank one on the opens inside `U`**: `Γ(X, W)`-linear
-identifications `Γ(L, W) ≃ Γ(X, W)` for `W ≤ U`, compatible with restriction. -/
-structure ModuleTrivialOn (L : X.Modules) (U : X.Opens) where
-  /-- The identification of sections (a local frame of `L` on `U`). -/
-  e : ∀ W : X.Opens, W ≤ U → (Γ(L, W) ≃ₗ[Γ(X, W)] Γ(X, W))
-  /-- Compatibility with restriction. -/
-  res : ∀ (W W' : X.Opens) (hW : W ≤ U) (h : W' ≤ W) (s : Γ(L, W)),
-    e W' (h.trans hW) (L.presheaf.map (homOfLE h).op s) = resO h (e W hW s)
-
-namespace ModuleTrivialOn
-
-variable {L : X.Modules} {U : X.Opens}
-
-/-- The underlying additive trivialisation of the abelian sheaf. -/
-def toTrivialOn (t : ModuleTrivialOn L U) : TrivialOn (modAb L) U where
-  e W hW := (t.e W hW).toAddEquiv
-  res W W' hW h s := t.res W W' hW h s
-
-/-- Restriction of a trivialisation to a smaller open. -/
-def mono (t : ModuleTrivialOn L U) {V : X.Opens} (h : V ≤ U) : ModuleTrivialOn L V where
-  e W hW := t.e W (hW.trans h)
-  res W W' hW h' s := t.res W W' (hW.trans h) h' s
-
-end ModuleTrivialOn
-
-/-- A **line-bundle atlas** of `L` on a finite affine cover: a trivialisation (local frame) of `L`
-on every member of the cover. -/
-abbrev LineBundleAtlas (L : X.Modules) (𝔘 : FiniteAffineCover X) : Type u :=
-  ∀ i, ModuleTrivialOn L (𝔘.U i)
-
-/-- **`Trivializes L 𝔘`**: the `𝒪_X`-module `L` is free of rank one on every member of `𝔘`. -/
-def Trivializes (L : X.Modules) (𝔘 : FiniteAffineCover X) : Prop :=
-  Nonempty (LineBundleAtlas L 𝔘)
 
 /-! ### (C2) affine vanishing -/
-
-/-- **(C2), degree 1.** `H¹(U, L) = 0` for an affine open `U` on which `L` is trivialised. -/
-theorem affine_vanishing_H1 {L : X.Modules} {U : X.Opens} (hU : IsAffineOpen U)
-    (t : ModuleTrivialOn L U) : Subsingleton ((modAb L).H' 1 U) :=
-  H1_subsingleton_of_trivialOn_affine.{u} (X := X) (F := modAb L) hU t.toTrivialOn
 
 /-- **(C2), degree 2.** `H²(U, L) = 0` for an affine open `U` on which `L` is trivialised. -/
 theorem affine_vanishing_H2 {L : X.Modules} {U : X.Opens} (hU : IsAffineOpen U)
@@ -147,20 +61,5 @@ theorem inter_vanishing [X.IsSeparated] {L : X.Modules} {𝔘 : FiniteAffineCove
     Subsingleton ((modAb L).H' 1 (𝔘.U i ⊓ 𝔘.U j)) ∧ Subsingleton ((modAb L).H' 2 (𝔘.U i ⊓ 𝔘.U j)) :=
   ⟨affine_vanishing_H1 (𝔘.isAffine_inf i j) ((A i).mono inf_le_left),
     affine_vanishing_H2 (𝔘.isAffine_inf i j) ((A i).mono inf_le_left)⟩
-
-/-! ### (C5) for a trivialising finite affine cover -/
-
-variable {L : X.Modules} (𝔘 : FiniteAffineCover X)
-
-/-- **(C5), degree 0, schemes.** `H⁰(X, L) ≃+ Ȟ⁰(𝔘, L)`. -/
-def cover_cechH0_equiv : (modAb L).H' 0 ⊤ ≃+ CechH0 (X := X.toTopCat) (modAb L) 𝔘.U :=
-  cechH0_equiv_sheafH0 (X := X.toTopCat) 𝔘.le_top' 𝔘.top_le
-
-/-- **(C5), degree 1, schemes.** For an `𝒪_X`-module `L` trivialised on every member of a finite
-affine cover `𝔘`, `Ȟ¹(𝔘, L) ≃+ H¹(X, L)`.  The vanishing of `H¹(𝔘ᵢ, L)` is proved (C2). -/
-def cover_cechH1_equiv (A : LineBundleAtlas L 𝔘) :
-    CechH1 (X := X.toTopCat) (modAb L) 𝔘.U ≃+ (modAb L).H' 1 ⊤ :=
-  cechH1_equiv_sheafH1 (X := X.toTopCat) (F := modAb L) (W := 𝔘.U) 𝔘.le_top' 𝔘.top_le
-    (fun i => affine_vanishing_H1 (𝔘.isAffine i) (A i))
 
 end ArithCoh.Curves

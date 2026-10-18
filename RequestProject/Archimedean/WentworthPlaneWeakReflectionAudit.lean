@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.WentworthPlaneWeakReflection
+#print axioms ArithCoh.Archimedean.WentworthCollar.integral_reflected_pairing
+#print axioms ArithCoh.Archimedean.WentworthCollar.planeWeak_dx_radialReflect
+#print axioms ArithCoh.Archimedean.WentworthCollar.planeWeak_dy_radialReflect

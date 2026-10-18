@@ -1,0 +1,288 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,
+ pdfauthor={Independent mathematical research note},
+ pdftitle={Parshin genus 3 XXXII: sharp conductor compression under rational base change}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Research question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\RH}{\mathrm{RH}}
+\newcommand{\geom}{\mathrm{geom}}
+\newcommand{\arith}{\mathrm{arith}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Genus-three arithmetic BMY: a sharp rational-base-change barrier}\\[4pt]
+{\large Explicit extremal covers, Pell saturation, and an $abc$-quality obstruction}\\[7pt]
+{\small Research iteration XXXII -- 9 October 2026 -- self-contained La\TeX\ working note}
+\end{center}
+\vspace{5pt}
+\begin{abstract}
+The preceding iteration deliberately reduced the \emph{distinct-prime} node cost of an explicit plane-quartic pencil by a negative-Pell specialization. We first ask whether a second Pell condition or ramified reparametrization can do better. The answer is precise in the function-field setting: an arbitrary degree-$d$ rational base change of this pencil has weighted reduced boundary at least $14d+12$, and this is \emph{sharp}. We construct degree-$d$ covers over $\QQ$ totally ramified at the two six-node fibres, give polynomial Pell-norm identities realizing the equality, and derive explicit integer-specialization radical \emph{upper} bounds. A separate modular-$8$ argument rules out simultaneous exact-square conditions among the four original factors, while a conditional $abc$-quality calculation explains why extraordinarily small radicals on the original integral pencil would be exceptionally difficult. These are new deductions in this note, not claims of Lean formalization or an unconditional number-field Parshin inequality. The geometric base-change conductor and the number-field prime radical remain categorically distinct.
+\end{abstract}
+
+\section{Invariant audit: which boundary is being compressed?}
+Set
+\begin{equation}
+ Q=XZ-Y^2,\qquad G=X^4+Y^4+Z^4,\qquad
+ C_s:\;Q^2-s^2G=0.\label{eq:pencil}
+\end{equation}
+At $s=0$ one must use the weighted model $Q=sW$, $W^2=G$; the nonreduced plane fibre $Q^2=0$ is \emph{not} a stable special fibre. Its weighted limit is a smooth hyperelliptic genus-three curve in characteristic zero. At $s=\infty$, the rescaled plane equation has the smooth Fermat quartic limit. For $s\ne0,\infty$, generic fibres are smooth non-hyperelliptic genus-three curves.
+
+From the four independently audited characteristic-zero node packets in the repository's Iteration XXIX \cite{RepoXXIX}, the finite bad parameters on $\PP^1_s$ are the eight distinct roots of
+\begin{equation}
+ f_1(s)=1-2s^2,\quad f_2(s)=1-s^2,\quad
+ f_3(s)=3-2s^2,\quad f_4(s)=1+2s^2,\label{eq:four}
+\end{equation}
+with $6,1,4,2$ ordinary nodes \emph{at each root}, respectively. The weighted geometric boundary divisor is therefore
+\begin{equation}
+ \mathcal B=6[f_1=0]+[f_2=0]+4[f_3=0]+2[f_4=0],
+ \qquad \deg\mathcal B=26.\label{eq:B}
+\end{equation}
+The eight geometric weights form the multiset $(6,6,4,4,2,2,1,1)$.
+
+For an algebraically closed field of characteristic zero, after a finite base change $\varphi:B\to\PP^1_s$ the \emph{reduced weighted geometric boundary} is
+\begin{equation}
+ R_{\geom}(\varphi)=\sum_{a\in\operatorname{Supp}\mathcal B}
+ w_a\,\#\{x\in B:\varphi(x)=a\},\label{eq:Rgeom}
+\end{equation}
+where a geometric node above $a$ is counted once, regardless of the new smoothing thickness. In contrast, the thickness-weighted degree is $\deg\varphi^*\mathcal B=26\deg\varphi$. Both are intersection counts over a \emph{function field}, not sums of $\log p$ for number-field specializations.
+
+\textbf{Evidence ledger.} We label (A) exact algebra/number theory proved here; (G) the interpretation via genuine stable models, for which proper weighted gluing, canonical-frame comparison and node-to-boundary identification must be supplied; and (H) a number-field Arakelov-height assertion, still subject to global metric and integral-model comparison.
+
+\section{A sharp Riemann--Hurwitz bound}
+\begin{theorem}[Sharp weighted reduced boundary, A]\label{thm:sharp}
+For every nonconstant rational map $\varphi:\PP^1_u\to\PP^1_s$ of degree $d\ge1$ over a characteristic-zero algebraically closed field, the divisor \eqref{eq:B} satisfies
+\begin{equation}
+ \boxed{\quad R_{\geom}(\varphi)\ge14d+12.\quad}\label{eq:sharp}
+\end{equation}
+Equality holds for $d=1$ and, for $d\ge2$, precisely when $\varphi$ is totally ramified over both roots of $f_1=0$, with no other ramification.
+\end{theorem}
+\begin{proof}
+Write $S=\operatorname{Supp}\mathcal B$, $w_a\le6$, $\sum_{a\in S}w_a=26$. Let $n_a=\#\varphi^{-1}(a)$ and define the ramification deficit
+\[
+ r_a=d-n_a=\sum_{x\in\varphi^{-1}(a)}(e_x-1).
+\]
+The geometric Riemann--Hurwitz formula for a degree-$d$ cover of $\PP^1$ gives
+$\sum_{x\in\PP^1_u}(e_x-1)=2d-2$. Hence
+\[
+ R_{\geom}=\sum_{a\in S}w_a(d-r_a)
+ =26d-\sum_{a\in S}w_ar_a
+ \ge26d-6\sum_{a\in S}r_a
+ \ge26d-6(2d-2)=14d+12.
+\]
+For equality and $d\ge2$, all ramification must lie above the two weight-six points. Each fibre has $r_a\le d-1$; to exhaust $2d-2$ both fibres must have $r_a=d-1$, i.e. a unique point with index $d$ in each. The converse is immediate.
+\end{proof}
+\begin{remark}[What the bound proves, and what it does not]
+This is a genuine \emph{sharp} function-field obstruction to reducing the number of distinct weighted nodes by rational base change. It supplies \textbf{no lower bound} on the distinct rational prime divisors of $f_j(n)$ at integer $n$. The latter is a Diophantine problem and must not be inferred from Riemann--Hurwitz.
+\end{remark}
+
+\section{Explicit extremal covers over \texorpdfstring{$\QQ$}{Q}}
+Put $a=1/\sqrt2$ in $\overline\QQ$. For each $d\ge1$, define polynomials with \emph{rational} coefficients
+\begin{align}
+ U_d(u)&=\frac{(u+a)^d+(u-a)^d}{2}
+ =\sum_{0\le j\le\lfloor d/2\rfloor}\binom d{2j}2^{-j}u^{d-2j},\\
+ V_d(u)&=\frac{(u+a)^d-(u-a)^d}{2a}
+ =\sum_{0\le j\le\lfloor(d-1)/2\rfloor}\binom d{2j+1}2^{-j}u^{d-2j-1}.\label{eq:UV}
+\end{align}
+Set $\varphi_d=U_d/V_d\in\QQ(u)$.
+\begin{proposition}[Extremal Pell-norm cover, A]\label{prop:ext}
+The map $\varphi_d$ has degree $d$, ramifies only at $u=\pm a$, and is totally ramified of index $d$ over the two six-node critical values $s=\pm a$. In particular,
+\begin{equation}
+ R_{\geom}(\varphi_d)=14d+12.\label{eq:optimal}
+\end{equation}
+Its defining polynomials satisfy the exact identity
+\begin{equation}
+ \boxed{\quad U_d(u)^2-\tfrac12V_d(u)^2
+       =(u^2-\tfrac12)^d.\quad}\label{eq:norm}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The identities $U_d\pm aV_d=(u\pm a)^d$ imply the norm relation \eqref{eq:norm}. They also give
+\begin{equation}
+ \frac{\varphi_d(u)-a}{\varphi_d(u)+a}
+ =\left(\frac{u-a}{u+a}\right)^d.\label{eq:power}
+\end{equation}
+Thus $\varphi_d$ is the conjugate of the power map $z\mapsto z^d$ by a fractional-linear change of variables. The two prescribed total ramification points exhaust the Riemann--Hurwitz budget. The functions have rational coefficients because $a^2=1/2$ and the displayed expansions involve only even powers of $a$.
+\end{proof}
+For $d=2$ and $3$, after clearing only powers of $2$, the covers are especially simple:
+\begin{align}
+ \varphi_2(u)&=\frac{2u^2+1}{4u},
+ & (4u)^2-2(2u^2+1)^2&=-2(2u^2-1)^2,\label{eq:phi2}\\
+ \varphi_3(u)&=\frac{2u^3+3u}{6u^2+1},
+ & (6u^2+1)^2-2(2u^3+3u)^2&=-(2u^2-1)^3.\label{eq:phi3}
+\end{align}
+In general put $A_d=2^{\lfloor d/2\rfloor}U_d\in\ZZ[u]$ and $B_d=2^{\lfloor d/2\rfloor}V_d\in\ZZ[u]$. Then
+\begin{equation}
+ \boxed{B_d^2-2A_d^2=-\gamma_d(2u^2-1)^d,
+ \qquad \gamma_d=\begin{cases}1,&d\text{ odd},\\2,&d\text{ even}.
+ \end{cases}}\label{eq:integernorm}
+\end{equation}
+Moreover $\gcd_{\QQ[u]}(A_d,B_d)=1$. In every odd residue characteristic their reductions have no common zero: if both were zero, $U_d\pm aV_d=(u\pm a)^d$ would force simultaneously $u=a$ and $u=-a$. Thus the integer resultant has no odd prime divisor, and for every integer $m$, $\gcd(A_d(m),B_d(m))$ is a bounded power of $2$ (depending on $d$ only).
+
+\section{Why Pell was the degree-two prototype}
+The previous stress test used the negative Pell equation
+\begin{equation}t^2-2s^2=-1.\label{eq:pell}\end{equation}
+The conic \eqref{eq:pell} projects with degree two to the $s$-line, branched precisely over $s=\pm1/\sqrt2$. Its rational parametrization through $(s,t)=(1,1)$ is
+\begin{equation}
+ s(m)=\frac{m^2-2m+2}{m^2-2},\qquad
+ t(m)=\frac{-m^2+4m-2}{m^2-2}.\label{eq:pellparam}
+\end{equation}
+Hence it is a \emph{quadratic twist} of the extremal degree-two cover, and has the same geometric ramification profile. Its pullback weighted reduced boundary has degree $40=14\cdot2+12$. The integral Pell points form a special, thin Diophantine subset of this rational conic. This explains precisely what the earlier $20\log s$ radical saving was detecting: concentration of ramification above the six-node divisor.
+
+\begin{proposition}[No simultaneous exact-square trick in the original pencil, A]\label{prop:nosquares}
+For integers $s\ge2$, neither $s^2-1$ nor $2s^2-3$ is a perfect square. If $s$ is odd, $2s^2+1$ is not a square; if $s$ is even, $2s^2-1$ is not a square. Thus \emph{at most one} of the four absolute quadratic factors
+\[
+ 2s^2-1,\quad s^2-1,\quad 2s^2-3,\quad 2s^2+1
+\]
+can be a square. The high-weight square option is necessarily the negative Pell factor $2s^2-1$, with $s$ odd.
+\end{proposition}
+\begin{proof}
+The integer $s^2-1$ lies strictly between $(s-1)^2$ and $s^2$. Also $2s^2\equiv2\pmod8$ for odd $s$, and $2s^2\equiv0\pmod8$ for even $s$. Consequently $2s^2-3\equiv7$ or $5\pmod8$, never a square. When $s$ is odd, $2s^2+1\equiv3\pmod8$; when $s$ is even, $2s^2-1\equiv7\pmod8$.
+\end{proof}
+\begin{remark}[Why higher perfect powers are not an infinite shortcut]
+For each fixed exponent $m\ge3$, the integral equation $2s^2-1=t^m$ has only finitely many integer solutions by Siegel's theorem: it is the integral-point problem on the smooth affine curve $2s^2=t^m+1$, whose smooth projective completion has genus $\lfloor(m-1)/2\rfloor\ge1$. This does \emph{not} exclude squarefull values or exponents $m$ allowed to vary, and it does not prove a conductor lower bound.
+\end{remark}
+
+\section{Integer-specialization bounds, without confusing upper and lower estimates}
+For fixed $d\ge1$, insert $s=A_d(m)/B_d(m)$ in \eqref{eq:pencil}. Clearing denominators gives the plane quartic
+\begin{equation}
+ \cX_{d,m}:\quad B_d(m)^2Q^2-A_d(m)^2G=0.\label{eq:family}
+\end{equation}
+Its four integer bad-fibre factor candidates are
+\begin{equation}
+ g_{1,d}=B_d^2-2A_d^2,\quad g_{2,d}=B_d^2-A_d^2,\quad
+ g_{3,d}=3B_d^2-2A_d^2,\quad g_{4,d}=B_d^2+2A_d^2.\label{eq:g}
+\end{equation}
+For nonzero integers $v$ write $\rad_{\ge5}(v)=\prod_{p\mid v,\ p\ge5}p$; set
+\begin{equation}
+ R^{(d)}_{\ge5}(m)=6\log\rad_{\ge5}(g_{1,d}(m))+
+ \log\rad_{\ge5}(g_{2,d}(m))+
+ 4\log\rad_{\ge5}(g_{3,d}(m))+
+ 2\log\rad_{\ge5}(g_{4,d}(m)).\label{eq:arithrad}
+\end{equation}
+These definitions are elementary integers. Equality with a \emph{geometric number-field node cost} requires genuine stable models at the relevant primes, plus residue-field splitting and normalized local conventions.
+
+\begin{theorem}[Explicit radical savings under a fixed rational cover, A]\label{thm:rad}
+For every fixed $d\ge1$, and all sufficiently large integers $m$,
+\begin{equation}
+ \boxed{R^{(d)}_{\ge5}(m)\le(14d+12)\log m+O_d(1).}\label{eq:radgeneral}
+\end{equation}
+On the infinite negative-Pell subsequence $2m^2-1=t^2$,
+\begin{equation}
+ \boxed{R^{(d)}_{\ge5}(m)\le(14d+6)\log m+O_d(1).}\label{eq:radpell}
+\end{equation}
+In both cases, the usual projective parameter height satisfies
+\begin{equation}
+ h([A_d(m):B_d(m)])=d\log m+O_d(1).\label{eq:height}
+\end{equation}
+\end{theorem}
+\begin{proof}
+By \eqref{eq:integernorm}, the prime radical of $g_{1,d}(m)$ is, apart from the fixed factor $\gamma_d\in\{1,2\}$, the radical of $2m^2-1$. Its logarithm is at most $2\log m+O(1)$; on the Pell sequence, it is at most $\log m+O(1)$ since $2m^2-1=t^2$ and $|t|\asymp m$. Each other polynomial $g_{j,d}$ ($j=2,3,4$) has degree $2d$ and nonzero leading coefficient, so $\log\rad_{\ge5}(g_{j,d}(m))\le2d\log m+O_d(1)$. Weighting by $6,1,4,2$ gives \eqref{eq:radgeneral} and \eqref{eq:radpell}.
+The polynomials $A_d,B_d$ have degrees $d,d-1$ and nonzero leading coefficients. Their resultant is a nonzero integer, so $\gcd(A_d(m),B_d(m))$ is uniformly bounded. This gives \eqref{eq:height}.
+\end{proof}
+\begin{remark}[An adelic bookkeeping lesson]
+Although $\varphi_d(m)\sim m/d$ in the real topology, its reduced rational parameter height is $d\log m+O_d(1)$, not $\log m+O(1)$. Denominator primes matter. Thus a global Hodge-height calculation cannot be reconstructed from the archimedean asymptotic of $\varphi_d(m)$ alone.
+\end{remark}
+
+\begin{table}[t]
+\centering\small
+\caption{Independent exact-factorization diagnostics at the Pell parameter $m=169$. Values are ratios to $\log169$; the asymptotic bounds have additive $O_d(1)$ constants and need not dominate the ratios at this finite parameter.}
+\label{tab:num}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$d$ & $h(\varphi_d(169))/\log169$ & $R_{\ge5}^{(d)}(169)/\log169$ & Pell slope upper & generic slope upper\\\midrule
+1&1.00000&19.60475&20&26\\
+2&2.13512&35.44026&34&40\\
+3&3.13513&49.20304&48&54\\
+4&4.27026&65.80899&62&68\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Why the integer-pencil near-counterexample is an \texorpdfstring{$abc$}{abc}-quality event}
+The function-field lower bound is \emph{not} an integer-radical lower bound. Yet there is a useful unconditional implication identifying how exceptional an extremely small radical would be.
+
+\begin{proposition}[$abc$-quality threshold, A]\label{prop:abc}
+Suppose $s_j\to\infty$ is an integer sequence such that the original pencil's weighted radical $R_{\ge5}(s_j)$ satisfies
+\begin{equation}
+ R_{\ge5}(s_j)\le\left(\frac{10}{3}+o(1)\right)\log s_j.\label{eq:smallrad}
+\end{equation}
+Then the coprime positive integer triples
+\[
+ (a_j,b_j,c_j)=(1,2s_j^2-1,2s_j^2),\qquad a_j+b_j=c_j,
+\]
+have $abc$-quality at least $9/7-o(1)$:
+\begin{equation}
+ \frac{\log c_j}{\log\rad(a_jb_jc_j)}\ge\frac97-o(1).\label{eq:abcquality}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For every integer $s$, $2s^2-1$ is coprime to $6$, and also coprime to $s$. Hence its \emph{full} prime radical is included in the first weight-six term of $R_{\ge5}(s)$. The hypothesis yields
+\[
+ \log\rad(2s_j^2-1)\le\tfrac16R_{\ge5}(s_j)
+ \le(\tfrac59+o(1))\log s_j.
+\]
+Since $\rad(2s_j^2(2s_j^2-1))\le2s_j\rad(2s_j^2-1)$, its logarithm is at most $(14/9+o(1))\log s_j$, whereas $\log c_j=(2+o(1))\log s_j$. Division proves \eqref{eq:abcquality}.
+\end{proof}
+\begin{remark}[Consequence only under the conjectural $abc$ inequality]
+The ordinary $abc$ conjecture would rule out an infinite sequence as in \eqref{eq:smallrad}; indeed $9/7>1$. This is \emph{not an unconditional lower bound} on $R_{\ge5}$. Because Parshin's program aims to imply Szpiro/$abc$-type results, importing the $abc$ conjecture as an assumption would be circular. The proposition is instead a \emph{stopping rule} for adversarial searches inside this one pencil.
+\end{remark}
+
+\section{A geometric stopping rule, and what remains open arithmetically}
+The repository's Iteration XXIX gives the actual quartic singular-point census and transversal Hessian tests but explicitly leaves global weighted-family/dualizing-sheaf gluing open \cite{RepoXXIX}. The standard moduli-space geometry, once instantiated for this family, predicts
+\begin{equation}
+ \deg\lambda=3,\qquad\deg\Delta=26,
+ \qquad\deg\kappa=12\deg\lambda-\deg\Delta=10.\label{eq:moduli}
+\end{equation}
+The proposed weighted compactification is smooth hyperelliptic at $s=0$, smooth Fermat at $s=\infty$, with the eight nodal fibres described above. If these standard geometric identifications are supplied, base-change functoriality gives $\deg\kappa_{\varphi}=10d$. The \emph{geometric} self-intersection-to-reduced-node ratio then obeys
+\begin{equation}
+ \boxed{\frac{\deg\kappa_{\varphi}}{R_{\geom}(\varphi)}
+ \le\frac{10d}{14d+12}<\frac57.}\label{eq:ratio}
+\end{equation}
+Our explicit covers $\varphi_d$ approach $5/7$ as $d\to\infty$. This is a sharp rational-base-change ceiling \emph{conditional on the precise geometric realization} \eqref{eq:moduli}; no such ceiling has been proved here for the number-field arithmetic ratios $W(C/K)$ over conductor-like prime costs. Integer specialization and height normalization are independent problems.
+
+\paragraph{Interpretation.} A rational reparametrization of this pencil can compress weighted \emph{geometric} node support down to $14d+12$ but cannot make it smaller. The negative-Pell example is the degree-two prototype of this geometric optimization. More Pell equations on the same single parameter do not evade Riemann--Hurwitz. To approach a true Parshin worst case, a new moduli curve or higher-dimensional family is required, while retaining all number-field archimedean, field-discriminant, and model-index terms.
+
+\paragraph{Priority for the next research iteration.}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item \textbf{Close the actual stable family.} Construct the weighted $s=0$ chart, the rescaled $s=\infty$ chart, relative dualizing frames and the eight local ordinary-node parameters; deduce \eqref{eq:moduli} for the \emph{actual} stable morphism over $\PP^1$.
+\item \textbf{Make the two notions of boundary explicit.} Prove a number-field comparison between weighted radicals of the integers $g_{j,d}(m)$ and the genuinely contracted geometric node counts after a fixed splitting extension, excluding/controlling finite exceptional primes. The direction is an upper bound on conductor, not a lower bound.
+\item \textbf{Design a genuinely new moduli direction.} In a two-parameter Ciani/quartic family, try to arrange high multiplicities on two distinct high-weight boundary divisors without merely factoring through $C_s$. Check the resulting Hodge height and the base-field contributions before declaring a saving.
+\item \textbf{Preserve the adversarial test.} Klein potentially good reduction, non-unimodular Fermat gauge changes, $s=5^k$ large Petri length, and the mixed-graph negative-cost example remain mandatory regressions. No single local graph sign is promoted to a global Parshin estimate.
+\end{enumerate}
+
+\section*{Proof status, independent verification and reproducibility}
+The weighted Riemann--Hurwitz theorem, explicit $\QQ$-rational covers, norm identities, exact-square obstruction, Pell parameterization, integer radical \emph{upper} bounds, rational height growth and $abc$-quality implication are proved in this note by elementary reasoning or identified classical theorems. The attached SymPy tests independently verify the cover equations, squarefree root counts and pairwise gcd for degrees $1\le d\le8$; integer factorizations were checked at $m=5,29,169$ for degrees $1\le d\le4$. The finite checks are not substitutes for the general proofs. No fresh Lean proof or complete number-field Arakelov comparison is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{Parshin1990} A.~N. Parshin, \emph{On the application of ramified coverings in the theory of Diophantine equations}, Math. USSR-Sb. \textbf{66} (1990), 249--264, \href{https://doi.org/10.1070/SM1990v066n01ABEH001171}{DOI}.
+\bibitem{Parshin1988} A.~N. Parshin, \emph{The Bogomolov--Miyaoka--Yau inequality for the arithmetical surfaces and its applications}, S\'eminaire de Th\'eorie des Nombres Paris 1986--87, Progr. Math. \textbf{75} (1988), 299--312.
+\bibitem{Hartshorne} R. Hartshorne, \emph{Algebraic Geometry}, Graduate Texts in Mathematics 52, Springer, 1977, Ch.~IV, \S2 (Riemann--Hurwitz).
+\bibitem{Siegel} C.~L. Siegel, \emph{\"Uber einige Anwendungen diophantischer Approximationen}, Abh. Preuss. Akad. Wiss. (1929), No. 1 (finiteness of integral points on positive-genus curves).
+\bibitem{RepoXXIX} \emph{Arithmetic cohomology repository}, \href{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/main/docs/GENUS3_ITERATION29_2026-10-09.md}{Iteration XXIX: singular-point census and transverse nodes}, 2026.
+\bibitem{RepoXXXI} \emph{Arithmetic cohomology repository}, \href{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/codex/parshin-ramification/docs/GENUS3_ITERATION31_2026-10-09.md}{Iteration XXXI: Pell radical and exact finite-graph audits}, 2026.
+\bibitem{RepoMumford} \emph{Arithmetic cohomology repository}, \href{https://github.com/ChangweiZhou/arithmetic-cohomology/blob/main/docs/DRR_MUMFORD_GEOMETRIC_CONTINUATION_2026-10-09.txt}{Local Mumford geometry and residue naturality}, 2026.
+\end{thebibliography}
+\end{document}

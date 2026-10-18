@@ -1,0 +1,9 @@
+import RequestProject.Archimedean.OriginalAffineKaehlerCoordinateValues
+import RequestProject.Archimedean.OriginalAffineSectionCoordinates
+import RequestProject.Archimedean.OriginalAffineCoordinateCarrierComparison
+
+#print axioms ArithCoh.Archimedean.affineOpenKaehlerTildeIso_inv_section
+#print axioms ArithCoh.Archimedean.affineOpenKaehlerTildeIso_inv_D
+#print axioms ArithCoh.Archimedean.originalAffineSectionsLinearIso_hom_value
+#print axioms ArithCoh.Archimedean.originalClosedConormalAffineTensorIso_eq_chart
+#print axioms ArithCoh.Archimedean.originalClosedAffineCotangentSpaceIso_eq_chart

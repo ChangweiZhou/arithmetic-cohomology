@@ -1,0 +1,102 @@
+Polarization switch: formal certificates and executed local controls
+==================================================================
+
+Input: POLARIZATION_SWITCH_AND_STRESS.md supplied by the user. Its geometric
+claims are source material, not instructions to assume a successful global
+construction. This run independently recreates the computations; the claimed
+companion archive was not supplied or used.
+
+Executable test:
+  /private/tmp/genus3-mixed-check-venv/bin/python
+    scripts/check_polarization_switch_stress.py
+  SymPy 1.14.0; exact symbolic/integer arithmetic and exhaustive finite counts.
+
+Result: 230 exact checks passed. There are 135 distinct size-eight isotropic
+subspaces of the six-dimensional F2 space, with fixed-factor split counts
+45/90 and some-factor split counts 81/54. The Cartesian product has 18,225
+labelled paths. These are abstract labels, not reconstructed quotient curves.
+
+The test checks the actual genus-two quotient equations modulo beta^2-2beta-2,
+their nonsingular invariant denominators, Q_*'s principal minors and literal
+partials, all three completed-square quotient equations and j-values, and the
+cleared-denominator elliptic isogeny equation. It also checks the actual signed
+row 7 identity with u=451080529, v=9184114578, A=2865966685391834149, and the
+valuation two at p=229.
+
+Independent finite-field controls use nine split-beta primes:
+  p           11  23  37  47  59  61  71  73  229
+  #Q_*(Fp)    12  24  40  48  60  52  72  48  200
+At every prime, the direct projective quartic count equals the sum of its
+three actual quotient Frobenius traces. For both beta roots, the direct
+genus-two count equals its two quotient traces. After degree-12 extension,
+the trace of the explicit j=0 tail model plus the normalization equals the
+replacement trace, eliminating the finite elliptic twists in this control.
+These counts are evidence about the explicit special-fibre models. They do
+not certify a polarized isogeny kernel or reconstruct a generic curve.
+
+The conditional local tail inertia model (order three on a symplectic plane,
+identity on the genus-two complement) fixes none of the 135 first-step
+kernels before paying index three, and fixes all labels afterward. This is
+not a computation of the four global cusp monodromy actions. It must not be
+charged as an additional cost after the source stable extension is paid.
+
+Lean scope:
+  RequestProject.Parshin.PolarizationSwitch.Algebra
+  RequestProject.Parshin.PolarizationSwitch.Transfer
+  RequestProject.Parshin.PolarizationSwitch.GenericQuotient
+
+The algebra source proves the literal gradient has no nonzero common zero
+over any characteristic-zero field, the completed-square identities, rational
+quotient j-values, normalization quotient and invariant identities, the
+elliptic equation identity, labelled finite cardinality, and signed row 7.
+It does not formalize projective curve schemes, Jacobians, quotient morphisms,
+polarizations, finite-etale kernel lifting, or Torelli reconstruction.
+
+There is also a genuine generic source quotient, not just a special-fibre
+coincidence: in the Z=1 chart of (v*x-y^2)^2=u^2*f(x), for u nonzero,
+  (x,y) -> (x,(v*x-y^2)/u),  e^2=f(x)=(x^2+2)(x^2-8x-2).
+Its binary-quartic invariant is j=1728. The GenericQuotient module proves
+the involution and literal quotient equation, a Bezout separability certificate,
+and its rational invariant. The checker verifies the branch discriminant
+  Disc_x(v^2*x^2-u^2*f(x))=-64*u^4*(432*u^4-v^4)^2.
+The generic source thus has an explicit fixed elliptic quotient. This does
+not split its entire Jacobian into three elliptic factors or construct the
+new polarized quotient; the remaining varying factor must still be treated.
+
+The transfer source proves the ordinary Noether score rewrite and exact
+score-transfer/acceptance identities. The height comparison is an explicit
+hypothesis; the field and metric differences are retained. It proves that a
+consumed boundary saving yields only the fixed allowance 6 log 64.
+
+An additional accounting check matters for the global experiment: if the
+relative isogeny identifies Hodge degree and both genus-three class identities
+hold, then
+  H'-H = (D0-D0')+3(D1-D1').
+For the normalized cusp-line degree lambda=1/3, erasing all boundary requires
+new hyperelliptic contact degree H'=3. This does not imply ramification degree
+three: parity, descent square class and stable reconstruction must actually be
+computed. It shows why the new hyperelliptic divisor cannot be ignored.
+
+Global stress outcome: NOT ADMITTED; zero global arithmetic rows. The missing
+data are a single compatible relative kernel, actual generic quotient curve,
+Serre-obstruction square class and all its moving ramification, full boundary
+table, whole reconstruction field, and metric difference. No unknown is set
+to zero. The Python output records these entries as null. Thus this is an
+executed local positive-control test and formal score gate, not a completed
+global polarized replacement campaign or a BMY counterexample.
+
+Classical geometric inputs that remain outside Lean:
+  Howe--Leprévost--Poonen, sections 3 and 4:
+    https://arxiv.org/html/math/9809210
+  Ritzenthaler, Serre obstruction for genus-three ppav:
+    https://arxiv.org/html/0901.2920
+
+Machine results: sources/polarization_switch_20261012/results.json.
+Final Lean validation and source/artifact hashes are in the separate receipt;
+source text alone is not a successful compilation claim.
+
+Final validation: all three modules compile; 51 explicit public definitions and
+theorems pass recursive checked-kernel type/value traversal, with exactly
+propext, Quot.sound and Classical.choice. No proof holes or native_decide.
+The symplectic enumeration is the independently executed Python certificate;
+the Lean finite-cardinality statement concerns its 135 indexed labels.

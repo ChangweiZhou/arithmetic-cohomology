@@ -1,0 +1,13 @@
+import RequestProject.SerreLambda.ArithmeticOriginalTopExtSerreTarget
+
+/-! Stage only: not executed. Original Yoneda Ext coefficient sheaf
+and exact geometric tensor comparison for arbitrary invertible L. -/
+
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreTargetIso
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreTargetMap_comp
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreTargetIso_naturality
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreTargetIso_pureSection
+#check @ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreTripleSection_normalization
+
+#print axioms ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreTargetIso_naturality
+#print axioms ArithCoh.SerreLambda.arithmeticOriginalTopExtSerreTripleSection_normalization

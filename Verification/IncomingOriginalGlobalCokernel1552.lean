@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.OriginalGlobalConormalCokernel
+
+#print axioms ArithCoh.Archimedean.originalAffinePreimageMaps_cover
+#print axioms ArithCoh.Archimedean.originalGlobalConormalIsCokernel

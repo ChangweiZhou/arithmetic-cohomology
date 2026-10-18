@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.WentworthRadialBoundaryCutoffLocality
+#print axioms ArithCoh.Archimedean.WentworthCollar.radialBoundaryCutoffTest_germ_of_gt
+#print axioms ArithCoh.Archimedean.WentworthCollar.radialBoundaryCutoffTest_germ_of_lt
+#print axioms ArithCoh.Archimedean.WentworthCollar.radialBoundaryCutoffTest_fderiv_boundary
+#print axioms ArithCoh.Archimedean.WentworthCollar.radialBoundaryCutoffTest_eventual_first_jet

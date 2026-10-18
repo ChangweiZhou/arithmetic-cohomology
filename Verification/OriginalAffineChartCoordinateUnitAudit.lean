@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.OriginalAffineChartCoordinateUnit
+
+#print axioms ArithCoh.Archimedean.originalRestrictAfterPullback_unit
+#print axioms ArithCoh.Archimedean.originalLocalPullbackSquareIso
+#print axioms ArithCoh.Archimedean.originalLocalCoordinateSquare_unit
+#print axioms ArithCoh.Archimedean.originalAffineChartPullbackIso
+#print axioms ArithCoh.Archimedean.originalAffineChartCoordinate_unit

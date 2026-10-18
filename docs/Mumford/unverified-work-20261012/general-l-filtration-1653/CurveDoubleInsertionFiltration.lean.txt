@@ -1,0 +1,114 @@
+module
+
+public import RequestProject.DRR.Divisor.CurveInsertionSequence
+public import RequestProject.DRR.InsertionMaps.ChainMapImageFiltration
+
+/-!
+# The genuine two-step Cartier insertion filtration
+
+For two original finite-flat effective Cartier divisors E and F, use the
+actual common Čech maps of N(-F)(-E) -> N(-F) -> N. Their images give a
+nested filtration of the original degree-zero cochains and degree-one
+cycles. All four quotient sequences and their filtration squares follow
+from those maps. Kernel and middle H1, including integral torsion, remain.
+This is the geometric ambient producer for graded insertion iteration;
+compatible finite filtered models and general-L presentation independence
+are still separate. No sum-divisor presentation or cube identity is assumed.
+Pending focused kernel validation.
+-/
+
+@[expose] public section
+noncomputable section
+open AlgebraicGeometry CategoryTheory NumberField
+open ArithCoh.Curves ArithCoh.RelativeCanonical
+
+namespace ArithCoh.DRR.Divisor.CurveDoubleInsertion
+open InsertionMaps SerreLambda
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (E F : RelEffCartierDivisor C.f)
+  (N : C.X.Modules) (hN : LocallyRankOne N)
+
+/-- The first ORIGINAL Cartier insertion on the first twisted line. -/
+def firstMap : TwoTermHom
+    (commonCechTruncation C (twistDown E.ι (twistDown F.ι N)))
+    (commonCechTruncation C (twistDown F.ι N)) :=
+  ExtensionModel.ambientInjection (curveInsertionExact C E (twistDown F.ι N)
+    (locallyRankOne_twistDown F.ι N F.cartier hN))
+
+/-- The second ORIGINAL Cartier insertion into the unchanged line N. -/
+def secondMap : TwoTermHom
+    (commonCechTruncation C (twistDown F.ι N)) (commonCechTruncation C N) :=
+  ExtensionModel.ambientInjection (curveInsertionExact C F N hN)
+
+/-- The composite is induced by the literal composite of the two original
+sheaf inclusions, before passing to any cohomology group. -/
+theorem compositeMap_original :
+    (secondMap C F N hN).comp (firstMap C E F N hN) =
+      commonCechTruncationMap C
+        ((insertionSequence E.ι (twistDown F.ι N)).f ≫ (insertionSequence F.ι N).f) := by
+  unfold firstMap secondMap
+  rw [curveInsertionExact_injection, curveInsertionExact_injection,
+    commonCechTruncationMap_comp]
+
+/-- Both degrees of each original insertion are injective by geometric exactness. -/
+theorem firstMap_injective0 : Function.Injective (firstMap C E F N hN).f0 :=
+  (curveInsertionExact C E (twistDown F.ι N)
+    (locallyRankOne_twistDown F.ι N F.cartier hN)).row0.injective
+
+theorem firstMap_injective1 : Function.Injective (firstMap C E F N hN).f1 :=
+  (curveInsertionExact C E (twistDown F.ι N)
+    (locallyRankOne_twistDown F.ι N F.cartier hN)).row1.injective
+
+theorem secondMap_injective0 : Function.Injective (secondMap C F N hN).f0 :=
+  (curveInsertionExact C F N hN).row0.injective
+
+theorem secondMap_injective1 : Function.Injective (secondMap C F N hN).f1 :=
+  (curveInsertionExact C F N hN).row1.injective
+
+abbrev innerDifferential := ChainMapImageFiltration.innerDifferential
+  (firstMap C E F N hN) (secondMap C F N hN)
+abbrev outerDifferential := ChainMapImageFiltration.outerDifferential (secondMap C F N hN)
+abbrev totalDifferential := ChainMapImageFiltration.totalDifferential
+  (firstMap C E F N hN) (secondMap C F N hN)
+
+/-- The genuine quotient extension for the two successive original insertions. -/
+def quotientSequence : ExactTwoTerm (innerDifferential C E F N hN)
+    (totalDifferential C E F N hN) (outerDifferential C F N hN) :=
+  ChainMapImageFiltration.quotientSequence (firstMap C E F N hN) (secondMap C F N hN)
+
+/-- The degree-zero square needed by the graded determinant theorem is produced. -/
+theorem square0 : FiltrationSquare
+    (ChainMapImageFiltration.innerSequence (firstMap C E F N hN) (secondMap C F N hN)).row0
+    (ChainMapImageFiltration.outerSequence (secondMap C F N hN)).row0
+    (quotientSequence C E F N hN).row0
+    (ChainMapImageFiltration.totalSequence (firstMap C E F N hN) (secondMap C F N hN)).row0 :=
+  ChainMapImageFiltration.square0 (firstMap C E F N hN) (secondMap C F N hN)
+
+/-- The degree-one square uses the ORIGINAL cycles and retains their differential. -/
+theorem square1 : FiltrationSquare
+    (ChainMapImageFiltration.innerSequence (firstMap C E F N hN) (secondMap C F N hN)).row1
+    (ChainMapImageFiltration.outerSequence (secondMap C F N hN)).row1
+    (quotientSequence C E F N hN).row1
+    (ChainMapImageFiltration.totalSequence (firstMap C E F N hN) (secondMap C F N hN)).row1 :=
+  ChainMapImageFiltration.square1 (firstMap C E F N hN) (secondMap C F N hN)
+
+/-- The middle degree-zero image is the original twisted Čech term. -/
+def originalMiddle0Equiv := ChainMapImageFiltration.middleEquiv0
+  (secondMap C F N hN) (secondMap_injective0 C F N hN)
+
+/-- The middle degree-one image is the original full cycle term. -/
+def originalMiddle1Equiv := ChainMapImageFiltration.middleEquiv1
+  (secondMap C F N hN) (secondMap_injective1 C F N hN)
+
+/-- The small degree-zero image is the original doubly twisted Čech term. -/
+def originalSmall0Equiv := ChainMapImageFiltration.smallEquiv0
+  (firstMap C E F N hN) (secondMap C F N hN)
+  (firstMap_injective0 C E F N hN) (secondMap_injective0 C F N hN)
+
+/-- The small degree-one image is the original doubly twisted full cycle term. -/
+def originalSmall1Equiv := ChainMapImageFiltration.smallEquiv1
+  (firstMap C E F N hN) (secondMap C F N hN)
+  (firstMap_injective1 C E F N hN) (secondMap_injective1 C F N hN)
+
+end ArithCoh.DRR.Divisor.CurveDoubleInsertion

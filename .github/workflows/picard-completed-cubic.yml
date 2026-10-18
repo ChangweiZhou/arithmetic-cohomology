@@ -1,0 +1,33 @@
+name: Picard completed cubic bridge (focused)
+on:
+  push:
+    branches:
+      - codex/parshin-branch
+    paths:
+      - "RequestProject/Parshin/PicardCompletedIntegralClosure/**"
+      - "RequestProject/Parshin/PicardNodeWeierstrass/**"
+      - ".github/workflows/picard-completed-cubic.yml"
+      - "lean-toolchain"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  focused-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and kernel-audit the concrete Picard bridge
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          build-args: "--no-cache RequestProject.Parshin.PicardCompletedIntegralClosure.DomainBirationalAudit RequestProject.Parshin.PicardCompletedIntegralClosure.FractionFieldAudit RequestProject.Parshin.PicardNodeWeierstrass.SquarefreeAudit RequestProject.Parshin.PicardNodeWeierstrass.SquarefreeFractionAudit RequestProject.Parshin.PicardNodeWeierstrass.QuadraticArithmeticAudit RequestProject.Parshin.PicardNodeWeierstrass.QuadraticTraceNormAudit"
+          use-mathlib-cache: true
+          test: false
+          lint: false
+          mk_all-check: false

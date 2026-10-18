@@ -39,6 +39,7 @@ variable {V : Type*}
     (μ : Measure V) [μ.IsAddHaarMeasure]
     (L : Submodule ℤ V)
 
+omit [BorelSpace V] in
 /-- Haar positivity and local finiteness automatically yield a
 nonzero real volume of the unit ball. -/
 theorem genuineHaar_unitBall_real_pos :
@@ -48,7 +49,7 @@ theorem genuineHaar_unitBall_real_pos :
     ⟨Metric.measure_ball_pos μ (0 : V) (by norm_num),
       MeasureTheory.measure_ball_lt_top⟩
 
-include μ in
+omit [MeasurableSpace V] [BorelSpace V] in
 /-- A finite shell S of genuine lattice sections satisfying the
 SOURCE Hodge/Jensen inequalities has cardinality bounded by the
 dimension-only dyadic packing constant, independently of the class's
@@ -97,8 +98,10 @@ theorem lattice_dyadic_shell_count_of_hodge_jensen
     intro x hx
     obtain ⟨f, hf, rfl⟩ := Finset.mem_image.mp hx
     simpa only [m, Submodule.norm_coe] using hShellUpper f hf
-  have hResult := haar_dyadic_shell_card_le μ S m j
-    hm hSSeparated hSRadius (genuineHaar_unitBall_real_pos μ)
+  letI : MeasurableSpace V := borel V
+  haveI : BorelSpace V := ⟨rfl⟩
+  have hResult := haar_dyadic_shell_card_le Measure.addHaar S m j
+    hm hSSeparated hSRadius (genuineHaar_unitBall_real_pos Measure.addHaar)
   simpa only [hSCard] using hResult
 
 end ArithCoh.Faltings.Calculus

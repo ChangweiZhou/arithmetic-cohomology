@@ -1,0 +1,26 @@
+⚠ [3105/3116] Replayed RequestProject.Parshin.TangentSeparation.MixedBlock
+warning: RequestProject/Parshin/TangentSeparation/MixedBlock.lean:21:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3108/3116] Replayed RequestProject.Parshin.TangentSeparation.GramEnergy
+warning: RequestProject/Parshin/TangentSeparation/GramEnergy.lean:77:4: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  simp [gramEnergy, Complex.normSq_eq_norm_sq, mul_add, Complex.add_re,
+  ̵  ̵ ̵ ̵mul_a̵s̵s̵o̵c,̵ ̵m̵u̵l̵_̵c̵omm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [3116/3116] Built RequestProject.Parshin.TangentSeparation.Audit (84s)
+info: RequestProject/Parshin/TangentSeparation/Audit.lean:8:0: TANGENT_SEPARATION_MODULE RequestProject.Parshin.TangentSeparation.GoodRegion 2
+info: RequestProject/Parshin/TangentSeparation/Audit.lean:8:0: TANGENT_SEPARATION_MODULE RequestProject.Parshin.TangentSeparation.Gram 4
+info: RequestProject/Parshin/TangentSeparation/Audit.lean:8:0: TANGENT_SEPARATION_MODULE RequestProject.Parshin.TangentSeparation.GramEnergy 8
+info: RequestProject/Parshin/TangentSeparation/Audit.lean:8:0: TANGENT_SEPARATION_MODULE RequestProject.Parshin.TangentSeparation.MixedBlock 15
+info: RequestProject/Parshin/TangentSeparation/Audit.lean:8:0: TANGENT_SEPARATION_MODULE RequestProject.Parshin.TangentSeparation.ConicKernel 5
+info: RequestProject/Parshin/TangentSeparation/Audit.lean:8:0: TANGENT_SEPARATION_MODULE RequestProject.Parshin.TangentSeparation.FiniteGap 9
+info: RequestProject/Parshin/TangentSeparation/Audit.lean:8:0: TANGENT_SEPARATION_MODULE RequestProject.Parshin.TangentSeparation.QuadraticResponse 4
+info: RequestProject/Parshin/TangentSeparation/Audit.lean:8:0: TANGENT_SEPARATION_AXIOMS [propext, Quot.sound, Classical.choice]
+info: RequestProject/Parshin/TangentSeparation/Audit.lean:8:0: TANGENT_SEPARATION_TOTAL_MODULES 7
+info: RequestProject/Parshin/TangentSeparation/Audit.lean:8:0: TANGENT_SEPARATION_TOTAL_DECLARATIONS 47
+info: RequestProject/Parshin/TangentSeparation/Audit.lean:8:0: TANGENT_SEPARATION_KERNEL_PASSED
+Build completed successfully (3116 jobs).

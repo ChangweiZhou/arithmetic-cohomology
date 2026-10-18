@@ -1,0 +1,52 @@
+{
+  "status": "published and remotely byte-verified; exact three-source reuse only",
+  "branch": "codex/wentworth-branch",
+  "commit": "f1f8d67062144812bb7bac9ca1d930028bf5eb27",
+  "parent": "22c455464195742501ad86f537598ba8754b1875",
+  "tree": "c663bffa54545a53e826a60909f28fdbb4b10ed4",
+  "main_source_commit": "1daf1c6024ef2d7798601c6f4c74ba09e54fff33",
+  "main_receipt": "docs/Integration/DRR_CHECKED_SUBSET_2026-10-12_SECOND.json",
+  "main_receipt_sha256": "384b104d40bdb4270929c53fc0accc3754d20b0a9818e4d0b6396c820488a06a",
+  "sources": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreRealAnnulusMassGraph.lean",
+      "git_blob_sha1": "a2c7bca924987900caf761c44c9416c73f68933c",
+      "remote_byte_identical_to_main": true,
+      "sha256": "45994d95c5d5938fe7ed54d0658393e2cc45b829e3a2e32c204d931724b07989"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothRealTraceDifference.lean",
+      "git_blob_sha1": "f3ba64fba87b2122e3692b95aa250f48c1fe0e51",
+      "remote_byte_identical_to_main": true,
+      "sha256": "1c5c3dc0e4cc6e469bff05e1ef14a486971c4caf12639b7e702b893c654afc31"
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreUniformRealAreaAnchor.lean",
+      "git_blob_sha1": "a06002d9f4d6a254326cc1b1be516177cc241bff",
+      "remote_byte_identical_to_main": true,
+      "sha256": "8c381599545bb0e91b0c851310200a1a9e951bcbf5a24bb44fe532917ca2d78f"
+    }
+  ],
+  "guard": {
+    "expected_sha": "22c455464195742501ad86f537598ba8754b1875",
+    "force": false
+  },
+  "preserved_external_commits": [
+    "1b4273846803d466b99e5a96a56f905fdfb60cab",
+    "2b59d6802894d3ca7c70a70fa83d4014aed1b3b3",
+    "22c455464195742501ad86f537598ba8754b1875"
+  ],
+  "first_guarded_attempt": {
+    "commit_not_installed": "f41e573d0557847c9cc614b0ad21b44826639b15",
+    "error": "GitHub service error; remote concurrently advanced; re-read and reconciled before a newly based commit"
+  },
+  "local_compiler_runs": 0,
+  "full_branch_build": false,
+  "notes": [
+    "Only the three named source paths changed",
+    "New external Fourier-core and harmonic-annulus source candidates preserved",
+    "Main source receipt reused; unvalidated branch descendants remain unvalidated",
+    "Actual M5 adapter remains separate and uncompiled"
+  ],
+  "verified_at_utc": "2026-10-12T15:36:50.394901+00:00"
+}

@@ -1,7 +1,8 @@
 module
 
-public import RequestProject.PNSerreDuality.S3BProjectiveComparison
-public import RequestProject.DRR.ReversedDual
+public import RequestProject.PNSerreDuality.FiniteProjectiveModelComplexCore
+public import RequestProject.PNSerreDuality.GradedComplex
+public import RequestProject.DRR.ReversedDualCore
 
 /-! The actual shifted full dual of a finite model has its two terms in degrees
 s-1 and s. Under the canonical term coordinates its differential is the
@@ -74,3 +75,4 @@ theorem finiteModelShiftedDual_d_eq_dualD :
   simp
 
 end ArithCoh.PNSerre
+

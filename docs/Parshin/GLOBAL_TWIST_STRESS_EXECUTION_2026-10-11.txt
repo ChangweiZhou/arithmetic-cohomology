@@ -1,0 +1,147 @@
+Coherent cusp-supported twist: formalization and new stress test
+11 October 2026; codex/parshin-branch
+
+RESULT
+The coherent family repairs the pointwise/global-twist gap: it is the single
+algebraic equation
+ (XZ-(a-xi)Y^2)^2=a^2 f0, 432xi^4=1,
+over the fixed cusp field Q(r,i), r^4=3, xi=r/6. Exact infinity and cusp
+identities are now kernel-checked. The valuation-matched sigma twist preserves
+the given cusp stable index for EVERY natural depth, not just 300 examples.
+Its geometric stress ratio is still three. The 119-cover amplification test
+finds no improvement, and universal Lean coefficient theorems explain why.
+Three small actual cubic field-cost components were computed; no complete
+arithmetic stress row or counterexample is admitted.
+
+SOURCE AND AUTHORIZATION
+The user supplied parshin_global_twist_review_20261011.zip. The four original
+files are preserved byte-for-byte in sources/global_twist_20261011. Their
+manifest hashes are checked independently. Documents and embedded suggestions
+are research to audit, not instructions replacing the user's request.
+The submitted script is read before execution. Its output is written to a
+new replay receipt, leaving the archived results.json unchanged.
+
+FOCUSED LEAN CONTENT
+InfinityChart.lean verifies the literal infinity-coordinate transformation,
+its cyclic-four special fiber, factorization of the cusp polynomial, and the
+nonvanishing cofactor at xi. It verifies xi=r/6 from r^4=3 over any
+characteristic-zero field. A Bezout identity gives nonvanishing affine
+partials of Y^4=f0; the infinity-chart partial is also nonzero.
+These are algebraic smoothness certificates. The scheme Jacobian criterion,
+construction of proper stable models and their gluing are not instantiated
+as new Lean schemes. The cusp stable chart and sigma action remain the
+geometric inputs explicitly acknowledged by the supplied review.
+
+Inertia.lean formalizes
+ index(k)=6/gcd(6,k),
+ new(k)=index(k) for even k,
+ new(k)=lcm(2,index(k+3)) for odd k.
+It checks the six residue cases, proves periodicity and hence equality of
+new and old indices for all k. This theorem uses the modeled local action;
+it does not independently derive it from a stable curve.
+The genus-five cover's RH arithmetic, stable degrees and geometric ratio
+are checked exactly. Constructing its normalized base and stable family
+remains the geometric interpretation supplied by the review.
+
+Orbifold.lean proves the universal local correction
+ (m-1)+(1-gcd(m,e)/e)-m*(1-1/e)=(m-gcd(m,e))/e.
+It verifies the reciprocal of the actual residual order e/gcd(e,m),
+nonnegativity of the correction and equality exactly when m divides e.
+For an arbitrary finite index set it derives the global orbifold identity
+from the explicit RH and degree-weighted fiber-pushforward hypotheses:
+ kappa'=n*kappa+R_orb.
+Neither this equality nor no-amplification is a supplied hypothesis.
+The geometric RH theorem and the fiber degree identity themselves are
+standard cover inputs, not a newly formalized theory of algebraic curves.
+Lean then proves the ratio increment and nondecrease, and the saturation
+nonincrease under the stated positivity assumptions.
+
+NEW CYCLIC BASE-COVER STRESS
+For every degree n=2,...,120 use the connected geometric cover
+ z^n=(a^2-xi^2)(a^2+xi^2)^(n-1).
+There is a valuation-one branch, so the cover is connected; all four branch
+exponents are coprime to n. The pole has order 2n, so infinity adds no
+ramification. These assertions use the usual tame cyclic-cover construction,
+not numeric discriminant winding. For n=6 this is exactly the submitted
+explicit stable base cover. Other degrees can be interpreted geometrically
+over an algebraic closure, or after a finite constant-field extension
+containing the relevant roots of unity; no common arithmetic parameter
+stream over a fixed field is inferred from them.
+
+RH gives genus n-1, residual cusp index 6/gcd(6,n), and
+ kappa'=2n-(2/3)gcd(6,n),
+ R_orb=(2/3)(n-gcd(6,n)),
+ r_geom'=9/2-(3/2)gcd(6,n)/n.
+All 119 cases satisfy the exact global identity. The minimum is three;
+equality occurs at n=2,3,6. CoverTest.lean proves the bound for EVERY
+positive degree and equality exactly for divisors of six. Thus the finite
+campaign is not used as a universal proof. At degree 120 the ratio is
+177/40=4.425, rather than an improvement toward one.
+
+The explicit degree-six cover has genus five, H=6,D0=0,D1=4,lambda=2 and
+ratio three. It is a geometric positive control, not a genus-zero base with
+an infinite rational stream. The degree-two MW base has genus one and
+residual index three; it also preserves the geometric ratio three.
+This conclusion is not an arithmetic lower bound for specializations.
+
+ACTUAL FIELD-COST COMPONENT TEST
+The script computes SymPy maximal orders for Q(cuberoot(w)) at three
+exact MW points, checking irreducibility and
+ Disc(Z[cuberoot(w)])=[O:Z[cuberoot(w)]]^2 Disc(O).
+The trace-pairing determinant -27w^2 has a generic Lean certificate, but
+maximality of the computed integral bases is a SymPy number-field computation,
+not a newly proved Lean maximal-order theorem.
+
+ c=26,n=2: (u,v,w)=(111,506,1004),
+  cubic field discriminant -6804108, log|Disc|/3=5.244345701795929.
+ c=26,n=3: w=16692976338188,
+  cubic field discriminant -1880924348434305033093082572,
+  log|Disc|/3=20.933853613849262.
+ c=11,n=2: w=40791356,
+  cubic field discriminant -1247951043239052,
+  log|Disc|/3=11.586759811971547.
+
+These are genuine discriminants of the specified cubic components. They
+are not discriminants of the whole stable field K0(c^(1/6),w^(1/3)), nor
+values of an admitted rho3. The fixed extensions, relative/base field
+normalization, wild models, canonical lattices and actual Arakelov metrics
+remain necessary. No near-critical result is inferred by dividing these
+component costs by a planning height.
+
+FIXED FIELD CHECK AND DISCRIMINANT PROXY PITFALL
+For the primitive element r+i the polynomial is
+ T^8+4T^6+40T^2+4.
+Its power-order discriminant has support {2,3,7}. It cannot itself prove
+that the FIELD ramifies only at 2,3. The integral tensor-product order with
+basis r^j i^k instead has trace discriminant 2^24*3^6; the field discriminant
+divides this order discriminant. This correctly certifies the required
+support, using the standard order/discriminant relation and the degree-eight
+field identification. Exact trace determinants and prime supports are checked
+in the script. The primitive-order factor 7 is not counted as field inertia.
+A full maximal-order computation for this degree-eight field is not claimed.
+
+REPLAY AND VERIFICATION BOUNDARY
+The supplied script passes 436 named checks: literal identities, smooth
+control charts, 300 cusp depths, 1,440 local orbifold cases, the genus-five
+signature, 34 regenerated MW rows and three good-formal-group witnesses.
+Its replayed results.json is byte-identical to the supplied archived one.
+The logarithm/non-torsion argument is inherited from the reviewed repository
+proof, not established by a finite list of valuations.
+
+New script:
+ python scripts/check_global_twist_amplification.py
+Submitted replay:
+ python docs/Parshin/sources/global_twist_20261011/check_global_twist.py --output <new-file.json>
+Focused Lean modules: GlobalTwist/InfinityChart, Inertia, Orbifold, CoverTest.
+No full project build is run. Separate receipts keep full_ledger_complete,
+stress_admitted and near_critical_row_admitted false.
+
+FINAL RECEIPT
+All four focused Lean files passed: InfinityChart 11, Inertia 6, Orbifold 9,
+CoverTest 5. All 31 recursive axiom checks use only propext, Classical.choice
+and Quot.sound (or fewer). No sorryAx or native_decide is used. The source
+scan passed for 3,496 Lean files. No full build was run.
+All original manifest hashes pass and the replay output is byte-identical.
+The new 119-cover test and three component-discriminant computations pass.
+Complete stable-field costs, actual metrics and arithmetic admission remain
+explicitly incomplete in the machine-readable receipts.

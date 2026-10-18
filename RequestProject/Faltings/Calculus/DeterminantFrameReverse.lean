@@ -88,7 +88,7 @@ theorem greenDeterminantFrameInsertion_isometry
   have hD : ‖frame D‖ ≠ 0 := norm_ne_zero_iff.mpr (hframe D)
   have hDp : ‖frame (insertPointWeight D p)‖ ≠ 0 :=
     norm_ne_zero_iff.mpr (hframe (insertPointWeight D p))
-  field_simp [hD, hDp] <;> ring
+  field_simp [hD, hDp]
 
 /-- Two changes of divisor multiplicities commute even if the points
 are equal. In particular diagonal regularization creates no collision
@@ -119,7 +119,7 @@ theorem greenDeterminantFrameInsertion_comm
     hframe (insertPointWeight D p)
   have hq : frame (insertPointWeight D q) ≠ 0 :=
     hframe (insertPointWeight D q)
-  field_simp [hD, hp, hq] <;> ring
+  field_simp [hD, hp, hq]
 
 /-- The constructed metric is frame independent: when coordinates and
 the nonzero determinant frame are both multiplied by u, the numerical
@@ -137,7 +137,7 @@ theorem greenDeterminantFrameNorm_change_frame
   rw [norm_mul, norm_mul]
   have hU : ‖u D‖ ≠ 0 := norm_ne_zero_iff.mpr (hu D)
   have hD : ‖frame D‖ ≠ 0 := norm_ne_zero_iff.mpr (hframe D)
-  field_simp [hU, hD] <;> ring
+  field_simp [hU, hD]
 
 /-- Every original admissible constant metric rescaling changes the
 determinant norm by exp(t * chi), with t the LOG of the scale. -/

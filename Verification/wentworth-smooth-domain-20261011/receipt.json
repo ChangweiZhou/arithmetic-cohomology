@@ -1,0 +1,106 @@
+{
+  "status": "passed_focused_local",
+  "checked_at_utc": "2026-10-11T06:59:23.259075+00:00",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/wentworth-branch",
+  "base_commit": "28a70cc1dd3da49e0a3ac0d5bbe3e483e851ee1f",
+  "lean_version": "4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "modules": [
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleSmoothDerivative",
+      "source_sha256": "15d63b65195c9953b2600ede73577fb6a8fdbce82b419cb12cc8649de4425808",
+      "exit_code": 0,
+      "seconds": 2.371472774990252,
+      "finished_at_utc": "2026-10-11T06:58:55.782170+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "source": "RequestProject/Archimedean/WentworthCircleSmoothDerivative.lean",
+      "log": "verification/wentworth-smooth-domain-20261011/WentworthCircleSmoothDerivative.log",
+      "olean_sha256": "cc9038b822408d8b708bb524899c8f223cc833a0af05bf4dfcfd91af263b74b7"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleSmoothDomain",
+      "source_sha256": "f8899be555579aefec28e34ecce05c7ca7c4826acb4cce74765ff9c1b50ddb40",
+      "exit_code": 0,
+      "seconds": 2.069319201997132,
+      "finished_at_utc": "2026-10-11T06:58:57.851968+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "source": "RequestProject/Archimedean/WentworthCircleSmoothDomain.lean",
+      "log": "verification/wentworth-smooth-domain-20261011/WentworthCircleSmoothDomain.log",
+      "olean_sha256": "8f626053cdde494635a8ce127b7cba5d889773882f61f0675aafacbc2757c174"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCollarSmoothDomain",
+      "source_sha256": "db976fbc3620d08c35093069f54c5d7f1ff075c9cbc51d9577c2b76c40fbe700",
+      "exit_code": 0,
+      "seconds": 1.9699892580101732,
+      "finished_at_utc": "2026-10-11T06:58:59.822807+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "source": "RequestProject/Archimedean/WentworthCollarSmoothDomain.lean",
+      "log": "verification/wentworth-smooth-domain-20261011/WentworthCollarSmoothDomain.log",
+      "olean_sha256": "0b5d83c1ad7d16d60c601242f37a8b9218316f12425d241434bcd826fd5a6740"
+    },
+    {
+      "module": "RequestProject.Archimedean.WentworthCircleSmoothDomainAudit",
+      "source_sha256": "6f5aeca14ce9cfa2491513cd860efb55c0671ca6e3994d36992c27c9ec5a1594",
+      "exit_code": 0,
+      "seconds": 12.646638792997692,
+      "finished_at_utc": "2026-10-11T06:59:12.470545+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180,
+      "source": "RequestProject/Archimedean/WentworthCircleSmoothDomainAudit.lean",
+      "log": "verification/wentworth-smooth-domain-20261011/WentworthCircleSmoothDomainAudit.log",
+      "olean_sha256": "20d7d975a3c3049893cff40aa593d3e9a8b371513f764e423c8e7ff0a4cbf759"
+    }
+  ],
+  "axiom_endpoints": 8,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "whole_repository_build": false,
+  "hosted_ci_started": false,
+  "scope": "Actual angular Fourier differentiation for C1 real periodic fields; genuine derivative L2 summability proves the smooth trace lies in maximal |V| domain. Applies to both value and actual exterior normal traces of C2 collar fields. One-way smooth-domain inclusion only; no abstract Sobolev equivalence, compact cap, or exterior DtN construction.",
+  "unchanged_circle_dependencies": [
+    {
+      "source": "RequestProject/Archimedean/WentworthCircleFourier.lean",
+      "source_sha256": "bb06e47ba7e90fdd86b64cbf10cff12df10a7dab845398f65a47998ead9f4c6a"
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthCircleAbsD.lean",
+      "source_sha256": "f88ea9a83520428039bbf0429b9c34b4da5fe03a0030340e00239cf1f3338a20"
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthCirclePeriodicTrace.lean",
+      "source_sha256": "0a5929489407d8f2d76cce76ca4617dcc9966818c98bb66e865a91f1378b865f"
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthCollarDifferential.lean",
+      "source_sha256": "285bfca68ea605b549b554ce53685a548c878bab19940f1dec8594273175e38b"
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthCollarGreenRectangle.lean",
+      "source_sha256": "4c2a5483f0a92e1bdc54139a4e7f9c6a0c23bdb409ce6a4795081be789cf71c4"
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthCollarGreen.lean",
+      "source_sha256": "7e41abd602630958549e28f3d22e98fe3673414bd31a33c15c0dbb1f131be7df"
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthCollarRadialTrace.lean",
+      "source_sha256": "9fd59ae87aacf1a88134f27156a9a92a098a323e4a278366d92ac1509bbe6d0d"
+    },
+    {
+      "source": "RequestProject/Archimedean/WentworthCollarExteriorGreen.lean",
+      "source_sha256": "edff0a181fd24a2842224134d82ed5d17f01eee4b8a7a4949a0d0f00c0b4560d"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+import RequestProject.Archimedean.ComplexFibreGeometricExteriorDtNMaxFourierExtension
+
+set_option autoImplicit false
+
+/-! Requested axioms inspection only; no Lean build has been run. -/
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNFourierGraphComparison
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNMaxFourierGraph
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNMaxFourierGraph_mem_iff
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNMaxFourierGraph_isClosed
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNClosure_le_maxFourierGraph
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNClosure_eq_maxFourierGraph_of_reverse
+#print axioms ArithCoh.Archimedean.complexFibreActualExteriorDtNMaxFourierGraph_outerRadius_independent
+
+end

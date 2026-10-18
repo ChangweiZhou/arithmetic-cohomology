@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreSmoothRestrictedRealArea
+
+set_option autoImplicit false
+
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_realSq_setIntegral_le_restrictedL2
+#print axioms ArithCoh.Archimedean.complexFibre_closedDisk_image_subset_openDirichletDisk
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_innerRealSq_le_diskRestriction_norm_sq

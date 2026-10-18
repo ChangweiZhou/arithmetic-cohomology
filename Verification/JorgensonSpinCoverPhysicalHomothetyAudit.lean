@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.ForwardSpinCoverPhysicalHomothety
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalToReducedHomeomorph_mk
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalToReduced_measurePreserving
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverHomothetyL2_coeFn
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverReducedToPhysicalL2_eq_homothety

@@ -32,9 +32,12 @@ open WentworthCollar
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local instance scalarCircleEnergyBoundTopology : TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
 
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
 
 /-- The Euclidean annulus is contained in its outer closed round disk,
 using the literal Cartesian radial norm; no open-chart condition needed. -/
@@ -54,23 +57,20 @@ theorem smooth_roundAnnulus_energy_le_roundDisk
       (isCompact_roundDisk b)
   exact setIntegral_mono_set hint
     (ae_of_all _ (fun z => energy_nonneg u z))
-    (ae_of_all _ (fun z hz => roundAnnulus_subset_roundDisk a b hz))
+    (roundAnnulus_subset_roundDisk a b).eventuallyLE
 
+include A in
 /-- The real part of an original smooth complex scalar has a radial
 circle-trace difference bounded by four times its original global
 Dolbeault energy. The circle L² measure is dθ/(2π), and a,b are
 logarithmic radii. This is a concrete geometric producer, not a
 supplied abstract H¹ trace or DtN operator. -/
 theorem complexFibreSmoothScalar_realPart_circleTrace_difference_energy_le
-    (P : ComplexFibreFiniteFramePartition C σ hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
-    (A : ComplexFibreSmoothAreaDensity C σ hSmooth
-      (SheafOfModules.unit C.X.ringCatSheaf))
     (f : complexFibreSmoothScalarSubmodule C σ hSmooth)
-    (j : ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (a b : ℝ)
+    (j : ComplexFibreLineFrameChartIndex C σ O) (a b : ℝ)
     (hab : a < b)
     (hBj : Metric.closedBall (0 : ℂ) (Real.exp b) ⊆
-      (complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) j).target) :
+      (complexFibreLineFrameChart C σ hSmooth O j).target) :
     ‖complexFibreScalarCircleTraceLinearMap C σ hSmooth j b hBj b
         (complexFibreSmoothScalarRealPart C σ hSmooth f) -
       complexFibreScalarCircleTraceLinearMap C σ hSmooth j b hBj a
