@@ -1,0 +1,1666 @@
+{
+  "status": "CHECKED_AND_INDEPENDENTLY_REVIEWED",
+  "scope": [
+    "Named actual pullback/restriction objects and canonical component isomorphisms, followed by an outer-composition section API.",
+    "Original affine-open section and pullback maps retained through an explicit same-API representation refactor.",
+    "One-tensor generator equals the actual original pullback adjunction-unit section.",
+    "Actual chart-ring pushout and field-tensor coefficient isomorphism, with all-tensor restriction compatibility proved from original unit naturality."
+  ],
+  "remaining": [
+    "Actual degree-0/1/2 Cech comparison and H1 vanishing transfer remain.",
+    "No determinant-of-cohomology identification, degree/genus equality, theta-family identification, or global norm descent is claimed."
+  ],
+  "lean": "4.28.0",
+  "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "proof_limits": {
+    "maxHeartbeats": 200000,
+    "synthInstance.maxHeartbeats": 20000,
+    "wall_seconds": 180,
+    "memory_mib": 6500,
+    "jobs": 1,
+    "maxErrors": 1,
+    "new_source_proof_limit_increases": false,
+    "audit_printing_options": {
+      "pp.proofs": true,
+      "pp.deepTerms": true,
+      "pp.maxSteps": 1000000
+    }
+  },
+  "full_local_manifest_sha256": "d5f4bfb0da8f1a14317e44d87e9109bf22ef9b37f77da34896c177cada648b80",
+  "independent_review": {
+    "status": "PASS",
+    "verified_hash_records": 816,
+    "receipt_references": 161,
+    "parent_packet_preserved": true,
+    "fresh_dependency_edges_verified": 60
+  },
+  "sources": {
+    "RequestProject.Reuse.AnthropicPresheafExteriorPower": {
+      "path": "RequestProject/Reuse/AnthropicPresheafExteriorPower.lean",
+      "sha256": "ca7fb4f321f6051a0f421345e2ca2607158af0bd47833a9c2605b20d83143d3a",
+      "bytes": 9845,
+      "imports": [
+        "Mathlib.Algebra.Category.ModuleCat.Presheaf",
+        "Mathlib.LinearAlgebra.ExteriorPower.Basic"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": true,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 29.22,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "231555f2f9343985c19f49c07d7e7c5f0857f6134e5313fbd2235eeb6f027df1",
+        ".olean.private": "f466eb58950fd3f122b8a78e42fc054f2ca022491b7d59fe5c5df018ccb6dd62",
+        ".olean.server": "509f1f845e7155b248babd744863fab0e71ee2cdd03b3b10046b031a411476d9",
+        ".ir": "605e53cf8284b59e86d37ef2fc383f7574881dfeae3f606883e076344366eb60"
+      }
+    },
+    "RequestProject.Reuse.AnthropicModuleExteriorPower": {
+      "path": "RequestProject/Reuse/AnthropicModuleExteriorPower.lean",
+      "sha256": "d27d2add65eacca640b2beacea450a33c68840e8fbcefc4546047143f0b0a78b",
+      "bytes": 1478,
+      "imports": [
+        "RequestProject.Reuse.AnthropicPresheafExteriorPower",
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": true,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.26,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "d18e33b826e7bdb68d7893d4465579d74dc35cd5e42dcd930a1d5485974c481c",
+        ".olean.private": "44dbf4c7dc09379cfd9ac7db2830b1c787bd81ad53f31a3874cda1d5b43b68e3",
+        ".olean.server": "5f5bff60bf728665f3429c4dd63eac0ad48cec913ce5e655248806698f2d4e57",
+        ".ir": "a646c8b732c2114a71c9dfe2451b083e91fc1cb2ca326a0d7c46e39e9215bf08"
+      }
+    },
+    "RequestProject.Reuse.AnthropicKaehlerModule": {
+      "path": "RequestProject/Reuse/AnthropicKaehlerModule.lean",
+      "sha256": "eecd08aae0c3b4b76a5131cd7f8901da20dfc4316a52891550c84b8768b33d50",
+      "bytes": 5440,
+      "imports": [
+        "RequestProject.Reuse.AnthropicModuleExteriorPower",
+        "Mathlib.Algebra.Category.ModuleCat.Differentials.Presheaf",
+        "Mathlib.RingTheory.Kaehler.Polynomial"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 5.64,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "a21361121d31043039a50787831c8433efa093daed3c5961e20a525b88e8ae19"
+      }
+    },
+    "RequestProject.Archimedean.AffineBaseChangeChartTensor": {
+      "path": "RequestProject/Archimedean/AffineBaseChangeChartTensor.lean",
+      "sha256": "a5f437f8fb6517ef7c85bc7594c971ec029a6f357f4a2c92c4e8ffd9add2dc33",
+      "bytes": 2952,
+      "imports": [
+        "RequestProject.Reuse.AnthropicKaehlerModule",
+        "Mathlib.AlgebraicGeometry.Pullbacks"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.36,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "17845de61648e29f1606cf98107497b979e4546abf52e3df8202f0a71e9a97a6"
+      }
+    },
+    "RequestProject.ClosedImmersion.FinitePresentation": {
+      "path": "RequestProject/ClosedImmersion/FinitePresentation.lean",
+      "sha256": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+      "bytes": 5741,
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Tilde",
+        "Mathlib.Algebra.Module.FinitePresentation"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": true,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 6.07,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "30f40ca890c2da76eb0975e043cc45c91e8f00045fe73ebb207d187b16c3595b",
+        ".olean.private": "519a04a6d47c106fe6d42dbadd91995919b81c1838f05b4d3868bc4b51f74966",
+        ".olean.server": "43d334bb41166e73b8da97fc68d60720d83e2b18cd78ab8c26f13de8e7aebd40",
+        ".ir": "5ec07b4228481c03643777da3188451b319225d4c3ae72fd007ebd11ecd49162"
+      }
+    },
+    "RequestProject.ClosedImmersion.AffinePresentation": {
+      "path": "RequestProject/ClosedImmersion/AffinePresentation.lean",
+      "sha256": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+      "bytes": 3378,
+      "imports": [
+        "RequestProject.ClosedImmersion.FinitePresentation"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": true,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 6.89,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "8a1bca17f4d2eab368a9a1668bcd7b3e72f6e4b9a450320ebcc943ce1dba5e3f",
+        ".olean.private": "be2fae55e0b4f39d63e00a5a194b86e3195a8082ddac3f46b0493d380716d32e",
+        ".olean.server": "42455f9e5cb837cf51501e4095f0a06723e2811aaaf14008b9a286eb0d2a2fee",
+        ".ir": "3426937d2133d4e48527d8c674d83e6601f81230b888df4957b1e18d4112c2a5"
+      }
+    },
+    "RequestProject.ClosedImmersion.AffineLocalization": {
+      "path": "RequestProject/ClosedImmersion/AffineLocalization.lean",
+      "sha256": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+      "bytes": 8155,
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Tilde",
+        "Mathlib.Algebra.Module.LocalizedModule.Away",
+        "Mathlib.Algebra.Category.ModuleCat.Localization",
+        "Mathlib.Topology.Sets.OpenCover"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": true,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 3.66,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "a838bfc55dad0883cc74b8bbd993bb713ed7ffd5db89b309e5e43d86fe3978b7",
+        ".olean.private": "0b31fe897dd645180b3f7385096fc5941518a4d84d6c32b7d5ff55551446781c",
+        ".olean.server": "f7eeeb1568df5656deb6773978b5d2077c7e4e4236b8ee776d5edd84f6b300b7",
+        ".ir": "ffb237b5de862dc923161d32cc793e2217054f694e7f6d59edfd5059e5724880"
+      }
+    },
+    "RequestProject.ClosedImmersion.AffineLocalizing": {
+      "path": "RequestProject/ClosedImmersion/AffineLocalizing.lean",
+      "sha256": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+      "bytes": 11306,
+      "imports": [
+        "RequestProject.ClosedImmersion.AffineLocalization",
+        "Mathlib.AlgebraicGeometry.Restrict"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": true,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 11.49,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "3c164d9315fbb060bd5d3d6c33437c6897ec9985021befe91c7aed333d885dc3",
+        ".olean.private": "9580b6b1f98f8d950ce69a5f60a88feb9df7b3591e7cc00cab77efc5a55ae019",
+        ".olean.server": "2c284f63df3a7a35db5dfb4e12688c7e80e9bdc4a91a9f9b4a1c85cb6d7e1465",
+        ".ir": "936e3f5f0279893558a387b47b54d89de3b3cd5b6bb7dc10ca15c5625337cc01"
+      }
+    },
+    "RequestProject.ClosedImmersion.OpenRestriction": {
+      "path": "RequestProject/ClosedImmersion/OpenRestriction.lean",
+      "sha256": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+      "bytes": 8984,
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.AlgebraicGeometry.Restrict",
+        "Mathlib.Topology.Sheaves.Over",
+        "Mathlib.CategoryTheory.Sites.Over",
+        "Mathlib.Topology.Sheaves.SheafCondition.Sites",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": true,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 6.07,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "3fdbbda3832eeddb1051ae434e7132dde94d76bb60a62e342815e869bedc7e95",
+        ".olean.private": "c812245d4c4a3dcf05a020e40ec33c07d043693833eca64ecce406a2c3c0a4b2",
+        ".olean.server": "f01b2dacd1c1099435a0de3aa7c6c6f0b32befe8ec23abed5b03c0b106bfb5cb",
+        ".ir": "19f759225bebf376369440bd191bb98c554b9b73a5946f289d3c6561e58d06e0"
+      }
+    },
+    "RequestProject.ClosedImmersion.AffineQuasicoherent": {
+      "path": "RequestProject/ClosedImmersion/AffineQuasicoherent.lean",
+      "sha256": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+      "bytes": 19864,
+      "imports": [
+        "RequestProject.ClosedImmersion.AffinePresentation",
+        "RequestProject.ClosedImmersion.AffineLocalizing",
+        "RequestProject.ClosedImmersion.OpenRestriction",
+        "Mathlib.Data.Fintype.Order",
+        "Mathlib.Algebra.Regular.SMul"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": true,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 17.41,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "d65e0d519041b291f8b021bd14d75415248e904dbd481b4d110ea559a93d9377",
+        ".olean.private": "6d90b7f6342686aca8147e6d8b4c282d133f7b9b5942fbeb5aa52209d96dbe0d",
+        ".olean.server": "d4a0b9c55d101869ecdf1908f4a173be031a2048095c193069579bfd81841924",
+        ".ir": "9a062f29fd134790aca339a9e4a475fd824a924777673827664a038b099de6a0"
+      }
+    },
+    "RequestProject.ClosedImmersion.AffinePushforward": {
+      "path": "RequestProject/ClosedImmersion/AffinePushforward.lean",
+      "sha256": "868a366bd6aed182a8ccb6e9adfe093fe2711d02b0cc3b52af88122e3c94f663",
+      "bytes": 4156,
+      "imports": [
+        "RequestProject.ClosedImmersion.AffineQuasicoherent"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": true,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 4.43,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "2cffc94912c5619b3bed2cd9d17bc8ef1133750c8c8f82736c585d19394a694a",
+        ".olean.private": "3d74df1b3aa4f8e11a74097ac5f19554185bb11846577e4f3876131a7b3db18b",
+        ".olean.server": "71cee5288df30977b5ebcebffc2b5d0bf5562ec08e88486480e3728e7ff2e664",
+        ".ir": "6cf177744c92ef41718cc69734997509f4f1cc4eabfcedf22e6efcc139c8c3d5"
+      }
+    },
+    "RequestProject.RelativeCanonical.AffinePullback": {
+      "path": "RequestProject/RelativeCanonical/AffinePullback.lean",
+      "sha256": "2065f80c725f3f23e64fc16b6b98e6bb014f2abd930fb5c70d7b5be76ea4cc52",
+      "bytes": 1466,
+      "imports": [
+        "RequestProject.ClosedImmersion.AffinePushforward",
+        "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings",
+        "Mathlib.CategoryTheory.Adjunction.Unique"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": true,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 1.77,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "0810abad1c6fb494247fa2ecbcf6813013fe2cefe5b0abe9d28eedb0c6549db4",
+        ".olean.private": "de69e8c70fe68bafbcdb1f51e4870bfb5fdd2ca3365c64e7fcdd4ef635fd3354",
+        ".olean.server": "e35ca285569848ad8e14eaa92f94429b4386dba4656eb3198f6e4b94d1e1e0dc",
+        ".ir": "f1c2f077438b6c32cf8a0eb4e127a4a50decf025e2481f8dede826f036df1432"
+      }
+    },
+    "RequestProject.Archimedean.AffineModuleSectionComparison": {
+      "path": "RequestProject/Archimedean/AffineModuleSectionComparison.lean",
+      "sha256": "d49699518914f5fbcb8c2b4aed2a3ec4337a2b52d2ad23a7c1a8546ff150ca74",
+      "bytes": 3744,
+      "imports": [
+        "RequestProject.ClosedImmersion.AffineQuasicoherent"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 5.53,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "47208e431790bbebb55152dffda2dcf26233397db276b3ac1fd107bac81a49af"
+      }
+    },
+    "RequestProject.Archimedean.AffineTildePullbackUnitNormalization": {
+      "path": "RequestProject/Archimedean/AffineTildePullbackUnitNormalization.lean",
+      "sha256": "e5aa4a684cfc720b822e763aa3aae2d41b5b14787ee04c4b6dab84463a4f4b7c",
+      "bytes": 2322,
+      "imports": [
+        "RequestProject.RelativeCanonical.AffinePullback"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 3.3,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "dda8032895022f1dc43cab6eb774da2f5424d59e31d789580dc1f62a8fc419bc"
+      }
+    },
+    "RequestProject.Archimedean.OriginalPullbackUnitNaturality": {
+      "path": "RequestProject/Archimedean/OriginalPullbackUnitNaturality.lean",
+      "sha256": "748700212abc17ca3c0841e94a4802fcd844c6df3a9addb8f63a881a662d0e98",
+      "bytes": 2898,
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 3.74,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "a2116ccb6d541f38debf9a0cf4e6ebd9eeb388ddcbaa9d1be3010d60a981c7f6"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffinePullbackSections": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffinePullbackSections.lean",
+      "sha256": "bb5b247ace6ff7b3ba61e9af8b093adbe8934cc423127c1fa3de5b3cd60e670f",
+      "bytes": 5525,
+      "imports": [
+        "RequestProject.Archimedean.AffineTildePullbackUnitNormalization",
+        "RequestProject.ClosedImmersion.AffineQuasicoherent"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 7.68,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "8f07a4f32051cf3c25c4254a10fb0beae22974446ac7c7cfa95987dd09f830c2",
+      "artifact_sha256": {
+        ".olean": "a95d9ed12611413401f76445893e921e8af9269706324f4fe6fc2d82f7c22857"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineChartTensorSections": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineChartTensorSections.lean",
+      "sha256": "01cc4b1527b5397e66426625a0a80a8ccc8068f395a09b9f3703fa7af16ee439",
+      "bytes": 12305,
+      "imports": [
+        "RequestProject.Archimedean.AffineBaseChangeChartTensor"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 8.24,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "cd50947f9f3065c4beaa8f5c864edc42dde2eb5d64da62bed2d035ccfa6ce3f2",
+      "artifact_sha256": {
+        ".olean": "2c0b4ca8932d042f4f3e24b95e7ad417da9d2e7dc0d451323110c072b76177aa"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffinePullbackSectionsAudit": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffinePullbackSectionsAudit.lean",
+      "sha256": "9177cd8b6a75fefd4c102314499e1c134a49259e04207be987fcaf1815ca0061",
+      "bytes": 1344,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffinePullbackSections",
+        "RequestProject.Archimedean.H1BaseChange.AffineChartTensorSections"
+      ],
+      "origin": "Exact eighteen-owner immutable boundary reuse in factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 13.62,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "154d3f4ef25a0cda44f669f4aab55fca143f65931fa8659782607135a1b53965",
+      "artifact_sha256": {
+        ".olean": "a9cfd18c564c334055d38e9295c31386790f43c218751ac66a8bf344cc71bd25"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineChartModuleBaseProjection": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineChartModuleBaseProjection.lean",
+      "sha256": "2d5802d6d395943a529494fb7ef95c55dc3ee92da9fd94e47757bc7b510b6723",
+      "bytes": 5591,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineChartTensorModule",
+        "RequestProject.Archimedean.H1BaseChange.RingHomBasePushoutComparison"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 5.22,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "8e732a6d8f7c2b91ec351e0b2ab9a3017aac2f298d08d0af04364e0cf06db260"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineChartTensorModule": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineChartTensorModule.lean",
+      "sha256": "8e28e93eeea9485c3cb7d0aa9457c590596754fe5c0938be9a9d20850ded6494",
+      "bytes": 8527,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineChartTensorSections",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSections",
+        "Mathlib.RingTheory.IsTensorProduct"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 5.49,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "c32625bf17b0ef0e6bb6a0919be32722e6a0ce926d9d3176b1159ab141b9b688"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineChartTensorModuleAudit": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineChartTensorModuleAudit.lean",
+      "sha256": "79e1a80c58aba4a945e94a8990a34f6b981bf52a427473bc8382fa04502e0da0",
+      "bytes": 1876,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineChartTensorModuleNaturality"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 22.74,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e5bc1d6fc0579fe0a4e873351eb00359750ddfe12d98f083056610c7a3f75a48",
+      "artifact_sha256": {
+        ".olean": "1a49a3649640e9496a44c5b903f557499d28854e6579451c834a720533284610"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineChartTensorModuleNaturality": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineChartTensorModuleNaturality.lean",
+      "sha256": "0d8e02ce7be7142889146a9459147e973f98fa15cc77f975ffcd6304eafc3c61",
+      "bytes": 6355,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineChartTensorModuleUnit",
+        "RequestProject.Archimedean.H1BaseChange.BaseLinearSectionRestriction"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 6.96,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "d3bfec6ab7080a7ae2e94b4966c2495097c8ca916e035a90bfdedf5e64645d5f"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineChartTensorModuleUnit": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineChartTensorModuleUnit.lean",
+      "sha256": "0f31e6beb252f86bb6274e78976aafec1a15fac8cb550667e7d88a360898c1b9",
+      "bytes": 4939,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineChartTensorModule",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnit",
+        "RequestProject.Archimedean.H1BaseChange.BaseLinearSectionRestriction",
+        "RequestProject.Archimedean.H1BaseChange.AffineChartModuleBaseProjection",
+        "RequestProject.Archimedean.H1BaseChange.RingHomBaseUnitSubstitution"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 4.2,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "638207f962cb5f5878478e523ce563c58b2981a4f51ee2a83adc7f167d666455"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackAffineUnitIdentification": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackAffineUnitIdentification.lean",
+      "sha256": "a5d8de6e7e6b590c48ea1bc872bcdb79205025eedd7a408f3c5e9695f1b87cc0",
+      "bytes": 899,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitValues"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.14,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "bf9d9322dc991f48a522de476fb2a2cfd51fc69a1bfb621db293b68df8a9e657"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComponentProjections": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackComponentProjections.lean",
+      "sha256": "a24616e76476a94987d71ca4082b8393c28d65104f6a5dc8dbce6052ecf5e78a",
+      "bytes": 804,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComponents"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 13.7,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "3e08c804beb1b083ee0439f6053735e9114d9a7ee19701b7c4e17f27f64d67f2"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComponents": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackComponents.lean",
+      "sha256": "22b6edb3d92f18248598f9a27bd844b1116242c452cbbe17687a03ab64ddeeb0",
+      "bytes": 1534,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackObjects"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.35,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "46f74363a38f7652cb1a5a062ae646ad914d6174dcfedbfd17d3a5c563939403"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComposite": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackComposite.lean",
+      "sha256": "e2ead009d5d32d119d94f6059868fe460baddbfa87d6dfbf42a134294a47d759",
+      "bytes": 1327,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComponents"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 12.82,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "2d277fcb8bf4017f1c41a5b36375f56ee3cc5f2d79a7928360e3d7484eba061d"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackCompositeApp": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackCompositeApp.lean",
+      "sha256": "3243884f535b78509a02dfa4297910055fbac8f888767295b5e46afe02afe85a",
+      "bytes": 1412,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComposite"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 13.6,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "8c82773b3d471213b0d53f019df43ec43051b1a54f59fff69a109d6b8aae883a",
+      "artifact_sha256": {
+        ".olean": "6446b7362f98e3a98c29efb29a5e15af190bbff74e74f6e619b702479e72b9c8"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackCompositeUnitIdentification": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackCompositeUnitIdentification.lean",
+      "sha256": "04f2ae3488402e09ce5c0c1a9831fec19e261d35f243f7fb17ab07d6b4868f9f",
+      "bytes": 676,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitValues"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.02,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "14cb20ac83f06655fa540e6ac06776d57ed57ec83c974b346b791936d00d5fb6"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackDecomposeProjection": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackDecomposeProjection.lean",
+      "sha256": "5d14bf57ca32680f8ff2eafd18d67e3f1671876b0076962017caf2623f6db330",
+      "bytes": 566,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComponents"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.03,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "d352cba7101bb3e4c1118501cb44e480be6b6e8b22eb142a83f75a1bc2fad1bd"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackDecomposeUnit": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackDecomposeUnit.lean",
+      "sha256": "d64cfc8c62a87c107c2ad97bd84aad1dfe67d8d0524f01951368f7f0b07a8979",
+      "bytes": 1742,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackDecomposeProjection",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackAffineUnitIdentification",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackIteratedUnitIdentification"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.74,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "2f290468e6886f774c5ad78e35a12e7f49acc3b673f05405b25bbacb892d0e3d"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackIteratedUnitIdentification": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackIteratedUnitIdentification.lean",
+      "sha256": "dc4fc81e1b3a08cee3d807fe461d18926e9585213bf211c7f0039c01919bc488",
+      "bytes": 908,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitValues"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.13,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "acb318952413a7cee64c77e5edeaad63b444711f96c5361d511ed265e4507986"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackObjects": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackObjects.lean",
+      "sha256": "af6144734ff7403ae6c7002a772383dac7ec6cd43a1f014fdf4e30311e2d3bdf",
+      "bytes": 2195,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffinePullbackSections",
+        "RequestProject.Archimedean.AffineModuleSectionComparison",
+        "RequestProject.Archimedean.OriginalPullbackUnitNaturality"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.52,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "d16783d1561b7e9fc610e88f41a046a9f08db1f3e79f70803eb72c672ab12b9f",
+      "artifact_sha256": {
+        ".olean": "5536001f116304c9aec982bab5ca3ddd119c40567b7b7000eb5a8259327adcd7"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackRestrictProjection": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackRestrictProjection.lean",
+      "sha256": "9af0f6685b6eb24b8c665ba3ef2ee69c4d17fe18d41bd2c3a402d876d739110f",
+      "bytes": 620,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComponents"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.41,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "b0b3f920eb5e48f1f433340f223565079f799c085a8db64a91c7de430ff97517"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackRestrictUnit": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackRestrictUnit.lean",
+      "sha256": "b9a04fec3511753b3bcf492b24e57b2c50e0a524f4f5b3aa3c435f536fad3da2",
+      "bytes": 1925,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackRestrictProjection",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackIteratedUnitIdentification",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackTargetUnitIdentification"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.47,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "db4e73df5043f1a915194efe1ed912af5345d7df4808ed17b4d927b2454a3bb6"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackRestrictionUnit": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackRestrictionUnit.lean",
+      "sha256": "5a753e608ee3948a8ffc246008e11af45cf05ae344eecbd20c7b824e7b6cf938",
+      "bytes": 1491,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackTargetUnit"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 3.73,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "4a59c17bb203703717ebb9dc3798dec95e8aa93a8af88552e3fb6c04d422e379",
+      "artifact_sha256": {
+        ".olean": "cdc6c84ee180bedd9f8604792e69fa26f2785ccd824213a89ced5f0a99187427"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSectionUnitMorphism": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSectionUnitMorphism.lean",
+      "sha256": "3fef6cc98c383abca1907509177475b4c6dec3fc14089b1c53e4555d19cab2e2",
+      "bytes": 2173,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffinePullbackSectionUnitPostcomposition",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSectionsProjection"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 3.35,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "93407634c16517931e6c7798c981e0e4192bbb13f7505ef422016fcf2672688b"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSectionUnitValue": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSectionUnitValue.lean",
+      "sha256": "5d0b0377fe9965c49306399dae20910c0b4efd7e637693c705ab60b5b6e88b30",
+      "bytes": 2762,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSectionUnitMorphism",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackRestrictionUnit",
+        "RequestProject.Archimedean.H1BaseChange.AffineSectionIsoCancellation",
+        "RequestProject.Archimedean.H1BaseChange.RestrictedModuleCompositionApply"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 3.4,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "83fc0307ec0400a0bbefd244792e56b400e851fdc1a93477518f0bccd516105d"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSections": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSections.lean",
+      "sha256": "38c9334e419484828462d25dcf5771e5ca2db4b16b4ea90e9a7a952ef3d34715",
+      "bytes": 2709,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComposite"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 3.1,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "e21dc08500d966515647d8bb24eae26b1abe6e8d57ced37639cdedb8fb3bba20"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSectionsProjection": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSectionsProjection.lean",
+      "sha256": "18e90e30a917840a30a5c33eaa1ae74048ce4271e0029232914cc1abb9fab0bc",
+      "bytes": 1065,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSections"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.83,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "9ebe58347362a337af01cabbd9dd02c7ce6b0715c00da8f143076f7bda28cfd4"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSourceUnit": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSourceUnit.lean",
+      "sha256": "8bfe788137a450072e8a438c85c8211d9a369cf26a50635050e2a81bc2ba7b0f",
+      "bytes": 2647,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitChain"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 4.5,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "68700905073acec0ffbbf854b1fe0f1fccbb8b4c30633e855b0951d9f3970eb6",
+      "artifact_sha256": {
+        ".olean": "17e1e0d14739d29e5e93d55f9714f6850e270b5708db956bc1d07b9198113885"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSquareSectionProjection": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSquareSectionProjection.lean",
+      "sha256": "ee6b48904c717e530812bb988e575758f6b0e978f36969001b4b3fbd86f3419c",
+      "bytes": 930,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComponentProjections"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 14.23,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "d78fa02ff654a2048819f95c83420ff715e63f05842d5af7680b13b1b9287792"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSquareUnit": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSquareUnit.lean",
+      "sha256": "67b25840a8dcdde5ef029725833ace0b0f44e57d5474bde8741c97a37882c6a6",
+      "bytes": 968,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSquareSectionProjection",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSquareUnitNormalization"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 1.99,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "9563512ae6abd09a9f23bc278dcfa62b50306d733a03e7d0afff0e0cc8cd6edd"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSquareUnitNormalization": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSquareUnitNormalization.lean",
+      "sha256": "baa6a0de1a86e9521c4d57e5af20ca7780db451c1c030a6fc9d68254d05875d3",
+      "bytes": 1757,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackCompositeUnitIdentification",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackAffineUnitIdentification"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.4,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "036e5c3d299ffe7710fa8986267397662720d8ea4d059691f2a790266ec4bbc7"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackStageUnits": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackStageUnits.lean",
+      "sha256": "bd97592418fa770a4524ffdd854e6dfbc55562520dbd5554011f7cee503d50ec",
+      "bytes": 1068,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitValues",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComponentProjections",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSquareUnit",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackDecomposeUnit",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackRestrictUnit"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.14,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "beb7cf7264224db6e03c041b787293082b579bdbf9e83583293b9a1b4d6f236f"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackTargetUnit": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackTargetUnit.lean",
+      "sha256": "16ba97adb032ee68ca50b28e8aeef22d57bd2e4c9a3474080c6207f91667ccd8",
+      "bytes": 1109,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSourceUnit"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 3.03,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "95235e0b85cb429629b50cca94e80988ce3ac3045aeb7c7a8b8b8f35acd33aec"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackTargetUnitIdentification": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackTargetUnitIdentification.lean",
+      "sha256": "135f98c28704d4de6c2e1d163e0808d2ee50008489f7a3785971886ec7e16e43",
+      "bytes": 1026,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitValues"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.32,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "233ce3c62d1bb4ff4c164c72f4f220e59f2901f15b08444ed921724382c28e59"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnit": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackUnit.lean",
+      "sha256": "7512e9fc4a29340029f464e47d0a74e639fbadba9d1f93504ab21db062e33694",
+      "bytes": 1492,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSectionUnitValue",
+        "RequestProject.Archimedean.H1BaseChange.ScalarExtensionUnitEvaluation"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 3.06,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "cc2424d2f74b0f8fb03049946654501aa417ad38ea6e11a87b575f4425167555"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitChain": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackUnitChain.lean",
+      "sha256": "a90fa1b0a4709f18ae7570dfcb53677ae23653badc4495571eccfabab62064e0",
+      "bytes": 2938,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackStageUnits",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackCompositeApp"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 3.02,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "7a347061882274e221a0317617c9e88e9830c56c25f059e80fbc2a3eb5c0d5a1",
+      "artifact_sha256": {
+        ".olean": "7469c9b2878f184f312c339ec17466757ee4a449c239f145215eccf65e43161f"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitCore": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackUnitCore.lean",
+      "sha256": "f4d00ceba62fb3c69df380eaacfdd7c12acda0ad16dafec13661f805d46721de",
+      "bytes": 9586,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSections"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 15.06,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "a86740560e6956c9349180848a26393d16d1a0ed853e833c4a9e5ec1aa9184f9"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitValues": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackUnitValues.lean",
+      "sha256": "37e60f60c90032135264f4057af1886bbc1179ea0fe62d0eddb8afcf9ca303df",
+      "bytes": 1764,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitCore"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.75,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "25a3e00f87e6db4e91329f6d60fcbb68e486a25dc30d7d84943aa2aac1bd5695"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffinePullbackSectionGeneratorNaturality": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffinePullbackSectionGeneratorNaturality.lean",
+      "sha256": "113bdac660aea9e1e35e7feca27747808a74447d02e2f5fe58bb1a2bbbbc0bc0",
+      "bytes": 1945,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffinePullbackSections"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 9.77,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "5b1106fe7593ab05bde1f641e3c52cdc289855c9b092edfbc567babc150894c5"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffinePullbackSectionUnitPostcomposition": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffinePullbackSectionUnitPostcomposition.lean",
+      "sha256": "2017ed105eb6906508cae91e8a26e39fbf2f4c5504cb53e2611584292aebffba",
+      "bytes": 1304,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffinePullbackSectionGeneratorNaturality"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 3.08,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "1a944cd75507b61b513f8d435e66382643d5d3e09e5d944702a182f4965c2b54"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.AffineSectionIsoCancellation": {
+      "path": "RequestProject/Archimedean/H1BaseChange/AffineSectionIsoCancellation.lean",
+      "sha256": "856a7d304a0d10f780d31147536d782145913d6942856e8cecfb2f8ec619a602",
+      "bytes": 1079,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.ModuleSectionApplication"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.61,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "2207e0cd05512910186f2afaac5d942235fe05558edd0efd43d21514fdaa485b"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.BaseLinearSectionRestriction": {
+      "path": "RequestProject/Archimedean/H1BaseChange/BaseLinearSectionRestriction.lean",
+      "sha256": "516cc166170c1f7fb02b87951830c2c2c6fd8bdc928f6ece16f64fc8c68d92fd",
+      "bytes": 1996,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineChartTensorSections"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.74,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "79b41968ee79a0a2367bb0a11a8df020171de394fc81b9cf9773dbc68315314e",
+      "artifact_sha256": {
+        ".olean": "2da78e5b903783047c27715a030a1065d643981284ce0577999094b60c098856"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.ModuleSectionApplication": {
+      "path": "RequestProject/Archimedean/H1BaseChange/ModuleSectionApplication.lean",
+      "sha256": "9091c3e298c377a62d86eb4f95c81dee57db26efe7a8052e0a52818edeb8ecff",
+      "bytes": 718,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSectionsProjection"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.37,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "b06adc3060368bfc14f6d2fadb7e1bececcda91d39d49c4dd69e8cbf39fff84c"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.RestrictedModuleCompositionApply": {
+      "path": "RequestProject/Archimedean/H1BaseChange/RestrictedModuleCompositionApply.lean",
+      "sha256": "7fe170e48f45ceb913d730ac10d95658152e7f87cdfadedbdc738f6e0f91376e",
+      "bytes": 617,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.ModuleSectionApplication"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.1,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "b2f3983dabce4ad8cdcc1432ddea8a9ec2dbb28ab99f75f3e9d018d1d2951a55"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.RingHomBasePushoutComparison": {
+      "path": "RequestProject/Archimedean/H1BaseChange/RingHomBasePushoutComparison.lean",
+      "sha256": "ce64153f55a6b84cc426be41be6aa29d1dccf67f36c959512840a525a145e078",
+      "bytes": 2386,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.TensorCancellationUnit"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 2.31,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "232c1e6f9512e038686195aa519c12efc2d4d341d34bfd31b6ee60974ef4d1bb"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.RingHomBaseUnitSubstitution": {
+      "path": "RequestProject/Archimedean/H1BaseChange/RingHomBaseUnitSubstitution.lean",
+      "sha256": "dd8e960cf01bb79ae791e8e6c8ff3857e4615cb8d55f8674aef6d12308e5a14c",
+      "bytes": 1585,
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.RingHomBasePushoutComparison"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 1.9,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "1cbf38fbd36362a43b50bdc156f4e32ac675f7b614d23ccc046108ac2f0c460e"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.ScalarExtensionUnitEvaluation": {
+      "path": "RequestProject/Archimedean/H1BaseChange/ScalarExtensionUnitEvaluation.lean",
+      "sha256": "abd34237a423c4b13c8ad1a7e5edd6c708c2544129a307bffc00f8aba1365334",
+      "bytes": 624,
+      "imports": [
+        "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings",
+        "Mathlib.Algebra.Category.Ring.Basic"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 1.58,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "4a96925d3929bc3a12c658f47f3c4b9ac62e2c63d6c5efe3adabc2fb81680b62"
+      }
+    },
+    "RequestProject.Archimedean.H1BaseChange.TensorCancellationUnit": {
+      "path": "RequestProject/Archimedean/H1BaseChange/TensorCancellationUnit.lean",
+      "sha256": "06d3ef84bde77ba6df198f4abd3816b21da4986a1657e2869ad83ccf14050dc4",
+      "bytes": 1446,
+      "imports": [
+        "Mathlib.RingTheory.IsTensorProduct",
+        "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings",
+        "Mathlib.Algebra.Category.Ring.Basic"
+      ],
+      "origin": "Fresh default-limit serial check in isolated factored overlay",
+      "is_module": false,
+      "accepted_exit_code": 0,
+      "elapsed_seconds": 1.92,
+      "source_matched_receipt": true,
+      "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_sha256": {
+        ".olean": "c980d61fcb1e4add80ce7be49bd1895e8ec2baadda2dd92dffde3b16b33282f7"
+      }
+    }
+  },
+  "audits": [
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffinePullbackSectionsAudit",
+      "log_path": "verification/faltings-affine-module-basechange-20261018/AffinePullbackSectionsAudit.log",
+      "log_sha256": "154d3f4ef25a0cda44f669f4aab55fca143f65931fa8659782607135a1b53965",
+      "standard_axiom_reports": 17,
+      "full_type_count": 6
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineChartTensorModuleAudit",
+      "log_path": "verification/faltings-affine-module-basechange-20261018/AffineChartTensorModuleAudit.log",
+      "log_sha256": "e5bc1d6fc0579fe0a4e873351eb00359750ddfe12d98f083056610c7a3f75a48",
+      "standard_axiom_reports": 28,
+      "full_type_count": 7
+    }
+  ],
+  "direct_official_import_artifacts": {
+    "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings": {
+      ".olean": {
+        "sha256": "2d4ac7f7c80eb3c1bc65f2fccada98292bcf938e21d43e8fa295b2ebc625ca31",
+        "bytes": 1385936
+      },
+      ".olean.private": {
+        "sha256": "1be820170292113882f0f9007d3134487649399bb5846032b39c7863c548fc2a",
+        "bytes": 2025056
+      },
+      ".olean.server": {
+        "sha256": "0533acf71cf8516082a2930c19dfae3c586489255a2bd49724ec31d1d1c18d60",
+        "bytes": 36240
+      },
+      ".ir": {
+        "sha256": "29054f8673ac4b6bfd66288af2ab9d324eef5ab769757a59edd879af966e1719",
+        "bytes": 36552
+      }
+    },
+    "Mathlib.Algebra.Category.ModuleCat.Differentials.Presheaf": {
+      ".olean": {
+        "sha256": "ee9ccce5eae64722eca6e56fe511529c90de5a1072a34987ef87615f540006a9",
+        "bytes": 946960
+      },
+      ".olean.private": {
+        "sha256": "c7cd0077fb0f5f070cec743528e575c0500e71b7ba86fdd802f0553be65267b6",
+        "bytes": 465600
+      },
+      ".olean.server": {
+        "sha256": "b148ee206c64e17722c04ba7fcdca49ac4858d412cc58dc8fd2701051b69eada",
+        "bytes": 12600
+      },
+      ".ir": {
+        "sha256": "6e0b2d83bc598b59ea7f283ed67cdd9a26167182585d6812822a60d3eebaced7",
+        "bytes": 16472
+      }
+    },
+    "Mathlib.Algebra.Category.ModuleCat.Localization": {
+      ".olean": {
+        "sha256": "b40d00bd8bac93d77b89982b1c1ff6460715321a9168306f2491fc5f0052430f",
+        "bytes": 141432
+      },
+      ".olean.private": {
+        "sha256": "fadb48a18d25b69fcdd885263f3ac2a84ae0cca1746d632e052d5cf452248e6f",
+        "bytes": 129048
+      },
+      ".olean.server": {
+        "sha256": "933a2dd5fff7b19ee61e6b9c152b36b0a55ebaa4b649727cde7a4fbab762a960",
+        "bytes": 6656
+      },
+      ".ir": {
+        "sha256": "91971484d158b1e9fc77875486cb77fda6cdc43c392b8b067bf131bef64f65c0",
+        "bytes": 1808
+      }
+    },
+    "Mathlib.Algebra.Category.ModuleCat.Presheaf": {
+      ".olean": {
+        "sha256": "efec2f351fb4fff522e28cbe04156983268573f35f5d6154aad1a7161a3cc546",
+        "bytes": 1138712
+      },
+      ".olean.private": {
+        "sha256": "31aa128f47e5a2980dbe718a971b4bf117ec7cbb625ce6557d2cc29ee13b4f22",
+        "bytes": 715016
+      },
+      ".olean.server": {
+        "sha256": "d4c9c397b9b3ee0f4754189f64f3b213e659dc01ad1046ddf840d400e92e9a7f",
+        "bytes": 23728
+      },
+      ".ir": {
+        "sha256": "163e3d1e383b47a380715ee8970ea460eff266ec8bbc450d34f2678fc0d922cc",
+        "bytes": 31152
+      }
+    },
+    "Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification": {
+      ".olean": {
+        "sha256": "1999cbb03c07b541e14364477e2d12f4c50553070519279cac2cab0d74b9af0a",
+        "bytes": 241696
+      },
+      ".olean.private": {
+        "sha256": "da3ca0307b057511f1cb05fabb4659e8109ae7ca88cc020c7ee8d976cb5552c1",
+        "bytes": 202800
+      },
+      ".olean.server": {
+        "sha256": "72a8bf10d03fb3fb194c690685830a114024cd82a8b3081c6c0462ef87ef3a1d",
+        "bytes": 7816
+      },
+      ".ir": {
+        "sha256": "c0f4ed6d8be9ddb73ef2236fd8e2f298bec81754b8909764c4b19261b0a8fe04",
+        "bytes": 2184
+      }
+    },
+    "Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent": {
+      ".olean": {
+        "sha256": "945719f7080da4909813a93e55d55b5833ec896d6f0554d5502af1b98879c184",
+        "bytes": 1263848
+      },
+      ".olean.private": {
+        "sha256": "38cfed9dc7bad7c47e5ab9b364be72481e5818238f462a74cc71fbfb0dc8d710",
+        "bytes": 564672
+      },
+      ".olean.server": {
+        "sha256": "3e954738799631a55c87cce29e3ca8a56bebd97303d5ec87be1bed18049bd18f",
+        "bytes": 18864
+      },
+      ".ir": {
+        "sha256": "175be4913585b2a958412d402ed4a485cfb74683c323532a7f742a4807790448",
+        "bytes": 14184
+      }
+    },
+    "Mathlib.Algebra.Module.FinitePresentation": {
+      ".olean": {
+        "sha256": "95d273e78c89e6d0a5cfda9cf1b3def2676de2845f3714b89b857d4159b0e90b",
+        "bytes": 477792
+      },
+      ".olean.private": {
+        "sha256": "03f53c6a1757a626c6f8f72ae47a952ddc300285f607358eef2d990a45de7c5d",
+        "bytes": 2809800
+      },
+      ".olean.server": {
+        "sha256": "e844d6de1389e3e287e0008ea99736014e777a92cd5d85d9420fe037a22bc2a4",
+        "bytes": 16032
+      },
+      ".ir": {
+        "sha256": "4256ef4c69c1daaf6726df7e5952c922c2b4c182cb8c3d6e120696f07c11ba53",
+        "bytes": 2112
+      }
+    },
+    "Mathlib.Algebra.Module.LocalizedModule.Away": {
+      ".olean": {
+        "sha256": "5b6928c34a6506a41dfc86f4259357799679e5515080ad19ff948de9443479aa",
+        "bytes": 45136
+      },
+      ".olean.private": {
+        "sha256": "75541279c135b21af6da5ffaa8d0caf107076c57b449982c64fe9d3d9694fe23",
+        "bytes": 2512
+      },
+      ".olean.server": {
+        "sha256": "f5c0c88bad6981540ff17479725a06c44e48a6ad3a6dabde7926c4476fcfdc31",
+        "bytes": 3400
+      },
+      ".ir": {
+        "sha256": "32ebbb9cc3005867c34a9da5678f1b425bd9ea7f84d182995d7dc7b7ffa13410",
+        "bytes": 1096
+      }
+    },
+    "Mathlib.Algebra.Regular.SMul": {
+      ".olean": {
+        "sha256": "3fa8e491b9fb987e7df13851c56e2570439a5cc601f6b534ef4a053db9c4e8e8",
+        "bytes": 112032
+      },
+      ".olean.private": {
+        "sha256": "4f185fea155fb991d3b2d7a3eb4ecdd8d6881f9576cb1cad86a3df3040783f71",
+        "bytes": 142368
+      },
+      ".olean.server": {
+        "sha256": "77bec0b08bb7e6602bf2961c67785e0352451127233fb6b76b7cc70c9daa86b2",
+        "bytes": 14544
+      },
+      ".ir": {
+        "sha256": "fb02da4f5dce01556e84cb6b6e74aae66e2e90b99b6df42507f2e16fadb1d518",
+        "bytes": 1584
+      }
+    },
+    "Mathlib.AlgebraicGeometry.Modules.Sheaf": {
+      ".olean": {
+        "sha256": "7786349ce11d67badab6b236a242d416f95a0847c0438251f323d44bcef1135b",
+        "bytes": 704992
+      },
+      ".olean.private": {
+        "sha256": "544ec2e0d16eaac309ac3fcf689cbb07778dfe989046b5d7f9ba20e0dd267fc5",
+        "bytes": 1041160
+      },
+      ".olean.server": {
+        "sha256": "e0218965194aeaebcf68195ed873e185ee3c2bb23f1b3aa337200a3a11f41fd8",
+        "bytes": 29488
+      },
+      ".ir": {
+        "sha256": "318456f0e8f7fc044b52bfe1eab451faececf3583efe4bca3fde5114c89e9a9f",
+        "bytes": 97000
+      }
+    },
+    "Mathlib.AlgebraicGeometry.Modules.Tilde": {
+      ".olean": {
+        "sha256": "05fad19f1efb1a2aab5450139e8ae0b7731d31f4cf3c79ba59384628493aedff",
+        "bytes": 606400
+      },
+      ".olean.private": {
+        "sha256": "50ad7dc385484605182c57013bf9d432d141fddc7964621669c41656076d0132",
+        "bytes": 943960
+      },
+      ".olean.server": {
+        "sha256": "5c96187511f7a2f00293bedeeea079cf9a5939f9f5de7176e1f82967cfa195d8",
+        "bytes": 17504
+      },
+      ".ir": {
+        "sha256": "071a0fd4d0aea3a5ad6e7859a0555bd5a5feb488cd99613b68076923c3126154",
+        "bytes": 12936
+      }
+    },
+    "Mathlib.AlgebraicGeometry.Pullbacks": {
+      ".olean": {
+        "sha256": "42be5b57023de0390c904fd52ba6e82f860fec310e9aed79c338460d3599e7c8",
+        "bytes": 780344
+      },
+      ".olean.private": {
+        "sha256": "66cdcabe9632bdc14caef757997b6f28794d686e32fd0277e0228a1d1da3c3ce",
+        "bytes": 1493056
+      },
+      ".olean.server": {
+        "sha256": "fa90a09337d70e40ea14db9834e70d0ea4331a640295d16b15c44e26c7e01b5a",
+        "bytes": 36752
+      },
+      ".ir": {
+        "sha256": "f913cc4ef258ae8f681cebe11c23bca00ea63e436878f5d6f5f922eca1bb1add",
+        "bytes": 1784
+      }
+    },
+    "Mathlib.AlgebraicGeometry.Restrict": {
+      ".olean": {
+        "sha256": "5318c8c6fc8aedd89f6896bf895ce043b7791f1153381d28c0303fb189068f77",
+        "bytes": 717168
+      },
+      ".olean.private": {
+        "sha256": "31829931cd93aa3fed4dc65856d02eb5f404007825fe492fe5c3a762e54594c5",
+        "bytes": 1217024
+      },
+      ".olean.server": {
+        "sha256": "35cd078fa98cc36f942d3ee9029a297238e96ff47edfa879a6839827dc5549e2",
+        "bytes": 44016
+      },
+      ".ir": {
+        "sha256": "566896853afac571a3d08579beb811a42fd94847bd2b97e66329f0cad45cda94",
+        "bytes": 41088
+      }
+    },
+    "Mathlib.CategoryTheory.Adjunction.Unique": {
+      ".olean": {
+        "sha256": "72df886e928cc53034bcc78e123d914802d1993f8fd6f7dc67f2938c8f1ac74f",
+        "bytes": 162616
+      },
+      ".olean.private": {
+        "sha256": "331ba5b528320ce2ead68ca0d781f36288dbb6c7c857be50c4e65f9d83d92760",
+        "bytes": 134032
+      },
+      ".olean.server": {
+        "sha256": "878c75efae04d7448ee3d31be93f1d112e441781f20b2c4963ef04122517ea90",
+        "bytes": 9424
+      },
+      ".ir": {
+        "sha256": "334f0048709e10855832e24da908b4c599a4df5c7f41ae3ea2eb1e8863c1cb87",
+        "bytes": 4936
+      }
+    },
+    "Mathlib.CategoryTheory.Sites.Over": {
+      ".olean": {
+        "sha256": "1ddb8ffae95dd72269ed0f754ae1052e10d792c3db523e979d8208255c091a24",
+        "bytes": 324072
+      },
+      ".olean.private": {
+        "sha256": "bb54fa6ca0612d88dae0790ca2a202ce51bf1154027ba4f6dd2f577d0256c10e",
+        "bytes": 773936
+      },
+      ".olean.server": {
+        "sha256": "5af004ad677cae4b124770548bb643688bbf864101b432c98c6658225e6a4a92",
+        "bytes": 14520
+      },
+      ".ir": {
+        "sha256": "1ae46c53407b4dfbc7484b95e381b036799e53e79a84c3c6af73b4c91ba36929",
+        "bytes": 16440
+      }
+    },
+    "Mathlib.Data.Fintype.Order": {
+      ".olean": {
+        "sha256": "9b885d543be771cf8fff91aa052a73a37c1b471be38ecb8b3d9a11843aa9e3c4",
+        "bytes": 153808
+      },
+      ".olean.private": {
+        "sha256": "5a480959e9c178d5d2bcdcdd0e7ab2a46523b86279f03836874452f78812c2ab",
+        "bytes": 76976
+      },
+      ".olean.server": {
+        "sha256": "5244df062f921535201dc6c1e2a86d9537d86aa651c6b9fe0dbde67de8c8ee8e",
+        "bytes": 10776
+      },
+      ".ir": {
+        "sha256": "47be3aff83c2ea314e7171324aae7f56f3f647ae30f234a12c521fdd14dd36d3",
+        "bytes": 7984
+      }
+    },
+    "Mathlib.LinearAlgebra.ExteriorPower.Basic": {
+      ".olean": {
+        "sha256": "65804ead5e9fc6f65edba18c5b6589ced089865b15681870404bce52f5ad1ccc",
+        "bytes": 930152
+      },
+      ".olean.private": {
+        "sha256": "b6f8ea55fc1cac2aedfd4e92b1b2bb780fc709f1de9de0bf46fd8d1ad58fe0eb",
+        "bytes": 1077576
+      },
+      ".olean.server": {
+        "sha256": "660354ac4c5e951ef0a3c93cd67849d8dece301b3fe0368faa1574d3e2a7f59e",
+        "bytes": 21392
+      },
+      ".ir": {
+        "sha256": "647e76a50f12acf6f24317f7e6055a04638184ffe0b63b8af4ff6ea31efe105c",
+        "bytes": 11544
+      }
+    },
+    "Mathlib.RingTheory.Kaehler.Polynomial": {
+      ".olean": {
+        "sha256": "d6aec45694ba2d484d63ceb620b46d9058274f7346474d14e0cbce6562dfed34",
+        "bytes": 229152
+      },
+      ".olean.private": {
+        "sha256": "25964616173c8eee1ed1d7971ba3778048c0f02c8550f0d63e9ecf9ab9d09368",
+        "bytes": 511712
+      },
+      ".olean.server": {
+        "sha256": "9db3d21fc97c15ddb31c8372d63e1234adce1f2c623fe3369af2cf2643b22b7d",
+        "bytes": 6352
+      },
+      ".ir": {
+        "sha256": "6482bb5a11321e03d4ecedd200074fc070f40ebe53f9a64b08c7de221f49b61e",
+        "bytes": 1472
+      }
+    },
+    "Mathlib.Topology.Sets.OpenCover": {
+      ".olean": {
+        "sha256": "2ba4648d18449299eefd35f4afbeecf3801956f3369186d0a115f52aa955cb17",
+        "bytes": 82496
+      },
+      ".olean.private": {
+        "sha256": "1025bae0af8e6c6e17f54b7a045db797b9f924448a83a5f0178b23ff378e65a2",
+        "bytes": 130504
+      },
+      ".olean.server": {
+        "sha256": "9bf0853c60a401cd83bbdad9613e33594fb357d65d167d052202bef707e6bfbf",
+        "bytes": 6832
+      },
+      ".ir": {
+        "sha256": "e620d39388694d77bf12c26c72a98c80e47622db2b160fc4d990062592846e85",
+        "bytes": 1024
+      }
+    },
+    "Mathlib.Topology.Sheaves.Over": {
+      ".olean": {
+        "sha256": "363c535df34df4a6bf52bf3956259ee088fd34a89d0129b36d21606a92095cff",
+        "bytes": 211368
+      },
+      ".olean.private": {
+        "sha256": "91d474f8eb5fb77ba34f138dc8f64644ade400af7e71fdb400158c4d39ebd5f5",
+        "bytes": 74848
+      },
+      ".olean.server": {
+        "sha256": "86e0926fd7d18c5fa8505cb3ba94ec1fe83210768dfa5267de6da4231f75cbe9",
+        "bytes": 3728
+      },
+      ".ir": {
+        "sha256": "deccf6f370ee9a36e23aeab6ab3f8a3b87e2083f0e06be12701e5067ac568c23",
+        "bytes": 12608
+      }
+    },
+    "Mathlib.Topology.Sheaves.SheafCondition.Sites": {
+      ".olean": {
+        "sha256": "93aea2ea7fb752827219faddfbd44aa88c584c8a9566835b1cff7bd1fc28734a",
+        "bytes": 141728
+      },
+      ".olean.private": {
+        "sha256": "be1828487d5c322a5c3112f6e82fe46e1f6750931a4aa36ac60924c8e3c0e38b",
+        "bytes": 250352
+      },
+      ".olean.server": {
+        "sha256": "17a43261427ff71dfc039c0e96872ece17ed6bb648704f01844fbf5b17c93fe1",
+        "bytes": 11536
+      },
+      ".ir": {
+        "sha256": "c8380668ed6d8f70fcbc3c780ac2b7b9514577503a4a9adc4407439f9a4e92fa",
+        "bytes": 3232
+      }
+    },
+    "Mathlib.RingTheory.IsTensorProduct": {
+      ".olean": {
+        "sha256": "8bf10d0831577174cac1281170b4237b486c110559534e6f9383413b2b0e8fe8",
+        "bytes": 1119792
+      },
+      ".olean.private": {
+        "sha256": "af27588125459f4a13fbd22d7ac33d0df0a5fc0807cdf78028a32c391cc441db",
+        "bytes": 2372304
+      },
+      ".olean.server": {
+        "sha256": "907118384542819f859ac82b48da248d4c814436605c988ea4a5c7a6798faac5",
+        "bytes": 22768
+      },
+      ".ir": {
+        "sha256": "6f481be9cad5317f7ce6a3e69203b59a531821bb64607454c7b694ef333ffd9c",
+        "bytes": 1032
+      }
+    },
+    "Mathlib.Algebra.Category.Ring.Basic": {
+      ".olean": {
+        "sha256": "b880fbd25c84eb89fca794b44d2e91bc04a190c68656252e201bbf2e2c664b68",
+        "bytes": 702472
+      },
+      ".olean.private": {
+        "sha256": "11977cfc2277ecdab3f5ed9b03fc0712d5f1fd416f9a0c0436b394731adc035e",
+        "bytes": 357704
+      },
+      ".olean.server": {
+        "sha256": "14b2c9500f09f4f99addb45b44956fd01eb367ab15ab850846cc388989622ddf",
+        "bytes": 47120
+      },
+      ".ir": {
+        "sha256": "939afcf25fe812151cd9a6febd2c56a120fd2fd5fca7fee4eb4ef554620723a0",
+        "bytes": 44824
+      }
+    }
+  },
+  "representation_provenance": {
+    "same_api_refactor": "Named five actual component isomorphisms replace the monolithic composition; all affected consumers were rechecked.",
+    "unit_core_extraction": "Remove private from theorem/def declarations in extracted prefix; append one newline and end ArithCoh.Archimedean.H1BaseChange",
+    "private_names_exposed": [
+      {
+        "kind": "theorem",
+        "name": "fromSpec_image_top"
+      },
+      {
+        "kind": "def",
+        "name": "unitTop"
+      },
+      {
+        "kind": "theorem",
+        "name": "unitTop_map"
+      },
+      {
+        "kind": "theorem",
+        "name": "comp_unit_section"
+      },
+      {
+        "kind": "theorem",
+        "name": "unitTop_comp"
+      },
+      {
+        "kind": "theorem",
+        "name": "unit_restrict"
+      },
+      {
+        "kind": "theorem",
+        "name": "unitTop_comp_full"
+      },
+      {
+        "kind": "theorem",
+        "name": "unitTop_natural"
+      },
+      {
+        "kind": "theorem",
+        "name": "unitTop_congr"
+      },
+      {
+        "kind": "theorem",
+        "name": "iso_inv_hom_app"
+      },
+      {
+        "kind": "theorem",
+        "name": "unitTop_comp_hom"
+      },
+      {
+        "kind": "theorem",
+        "name": "affinePullbackSectionsUnit_eq_unitTop"
+      },
+      {
+        "kind": "theorem",
+        "name": "fromSpec_unitTop_comp"
+      },
+      {
+        "kind": "theorem",
+        "name": "fromSpec_unitTop_square"
+      },
+      {
+        "kind": "theorem",
+        "name": "fromSpec_unitTop_comp_full"
+      }
+    ],
+    "scalar_origin": "Raw base rings and section carriers; the actual chart ring hom installs its toAlgebra before tensor formation. The original comparison equality is proved by rfl.",
+    "failed_variants": "Retained locally as failure provenance; excluded from this publication and accepted source closure."
+  },
+  "publication": {
+    "base_commit": "13b284fa79fa476513da723802f34ffac536f434",
+    "branch": "codex/faltings-branch",
+    "source_replacements": 0,
+    "new_source_files": 46,
+    "unchanged_dependency_files": 15
+  }
+}

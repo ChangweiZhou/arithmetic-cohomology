@@ -1,0 +1,106 @@
+'ArithCoh.Archimedean.H1BaseChange.affinePullbackTildeSectionsIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.H1BaseChange.affinePullbackTildeSectionsIso_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.H1BaseChange.affinePullbackSectionsIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.H1BaseChange.affinePullbackSectionsUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.H1BaseChange.affinePullbackSectionsIso_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.H1BaseChange.affinePullbackSectionsIso_one_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.H1BaseChange.affineChartTensorIso_hom_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.H1BaseChange.affineChartTensorIso_hom_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.H1BaseChange.affineChartTensorSectionRingEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.H1BaseChange.affineChartTensorSectionRingEquiv_includeLeft' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.H1BaseChange.affineChartTensorSectionRingEquiv_includeRight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.H1BaseChange.affineChartTensorSectionRingEquiv_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.H1BaseChange.affineChartTensorSectionAlgEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.H1BaseChange.affineSectionRestrictionAlgHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.H1BaseChange.affineChartTensorRestriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.H1BaseChange.affineChartTensorRestriction_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.H1BaseChange.affineChartTensorSectionRingEquiv_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@affinePullbackSectionsIso : {B A : CommRingCat} →
+  (φ : B ⟶ A) →
+    (N : (AlgebraicGeometry.Spec B).Modules) →
+      [SheafOfModules.IsQuasicoherent N] →
+        (ModuleCat.extendScalars (CommRingCat.Hom.hom φ)).obj (AlgebraicGeometry.moduleSpecΓFunctor.obj N) ≅
+          AlgebraicGeometry.moduleSpecΓFunctor.obj
+            ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map φ)).obj N)
+@affinePullbackSectionsIso_unit : ∀ {B A : CommRingCat} (φ : B ⟶ A) (N : (AlgebraicGeometry.Spec B).Modules)
+  [inst : SheafOfModules.IsQuasicoherent N],
+  CategoryTheory.CategoryStruct.comp
+      ((ModuleCat.extendRestrictScalarsAdj (CommRingCat.Hom.hom φ)).unit.app
+        (AlgebraicGeometry.moduleSpecΓFunctor.obj N))
+      ((ModuleCat.restrictScalars (CommRingCat.Hom.hom φ)).map (affinePullbackSectionsIso φ N).hom) =
+    affinePullbackSectionsUnit φ N
+@affinePullbackSectionsIso_one_tmul : ∀ {B A : CommRingCat} (φ : B ⟶ A) (N : (AlgebraicGeometry.Spec B).Modules)
+  [inst : SheafOfModules.IsQuasicoherent N] (s : ↑(AlgebraicGeometry.moduleSpecΓFunctor.obj N)),
+  (CategoryTheory.ConcreteCategory.hom (affinePullbackSectionsIso φ N).hom) (1 ⊗ₜ[↑B] s) =
+    (CategoryTheory.ConcreteCategory.hom (affinePullbackSectionsUnit φ N)) s
+@affineChartTensorSectionAlgEquiv : {R S : Type} →
+  [inst : CommRing R] →
+    [inst_1 : CommRing S] →
+      {X : AlgebraicGeometry.Scheme} →
+        (f : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }) →
+          (σ : R →+* S) →
+            (U : X.Opens) →
+              AlgebraicGeometry.IsAffineOpen U →
+                TensorProduct R S ↑(X.presheaf.obj (Opposite.op U)) ≃ₐ[S]
+                  ↑((CategoryTheory.Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ))).presheaf.obj
+                      (Opposite.op (ArithCoh.Archimedean.affineBaseChangeChartOpen f σ U)))
+@affineChartTensorSectionRingEquiv_tmul : ∀ {R S : Type} [inst : CommRing R] [inst_1 : CommRing S]
+  {X : AlgebraicGeometry.Scheme} (f : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }) (σ : R →+* S)
+  (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (s : S) (b : ↑(X.presheaf.obj (Opposite.op U))),
+  (affineChartTensorSectionRingEquiv f σ U hU) (s ⊗ₜ[R] b) =
+    (CommRingCat.Hom.hom
+          (CategoryTheory.CategoryStruct.comp
+            (AlgebraicGeometry.Scheme.ΓSpecIso { carrier := S, commRing := inst_1 }).inv
+            (AlgebraicGeometry.Scheme.Hom.appLE
+              (CategoryTheory.Limits.pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ))) ⊤
+              (ArithCoh.Archimedean.affineBaseChangeChartOpen f σ U) le_top)))
+        s *
+      have this :=
+        (CategoryTheory.ConcreteCategory.hom
+            (AlgebraicGeometry.Scheme.Hom.app
+              (CategoryTheory.Limits.pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ))) U))
+          b;
+      this
+@affineChartTensorSectionRingEquiv_restrict : ∀ {R S : Type} [inst : CommRing R] [inst_1 : CommRing S]
+  {X : AlgebraicGeometry.Scheme} (f : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }) (σ : R →+* S)
+  {V U : X.Opens} (hVU : V ≤ U) (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
+  (t : TensorProduct R S ↑(X.presheaf.obj (Opposite.op U))),
+  (CommRingCat.Hom.hom
+        ((CategoryTheory.Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ))).presheaf.map
+          (CategoryTheory.homOfLE
+              (AlgebraicGeometry.Scheme.Hom.preimage_mono
+                (CategoryTheory.Limits.pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ))) hVU)).op))
+      ((affineChartTensorSectionRingEquiv f σ U hU) t) =
+    (affineChartTensorSectionRingEquiv f σ V hV) ((affineChartTensorRestriction f σ hVU) t)
