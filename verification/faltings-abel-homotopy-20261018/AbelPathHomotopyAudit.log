@@ -1,0 +1,176 @@
+'ArithCoh.Archimedean.ThetaFamily.abelHomotopyGrid_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_eq_zero_of_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.rowSubdivision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.vertical_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.verticalIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.cell_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.verticalIntegral_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.verticalIntegral_last' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.adjacent_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_eq_of_homotopy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_eq_of_homotopic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelHomotopyGrid_nonempty : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ₀ γ₁ : Path p q} (H : γ₀.Homotopy γ₁),
+  Nonempty (ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid C σ hSmooth H)
+@ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_eq_zero_of_constant : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} (γ : Path p q)
+  (x : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  (∀ (t : ↑unitInterval), γ t = x) → ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ = 0
+@ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.rowSubdivision : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)} →
+            {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} →
+              {γ₀ γ₁ : Path p q} →
+                {H : γ₀.Homotopy γ₁} →
+                  (G : ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid C σ hSmooth H) →
+                    (i : Fin G.length) →
+                      (a : ↑unitInterval) →
+                        a ∈ Set.Icc (G.time ↑i) (G.time (↑i + 1)) →
+                          ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth (H.eval a)
+@ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.vertical_range : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ₀ γ₁ : Path p q} {H : γ₀.Homotopy γ₁}
+  (G : ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid C σ hSmooth H) (i j : Fin G.length),
+  ∀ s ∈ Set.Icc (G.time ↑j) (G.time (↑j + 1)),
+    Set.range ⇑((H.evalAt s).subpath (G.time ↑i) (G.time (↑i + 1))) ⊆
+      ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth (G.disk i j)
+@ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.verticalIntegral : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)} →
+            {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} →
+              {γ₀ γ₁ : Path p q} →
+                {H : γ₀.Homotopy γ₁} →
+                  (G : ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid C σ hSmooth H) →
+                    Fin G.length →
+                      ℕ → ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ
+@ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.cell_difference : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ₀ γ₁ : Path p q} {H : γ₀.Homotopy γ₁}
+  (G : ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid C σ hSmooth H) (i j : Fin G.length),
+  (G.rowSubdivision i (G.time (↑i + 1)) ⟨G.monotone (Nat.le_succ ↑i), le_rfl⟩).segmentIncrement j -
+      (G.rowSubdivision i (G.time ↑i) ⟨le_rfl, G.monotone (Nat.le_succ ↑i)⟩).segmentIncrement j =
+    G.verticalIntegral i (↑j + 1) - G.verticalIntegral i ↑j
+@ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.verticalIntegral_first : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ₀ γ₁ : Path p q} {H : γ₀.Homotopy γ₁}
+  (G : ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid C σ hSmooth H) (i : Fin G.length), G.verticalIntegral i 0 = 0
+@ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.verticalIntegral_last : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ₀ γ₁ : Path p q} {H : γ₀.Homotopy γ₁}
+  (G : ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid C σ hSmooth H) (i : Fin G.length),
+  G.verticalIntegral i G.length = 0
+@ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.adjacent_rows : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+  {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ₀ γ₁ : Path p q} {H : γ₀.Homotopy γ₁}
+  (G : ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid C σ hSmooth H) (i : Fin G.length),
+  ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth (H.eval (G.time (↑i + 1))) =
+    ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth (H.eval (G.time ↑i))
+@ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_eq_of_homotopy : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ₀ γ₁ : Path p q} (H : γ₀.Homotopy γ₁),
+  ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ₀ =
+    ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ₁
+@ArithCoh.Archimedean.ThetaFamily.abelPathIntegral_eq_of_homotopic : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ₀ γ₁ : Path p q},
+  γ₀.Homotopic γ₁ →
+    ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ₀ =
+      ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ₁
+structure ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ₀ γ₁ : Path p q} (H : γ₀.Homotopy γ₁) : Type
+number of parameters: 11
+fields:
+  ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.time : ℕ → ↑unitInterval
+  ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.length : ℕ
+  ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.first : self.time 0 = 0
+  ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.last : self.time self.length = 1
+  ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.monotone : Monotone self.time
+  ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.disk : Fin self.length →
+      Fin self.length → ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth
+  ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.subordinate : ∀ (i j : Fin self.length),
+      Set.MapsTo (⇑H) (Set.Icc (self.time ↑i) (self.time (↑i + 1)) ×ˢ Set.Icc (self.time ↑j) (self.time (↑j + 1)))
+        (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth (self.disk i j))
+constructor:
+  ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.mk {K : Type} [Field K] [NumberField K]
+    {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+    {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+    {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} {γ₀ γ₁ : Path p q} {H : γ₀.Homotopy γ₁}
+    (time : ℕ → ↑unitInterval) (length : ℕ) (first : time 0 = 0) (last : time length = 1) (monotone : Monotone time)
+    (disk : Fin length → Fin length → ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth)
+    (subordinate :
+      ∀ (i j : Fin length),
+        Set.MapsTo (⇑H) (Set.Icc (time ↑i) (time (↑i + 1)) ×ˢ Set.Icc (time ↑j) (time (↑j + 1)))
+          (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth (disk i j))) :
+    ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid C σ hSmooth H
+def ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.rowSubdivision : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)} →
+            {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} →
+              {γ₀ γ₁ : Path p q} →
+                {H : γ₀.Homotopy γ₁} →
+                  (G : ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid C σ hSmooth H) →
+                    (i : Fin G.length) →
+                      (a : ↑unitInterval) →
+                        a ∈ Set.Icc (G.time ↑i) (G.time (↑i + 1)) →
+                          ArithCoh.Archimedean.ThetaFamily.AbelPathSubdivision C σ hSmooth (H.eval a) :=
+fun {K} [Field K] [NumberField K] {C} {σ} {hSmooth} {p q} {γ₀ γ₁} {H} G i a ha =>
+  { time := G.time, length := G.length, first := G.first, last := G.last, monotone := G.monotone,
+    disk := fun j => G.disk i j,
+    subordinate := ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.rowSubdivision._proof_1 G i a ha }
+def ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid.verticalIntegral : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)} →
+            {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} →
+              {γ₀ γ₁ : Path p q} →
+                {H : γ₀.Homotopy γ₁} →
+                  (G : ArithCoh.Archimedean.ThetaFamily.AbelHomotopyGrid C σ hSmooth H) →
+                    Fin G.length →
+                      ℕ → ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →ₗ[ℂ] ℂ :=
+fun {K} [Field K] [NumberField K] {C} {σ} {hSmooth} {p q} {γ₀ γ₁} {H} G i j =>
+  ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth
+    ((H.evalAt (G.time j)).subpath (G.time ↑i) (G.time (↑i + 1)))
