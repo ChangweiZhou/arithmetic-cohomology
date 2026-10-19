@@ -1,0 +1,42 @@
+@ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelMap_isIso : ∀ {X D : AlgebraicGeometry.Scheme} (s : D ⟶ X)
+  [inst : AlgebraicGeometry.IsClosedImmersion s] (M : X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne (AlgebraicGeometry.Scheme.Hom.ker s).toModules →
+    ArithCoh.RelativeCanonical.LocallyRankOne M →
+      CategoryTheory.IsIso (ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelMap s M)
+'ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelMap_isIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelIso : {X D : AlgebraicGeometry.Scheme} →
+  (s : D ⟶ X) →
+    [AlgebraicGeometry.IsClosedImmersion s] →
+      (M : X.Modules) →
+        ArithCoh.RelativeCanonical.LocallyRankOne (AlgebraicGeometry.Scheme.Hom.ker s).toModules →
+          ArithCoh.RelativeCanonical.LocallyRankOne M →
+            (ArithCoh.RelativeCanonical.sheafTensor (AlgebraicGeometry.Scheme.Hom.ker s).toModules M ≅
+              ArithCoh.DRR.Divisor.twistDown s M)
+'ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelIso_inclusion : ∀ {X D : AlgebraicGeometry.Scheme}
+  (s : D ⟶ X) [inst : AlgebraicGeometry.IsClosedImmersion s] (M : X.Modules)
+  (hI : ArithCoh.RelativeCanonical.LocallyRankOne (AlgebraicGeometry.Scheme.Hom.ker s).toModules)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelIso s M hI hM).hom
+      (ArithCoh.DRR.Divisor.insertionSequence s M).f =
+    CategoryTheory.CategoryStruct.comp
+      (ArithCoh.RelativeCanonical.sheafTensorMap (AlgebraicGeometry.Scheme.Hom.ker s).toModulesι
+        (CategoryTheory.CategoryStruct.id M))
+      (ArithCoh.RelativeCanonical.sheafTensorLeftUnitIso M).hom
+'ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelIso_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelIso : {X D : AlgebraicGeometry.Scheme} →
+  (s : D ⟶ X) →
+    [AlgebraicGeometry.IsClosedImmersion s] →
+      (M : X.Modules) →
+        ArithCoh.RelativeCanonical.LocallyRankOne (AlgebraicGeometry.Scheme.Hom.ker s).toModules →
+          ArithCoh.RelativeCanonical.LocallyRankOne M →
+            (ArithCoh.RelativeCanonical.sheafTensor (AlgebraicGeometry.Scheme.Hom.ker s).toModules M ≅
+              ArithCoh.DRR.Divisor.twistDown s M) :=
+fun {X D} s [AlgebraicGeometry.IsClosedImmersion s] M hI hM =>
+  CategoryTheory.asIso (ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelMap s M)

@@ -1,0 +1,30 @@
+@ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelMap : {X D : AlgebraicGeometry.Scheme} →
+  (s : D ⟶ X) →
+    [AlgebraicGeometry.IsClosedImmersion s] →
+      (M : X.Modules) →
+        ArithCoh.RelativeCanonical.sheafTensor (AlgebraicGeometry.Scheme.Hom.ker s).toModules M ⟶
+          ArithCoh.DRR.Divisor.twistDown s M
+'ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelMap_inclusion : ∀ {X D : AlgebraicGeometry.Scheme}
+  (s : D ⟶ X) [inst : AlgebraicGeometry.IsClosedImmersion s] (M : X.Modules),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelMap s M)
+      (ArithCoh.DRR.Divisor.insertionSequence s M).f =
+    CategoryTheory.CategoryStruct.comp
+      (ArithCoh.RelativeCanonical.sheafTensorMap (AlgebraicGeometry.Scheme.Hom.ker s).toModulesι
+        (CategoryTheory.CategoryStruct.id M))
+      (ArithCoh.RelativeCanonical.sheafTensorLeftUnitIso M).hom
+'ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelMap_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelMap : {X D : AlgebraicGeometry.Scheme} →
+  (s : D ⟶ X) →
+    [AlgebraicGeometry.IsClosedImmersion s] →
+      (M : X.Modules) →
+        ArithCoh.RelativeCanonical.sheafTensor (AlgebraicGeometry.Scheme.Hom.ker s).toModules M ⟶
+          ArithCoh.DRR.Divisor.twistDown s M :=
+fun {X D} s [AlgebraicGeometry.IsClosedImmersion s] M =>
+  CategoryTheory.Limits.kernel.lift ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction s).unit.app M)
+    (ArithCoh.Archimedean.ThetaFamily.originalIdealTensorMul✝ s M)
+    (ArithCoh.Archimedean.ThetaFamily.originalIdealTensorMul_unit✝ s M)

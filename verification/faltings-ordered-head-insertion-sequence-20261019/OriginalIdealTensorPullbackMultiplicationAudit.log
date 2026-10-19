@@ -1,0 +1,180 @@
+@ArithCoh.Archimedean.ThetaFamily.originalIdealTensorPullback_multiplication : ∀ {X Y D : AlgebraicGeometry.Scheme.{0}}
+  (f : Quiver.Hom.{0, 1} Y X) (s : Quiver.Hom.{0, 1} D X) [inst : AlgebraicGeometry.IsClosedImmersion.{0} s]
+  (M : AlgebraicGeometry.Scheme.Modules.{0} X) {ι : Type} (U : ι → AlgebraicGeometry.Scheme.Opens.{0} X)
+  (A :
+    (i : ι) →
+      ArithCoh.Curves.ModuleTrivialOn.{0}
+        (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} s)) (U i))
+  (B : (i : ι) → ArithCoh.Curves.ModuleTrivialOn.{0} M (U i)) (hU : Eq.{1} (⨆ i, U i) Top.top.{0}),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Iso.hom.{0, 1}
+        (ArithCoh.Archimedean.OriginalTensorPullbackNormalization.originalTensorPullbackIso f U A B hU))
+      (CategoryTheory.CategoryStruct.comp.{0, 1}
+        (ArithCoh.RelativeCanonical.sheafTensorMap.{0}
+          (CategoryTheory.CategoryStruct.comp.{0, 1}
+            (CategoryTheory.Functor.map.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} f)
+              (AlgebraicGeometry.Scheme.IdealSheafData.toModulesι.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} s)))
+            (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.RelativeCanonical.pullbackUnitIso f)))
+          (CategoryTheory.CategoryStruct.id.{0, 1}
+            (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} f) M)))
+        (CategoryTheory.Iso.hom.{0, 1}
+          (ArithCoh.RelativeCanonical.sheafTensorLeftUnitIso.{0}
+            (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} f) M)))))
+    (CategoryTheory.Functor.map.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} f)
+      (CategoryTheory.CategoryStruct.comp.{0, 1} (ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelMap s M)
+        (CategoryTheory.ShortComplex.f.{0, 1} (ArithCoh.DRR.Divisor.insertionSequence.{0} s M))))
+'ArithCoh.Archimedean.ThetaFamily.originalIdealTensorPullback_multiplication' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.OriginalTensorPullbackNormalization.originalTensorPullbackIso_unit_tmul : ∀
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} Y X) {ι : Type}
+  (U : ι → AlgebraicGeometry.Scheme.Opens.{0} X) {F G : AlgebraicGeometry.Scheme.Modules.{0} X}
+  (A : (i : ι) → ArithCoh.Curves.ModuleTrivialOn.{0} F (U i))
+  (B : (i : ι) → ArithCoh.Curves.ModuleTrivialOn.{0} G (U i)) (hU : Eq.{1} (⨆ i, U i) Top.top.{0}) (i : ι)
+  (W : AlgebraicGeometry.Scheme.Opens.{0} X),
+  LE.le.{0} W (U i) →
+    ∀
+      (x :
+        ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} F)
+            (Opposite.op.{1} W)))
+      (y :
+        ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} G)
+            (Opposite.op.{1} W))),
+      Eq.{1}
+        ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+            (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+              (CategoryTheory.Iso.hom.{0, 1}
+                (ArithCoh.Archimedean.OriginalTensorPullbackNormalization.originalTensorPullbackIso f U A B hU))
+              (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+                (TopologicalSpace.Opens.map.{0}
+                  (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+                    (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}
+                      (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} f))))
+                W)))
+          ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+              (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+                (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+                  (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+                    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0} f))
+                  (ArithCoh.RelativeCanonical.sheafTensor.{0} F G))
+                W))
+            ((ArithCoh.SerreLambda.sheafTensorSection F G W)
+              (TensorProduct.tmul.{0, 0, 0}
+                (↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                    (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                      (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                        (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                          (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} X))))
+                    (Opposite.op.{1} W)))
+                x y))))
+        ((ArithCoh.SerreLambda.sheafTensorSection
+            (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} f) F)
+            (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} f) G)
+            (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+              (TopologicalSpace.Opens.map.{0}
+                (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+                  (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0} (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} f))))
+              W))
+          (TensorProduct.tmul.{0, 0, 0}
+            (↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                  (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                    (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                      (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} Y))))
+                (Opposite.op.{1}
+                  (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+                    (TopologicalSpace.Opens.map.{0}
+                      (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+                        (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}
+                          (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} f))))
+                    W))))
+            ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+                (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+                  (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+                    (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+                      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0} f))
+                    F)
+                  W))
+              x)
+            ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+                (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+                  (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+                    (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+                      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0} f))
+                    G)
+                  W))
+              y)))
+@ArithCoh.Archimedean.OriginalTensorPullbackNormalization.pullbackUnit_naturality : ∀
+  {X Y : AlgebraicGeometry.Scheme.{0}} (f : Quiver.Hom.{0, 1} Y X) {F G : AlgebraicGeometry.Scheme.Modules.{0} X}
+  (q : Quiver.Hom.{0, 1} F G) (W : AlgebraicGeometry.Scheme.Opens.{0} X)
+  (x :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} F) (Opposite.op.{1} W))),
+  Eq.{1}
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+          (CategoryTheory.Functor.map.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} f) q)
+          (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+            (TopologicalSpace.Opens.map.{0}
+              (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+                (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0} (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} f))))
+            W)))
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+            (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+              (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+                (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0} f))
+              F)
+            W))
+        x))
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+          (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+            (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+              (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0} f))
+            G)
+          W))
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0} (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} q W)) x))
+@ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelMap_inclusion : ∀ {X D : AlgebraicGeometry.Scheme.{0}}
+  (s : Quiver.Hom.{0, 1} D X) [inst : AlgebraicGeometry.IsClosedImmersion.{0} s]
+  (M : AlgebraicGeometry.Scheme.Modules.{0} X),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1} (ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelMap s M)
+      (CategoryTheory.ShortComplex.f.{0, 1} (ArithCoh.DRR.Divisor.insertionSequence.{0} s M)))
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (ArithCoh.RelativeCanonical.sheafTensorMap.{0}
+        (AlgebraicGeometry.Scheme.IdealSheafData.toModulesι.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} s))
+        (CategoryTheory.CategoryStruct.id.{0, 1} M))
+      (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.RelativeCanonical.sheafTensorLeftUnitIso.{0} M)))
+def ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelMap : {X D : AlgebraicGeometry.Scheme.{0}} →
+  (s : Quiver.Hom.{0, 1} D X) →
+    [AlgebraicGeometry.IsClosedImmersion.{0} s] →
+      (M : AlgebraicGeometry.Scheme.Modules.{0} X) →
+        Quiver.Hom.{0, 1}
+          (ArithCoh.RelativeCanonical.sheafTensor.{0}
+            (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} s)) M)
+          (ArithCoh.DRR.Divisor.twistDown.{0} s M) :=
+fun {X D} s [AlgebraicGeometry.IsClosedImmersion.{0} s] M =>
+  CategoryTheory.Limits.kernel.lift.{0, 1}
+    (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+      (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0} s))
+      M)
+    (ArithCoh.Archimedean.ThetaFamily.originalIdealTensorMul✝ s M)
+    (ArithCoh.Archimedean.ThetaFamily.originalIdealTensorMul_unit✝ s M)
+def ArithCoh.RelativeCanonical.pullbackUnitIso : {X Y : AlgebraicGeometry.Scheme.{0}} →
+  (f : Quiver.Hom.{0, 1} X Y) →
+    CategoryTheory.Iso.{0, 1}
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} f)
+        (SheafOfModules.unit.{0, 0, 0} (AlgebraicGeometry.Scheme.ringCatSheaf.{0} Y)))
+      (SheafOfModules.unit.{0, 0, 0} (AlgebraicGeometry.Scheme.ringCatSheaf.{0} X)) :=
+fun {X Y} f =>
+  CategoryTheory.asIso.{0, 1}
+    (SheafOfModules.pullbackObjUnitToUnit.{0, 0, 0, 0, 0} (AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom.{0} f))
+def ArithCoh.RelativeCanonical.structureSheafMap.{u} : {X Y : AlgebraicGeometry.Scheme.{u}} →
+  (i : Quiver.Hom.{u, u + 1} X Y) →
+    Quiver.Hom.{u, u + 1} (SheafOfModules.unit.{u, u, u} (AlgebraicGeometry.Scheme.ringCatSheaf.{u} Y))
+      (CategoryTheory.Functor.obj.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pushforward.{u} i)
+        (SheafOfModules.unit.{u, u, u} (AlgebraicGeometry.Scheme.ringCatSheaf.{u} X))) :=
+fun {X Y} i =>
+  SheafOfModules.unitToPushforwardObjUnit.{u, u, u, u, u} (AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom.{u} i)

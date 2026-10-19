@@ -1,0 +1,45 @@
+@ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap : {P X B Y : AlgebraicGeometry.Scheme} →
+  (q : P ⟶ X) →
+    (b : P ⟶ B) →
+      (j : X ⟶ Y) →
+        (s : B ⟶ Y) →
+          [AlgebraicGeometry.IsClosedImmersion s] →
+            [AlgebraicGeometry.IsClosedImmersion q] →
+              CategoryTheory.CategoryStruct.comp q j = CategoryTheory.CategoryStruct.comp b s →
+                ((AlgebraicGeometry.Scheme.Modules.pullback j).obj (AlgebraicGeometry.Scheme.Hom.ker s).toModules ⟶
+                  (AlgebraicGeometry.Scheme.Hom.ker q).toModules)
+'ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap_inclusion : ∀ {P X B Y : AlgebraicGeometry.Scheme}
+  (q : P ⟶ X) (b : P ⟶ B) (j : X ⟶ Y) (s : B ⟶ Y) [inst : AlgebraicGeometry.IsClosedImmersion s]
+  [inst_1 : AlgebraicGeometry.IsClosedImmersion q]
+  (h : CategoryTheory.CategoryStruct.comp q j = CategoryTheory.CategoryStruct.comp b s),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap q b j s h)
+      (AlgebraicGeometry.Scheme.Hom.ker q).toModulesι =
+    CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.pullback j).map (AlgebraicGeometry.Scheme.Hom.ker s).toModulesι)
+      (ArithCoh.RelativeCanonical.pullbackUnitIso j).hom
+'ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap : {P X B Y : AlgebraicGeometry.Scheme} →
+  (q : P ⟶ X) →
+    (b : P ⟶ B) →
+      (j : X ⟶ Y) →
+        (s : B ⟶ Y) →
+          [AlgebraicGeometry.IsClosedImmersion s] →
+            [AlgebraicGeometry.IsClosedImmersion q] →
+              CategoryTheory.CategoryStruct.comp q j = CategoryTheory.CategoryStruct.comp b s →
+                ((AlgebraicGeometry.Scheme.Modules.pullback j).obj (AlgebraicGeometry.Scheme.Hom.ker s).toModules ⟶
+                  (AlgebraicGeometry.Scheme.Hom.ker q).toModules) :=
+fun {P X B Y : AlgebraicGeometry.Scheme} (q : P ⟶ X) (b : P ⟶ B) (j : X ⟶ Y) (s : B ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion s] [AlgebraicGeometry.IsClosedImmersion q]
+    (h : CategoryTheory.CategoryStruct.comp q j = CategoryTheory.CategoryStruct.comp b s) =>
+  CategoryTheory.CategoryStruct.comp
+    (CategoryTheory.Limits.kernel.lift (ArithCoh.RelativeCanonical.structureSheafMap q)
+      (CategoryTheory.CategoryStruct.comp
+        ((AlgebraicGeometry.Scheme.Modules.pullback j).map (AlgebraicGeometry.Scheme.Hom.ker s).toModulesι)
+        (ArithCoh.RelativeCanonical.pullbackUnitIso j).hom)
+      (ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap._proof_3 q b j s h))
+    (ArithCoh.Archimedean.originalClosedImmersion_idealModulesIso q).hom

@@ -1,0 +1,125 @@
+@ArithCoh.Archimedean.ThetaFamily.orderedHeadInsertionPullbackShortComplexIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (r : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ (HAdd.hAdd.{0, 0, 0} r 1)))) →
+              (hb :
+                  Eq.{1}
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b
+                      (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ (HAdd.hAdd.{0, 0, 0} r 1))))
+                    (CategoryTheory.CategoryStruct.id.{0, 1}
+                      (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))) →
+                AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+                  (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ)) →
+                    ArithCoh.RelativeCanonical.LocallyRankOne E →
+                      let π := ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ (HAdd.hAdd.{0, 0, 0} r 1);
+                      have M :=
+                        ArithCoh.Archimedean.OrderedFamily.iteratedKernel π
+                          (ArithCoh.Archimedean.OrderedFamily.orderedCoefficient C σ (HAdd.hAdd.{0, 0, 0} r 1) E)
+                          (List.tail.{0}
+                            (ArithCoh.Archimedean.OrderedFamily.orderedSections C σ (HAdd.hAdd.{0, 0, 0} r 1)));
+                      have s :=
+                        AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ (HAdd.hAdd.{0, 0, 0} r 1) 0)
+                          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ (HAdd.hAdd.{0, 0, 0} r 1)
+                            0);
+                      have j := ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ (HAdd.hAdd.{0, 0, 0} r 1) b hb;
+                      have q :=
+                        ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ (HAdd.hAdd.{0, 0, 0} r 1) b hb 0);
+                      CategoryTheory.Iso.{0, 1}
+                        (CategoryTheory.ShortComplex.map.{0, 1, 0, 1} (ArithCoh.DRR.Divisor.insertionSequence.{0} s M)
+                          (AlgebraicGeometry.Scheme.Modules.pullback.{0} j))
+                        (ArithCoh.DRR.Divisor.insertionSequence.{0} q
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j) M))
+'ArithCoh.Archimedean.ThetaFamily.orderedHeadInsertionPullbackShortComplexIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.orderedHeadInsertionPullbackShortComplexIso_middle : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (r : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ (HAdd.hAdd.{0, 0, 0} r 1))))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ (HAdd.hAdd.{0, 0, 0} r 1))))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))))
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ))
+  (hE : ArithCoh.RelativeCanonical.LocallyRankOne E),
+  let π := ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ (HAdd.hAdd.{0, 0, 0} r 1);
+  let M :=
+    ArithCoh.Archimedean.OrderedFamily.iteratedKernel π
+      (ArithCoh.Archimedean.OrderedFamily.orderedCoefficient C σ (HAdd.hAdd.{0, 0, 0} r 1) E)
+      (List.tail.{0} (ArithCoh.Archimedean.OrderedFamily.orderedSections C σ (HAdd.hAdd.{0, 0, 0} r 1)));
+  let j := ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ (HAdd.hAdd.{0, 0, 0} r 1) b hb;
+  Eq.{1}
+    (CategoryTheory.ShortComplex.Hom.τ₂.{0, 1}
+      (CategoryTheory.Iso.hom.{0, 1}
+        (ArithCoh.Archimedean.ThetaFamily.orderedHeadInsertionPullbackShortComplexIso C σ r b hb hSmooth E hE)))
+    (CategoryTheory.CategoryStruct.id.{0, 1}
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j) M))
+'ArithCoh.Archimedean.ThetaFamily.orderedHeadInsertionPullbackShortComplexIso_middle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackShortComplexIso : {P X B Y :
+    AlgebraicGeometry.Scheme.{0}} →
+  (q : Quiver.Hom.{0, 1} P X) →
+    (b : Quiver.Hom.{0, 1} P B) →
+      (j : Quiver.Hom.{0, 1} X Y) →
+        (s : Quiver.Hom.{0, 1} B Y) →
+          [inst : AlgebraicGeometry.IsClosedImmersion.{0} s] →
+            [inst_1 : AlgebraicGeometry.IsClosedImmersion.{0} q] →
+              (h :
+                  Eq.{1} (CategoryTheory.CategoryStruct.comp.{0, 1} q j)
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b s)) →
+                [CategoryTheory.IsIso.{0, 1}
+                      (ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap q b j s h)] →
+                  (M : AlgebraicGeometry.Scheme.Modules.{0} Y) →
+                    ArithCoh.RelativeCanonical.LocallyRankOne
+                        (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                          (AlgebraicGeometry.Scheme.Hom.ker.{0} s)) →
+                      ArithCoh.RelativeCanonical.LocallyRankOne M →
+                        ArithCoh.RelativeCanonical.LocallyRankOne
+                            (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                              (AlgebraicGeometry.Scheme.Hom.ker.{0} q)) →
+                          ArithCoh.RelativeCanonical.LocallyRankOne
+                              (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j)
+                                M) →
+                            {ι : Type} →
+                              (U : ι → AlgebraicGeometry.Scheme.Opens.{0} Y) →
+                                ((i : ι) →
+                                    ArithCoh.Curves.ModuleTrivialOn.{0}
+                                      (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                                        (AlgebraicGeometry.Scheme.Hom.ker.{0} s))
+                                      (U i)) →
+                                  ((i : ι) → ArithCoh.Curves.ModuleTrivialOn.{0} M (U i)) →
+                                    Eq.{1} (⨆ i, U i) Top.top.{0} →
+                                      CategoryTheory.Iso.{0, 1}
+                                        (CategoryTheory.ShortComplex.map.{0, 1, 0, 1}
+                                          (ArithCoh.DRR.Divisor.insertionSequence.{0} s M)
+                                          (AlgebraicGeometry.Scheme.Modules.pullback.{0} j))
+                                        (ArithCoh.DRR.Divisor.insertionSequence.{0} q
+                                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                                            (AlgebraicGeometry.Scheme.Modules.pullback.{0} j) M)) :=
+fun {P X B Y} q b j s [AlgebraicGeometry.IsClosedImmersion.{0} s] [AlgebraicGeometry.IsClosedImmersion.{0} q] h
+    [CategoryTheory.IsIso.{0, 1} (ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap q b j s h)] M hI hM hJ
+    hN {ι} U A C hU =>
+  CategoryTheory.ShortComplex.isoMk.{0, 1}
+    (ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackIso q b j s h M hI hM hJ hN U A C hU)
+    (CategoryTheory.Iso.refl.{0, 1}
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j) M))
+    (ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackQuotientIso q b j s h M hI hM hJ hN U A C hU)
+    (ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackShortComplexIso._proof_1 q b j s h M hI hM hJ hN U A C
+      hU)
+    (ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackShortComplexIso._proof_2 q b j s h M hI hM hJ hN U A C
+      hU)

@@ -1,0 +1,233 @@
+@ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackQuotientIso : {P X B Y : AlgebraicGeometry.Scheme.{0}} →
+  (q : Quiver.Hom.{0, 1} P X) →
+    (b : Quiver.Hom.{0, 1} P B) →
+      (j : Quiver.Hom.{0, 1} X Y) →
+        (s : Quiver.Hom.{0, 1} B Y) →
+          [inst : AlgebraicGeometry.IsClosedImmersion.{0} s] →
+            [inst_1 : AlgebraicGeometry.IsClosedImmersion.{0} q] →
+              (h :
+                  Eq.{1} (CategoryTheory.CategoryStruct.comp.{0, 1} q j)
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b s)) →
+                [CategoryTheory.IsIso.{0, 1}
+                      (ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap q b j s h)] →
+                  (M : AlgebraicGeometry.Scheme.Modules.{0} Y) →
+                    ArithCoh.RelativeCanonical.LocallyRankOne
+                        (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                          (AlgebraicGeometry.Scheme.Hom.ker.{0} s)) →
+                      ArithCoh.RelativeCanonical.LocallyRankOne M →
+                        ArithCoh.RelativeCanonical.LocallyRankOne
+                            (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                              (AlgebraicGeometry.Scheme.Hom.ker.{0} q)) →
+                          ArithCoh.RelativeCanonical.LocallyRankOne
+                              (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j)
+                                M) →
+                            {ι : Type} →
+                              (U : ι → AlgebraicGeometry.Scheme.Opens.{0} Y) →
+                                ((i : ι) →
+                                    ArithCoh.Curves.ModuleTrivialOn.{0}
+                                      (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                                        (AlgebraicGeometry.Scheme.Hom.ker.{0} s))
+                                      (U i)) →
+                                  ((i : ι) → ArithCoh.Curves.ModuleTrivialOn.{0} M (U i)) →
+                                    Eq.{1} (⨆ i, U i) Top.top.{0} →
+                                      CategoryTheory.Iso.{0, 1}
+                                        (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                                          (AlgebraicGeometry.Scheme.Modules.pullback.{0} j)
+                                          (ArithCoh.DRR.Divisor.restrictQuot.{0} s M))
+                                        (ArithCoh.DRR.Divisor.restrictQuot.{0} q
+                                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                                            (AlgebraicGeometry.Scheme.Modules.pullback.{0} j) M))
+'ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackQuotientIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackQuotientIso_projection : ∀
+  {P X B Y : AlgebraicGeometry.Scheme.{0}} (q : Quiver.Hom.{0, 1} P X) (b : Quiver.Hom.{0, 1} P B)
+  (j : Quiver.Hom.{0, 1} X Y) (s : Quiver.Hom.{0, 1} B Y) [inst : AlgebraicGeometry.IsClosedImmersion.{0} s]
+  [inst_1 : AlgebraicGeometry.IsClosedImmersion.{0} q]
+  (h : Eq.{1} (CategoryTheory.CategoryStruct.comp.{0, 1} q j) (CategoryTheory.CategoryStruct.comp.{0, 1} b s))
+  [inst_2 : CategoryTheory.IsIso.{0, 1} (ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap q b j s h)]
+  (M : AlgebraicGeometry.Scheme.Modules.{0} Y)
+  (hI :
+    ArithCoh.RelativeCanonical.LocallyRankOne
+      (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} s)))
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M)
+  (hJ :
+    ArithCoh.RelativeCanonical.LocallyRankOne
+      (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} q)))
+  (hN :
+    ArithCoh.RelativeCanonical.LocallyRankOne
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j) M))
+  {ι : Type} (U : ι → AlgebraicGeometry.Scheme.Opens.{0} Y)
+  (A :
+    (i : ι) →
+      ArithCoh.Curves.ModuleTrivialOn.{0}
+        (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} s)) (U i))
+  (C : (i : ι) → ArithCoh.Curves.ModuleTrivialOn.{0} M (U i)) (hU : Eq.{1} (⨆ i, U i) Top.top.{0}),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Functor.map.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j)
+        (CategoryTheory.ShortComplex.g.{0, 1} (ArithCoh.DRR.Divisor.insertionSequence.{0} s M)))
+      (CategoryTheory.Iso.hom.{0, 1}
+        (ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackQuotientIso q b j s h M hI hM hJ hN U A C hU)))
+    (CategoryTheory.ShortComplex.g.{0, 1}
+      (ArithCoh.DRR.Divisor.insertionSequence.{0} q
+        (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j) M)))
+'ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackQuotientIso_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackShortComplexIso : {P X B Y : AlgebraicGeometry.Scheme.{0}} →
+  (q : Quiver.Hom.{0, 1} P X) →
+    (b : Quiver.Hom.{0, 1} P B) →
+      (j : Quiver.Hom.{0, 1} X Y) →
+        (s : Quiver.Hom.{0, 1} B Y) →
+          [inst : AlgebraicGeometry.IsClosedImmersion.{0} s] →
+            [inst_1 : AlgebraicGeometry.IsClosedImmersion.{0} q] →
+              (h :
+                  Eq.{1} (CategoryTheory.CategoryStruct.comp.{0, 1} q j)
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b s)) →
+                [CategoryTheory.IsIso.{0, 1}
+                      (ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap q b j s h)] →
+                  (M : AlgebraicGeometry.Scheme.Modules.{0} Y) →
+                    ArithCoh.RelativeCanonical.LocallyRankOne
+                        (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                          (AlgebraicGeometry.Scheme.Hom.ker.{0} s)) →
+                      ArithCoh.RelativeCanonical.LocallyRankOne M →
+                        ArithCoh.RelativeCanonical.LocallyRankOne
+                            (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                              (AlgebraicGeometry.Scheme.Hom.ker.{0} q)) →
+                          ArithCoh.RelativeCanonical.LocallyRankOne
+                              (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j)
+                                M) →
+                            {ι : Type} →
+                              (U : ι → AlgebraicGeometry.Scheme.Opens.{0} Y) →
+                                ((i : ι) →
+                                    ArithCoh.Curves.ModuleTrivialOn.{0}
+                                      (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                                        (AlgebraicGeometry.Scheme.Hom.ker.{0} s))
+                                      (U i)) →
+                                  ((i : ι) → ArithCoh.Curves.ModuleTrivialOn.{0} M (U i)) →
+                                    Eq.{1} (⨆ i, U i) Top.top.{0} →
+                                      CategoryTheory.Iso.{0, 1}
+                                        (CategoryTheory.ShortComplex.map.{0, 1, 0, 1}
+                                          (ArithCoh.DRR.Divisor.insertionSequence.{0} s M)
+                                          (AlgebraicGeometry.Scheme.Modules.pullback.{0} j))
+                                        (ArithCoh.DRR.Divisor.insertionSequence.{0} q
+                                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                                            (AlgebraicGeometry.Scheme.Modules.pullback.{0} j) M))
+'ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackShortComplexIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackQuotientIso : {P X B Y : AlgebraicGeometry.Scheme.{0}} →
+  (q : Quiver.Hom.{0, 1} P X) →
+    (b : Quiver.Hom.{0, 1} P B) →
+      (j : Quiver.Hom.{0, 1} X Y) →
+        (s : Quiver.Hom.{0, 1} B Y) →
+          [inst : AlgebraicGeometry.IsClosedImmersion.{0} s] →
+            [inst_1 : AlgebraicGeometry.IsClosedImmersion.{0} q] →
+              (h :
+                  Eq.{1} (CategoryTheory.CategoryStruct.comp.{0, 1} q j)
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b s)) →
+                [CategoryTheory.IsIso.{0, 1}
+                      (ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap q b j s h)] →
+                  (M : AlgebraicGeometry.Scheme.Modules.{0} Y) →
+                    ArithCoh.RelativeCanonical.LocallyRankOne
+                        (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                          (AlgebraicGeometry.Scheme.Hom.ker.{0} s)) →
+                      ArithCoh.RelativeCanonical.LocallyRankOne M →
+                        ArithCoh.RelativeCanonical.LocallyRankOne
+                            (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                              (AlgebraicGeometry.Scheme.Hom.ker.{0} q)) →
+                          ArithCoh.RelativeCanonical.LocallyRankOne
+                              (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j)
+                                M) →
+                            {ι : Type} →
+                              (U : ι → AlgebraicGeometry.Scheme.Opens.{0} Y) →
+                                ((i : ι) →
+                                    ArithCoh.Curves.ModuleTrivialOn.{0}
+                                      (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                                        (AlgebraicGeometry.Scheme.Hom.ker.{0} s))
+                                      (U i)) →
+                                  ((i : ι) → ArithCoh.Curves.ModuleTrivialOn.{0} M (U i)) →
+                                    Eq.{1} (⨆ i, U i) Top.top.{0} →
+                                      CategoryTheory.Iso.{0, 1}
+                                        (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                                          (AlgebraicGeometry.Scheme.Modules.pullback.{0} j)
+                                          (ArithCoh.DRR.Divisor.restrictQuot.{0} s M))
+                                        (ArithCoh.DRR.Divisor.restrictQuot.{0} q
+                                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                                            (AlgebraicGeometry.Scheme.Modules.pullback.{0} j) M)) :=
+fun {P X B Y} q b j s [AlgebraicGeometry.IsClosedImmersion.{0} s] [AlgebraicGeometry.IsClosedImmersion.{0} q] h
+    [CategoryTheory.IsIso.{0, 1} (ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap q b j s h)] M hI hM hJ
+    hN {ι} U A C hU =>
+  CategoryTheory.Iso.trans.{0, 1}
+    (CategoryTheory.Functor.mapIso.{0, 1, 1, 0} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j)
+      (CategoryTheory.Iso.symm.{0, 1} (ArithCoh.DRR.Divisor.insertionSupportedQuotientIso.{0} s M hM)))
+    (CategoryTheory.Iso.trans.{0, 1}
+      (CategoryTheory.Limits.PreservesCokernel.iso.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j)
+        (CategoryTheory.ShortComplex.f.{0, 1} (ArithCoh.DRR.Divisor.insertionSequence.{0} s M)))
+      (CategoryTheory.Iso.trans.{0, 1}
+        (CategoryTheory.Limits.cokernel.mapIso.{0, 1}
+          (CategoryTheory.Functor.map.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j)
+            (CategoryTheory.ShortComplex.f.{0, 1} (ArithCoh.DRR.Divisor.insertionSequence.{0} s M)))
+          (CategoryTheory.ShortComplex.f.{0, 1}
+            (ArithCoh.DRR.Divisor.insertionSequence.{0} q
+              (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j) M)))
+          (ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackIso q b j s h M hI hM hJ hN U A C hU)
+          (CategoryTheory.Iso.refl.{0, 1}
+            (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j) M))
+          (ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackQuotientIso._proof_6 q b j s h M hI hM hJ hN U A C
+            hU))
+        (ArithCoh.DRR.Divisor.insertionSupportedQuotientIso.{0} q
+          (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j) M) hN)))
+def ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackShortComplexIso : {P X B Y :
+    AlgebraicGeometry.Scheme.{0}} →
+  (q : Quiver.Hom.{0, 1} P X) →
+    (b : Quiver.Hom.{0, 1} P B) →
+      (j : Quiver.Hom.{0, 1} X Y) →
+        (s : Quiver.Hom.{0, 1} B Y) →
+          [inst : AlgebraicGeometry.IsClosedImmersion.{0} s] →
+            [inst_1 : AlgebraicGeometry.IsClosedImmersion.{0} q] →
+              (h :
+                  Eq.{1} (CategoryTheory.CategoryStruct.comp.{0, 1} q j)
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b s)) →
+                [CategoryTheory.IsIso.{0, 1}
+                      (ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap q b j s h)] →
+                  (M : AlgebraicGeometry.Scheme.Modules.{0} Y) →
+                    ArithCoh.RelativeCanonical.LocallyRankOne
+                        (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                          (AlgebraicGeometry.Scheme.Hom.ker.{0} s)) →
+                      ArithCoh.RelativeCanonical.LocallyRankOne M →
+                        ArithCoh.RelativeCanonical.LocallyRankOne
+                            (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                              (AlgebraicGeometry.Scheme.Hom.ker.{0} q)) →
+                          ArithCoh.RelativeCanonical.LocallyRankOne
+                              (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j)
+                                M) →
+                            {ι : Type} →
+                              (U : ι → AlgebraicGeometry.Scheme.Opens.{0} Y) →
+                                ((i : ι) →
+                                    ArithCoh.Curves.ModuleTrivialOn.{0}
+                                      (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                                        (AlgebraicGeometry.Scheme.Hom.ker.{0} s))
+                                      (U i)) →
+                                  ((i : ι) → ArithCoh.Curves.ModuleTrivialOn.{0} M (U i)) →
+                                    Eq.{1} (⨆ i, U i) Top.top.{0} →
+                                      CategoryTheory.Iso.{0, 1}
+                                        (CategoryTheory.ShortComplex.map.{0, 1, 0, 1}
+                                          (ArithCoh.DRR.Divisor.insertionSequence.{0} s M)
+                                          (AlgebraicGeometry.Scheme.Modules.pullback.{0} j))
+                                        (ArithCoh.DRR.Divisor.insertionSequence.{0} q
+                                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                                            (AlgebraicGeometry.Scheme.Modules.pullback.{0} j) M)) :=
+fun {P X B Y} q b j s [AlgebraicGeometry.IsClosedImmersion.{0} s] [AlgebraicGeometry.IsClosedImmersion.{0} q] h
+    [CategoryTheory.IsIso.{0, 1} (ArithCoh.Archimedean.ThetaFamily.originalClosedIdealPullbackMap q b j s h)] M hI hM hJ
+    hN {ι} U A C hU =>
+  CategoryTheory.ShortComplex.isoMk.{0, 1}
+    (ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackIso q b j s h M hI hM hJ hN U A C hU)
+    (CategoryTheory.Iso.refl.{0, 1}
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} j) M))
+    (ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackQuotientIso q b j s h M hI hM hJ hN U A C hU)
+    (ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackShortComplexIso._proof_1 q b j s h M hI hM hJ hN U A C
+      hU)
+    (ArithCoh.Archimedean.ThetaFamily.originalInsertionPullbackShortComplexIso._proof_2 q b j s h M hI hM hJ hN U A C
+      hU)
