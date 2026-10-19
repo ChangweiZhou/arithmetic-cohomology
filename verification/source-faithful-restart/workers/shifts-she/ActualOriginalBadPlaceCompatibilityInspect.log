@@ -1,0 +1,363 @@
+@[reducible] def Iut.InitialThetaData.algebraModK.{u} : {AG : Iut.AnabelianGeometry} →
+  {TG : Iut.TemperedGeometry AG} →
+    (self : Iut.InitialThetaData AG TG) →
+      @Algebra
+        (↥(@Iut.fieldOfModuli (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.fieldF AG TG self) ⋯
+            (@Iut.InitialThetaData.E AG TG self) ⋯))
+        (↥(@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+            (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+            (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+            (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+            (@Iut.InitialThetaData.prime AG TG self)))
+        (@SubsemiringClass.toCommSemiring
+          (@IntermediateField Rat (@Iut.InitialThetaData.F AG TG self) Rat.instField
+            (@Iut.InitialThetaData.fieldF AG TG self)
+            (@DivisionRing.toRatAlgebra (@Iut.InitialThetaData.F AG TG self)
+              (@Field.toDivisionRing (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.fieldF AG TG self)) ⋯))
+          (@Iut.fieldOfModuli (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.fieldF AG TG self) ⋯
+            (@Iut.InitialThetaData.E AG TG self) ⋯)
+          (@Iut.InitialThetaData.F AG TG self)
+          (@Semifield.toCommSemiring (@Iut.InitialThetaData.F AG TG self)
+            (@Field.toSemifield (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.fieldF AG TG self)))
+          (@IntermediateField.instSetLike Rat (@Iut.InitialThetaData.F AG TG self) Rat.instField
+            (@Iut.InitialThetaData.fieldF AG TG self)
+            (@DivisionRing.toRatAlgebra (@Iut.InitialThetaData.F AG TG self)
+              (@Field.toDivisionRing (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.fieldF AG TG self)) ⋯))
+          ⋯)
+        (@DivisionSemiring.toSemiring
+          (↥(@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+              (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+              (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+              (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+              (@Iut.InitialThetaData.prime AG TG self)))
+          (@Semifield.toDivisionSemiring
+            (↥(@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+                (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+                (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+                (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+                (@Iut.InitialThetaData.prime AG TG self)))
+            (@Field.toSemifield
+              (↥(@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+                  (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+                  (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+                  (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+                  (@Iut.InitialThetaData.prime AG TG self)))
+              (@IntermediateField.toField (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.Fbar AG TG self)
+                (@Iut.InitialThetaData.fieldF AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+                (@Iut.InitialThetaData.algebraFbar AG TG self)
+                (@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+                  (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+                  (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+                  (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+                  (@Iut.InitialThetaData.prime AG TG self)))))) :=
+fun AG TG self => self.14
+theorem Iut.InitialThetaData.towerModK.{u} : ∀ {AG : Iut.AnabelianGeometry} {TG : Iut.TemperedGeometry AG}
+  (self : Iut.InitialThetaData AG TG),
+  @IsScalarTower
+    (↥(@Iut.fieldOfModuli (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.fieldF AG TG self) ⋯
+        (@Iut.InitialThetaData.E AG TG self) ⋯))
+    (@Iut.InitialThetaData.F AG TG self)
+    (↥(@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+        (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+        (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+        (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+        (@Iut.InitialThetaData.prime AG TG self)))
+    (@IntermediateField.instSMulSubtypeMem Rat (@Iut.InitialThetaData.F AG TG self) Rat.instField
+      (@Iut.InitialThetaData.fieldF AG TG self)
+      (@DivisionRing.toRatAlgebra (@Iut.InitialThetaData.F AG TG self)
+        (@Field.toDivisionRing (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.fieldF AG TG self)) ⋯)
+      (@Iut.InitialThetaData.F AG TG self)
+      (@instSMulOfMul (@Iut.InitialThetaData.F AG TG self)
+        (@Distrib.toMul (@Iut.InitialThetaData.F AG TG self)
+          (@instDistribOfSemiring (@Iut.InitialThetaData.F AG TG self)
+            (@DivisionSemiring.toSemiring (@Iut.InitialThetaData.F AG TG self)
+              (@Semifield.toDivisionSemiring (@Iut.InitialThetaData.F AG TG self)
+                (@Field.toSemifield (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.fieldF AG TG self)))))))
+      (@Iut.fieldOfModuli (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.fieldF AG TG self) ⋯
+        (@Iut.InitialThetaData.E AG TG self) ⋯))
+    (@Algebra.toSMul (@Iut.InitialThetaData.F AG TG self)
+      (↥(@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+          (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+          (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+          (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+          (@Iut.InitialThetaData.prime AG TG self)))
+      (@Semifield.toCommSemiring (@Iut.InitialThetaData.F AG TG self)
+        (@Field.toSemifield (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.fieldF AG TG self)))
+      (@DivisionSemiring.toSemiring
+        (↥(@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+            (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+            (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+            (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+            (@Iut.InitialThetaData.prime AG TG self)))
+        (@Semifield.toDivisionSemiring
+          (↥(@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+              (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+              (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+              (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+              (@Iut.InitialThetaData.prime AG TG self)))
+          (@Field.toSemifield
+            (↥(@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+                (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+                (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+                (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+                (@Iut.InitialThetaData.prime AG TG self)))
+            (@IntermediateField.toField (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.Fbar AG TG self)
+              (@Iut.InitialThetaData.fieldF AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+              (@Iut.InitialThetaData.algebraFbar AG TG self)
+              (@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+                (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+                (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+                (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+                (@Iut.InitialThetaData.prime AG TG self))))))
+      (@IntermediateField.algebra' (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.F AG TG self)
+        (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldF AG TG self)
+        (@Iut.InitialThetaData.fieldFbar AG TG self) (@Iut.InitialThetaData.algebraFbar AG TG self)
+        (@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+          (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+          (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+          (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+          (@Iut.InitialThetaData.prime AG TG self))
+        (@Semifield.toCommSemiring (@Iut.InitialThetaData.F AG TG self)
+          (@Field.toSemifield (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.fieldF AG TG self)))
+        (@instSMulOfMul (@Iut.InitialThetaData.F AG TG self)
+          (@Distrib.toMul (@Iut.InitialThetaData.F AG TG self)
+            (@instDistribOfSemiring (@Iut.InitialThetaData.F AG TG self)
+              (@DivisionSemiring.toSemiring (@Iut.InitialThetaData.F AG TG self)
+                (@Semifield.toDivisionSemiring (@Iut.InitialThetaData.F AG TG self)
+                  (@Field.toSemifield (@Iut.InitialThetaData.F AG TG self)
+                    (@Iut.InitialThetaData.fieldF AG TG self)))))))
+        (@Iut.InitialThetaData.algebraFbar AG TG self) ⋯))
+    (@IntermediateField.instSMulSubtypeMem Rat (@Iut.InitialThetaData.F AG TG self) Rat.instField
+      (@Iut.InitialThetaData.fieldF AG TG self)
+      (@DivisionRing.toRatAlgebra (@Iut.InitialThetaData.F AG TG self)
+        (@Field.toDivisionRing (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.fieldF AG TG self)) ⋯)
+      (↥(@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+          (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+          (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+          (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+          (@Iut.InitialThetaData.prime AG TG self)))
+      (@Algebra.toSMul (@Iut.InitialThetaData.F AG TG self)
+        (↥(@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+            (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+            (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+            (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+            (@Iut.InitialThetaData.prime AG TG self)))
+        (@Semifield.toCommSemiring (@Iut.InitialThetaData.F AG TG self)
+          (@Field.toSemifield (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.fieldF AG TG self)))
+        (@DivisionSemiring.toSemiring
+          (↥(@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+              (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+              (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+              (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+              (@Iut.InitialThetaData.prime AG TG self)))
+          (@Semifield.toDivisionSemiring
+            (↥(@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+                (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+                (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+                (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+                (@Iut.InitialThetaData.prime AG TG self)))
+            (@Field.toSemifield
+              (↥(@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+                  (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+                  (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+                  (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+                  (@Iut.InitialThetaData.prime AG TG self)))
+              (@IntermediateField.toField (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.Fbar AG TG self)
+                (@Iut.InitialThetaData.fieldF AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+                (@Iut.InitialThetaData.algebraFbar AG TG self)
+                (@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+                  (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+                  (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+                  (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+                  (@Iut.InitialThetaData.prime AG TG self))))))
+        (@IntermediateField.algebra' (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.F AG TG self)
+          (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldF AG TG self)
+          (@Iut.InitialThetaData.fieldFbar AG TG self) (@Iut.InitialThetaData.algebraFbar AG TG self)
+          (@Iut.AdmissiblePrimeData.torsionField (@Iut.InitialThetaData.F AG TG self)
+            (@Iut.InitialThetaData.fieldF AG TG self) ⋯ (@Iut.InitialThetaData.E AG TG self) ⋯
+            (@Iut.InitialThetaData.Fbar AG TG self) (@Iut.InitialThetaData.fieldFbar AG TG self)
+            (@Iut.InitialThetaData.algebraFbar AG TG self) (@Iut.InitialThetaData.VBad AG TG self)
+            (@Iut.InitialThetaData.prime AG TG self))
+          (@Semifield.toCommSemiring (@Iut.InitialThetaData.F AG TG self)
+            (@Field.toSemifield (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.fieldF AG TG self)))
+          (@instSMulOfMul (@Iut.InitialThetaData.F AG TG self)
+            (@Distrib.toMul (@Iut.InitialThetaData.F AG TG self)
+              (@instDistribOfSemiring (@Iut.InitialThetaData.F AG TG self)
+                (@DivisionSemiring.toSemiring (@Iut.InitialThetaData.F AG TG self)
+                  (@Semifield.toDivisionSemiring (@Iut.InitialThetaData.F AG TG self)
+                    (@Field.toSemifield (@Iut.InitialThetaData.F AG TG self)
+                      (@Iut.InitialThetaData.fieldF AG TG self)))))))
+          (@Iut.InitialThetaData.algebraFbar AG TG self) ⋯))
+      (@Iut.fieldOfModuli (@Iut.InitialThetaData.F AG TG self) (@Iut.InitialThetaData.fieldF AG TG self) ⋯
+        (@Iut.InitialThetaData.E AG TG self) ⋯)) :=
+fun AG TG self => self.15
+def Iut.InitialThetaData.V.{u} : {AG : Iut.AnabelianGeometry} →
+  {TG : Iut.TemperedGeometry AG} →
+    (D : Iut.InitialThetaData AG TG) →
+      @Iut.ValuationSection (@Iut.InitialThetaData.F AG TG D) (@Iut.InitialThetaData.fieldF AG TG D) ⋯
+        (@Iut.InitialThetaData.E AG TG D) ⋯ (@Iut.InitialThetaData.Fbar AG TG D)
+        (@Iut.InitialThetaData.fieldFbar AG TG D) (@Iut.InitialThetaData.algebraFbar AG TG D)
+        (@Iut.InitialThetaData.VBad AG TG D) (@Iut.InitialThetaData.prime AG TG D) ⋯
+        (@Iut.InitialThetaData.algebraModK AG TG D) :=
+fun {AG} {TG} D =>
+  @Iut.LocalThetaData.sect AG TG (@Iut.InitialThetaData.F AG TG D) (@Iut.InitialThetaData.fieldF AG TG D) ⋯
+    (@Iut.InitialThetaData.E AG TG D) ⋯ (@Iut.InitialThetaData.Fbar AG TG D) (@Iut.InitialThetaData.fieldFbar AG TG D)
+    (@Iut.InitialThetaData.algebraFbar AG TG D) (@Iut.InitialThetaData.VBad AG TG D)
+    (@Iut.InitialThetaData.prime AG TG D) ⋯ (@Iut.InitialThetaData.algebraModK AG TG D)
+    (@Iut.InitialThetaData.orb AG TG D) (@Iut.InitialThetaData.localData AG TG D)
+theorem Iut.ValuationSection.sectFin_liesOver.{u} : ∀ {F : Type u} [inst : Field F] [inst_1 : @NumberField F inst]
+  {E : WeierstrassCurve F} [inst_2 : @WeierstrassCurve.IsElliptic F (@Field.toCommRing F inst) E] {Fbar : Type u}
+  [inst_3 : Field Fbar]
+  [inst_4 :
+    @Algebra F Fbar (@Semifield.toCommSemiring F (@Field.toSemifield F inst))
+      (@DivisionSemiring.toSemiring Fbar (@Semifield.toDivisionSemiring Fbar (@Field.toSemifield Fbar inst_3)))]
+  {VBad :
+    Set
+      (@NumberField.FinitePlace (↥(@Iut.fieldOfModuli F inst inst_1 E inst_2))
+        (@IntermediateField.toField Rat F Rat.instField inst
+          (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) ⋯) (@Iut.fieldOfModuli F inst inst_1 E inst_2))
+        ⋯)}
+  {P : @Iut.AdmissiblePrimeData F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad}
+  [inst_5 :
+    @NumberField (↥(@Iut.AdmissiblePrimeData.torsionField F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P))
+      (@IntermediateField.toField F Fbar inst inst_3 inst_4
+        (@Iut.AdmissiblePrimeData.torsionField F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P))]
+  [inst_6 :
+    @Algebra (↥(@Iut.fieldOfModuli F inst inst_1 E inst_2))
+      (↥(@Iut.AdmissiblePrimeData.torsionField F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P))
+      (@SubsemiringClass.toCommSemiring
+        (@IntermediateField Rat F Rat.instField inst (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) ⋯))
+        (@Iut.fieldOfModuli F inst inst_1 E inst_2) F (@Semifield.toCommSemiring F (@Field.toSemifield F inst))
+        (@IntermediateField.instSetLike Rat F Rat.instField inst
+          (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) ⋯))
+        ⋯)
+      (@DivisionSemiring.toSemiring
+        (↥(@Iut.AdmissiblePrimeData.torsionField F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P))
+        (@Semifield.toDivisionSemiring
+          (↥(@Iut.AdmissiblePrimeData.torsionField F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P))
+          (@Field.toSemifield
+            (↥(@Iut.AdmissiblePrimeData.torsionField F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P))
+            (@IntermediateField.toField F Fbar inst inst_3 inst_4
+              (@Iut.AdmissiblePrimeData.torsionField F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P)))))]
+  (self : @Iut.ValuationSection F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P inst_5 inst_6)
+  (v :
+    @NumberField.FinitePlace (↥(@Iut.fieldOfModuli F inst inst_1 E inst_2))
+      (@IntermediateField.toField Rat F Rat.instField inst
+        (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) ⋯) (@Iut.fieldOfModuli F inst inst_1 E inst_2))
+      ⋯),
+  @Iut.FinitePlace.LiesOver (↥(@Iut.fieldOfModuli F inst inst_1 E inst_2))
+    (@IntermediateField.toField Rat F Rat.instField inst (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) ⋯)
+      (@Iut.fieldOfModuli F inst inst_1 E inst_2))
+    ⋯ (↥(@Iut.AdmissiblePrimeData.torsionField F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P))
+    (@IntermediateField.toField F Fbar inst inst_3 inst_4
+      (@Iut.AdmissiblePrimeData.torsionField F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P))
+    inst_5 inst_6 (@Iut.ValuationSection.sectFin F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P inst_5 inst_6 self v)
+    v :=
+fun F [Field F] [@NumberField F inst] E [@WeierstrassCurve.IsElliptic F (@Field.toCommRing F inst) E] Fbar [Field Fbar]
+    [@Algebra F Fbar (@Semifield.toCommSemiring F (@Field.toSemifield F inst))
+        (@DivisionSemiring.toSemiring Fbar (@Semifield.toDivisionSemiring Fbar (@Field.toSemifield Fbar inst_3)))]
+    VBad P
+    [@NumberField (↥(@Iut.AdmissiblePrimeData.torsionField F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P))
+        (@IntermediateField.toField F Fbar inst inst_3 inst_4
+          (@Iut.AdmissiblePrimeData.torsionField F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P))]
+    [@Algebra (↥(@Iut.fieldOfModuli F inst inst_1 E inst_2))
+        (↥(@Iut.AdmissiblePrimeData.torsionField F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P))
+        (@SubsemiringClass.toCommSemiring
+          (@IntermediateField Rat F Rat.instField inst
+            (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) (@NumberField.to_charZero F inst inst_1)))
+          (@Iut.fieldOfModuli F inst inst_1 E inst_2) F (@Semifield.toCommSemiring F (@Field.toSemifield F inst))
+          (@IntermediateField.instSetLike Rat F Rat.instField inst
+            (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) (@NumberField.to_charZero F inst inst_1)))
+          (@SubringClass.toSubsemiringClass
+            (@IntermediateField Rat F Rat.instField inst
+              (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) (@NumberField.to_charZero F inst inst_1)))
+            F (@NonAssocCommRing.toNonAssocRing F (@CommRing.toNonAssocCommRing F (@Field.toCommRing F inst)))
+            (@IntermediateField.instSetLike Rat F Rat.instField inst
+              (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) (@NumberField.to_charZero F inst inst_1)))
+            (@SubfieldClass.toSubringClass
+              (@IntermediateField Rat F Rat.instField inst
+                (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) (@NumberField.to_charZero F inst inst_1)))
+              F (@Field.toDivisionRing F inst)
+              (@IntermediateField.instSetLike Rat F Rat.instField inst
+                (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) (@NumberField.to_charZero F inst inst_1)))
+              (@IntermediateField.instSubfieldClass Rat F Rat.instField inst
+                (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst)
+                  (@NumberField.to_charZero F inst inst_1))))))
+        (@DivisionSemiring.toSemiring
+          (↥(@Iut.AdmissiblePrimeData.torsionField F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P))
+          (@Semifield.toDivisionSemiring
+            (↥(@Iut.AdmissiblePrimeData.torsionField F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P))
+            (@Field.toSemifield
+              (↥(@Iut.AdmissiblePrimeData.torsionField F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P))
+              (@IntermediateField.toField F Fbar inst inst_3 inst_4
+                (@Iut.AdmissiblePrimeData.torsionField F inst inst_1 E inst_2 Fbar inst_3 inst_4 VBad P)))))]
+    self =>
+  self.3
+def Iut.IsBadPlace.{u} : {F : Type u} →
+  [inst : Field F] →
+    [inst_1 : @NumberField F inst] →
+      (E : WeierstrassCurve F) →
+        [inst_2 : @WeierstrassCurve.IsElliptic F (@Field.toCommRing F inst) E] →
+          {Fbar : Type u} →
+            [inst_3 : Field Fbar] →
+              [inst_4 :
+                  @Algebra F Fbar (@Semifield.toCommSemiring F (@Field.toSemifield F inst))
+                    (@DivisionSemiring.toSemiring Fbar
+                      (@Semifield.toDivisionSemiring Fbar (@Field.toSemifield Fbar inst_3)))] →
+                (K : @IntermediateField F Fbar inst inst_3 inst_4) →
+                  [inst_5 : @NumberField (↥K) (@IntermediateField.toField F Fbar inst inst_3 inst_4 K)] →
+                    Set
+                        (@NumberField.FinitePlace (↥(@Iut.fieldOfModuli F inst inst_1 E inst_2))
+                          (@IntermediateField.toField Rat F Rat.instField inst
+                            (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) ⋯)
+                            (@Iut.fieldOfModuli F inst inst_1 E inst_2))
+                          ⋯) →
+                      @NumberField.FinitePlace (↥K) (@IntermediateField.toField F Fbar inst inst_3 inst_4 K) inst_5 →
+                        Prop :=
+fun {F} [inst : Field F] [inst_1 : @NumberField F inst] E
+    [inst_2 : @WeierstrassCurve.IsElliptic F (@Field.toCommRing F inst) E] {Fbar} [inst_3 : Field Fbar]
+    [inst_4 :
+      @Algebra F Fbar (@Semifield.toCommSemiring F (@Field.toSemifield F inst))
+        (@DivisionSemiring.toSemiring Fbar (@Semifield.toDivisionSemiring Fbar (@Field.toSemifield Fbar inst_3)))]
+    K [inst_5 : @NumberField (↥K) (@IntermediateField.toField F Fbar inst inst_3 inst_4 K)] VBad w =>
+  ∃ v,
+    And
+      (@Membership.mem
+        (@NumberField.FinitePlace (↥(@Iut.fieldOfModuli F inst inst_1 E inst_2))
+          (@IntermediateField.toField Rat F Rat.instField inst
+            (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) ⋯) (@Iut.fieldOfModuli F inst inst_1 E inst_2))
+          ⋯)
+        (Set
+          (@NumberField.FinitePlace (↥(@Iut.fieldOfModuli F inst inst_1 E inst_2))
+            (@IntermediateField.toField Rat F Rat.instField inst
+              (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) ⋯)
+              (@Iut.fieldOfModuli F inst inst_1 E inst_2))
+            ⋯))
+        (@Set.instMembership
+          (@NumberField.FinitePlace (↥(@Iut.fieldOfModuli F inst inst_1 E inst_2))
+            (@IntermediateField.toField Rat F Rat.instField inst
+              (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) ⋯)
+              (@Iut.fieldOfModuli F inst inst_1 E inst_2))
+            ⋯))
+        VBad v)
+      (@Iut.FinitePlace.LiesOver (↥(@Iut.fieldOfModuli F inst inst_1 E inst_2))
+        (@IntermediateField.toField Rat F Rat.instField inst
+          (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) ⋯) (@Iut.fieldOfModuli F inst inst_1 E inst_2))
+        ⋯ (↥K) (@IntermediateField.toField F Fbar inst inst_3 inst_4 K) inst_5
+        (@IntermediateField.instAlgebraSubtypeMem Rat F Rat.instField inst
+          (@DivisionRing.toRatAlgebra F (@Field.toDivisionRing F inst) ⋯) (@Iut.fieldOfModuli F inst inst_1 E inst_2)
+          (↥K)
+          (@DivisionSemiring.toSemiring (↥K)
+            (@Semifield.toDivisionSemiring (↥K)
+              (@Field.toSemifield (↥K) (@IntermediateField.toField F Fbar inst inst_3 inst_4 K))))
+          (@IntermediateField.algebra' F F Fbar inst inst_3 inst_4 K
+            (@Semifield.toCommSemiring F (@Field.toSemifield F inst))
+            (@instSMulOfMul F
+              (@Distrib.toMul F
+                (@instDistribOfSemiring F
+                  (@DivisionSemiring.toSemiring F (@Semifield.toDivisionSemiring F (@Field.toSemifield F inst))))))
+            inst_4 ⋯))
+        w v)
+IsScalarTower : (M : Type u_1) → (N : Type u_2) → (α : Type u_3) → [SMul M N] → [SMul N α] → [SMul M α] → Prop
+@Algebra.toSMul : {R : Type u_1} →
+  {A : Type u_2} → {inst : CommSemiring R} → {inst_1 : Semiring A} → [self : @Algebra R A inst inst_1] → SMul R A

@@ -67,7 +67,7 @@ theorem effective_generating (x : Divisors F) :
 
 /-- The actual inclusion into real arithmetic divisors. -/
 def realDivisor : Divisors F →+ ArithDiv F where
-  toFun x := (x.1.mapRange (fun z => (z : ℝ)) (by simp),x.2)
+  toFun x := (x.1.mapRange (fun z : ℤ => (z : ℝ)) (by simp),x.2)
   map_zero' := by ext <;> simp
   map_add' x y := by ext <;> simp
 
@@ -78,7 +78,7 @@ theorem realDivisor_injective : Function.Injective (realDivisor F) := by
     have hw := congrArg (fun z : ArithDiv F => z.1 w) h
     change (x.1 w : ℝ) = y.1 w at hw
     exact_mod_cast hw
-  · exact congrArg Prod.snd h
+  · exact congrArg (fun z : ArithDiv F => z.2) h
 
 /-- Actual arithmetic divisor of an arithmetic line bundle, retaining integer orders. -/
 def bundleDivisor (L : ArithLineBundle F) : Divisors F :=
@@ -95,13 +95,23 @@ def principalDivisor : Additive Fˣ →+ Divisors F where
   toFun x := bundleDivisor F (ArithLineBundle.principal (x.toMul : F) x.toMul.ne_zero)
   map_zero' := by
     apply realDivisor_injective F
-    rw [realDivisor_bundle,map_zero]
-    ext w
-    · simp [toDiv,ArithLineBundle.ord,ArithLineBundle.principal]
-    · simp [toDiv,ArithLineBundle.principal]
+    change realDivisor F (bundleDivisor F (ArithLineBundle.principal (1 : F) one_ne_zero)) =
+      realDivisor F 0
+    rw [realDivisor_bundle,(realDivisor F).map_zero]
+    apply Prod.ext
+    · apply Finsupp.ext; intro w
+      simp [toDiv,ArithLineBundle.ord,ArithLineBundle.principal]
+      rfl
+    · funext w
+      simp [toDiv,ArithLineBundle.principal]
   map_add' x y := by
     apply realDivisor_injective F
-    rw [map_add,realDivisor_bundle,realDivisor_bundle,realDivisor_bundle]
+    change realDivisor F (bundleDivisor F
+        (ArithLineBundle.principal ((x.toMul : F)*(y.toMul : F))
+          (mul_ne_zero x.toMul.ne_zero y.toMul.ne_zero))) =
+      realDivisor F (bundleDivisor F (ArithLineBundle.principal (x.toMul : F) x.toMul.ne_zero) +
+        bundleDivisor F (ArithLineBundle.principal (y.toMul : F) y.toMul.ne_zero))
+    rw [(realDivisor F).map_add,realDivisor_bundle,realDivisor_bundle,realDivisor_bundle]
     have hc : toDiv (ArithLineBundle.principal ((x.toMul : F)*(y.toMul : F))
         (mul_ne_zero x.toMul.ne_zero y.toMul.ne_zero)) =
         toDiv ((ArithLineBundle.principal (x.toMul : F) x.toMul.ne_zero).mul
@@ -121,14 +131,25 @@ abbrev Arithmetic := Model (phi F) (functions F) (divisor F)
 theorem arithmetic_isFrobenioid :
     IsFrobenioid (Model.toElem (phi F) (functions F) (divisor F)) := Model.isFrobenioid
 
+theorem principal_mem_realSpan (x : Additive Fˣ) :
+    realDivisor F (principalDivisor F x) ∈ ratFun F := by
+  change realDivisor F (bundleDivisor F
+    (ArithLineBundle.principal (x.toMul : F) x.toMul.ne_zero)) ∈ ratFun F
+  rw [realDivisor_bundle]
+  exact Submodule.subset_span ⟨⟨(x.toMul : F),x.toMul.ne_zero⟩,rfl⟩
+
 /-- The actual principal divisor, now in its real span, is realification of F×. -/
 def realFunction : Additive Fˣ →+ ratFun F where
-  toFun x := ⟨realDivisor F (principalDivisor F x),by
-    rw [show principalDivisor F x = bundleDivisor F
-      (ArithLineBundle.principal (x.toMul : F) x.toMul.ne_zero) from rfl,realDivisor_bundle]
-    exact Submodule.subset_span ⟨⟨(x.toMul : F),x.toMul.ne_zero⟩,rfl⟩⟩
-  map_zero' := Subtype.ext (by rw [map_zero,map_zero])
-  map_add' x y := Subtype.ext (by rw [map_add,map_add])
+  toFun x := ⟨realDivisor F (principalDivisor F x),principal_mem_realSpan F x⟩
+  map_zero' := by
+    apply Subtype.ext
+    change realDivisor F (principalDivisor F 0) = 0
+    rw [(principalDivisor F).map_zero,(realDivisor F).map_zero]
+  map_add' x y := by
+    apply Subtype.ext
+    change realDivisor F (principalDivisor F (x+y)) =
+      realDivisor F (principalDivisor F x) + realDivisor F (principalDivisor F y)
+    rw [(principalDivisor F).map_add,(realDivisor F).map_add]
 
 /-- Realification retains objects/degrees, sends true native functions to divisors. -/
 def realify : Arithmetic F ⥤ GlobalRealified F where
@@ -137,12 +158,19 @@ def realify : Arithmetic F ⥤ GlobalRealified F where
     { deg := f.deg
       base := f.base
       div := realDivisor F f.div
-      div_mem := ⟨fun w => by exact_mod_cast f.div_mem.1 w,fun v => f.div_mem.2 v⟩
+      div_mem := ⟨fun w => by
+        change (0 : ℝ) ≤ (f.div.1 w : ℝ)
+        exact_mod_cast f.div_mem.1 w,fun v => f.div_mem.2 v⟩
       u := realFunction F f.u
       rel := by
+        change (f.deg : ℕ) • realDivisor F X.α + realDivisor F f.div =
+          realDivisor F Y.α + realDivisor F (principalDivisor F f.u)
         have h := congrArg (realDivisor F) f.rel
-        simpa only [map_add,map_nsmul] using h }
-  map_id X := by apply Model.hom_ext <;> try rfl <;> exact map_zero _
+        simpa only [map_add,map_nsmul,AddMonoidHom.id_apply] using h }
+  map_id X := by
+    apply Model.hom_ext <;> try rfl
+    · exact (realDivisor F).map_zero
+    · exact (realFunction F).map_zero
   map_comp f g := by
     apply Model.hom_ext <;> try rfl
     · change realDivisor F (g.div + (g.deg : ℕ) • f.div) =
@@ -157,11 +185,10 @@ variable (chosen : FinitePlace F → FinitePlace L)
 variable [chosenOver : ∀ w, Fact (FinitePlace.LiesOver (chosen w) w)]
 
 /-- ALL prescribed genuine finite/arch localization functors from the WHOLE field. -/
-def localize (w : ActualArchGlobalLocalization.AllPlaces (F:=F)) :
+def localize (w : ActualArchGlobalLocalization.AllPlaces (F := F)) :
     Arithmetic F ⥤ ActualArchGlobalLocalization.localRealified chosen w :=
   realify F ⋙ ActualArchGlobalLocalization.localization chosen w
 
-@[simp] theorem localize_degree (w : ActualArchGlobalLocalization.AllPlaces (F:=F))
-    {X Y : Arithmetic F} (f : X ⟶ Y) :
-    ((localize chosen w).map f).deg = f.deg := rfl
+@[simp] theorem realify_degree {X Y : Arithmetic F} (f : X ⟶ Y) :
+    ((realify F).map f).deg = f.deg := rfl
 end Iut.SourceFaithful.ActualOriginalAllLogDiagramVerticesArithmetic

@@ -1,10 +1,10 @@
 COROLLARY 3.12 — CRITICAL PATH, REFINED AFTER EXTERNAL AUDIT
-Updated: 2026-10-18T23:19:28.182101+00:00
+Updated: 2026-10-19T00:32:30.603143+00:00
 
-BOTTOM LINE
+CURRENT CONCLUSION
 Checked arithmetic applications and prerequisite types do not verify the
 central fixed-q comparison. Construction of a faithful diagram and proof of
-(xi-f) ON that diagram are distinct gates. No proof/disproof of3.12 or ABC.
+(xi-f) ON that diagram are distinct gates. No proof or disproof of Corollary3.12 or ABC.
 
 ASSUMPTION POLICY — NARROW, SOURCE-EXACT
 Accepted inputs are separately named, genuinely typed source statements:
@@ -37,7 +37,14 @@ A. ORIGINAL THETA/KUMMER SOURCE IDENTITY — OPEN
   finite-etale point fibers, cyclotomic section extension and corrected
   once-punctured theta quotient have scoped audits (69+21+32). These are
   prerequisites, not the original canonical eta or normalized evaluation.
-  Native Kummer twist/deck work is being checked. Still missing: SAME
+  Kummer twist/deck, outer environment, joint structural and whole-geometric
+  restriction work plus the native evaluation consumer are now audited
+  (283 prerequisite declarations total, including native evaluation14,
+  full native branch-profile13 and its actual hull/determinant20).
+  Original marked residue / ALL-cover action / genuine path transport has a
+  separate45-declaration audit. Existence of the specified residue/path and
+  constant-cover compatibility are explicit earlier source inputs, not supplied
+  by the transport proof. Still missing: SAME
   original theta/algebraic section environment, exact ell rigidification,
   normalized inverse-ell-theta and marked mu-minus evaluation. Exact genuine
   upstream existence/evaluation theorems may be inputs once faithfully typed.
@@ -48,6 +55,12 @@ B. FAITHFUL WHOLE THEOREM3.11 OUTPUT AND ALL-LOG DIAGRAM — OPEN
   Frobenioids/localizations, full Ind1/Ind2 and noninvertible Ind3 at every
   integer log level, with actual partial domains and ORIGINAL horizontal
   gluing Lambda. No copied-field iterates or freely named output regions.
+  Newly localized earlier-source interface: the global core C_Fmod,
+  C_K -> C_Fmod, its actual kappa-sol fundamental group/pseudo-monoid and
+  localizations (II4.7/4.8) are not provided by the current local PiX API.
+  The actual solvable-closure FIELD is not that fundamental group. Exact
+  earlier joint core/Kummer statements may be typed as accepted inputs;
+  current endpoint modules do not by themselves instantiate them.
   Constructing B is NOT the proof of gateE below.
 
 C. SOURCE HULL/DETERMINANT/GLOBAL APPLICATION — PARTLY CHECKED
@@ -60,7 +73,9 @@ C. SOURCE HULL/DETERMINANT/GLOBAL APPLICATION — PARTLY CHECKED
   Common+GlobalVerification, independent GoodSupport24 and normalization70.
   This is a genuine arithmetic application, not merely a generic constructor.
   It is NOT identified with the whole source U/all-log marked collection.
-  Full arch TM/procession family application remains checking independently.
+  Full arch TM/procession family application has passed its75-declaration
+  scope audit: ActualOriginalArchInd1Verification.json. NativeReconstruction
+  remains an explicit earlier input. The WHOLE source family is still unbound.
 
 D. ORIGINAL MARKED Q ENDPOINT — ARITHMETIC CHECKED, SOURCE BINDING OPEN
   New original q structure/native/tensor/root/localization modules have
@@ -69,28 +84,49 @@ D. ORIGINAL MARKED Q ENDPOINT — ARITHMETIC CHECKED, SOURCE BINDING OPEN
   The actual relative degree identity d*k=M reconciles determinant powers,
   unchanged rho and formal M-roots. This does NOT redefine q by1/d.
   Final signed r_v rewrite retains exact ordinary completion-degree input.
+  Actual Tate/normalized analytic theta evaluation is checked at62 declarations;
+  it is conditional on the named original inputs. Its j=1 equality is INSIDE
+  one holomorphic structure, not the horizontal Theta-link.
+  BAD_PLACE_ALGEBRA_COMPATIBILITY: hw:w in D.VBad and
+  hb:IsBadK D(D.V.sectFin w) are now linked for the actual
+  EllipticCurveData.thetaData constructor, with no extra compatibility premise.
+  Generic arbitrary D still needs exact ordinary scalar compatibility. The new
+  bridge and concrete application have exported; fresh17 axiom audit is running.
   Still missing: canonical normalized theta/mu-minus evaluation and source
   all-log/global pilot must map to THIS SAME marked q section/root family.
   Ordinary scalar/determinant covariance is not whole source-image identity.
 
-E. DECISIVE MARKED REALIZATION/APPROXIMATION (XI-F) — OPEN MATHEMATICS
+E. DECISIVE Q-SIDE BOUND AND ONE-SIDED REALIZATION (XI-F) — OPEN
   After A-D, independently define source output family H(D,Lambda) using
   ONLY prescribed hulls/determinants/formal quotients/ambiguities/all-log
   shifts, and its native q-side interpretation retaining the original mark.
-  Prove, rather than assume, that for every epsilon>0 some permitted C has
-    |degreeNorm_q(C.global)-degreeNorm(Q0)| < epsilon.
-  This is the ledger's proposed sufficient closure/approximation formulation;
-  the paper says 'perhaps only ... approximation' without supplying this
-  exact epsilon statement. Its faithful adequacy must also be justified.
-  Do not add Q0 to H, freely rescale its degree, require a falsely exact common
-  representative, or turn noninvertible Ind3 into isomorphisms.
+  Write d_q(C)=degreeNorm_q(C.global), q0=degreeNorm(Q0), B=-|log Theta|.
+
+  E1. UNIVERSAL UPPER BOUND — UNPROVED ON THE FULL SOURCE FAMILY
+    For every C in H(D,Lambda), prove d_q(C) <= B.
+    Local actual-hull monotonicity/volume bounds are checked in
+    workers/volume-comparison/ActualHullApproximants.lean. They do NOT prove
+    E1 across the full marked all-log family or supply its q-side reading.
+
+  E2. ONE-SIDED APPROACH TO THE ORIGINAL Q DEGREE — UNPROVED
+    For every epsilon>0, prove some C in H(D,Lambda) satisfies
+      q0 - epsilon <= d_q(C).
+    This is sufficient together with E1; two-sided absolute-error convergence
+    was stronger than necessary. The target is a proposed sufficient precise
+    formulation, not a claim that the printed text states this epsilon theorem
+    verbatim or that equivalence to its full constructions has been proved.
+
+  E1+E2 imply q0<=B: if q0>B, epsilon=(q0-B)/2 contradicts both inequalities.
+  That real-order inference supplies neither E1 nor E2. Do not add Q0 to H,
+  freely rescale its degree, require a falsely exact common representative,
+  turn noninvertible Ind3 into isomorphisms, or import E1/E2 as interface fields.
   Paper IIIpp182-184(xi-b)-(xi-f); Rmk3.9.5(ix),3.12.2.
-  Source-level diagram construction cannot substitute for proving this gate.
-  We have neither verified this claim on the full faithful data nor refuted it.
+  Source-level diagram construction cannot substitute for these proof gates.
+  We have neither verified them on full faithful data nor refuted them.
 
 F. INEQUALITY AND ABC TARGET ADAPTER — CONDITIONAL/UNAUDITED CONNECTION
-  If source output degrees obey the required bound and gateE gives native
-  degree closure, the real inequality follows by closedness/order reasoning.
+  Once E1 and E2 hold on the same faithful family and original q marking,
+  the real inequality follows by the order argument above.
   The ABC consumer in THIS primary checkout is a concretely defined variant:
     Iut.Tripod.classicalABC_of_variant_genuine / classicalABC_of_variant,
     Iut.Concrete.ThetaRegion.concreteVariantData (actual namespace Iut).
@@ -107,10 +143,17 @@ CHECKING AND COMPLETION
 Scoped export/axiom checks establish stated declarations with explicit inputs,
 not paper faithfulness or complete dependency rebuild. Standard axioms only
 does not prove an accepted-input structure has a source-correct inhabitant.
+INPUT_WITNESS_LEDGER.txt distinguishes exact accepted earlier theorems from
+actual supplied witnesses and unresolved same-object compatibility. Absence
+of a constructed witness is NOT proof of inconsistency or a mathematical gap.
+Exact earlier inputs remain allowed; no requirement to reprove all upstream IUT.
 No full build for the completed route has run; route not complete. The user
 requested a caffeinated full build only if a complete faithful route succeeds.
-Snapshot a00fab4 on arithmetic-cohomology is point-in-time; later work differs.
+Latest published snapshot13ca4aa on arithmetic-cohomology is point-in-time;
+later work, including this refinement, differs.
 
-External audit preserved: CLAUDE_CRITICAL_PATH_AUDIT_2026-10-18.txt.
+External audits preserved verbatim: CLAUDE_CRITICAL_PATH_AUDIT_2026-10-18.txt
+and CLAUDE_SECOND_AUDIT_2026-10-18.txt. Our assessment is separate in
+CLAUDE_SECOND_AUDIT_RECONCILIATION_2026-10-18.txt.
 Its no-toolchain limitation belongs to the external audit environment; this
 workspace DOES have a working Lean toolchain and scoped verification logs.

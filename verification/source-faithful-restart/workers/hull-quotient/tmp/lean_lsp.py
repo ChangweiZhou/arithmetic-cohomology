@@ -2,7 +2,7 @@ import subprocess,sys,json,threading,os
 from pathlib import Path
 root=Path.cwd()
 env=os.environ.copy()
-env['LEAN_PATH']=str(root/'verification/source-faithful-restart/workers/hull-quotient')+':'+str(root/'verification/source-faithful-restart/workers/descent-ipl')+':'+str(root/'verification/source-faithful-restart/workers/shifts-she')+':'+str(root/'verification/source-faithful-restart')
+env['LEAN_PATH']=str(root/'verification/source-faithful-restart/workers/hull-quotient')+':'+str(root/'verification/source-faithful-restart/workers/descent-ipl')+':'+str(root/'verification/source-faithful-restart/workers/shifts-she')+':'+str(root/'verification/source-faithful-restart/workers/volume-comparison')+':'+str(root/'verification/source-faithful-restart')
 env['LEAN_NUM_THREADS']='2'
 env['XDG_CACHE_HOME']=str(root/'.cache-home')
 server=subprocess.Popen(['lake','env','lean','--server'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open(str(root/'verification/source-faithful-restart/workers/hull-quotient/tmp/lean_lsp.stderr'),'w'),env=env)

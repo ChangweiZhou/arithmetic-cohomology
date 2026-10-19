@@ -42,14 +42,18 @@ def fibreEquiv (sigma : GK h27 D w) (X : Covers h27 D w) :
     apply AlgHom.ext
     intro x
     change (galoisAction h27 D w sigma)⁻¹
-      (galoisAction h27 D w sigma (t x)) = t x
+      (galoisAction h27 D w sigma
+        (evaluationValue h27 D w (point h27 D w htwo hw z j S) X t x)) =
+        evaluationValue h27 D w (point h27 D w htwo hw z j S) X t x
     exact (galoisAction h27 D w sigma).symm_apply_apply _
   right_inv t := by
     letI := (evaluationEmbedding h27 D w (point h27 D w htwo hw z j S)).toAlgebra
     apply AlgHom.ext
     intro x
     change galoisAction h27 D w sigma
-      ((galoisAction h27 D w sigma)⁻¹ (t x)) = t x
+      ((galoisAction h27 D w sigma)⁻¹
+        (evaluationValue h27 D w (point h27 D w htwo hw z j S) X t x)) =
+        evaluationValue h27 D w (point h27 D w htwo hw z j S) X t x
     exact (galoisAction h27 D w sigma).apply_symm_apply _
 
 /-- This is a homomorphism into the actual natural-automorphism group of ALL cover fibers. -/

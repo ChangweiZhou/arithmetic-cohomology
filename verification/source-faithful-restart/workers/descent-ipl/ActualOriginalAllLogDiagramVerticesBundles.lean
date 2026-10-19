@@ -26,29 +26,34 @@ def bundleObject (L : ArithLineBundle F) : Arithmetic F := ⟨pt,bundleDivisor F
 abbrev BundlePresentation := InducedCategory (Arithmetic F) (bundleObject F)
 
 /-- Exact local-integer/metric-to-divisor comparison at THIS vertex. -/
-def comparison : BundlePresentation F ⥤ Arithmetic F := inducedFunctor _ _
+def comparison : BundlePresentation F ⥤ Arithmetic F := inducedFunctor (bundleObject F)
 
-instance comparison_full : (comparison F).Full := inferInstanceAs (inducedFunctor _ _).Full
-instance comparison_faithful : (comparison F).Faithful := inferInstanceAs (inducedFunctor _ _).Faithful
+instance comparison_full : (comparison F).Full :=
+  inferInstanceAs (inducedFunctor (bundleObject F)).Full
+instance comparison_faithful : (comparison F).Faithful :=
+  inferInstanceAs (inducedFunctor (bundleObject F)).Faithful
 
 /-- Realification of the additive presentation, preserving the true source object. -/
 def realify : BundlePresentation F ⥤ GlobalRealified F :=
   comparison F ⋙ ActualOriginalAllLogDiagramVerticesArithmetic.realify F
 
 @[simp] theorem realify_object (L : BundlePresentation F) :
-    (realify F).obj L = GlobalRealified.ofBundle L := rfl
+    (realify F).obj L = GlobalRealified.ofBundle L := by
+  change (⟨pt,realDivisor F (bundleDivisor F L)⟩ : GlobalRealified F) =
+    ⟨pt,Iut.Frobenioid.ArithLineBundle'.toDiv L⟩
+  rw [realDivisor_bundle]
 
 variable {F} {K : Type v} [Field K] [NumberField K] [Algebra F K]
 variable (chosen : FinitePlace F → FinitePlace K)
 variable [chosenOver : ∀ w, Fact (FinitePlace.LiesOver (chosen w) w)]
 
 /-- ALL genuine finite and arch localizations of the actual additive presentation. -/
-def localize (w : ActualArchGlobalLocalization.AllPlaces (F:=F)) :
+def localize (w : ActualArchGlobalLocalization.AllPlaces (F := F)) :
     BundlePresentation F ⥤ ActualArchGlobalLocalization.localRealified chosen w :=
   realify F ⋙ ActualArchGlobalLocalization.localization chosen w
 
 /-- The fixed-vertex MOD/mod square, BEFORE any vertical/all-log claim. -/
-theorem localization_comparison (w : ActualArchGlobalLocalization.AllPlaces (F:=F)) :
+theorem localization_comparison (w : ActualArchGlobalLocalization.AllPlaces (F := F)) :
     comparison F ⋙ ActualOriginalAllLogDiagramVerticesArithmetic.localize chosen w =
       localize chosen w := rfl
 

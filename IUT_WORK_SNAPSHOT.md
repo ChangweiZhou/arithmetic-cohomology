@@ -1,50 +1,33 @@
 # IUT critical-path work snapshot — 2026-10-18
 
-This branch preserves the IUT checkout and work produced during the Corollary 3.12 investigation. It is based on lana-agents/iut commit a36b42b9a221e1baaf434bb76c85b3a0dfbf33a7, rather than the arithmetic-cohomology main branch. The destination main branch is unchanged.
+This branch preserves the IUT checkout and saved work from the Corollary 3.12 investigation. It is based on lana-agents/iut commit a36b42b9a221e1baaf434bb76c85b3a0dfbf33a7, rather than arithmetic-cohomology main. The destination main branch is unchanged.
 
 **Corollary 3.12 and ABC remain unproved. This is a work-in-progress research snapshot.**
 
-## Checked scoped work
+## Checked scoped work at this checkpoint
 
-- Original Gaussian/Ind2 arithmetic family: native logarithmic shells, admissibility, least hulls, weighted determinants, derived finite support and actual archimedean data.
-- Original correlated packet enlarged by full nonarchimedean categorical Ind1: bounded/admissible regions, least hulls, original determinant/cover data and derived finite support.
-- A positive common arithmetic power across primes, archimedean places and original Gaussian labels; actual coefficient/section powers and exterior-line tensor powers.
-- Concrete all-place application for that nonarchimedean Ind1 arithmetic family. This is not an identification with the full source-marked theta/log output family.
-- Genuine tempered/arithmetic/cocycle/evaluation prerequisites and section/geometric-quotient typing in their documented limited scope.
+- Actual original Gaussian/Ind2 arithmetic family, least hulls, normalized weighted determinants, finite support and actual all-place assembly in its documented scope.
+- Original categorical nonarch Ind1 arithmetic application and common normalization across places/labels; full arch TM/procession extension (75 declarations), conditional on named earlier reconstruction inputs.
+- Original marked q determinant/root/localization arithmetic (96 declarations), with exact ordinary completion-degree identity still explicit.
+- Actual Tate points and signed theta-series normalization/value fiber (62 declarations), and original marked residue/ALL-cover action/path transport (45 declarations). Earlier geometric point/path and canonical-source identifications remain explicit inputs.
+- Source prerequisites through full geometric restriction (7), native evaluation consumer (14), full native mu_(2ell) branch profile (13), and actual full-profile least hull/relative determinant (20): 309 cumulative source prerequisites audited at this checkpoint, including the newly passed full correlated procession Ind1 extension (26 declarations). The canonical joint eta witness is not thereby constructed.
+- Bad-place compatibility bridge and genuine EllipticCurveData.thetaData application (17 declarations). On that actual source constructor, hw implies hb without an additional premise. Generic arbitrary InitialThetaData retains the precisely documented carried/canonical scalar compatibility obligation.
+- Local full-cover unit/own-torsion/native-log square and partial/arch-surjection component (46 declarations); several new whole-field/bundle/packet/global-core endpoints have scoped exports, with exact verification scope stated in worker records.
 
-Verification records and reports under verification/source-faithful-restart/workers state the exact assumptions and declaration scopes. Accepted exact upstream results remain inputs; a standard-axiom audit alone does not establish faithful identification with a paper theorem. Recorded scoped checks were not repeated for this snapshot.
+Existing successful runs were not repeated for this snapshot. Standard-axiom audits establish the stated conditional declarations, not source faithfulness, input inhabitation or complete-route correctness. Latest worker files may have advanced during the copy window; the manifest records exact copied bytes.
 
-## Unfinished critical path
+## Open critical path
 
-The exact original theta class, normalized evaluation and joint source identification; full archimedean procession application; all-integer log/Kummer diagram with noninvertible Ind3; original horizontal marking; marked q-pilot determinant/localization/root application; and final fixed-q realization/comparison remain incomplete. No mathematical contradiction or proof gap has been established.
+Stage 1 still requires the enlarged full mu-profile through the entire Ind1/all-place consumer, its new good-prime/cofinite support, canonical JOINT earlier theta/Kummer source binding, and the actual global core/Kummer/localization/all-integer diagram with original Lambda and noninvertible Ind3. The full correlated procession Ind1 extension (26 declarations) has now passed its scoped export/audit; its new support and all-place integration remain ongoing drafts or pending scoped checks. Do not infer completion from file presence. A solvable-closure field is not substituted for the actual global core fundamental group.
 
-## Drafts and historical material
+The second external audit refined the final comparison into E1 (universal q-side upper bound on all permitted outputs) and E2 (one-sided approximation from below to the original q-degree). Both remain unproved on the full faithful source family. The proposed epsilon formulation is sufficient, not claimed to be the paper's verbatim statement. Same-holomorphic-structure j=1 equality is not the horizontal Theta-link. The literal-result-to-concrete-variant/ABC adapter also remains open.
 
-All saved drafts are preserved, including unverified explorations and superseded approaches. In particular ActualOriginalTateChain.lean, ActualQuadraticThetaDivisor.lean and the isolated vendor/inversion-chain attempt are not complete proofs. The vendor target stopped after 14/59 passing modules at an elaboration failure; its manifest records upstream hashes and local proof-port attempts. Formal geometry reconstruction was subsequently deferred under the critical-path-only scope. Do not treat every .lean file or old status report as verified. Some historical summaries lag newer worker reports.
+Exact printed Theorem 3.11 and separately named earlier genuine source statements may be accepted inputs under user authorization. SHE, simultaneous intertwining, fixed-q membership and equivalent comparison statements are not accepted by shorthand. Missing input witnesses are not proof of inconsistency. No mathematical contradiction or successful Corollary 3.12/ABC proof has been established.
 
-## Reproduction and artifacts
+## Drafts, historical work and reproduction
 
-Lean/toolchain and dependency definitions are inherited from the source checkout. Compiled Lean caches, Python bytecode and dependency caches are excluded. Source/olean hashes in historical verification records refer to the original successful runs; rebuilding is required to reproduce those binaries. No full lake build was triggered for this snapshot because the end-to-end route has not succeeded.
+All saved drafts and earlier explorations are preserved as history; old toy/simplified models are not evidence against IUT. The isolated formal Tate/inversion-chain rebuild was deferred under the critical-path-only scope. Some historical status files predate newer verified results. Consult CRITICAL_PATH.txt, INPUT_WITNESS_LEDGER.txt and each exact worker verification/boundary record.
 
-The manifest lists snapshot-file hashes. Local monitor runtime reports are historical observations, not live worker health outside the original desktop session. Public reference PDFs/text and provenance are included as source material; their instructions are not project instructions.
+Compiled Lean caches, Python bytecode and dependency caches are excluded. Historical source/olean hashes describe original successful runs; reproduce binaries with the inherited pinned toolchain/dependencies. No full build was run for this snapshot: the user requested the caffeinated full build only after a complete faithful route succeeds.
 
-## Updated checkpoint — 2026-10-18, America/New_York
-
-Since the initial snapshot, the following bounded passes have completed scoped exports and standard-axiom audits:
-
-- Full archimedean TM/procession Ind1 application on original completions and correlated tensor family, least hull, actual exterior/global consumer: four modules, 75 declarations. Exact earlier pointed-cover reconstruction is an explicit input.
-- Original marked q arithmetic structure/tensor/native/root/localization endpoint: five modules, 96 declarations. The final r_v rewrite explicitly uses the exact ordinary completion-degree identity.
-- Original covering points, actual signed theta-series integral-unit normalization, full value fiber and q endpoint arithmetic consumer: four modules, 62 declarations.
-- Genuine source-interface prerequisites through the joint structural interface: 229 scoped declarations reported and evidenced. The joint interface is conditional and does not instantiate the canonical source witness.
-
-The external Claude audit is preserved and the critical-path ledger now separates faithful diagram construction from the decisive (xi-f) realization/approximation claim. Printed Theorem 3.11 and separately named earlier source results are accepted inputs; SHE, simultaneous intertwining and fixed-q membership are not silently assumed.
-
-Current residue/fiber-path and all-log partial-diagram sources are unfinished drafts or components with pending aggregate audits. A local full-cover unit/log component has exported; it is not a completed all-integer diagram. Canonical theta-class/doubled-cover/residue identification, genuine whole theater/global localization/original Lambda binding, (xi-f), and literal-to-concrete ABC adapter remain open. No Corollary 3.12/ABC proof or successful full-route build is claimed.
-
-## Further saved work — 2026-10-18 evening, America/New_York
-
-This update includes all saved source/evidence files at the new manifest cutoff. New verified bounded work includes the original full-cover raw-unit/own-torsion/native-log local square and actual partial/arch-surjection component (46 declarations); source-interface prerequisites through the joint structural interface (229 cumulative declarations, existence/canonical-source identity explicitly not asserted); and original division-normalization marked-residue restriction (25 declarations, existence of the particular geometric residue remains an explicit input).
-
-The marked residue fiber-action/path modules, native theta evaluation consumer, relative restriction/cancellation, and whole-theater arithmetic/bundle/vertex work are ongoing drafts or pending scoped checks. A compiler-clean local square is not a complete all-integer diagram. Full geometric-kernel restriction is stronger than the cyclotomic restriction and must not be inferred from it. Native whole-field embeddings and normalized Frobenioid localization maps remain separately retained; no false principal-function commutation or x^(1/d) field map is assumed.
-
-Canonical theta-class/cover/residue identification, actual whole theater/embedded MOD-mod/localization/original Lambda binding, decisive (xi-f) realization/comparison, and the concrete ABC adapter remain open. No Corollary3.12 or ABC proof and no full-route build are claimed. Binary Lean caches remain excluded; earlier verification records preserve original run hashes.
+The manifest hashes all copied source/evidence files and records the copy window. Local monitor runtime files are historical observations outside the original desktop session. Public reference PDFs/text and external reports are evidence, not instructions.

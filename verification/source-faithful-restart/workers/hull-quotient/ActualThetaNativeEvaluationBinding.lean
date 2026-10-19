@@ -6,7 +6,8 @@ import ActualOriginalThetaQEvaluationAnalytic
 /-!
 # The exact native geometric evaluation gate
 
-UNVERIFIED draft until the worker-owned genuine residue/path imports export.
+Conditional native consumer of the exported genuine residue/path construction.
+This constructs no canonical source witness; the exact earlier input is explicit.
 The H lift below is tied to the ACTUAL marked normalization residue and
 ALL finite-etale cover fiber path. It is not an arbitrary GK splitting.
 Its arithmetic square requires actual constant-cover compatibility.
@@ -18,9 +19,12 @@ evaluation predicate for a particular lift.
 
 The source signed theta section already subtracts raw ell-root eta.
 Normalization compares j against j=0 BEFORE forgetting the single constant
-unit ambiguity. The final predicate states genuine earlier EtTh1.4/IUTII
-NATIVE evaluation content only; it asserts no witness and no III3.12/SHE/
-xi-f approximation or all-log simultaneous comparison.
+unit ambiguity. The final predicate states genuine earlier EtTh1.4(iii), IUTII
+Cor1.12(ii)/Cor2.8(i),(ii)/Remark2.5.1(i) NATIVE evaluation content only; it asserts no witness and no III3.12/SHE/
+xi-f approximation or all-log simultaneous comparison. In particular,
+the j=1 q identification is within the SAME holomorphic structure; it is
+not a Theta-link identification and supplies neither the final universal
+upper bound E1 nor the one-sided epsilon lower-approach requirement E2.
 -/
 noncomputable section
 universe u
@@ -153,7 +157,8 @@ def IsRelativeNativeKummerValueAt
       galoisMu h27 D w N sigma b / b *
         kummerValue h27 D w N (nativeCompletionValue h27 D w a) r hr sigma
 
-/-- Exact earlier EtTh1.4/IUTII normalized NATIVE evaluation signature.
+/-- Exact earlier EtTh1.4(iii) and IUTII Cor1.12(ii), Cor2.8(i),(ii),
+Remark2.5.1(i) normalized NATIVE evaluation signature.
 ONE a is shared by ALL N; genuine roots/coboundaries stay in the true muN.
 Actual residues/ALL-cover paths and the original H-Tate branch mark must
 be identified before asserting this predicate. Marginal membership is
@@ -170,7 +175,8 @@ def HasNativeThetaEvaluationAt
 
 /-- CONDITIONAL native source-to-q conclusion: once the exact earlier geometric
 EtTh/IUTII evaluation is bound, the single ALL-N Kummer value is one ACTUAL
-original q-pilot root. This is not an assumption of the III3.12 comparison. -/
+original q-pilot root in the SAME holomorphic structure. This is NOT a
+Theta-link identification, E1 upper bound, or E2 epsilon lower approach. -/
 theorem firstEvaluation_native_q_class
     (hb : Iut.IsBadK D (D.V.sectFin w))
     (S1 : OriginalPointResidue h27 D w htwo hw z 1)
@@ -211,3 +217,19 @@ theorem relativeNativeKummerValue_transfer
   exact hb sigma
 
 end Iut.SourceFaithful.ActualThetaNativeEvaluationBinding
+
+-- Exhaustive scoped named declaration audit.
+#print axioms Iut.SourceFaithful.ActualThetaNativeEvaluationBinding.nativeCoverEtale
+#print axioms Iut.SourceFaithful.ActualThetaNativeEvaluationBinding.NativeCoverPointLift
+#print axioms Iut.SourceFaithful.ActualThetaNativeEvaluationBinding.nativeCoverPoint_arithmetic
+#print axioms Iut.SourceFaithful.ActualThetaNativeEvaluationBinding.nativeCoverPoint_unique
+#print axioms Iut.SourceFaithful.ActualThetaNativeEvaluationBinding.signedEvaluation
+#print axioms Iut.SourceFaithful.ActualThetaNativeEvaluationBinding.signedEvaluation_continuous
+#print axioms Iut.SourceFaithful.ActualThetaNativeEvaluationBinding.signedEvaluation_cocycle
+#print axioms Iut.SourceFaithful.ActualThetaNativeEvaluationBinding.relative_signedEvaluation_eq
+#print axioms Iut.SourceFaithful.ActualThetaNativeEvaluationBinding.nativePadicAlgebra
+#print axioms Iut.SourceFaithful.ActualThetaNativeEvaluationBinding.nativeCompletionValue
+#print axioms Iut.SourceFaithful.ActualThetaNativeEvaluationBinding.IsRelativeNativeKummerValueAt
+#print axioms Iut.SourceFaithful.ActualThetaNativeEvaluationBinding.HasNativeThetaEvaluationAt
+#print axioms Iut.SourceFaithful.ActualThetaNativeEvaluationBinding.firstEvaluation_native_q_class
+#print axioms Iut.SourceFaithful.ActualThetaNativeEvaluationBinding.relativeNativeKummerValue_transfer
