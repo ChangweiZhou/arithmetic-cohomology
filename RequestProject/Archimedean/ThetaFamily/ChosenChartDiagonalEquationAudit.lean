@@ -1,0 +1,20 @@
+import RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalEquation
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation_apply
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation_apply
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor_tmul
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor_tmul
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor_eq_tensorPair
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor_eq_tensorPair
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor_analyticOnNhd
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor_analyticOnNhd
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalEquation_mem_kernel
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalEquation_mem_kernel
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor_diagonalEquation
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor_diagonalEquation
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalEquation

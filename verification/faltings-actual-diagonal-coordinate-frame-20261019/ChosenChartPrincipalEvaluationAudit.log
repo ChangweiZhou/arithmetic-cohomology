@@ -1,0 +1,538 @@
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint_over : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (w : ℂ × ℂ),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint C σ hSmooth p w)
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom
+          (algebraMap ℂ
+            (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+              ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p))))) =
+    CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint_over' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation_restriction : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  {U :
+    (AlgebraicGeometry.Spec
+        {
+          carrier :=
+            TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+              ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+          commRing := Algebra.TensorProduct.instCommRing }).Opens}
+  (q :
+    ArithCoh.Archimedean.AffineSchemePoint
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom
+          (algebraMap ℂ
+            (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+              ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)))))
+      U)
+  (w : ℂ × ℂ),
+  CategoryTheory.CategoryStruct.comp (↑q) U.ι =
+      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint C σ hSmooth p w →
+    ∀
+      (s :
+        ↑((AlgebraicGeometry.Spec
+                  {
+                    carrier :=
+                      TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                        ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                    commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+            (Opposite.op ⊤))),
+      ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation
+          (AlgebraicGeometry.Spec.map
+            (CommRingCat.ofHom
+              (algebraMap ℂ
+                (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)))))
+          q
+          ((CategoryTheory.ConcreteCategory.hom
+              (ArithCoh.Archimedean.affineSectionRestriction
+                (have this := le_top;
+                this)))
+            s) =
+        ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal C σ hSmooth p w s
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal_analyticOnNhd : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (s :
+    ↑((AlgebraicGeometry.Spec
+              {
+                carrier :=
+                  TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+        (Opposite.op ⊤))),
+  AnalyticOnNhd ℂ (fun w => ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal C σ hSmooth p w s)
+    ((ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target ×ˢ
+      (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal_analyticOnNhd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.topPoint_comp : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (w : ℂ × ℂ),
+  CategoryTheory.CategoryStruct.comp ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.topPoint C σ hSmooth p w)
+      ⊤.ι =
+    ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint C σ hSmooth p w
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.topPoint_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.topPoint_evaluation : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (w : ℂ × ℂ)
+  (s :
+    ↑((AlgebraicGeometry.Spec
+              {
+                carrier :=
+                  TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+        (Opposite.op ⊤))),
+  ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom
+          (algebraMap ℂ
+            (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+              ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)))))
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.topPoint C σ hSmooth p w) s =
+    ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal C σ hSmooth p w s
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.topPoint_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalPoint_mapOfLE : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (a :
+    ↑((AlgebraicGeometry.Spec
+              {
+                carrier :=
+                  TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+        (Opposite.op ⊤)))
+  (w : ℂ × ℂ) (hw : ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal C σ hSmooth p w a ≠ 0),
+  ArithCoh.Archimedean.AffineSchemePoint.mapOfLE
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom
+          (algebraMap ℂ
+            (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+              ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)))))
+      (AlgebraicGeometry.Scheme.basicOpen_le
+        (AlgebraicGeometry.Spec
+          {
+            carrier :=
+              TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+            commRing := Algebra.TensorProduct.instCommRing })
+        a)
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalPoint C σ hSmooth p a w hw) =
+    ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.topPoint C σ hSmooth p w
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalPoint_mapOfLE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalPoint_comp : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (a :
+    ↑((AlgebraicGeometry.Spec
+              {
+                carrier :=
+                  TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+        (Opposite.op ⊤)))
+  (w : ℂ × ℂ) (hw : ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal C σ hSmooth p w a ≠ 0),
+  CategoryTheory.CategoryStruct.comp
+      (↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalPoint C σ hSmooth p a w hw))
+      ((AlgebraicGeometry.Spec
+              {
+                carrier :=
+                  TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                commRing := Algebra.TensorProduct.instCommRing }).basicOpen
+          a).ι =
+    ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint C σ hSmooth p w
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalPoint_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_of_ne : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (a :
+    ↑((AlgebraicGeometry.Spec
+              {
+                carrier :=
+                  TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+        (Opposite.op ⊤)))
+  (w : ℂ × ℂ) (hw : ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal C σ hSmooth p w a ≠ 0)
+  (s :
+    ↑((AlgebraicGeometry.Spec
+              {
+                carrier :=
+                  TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+        (Opposite.op
+          ((AlgebraicGeometry.Spec
+                {
+                  carrier :=
+                    TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                  commRing := Algebra.TensorProduct.instCommRing }).basicOpen
+            a)))),
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation C σ hSmooth p a w s =
+    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom
+          (algebraMap ℂ
+            (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+              ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)))))
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalPoint C σ hSmooth p a w hw) s
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_mul : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (a :
+    ↑((AlgebraicGeometry.Spec
+              {
+                carrier :=
+                  TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+        (Opposite.op ⊤)))
+  (w : ℂ × ℂ),
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal C σ hSmooth p w a ≠ 0 →
+    ∀
+      (s t :
+        ↑((AlgebraicGeometry.Spec
+                  {
+                    carrier :=
+                      TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                        ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                    commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+            (Opposite.op
+              ((AlgebraicGeometry.Spec
+                    {
+                      carrier :=
+                        TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                          ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                      commRing := Algebra.TensorProduct.instCommRing }).basicOpen
+                a)))),
+      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation C σ hSmooth p a w (s * t) =
+        ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation C σ hSmooth p a w s *
+          ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation C σ hSmooth p a w t
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_restriction : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (a :
+    ↑((AlgebraicGeometry.Spec
+              {
+                carrier :=
+                  TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+        (Opposite.op ⊤)))
+  (w : ℂ × ℂ),
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal C σ hSmooth p w a ≠ 0 →
+    ∀
+      (s :
+        ↑((AlgebraicGeometry.Spec
+                  {
+                    carrier :=
+                      TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                        ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                    commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+            (Opposite.op ⊤))),
+      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation C σ hSmooth p a w
+          ((CategoryTheory.ConcreteCategory.hom
+              (ArithCoh.Archimedean.affineSectionRestriction
+                (AlgebraicGeometry.Scheme.basicOpen_le
+                  (AlgebraicGeometry.Spec
+                    {
+                      carrier :=
+                        TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                          ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                      commRing := Algebra.TensorProduct.instCommRing })
+                  a)))
+            s) =
+        ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal C σ hSmooth p w s
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_eq_fraction : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (a :
+    ↑((AlgebraicGeometry.Spec
+              {
+                carrier :=
+                  TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+        (Opposite.op ⊤)))
+  (s :
+    ↑((AlgebraicGeometry.Spec
+              {
+                carrier :=
+                  TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+        (Opposite.op
+          ((AlgebraicGeometry.Spec
+                {
+                  carrier :=
+                    TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                  commRing := Algebra.TensorProduct.instCommRing }).basicOpen
+            a)))),
+  ∃ n b,
+    ∀ (w : ℂ × ℂ),
+      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal C σ hSmooth p w a ≠ 0 →
+        ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation C σ hSmooth p a w s =
+          ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal C σ hSmooth p w b /
+            ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal C σ hSmooth p w a ^ n
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_eq_fraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalDomain_isOpen : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (a :
+    ↑((AlgebraicGeometry.Spec
+              {
+                carrier :=
+                  TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+        (Opposite.op ⊤))),
+  IsOpen (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalDomain C σ hSmooth p a)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalDomain_isOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_analyticOnNhd : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (a :
+    ↑((AlgebraicGeometry.Spec
+              {
+                carrier :=
+                  TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+        (Opposite.op ⊤)))
+  (s :
+    ↑((AlgebraicGeometry.Spec
+              {
+                carrier :=
+                  TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+        (Opposite.op
+          ((AlgebraicGeometry.Spec
+                {
+                  carrier :=
+                    TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                  commRing := Algebra.TensorProduct.instCommRing }).basicOpen
+            a)))),
+  AnalyticOnNhd ℂ (fun w => ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation C σ hSmooth p a w s)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalDomain C σ hSmooth p a)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_analyticOnNhd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ℂ × ℂ →
+                (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                  AlgebraicGeometry.Spec
+                    {
+                      carrier :=
+                        TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                          ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                      commRing := Algebra.TensorProduct.instCommRing }) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p w =>
+  AlgebraicGeometry.Spec.map
+    (CommRingCat.ofHom (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor C σ hSmooth p w).toRingHom)
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ℂ × ℂ →
+                ↑((AlgebraicGeometry.Spec
+                            {
+                              carrier :=
+                                TensorProduct ℂ
+                                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                              commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+                      (Opposite.op ⊤)) →
+                  ℂ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p w s =>
+  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor C σ hSmooth p w)
+    ((CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.ΓSpecIso
+            {
+              carrier :=
+                TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+              commRing := Algebra.TensorProduct.instCommRing }).hom)
+      s)
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.topPoint : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ℂ × ℂ →
+                ArithCoh.Archimedean.AffineSchemePoint
+                  (AlgebraicGeometry.Spec.map
+                    (CommRingCat.ofHom
+                      (algebraMap ℂ
+                        (TensorProduct ℂ
+                          ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                          ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)))))
+                  ⊤ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p w =>
+  Classical.choose (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.topPoint._proof_2 C σ hSmooth p w)
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalPoint : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a :
+                  ↑((AlgebraicGeometry.Spec
+                            {
+                              carrier :=
+                                TensorProduct ℂ
+                                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                              commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+                      (Opposite.op ⊤))) →
+                (w : ℂ × ℂ) →
+                  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal C σ hSmooth p w a ≠ 0 →
+                    ArithCoh.Archimedean.AffineSchemePoint
+                      (AlgebraicGeometry.Spec.map
+                        (CommRingCat.ofHom
+                          (algebraMap ℂ
+                            (TensorProduct ℂ
+                              ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                              ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)))))
+                      ((AlgebraicGeometry.Spec
+                            {
+                              carrier :=
+                                TensorProduct ℂ
+                                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                              commRing := Algebra.TensorProduct.instCommRing }).basicOpen
+                        a) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p a w hw =>
+  (ArithCoh.Archimedean.AffineSchemePoint.basicOpenPointEquiv
+        (AlgebraicGeometry.Spec.map
+          (CommRingCat.ofHom
+            (algebraMap ℂ
+              (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)))))
+        a).symm
+    ⟨ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.topPoint C σ hSmooth p w,
+      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalPoint._proof_1 C σ hSmooth p a w hw⟩
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a :
+                  ↑((AlgebraicGeometry.Spec
+                            {
+                              carrier :=
+                                TensorProduct ℂ
+                                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                              commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+                      (Opposite.op ⊤))) →
+                ℂ × ℂ →
+                  ↑((AlgebraicGeometry.Spec
+                              {
+                                carrier :=
+                                  TensorProduct ℂ
+                                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                                commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+                        (Opposite.op
+                          ((AlgebraicGeometry.Spec
+                                {
+                                  carrier :=
+                                    TensorProduct ℂ
+                                      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                                      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                                  commRing := Algebra.TensorProduct.instCommRing }).basicOpen
+                            a))) →
+                    ℂ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p a w s =>
+  if hw : ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal C σ hSmooth p w a ≠ 0 then
+    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom
+          (algebraMap ℂ
+            (TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+              ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)))))
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalPoint C σ hSmooth p a w hw) s
+  else 0
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalDomain : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ↑((AlgebraicGeometry.Spec
+                          {
+                            carrier :=
+                              TensorProduct ℂ
+                                ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                                ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p),
+                            commRing := Algebra.TensorProduct.instCommRing }).presheaf.obj
+                    (Opposite.op ⊤)) →
+                Set (ℂ × ℂ) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p a =>
+  (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target ×ˢ
+      (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target ∩
+    {w | ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal C σ hSmooth p w a ≠ 0}

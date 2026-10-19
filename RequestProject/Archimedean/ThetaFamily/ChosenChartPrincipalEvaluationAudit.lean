@@ -1,0 +1,36 @@
+import RequestProject.Archimedean.ThetaFamily.ChosenChartPrincipalEvaluation
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint_over
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint_over
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation_restriction
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation_restriction
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal_analyticOnNhd
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal_analyticOnNhd
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.topPoint_comp
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.topPoint_comp
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.topPoint_evaluation
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.topPoint_evaluation
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalPoint_mapOfLE
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalPoint_mapOfLE
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalPoint_comp
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalPoint_comp
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_of_ne
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_of_ne
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_mul
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_mul
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_restriction
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_restriction
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_eq_fraction
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_eq_fraction
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalDomain_isOpen
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalDomain_isOpen
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_analyticOnNhd
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_analyticOnNhd
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.topPoint
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalPoint
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalDomain
