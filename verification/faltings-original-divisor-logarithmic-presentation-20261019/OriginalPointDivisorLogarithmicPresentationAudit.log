@@ -1,0 +1,377 @@
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.movingDivisorInnerOpen_originalCoordinate : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target)
+  {x : ArithCoh.Archimedean.ComplexRationalPoint C σ},
+  x ∈ ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub →
+    ↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+              (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p))
+          x ∈
+        Metric.ball 0 r ∧
+      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p
+          (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p))
+            x) =
+        x
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.movingDivisorInnerOpen_originalCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointDivisor_physicalOverlap : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (b : ↑((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).presheaf.obj (Opposite.op ⊤)))
+  (v :
+    ↑((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).presheaf.obj
+        (Opposite.op ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen b))))
+  (τ :
+    ↑((AlgebraicGeometry.Scheme.Hom.ker
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                  p)).toModules.presheaf.obj
+        (Opposite.op ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v))))
+  (hτ :
+    AlgebraicGeometry.Scheme.Modules.IsFrameOn τ
+      ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)),
+  (CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
+            (AlgebraicGeometry.Scheme.Hom.ker
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)).toModulesι
+            ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)))
+        τ =
+      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.coordinateFrameSection C σ hSmooth p b v →
+    ∀ (r : ℝ) (hr : 0 < r)
+      (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target)
+      (h0 : 0 ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (a : ℂ)
+      (ha : a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target),
+      ‖a‖ < r / 4 →
+        (∀ z ∈ Metric.ball 0 r,
+            ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p z) default ∈
+              ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth p a
+                ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)) →
+          ∀ x ∈ ArithCoh.Archimedean.ThetaFamily.movingDivisorLogOverlap C σ hSmooth p r hr hsub,
+            r / 2 <
+                ‖↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                        (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p))
+                    x‖ ∧
+              ‖↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                          (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p))
+                      x‖ <
+                  r ∧
+                ∃ Q,
+                  CategoryTheory.CategoryStruct.comp (↑Q)
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth p a
+                              ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth
+                                    p).basicOpen
+                                v) ⊓
+                            ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen C σ p
+                              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p
+                                a)).ι =
+                      ↑x ∧
+                    ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointDivisorTransitionValue C σ hSmooth
+                        p a ha h0
+                        ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v) τ
+                        hτ Q =
+                      Complex.exp
+                        (2 * ↑Real.pi * Complex.I *
+                          ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.divisorLogCocycle a
+                            (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                                  (SheafOfModules.unit C.X.ringCatSheaf)
+                                  (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p))
+                              x))
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointDivisor_physicalOverlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens) →
+                (τ :
+                    ↑((AlgebraicGeometry.Scheme.Hom.ker
+                                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                                  p)).toModules.presheaf.obj
+                        (Opposite.op W))) →
+                  AlgebraicGeometry.Scheme.Modules.IsFrameOn τ W →
+                    (r : ℝ) →
+                      0 < r →
+                        Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+                          0 ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+                            (a : ℂ) →
+                              a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+                                ‖a‖ < r / 4 → Prop
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+structure ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation {K : Type}
+  [Field K] [NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens)
+  (τ :
+    ↑((AlgebraicGeometry.Scheme.Hom.ker
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                  p)).toModules.presheaf.obj
+        (Opposite.op W)))
+  (hτ : AlgebraicGeometry.Scheme.Modules.IsFrameOn τ W) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target)
+  (h0 : 0 ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (a : ℂ)
+  (ha : a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (hqa : ‖a‖ < r / 4) : Prop
+number of parameters: 17
+fields:
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation.inner_frame : AlgebraicGeometry.Scheme.Modules.IsFrameOn
+      (ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerSection C σ p
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a)
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointCommonFrame C σ hSmooth p a ha W τ hτ)
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalFixedCommonFrame C σ hSmooth p a h0 W τ hτ)
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointCommonFrame_isFrame C σ hSmooth p a ha W τ
+          hτ))
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth p a W)
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation.outer_frame : AlgebraicGeometry.Scheme.Modules.IsFrameOn
+      (ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterSection C σ p
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a))
+      (ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen C σ p
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a))
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation.inner_contains : ∀
+      x ∈ ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub,
+      ↑x default ∈ ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth p a W
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation.outer_contains : ∀
+      x ∈ ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub,
+      ↑x default ∈
+        ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen C σ p
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a)
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation.cover : ⊤ ≤
+      iSup (ArithCoh.Archimedean.ThetaFamily.movingDivisorPotentialCover C σ hSmooth p r hr hsub)
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation.overlap_value : ∀
+      x ∈ ArithCoh.Archimedean.ThetaFamily.movingDivisorLogOverlap C σ hSmooth p r hr hsub,
+      r / 2 <
+          ‖↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                  (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p))
+              x‖ ∧
+        ‖↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                    (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p))
+                x‖ <
+            r ∧
+          ∃ Q,
+            CategoryTheory.CategoryStruct.comp (↑Q)
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth p a W ⊓
+                      ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen C σ p
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a)).ι =
+                ↑x ∧
+              ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointDivisorTransitionValue C σ hSmooth p a ha
+                  h0 W τ hτ Q =
+                Complex.exp
+                  (2 * ↑Real.pi * Complex.I *
+                    ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.divisorLogCocycle a
+                      (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                            (SheafOfModules.unit C.X.ringCatSheaf)
+                            (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p))
+                        x))
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation.coboundary : (ArithCoh.Archimedean.complexFibreOpenLineZeroRestrict
+            C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (have this := inf_le_right;
+            this))
+          (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection C σ hSmooth p r hr hsub a hqa) -
+        (ArithCoh.Archimedean.complexFibreOpenLineZeroRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (have this := inf_le_left;
+            this))
+          (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection C σ hSmooth p r hr hsub a hqa) =
+      ArithCoh.Archimedean.ThetaFamily.movingDivisorLogSection C σ hSmooth p r hr hsub a hqa
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation.inner_dbar : (ArithCoh.Archimedean.complexFibreOpenLineDbar
+          C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub))
+        (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection C σ hSmooth p r hr hsub a hqa) =
+      (ArithCoh.Archimedean.complexFibreOpenLineOneRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (have this := le_top;
+          this))
+        (ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm C σ hSmooth p r hr hsub a hqa)
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation.outer_dbar : (ArithCoh.Archimedean.complexFibreOpenLineDbar
+          C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub))
+        (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection C σ hSmooth p r hr hsub a hqa) =
+      (ArithCoh.Archimedean.complexFibreOpenLineOneRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (have this := le_top;
+          this))
+        (ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm C σ hSmooth p r hr hsub a hqa)
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation.log_holomorphic : ArithCoh.Archimedean.ComplexFibreOpenLineZeroHolomorphic
+      C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+      (ArithCoh.Archimedean.ThetaFamily.movingDivisorLogOverlap C σ hSmooth p r hr hsub)
+      (ArithCoh.Archimedean.ThetaFamily.movingDivisorLogSection C σ hSmooth p r hr hsub a hqa)
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation.log_coordinate : ∀
+      (z :
+        { z //
+          z ∈
+            (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                (ArithCoh.Archimedean.ThetaFamily.movingDivisorLogOverlap C σ hSmooth p r hr hsub)
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p)).target }),
+      ↑(ArithCoh.Archimedean.ThetaFamily.movingDivisorLogSection C σ hSmooth p r hr hsub a hqa)
+          (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p) z =
+        ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.divisorLogCocycle a ↑z
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation.serre : ∀
+      (η : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+      ((ArithCoh.Archimedean.complexFibreIntegratedAnalyticSerrePairing C σ hSmooth
+              (SheafOfModules.unit C.X.ringCatSheaf)
+              (ArithCoh.Archimedean.complexFibreCanonicalUnitPartition C σ hSmooth)
+              (ArithCoh.Archimedean.complexFibreSmoothAreaDensityOfPartition C σ hSmooth
+                (SheafOfModules.unit C.X.ringCatSheaf)
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitPartition C σ hSmooth))
+              (ArithCoh.Archimedean.complexFibreCanonicalUnitMetric C σ hSmooth))
+            ((ArithCoh.Archimedean.complexFibreOpenFormDolbeaultClass C σ hSmooth
+                (SheafOfModules.unit C.X.ringCatSheaf))
+              (ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm C σ hSmooth p r hr hsub a hqa)))
+          ((ArithCoh.Archimedean.complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).symm η) =
+        ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive C σ hSmooth η
+          (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p) 0 a
+constructor:
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation.mk {K : Type}
+    [Field K] [NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+    {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+    {p : ArithCoh.Archimedean.ComplexRationalPoint C σ}
+    {W : (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).Opens}
+    {τ :
+      ↑((AlgebraicGeometry.Scheme.Hom.ker
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                    p)).toModules.presheaf.obj
+          (Opposite.op W))}
+    {hτ : AlgebraicGeometry.Scheme.Modules.IsFrameOn τ W} {r : ℝ} {hr : 0 < r}
+    {hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target}
+    {h0 : 0 ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target} {a : ℂ}
+    {ha : a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target} {hqa : ‖a‖ < r / 4}
+    (inner_frame :
+      AlgebraicGeometry.Scheme.Modules.IsFrameOn
+        (ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerSection C σ p
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a)
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointCommonFrame C σ hSmooth p a ha W τ hτ)
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalFixedCommonFrame C σ hSmooth p a h0 W τ hτ)
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointCommonFrame_isFrame C σ hSmooth p a ha W τ
+            hτ))
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth p a W))
+    (outer_frame :
+      AlgebraicGeometry.Scheme.Modules.IsFrameOn
+        (ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterSection C σ p
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a))
+        (ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen C σ p
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a)))
+    (inner_contains :
+      ∀ x ∈ ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub,
+        ↑x default ∈ ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth p a W)
+    (outer_contains :
+      ∀ x ∈ ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub,
+        ↑x default ∈
+          ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen C σ p
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a))
+    (cover : ⊤ ≤ iSup (ArithCoh.Archimedean.ThetaFamily.movingDivisorPotentialCover C σ hSmooth p r hr hsub))
+    (overlap_value :
+      ∀ x ∈ ArithCoh.Archimedean.ThetaFamily.movingDivisorLogOverlap C σ hSmooth p r hr hsub,
+        r / 2 <
+            ‖↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                    (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p))
+                x‖ ∧
+          ‖↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                      (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p))
+                  x‖ <
+              r ∧
+            ∃ Q,
+              CategoryTheory.CategoryStruct.comp (↑Q)
+                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.pointIdealCommonFrameOpen C σ hSmooth p a W ⊓
+                        ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen C σ p
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a)).ι =
+                  ↑x ∧
+                ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointDivisorTransitionValue C σ hSmooth p a
+                    ha h0 W τ hτ Q =
+                  Complex.exp
+                    (2 * ↑Real.pi * Complex.I *
+                      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.divisorLogCocycle a
+                        (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                              (SheafOfModules.unit C.X.ringCatSheaf)
+                              (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p))
+                          x)))
+    (coboundary :
+      (ArithCoh.Archimedean.complexFibreOpenLineZeroRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+              (have this := inf_le_right;
+              this))
+            (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection C σ hSmooth p r hr hsub a hqa) -
+          (ArithCoh.Archimedean.complexFibreOpenLineZeroRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+              (have this := inf_le_left;
+              this))
+            (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection C σ hSmooth p r hr hsub a hqa) =
+        ArithCoh.Archimedean.ThetaFamily.movingDivisorLogSection C σ hSmooth p r hr hsub a hqa)
+    (inner_dbar :
+      (ArithCoh.Archimedean.complexFibreOpenLineDbar C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub))
+          (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection C σ hSmooth p r hr hsub a hqa) =
+        (ArithCoh.Archimedean.complexFibreOpenLineOneRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (have this := le_top;
+            this))
+          (ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm C σ hSmooth p r hr hsub a hqa))
+    (outer_dbar :
+      (ArithCoh.Archimedean.complexFibreOpenLineDbar C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub))
+          (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection C σ hSmooth p r hr hsub a hqa) =
+        (ArithCoh.Archimedean.complexFibreOpenLineOneRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (have this := le_top;
+            this))
+          (ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm C σ hSmooth p r hr hsub a hqa))
+    (log_holomorphic :
+      ArithCoh.Archimedean.ComplexFibreOpenLineZeroHolomorphic C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (ArithCoh.Archimedean.ThetaFamily.movingDivisorLogOverlap C σ hSmooth p r hr hsub)
+        (ArithCoh.Archimedean.ThetaFamily.movingDivisorLogSection C σ hSmooth p r hr hsub a hqa))
+    (log_coordinate :
+      ∀
+        (z :
+          { z //
+            z ∈
+              (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                  (ArithCoh.Archimedean.ThetaFamily.movingDivisorLogOverlap C σ hSmooth p r hr hsub)
+                  (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p)).target }),
+        ↑(ArithCoh.Archimedean.ThetaFamily.movingDivisorLogSection C σ hSmooth p r hr hsub a hqa)
+            (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p) z =
+          ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.divisorLogCocycle a ↑z)
+    (serre :
+      ∀ (η : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+        ((ArithCoh.Archimedean.complexFibreIntegratedAnalyticSerrePairing C σ hSmooth
+                (SheafOfModules.unit C.X.ringCatSheaf)
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitPartition C σ hSmooth)
+                (ArithCoh.Archimedean.complexFibreSmoothAreaDensityOfPartition C σ hSmooth
+                  (SheafOfModules.unit C.X.ringCatSheaf)
+                  (ArithCoh.Archimedean.complexFibreCanonicalUnitPartition C σ hSmooth))
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitMetric C σ hSmooth))
+              ((ArithCoh.Archimedean.complexFibreOpenFormDolbeaultClass C σ hSmooth
+                  (SheafOfModules.unit C.X.ringCatSheaf))
+                (ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm C σ hSmooth p r hr hsub a hqa)))
+            ((ArithCoh.Archimedean.complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).symm η) =
+          ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive C σ hSmooth η
+            (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p) 0 a) :
+    ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation C σ hSmooth p W τ hτ
+      r hr hsub h0 a ha hqa
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.exists_originalPointDivisor_logarithmicPresentation : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  ∃ b v τ,
+    ∃ (hτ :
+      AlgebraicGeometry.Scheme.Modules.IsFrameOn τ
+        ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)),
+      ∃ r,
+        ∃ (hr : 0 < r) (hsub :
+          Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (h0 :
+          0 ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target),
+          (CategoryTheory.ConcreteCategory.hom
+                  (AlgebraicGeometry.Scheme.Modules.Hom.app
+                    (AlgebraicGeometry.Scheme.Hom.ker
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)).toModulesι
+                    ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)))
+                τ =
+              ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.coordinateFrameSection C σ hSmooth p b v ∧
+            ∀ (a : ℂ) (hqa : ‖a‖ < r / 4),
+              ∃ (ha : a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target),
+                ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalPointDivisorLogarithmicPresentation C σ
+                  hSmooth p
+                  ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v) τ hτ r
+                  hr hsub h0 a ha hqa
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.exists_originalPointDivisor_logarithmicPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
