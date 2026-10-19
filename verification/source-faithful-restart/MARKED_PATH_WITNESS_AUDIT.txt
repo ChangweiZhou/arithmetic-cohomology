@@ -1,0 +1,65 @@
+MARKED-PATH WITNESS — SOURCE AUDIT AND FIRST MISSING APPLICATION
+2026-10-19. This records a construction target, NOT a verified witness.
+
+FIXED TARGET
+For the original D,w,z,j and source-selected arithmetic constant embedding
+A.constants, supply an actual OriginalPointResidue S and an ALL-cover path
+gamma for which IsNativeConstantPointed S gamma A holds. Keep A fixed before
+selecting gamma. Choosing a new A after an arbitrary gamma does not identify
+the source-marked environment. The existing arithmetic_section_square is a
+checked consumer of this condition; it is not its existence proof.
+
+THREE DISTINCT OBLIGATIONS
+1. S: an actual rational maximal residue of the division normalization, with
+   both original x/y fractions regular and specializing to the Tate point.
+2. A: actual constant-field embedding/restriction sequence, including the
+   stated continuity/surjectivity; its existence is not implied by its type.
+3. gamma relative to those FIXED constants: an isomorphism on ALL actual
+   cover fibers which restricts to the prescribed constant-fiber marking.
+None of these is supplied by defining a record containing the desired fields.
+
+IUT SOURCE CHECK
+references/iut2.txt lines1554-1645 (Remark1.4.1) chooses rational lifts of
+muMinus, their pointed inversion, and D_muMinus up to GEOMETRIC conjugacy.
+The paragraph explicitly uses its primitive4ell-root hypothesis. That
+hypothesis must be checked on the actual field, not erased by the translation.
+This paragraph directly addresses the zero normalization point; extending
+the same construction jointly to all positive Gaussian labels requires the
+corresponding source assertions and original cover/branch identifications.
+references/EtTh.txt Corollary2.18 starts with the original smooth log curve,
+odd ell/p and K=Kdd; its reconstruction assertions do not assert that EVERY
+unmarked NatIso has the chosen constant marking.
+
+INDEPENDENT ORDINARY GEOMETRY SUPPORTING THE PATH CONSTRUCTION
+Stacks Theorem58.6.2(2), https://stacks.math.columbia.edu/tag/0BQ8:
+the two geometric-point fiber functors of a connected scheme are isomorphic.
+Stacks Lemma58.14.3, https://stacks.math.columbia.edu/tag/0BTU:
+the geometric/arithmetic exact sequence holds under qcqs and geometric
+connectedness hypotheses; finite constant covers split after basechange.
+These are external source theorems, not claims that this Lean environment
+already contains their actual orbifold-relative instantiation.
+
+CONSTRUCTION TO CHECK
+Use the SAME original cover presentation after basechange along the FIXED
+constant closure. Obtain a path there from ordinary geometric connectedness.
+For each finite L/K and embedding iota into that closure, the multiplication
+map on the actual tensor constant algebra gives a section of the basechanged
+constant cover. Naturality with these section arrows, and the singleton fiber
+of the unit object, forces the same selected constant point at both endpoints.
+Restrict the path along actual basechange and translate through the checked
+constantCover.presentation/fibrePoint_constant maps. This should derive the
+literal IsNativeConstantPointed equation without assuming that equation.
+
+CURRENT IMPLEMENTATION BOUNDARY
+Existing code has actual R tensor L constant covers, their presentation and
+equivariant actions, actual point and generic fibers, and the conditional
+constant-action/square consumer. It does not yet supply the actual relative
+geometric-basechange path witness. Scheme path existence cannot be applied
+to the orbifold cover category without its presentation/basechange and fiber
+identifications. A new RelativePath record whose marking field restates the
+target would not close this boundary.
+
+Acceptance: a kernel-checked literal witness/bridge with a list of exact
+independent upstream assumptions; otherwise identify the earliest unproved
+construction or source applicability condition. No toy replacement, sorry,
+custom axiom, arithmetic-square premise, or hidden theta/q comparison.

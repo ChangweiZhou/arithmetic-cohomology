@@ -1,0 +1,14 @@
+from pathlib import Path
+from datetime import datetime,timezone
+import subprocess,os,re,json,hashlib
+root=Path.cwd();own=root/'verification/source-faithful-restart/workers/shifts-she'
+mods={'Iut.Anabelian.Genuine.QuotientTransport':('GaloisPi1',['equivOfSetEq','equivOfSetEq_mk','canonicalEquivOfSetEq','equivOfSetEq_eq_canonical','canonicalEquivOfSetEq_mk']),'Iut.Anabelian.Genuine.Theory':('Iut.Anabelian.Genuine',['pi1EquivC','pi1EquivC_mk','pi1EquivC_eq_canonical'])};names=[ns+'.'+n for ns,nn in mods.values()for n in nn];assert len(names)==8
+p=own/'ActualOriginalThetaConstantCoverSourceAudit.lean';p.write_text('import Iut.Anabelian.Genuine.Theory\n'+''.join('#print axioms '+n+'\n'for n in names))
+env=dict(os.environ,LEAN_NUM_THREADS='2',XDG_CACHE_HOME=str(root/'.cache-home'),LEAN_PATH=str(own))
+with p.with_suffix('.log').open('w')as f:r=subprocess.run(['lake','env','lean','--root='+str(own),'-DElab.async=false','-Dwarn.sorry=true',str(p)],env=env,stdout=f,stderr=subprocess.STDOUT)
+assert r.returncode==0,p.with_suffix('.log').read_text()
+s=p.with_suffix('.log').read_text();ms=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",s)+[(n,'')for n in re.findall(r"'([^']+)' does not depend on any axioms",s)];used={n:sorted(a.strip()for a in aa.split(',')if a.strip())for n,aa in ms};assert len(ms)==8 and set(used)==set(names);assert all(set(a)<={'Classical.choice','propext','Quot.sound'}for a in used.values())
+def h(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+receipt=json.loads((own/'ActualOriginalThetaConstantCoverInstallReceipt.json').read_text());assert h(root/'Iut/Anabelian/Genuine/Theory.lean')==receipt['new_Theory_sha256'];assert h(root/'Iut/Anabelian/Genuine/QuotientTransport.lean')==receipt['new_generic_sha256']
+rec={'verified_at':datetime.now(timezone.utc).isoformat(),'audit_passed':True,'new_or_changed_source_declarations':8,'axioms':used,'modules':{m:{'declarations':nn,'source_sha256':h(root/Path(m.replace('.','/')).with_suffix('.lean')),'olean_sha256':h(root/'.lake/build/lib/lean'/Path(m.replace('.','/')).with_suffix('.olean'))}for m,(ns,nn)in mods.items()},'audit_sha256':h(p),'audit_log_sha256':h(p.with_suffix('.log')),'install_receipt_sha256':h(own/'ActualOriginalThetaConstantCoverInstallReceipt.json'),'scope':'Production source representation repair on SAME actual closed subgroup, Galois fields, inertia sets, quotient representatives and topology. Explicit identity quotient maps PROVED equal to canonical equality transport; public equivalence type retained. No arithmetic comparison/marking/height input added. Fresh native arithmetic application audit recorded separately.'}
+(own/'ActualOriginalThetaConstantCoverSourceVerification.json').write_text(json.dumps(rec,indent=2)+'\n');print('PASS fresh production source8 axiom audit; standard axioms only',flush=True)

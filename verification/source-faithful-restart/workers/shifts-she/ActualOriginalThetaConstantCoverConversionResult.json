@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-10-19T13:54:05.583218+00:00",
+  "verification_state": "incomplete",
+  "compile_passed": null,
+  "axiom_audit_completed": false,
+  "new_comparison_declarations": 17,
+  "new_application_declarations": 5,
+  "original_comparison_headers_unchanged": 16,
+  "last_check": {
+    "session": 9402,
+    "owner_closed_exit_code": 130,
+    "last_synchronous_command": "pi1Equiv_mk (original5)",
+    "pending_original_declaration": "pi1EquivC_mk (original6)",
+    "comparison_olean_exists": false,
+    "application_checked": false,
+    "reason": "bounded source-term conversion diagnosis; unfinished check intentionally stopped, no mathematical-failure conclusion"
+  },
+  "diagnostic": {
+    "session": 4763,
+    "exit_code": 0,
+    "raw_sha256": "eae4d66e37d07faf472b936ca36b962881dde1ef26a5db9bd259add5ee67b486",
+    "compressed_file": "tmp/native-pi1EquivC-source-raw.txt.gz",
+    "cast_shape": "tmp/native-source-cast-shape.json",
+    "actual_cast": "id(id(Eq.mpr alpha beta (Genuine.pi1EquivC._proof_1 ...) F))",
+    "actual_F": "source ContinuousMulEquiv.refl; original carrier/topology/Mul dictionary retained",
+    "source_F_debug_chars": 328700,
+    "source_endpoint_debug_chars": [
+      657377,
+      657369
+    ]
+  },
+  "source_hashes": {
+    "ActualOriginalThetaConstantCoverComparison.lean": "85e7caed073419aef6cb9f3822cb2f007edf4a8c176348bdaa1358cbd7eacaed",
+    "ActualOriginalThetaConstantCoverApplication.lean": "81b450614a04c959b69bdf811562776737fbdbab9a0585e5591e2ec9047c7065",
+    "ActualOriginalThetaConstantCoverApplicationAudit.py": "76dc2a1b8b741a03f0045215c685e2ecf69666303adf3e851f5d22a53aa9b4ae"
+  },
+  "existing_source_api_boundary": "Genuine.pi1EquivC is exposed as a whole ContinuousMulEquiv TYPE cast along SgenC_of_charZero, without a quotient-representative computation theorem. Checked computation through that exact cast is needed before applying equivPi1_symm_mk_app to the unchanged native chart. Reconstructing whole reflexive equivalences and then retaining the actual F both left the same original6 conversion unfinished.",
+  "no_new_inputs": "All16 original comparison statement headers/inputs retained. Private abstract transport helper hF is discharged internally by rfl in the source; it is not an IUT/source or arithmetic-square hypothesis. No hconstants/hsquare/custom axiom/sorry added. Exact earlier IsNativeConstantPointed witness remains uninstantiated.",
+  "source_scope": "This is ordinary native constant-cover action/arithmetic section compatibility only, not canonical eta evaluation, horizontal Theta-link, all-log Ind3, SHE/E1/E2 or Cor3.12. Incomplete kernel conversion is not evidence of a mathematical gap.",
+  "owned_lean_processes": "none; exclusive slot released; userwide caffeinate untouched"
+}

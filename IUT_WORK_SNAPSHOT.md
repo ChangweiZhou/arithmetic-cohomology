@@ -1,3 +1,15 @@
+# Verified-work update — 2026-10-19
+
+Stage 1, Corollary 3.12 and ABC remain incomplete.
+
+The quotient-transport implementation repair and its affected 26-target closure passed. The native constant-cover arithmetic square is now proved conditionally on genuine constant pointing. The new ordinary Galois-category path (3 declarations), affine scheme bridge (10), and actual marked-path bridge/application (34) passed their recorded Lean checks and standard-axiom audits. The required 20 Pi1 dependency modules compiled without source changes.
+
+The actual path, constant marking and arithmetic square are constructed from the SAME original residue S, fixed arithmetic projection A, and connected geometric base. Those three source inputs remain uninstantiated: the marked multiplication-cover normalization chart, geometric connectedness and native arithmetic/tempered exact sequence are still open. No full build or completed original proof is claimed.
+
+IUT_FINISHED_RESULTS_20261019.json records refreshed source/evidence bytes. Compiled caches and temporary failed attempts are excluded. Older certificates retain their historical scope; no project-wide freshness is claimed. The older snapshot account below is historical and superseded where the completed conditional arithmetic square is concerned.
+
+---
+
 # IUT critical-path verified-work update — 2026-10-18
 
 This branch is based on lana-agents/iut commit a36b42b9a221e1baaf434bb76c85b3a0dfbf33a7, rather than arithmetic-cohomology main. Destination main is unchanged.

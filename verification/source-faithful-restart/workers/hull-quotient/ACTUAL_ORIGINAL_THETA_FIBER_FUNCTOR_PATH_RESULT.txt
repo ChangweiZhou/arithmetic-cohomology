@@ -1,0 +1,40 @@
+ORDINARY GENUINE TWO-FIBER-FUNCTOR PATH — BOUNDED VERIFIED RESULT
+
+Verified UTC: 2026-10-19T15:07:54.757029+00:00
+Target: ActualOriginalThetaFiberFunctorPath; synchronous inner Lean exit 0
+Fresh named-declaration axiom audit: 3; only propext, Classical.choice, Quot.sound.
+No old passing target was rerun. No full lake build. Exclusive slot released; no owned Lean/LSP.
+
+Actual proved API:
+  {C:Type u} [Category.{v} C] [GaloisCategory C]
+  (F G:C -> FintypeCat.{v}) [FiberFunctor F] [FiberFunctor G]
+  nonempty_iso F G : Nonempty (F ≅ G).
+  F/G are genuine fiber functors of the SAME Galois category, not replacement objects.
+  No chosen path, finite-constant pointing, arithmetic section square or target bound is a premise.
+
+Proof:
+  homEquivSectionsFibers is the public prorepresentability/colimit/pro-coyoneda pipeline
+  with arbitrary target G. The existing pointed Galois category is cofiltered;
+  connected Galois objects have finite nonempty G fibers. Existing finite-cofiltered
+  sections theorem constructs F->G, and symmetrically G->F. Existing end_isIso makes
+  both composites invertible; an explicit split epi plus mono yields the isomorphism.
+
+Not yet supplied:
+  The ACTUAL connected geometric Rbar scheme/category, genuine finite-etale fiber
+  instances and exact affine/basechange/restriction identities must still be applied.
+  This general theorem alone does not instantiate beta, the marked path, canonical eta,
+  horizontal/all-log source compatibility, E1/E2 or Corollary3.12.
+  Type-valued actual fibers may use the proved finite-valued iso whiskered with
+  FintypeCat.incl, after the actual category/fiber identifications. The fiber universe
+  here is the category hom universe, matching the existing prorepresentability API.
+
+Failed-target fixes:
+  First missing explicit Finite of local J fibers, then proof-pair packing for
+  the Set.Nonempty coherent section. These were elaboration fixes, no added premises.
+
+Evidence:
+  Certificate original-theta-fiber-functor-path-verification-result.json
+  Certificate SHA256 8c8c7278132ba57688a403f9ddeb2869ab84d8301c8bd1a307ab0a8d8dc7e2cf
+  Source 8df799431a43e99d37d78391ce0b0c96bf74ae7503bd01135b2a0c33ce32a157
+  Olean 7ef5bb0a7f686694c6e6753aa82ba1c64140f95e7b19918bdce7ccf60ddd9e5c
+  Log a96511294e07473d6e2b09e29477d50b551e315d0f37168263239a6bc2bc0c65

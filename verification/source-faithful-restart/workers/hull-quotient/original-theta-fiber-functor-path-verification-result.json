@@ -1,0 +1,57 @@
+{
+  "scope": "Ordinary two-fiber-functor path existence on the SAME real Galois category: public prorepresentability and finite cofiltered sections construct natural transformations both ways; end_isIso yields natural isomorphism. NOT actual geometric Rbar connectedness/fiber identification, beta/marked-path witness, theta identification, arithmetic comparison, E1/E2 or Cor3.12.",
+  "started_at": "2026-10-19T15:07:52.686748+00:00",
+  "verified_at": "2026-10-19T15:07:54.757029+00:00",
+  "module": "ActualOriginalThetaFiberFunctorPath",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient",
+    "-DElab.async=false",
+    "-DrelaxedAutoImplicit=false",
+    "-Dwarn.sorry=true",
+    "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualOriginalThetaFiberFunctorPath.lean",
+    "-o",
+    "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualOriginalThetaFiberFunctorPath.olean"
+  ],
+  "inner_compiler_exit": 0,
+  "audited_declarations": 3,
+  "declarations": [
+    "Iut.SourceFaithful.ActualOriginalThetaFiberFunctorPath.homEquivSectionsFibers",
+    "Iut.SourceFaithful.ActualOriginalThetaFiberFunctorPath.nonempty_hom",
+    "Iut.SourceFaithful.ActualOriginalThetaFiberFunctorPath.nonempty_iso"
+  ],
+  "source_sha256": "8df799431a43e99d37d78391ce0b0c96bf74ae7503bd01135b2a0c33ce32a157",
+  "olean_sha256": "7ef5bb0a7f686694c6e6753aa82ba1c64140f95e7b19918bdce7ccf60ddd9e5c",
+  "log_sha256": "a96511294e07473d6e2b09e29477d50b551e315d0f37168263239a6bc2bc0c65",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "direct_source_bindings": [
+    {
+      "path": ".lake/packages/mathlib/Mathlib/CategoryTheory/Galois/Prorepresentability.lean",
+      "sha256": "a20489f962de2efbce1fe68571f76093efed853f67413b6a85d9841e45fae064"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/CategoryTheory/CofilteredSystem.lean",
+      "sha256": "8f9e8a262b7ffb8e7707973a1bb61df4838deaec08c94010437bc72ad2ff05b2"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/CategoryTheory/EpiMono.lean",
+      "sha256": "8332366963bc5b5ca61bc0ca3c8863c1595c7f770247011e65e7a2fa9e4c748c"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "55d129c9260541912fa7262f2806a1747a6d41b70c300aaf6456fe09e061cc91"
+    }
+  ],
+  "application_required": "Actual category GaloisCategory and FiberFunctor instances on same connected geometric base, plus exact affine/base-change/restriction identities; no path/pointing premise supplied by this file.",
+  "failed_checks": "First missing explicit actual finite-fiber instance, then Set.sections.Nonempty witness needed proof pair; both ordinary elaboration fixes, no new mathematical premise."
+}

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The iut contributors
 -/
 import Iut.Anabelian.Genuine.Cover
+import Iut.Anabelian.Genuine.QuotientTransport
 
 /-!
 # The étale fundamental groups of the model orbicurves, in every characteristic
@@ -53,9 +54,21 @@ def pi1C (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point) (pm : Bool) : ProfiniteG
 
 /-- In characteristic `0`, `pi1C` is the genuine étale fundamental group `pi1Of`. -/
 def pi1EquivC [CharZero k] (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point) (pm : Bool) :
-    pi1Of E ℓ M pm ≃ₜ* pi1C E ℓ M pm := by
-  unfold pi1C pi1Of
-  rw [SgenC_of_charZero]
+    pi1Of E ℓ M pm ≃ₜ* pi1C E ℓ M pm :=
+  GaloisPi1.equivOfSetEq (isClosed_Hgp E ℓ M pm) (SgenC_of_charZero E ℓ M)
+
+/-- The characteristic-zero equivalence uses the unchanged quotient representative. -/
+@[simp] theorem pi1EquivC_mk [CharZero k] (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point)
+    (pm : Bool) (s : Hgp E ℓ M pm) :
+    pi1EquivC E ℓ M pm (QuotientGroup.mk s) = QuotientGroup.mk s :=
+  GaloisPi1.equivOfSetEq_mk (isClosed_Hgp E ℓ M pm) (SgenC_of_charZero E ℓ M) s
+
+/-- The explicit map equals canonical equality transport, as in the original implementation. -/
+theorem pi1EquivC_eq_canonical [CharZero k] (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point)
+    (pm : Bool) :
+    pi1EquivC E ℓ M pm = GaloisPi1.canonicalEquivOfSetEq (isClosed_Hgp E ℓ M pm)
+      (SgenC_of_charZero E ℓ M) :=
+  GaloisPi1.equivOfSetEq_eq_canonical (isClosed_Hgp E ℓ M pm) (SgenC_of_charZero E ℓ M)
 
 omit [E.IsElliptic] in
 lemma GaloisPi1_pi1_univ_subsingleton {P Ω : Type u} [Field P] [Field Ω] [Algebra P Ω]
