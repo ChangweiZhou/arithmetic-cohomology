@@ -1,0 +1,30 @@
+import RequestProject.Archimedean.ThetaFamily.MovingDivisorScalarGaugeDbar
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerScalarRepresentative_localDbar
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerScalarRepresentative_localDbar
+
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterScalarRepresentative_localDbar
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterScalarRepresentative_localDbar
+
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerScalarGauge_localDbar
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerScalarGauge_localDbar
+
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterScalarGauge_localDbar
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterScalarGauge_localDbar
+
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerScalarRepresentative_value
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerScalarRepresentative_value
+
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterScalarRepresentative_value
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterScalarRepresentative_value
+
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerUnitScalarGauge_localDbar
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerUnitScalarGauge_localDbar
+
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitScalarGauge_localDbar
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitScalarGauge_localDbar
+

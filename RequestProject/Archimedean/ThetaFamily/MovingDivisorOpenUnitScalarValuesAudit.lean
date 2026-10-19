@@ -1,0 +1,19 @@
+import RequestProject.Archimedean.ThetaFamily.MovingDivisorOpenUnitScalarValues
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.complexFibreOpenUnitScalarValue
+#print axioms ArithCoh.Archimedean.complexFibreOpenUnitScalarValue
+#print ArithCoh.Archimedean.complexFibreOpenUnitScalarValue
+
+#check @ArithCoh.Archimedean.complexFibreOpenUnitScalarValue_unitFrame
+#print axioms ArithCoh.Archimedean.complexFibreOpenUnitScalarValue_unitFrame
+
+#check @ArithCoh.Archimedean.complexFibreOpenUnitScalarValue_in_chart
+#print axioms ArithCoh.Archimedean.complexFibreOpenUnitScalarValue_in_chart
+
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOpenUnitScalarValue_coboundary
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOpenUnitScalarValue_coboundary
+

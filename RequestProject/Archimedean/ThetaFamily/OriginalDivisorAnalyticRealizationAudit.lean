@@ -1,0 +1,50 @@
+import RequestProject.Archimedean.ThetaFamily.OriginalDivisorAnalyticRealization
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFamilyAnalyticSheaf
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFamilyAnalyticSheaf
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFamilyAnalyticSheaf
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointFamilyAnalyticSheaf
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointFamilyAnalyticSheaf
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointFamilyAnalyticSheaf
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealizationIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealizationIso
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealizationIso
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealization_transition_analytic
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealization_transition_analytic
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealization_coordinate
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealization_coordinate
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFamily_localTrivialization
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFamily_localTrivialization
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointFamily_localTrivialization
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointFamily_localTrivialization
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealization_scalar
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealization_scalar
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealization_parameter_square
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealization_parameter_square
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointFamily_slice_carrier
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointFamily_slice_carrier
+

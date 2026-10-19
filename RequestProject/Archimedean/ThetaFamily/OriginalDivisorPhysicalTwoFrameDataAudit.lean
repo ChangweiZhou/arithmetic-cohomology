@@ -1,0 +1,42 @@
+import RequestProject.Archimedean.ThetaFamily.OriginalDivisorPhysicalTwoFrameData
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorPhysicalParameterDisk
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorPhysicalParameterDisk
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorPhysicalParameterDisk
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalBase
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalBase
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalBase
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalFamilyFibres
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalFamilyFibres
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalFamilyFibres
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalPointFibres
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalPointFibres
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalPointFibres
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalCover
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalCover
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalCover
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalTransition
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalTransition
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalTransition
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalTwoFrameData
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalTwoFrameData
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalTwoFrameData_originalCoord_inner
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalTwoFrameData_originalCoord_inner
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalTwoFrameData_originalCoord_outer
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalTwoFrameData_originalCoord_outer
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.exists_originalDivisorPhysicalTwoFrameData
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.exists_originalDivisorPhysicalTwoFrameData
+

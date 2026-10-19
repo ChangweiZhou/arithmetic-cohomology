@@ -1,0 +1,57 @@
+@ArithCoh.Archimedean.ThetaFamily.divisorLogCocycle_analyticAt_joint : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ),
+  0 < r →
+    Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+      ∀ {q z : ℂ},
+        ‖q‖ < r / 4 →
+          r / 2 ≤ ‖z‖ →
+            AnalyticAt ℂ (fun w => ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.divisorLogCocycle w.1 w.2) (q, z)
+'ArithCoh.Archimedean.ThetaFamily.divisorLogCocycle_analyticAt_joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerPotential_contDiffOn_joint : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r),
+  Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+    ContDiffOn ℝ (↑⊤) (fun w => ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerPotential r hr w.1 w.2)
+      (Metric.ball 0 (r / 4) ×ˢ Metric.ball 0 r)
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerPotential_contDiffOn_joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential_contDiffOn_joint : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r),
+  Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+    ContDiffOn ℝ (↑⊤) (fun w => ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential r hr w.1 w.2)
+      (Metric.ball 0 (r / 4) ×ˢ {z | r / 2 < ‖z‖})
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential_contDiffOn_joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerPotential_analyticOnNhd_parameter : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r),
+  Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+    ∀ {z : ℂ},
+      z ∈ Metric.ball 0 r →
+        AnalyticOnNhd ℂ (fun q => ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerPotential r hr q z)
+          (Metric.ball 0 (r / 4))
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerPotential_analyticOnNhd_parameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential_analyticOnNhd_parameter : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r),
+  Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+    ∀ {z : ℂ},
+      r / 2 < ‖z‖ →
+        AnalyticOnNhd ℂ (fun q => ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential r hr q z)
+          (Metric.ball 0 (r / 4))
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential_analyticOnNhd_parameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

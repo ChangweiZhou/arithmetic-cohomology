@@ -1,0 +1,16 @@
+import RequestProject.Archimedean.ThetaFamily.OriginalDivisorPhysicalTransitionAnalytic
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalChartedSpace
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalChartedSpace
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalChartedSpace
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalTransition_contMDiffOn
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalTransition_contMDiffOn
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalTwoFrameData_transition_analytic
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalTwoFrameData_transition_analytic
+

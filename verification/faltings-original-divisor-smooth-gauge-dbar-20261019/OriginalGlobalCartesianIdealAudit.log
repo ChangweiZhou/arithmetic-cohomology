@@ -1,0 +1,116 @@
+@ArithCoh.Archimedean.ThetaFamily.originalOpenCartesianIdealIso : {X Y U V : AlgebraicGeometry.Scheme.{0}} →
+  (f : Quiver.Hom.{0, 1} X Y) →
+    (f' : Quiver.Hom.{0, 1} U V) →
+      (i : Quiver.Hom.{0, 1} U X) →
+        (j : Quiver.Hom.{0, 1} V Y) →
+          [inst : AlgebraicGeometry.IsOpenImmersion.{0} j] →
+            CategoryTheory.IsPullback.{0, 1} f' i j f →
+              [AlgebraicGeometry.IsClosedImmersion.{0} f] →
+                CategoryTheory.Iso.{0, 1}
+                  (AlgebraicGeometry.Scheme.Modules.restrict.{0}
+                    (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} f)) j)
+                  (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} f'))
+'ArithCoh.Archimedean.ThetaFamily.originalOpenCartesianIdealIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalOpenCartesianIdealIso : {X Y U V : AlgebraicGeometry.Scheme.{0}} →
+  (f : Quiver.Hom.{0, 1} X Y) →
+    (f' : Quiver.Hom.{0, 1} U V) →
+      (i : Quiver.Hom.{0, 1} U X) →
+        (j : Quiver.Hom.{0, 1} V Y) →
+          [inst : AlgebraicGeometry.IsOpenImmersion.{0} j] →
+            CategoryTheory.IsPullback.{0, 1} f' i j f →
+              [AlgebraicGeometry.IsClosedImmersion.{0} f] →
+                CategoryTheory.Iso.{0, 1}
+                  (AlgebraicGeometry.Scheme.Modules.restrict.{0}
+                    (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} f)) j)
+                  (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} f')) :=
+fun {X Y U V} f f' i j [AlgebraicGeometry.IsOpenImmersion.{0} j] H [AlgebraicGeometry.IsClosedImmersion.{0} f] =>
+  CategoryTheory.Iso.trans.{0, 1}
+    (CategoryTheory.Functor.mapIso.{0, 1, 1, 0} (AlgebraicGeometry.Scheme.Modules.restrictFunctor.{0} j)
+      (CategoryTheory.Iso.symm.{0, 1} (ArithCoh.Archimedean.originalClosedImmersion_idealModulesIso f)))
+    (CategoryTheory.Iso.trans.{0, 1} (ArithCoh.Archimedean.ThetaFamily.originalOpenCartesian_immersionIso✝ f f' i j H)
+      (ArithCoh.Archimedean.originalClosedImmersion_idealModulesIso f'))
+@ArithCoh.Archimedean.ThetaFamily.originalOpenCartesianIdealIso_inclusion : ∀ {X Y U V : AlgebraicGeometry.Scheme.{0}}
+  (f : Quiver.Hom.{0, 1} X Y) (f' : Quiver.Hom.{0, 1} U V) (i : Quiver.Hom.{0, 1} U X) (j : Quiver.Hom.{0, 1} V Y)
+  [inst : AlgebraicGeometry.IsOpenImmersion.{0} j] (H : CategoryTheory.IsPullback.{0, 1} f' i j f)
+  [inst_1 : AlgebraicGeometry.IsClosedImmersion.{0} f],
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.Archimedean.ThetaFamily.originalOpenCartesianIdealIso f f' i j H))
+      (AlgebraicGeometry.Scheme.IdealSheafData.toModulesι.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} f')))
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Functor.map.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.restrictFunctor.{0} j)
+        (AlgebraicGeometry.Scheme.IdealSheafData.toModulesι.{0} (AlgebraicGeometry.Scheme.Hom.ker.{0} f)))
+      (CategoryTheory.Iso.hom.{0, 1} (AlgebraicGeometry.Scheme.Modules.restrictUnitIso.{0} j)))
+'ArithCoh.Archimedean.ThetaFamily.originalOpenCartesianIdealIso_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDiagonalChartIdealIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              CategoryTheory.Iso.{0, 1}
+                (AlgebraicGeometry.Scheme.Modules.restrict.{0}
+                  (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                    (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                      (ArithCoh.Archimedean.ThetaFamily.oneGraphSection (ArithCoh.Archimedean.complexFibreMap C σ))))
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorToOneGraph C σ hSmooth p))
+                (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                  (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)))
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDiagonalChartIdealIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDiagonalChartIdealIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              CategoryTheory.Iso.{0, 1}
+                (AlgebraicGeometry.Scheme.Modules.restrict.{0}
+                  (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                    (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                      (ArithCoh.Archimedean.ThetaFamily.oneGraphSection (ArithCoh.Archimedean.complexFibreMap C σ))))
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorToOneGraph C σ hSmooth p))
+                (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                  (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p))) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ hSmooth p =>
+  ArithCoh.Archimedean.ThetaFamily.originalOpenCartesianIdealIso
+    (ArithCoh.Archimedean.ThetaFamily.oneGraphSection (ArithCoh.Archimedean.complexFibreMap C σ))
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)
+    (AlgebraicGeometry.IsAffineOpen.fromSpec.{0}
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDiagonalChartIdealIso._proof_1 C σ hSmooth p))
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorToOneGraph C σ hSmooth p)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_oneGraph_isPullback C σ hSmooth p)
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDiagonalChartIdealIso_inclusion : ∀ {K : Type}
+  [inst : Field.{0} K] [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (σ : RingHom.{0, 0} K Complex)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Iso.hom.{0, 1}
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDiagonalChartIdealIso C σ hSmooth p))
+      (AlgebraicGeometry.Scheme.IdealSheafData.toModulesι.{0}
+        (AlgebraicGeometry.Scheme.Hom.ker.{0}
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p))))
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Functor.map.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor.{0}
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorToOneGraph C σ hSmooth p))
+        (AlgebraicGeometry.Scheme.IdealSheafData.toModulesι.{0}
+          (AlgebraicGeometry.Scheme.Hom.ker.{0}
+            (ArithCoh.Archimedean.ThetaFamily.oneGraphSection (ArithCoh.Archimedean.complexFibreMap C σ)))))
+      (CategoryTheory.Iso.hom.{0, 1}
+        (AlgebraicGeometry.Scheme.Modules.restrictUnitIso.{0}
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorToOneGraph C σ hSmooth p))))
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDiagonalChartIdealIso_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

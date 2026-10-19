@@ -1,0 +1,54 @@
+import RequestProject.Archimedean.ThetaFamily.OriginalDivisorGlobalInnerFrame
+import RequestProject.Archimedean.ThetaFamily.OriginalDivisorGlobalFrameInclusion
+
+/-! Source-only full-type and axiom audit. Imports are source-bound accepted owners.
+Run only after a separate exact gate handoff. This file itself is not yet checked. -/
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.universes true
+set_option pp.fullNames true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerOpen
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerOpen
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerOpen
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerOpen_le
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerOpen_le
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerOpen_le_fixed
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerOpen_le_fixed
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalMovingFrame
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalMovingFrame
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalMovingFrame
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalMovingFrame_isFrame
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalMovingFrame_isFrame
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalFixedFrame
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalFixedFrame
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalFixedFrame
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalFixedFrame_isFrame
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalFixedFrame_isFrame
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerFrame
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerFrame
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerFrame
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerFrame_isFrame
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerFrame_isFrame
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPairPoint_mem_globalDivisorInnerOpen
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPairPoint_mem_globalDivisorInnerOpen
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.exists_originalGlobalDivisor_innerFrame
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.exists_originalGlobalDivisor_innerFrame
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalFixedFrame_inclusion
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalFixedFrame_inclusion
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalMovingFrame_inclusion
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalMovingFrame_inclusion

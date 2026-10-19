@@ -1,0 +1,59 @@
+import RequestProject.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data
+#print axioms ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data
+#print ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data
+
+#check @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.coefficientPredicate
+#print axioms ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.coefficientPredicate
+#print ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.coefficientPredicate
+
+#check @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Sections
+#print axioms ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Sections
+#print ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Sections
+
+#check @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSheaf
+#print axioms ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSheaf
+#print ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSheaf
+
+#check @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarLinear
+#print axioms ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarLinear
+#print ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarLinear
+
+#check @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSubmodule
+#print axioms ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSubmodule
+#print ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSubmodule
+
+#check @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.fibreEquiv
+#print axioms ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.fibreEquiv
+
+#check @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSheafIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSheafIso
+
+#check @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv
+#print axioms ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv
+
+#check @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.originalCoord_fibreEquiv
+#print axioms ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.originalCoord_fibreEquiv
+
+#check @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.pullback
+#print axioms ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.pullback
+#print ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.pullback
+
+#check @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarPullbackPreserves
+#print axioms ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarPullbackPreserves
+#print ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarPullbackPreserves
+
+#check @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.restrictParameter
+#print axioms ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.restrictParameter
+
+#check @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv_parameter_square
+#print axioms ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv_parameter_square
+
+#check @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv_parameter_evaluate
+#print axioms ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv_parameter_evaluate
+

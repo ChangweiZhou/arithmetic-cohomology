@@ -1,0 +1,95 @@
+@ArithCoh.Archimedean.complexFibreOpenUnitScalarValue : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (Ω : ArithCoh.Archimedean.ComplexFibreAnalyticOpen C σ) →
+              ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth
+                    (SheafOfModules.unit C.X.ringCatSheaf) Ω) →
+                ↥Ω → ℂ
+'ArithCoh.Archimedean.complexFibreOpenUnitScalarValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Archimedean.complexFibreOpenUnitScalarValue : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (Ω : ArithCoh.Archimedean.ComplexFibreAnalyticOpen C σ) →
+              ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth
+                    (SheafOfModules.unit C.X.ringCatSheaf) Ω) →
+                ↥Ω → ℂ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth Ω s x =>
+  let j := ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ ↑x;
+  let ψ := ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) Ω j;
+  ↑s j ⟨↑ψ ↑x, ArithCoh.Archimedean.complexFibreOpenUnitScalarValue._proof_2 C σ hSmooth Ω x⟩
+@ArithCoh.Archimedean.complexFibreOpenUnitScalarValue_unitFrame : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (Ω : ArithCoh.Archimedean.ComplexFibreAnalyticOpen C σ)
+  (s :
+    ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        Ω))
+  (q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (x : ↥Ω)
+  (hx :
+    ↑x ∈
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ q)).source),
+  ArithCoh.Archimedean.complexFibreOpenUnitScalarValue C σ hSmooth Ω s x =
+    ↑s (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ q)
+      ⟨↑(ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) Ω
+              (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ q))
+          ↑x,
+        OpenPartialHomeomorph.map_source
+          (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) Ω
+            (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ q))
+          ⟨hx, x.property⟩⟩
+'ArithCoh.Archimedean.complexFibreOpenUnitScalarValue_unitFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreOpenUnitScalarValue_in_chart : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (Ω : ArithCoh.Archimedean.ComplexFibreAnalyticOpen C σ)
+  (s :
+    ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        Ω))
+  (q : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (z :
+    { z //
+      z ∈
+        (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) Ω
+            (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ q)).target }),
+  ArithCoh.Archimedean.complexFibreOpenUnitScalarValue C σ hSmooth Ω s
+      ⟨↑(ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) Ω
+                (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ q)).symm
+          ↑z,
+        (OpenPartialHomeomorph.map_target
+            (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) Ω
+              (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ q))
+            z.property).right⟩ =
+    ↑s (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ q) z
+'ArithCoh.Archimedean.complexFibreOpenUnitScalarValue_in_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorOpenUnitScalarValue_coboundary : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (a : ℂ)
+  (ha : ‖a‖ < r / 4) (x : ↥(ArithCoh.Archimedean.ThetaFamily.movingDivisorLogOverlap C σ hSmooth p r hr hsub)),
+  ArithCoh.Archimedean.complexFibreOpenUnitScalarValue C σ hSmooth
+        (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub)
+        (ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection C σ hSmooth p r hr hsub a ha)
+        ⟨↑x, x.property.right⟩ -
+      ArithCoh.Archimedean.complexFibreOpenUnitScalarValue C σ hSmooth
+        (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen C σ hSmooth p r hr hsub)
+        (ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection C σ hSmooth p r hr hsub a ha)
+        ⟨↑x, x.property.left⟩ =
+    ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.divisorLogCocycle a
+      (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            (ArithCoh.Archimedean.complexFibreCanonicalUnitFrameChart C σ p))
+        ↑x)
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorOpenUnitScalarValue_coboundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
