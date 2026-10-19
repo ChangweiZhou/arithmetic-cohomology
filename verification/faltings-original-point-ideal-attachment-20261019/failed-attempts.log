@@ -1,0 +1,208 @@
+=== RequestProject.Archimedean.ThetaFamily.OriginalSpecIdealComparison source 3b7002b872dc993ed9148d008ea4199c8874589674b55b2c56ab84b15ac9fcc6 ===
+RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealComparison.lean:60:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FunLike (Γ(Spec R, ⊤) ⟶ R) ↥(RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.appTop (Spec.map φ)))) ?m.265
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalSpecIdealComparison source e41fe3818407c2a6dd33d627bb4f51e631cbfd850efd3182b7a55cc3a059c2dc ===
+RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealComparison.lean:60:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FunLike (Γ(Spec R, ⊤) ⟶ R) ↑Γ(Spec R, ⊤) ?m.265
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalSpecIdealPullbackComparison source ec8b365a83a5b84049e409ede03473e794c91af22538dd142b597437abf6619d ===
+RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealPullbackComparison.lean:32:76: error: unsolved goals
+R S : CommRingCat
+s : R ⟶ S
+M : ModuleCat ↑R
+N : (Spec S).Modules
+f : (Scheme.Modules.pullback (Spec.map s)).obj (tilde M) ⟶ N
+⊢ (((Scheme.Modules.pullbackPushforwardAdjunction (Spec.map s)).homEquiv ((tilde.functor R).obj M) N).trans
+          (tilde.adjunction.homEquiv M ((Scheme.Modules.pushforward (Spec.map s)).obj N)))
+        f ≫
+      (affinePushforwardSectionsNatIso s).hom.app N =
+    (tilde.adjunction.homEquiv M ((Scheme.Modules.pushforward (Spec.map s)).obj N))
+        (((Scheme.Modules.pullbackPushforwardAdjunction (Spec.map s)).homEquiv (tilde M) N) f) ≫
+      (affinePushforwardSectionsNatIso s).hom.app N
+RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealPullbackComparison.lean:59:4: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalSpecIdealPullbackComparison source a0ef192c7357a3643a046519294f34e8210107b79c85874ac6698c9187ea4e4b ===
+RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealPullbackComparison.lean:60:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (tilde.adjunction.homEquiv ?m.109 ?m.111) ((tilde.functor R).map ?f ≫ ?g)
+in the target expression
+  (ConcreteCategory.hom
+        ((tilde.adjunction.homEquiv M
+              ((Scheme.Modules.pushforward (Spec.map s)).obj (SheafOfModules.unit (Spec S).ringCatSheaf)))
+            (((tilde.functor R).map j ≫ 𝟙 (tilde (ModuleCat.of ↑R ↑R))) ≫ structureSheafMap (Spec.map s)) ≫
+          (affinePushforwardSectionsNatIso s).hom.app (SheafOfModules.unit (Spec S).ringCatSheaf)))
+      x =
+    (ConcreteCategory.hom (Scheme.Hom.appTop (Spec.map s)))
+      ((ConcreteCategory.hom (Scheme.ΓSpecIso R).inv) ((ConcreteCategory.hom j) x))
+
+R S : CommRingCat
+s : R ⟶ S
+M : ModuleCat ↑R
+j : M ⟶ ModuleCat.of ↑R ↑R
+x : ↑M
+⊢ (ConcreteCategory.hom
+        ((tilde.adjunction.homEquiv M
+              ((Scheme.Modules.pushforward (Spec.map s)).obj (SheafOfModules.unit (Spec S).ringCatSheaf)))
+            (((tilde.functor R).map j ≫ 𝟙 (tilde (ModuleCat.of ↑R ↑R))) ≫ structureSheafMap (Spec.map s)) ≫
+          (affinePushforwardSectionsNatIso s).hom.app (SheafOfModules.unit (Spec S).ringCatSheaf)))
+      x =
+    (ConcreteCategory.hom (Scheme.Hom.appTop (Spec.map s)))
+      ((ConcreteCategory.hom (Scheme.ΓSpecIso R).inv) ((ConcreteCategory.hom j) x))
+RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealPullbackComparison.lean:56:38: warning: This simp argument is unused:
+  Category.comp_id
+
+Hint: Omit it from the simp argument list.
+  simp only [tildeSelf, Iso.refl_hom,̵ ̵C̵a̵t̵e̵g̵o̵r̵y̵.̵c̵o̵m̵p̵_̵i̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealPullbackComparison.lean:75:4: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalSpecIdealPullbackComparison source 8b87b1ba86fe410550b2163ea1522dfbee048efc45d3003f9ce07018732b1b88 ===
+RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealPullbackComparison.lean:59:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f ≫ 𝟙 ?m.106
+in the target expression
+  (ConcreteCategory.hom
+        ((tilde.adjunction.homEquiv M
+              ((Scheme.Modules.pushforward (Spec.map s)).obj (SheafOfModules.unit (Spec S).ringCatSheaf)))
+            (((tilde.functor R).map j ≫ 𝟙 (tilde (ModuleCat.of ↑R ↑R))) ≫ structureSheafMap (Spec.map s)) ≫
+          (affinePushforwardSectionsNatIso s).hom.app (SheafOfModules.unit (Spec S).ringCatSheaf)))
+      x =
+    (ConcreteCategory.hom (Scheme.Hom.appTop (Spec.map s)))
+      ((ConcreteCategory.hom (Scheme.ΓSpecIso R).inv) ((ConcreteCategory.hom j) x))
+
+R S : CommRingCat
+s : R ⟶ S
+M : ModuleCat ↑R
+j : M ⟶ ModuleCat.of ↑R ↑R
+x : ↑M
+⊢ (ConcreteCategory.hom
+        ((tilde.adjunction.homEquiv M
+              ((Scheme.Modules.pushforward (Spec.map s)).obj (SheafOfModules.unit (Spec S).ringCatSheaf)))
+            (((tilde.functor R).map j ≫ 𝟙 (tilde (ModuleCat.of ↑R ↑R))) ≫ structureSheafMap (Spec.map s)) ≫
+          (affinePushforwardSectionsNatIso s).hom.app (SheafOfModules.unit (Spec S).ringCatSheaf)))
+      x =
+    (ConcreteCategory.hom (Scheme.Hom.appTop (Spec.map s)))
+      ((ConcreteCategory.hom (Scheme.ΓSpecIso R).inv) ((ConcreteCategory.hom j) x))
+RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealPullbackComparison.lean:56:38: warning: This simp argument is unused:
+  Category.comp_id
+
+Hint: Omit it from the simp argument list.
+  simp only [tildeSelf, Iso.refl_hom,̵ ̵C̵a̵t̵e̵g̵o̵r̵y̵.̵c̵o̵m̵p̵_̵i̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealPullbackComparison.lean:75:4: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalSpecIdealPullbackComparison source 00d27839b05944e0c28c5e973d963e1a424771982b37df5a6c0d824577ed4b3e ===
+RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealPullbackComparison.lean:76:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((affineTildePullbackSourceAdjunction ?φ).homEquiv ?M
+      (tilde ((ModuleCat.extendScalars (CommRingCat.Hom.hom ?φ)).obj ?M)))
+    ((affineTildePullbackIso ?φ).hom.app ?M)
+in the target expression
+  (ConcreteCategory.hom
+        (((affineTildePullbackSourceAdjunction s).homEquiv M
+              ((ModuleCat.extendScalars (CommRingCat.Hom.hom s) ⋙ tilde.functor S).obj M))
+            ((affineTildePullbackIso s).hom.app M) ≫
+          (moduleSpecΓFunctor ⋙ ModuleCat.restrictScalars (CommRingCat.Hom.hom s)).map ((tilde.functor S).map j)))
+      x =
+    (ConcreteCategory.hom (tilde.adjunction.unit.app N)) ((ConcreteCategory.hom j) (1 ⊗ₜ[↑R] x))
+
+R S : CommRingCat
+s : R ⟶ S
+M : ModuleCat ↑R
+N : ModuleCat ↑S
+j : (ModuleCat.extendScalars (CommRingCat.Hom.hom s)).obj M ⟶ N
+x : ↑M
+⊢ (ConcreteCategory.hom
+        (((affineTildePullbackSourceAdjunction s).homEquiv M
+              ((ModuleCat.extendScalars (CommRingCat.Hom.hom s) ⋙ tilde.functor S).obj M))
+            ((affineTildePullbackIso s).hom.app M) ≫
+          (moduleSpecΓFunctor ⋙ ModuleCat.restrictScalars (CommRingCat.Hom.hom s)).map ((tilde.functor S).map j)))
+      x =
+    (ConcreteCategory.hom (tilde.adjunction.unit.app N)) ((ConcreteCategory.hom j) (1 ⊗ₜ[↑R] x))
+RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealPullbackComparison.lean:111:8: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalSpecIdealPullbackComparison source 07185be5ba784d7bcd435e53d474ddc102144e7cb3d902ecc5e271bf5f90b1d7 ===
+RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealPullbackComparison.lean:116:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ConcreteCategory.hom
+      (((affineTildePullbackSourceAdjunction ?s).homEquiv ?M (tilde ?N))
+        ((affineTildePullbackIso ?s).hom.app ?M ≫ (tilde.functor ?m.408).map ?j)))
+    ?x
+in the target expression
+  (ModuleCat.Hom.hom
+        (((affineTildePullbackSourceAdjunction s).homEquiv (ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom μ)))
+            (SheafOfModules.unit (Spec S).ringCatSheaf))
+          ((affineTildePullbackIso s).hom.app (ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom μ))) ≫
+            (tilde.functor S).map (e.hom ≫ ModuleCat.ofHom (Submodule.subtype (RingHom.ker (CommRingCat.Hom.hom ε)))))))
+      x =
+    (ModuleCat.Hom.hom
+        (((affineTildePullbackSourceAdjunction s).homEquiv (ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom μ)))
+            (SheafOfModules.unit (Spec S).ringCatSheaf))
+          ((Scheme.Modules.pullback (Spec.map s)).map
+              ((tilde.functor R).map (ModuleCat.ofHom (Submodule.subtype (RingHom.ker (CommRingCat.Hom.hom μ)))) ≫
+                tildeSelf.hom) ≫
+            (pullbackUnitIso (Spec.map s)).hom)))
+      x
+
+case a.hf.h
+R S A B : CommRingCat
+μ : R ⟶ A
+s : R ⟶ S
+ε : S ⟶ B
+e :
+  (ModuleCat.extendScalars (CommRingCat.Hom.hom s)).obj (ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom μ))) ≅
+    ModuleCat.of ↑S ↥(RingHom.ker (CommRingCat.Hom.hom ε))
+he :
+  ∀ (x : ↥(RingHom.ker (CommRingCat.Hom.hom μ))),
+    ↑((ConcreteCategory.hom e.hom) (1 ⊗ₜ[↑R] x)) = (ConcreteCategory.hom s) ↑x
+x : ↑(ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom μ)))
+⊢ (ModuleCat.Hom.hom
+        (((affineTildePullbackSourceAdjunction s).homEquiv (ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom μ)))
+            (SheafOfModules.unit (Spec S).ringCatSheaf))
+          ((affineTildePullbackIso s).hom.app (ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom μ))) ≫
+            (tilde.functor S).map (e.hom ≫ ModuleCat.ofHom (Submodule.subtype (RingHom.ker (CommRingCat.Hom.hom ε)))))))
+      x =
+    (ModuleCat.Hom.hom
+        (((affineTildePullbackSourceAdjunction s).homEquiv (ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom μ)))
+            (SheafOfModules.unit (Spec S).ringCatSheaf))
+          ((Scheme.Modules.pullback (Spec.map s)).map
+              ((tilde.functor R).map (ModuleCat.ofHom (Submodule.subtype (RingHom.ker (CommRingCat.Hom.hom μ)))) ≫
+                tildeSelf.hom) ≫
+            (pullbackUnitIso (Spec.map s)).hom)))
+      x
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartOriginalPointIdeal source 5d3567b5b0f79def677f8bcb56f91ad26aa0f860693cce50e6150a197f13eb52 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartOriginalPointIdeal.lean:85:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Rj.map c.hom ≫ Rj.map c.inv ≫ e.hom.app ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit X.ringCatSheaf))
+in the target expression
+  Rj.map (structureSheafMap j) ≫
+      Rj.map ((Scheme.Modules.pushforward j).map (structureSheafMap g)) ≫
+        Rj.map ((Scheme.Modules.pushforwardComp g j).hom.app (SheafOfModules.unit X.ringCatSheaf)) ≫
+          Rj.map c.inv ≫ e.hom.app ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit X.ringCatSheaf)) =
+    (Scheme.Modules.restrictUnitIso j).hom ≫ structureSheafMap g
+
+X Y Z : Scheme
+g : X ⟶ Y
+j : Y ⟶ Z
+inst✝ : IsOpenImmersion j
+Rj : Z.Modules ⥤ Y.Modules := Scheme.Modules.restrictFunctor j
+c : (Scheme.Modules.pushforward g ⋙ Scheme.Modules.pushforward j).obj (SheafOfModules.unit X.ringCatSheaf) ≅
+  (Scheme.Modules.pushforward (g ≫ j)).obj (SheafOfModules.unit X.ringCatSheaf) :=
+  (Scheme.Modules.pushforwardComp g j).app (SheafOfModules.unit X.ringCatSheaf)
+e : Scheme.Modules.pushforward j ⋙ Scheme.Modules.restrictFunctor j ≅ 𝟭 Y.Modules :=
+  Scheme.Modules.restrictFunctorAdjCounitIso j
+hc :
+  Rj.map c.hom ≫ Rj.map c.inv ≫ e.hom.app ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit X.ringCatSheaf)) =
+    e.hom.app ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit X.ringCatSheaf))
+hn :
+  Rj.map ((Scheme.Modules.pushforward j).map (structureSheafMap g)) ≫
+      e.hom.app ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit X.ringCatSheaf)) =
+    e.hom.app (SheafOfModules.unit Y.ringCatSheaf) ≫ structureSheafMap g
+⊢ Rj.map (structureSheafMap j) ≫
+      Rj.map ((Scheme.Modules.pushforward j).map (structureSheafMap g)) ≫
+        Rj.map ((Scheme.Modules.pushforwardComp g j).hom.app (SheafOfModules.unit X.ringCatSheaf)) ≫
+          Rj.map c.inv ≫ e.hom.app ((Scheme.Modules.pushforward g).obj (SheafOfModules.unit X.ringCatSheaf)) =
+    (Scheme.Modules.restrictUnitIso j).hom ≫ structureSheafMap g

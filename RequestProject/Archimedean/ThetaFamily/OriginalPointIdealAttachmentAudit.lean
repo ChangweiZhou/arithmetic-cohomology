@@ -1,0 +1,68 @@
+import RequestProject.Archimedean.ThetaFamily.OriginalSpecIdealComparison
+import RequestProject.Archimedean.ThetaFamily.OriginalSpecIdealPullbackComparison
+import RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceMaps
+import RequestProject.Archimedean.ThetaFamily.ChosenChartOriginalPointIdeal
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+#check @ArithCoh.Archimedean.ThetaFamily.originalSpecKernelSectionsAddEquiv
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSpecKernelSectionsAddEquiv
+#print ArithCoh.Archimedean.ThetaFamily.originalSpecKernelSectionsAddEquiv
+#check @ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso
+#print ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso
+#check @ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso_apply
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso_apply
+#check @ArithCoh.Archimedean.ThetaFamily.originalSpecTildeSelfUnit_apply
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSpecTildeSelfUnit_apply
+#check @ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso_inclusion
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso_inclusion
+#check @ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso
+#print ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso
+#check @ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso_unit
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso_unit
+#check @ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso_inv_inclusion
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso_inv_inclusion
+#check @ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso_inclusion
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso_inclusion
+#check @ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealTildeIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealTildeIso
+#print ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealTildeIso
+#check @ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealTildeIso_inclusion
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealTildeIso_inclusion
+#check @ArithCoh.Archimedean.ThetaFamily.originalSpecIdealPullback_tilde_inclusion
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSpecIdealPullback_tilde_inclusion
+#check @ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealPullbackIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealPullbackIso
+#print ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealPullbackIso
+#check @ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealPullbackIso_inclusion
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealPullbackIso_inclusion
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceSpec
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceSpec
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceSpec
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorMultiplication_surjective
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorMultiplication_surjective
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_isClosedImmersion
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_isClosedImmersion
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation_surjective
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation_surjective
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec_isClosedImmersion
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec_isClosedImmersion
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint_val
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint_val
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec_fromSpec
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec_fromSpec
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint_isClosedImmersion
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint_isClosedImmersion
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointIdealChartIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointIdealChartIso
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointIdealChartIso
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointIdealChartIso_inclusion
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointIdealChartIso_inclusion

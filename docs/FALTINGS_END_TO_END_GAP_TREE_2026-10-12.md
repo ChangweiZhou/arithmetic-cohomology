@@ -313,3 +313,12 @@ The original smooth unit-line sections are now constructed on an actual two-open
 All seven producer owners and their complete audit passed under the unchanged limits. The independent review covers all 46 complete types and standard-only axiom reports, 15 definitions, and the exact 484-source closure preserving the prior 476 entries. Evidence: `verification/faltings-moving-divisor-logarithmic-sections-20261019/`.
 
 The remaining direct attachment is the inclusion-preserving actual diagonal-to-point slice and its comparison with the original global point ideals on the complex fibre, so these analytic transitions are identified with the actual global O(q-p) line. The existing Serre equality then applies to that line class. The degree-(g-1) Picard classifying family, determinant-to-negative-theta isomorphism preserving canonical acyclic one, curvature/metric descent and remaining RR increments are still open. No general integral-Poincare-duality project is part of this checkpoint.
+
+
+## 2026-10-19: original point-ideal restriction and normalized Spec receiver
+
+The original complex-fibre point ideal is now identified with the actual evaluation-point ideal on the chosen affine chart. The comparison preserves the literal ideal inclusion and the original restriction unit. Original Spec ideal modules are also compared with their ring kernels using the actual Gamma-Spec scalar origin. The generic Spec pullback theorem proves its inclusion square from an explicit algebraic scalar-extension isomorphism and its one-tensor normalization.
+
+The independently reviewed 506-source packet contains four new producers and the full 26-type/26-standard-axiom audit with nine definitions. It preserves the complete preceding 484-source packet and exposes 17 previously accepted exact affine donors. Eight failed source variants remain excluded; their logs and exact preserved-byte qualifications are retained.
+
+The actual diagonal scalar-extension specialization has not yet passed and is not included here. Consequently the original global O(q-p) line still must be identified with the checked logarithmic cocycle through that specialization and its canonical complement frames. The degree-(g-1) Picard family, determinant-to-negative-theta isomorphism preserving canonical acyclic one, curvature descent, and remaining RR increments remain open.
