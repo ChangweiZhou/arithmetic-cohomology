@@ -1,0 +1,14 @@
+import RequestProject.Archimedean.ThetaFamily.OriginalPointDivisorInnerCoordinate
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerSection
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerSection
+#print ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerSection
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerSection_isFrame
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerSection_isFrame
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerCoordinate
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerCoordinate
+#print ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerCoordinate
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerCoordinate_mul_fixedEquation
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerCoordinate_mul_fixedEquation

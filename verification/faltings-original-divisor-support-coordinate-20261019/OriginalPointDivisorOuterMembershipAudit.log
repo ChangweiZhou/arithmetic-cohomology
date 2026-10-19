@@ -1,0 +1,46 @@
+@ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen_range_subset_of_ne : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (p q x : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  x ≠ p → x ≠ q → Set.range ⇑↑x ⊆ ↑(ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen C σ p q)
+'ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen_range_subset_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.chosenMovingDisk_point_eq_originalChartPoint : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) (q : ℂ),
+  ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPoint C σ hSmooth
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.chosenMovingDisk C σ hSmooth p r hr hsub) q =
+    ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p q
+'ArithCoh.Archimedean.ThetaFamily.chosenMovingDisk_point_eq_originalChartPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen_range_subset_originalPointDivisorOuterOpen : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) {q : ℂ},
+  ‖q‖ < r / 4 →
+    ∀ {x : ArithCoh.Archimedean.ComplexRationalPoint C σ},
+      x ∈ ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub →
+        Set.range ⇑↑x ⊆
+          ↑(ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen C σ p
+              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p q))
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen_range_subset_originalPointDivisorOuterOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen_mem_originalPointDivisorOuterOpen : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (r : ℝ) (hr : 0 < r)
+  (hsub : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target) {q : ℂ},
+  ‖q‖ < r / 4 →
+    ∀ {x : ArithCoh.Archimedean.ComplexRationalPoint C σ},
+      x ∈ ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen C σ hSmooth p r hr hsub →
+        ↑x default ∈
+          ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen C σ p
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p q)
+'ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen_mem_originalPointDivisorOuterOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
