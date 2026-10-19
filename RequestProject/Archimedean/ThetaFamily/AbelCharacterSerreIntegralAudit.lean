@@ -1,0 +1,14 @@
+import RequestProject.Archimedean.ThetaFamily.AbelCharacterSerreIntegral
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+#check @ArithCoh.Archimedean.ThetaFamily.abelSmoothDolbeaultClass_toWeak
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelSmoothDolbeaultClass_toWeak
+#check @ArithCoh.Archimedean.ThetaFamily.abelSmoothDolbeaultClass_harmonic_difference
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelSmoothDolbeaultClass_harmonic_difference
+#check @ArithCoh.Archimedean.ThetaFamily.abelSerrePairing_smoothClass
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelSerrePairing_smoothClass
+#check @ArithCoh.Archimedean.ThetaFamily.abelSerrePairing_smoothClass_eq_integral
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelSerrePairing_smoothClass_eq_integral
+#check @ArithCoh.Archimedean.ThetaFamily.abelCharacterSerrePairing_eq_integral
+#print axioms ArithCoh.Archimedean.ThetaFamily.abelCharacterSerrePairing_eq_integral

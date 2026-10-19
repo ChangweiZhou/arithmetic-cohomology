@@ -153,6 +153,58 @@ claimed. There is currently no verified next small producer for this actual
 geometric bridge in the inspected APIs; proof work stops here rather than
 substituting an auxiliary construction.
 
+#### 2026-10-19 checked analytic progress and direct remaining receiver
+
+This dated update supersedes the earlier applicability checkpoint only for the
+exact constructions listed here. It preserves the original RR-first order and
+does not promote the historical U/C entries elsewhere in this document.
+
+- **P:** the original ordered line family has a constructed base-point
+  rigidification and parameter pullback comparisons preserving its specified
+  trivialization. This is not a representability theorem, and rigidification
+  is not silently treated as determinant-neutral when the Euler characteristic
+  is nonzero.
+- **P:** integration of the actual unit-corrected holomorphic forms along
+  continuous paths is constructed from local primitives, with subdivision
+  independence, endpoint-fixed homotopy invariance, concatenation and reversal.
+  The entire actual based-loop period image is proved finitely generated,
+  real-spanning and a full discrete lattice in the intrinsic-energy continuous
+  dual. Its compact Hausdorff quotient has a genuine analytic atlas, and the
+  original path-integral Abel map is holomorphic. See the
+  [checked analytic Abel inventory](Integration/ACTUAL_ABEL_HOLOMORPHIC_2026-10-18.json).
+  Connectedness is explicit. This analytic quotient has not thereby been
+  identified as a classifier of degree-zero holomorphic line bundles.
+- **P:** the actual real character potentials satisfy the exact loop-period
+  normalization, including integer-valued characters. The local identities
+  retain the positive frame (1,i), the Wirtinger half, the oriented wedge factor
+  2i, and the exponential convention exp(2πi f). See the
+  [normalization inventory](Integration/ACTUAL_ABEL_SERRE_NORMALIZATION_2026-10-18.json).
+- **P:** the original global oriented Serre pairing is now evaluated on the
+  literal smooth representative, using the exact weak quotient and actual
+  harmonic range orthogonality. Its explicit partition integral is specialized
+  to the constructed glued character form with the genuine inverse unit-frame
+  correction and internally constructed canonical metric choices. See the
+  [five-type checked global formula](Integration/ACTUAL_ABEL_CHARACTER_SERRE_INTEGRAL_2026-10-19.json).
+  This proves a global analytic formula, not an integral lattice identification.
+
+**M, direct original 2D receiver:** construct the actual classifying map for the
+degree-(g−1) family O(E−ΣP_i) into a genuine Picard target, together with the
+relative cohomological determinant-line isomorphism to the pullback of O(−Theta).
+It must retain both H0 and H1, preserve canonical 1 on the acyclic locus, retain
+any base-line factor from rigidification, and support the actual Chern-curvature
+and metric descent. The current analytic Abel target and these Serre formulas do
+not yet provide that family/classification/negative-theta attachment.
+
+A general integral Poincare-duality or self-duality theorem is **not an
+independent requirement of the original Theorem1 metric consumer**. Equality
+between a character/exponential quotient and this already constructed period
+quotient would be a requirement of one proposed identification route, rather
+than an extra theorem to insert automatically into the RR-first roadmap. No
+broad integral-PD, second-torus, or auxiliary H1-vanishing development is
+scheduled by this checkpoint. The current formula packet is complete; the next
+proof choice must attach the original family to the Picard/negative-theta
+consumer above. Arithmetic Riemann-Roch is still open.
+
 ### 2E. Additional comparison required by DRR/Jorgenson, not by the recursive RR construction
 
 - **P:** the actual analytic oriented perfect Serre pairing, independently defined integrated H0/H1 determinant norm, actual full degree-one zeta norm and constant-metric transport already exist. Do not reconstruct a second spectral norm.

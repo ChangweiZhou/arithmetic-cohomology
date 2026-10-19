@@ -1,0 +1,105 @@
+=== RequestProject.Archimedean.ThetaFamily.AbelSerreSmoothClass source 22a13f7af3ab74640addf3ec1c398bc584ae99c3f59bad88197af160fcb04209 ===
+RequestProject/Archimedean/ThetaFamily/AbelSerreSmoothClass.lean:29:2: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (complexFibreIntegratedGlobalGraphDerivative C σ hSmooth L P A H).toLinearMap
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+RequestProject/Archimedean/ThetaFamily/AbelSerreSmoothClass.lean:39:7: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.AbelSerreSmoothClass source 80fd2460d6fc614a165d4cb76ea0b23d8b9c379f38f167567e07f039dd44e667 ===
+RequestProject/Archimedean/ThetaFamily/AbelSerreSmoothClass.lean:41:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid
+    (↥(complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤) ⧸ (complexFibreOpenLineDbar C σ hSmooth L ⊤).range)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/AbelSerreSmoothClass.lean:45:16: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.AbelSerreSmoothClass source 221f38abcd86a1b33065cadc499895ad3399f5b0c449731ca06d45b5ca7f7bac ===
+RequestProject/Archimedean/ThetaFamily/AbelSerreSmoothClass.lean:93:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (complexFibreIntegratedH1IsometryHarmonic ?C ?σ ?hSmooth ?L ?P ?A ?H)
+    ((complexFibreIntegratedH1EquivComplementaryHolomorphic ?C ?σ ?hSmooth ?L ?H ?P ?A).symm ?t)
+in the target expression
+  ⟪(complexFibreIntegratedH1LinearEquivHarmonic C σ hSmooth L P A H) (eC.symm t),
+      (complexFibreIntegratedH1LinearEquivHarmonic C σ hSmooth L P A H)
+        ((complexFibreOpenFormDolbeaultClass C σ hSmooth L) α)⟫_ℂ =
+    ⟪J ↑((complexFibreComplementaryHolomorphicToHarmonicOne C σ hSmooth L P A H) t),
+      (complexFibreSmoothFormToL2 C σ hSmooth L P H) α⟫_ℂ
+
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+L : C.X.Modules
+P : ComplexFibreFiniteFramePartition C σ hSmooth L
+A : ComplexFibreSmoothAreaDensity C σ hSmooth L
+H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L
+α : ↥(complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤)
+t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth L
+u : ComplexFibreIntegratedH1 C σ hSmooth L P A H := (complexFibreOpenFormDolbeaultClass C σ hSmooth L) α
+g : ↥(ComplexFibreIntegratedHarmonicOne C σ hSmooth L P A H) :=
+  (complexFibreComplementaryHolomorphicToHarmonicOne C σ hSmooth L P A H) t
+hz : ⟪J ↑g, (complexFibreSmoothFormToL2 C σ hSmooth L P H) α - J ↑(eH u)⟫_ℂ = 0
+hi : ⟪J ↑g, (complexFibreSmoothFormToL2 C σ hSmooth L P H) α⟫_ℂ = ⟪J ↑g, J ↑(eH u)⟫_ℂ
+⊢ ⟪(complexFibreIntegratedH1LinearEquivHarmonic C σ hSmooth L P A H) (eC.symm t),
+      (complexFibreIntegratedH1LinearEquivHarmonic C σ hSmooth L P A H)
+        ((complexFibreOpenFormDolbeaultClass C σ hSmooth L) α)⟫_ℂ =
+    ⟪J ↑((complexFibreComplementaryHolomorphicToHarmonicOne C σ hSmooth L P A H) t),
+      (complexFibreSmoothFormToL2 C σ hSmooth L P H) α⟫_ℂ
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterSerreIntegral source dceb7e45f4068da0dcfe90aa89c0750d72663a09f95d70dedac0fa101bf7e4f8 ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterSerreIntegral.lean:44:45: error: unsolved goals
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+L : C.X.Modules
+P : ComplexFibreFiniteFramePartition C σ hSmooth L
+A : ComplexFibreSmoothAreaDensity C σ hSmooth L
+H : ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L
+α : ↥(complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤)
+t : ComplexFibreComplementaryHolomorphicSections C σ hSmooth L
+i : ↥P.frames
+a✝ : i ∈ Finset.univ
+z : ℂ
+hc :
+  complexFibreMetricConjugateFormCoefficient C σ hSmooth L H
+      (complexFibreIntegratedHarmonicOne_smoothRepresentative C σ hSmooth L P A H
+        ((complexFibreComplementaryHolomorphicToHarmonicOne C σ hSmooth L P A H) t))
+      (↑i) z =
+    ↑t (↑i) z
+⊢ ↑(complexFibrePartitionChartWeight C σ hSmooth L P i z) *
+      (2 * Complex.I * (complexFibreOriginalFormCoefficient C σ hSmooth L α (↑i) z * ↑t (↑i) z)) =
+    ↑(complexFibrePartitionChartWeight C σ hSmooth L P i z) *
+      (2 * Complex.I * complexFibreOriginalFormCoefficient C σ hSmooth L α (↑i) z * ↑t (↑i) z)
+RequestProject/Archimedean/ThetaFamily/AbelCharacterSerreIntegral.lean:79:12: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterSerreIntegral source 888ea4c1560c494f3271295c23092a0c1016927c24c65399dda0b550740951f8 ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterSerreIntegral.lean:79:12: error(lean.unknownIdentifier): Unknown identifier `«P».frames`
+RequestProject/Archimedean/ThetaFamily/AbelCharacterSerreIntegral.lean:84:8: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterSerreIntegral source 3ef79d11aa8b7fbc990bdcc9dbf3c2400beda7ba1f00821551e536417740c8dd ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterSerreIntegral.lean:84:8: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterSerreIntegral source 199fa91203c049b76d8f0fb398315516c74fda149e4728445f6c9a3812b4bbeb ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterSerreIntegral.lean:84:2: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterSerreIntegral source 45142d9028f3c463a6e12791724d6182cac5b6dae58fe35b756a8572af569b6a ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterSerreIntegral.lean:84:8: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterSerreIntegral source d7e344b523003e701a7c126fedcf9295f432ac239222d04eb6f85215e32695b0 ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterSerreIntegral.lean:92:8: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+
+=== RequestProject.Archimedean.ThetaFamily.AbelCharacterSerreIntegral source 8ec1cdacbe787bf664a6ed0593eb16af7258aea27d6522efeef5461f7c31000e ===
+RequestProject/Archimedean/ThetaFamily/AbelCharacterSerreIntegral.lean:92:2: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
