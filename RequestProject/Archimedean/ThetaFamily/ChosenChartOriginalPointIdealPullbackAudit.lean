@@ -1,0 +1,15 @@
+import RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalIdealPullback
+import RequestProject.Archimedean.ThetaFamily.ChosenChartOriginalPointIdealPullback
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealPullbackIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealPullbackIso
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealPullbackIso
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealPullbackIso_inclusion
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealPullbackIso_inclusion
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceOriginalPointIdealIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceOriginalPointIdealIso
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceOriginalPointIdealIso
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceOriginalPointIdealIso_inclusion
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceOriginalPointIdealIso_inclusion

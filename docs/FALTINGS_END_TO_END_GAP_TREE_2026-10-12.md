@@ -331,3 +331,12 @@ The line is the literal dual(Iq) tensor Ip on the complex fibre, with orientatio
 The independently reviewed 511-source packet preserves the previous 506 entries, adds one exact accepted smooth-section donor, and audits all 18 full types/standard-only reports and five definitions. Three failed variants are excluded and preserved in the evidence.
 
 The original diagonal slice specialization and the logarithmic transition/class identification are still separate obligations. The global outer frame does not itself establish the Picard-family or negative-theta determinant attachment, curvature descent, or the remaining RR increments.
+
+
+## 2026-10-19: normalized diagonal-to-original-global-point ideal comparison checked
+
+This checkpoint supersedes the preceding pending diagonal-slice status. The actual second-parameter specialization of the original diagonal ideal is now constructed with its literal one-tensor inclusion normalization. Its actual sheaf specialization and comparison with the original global point ideal on the complex fibre both preserve the original inclusions, pullback maps and restriction units. No ideal isomorphism or normalization is supplied.
+
+The independently reviewed slice packet 518 and sheaf packet 521 retain distinct acceptance pins. Together they add eight exact producer sources and two audits: 26 plus four complete types and standard-only reports, with two printed sheaf definitions. The existing 511 source owners are unchanged. The unused arbitrary-scalar corollary and all failed/unlaunched/diagnostic Lean candidates remain excluded; their hash and terminal evidence is retained. Evidence: [source inventory and receipts](Integration/ACTUAL_DIAGONAL_SLICE_ORIGINAL_POINT_2026-10-19.json), [scope and full audits](../verification/faltings-diagonal-slice-original-point-20261019/README.md).
+
+The next actual receiver transports the genuine diagonal frame through this comparison and proves the original global divisor-line logarithmic transition on genuine image opens with its canonical outer section. The scalar identity k*h0=h evaluates to (z-q)/z. The existing logarithmic potentials and Serre=Abel theorem then attach the local logarithmic class to the original line. Global Picard classification, the degree-(g-1) family, the determinant-to-negative-theta comparison preserving canonical acyclic one, curvature/metric descent and RR remain open. No integral-PD route is being developed.
