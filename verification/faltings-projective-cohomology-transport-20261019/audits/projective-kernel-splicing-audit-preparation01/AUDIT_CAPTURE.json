@@ -1,0 +1,90 @@
+{
+  "status": "PROJECTIVE_KERNEL_SPLICING_FULL_TYPE_STANDARD_AXIOM_AUDIT_PASSED_PENDING_REVIEW",
+  "source": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/projective-kernel-splicing-audit-preparation01/ProjectiveKernelSplicingDonorsAudit.lean",
+    "sha256": "461cffd6ef78f9ddd638d03409da0a28665072bf50785fe7d418ac8a15b3540f",
+    "bytes": 1130
+  },
+  "terminal": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/projective-kernel-splicing-audit-preparation01/run01/TERMINAL_RECEIPT.json",
+    "sha256": "8fd71ead0a54d82d1d3ed4c25a1635f33a344c164e210836d9b0a3c064fb0fba",
+    "bytes": 1646
+  },
+  "log": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/projective-kernel-splicing-audit-preparation01/run01/audit.log",
+    "sha256": "172e75d272a5bbba442e7430cc6bf9b20c9bda6c6113ba96b8b92f42be39e805",
+    "bytes": 2784
+  },
+  "reports": [
+    {
+      "declaration": "ArithCoh.ClosedImmersion.exists_finiteAffineAtlas",
+      "full_type": "@ArithCoh.ClosedImmersion.exists_finiteAffineAtlas.{u_1} : \u2200 {X : AlgebraicGeometry.Scheme.{u_1}}\n  (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) [CompactSpace.{u_1} \u21a5X],\n  (\u2200 (x : \u21a5X),\n      \u2203 U, And (Membership.mem.{u_1, u_1} U x) (Nonempty.{u_1 + 1} (ArithCoh.Curves.ModuleTrivialOn.{u_1} L U))) \u2192\n    \u2203 \ud835\udd18, Nonempty.{u_1 + 1} (ArithCoh.Curves.LineBundleAtlas.{u_1} L \ud835\udd18)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.projectiveSpace_isLocallyNoetherian",
+      "full_type": "ArithCoh.ClosedImmersion.projectiveSpace_isLocallyNoetherian : \u2200 (R : Type) [inst : CommRing.{0} R] (N : Nat)\n  [IsNoetherianRing.{0} R], AlgebraicGeometry.IsLocallyNoetherian.{0} (ArithCoh.Projective.space R N)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.projective_pushforward_isFinitePresentation",
+      "full_type": "@ArithCoh.ClosedImmersion.projective_pushforward_isFinitePresentation : \u2200 {R : Type} [inst : CommRing.{0} R] {N : Nat}\n  [IsNoetherianRing.{0} R] {X : AlgebraicGeometry.Scheme.{0}} [AlgebraicGeometry.Scheme.IsSeparated.{0} X]\n  (i : Quiver.Hom.{0, 1} X (ArithCoh.Projective.space R N)) [AlgebraicGeometry.IsClosedImmersion.{0} i]\n  (L : AlgebraicGeometry.Scheme.Modules.{0} X) {\ud835\udd18 : ArithCoh.Curves.FiniteAffineCover.{0} X}\n  (A : ArithCoh.Curves.LineBundleAtlas.{0} L \ud835\udd18),\n  SheafOfModules.IsFinitePresentation.{0, 0, 0}\n    (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pushforward.{0} i) L)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.twistSum_kernel_isFinitePresentation",
+      "full_type": "ArithCoh.TwistGeneration.twistSum_kernel_isFinitePresentation : \u2200 (R : Type) [inst : CommRing.{0} R] (N : Nat)\n  {A : Type} [Finite.{1} A] (n : A \u2192 Int) {F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)}\n  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] (f : Quiver.Hom.{0, 1} (ArithCoh.TwistGeneration.twistSum R N n) F)\n  [IsNoetherianRing.{0} R], SheafOfModules.IsFinitePresentation.{0, 0, 0} (CategoryTheory.Limits.kernel.{0, 1} f)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.replaceLeftByKernel",
+      "full_type": "@ArithCoh.TwistGeneration.replaceLeftByKernel.{u_1,\n    u_2} : {C : Type u_2} \u2192\n  [inst : CategoryTheory.Category.{u_1, u_2} C] \u2192\n    [CategoryTheory.Abelian.{u_1, u_2} C] \u2192\n      {n : Nat} \u2192\n        (S : CategoryTheory.ComposableArrows.{u_1, u_2} C (HAdd.hAdd.{0, 0, 0} n 2)) \u2192\n          {E : C} \u2192\n            Quiver.Hom.{u_1, u_2} E (CategoryTheory.ComposableArrows.left.{u_1, u_2} S) \u2192\n              CategoryTheory.ComposableArrows.{u_1, u_2} C (HAdd.hAdd.{0, 0, 0} n 3)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  ],
+  "artifact_facets": {
+    ".olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/projective-kernel-splicing-audit-preparation01/run01/ProjectiveKernelSplicingDonorsAudit.olean",
+      "sha256": "4aa16fd1ba1946fad3096178339ed0cbe049ed166822b3c7b9e88c73d7922bb0",
+      "bytes": 39408
+    }
+  },
+  "input_plan": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/projective-kernel-splicing-audit-preparation01/AUDIT_PLAN.json",
+    "sha256": "f0e1ac4ba71d3a5743ff4a144c6666377bfdf1fe09169484611390624fde5188",
+    "bytes": 223547
+  },
+  "driver": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/projective-kernel-splicing-audit-preparation01/run_audit_once.py",
+    "sha256": "d9db6cb2928d97155a739daa55caf4f7bb3e361bd1e64b36c3d53e8c28014129",
+    "bytes": 5230
+  },
+  "validation_passed": true,
+  "failure": null,
+  "no_canonical_source_artifact_or_manifest_changed": true
+}

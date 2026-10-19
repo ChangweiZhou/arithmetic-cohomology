@@ -1,0 +1,434 @@
+{
+  "status": "FOUR_OWNER_FULL_TYPE_STANDARD_AXIOM_AUDIT_PASSED_PENDING_REVIEW",
+  "source": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/serial-project-audit-preparation01/FourUnchangedDonorsAudit02.lean",
+    "sha256": "a8ecc6051456072c5fcb613a043d6043ef185145a4887e2ac6aff8433f7b8334",
+    "bytes": 3836
+  },
+  "terminal": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/serial-project-audit-preparation01/run01/TERMINAL_RECEIPT.json",
+    "sha256": "24c548dc161f25e5b8b0b7a961011579f547d551afe32e8369efd3a9e62e827a",
+    "bytes": 1558
+  },
+  "log": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/serial-project-audit-preparation01/run01/audit.log",
+    "sha256": "387d1c5c33170ce517601d3a08412abfc30e1cd696ba03560f98fd7ac5e28661",
+    "bytes": 19227
+  },
+  "reports": [
+    {
+      "declaration": "ArithCoh.AffineAcyclic.Hsucc_subsingleton_of_injective_quotient",
+      "full_type": "@ArithCoh.AffineAcyclic.Hsucc_subsingleton_of_injective_quotient.{u_1, u_2,\n    u_3} : \u2200 {C : Type u_1} [inst : CategoryTheory.Category.{u_2, u_1} C]\n  {J : CategoryTheory.GrothendieckTopology.{u_2, u_1} C}\n  [inst_1 : CategoryTheory.HasSheafify.{u_2, u_2, u_1, u_2 + 1} J AddCommGrpCat.{u_2}]\n  [inst_2 :\n    CategoryTheory.HasExt.{u_3, max u_1 u_2, max (max (u_2 + 1) u_1) u_2}\n      (CategoryTheory.Sheaf.{u_2, u_2, u_1, u_2 + 1} J AddCommGrpCat.{u_2})]\n  {S :\n    CategoryTheory.ShortComplex.{max u_1 u_2, max (max (u_2 + 1) u_1) u_2}\n      (CategoryTheory.Sheaf.{u_2, u_2, u_1, u_2 + 1} J AddCommGrpCat.{u_2})},\n  CategoryTheory.ShortComplex.ShortExact.{max u_1 u_2, max u_1 (u_2 + 1)} S \u2192\n    \u2200\n      [CategoryTheory.Injective.{max u_1 u_2, max u_1 (u_2 + 1)}\n          (CategoryTheory.ShortComplex.X\u2082.{max u_1 u_2, max u_1 (u_2 + 1)} S)]\n      (U : C) (q : Nat),\n      Subsingleton.{u_3 + 1}\n          \u2191(CategoryTheory.Sheaf.H'.{u_3, u_2, u_1} (CategoryTheory.ShortComplex.X\u2083.{max u_1 u_2, max u_1 (u_2 + 1)} S)\n              q U) \u2192\n        Subsingleton.{u_3 + 1}\n          \u2191(CategoryTheory.Sheaf.H'.{u_3, u_2, u_1} (CategoryTheory.ShortComplex.X\u2081.{max u_1 u_2, max u_1 (u_2 + 1)} S)\n              (HAdd.hAdd.{0, 0, 0} q 1) U)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.sgn",
+      "full_type": "@ArithCoh.CechSys.sgn.{u_1} : {\u03b9 : Type u_1} \u2192 [LinearOrder.{u_1} \u03b9] \u2192 \u03b9 \u2192 Finset.{u_1} \u03b9 \u2192 Int",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.sgn_mul_self",
+      "full_type": "@ArithCoh.CechSys.sgn_mul_self.{u_1} : \u2200 {\u03b9 : Type u_1} [inst : LinearOrder.{u_1} \u03b9] (i : \u03b9) (I : Finset.{u_1} \u03b9),\n  Eq.{1} (HMul.hMul.{0, 0, 0} (ArithCoh.CechSys.sgn.{u_1} i I) (ArithCoh.CechSys.sgn.{u_1} i I)) 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.sgn_empty",
+      "full_type": "@ArithCoh.CechSys.sgn_empty.{u_1} : \u2200 {\u03b9 : Type u_1} [inst : LinearOrder.{u_1} \u03b9] (i : \u03b9),\n  Eq.{1} (ArithCoh.CechSys.sgn.{u_1} i EmptyCollection.emptyCollection.{u_1}) 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.sgn_insert_of_lt",
+      "full_type": "@ArithCoh.CechSys.sgn_insert_of_lt.{u_1} : \u2200 {\u03b9 : Type u_1} [inst : LinearOrder.{u_1} \u03b9] {i a : \u03b9} (I : Finset.{u_1} \u03b9),\n  LT.lt.{u_1} i a \u2192\n    i \u2209 I \u2192\n      Eq.{1} (ArithCoh.CechSys.sgn.{u_1} a (Insert.insert.{u_1, u_1} i I))\n        (Neg.neg.{0} (ArithCoh.CechSys.sgn.{u_1} a I))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.sgn_insert_of_gt",
+      "full_type": "@ArithCoh.CechSys.sgn_insert_of_gt.{u_1} : \u2200 {\u03b9 : Type u_1} [inst : LinearOrder.{u_1} \u03b9] {i a : \u03b9} (I : Finset.{u_1} \u03b9),\n  LT.lt.{u_1} a i \u2192\n    Eq.{1} (ArithCoh.CechSys.sgn.{u_1} a (Insert.insert.{u_1, u_1} i I)) (ArithCoh.CechSys.sgn.{u_1} a I)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.sgn_swap",
+      "full_type": "@ArithCoh.CechSys.sgn_swap.{u_1} : \u2200 {\u03b9 : Type u_1} [inst : LinearOrder.{u_1} \u03b9] {i a : \u03b9} {I : Finset.{u_1} \u03b9},\n  Ne.{u_1 + 1} i a \u2192\n    i \u2209 I \u2192\n      a \u2209 I \u2192\n        Eq.{1}\n          (HMul.hMul.{0, 0, 0} (ArithCoh.CechSys.sgn.{u_1} i I)\n            (ArithCoh.CechSys.sgn.{u_1} a (Insert.insert.{u_1, u_1} i I)))\n          (Neg.neg.{0}\n            (HMul.hMul.{0, 0, 0} (ArithCoh.CechSys.sgn.{u_1} a I)\n              (ArithCoh.CechSys.sgn.{u_1} i (Insert.insert.{u_1, u_1} a I))))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.sgn_swap'",
+      "full_type": "@ArithCoh.CechSys.sgn_swap'.{u_1} : \u2200 {\u03b9 : Type u_1} [inst : LinearOrder.{u_1} \u03b9] {i a : \u03b9} {I : Finset.{u_1} \u03b9},\n  Ne.{u_1 + 1} i a \u2192\n    i \u2209 I \u2192\n      a \u2209 I \u2192\n        Eq.{1} (HMul.hMul.{0, 0, 0} (ArithCoh.CechSys.sgn.{u_1} i I) (ArithCoh.CechSys.sgn.{u_1} a I))\n          (Neg.neg.{0}\n            (HMul.hMul.{0, 0, 0} (ArithCoh.CechSys.sgn.{u_1} a (Insert.insert.{u_1, u_1} i I))\n              (ArithCoh.CechSys.sgn.{u_1} i (Insert.insert.{u_1, u_1} a I))))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System",
+      "full_type": "ArithCoh.CechSys.System.{u_1, u_2,\n  u_3} : Type u_1 \u2192 (R : Type u_3) \u2192 [CommRing.{u_3} R] \u2192 Type (max (max u_1 (u_2 + 1)) u_3)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.mk",
+      "full_type": "@ArithCoh.CechSys.System.mk.{u_1, u_2,\n    u_3} : {\u03b9 : Type u_1} \u2192\n  {R : Type u_3} \u2192\n    [inst : CommRing.{u_3} R] \u2192\n      (M : Finset.{u_1} \u03b9 \u2192 Type u_2) \u2192\n        [grp : (I : Finset.{u_1} \u03b9) \u2192 AddCommGroup.{u_2} (M I)] \u2192\n          [mod : (I : Finset.{u_1} \u03b9) \u2192 Module.{u_3, u_2} R (M I)] \u2192\n            (\u03c1 :\n                {I J : Finset.{u_1} \u03b9} \u2192\n                  HasSubset.Subset.{u_1} I J \u2192 LinearMap.{u_3, u_3, u_2, u_2} (RingHom.id.{u_3} R) (M I) (M J)) \u2192\n              (\u2200 (I : Finset.{u_1} \u03b9) (x : M I), Eq.{u_2 + 1} ((\u03c1 (subset_refl.{u_1} I)) x) x) \u2192\n                (\u2200 {I J K : Finset.{u_1} \u03b9} (h\u2081 : HasSubset.Subset.{u_1} I J) (h\u2082 : HasSubset.Subset.{u_1} J K)\n                    (x : M I), Eq.{u_2 + 1} ((\u03c1 h\u2082) ((\u03c1 h\u2081) x)) ((\u03c1 (HasSubset.Subset.trans.{u_1} h\u2081 h\u2082)) x)) \u2192\n                  ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.M",
+      "full_type": "@ArithCoh.CechSys.System.M.{u_1, u_2,\n    u_3} : {\u03b9 : Type u_1} \u2192\n  {R : Type u_3} \u2192 [inst : CommRing.{u_3} R] \u2192 ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R \u2192 Finset.{u_1} \u03b9 \u2192 Type u_2",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.grp",
+      "full_type": "@ArithCoh.CechSys.System.grp.{u_1, u_2,\n    u_3} : {\u03b9 : Type u_1} \u2192\n  {R : Type u_3} \u2192\n    [inst : CommRing.{u_3} R] \u2192\n      (self : ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R) \u2192\n        (I : Finset.{u_1} \u03b9) \u2192 AddCommGroup.{u_2} (ArithCoh.CechSys.System.M.{u_1, u_2, u_3} self I)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.mod",
+      "full_type": "@ArithCoh.CechSys.System.mod.{u_1, u_2,\n    u_3} : {\u03b9 : Type u_1} \u2192\n  {R : Type u_3} \u2192\n    [inst : CommRing.{u_3} R] \u2192\n      (self : ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R) \u2192\n        (I : Finset.{u_1} \u03b9) \u2192 Module.{u_3, u_2} R (ArithCoh.CechSys.System.M.{u_1, u_2, u_3} self I)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.\u03c1",
+      "full_type": "@ArithCoh.CechSys.System.\u03c1.{u_1, u_2,\n    u_3} : {\u03b9 : Type u_1} \u2192\n  {R : Type u_3} \u2192\n    [inst : CommRing.{u_3} R] \u2192\n      (self : ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R) \u2192\n        {I J : Finset.{u_1} \u03b9} \u2192\n          HasSubset.Subset.{u_1} I J \u2192\n            LinearMap.{u_3, u_3, u_2, u_2} (RingHom.id.{u_3} R) (ArithCoh.CechSys.System.M.{u_1, u_2, u_3} self I)\n              (ArithCoh.CechSys.System.M.{u_1, u_2, u_3} self J)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.\u03c1_id",
+      "full_type": "@ArithCoh.CechSys.System.\u03c1_id.{u_1, u_2,\n    u_3} : \u2200 {\u03b9 : Type u_1} {R : Type u_3} [inst : CommRing.{u_3} R]\n  (self : ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R) (I : Finset.{u_1} \u03b9)\n  (x : ArithCoh.CechSys.System.M.{u_1, u_2, u_3} self I),\n  Eq.{u_2 + 1} ((ArithCoh.CechSys.System.\u03c1.{u_1, u_2, u_3} self (subset_refl.{u_1} I)) x) x",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.\u03c1_comp",
+      "full_type": "@ArithCoh.CechSys.System.\u03c1_comp.{u_1, u_2,\n    u_3} : \u2200 {\u03b9 : Type u_1} {R : Type u_3} [inst : CommRing.{u_3} R]\n  (self : ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R) {I J K : Finset.{u_1} \u03b9} (h\u2081 : HasSubset.Subset.{u_1} I J)\n  (h\u2082 : HasSubset.Subset.{u_1} J K) (x : ArithCoh.CechSys.System.M.{u_1, u_2, u_3} self I),\n  Eq.{u_2 + 1}\n    ((ArithCoh.CechSys.System.\u03c1.{u_1, u_2, u_3} self h\u2082) ((ArithCoh.CechSys.System.\u03c1.{u_1, u_2, u_3} self h\u2081) x))\n    ((ArithCoh.CechSys.System.\u03c1.{u_1, u_2, u_3} self (HasSubset.Subset.trans.{u_1} h\u2081 h\u2082)) x)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.Cochain",
+      "full_type": "@ArithCoh.CechSys.System.Cochain.{u_1, u_2,\n    u_3} : {\u03b9 : Type u_1} \u2192\n  {R : Type u_3} \u2192 [inst : CommRing.{u_3} R] \u2192 ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R \u2192 Type (max u_1 u_2)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.\u03c1_congr",
+      "full_type": "@ArithCoh.CechSys.System.\u03c1_congr.{u_1, u_2,\n    u_3} : \u2200 {\u03b9 : Type u_1} {R : Type u_3} [inst : CommRing.{u_3} R] {S : ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R}\n  {I I' J : Finset.{u_1} \u03b9},\n  Eq.{u_1 + 1} I I' \u2192\n    \u2200 (h\u2081 : HasSubset.Subset.{u_1} I J) (h\u2082 : HasSubset.Subset.{u_1} I' J)\n      (c : ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S),\n      Eq.{u_2 + 1} ((ArithCoh.CechSys.System.\u03c1.{u_1, u_2, u_3} S h\u2081) (c I))\n        ((ArithCoh.CechSys.System.\u03c1.{u_1, u_2, u_3} S h\u2082) (c I'))",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.\u03c1_eq_of_eq",
+      "full_type": "@ArithCoh.CechSys.System.\u03c1_eq_of_eq.{u_1, u_2,\n    u_3} : \u2200 {\u03b9 : Type u_1} {R : Type u_3} [inst : CommRing.{u_3} R] {S : ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R}\n  {I J : Finset.{u_1} \u03b9},\n  Eq.{u_1 + 1} I J \u2192\n    \u2200 (h\u2081 : HasSubset.Subset.{u_1} I J) (c : ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S),\n      Eq.{u_2 + 1} ((ArithCoh.CechSys.System.\u03c1.{u_1, u_2, u_3} S h\u2081) (c I)) (c J)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.d",
+      "full_type": "@ArithCoh.CechSys.System.d.{u_1, u_2,\n    u_3} : {\u03b9 : Type u_1} \u2192\n  [LinearOrder.{u_1} \u03b9] \u2192\n    {R : Type u_3} \u2192\n      [inst : CommRing.{u_3} R] \u2192\n        (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R) \u2192\n          LinearMap.{u_3, u_3, max u_1 u_2, max u_1 u_2} (RingHom.id.{u_3} R)\n            (ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S) (ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.d_apply",
+      "full_type": "@ArithCoh.CechSys.System.d_apply.{u_1, u_2,\n    u_3} : \u2200 {\u03b9 : Type u_1} [inst : LinearOrder.{u_1} \u03b9] {R : Type u_3} [inst_1 : CommRing.{u_3} R]\n  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R) (c : ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S)\n  (J : Finset.{u_1} \u03b9),\n  Eq.{u_2 + 1} ((ArithCoh.CechSys.System.d.{u_1, u_2, u_3} S) c J)\n    (\u2211 i \u2208 J,\n      HSMul.hSMul.{0, u_2, u_2} (ArithCoh.CechSys.sgn.{u_1} i (Finset.erase.{u_1} J i))\n        ((ArithCoh.CechSys.System.\u03c1.{u_1, u_2, u_3} S (Finset.erase_subset.{u_1} i J)) (c (Finset.erase.{u_1} J i))))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.d_d",
+      "full_type": "@ArithCoh.CechSys.System.d_d.{u_1, u_2,\n    u_3} : \u2200 {\u03b9 : Type u_1} [inst : LinearOrder.{u_1} \u03b9] {R : Type u_3} [inst_1 : CommRing.{u_3} R]\n  (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R) (c : ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S),\n  Eq.{max (u_1 + 1) (u_2 + 1)}\n    ((ArithCoh.CechSys.System.d.{u_1, u_2, u_3} S) ((ArithCoh.CechSys.System.d.{u_1, u_2, u_3} S) c)) 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.Conc",
+      "full_type": "@ArithCoh.CechSys.System.Conc.{u_1, u_2,\n    u_3} : {\u03b9 : Type u_1} \u2192\n  {R : Type u_3} \u2192\n    [inst : CommRing.{u_3} R] \u2192\n      (S : ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R) \u2192 Nat \u2192 ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S \u2192 Prop",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.Conc.d",
+      "full_type": "@ArithCoh.CechSys.System.Conc.d.{u_1, u_2,\n    u_3} : \u2200 {\u03b9 : Type u_1} [inst : LinearOrder.{u_1} \u03b9] {R : Type u_3} [inst_1 : CommRing.{u_3} R]\n  {S : ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R} {n : Nat} {c : ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S},\n  ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S n c \u2192\n    ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S (HAdd.hAdd.{0, 0, 0} n 1)\n      ((ArithCoh.CechSys.System.d.{u_1, u_2, u_3} S) c)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.Conc.add",
+      "full_type": "@ArithCoh.CechSys.System.Conc.add.{u_1, u_2,\n    u_3} : \u2200 {\u03b9 : Type u_1} {R : Type u_3} [inst : CommRing.{u_3} R] {S : ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R}\n  {n : Nat} {c c' : ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S},\n  ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S n c \u2192\n    ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S n c' \u2192\n      ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S n (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2} c c')",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.Conc.sub",
+      "full_type": "@ArithCoh.CechSys.System.Conc.sub.{u_1, u_2,\n    u_3} : \u2200 {\u03b9 : Type u_1} {R : Type u_3} [inst : CommRing.{u_3} R] {S : ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R}\n  {n : Nat} {c c' : ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S},\n  ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S n c \u2192\n    ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S n c' \u2192\n      ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S n (HSub.hSub.{max u_1 u_2, max u_1 u_2, max u_1 u_2} c c')",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.Conc.smul",
+      "full_type": "@ArithCoh.CechSys.System.Conc.smul.{u_1, u_2,\n    u_3} : \u2200 {\u03b9 : Type u_1} {R : Type u_3} [inst : CommRing.{u_3} R] {S : ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R}\n  {n : Nat} {c : ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S},\n  ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S n c \u2192\n    \u2200 (r : R), ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S n (HSMul.hSMul.{u_3, max u_1 u_2, max u_1 u_2} r c)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.CechSys.System.Conc.sum",
+      "full_type": "@ArithCoh.CechSys.System.Conc.sum.{u_1, u_2, u_3,\n    u_4} : \u2200 {\u03b9 : Type u_1} {R : Type u_3} [inst : CommRing.{u_3} R] {S : ArithCoh.CechSys.System.{u_1, u_2, u_3} \u03b9 R}\n  {n : Nat} {\u03b1 : Type u_4} (s : Finset.{u_4} \u03b1) {c : \u03b1 \u2192 ArithCoh.CechSys.System.Cochain.{u_1, u_2, u_3} S},\n  (\u2200 (a : \u03b1), Membership.mem.{u_4, u_4} s a \u2192 ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S n (c a)) \u2192\n    ArithCoh.CechSys.System.Conc.{u_1, u_2, u_3} S n (\u2211 a \u2208 s, c a)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.SheafCech.OpenSys",
+      "full_type": "ArithCoh.SheafCech.OpenSys.{u_1, u_2} : TopCat.{u_1} \u2192 (\u03b9 : Type u_2) \u2192 [DecidableEq.{u_2 + 1} \u03b9] \u2192 Type (max u_1 u_2)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.SheafCech.OpenSys.mk",
+      "full_type": "@ArithCoh.SheafCech.OpenSys.mk.{u_1,\n    u_2} : {X : TopCat.{u_1}} \u2192\n  {\u03b9 : Type u_2} \u2192\n    [inst : DecidableEq.{u_2 + 1} \u03b9] \u2192\n      (O : Finset.{u_2} \u03b9 \u2192 TopologicalSpace.Opens.{u_1} \u2191X) \u2192\n        (\u2200 (I J : Finset.{u_2} \u03b9), Eq.{u_1 + 1} (O (Union.union.{u_2} I J)) (O I \u2293 O J)) \u2192\n          ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.SheafCech.OpenSys.O",
+      "full_type": "@ArithCoh.SheafCech.OpenSys.O.{u_1,\n    u_2} : {X : TopCat.{u_1}} \u2192\n  {\u03b9 : Type u_2} \u2192\n    [inst : DecidableEq.{u_2 + 1} \u03b9] \u2192\n      ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9 \u2192 Finset.{u_2} \u03b9 \u2192 TopologicalSpace.Opens.{u_1} \u2191X",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.SheafCech.OpenSys.union",
+      "full_type": "@ArithCoh.SheafCech.OpenSys.union.{u_1,\n    u_2} : \u2200 {X : TopCat.{u_1}} {\u03b9 : Type u_2} [inst : DecidableEq.{u_2 + 1} \u03b9]\n  (self : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9) (I J : Finset.{u_2} \u03b9),\n  Eq.{u_1 + 1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} self (Union.union.{u_2} I J))\n    (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} self I \u2293 ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} self J)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.SheafCech.OpenSys.anti",
+      "full_type": "@ArithCoh.SheafCech.OpenSys.anti.{u_1,\n    u_2} : \u2200 {X : TopCat.{u_1}} {\u03b9 : Type u_2} [inst : LinearOrder.{u_2} \u03b9]\n  (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9) {I J : Finset.{u_2} \u03b9},\n  HasSubset.Subset.{u_2} I J \u2192\n    LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O J) (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O I)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.SheafCech.OpenSys.shift",
+      "full_type": "@ArithCoh.SheafCech.OpenSys.shift.{u_1,\n    u_2} : {X : TopCat.{u_1}} \u2192\n  {\u03b9 : Type u_2} \u2192\n    [inst : LinearOrder.{u_2} \u03b9] \u2192\n      ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9 \u2192 \u03b9 \u2192 ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.SheafCech.sys",
+      "full_type": "@ArithCoh.SheafCech.sys.{u_1,\n    u_2} : {X : TopCat.{u_1}} \u2192\n  {\u03b9 : Type u_2} \u2192\n    [inst : LinearOrder.{u_2} \u03b9] \u2192\n      CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} \u2191X) AddCommGrpCat.{u_1} \u2192\n        ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9 \u2192 ArithCoh.CechSys.System.{u_2, u_1, 0} \u03b9 Int",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.SheafCech.sys_\u03c1",
+      "full_type": "@ArithCoh.SheafCech.sys_\u03c1.{u_1,\n    u_2} : \u2200 {X : TopCat.{u_1}} {\u03b9 : Type u_2} [inst : LinearOrder.{u_2} \u03b9]\n  (F : CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} \u2191X) AddCommGrpCat.{u_1})\n  (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9) {I J : Finset.{u_2} \u03b9} (h : HasSubset.Subset.{u_2} I J)\n  (x :\n    \u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1} (CategoryTheory.Sheaf.val.{u_1, u_1, u_1, u_1 + 1} F)\n        (Opposite.op.{u_1 + 1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O I)))),\n  Eq.{u_1 + 1} ((ArithCoh.CechSys.System.\u03c1.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) h) x)\n    ((ArithCoh.SheafCoh.sres.{u_1} F (ArithCoh.SheafCech.OpenSys.anti.{u_1, u_2} O h)) x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.SheafCech.Flasque",
+      "full_type": "@ArithCoh.SheafCech.Flasque.{u_1} : {X : TopCat.{u_1}} \u2192\n  CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} \u2191X) AddCommGrpCat.{u_1} \u2192 Prop",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.SheafCech.stdSys",
+      "full_type": "@ArithCoh.SheafCech.stdSys.{u_1,\n    u_2} : {X : TopCat.{u_1}} \u2192\n  {\u03b9 : Type u_2} \u2192\n    [inst : LinearOrder.{u_2} \u03b9] \u2192\n      TopologicalSpace.Opens.{u_1} \u2191X \u2192\n        (\u03b9 \u2192 TopologicalSpace.Opens.{u_1} \u2191X) \u2192 ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.SheafCech.stdSys_O",
+      "full_type": "@ArithCoh.SheafCech.stdSys_O.{u_1,\n    u_2} : \u2200 {X : TopCat.{u_1}} {\u03b9 : Type u_2} [inst : LinearOrder.{u_2} \u03b9] (V : TopologicalSpace.Opens.{u_1} \u2191X)\n  (W : \u03b9 \u2192 TopologicalSpace.Opens.{u_1} \u2191X) (I : Finset.{u_2} \u03b9),\n  Eq.{u_1 + 1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} (ArithCoh.SheafCech.stdSys.{u_1, u_2} V W) I)\n    (V \u2293 Finset.inf.{u_1, u_2} I W)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.SheafCech.stdSys_le_left",
+      "full_type": "@ArithCoh.SheafCech.stdSys_le_left.{u_1,\n    u_2} : \u2200 {X : TopCat.{u_1}} {\u03b9 : Type u_2} [inst : LinearOrder.{u_2} \u03b9] (V : TopologicalSpace.Opens.{u_1} \u2191X)\n  (W : \u03b9 \u2192 TopologicalSpace.Opens.{u_1} \u2191X) (I : Finset.{u_2} \u03b9),\n  LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} (ArithCoh.SheafCech.stdSys.{u_1, u_2} V W) I) V",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.SheafCech.stdSys_le",
+      "full_type": "@ArithCoh.SheafCech.stdSys_le.{u_1,\n    u_2} : \u2200 {X : TopCat.{u_1}} {\u03b9 : Type u_2} [inst : LinearOrder.{u_2} \u03b9] (V : TopologicalSpace.Opens.{u_1} \u2191X)\n  (W : \u03b9 \u2192 TopologicalSpace.Opens.{u_1} \u2191X) {I : Finset.{u_2} \u03b9} {k : \u03b9},\n  Membership.mem.{u_2, u_2} I k \u2192\n    LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} (ArithCoh.SheafCech.stdSys.{u_1, u_2} V W) I) (W k)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  ],
+  "artifact_facets": {
+    ".olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/serial-project-audit-preparation01/run01/FourUnchangedDonorsAudit02.olean",
+      "sha256": "a3c81177e48625b739789f86c8d1102f4272faa883feea0dc77688e18f17bb54",
+      "bytes": 38344
+    }
+  },
+  "input_plan": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/serial-project-audit-preparation01/AUDIT_PLAN.json",
+    "sha256": "7ebad3f4d34a9a8b6a7f319c71fb95f08a39eaff38d43b9aee1da2cf21cf90e6",
+    "bytes": 55962
+  },
+  "driver": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/serial-project-audit-preparation01/run_audit_once.py",
+    "sha256": "d31abfce2c9193e54ede60fa305df05d6288e84224ba364299e9ba0f630f7a4d",
+    "bytes": 5178
+  },
+  "validation_passed": true,
+  "failure": null,
+  "no_canonical_source_artifact_or_manifest_changed": true
+}

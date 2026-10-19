@@ -1,0 +1,538 @@
+@ArithCoh.CechRes.epi_π.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι] [inst_1 : Fintype.{u_2} ι]
+  (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι)
+  [CategoryTheory.EnoughInjectives.{u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)],
+  LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2})
+      (⨆ i, ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O (Singleton.singleton.{u_2, u_2} i)) →
+    ∀ (p : Nat),
+      CategoryTheory.Epi.{u_1, u_1 + 1}
+        (ArithCoh.ExtRes.π.{u_1, u_1 + 1} (ArithCoh.CechRes.K.{u_1, u_2} O) (ArithCoh.CechRes.dK.{u_1, u_2} O)
+          (ArithCoh.CechRes.dK_dK.{u_1, u_2} O) p)
+'ArithCoh.CechRes.epi_π' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechRes.idx0.{u_1} : {ι : Type u_1} → ArithCoh.CechRes.Idx.{u_1} ι 0
+'ArithCoh.CechRes.idx0' depends on axioms: [propext, Quot.sound]
+@ArithCoh.CechRes.idx0_unique.{u_1} : ∀ {ι : Type u_1} (I : ArithCoh.CechRes.Idx.{u_1} ι 0),
+  Eq.{u_1 + 1} I ArithCoh.CechRes.idx0.{u_1}
+'ArithCoh.CechRes.idx0_unique' depends on axioms: [propext, Quot.sound]
+@ArithCoh.CechRes.k0Iso.{u_1,
+    u_2} : {X : TopCat.{u_1}} →
+  {ι : Type u_2} →
+    [inst : LinearOrder.{u_2} ι] →
+      [inst_1 : Fintype.{u_2} ι] →
+        (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι) →
+          CategoryTheory.Iso.{u_1, u_1 + 1}
+            (ArithCoh.CechRes.fy.{u_1}
+              (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2}))
+            (ArithCoh.CechRes.K.{u_1, u_2} O 0)
+'ArithCoh.CechRes.k0Iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.δ.{u_1, u_2,
+    u_3} : {C : Type u_3} →
+  [inst : CategoryTheory.Category.{u_2, u_3} C] →
+    [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C] →
+      (K : Nat → C) →
+        (d : (p : Nat) → Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p)) →
+          (dd :
+              ∀ (p : Nat),
+                Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0) →
+            [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C] →
+              (∀ (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.π.{u_2, u_3} K d dd p)) →
+                (p : Nat) →
+                  CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (ArithCoh.ExtRes.Z.{u_2, u_3} K d dd p)
+                    (ArithCoh.ExtRes.Z.{u_2, u_3} K d dd (HAdd.hAdd.{0, 0, 0} p 1)) 1
+'ArithCoh.ExtRes.δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.E.{u_1, u_2,
+    u_3} : {C : Type u_3} →
+  [inst : CategoryTheory.Category.{u_2, u_3} C] →
+    [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C] →
+      (K : Nat → C) →
+        (d : (p : Nat) → Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p)) →
+          (dd :
+              ∀ (p : Nat),
+                Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0) →
+            [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C] →
+              (∀ (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.π.{u_2, u_3} K d dd p)) →
+                (q : Nat) → CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (K 0) (ArithCoh.ExtRes.Z.{u_2, u_3} K d dd q) q
+'ArithCoh.ExtRes.E' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.Φ.{u_1, u_2,
+    u_3} : {C : Type u_3} →
+  [inst : CategoryTheory.Category.{u_2, u_3} C] →
+    [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C] →
+      (K : Nat → C) →
+        (d : (p : Nat) → Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p)) →
+          (dd :
+              ∀ (p : Nat),
+                Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0) →
+            [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C] →
+              (∀ (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.π.{u_2, u_3} K d dd p)) →
+                {F : C} →
+                  (q : Nat) →
+                    Quiver.Hom.{u_2, u_3} (ArithCoh.ExtRes.Z.{u_2, u_3} K d dd q) F →
+                      CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (K 0) F q
+'ArithCoh.ExtRes.Φ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.Φ_add.{u_1, u_2,
+    u_3} : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]
+  (K : Nat → C) (d : (p : Nat) → Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))
+  (dd : ∀ (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)
+  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]
+  (hepi : ∀ (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.π.{u_2, u_3} K d dd p)) {F : C} (q : Nat)
+  (φ φ' : Quiver.Hom.{u_2, u_3} (ArithCoh.ExtRes.Z.{u_2, u_3} K d dd q) F),
+  Eq.{u_1 + 1} (ArithCoh.ExtRes.Φ.{u_1, u_2, u_3} K d dd hepi q (HAdd.hAdd.{u_2, u_2, u_2} φ φ'))
+    (HAdd.hAdd.{u_1, u_1, u_1} (ArithCoh.ExtRes.Φ.{u_1, u_2, u_3} K d dd hepi q φ)
+      (ArithCoh.ExtRes.Φ.{u_1, u_2, u_3} K d dd hepi q φ'))
+'ArithCoh.ExtRes.Φ_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.Φ_comp.{u_1, u_2,
+    u_3} : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]
+  (K : Nat → C) (d : (p : Nat) → Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))
+  (dd : ∀ (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)
+  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]
+  (hepi : ∀ (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.π.{u_2, u_3} K d dd p)) {F : C} (q : Nat)
+  (φ : Quiver.Hom.{u_2, u_3} (ArithCoh.ExtRes.Z.{u_2, u_3} K d dd q) F) {G : C} (f : Quiver.Hom.{u_2, u_3} F G),
+  Eq.{u_1 + 1} (ArithCoh.ExtRes.Φ.{u_1, u_2, u_3} K d dd hepi q (CategoryTheory.CategoryStruct.comp.{u_2, u_3} φ f))
+    (CategoryTheory.Abelian.Ext.comp.{u_1, u_2, u_3} (ArithCoh.ExtRes.Φ.{u_1, u_2, u_3} K d dd hepi q φ)
+      (CategoryTheory.Abelian.Ext.mk₀.{u_1, u_2, u_3} f) (add_zero.{0} q))
+'ArithCoh.ExtRes.Φ_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.Φ_succ.{u_1, u_2,
+    u_3} : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]
+  (K : Nat → C) (d : (p : Nat) → Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))
+  (dd : ∀ (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)
+  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]
+  (hepi : ∀ (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.π.{u_2, u_3} K d dd p)) {F : C} (m : Nat)
+  (φ : Quiver.Hom.{u_2, u_3} (ArithCoh.ExtRes.Z.{u_2, u_3} K d dd (HAdd.hAdd.{0, 0, 0} m 1)) F),
+  Eq.{u_1 + 1} (ArithCoh.ExtRes.Φ.{u_1, u_2, u_3} K d dd hepi (HAdd.hAdd.{0, 0, 0} m 1) φ)
+    (CategoryTheory.Abelian.Ext.comp.{u_1, u_2, u_3} (ArithCoh.ExtRes.E.{u_1, u_2, u_3} K d dd hepi m)
+      (CategoryTheory.Abelian.Ext.comp.{u_1, u_2, u_3} (ArithCoh.ExtRes.δ.{u_1, u_2, u_3} K d dd hepi m)
+        (CategoryTheory.Abelian.Ext.mk₀.{u_1, u_2, u_3} φ) (add_zero.{0} 1))
+      rfl.{1})
+'ArithCoh.ExtRes.Φ_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.lift.{u_1,
+    u_2} : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] →
+    [inst_1 : CategoryTheory.Abelian.{u_1, u_2} C] →
+      (K : Nat → C) →
+        (d : (p : Nat) → Quiver.Hom.{u_1, u_2} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p)) →
+          (dd :
+              ∀ (p : Nat),
+                Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0) →
+            (∀ (p : Nat), CategoryTheory.Epi.{u_1, u_2} (ArithCoh.ExtRes.π.{u_1, u_2} K d dd p)) →
+              {F : C} →
+                (m : Nat) →
+                  (c : Quiver.Hom.{u_1, u_2} (K (HAdd.hAdd.{0, 0, 0} m 1)) F) →
+                    Eq.{u_1 + 1}
+                        (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (ArithCoh.ExtRes.ι.{u_1, u_2} K d dd m) c) 0 →
+                      Quiver.Hom.{u_1, u_2} (ArithCoh.ExtRes.Z.{u_1, u_2} K d dd m) F
+'ArithCoh.ExtRes.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.π_lift.{u_1,
+    u_2} : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C] [inst_1 : CategoryTheory.Abelian.{u_1, u_2} C]
+  (K : Nat → C) (d : (p : Nat) → Quiver.Hom.{u_1, u_2} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))
+  (dd : ∀ (p : Nat), Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)
+  (hepi : ∀ (p : Nat), CategoryTheory.Epi.{u_1, u_2} (ArithCoh.ExtRes.π.{u_1, u_2} K d dd p)) {F : C} (m : Nat)
+  (c : Quiver.Hom.{u_1, u_2} (K (HAdd.hAdd.{0, 0, 0} m 1)) F)
+  (hc : Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (ArithCoh.ExtRes.ι.{u_1, u_2} K d dd m) c) 0),
+  Eq.{u_1 + 1}
+    (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (ArithCoh.ExtRes.π.{u_1, u_2} K d dd m)
+      (ArithCoh.ExtRes.lift.{u_1, u_2} K d dd hepi m c hc))
+    c
+'ArithCoh.ExtRes.π_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.ι_comp_eq_zero.{u_1,
+    u_2} : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C] [inst_1 : CategoryTheory.Abelian.{u_1, u_2} C]
+  (K : Nat → C) (d : (p : Nat) → Quiver.Hom.{u_1, u_2} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))
+  (dd :
+    ∀ (p : Nat), Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0),
+  (∀ (p : Nat), CategoryTheory.Epi.{u_1, u_2} (ArithCoh.ExtRes.π.{u_1, u_2} K d dd p)) →
+    ∀ {F : C} (m : Nat) (c : Quiver.Hom.{u_1, u_2} (K (HAdd.hAdd.{0, 0, 0} m 2)) F),
+      Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (d (HAdd.hAdd.{0, 0, 0} m 2)) c) 0 →
+        Eq.{u_1 + 1}
+          (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (ArithCoh.ExtRes.ι.{u_1, u_2} K d dd (HAdd.hAdd.{0, 0, 0} m 1))
+            c)
+          0
+'ArithCoh.ExtRes.ι_comp_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.extMap.{u_1, u_2,
+    u_3} : {C : Type u_3} →
+  [inst : CategoryTheory.Category.{u_2, u_3} C] →
+    [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C] →
+      (K : Nat → C) →
+        (d : (p : Nat) → Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p)) →
+          (dd :
+              ∀ (p : Nat),
+                Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0) →
+            [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C] →
+              (∀ (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.π.{u_2, u_3} K d dd p)) →
+                {F : C} →
+                  (m : Nat) →
+                    (c : Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} m 2)) F) →
+                      Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} m 2)) c) 0 →
+                        CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (K 0) F (HAdd.hAdd.{0, 0, 0} m 1)
+'ArithCoh.ExtRes.extMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.lift_unique.{u_1,
+    u_2} : ∀ {C : Type u_2} [inst : CategoryTheory.Category.{u_1, u_2} C] [inst_1 : CategoryTheory.Abelian.{u_1, u_2} C]
+  (K : Nat → C) (d : (p : Nat) → Quiver.Hom.{u_1, u_2} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))
+  (dd : ∀ (p : Nat), Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)
+  (hepi : ∀ (p : Nat), CategoryTheory.Epi.{u_1, u_2} (ArithCoh.ExtRes.π.{u_1, u_2} K d dd p)) {F : C} (m : Nat)
+  (c : Quiver.Hom.{u_1, u_2} (K (HAdd.hAdd.{0, 0, 0} m 1)) F)
+  (hc : Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (ArithCoh.ExtRes.ι.{u_1, u_2} K d dd m) c) 0)
+  (φ : Quiver.Hom.{u_1, u_2} (ArithCoh.ExtRes.Z.{u_1, u_2} K d dd m) F),
+  Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_2} (ArithCoh.ExtRes.π.{u_1, u_2} K d dd m) φ) c →
+    Eq.{u_1 + 1} (ArithCoh.ExtRes.lift.{u_1, u_2} K d dd hepi m c hc) φ
+'ArithCoh.ExtRes.lift_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.extMap_add.{u_1, u_2,
+    u_3} : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]
+  (K : Nat → C) (d : (p : Nat) → Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))
+  (dd : ∀ (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)
+  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]
+  (hepi : ∀ (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.π.{u_2, u_3} K d dd p)) {F : C} (m : Nat)
+  (c c' : Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} m 2)) F)
+  (hc : Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} m 2)) c) 0)
+  (hc' : Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} m 2)) c') 0),
+  Eq.{u_1 + 1}
+    (ArithCoh.ExtRes.extMap.{u_1, u_2, u_3} K d dd hepi m (HAdd.hAdd.{u_2, u_2, u_2} c c')
+      (ArithCoh.ExtRes.extMap_add._proof_1.{u_2, u_3} K d m c c' hc hc'))
+    (HAdd.hAdd.{u_1, u_1, u_1} (ArithCoh.ExtRes.extMap.{u_1, u_2, u_3} K d dd hepi m c hc)
+      (ArithCoh.ExtRes.extMap.{u_1, u_2, u_3} K d dd hepi m c' hc'))
+'ArithCoh.ExtRes.extMap_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.extMap_comp.{u_1, u_2,
+    u_3} : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]
+  (K : Nat → C) (d : (p : Nat) → Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))
+  (dd : ∀ (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)
+  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]
+  (hepi : ∀ (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.π.{u_2, u_3} K d dd p)) {F : C} (m : Nat)
+  (c : Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} m 2)) F)
+  (hc : Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} m 2)) c) 0) {G : C}
+  (f : Quiver.Hom.{u_2, u_3} F G),
+  Eq.{u_1 + 1}
+    (ArithCoh.ExtRes.extMap.{u_1, u_2, u_3} K d dd hepi m (CategoryTheory.CategoryStruct.comp.{u_2, u_3} c f)
+      (ArithCoh.ExtRes.extMap_comp._proof_1.{u_2, u_3} K d m c hc f))
+    (CategoryTheory.Abelian.Ext.comp.{u_1, u_2, u_3} (ArithCoh.ExtRes.extMap.{u_1, u_2, u_3} K d dd hepi m c hc)
+      (CategoryTheory.Abelian.Ext.mk₀.{u_1, u_2, u_3} f) (add_zero.{0} (HAdd.hAdd.{0, 0, 0} m 1)))
+'ArithCoh.ExtRes.extMap_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechRes.dK_comp_eq_zero.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι] [inst_1 : Fintype.{u_2} ι]
+  (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι) {F : ArithCoh.CechRes.Sh.{u_1} X} (m : Nat)
+  (g : Quiver.Hom.{u_1, u_1 + 1} (ArithCoh.CechRes.K.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2)) F),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+      ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O))
+        (ArithCoh.CechRes.toCoch.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2) g))
+      0 →
+    Eq.{u_1 + 1}
+      (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1} (ArithCoh.CechRes.dK.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2)) g)
+      0
+'ArithCoh.CechRes.dK_comp_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechRes.cechClassHom.{u_1,
+    u_2} : {X : TopCat.{u_1}} →
+  {ι : Type u_2} →
+    [inst : LinearOrder.{u_2} ι] →
+      [inst_1 : Fintype.{u_2} ι] →
+        (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι) →
+          [CategoryTheory.EnoughInjectives.{u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)] →
+            [inst_3 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)] →
+              LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2})
+                  (⨆ i, ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O (Singleton.singleton.{u_2, u_2} i)) →
+                {F : ArithCoh.CechRes.Sh.{u_1} X} →
+                  (m : Nat) →
+                    (g : Quiver.Hom.{u_1, u_1 + 1} (ArithCoh.CechRes.K.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2)) F) →
+                      Eq.{u_1 + 1}
+                          (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1}
+                            (ArithCoh.CechRes.dK.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2)) g)
+                          0 →
+                        ↑(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} F (HAdd.hAdd.{0, 0, 0} m 1)
+                            (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2}))
+'ArithCoh.CechRes.cechClassHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechRes.cechClass.{u_1,
+    u_2} : {X : TopCat.{u_1}} →
+  {ι : Type u_2} →
+    [inst : LinearOrder.{u_2} ι] →
+      [Fintype.{u_2} ι] →
+        (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι) →
+          [CategoryTheory.EnoughInjectives.{u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)] →
+            [inst_3 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)] →
+              LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2})
+                  (⨆ i, ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O (Singleton.singleton.{u_2, u_2} i)) →
+                {F : ArithCoh.CechRes.Sh.{u_1} X} →
+                  (m : Nat) →
+                    (c : ArithCoh.CechSys.System.Cochain.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) →
+                      ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)
+                          (HAdd.hAdd.{0, 0, 0} m 2) c →
+                        Eq.{max (u_1 + 1) (u_2 + 1)}
+                            ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) c) 0 →
+                          ↑(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} F (HAdd.hAdd.{0, 0, 0} m 1)
+                              (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2}))
+'ArithCoh.CechRes.cechClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechRes.cechClass_toCoch.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι] [inst_1 : Fintype.{u_2} ι]
+  (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι)
+  [inst_2 : CategoryTheory.EnoughInjectives.{u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)]
+  [inst_3 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)]
+  (hcov :
+    LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2})
+      (⨆ i, ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O (Singleton.singleton.{u_2, u_2} i)))
+  {F : ArithCoh.CechRes.Sh.{u_1} X} (m : Nat)
+  (g : Quiver.Hom.{u_1, u_1 + 1} (ArithCoh.CechRes.K.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2)) F)
+  (hc :
+    ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) (HAdd.hAdd.{0, 0, 0} m 2)
+      (ArithCoh.CechRes.toCoch.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2) g))
+  (hdc :
+    Eq.{max (u_1 + 1) (u_2 + 1)}
+      ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O))
+        (ArithCoh.CechRes.toCoch.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2) g))
+      0),
+  Eq.{u_1 + 1}
+    (ArithCoh.CechRes.cechClass.{u_1, u_2} O hcov m (ArithCoh.CechRes.toCoch.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} m 2) g)
+      hc hdc)
+    (ArithCoh.CechRes.cechClassHom.{u_1, u_2} O hcov m g (ArithCoh.CechRes.dK_comp_eq_zero.{u_1, u_2} O m g hdc))
+'ArithCoh.CechRes.cechClass_toCoch' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.shift_bijective.{u_1, u_2,
+    u_3} : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]
+  (K : Nat → C) (d : (p : Nat) → Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))
+  (dd : ∀ (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)
+  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]
+  (hepi : ∀ (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.π.{u_2, u_3} K d dd p)) {F : C},
+  (∀ (p j : Nat),
+      LT.lt.{0} 0 j →
+        ∀ (x : CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) F j), Eq.{u_1 + 1} x 0) →
+    ∀ (p j n : Nat),
+      LT.lt.{0} 0 j →
+        ∀ (h : Eq.{1} (HAdd.hAdd.{0, 0, 0} 1 j) n),
+          Function.Bijective.{u_1 + 1, u_1 + 1} fun x =>
+            CategoryTheory.Abelian.Ext.comp.{u_1, u_2, u_3} (ArithCoh.ExtRes.δ.{u_1, u_2, u_3} K d dd hepi p) x h
+'ArithCoh.ExtRes.shift_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.E_comp_bijective.{u_1, u_2,
+    u_3} : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]
+  (K : Nat → C) (d : (p : Nat) → Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))
+  (dd : ∀ (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)
+  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]
+  (hepi : ∀ (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.π.{u_2, u_3} K d dd p)) {F : C},
+  (∀ (p j : Nat),
+      LT.lt.{0} 0 j →
+        ∀ (x : CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) F j), Eq.{u_1 + 1} x 0) →
+    ∀ (m j n : Nat),
+      LT.lt.{0} 0 j →
+        ∀ (h : Eq.{1} (HAdd.hAdd.{0, 0, 0} m j) n),
+          Function.Bijective.{u_1 + 1, u_1 + 1} fun x =>
+            CategoryTheory.Abelian.Ext.comp.{u_1, u_2, u_3} (ArithCoh.ExtRes.E.{u_1, u_2, u_3} K d dd hepi m) x h
+'ArithCoh.ExtRes.E_comp_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.extMap_surjective.{u_1, u_2,
+    u_3} : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]
+  (K : Nat → C) (d : (p : Nat) → Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))
+  (dd : ∀ (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)
+  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]
+  (hepi : ∀ (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.π.{u_2, u_3} K d dd p)) {F : C},
+  (∀ (p j : Nat),
+      LT.lt.{0} 0 j →
+        ∀ (x : CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) F j), Eq.{u_1 + 1} x 0) →
+    ∀ (m : Nat) (x : CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (K 0) F (HAdd.hAdd.{0, 0, 0} m 1)),
+      ∃ c,
+        ∃ (hc : Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} m 2)) c) 0),
+          Eq.{u_1 + 1} (ArithCoh.ExtRes.extMap.{u_1, u_2, u_3} K d dd hepi m c hc) x
+'ArithCoh.ExtRes.extMap_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ExtRes.extMap_eq_zero_iff.{u_1, u_2,
+    u_3} : ∀ {C : Type u_3} [inst : CategoryTheory.Category.{u_2, u_3} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_3} C]
+  (K : Nat → C) (d : (p : Nat) → Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) (K p))
+  (dd : ∀ (p : Nat), Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} p 1)) (d p)) 0)
+  [inst_2 : CategoryTheory.HasExt.{u_1, u_2, u_3} C]
+  (hepi : ∀ (p : Nat), CategoryTheory.Epi.{u_2, u_3} (ArithCoh.ExtRes.π.{u_2, u_3} K d dd p)) {F : C},
+  (∀ (p j : Nat),
+      LT.lt.{0} 0 j →
+        ∀ (x : CategoryTheory.Abelian.Ext.{u_1, u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} p 1)) F j), Eq.{u_1 + 1} x 0) →
+    ∀ (m : Nat) (c : Quiver.Hom.{u_2, u_3} (K (HAdd.hAdd.{0, 0, 0} m 2)) F)
+      (hc : Eq.{u_2 + 1} (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} m 2)) c) 0),
+      Iff (Eq.{u_1 + 1} (ArithCoh.ExtRes.extMap.{u_1, u_2, u_3} K d dd hepi m c hc) 0)
+        (∃ ψ, Eq.{u_2 + 1} c (CategoryTheory.CategoryStruct.comp.{u_2, u_3} (d (HAdd.hAdd.{0, 0, 0} m 1)) ψ))
+'ArithCoh.ExtRes.extMap_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechRes.mk₀_k0_comp_bijective.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι] [inst_1 : Fintype.{u_2} ι]
+  (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι)
+  [inst_2 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)] {F : ArithCoh.CechRes.Sh.{u_1} X}
+  (n : Nat),
+  Function.Bijective.{u_1 + 1, u_1 + 1} fun x =>
+    CategoryTheory.Abelian.Ext.comp.{u_1, u_1, u_1 + 1}
+      (CategoryTheory.Abelian.Ext.mk₀.{u_1, u_1, u_1 + 1}
+        (CategoryTheory.Iso.hom.{u_1, u_1 + 1} (ArithCoh.CechRes.k0Iso.{u_1, u_2} O)))
+      x (zero_add.{0} n)
+'ArithCoh.CechRes.mk₀_k0_comp_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechRes.ext_K_eq_zero.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι] [inst_1 : Fintype.{u_2} ι]
+  (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι)
+  [inst_2 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)] {F : ArithCoh.CechRes.Sh.{u_1} X},
+  (∀ (I : Finset.{u_2} ι),
+      Finset.Nonempty.{u_2} I →
+        ∀ (j : Nat),
+          LT.lt.{0} 0 j →
+            Subsingleton.{u_1 + 1}
+              ↑(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} F j (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O I))) →
+    ∀ (p j : Nat),
+      LT.lt.{0} 0 j →
+        ∀
+          (x :
+            CategoryTheory.Abelian.Ext.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.K.{u_1, u_2} O (HAdd.hAdd.{0, 0, 0} p 1)) F
+              j),
+          Eq.{u_1 + 1} x 0
+'ArithCoh.CechRes.ext_K_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechRes.cechClass_surjective.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι] [inst_1 : Fintype.{u_2} ι]
+  {O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι}
+  [inst_2 : CategoryTheory.EnoughInjectives.{u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)]
+  [inst_3 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)]
+  {hcov :
+    LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2})
+      (⨆ i, ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O (Singleton.singleton.{u_2, u_2} i))}
+  {F : ArithCoh.CechRes.Sh.{u_1} X},
+  (∀ (I : Finset.{u_2} ι),
+      Finset.Nonempty.{u_2} I →
+        ∀ (j : Nat),
+          LT.lt.{0} 0 j →
+            Subsingleton.{u_1 + 1}
+              ↑(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} F j (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O I))) →
+    ∀ (m : Nat)
+      (x :
+        ↑(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} F (HAdd.hAdd.{0, 0, 0} m 1)
+            (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2}))),
+      ∃ c,
+        ∃ (hc :
+          ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) (HAdd.hAdd.{0, 0, 0} m 2)
+            c)
+          (hdc :
+          Eq.{max (u_1 + 1) (u_2 + 1)}
+            ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) c) 0),
+          Eq.{u_1 + 1} (ArithCoh.CechRes.cechClass.{u_1, u_2} O hcov m c hc hdc) x
+'ArithCoh.CechRes.cechClass_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechRes.cechClass_eq_zero_iff.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι] [inst_1 : Fintype.{u_2} ι]
+  {O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι}
+  [inst_2 : CategoryTheory.EnoughInjectives.{u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)]
+  [inst_3 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)]
+  {hcov :
+    LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2})
+      (⨆ i, ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O (Singleton.singleton.{u_2, u_2} i))}
+  {F : ArithCoh.CechRes.Sh.{u_1} X},
+  (∀ (I : Finset.{u_2} ι),
+      Finset.Nonempty.{u_2} I →
+        ∀ (j : Nat),
+          LT.lt.{0} 0 j →
+            Subsingleton.{u_1 + 1}
+              ↑(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} F j (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O I))) →
+    ∀ (m : Nat) (c : ArithCoh.CechSys.System.Cochain.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O))
+      (hc :
+        ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) (HAdd.hAdd.{0, 0, 0} m 2) c)
+      (hdc :
+        Eq.{max (u_1 + 1) (u_2 + 1)}
+          ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) c) 0),
+      Iff (Eq.{u_1 + 1} (ArithCoh.CechRes.cechClass.{u_1, u_2} O hcov m c hc hdc) 0)
+        (∃ b,
+          And
+            (ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)
+              (HAdd.hAdd.{0, 0, 0} m 1) b)
+            (Eq.{max (u_1 + 1) (u_2 + 1)}
+              ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) b) c))
+'ArithCoh.CechRes.cechClass_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ProjectiveFiniteness.projectiveCechClass : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N : Nat} →
+      (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) →
+        (m : Nat) →
+          (c :
+              ArithCoh.CechSys.System.Cochain.{0, 0, 0}
+                (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N))) →
+            ArithCoh.CechSys.System.Conc.{0, 0, 0}
+                (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N))
+                (HAdd.hAdd.{0, 0, 0} m 2) c →
+              Eq.{1}
+                  ((ArithCoh.CechSys.System.d.{0, 0, 0}
+                      (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N)))
+                    c)
+                  0 →
+                ↑(CategoryTheory.Sheaf.H'.{0, 0, 0} (ArithCoh.Curves.modAb.{0} F) (HAdd.hAdd.{0, 0, 0} m 1) Top.top.{0})
+'ArithCoh.ProjectiveFiniteness.projectiveCechClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ProjectiveFiniteness.projective_cechClass_surjective : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] (m : Nat)
+  (x : ↑(CategoryTheory.Sheaf.H'.{0, 0, 0} (ArithCoh.Curves.modAb.{0} F) (HAdd.hAdd.{0, 0, 0} m 1) Top.top.{0})),
+  ∃ c,
+    ∃ (hc :
+      ArithCoh.CechSys.System.Conc.{0, 0, 0}
+        (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N))
+        (HAdd.hAdd.{0, 0, 0} m 2) c)
+      (hdc :
+      Eq.{1}
+        ((ArithCoh.CechSys.System.d.{0, 0, 0}
+            (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N)))
+          c)
+        0),
+      Eq.{1} (ArithCoh.ProjectiveFiniteness.projectiveCechClass F m c hc hdc) x
+'ArithCoh.ProjectiveFiniteness.projective_cechClass_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.ProjectiveFiniteness.projective_cechClass_eq_zero_iff : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] (m : Nat)
+  (c :
+    ArithCoh.CechSys.System.Cochain.{0, 0, 0}
+      (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N)))
+  (hc :
+    ArithCoh.CechSys.System.Conc.{0, 0, 0}
+      (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N)) (HAdd.hAdd.{0, 0, 0} m 2)
+      c)
+  (hdc :
+    Eq.{1}
+      ((ArithCoh.CechSys.System.d.{0, 0, 0}
+          (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N)))
+        c)
+      0),
+  Iff (Eq.{1} (ArithCoh.ProjectiveFiniteness.projectiveCechClass F m c hc hdc) 0)
+    (∃ b,
+      And
+        (ArithCoh.CechSys.System.Conc.{0, 0, 0}
+          (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N))
+          (HAdd.hAdd.{0, 0, 0} m 1) b)
+        (Eq.{1}
+          ((ArithCoh.CechSys.System.d.{0, 0, 0}
+              (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N)))
+            b)
+          c))
+'ArithCoh.ProjectiveFiniteness.projective_cechClass_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.ProjectiveFiniteness.projective_Hsucc_subsingleton_of_exactAt : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] (m : Nat),
+  ArithCoh.CechSys.System.ExactAt.{0, 0, 0}
+      (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N))
+      (HAdd.hAdd.{0, 0, 0} m 1) →
+    Subsingleton.{1}
+      ↑(CategoryTheory.Sheaf.H'.{0, 0, 0} (ArithCoh.Curves.modAb.{0} F) (HAdd.hAdd.{0, 0, 0} m 1) Top.top.{0})
+'ArithCoh.ProjectiveFiniteness.projective_Hsucc_subsingleton_of_exactAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.ProjectiveFiniteness.projective_cochain_eq_zero_of_gt_card : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) {p : Nat},
+  LT.lt.{0} (HAdd.hAdd.{0, 0, 0} N 1) p →
+    ∀
+      (c :
+        ArithCoh.CechSys.System.Cochain.{0, 0, 0}
+          (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N))),
+      ArithCoh.CechSys.System.Conc.{0, 0, 0}
+          (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N)) p c →
+        Eq.{1} c 0
+'ArithCoh.ProjectiveFiniteness.projective_cochain_eq_zero_of_gt_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.ProjectiveFiniteness.projective_cech_exactAt_gt_dim : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) {q : Nat},
+  LT.lt.{0} N q →
+    ArithCoh.CechSys.System.ExactAt.{0, 0, 0}
+      (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.Curves.modAb.{0} F) (ArithCoh.PNCoh.pnSys R N)) q
+'ArithCoh.ProjectiveFiniteness.projective_cech_exactAt_gt_dim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.ProjectiveFiniteness.projective_Hq_subsingleton_gt_dim : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] {q : Nat},
+  LT.lt.{0} N q → Subsingleton.{1} ↑(CategoryTheory.Sheaf.H'.{0, 0, 0} (ArithCoh.Curves.modAb.{0} F) q Top.top.{0})
+'ArithCoh.ProjectiveFiniteness.projective_Hq_subsingleton_gt_dim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.ProjectiveFiniteness.canonical_HR_subsingleton_gt_dim : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] {q : Nat},
+  LT.lt.{0} N q → Subsingleton.{1} (ArithCoh.Curves.HR.{0} (ArithCoh.PNCoh.pnBase R N) F q)
+'ArithCoh.ProjectiveFiniteness.canonical_HR_subsingleton_gt_dim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

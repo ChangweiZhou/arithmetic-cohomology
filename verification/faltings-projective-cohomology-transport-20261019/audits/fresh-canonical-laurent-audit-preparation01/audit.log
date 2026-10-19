@@ -1,0 +1,411 @@
+@ArithCoh.PN.secAwayG.{u_1} : {R A : Type u_1} →
+  [inst : CommRing.{u_1} R] →
+    [inst_1 : CommRing.{u_1} A] →
+      [inst_2 : Algebra.{u_1, u_1} R A] →
+        (𝒜 : Nat → Submodule.{u_1, u_1} R A) →
+          [inst_3 : GradedAlgebra.{0, u_1, u_1} 𝒜] →
+            {f : A} →
+              {m : Nat} →
+                Membership.mem.{u_1, u_1} (𝒜 m) f →
+                  LT.lt.{0} 0 m →
+                    RingEquiv.{u_1, u_1}
+                      (↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+                          (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+                            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+                              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+                                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1}
+                                  (AlgebraicGeometry.Proj.{u_1, u_1} 𝒜)))))
+                          (Opposite.op.{u_1 + 1} (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} 𝒜 f))))
+                      (HomogeneousLocalization.Away.{0, u_1, u_1} 𝒜 f)
+'ArithCoh.PN.secAwayG' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.secAwayG_symm_apply.{u_1} : ∀ {R A : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_1} A]
+  [inst_2 : Algebra.{u_1, u_1} R A] (𝒜 : Nat → Submodule.{u_1, u_1} R A) [inst_3 : GradedAlgebra.{0, u_1, u_1} 𝒜]
+  {f : A} {m : Nat} (hf : Membership.mem.{u_1, u_1} (𝒜 m) f) (hm : LT.lt.{0} 0 m)
+  (a : HomogeneousLocalization.Away.{0, u_1, u_1} 𝒜 f),
+  Eq.{u_1 + 1} ((RingEquiv.symm.{u_1, u_1} (ArithCoh.PN.secAwayG.{u_1} 𝒜 hf hm)) a)
+    ((CommRingCat.Hom.hom.{u_1} (AlgebraicGeometry.Proj.awayToSection.{u_1, u_1} 𝒜 f)) a)
+'ArithCoh.PN.secAwayG_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.secAwayG_awayToSection.{u_1} : ∀ {R A : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_1} A]
+  [inst_2 : Algebra.{u_1, u_1} R A] (𝒜 : Nat → Submodule.{u_1, u_1} R A) [inst_3 : GradedAlgebra.{0, u_1, u_1} 𝒜]
+  {f : A} {m : Nat} (hf : Membership.mem.{u_1, u_1} (𝒜 m) f) (hm : LT.lt.{0} 0 m)
+  (a : HomogeneousLocalization.Away.{0, u_1, u_1} 𝒜 f),
+  Eq.{u_1 + 1}
+    ((ArithCoh.PN.secAwayG.{u_1} 𝒜 hf hm)
+      ((CommRingCat.Hom.hom.{u_1} (AlgebraicGeometry.Proj.awayToSection.{u_1, u_1} 𝒜 f)) a))
+    a
+'ArithCoh.PN.secAwayG_awayToSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.awayToSection_resO.{u_1} : ∀ {R A : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_1} A]
+  [inst_2 : Algebra.{u_1, u_1} R A] {𝒜 : Nat → Submodule.{u_1, u_1} R A} [inst_3 : GradedAlgebra.{0, u_1, u_1} 𝒜]
+  {f g x : A} {e : Nat} (hg : Membership.mem.{u_1, u_1} (𝒜 e) g) (hx : Eq.{u_1 + 1} x (HMul.hMul.{u_1, u_1, u_1} f g))
+  (a : HomogeneousLocalization.Away.{0, u_1, u_1} 𝒜 f)
+  (h : LE.le.{u_1} (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} 𝒜 x) (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} 𝒜 f)),
+  Eq.{u_1 + 1}
+    ((ArithCoh.Geom.resO.{u_1} h) ((CommRingCat.Hom.hom.{u_1} (AlgebraicGeometry.Proj.awayToSection.{u_1, u_1} 𝒜 f)) a))
+    ((CommRingCat.Hom.hom.{u_1} (AlgebraicGeometry.Proj.awayToSection.{u_1, u_1} 𝒜 x))
+      ((HomogeneousLocalization.awayMap.{0, u_1, u_1} 𝒜 hg hx) a))
+'ArithCoh.PN.awayToSection_resO' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.secToLoc.{u_1} : {R A : Type u_1} →
+  [inst : CommRing.{u_1} R] →
+    [inst_1 : CommRing.{u_1} A] →
+      [inst_2 : Algebra.{u_1, u_1} R A] →
+        {𝒜 : Nat → Submodule.{u_1, u_1} R A} →
+          [inst_3 : GradedAlgebra.{0, u_1, u_1} 𝒜] →
+            {f : A} →
+              {m : Nat} →
+                Membership.mem.{u_1, u_1} (𝒜 m) f →
+                  LT.lt.{0} 0 m →
+                    RingHom.{u_1, u_1}
+                      (↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+                          (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+                            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+                              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+                                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1}
+                                  (AlgebraicGeometry.Proj.{u_1, u_1} 𝒜)))))
+                          (Opposite.op.{u_1 + 1} (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} 𝒜 f))))
+                      (Localization.Away.{u_1} f)
+'ArithCoh.PN.secToLoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.secToLoc_apply.{u_1} : ∀ {R A : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_1} A]
+  [inst_2 : Algebra.{u_1, u_1} R A] {𝒜 : Nat → Submodule.{u_1, u_1} R A} [inst_3 : GradedAlgebra.{0, u_1, u_1} 𝒜]
+  {f : A} {m : Nat} (hf : Membership.mem.{u_1, u_1} (𝒜 m) f) (hm : LT.lt.{0} 0 m)
+  (s :
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+        (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} (AlgebraicGeometry.Proj.{u_1, u_1} 𝒜)))))
+        (Opposite.op.{u_1 + 1} (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} 𝒜 f)))),
+  Eq.{u_1 + 1} ((ArithCoh.PN.secToLoc.{u_1} hf hm) s)
+    (HomogeneousLocalization.val.{0, u_1, u_1} ((ArithCoh.PN.secAwayG.{u_1} 𝒜 hf hm) s))
+'ArithCoh.PN.secToLoc_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.secToLoc_injective.{u_1} : ∀ {R A : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_1} A]
+  [inst_2 : Algebra.{u_1, u_1} R A] {𝒜 : Nat → Submodule.{u_1, u_1} R A} [inst_3 : GradedAlgebra.{0, u_1, u_1} 𝒜]
+  {f : A} {m : Nat} (hf : Membership.mem.{u_1, u_1} (𝒜 m) f) (hm : LT.lt.{0} 0 m),
+  Function.Injective.{u_1 + 1, u_1 + 1} ⇑(ArithCoh.PN.secToLoc.{u_1} hf hm)
+'ArithCoh.PN.secToLoc_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.secToLoc_awayToSection.{u_1} : ∀ {R A : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_1} A]
+  [inst_2 : Algebra.{u_1, u_1} R A] {𝒜 : Nat → Submodule.{u_1, u_1} R A} [inst_3 : GradedAlgebra.{0, u_1, u_1} 𝒜]
+  {f : A} {m : Nat} (hf : Membership.mem.{u_1, u_1} (𝒜 m) f) (hm : LT.lt.{0} 0 m)
+  (a : HomogeneousLocalization.Away.{0, u_1, u_1} 𝒜 f),
+  Eq.{u_1 + 1}
+    ((ArithCoh.PN.secToLoc.{u_1} hf hm)
+      ((CommRingCat.Hom.hom.{u_1} (AlgebraicGeometry.Proj.awayToSection.{u_1, u_1} 𝒜 f)) a))
+    (HomogeneousLocalization.val.{0, u_1, u_1} a)
+'ArithCoh.PN.secToLoc_awayToSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.secToLoc_congr.{u_1} : ∀ {R A : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_1} A]
+  [inst_2 : Algebra.{u_1, u_1} R A] {𝒜 : Nat → Submodule.{u_1, u_1} R A} [inst_3 : GradedAlgebra.{0, u_1, u_1} 𝒜]
+  {f : A} {m m' : Nat} (hf : Membership.mem.{u_1, u_1} (𝒜 m) f) (hm : LT.lt.{0} 0 m)
+  (hf' : Membership.mem.{u_1, u_1} (𝒜 m') f) (hm' : LT.lt.{0} 0 m')
+  (s :
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+        (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} (AlgebraicGeometry.Proj.{u_1, u_1} 𝒜)))))
+        (Opposite.op.{u_1 + 1} (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} 𝒜 f)))),
+  Eq.{u_1 + 1} ((ArithCoh.PN.secToLoc.{u_1} hf hm) s) ((ArithCoh.PN.secToLoc.{u_1} hf' hm') s)
+'ArithCoh.PN.secToLoc_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.secToLoc_resO.{u_1} : ∀ {R A : Type u_1} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_1} A]
+  [inst_2 : Algebra.{u_1, u_1} R A] {𝒜 : Nat → Submodule.{u_1, u_1} R A} [inst_3 : GradedAlgebra.{0, u_1, u_1} 𝒜]
+  {f g x : A} {m e : Nat} (hf : Membership.mem.{u_1, u_1} (𝒜 m) f) (hm : LT.lt.{0} 0 m)
+  (hg : Membership.mem.{u_1, u_1} (𝒜 e) g) (hx : Eq.{u_1 + 1} x (HMul.hMul.{u_1, u_1, u_1} f g))
+  (h : LE.le.{u_1} (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} 𝒜 x) (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} 𝒜 f))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+        (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} (AlgebraicGeometry.Proj.{u_1, u_1} 𝒜)))))
+        (Opposite.op.{u_1 + 1} (AlgebraicGeometry.Proj.basicOpen.{u_1, u_1} 𝒜 f)))),
+  Eq.{u_1 + 1}
+    ((ArithCoh.PN.secToLoc.{u_1} (ArithCoh.PN.mul_mem_x.{u_1, u_1} hf hg hx) (ArithCoh.PN.secToLoc_resO._proof_2 hm))
+      ((ArithCoh.Geom.resO.{u_1} h) s))
+    ((ArithCoh.PN.locMap.{u_1} (Exists.intro.{u_1 + 1} g hx)) ((ArithCoh.PN.secToLoc.{u_1} hf hm) s))
+'ArithCoh.PN.secToLoc_resO' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Projective.twistCoord : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N : Nat} →
+      (n : Int) →
+        (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) →
+          {W : AlgebraicGeometry.Scheme.Opens.{0} (ArithCoh.Projective.space R N)} →
+            LE.le.{0} W (ArithCoh.Projective.stdOpen R N i) →
+              LinearEquiv.{0, 0, 0, 0}
+                (RingHom.id.{0}
+                  ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                      (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                        (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                          (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                            (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} (ArithCoh.Projective.space R N)))))
+                      (Opposite.op.{1} W)))
+                ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                    (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+                    (Opposite.op.{1} W))
+                ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                    (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                      (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                        (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                          (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} (ArithCoh.Projective.space R N)))))
+                    (Opposite.op.{1} W))
+'ArithCoh.Projective.twistCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Projective.twistRes : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N : Nat} →
+      (n : Int) →
+        {W W' : AlgebraicGeometry.Scheme.Opens.{0} (ArithCoh.Projective.space R N)} →
+          LE.le.{0} W' W →
+            AddMonoidHom.{0, 0}
+              ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                  (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+                  (Opposite.op.{1} W))
+              ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                  (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+                  (Opposite.op.{1} W'))
+'ArithCoh.Projective.twistRes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Projective.twistCoord_res : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {W W' : AlgebraicGeometry.Scheme.Opens.{0} (ArithCoh.Projective.space R N)}
+  (hW : LE.le.{0} W (ArithCoh.Projective.stdOpen R N i)) (h : LE.le.{0} W' W)
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n)) (Opposite.op.{1} W))),
+  Eq.{1} ((ArithCoh.Projective.twistCoord n i (LE.le.trans.{0} h hW)) ((ArithCoh.Projective.twistRes n h) s))
+    ((ArithCoh.Geom.resO.{0} h) ((ArithCoh.Projective.twistCoord n i hW) s))
+'ArithCoh.Projective.twistCoord_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Projective.away_smul_def : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R)
+  (z : HomogeneousLocalization.Away.{0, 0, 0} (ArithCoh.Projective.grading R N) f)
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+        (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)))),
+  Eq.{1} (HSMul.hSMul.{0, 0, 0} z s)
+    (HSMul.hSMul.{0, 0, 0}
+      ((CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Proj.awayToSection.{0, 0} (ArithCoh.Projective.grading R N) f)) z) s)
+'ArithCoh.Projective.away_smul_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Projective.basicOpen_le_std : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {f g : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R},
+  Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g) →
+    LE.le.{0} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)
+      (ArithCoh.Projective.stdOpen R N i)
+'ArithCoh.Projective.basicOpen_le_std' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Projective.frameN : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N : Nat} →
+      Int →
+        (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) →
+          {f g : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} →
+            Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g) → Units.{0} (Localization.Away.{0} f)
+'ArithCoh.Projective.frameN' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Projective.sectionEquiv : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N : Nat} →
+      (n : Int) →
+        (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) →
+          {f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} →
+            {d : Nat} →
+              (hf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) f) →
+                (hd : LT.lt.{0} 0 d) →
+                  {g : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} →
+                    Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} d 1)) g →
+                      Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g) →
+                        LinearEquiv.{0, 0, 0, 0}
+                          (RingHom.id.{0} (HomogeneousLocalization.Away.{0, 0, 0} (ArithCoh.Projective.grading R N) f))
+                          ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                              (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+                              (Opposite.op.{1}
+                                (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)))
+                          ↥(ArithCoh.PN.AwayDeg.{0, 0} hf hd n)
+'ArithCoh.Projective.sectionEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Projective.sectionEquiv_val : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {d : Nat}
+  (hf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) f) (hd : LT.lt.{0} 0 d)
+  {g : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}
+  (hg : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} d 1)) g)
+  (hfg : Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+        (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)))),
+  Eq.{1} (↑((ArithCoh.Projective.sectionEquiv n i hf hd hg hfg) s))
+    (HMul.hMul.{0, 0, 0}
+      ((ArithCoh.PN.secToLoc.{0} hf hd)
+        ((ArithCoh.Projective.twistCoord n i (ArithCoh.Projective.basicOpen_le_std i hfg)) s))
+      ↑(ArithCoh.Projective.frameN n i hfg))
+'ArithCoh.Projective.sectionEquiv_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Projective.frameN_eq_coordinatePower : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {f g : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}
+  (hfg : Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g)),
+  Eq.{1} (ArithCoh.Projective.frameN n i hfg) (ArithCoh.ProjectiveTwists.coordinatePowerAtProduct.{0} hfg n)
+'ArithCoh.Projective.frameN_eq_coordinatePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Projective.sectionEquiv_val_eq_canonical : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {d : Nat}
+  (hf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) f) (hd : LT.lt.{0} 0 d)
+  {g : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}
+  (hg : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} d 1)) g)
+  (hfg : Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+        (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)))),
+  Eq.{1} ↑((ArithCoh.Projective.sectionEquiv n i hf hd hg hfg) s)
+    ↑((ArithCoh.Projective.PNTwist_productSections R N n i hg hfg) s)
+'ArithCoh.Projective.sectionEquiv_val_eq_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Projective.sectionEquiv_indep : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {d : Nat}
+  (hf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) f) (hd : LT.lt.{0} 0 d)
+  {g : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}
+  (hg : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} d 1)) g)
+  (hfg : Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g)) (j : Fin (HAdd.hAdd.{0, 0, 0} N 1))
+  {g' : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}
+  (hg' : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} d 1)) g')
+  (hfg' : Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn j) g'))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+        (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)))),
+  Eq.{1} ((ArithCoh.Projective.sectionEquiv n i hf hd hg hfg) s)
+    ((ArithCoh.Projective.sectionEquiv n j hf hd hg' hfg') s)
+'ArithCoh.Projective.sectionEquiv_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Projective.sectionEquiv_res_val : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {d : Nat}
+  (hf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) f) (hd : LT.lt.{0} 0 d)
+  {g : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}
+  (hg : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} d 1)) g)
+  (hfg : Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g)) {e : Nat}
+  {h f' : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}
+  (hh : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N e) h) (hf' : Eq.{1} f' (HMul.hMul.{0, 0, 0} f h))
+  (j : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {g₂ : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}
+  (hg₂ : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} d e) 1)) g₂)
+  (hfg₂ : Eq.{1} f' (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn j) g₂))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+        (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)))),
+  Eq.{1}
+    (↑((ArithCoh.Projective.sectionEquiv n j (ArithCoh.PN.mul_mem_x.{0, 0} hf hh hf')
+          (ArithCoh.Projective.sectionEquiv_res_val._proof_2 hd) hg₂ hfg₂)
+        ((ArithCoh.Projective.twistRes n
+            (AlgebraicGeometry.Proj.basicOpen_mono.{0, 0} (ArithCoh.Projective.grading R N) f f'
+              (Exists.intro.{1} h hf')))
+          s)))
+    ((ArithCoh.PN.locMap.{0} (Exists.intro.{1} h hf')) ↑((ArithCoh.Projective.sectionEquiv n i hf hd hg hfg) s))
+'ArithCoh.Projective.sectionEquiv_res_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNCoh.LR : (R : Type) → [CommRing.{0} R] → Nat → Type
+'ArithCoh.PNCoh.LR' depends on axioms: [propext, Quot.sound]
+ArithCoh.PNCoh.expHom : (N : Nat) →
+  AddMonoidHom.{0, 0} (Finsupp.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) Nat) (Fin (HAdd.hAdd.{0, 0, 0} N 1) → Int)
+'ArithCoh.PNCoh.expHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.expHom_apply : ∀ {N : Nat} (e : Finsupp.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) Nat)
+  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)), Eq.{1} ((ArithCoh.PNCoh.expHom N) e i) ↑(e i)
+'ArithCoh.PNCoh.expHom_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.expHom_injective : ∀ {N : Nat}, Function.Injective.{1, 1} ⇑(ArithCoh.PNCoh.expHom N)
+'ArithCoh.PNCoh.expHom_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNCoh.polyToL : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (N : Nat) → RingHom.{0, 0} (MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R) (ArithCoh.PNCoh.LR R N)
+'ArithCoh.PNCoh.polyToL' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.polyToL_apply : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (p : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R),
+  Eq.{1} ((ArithCoh.PNCoh.polyToL R N) p) (Finsupp.mapDomain.{0, 0, 0} (⇑(ArithCoh.PNCoh.expHom N)) p)
+'ArithCoh.PNCoh.polyToL_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.polyToL_injective : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat},
+  Function.Injective.{1, 1} ⇑(ArithCoh.PNCoh.polyToL R N)
+'ArithCoh.PNCoh.polyToL_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.polyToL_monomial : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (e : Finsupp.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) Nat) (r : R),
+  Eq.{1} ((ArithCoh.PNCoh.polyToL R N) ((MvPolynomial.monomial.{0, 0} e) r))
+    (AddMonoidAlgebra.single.{0, 0} ((ArithCoh.PNCoh.expHom N) e) r)
+'ArithCoh.PNCoh.polyToL_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.polyToL_C : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (r : R),
+  Eq.{1} ((ArithCoh.PNCoh.polyToL R N) (MvPolynomial.C.{0, 0} r)) (AddMonoidAlgebra.single.{0, 0} 0 r)
+'ArithCoh.PNCoh.polyToL_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ind : {N : Nat} → Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) → Fin (HAdd.hAdd.{0, 0, 0} N 1) → Int
+'ArithCoh.PNCoh.ind' depends on axioms: [propext, Quot.sound]
+@ArithCoh.PNCoh.polyToL_Xprod : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))),
+  Eq.{1} ((ArithCoh.PNCoh.polyToL R N) (ArithCoh.PNCoh.Xprod R N I))
+    (AddMonoidAlgebra.single.{0, 0} (ArithCoh.PNCoh.ind I) 1)
+'ArithCoh.PNCoh.polyToL_Xprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.single_ind_mul_neg : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (g : Fin (HAdd.hAdd.{0, 0, 0} N 1) → Int),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (AddMonoidAlgebra.single.{0, 0} g 1) (AddMonoidAlgebra.single.{0, 0} (Neg.neg.{0} g) 1)) 1
+'ArithCoh.PNCoh.single_ind_mul_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.isUnit_polyToL_Xprod : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))),
+  IsUnit.{0} ((ArithCoh.PNCoh.polyToL R N) (ArithCoh.PNCoh.Xprod R N I))
+'ArithCoh.PNCoh.isUnit_polyToL_Xprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ell : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N : Nat} →
+      (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))) →
+        RingHom.{0, 0} (Localization.Away.{0} (ArithCoh.PNCoh.Xprod R N I)) (ArithCoh.PNCoh.LR R N)
+'ArithCoh.PNCoh.ell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ell_algebraMap : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))) (a : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R),
+  Eq.{1}
+    ((ArithCoh.PNCoh.ell I)
+      ((algebraMap.{0, 0} (MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R)
+          (Localization.Away.{0} (ArithCoh.PNCoh.Xprod R N I)))
+        a))
+    ((ArithCoh.PNCoh.polyToL R N) a)
+'ArithCoh.PNCoh.ell_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.single_ind_pow : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))) (k : Nat),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (AddMonoidAlgebra.single.{0, 0} (ArithCoh.PNCoh.ind I) 1) k)
+    (AddMonoidAlgebra.single.{0, 0} (HSMul.hSMul.{0, 0, 0} (↑k) (ArithCoh.PNCoh.ind I)) 1)
+'ArithCoh.PNCoh.single_ind_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ell_mk_mul : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))) (a : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R)
+  (k : Nat),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0}
+      ((ArithCoh.PNCoh.ell I) (Localization.mk.{0} a (ArithCoh.PN.powSub.{0} (ArithCoh.PNCoh.Xprod R N I) k)))
+      (AddMonoidAlgebra.single.{0, 0} (HSMul.hSMul.{0, 0, 0} (↑k) (ArithCoh.PNCoh.ind I)) 1))
+    ((ArithCoh.PNCoh.polyToL R N) a)
+'ArithCoh.PNCoh.ell_mk_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ell_mk : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)))
+  (a : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R) (k : Nat),
+  Eq.{1} ((ArithCoh.PNCoh.ell I) (Localization.mk.{0} a (ArithCoh.PN.powSub.{0} (ArithCoh.PNCoh.Xprod R N I) k)))
+    (HMul.hMul.{0, 0, 0} ((ArithCoh.PNCoh.polyToL R N) a)
+      (AddMonoidAlgebra.single.{0, 0} (Neg.neg.{0} (HSMul.hSMul.{0, 0, 0} (↑k) (ArithCoh.PNCoh.ind I))) 1))
+'ArithCoh.PNCoh.ell_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ell_locMap : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  {I J : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))}
+  (hdvd : Dvd.dvd.{0} (ArithCoh.PNCoh.Xprod R N I) (ArithCoh.PNCoh.Xprod R N J))
+  (y : Localization.Away.{0} (ArithCoh.PNCoh.Xprod R N I)),
+  Eq.{1} ((ArithCoh.PNCoh.ell J) ((ArithCoh.PN.locMap.{0} hdvd) y)) ((ArithCoh.PNCoh.ell I) y)
+'ArithCoh.PNCoh.ell_locMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ell_injective : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))), Function.Injective.{1, 1} ⇑(ArithCoh.PNCoh.ell I)
+'ArithCoh.PNCoh.ell_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.sum_ind : ∀ {N : Nat} (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))),
+  Eq.{1} (∑ j, ArithCoh.PNCoh.ind I j) ↑(Finset.card.{0} I)
+'ArithCoh.PNCoh.sum_ind' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.sum_expHom : ∀ {N : Nat} (e : Finsupp.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) Nat),
+  Eq.{1} (∑ j, (ArithCoh.PNCoh.expHom N) e j) ↑(Finsupp.degree.{0, 0} e)
+'ArithCoh.PNCoh.sum_expHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.adm_ell : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} (hI : Finset.Nonempty.{0} I) {n : Int}
+  (y : Localization.Away.{0} (ArithCoh.PNCoh.Xprod R N I)),
+  Membership.mem.{0, 0} (ArithCoh.PN.AwayDeg.{0, 0} (ArithCoh.PNCoh.Xprod_mem I) (Iff.mpr Finset.card_pos.{0} hI) n) y →
+    ArithCoh.Laurent.Adm.{0, 0} n I ((ArithCoh.PNCoh.ell I) y)
+'ArithCoh.PNCoh.adm_ell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.single_mem_image : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} (hI : Finset.Nonempty.{0} I) {n : Int}
+  (x : Fin (HAdd.hAdd.{0, 0, 0} N 1) → Int),
+  And (Eq.{1} (∑ j, x j) n) (HasSubset.Subset.{0} (ArithCoh.Laurent.neg.{0} x) I) →
+    ∀ (r : R),
+      ∃ y,
+        And
+          (Membership.mem.{0, 0}
+            (ArithCoh.PN.AwayDeg.{0, 0} (ArithCoh.PNCoh.Xprod_mem I) (Iff.mpr Finset.card_pos.{0} hI) n) y)
+          (Eq.{1} ((ArithCoh.PNCoh.ell I) y) (AddMonoidAlgebra.single.{0, 0} x r))
+'ArithCoh.PNCoh.single_mem_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.exists_ell_of_adm : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} (hI : Finset.Nonempty.{0} I) {n : Int}
+  (p : ArithCoh.Laurent.L.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R),
+  ArithCoh.Laurent.Adm.{0, 0} n I p →
+    ∃ y,
+      And
+        (Membership.mem.{0, 0}
+          (ArithCoh.PN.AwayDeg.{0, 0} (ArithCoh.PNCoh.Xprod_mem I) (Iff.mpr Finset.card_pos.{0} hI) n) y)
+        (Eq.{1} ((ArithCoh.PNCoh.ell I) y) p)
+'ArithCoh.PNCoh.exists_ell_of_adm' depends on axioms: [propext, Classical.choice, Quot.sound]

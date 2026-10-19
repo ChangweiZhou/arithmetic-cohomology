@@ -1,0 +1,60 @@
+{
+  "status": "ADAPTED_INJECTIVE_CECH_EXACT_FULL_TYPE_STANDARD_AXIOM_AUDIT_PASSED_PENDING_REVIEW",
+  "source": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/adapted-injective-cech-exact-audit01/InjectiveCechExactAudit.lean",
+    "sha256": "76c66bf4848407987336e876ce3c6b35779828306c765db86b994ff17607a8d1",
+    "bytes": 433
+  },
+  "terminal": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/adapted-injective-cech-exact-audit01/run01/TERMINAL_RECEIPT.json",
+    "sha256": "946c73e5855c4b3a7a9c7f8193c282b322a1d2ce23a48c692c376109ddcc69ec",
+    "bytes": 1558
+  },
+  "log": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/adapted-injective-cech-exact-audit01/run01/audit.log",
+    "sha256": "ca2761aa50daf5277f8b152604778d0e3217508a8139c860ba1d683d9b0d6891",
+    "bytes": 1108
+  },
+  "reports": [
+    {
+      "declaration": "ArithCoh.SheafCech.flasque_exactAt",
+      "full_type": "@ArithCoh.SheafCech.flasque_exactAt.{u_1,\n    u_2} : \u2200 {X : TopCat.{u_1}} {\u03b9 : Type u_2} [inst : LinearOrder.{u_2} \u03b9]\n  (F : CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} \u2191X) AddCommGrpCat.{u_1})\n  [Fintype.{u_2} \u03b9],\n  ArithCoh.SheafCech.Flasque.{u_1} F \u2192\n    \u2200 (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9) (q : Nat),\n      ArithCoh.CechSys.System.ExactAt.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.SheafCech.injective_exactAt",
+      "full_type": "@ArithCoh.SheafCech.injective_exactAt.{u_1,\n    u_2} : \u2200 {X : TopCat.{u_1}} {\u03b9 : Type u_2} [inst : LinearOrder.{u_2} \u03b9]\n  (F : CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} \u2191X) AddCommGrpCat.{u_1})\n  [Fintype.{u_2} \u03b9] [CategoryTheory.Injective.{u_1, u_1 + 1} F] (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9)\n  (q : Nat), ArithCoh.CechSys.System.ExactAt.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  ],
+  "artifact_facets": {
+    ".olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/adapted-injective-cech-exact-audit01/run01/InjectiveCechExactAudit.olean",
+      "sha256": "c6f4444efcc7a6641ca234dd53825d0beeeab5292da527ea7dea234335ad2624",
+      "bytes": 37984
+    }
+  },
+  "input_plan": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/adapted-injective-cech-exact-audit01/AUDIT_PLAN.json",
+    "sha256": "596da01ec56d6929dfdf714637737a0fcf9ef2329c2c3f8f0a5ace1369718142",
+    "bytes": 56055
+  },
+  "driver": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/adapted-injective-cech-exact-audit01/run_audit_once.py",
+    "sha256": "8bcb9a27e4ae4f1fb250edd8ad5104913b690a00699f3aab563bc9f7644a452c",
+    "bytes": 5198
+  },
+  "validation_passed": true,
+  "failure": null,
+  "no_canonical_source_artifact_or_manifest_changed": true
+}

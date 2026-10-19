@@ -1,0 +1,411 @@
+@ArithCoh.PNCoh.twistTrivialOn : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N : Nat} →
+      (n : Int) →
+        (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) →
+          {U : AlgebraicGeometry.Scheme.Opens.{0} (ArithCoh.Projective.space R N)} →
+            LE.le.{0} U (ArithCoh.Projective.stdOpen R N i) →
+              ArithCoh.Curves.ModuleTrivialOn.{0} (ArithCoh.Projective.PNTwist R N n) U
+'ArithCoh.PNCoh.twistTrivialOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.PNTwist_localizesOn : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))},
+  Finset.Nonempty.{0} I →
+    ArithCoh.Projective.LocalizesOn.{0} (ArithCoh.Projective.PNTwist R N n) (ArithCoh.PNCoh.stdInter R N I)
+'ArithCoh.PNCoh.PNTwist_localizesOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.PNTwist_Hq_stdInter_subsingleton : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))},
+  Finset.Nonempty.{0} I →
+    ∀ (q : Nat),
+      LT.lt.{0} 0 q →
+        Subsingleton.{1}
+          ↑(CategoryTheory.Sheaf.H'.{0, 0, 0} (ArithCoh.Curves.modAb.{0} (ArithCoh.Projective.PNTwist R N n)) q
+              (ArithCoh.PNCoh.stdInter R N I))
+'ArithCoh.PNCoh.PNTwist_Hq_stdInter_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNCoh.twistAbN : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (N : Nat) →
+      Int →
+        CategoryTheory.Sheaf.{0, 0, 0, 1}
+          (Opens.grothendieckTopology.{0}
+            ↑(AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0}
+                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} (ArithCoh.Projective.space R N))))
+          AddCommGrpCat.{0}
+'ArithCoh.PNCoh.twistAbN' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.pn_acyclic : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))),
+  Finset.Nonempty.{0} I →
+    ∀ (j : Nat),
+      LT.lt.{0} 0 j →
+        Subsingleton.{1}
+          ↑(CategoryTheory.Sheaf.H'.{0, 0, 0} (ArithCoh.PNCoh.twistAbN R N n) j
+              (ArithCoh.SheafCech.OpenSys.O.{0, 0} (ArithCoh.PNCoh.pnSys R N) I))
+'ArithCoh.PNCoh.pn_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.pnCechClass : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N : Nat} →
+      (n : Int) →
+        (m : Nat) →
+          (c :
+              ArithCoh.CechSys.System.Cochain.{0, 0, 0}
+                (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N))) →
+            ArithCoh.CechSys.System.Conc.{0, 0, 0}
+                (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N))
+                (HAdd.hAdd.{0, 0, 0} m 2) c →
+              Eq.{1}
+                  ((ArithCoh.CechSys.System.d.{0, 0, 0}
+                      (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N)))
+                    c)
+                  0 →
+                ↑(CategoryTheory.Sheaf.H'.{0, 0, 0} (ArithCoh.PNCoh.twistAbN R N n) (HAdd.hAdd.{0, 0, 0} m 1)
+                    Top.top.{0})
+'ArithCoh.PNCoh.pnCechClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.pn_cechClass_surjective : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int) (m : Nat)
+  (x : ↑(CategoryTheory.Sheaf.H'.{0, 0, 0} (ArithCoh.PNCoh.twistAbN R N n) (HAdd.hAdd.{0, 0, 0} m 1) Top.top.{0})),
+  ∃ c,
+    ∃ (hc :
+      ArithCoh.CechSys.System.Conc.{0, 0, 0}
+        (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N))
+        (HAdd.hAdd.{0, 0, 0} m 2) c)
+      (hdc :
+      Eq.{1}
+        ((ArithCoh.CechSys.System.d.{0, 0, 0}
+            (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N)))
+          c)
+        0),
+      Eq.{1} (ArithCoh.PNCoh.pnCechClass n m c hc hdc) x
+'ArithCoh.PNCoh.pn_cechClass_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.pn_cechClass_eq_zero_iff : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int) (m : Nat)
+  (c :
+    ArithCoh.CechSys.System.Cochain.{0, 0, 0}
+      (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N)))
+  (hc :
+    ArithCoh.CechSys.System.Conc.{0, 0, 0}
+      (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N))
+      (HAdd.hAdd.{0, 0, 0} m 2) c)
+  (hdc :
+    Eq.{1}
+      ((ArithCoh.CechSys.System.d.{0, 0, 0}
+          (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N)))
+        c)
+      0),
+  Iff (Eq.{1} (ArithCoh.PNCoh.pnCechClass n m c hc hdc) 0)
+    (∃ b,
+      And
+        (ArithCoh.CechSys.System.Conc.{0, 0, 0}
+          (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N))
+          (HAdd.hAdd.{0, 0, 0} m 1) b)
+        (Eq.{1}
+          ((ArithCoh.CechSys.System.d.{0, 0, 0}
+              (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N)))
+            b)
+          c))
+'ArithCoh.PNCoh.pn_cechClass_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.pn_Hsucc_subsingleton_of_exactAt : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int) (m : Nat),
+  ArithCoh.CechSys.System.ExactAt.{0, 0, 0}
+      (ArithCoh.SheafCech.sys.{0, 0} (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N))
+      (HAdd.hAdd.{0, 0, 0} m 1) →
+    Subsingleton.{1}
+      ↑(CategoryTheory.Sheaf.H'.{0, 0, 0} (ArithCoh.PNCoh.twistAbN R N n) (HAdd.hAdd.{0, 0, 0} m 1) Top.top.{0})
+'ArithCoh.PNCoh.pn_Hsucc_subsingleton_of_exactAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNCoh.bo : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (N : Nat) →
+      Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) → AlgebraicGeometry.Scheme.Opens.{0} (ArithCoh.Projective.space R N)
+'ArithCoh.PNCoh.bo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.Xprod_eq_mul : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} {i : Fin (HAdd.hAdd.{0, 0, 0} N 1)},
+  Membership.mem.{0, 0} I i →
+    Eq.{1} (ArithCoh.PNCoh.Xprod R N I)
+      (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) (ArithCoh.PNCoh.Xprod R N (Finset.erase.{0} I i)))
+'ArithCoh.PNCoh.Xprod_eq_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.Xprod_erase_mem : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} {i : Fin (HAdd.hAdd.{0, 0, 0} N 1)},
+  Membership.mem.{0, 0} I i →
+    Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} (Finset.card.{0} I) 1))
+      (ArithCoh.PNCoh.Xprod R N (Finset.erase.{0} I i))
+'ArithCoh.PNCoh.Xprod_erase_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.twistRes_twistRes : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  {W W' W'' : AlgebraicGeometry.Scheme.Opens.{0} (ArithCoh.Projective.space R N)} (h : LE.le.{0} W' W)
+  (h' : LE.le.{0} W'' W')
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n)) (Opposite.op.{1} W))),
+  Eq.{1} ((ArithCoh.Projective.twistRes n h') ((ArithCoh.Projective.twistRes n h) s))
+    ((ArithCoh.Projective.twistRes n (LE.le.trans.{0} h' h)) s)
+'ArithCoh.PNCoh.twistRes_twistRes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.twistRes_refl : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  {W : AlgebraicGeometry.Scheme.Opens.{0} (ArithCoh.Projective.space R N)} (h : LE.le.{0} W W)
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n)) (Opposite.op.{1} W))),
+  Eq.{1} ((ArithCoh.Projective.twistRes n h) s) s
+'ArithCoh.PNCoh.twistRes_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.sectionEquiv_val_congr : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  {f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {d d' : Nat}
+  (hf : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d) f) (hd : LT.lt.{0} 0 d)
+  (hf' : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N d') f) (hd' : LT.lt.{0} 0 d')
+  (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)) {g g' : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R}
+  (hg : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} d 1)) g)
+  (hfg : Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g))
+  (hg' : Membership.mem.{0, 0} (ArithCoh.Projective.grading R N (HSub.hSub.{0, 0, 0} d' 1)) g')
+  (hfg' : Eq.{1} f (HMul.hMul.{0, 0, 0} (ArithCoh.Projective.Xn i) g'))
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+        (Opposite.op.{1} (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f)))),
+  Eq.{1} ↑((ArithCoh.Projective.sectionEquiv n i hf hd hg hfg) s)
+    ↑((ArithCoh.Projective.sectionEquiv n i hf' hd' hg' hfg') s)
+'ArithCoh.PNCoh.sectionEquiv_val_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.secDeg : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N : Nat} →
+      (n : Int) →
+        {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} →
+          (hI : Finset.Nonempty.{0} I) →
+            AddMonoidHom.{0, 0}
+              ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                  (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+                  (Opposite.op.{1} (ArithCoh.PNCoh.stdInter R N I)))
+              ↥(ArithCoh.PN.AwayDeg.{0, 0} (ArithCoh.PNCoh.Xprod_mem I) (Iff.mpr Finset.card_pos.{0} hI) n)
+'ArithCoh.PNCoh.secDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.Λ : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N : Nat} →
+      (n : Int) →
+        {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} →
+          Finset.Nonempty.{0} I →
+            AddMonoidHom.{0, 0}
+              (↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                  (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+                  (Opposite.op.{1} (ArithCoh.PNCoh.stdInter R N I))))
+              (ArithCoh.Laurent.L.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R)
+'ArithCoh.PNCoh.Λ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.Λ_apply : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} (hI : Finset.Nonempty.{0} I)
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+        (Opposite.op.{1} (ArithCoh.PNCoh.stdInter R N I)))),
+  Eq.{1} ((ArithCoh.PNCoh.Λ n hI) s)
+    ((ArithCoh.PNCoh.ell I)
+      ↑((ArithCoh.Projective.sectionEquiv n (Finset.min'.{0} I hI) (ArithCoh.PNCoh.Xprod_mem I)
+            (Iff.mpr Finset.card_pos.{0} hI) (ArithCoh.PNCoh.Xprod_erase_mem (Finset.min'_mem.{0} I hI))
+            (ArithCoh.PNCoh.Xprod_eq_mul (Finset.min'_mem.{0} I hI)))
+          ((ArithCoh.Projective.twistRes n (Eq.ge.{0} (ArithCoh.PNCoh.stdInter_eq_basicOpen I))) s)))
+'ArithCoh.PNCoh.Λ_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.Λ_res : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  {I J : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} (hI : Finset.Nonempty.{0} I) (hJ : Finset.Nonempty.{0} J),
+  HasSubset.Subset.{0} I J →
+    ∀ (h : LE.le.{0} (ArithCoh.PNCoh.stdInter R N J) (ArithCoh.PNCoh.stdInter R N I))
+      (s :
+        ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+            (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+            (Opposite.op.{1} (ArithCoh.PNCoh.stdInter R N I)))),
+      Eq.{1} ((ArithCoh.PNCoh.Λ n hJ) ((ArithCoh.Projective.twistRes n h) s)) ((ArithCoh.PNCoh.Λ n hI) s)
+'ArithCoh.PNCoh.Λ_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.Λ_injective : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} (hI : Finset.Nonempty.{0} I),
+  Function.Injective.{1, 1} ⇑(ArithCoh.PNCoh.Λ n hI)
+'ArithCoh.PNCoh.Λ_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.mem_range_Λ_iff : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} (hI : Finset.Nonempty.{0} I)
+  (p : ArithCoh.Laurent.L.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R),
+  Iff (∃ s, Eq.{1} ((ArithCoh.PNCoh.Λ n hI) s) p) (ArithCoh.Laurent.Adm.{0, 0} n I p)
+'ArithCoh.PNCoh.mem_range_Λ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNCoh.pnS : (R : Type) →
+  [CommRing.{0} R] → (N : Nat) → Int → ArithCoh.CechSys.System.{0, 0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) Int
+'ArithCoh.PNCoh.pnS' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.pnS_ρ : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  {I J : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} (h : HasSubset.Subset.{0} I J)
+  (s : ArithCoh.CechSys.System.M.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n) I),
+  Eq.{1} ((ArithCoh.CechSys.System.ρ.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n) h) s)
+    ((ArithCoh.Projective.twistRes n (ArithCoh.SheafCech.OpenSys.anti.{0, 0} (ArithCoh.PNCoh.pnSys R N) h)) s)
+'ArithCoh.PNCoh.pnS_ρ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ΛC : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N : Nat} →
+      (n : Int) →
+        ArithCoh.CechSys.System.Cochain.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n) →
+          ArithCoh.CechSys.System.Cochain.{0, 0, 0} (ArithCoh.Laurent.constSys.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R)
+'ArithCoh.PNCoh.ΛC' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ΛC_pos : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (c : ArithCoh.CechSys.System.Cochain.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n))
+  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} (hI : Finset.Nonempty.{0} I),
+  Eq.{1} (ArithCoh.PNCoh.ΛC n c I) ((ArithCoh.PNCoh.Λ n hI) (c I))
+'ArithCoh.PNCoh.ΛC_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ΛC_empty : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (c : ArithCoh.CechSys.System.Cochain.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n)),
+  Eq.{1} (ArithCoh.PNCoh.ΛC n c EmptyCollection.emptyCollection.{0}) 0
+'ArithCoh.PNCoh.ΛC_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ΛC_add : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (c c' : ArithCoh.CechSys.System.Cochain.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n)),
+  Eq.{1} (ArithCoh.PNCoh.ΛC n (HAdd.hAdd.{0, 0, 0} c c'))
+    (HAdd.hAdd.{0, 0, 0} (ArithCoh.PNCoh.ΛC n c) (ArithCoh.PNCoh.ΛC n c'))
+'ArithCoh.PNCoh.ΛC_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ΛC_sub : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (c c' : ArithCoh.CechSys.System.Cochain.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n)),
+  Eq.{1} (ArithCoh.PNCoh.ΛC n (HSub.hSub.{0, 0, 0} c c'))
+    (HSub.hSub.{0, 0, 0} (ArithCoh.PNCoh.ΛC n c) (ArithCoh.PNCoh.ΛC n c'))
+'ArithCoh.PNCoh.ΛC_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ΛC_zero : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int), Eq.{1} (ArithCoh.PNCoh.ΛC n 0) 0
+'ArithCoh.PNCoh.ΛC_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ΛC_d : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (c : ArithCoh.CechSys.System.Cochain.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n)),
+  Eq.{1} (c EmptyCollection.emptyCollection.{0}) 0 →
+    Eq.{1} (ArithCoh.PNCoh.ΛC n ((ArithCoh.CechSys.System.d.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n)) c))
+      ((ArithCoh.CechSys.System.d.{0, 0, 0} (ArithCoh.Laurent.constSys.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R))
+        (ArithCoh.PNCoh.ΛC n c))
+'ArithCoh.PNCoh.ΛC_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ΛC_adm : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (c : ArithCoh.CechSys.System.Cochain.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n)),
+  ArithCoh.Laurent.AdmC.{0, 0} n (ArithCoh.PNCoh.ΛC n c)
+'ArithCoh.PNCoh.ΛC_adm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ΛC_eq_zero_iff : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (c : ArithCoh.CechSys.System.Cochain.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n))
+  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))},
+  Finset.Nonempty.{0} I → Iff (Eq.{1} (ArithCoh.PNCoh.ΛC n c I) 0) (Eq.{1} (c I) 0)
+'ArithCoh.PNCoh.ΛC_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ΛC_injective : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  {c c' : ArithCoh.CechSys.System.Cochain.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n)},
+  Eq.{1} (c EmptyCollection.emptyCollection.{0}) 0 →
+    Eq.{1} (c' EmptyCollection.emptyCollection.{0}) 0 →
+      Eq.{1} (ArithCoh.PNCoh.ΛC n c) (ArithCoh.PNCoh.ΛC n c') → Eq.{1} c c'
+'ArithCoh.PNCoh.ΛC_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ΛC_surjective : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (p : ArithCoh.CechSys.System.Cochain.{0, 0, 0} (ArithCoh.Laurent.constSys.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R)),
+  ArithCoh.Laurent.AdmC.{0, 0} n p →
+    Eq.{1} (p EmptyCollection.emptyCollection.{0}) 0 →
+      ∃ c, And (Eq.{1} (c EmptyCollection.emptyCollection.{0}) 0) (Eq.{1} (ArithCoh.PNCoh.ΛC n c) p)
+'ArithCoh.PNCoh.ΛC_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.ΛC_conc : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int) {k : Nat}
+  {c : ArithCoh.CechSys.System.Cochain.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n)},
+  ArithCoh.CechSys.System.Conc.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n) k c →
+    ArithCoh.CechSys.System.Conc.{0, 0, 0} (ArithCoh.Laurent.constSys.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R) k
+      (ArithCoh.PNCoh.ΛC n c)
+'ArithCoh.PNCoh.ΛC_conc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.conc_of_ΛC : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int) {k : Nat}
+  {c : ArithCoh.CechSys.System.Cochain.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n)},
+  Eq.{1} (c EmptyCollection.emptyCollection.{0}) 0 →
+    ArithCoh.CechSys.System.Conc.{0, 0, 0} (ArithCoh.Laurent.constSys.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R) k
+        (ArithCoh.PNCoh.ΛC n c) →
+      ArithCoh.CechSys.System.Conc.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n) k c
+'ArithCoh.PNCoh.conc_of_ΛC' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.d_empty : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  (c : ArithCoh.CechSys.System.Cochain.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n)),
+  Eq.{1} ((ArithCoh.CechSys.System.d.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n)) c EmptyCollection.emptyCollection.{0}) 0
+'ArithCoh.PNCoh.d_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.pn_exactAt_middle : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int) {q : Nat},
+  LT.lt.{0} 0 q → LT.lt.{0} q N → ArithCoh.CechSys.System.ExactAt.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n) q
+'ArithCoh.PNCoh.pn_exactAt_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.pn_top_coboundary_iff : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int),
+  LT.lt.{0} 0 N →
+    ∀ (c : ArithCoh.CechSys.System.Cochain.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n)),
+      ArithCoh.CechSys.System.Conc.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n) (HAdd.hAdd.{0, 0, 0} N 1) c →
+        Iff (Eq.{1} (ArithCoh.Laurent.negPart.{0, 0} (ArithCoh.PNCoh.ΛC n c Finset.univ.{0})) 0)
+          (∃ b,
+            And (ArithCoh.CechSys.System.Conc.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n) N b)
+              (Eq.{1} ((ArithCoh.CechSys.System.d.{0, 0, 0} (ArithCoh.PNCoh.pnS R N n)) b) c))
+'ArithCoh.PNCoh.pn_top_coboundary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNCoh.constZeroN : (R : Type) →
+  [inst : CommRing.{0} R] → (N : Nat) → RingHom.{0, 0} R ↥(ArithCoh.Projective.grading R N 0)
+'ArithCoh.PNCoh.constZeroN' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.cstN : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N : Nat} →
+      (f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R) →
+        RingHom.{0, 0} R (HomogeneousLocalization.Away.{0, 0, 0} (ArithCoh.Projective.grading R N) f)
+'ArithCoh.PNCoh.cstN' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.val_cstN : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  (f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R) (r : R),
+  Eq.{1} (HomogeneousLocalization.val.{0, 0, 0} ((ArithCoh.PNCoh.cstN f) r))
+    ((algebraMap.{0, 0} (MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R) (Localization.Away.{0} f))
+      (MvPolynomial.C.{0, 0} r))
+'ArithCoh.PNCoh.val_cstN' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.basicOpen_ι_pnStruct : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  {f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {m : Nat},
+  Membership.mem.{0, 0} (ArithCoh.Projective.grading R N m) f →
+    LT.lt.{0} 0 m →
+      Eq.{1}
+        (CategoryTheory.CategoryStruct.comp.{0, 1}
+          (AlgebraicGeometry.Scheme.Opens.ι.{0}
+            (AlgebraicGeometry.Proj.basicOpen.{0, 0} (ArithCoh.Projective.grading R N) f))
+          (ArithCoh.PNCoh.pnStruct R N))
+        (CategoryTheory.CategoryStruct.comp.{0, 1}
+          (AlgebraicGeometry.Proj.basicOpenToSpec.{0, 0} (ArithCoh.Projective.grading R N) f)
+          (AlgebraicGeometry.Spec.map.{0} (CommRingCat.ofHom.{0} (ArithCoh.PNCoh.cstN f))))
+'ArithCoh.PNCoh.basicOpen_ι_pnStruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.res_baseHom_pnStruct : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  {f : MvPolynomial.{0, 0} (Fin (HAdd.hAdd.{0, 0, 0} N 1)) R} {m : Nat},
+  Membership.mem.{0, 0} (ArithCoh.Projective.grading R N m) f →
+    LT.lt.{0} 0 m →
+      ∀ (r : R),
+        Eq.{1} ((ArithCoh.Geom.resO.{0} le_top.{0}) ((ArithCoh.Curves.baseHom.{0} (ArithCoh.PNCoh.pnStruct R N)) r))
+          ((CommRingCat.Hom.hom.{0} (AlgebraicGeometry.Proj.awayToSection.{0, 0} (ArithCoh.Projective.grading R N) f))
+            ((ArithCoh.PNCoh.cstN f) r))
+'ArithCoh.PNCoh.res_baseHom_pnStruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.single_zero_mul : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (r : R) (x : ArithCoh.PNCoh.LR R N),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (AddMonoidAlgebra.single.{0, 0} 0 r) x) (HSMul.hSMul.{0, 0, 0} r x)
+'ArithCoh.PNCoh.single_zero_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PNCoh.Λ_baseAct : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat} (n : Int)
+  {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} N 1))} (hI : Finset.Nonempty.{0} I) (r : R)
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R N n))
+        (Opposite.op.{1} (ArithCoh.PNCoh.stdInter R N I)))),
+  Eq.{1}
+    ((ArithCoh.PNCoh.Λ n hI)
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (CategoryTheory.NatTrans.app.{0, 0, 0, 1}
+            (CategoryTheory.Sheaf.Hom.val.{0, 0, 0, 1}
+              (ArithCoh.Curves.baseAct.{0} (ArithCoh.PNCoh.pnBase R N) (ArithCoh.Projective.PNTwist R N n) r))
+            (Opposite.op.{1} (ArithCoh.PNCoh.stdInter R N I))))
+        s))
+    (HSMul.hSMul.{0, 0, 0} r ((ArithCoh.PNCoh.Λ n hI) s))
+'ArithCoh.PNCoh.Λ_baseAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechRes.cechClass_add.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι] [inst_1 : Fintype.{u_2} ι]
+  {O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι}
+  [inst_2 : CategoryTheory.EnoughInjectives.{u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)]
+  [inst_3 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)]
+  {hcov :
+    LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2})
+      (⨆ i, ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O (Singleton.singleton.{u_2, u_2} i))}
+  {F : ArithCoh.CechRes.Sh.{u_1} X} (m : Nat)
+  (c c' : ArithCoh.CechSys.System.Cochain.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O))
+  (hc : ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) (HAdd.hAdd.{0, 0, 0} m 2) c)
+  (hc' :
+    ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) (HAdd.hAdd.{0, 0, 0} m 2) c')
+  (hdc :
+    Eq.{max (u_1 + 1) (u_2 + 1)} ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) c)
+      0)
+  (hdc' :
+    Eq.{max (u_1 + 1) (u_2 + 1)} ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) c')
+      0),
+  Eq.{u_1 + 1}
+    (ArithCoh.CechRes.cechClass.{u_1, u_2} O hcov m (HAdd.hAdd.{max u_1 u_2, max u_1 u_2, max u_1 u_2} c c')
+      (ArithCoh.CechSys.System.Conc.add.{u_2, u_1, 0} hc hc')
+      (ArithCoh.CechRes.cechClass_add._proof_1.{u_1, u_2} c c' hdc hdc'))
+    (HAdd.hAdd.{u_1, u_1, u_1} (ArithCoh.CechRes.cechClass.{u_1, u_2} O hcov m c hc hdc)
+      (ArithCoh.CechRes.cechClass.{u_1, u_2} O hcov m c' hc' hdc'))
+'ArithCoh.CechRes.cechClass_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.CechRes.cechClass_map.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι] [inst_1 : Fintype.{u_2} ι]
+  {O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι}
+  [inst_2 : CategoryTheory.EnoughInjectives.{u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)]
+  [inst_3 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (ArithCoh.CechRes.Sh.{u_1} X)]
+  {hcov :
+    LE.le.{u_1} (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2})
+      (⨆ i, ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O (Singleton.singleton.{u_2, u_2} i))}
+  {F G : ArithCoh.CechRes.Sh.{u_1} X} (f : Quiver.Hom.{u_1, u_1 + 1} F G) (m : Nat)
+  (c : ArithCoh.CechSys.System.Cochain.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O))
+  (hc : ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) (HAdd.hAdd.{0, 0, 0} m 2) c)
+  (hdc :
+    Eq.{max (u_1 + 1) (u_2 + 1)} ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) c)
+      0),
+  Eq.{u_1 + 1}
+    (ArithCoh.CechRes.cechClass.{u_1, u_2} O hcov m (ArithCoh.SheafCech.mapCochain.{u_1, u_2} f O c)
+      (ArithCoh.SheafCech.Conc.mapCochain.{u_1, u_2} hc) (ArithCoh.CechRes.cechClass_map._proof_1.{u_1, u_2} f c hdc))
+    ((ArithCoh.SheafCoh.H'map.{u_1, u_1, u_1} f (HAdd.hAdd.{0, 0, 0} m 1)
+        (ArithCoh.SheafCech.OpenSys.O.{u_1, u_2} O EmptyCollection.emptyCollection.{u_2}))
+      (ArithCoh.CechRes.cechClass.{u_1, u_2} O hcov m c hc hdc))
+'ArithCoh.CechRes.cechClass_map' depends on axioms: [propext, Classical.choice, Quot.sound]

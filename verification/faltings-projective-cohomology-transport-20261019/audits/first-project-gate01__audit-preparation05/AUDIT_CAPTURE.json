@@ -1,0 +1,50 @@
+{
+  "status": "FULL_TYPE_STANDARD_AXIOM_AUDIT_PASSED_PENDING_INDEPENDENT_REVIEW",
+  "source": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/first-project-gate01/audit-preparation05/DimensionShiftCoreAudit02.lean",
+    "sha256": "ee05df79b659c045a636034d7983d74e7458f2d28ed78b042ca93b669739a540",
+    "bytes": 395
+  },
+  "terminal": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/first-project-gate01/audit-preparation05/run01/TERMINAL_RECEIPT.json",
+    "sha256": "924105cb02d36ffb15ab319824dce74427a56ed35666f09a9461c9e1bd84c56e",
+    "bytes": 1584
+  },
+  "log": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/first-project-gate01/audit-preparation05/run01/audit.log",
+    "sha256": "1222b033212401d15e3abaf7ef3f008fdadc9787f0c4351a4379f6e930d7a2c1",
+    "bytes": 1163
+  },
+  "full_type_output": "@ArithCoh.ProjectiveFiniteness.cohomology_finite_of_kernel_step.{u_1} : \u2200 {R : Type u_1} [inst : CommRing.{u_1} R]\n  [IsNoetherianRing.{u_1} R] {X : AlgebraicGeometry.Scheme.{u_1}}\n  (\u03c6 :\n    RingHom.{u_1, u_1} R\n      \u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}\n          (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}\n            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}\n              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}\n                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X))))\n          (Opposite.op.{u_1 + 1} Top.top.{u_1})))\n  {E F : AlgebraicGeometry.Scheme.Modules.{u_1} X} (f : Quiver.Hom.{u_1, u_1 + 1} E F)\n  [CategoryTheory.Epi.{u_1, u_1 + 1} f] (q : Nat) [Module.Finite.{u_1, u_1} R (ArithCoh.Curves.HR.{u_1} \u03c6 E q)]\n  [Module.Finite.{u_1, u_1} R\n      (ArithCoh.Curves.HR.{u_1} \u03c6 (CategoryTheory.Limits.kernel.{u_1, u_1 + 1} f) (HAdd.hAdd.{0, 0, 0} q 1))],\n  Module.Finite.{u_1, u_1} R (ArithCoh.Curves.HR.{u_1} \u03c6 F q)",
+  "axiom_reports": [
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.cohomology_finite_of_kernel_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  ],
+  "artifact_facets": {
+    ".olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/first-project-gate01/audit-preparation05/run01/DimensionShiftCoreAudit02.olean",
+      "sha256": "732ceff77f6609b4f67c5568a7222510a6d2887659e5e88fc87251f4868ea8e3",
+      "bytes": 38616
+    }
+  },
+  "input_plan": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/first-project-gate01/audit-preparation05/AUDIT_PLAN.json",
+    "sha256": "1e38708d530385409657007bbf18854ae0223b0ccf9a03acb5796ebc3c5b4962",
+    "bytes": 82001
+  },
+  "driver": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/first-project-gate01/audit-preparation05/run_audit_once.py",
+    "sha256": "39f2bf6fe8014f07d2f33ef4c40a96923388eaa92ab4b272f4399f5a561c29e7",
+    "bytes": 4862
+  },
+  "validation_passed": true,
+  "failure": null,
+  "no_canonical_source_artifact_or_manifest_changed": true
+}

@@ -1,0 +1,120 @@
+{
+  "status": "SECTION_EPIMORPHISM_FULL_TYPE_STANDARD_AXIOM_AUDIT_PASSED_PENDING_REVIEW",
+  "source": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/section-epimorphism-audit-preparation01/SectionEpimorphismDonorsAudit.lean",
+    "sha256": "fc09feec172e8e471ee1abb7c2c4cc38775004445abe376cf141a824475b9315",
+    "bytes": 1471
+  },
+  "terminal": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/section-epimorphism-audit-preparation01/run01/TERMINAL_RECEIPT.json",
+    "sha256": "56bb5883b03be207fce6184b7ac4589d5be05a392f0fcd3ba45231845b24a0d0",
+    "bytes": 1593
+  },
+  "log": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/section-epimorphism-audit-preparation01/run01/audit.log",
+    "sha256": "c2745deadd82bd77725ea505db5266442ba00cb043045d5acbaf70609358881e",
+    "bytes": 6900
+  },
+  "reports": [
+    {
+      "declaration": "ArithCoh.TwistGeneration.exists_common_twist_maps",
+      "full_type": "ArithCoh.TwistGeneration.exists_common_twist_maps : \u2200 (R : Type) [inst : CommRing.{0} R] (N : Nat)\n  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))\n  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] {A : Type} [Finite.{1} A] (chart : A \u2192 Fin (HAdd.hAdd.{0, 0, 0} N 1))\n  (s :\n    (a : A) \u2192\n      \u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} F)\n          (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N (chart a))))),\n  \u2203 m \u03c6,\n    \u2200 (a : A),\n      Eq.{1}\n        ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}\n            (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (\u03c6 a) (ArithCoh.Projective.standardOpen R N (chart a))))\n          ((LinearEquiv.symm.{0, 0, 0, 0}\n              (ArithCoh.Projective.twistChartSections R N (Neg.neg.{0} \u2191m) (chart a) le_rfl.{0}))\n            1))\n        (s a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.affine_epi_of_surjective_sections",
+      "full_type": "@ArithCoh.TwistGeneration.affine_epi_of_surjective_sections.{u_1} : \u2200 {R : CommRingCat.{u_1}}\n  {M N : AlgebraicGeometry.Scheme.Modules.{u_1} (AlgebraicGeometry.Spec.{u_1} R)}\n  [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} M] [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} N]\n  (f : Quiver.Hom.{u_1, u_1 + 1} M N),\n  Function.Surjective.{u_1 + 1, u_1 + 1}\n      \u21d1(CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}\n          (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1} AlgebraicGeometry.moduleSpec\u0393Functor.{u_1} f)) \u2192\n    CategoryTheory.Epi.{u_1, u_1 + 1} f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.epi_of_over_cover",
+      "full_type": "@ArithCoh.TwistGeneration.epi_of_over_cover.{u_1} : \u2200 {X : AlgebraicGeometry.Scheme.{u_1}}\n  {M N : AlgebraicGeometry.Scheme.Modules.{u_1} X} {I : Type u_1} (U : I \u2192 AlgebraicGeometry.Scheme.Opens.{u_1} X),\n  Eq.{u_1 + 1} (\u2a06 i, U i) Top.top.{u_1} \u2192\n    \u2200 (f : Quiver.Hom.{u_1, u_1 + 1} M N)\n      [\u2200 (i : I),\n          CategoryTheory.Epi.{u_1, u_1 + 1}\n            (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1}\n              (SheafOfModules.overFunctor.{u_1, u_1, u_1} (AlgebraicGeometry.Scheme.ringCatSheaf.{u_1} X) (U i)) f)],\n      CategoryTheory.Epi.{u_1, u_1 + 1} f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.epi_of_restrict_cover",
+      "full_type": "@ArithCoh.TwistGeneration.epi_of_restrict_cover.{u_1} : \u2200 {X : AlgebraicGeometry.Scheme.{u_1}}\n  {M N : AlgebraicGeometry.Scheme.Modules.{u_1} X} {I : Type u_1} (U : I \u2192 AlgebraicGeometry.Scheme.Opens.{u_1} X),\n  Eq.{u_1 + 1} (\u2a06 i, U i) Top.top.{u_1} \u2192\n    \u2200 (f : Quiver.Hom.{u_1, u_1 + 1} M N)\n      [\u2200 (i : I),\n          CategoryTheory.Epi.{u_1, u_1 + 1}\n            (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1}\n              (AlgebraicGeometry.Scheme.Modules.restrictFunctor.{u_1} (AlgebraicGeometry.Scheme.Opens.\u03b9.{u_1} (U i)))\n              f)],\n      CategoryTheory.Epi.{u_1, u_1 + 1} f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.restrictFunctor_faithful_of_isIso",
+      "full_type": "@ArithCoh.TwistGeneration.restrictFunctor_faithful_of_isIso.{u_1} : \u2200 {X Y : AlgebraicGeometry.Scheme.{u_1}}\n  (g : Quiver.Hom.{u_1, u_1 + 1} Y X) [inst : CategoryTheory.IsIso.{u_1, u_1 + 1} g],\n  CategoryTheory.Functor.Faithful.{u_1, u_1, u_1 + 1, u_1 + 1}\n    (AlgebraicGeometry.Scheme.Modules.restrictFunctor.{u_1} g)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.epi_restrict_of_affine_sections",
+      "full_type": "@ArithCoh.TwistGeneration.epi_restrict_of_affine_sections.{u_1} : \u2200 {X : AlgebraicGeometry.Scheme.{u_1}}\n  {M N : AlgebraicGeometry.Scheme.Modules.{u_1} X} [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} M]\n  [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} N] (f : Quiver.Hom.{u_1, u_1 + 1} M N)\n  (U : AlgebraicGeometry.Scheme.Opens.{u_1} X),\n  AlgebraicGeometry.IsAffineOpen.{u_1} U \u2192\n    Function.Surjective.{u_1 + 1, u_1 + 1}\n        \u21d1(CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}\n            (AlgebraicGeometry.Scheme.Modules.Hom.app.{u_1} f U)) \u2192\n      CategoryTheory.Epi.{u_1, u_1 + 1}\n        (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1}\n          (AlgebraicGeometry.Scheme.Modules.restrictFunctor.{u_1} (AlgebraicGeometry.Scheme.Opens.\u03b9.{u_1} U)) f)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.epi_of_affine_cover_sections",
+      "full_type": "@ArithCoh.TwistGeneration.epi_of_affine_cover_sections.{u_1} : \u2200 {X : AlgebraicGeometry.Scheme.{u_1}}\n  {M N : AlgebraicGeometry.Scheme.Modules.{u_1} X} [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} M]\n  [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} N] {I : Type u_1} (U : I \u2192 AlgebraicGeometry.Scheme.Opens.{u_1} X),\n  (\u2200 (i : I), AlgebraicGeometry.IsAffineOpen.{u_1} (U i)) \u2192\n    Eq.{u_1 + 1} (\u2a06 i, U i) Top.top.{u_1} \u2192\n      \u2200 (f : Quiver.Hom.{u_1, u_1 + 1} M N),\n        (\u2200 (i : I),\n            Function.Surjective.{u_1 + 1, u_1 + 1}\n              \u21d1(CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}\n                  (AlgebraicGeometry.Scheme.Modules.Hom.app.{u_1} f (U i)))) \u2192\n          CategoryTheory.Epi.{u_1, u_1 + 1} f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.twistSumDesc_app_surjective_of_span",
+      "full_type": "ArithCoh.TwistGeneration.twistSumDesc_app_surjective_of_span : \u2200 (R : Type) [inst : CommRing.{0} R] (N : Nat) {A : Type}\n  (n : A \u2192 Int) {F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)}\n  (f : (a : A) \u2192 Quiver.Hom.{0, 1} (ArithCoh.Projective.PNTwist R N (n a)) F) (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)),\n  Eq.{1}\n      (Submodule.span.{0, 0}\n        (\u2191(CategoryTheory.Functor.obj.{0, 0, 0, 1}\n            (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}\n              (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}\n                (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}\n                  (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} (ArithCoh.Projective.space R N)))))\n            (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N i))))\n        (Set.range.{0, 1} fun a =>\n          (CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}\n              (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (f a) (ArithCoh.Projective.standardOpen R N i)))\n            ((LinearEquiv.symm.{0, 0, 0, 0} (ArithCoh.Projective.twistChartSections R N (n a) i le_rfl.{0})) 1)))\n      Top.top.{0} \u2192\n    Function.Surjective.{1, 1}\n      \u21d1(CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}\n          (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (ArithCoh.TwistGeneration.twistSumDesc R N n f)\n            (ArithCoh.Projective.standardOpen R N i)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  ],
+  "artifact_facets": {
+    ".olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/section-epimorphism-audit-preparation01/run01/SectionEpimorphismDonorsAudit.olean",
+      "sha256": "2c60317f909efb310ca26a47e348f1faa3e21d8d22d7ed45394375ef8de7ca09",
+      "bytes": 38984
+    }
+  },
+  "input_plan": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/section-epimorphism-audit-preparation01/AUDIT_PLAN.json",
+    "sha256": "532e1f6ac447e328381ddc6a5d9db98044ef0f0ad502fb3f6ec5fc60b9cba492",
+    "bytes": 111465
+  },
+  "driver": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/section-epimorphism-audit-preparation01/run_audit_once.py",
+    "sha256": "dd91cf85fc636d9d9a9963b30e93159cc1af102710d4f4669cadf885cf651188",
+    "bytes": 5204
+  },
+  "validation_passed": true,
+  "failure": null,
+  "no_canonical_source_artifact_or_manifest_changed": true
+}

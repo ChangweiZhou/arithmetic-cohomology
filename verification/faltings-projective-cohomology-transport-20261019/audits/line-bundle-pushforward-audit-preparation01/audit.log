@@ -1,0 +1,234 @@
+@ArithCoh.Curves.ModuleTrivialOn.overIsoUnit.{u_1} : {X : AlgebraicGeometry.Scheme.{u_1}} →
+  {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} →
+    {U : AlgebraicGeometry.Scheme.Opens.{u_1} X} →
+      ArithCoh.Curves.ModuleTrivialOn.{u_1} L U →
+        CategoryTheory.Iso.{u_1, u_1 + 1} (SheafOfModules.over.{u_1, u_1, u_1, u_1} L U)
+          (SheafOfModules.unit.{u_1, u_1, u_1}
+            (CategoryTheory.Sheaf.over.{u_1, u_1, u_1 + 1, u_1} (AlgebraicGeometry.Scheme.ringCatSheaf.{u_1} X) U))
+'ArithCoh.Curves.ModuleTrivialOn.overIsoUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Curves.ModuleTrivialOn.restrict.{u_1} : {X : AlgebraicGeometry.Scheme.{u_1}} →
+  {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} →
+    {U : AlgebraicGeometry.Scheme.Opens.{u_1} X} →
+      {Y : AlgebraicGeometry.Scheme.{u_1}} →
+        (f : Quiver.Hom.{u_1, u_1 + 1} Y X) →
+          [inst : AlgebraicGeometry.IsOpenImmersion.{u_1} f] →
+            ArithCoh.Curves.ModuleTrivialOn.{u_1} L U →
+              ArithCoh.Curves.ModuleTrivialOn.{u_1} (AlgebraicGeometry.Scheme.Modules.restrict.{u_1} L f) (f ⁻¹ᵁ U)
+'ArithCoh.Curves.ModuleTrivialOn.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Curves.FiniteAffineCover.comapIso.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} →
+  ArithCoh.Curves.FiniteAffineCover.{u_1} X →
+    (f : Quiver.Hom.{u_1, u_1 + 1} Y X) →
+      [CategoryTheory.IsIso.{u_1, u_1 + 1} f] → ArithCoh.Curves.FiniteAffineCover.{u_1} Y
+'ArithCoh.Curves.FiniteAffineCover.comapIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Curves.FiniteAffineCover.atlasComapIso.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} →
+  {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} →
+    {𝔘 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} →
+      ArithCoh.Curves.LineBundleAtlas.{u_1} L 𝔘 →
+        (f : Quiver.Hom.{u_1, u_1 + 1} Y X) →
+          [inst : CategoryTheory.IsIso.{u_1, u_1 + 1} f] →
+            ArithCoh.Curves.LineBundleAtlas.{u_1} (AlgebraicGeometry.Scheme.Modules.restrict.{u_1} L f)
+              (ArithCoh.Curves.FiniteAffineCover.comapIso.{u_1} 𝔘 f)
+'ArithCoh.Curves.FiniteAffineCover.atlasComapIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Curves.FiniteAffineCover.onAffineOpen.{u_1} : {X : AlgebraicGeometry.Scheme.{u_1}} →
+  [AlgebraicGeometry.Scheme.IsSeparated.{u_1} X] →
+    ArithCoh.Curves.FiniteAffineCover.{u_1} X →
+      (U : AlgebraicGeometry.Scheme.Opens.{u_1} X) →
+        AlgebraicGeometry.IsAffineOpen.{u_1} U → ArithCoh.Curves.FiniteAffineCover.{u_1} ↑U
+'ArithCoh.Curves.FiniteAffineCover.onAffineOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Curves.FiniteAffineCover.atlasOnAffineOpen.{u_1} : {X : AlgebraicGeometry.Scheme.{u_1}} →
+  [inst : AlgebraicGeometry.Scheme.IsSeparated.{u_1} X] →
+    {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} →
+      {𝔘 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} →
+        ArithCoh.Curves.LineBundleAtlas.{u_1} L 𝔘 →
+          (U : AlgebraicGeometry.Scheme.Opens.{u_1} X) →
+            (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) →
+              ArithCoh.Curves.LineBundleAtlas.{u_1}
+                (AlgebraicGeometry.Scheme.Modules.restrict.{u_1} L (AlgebraicGeometry.Scheme.Opens.ι.{u_1} U))
+                (ArithCoh.Curves.FiniteAffineCover.onAffineOpen.{u_1} 𝔘 U hU)
+'ArithCoh.Curves.FiniteAffineCover.atlasOnAffineOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.lineBundleQuasicoherentData.{u_1} : {X : AlgebraicGeometry.Scheme.{u_1}} →
+  {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} →
+    {𝔘 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} →
+      ArithCoh.Curves.LineBundleAtlas.{u_1} L 𝔘 → SheafOfModules.QuasicoherentData.{u_1, u_1, u_1, u_1} L
+'ArithCoh.ClosedImmersion.lineBundleQuasicoherentData' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.lineBundle_isFinitePresentation.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} {𝔘 : ArithCoh.Curves.FiniteAffineCover.{u_1} X}
+  (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L 𝔘), SheafOfModules.IsFinitePresentation.{u_1, u_1, u_1} L
+'ArithCoh.ClosedImmersion.lineBundle_isFinitePresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.lineBundle_isQuasicoherent.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} {𝔘 : ArithCoh.Curves.FiniteAffineCover.{u_1} X}
+  (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L 𝔘), SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} L
+'ArithCoh.ClosedImmersion.lineBundle_isQuasicoherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LineBundlePushforwardAudit.lineBundleQuasicoherentDataFinite.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} {C : ArithCoh.Curves.FiniteAffineCover.{u_1} X}
+  (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L C),
+  SheafOfModules.QuasicoherentData.IsFinitePresentation.{u_1, u_1, u_1, u_1}
+    (ArithCoh.ClosedImmersion.lineBundleQuasicoherentData.{u_1} A)
+'LineBundlePushforwardAudit.lineBundleQuasicoherentDataFinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.ClosedImmersion.finite_sections_of_lineBundleAtlas.{u_1} : ∀ {R : CommRingCat.{u_1}}
+  {L : AlgebraicGeometry.Scheme.Modules.{u_1} (AlgebraicGeometry.Spec.{u_1} R)}
+  {𝔘 : ArithCoh.Curves.FiniteAffineCover.{u_1} (AlgebraicGeometry.Spec.{u_1} R)}
+  (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L 𝔘),
+  Module.Finite.{u_1, u_1} ↑R
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1} AlgebraicGeometry.moduleSpecΓFunctor.{u_1} L)
+'ArithCoh.ClosedImmersion.finite_sections_of_lineBundleAtlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.finitePresentation_sections_of_lineBundleAtlas.{u_1} : ∀ {R : CommRingCat.{u_1}}
+  {L : AlgebraicGeometry.Scheme.Modules.{u_1} (AlgebraicGeometry.Spec.{u_1} R)}
+  {𝔘 : ArithCoh.Curves.FiniteAffineCover.{u_1} (AlgebraicGeometry.Spec.{u_1} R)} [IsNoetherianRing.{u_1} ↑R]
+  (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L 𝔘),
+  Module.FinitePresentation.{u_1, u_1} ↑R
+    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1} AlgebraicGeometry.moduleSpecΓFunctor.{u_1} L)
+'ArithCoh.ClosedImmersion.finitePresentation_sections_of_lineBundleAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.ClosedImmersion.affineSourceSheaf.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} →
+  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) →
+    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] →
+      AlgebraicGeometry.Scheme.Modules.{u_1} X →
+        (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) →
+          AlgebraicGeometry.IsAffineOpen.{u_1} U →
+            AlgebraicGeometry.Scheme.Modules.{u_1} (AlgebraicGeometry.Spec.{u_1} Γ(X, i ⁻¹ᵁ U))
+'ArithCoh.ClosedImmersion.affineSourceSheaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.affineSourceModule.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} →
+  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) →
+    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] →
+      AlgebraicGeometry.Scheme.Modules.{u_1} X →
+        (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) →
+          AlgebraicGeometry.IsAffineOpen.{u_1} U → ModuleCat.{u_1, u_1} ↑Γ(X, i ⁻¹ᵁ U)
+'ArithCoh.ClosedImmersion.affineSourceModule' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.affineChartModule.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} →
+  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) →
+    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] →
+      AlgebraicGeometry.Scheme.Modules.{u_1} X →
+        (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) →
+          AlgebraicGeometry.IsAffineOpen.{u_1} U → ModuleCat.{u_1, u_1} ↑Γ(Y, U)
+'ArithCoh.ClosedImmersion.affineChartModule' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.affineSourceModuleSectionsIso.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} →
+  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) →
+    [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i] →
+      (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) →
+        (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) →
+          (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) →
+            CategoryTheory.Iso.{u_1, u_1 + 1}
+              (AddCommGrpCat.of.{u_1} ↑(ArithCoh.ClosedImmersion.affineSourceModule.{u_1} i L U hU)) Γ(L, i ⁻¹ᵁ U)
+'ArithCoh.ClosedImmersion.affineSourceModuleSectionsIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.affineSourceAtlas.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} →
+  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) →
+    [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i] →
+      (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) →
+        (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) →
+          (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) →
+            [inst_1 : AlgebraicGeometry.Scheme.IsSeparated.{u_1} X] →
+              {𝔘 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} →
+                ArithCoh.Curves.LineBundleAtlas.{u_1} L 𝔘 →
+                  ArithCoh.Curves.LineBundleAtlas.{u_1} (ArithCoh.ClosedImmersion.affineSourceSheaf.{u_1} i L U hU)
+                    (ArithCoh.Curves.FiniteAffineCover.comapIso.{u_1}
+                      (ArithCoh.Curves.FiniteAffineCover.onAffineOpen.{u_1} 𝔘 (i ⁻¹ᵁ U)
+                        (AlgebraicGeometry.IsAffineOpen.preimage.{u_1} hU i))
+                      (CategoryTheory.Iso.inv.{u_1, u_1 + 1}
+                        (AlgebraicGeometry.IsAffineOpen.isoSpec.{u_1}
+                          (AlgebraicGeometry.IsAffineOpen.preimage.{u_1} hU i))))
+'ArithCoh.ClosedImmersion.affineSourceAtlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.affineSourceModule_finite.{u_1} : ∀ {X Y : AlgebraicGeometry.Scheme.{u_1}}
+  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i]
+  (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y)
+  (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) [AlgebraicGeometry.Scheme.IsSeparated.{u_1} X]
+  {𝔘 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L 𝔘),
+  Module.Finite.{u_1, u_1} ↑Γ(X, i ⁻¹ᵁ U) ↑(ArithCoh.ClosedImmersion.affineSourceModule.{u_1} i L U hU)
+'ArithCoh.ClosedImmersion.affineSourceModule_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.affineChartModule_finite.{u_1} : ∀ {X Y : AlgebraicGeometry.Scheme.{u_1}}
+  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i]
+  (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y)
+  (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) [AlgebraicGeometry.Scheme.IsSeparated.{u_1} X]
+  {𝔘 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L 𝔘),
+  Module.Finite.{u_1, u_1} ↑Γ(Y, U) ↑(ArithCoh.ClosedImmersion.affineChartModule.{u_1} i L U hU)
+'ArithCoh.ClosedImmersion.affineChartModule_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.affineChartModule_finitePresentation.{u_1} : ∀ {X Y : AlgebraicGeometry.Scheme.{u_1}}
+  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i]
+  (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y)
+  (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) [AlgebraicGeometry.Scheme.IsSeparated.{u_1} X]
+  {𝔘 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} [IsNoetherianRing.{u_1} ↑Γ(Y, U)]
+  (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L 𝔘),
+  Module.FinitePresentation.{u_1, u_1} ↑Γ(Y, U) ↑(ArithCoh.ClosedImmersion.affineChartModule.{u_1} i L U hU)
+'ArithCoh.ClosedImmersion.affineChartModule_finitePresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.ClosedImmersion.affineChartTildeIso.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} →
+  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) →
+    [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i] →
+      (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) →
+        (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) →
+          (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) →
+            [AlgebraicGeometry.Scheme.IsSeparated.{u_1} X] →
+              {𝔘 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} →
+                ArithCoh.Curves.LineBundleAtlas.{u_1} L 𝔘 →
+                  CategoryTheory.Iso.{u_1, u_1 + 1}
+                    (AlgebraicGeometry.Scheme.Modules.restrict.{u_1}
+                      (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1}
+                        (AlgebraicGeometry.Scheme.Modules.pushforward.{u_1} i) L)
+                      (AlgebraicGeometry.IsAffineOpen.fromSpec.{u_1} hU))
+                    (AlgebraicGeometry.tilde.{u_1} (ArithCoh.ClosedImmersion.affineChartModule.{u_1} i L U hU))
+'ArithCoh.ClosedImmersion.affineChartTildeIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.presentationOnAffineOfChartPresentation.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} →
+  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) →
+    [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i] →
+      (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) →
+        (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) →
+          (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) →
+            [AlgebraicGeometry.Scheme.IsSeparated.{u_1} X] →
+              {𝔘 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} →
+                ArithCoh.Curves.LineBundleAtlas.{u_1} L 𝔘 →
+                  SheafOfModules.Presentation.{u_1, u_1, u_1}
+                      (AlgebraicGeometry.tilde.{u_1} (ArithCoh.ClosedImmersion.affineChartModule.{u_1} i L U hU)) →
+                    SheafOfModules.Presentation.{u_1, u_1, u_1}
+                      (AlgebraicGeometry.Scheme.Modules.restrict.{u_1}
+                        (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1}
+                          (AlgebraicGeometry.Scheme.Modules.pushforward.{u_1} i) L)
+                        (AlgebraicGeometry.Scheme.Opens.ι.{u_1} U))
+'ArithCoh.ClosedImmersion.presentationOnAffineOfChartPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.ClosedImmersion.finiteTildePresentation.{u_1} : {R : CommRingCat.{u_1}} →
+  (M : ModuleCat.{u_1, u_1} ↑R) →
+    [Module.FinitePresentation.{u_1, u_1} ↑R ↑M] →
+      Subtype.{u_1 + 2} fun P => SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} P
+'ArithCoh.ClosedImmersion.finiteTildePresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.finiteAffineOverPresentation.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} →
+  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) →
+    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] →
+      (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) →
+        (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) →
+          AlgebraicGeometry.IsAffineOpen.{u_1} U →
+            [AlgebraicGeometry.Scheme.IsSeparated.{u_1} X] →
+              {𝔘 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} →
+                [AlgebraicGeometry.IsLocallyNoetherian.{u_1} Y] →
+                  ArithCoh.Curves.LineBundleAtlas.{u_1} L 𝔘 →
+                    Subtype.{u_1 + 2} fun P => SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} P
+'ArithCoh.ClosedImmersion.finiteAffineOverPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.closedImmersion_pushforward_isFinitePresentation.{u_1} : ∀
+  {X Y : AlgebraicGeometry.Scheme.{u_1}} (i : Quiver.Hom.{u_1, u_1 + 1} X Y)
+  [AlgebraicGeometry.IsClosedImmersion.{u_1} i] (L : AlgebraicGeometry.Scheme.Modules.{u_1} X)
+  [AlgebraicGeometry.Scheme.IsSeparated.{u_1} X] {𝔘 : ArithCoh.Curves.FiniteAffineCover.{u_1} X}
+  [AlgebraicGeometry.IsLocallyNoetherian.{u_1} Y] (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L 𝔘),
+  SheafOfModules.IsFinitePresentation.{u_1, u_1, u_1}
+    (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.pushforward.{u_1} i) L)
+'ArithCoh.ClosedImmersion.closedImmersion_pushforward_isFinitePresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LineBundlePushforwardAudit.presentationOnAffineOfChartPresentationFinite.{u_1} : ∀
+  {X Y : AlgebraicGeometry.Scheme.{u_1}} (i : Quiver.Hom.{u_1, u_1 + 1} X Y)
+  [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i] (L : AlgebraicGeometry.Scheme.Modules.{u_1} X)
+  (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U)
+  [inst_1 : AlgebraicGeometry.Scheme.IsSeparated.{u_1} X] {C : ArithCoh.Curves.FiniteAffineCover.{u_1} X}
+  (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L C)
+  (P :
+    SheafOfModules.Presentation.{u_1, u_1, u_1}
+      (AlgebraicGeometry.tilde.{u_1} (ArithCoh.ClosedImmersion.affineChartModule.{u_1} i L U hU)))
+  [SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} P],
+  SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1}
+    (ArithCoh.ClosedImmersion.presentationOnAffineOfChartPresentation.{u_1} i L U hU A P)
+'LineBundlePushforwardAudit.presentationOnAffineOfChartPresentationFinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,99 @@
+ArithCoh.TwistGeneration.exists_common_twist_maps : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F] {A : Type} [Finite.{1} A] (chart : A → Fin (HAdd.hAdd.{0, 0, 0} N 1))
+  (s :
+    (a : A) →
+      ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1} (AlgebraicGeometry.Scheme.Modules.presheaf.{0} F)
+          (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N (chart a))))),
+  ∃ m φ,
+    ∀ (a : A),
+      Eq.{1}
+        ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+            (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (φ a) (ArithCoh.Projective.standardOpen R N (chart a))))
+          ((LinearEquiv.symm.{0, 0, 0, 0}
+              (ArithCoh.Projective.twistChartSections R N (Neg.neg.{0} ↑m) (chart a) le_rfl.{0}))
+            1))
+        (s a)
+'ArithCoh.TwistGeneration.exists_common_twist_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.affine_epi_of_surjective_sections.{u_1} : ∀ {R : CommRingCat.{u_1}}
+  {M N : AlgebraicGeometry.Scheme.Modules.{u_1} (AlgebraicGeometry.Spec.{u_1} R)}
+  [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} M] [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} N]
+  (f : Quiver.Hom.{u_1, u_1 + 1} M N),
+  Function.Surjective.{u_1 + 1, u_1 + 1}
+      ⇑(CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+          (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1} AlgebraicGeometry.moduleSpecΓFunctor.{u_1} f)) →
+    CategoryTheory.Epi.{u_1, u_1 + 1} f
+'ArithCoh.TwistGeneration.affine_epi_of_surjective_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.epi_of_over_cover.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  {M N : AlgebraicGeometry.Scheme.Modules.{u_1} X} {I : Type u_1} (U : I → AlgebraicGeometry.Scheme.Opens.{u_1} X),
+  Eq.{u_1 + 1} (⨆ i, U i) Top.top.{u_1} →
+    ∀ (f : Quiver.Hom.{u_1, u_1 + 1} M N)
+      [∀ (i : I),
+          CategoryTheory.Epi.{u_1, u_1 + 1}
+            (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1}
+              (SheafOfModules.overFunctor.{u_1, u_1, u_1} (AlgebraicGeometry.Scheme.ringCatSheaf.{u_1} X) (U i)) f)],
+      CategoryTheory.Epi.{u_1, u_1 + 1} f
+'ArithCoh.TwistGeneration.epi_of_over_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.epi_of_restrict_cover.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  {M N : AlgebraicGeometry.Scheme.Modules.{u_1} X} {I : Type u_1} (U : I → AlgebraicGeometry.Scheme.Opens.{u_1} X),
+  Eq.{u_1 + 1} (⨆ i, U i) Top.top.{u_1} →
+    ∀ (f : Quiver.Hom.{u_1, u_1 + 1} M N)
+      [∀ (i : I),
+          CategoryTheory.Epi.{u_1, u_1 + 1}
+            (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1}
+              (AlgebraicGeometry.Scheme.Modules.restrictFunctor.{u_1} (AlgebraicGeometry.Scheme.Opens.ι.{u_1} (U i)))
+              f)],
+      CategoryTheory.Epi.{u_1, u_1 + 1} f
+'ArithCoh.TwistGeneration.epi_of_restrict_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.restrictFunctor_faithful_of_isIso.{u_1} : ∀ {X Y : AlgebraicGeometry.Scheme.{u_1}}
+  (g : Quiver.Hom.{u_1, u_1 + 1} Y X) [inst : CategoryTheory.IsIso.{u_1, u_1 + 1} g],
+  CategoryTheory.Functor.Faithful.{u_1, u_1, u_1 + 1, u_1 + 1}
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor.{u_1} g)
+'ArithCoh.TwistGeneration.restrictFunctor_faithful_of_isIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.epi_restrict_of_affine_sections.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  {M N : AlgebraicGeometry.Scheme.Modules.{u_1} X} [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} M]
+  [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} N] (f : Quiver.Hom.{u_1, u_1 + 1} M N)
+  (U : AlgebraicGeometry.Scheme.Opens.{u_1} X),
+  AlgebraicGeometry.IsAffineOpen.{u_1} U →
+    Function.Surjective.{u_1 + 1, u_1 + 1}
+        ⇑(CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+            (AlgebraicGeometry.Scheme.Modules.Hom.app.{u_1} f U)) →
+      CategoryTheory.Epi.{u_1, u_1 + 1}
+        (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1}
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor.{u_1} (AlgebraicGeometry.Scheme.Opens.ι.{u_1} U)) f)
+'ArithCoh.TwistGeneration.epi_restrict_of_affine_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.epi_of_affine_cover_sections.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  {M N : AlgebraicGeometry.Scheme.Modules.{u_1} X} [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} M]
+  [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} N] {I : Type u_1} (U : I → AlgebraicGeometry.Scheme.Opens.{u_1} X),
+  (∀ (i : I), AlgebraicGeometry.IsAffineOpen.{u_1} (U i)) →
+    Eq.{u_1 + 1} (⨆ i, U i) Top.top.{u_1} →
+      ∀ (f : Quiver.Hom.{u_1, u_1 + 1} M N),
+        (∀ (i : I),
+            Function.Surjective.{u_1 + 1, u_1 + 1}
+              ⇑(CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+                  (AlgebraicGeometry.Scheme.Modules.Hom.app.{u_1} f (U i)))) →
+          CategoryTheory.Epi.{u_1, u_1 + 1} f
+'ArithCoh.TwistGeneration.epi_of_affine_cover_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.twistSumDesc_app_surjective_of_span : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat) {A : Type}
+  (n : A → Int) {F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)}
+  (f : (a : A) → Quiver.Hom.{0, 1} (ArithCoh.Projective.PNTwist R N (n a)) F) (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)),
+  Eq.{1}
+      (Submodule.span.{0, 0}
+        (↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+            (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+              (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                  (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} (ArithCoh.Projective.space R N)))))
+            (Opposite.op.{1} (ArithCoh.Projective.standardOpen R N i))))
+        (Set.range.{0, 1} fun a =>
+          (CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+              (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (f a) (ArithCoh.Projective.standardOpen R N i)))
+            ((LinearEquiv.symm.{0, 0, 0, 0} (ArithCoh.Projective.twistChartSections R N (n a) i le_rfl.{0})) 1)))
+      Top.top.{0} →
+    Function.Surjective.{1, 1}
+      ⇑(CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (ArithCoh.TwistGeneration.twistSumDesc R N n f)
+            (ArithCoh.Projective.standardOpen R N i)))
+'ArithCoh.TwistGeneration.twistSumDesc_app_surjective_of_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

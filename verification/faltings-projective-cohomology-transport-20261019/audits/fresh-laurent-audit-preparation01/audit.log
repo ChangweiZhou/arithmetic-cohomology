@@ -1,0 +1,199 @@
+ArithCoh.Laurent.L.{u_1, u_2} : Type u_1 → (R : Type u_2) → [CommRing.{u_2} R] → Type (max u_2 u_1)
+'ArithCoh.Laurent.L' depends on axioms: [propext, Quot.sound]
+ArithCoh.Laurent.constSys.{u_1,
+  u_2} : (ι : Type u_1) →
+  (R : Type u_2) → [inst : CommRing.{u_2} R] → ArithCoh.CechSys.System.{u_1, max u_1 u_2, u_2} ι R
+'ArithCoh.Laurent.constSys' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.constSys_ρ.{u_1,
+    u_2} : ∀ {ι : Type u_1} {R : Type u_2} [inst : CommRing.{u_2} R] {I J : Finset.{u_1} ι}
+  (h : HasSubset.Subset.{u_1} I J) (x : ArithCoh.Laurent.L.{u_1, u_2} ι R),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+    ((ArithCoh.CechSys.System.ρ.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R) h) x) x
+'ArithCoh.Laurent.constSys_ρ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.neg.{u_1} : {ι : Type u_1} → [Fintype.{u_1} ι] → (ι → Int) → Finset.{u_1} ι
+'ArithCoh.Laurent.neg' depends on axioms: [propext, Quot.sound]
+@ArithCoh.Laurent.pos.{u_1} : {ι : Type u_1} → [Fintype.{u_1} ι] → (ι → Int) → Finset.{u_1} ι
+'ArithCoh.Laurent.pos' depends on axioms: [propext, Quot.sound]
+@ArithCoh.Laurent.neg_eq_univ_iff.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] (a : ι → Int),
+  Iff (Eq.{u_1 + 1} (ArithCoh.Laurent.neg.{u_1} a) Finset.univ.{u_1})
+    (Not (Finset.Nonempty.{u_1} (ArithCoh.Laurent.pos.{u_1} a)))
+'ArithCoh.Laurent.neg_eq_univ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.mem_neg.{u_1} : ∀ {ι : Type u_1} [inst : Fintype.{u_1} ι] {a : ι → Int} {i : ι},
+  Iff (Membership.mem.{u_1, u_1} (ArithCoh.Laurent.neg.{u_1} a) i) (LT.lt.{0} (a i) 0)
+'ArithCoh.Laurent.mem_neg' depends on axioms: [propext, Quot.sound]
+@ArithCoh.Laurent.Adm.{u_1,
+    u_2} : {ι : Type u_1} →
+  [Fintype.{u_1} ι] →
+    {R : Type u_2} → [inst : CommRing.{u_2} R] → Int → Finset.{u_1} ι → ArithCoh.Laurent.L.{u_1, u_2} ι R → Prop
+'ArithCoh.Laurent.Adm' depends on axioms: [propext, Quot.sound]
+@ArithCoh.Laurent.AdmC.{u_1,
+    u_2} : {ι : Type u_1} →
+  [Fintype.{u_1} ι] →
+    {R : Type u_2} →
+      [inst : CommRing.{u_2} R] →
+        Int → ArithCoh.CechSys.System.Cochain.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R) → Prop
+'ArithCoh.Laurent.AdmC' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.d_coeff.{u_1,
+    u_2} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] {R : Type u_2} [inst_1 : CommRing.{u_2} R]
+  (c : ArithCoh.CechSys.System.Cochain.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R))
+  (J : Finset.{u_1} ι) (a : ι → Int),
+  Eq.{u_2 + 1} (((ArithCoh.CechSys.System.d.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)) c J) a)
+    (∑ i ∈ J,
+      HSMul.hSMul.{0, u_2, u_2} (ArithCoh.CechSys.sgn.{u_1} i (Finset.erase.{u_1} J i))
+        ((c (Finset.erase.{u_1} J i)) a))
+'ArithCoh.Laurent.d_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.allSupp.{u_1,
+    u_2} : {ι : Type u_1} →
+  [Fintype.{u_1} ι] →
+    {R : Type u_2} →
+      [inst : CommRing.{u_2} R] →
+        ArithCoh.CechSys.System.Cochain.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R) →
+          Finset.{u_1} (ι → Int)
+'ArithCoh.Laurent.allSupp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.hCoeff.{u_1,
+    u_2} : {ι : Type u_1} →
+  [LinearOrder.{u_1} ι] →
+    [Fintype.{u_1} ι] →
+      {R : Type u_2} →
+        [inst : CommRing.{u_2} R] →
+          ArithCoh.CechSys.System.Cochain.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R) →
+            Finset.{u_1} ι → (ι → Int) → R
+'ArithCoh.Laurent.hCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.hCoeff_eq_zero_of_not_mem.{u_1,
+    u_2} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] [inst_1 : Fintype.{u_1} ι] {R : Type u_2}
+  [inst_2 : CommRing.{u_2} R]
+  (c : ArithCoh.CechSys.System.Cochain.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R))
+  (I : Finset.{u_1} ι),
+  ∀ a ∉ ArithCoh.Laurent.allSupp.{u_1, u_2} c, Eq.{u_2 + 1} (ArithCoh.Laurent.hCoeff.{u_1, u_2} c I a) 0
+'ArithCoh.Laurent.hCoeff_eq_zero_of_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.homotopy.{u_1,
+    u_2} : {ι : Type u_1} →
+  [LinearOrder.{u_1} ι] →
+    [Fintype.{u_1} ι] →
+      {R : Type u_2} →
+        [inst : CommRing.{u_2} R] →
+          ArithCoh.CechSys.System.Cochain.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R) →
+            ArithCoh.CechSys.System.Cochain.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)
+'ArithCoh.Laurent.homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.homotopy_apply.{u_1,
+    u_2} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] [inst_1 : Fintype.{u_1} ι] {R : Type u_2}
+  [inst_2 : CommRing.{u_2} R]
+  (c : ArithCoh.CechSys.System.Cochain.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R))
+  (I : Finset.{u_1} ι) (a : ι → Int),
+  Eq.{u_2 + 1} ((ArithCoh.Laurent.homotopy.{u_1, u_2} c I) a) (ArithCoh.Laurent.hCoeff.{u_1, u_2} c I a)
+'ArithCoh.Laurent.homotopy_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.d_homotopy_add.{u_1,
+    u_2} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] [inst_1 : Fintype.{u_1} ι] {R : Type u_2}
+  [inst_2 : CommRing.{u_2} R]
+  (c : ArithCoh.CechSys.System.Cochain.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R))
+  (J : Finset.{u_1} ι) (a : ι → Int),
+  Finset.Nonempty.{u_1} (ArithCoh.Laurent.pos.{u_1} a) →
+    Eq.{u_2 + 1}
+      (HAdd.hAdd.{u_2, u_2, u_2}
+        (((ArithCoh.CechSys.System.d.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R))
+            (ArithCoh.Laurent.homotopy.{u_1, u_2} c) J)
+          a)
+        ((ArithCoh.Laurent.homotopy.{u_1, u_2}
+            ((ArithCoh.CechSys.System.d.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)) c) J)
+          a))
+      ((c J) a)
+'ArithCoh.Laurent.d_homotopy_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.homotopy_coeff_of_neg.{u_1,
+    u_2} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] [inst_1 : Fintype.{u_1} ι] {R : Type u_2}
+  [inst_2 : CommRing.{u_2} R]
+  (c : ArithCoh.CechSys.System.Cochain.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R))
+  (I : Finset.{u_1} ι) (a : ι → Int),
+  Not (Finset.Nonempty.{u_1} (ArithCoh.Laurent.pos.{u_1} a)) →
+    Eq.{u_2 + 1} ((ArithCoh.Laurent.homotopy.{u_1, u_2} c I) a) 0
+'ArithCoh.Laurent.homotopy_coeff_of_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.d_homotopy.{u_1,
+    u_2} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] [inst_1 : Fintype.{u_1} ι] {R : Type u_2}
+  [inst_2 : CommRing.{u_2} R]
+  (c : ArithCoh.CechSys.System.Cochain.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)),
+  Eq.{max (u_1 + 1) (u_2 + 1)}
+      ((ArithCoh.CechSys.System.d.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)) c) 0 →
+    (∀ (I : Finset.{u_1} ι) (a : ι → Int),
+        Not (Finset.Nonempty.{u_1} (ArithCoh.Laurent.pos.{u_1} a)) → Eq.{u_2 + 1} ((c I) a) 0) →
+      Eq.{max (u_1 + 1) (u_2 + 1)}
+        ((ArithCoh.CechSys.System.d.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R))
+          (ArithCoh.Laurent.homotopy.{u_1, u_2} c))
+        c
+'ArithCoh.Laurent.d_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.homotopy_conc.{u_1,
+    u_2} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] [inst_1 : Fintype.{u_1} ι] {R : Type u_2}
+  [inst_2 : CommRing.{u_2} R] {q : Nat}
+  {c : ArithCoh.CechSys.System.Cochain.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)},
+  ArithCoh.CechSys.System.Conc.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)
+      (HAdd.hAdd.{0, 0, 0} q 1) c →
+    ArithCoh.CechSys.System.Conc.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R) q
+      (ArithCoh.Laurent.homotopy.{u_1, u_2} c)
+'ArithCoh.Laurent.homotopy_conc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.homotopy_adm.{u_1,
+    u_2} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] [inst_1 : Fintype.{u_1} ι] {R : Type u_2}
+  [inst_2 : CommRing.{u_2} R] {n : Int}
+  {c : ArithCoh.CechSys.System.Cochain.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)},
+  ArithCoh.Laurent.AdmC.{u_1, u_2} n c → ArithCoh.Laurent.AdmC.{u_1, u_2} n (ArithCoh.Laurent.homotopy.{u_1, u_2} c)
+'ArithCoh.Laurent.homotopy_adm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.exact_of_lt.{u_1,
+    u_2} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] [inst_1 : Fintype.{u_1} ι] {R : Type u_2}
+  [inst_2 : CommRing.{u_2} R] {n : Int} {q : Nat},
+  LT.lt.{0} (HAdd.hAdd.{0, 0, 0} q 1) (Fintype.card.{u_1} ι) →
+    ∀ (c : ArithCoh.CechSys.System.Cochain.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)),
+      ArithCoh.Laurent.AdmC.{u_1, u_2} n c →
+        ArithCoh.CechSys.System.Conc.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)
+            (HAdd.hAdd.{0, 0, 0} q 1) c →
+          Eq.{max (u_1 + 1) (u_2 + 1)}
+              ((ArithCoh.CechSys.System.d.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)) c) 0 →
+            ∃ b,
+              And (ArithCoh.Laurent.AdmC.{u_1, u_2} n b)
+                (And
+                  (ArithCoh.CechSys.System.Conc.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R) q b)
+                  (Eq.{max (u_1 + 1) (u_2 + 1)}
+                    ((ArithCoh.CechSys.System.d.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)) b)
+                    c))
+'ArithCoh.Laurent.exact_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.negPart.{u_1,
+    u_2} : {ι : Type u_1} →
+  [LinearOrder.{u_1} ι] →
+    [Fintype.{u_1} ι] →
+      {R : Type u_2} → [inst : CommRing.{u_2} R] → ArithCoh.Laurent.L.{u_1, u_2} ι R → ArithCoh.Laurent.L.{u_1, u_2} ι R
+'ArithCoh.Laurent.negPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.negPart_apply.{u_1,
+    u_2} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] [inst_1 : Fintype.{u_1} ι] {R : Type u_2}
+  [inst_2 : CommRing.{u_2} R] (p : ArithCoh.Laurent.L.{u_1, u_2} ι R) (a : ι → Int),
+  Eq.{u_2 + 1} ((ArithCoh.Laurent.negPart.{u_1, u_2} p) a)
+    (ite.{u_2 + 1} (Eq.{u_1 + 1} (ArithCoh.Laurent.neg.{u_1} a) Finset.univ.{u_1}) (p a) 0)
+'ArithCoh.Laurent.negPart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.top_eq_coboundary_iff.{u_1,
+    u_2} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] [inst_1 : Fintype.{u_1} ι] {R : Type u_2}
+  [inst_2 : CommRing.{u_2} R] {n : Int}
+  (c : ArithCoh.CechSys.System.Cochain.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)),
+  ArithCoh.Laurent.AdmC.{u_1, u_2} n c →
+    ArithCoh.CechSys.System.Conc.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)
+        (Fintype.card.{u_1} ι) c →
+      Iff (Eq.{max (u_1 + 1) (u_2 + 1)} (ArithCoh.Laurent.negPart.{u_1, u_2} (c Finset.univ.{u_1})) 0)
+        (∃ b,
+          And (ArithCoh.Laurent.AdmC.{u_1, u_2} n b)
+            (And
+              (ArithCoh.CechSys.System.Conc.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)
+                (HSub.hSub.{0, 0, 0} (Fintype.card.{u_1} ι) 1) b)
+              (Eq.{max (u_1 + 1) (u_2 + 1)}
+                ((ArithCoh.CechSys.System.d.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)) b) c)))
+'ArithCoh.Laurent.top_eq_coboundary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Laurent.cocycle_zero.{u_1,
+    u_2} : ∀ {ι : Type u_1} [inst : LinearOrder.{u_1} ι] [inst_1 : Fintype.{u_1} ι] {R : Type u_2}
+  [inst_2 : CommRing.{u_2} R] {n : Int} (i₀ i₁ : ι),
+  Ne.{u_1 + 1} i₀ i₁ →
+    ∀ (c : ArithCoh.CechSys.System.Cochain.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)),
+      ArithCoh.Laurent.AdmC.{u_1, u_2} n c →
+        Eq.{max (u_1 + 1) (u_2 + 1)}
+            ((ArithCoh.CechSys.System.d.{u_1, max u_1 u_2, u_2} (ArithCoh.Laurent.constSys.{u_1, u_2} ι R)) c) 0 →
+          And
+            (∀ (i : ι),
+              Eq.{max (u_1 + 1) (u_2 + 1)} (c (Singleton.singleton.{u_1, u_1} i))
+                (c (Singleton.singleton.{u_1, u_1} i₀)))
+            (∀ (a : ι → Int),
+              Membership.mem.{u_1, u_1} (Finsupp.support.{u_1, u_2} (c (Singleton.singleton.{u_1, u_1} i₀))) a →
+                And (Eq.{1} (∑ k, a k) n)
+                  (Eq.{u_1 + 1} (ArithCoh.Laurent.neg.{u_1} a) EmptyCollection.emptyCollection.{u_1}))
+'ArithCoh.Laurent.cocycle_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

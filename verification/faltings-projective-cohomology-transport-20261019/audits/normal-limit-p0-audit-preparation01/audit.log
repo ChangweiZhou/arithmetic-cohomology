@@ -1,0 +1,88 @@
+p0HasSheafify : ∀ (X : AlgebraicGeometry.Scheme.{0}),
+  CategoryTheory.HasSheafify.{0, 0, 0, 1} (Opens.grothendieckTopology.{0} ↥X) AddCommGrpCat.{0}
+'p0HasSheafify' depends on axioms: [propext, Classical.choice, Quot.sound]
+p0HasWeakSheafify : ∀ (X : AlgebraicGeometry.Scheme.{0}),
+  CategoryTheory.HasWeakSheafify.{0, 0, 0, 1} (Opens.grothendieckTopology.{0} ↥X) AddCommGrpCat.{0}
+'p0HasWeakSheafify' depends on axioms: [propext, Classical.choice, Quot.sound]
+p0AbGrothendieck : CategoryTheory.IsGrothendieckAbelian.{0, 0, 1} AddCommGrpCat.{0}
+'p0AbGrothendieck' depends on axioms: [propext, Classical.choice, Quot.sound]
+p0HasExt : ∀ (X : AlgebraicGeometry.Scheme.{0}),
+  CategoryTheory.HasExt.{0, 0, 1}
+    (CategoryTheory.Sheaf.{0, 0, 0, 1} (Opens.grothendieckTopology.{0} ↥X) AddCommGrpCat.{0})
+'p0HasExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.ProjectiveFiniteness.p0_standardOpen_eq_top : ∀ (R : Type) [inst : CommRing.{0} R],
+  Eq.{1} (ArithCoh.Projective.standardOpen R 0 0) Top.top.{0}
+'ArithCoh.ProjectiveFiniteness.p0_standardOpen_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.ProjectiveFiniteness.p0_stdInter_eq_top : ∀ (R : Type) [inst : CommRing.{0} R],
+  Eq.{1} (ArithCoh.PNCoh.stdInter R 0 (Singleton.singleton.{0, 0} 0)) Top.top.{0}
+'ArithCoh.ProjectiveFiniteness.p0_stdInter_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.ProjectiveFiniteness.p0Exponent : Int → Fin 1 → Int
+'ArithCoh.ProjectiveFiniteness.p0Exponent' does not depend on any axioms
+ArithCoh.ProjectiveFiniteness.p0LaurentPiece : (R : Type) →
+  [inst : CommRing.{0} R] → Int → Submodule.{0, 0} R (ArithCoh.Laurent.L.{0, 0} (Fin 1) R)
+'ArithCoh.ProjectiveFiniteness.p0LaurentPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.ProjectiveFiniteness.p0_admissible_iff : ∀ (R : Type) [inst : CommRing.{0} R] (n : Int)
+  (p : ArithCoh.Laurent.L.{0, 0} (Fin 1) R),
+  Iff (ArithCoh.Laurent.Adm.{0, 0} n (Singleton.singleton.{0, 0} 0) p)
+    (Membership.mem.{0, 0} (ArithCoh.ProjectiveFiniteness.p0LaurentPiece R n) p)
+'ArithCoh.ProjectiveFiniteness.p0_admissible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.ProjectiveFiniteness.p0SectionLaurent : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (n : Int) →
+      AddMonoidHom.{0, 0}
+        (↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+            (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R 0 n))
+            (Opposite.op.{1} Top.top.{0})))
+        (ArithCoh.Laurent.L.{0, 0} (Fin 1) R)
+'ArithCoh.ProjectiveFiniteness.p0SectionLaurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.ProjectiveFiniteness.p0SectionLaurent_injective : ∀ (R : Type) [inst : CommRing.{0} R] (n : Int),
+  Function.Injective.{1, 1} ⇑(ArithCoh.ProjectiveFiniteness.p0SectionLaurent R n)
+'ArithCoh.ProjectiveFiniteness.p0SectionLaurent_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.ProjectiveFiniteness.p0SectionLaurent_range : ∀ (R : Type) [inst : CommRing.{0} R] (n : Int)
+  (p : ArithCoh.Laurent.L.{0, 0} (Fin 1) R),
+  Iff (∃ s, Eq.{1} ((ArithCoh.ProjectiveFiniteness.p0SectionLaurent R n) s) p)
+    (Membership.mem.{0, 0} (ArithCoh.ProjectiveFiniteness.p0LaurentPiece R n) p)
+'ArithCoh.ProjectiveFiniteness.p0SectionLaurent_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.ProjectiveFiniteness.p0SectionLaurent_smul : ∀ (R : Type) [inst : CommRing.{0} R] (n : Int) (r : R)
+  (s :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R 0 n))
+        (Opposite.op.{1} Top.top.{0}))),
+  Eq.{1}
+    ((ArithCoh.ProjectiveFiniteness.p0SectionLaurent R n)
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (CategoryTheory.NatTrans.app.{0, 0, 0, 1}
+            (CategoryTheory.Sheaf.Hom.val.{0, 0, 0, 1}
+              (ArithCoh.Curves.baseAct.{0} (ArithCoh.PNCoh.pnBase R 0) (ArithCoh.Projective.PNTwist R 0 n) r))
+            (Opposite.op.{1} Top.top.{0})))
+        s))
+    (HSMul.hSMul.{0, 0, 0} r ((ArithCoh.ProjectiveFiniteness.p0SectionLaurent R n) s))
+'ArithCoh.ProjectiveFiniteness.p0SectionLaurent_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.ProjectiveFiniteness.p0SectionLaurentEquiv : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (n : Int) →
+      AddEquiv.{0, 0}
+        ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+            (AlgebraicGeometry.Scheme.Modules.presheaf.{0} (ArithCoh.Projective.PNTwist R 0 n))
+            (Opposite.op.{1} Top.top.{0}))
+        ↥(ArithCoh.ProjectiveFiniteness.p0LaurentPiece R n)
+'ArithCoh.ProjectiveFiniteness.p0SectionLaurentEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.ProjectiveFiniteness.p0TwistH0LaurentAddEquiv : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (n : Int) →
+      AddEquiv.{0, 0}
+        ↑(CategoryTheory.Sheaf.H'.{0, 0, 0} (ArithCoh.Curves.modAb.{0} (ArithCoh.Projective.PNTwist R 0 n)) 0
+            Top.top.{0})
+        ↥(ArithCoh.ProjectiveFiniteness.p0LaurentPiece R n)
+'ArithCoh.ProjectiveFiniteness.p0TwistH0LaurentAddEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.ProjectiveFiniteness.p0TwistH0LaurentEquiv : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (n : Int) →
+      LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} R)
+        (ArithCoh.Curves.HR.{0} (ArithCoh.PNCoh.pnBase R 0) (ArithCoh.Projective.PNTwist R 0 n) 0)
+        ↥(ArithCoh.ProjectiveFiniteness.p0LaurentPiece R n)
+'ArithCoh.ProjectiveFiniteness.p0TwistH0LaurentEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.ProjectiveFiniteness.pntwist_cohomology_finite : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat) (n : Int)
+  (q : Nat),
+  Module.Finite.{0, 0} R (ArithCoh.Curves.HR.{0} (ArithCoh.PNCoh.pnBase R N) (ArithCoh.Projective.PNTwist R N n) q)
+'ArithCoh.ProjectiveFiniteness.pntwist_cohomology_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
