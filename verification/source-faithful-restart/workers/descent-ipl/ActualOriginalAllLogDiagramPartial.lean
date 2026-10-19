@@ -100,7 +100,9 @@ def archUnits : Subgroup v.Completionˣ where
   carrier := {z | ‖(z : v.Completion)‖ = 1}
   one_mem' := by simp
   mul_mem' hx hy := by change ‖(_ : v.Completion) * _‖ = 1; rw [norm_mul,hx,hy,one_mul]
-  inv_mem' hx := by change ‖(_ : v.Completion)⁻¹‖ = 1; rw [norm_inv,hx,inv_one]
+  inv_mem' hx := by
+    simp only [Set.mem_setOf_eq,Units.val_inv_eq_inv_val,norm_inv] at hx ⊢
+    rw [hx,inv_one]
 
 /-- All genuine logarithmic lifts, expressed via the actual exponential cover.
 This relation is not a chosen complex logarithm branch. -/
@@ -139,7 +141,7 @@ theorem arch_graph_deck :
   constructor
   · simp [archGraph]
   · simp only [archGraph,AlgEquiv.apply_symm_apply,OneMemClass.coe_one,Units.val_one,map_one]
-    exact Complex.exp_two_pi_mul_I
+    simpa only [Complex.ofReal_mul,Complex.ofReal_ofNat] using Complex.exp_two_pi_mul_I
 /-- These are genuinely distinct points in the actual exponential covering. -/
 theorem arch_deck_ne_zero :
     (chartReal D v).symm ((2 * Real.pi : ℝ) * Complex.I) ≠ 0 := by

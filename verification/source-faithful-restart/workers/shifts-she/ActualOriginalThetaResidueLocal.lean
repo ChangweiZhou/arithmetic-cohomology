@@ -32,8 +32,16 @@ abbrev E := (localCurve h27 D w).E
 /-- SAME original division function field, with the original Q_level coordinates. -/
 abbrev DivisionField := Genuine.QFieldX (E h27 D w) (localCurve h27 D w).level
 /-- Actual integral closure of K[x_generic] in that ORIGINAL division field. -/
-abbrev DivisionRing := Pi1.Orbifold.CoordRing (K h27 D w)
+def DivisionRing : Type u := Pi1.Orbifold.CoordRing (K h27 D w)
   (Genuine.xG (E h27 D w)) (DivisionField h27 D w)
+/-- Use the actual ring instance without unfolding the whole localized curve during search. -/
+instance divisionCommRing : CommRing (DivisionRing h27 D w) :=
+  inferInstanceAs (CommRing (Pi1.Orbifold.CoordRing (K h27 D w)
+    (Genuine.xG (E h27 D w)) (DivisionField h27 D w)))
+/-- The literal original completion constants in this actual normalization. -/
+instance divisionAlgebra : Algebra (K h27 D w) (DivisionRing h27 D w) :=
+  inferInstanceAs (Algebra (K h27 D w) (Pi1.Orbifold.CoordRing (K h27 D w)
+    (Genuine.xG (E h27 D w)) (DivisionField h27 D w)))
 /-- Genuine quotient-field coordinate ring, before choosing any residue. -/
 abbrev NativeCoordinateRing := Pi1.Orbifold.CoordRing (K h27 D w)
   (Genuine.xG (E h27 D w))
@@ -49,16 +57,20 @@ def nativeCoordinateEquiv : (nativeAffine h27 D w).R ≃ₐ[K h27 D w]
 set_option synthInstance.maxHeartbeats 100000 in
 -- The original nested fixed fields and their integral closures remain literal.
 /-- Actual normalization inclusion induced by the genuine fixed-field inclusion. -/
-def nativeToDivision : (nativeAffine h27 D w).R →ₐ[K h27 D w] DivisionRing h27 D w :=
+def nativeToDivision : (nativeAffine h27 D w).R →+* DivisionRing h27 D w :=
   (AffOrbicurve.ringMap (Genuine.xG (E h27 D w))
     (Genuine.geomField_le_QFieldX (E h27 D w) (localCurve h27 D w).level
-      (localCurve h27 D w).M)).comp (nativeCoordinateEquiv h27 D w).toAlgHom
+      (localCurve h27 D w).M)).toRingHom.comp (nativeCoordinateEquiv h27 D w).toRingHom
 
 /-- Restriction preserves original completion constants literally. -/
 theorem nativeToDivision_base (x : K h27 D w) :
     nativeToDivision h27 D w (algebraMap (K h27 D w) (nativeAffine h27 D w).R x) =
       algebraMap (K h27 D w) (DivisionRing h27 D w) x := by
-  exact (nativeToDivision h27 D w).commutes x
+  exact congrArg
+    (AffOrbicurve.ringMap (Genuine.xG (E h27 D w))
+      (Genuine.geomField_le_QFieldX (E h27 D w) (localCurve h27 D w).level
+        (localCurve h27 D w).M))
+    ((nativeCoordinateEquiv h27 D w).commutes x)
 
 /-- Literal inclusion of the actual division normalization into its fraction field. -/
 def divisionVal : DivisionRing h27 D w →+* DivisionField h27 D w where
@@ -81,56 +93,81 @@ def divisionY : DivisionField h27 D w :=
 variable (htwo : Iut.TwoTorsionRational D) (hw : w ∈ D.VBad)
 variable (z : rootFiber D htwo (D.V.sectFin w)) (j : ℕ)
 
-set_option maxHeartbeats 1000000 in
--- Retain both original normalization fractions and native Tate point coordinates.
-/-- Exact ordinary geometric-point specialization data at the ORIGINAL Tate point.
-The regular fractions pin actual Q_level and both original point coordinates.
-This is the narrow earlier normalization/rational-point theorem's genuine type;
-no inhabitant, canonical eta evaluation, source image or q-bound is postulated. -/
-structure OriginalPointResidue where
-  ideal : Ideal (DivisionRing h27 D w)
-  residue : ((DivisionRing h27 D w) ⧸ ideal) ≃ₐ[K h27 D w] K h27 D w
-  xNum : DivisionRing h27 D w
-  xDen : DivisionRing h27 D w
-  xDen_nonzero : residue (Ideal.Quotient.mk ideal xDen) ≠ 0
-  x_fraction : divisionX h27 D w * divisionVal h27 D w xDen = divisionVal h27 D w xNum
-  x_residue : residue (Ideal.Quotient.mk ideal xNum) =
-    ptX (evaluationPoint h27 D htwo w hw z j) * residue (Ideal.Quotient.mk ideal xDen)
-  yNum : DivisionRing h27 D w
-  yDen : DivisionRing h27 D w
-  yDen_nonzero : residue (Ideal.Quotient.mk ideal yDen) ≠ 0
-  y_fraction : divisionY h27 D w * divisionVal h27 D w yDen = divisionVal h27 D w yNum
-  y_residue : residue (Ideal.Quotient.mk ideal yNum) =
-    ptY (evaluationPoint h27 D htwo w hw z j) * residue (Ideal.Quotient.mk ideal yDen)
+/-- Rational residue of the actual original division normalization; constants are pinned.
+Sigma packaging avoids generating recursors over the full nested geometric instances. -/
+def OriginalRationalResidue :=
+  Σ ideal : Ideal (DivisionRing h27 D w),
+    {e : ((DivisionRing h27 D w) ⧸ ideal) ≃+* K h27 D w //
+      ∀ x : K h27 D w,
+        e (Ideal.Quotient.mk ideal (algebraMap (K h27 D w) (DivisionRing h27 D w) x)) = x}
+
+/-- Actual x-coordinate of the already verified original covering point. -/
+def pointX : K h27 D w := ptX (evaluationPoint h27 D htwo w hw z j)
+/-- Actual y-coordinate, with the verified original sign retained. -/
+def pointY : K h27 D w := ptY (evaluationPoint h27 D htwo w hw z j)
+
+/-- Original generic division x is regular at this SAME residue and has the actual Tate x-value. -/
+def OriginalXResidue (S : OriginalRationalResidue h27 D w) :=
+  {f : DivisionRing h27 D w × DivisionRing h27 D w //
+    S.2.1 (Ideal.Quotient.mk S.1 f.2) ≠ 0 ∧
+    divisionX h27 D w * divisionVal h27 D w f.2 = divisionVal h27 D w f.1 ∧
+    S.2.1 (Ideal.Quotient.mk S.1 f.1) =
+      pointX h27 D w htwo hw z j * S.2.1 (Ideal.Quotient.mk S.1 f.2)}
+
+/-- Original generic division y is regular at the SAME residue, with the actual Tate sign. -/
+def OriginalYResidue (S : OriginalRationalResidue h27 D w) :=
+  {f : DivisionRing h27 D w × DivisionRing h27 D w //
+    S.2.1 (Ideal.Quotient.mk S.1 f.2) ≠ 0 ∧
+    divisionY h27 D w * divisionVal h27 D w f.2 = divisionVal h27 D w f.1 ∧
+    S.2.1 (Ideal.Quotient.mk S.1 f.1) =
+      pointY h27 D w htwo hw z j * S.2.1 (Ideal.Quotient.mk S.1 f.2)}
+
+/-- Exact ordinary specialization input on the ORIGINAL division normalization.
+Both generic coordinates specialize at the SAME rational closed point to the
+original Tate covering point. This does not assert existence or a theta/q identity. -/
+def OriginalPointResidue :=
+  Σ S : OriginalRationalResidue h27 D w,
+    OriginalXResidue h27 D w htwo hw z j S × OriginalYResidue h27 D w htwo hw z j S
+
+/-- The zero original covering label is the SAME actual mu-minus point. -/
+theorem zero_label_point (z : rootFiber D htwo (D.V.sectFin w)) :
+    evaluationPoint h27 D htwo w hw z 0 = muMinus h27 D w hw := by
+  simp [evaluationPoint,evaluationUnit,muMinus]
+
+/-- The supplied original residue is an actual rational CLOSED point. -/
+theorem ideal_isMaximal (S : OriginalPointResidue h27 D w htwo hw z j) :
+    S.1.1.IsMaximal :=
+  Ideal.Quotient.maximal_of_isField _
+    (S.1.2.1.toMulEquiv.isField (Field.toIsField (K h27 D w)))
 
 /-- Actual residue evaluation on the genuine original DIVISION normalization. -/
 def divisionEvaluation (S : OriginalPointResidue h27 D w htwo hw z j) :
     DivisionRing h27 D w →+* K h27 D w :=
-  S.residue.toRingHom.comp (Ideal.Quotient.mk S.ideal)
+  S.1.2.1.toRingHom.comp (Ideal.Quotient.mk S.1.1)
 
 /-- Restriction CONSTRUCTS the rational point of the original M-quotient coordinate ring. -/
 def nativeEvaluation (S : OriginalPointResidue h27 D w htwo hw z j) :
     RationalEvaluationPoint h27 D w :=
-  ⟨(divisionEvaluation h27 D w htwo hw z j S).comp (nativeToDivision h27 D w).toRingHom,by
+  ⟨(divisionEvaluation h27 D w htwo hw z j S).comp (nativeToDivision h27 D w),by
     intro x
     rw [RingHom.comp_apply,nativeToDivision_base]
-    exact S.residue.commutes x⟩
+    exact S.1.2.2 x⟩
 
 /-- Original x-coordinate residue identity, before quotienting by the original M. -/
 theorem actual_x_residue (S : OriginalPointResidue h27 D w htwo hw z j) :
-    divisionEvaluation h27 D w htwo hw z j S S.xNum /
-      divisionEvaluation h27 D w htwo hw z j S S.xDen =
+    divisionEvaluation h27 D w htwo hw z j S S.2.1.1.1 /
+      divisionEvaluation h27 D w htwo hw z j S S.2.1.1.2 =
         ptX (evaluationPoint h27 D htwo w hw z j) := by
-  change S.residue _ / S.residue _ = _
-  rw [S.x_residue,mul_div_cancel_right₀ _ S.xDen_nonzero]
+  change S.1.2.1 _ / S.1.2.1 _ = _
+  exact (div_eq_iff S.2.1.2.1).mpr S.2.1.2.2.2
 
 /-- Original y-coordinate residue identity, retaining the actual point and its sign. -/
 theorem actual_y_residue (S : OriginalPointResidue h27 D w htwo hw z j) :
-    divisionEvaluation h27 D w htwo hw z j S S.yNum /
-      divisionEvaluation h27 D w htwo hw z j S S.yDen =
+    divisionEvaluation h27 D w htwo hw z j S S.2.2.1.1 /
+      divisionEvaluation h27 D w htwo hw z j S S.2.2.1.2 =
         ptY (evaluationPoint h27 D htwo w hw z j) := by
-  change S.residue _ / S.residue _ = _
-  rw [S.y_residue,mul_div_cancel_right₀ _ S.yDen_nonzero]
+  change S.1.2.1 _ / S.1.2.1 _ = _
+  exact (div_eq_iff S.2.2.2.1).mpr S.2.2.2.2.2
 
 /-- Native evaluation is EXACTLY restriction of that actual marked normalization residue. -/
 theorem nativeEvaluation_restricts (S : OriginalPointResidue h27 D w htwo hw z j)

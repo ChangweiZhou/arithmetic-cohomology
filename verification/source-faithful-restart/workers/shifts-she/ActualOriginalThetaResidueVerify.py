@@ -39,6 +39,6 @@ def walk(f):
         g=next((x for x in candidates if x.exists()),None)
         if g:walk(g)
 walk(source)
-r={'compile_passed':True,'audit_passed':True,'named_declarations':len(names),'verified_at':datetime.now(timezone.utc).isoformat(),'source_sha256':digest(source),'olean_sha256':digest(source.with_suffix('.olean')),'audit_sha256':digest(audit),'axioms':used,'source_closure':closure,'scope':'Original actual Tate points and classical normalized inverse-ell theta evaluation; canonical EtTh source-class/native residue marking and full all-log family membership not asserted.'}
+r={'compile_passed':True,'audit_passed':True,'named_declarations':len(names),'verified_at':datetime.now(timezone.utc).isoformat(),'source_sha256':digest(source),'olean_sha256':digest(source.with_suffix('.olean')),'audit_sha256':digest(audit),'axioms':used,'source_closure':closure,'scope':'Original division-normalization residue with both true Tate-point coordinates; constructed native evaluation, actual continuous GK action on every finite-etale fiber, and genuine-path transport through the original comparison. Existence of the marked residue and constant-compatible path is not asserted; no canonical eta/H marking, log-domain membership or full theta/q comparison is assumed.'}
 (own/(module+'Verification.json')).write_text(json.dumps(r,indent=2)+'\n')
 print(module+': '+str(len(names))+' declarations audited; standard axioms only',flush=True)
