@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ActualCrossExteriorFibreCompatibility
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossExteriorFibreCompatibility.degreeOneTransport_natural
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossExteriorFibreCompatibility.rankOneTransport_natural
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossExteriorFibreCompatibility.crossExterior_fibre
+set_option pp.proofs true in
+set_option pp.maxSteps 1000000 in
+#check @ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossExteriorFibreCompatibility.crossExterior_fibre

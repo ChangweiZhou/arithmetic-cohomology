@@ -1,0 +1,202 @@
+'ArithCoh.Archimedean.ComplexPointInsertion.finiteImageInsertion_transitivity_total_maps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.finiteImageInsertion_transitivity_total_maps : ∀ {A₀ : Type u_1}
+  {B₀ : Type u_2} {N₀ : Type u_3} {Q₁ : Type u_4} {Q₂ : Type u_5} {QT : Type u_6} {A₁ : Type u_7} {B₁ : Type u_8}
+  {N₁ : Type u_9} [inst : AddCommGroup A₀] [inst_1 : Module ℂ A₀] [inst_2 : FiniteDimensional ℂ A₀]
+  [inst_3 : AddCommGroup B₀] [inst_4 : Module ℂ B₀] [inst_5 : FiniteDimensional ℂ B₀] [inst_6 : AddCommGroup N₀]
+  [inst_7 : Module ℂ N₀] [inst_8 : FiniteDimensional ℂ N₀] [inst_9 : AddCommGroup Q₁] [inst_10 : Module ℂ Q₁]
+  [inst_11 : FiniteDimensional ℂ Q₁] [inst_12 : AddCommGroup Q₂] [inst_13 : Module ℂ Q₂]
+  [inst_14 : FiniteDimensional ℂ Q₂] [inst_15 : AddCommGroup QT] [inst_16 : Module ℂ QT]
+  [inst_17 : FiniteDimensional ℂ QT] [inst_18 : AddCommGroup A₁] [inst_19 : Module ℂ A₁]
+  [inst_20 : FiniteDimensional ℂ A₁] [inst_21 : AddCommGroup B₁] [inst_22 : Module ℂ B₁]
+  [inst_23 : FiniteDimensional ℂ B₁] [inst_24 : AddCommGroup N₁] [inst_25 : Module ℂ N₁]
+  [inst_26 : FiniteDimensional ℂ N₁] (fT : A₀ →ₗ[ℂ] N₀) (hT : A₁ →ₗ[ℂ] N₁)
+  (E : ArithCoh.DRR.InsertionMaps.ExactRow ℂ Q₁ QT Q₂) (f : A₀ →ₗ[ℂ] B₀) (i : B₀ →ₗ[ℂ] N₀) (q₁ : B₀ →ₗ[ℂ] Q₁)
+  (q₂ : N₀ →ₗ[ℂ] Q₂) (qT : N₀ →ₗ[ℂ] QT) (δ₁ : Q₁ →ₗ[ℂ] A₁) (δ₂ : Q₂ →ₗ[ℂ] B₁) (δT : QT →ₗ[ℂ] A₁) (h : A₁ →ₗ[ℂ] B₁)
+  (g : B₁ →ₗ[ℂ] N₁) (hf : Function.Injective ⇑f) (hi : Function.Injective ⇑i) (hfq₁ : Function.Exact ⇑f ⇑q₁)
+  (hiq₂ : Function.Exact ⇑i ⇑q₂) (hfiqT : Function.Exact ⇑fT ⇑qT) (hex₁ : Function.Exact ⇑q₁ ⇑δ₁)
+  (hex₂ : Function.Exact ⇑q₂ ⇑δ₂) (hexT : Function.Exact ⇑qT ⇑δT) (hexH : Function.Exact ⇑δ₁ ⇑h)
+  (hexG : Function.Exact ⇑δ₂ ⇑g) (hexHT : Function.Exact ⇑δT ⇑hT) (hh : Function.Surjective ⇑h)
+  (hg : Function.Surjective ⇑g),
+  qT ∘ₗ i = E.i ∘ₗ q₁ →
+    E.q ∘ₗ qT = q₂ →
+      δT ∘ₗ E.i = δ₁ →
+        h ∘ₗ δT = δ₂ ∘ₗ E.q →
+          fT = i ∘ₗ f →
+            hT = g ∘ₗ h →
+              ∀ (hfT : Function.Injective ⇑fT) (hhT : Function.Surjective ⇑hT)
+                (z : ArithCoh.Archimedean.ComplexPointInsertion.CohomologyLine A₀ A₁)
+                (u : ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior Q₁))
+                (v : ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior Q₂)),
+                (ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion fT qT δT hT hfT hfiqT hexT hexHT hhT)
+                    (z ⊗ₜ[ℂ] (ArithCoh.Archimedean.ComplexPointInsertion.rowExterior E) (u ⊗ₜ[ℂ] v)) =
+                  (-1) ^ (Module.finrank ℂ ↥δ₁.range * Module.finrank ℂ ↥q₂.range) •
+                    (ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion i q₂ δ₂ g hi hiq₂ hex₂ hexG hg)
+                      ((ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion f q₁ δ₁ h hf hfq₁ hex₁ hexH
+                            hh)
+                          (z ⊗ₜ[ℂ] u) ⊗ₜ[ℂ]
+                        v)
+'ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion_congr_outer_arrows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion_congr_outer_arrows : ∀ {A : Type u_1} {B : Type u_2}
+  {Q : Type u_3} {D : Type u_4} {E : Type u_5} [inst : AddCommGroup A] [inst_1 : Module ℂ A]
+  [inst_2 : FiniteDimensional ℂ A] [inst_3 : AddCommGroup B] [inst_4 : Module ℂ B] [inst_5 : FiniteDimensional ℂ B]
+  [inst_6 : AddCommGroup Q] [inst_7 : Module ℂ Q] [inst_8 : FiniteDimensional ℂ Q] [inst_9 : AddCommGroup D]
+  [inst_10 : Module ℂ D] [inst_11 : FiniteDimensional ℂ D] [inst_12 : AddCommGroup E] [inst_13 : Module ℂ E]
+  [inst_14 : FiniteDimensional ℂ E] (f f' : A →ₗ[ℂ] B) (q : B →ₗ[ℂ] Q) (δ : Q →ₗ[ℂ] D) (h h' : D →ₗ[ℂ] E)
+  (hf : Function.Injective ⇑f) (hf' : Function.Injective ⇑f') (hfq : Function.Exact ⇑f ⇑q)
+  (hfq' : Function.Exact ⇑f' ⇑q) (hqδ : Function.Exact ⇑q ⇑δ) (hδh : Function.Exact ⇑δ ⇑h)
+  (hδh' : Function.Exact ⇑δ ⇑h') (hh : Function.Surjective ⇑h) (hh' : Function.Surjective ⇑h'),
+  f = f' →
+    h = h' →
+      ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion f q δ h hf hfq hqδ hδh hh =
+        ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion f' q δ h' hf' hfq' hqδ hδh' hh'
+'ArithCoh.Archimedean.ComplexPointInsertion.CanonicalTotalInsertionNormalization.canonicalInsertion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.CanonicalTotalInsertionNormalization.canonicalInsertion : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          [CategoryTheory.HasExt
+                (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ))
+                  AddCommGrpCat)] →
+            [CategoryTheory.HasExt
+                  (CategoryTheory.Sheaf
+                    (Opens.grothendieckTopology
+                      ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+                    AddCommGrpCat)] →
+              [CategoryTheory.EnoughInjectives
+                    (CategoryTheory.Sheaf
+                      (Opens.grothendieckTopology
+                        ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+                      AddCommGrpCat)] →
+                (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+                  (N : (ArithCoh.Archimedean.complexFibre C σ).Modules) →
+                    ArithCoh.RelativeCanonical.LocallyRankOne N →
+                      ArithCoh.RelativeCanonical.LocallyRankOne
+                          (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) →
+                        [FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 0)] →
+                          [FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 1)] →
+                            TensorProduct ℂ
+                                (ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.source C σ p q N))
+                                ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior
+                                    (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+                                      (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.QT C σ p q N) 0)) ≃ₗ[ℂ]
+                              ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ N
+'ArithCoh.Archimedean.ComplexPointInsertion.PointPair.canonicalImageInsertion_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.PointPair.canonicalImageInsertion_raw : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [hExtX :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  [hExtP :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  [hInjP :
+    CategoryTheory.EnoughInjectives
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (N : (ArithCoh.Archimedean.complexFibre C σ).Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N))
+  [inst_2 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 0)]
+  [inst_3 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 1)]
+  [inst_4 :
+    FiniteDimensional ℂ
+      (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0)]
+  [inst_5 :
+    FiniteDimensional ℂ
+      (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 1)]
+  [inst_6 :
+    FiniteDimensional ℂ
+      (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.source C σ p q N) 0)]
+  [inst_7 :
+    FiniteDimensional ℂ
+      (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.source C σ p q N) 1)]
+  [inst_8 :
+    FiniteDimensional ℂ
+      (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q1 C σ p q N) 0)]
+  [inst_9 :
+    FiniteDimensional ℂ
+      (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q2 C σ q N) 0)]
+  [inst_10 :
+    FiniteDimensional ℂ
+      (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.QT C σ p q N) 0)]
+  (z :
+    ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ
+      (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.source C σ p q N))
+  (u :
+    ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior
+        (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+          (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q1 C σ p q N) 0)))
+  (v :
+    ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior
+        (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+          (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q2 C σ q N) 0))),
+  (ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 0)
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalProjection C σ p q N 0)
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.δT C σ p q N)
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 1)
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_zero_injective C σ p q N)
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_FG_exact C σ p q N 0)
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_Gδ_exact C σ p q N)
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_δF_exact C σ p q N)
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_one_surjective C σ p q N hN hM))
+      (z ⊗ₜ[ℂ]
+        (ArithCoh.Archimedean.ComplexPointInsertion.rowExterior
+            (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.quotientH0Row C σ p q N hN hM))
+          (u ⊗ₜ[ℂ] v)) =
+    (-1) ^
+        (Module.finrank ℂ
+            ↥(ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ p
+                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hM).range *
+          Module.finrank ℂ ↥(ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ q N 0).range) •
+      (ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion
+          (ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 0)
+          (ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ q N 0)
+          (ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ q N hN)
+          (ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 1)
+          (ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_zero_injective C σ q N hN)
+          (ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_restriction_exact C σ q N hN 0)
+          (ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_connecting_exact C σ q N hN)
+          (ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_inclusion_exact C σ q N hN)
+          (ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_one_surjective C σ q N hN))
+        ((ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion
+              (ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0)
+              (ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ p
+                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0)
+              (ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ p
+                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hM)
+              (ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 1)
+              (ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_zero_injective C σ p
+                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hM)
+              (ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_restriction_exact C σ p
+                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hM 0)
+              (ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_connecting_exact C σ p
+                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hM)
+              (ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_inclusion_exact C σ p
+                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hM)
+              (ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_one_surjective C σ p
+                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hM))
+            (z ⊗ₜ[ℂ] u) ⊗ₜ[ℂ]
+          v)

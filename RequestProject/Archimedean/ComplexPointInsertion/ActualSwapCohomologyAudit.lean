@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ActualSwapCohomology
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyEquiv
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.determinantEquiv
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.swapCohomology_inclusion

@@ -1,0 +1,15 @@
+import RequestProject.Archimedean.ComplexFibreChartIdealBaseChange
+
+set_option pp.universes false
+set_option pp.proofs true
+set_option pp.fullNames true
+set_option pp.deepTerms true
+
+#print axioms ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.curve_flat
+#print axioms ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.idealEquiv
+#print axioms ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.idealEquiv_tmul
+#print axioms ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.idealEquiv_inclusion
+#check @ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.idealEquiv
+#check @ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.idealEquiv_tmul
+#check @ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.idealEquiv_inclusion
+

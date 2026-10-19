@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ActualAnalyticGreenNormInterchange
+#print axioms ArithCoh.Archimedean.complexFibreMultiplicativeGreen_pos
+#print axioms ArithCoh.Archimedean.complexFibreMultiplicativeGreen_reciprocity
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualAnalyticGreenNormInterchange.pointDownNorm_two_order
+set_option pp.proofs true in
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @ArithCoh.Archimedean.ComplexPointInsertion.ActualAnalyticGreenNormInterchange.pointDownNorm_two_order

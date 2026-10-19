@@ -1,0 +1,972 @@
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualNestedRecordDownNorm.first_double_downNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.ActualNestedRecordDownNorm.first_double_downNorm : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [inst_2 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  [inst_3 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  [inst_4 :
+    CategoryTheory.EnoughInjectives
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (N : (ArithCoh.Archimedean.complexFibre C σ).Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (hMq :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N))
+  [inst_5 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 0)]
+  [inst_6 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 1)]
+  (ν : ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ N → ℝ)
+  (κq : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑q) → ℝ)
+  (κpq :
+    ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+          (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) ↑p) →
+      ℝ),
+  (∀ (c : ℂ) (w : ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ N), ν (c • w) = ‖c‖ * ν w) →
+    (∀ (c : ℂ)
+        (w :
+          ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) ↑p)),
+        κpq (c • w) = ‖c‖ * κpq w) →
+      (∀
+          (w :
+            ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) ↑p)),
+          w ≠ 0 → 0 < κpq w) →
+        ∀
+          (z :
+            ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ
+              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.source C σ p q N))
+          (u :
+            ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior
+                (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q1 C σ p q N) 0))),
+          have D := ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq;
+          ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm C σ q N hN ν κq
+              ((ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion D.f D.q1 D.δ1 D.h D.hf D.hfq1 D.hex1
+                  D.hexH D.hh)
+                (z ⊗ₜ[ℂ] u)) =
+            ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm C σ p
+                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hMq
+                (ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm C σ q N hN ν κq) κpq z *
+              κpq
+                ((ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientDetFibreEquiv C σ p
+                    (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hMq)
+                  u)
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualRecordDoubleDownNorm.successive_downNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.ActualRecordDoubleDownNorm.successive_downNorm : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [inst_2 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  [inst_3 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  [inst_4 :
+    CategoryTheory.EnoughInjectives
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (N : (ArithCoh.Archimedean.complexFibre C σ).Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (hMq :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N))
+  [inst_5 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 0)]
+  [inst_6 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 1)]
+  (ν : ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ N → ℝ)
+  (κq : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑q) → ℝ)
+  (κp :
+    ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+          (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) ↑p) →
+      ℝ),
+  (∀ (c : ℂ) (w : ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ N), ν (c • w) = ‖c‖ * ν w) →
+    (∀ (c : ℂ) (w : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑q)), κq (c • w) = ‖c‖ * κq w) →
+      (∀ (c : ℂ)
+          (w :
+            ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) ↑p)),
+          κp (c • w) = ‖c‖ * κp w) →
+        (∀ (w : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑q)), w ≠ 0 → 0 < κq w) →
+          (∀
+              (w :
+                ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                    (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) ↑p)),
+              w ≠ 0 → 0 < κp w) →
+            ∀
+              (z :
+                ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ
+                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.source C σ p q N))
+              (u :
+                ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior
+                    (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+                      (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q1 C σ p q N) 0)))
+              (v :
+                ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior
+                    (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+                      (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q2 C σ q N) 0))),
+              ν
+                  ((ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion
+                      (ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 0)
+                      (ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ q N 0)
+                      (ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ q N hN)
+                      (ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 1)
+                      { E := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.quotientH0Row C σ p q N hN hMq,
+                          f :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                          i := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 0,
+                          q1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                          q2 := ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ q N 0,
+                          qT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalProjection C σ p q N 0,
+                          δ1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hMq,
+                          δ2 := ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ q N hN,
+                          δT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.δT C σ p q N,
+                          h :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 1,
+                          g := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 1,
+                          fT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 0,
+                          hT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 1,
+                          hf :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_7 C σ
+                              p q N hMq,
+                          hi := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_zero_injective C σ q N hN,
+                          hfq1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_8 C σ
+                              p q N hMq,
+                          hiq2 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_9 C σ
+                              q N hN,
+                          hfiqT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_10 C σ
+                              p q N,
+                          hex1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_11 C σ
+                              p q N hMq,
+                          hex2 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_connecting_exact C σ q N hN,
+                          hexT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_Gδ_exact C σ p q N,
+                          hexH :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_12 C σ
+                              p q N hMq,
+                          hexG := ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_inclusion_exact C σ q N hN,
+                          hexHT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_δF_exact C σ p q N,
+                          hh :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_13 C σ
+                              p q N hMq,
+                          hg := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_one_surjective C σ q N hN,
+                          hmid :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_first_square C σ p q N hN
+                              hMq,
+                          hquot :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_second_square C σ p q N hN
+                              hMq,
+                          hfirst :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_first_square C σ p q N
+                              hN hMq,
+                          hsecond :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_second_square C σ p q N
+                              hN hMq,
+                          efT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_15 C σ
+                              p q N,
+                          ehT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_16 C σ
+                              p q N,
+                          hfT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_zero_injective C σ p q N,
+                          hhT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_one_surjective C σ p q N hN
+                              hMq }.hi
+                      { E := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.quotientH0Row C σ p q N hN hMq,
+                          f :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                          i := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 0,
+                          q1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                          q2 := ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ q N 0,
+                          qT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalProjection C σ p q N 0,
+                          δ1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hMq,
+                          δ2 := ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ q N hN,
+                          δT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.δT C σ p q N,
+                          h :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 1,
+                          g := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 1,
+                          fT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 0,
+                          hT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 1,
+                          hf :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_7 C σ
+                              p q N hMq,
+                          hi := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_zero_injective C σ q N hN,
+                          hfq1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_8 C σ
+                              p q N hMq,
+                          hiq2 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_9 C σ
+                              q N hN,
+                          hfiqT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_10 C σ
+                              p q N,
+                          hex1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_11 C σ
+                              p q N hMq,
+                          hex2 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_connecting_exact C σ q N hN,
+                          hexT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_Gδ_exact C σ p q N,
+                          hexH :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_12 C σ
+                              p q N hMq,
+                          hexG := ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_inclusion_exact C σ q N hN,
+                          hexHT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_δF_exact C σ p q N,
+                          hh :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_13 C σ
+                              p q N hMq,
+                          hg := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_one_surjective C σ q N hN,
+                          hmid :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_first_square C σ p q N hN
+                              hMq,
+                          hquot :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_second_square C σ p q N hN
+                              hMq,
+                          hfirst :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_first_square C σ p q N
+                              hN hMq,
+                          hsecond :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_second_square C σ p q N
+                              hN hMq,
+                          efT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_15 C σ
+                              p q N,
+                          ehT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_16 C σ
+                              p q N,
+                          hfT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_zero_injective C σ p q N,
+                          hhT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_one_surjective C σ p q N hN
+                              hMq }.hiq2
+                      { E := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.quotientH0Row C σ p q N hN hMq,
+                          f :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                          i := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 0,
+                          q1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                          q2 := ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ q N 0,
+                          qT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalProjection C σ p q N 0,
+                          δ1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hMq,
+                          δ2 := ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ q N hN,
+                          δT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.δT C σ p q N,
+                          h :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 1,
+                          g := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 1,
+                          fT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 0,
+                          hT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 1,
+                          hf :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_7 C σ
+                              p q N hMq,
+                          hi := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_zero_injective C σ q N hN,
+                          hfq1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_8 C σ
+                              p q N hMq,
+                          hiq2 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_9 C σ
+                              q N hN,
+                          hfiqT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_10 C σ
+                              p q N,
+                          hex1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_11 C σ
+                              p q N hMq,
+                          hex2 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_connecting_exact C σ q N hN,
+                          hexT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_Gδ_exact C σ p q N,
+                          hexH :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_12 C σ
+                              p q N hMq,
+                          hexG := ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_inclusion_exact C σ q N hN,
+                          hexHT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_δF_exact C σ p q N,
+                          hh :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_13 C σ
+                              p q N hMq,
+                          hg := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_one_surjective C σ q N hN,
+                          hmid :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_first_square C σ p q N hN
+                              hMq,
+                          hquot :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_second_square C σ p q N hN
+                              hMq,
+                          hfirst :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_first_square C σ p q N
+                              hN hMq,
+                          hsecond :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_second_square C σ p q N
+                              hN hMq,
+                          efT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_15 C σ
+                              p q N,
+                          ehT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_16 C σ
+                              p q N,
+                          hfT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_zero_injective C σ p q N,
+                          hhT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_one_surjective C σ p q N hN
+                              hMq }.hex2
+                      { E := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.quotientH0Row C σ p q N hN hMq,
+                          f :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                          i := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 0,
+                          q1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                          q2 := ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ q N 0,
+                          qT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalProjection C σ p q N 0,
+                          δ1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hMq,
+                          δ2 := ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ q N hN,
+                          δT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.δT C σ p q N,
+                          h :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 1,
+                          g := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 1,
+                          fT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 0,
+                          hT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 1,
+                          hf :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_7 C σ
+                              p q N hMq,
+                          hi := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_zero_injective C σ q N hN,
+                          hfq1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_8 C σ
+                              p q N hMq,
+                          hiq2 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_9 C σ
+                              q N hN,
+                          hfiqT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_10 C σ
+                              p q N,
+                          hex1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_11 C σ
+                              p q N hMq,
+                          hex2 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_connecting_exact C σ q N hN,
+                          hexT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_Gδ_exact C σ p q N,
+                          hexH :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_12 C σ
+                              p q N hMq,
+                          hexG := ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_inclusion_exact C σ q N hN,
+                          hexHT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_δF_exact C σ p q N,
+                          hh :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_13 C σ
+                              p q N hMq,
+                          hg := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_one_surjective C σ q N hN,
+                          hmid :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_first_square C σ p q N hN
+                              hMq,
+                          hquot :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_second_square C σ p q N hN
+                              hMq,
+                          hfirst :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_first_square C σ p q N
+                              hN hMq,
+                          hsecond :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_second_square C σ p q N
+                              hN hMq,
+                          efT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_15 C σ
+                              p q N,
+                          ehT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_16 C σ
+                              p q N,
+                          hfT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_zero_injective C σ p q N,
+                          hhT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_one_surjective C σ p q N hN
+                              hMq }.hexG
+                      { E := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.quotientH0Row C σ p q N hN hMq,
+                          f :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                          i := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 0,
+                          q1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                          q2 := ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ q N 0,
+                          qT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalProjection C σ p q N 0,
+                          δ1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hMq,
+                          δ2 := ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ q N hN,
+                          δT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.δT C σ p q N,
+                          h :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 1,
+                          g := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 1,
+                          fT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 0,
+                          hT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 1,
+                          hf :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_7 C σ
+                              p q N hMq,
+                          hi := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_zero_injective C σ q N hN,
+                          hfq1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_8 C σ
+                              p q N hMq,
+                          hiq2 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_9 C σ
+                              q N hN,
+                          hfiqT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_10 C σ
+                              p q N,
+                          hex1 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_11 C σ
+                              p q N hMq,
+                          hex2 :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_connecting_exact C σ q N hN,
+                          hexT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_Gδ_exact C σ p q N,
+                          hexH :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_12 C σ
+                              p q N hMq,
+                          hexG := ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_inclusion_exact C σ q N hN,
+                          hexHT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_δF_exact C σ p q N,
+                          hh :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_13 C σ
+                              p q N hMq,
+                          hg := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_one_surjective C σ q N hN,
+                          hmid :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_first_square C σ p q N hN
+                              hMq,
+                          hquot :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_second_square C σ p q N hN
+                              hMq,
+                          hfirst :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_first_square C σ p q N
+                              hN hMq,
+                          hsecond :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_second_square C σ p q N
+                              hN hMq,
+                          efT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_15 C σ
+                              p q N,
+                          ehT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_16 C σ
+                              p q N,
+                          hfT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_zero_injective C σ p q N,
+                          hhT :=
+                            ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_one_surjective C σ p q N hN
+                              hMq }.hg)
+                    ((ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion
+                          (ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                            (ArithCoh.DRR.Divisor.twistDown (↑q) N) 0)
+                          (ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ p
+                            (ArithCoh.DRR.Divisor.twistDown (↑q) N) 0)
+                          (ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ p
+                            (ArithCoh.DRR.Divisor.twistDown (↑q) N) hMq)
+                          (ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                            (ArithCoh.DRR.Divisor.twistDown (↑q) N) 1)
+                          { E := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.quotientH0Row C σ p q N hN hMq,
+                              f :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                              i := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 0,
+                              q1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                              q2 := ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ q N 0,
+                              qT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalProjection C σ p q N 0,
+                              δ1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hMq,
+                              δ2 := ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ q N hN,
+                              δT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.δT C σ p q N,
+                              h :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 1,
+                              g := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 1,
+                              fT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 0,
+                              hT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 1,
+                              hf :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_7
+                                  C σ p q N hMq,
+                              hi := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_zero_injective C σ q N hN,
+                              hfq1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_8
+                                  C σ p q N hMq,
+                              hiq2 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_9
+                                  C σ q N hN,
+                              hfiqT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_10
+                                  C σ p q N,
+                              hex1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_11
+                                  C σ p q N hMq,
+                              hex2 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_connecting_exact C σ q N hN,
+                              hexT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_Gδ_exact C σ p q N,
+                              hexH :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_12
+                                  C σ p q N hMq,
+                              hexG :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_inclusion_exact C σ q N hN,
+                              hexHT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_δF_exact C σ p q N,
+                              hh :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_13
+                                  C σ p q N hMq,
+                              hg := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_one_surjective C σ q N hN,
+                              hmid :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_first_square C σ p q N
+                                  hN hMq,
+                              hquot :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_second_square C σ p q
+                                  N hN hMq,
+                              hfirst :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_first_square C σ p q
+                                  N hN hMq,
+                              hsecond :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_second_square C σ p
+                                  q N hN hMq,
+                              efT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_15
+                                  C σ p q N,
+                              ehT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_16
+                                  C σ p q N,
+                              hfT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_zero_injective C σ p q N,
+                              hhT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_one_surjective C σ p q N hN
+                                  hMq }.hf
+                          { E := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.quotientH0Row C σ p q N hN hMq,
+                              f :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                              i := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 0,
+                              q1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                              q2 := ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ q N 0,
+                              qT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalProjection C σ p q N 0,
+                              δ1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hMq,
+                              δ2 := ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ q N hN,
+                              δT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.δT C σ p q N,
+                              h :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 1,
+                              g := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 1,
+                              fT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 0,
+                              hT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 1,
+                              hf :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_7
+                                  C σ p q N hMq,
+                              hi := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_zero_injective C σ q N hN,
+                              hfq1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_8
+                                  C σ p q N hMq,
+                              hiq2 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_9
+                                  C σ q N hN,
+                              hfiqT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_10
+                                  C σ p q N,
+                              hex1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_11
+                                  C σ p q N hMq,
+                              hex2 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_connecting_exact C σ q N hN,
+                              hexT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_Gδ_exact C σ p q N,
+                              hexH :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_12
+                                  C σ p q N hMq,
+                              hexG :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_inclusion_exact C σ q N hN,
+                              hexHT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_δF_exact C σ p q N,
+                              hh :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_13
+                                  C σ p q N hMq,
+                              hg := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_one_surjective C σ q N hN,
+                              hmid :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_first_square C σ p q N
+                                  hN hMq,
+                              hquot :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_second_square C σ p q
+                                  N hN hMq,
+                              hfirst :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_first_square C σ p q
+                                  N hN hMq,
+                              hsecond :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_second_square C σ p
+                                  q N hN hMq,
+                              efT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_15
+                                  C σ p q N,
+                              ehT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_16
+                                  C σ p q N,
+                              hfT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_zero_injective C σ p q N,
+                              hhT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_one_surjective C σ p q N hN
+                                  hMq }.hfq1
+                          { E := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.quotientH0Row C σ p q N hN hMq,
+                              f :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                              i := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 0,
+                              q1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                              q2 := ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ q N 0,
+                              qT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalProjection C σ p q N 0,
+                              δ1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hMq,
+                              δ2 := ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ q N hN,
+                              δT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.δT C σ p q N,
+                              h :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 1,
+                              g := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 1,
+                              fT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 0,
+                              hT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 1,
+                              hf :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_7
+                                  C σ p q N hMq,
+                              hi := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_zero_injective C σ q N hN,
+                              hfq1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_8
+                                  C σ p q N hMq,
+                              hiq2 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_9
+                                  C σ q N hN,
+                              hfiqT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_10
+                                  C σ p q N,
+                              hex1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_11
+                                  C σ p q N hMq,
+                              hex2 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_connecting_exact C σ q N hN,
+                              hexT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_Gδ_exact C σ p q N,
+                              hexH :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_12
+                                  C σ p q N hMq,
+                              hexG :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_inclusion_exact C σ q N hN,
+                              hexHT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_δF_exact C σ p q N,
+                              hh :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_13
+                                  C σ p q N hMq,
+                              hg := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_one_surjective C σ q N hN,
+                              hmid :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_first_square C σ p q N
+                                  hN hMq,
+                              hquot :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_second_square C σ p q
+                                  N hN hMq,
+                              hfirst :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_first_square C σ p q
+                                  N hN hMq,
+                              hsecond :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_second_square C σ p
+                                  q N hN hMq,
+                              efT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_15
+                                  C σ p q N,
+                              ehT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_16
+                                  C σ p q N,
+                              hfT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_zero_injective C σ p q N,
+                              hhT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_one_surjective C σ p q N hN
+                                  hMq }.hex1
+                          { E := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.quotientH0Row C σ p q N hN hMq,
+                              f :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                              i := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 0,
+                              q1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                              q2 := ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ q N 0,
+                              qT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalProjection C σ p q N 0,
+                              δ1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hMq,
+                              δ2 := ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ q N hN,
+                              δT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.δT C σ p q N,
+                              h :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 1,
+                              g := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 1,
+                              fT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 0,
+                              hT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 1,
+                              hf :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_7
+                                  C σ p q N hMq,
+                              hi := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_zero_injective C σ q N hN,
+                              hfq1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_8
+                                  C σ p q N hMq,
+                              hiq2 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_9
+                                  C σ q N hN,
+                              hfiqT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_10
+                                  C σ p q N,
+                              hex1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_11
+                                  C σ p q N hMq,
+                              hex2 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_connecting_exact C σ q N hN,
+                              hexT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_Gδ_exact C σ p q N,
+                              hexH :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_12
+                                  C σ p q N hMq,
+                              hexG :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_inclusion_exact C σ q N hN,
+                              hexHT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_δF_exact C σ p q N,
+                              hh :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_13
+                                  C σ p q N hMq,
+                              hg := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_one_surjective C σ q N hN,
+                              hmid :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_first_square C σ p q N
+                                  hN hMq,
+                              hquot :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_second_square C σ p q
+                                  N hN hMq,
+                              hfirst :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_first_square C σ p q
+                                  N hN hMq,
+                              hsecond :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_second_square C σ p
+                                  q N hN hMq,
+                              efT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_15
+                                  C σ p q N,
+                              ehT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_16
+                                  C σ p q N,
+                              hfT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_zero_injective C σ p q N,
+                              hhT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_one_surjective C σ p q N hN
+                                  hMq }.hexH
+                          { E := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.quotientH0Row C σ p q N hN hMq,
+                              f :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                              i := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 0,
+                              q1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 0,
+                              q2 := ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction C σ q N 0,
+                              qT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalProjection C σ p q N 0,
+                              δ1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hMq,
+                              δ2 := ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting C σ q N hN,
+                              δT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.δT C σ p q N,
+                              h :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ p
+                                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) 1,
+                              g := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion C σ q N 1,
+                              fT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 0,
+                              hT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.totalInclusion C σ p q N 1,
+                              hf :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_7
+                                  C σ p q N hMq,
+                              hi := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_zero_injective C σ q N hN,
+                              hfq1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_8
+                                  C σ p q N hMq,
+                              hiq2 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_9
+                                  C σ q N hN,
+                              hfiqT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_10
+                                  C σ p q N,
+                              hex1 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_11
+                                  C σ p q N hMq,
+                              hex2 :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_connecting_exact C σ q N hN,
+                              hexT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_Gδ_exact C σ p q N,
+                              hexH :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_12
+                                  C σ p q N hMq,
+                              hexG :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_inclusion_exact C σ q N hN,
+                              hexHT := ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_δF_exact C σ p q N,
+                              hh :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_13
+                                  C σ p q N hMq,
+                              hg := ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_one_surjective C σ q N hN,
+                              hmid :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_first_square C σ p q N
+                                  hN hMq,
+                              hquot :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_quotient_second_square C σ p q
+                                  N hN hMq,
+                              hfirst :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_first_square C σ p q
+                                  N hN hMq,
+                              hsecond :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.row_connecting_second_square C σ p
+                                  q N hN hMq,
+                              efT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_15
+                                  C σ p q N,
+                              ehT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram._proof_16
+                                  C σ p q N,
+                              hfT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_zero_injective C σ p q N,
+                              hhT :=
+                                ArithCoh.Archimedean.ComplexPointInsertion.PointPair.total_one_surjective C σ p q N hN
+                                  hMq }.hh)
+                        (z ⊗ₜ[ℂ] u) ⊗ₜ[ℂ]
+                      v)) =
+                ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm C σ p (ArithCoh.DRR.Divisor.twistDown (↑q) N)
+                      hMq (ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm C σ q N hN ν κq) κp z *
+                    κp
+                      ((ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientDetFibreEquiv C σ p
+                          (ArithCoh.DRR.Divisor.twistDown (↑q) N) hMq)
+                        u) *
+                  κq ((ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientDetFibreEquiv C σ q N hN) v)
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualNormalizedDoubleNormProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualNormalizedDoubleNormProduct : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [inst_2 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  [inst_3 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  [inst_4 :
+    CategoryTheory.EnoughInjectives
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hne : p ≠ q)
+  (N : (ArithCoh.Archimedean.complexFibre C σ).Modules) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (hMq :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N))
+  (hMp :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ p N))
+  [inst_5 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 0)]
+  [inst_6 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 1)]
+  (ν : ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ N → ℝ),
+  (∀ (c : ℂ) (w : ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ N), ν (c • w) = ‖c‖ * ν w) →
+    ∀ (κp : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑p) → ℝ)
+      (κq : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑q) → ℝ)
+      (κpq :
+        ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) ↑p) →
+          ℝ)
+      (κqp :
+        ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ p N) ↑q) →
+          ℝ),
+      (∀ (c : ℂ) (w : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑p)), κp (c • w) = ‖c‖ * κp w) →
+        (∀ (c : ℂ) (w : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑q)), κq (c • w) = ‖c‖ * κq w) →
+          (∀ (c : ℂ)
+              (w :
+                ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                    (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) ↑p)),
+              κpq (c • w) = ‖c‖ * κpq w) →
+            (∀ (c : ℂ)
+                (w :
+                  ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                      (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ p N) ↑q)),
+                κqp (c • w) = ‖c‖ * κqp w) →
+              (∀ (w : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑p)), w ≠ 0 → 0 < κp w) →
+                (∀ (w : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑q)), w ≠ 0 → 0 < κq w) →
+                  (∀
+                      (w :
+                        ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                            (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) ↑p)),
+                      w ≠ 0 → 0 < κpq w) →
+                    (∀
+                        (w :
+                          ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ p N) ↑q)),
+                        w ≠ 0 → 0 < κqp w) →
+                      ∀
+                        (z :
+                          ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ
+                            (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.source C σ p q N))
+                        (u :
+                          ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior
+                              (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+                                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q1 C σ p q N) 0)))
+                        (v :
+                          ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior
+                              (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+                                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q2 C σ q N) 0))),
+                        ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm C σ p
+                                (ArithCoh.DRR.Divisor.twistDown (↑q) N) hMq
+                                (ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm C σ q N hN ν κq) κpq z *
+                              κpq
+                                ((ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientDetFibreEquiv C σ p
+                                    (ArithCoh.DRR.Divisor.twistDown (↑q) N) hMq)
+                                  u) *
+                            κq ((ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientDetFibreEquiv C σ q N hN) v) =
+                          ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm C σ q
+                                (ArithCoh.DRR.Divisor.twistDown (↑p) N) hMp
+                                (ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm C σ p N hN ν κp) κqp
+                                ((ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport
+                                    (ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyEquiv
+                                      (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.pairBase C σ)
+                                      (CategoryTheory.ShortComplex.π₁.mapIso
+                                        (ArithCoh.Archimedean.ComplexPointInsertion.ComplexPointTotalSwapNaturality.originalSequenceSwap
+                                          C σ p q N hne))
+                                      0)
+                                    (ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyEquiv
+                                      (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.pairBase C σ)
+                                      (CategoryTheory.ShortComplex.π₁.mapIso
+                                        (ArithCoh.Archimedean.ComplexPointInsertion.ComplexPointTotalSwapNaturality.originalSequenceSwap
+                                          C σ p q N hne))
+                                      1))
+                                  z) *
+                              κqp
+                                ((ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientDetFibreEquiv C σ q
+                                    (ArithCoh.DRR.Divisor.twistDown (↑p) N) hMp)
+                                  ((ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport
+                                      (ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.crossH0 C σ
+                                          q p (Ne.symm hne) N).symm)
+                                    v)) *
+                            κp
+                              ((ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientDetFibreEquiv C σ p N hN)
+                                ((ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport
+                                    (ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.crossH0 C σ p
+                                      q hne N))
+                                  u))

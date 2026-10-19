@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality.sequenceImageInsertionNaturalityRaw
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality.sequenceImageInsertion_naturality

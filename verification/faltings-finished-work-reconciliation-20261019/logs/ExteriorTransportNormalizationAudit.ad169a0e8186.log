@@ -1,0 +1,20 @@
+'ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport_refl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport_refl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.detLineMap_degreeTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport_eq_determinantEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport_eq_determinantEquiv : ∀
+  {X : AlgebraicGeometry.Scheme}
+  [inst : CategoryTheory.HasExt (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat)]
+  (φ : ℂ →+* ↑(X.presheaf.obj (Opposite.op ⊤))) {A B : X.Modules} (s : A ≅ B),
+  ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport
+      (ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyEquiv φ s 0)
+      (ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyEquiv φ s 1) =
+    ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.determinantEquiv φ s

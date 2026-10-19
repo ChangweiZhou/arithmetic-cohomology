@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ActualAmbientIdentity
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualAmbientIdentity.ambientCohomology_identity
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualAmbientIdentity.ambientExterior_identity
+set_option pp.proofs true in
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @ArithCoh.Archimedean.ComplexPointInsertion.ActualAmbientIdentity.ambientExterior_identity

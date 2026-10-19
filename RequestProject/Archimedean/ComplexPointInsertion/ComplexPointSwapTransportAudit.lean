@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ComplexPointSwapTransport
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.complexPointSwapDeterminant
+#check ArithCoh.Archimedean.ComplexPointInsertion.complexPointSwapDeterminant

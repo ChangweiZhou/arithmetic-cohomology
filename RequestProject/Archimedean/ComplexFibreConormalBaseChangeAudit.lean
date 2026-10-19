@@ -1,0 +1,37 @@
+import RequestProject.Archimedean.ComplexFibreConormalChartNormalization
+import RequestProject.Archimedean.AffineTildePullbackUnitNormalization
+import RequestProject.Archimedean.OriginalAffineIdealUnitNormalization
+
+open ArithCoh.Archimedean
+open ArithCoh.Archimedean.ComplexFibreChartIdealExtension
+open ArithCoh.Archimedean.ComplexFibreConormalChartComparison
+open ArithCoh.RelativeCanonical
+
+#print axioms extensionAlongEquiv
+#print axioms extensionAlongEquiv_one_tmul
+#print axioms ambientProjection_factor
+#print axioms idealExtensionIso
+#print axioms idealExtensionIso_one_tmul
+#print axioms complexLineChartRestrictionIso
+#print axioms complexFibreEmbeddingChartSectionSquare
+#print axioms complexFibreEmbeddingChartRingSquare
+#print axioms conormalModuleIso
+#print axioms originalConormalAffineIso
+#print axioms actualConormalAffineIso
+#print axioms complexConormalChartIso
+#print axioms conormalModuleIso_one_tmul
+#print axioms affineTildePullbackIso_homEquiv
+#print axioms affineTildePullbackIso_unit
+#print axioms originalIdealSectionsIso_inclusion
+#print axioms originalIdealSectionsIso_inclusion_apply
+#print axioms originalIdealAffineTildeIso_unit
+
+set_option pp.proofs true
+set_option format.width 120
+#check @idealExtensionIso
+#check @idealExtensionIso_one_tmul
+#check @complexLineChartRestrictionIso
+#check @complexConormalChartIso
+#check @conormalModuleIso_one_tmul
+#check @affineTildePullbackIso_unit
+#check @originalIdealAffineTildeIso_unit

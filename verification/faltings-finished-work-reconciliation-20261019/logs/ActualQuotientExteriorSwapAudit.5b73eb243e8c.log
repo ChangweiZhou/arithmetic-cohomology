@@ -1,0 +1,65 @@
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.crossIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.crossH0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.totalH0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.crossH0_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.crossH0_inv_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.quotientExterior_swap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.quotientExterior_swap {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [hExtX :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hne : p ≠ q)
+  (N : (ArithCoh.Archimedean.complexFibre C σ).Modules)
+  [hExtP :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  [hInjP :
+    CategoryTheory.EnoughInjectives
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (hMq :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N))
+  (hMp :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ p N))
+  (u :
+    ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior
+        (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+          (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q1 C σ p q N) 0)))
+  (v :
+    ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior
+        (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+          (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q2 C σ q N) 0))) :
+  (ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport
+        (ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.totalH0 C σ p q hne N))
+      ((ArithCoh.Archimedean.ComplexPointInsertion.PointPair.quotientExterior C σ p q N hN hMq) (u ⊗ₜ[ℂ] v)) =
+    (-1) ^
+        (Module.finrank ℂ
+            (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q1 C σ p q N) 0) *
+          Module.finrank ℂ
+            (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q2 C σ q N) 0)) •
+      (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.quotientExterior C σ q p N hN hMp)
+        ((ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.crossH0 C σ q p ⋯ N).symm)
+            v ⊗ₜ[ℂ]
+          (ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.crossH0 C σ p q hne N))
+            u)

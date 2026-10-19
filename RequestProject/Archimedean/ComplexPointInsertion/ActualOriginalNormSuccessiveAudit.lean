@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ActualOriginalNormSuccessive
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.homogeneousSignedComparison
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.normOriginalInsertionComparison
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualNormSuccessive
+set_option pp.deepTerms true in
+set_option pp.proofs true in
+set_option pp.maxSteps 1000000 in
+set_option pp.piBinderTypes true in
+set_option pp.funBinderTypes true in
+#check @ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualNormSuccessive

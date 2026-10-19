@@ -1,0 +1,34 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ActualOffSupportTensorMetricProduct
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossFibreCompatibility.fibreCrossEquiv_apply
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.fibreTensorEquiv_inclusion
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.tensorCoordinate_inverse
+#print axioms ArithCoh.RelativeCanonical.sectionCartierOffPoleGreenIdealCore_norm
+#print axioms ArithCoh.RelativeCanonical.sectionCartierOffPoleGreenIdealCore_dual_evaluation_norm
+#print axioms ArithCoh.RelativeCanonical.sectionCartierOffPoleGreenIdealCore_unit_norm
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.coreWeightedHermitian_norm
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.coreNorm_smul
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.twistGreenCore_inner
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.twistGreenCore_norm
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.tensorGreenCore_tmul
+#print axioms ArithCoh.RelativeCanonical.sectionCartierOffPoleGreenDualCore_norm
+#print axioms ArithCoh.RelativeCanonical.sectionCartierOffPoleGreenDual_norm_eq_local
+set_option pp.proofs true in
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @ArithCoh.RelativeCanonical.sectionCartierOffPoleGreenIdealCore_dual_evaluation_norm
+set_option pp.proofs true in
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.fibreTensorEquiv_inclusion
+set_option pp.proofs true in
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.tensorGreenCore_tmul
+set_option pp.proofs true in
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.twistGreenCore_inner
+set_option pp.proofs true in
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @ArithCoh.Archimedean.ComplexPointInsertion.ActualOffSupportFibreTensor.twistGreenCore_norm

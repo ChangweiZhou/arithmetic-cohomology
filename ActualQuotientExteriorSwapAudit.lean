@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.crossIso
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.crossH0
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.totalH0
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.crossH0_square
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.crossH0_inv_square
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.quotientExterior_swap
+#check ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.quotientExterior_swap

@@ -1,0 +1,111 @@
+'ArithCoh.Archimedean.ComplexPointInsertion.homogeneousSignedComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.normOriginalInsertionComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualNormSuccessive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualNormSuccessive : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [inst_2 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  [inst_3 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  [inst_4 :
+    CategoryTheory.EnoughInjectives
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hne : p ≠ q)
+  (N : (ArithCoh.Archimedean.complexFibre C σ).Modules) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (hMq :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N))
+  (hMp :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ p N))
+  [inst_5 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 0)]
+  [inst_6 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 1)]
+  (ν : ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ N → ℝ),
+  (∀ (c : ℂ) (w : ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ N), ν (c • w) = ‖c‖ * ν w) →
+    ∀
+      (z :
+        ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ
+          (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.source C σ p q N))
+      (u :
+        ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior
+            (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q1 C σ p q N) 0)))
+      (v :
+        ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior
+            (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q2 C σ q N) 0))),
+      ν
+          ((ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).i
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).q2
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).δ2
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).g
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).hi
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).hiq2
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).hex2
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).hexG
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).hg)
+            ((ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).f
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).q1
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).δ1
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).h
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).hf
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).hfq1
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).hex1
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).hexH
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq).hh)
+                (z ⊗ₜ[ℂ] u) ⊗ₜ[ℂ]
+              v)) =
+        ν
+          ((ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).i
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).q2
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).δ2
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).g
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).hi
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).hiq2
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).hex2
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).hexG
+              (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).hg)
+            ((ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).f
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).q1
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).δ1
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).h
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).hf
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).hfq1
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).hex1
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).hexH
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ q p N hN hMp).hh)
+                ((ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport
+                      (ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyEquiv
+                        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.pairBase C σ)
+                        (CategoryTheory.ShortComplex.π₁.mapIso
+                          (ArithCoh.Archimedean.ComplexPointInsertion.ComplexPointTotalSwapNaturality.originalSequenceSwap
+                            C σ p q N hne))
+                        0)
+                      (ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyEquiv
+                        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.pairBase C σ)
+                        (CategoryTheory.ShortComplex.π₁.mapIso
+                          (ArithCoh.Archimedean.ComplexPointInsertion.ComplexPointTotalSwapNaturality.originalSequenceSwap
+                            C σ p q N hne))
+                        1))
+                    z ⊗ₜ[ℂ]
+                  (ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport
+                      (ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.crossH0 C σ q p
+                          (Ne.symm hne) N).symm)
+                    v) ⊗ₜ[ℂ]
+              (ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport
+                  (ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.crossH0 C σ p q hne N))
+                u))

@@ -1,0 +1,226 @@
+'ArithCoh.Archimedean.iteratedEtaleKaehlerEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.iteratedEtaleKaehlerEquiv_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.exists_affine_principalKaehlerTensorBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibre_exists_originalConormal_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibrePrincipalKaehlerComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.BundledDoubleEtaleKaehler.bundledDoubleEtaleKaehlerEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.BundledDoubleEtaleKaehler.bundledDoubleEtaleKaehlerEquiv_D' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibrePrincipalAdjunctionCover.principalRefinedChartMap_eq_fromSpec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibrePrincipalAdjunctionCover.principalComposite_isOpenImmersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibrePrincipalAdjunctionCover.principalNestedBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibrePrincipalAdjunctionCover.exists_principalAdjunctionCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalComposite_isOpenImmersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalKaehlerReceiverEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.originalPrincipalAdjunctionIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.originalPrincipalAdjunction_quotient_basis_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreOriginalPrincipalNormalization.bundledNestedDifferential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreOriginalPrincipalNormalization.principalKaehlerReceiverEquiv_D' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreOriginalPrincipalNormalization.originalPrincipalAdjunction_factor_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreOriginalPrincipalNormalization.originalPrincipalAdjunction_D' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunctionExistence.exists_originalPrincipalAdjunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.BundledDoubleEtaleKaehler.bundledDoubleEtaleKaehlerEquiv_D : ∀ {A S T : CommRingCat} (f : A ⟶ S)
+  (g : S ⟶ T) [inst : Algebra ℂ ↑A] [inst_1 : Algebra ℂ ↑S] [inst_2 : Algebra ℂ ↑T] [inst_3 : IsScalarTower ℂ ↑A ↑S]
+  [inst_4 : IsScalarTower ℂ ↑S ↑T] [inst_5 : Algebra.FormallyEtale ↑A ↑S] [inst_6 : Algebra.FormallyEtale ↑S ↑T]
+  (a : ↑A),
+  (ArithCoh.Archimedean.BundledDoubleEtaleKaehler.bundledDoubleEtaleKaehlerEquiv f g)
+      ((ArithCoh.Archimedean.ComplexFibreNormalizedNestedAdjunction.doubleExtendCarrierEquiv f g
+            (ModuleCat.of ↑A Ω[↑A⁄ℂ])).symm
+        (1 ⊗ₜ[↑S] (1 ⊗ₜ[↑A] (KaehlerDifferential.D ℂ ↑A) a))) =
+    (KaehlerDifferential.D ℂ ↑T) ((CommRingCat.Hom.hom g) ((CommRingCat.Hom.hom f) a))
+@ArithCoh.Archimedean.ComplexFibrePrincipalAdjunctionCover.exists_principalAdjunctionCover : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (σ : K →+* ℂ) (i : Fin (C.dimension + 1)),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve) →
+    ∀ x ∈ ArithCoh.Archimedean.complexFibreCurveChartOpen C.toProjectiveFlatRelativeCurve σ i,
+      ∃ a,
+        x ∈ (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen a ∧
+          ∃ r k point aMap,
+            AlgebraicGeometry.IsOpenImmersion
+                (AlgebraicGeometry.Spec.map
+                  (CategoryTheory.CategoryStruct.comp
+                    (ArithCoh.Archimedean.ComplexFibrePrincipalAdjunctionCover.principalSectionMap C σ i a)
+                    (ArithCoh.Archimedean.ComplexFibrePrincipalAdjunctionCover.principalLocalizationMap C σ i a r))) ∧
+              (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C.toProjectiveFlatRelativeCurve σ i
+                      (CategoryTheory.CategoryStruct.comp
+                        (ArithCoh.Archimedean.ComplexFibrePrincipalAdjunctionCover.principalSectionMap C σ i a)
+                        (ArithCoh.Archimedean.ComplexFibrePrincipalAdjunctionCover.principalLocalizationMap C σ i a r)))
+                    point =
+                  x ∧
+                CategoryTheory.CategoryStruct.comp
+                      (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C.toProjectiveFlatRelativeCurve
+                        σ i
+                        (CategoryTheory.CategoryStruct.comp
+                          (ArithCoh.Archimedean.ComplexFibrePrincipalAdjunctionCover.principalSectionMap C σ i a)
+                          (ArithCoh.Archimedean.ComplexFibrePrincipalAdjunctionCover.principalLocalizationMap C σ i a
+                            r)))
+                      (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ) =
+                    CategoryTheory.CategoryStruct.comp aMap (ArithCoh.RelativeCanonical.conormalCover C k).ι ∧
+                  Nonempty
+                    (Module.Basis (Fin 1)
+                      ↑(ArithCoh.Archimedean.ComplexFibrePrincipalAdjunctionCover.principalLocalizationRing C σ i a r)
+                      ↑(ArithCoh.Archimedean.ComplexFibreNormalizedNestedAdjunction.nestedKaehlerModule C σ i
+                          (ArithCoh.Archimedean.ComplexFibrePrincipalAdjunctionCover.principalSectionMap C σ i a)
+                          (ArithCoh.Archimedean.ComplexFibrePrincipalAdjunctionCover.principalLocalizationMap C σ i a
+                            r)))
+@ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.originalPrincipalAdjunction_quotient_basis_independent : ∀
+  {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  (a : ↑(ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i))
+  (r : ↑(ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalRing C σ i a)) (k : C.regularImmersion.ι)
+  (b :
+    AlgebraicGeometry.Spec (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizedRing C σ i a r) ⟶
+      ↑(ArithCoh.RelativeCanonical.conormalCover C k))
+  (h :
+    CategoryTheory.CategoryStruct.comp
+        (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C.toProjectiveFlatRelativeCurve σ i
+          (CategoryTheory.CategoryStruct.comp
+            (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalRestriction C σ i a)
+            (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizationMap C σ i a r)))
+        (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ) =
+      CategoryTheory.CategoryStruct.comp b (ArithCoh.RelativeCanonical.conormalCover C k).ι)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (q q' :
+    Module.Basis (Fin 1) ↑(ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizedRing C σ i a r)
+      ↑(ArithCoh.Archimedean.ComplexFibreNormalizedNestedAdjunction.nestedKaehlerModule C σ i
+          (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalRestriction C σ i a)
+          (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizationMap C σ i a r))),
+  ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.originalPrincipalAdjunctionIso C σ i a r k b h hSmooth
+      q =
+    ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.originalPrincipalAdjunctionIso C σ i a r k b h hSmooth
+      q'
+@ArithCoh.Archimedean.ComplexFibreOriginalPrincipalNormalization.principalKaehlerReceiverEquiv_D : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  (a : ↑(ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i))
+  (r : ↑(ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalRing C σ i a))
+  (x : ↑(ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i)),
+  (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalKaehlerReceiverEquiv C σ i a r)
+      (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalNormalization.bundledNestedDifferential
+        (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalRestriction C σ i a)
+        (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizationMap C σ i a r) x) =
+    (KaehlerDifferential.D ℂ ↑(ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizedRing C σ i a r))
+      ((CommRingCat.Hom.hom (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizationMap C σ i a r))
+        ((CommRingCat.Hom.hom
+            (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalRestriction C σ i a))
+          x))
+@ArithCoh.Archimedean.ComplexFibreOriginalPrincipalNormalization.originalPrincipalAdjunction_D : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  (a : ↑(ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i))
+  (r : ↑(ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalRing C σ i a)) (k : C.regularImmersion.ι)
+  (b :
+    AlgebraicGeometry.Spec (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizedRing C σ i a r) ⟶
+      ↑(ArithCoh.RelativeCanonical.conormalCover C k))
+  (h :
+    CategoryTheory.CategoryStruct.comp
+        (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C.toProjectiveFlatRelativeCurve σ i
+          (CategoryTheory.CategoryStruct.comp
+            (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalRestriction C σ i a)
+            (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizationMap C σ i a r)))
+        (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ) =
+      CategoryTheory.CategoryStruct.comp b (ArithCoh.RelativeCanonical.conormalCover C k).ι)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (q :
+    Module.Basis (Fin 1) ↑(ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizedRing C σ i a r)
+      ↑(ArithCoh.Archimedean.ComplexFibreNormalizedNestedAdjunction.nestedKaehlerModule C σ i
+          (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalRestriction C σ i a)
+          (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizationMap C σ i a r)))
+  (W :
+    (AlgebraicGeometry.Spec
+        (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizedRing C σ i a r)).Opens)
+  (x : ↑(ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i)),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.originalPrincipalAdjunctionIso C σ i a r k b h
+              hSmooth q).hom
+          W))
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
+            (ArithCoh.Archimedean.ComplexFibreOriginalNormalizedAdjunction.originalNormalizedAdjunctionIso C σ i
+                (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalRestriction C σ i a)
+                (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizationMap C σ i a r) k b h hSmooth
+                q).inv
+            W))
+        ((CategoryTheory.ConcreteCategory.hom
+            (AlgebraicGeometry.tilde.toOpen
+              (ArithCoh.Archimedean.ComplexFibreNormalizedNestedAdjunction.nestedKaehlerModule C σ i
+                (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalRestriction C σ i a)
+                (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizationMap C σ i a r))
+              W))
+          (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalNormalization.bundledNestedDifferential
+            (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalRestriction C σ i a)
+            (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizationMap C σ i a r) x))) =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.tilde.toOpen
+          (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalDifferentialModule C σ i a r) W))
+      ((KaehlerDifferential.D ℂ ↑(ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizedRing C σ i a r))
+        ((CommRingCat.Hom.hom (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizationMap C σ i a r))
+          ((CommRingCat.Hom.hom
+              (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalRestriction C σ i a))
+            x)))
+@ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunctionExistence.exists_originalPrincipalAdjunction : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve)),
+  ∀ x ∈ ArithCoh.Archimedean.complexFibreCurveChartOpen C.toProjectiveFlatRelativeCurve σ i,
+    ∃ a,
+      x ∈ (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen a ∧
+        ∃ r k point b,
+          ∃ (h :
+            CategoryTheory.CategoryStruct.comp
+                (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C.toProjectiveFlatRelativeCurve σ i
+                  (CategoryTheory.CategoryStruct.comp
+                    (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalRestriction C σ i a)
+                    (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizationMap C σ i a r)))
+                (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ) =
+              CategoryTheory.CategoryStruct.comp b (ArithCoh.RelativeCanonical.conormalCover C k).ι),
+            ∃ q J,
+              (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C.toProjectiveFlatRelativeCurve σ i
+                      (CategoryTheory.CategoryStruct.comp
+                        (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.principalRestriction C σ i a)
+                        (ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.localizationMap C σ i a r)))
+                    point =
+                  x ∧
+                J =
+                  ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction.originalPrincipalAdjunctionIso C σ i a r
+                    k b h hSmooth q

@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ActualSwapConnecting
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapConnecting.connecting_natural
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapConnecting.swap_connecting

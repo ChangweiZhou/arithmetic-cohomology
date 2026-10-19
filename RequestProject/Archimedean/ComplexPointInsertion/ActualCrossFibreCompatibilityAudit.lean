@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ActualCrossFibreCompatibility
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossFibreCompatibility.crossH0_fibre
+set_option pp.proofs true in
+set_option pp.maxSteps 1000000 in
+#check @ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossFibreCompatibility.crossH0_fibre
