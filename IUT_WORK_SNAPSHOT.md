@@ -1,3 +1,9 @@
+# Usage-stop checkpoint — normalization chart work in progress
+
+The newest chart files are UNVERIFIED DRAFTS, saved at the user’s request to preserve work before usage runs out. Two field-map attempts failed; the third was pending when copied. The original-model open criterion and field-equivalence drafts have not passed checking. No new chart, residue witness, Stage 1 completion or original proof is claimed. Exact snapshot hashes are in IUT_CHART_CHECKPOINT_20261019.json. Previously verified results below retain their separate scope.
+
+---
+
 # Verified-work update — 2026-10-19
 
 Stage 1, Corollary 3.12 and ABC remain incomplete.
