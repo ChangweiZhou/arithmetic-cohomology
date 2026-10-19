@@ -1,0 +1,91 @@
+import RequestProject.Archimedean.ThetaFamily.OriginalTensorSectionFrames
+import RequestProject.Archimedean.ThetaFamily.OriginalTensorGlobalFrames
+import RequestProject.Archimedean.ThetaFamily.OriginalFramedPullback
+import RequestProject.Archimedean.ThetaFamily.OriginalFramedInclusion
+import RequestProject.Archimedean.ThetaFamily.OriginalRestrictedInclusion
+import RequestProject.Archimedean.ThetaFamily.OriginalDivisorDualFrame
+import RequestProject.Archimedean.ThetaFamily.OriginalDivisorTensorRatio
+import RequestProject.Archimedean.ThetaFamily.OriginalRestrictedEquation
+import RequestProject.Archimedean.ThetaFamily.OriginalDivisorRatioFrames
+import RequestProject.Archimedean.ThetaFamily.OriginalEquationUnitOpen
+import RequestProject.Archimedean.ThetaFamily.OriginalEquationPairOpen
+import RequestProject.Archimedean.ThetaFamily.ComplexPointUnitOpen
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+#check @ArithCoh.Archimedean.ThetaFamily.originalSectionCoordinates
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSectionCoordinates
+#print ArithCoh.Archimedean.ThetaFamily.originalSectionCoordinates
+#check @ArithCoh.Archimedean.ThetaFamily.originalSectionCoordinates_frame
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSectionCoordinates_frame
+#check @ArithCoh.Archimedean.ThetaFamily.originalTensorSection_restrict
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalTensorSection_restrict
+#check @ArithCoh.Archimedean.ThetaFamily.originalTensorFrame_isFrame
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalTensorFrame_isFrame
+#check @ArithCoh.Archimedean.ThetaFamily.originalSectionFrame_smul_unit
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalSectionFrame_smul_unit
+#check @ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackIso
+#print ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackIso
+#check @ArithCoh.Archimedean.ThetaFamily.originalPullbackUnit_scalar
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPullbackUnit_scalar
+#check @ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackIso_unit
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackIso_unit
+#check @ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection
+#print ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection
+#check @ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection_isFrame
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection_isFrame
+#check @ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion
+#print ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion
+#check @ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion_unit
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion_unit
+#check @ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection_eq_unit
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalFramedPullbackSection_eq_unit
+#check @ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion_frame
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion_frame
+#check @ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion
+#print ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion
+#check @ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion_frame
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion_frame
+#check @ArithCoh.Archimedean.ThetaFamily.originalMorphismDualSection_eq_smul_restrict
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalMorphismDualSection_eq_smul_restrict
+#check @ArithCoh.Archimedean.ThetaFamily.originalMorphismDualSection_eq_smul
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalMorphismDualSection_eq_smul
+#check @ArithCoh.Archimedean.ThetaFamily.originalMorphismDualSection_restrict_eq_smul
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalMorphismDualSection_restrict_eq_smul
+#check @ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection
+#print ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection
+#check @ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection_eq_ratio
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection_eq_ratio
+#check @ArithCoh.Archimedean.ThetaFamily.originalDivisorFixedSection_inclusion
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalDivisorFixedSection_inclusion
+#check @ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion_globalEquation
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalRestrictedInclusion_globalEquation
+#check @ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion_globalEquation
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPulledInclusion_globalEquation
+#check @ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection_isFrame
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalDivisorOuterSection_isFrame
+#check @ArithCoh.Archimedean.ThetaFamily.originalDivisorLineTransition
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalDivisorLineTransition
+#check @ArithCoh.Archimedean.ThetaFamily.originalEquation_isUnit_on_basicOpen
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalEquation_isUnit_on_basicOpen
+#check @ArithCoh.Archimedean.ThetaFamily.originalEquationUnit
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalEquationUnit
+#print ArithCoh.Archimedean.ThetaFamily.originalEquationUnit
+#check @ArithCoh.Archimedean.ThetaFamily.originalEquationUnit_val
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalEquationUnit_val
+#check @ArithCoh.Archimedean.ThetaFamily.originalEquationPairOpen
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalEquationPairOpen
+#print ArithCoh.Archimedean.ThetaFamily.originalEquationPairOpen
+#check @ArithCoh.Archimedean.ThetaFamily.originalEquationPairLeftUnit
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalEquationPairLeftUnit
+#print ArithCoh.Archimedean.ThetaFamily.originalEquationPairLeftUnit
+#check @ArithCoh.Archimedean.ThetaFamily.originalEquationPairRightUnit
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalEquationPairRightUnit
+#print ArithCoh.Archimedean.ThetaFamily.originalEquationPairRightUnit
+#check @ArithCoh.Archimedean.ThetaFamily.complexPoint_mem_basicOpen_of_ne
+#print axioms ArithCoh.Archimedean.ThetaFamily.complexPoint_mem_basicOpen_of_ne

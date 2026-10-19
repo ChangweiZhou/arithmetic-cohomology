@@ -1,0 +1,324 @@
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSlice source 59d3f41993afff1ef0b714243db0dd514af15ab7131a282785f1f8dce07cab78 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSlice.lean:60:39: error(lean.unknownIdentifier): Unknown identifier `algebraMap_self`
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSlice.lean:53:84: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSlice source c2b1b8e492cb6ab9448c0dbeacf14faaa53693e00ac42730b6eb17c59f8cec41 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSlice.lean:76:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Algebra.TensorProduct.lmul' ℂ).toRingHom x
+in the target expression
+  (evaluation C σ hSmooth p a) ((Algebra.TensorProduct.lmul' ℂ) x) = 0
+
+case a
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p : ComplexRationalPoint C σ
+a : ℂ
+x : ↑A ⊗[ℂ] ↑A
+hx : x ∈ RingHom.ker (Algebra.TensorProduct.lmul' ℂ).toRingHom
+he :
+  (evaluation C σ hSmooth p a) ((diagonalSlice C σ hSmooth p a) x) =
+    (evaluation C σ hSmooth p a) ((Algebra.TensorProduct.lmul' ℂ) x)
+⊢ (evaluation C σ hSmooth p a) ((Algebra.TensorProduct.lmul' ℂ) x) = 0
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSlice.lean:81:4: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSlice source 4ff08f2ef473a2af40c5fd2e2cfc255aba5f9d637f2480b709dc27b2a36b5a34 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSlice.lean:82:4: error: unsolved goals
+case a.refine_1
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p : ComplexRationalPoint C σ
+a : ℂ
+s : ↑A
+hs : s ∈ RingHom.ker (evaluation C σ hSmooth p a).toRingHom
+⊢ (Algebra.TensorProduct.lmul' ℂ).toRingHom (s ⊗ₜ[ℂ] 1) - (Algebra.TensorProduct.lmul' ℂ).toRingHom (1 ⊗ₜ[ℂ] s) = 0
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSlice.lean:84:4: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSlice source f0e75af0138d0e410af116310c3888ff3b85d5cc42b84250fa9ce7288e0793ec ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSlice.lean:106:80: error: unsolved goals
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+p : ComplexRationalPoint C σ
+z a : ℂ
+hz : z ∈ d.chart.target
+ha : a ∈ d.chart.target
+⊢ (evaluation C σ hSmooth p z) ((diagonalSlice C σ hSmooth p a) (d.coordinate ⊗ₜ[ℂ] 1)) -
+      (evaluation C σ hSmooth p z) ((diagonalSlice C σ hSmooth p a) (1 ⊗ₜ[ℂ] d.coordinate)) =
+    (evaluation C σ hSmooth p z) d.coordinate - (evaluation C σ hSmooth p a) d.coordinate
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSlice.lean:107:15: warning: This simp argument is unused:
+  diagonalSlice_diagonalEquation
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵i̵a̵g̵o̵n̵a̵l̵S̵l̵i̵c̵e̵_̵d̵i̵a̵g̵o̵n̵a̵l̵E̵q̵u̵a̵t̵i̵o̵n̵,̵ ̵d̵i̵a̵g̵o̵n̵a̵l̵E̵q̵u̵a̵t̵i̵o̵n̵,̵[̲d̲i̲a̲g̲o̲n̲a̲l̲E̲q̲u̲a̲t̲i̲o̲n̲,̲ map_sub, evaluationTensor_tmul, map_one, mul_one, one_mul,
+  ̲  ̲ ̲ ̲ ̲ ̲AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSlice.lean:108:56: warning: This simp argument is unused:
+  AlgHom.commutes
+
+Hint: Omit it from the simp argument list.
+  simp only [diagonalSlice_diagonalEquation, diagonalEquation, map_sub, evaluationTensor_tmul,
+  ̲  ̲ ̲ ̲ ̲ ̲map_one, mul_one, one_mul, A̵l̵g̵H̵o̵m̵.̵c̵o̵m̵m̵u̵t̵e̵s̵,̵Algebra.algebraMap_self, RingHom.id_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSlice.lean:109:6: warning: This simp argument is unused:
+  Algebra.algebraMap_self
+
+Hint: Omit it from the simp argument list.
+  simp only [diagonalSlice_diagonalEquation, diagonalEquation, map_sub, evaluationTensor_tmul,
+  ̲  ̲ ̲ ̲ ̲ ̲map_one, mul_one, one_mul, AlgHom.commutes, A̵l̵g̵e̵b̵r̵a̵.̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵_̵s̵e̵l̵f̵,̵ ̵RingHom.id_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ThetaFamily/ChosenChartDiagonalSlice.lean:109:31: warning: This simp argument is unused:
+  RingHom.id_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [diagonalSlice_diagonalEquation, diagonalEquation, map_sub, evaluationTensor_tmul,
+  ̲  ̲ ̲ ̲ ̲ ̲map_one, mul_one, one_mul, AlgHom.commutes, A̵l̵g̵e̵b̵r̵a̵.̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵_̵s̵e̵l̵f̵,̵ ̵R̵i̵n̵g̵H̵o̵m̵.̵i̵d̵_̵a̵p̵p̵l̵y̵]̵A̲l̲g̲e̲b̲r̲a̲.̲a̲l̲g̲e̲b̲r̲a̲M̲a̲p̲_̲s̲e̲l̲f̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalTensorSectionFrames source 37a65e6a5d82c946306558914d07ff615e8ce1dc9a83a23a6475c9099995145f ===
+RequestProject/Archimedean/ThetaFamily/OriginalTensorSectionFrames.lean:29:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  (Scheme.Modules.frameSectionsEquiv s hs (Over.mk (homOfLE hW))).symm
+      (SMul.smul 1 ((ConcreteCategory.hom (M.presheaf.map (homOfLE ⋯).op)) s)) =
+    1
+but is expected to have type
+  ((originalSectionCoordinates s hs).e W hW) ((ConcreteCategory.hom (M.presheaf.map (homOfLE hW).op)) s) = 1
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalTensorGlobalFrames source 4ea8439b4cab1c46236e8651d4b9f87d111330d8509f77f0306548f1ec1047ad ===
+RequestProject/Archimedean/ThetaFamily/OriginalTensorGlobalFrames.lean:55:4: error: unsolved goals
+case refine_1
+X : Scheme
+M : X.Modules
+U : X.Opens
+s : ↑Γ(M, U)
+hs : Scheme.Modules.IsFrameOn s U
+a : (↑Γ(X, U))ˣ
+W : X.Opens
+hW hWU : W ≤ U
+b : (↑Γ(X, W))ˣ := (Units.map ↑(CommRingCat.Hom.hom (X.presheaf.map (homOfLE hW).op))) a
+r : ↑Γ(X, W)
+⊢ r * (↑b * ↑b⁻¹) = r
+RequestProject/Archimedean/ThetaFamily/OriginalTensorGlobalFrames.lean:57:4: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalFramedPullback source aaccf93cd2923f2b1b88763e1302ef6d405e676883c20d90531aed260d9f3538 ===
+RequestProject/Archimedean/ThetaFamily/OriginalFramedPullback.lean:43:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun q => (ConcreteCategory.hom (Scheme.Modules.Hom.app q U)) s)
+    ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M ≫
+      (Scheme.Modules.pullback f ⋙ Scheme.Modules.pushforward f).map e.hom)
+in the target expression
+  (ConcreteCategory.hom (Scheme.Modules.Hom.app (pullbackUnitIso f).hom (f ⁻¹ᵁ U)))
+      ((ConcreteCategory.hom (Scheme.Modules.Hom.app ((Scheme.Modules.pullback f).map e.hom) (f ⁻¹ᵁ U)))
+        ((ConcreteCategory.hom (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M) U))
+          s)) =
+    (ConcreteCategory.hom (Scheme.Hom.app f U)) ((ConcreteCategory.hom (Scheme.Modules.Hom.app e.hom U)) s)
+
+X Y : Scheme
+f : Y ⟶ X
+M : X.Modules
+e : M ≅ SheafOfModules.unit X.ringCatSheaf
+U : X.Opens
+s : ↑Γ(M, U)
+h :
+  (fun q => (ConcreteCategory.hom (Scheme.Modules.Hom.app q U)) s)
+      ((𝟭 X.Modules).map e.hom ≫
+        (Scheme.Modules.pullbackPushforwardAdjunction f).unit.app (SheafOfModules.unit X.ringCatSheaf)) =
+    (fun q => (ConcreteCategory.hom (Scheme.Modules.Hom.app q U)) s)
+      ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M ≫
+        (Scheme.Modules.pullback f ⋙ Scheme.Modules.pushforward f).map e.hom)
+⊢ (ConcreteCategory.hom (Scheme.Modules.Hom.app (pullbackUnitIso f).hom (f ⁻¹ᵁ U)))
+      ((ConcreteCategory.hom (Scheme.Modules.Hom.app ((Scheme.Modules.pullback f).map e.hom) (f ⁻¹ᵁ U)))
+        ((ConcreteCategory.hom (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M) U))
+          s)) =
+    (ConcreteCategory.hom (Scheme.Hom.app f U)) ((ConcreteCategory.hom (Scheme.Modules.Hom.app e.hom U)) s)
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalFramedInclusion source 660f8f90685329b06dbb9d029515850106ca60c6dfe33328777424d79a4a5353 ===
+RequestProject/Archimedean/ThetaFamily/OriginalFramedInclusion.lean:39:54: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (↑Γ(SheafOfModules.unit X.ringCatSheaf, ⊤)) 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  ↑Γ(SheafOfModules.unit X.ringCatSheaf, ⊤)
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/OriginalFramedInclusion.lean:40:4: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalFramedInclusion source 643e79a0bfd63e451ba715e1219a5b49f21ea82a83e954626f8eba680c9efcd6 ===
+RequestProject/Archimedean/ThetaFamily/OriginalFramedInclusion.lean:45:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ConcreteCategory.hom (Scheme.Modules.Hom.app (originalFramedPullbackIso ?f ?e).hom (?f ⁻¹ᵁ ?U)))
+    ((ConcreteCategory.hom (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction ?f).unit.app ?M) ?U))
+      ?s)
+in the target expression
+  1 =
+    (ConcreteCategory.hom (Scheme.Modules.Hom.app (originalFramedPullbackIso f e).hom ⊤))
+      ((ConcreteCategory.hom (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M) ⊤))
+        ((ConcreteCategory.hom (Scheme.Modules.Hom.app e.inv ⊤)) 1))
+
+case a
+X Y : Scheme
+f : Y ⟶ X
+M : X.Modules
+e : M ≅ SheafOfModules.unit X.ringCatSheaf
+he :
+  (ConcreteCategory.hom (Scheme.Modules.Hom.app e.hom ⊤)) ((ConcreteCategory.hom (Scheme.Modules.Hom.app e.inv ⊤)) 1) =
+    1
+hf :
+  (ConcreteCategory.hom (Scheme.Modules.Hom.app (originalFramedPullbackIso f e).hom ⊤))
+      (originalFramedPullbackSection f e) =
+    1
+⊢ 1 =
+    (ConcreteCategory.hom (Scheme.Modules.Hom.app (originalFramedPullbackIso f e).hom ⊤))
+      ((ConcreteCategory.hom (Scheme.Modules.Hom.app ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M) ⊤))
+        ((ConcreteCategory.hom (Scheme.Modules.Hom.app e.inv ⊤)) 1))
+RequestProject/Archimedean/ThetaFamily/OriginalFramedInclusion.lean:53:45: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalFramedInclusion source 2a121f09f131ee6f6e22cbcdcea2d8318be8e042c7b655a2ecb0ba89628caa11 ===
+RequestProject/Archimedean/ThetaFamily/OriginalFramedInclusion.lean:46:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  One ↑Γ(SheafOfModules.unit X.ringCatSheaf, ⊤)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/OriginalFramedInclusion.lean:46:10: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalRestrictedInclusion source 199202813c10f119308d7cda11254d43ebde1271f49935f7e576c49a57359185 ===
+RequestProject/Archimedean/ThetaFamily/OriginalRestrictedInclusion.lean:30:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 • ?b
+in the target expression
+  (ConcreteCategory.hom ((sectionFrameRestrictionUnitIso M U s hs).inv.val.app (op V))) 1 =
+    (sectionFrameCoordinates M U s hs (U.ι ''ᵁ V) ⋯) 1
+
+X : Scheme
+M : X.Modules
+j : M ⟶ SheafOfModules.unit X.ringCatSheaf
+U : X.Opens
+s : ↑Γ(M, U)
+hs : Scheme.Modules.IsFrameOn s U
+V : (↑U).Opens
+he :
+  (ConcreteCategory.hom ((sectionFrameRestrictionUnitIso M U s hs).inv.val.app (op V))) 1 =
+    (sectionFrameCoordinates M U s hs (U.ι ''ᵁ V) ⋯) 1
+h1 : (ConcreteCategory.hom (Scheme.Hom.appIso U.ι V).inv) 1 = 1
+⊢ (ConcreteCategory.hom (Scheme.Modules.Hom.app (originalRestrictedInclusion j U) V))
+      ((ConcreteCategory.hom (Scheme.Modules.Hom.app (sectionFrameRestrictionUnitIso M U s hs).inv V)) 1) =
+    (ConcreteCategory.hom (Scheme.Hom.appIso U.ι V).hom)
+      ((ConcreteCategory.hom (X.presheaf.map (homOfLE ⋯).op)) ((ConcreteCategory.hom (Scheme.Modules.Hom.app j U)) s))
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalDivisorDualFrame source 0bfed5a31ed7323d50b5f81452f9f892d11bdd4a099f06a3776923cb82524a39 ===
+RequestProject/Archimedean/ThetaFamily/OriginalDivisorDualFrame.lean:34:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSMul ↑Γ(SheafOfModules.unit X.ringCatSheaf, V) ↑(M.dual.presheaf.obj (op V)) ?m.125
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/OriginalDivisorDualFrame.lean:48:35: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDivisorLine source c20830836aa26bb528547b4a262fb866f2efe2211326d2c03b9fb5cd180dc2f3 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorLine.lean:17:22: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (tensorDiagonal C σ hSmooth p).ker
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorLine.lean:44:4: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDivisorLine source af2a94d5c55521e2eb906f3809fab6e7ea90e6b484ec035c15f948e35835fdc7 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorLine.lean:44:4: error(lean.unknownIdentifier): Unknown identifier `«I».toModules.restrict`
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorLine.lean:45:43: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalDivisorRatioFrames source 86d80166ff48f282a21ad44030a86703f0b73126d719b8d756ec69bf4c61e7ba ===
+RequestProject/Archimedean/ThetaFamily/OriginalDivisorRatioFrames.lean:56:9: error: A placeholder `_` cannot be used where a function is expected
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDivisorTransition source 05e12dbf47499536e5af22aa247507b6382dd257058ea32e867522ed2163198e ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorTransition.lean:17:22: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (divisorInnerOpen C σ hSmooth p W).toScheme
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorTransition.lean:20:24: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDivisorTransition source 8aaa3953c4c600e47a43cbcd4f672fcb2f2b54031b42fb235127cc6834f0e3ab ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorTransition.lean:20:24: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorTransition.lean:24:27: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDivisorOuterOpen source 27295ec3dd7e11e4a14629965df80a0ab0c73affce0ff20dd47ad7888fd4d71e ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorOuterOpen.lean:20:24: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorOuterOpen.lean:25:25: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDivisorOuterOpen source eb4476bcb962d91ea255578a112b63fab0a04d78bc03a1ab4679e9f43a43d0e3 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorOuterOpen.lean:21:29: error: unexpected token ':='; expected ')', ',' or ':'
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorOuterOpen.lean:26:33: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDivisorOuterOpen source e12f363c12ed5c8acced4d946fa397746f027b0c0c8a15e438398d7d3ebfc72b ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorOuterOpen.lean:20:24: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorOuterOpen.lean:25:27: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDivisorOuterOpen source 4cb0515a64ff3d3016bbf29d069e13f19bb38a5858b07da20a245d5f8793c041 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorOuterOpen.lean:21:28: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorOuterOpen.lean:26:32: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDivisorOuterOpen source 0580688f4bb83f32d4380300973ca4500207515e56c77262e1bc3b3e64e88c8f ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorOuterOpen.lean:21:28: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorOuterOpen.lean:26:32: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDivisorTransition source e013c4250eea7bea1abd0a05292b436008852a38b0f771f791a9b5ca8fd6c7c1 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorTransition.lean:50:6: error: Type mismatch
+  divisorMovingUnit C σ hSmooth p W τ hτ
+has type
+  (↑Γ(↑(divisorInnerOpen C σ hSmooth p W),
+        originalEquationPairOpen (divisorMovingCoefficient C σ hSmooth p W τ hτ)
+          (divisorFixedCoefficient C σ hSmooth p W τ hτ)))ˣ
+but is expected to have type
+  ↑Γ(↑(divisorInnerOpen C σ hSmooth p W), divisorOuterOpen C σ hSmooth p W τ hτ)
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorTransition.lean:51:9: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartDivisorTransition source 9f608f35ee39d03b942c615083abb486534026f98939371601477b646e8dfd67 ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorTransition.lean:50:7: error: Type mismatch
+  divisorMovingUnit C σ hSmooth p W τ hτ
+has type
+  (↑Γ(↑(divisorInnerOpen C σ hSmooth p W),
+        originalEquationPairOpen (divisorMovingCoefficient C σ hSmooth p W τ hτ)
+          (divisorFixedCoefficient C σ hSmooth p W τ hτ)))ˣ
+but is expected to have type
+  ↑Γ(↑(divisorInnerOpen C σ hSmooth p W), divisorOuterOpen C σ hSmooth p W τ hτ)
+RequestProject/Archimedean/ThetaFamily/ChosenChartDivisorTransition.lean:51:9: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.ChosenChartTransitionEvaluation source 5c7b15989150a9d40f256b366ddf6c2c4438da5ce739a90b17af9a6b575d8b5a ===
+RequestProject/Archimedean/ThetaFamily/ChosenChartTransitionEvaluation.lean:23:47: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f ≫ ?g ≫ ?h
+in the target expression
+  (Scheme.Hom.appTop V.ι ≫ Scheme.Hom.appTop q) ≫ (Scheme.ΓSpecIso { carrier := ℂ, commRing := Complex.commRing }).hom =
+    Scheme.Hom.appTop (q ≫ V.ι) ≫ (Scheme.ΓSpecIso { carrier := ℂ, commRing := Complex.commRing }).hom
+
+Y : Scheme
+V : Y.Opens
+q : Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ ↑V
+H : ↑Γ(Y, ⊤)
+h : Y.presheaf.map (homOfLE ⋯).op ≫ V.topIso.inv = Scheme.Hom.appTop V.ι
+⊢ (Scheme.Hom.appTop V.ι ≫ Scheme.Hom.appTop q) ≫ (Scheme.ΓSpecIso { carrier := ℂ, commRing := Complex.commRing }).hom =
+    Scheme.Hom.appTop (q ≫ V.ι) ≫ (Scheme.ΓSpecIso { carrier := ℂ, commRing := Complex.commRing }).hom
+RequestProject/Archimedean/ThetaFamily/ChosenChartTransitionEvaluation.lean:62:14: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
