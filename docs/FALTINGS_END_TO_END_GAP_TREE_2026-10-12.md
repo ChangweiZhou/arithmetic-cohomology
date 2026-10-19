@@ -322,3 +322,12 @@ The original complex-fibre point ideal is now identified with the actual evaluat
 The independently reviewed 506-source packet contains four new producers and the full 26-type/26-standard-axiom audit with nine definitions. It preserves the complete preceding 484-source packet and exposes 17 previously accepted exact affine donors. Eight failed source variants remain excluded; their logs and exact preserved-byte qualifications are retained.
 
 The actual diagonal scalar-extension specialization has not yet passed and is not included here. Consequently the original global O(q-p) line still must be identified with the checked logarithmic cocycle through that specialization and its canonical complement frames. The degree-(g-1) Picard family, determinant-to-negative-theta isomorphism preserving canonical acyclic one, curvature descent, and remaining RR increments remain open.
+
+
+## 2026-10-19: canonical outer frame of the original global divisor line
+
+The line is the literal dual(Iq) tensor Ip on the complex fibre, with orientation O(q-p). On the complement of the two actual point supports, its section is the original moving inclusion as a dual section, tensored with the inverse image of one under the original fixed ideal inclusion. This section is now proved a genuine frame, with the original restriction formula retained. Ideal invertibility and local rank one are derived from the actual smooth curve sections; the final theorem supplies no invertibility or frame premise and allows p=q.
+
+The independently reviewed 511-source packet preserves the previous 506 entries, adds one exact accepted smooth-section donor, and audits all 18 full types/standard-only reports and five definitions. Three failed variants are excluded and preserved in the evidence.
+
+The original diagonal slice specialization and the logarithmic transition/class identification are still separate obligations. The global outer frame does not itself establish the Picard-family or negative-theta determinant attachment, curvature descent, or the remaining RR increments.
