@@ -1,0 +1,92 @@
+import RequestProject.Archimedean.ThetaFamily.MovingDivisorCauchyIdentity
+import RequestProject.Archimedean.ThetaFamily.MovingDivisorMultiplierCauchy
+import RequestProject.Archimedean.ThetaFamily.AbelMovingPointSupportedIntegral
+import RequestProject.Archimedean.ThetaFamily.MovingDivisorCutoff
+import RequestProject.Archimedean.ThetaFamily.MovingDivisorSupportedSerre
+import RequestProject.Archimedean.ThetaFamily.MovingDivisorSerreAbelPrimitive
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisor_cauchy_identity
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisor_cauchy_identity
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorMultiplierTest
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorMultiplierTest
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorMultiplierTest
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorMultiplierTest_dbar
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorMultiplierTest_dbar
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisor_multiplier_cauchy
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisor_multiplier_cauchy
+#check @ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogIntegral_hasDerivAt
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogIntegral_hasDerivAt
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffOpen
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffOpen
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffOpen
+#check @ArithCoh.Archimedean.ThetaFamily.mem_movingDivisorCutoffOpen
+#print axioms ArithCoh.Archimedean.ThetaFamily.mem_movingDivisorCutoffOpen
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff_half_closedBall_subset
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff_half_closedBall_subset
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffReal
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffReal
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffReal
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff_apply
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff_apply
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffReal_contDiff
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffReal_contDiff
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff_contDiff
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff_contDiff
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffReal_hasCompactSupport
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffReal_hasCompactSupport
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff_hasCompactSupport
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff_hasCompactSupport
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffReal_mem_Icc
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffReal_mem_Icc
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff_norm_le
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff_norm_le
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff_tsupport_subset
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff_tsupport_subset
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffReal_eq_one_nhds
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffReal_eq_one_nhds
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff_eq_one_nhds
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff_eq_one_nhds
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff_eq_one_of_norm_le
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoff_eq_one_of_norm_le
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar_apply
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar_apply
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbarSupport
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbarSupport
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbarSupport
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar_contDiff
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar_contDiff
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar_hasCompactSupport
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar_hasCompactSupport
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbarSupport_isCompact
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbarSupport_isCompact
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbarSupport_isClosed
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbarSupport_isClosed
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbarSupport_subset_cutoff
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbarSupport_subset_cutoff
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar_eq_zero_nhds
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar_eq_zero_nhds
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar_eq_zero_of_norm_le
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar_eq_zero_of_norm_le
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar_notMem_support_of_norm_le
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar_notMem_support_of_norm_le
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbarSupport_subset_annulus
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbarSupport_subset_annulus
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar_eq_zero_of_notMem_support
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorCutoffDbar_eq_zero_of_notMem_support
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorSerreIntegral
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorSerreIntegral
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorSerreIntegral
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorSerreIntegral_hasDerivAt
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorSerreIntegral_hasDerivAt
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorSerreIntegral_center
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorSerreIntegral_center
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorSerreIntegral_eq_localAbelPrimitive
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorSerreIntegral_eq_localAbelPrimitive
