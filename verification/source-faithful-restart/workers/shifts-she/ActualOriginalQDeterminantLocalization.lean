@@ -1,4 +1,5 @@
 import ActualOriginalQDeterminantRoots
+import ActualOriginalQDeterminantTensorTwist
 
 /-!
 # Unchanged source rho, actual common-M roots, and the original q component degree
@@ -11,6 +12,7 @@ formula, explicitly separated from all source-Kummer/pilot identification.
 These are bad-place COMPONENT statements; no global archimedean data are set0.
 -/
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
 universe u
 namespace Iut.SourceFaithful.ActualOriginalQDeterminantLocalization
 open NumberField Iut.Frobenioid Iut.LocalConstruct
@@ -21,6 +23,7 @@ open ActualOriginalQDeterminantStructure ActualOriginalQDeterminantNative
 open ActualOriginalQDeterminantRoots ActualSourceCommonRootNormalization
 open ActualNativeLocalization ActualCompletionTower
 open Frobenioid.ArithLineBundle'
+open Iut.Arakelov
 
 variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
 variable (D : Iut.InitialThetaData AG TG) (p : Nat.Primes)
@@ -66,7 +69,6 @@ theorem globalCoordinate_eq (Y : RootStages D p htwo i w z) :
     exact hm hpower.symm
   rw [← hpower]
   field_simp [hd,he,hk]
-  <;> ring
 
 /-- Neither actual finite root field nor an M-root choice changes the result. -/
 theorem globalCoordinate_root_independent (Y Z : RootStages D p htwo i w z) :
@@ -88,14 +90,13 @@ theorem native_root_relation (Y : RootStages D p htwo i w z) :
     exact hm hpower.symm
   rw [rootDivisor_value,← hpower]
   field_simp [hd,hk]
-  <;> ring
 
 /-- This actual finite-place component uses the ordinary Fmod arithmetic-degree weight. -/
 def arithmeticComponent (Y : RootStages D p htwo i w z) : ℝ :=
   globalCoordinate D p htwo i w z Y * Real.log (primeNorm w.val)
 
 /-- Source III2.4.2(ii) bad-place r_v, on the original marked q-root divisor. -/
-def sourceR : ℝ :=
+def sourceR (_hw : Iut.IsBadK D (D.V.sectFin w.val)) : ℝ :=
   (ActualInitialThetaWeightedPower.baseRank D p w : ℝ) *
     (qDivisor D p htwo w z : ℝ) * Real.log (p : ℕ)
 
@@ -124,12 +125,99 @@ theorem arithmeticComponent_ef (Y : RootStages D p htwo i w z) :
 this is not a q/Theta comparison, source marking, or support assumption. -/
 theorem arithmeticComponent_sourceR
     (hdegree : ActualSourceCommonNormalization.Conditional.FiniteCompletionDegreeFormula D)
+    (hw : Iut.IsBadK D (D.V.sectFin w.val))
     (Y : RootStages D p htwo i w z) :
-    arithmeticComponent D p htwo i w z Y = -sourceR D p htwo w z := by
+    arithmeticComponent D p htwo i w z Y = -sourceR D p htwo w z hw := by
   rw [arithmeticComponent_ef]
   have hd := hdegree p w
   change ActualInitialThetaWeightedPower.baseRank D p w = localDeg (ModField D) w.val at hd
   rw [sourceR,hd]
   ring
+
+/-- ALL original procession capsules produce the same actual q exponent:
+the common M and genuine selected0 local degree determine it uniquely. -/
+theorem exponent_labels (j : GaussianLabel D) :
+    exponent D p i w = exponent D p j w := by
+  apply Nat.eq_of_mul_eq_mul_left (localDegree_pos p w.val (D.V.sectFin w.val))
+  exact (exponent_degree D p i w).trans (exponent_degree D p j w).symm
+
+/-- This is equality of computed native field coefficients, not just their degrees. -/
+theorem coefficient_labels (j : GaussianLabel D) :
+    coefficient D p htwo i w z = coefficient D p htwo j w z := by
+  rw [coefficient_eq,coefficient_eq,exponent_labels D p i w j]
+
+/-- The actual M-root/rho result likewise agrees over the WHOLE procession. -/
+theorem globalCoordinate_labels (j : GaussianLabel D)
+    (Y : RootStages D p htwo i w z) (Z : RootStages D p htwo j w z) :
+    globalCoordinate D p htwo i w z Y = globalCoordinate D p htwo j w z Z := by
+  rw [globalCoordinate_eq,globalCoordinate_eq]
+
+local instance packetIntegerModule (t : ActualInitialThetaWeightedDeterminant.Tail D p i) :
+    Module (NativeIntegers D p w) (ActualInitialThetaWeightedDeterminant.Block D p i w t) :=
+  (ActualSelectedFactorStructure.selectedIntegerAlgebra p
+    (places D p i (ActualInitialThetaWeightedDeterminant.tuple D p i w t))
+    (ActualInitialThetaGaussianHull.zeroLabel D i)).toModule
+
+local instance structureIntegerModule (t : ActualInitialThetaWeightedDeterminant.Tail D p i) :
+    Module (NativeIntegers D p w) (structureLattice D p i w t) :=
+  Submodule.module (structureLattice D p i w t)
+local instance qLineIntegerModule :
+    Module (NativeIntegers D p w) (ActualOriginalQDeterminantTensorTwist.qLine D p htwo w z) :=
+  Submodule.module (ActualOriginalQDeterminantTensorTwist.qLine D p htwo w z)
+
+/-- Formal M-root twists and original2ell-root twists are removed ONLY after
+embedding the genuine finite-stage roots into their actual field-unit mu quotient. -/
+theorem originalRoot_mu_compatible
+    (z' : rootFiber D htwo (D.V.sectFin w.val))
+    (Y : RootStages D p htwo i w z) (Z : RootStages D p htwo i w z') :
+    ActualNativeQMonoid.ambientMuMap p
+      (ActualQMarkingDiagram.stageAmbientUnits Y.extension Y.root) =
+      ActualNativeQMonoid.ambientMuMap p
+        (ActualQMarkingDiagram.stageAmbientUnits Z.extension Z.root) := by
+  have ht := congrArg
+    (Units.map (ActualLocalFieldRealization.completionImageEquiv p
+      (D.V.sectFin w.val)).toMonoidHom)
+    (coefficient_root_twist D p htwo i w z z')
+  simp only [map_pow,map_div,map_one] at ht
+  change (determinantField D p htwo i w z / determinantField D p htwo i w z') ^
+    (2 * D.ℓ) = 1 at ht
+  have hpow : determinantField D p htwo i w z ^ (2 * D.ℓ) =
+      determinantField D p htwo i w z' ^ (2 * D.ℓ) := by
+    rw [div_pow] at ht
+    exact div_eq_one.mp ht
+  have hfield : ((determinantField D p htwo i w z : localField D p w)⁻¹) ^ (2 * D.ℓ) =
+      ((determinantField D p htwo i w z' : localField D p w)⁻¹) ^ (2 * D.ℓ) := by
+    have h := congrArg (fun x : (localField D p w)ˣ => (x : localField D p w)) hpow
+    simpa only [Units.val_pow_eq_pow_val,inv_pow] using congrArg Inv.inv h
+  apply ActualNativeQMonoid.normalized_root_mu_eq p (processionM D * (2 * D.ℓ))
+    (Nat.mul_pos (processionM_pos D) (Nat.mul_pos (by decide) D.prime.ℓ_prime.pos))
+  rw [pow_mul _ (processionM D) (2 * D.ℓ),
+    pow_mul _ (processionM D) (2 * D.ℓ),
+    ActualQMarkingDiagram.ambient_root_equation Y.extension
+    (processionM D) _ Y.root Y.root_pow,
+    ActualQMarkingDiagram.ambient_root_equation Z.extension (processionM D) _ Z.root Z.root_pow,
+    ← map_pow,← map_pow]
+  simpa only [Units.val_inv_eq_inv_val] using
+    congrArg (algebraMap (localField D p w) (PadicAlgCl p)) hfield
+
+set_option synthInstance.maxHeartbeats 100000 in
+-- The literal tensor diagram retains the native selected0 integer/module structures.
+/-- The same original q-ideal tensor application, native root mark, unchanged
+rho and signed source component. This does not assert the theta/U comparison. -/
+theorem original_q_endpoint
+    (hdegree : ActualSourceCommonNormalization.Conditional.FiniteCompletionDegreeFormula D)
+    (hw : Iut.IsBadK D (D.V.sectFin w.val))
+    (Y : RootStages D p htwo i w z) :
+    (∀ t : ActualInitialThetaWeightedDeterminant.Tail D p i,
+      LinearMap.range (ActualOriginalQDeterminantTensorTwist.twistMap D p htwo i w t z) =
+        qTensorLattice D p htwo i w t z) ∧
+    (processionM D • ActualQFrobenioidMarking.rootFunction Y =
+      -(exponent D p i w • qSection D p htwo w z (ActualQFrobenioidMarking.rootOrbit Y))) ∧
+    (nativeScale w.val (D.V.sectFin w.val) * globalCoordinate D p htwo i w z Y =
+      (ActualQFrobenioidMarking.rootDivisor Y : ℝ)) ∧
+    arithmeticComponent D p htwo i w z Y = -sourceR D p htwo w z hw :=
+  ⟨(fun t => ActualOriginalQDeterminantTensorTwist.twistMap_range D p htwo i w t z),
+    original_q_equation D p htwo i w z Y,rho_unchanged D p htwo i w z Y,
+    arithmeticComponent_sourceR D p htwo i w z hdegree hw Y⟩
 
 end Iut.SourceFaithful.ActualOriginalQDeterminantLocalization

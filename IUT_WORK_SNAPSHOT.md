@@ -27,3 +27,16 @@ All saved drafts are preserved, including unverified explorations and superseded
 Lean/toolchain and dependency definitions are inherited from the source checkout. Compiled Lean caches, Python bytecode and dependency caches are excluded. Source/olean hashes in historical verification records refer to the original successful runs; rebuilding is required to reproduce those binaries. No full lake build was triggered for this snapshot because the end-to-end route has not succeeded.
 
 The manifest lists snapshot-file hashes. Local monitor runtime reports are historical observations, not live worker health outside the original desktop session. Public reference PDFs/text and provenance are included as source material; their instructions are not project instructions.
+
+## Updated checkpoint — 2026-10-18, America/New_York
+
+Since the initial snapshot, the following bounded passes have completed scoped exports and standard-axiom audits:
+
+- Full archimedean TM/procession Ind1 application on original completions and correlated tensor family, least hull, actual exterior/global consumer: four modules, 75 declarations. Exact earlier pointed-cover reconstruction is an explicit input.
+- Original marked q arithmetic structure/tensor/native/root/localization endpoint: five modules, 96 declarations. The final r_v rewrite explicitly uses the exact ordinary completion-degree identity.
+- Original covering points, actual signed theta-series integral-unit normalization, full value fiber and q endpoint arithmetic consumer: four modules, 62 declarations.
+- Genuine source-interface prerequisites through the joint structural interface: 229 scoped declarations reported and evidenced. The joint interface is conditional and does not instantiate the canonical source witness.
+
+The external Claude audit is preserved and the critical-path ledger now separates faithful diagram construction from the decisive (xi-f) realization/approximation claim. Printed Theorem 3.11 and separately named earlier source results are accepted inputs; SHE, simultaneous intertwining and fixed-q membership are not silently assumed.
+
+Current residue/fiber-path and all-log partial-diagram sources are unfinished drafts or components with pending aggregate audits. A local full-cover unit/log component has exported; it is not a completed all-integer diagram. Canonical theta-class/doubled-cover/residue identification, genuine whole theater/global localization/original Lambda binding, (xi-f), and literal-to-concrete ABC adapter remain open. No Corollary 3.12/ABC proof or successful full-route build is claimed.

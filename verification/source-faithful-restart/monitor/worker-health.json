@@ -1,34 +1,34 @@
 {
   "automation_id": "iut-worker-health-and-recovery",
   "enabled": true,
-  "checked_at": "2026-10-18T23:02:51.345532+00:00",
-  "check_source": "Three actual capacity-error notifications received during user-authorized branch snapshot",
+  "checked_at": "2026-10-19T00:02:57.120310+00:00",
+  "check_source": "collaboration.list_agents; three running workers; current source/status/export artifacts compared; app-panel tab18 retained",
   "check_interval_seconds": 120,
   "overdue_after_seconds": 360,
   "workers": {
     "hull-quotient": {
       "agent": "/root/critical_hull_quotient",
-      "runtime_state": "errored",
-      "reason": "Selected model is at capacity. Please try a different model. Saved source snapshot pending; no progress/completion inferred.",
-      "checked_at": "2026-10-18T23:02:51.345532+00:00"
+      "runtime_state": "running",
+      "reason": "Actual runtime running; genuine joint source structural13 LSP clean, scoped export/audit pending; canonical source witness/evaluation not supplied by interface type.",
+      "checked_at": "2026-10-19T00:02:57.120310+00:00"
     },
     "shifts-she": {
       "agent": "/root/critical_shifts_she",
-      "runtime_state": "errored",
-      "reason": "Selected model is at capacity. Please try a different model. Saved source snapshot pending; no progress/completion inferred.",
-      "checked_at": "2026-10-18T23:02:51.345532+00:00"
+      "runtime_state": "running",
+      "reason": "Actual runtime running; original residue-local/fiber-path sources recently active; current milestone report older but source activity meaningful, no inactivity intervention.",
+      "checked_at": "2026-10-19T00:02:57.120310+00:00"
     },
     "volume-comparison": {
       "agent": null,
       "runtime_state": "not_assigned",
       "reason": "Historical completed arch component; this agent now owns global integration.",
-      "checked_at": "2026-10-18T23:01:16.121255+00:00"
+      "checked_at": "2026-10-19T00:02:57.120310+00:00"
     },
     "descent-ipl": {
       "agent": "/root/restart_genuine_inventory",
-      "runtime_state": "errored",
-      "reason": "Selected model is at capacity. Please try a different model. Saved source snapshot pending; no progress/completion inferred.",
-      "checked_at": "2026-10-18T23:02:51.345532+00:00"
+      "runtime_state": "running",
+      "reason": "Actual runtime running; genuine full-cover raw-unit/log olean newly exported; actual partial-domain/arch relation checking, whole all-stage/global/Lambda diagram still open.",
+      "checked_at": "2026-10-19T00:02:57.120310+00:00"
     }
   },
   "incidents": [
@@ -66,32 +66,58 @@
       "agent": "/root/critical_hull_quotient",
       "error": "Selected model is at capacity. Please try a different model.",
       "detected_at": "2026-10-18T23:02:51.345532+00:00",
-      "attempts": 0,
-      "retry_timestamps": [],
-      "outcome": "failure_recorded"
+      "attempts": 1,
+      "retry_timestamps": [
+        "2026-10-18T23:02:51.345532+00:00"
+      ],
+      "outcome": "recovered",
+      "retry_time_note": "First retry issued shortly after detection during snapshot turn; exact second not recorded.",
+      "confirmed_at": "2026-10-18T23:05:46+00:00"
     },
     {
       "agent": "/root/critical_shifts_she",
       "error": "Selected model is at capacity. Please try a different model.",
       "detected_at": "2026-10-18T23:02:51.345532+00:00",
-      "attempts": 0,
-      "retry_timestamps": [],
-      "outcome": "failure_recorded"
+      "attempts": 2,
+      "retry_timestamps": [
+        "2026-10-18T23:02:51.345532+00:00",
+        "2026-10-18T23:06:36.663687+00:00"
+      ],
+      "outcome": "recovered",
+      "retry_time_note": "First retry issued shortly after detection during snapshot turn; exact second not recorded.",
+      "confirmed_at": "2026-10-18T23:06:36.663687+00:00"
     },
     {
       "agent": "/root/restart_genuine_inventory",
       "error": "Selected model is at capacity. Please try a different model.",
       "detected_at": "2026-10-18T23:02:51.345532+00:00",
-      "attempts": 0,
-      "retry_timestamps": [],
-      "outcome": "failure_recorded"
+      "attempts": 1,
+      "retry_timestamps": [
+        "2026-10-18T23:02:51.345532+00:00"
+      ],
+      "outcome": "recovered",
+      "retry_time_note": "First retry issued shortly after detection during snapshot turn; exact second not recorded.",
+      "confirmed_at": "2026-10-18T23:05:46+00:00"
+    },
+    {
+      "agent": "/root/critical_hull_quotient",
+      "error": "Selected model is at capacity. Please try a different model.",
+      "detected_at": "2026-10-18T23:17:47.287740+00:00",
+      "attempts": 1,
+      "retry_timestamps": [
+        "2026-10-18T23:17:47.287740+00:00"
+      ],
+      "outcome": "recovered",
+      "confirmed_at": "2026-10-18T23:20:09.404410+00:00",
+      "retry_time_note": "Retry issued immediately after recorded detection; exact second not captured."
     }
   ],
   "proof_status": "unverified",
   "monitor_observation": {
-    "checked_at": "2026-10-18T22:29:36.438689+00:00",
-    "server": "Both endpoints HTTP200",
-    "browser": "Existing tab11 marked deliverable this heartbeat."
+    "checked_at": "2026-10-18T23:58:59.410442+00:00",
+    "server": "Page/script/API all HTTP200, existing Python listener alive",
+    "browser": "Existing app-panel tab18 marked deliverable this heartbeat.",
+    "cause": "Repeated temporary browser-tab disappearance; server failure not observed. Turn-scoped marks are insufficient across turns that never touch browser."
   },
   "coordination_observation": {
     "checked_at": "2026-10-18T22:00:37.724367+00:00",

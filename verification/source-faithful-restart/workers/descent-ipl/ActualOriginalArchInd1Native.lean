@@ -124,6 +124,14 @@ abbrev Choice := Σ e : Automorphism D v, NativeLift (toCoordinate D v e)
 theorem all_classes_present (R : NativeReconstruction) (e : Automorphism D v) :
     ∃ E : Choice D v, E.1 = e := ⟨⟨e,(R (toCoordinate D v e)).some⟩,rfl⟩
 
+/-- The identity full TM choice has the literal identity cover lift. -/
+def identity : Choice D v :=
+  ⟨⟨ContinuousMulEquiv.refl _,fun _ => Iff.rfl⟩,
+    ⟨LinearEquiv.refl ℝ ℝ,by
+      intro t
+      apply Circle.ext
+      simp [circleEquiv,ActualOriginalArchInd1.circleMap,circleInclusion,toCoordinate]⟩⟩
+
 theorem lift_one_ne_zero (E : Choice D v) : E.2.linear 1 ≠ 0 := by
   intro h
   have h' : E.2.linear 1 = E.2.linear 0 := by simp only [map_zero]; exact h
@@ -167,5 +175,11 @@ theorem action_norm (E : Choice D v) (x : v.Completion) :
 
 theorem action_pi_ball (E : Choice D v) (x : v.Completion) :
     ‖action D v E x‖ ≤ Real.pi ↔ ‖x‖ ≤ Real.pi := by rw [action_norm]
+
+theorem action_identity : action D v (identity D v) = LinearEquiv.refl ℝ v.Completion := by
+  apply LinearEquiv.ext
+  intro x
+  change (1 : ℝ) • x = x
+  exact one_smul ℝ x
 
 end Iut.SourceFaithful.ActualOriginalArchInd1Native
