@@ -1,0 +1,117 @@
+import RequestProject.Archimedean.ThetaFamily.MovingDivisorInnerPotential
+import RequestProject.Archimedean.ThetaFamily.MovingDivisorOuterPotential
+import RequestProject.Archimedean.ThetaFamily.MovingDivisorOuterOpen
+import RequestProject.Archimedean.ThetaFamily.MovingDivisorOuterSection
+import RequestProject.Archimedean.ThetaFamily.MovingDivisorOuterSectionDbar
+import RequestProject.Archimedean.ThetaFamily.MovingDivisorInnerSection
+import RequestProject.Archimedean.ThetaFamily.MovingDivisorLogarithmicSections
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerPotential
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerPotential
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerPotential
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerPotential_eq_zero_nhds
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerPotential_eq_zero_nhds
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerPotential_contDiffOn
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerPotential_contDiffOn
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerPotential_localDbar
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerPotential_localDbar
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential_sub_inner
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential_sub_inner
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential_eq_zero_nhds_of_notMem_support
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential_eq_zero_nhds_of_notMem_support
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential_contDiffAt
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential_contDiffAt
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential_localDbar
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterPotential_localDbar
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerCompact
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerCompact
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerCompact
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerCompact_isCompact
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerCompact_isCompact
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen_mem_symm_iff
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen_mem_symm_iff
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen_not_mem_movingPoint
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterOpen_not_mem_movingPoint
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorChartCutoff
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorChartCutoff
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorChartCutoff
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOutsideCutoff
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOutsideCutoff
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorOutsideCutoff
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterCover
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterCover
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterCover
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterCover_covers
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterCover_covers
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterLocal
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterLocal
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterLocal
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterLocal_zero_off_compact
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterLocal_zero_off_compact
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSections
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSections
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSections
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSections_compatible
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSections_compatible
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection_apply_cover
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection_apply_cover
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection_apply_of_mem
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection_apply_of_mem
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection_zero_off_compact
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection_zero_off_compact
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection_apply_self
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection_apply_self
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection_sub_inner
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection_sub_inner
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection_dbar_apply_self
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection_dbar_apply_self
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection_dbar_zero_off_compact
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection_dbar_zero_off_compact
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm_zero_off_cutoff
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorGlobalForm_zero_off_cutoff
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection_dbar
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterSection_dbar
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen_target_subset
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerOpen_target_subset
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection_apply_self
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection_apply_self
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection_dbar_apply_self
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection_dbar_apply_self
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection_dbar
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorInnerSection_dbar
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorPotentialCover
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorPotentialCover
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorPotentialCover
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorPotentialCover_top
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorPotentialCover_top
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorLogOverlap
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorLogOverlap
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorLogOverlap
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorLogOverlap_target_subset_annulus
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorLogOverlap_target_subset_annulus
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorLogSection
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorLogSection
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorLogSection
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorPotentials_coboundary
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorPotentials_coboundary
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorLogSection_dbar
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorLogSection_dbar
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorLogSection_holomorphic
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorLogSection_holomorphic
