@@ -132,6 +132,7 @@ theorem allFinite_divisor_zero (w : FinitePlace (ModField D))
   weighted_divisor_zero D logs htwo i R (ActualNonarchGlobalCollection.placePrime w) QI hw ⟨w,rfl⟩
 
 omit hp in
+include QI in
 /-- Actual finite support for the full native-profile/Ind1 weighted determinant family.
 There is NO support, E1/E2 or final comparison premise. -/
 theorem allFinite_support :

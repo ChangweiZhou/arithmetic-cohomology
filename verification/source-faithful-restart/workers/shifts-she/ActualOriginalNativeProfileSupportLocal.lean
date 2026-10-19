@@ -89,9 +89,11 @@ include hp in
 theorem chosen_coefficient_one :
     ActualInitialThetaNativeProfileHull.coefficientUnit D p htwo i t
       ⟨qrootUnit D htwo _,qroot_mem_rootFiber D htwo _⟩ 1 = 1 := by
+  have hq : qrootUnit D htwo
+      (finPart D.Kt (places D p i t (distinguished D i))) = 1 :=
+    tuple_qroot_one D htwo i p QI hp t (distinguished D i)
   unfold ActualInitialThetaNativeProfileHull.coefficientUnit
-  rw [tuple_qroot_one D htwo i p QI hp t (distinguished D i)]
-  simp only [OneMemClass.coe_one,one_pow,mul_one,map_one]
+  simp only [hq, Subtype.coe_mk, OneMemClass.coe_one, one_pow, one_mul, map_one]
 
 include hp in
 /-- The larger original branch family really contains the marked1. -/
@@ -115,12 +117,15 @@ include hp in
 theorem local_hull_eq_integral :
     (ActualInitialThetaNativeProfileHull.hullUnit D p L htwo i t).val •
       integral p (places D p i t) = integral p (places D p i t) := by
+  have hbound : ActualInitialThetaNativeProfileHull.region D p L htwo i t ⊆
+      integral p (places D p i t) := by
+    intro x hx
+    have hs := region_subset_shell D p L htwo i QI hp t hx
+    rw [sourceTensorShell_eq_order D p L i QI hp t] at hs
+    exact order_subset_integral p _ hs
   apply Set.Subset.antisymm
   · have h := ActualInitialThetaNativeProfileHull.hull_least D p L htwo i t 1
-      (by simpa only [Units.val_one,one_smul] using
-        (region_subset_shell D p L htwo i QI hp t).trans
-          (by rw [sourceTensorShell_eq_order D p L i QI hp t]
-              exact order_subset_integral p _))
+      (by simpa only [Units.val_one,one_smul] using hbound)
     simpa only [Units.val_one,one_smul] using h
   · have hone := ActualInitialThetaNativeProfileHull.region_subset_hull D p L htwo i t
       (one_mem_region D p L htwo i QI hp t)

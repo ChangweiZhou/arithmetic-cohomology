@@ -1,0 +1,178 @@
+@Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.collection : {AG : Iut.AnabelianGeometry} →
+  {TG : Iut.TemperedGeometry AG} →
+    (D : Iut.InitialThetaData AG TG) →
+      (logs : (p : Nat.Primes) → Iut.SourceFaithful.ActualTautologicalLogFrobenioid.NativeLogarithm ↑p) →
+        (htwo : Iut.TwoTorsionRational D) →
+          (i : Iut.SourceFaithful.ActualInitialThetaGaussianPilot.GaussianLabel D) →
+            (R : Iut.SourceFaithful.ActualInitialThetaInd1Procession.NativeReconstruction D logs) →
+              Iut.QPilotInputs D →
+                Iut.SourceFaithful.SourceFrobenioidFormalQuotient.DecoratedCollections
+                  (Iut.SourceFaithful.ActualArchGlobalLocalization.presentation D.V.sectFin)
+                  (Iut.SourceFaithful.ActualArchGlobalLocalization.localObject D.V.sectFin
+                    (Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.allFiniteObject D logs htwo i R)
+                    (Iut.SourceFaithful.ActualArchGlobalLocalization.determinantObjects
+                      (Iut.SourceFaithful.ActualInitialThetaWeightedInd1Common.ArchLine D i)
+                      (Iut.SourceFaithful.ActualInitialThetaWeightedInd1Common.archAction D i)))
+                  (Iut.SourceFaithful.ActualArchGlobalLocalization.realification D.V.sectFin)
+                  (Iut.SourceFaithful.ActualArchGlobalLocalization.localization D.V.sectFin)
+@Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.localizationIso : {AG : Iut.AnabelianGeometry} →
+  {TG : Iut.TemperedGeometry AG} →
+    (D : Iut.InitialThetaData AG TG) →
+      (logs : (p : Nat.Primes) → Iut.SourceFaithful.ActualTautologicalLogFrobenioid.NativeLogarithm ↑p) →
+        (htwo : Iut.TwoTorsionRational D) →
+          (i : Iut.SourceFaithful.ActualInitialThetaGaussianPilot.GaussianLabel D) →
+            (R : Iut.SourceFaithful.ActualInitialThetaInd1Procession.NativeReconstruction D logs) →
+              (QI : Iut.QPilotInputs D) →
+                (v : Iut.SourceFaithful.ActualArchGlobalLocalization.AllPlaces) →
+                  (Iut.SourceFaithful.ActualArchGlobalLocalization.realification D.V.sectFin v).obj
+                      ((Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.collection D logs htwo i R QI).localObj
+                          v).obj ≅
+                    (Iut.SourceFaithful.ActualArchGlobalLocalization.localization D.V.sectFin v).obj
+                      (Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.globalObject D logs htwo i R QI)
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.ArchBranches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.trivialArchBranches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.archBranch_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.archFactorUnits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.archFactorUnits_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.archBranchComponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.archBranchAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.archBranchAction_shell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.archBranchAction_trivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.archNativeRegion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.archNativeRegion_eq_shell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.AllPlacePacket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.inputRegion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.allPlaceAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.allPlaceRegion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.finite_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.arch_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.arch_component_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.nativePrime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.nativePadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.nativeBlockAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.block_scalar_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.scalarCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.raw_coefficient_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.coefficient_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.native_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.fieldCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.ambientCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.fieldCoefficient_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.ambientCoefficient_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.fieldCoefficient_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.divisor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.divisor_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.determinantObject' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.inverseSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.inverseSection_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.inverseSection_divisor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.original_root_processionM' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.allFiniteObject' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.allFiniteObject_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.finite_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.collection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.globalObject' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.localizationIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.global_finite_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.global_arch_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.global_arch_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalNativeProfileGlobal.allFiniteSection_divisor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

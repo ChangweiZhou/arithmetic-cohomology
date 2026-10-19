@@ -1,0 +1,129 @@
+Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.IsNativeConstantPointed : (h27 : AffOrbicurve.CanLift27) →
+  (D :
+      Iut.InitialThetaData (Iut.SourceFaithful.ActualHolomorphicPrimeStrip.genuineAG h27)
+        (Iut.SourceFaithful.ActualHolomorphicPrimeStrip.genuineTG h27)) →
+    (w : Iut.SourceFaithful.ActualHolomorphicPrimeStrip.Index h27 D) →
+      (htwo : Iut.TwoTorsionRational D) →
+        (hw : w ∈ D.VBad) →
+          (z : ↑(Iut.SourceFaithful.ActualInitialThetaGaussianPilot.rootFiber D htwo (D.V.sectFin w))) →
+            (j : ℕ) →
+              (S : Iut.SourceFaithful.ActualOriginalThetaResidueLocal.OriginalPointResidue h27 D w htwo hw z j) →
+                Iut.SourceFaithful.ActualOriginalThetaResiduePaths.GeometricPath h27 D w htwo hw z j S →
+                  Iut.SourceFaithful.ActualThetaKummerSourceTypes.ArithmeticProjection h27 D w → Prop
+Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.decompositionLift_eq : ∀ (h27 : AffOrbicurve.CanLift27)
+  (D :
+    Iut.InitialThetaData (Iut.SourceFaithful.ActualHolomorphicPrimeStrip.genuineAG h27)
+      (Iut.SourceFaithful.ActualHolomorphicPrimeStrip.genuineTG h27))
+  (w : Iut.SourceFaithful.ActualHolomorphicPrimeStrip.Index h27 D) (htwo : Iut.TwoTorsionRational D) (hw : w ∈ D.VBad)
+  (z : ↑(Iut.SourceFaithful.ActualInitialThetaGaussianPilot.rootFiber D htwo (D.V.sectFin w))) (j : ℕ)
+  (S : Iut.SourceFaithful.ActualOriginalThetaResidueLocal.OriginalPointResidue h27 D w htwo hw z j)
+  (gamma : Iut.SourceFaithful.ActualOriginalThetaResiduePaths.GeometricPath h27 D w htwo hw z j S)
+  (sigma : Iut.SourceFaithful.ActualThetaKummerSourceTypes.GK h27 D w),
+  (Iut.SourceFaithful.ActualThetaKummerSourceTypes.curveQuotient h27 D w)
+      (Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.decompositionLift h27 D w htwo hw z j S gamma sigma) =
+    (Iut.SourceFaithful.ActualOriginalThetaResiduePaths.etaleDecomposition h27 D w htwo hw z j S gamma) sigma
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.ConstantAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.constantActionEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.constantActionEquiv_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.constantAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.constants_etale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.constantCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.presentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.constantElement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.constantElement_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.fibrePoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.fibrePoint_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.fibre_ext' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.presentation_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.constantMap_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.constantCoverHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.constantCoverHom_element' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverFibres.fibrePoint_natural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.nativePadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.constantsAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.galoisConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.nativeOmegaEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.nativeComparison_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.evaluationAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.evaluationPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.evaluationPoint_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.evaluationAction_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.genericValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.pathPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.pathConstantValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.genericAction_pathPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.genericAction_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.IsNativeConstantPointed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.genericAction_marked_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.decompositionLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.decompositionLift_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
