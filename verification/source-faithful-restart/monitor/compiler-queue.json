@@ -1,14 +1,9 @@
 {
-  "updated_at": "2026-10-19T15:56:50.354702+00:00",
+  "updated_at": "2026-10-20T16:09:24.288785+00:00",
   "reason": "Observed substantial memory compression during three concurrent cold Lean import/check processes; user requested faster progress.",
   "policy": "Drain existing processes safely. Start at most ONE subsequent memory-heavy Lean/LSP/CLI at a time, granted by coordinator after current reported processes close. Source review/editing can continue. No passing rebuilds, model changes or blind compiler interruption.",
-  "phase": "exclusive_granted",
-  "current_grant": {
-    "worker": "shifts-she",
-    "granted_at": "2026-10-19T15:56:50.354702+00:00",
-    "scope": "Actual marked division normalization chart construction; sole targeted compiler; no full build or passing rebuild",
-    "release_required": true
-  },
+  "phase": "idle",
+  "current_grant": null,
   "reported_existing_processes": {
     "hull-quotient": {
       "target": "Ordinary Galois-category fiber-functor path3",
@@ -35,5 +30,27 @@
   "source_only_assignments": {
     "shifts-she": "Preserve PASS28; prepare literal existence consumer; no concurrent compiler.",
     "descent-ipl": "Read-only zero-label residue audit finished: marked division-cover normalization chart still absent."
+  },
+  "grant_history": [
+    {
+      "worker": "shifts-she",
+      "granted_at": "2026-10-19T15:56:50.354702+00:00",
+      "scope": "Actual marked division normalization chart construction; sole targeted compiler; no full build or passing rebuild",
+      "release_required": true
+    },
+    {
+      "worker": "root",
+      "granted_at": "2026-10-20T16:05:52.886764+00:00",
+      "scope": "Only missing pinned Pi1.FundamentalGroup.Point dependency closure and existing ordinary/affine path checks under consolidated pins; no full build.",
+      "release_required": true,
+      "preflight": "ps observed no Lean or Lake compiler before this run; old grant is historical."
+    }
+  ],
+  "last_completion": {
+    "worker": "root",
+    "closed": true,
+    "inner_exit_code": 0,
+    "scope": "20 missing pinned Pi1 artifacts plus existing ordinary path3 and affine bridge10; no source-specific witness or tempered comparison proved.",
+    "record": "verification/source-faithful-restart/marked-path-current-20261020/result.json"
   }
 }

@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualOriginalThetaConstantCoverComparison
 import ActualOriginalThetaSourceArithmetic
 import Mathlib.Algebra.Field.ULift
@@ -26,7 +27,8 @@ open ActualOriginalThetaResidueLocal ActualOriginalThetaResidueFibres ActualOrig
 open ActualOriginalThetaConstantCoverFibres ActualOriginalThetaConstantCoverPath
 open ActualOriginalThetaConstantCoverComparison ActualLocalFieldRealization
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (w : Index h27 D)
 local instance nativePadic : Algebra ℚ_[ActualNonarchPrimeStrip.prime D w] (K h27 D w) :=
   ActualOriginalThetaConstantCoverPath.nativePadic h27 D w
@@ -38,7 +40,7 @@ variable (htwo : Iut.TwoTorsionRational D) (hw : w ∈ D.VBad)
 variable (z : rootFiber D htwo (D.V.sectFin w)) (j : ℕ)
 variable (S : OriginalPointResidue h27 D w htwo hw z j)
 variable (gamma : GeometricPath h27 D w htwo hw z j S)
-variable (A : ArithmeticProjection h27 D w)
+variable (A : ConstantRestrictionData h27 D w)
 
 /-- Concrete constant action of the actual prequotient decomposition lift,
 computed via the existing native Galois comparison on true constant covers. -/

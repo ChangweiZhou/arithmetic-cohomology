@@ -1,4 +1,6 @@
+import SourceThetaDataCarrier
 import ActualOriginalThetaConstantCoverFibres
+import ActualThetaConstantRestrictionData
 
 /-!
 # Actual constant-cover transport along the SAME original marked geometric path
@@ -21,7 +23,8 @@ open ActualOriginalThetaQEvaluationPoints ActualInitialThetaGaussianPilot
 open ActualOriginalThetaResidueLocal ActualOriginalThetaResidueFibres ActualOriginalThetaResiduePaths
 open ActualOriginalThetaConstantCoverFibres ActualLocalFieldRealization
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (w : Index h27 D)
 local instance nativePadic : Algebra ℚ_[ActualNonarchPrimeStrip.prime D w] (K h27 D w) :=
   Iut.LocalConstruct.padicAlgebra (ActualNonarchPrimeStrip.primeFact D w).out
@@ -160,7 +163,7 @@ theorem genericAction_constant (sigma : GK h27 D w) (b : F) :
 covers. This is the earlier pointed-path input over the FIXED native separable
 closure, not an asserted witness, arithmetic square, theta identity or bound.
 A bare GeometricPath does not include this condition. -/
-def IsNativeConstantPointed (A : ArithmeticProjection h27 D w) : Prop :=
+def IsNativeConstantPointed (A : ConstantRestrictionData h27 D w) : Prop :=
   ∀ (L : Type u) [Field L] [Algebra (K h27 D w) L]
     [FiniteDimensional (K h27 D w) L]
     (iota : L →ₐ[K h27 D w] PadicAlgCl (ActualNonarchPrimeStrip.prime D w)) (b : L),
@@ -170,7 +173,7 @@ def IsNativeConstantPointed (A : ArithmeticProjection h27 D w) : Prop :=
 /-- Conditional ONLY on the exact earlier pointed-path marking above: actual
 field action on every finite constant value is retained by this SAME path.
 The marking itself is NOT constructed or declared automatic here. -/
-theorem genericAction_marked_constant (A : ArithmeticProjection h27 D w)
+theorem genericAction_marked_constant (A : ConstantRestrictionData h27 D w)
     (hm : IsNativeConstantPointed h27 D w htwo hw z j S gamma A)
     (sigma : GK h27 D w) (b : F) :
     nativeOmegaEquiv h27 D w

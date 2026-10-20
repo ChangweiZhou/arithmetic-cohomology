@@ -1,0 +1,75 @@
+[2J[HQUEUED (started 41s ago)
+Transfer note: The CLI dropped two requests con...
+Task: ddfd1be8-38c3-452c-81da-a9b8ca51d655
+Project: 0bbbb861-29d6-44c4-9e44-475a30eb8618
+Traceback (most recent call last):
+  File "/Users/pencilbard/anaconda3/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pencilbard/anaconda3/lib/python3.11/asyncio/base_events.py", line 653, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/aristotlelib/cli/command/show.py", line 66, in run_action
+    await task.wait_for_completion(num_events=num_events)
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/aristotlelib/agent_task.py", line 162, in wait_for_completion
+    async for event_data in client.stream_sse(
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/aristotlelib/api_request.py", line 190, in stream_sse
+    async for line in response.aiter_lines():
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/httpx/_models.py", line 1031, in aiter_lines
+    async for text in self.aiter_text():
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/httpx/_models.py", line 1018, in aiter_text
+    async for byte_content in self.aiter_bytes():
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/httpx/_models.py", line 997, in aiter_bytes
+    async for raw_bytes in self.aiter_raw():
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/httpx/_models.py", line 1055, in aiter_raw
+    async for raw_stream_bytes in self.stream:
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/httpx/_client.py", line 176, in __aiter__
+    async for chunk in self._stream:
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/httpx/_transports/default.py", line 271, in __aiter__
+    async for part in self._httpcore_stream:
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/httpcore/_async/connection_pool.py", line 407, in __aiter__
+    raise exc from None
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/httpcore/_async/connection_pool.py", line 403, in __aiter__
+    async for part in self._stream:
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/httpcore/_async/http11.py", line 342, in __aiter__
+    raise exc
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/httpcore/_async/http11.py", line 334, in __aiter__
+    async for chunk in self._connection._receive_response_body(**kwargs):
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/httpcore/_async/http11.py", line 203, in _receive_response_body
+    event = await self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/httpcore/_async/http11.py", line 217, in _receive_event
+    data = await self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/httpcore/_backends/anyio.py", line 35, in read
+    return await self._stream.receive(max_bytes=max_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/anyio/streams/tls.py", line 254, in receive
+    data = await self._call_sslobject_method(self._ssl_object.read, max_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/anyio/streams/tls.py", line 194, in _call_sslobject_method
+    data = await self.transport_stream.receive()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/anyio/_backends/_asyncio.py", line 1337, in receive
+    await self._protocol.read_event.wait()
+  File "/Users/pencilbard/anaconda3/lib/python3.11/asyncio/locks.py", line 213, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/pencilbard/.local/bin/aristotle", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/aristotlelib/cli/controller.py", line 171, in main
+    return args.func(args)
+           ^^^^^^^^^^^^^^^
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/aristotlelib/cli/api_action.py", line 84, in run
+    asyncio.run(self.run_action(args))
+  File "/Users/pencilbard/anaconda3/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/pencilbard/anaconda3/lib/python3.11/asyncio/runners.py", line 123, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt

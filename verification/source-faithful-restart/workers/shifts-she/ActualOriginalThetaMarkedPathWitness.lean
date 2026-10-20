@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualOriginalThetaConstantCoverApplication
 import Mathlib.RingTheory.Etale.Finite
 
@@ -31,7 +32,8 @@ open ActualOriginalThetaConstantCoverFibres ActualOriginalThetaConstantCoverPath
 open scoped TensorProduct
 
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (w : Index h27 D)
 local instance nativePadic : Algebra ℚ_[ActualNonarchPrimeStrip.prime D w] (K h27 D w) :=
   ActualOriginalThetaConstantCoverPath.nativePadic h27 D w
@@ -65,7 +67,7 @@ def geometricBaseChange : Covers h27 D w ⥤
     (CommAlgCat.FiniteEtale.baseChange (nativeAffine h27 D w).R
       (GeometricRing h27 D w)).op
 
-variable (A : ArithmeticProjection h27 D w)
+variable (A : ConstantRestrictionData h27 D w)
 
 /-- SAME A.constants, expressed in the actual native generic geometric field. -/
 def genericConstants : PadicAlgCl (ActualNonarchPrimeStrip.prime D w) →ₐ[K h27 D w]

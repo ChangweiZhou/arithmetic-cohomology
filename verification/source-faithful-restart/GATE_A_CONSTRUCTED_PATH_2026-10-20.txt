@@ -1,0 +1,53 @@
+GATE A — MARKED PATH WITH CONSTRUCTED INPUTS (2026-10-20)
+
+Stage 1, Corollary 3.12 and ABC remain unproved.
+
+NEW / FRESHLY CHECKED (hashes and logs: GATE_A_CONSTRUCTED_PATH_2026-10-20.json)
+1. ActualOriginalThetaDivisionChartResidue: evaluation of the actual division
+   normalization at an actual affine point P with N*P != 0 through chartEquiv;
+   literal x(Qpt), y(Qpt) evaluate to x(P), y(P) (sign kept); ΨSq_N(x(P)) != 0 is
+   derived from N*P != 0 by the original-model criterion.
+2. ActualOriginalThetaResidueConstruction: OriginalPointResidue S CONSTRUCTED at the
+   exact evaluationPoint for every bad w, root z, label j; local level = D.ell,
+   effLevel = D.ell; non-torsion from ell*P_j = muMinus != 0; badness derived from hw.
+3. ActualOriginalThetaDivisionChartGeometric / ActualOriginalThetaGeometricConnected:
+   nativeToDivision injective; DivisionRing ⊗_K L is a domain for every field L
+   (after base change, via the chart); hence (R ⊗_K PadicAlgCl) is a nonzero domain
+   and Spec of the SAME native geometric ring is connected.
+4. ActualOriginalThetaNativeConstants / ActualOriginalThetaConstantRestriction:
+   completion-compatible constant embedding and actual restriction PiEtale -> GK,
+   with inertia descent and continuity, built WITHOUT ArithmeticProjection.
+5. ActualThetaConstantRestrictionData (new): the data (c, r, pinning, continuity,
+   restriction identity) with NO surjectivity field; ArithmeticProjection.toConstantData
+   forgets both surjectivity fields.  The path chain (SourceArithmetic,
+   ConstantCoverPath, Comparison, Application, MarkedPathWitness, MarkedPathExistence,
+   GeometricConnected) is generalised from ArithmeticProjection to this weaker data;
+   every former statement is recovered by applying it to A.toConstantData.
+6. ActualOriginalThetaConstructedMarkedPath (new):
+   exists_constructed_marked_path h27 D w htwo hw z j :
+     ∃ gamma : GeometricPath ... (originalPointResidue ...),
+       IsNativeConstantPointed ... gamma constructedData ∧
+       restriction ∘ etaleDecomposition gamma = id
+   with NO residue, connectedness, path, pointing, square or arithmetic-bundle premise;
+   restriction_surjective / restriction_surjective_of_bad: ETALE arithmetic
+   surjectivity DERIVED from that section.
+
+REMAINING GATE A OBLIGATION (precise)
+Tempered arithmetic surjectivity:
+  Function.Surjective ((restriction h27 D w).comp (tempToEtale h27 D w))
+for the tempered group canonicalTemperedPi1 of the Genuine presentation, whose
+valuation ring V on Genuine.Ω is an arbitrary Chevalley extension (Classical.choose)
+of the canonical valuation.  The available tool galoisToTempered is defined only on
+decompositionGroup R V (R-linear automorphisms of Ω preserving V).  A proof along it
+needs: every g in GK lifts to such a V-preserving automorphism fixing L_X with
+galRestriction = g.  This depends on V ∩ L_X (for some admissible V the decomposition
+image could be a proper subgroup), so it is NOT a formality; it is also not implied by
+density of tempToEtale.  Equivalent rational-point route: full-GK tempered action at
+the point of S with canonical-valuation compatibility and continuity — not available
+in the pinned dependency.  Blocks: assembling a genuine ArithmeticProjection (and so
+every downstream consumer that takes A), the tempered basepoint transport and the
+native comparison square.
+
+Gates B–D (full vertical/horizontal prime-strip link, all-log Ind3 diagram, same-object
+binding to the arithmetic application and q endpoint) were not advanced in this pass.
+Gates E–F untouched.

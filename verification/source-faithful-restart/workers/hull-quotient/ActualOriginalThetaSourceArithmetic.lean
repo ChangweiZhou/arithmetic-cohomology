@@ -1,4 +1,6 @@
+import SourceThetaDataCarrier
 import ActualThetaNativeEvaluationBinding
+import ActualThetaConstantRestrictionData
 
 /-!
 # Exact ordinary native-constant criterion for the REAL source point path
@@ -20,8 +22,9 @@ open ActualThetaNativeEvaluationBinding ActualOriginalThetaQEvaluationPoints
 open ActualOriginalThetaResidueLocal ActualOriginalThetaResiduePaths
 open ActualInitialThetaGaussianPilot
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
-variable (w : Index h27 D) (A : ArithmeticProjection h27 D w)
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
+variable (w : Index h27 D) (A : ConstantRestrictionData h27 D w)
 variable (htwo : Iut.TwoTorsionRational D) (hw : w ∈ D.VBad)
 variable (z : rootFiber D htwo (D.V.sectFin w)) (j : ℕ)
 variable (S : OriginalPointResidue h27 D w htwo hw z j)
