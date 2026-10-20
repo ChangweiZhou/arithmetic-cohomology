@@ -1,0 +1,2975 @@
+{
+  "scope": "178-module exact RequestProject closure for three support owners and their 17-declaration audit; Mathlib/Lean runtime inherited, no fresh whole-closure compilation.",
+  "new_source_count": 5,
+  "prior_exact_source_count": 173,
+  "prior_publication_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+  "source_mapping": [
+    {
+      "module": "RequestProject.Archimedean.ActualAffineConormalSheaf",
+      "materialize_as": "RequestProject/Archimedean/ActualAffineConormalSheaf.lean",
+      "repository_path": "RequestProject/Archimedean/ActualAffineConormalSheaf.lean",
+      "source_sha256": "5671fbfc0eaad287bf5f9d9c97e9796f529cff05d0f05a50c839edf68aefb898",
+      "source_bytes": 3503,
+      "git_blob": "8c8e58b0150bb915e06d3d200bc40a41d65c8f37",
+      "imports": [
+        "RequestProject.Archimedean.AffineModuleSectionComparison",
+        "RequestProject.Archimedean.AffineQuasicoherentRestriction",
+        "RequestProject.RelativeCanonical.ConormalSheaf",
+        "RequestProject.RelativeCanonical.AffinePullback",
+        "Mathlib.Algebra.Category.ModuleCat.Kernels",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits",
+        "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineComplexPoint",
+      "materialize_as": "RequestProject/Archimedean/AffineComplexPoint.lean",
+      "repository_path": "RequestProject/Archimedean/AffineComplexPoint.lean",
+      "source_sha256": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+      "source_bytes": 2574,
+      "git_blob": "a9b79b8d27055b812b03d96f7ffe10ca8bbbdcbf",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Hom",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Topology.Constructions",
+        "Mathlib.Topology.Separation.Hausdorff"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineModulePresentation",
+      "materialize_as": "RequestProject/Archimedean/AffineModulePresentation.lean",
+      "repository_path": "RequestProject/Archimedean/AffineModulePresentation.lean",
+      "source_sha256": "d1cfd9882fff78e894b11aaa83065f239331c2ebde84bcd6a1ced2258badd0db",
+      "source_bytes": 1943,
+      "git_blob": "4b4218e8155baaed124235877e0ce1656835c6f9",
+      "imports": [
+        "RequestProject.Archimedean.AffineQuasicoherentRestriction"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineModuleSectionComparison",
+      "materialize_as": "RequestProject/Archimedean/AffineModuleSectionComparison.lean",
+      "repository_path": "RequestProject/Archimedean/AffineModuleSectionComparison.lean",
+      "source_sha256": "d49699518914f5fbcb8c2b4aed2a3ec4337a2b52d2ad23a7c1a8546ff150ca74",
+      "source_bytes": 3744,
+      "git_blob": "df19ef97d28b25a6f3dd17a7cf084ad50480e9cf",
+      "imports": [
+        "RequestProject.ClosedImmersion.AffineQuasicoherent"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineQuasicoherentRestriction",
+      "materialize_as": "RequestProject/Archimedean/AffineQuasicoherentRestriction.lean",
+      "repository_path": "RequestProject/Archimedean/AffineQuasicoherentRestriction.lean",
+      "source_sha256": "faff2724ecc81a4b67c071168261209173fae50c6b23ae0b4ad26422f4ac3249",
+      "source_bytes": 2298,
+      "git_blob": "0ff14068552d4b3e1a03cd094304e075ef887c8a",
+      "imports": [
+        "RequestProject.ClosedImmersion.AffineQuasicoherent",
+        "RequestProject.ClosedImmersion.CoherenceDescent"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemePoint",
+      "materialize_as": "RequestProject/Archimedean/AffineSchemePoint.lean",
+      "repository_path": "RequestProject/Archimedean/AffineSchemePoint.lean",
+      "source_sha256": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+      "source_bytes": 8927,
+      "git_blob": "93f83ade027f470fd9698cde571eceb54628cd05",
+      "imports": [
+        "RequestProject.Archimedean.AffineComplexPoint",
+        "Mathlib.AlgebraicGeometry.AffineScheme"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineTildePullbackUnitNormalization",
+      "materialize_as": "RequestProject/Archimedean/AffineTildePullbackUnitNormalization.lean",
+      "repository_path": "RequestProject/Archimedean/AffineTildePullbackUnitNormalization.lean",
+      "source_sha256": "e5aa4a684cfc720b822e763aa3aae2d41b5b14787ee04c4b6dab84463a4f4b7c",
+      "source_bytes": 2322,
+      "git_blob": "75af5d5cd9d9a00f01596a579cb2679a8515f81f",
+      "imports": [
+        "RequestProject.RelativeCanonical.AffinePullback"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.AlgebraicFibres",
+      "materialize_as": "RequestProject/Archimedean/AlgebraicFibres.lean",
+      "repository_path": "RequestProject/Archimedean/AlgebraicFibres.lean",
+      "source_sha256": "afd428cbcc3efc4580de325bbcc76b8d49dcd2c5e25f01a8b709f4885a4b30c4",
+      "source_bytes": 10597,
+      "git_blob": "4cd0c1ceccffee992322afc9de2895d7b2b0ad7b",
+      "imports": [
+        "RequestProject.Round4E.ProjectiveCurve",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+        "Mathlib.AlgebraicGeometry.Morphisms.Smooth",
+        "Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting",
+        "Mathlib.Data.Complex.Basic"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ClosedImmersionIdealQuasicoherent",
+      "materialize_as": "RequestProject/Archimedean/ClosedImmersionIdealQuasicoherent.lean",
+      "repository_path": "RequestProject/Archimedean/ClosedImmersionIdealQuasicoherent.lean",
+      "source_sha256": "e20632e3f2660573399c13addf20ae840074ae1b55b44877e73f81fce314de0d",
+      "source_bytes": 3578,
+      "git_blob": "f205e6a23ef36fcc3b0ede1f0b57ccbf89bfaac9",
+      "imports": [
+        "RequestProject.Archimedean.ClosedImmersionPushforwardQuasicoherent",
+        "RequestProject.Archimedean.OpenModuleKernelComparison",
+        "RequestProject.Archimedean.ActualAffineConormalSheaf",
+        "RequestProject.TwistGeneration.AffineKernels"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ClosedImmersionPushforwardQuasicoherent",
+      "materialize_as": "RequestProject/Archimedean/ClosedImmersionPushforwardQuasicoherent.lean",
+      "repository_path": "RequestProject/Archimedean/ClosedImmersionPushforwardQuasicoherent.lean",
+      "source_sha256": "7321e34f1b43ec8f545bb4a06436d84eaf318003229a178444ce905dcbeb0a10",
+      "source_bytes": 3205,
+      "git_blob": "668cbb79494ce81604540cd0ce36c495bb6ce953",
+      "imports": [
+        "RequestProject.Archimedean.OpenModulePushforwardComparison",
+        "RequestProject.Archimedean.AffineModulePresentation",
+        "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.KernelSections",
+      "materialize_as": "RequestProject/Archimedean/ComplexPointInsertion/KernelSections.lean",
+      "repository_path": "RequestProject/Archimedean/ComplexPointInsertion/KernelSections.lean",
+      "source_sha256": "176cf559469be4fc4890e5d94bc8ec83cf6738eb58eca9ed3451d0862b8509b5",
+      "source_bytes": 1734,
+      "git_blob": "78133f6e5eece2711d570f6fa4bc5d707c125548",
+      "imports": [
+        "RequestProject.DRR.Divisor.InsertionKernel",
+        "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels",
+        "Mathlib.CategoryTheory.Limits.FunctorCategory.Basic",
+        "Mathlib.Algebra.Category.Grp.Limits"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.OffSupportSections",
+      "materialize_as": "RequestProject/Archimedean/ComplexPointInsertion/OffSupportSections.lean",
+      "repository_path": "RequestProject/Archimedean/ComplexPointInsertion/OffSupportSections.lean",
+      "source_sha256": "575a0b868721c761e10dcbd7c7e0dc5801c5d8974c24ddb49e8cb2c41cb5d5e4",
+      "source_bytes": 1970,
+      "git_blob": "961ff033ac01fc78fd7ca782cc1f622c696262f1",
+      "imports": [
+        "Mathlib.Algebra.Category.Grp.Zero",
+        "RequestProject.DRR.Divisor.InsertionKernel",
+        "RequestProject.RelativeCanonical.GeometricComplexSectionSupport"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.OpenModuleKernelComparison",
+      "materialize_as": "RequestProject/Archimedean/OpenModuleKernelComparison.lean",
+      "repository_path": "RequestProject/Archimedean/OpenModuleKernelComparison.lean",
+      "source_sha256": "193336186d3eeff20fb91daa946c0786c814bfcf336903088fe78bf12c63124b",
+      "source_bytes": 2606,
+      "git_blob": "a5a5afbd145c168bd7fa69419995f04b0a8d6d18",
+      "imports": [
+        "RequestProject.Archimedean.AffineQuasicoherentRestriction",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous",
+        "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.OpenModulePushforwardComparison",
+      "materialize_as": "RequestProject/Archimedean/OpenModulePushforwardComparison.lean",
+      "repository_path": "RequestProject/Archimedean/OpenModulePushforwardComparison.lean",
+      "source_sha256": "f7f64706308b80b6c08af5753f2dda0c8d43a1fde002ad25a8d75b89bfe49676",
+      "source_bytes": 3460,
+      "git_blob": "e8f7a15990461d3cc7130cc01978f95c3c0eab2a",
+      "imports": [
+        "RequestProject.ClosedImmersion.OpenRestriction"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.OrderedFamily.AffineSupportedQuotient",
+      "materialize_as": "RequestProject/Archimedean/OrderedFamily/AffineSupportedQuotient.lean",
+      "repository_path": "RequestProject/Archimedean/OrderedFamily/AffineSupportedQuotient.lean",
+      "source_sha256": "859c9e98755c6d42475c2141b7de6738c2538d3b6ee4ccf04a543343c4c651d8",
+      "source_bytes": 3061,
+      "git_blob": "792a728e4034ff2c2653df5fcc97b7a8e22c94c0",
+      "imports": [
+        "RequestProject.DRR.Divisor.SupportedQuotientH1"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.OrderedFamily.ComplexOrderedQuotient",
+      "materialize_as": "RequestProject/Archimedean/OrderedFamily/ComplexOrderedQuotient.lean",
+      "repository_path": "RequestProject/Archimedean/OrderedFamily/ComplexOrderedQuotient.lean",
+      "source_sha256": "784108500074ad7059b99557262c098452726489465e00ab0721110a0dc11f91",
+      "source_bytes": 5038,
+      "git_blob": "49074ca7d6be4ef4644c8983d241bb106f8cbd63",
+      "imports": [
+        "RequestProject.Archimedean.OrderedFamily.IteratedSectionQuotient",
+        "RequestProject.Archimedean.AlgebraicFibres",
+        "RequestProject.SheafCohomology.AbelianSheafExt"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.OrderedFamily.IteratedSectionQuotient",
+      "materialize_as": "RequestProject/Archimedean/OrderedFamily/IteratedSectionQuotient.lean",
+      "repository_path": "RequestProject/Archimedean/OrderedFamily/IteratedSectionQuotient.lean",
+      "source_sha256": "8c4338fca54946142243f0cc4ade2d09d4103607d0051b74f4ba4d5052af513a",
+      "source_bytes": 5366,
+      "git_blob": "90f2f6ad997eb560c711fd3e367fa9f6a57a934c",
+      "imports": [
+        "RequestProject.Archimedean.OrderedFamily.PushforwardInsertionFiltration",
+        "RequestProject.Archimedean.OrderedFamily.LocalRankExtension",
+        "RequestProject.DRR.Divisor.TwistLocalFramesCore",
+        "RequestProject.Archimedean.SmoothSectionIdealFrames",
+        "RequestProject.Archimedean.OriginalClosedImmersionIdealComparison"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.OrderedFamily.LocalRankExtension",
+      "materialize_as": "RequestProject/Archimedean/OrderedFamily/LocalRankExtension.lean",
+      "repository_path": "RequestProject/Archimedean/OrderedFamily/LocalRankExtension.lean",
+      "source_sha256": "977b6efb3f843c332bfe5b6440c478bed3c7993506ceb223ef929d065ae023b8",
+      "source_bytes": 12426,
+      "git_blob": "657df4def05187ca8d95bdefc28af75348b304da",
+      "imports": [
+        "RequestProject.RelativeCanonical.ModuleRankFramesCore",
+        "RequestProject.RelativeCanonical.LocalLineFramesCore",
+        "RequestProject.ProjectiveFiniteness.ModuleSections",
+        "Mathlib.Algebra.Exact",
+        "Mathlib.LinearAlgebra.Pi"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.OrderedFamily.PushforwardInsertionFiltration",
+      "materialize_as": "RequestProject/Archimedean/OrderedFamily/PushforwardInsertionFiltration.lean",
+      "repository_path": "RequestProject/Archimedean/OrderedFamily/PushforwardInsertionFiltration.lean",
+      "source_sha256": "9f77415779fb20bdad04047ad68ee6c6ab4ef286655774e6d3574d8212ec8396",
+      "source_bytes": 4654,
+      "git_blob": "eea8fb9e14ccc7b512a3f356cdd73518ec075a6e",
+      "imports": [
+        "RequestProject.Archimedean.OrderedFamily.AffineSupportedQuotient",
+        "RequestProject.DRR.Divisor.DoubleInsertionCokernel",
+        "RequestProject.ProjectiveFiniteness.ModuleSections",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalAffineIdealUnitNormalization",
+      "materialize_as": "RequestProject/Archimedean/OriginalAffineIdealUnitNormalization.lean",
+      "repository_path": "RequestProject/Archimedean/OriginalAffineIdealUnitNormalization.lean",
+      "source_sha256": "cf3319c7615266c633b4aca0cbd3fd1568108622410b03a428f256f672815bf5",
+      "source_bytes": 4130,
+      "git_blob": "c09c0a3daab2eb8c94341d88e3acc6d236968a1b",
+      "imports": [
+        "RequestProject.Archimedean.ActualAffineConormalSheaf"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalClosedImmersionIdealComparison",
+      "materialize_as": "RequestProject/Archimedean/OriginalClosedImmersionIdealComparison.lean",
+      "repository_path": "RequestProject/Archimedean/OriginalClosedImmersionIdealComparison.lean",
+      "source_sha256": "185fc4e785269b38c820c815aa17fe2c464a2c4126f372e60decb8f33efcae7e",
+      "source_bytes": 5160,
+      "git_blob": "8a744a93d2d415b63cac3a8fb90725d70f5c28b8",
+      "imports": [
+        "RequestProject.Archimedean.OriginalStructureSheafComposition",
+        "RequestProject.Vasiu.IdealSheafModules",
+        "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalPullbackUnitNaturality",
+      "materialize_as": "RequestProject/Archimedean/OriginalPullbackUnitNaturality.lean",
+      "repository_path": "RequestProject/Archimedean/OriginalPullbackUnitNaturality.lean",
+      "source_sha256": "748700212abc17ca3c0841e94a4802fcd844c6df3a9addb8f63a881a662d0e98",
+      "source_bytes": 2898,
+      "git_blob": "0cbfc149ad3c3dcb8bf83b924b055724a1490b28",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalStructureSheafComposition",
+      "materialize_as": "RequestProject/Archimedean/OriginalStructureSheafComposition.lean",
+      "repository_path": "RequestProject/Archimedean/OriginalStructureSheafComposition.lean",
+      "source_sha256": "9e40f4f5256c69537f7b70a24a926f2a66a49341dc7b7f63359d546c0d755d04",
+      "source_bytes": 897,
+      "git_blob": "6a251bd7506f03288192b6f3e7c0ec69bccc40b8",
+      "imports": [
+        "RequestProject.RelativeCanonical.ConormalSheaf"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalTensorPullbackNormalization",
+      "materialize_as": "RequestProject/Archimedean/OriginalTensorPullbackNormalization.lean",
+      "repository_path": "RequestProject/Archimedean/OriginalTensorPullbackNormalization.lean",
+      "source_sha256": "8e89c07947b4e56381d2813791223e02f49e4015d50188949c0bfbb1d6e54a12",
+      "source_bytes": 10209,
+      "git_blob": "51eb0b91de6bed93e2623680563a37c45143b404",
+      "imports": [
+        "RequestProject.DRR.Divisor.PullbackChartCore",
+        "RequestProject.SerreLambda.SheafTensorFrameCoordinatesCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.SmoothSectionIdealFrames",
+      "materialize_as": "RequestProject/Archimedean/SmoothSectionIdealFrames.lean",
+      "repository_path": "RequestProject/Archimedean/SmoothSectionIdealFrames.lean",
+      "source_sha256": "2bdff13eae35bbc7900ab3bd3a1ed4aad4e4a86026cde50e7de76b9c193a1e8a",
+      "source_bytes": 1951,
+      "git_blob": "e76125ed13020bcfb0084fd44e14d33f6d10d57b",
+      "imports": [
+        "RequestProject.Reuse.AnthropicSectionCartier",
+        "RequestProject.Vasiu.IdealSheafModuleFrames",
+        "RequestProject.RelativeCanonical.SectionFrameIso",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.FamilyRigidification",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/FamilyRigidification.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/FamilyRigidification.lean",
+      "source_sha256": "d9e21988e925a1c042ed7ee9552fbb382632ddc7eaece45d6269e50760a5b34d",
+      "source_bytes": 3797,
+      "git_blob": "43d12348ef5c198911d9b89122bf39c2c27aed4e",
+      "imports": [
+        "RequestProject.SerreLambda.ArithmeticSerreTarget",
+        "RequestProject.Archimedean.OriginalTensorPullbackNormalization"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.FixedOrderedInsertionPullback",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/FixedOrderedInsertionPullback.lean",
+      "repository_path": "verification/faltings-supported-comparison-20261020/source/RequestProject/Archimedean/ThetaFamily/FixedOrderedInsertionPullback.lean",
+      "repository_commit": "this_capsule",
+      "source_sha256": "dc8d35a3ed46650d73d5f0e89139304e4979752311c7546245128b5046f419fa",
+      "source_bytes": 6892,
+      "git_blob": "cf1449c1bcc212240b7236a149cd189890005a71",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OrderedHeadInsertionPullbackSequence"
+      ],
+      "origin": "checked_new_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.FixedOrderedSupportedCancellation",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/FixedOrderedSupportedCancellation.lean",
+      "repository_path": "verification/faltings-supported-comparison-20261020/source/RequestProject/Archimedean/ThetaFamily/FixedOrderedSupportedCancellation.lean",
+      "repository_commit": "this_capsule",
+      "source_sha256": "39a0321635813d300c8631d326ff59c62c828fc39ed9198cf0d0790886397cb0",
+      "source_bytes": 5351,
+      "git_blob": "cb1ce6567024a4eb45cafc6d910cdd92a6b8824b",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.FixedOrderedSupportedComparison"
+      ],
+      "origin": "checked_new_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.FixedOrderedSupportedComparison",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/FixedOrderedSupportedComparison.lean",
+      "repository_path": "verification/faltings-supported-comparison-20261020/source/RequestProject/Archimedean/ThetaFamily/FixedOrderedSupportedComparison.lean",
+      "repository_commit": "this_capsule",
+      "source_sha256": "2455a3dc3ed568d8338e70a31222d3f0c3a03dcda083e1e8a8cc80722e890f05",
+      "source_bytes": 6904,
+      "git_blob": "ccc425c1c7082fd8a8738d551ce6f38aa36ebe49",
+      "imports": [
+        "RequestProject.RelativeCanonical.ModuleSquareUnitNormalization",
+        "RequestProject.Archimedean.ThetaFamily.FixedOrderedInsertionPullback"
+      ],
+      "origin": "checked_new_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.FlatKernelModuleComparison",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/FlatKernelModuleComparison.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/FlatKernelModuleComparison.lean",
+      "source_sha256": "50537b35669dc82692592859b5bb814accd921f410a3b34656bce0e5fc73872e",
+      "source_bytes": 1801,
+      "git_blob": "f546f275cc6ed62c92cfbcee4ed89a7ee729c20e",
+      "imports": [
+        "Mathlib.RingTheory.Flat.Equalizer",
+        "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.GraphSliceAlgebra",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/GraphSliceAlgebra.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/GraphSliceAlgebra.lean",
+      "source_sha256": "8946a4e4a3dbdbf6ec3fa24e15ec7d751bcc33505a2cec1ff8e7b3b1e963c704",
+      "source_bytes": 9853,
+      "git_blob": "c65bda351a93f8d635497d63b5bf7d50578e9a59",
+      "imports": [
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.RingTheory.TensorProduct.Maps"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.GraphSliceIdealPullback",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/GraphSliceIdealPullback.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/GraphSliceIdealPullback.lean",
+      "source_sha256": "423f2a27c18719ba5981ac511766475468d32f32bdcf152dfdaa53368a331565",
+      "source_bytes": 2973,
+      "git_blob": "adf837e4a66bd00560e071e93493c19eab2b8626",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.GraphSliceKernel",
+        "RequestProject.Archimedean.ThetaFamily.OriginalSpecIdealPullbackComparison"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.GraphSliceKernel",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/GraphSliceKernel.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/GraphSliceKernel.lean",
+      "source_sha256": "d4a460ed425341e71c66b4a7e8496d9f7112cc436bb303979efbae494bd15fbc",
+      "source_bytes": 8728,
+      "git_blob": "49667d31b91344017d3fcd52d93618a73eb4593a",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.GraphSliceAlgebra",
+        "RequestProject.Archimedean.ThetaFamily.FlatKernelModuleComparison",
+        "RequestProject.Archimedean.ThetaFamily.SliceModuleComposite"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OrderedGraphAffineChart",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OrderedGraphAffineChart.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OrderedGraphAffineChart.lean",
+      "source_sha256": "6cc2641c7f607eb9b97d0c70a611d285c6740ff1a91c6bbf460116d414210fc2",
+      "source_bytes": 15757,
+      "git_blob": "c8e3e3c7ef69043244df9137dca939276daba4a9",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OrderedParameterFibre",
+        "RequestProject.Archimedean.ThetaFamily.GraphSliceAlgebra",
+        "RequestProject.Archimedean.AffineSchemePoint",
+        "Mathlib.AlgebraicGeometry.Pullbacks"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OrderedGraphAffineIdealComparison",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OrderedGraphAffineIdealComparison.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OrderedGraphAffineIdealComparison.lean",
+      "source_sha256": "d222867e73f21649bfbe52bba5874223c14bc228a4efe187ca8d18ac3d2418f8",
+      "source_bytes": 6182,
+      "git_blob": "445c52a06fa50170a36c3152666cec35a06a1ab4",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OrderedGraphAffineIdealTransport",
+        "RequestProject.Archimedean.ThetaFamily.GraphSliceIdealPullback",
+        "RequestProject.Archimedean.ThetaFamily.OriginalClosedIdealPullbackMap"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OrderedGraphAffineIdealTransport",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OrderedGraphAffineIdealTransport.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OrderedGraphAffineIdealTransport.lean",
+      "source_sha256": "813e0fc3bfe7f8c7756383e41a9d49ce146ca1daa0ea46c90aeb8306751da839",
+      "source_bytes": 11310,
+      "git_blob": "c78ef4e46204211853f1f0240c53aa318ef9aca3",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OrderedGraphAffineSlice",
+        "RequestProject.Archimedean.ThetaFamily.OriginalOpenCartesianIdeal",
+        "RequestProject.Archimedean.ThetaFamily.OriginalFixedFactorInclusionCoherence"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OrderedGraphAffineSlice",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OrderedGraphAffineSlice.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OrderedGraphAffineSlice.lean",
+      "source_sha256": "6046c9458b4691170cdd8a8f5948484f01906304a98410319290d851dc239db2",
+      "source_bytes": 4074,
+      "git_blob": "8a1ea03d8868242c4e0e2662e1f47b577034a1d7",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OrderedGraphAffineChart"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OrderedGraphIdealFibre",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OrderedGraphIdealFibre.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OrderedGraphIdealFibre.lean",
+      "source_sha256": "46768dafd0076699b375e199e72b88374585a0fcd1aea3dcfe428f3f603ef126",
+      "source_bytes": 5669,
+      "git_blob": "13385f8b092564251c95e9c4527e9b494a82deb1",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OrderedGraphAffineIdealComparison",
+        "RequestProject.Archimedean.ThetaFamily.OrderedGraphOffPoint",
+        "RequestProject.RelativeCanonical.LocalIsomorphismCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OrderedGraphOffPoint",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OrderedGraphOffPoint.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OrderedGraphOffPoint.lean",
+      "source_sha256": "b3e220b5016bed80c8a1d1c621e3b9e3ee9fd5cb472137c7e31bedeb708bd201",
+      "source_bytes": 9517,
+      "git_blob": "d9cf85e679eb17dd5c076af678ec5752e2cb56d9",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OrderedParameterFibre",
+        "RequestProject.Archimedean.ThetaFamily.OriginalClosedIdealPullbackMap",
+        "RequestProject.Archimedean.ThetaFamily.OriginalIdealComplementFrame",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+        "Mathlib.AlgebraicGeometry.PullbackCarrier",
+        "Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OrderedHeadInsertionPullbackSequence",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OrderedHeadInsertionPullbackSequence.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OrderedHeadInsertionPullbackSequence.lean",
+      "source_sha256": "1988dc19f15367b31178dd870f7fdc7d75687f9586731e747cd9a77e07b7f228",
+      "source_bytes": 6016,
+      "git_blob": "2940d45c98f7c083dc2647496c83fef615bf0c42",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OriginalInsertionPullbackSequence",
+        "RequestProject.Archimedean.ThetaFamily.OrderedGraphIdealFibre",
+        "RequestProject.Archimedean.ThetaFamily.OriginalOrderedKernelTensorStep"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OrderedParameterFibre",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OrderedParameterFibre.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OrderedParameterFibre.lean",
+      "source_sha256": "8660daddad5e1fe10de8729ed3d847ea6d4377557bccfef6e83d0e9a973d08e1",
+      "source_bytes": 4238,
+      "git_blob": "442385ebbfa11893658ba8ee746e98c8a40179bc",
+      "imports": [
+        "RequestProject.Archimedean.OrderedFamily.ComplexOrderedQuotient"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OrderedRigidifiedFamily",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OrderedRigidifiedFamily.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OrderedRigidifiedFamily.lean",
+      "source_sha256": "c437428719f16eb5078848c7c7b76ecd139554eb22fc35113bdb73eece0c04b5",
+      "source_bytes": 3478,
+      "git_blob": "1c742fbb18fa52ea53925dcc68ae912a9807cc13",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.FamilyRigidification",
+        "RequestProject.Archimedean.OrderedFamily.ComplexOrderedQuotient"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalClosedIdealInclusion",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalClosedIdealInclusion.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalClosedIdealInclusion.lean",
+      "source_sha256": "8aed0103cd8b1d0aa527dd9976c8922f5e152c1fc3eeec3b915a09656c3012ce",
+      "source_bytes": 1384,
+      "git_blob": "f76e4b3b9d66878218f848f4ac52a81ae6f0ad40",
+      "imports": [
+        "RequestProject.Archimedean.OriginalClosedImmersionIdealComparison"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalClosedIdealPullbackMap",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalClosedIdealPullbackMap.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalClosedIdealPullbackMap.lean",
+      "source_sha256": "097bca0a4324acf859c7199e8b22cd1b28d0a656211baa027aa00c2f66aee686",
+      "source_bytes": 5058,
+      "git_blob": "a2826f53b5fcdced0152d49aaa424c30d1bc5c32",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OriginalClosedIdealInclusion",
+        "RequestProject.Archimedean.OriginalStructureSheafComposition",
+        "RequestProject.RelativeCanonical.PullbackUnit"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalDivisorDualFrame",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalDivisorDualFrame.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalDivisorDualFrame.lean",
+      "source_sha256": "9cb4080c472b04d2120ef183f8cf2bdb68d42349747c2774b4e895b38ccfb583",
+      "source_bytes": 3467,
+      "git_blob": "3b33dc265f6bdbb5805f226d2f267501e2e75c60",
+      "imports": [
+        "RequestProject.Vasiu.ModuleDualFrames",
+        "RequestProject.RelativeCanonical.OriginalModuleHomSection"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalFixedFactorInclusionCoherence",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalFixedFactorInclusionCoherence.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalFixedFactorInclusionCoherence.lean",
+      "source_sha256": "b55cdae1945bf384bfe000062d2472edc2b107dc070ce1c0383c0c9207116f7c",
+      "source_bytes": 10337,
+      "git_blob": "6d67725c4d024b3f755d4270e444358d876f0784",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OriginalFramedInclusion",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalFramedInclusion",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalFramedInclusion.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalFramedInclusion.lean",
+      "source_sha256": "8765a58d2f77f75500068c3e671c12d41d332ca6e0f25d288d8e278f6680958d",
+      "source_bytes": 3049,
+      "git_blob": "f7e3fb92f49f99526b7535bc6b36b648d4daa335",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OriginalFramedPullback"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalFramedPullback",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalFramedPullback.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalFramedPullback.lean",
+      "source_sha256": "fa627c8e79337e64a218502e3af6d8bf405525c3be142464834c42a0f4651a59",
+      "source_bytes": 3242,
+      "git_blob": "c92698adc8db7ee7f696d2618dbcb72cc37d3e66",
+      "imports": [
+        "RequestProject.RelativeCanonical.LocalFramePullbackSection"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalIdealComplementFrame",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalIdealComplementFrame.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalIdealComplementFrame.lean",
+      "source_sha256": "b93723485c46d3295618e0ed5993c4c9bde3a91ef3751f0c497bee1a191e8951",
+      "source_bytes": 4599,
+      "git_blob": "26c9a47844ff6218360bc897d635d5a4df5fbb7c",
+      "imports": [
+        "RequestProject.Vasiu.IdealSheafModules",
+        "RequestProject.Archimedean.ComplexPointInsertion.KernelSections",
+        "RequestProject.Archimedean.ComplexPointInsertion.OffSupportSections",
+        "RequestProject.Archimedean.ThetaFamily.OriginalDivisorDualFrame"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalIdealTensorKernelIso",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalIdealTensorKernelIso.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalIdealTensorKernelIso.lean",
+      "source_sha256": "15a3f28e4a71ba3df5a908725673b94bd2f25d993f416e38e1a276b585c95f9b",
+      "source_bytes": 18196,
+      "git_blob": "a062e58c0c3c02d391572f4ecd646bdfb273ea84",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OriginalIdealTensorKernelMap",
+        "RequestProject.Archimedean.ThetaFamily.OriginalTensorLocalFrames",
+        "RequestProject.DRR.Divisor.InsertionKernelRestrictionCore",
+        "RequestProject.DRR.Divisor.TwistUnitIdealCore",
+        "RequestProject.RelativeCanonical.SectionFrameRestrictionFormula"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalIdealTensorKernelMap",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalIdealTensorKernelMap.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalIdealTensorKernelMap.lean",
+      "source_sha256": "6bf7b65fd74d1842d7332eeb6d0143590fbd7abc412241e4e3c5925dfec5c38b",
+      "source_bytes": 4800,
+      "git_blob": "1f92292ef798655638b3fc76c5714394ae789fa0",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OriginalClosedIdealInclusion",
+        "RequestProject.SerreLambda.SheafTensorSectionCore",
+        "RequestProject.DRR.Divisor.InsertionKernel"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalIdealTensorPullbackMultiplication",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalIdealTensorPullbackMultiplication.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalIdealTensorPullbackMultiplication.lean",
+      "source_sha256": "9bf26f4bbc91e75965126e9cc6c5780338d6a3cf09f3c727fdf4c17d35268ff7",
+      "source_bytes": 8511,
+      "git_blob": "893d7690b4e28424ff0bc942e71a4ec324e74159",
+      "imports": [
+        "RequestProject.Archimedean.OriginalTensorPullbackNormalization",
+        "RequestProject.Archimedean.ThetaFamily.OriginalIdealTensorKernelMap",
+        "RequestProject.RelativeCanonical.PullbackUnit"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalInsertionPullbackComparison",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalInsertionPullbackComparison.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalInsertionPullbackComparison.lean",
+      "source_sha256": "b39a1587d83321d2161fcefb21dd6f257a313914c3c7c5f4282848fcb3875d8f",
+      "source_bytes": 4760,
+      "git_blob": "264886c071ceca208b7e8d111ee4faadaf980b1e",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OriginalIdealTensorPullbackMultiplication",
+        "RequestProject.Archimedean.ThetaFamily.OriginalIdealTensorKernelIso",
+        "RequestProject.Archimedean.ThetaFamily.OriginalClosedIdealPullbackMap"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalInsertionPullbackSequence",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalInsertionPullbackSequence.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalInsertionPullbackSequence.lean",
+      "source_sha256": "963fc7c04be83fb7496ad02cf18204b18e4acc1bf0b481512648c51d08a93e63",
+      "source_bytes": 5369,
+      "git_blob": "96b5d25ecba8b82e65f6c91c9b762826fc2d6645",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OriginalInsertionPullbackComparison",
+        "RequestProject.DRR.Divisor.InsertionSupportedQuotient",
+        "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalOpenCartesianIdeal",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalOpenCartesianIdeal.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalOpenCartesianIdeal.lean",
+      "source_sha256": "bd667c89bab69fd553adc45b7d8bf7e198cb8af18727e24138c74c436ba444ba",
+      "source_bytes": 11729,
+      "git_blob": "827422d0e83a6ce11bb62a5b175b10357a0b953b",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OriginalClosedIdealInclusion",
+        "RequestProject.Archimedean.OpenModuleKernelComparison",
+        "RequestProject.ClosedImmersion.OpenRestriction"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalOrderedKernelTensorStep",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalOrderedKernelTensorStep.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalOrderedKernelTensorStep.lean",
+      "source_sha256": "273cc763ce900518a3ffb32ad4531fdc7dad69e3857199e33e93a0a2fbefff95",
+      "source_bytes": 4304,
+      "git_blob": "a60c0927f5ffe2b230f04d9a5d206984c0e2c96a",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OriginalIdealTensorKernelIso",
+        "RequestProject.Archimedean.ThetaFamily.OrderedRigidifiedFamily"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalSpecIdealComparison",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealComparison.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealComparison.lean",
+      "source_sha256": "ef19e07de878b6868aa24036ee0d5ec0935a49e4d6dae0c8f6e353e55a9984ad",
+      "source_bytes": 9421,
+      "git_blob": "6a563edab49fde35a297fca2af44f30d3ba64a59",
+      "imports": [
+        "RequestProject.Archimedean.OriginalAffineIdealUnitNormalization",
+        "RequestProject.Archimedean.ClosedImmersionIdealQuasicoherent",
+        "RequestProject.Archimedean.ThetaFamily.OriginalClosedIdealInclusion"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalSpecIdealPullbackComparison",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealPullbackComparison.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalSpecIdealPullbackComparison.lean",
+      "source_sha256": "baaf61a65f62384f6cfcde5eefa21693a69c62c1104a7d5340bc706e3457e3fb",
+      "source_bytes": 9030,
+      "git_blob": "b1991fa0572e7edc22cc42986b25fd0d9ab773b2",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OriginalSpecIdealComparison",
+        "RequestProject.Archimedean.AffineTildePullbackUnitNormalization",
+        "RequestProject.RelativeCanonical.PullbackUnit"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalTensorGlobalFrames",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalTensorGlobalFrames.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalTensorGlobalFrames.lean",
+      "source_sha256": "98a14ef7e5b6590bb2f66ca49f198c9ce1e6052d48d1757be4ee1b07c824babc",
+      "source_bytes": 3023,
+      "git_blob": "d8ee5d16f310463d5e4c023969af327a771d9ab7",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OriginalTensorSectionFrames"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalTensorLocalFrames",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalTensorLocalFrames.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalTensorLocalFrames.lean",
+      "source_sha256": "e05d0a84bc97ba9aa3f9fe90e9556c061113e2f288945bed88c7270d4dd5389e",
+      "source_bytes": 2879,
+      "git_blob": "167cb3d5b47c85c67babd00f8e23cb558ec15180",
+      "imports": [
+        "RequestProject.Archimedean.ThetaFamily.OriginalTensorGlobalFrames",
+        "RequestProject.RelativeCanonical.LocalLineFramesCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OriginalTensorSectionFrames",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/OriginalTensorSectionFrames.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/OriginalTensorSectionFrames.lean",
+      "source_sha256": "3b446992742e580086a76726013f65635b993e08602fcf7b8d390ab28bbf8309",
+      "source_bytes": 2291,
+      "git_blob": "94e63a8d176946fc783aebbee58b9b39678add8f",
+      "imports": [
+        "RequestProject.Vasiu.ModuleDualFrames",
+        "RequestProject.SerreLambda.SheafTensorFrameCoordinatesCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.SliceModuleComposite",
+      "materialize_as": "RequestProject/Archimedean/ThetaFamily/SliceModuleComposite.lean",
+      "repository_path": "RequestProject/Archimedean/ThetaFamily/SliceModuleComposite.lean",
+      "source_sha256": "70e50431bfa7533ed1fca035f29b10d6a4cc16611da0d154331308291dbdd8eb",
+      "source_bytes": 4555,
+      "git_blob": "f691ef78c8c8bc9e98d6f8bd60f91813478ebabc",
+      "imports": [
+        "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings",
+        "Mathlib.CategoryTheory.Adjunction.FullyFaithful"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineBaseChange",
+      "materialize_as": "RequestProject/ClosedImmersion/AffineBaseChange.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ClosedImmersion/AffineBaseChange.lean",
+      "source_sha256": "41183b8a218b9c7d063a298411abc217b0a09e0c1cf5114dadf47625a34486b4",
+      "source_bytes": 1238,
+      "git_blob": "d2238812b2e375a7cdffdc09dcf66f7a206bc253",
+      "imports": [
+        "RequestProject.ClosedImmersion.RestrictionPushforward",
+        "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineLocalization",
+      "materialize_as": "RequestProject/ClosedImmersion/AffineLocalization.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ClosedImmersion/AffineLocalization.lean",
+      "source_sha256": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+      "source_bytes": 8155,
+      "git_blob": "5e968be2bbf73d7f46c3c98ab655f08b7d6904b1",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Tilde",
+        "Mathlib.Algebra.Module.LocalizedModule.Away",
+        "Mathlib.Algebra.Category.ModuleCat.Localization",
+        "Mathlib.Topology.Sets.OpenCover"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineLocalizing",
+      "materialize_as": "RequestProject/ClosedImmersion/AffineLocalizing.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ClosedImmersion/AffineLocalizing.lean",
+      "source_sha256": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+      "source_bytes": 11306,
+      "git_blob": "a2c3f8faffd90c2dbc0eed78eebf067250d47d77",
+      "imports": [
+        "RequestProject.ClosedImmersion.AffineLocalization",
+        "Mathlib.AlgebraicGeometry.Restrict"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineOpenSectionsCore",
+      "materialize_as": "RequestProject/ClosedImmersion/AffineOpenSectionsCore.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ClosedImmersion/AffineOpenSectionsCore.lean",
+      "source_sha256": "0930cac49af64918670647f2b31dc9aae157fa62f9b1fc3a5e94410db3bfab3a",
+      "source_bytes": 3673,
+      "git_blob": "da9b1fddcf8ec16869347c11990c47d085dead51",
+      "imports": [
+        "RequestProject.ClosedImmersion.AffineQuasicoherent"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffinePresentation",
+      "materialize_as": "RequestProject/ClosedImmersion/AffinePresentation.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ClosedImmersion/AffinePresentation.lean",
+      "source_sha256": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+      "source_bytes": 3378,
+      "git_blob": "e27e5ac3c587b0b531d24a1dd0d11faf211bde5c",
+      "imports": [
+        "RequestProject.ClosedImmersion.FinitePresentation"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffinePushforward",
+      "materialize_as": "RequestProject/ClosedImmersion/AffinePushforward.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ClosedImmersion/AffinePushforward.lean",
+      "source_sha256": "868a366bd6aed182a8ccb6e9adfe093fe2711d02b0cc3b52af88122e3c94f663",
+      "source_bytes": 4156,
+      "git_blob": "bc9b0f9e33e5ba0658a1e45d5343b62c90ed11e5",
+      "imports": [
+        "RequestProject.ClosedImmersion.AffineQuasicoherent"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineQuasicoherent",
+      "materialize_as": "RequestProject/ClosedImmersion/AffineQuasicoherent.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ClosedImmersion/AffineQuasicoherent.lean",
+      "source_sha256": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+      "source_bytes": 19864,
+      "git_blob": "4aced48737dd81dfc76151751842cec27a29fa23",
+      "imports": [
+        "RequestProject.ClosedImmersion.AffinePresentation",
+        "RequestProject.ClosedImmersion.AffineLocalizing",
+        "RequestProject.ClosedImmersion.OpenRestriction",
+        "Mathlib.Data.Fintype.Order",
+        "Mathlib.Algebra.Regular.SMul"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ClosedImmersionPushforwardQuasicoherentCore",
+      "materialize_as": "RequestProject/ClosedImmersion/ClosedImmersionPushforwardQuasicoherentCore.lean",
+      "repository_path": "RequestProject/ClosedImmersion/ClosedImmersionPushforwardQuasicoherentCore.lean",
+      "source_sha256": "266de60a940f5ace3a47005de820f9d6a82d16afdb412a61ab9430b5c1116ee4",
+      "source_bytes": 4081,
+      "git_blob": "719e42dddd89b0d72ded3309ce1f16021339a2e0",
+      "imports": [
+        "RequestProject.ClosedImmersion.AffineBaseChange",
+        "RequestProject.RelativeCanonical.ConormalSheaf",
+        "RequestProject.TwistGeneration.KernelQuasicoherentCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.CoherenceDescent",
+      "materialize_as": "RequestProject/ClosedImmersion/CoherenceDescent.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ClosedImmersion/CoherenceDescent.lean",
+      "source_sha256": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41",
+      "source_bytes": 3692,
+      "git_blob": "ee07be346cd1ab0db4f5ddc481c650eac77f5859",
+      "imports": [
+        "RequestProject.ClosedImmersion.FinitePresentation",
+        "RequestProject.ClosedImmersion.OpenRestriction"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ExactPushforward",
+      "materialize_as": "RequestProject/ClosedImmersion/ExactPushforward.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ClosedImmersion/ExactPushforward.lean",
+      "source_sha256": "325db85e83f4869b66ebf446919bbbe8b033906a02d28abd29b912b024d4f1d4",
+      "source_bytes": 9453,
+      "git_blob": "489f501503296c975e12bb078544f782e4f4c521",
+      "imports": [
+        "Mathlib.Topology.Sheaves.Functors",
+        "Mathlib.Topology.Sheaves.LocallySurjective",
+        "Mathlib.CategoryTheory.Sites.EpiMono",
+        "Mathlib.CategoryTheory.Sites.Abelian",
+        "Mathlib.Algebra.Category.Grp.Abelian",
+        "Mathlib.Algebra.Category.Grp.Zero",
+        "Mathlib.Algebra.Category.Grp.EpiMono",
+        "Mathlib.Algebra.Homology.ShortComplex.ExactFunctor",
+        "Mathlib.CategoryTheory.Preadditive.Injective.Preserves",
+        "Mathlib.CategoryTheory.Abelian.Exact",
+        "Mathlib.Algebra.Category.Grp.FilteredColimits",
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.FinitePresentation",
+      "materialize_as": "RequestProject/ClosedImmersion/FinitePresentation.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ClosedImmersion/FinitePresentation.lean",
+      "source_sha256": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+      "source_bytes": 5741,
+      "git_blob": "620bf01aa62e5c96a2ad9bfca5505e612cfb9617",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Tilde",
+        "Mathlib.Algebra.Module.FinitePresentation"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.LocalFrameQuasicoherent",
+      "materialize_as": "RequestProject/ClosedImmersion/LocalFrameQuasicoherent.lean",
+      "repository_path": "RequestProject/ClosedImmersion/LocalFrameQuasicoherent.lean",
+      "source_sha256": "0c2821bb2a0a3b57ec3d5c3bf3cc57ed7c2402514f563ba317ac16fd9e8230ae",
+      "source_bytes": 1805,
+      "git_blob": "6c7fbddb6afe6af85b387ec279975ef978bbbb0f",
+      "imports": [
+        "RequestProject.ClosedImmersion.CoherenceDescent"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.OpenRestriction",
+      "materialize_as": "RequestProject/ClosedImmersion/OpenRestriction.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ClosedImmersion/OpenRestriction.lean",
+      "source_sha256": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+      "source_bytes": 8984,
+      "git_blob": "9ab537377c17cf834a372bfba5842d01c92e64bc",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.AlgebraicGeometry.Restrict",
+        "Mathlib.Topology.Sheaves.Over",
+        "Mathlib.CategoryTheory.Sites.Over",
+        "Mathlib.Topology.Sheaves.SheafCondition.Sites",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.PushforwardH1",
+      "materialize_as": "RequestProject/ClosedImmersion/PushforwardH1.lean",
+      "repository_path": "RequestProject/ClosedImmersion/PushforwardH1.lean",
+      "source_sha256": "c1db33a890a04604a15592cfa08095a253c2b79d7973a3b6a56313d106807783",
+      "source_bytes": 2223,
+      "git_blob": "a09786897cde1fdbe4db4c24abe3a3a847650692",
+      "imports": [
+        "RequestProject.ClosedImmersion.ExactPushforward",
+        "RequestProject.Curves.H1CokerCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.RestrictionPushforward",
+      "materialize_as": "RequestProject/ClosedImmersion/RestrictionPushforward.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ClosedImmersion/RestrictionPushforward.lean",
+      "source_sha256": "410a1f982b0f02b0d1261a00079e8ad25638f52af3b1a1ebe292b37c7261fa71",
+      "source_bytes": 3362,
+      "git_blob": "4dd29eaaeff2b3c424faf612d9972a48c95e10b2",
+      "imports": [
+        "RequestProject.ClosedImmersion.OpenRestriction"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Curves.H1CokerCore",
+      "materialize_as": "RequestProject/Curves/H1CokerCore.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/Curves/H1CokerCore.lean",
+      "source_sha256": "8b7255cf0edac6e43f135ba39611ac879f0f5e416e5d5ef1f55ac7f928919b6c",
+      "source_bytes": 3968,
+      "git_blob": "1e6f0689d7c7d70fa87d6ae5141633cce6e6eac3",
+      "imports": [
+        "RequestProject.SheafCohomology.H1CriterionCore"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Curves.ModuleAbSheaf",
+      "materialize_as": "RequestProject/Curves/ModuleAbSheaf.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/Curves/ModuleAbSheaf.lean",
+      "source_sha256": "1191527fc750c657d2441fa71ea194c91d8fbf9699c23496f35e098157dc9734",
+      "source_bytes": 443,
+      "git_blob": "4b3b9955168c4ec840b183ca345ec49c75f438aa",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.ClosedUnitEpi",
+      "materialize_as": "RequestProject/DRR/Divisor/ClosedUnitEpi.lean",
+      "repository_path": "RequestProject/DRR/Divisor/ClosedUnitEpi.lean",
+      "source_sha256": "eb069a84d39187f3122892492ddf500563ba2f465665f567966bb4ec043a1a95",
+      "source_bytes": 14672,
+      "git_blob": "3a19b11881687ccfcea68e1536850ba96b7a5445",
+      "imports": [
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree",
+        "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion",
+        "RequestProject.ClosedImmersion.ExactPushforward",
+        "RequestProject.RelativeCanonical.ConormalSheaf",
+        "RequestProject.SerreLambda.PullbackUnitCoherence",
+        "RequestProject.ProjectiveFiniteness.ModuleSections"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.DoubleInsertionCokernel",
+      "materialize_as": "RequestProject/DRR/Divisor/DoubleInsertionCokernel.lean",
+      "repository_path": "RequestProject/DRR/Divisor/DoubleInsertionCokernel.lean",
+      "source_sha256": "909b0cd30422b175c7b9b4ee9ae2cbbc5a923c7e6f5bba83d77832be7d4f8f1f",
+      "source_bytes": 3787,
+      "git_blob": "4820b8c42d37b6c48c8b6cc17d69a2dca1ac5005",
+      "imports": [
+        "RequestProject.DRR.Divisor.InsertionKernel",
+        "Mathlib.Algebra.Homology.ShortComplex.ShortExact",
+        "Mathlib.CategoryTheory.Abelian.DiagramLemmas.KernelCokernelComp"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionKernel",
+      "materialize_as": "RequestProject/DRR/Divisor/InsertionKernel.lean",
+      "repository_path": "RequestProject/DRR/Divisor/InsertionKernel.lean",
+      "source_sha256": "0be927960a245a0b174fbaad9f5f8bce4bb39356d9109686f3d16e0e28a21ccb",
+      "source_bytes": 1315,
+      "git_blob": "5baad3b07a020dc3f0563963b173691d80d3354a",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Algebra.Homology.ShortComplex.Exact"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionKernelLocalFramesCore",
+      "materialize_as": "RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.lean",
+      "repository_path": "RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.lean",
+      "source_sha256": "d219eeb7ae7806080ceff03353ee82863f16472fc648f8db27fe4e39fc42a877",
+      "source_bytes": 1982,
+      "git_blob": "58c5ccd1b7eba617ea61345f32c96564fc382aff",
+      "imports": [
+        "RequestProject.DRR.Divisor.InsertionKernelRestrictionCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionKernelRestrictionCore",
+      "materialize_as": "RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.lean",
+      "repository_path": "RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.lean",
+      "source_sha256": "f86970ba8e410d8e80ce7b86e636a87577531722eb0eb553af56137915a69863",
+      "source_bytes": 5200,
+      "git_blob": "4ee7db5e38ffd3896485ede9693938449b0f72bf",
+      "imports": [
+        "Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory",
+        "RequestProject.DRR.Divisor.ClosedUnitEpi",
+        "RequestProject.DRR.Divisor.InsertionKernel",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionSupportedQuotient",
+      "materialize_as": "RequestProject/DRR/Divisor/InsertionSupportedQuotient.lean",
+      "repository_path": "RequestProject/DRR/Divisor/InsertionSupportedQuotient.lean",
+      "source_sha256": "1519d76a83c5ef7f6c290fafb7f5bf3ab2dfb1088cbfd83007c95eb749951718",
+      "source_bytes": 2232,
+      "git_blob": "e84526abcd78c01cc0dac4883a10e69a0248b34e",
+      "imports": [
+        "RequestProject.DRR.Divisor.ClosedUnitEpi",
+        "RequestProject.DRR.Divisor.InsertionKernel"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.PullbackChartCore",
+      "materialize_as": "RequestProject/DRR/Divisor/PullbackChartCore.lean",
+      "repository_path": "RequestProject/DRR/Divisor/PullbackChartCore.lean",
+      "source_sha256": "f04d51cf57416a0de9dbda5ff224ab95311164e8476b96732196121b2f773d96",
+      "source_bytes": 10673,
+      "git_blob": "6674d0ce3cbdeaeaea41b9e146a9b8baa9e17b65",
+      "imports": [
+        "RequestProject.TwistGeneration.ChartMapCore",
+        "RequestProject.RelativeCanonical.ProductChartCocycleCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.SupportedQuotientH1",
+      "materialize_as": "RequestProject/DRR/Divisor/SupportedQuotientH1.lean",
+      "repository_path": "RequestProject/DRR/Divisor/SupportedQuotientH1.lean",
+      "source_sha256": "bd604ef82350b5b70e6379c44cf2ded61da11d5bf7658014380a1c9d38ddd283",
+      "source_bytes": 3326,
+      "git_blob": "9d0cbc11f0b2cb2b4464993462502b635f92de85",
+      "imports": [
+        "RequestProject.DRR.Divisor.InsertionSupportedQuotient",
+        "RequestProject.ClosedImmersion.PushforwardH1",
+        "RequestProject.ClosedImmersion.LocalFrameQuasicoherent",
+        "RequestProject.ProjectiveFiniteness.AffineQuasicoherentLocalization",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+        "Mathlib.AlgebraicGeometry.Morphisms.Finite"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.TwistLocalFramesCore",
+      "materialize_as": "RequestProject/DRR/Divisor/TwistLocalFramesCore.lean",
+      "repository_path": "RequestProject/DRR/Divisor/TwistLocalFramesCore.lean",
+      "source_sha256": "b81ce94a9f239ab741ee4781b77005af0ed48ba77b3fc8bd8763b33509255172",
+      "source_bytes": 866,
+      "git_blob": "0219824dba6a2185087e254b864ac58c037d837d",
+      "imports": [
+        "RequestProject.DRR.Divisor.TwistUnitIdealCore",
+        "RequestProject.DRR.Divisor.InsertionKernelLocalFramesCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.TwistUnitIdealCore",
+      "materialize_as": "RequestProject/DRR/Divisor/TwistUnitIdealCore.lean",
+      "repository_path": "RequestProject/DRR/Divisor/TwistUnitIdealCore.lean",
+      "source_sha256": "636d7b49308dc3349a551ff468d3ca2241d2f000aa0deeaf248ba08151525be5",
+      "source_bytes": 1358,
+      "git_blob": "87a92523e9d23e92e0ccdf422803736b8f3dc621",
+      "imports": [
+        "RequestProject.DRR.Divisor.InsertionKernel",
+        "RequestProject.DRR.Divisor.ClosedUnitEpi"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartCharts",
+      "materialize_as": "RequestProject/Geometry/TwoChartCharts.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/Geometry/TwoChartCharts.lean",
+      "source_sha256": "beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81",
+      "source_bytes": 13072,
+      "git_blob": "2811d49262a1d1dfe495d413adf41a58c5bc1a6f",
+      "imports": [
+        "RequestProject.Geometry.TwoChartMorphisms",
+        "Mathlib.AlgebraicGeometry.Restrict",
+        "Mathlib.Topology.Sheaves.CommRingCat"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartGluing",
+      "materialize_as": "RequestProject/Geometry/TwoChartGluing.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/Geometry/TwoChartGluing.lean",
+      "source_sha256": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9",
+      "source_bytes": 10478,
+      "git_blob": "1aa7668d4c798247a1f558dc3a3329f4c8a704d4",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing",
+        "Mathlib.Tactic.Ring"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartMorphisms",
+      "materialize_as": "RequestProject/Geometry/TwoChartMorphisms.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/Geometry/TwoChartMorphisms.lean",
+      "source_sha256": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c",
+      "source_bytes": 6886,
+      "git_blob": "e3eff11dc780f050a0e28060069ccd988ebbfa3f",
+      "imports": [
+        "RequestProject.Geometry.TwoChartGluing"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Projective.QcohAffineH1",
+      "materialize_as": "RequestProject/Projective/QcohAffineH1.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/Projective/QcohAffineH1.lean",
+      "source_sha256": "2991996daeb1f6df1b17bc33bd9bfde89bfc19d47b37ff9b171b30d266a3b392",
+      "source_bytes": 9452,
+      "git_blob": "08d6cf1479cc70ee89f41ce7c712b26b7599a941",
+      "imports": [
+        "RequestProject.SheafCohomology.CechCriterionCore",
+        "RequestProject.Curves.ModuleAbSheaf",
+        "RequestProject.Geometry.TwoChartGluing",
+        "Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated",
+        "Mathlib.Tactic.Abel"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.AffineQuasicoherentLocalization",
+      "materialize_as": "RequestProject/ProjectiveFiniteness/AffineQuasicoherentLocalization.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ProjectiveFiniteness/AffineQuasicoherentLocalization.lean",
+      "source_sha256": "ab9fc2fa2cccb9535e85249d6723e37b9ede8da3debfacca76c8dd4e8da57fe5",
+      "source_bytes": 1734,
+      "git_blob": "888f2afe420c5a11133a13daf8547375f39062bd",
+      "imports": [
+        "RequestProject.TwistGeneration.AffineDenominators",
+        "RequestProject.Projective.QcohAffineH1"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.ModuleSections",
+      "materialize_as": "RequestProject/ProjectiveFiniteness/ModuleSections.lean",
+      "repository_path": "RequestProject/ProjectiveFiniteness/ModuleSections.lean",
+      "source_sha256": "50a6124d948d101e4a30bcbd83857311d5d3bfdf069952b950d93567b6770c6f",
+      "source_bytes": 8557,
+      "git_blob": "4279d98bcd05413a7c91cc16d26481dfb2599aad",
+      "imports": [
+        "RequestProject.ClosedImmersion.ExactPushforward",
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Algebra.Homology.ShortComplex.Abelian"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+      "materialize_as": "RequestProject/ProjectiveTwists/BasicSectionLocalization.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ProjectiveTwists/BasicSectionLocalization.lean",
+      "source_sha256": "1ff8a432f6ebf81b6e71a328fa33cad5f32bbecbec73319bf69009d16349d1e5",
+      "source_bytes": 3222,
+      "git_blob": "c7e7a2453f45aa5d7f855d772f91d8a6c0edee1e",
+      "imports": [
+        "RequestProject.ProjectiveTwists.CoordinateRatios",
+        "RequestProject.ProjectiveTwists.LocalizationRestriction"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.ChartSectionMultiplicationCore",
+      "materialize_as": "RequestProject/ProjectiveTwists/ChartSectionMultiplicationCore.lean",
+      "repository_path": "RequestProject/ProjectiveTwists/ChartSectionMultiplicationCore.lean",
+      "source_sha256": "603e8d1ec00ad3bc9eb5c916d4cbb5cdc094e21ecd4008c53f38d13792560ba3",
+      "source_bytes": 2193,
+      "git_blob": "519f404f88570ae0b61e6fdf0f1495fe825eb1ac",
+      "imports": [
+        "RequestProject.ProjectiveTwists.FiniteChartGluing"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateFrame",
+      "materialize_as": "RequestProject/ProjectiveTwists/CoordinateFrame.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ProjectiveTwists/CoordinateFrame.lean",
+      "source_sha256": "9a3f46662810f82ec48f6e40bb332dcd8a762ee82b070360339053cf7bc54d85",
+      "source_bytes": 4756,
+      "git_blob": "be054af2331ed7f608637468ece8cc3c6d746470",
+      "imports": [
+        "RequestProject.ProjectiveTwists.LocalizedDegree"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateOverlap",
+      "materialize_as": "RequestProject/ProjectiveTwists/CoordinateOverlap.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ProjectiveTwists/CoordinateOverlap.lean",
+      "source_sha256": "ce8bd2c3e44b095b1bda96f8113a04a74b1e5afa86aeb79f114c86b459ca3747",
+      "source_bytes": 8847,
+      "git_blob": "7ba57cc7df6bfc178922c81b4049efdeca3015e2",
+      "imports": [
+        "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+        "RequestProject.ProjectiveTwists.IntersectionFrame"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateRatios",
+      "materialize_as": "RequestProject/ProjectiveTwists/CoordinateRatios.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ProjectiveTwists/CoordinateRatios.lean",
+      "source_sha256": "bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650",
+      "source_bytes": 7922,
+      "git_blob": "b871e181b44d7a24dd70823b03bc79d0da6b73bb",
+      "imports": [
+        "RequestProject.Round4E.ProjectiveSpaceCover",
+        "RequestProject.ProjectiveTwists.FiniteChartGluing"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.FiniteChartGluing",
+      "materialize_as": "RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+      "source_sha256": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68",
+      "source_bytes": 11764,
+      "git_blob": "248ebfeda6dc5ee305dee4809e19514bfd0a1caf",
+      "imports": [
+        "RequestProject.Geometry.TwoChartCharts"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.FiniteChartTrivial",
+      "materialize_as": "RequestProject/ProjectiveTwists/FiniteChartTrivial.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ProjectiveTwists/FiniteChartTrivial.lean",
+      "source_sha256": "377e6c28c439c785e7172389ad4bdbe8a8e48e6c266fb5b753c3e03a77075be6",
+      "source_bytes": 2853,
+      "git_blob": "201aa5a9f2f8bb341d3ab003f2180d67fb57b3b0",
+      "imports": [
+        "RequestProject.ProjectiveTwists.FiniteChartGluing"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.IntersectionFrame",
+      "materialize_as": "RequestProject/ProjectiveTwists/IntersectionFrame.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ProjectiveTwists/IntersectionFrame.lean",
+      "source_sha256": "50691c6e4caa9de85a3904610fcf8979746023481f507368b5aa989dc831340b",
+      "source_bytes": 4958,
+      "git_blob": "ac3353c28a5e532bdceabc8bdea7e8ea04aa41a7",
+      "imports": [
+        "RequestProject.ProjectiveTwists.CoordinateFrame",
+        "RequestProject.ProjectiveTwists.LocalizationRestriction"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizationRestriction",
+      "materialize_as": "RequestProject/ProjectiveTwists/LocalizationRestriction.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ProjectiveTwists/LocalizationRestriction.lean",
+      "source_sha256": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076",
+      "source_bytes": 5910,
+      "git_blob": "9bf525452c07438f16b6c24f17b3d1d939048327",
+      "imports": [
+        "RequestProject.ProjectiveTwists.LocalizedDegree"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizedDegree",
+      "materialize_as": "RequestProject/ProjectiveTwists/LocalizedDegree.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ProjectiveTwists/LocalizedDegree.lean",
+      "source_sha256": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b",
+      "source_bytes": 5112,
+      "git_blob": "b08827ad03c16489b30e06c2d66e5aea66163a64",
+      "imports": [
+        "Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwist",
+      "materialize_as": "RequestProject/ProjectiveTwists/PNTwist.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ProjectiveTwists/PNTwist.lean",
+      "source_sha256": "1dca2630ec3483dae564720a04dfa65d0638a1a9149efdaf20151cf0815d3540",
+      "source_bytes": 2554,
+      "git_blob": "24904f883cc2359c2fda91cf57c69368d8f3efe7",
+      "imports": [
+        "RequestProject.ProjectiveTwists.CoordinateOverlap",
+        "RequestProject.ProjectiveTwists.FiniteChartTrivial"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.AffineConormalComparison",
+      "materialize_as": "RequestProject/RelativeCanonical/AffineConormalComparison.lean",
+      "repository_path": "RequestProject/RelativeCanonical/AffineConormalComparison.lean",
+      "source_sha256": "b9374e4c5a8ea12ea2822d6d8eb5507709cb10b91558d2662391a281928543c4",
+      "source_bytes": 1021,
+      "git_blob": "f2e4a4f4394957097c81a0b03a7ce7ecf56e7884",
+      "imports": [
+        "RequestProject.RelativeCanonical.AffinePullback",
+        "RequestProject.RelativeCanonical.ConormalBaseChange"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.AffinePullback",
+      "materialize_as": "RequestProject/RelativeCanonical/AffinePullback.lean",
+      "repository_path": "RequestProject/RelativeCanonical/AffinePullback.lean",
+      "source_sha256": "2065f80c725f3f23e64fc16b6b98e6bb014f2abd930fb5c70d7b5be76ea4cc52",
+      "source_bytes": 1466,
+      "git_blob": "387062c933c12bd980617c444a9dd013deb2e675",
+      "imports": [
+        "RequestProject.ClosedImmersion.AffinePushforward",
+        "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings",
+        "Mathlib.CategoryTheory.Adjunction.Unique"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.AffineSourceConormal",
+      "materialize_as": "RequestProject/RelativeCanonical/AffineSourceConormal.lean",
+      "repository_path": "RequestProject/RelativeCanonical/AffineSourceConormal.lean",
+      "source_sha256": "04c7cf8778aec5057eb61f77cb77f84622b96a1b3d77a53cce0db53c13f8e660",
+      "source_bytes": 1802,
+      "git_blob": "22e963d9b4c0b6823bee48ad9c19758b8310320c",
+      "imports": [
+        "RequestProject.RelativeCanonical.AffineConormalComparison",
+        "Mathlib.RingTheory.Ideal.Quotient.Operations"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ChartTensorCore",
+      "materialize_as": "RequestProject/RelativeCanonical/ChartTensorCore.lean",
+      "repository_path": "RequestProject/RelativeCanonical/ChartTensorCore.lean",
+      "source_sha256": "bef7fdf3942f222331ca92af73f93d8632b93c6182d8d5b291311b1b65ed3872",
+      "source_bytes": 3040,
+      "git_blob": "236fb7ce8ef7c387a155925bb0f5b38f093f7610",
+      "imports": [
+        "RequestProject.RelativeCanonical.LocalIsomorphismCore",
+        "RequestProject.ProjectiveTwists.ChartSectionMultiplicationCore",
+        "RequestProject.TwistGeneration.ChartMapCore",
+        "RequestProject.RelativeCanonical.SheafTensor"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalBaseChange",
+      "materialize_as": "RequestProject/RelativeCanonical/ConormalBaseChange.lean",
+      "repository_path": "RequestProject/RelativeCanonical/ConormalBaseChange.lean",
+      "source_sha256": "1a8a067195011668396736b741ad277d1d1870344ab5ecc0f0374e0382516c8a",
+      "source_bytes": 1300,
+      "git_blob": "dada36aeaaf2a2de004fb579870e523dda3f22aa",
+      "imports": [
+        "Mathlib.RingTheory.Ideal.Cotangent",
+        "Mathlib.LinearAlgebra.TensorProduct.Quotient"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalBasis",
+      "materialize_as": "RequestProject/RelativeCanonical/ConormalBasis.lean",
+      "repository_path": "RequestProject/RelativeCanonical/ConormalBasis.lean",
+      "source_sha256": "00a506a728286cda1d1d552456d0650ba70ba23095c3fff4b5fed1cc588fb8cd",
+      "source_bytes": 3873,
+      "git_blob": "ce2cd02e2c722e7ed8af02e811e6544090e4b078",
+      "imports": [
+        "RequestProject.RelativeCanonical.RegularRelations",
+        "Mathlib.RingTheory.Ideal.Cotangent",
+        "Mathlib.LinearAlgebra.Basis.Defs"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalChartFrameCore",
+      "materialize_as": "RequestProject/RelativeCanonical/ConormalChartFrameCore.lean",
+      "repository_path": "RequestProject/RelativeCanonical/ConormalChartFrameCore.lean",
+      "source_sha256": "3cccded11335ee398599ead2da9ee88b4f071b7d4a1851ae05e89b79c7c58a55",
+      "source_bytes": 1361,
+      "git_blob": "f6bba4983894e41ff50556e994a7997427436f77",
+      "imports": [
+        "RequestProject.RelativeCanonical.RegularImmersionConormalChartsCore",
+        "RequestProject.RelativeCanonical.PullbackUnit"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalSheaf",
+      "materialize_as": "RequestProject/RelativeCanonical/ConormalSheaf.lean",
+      "repository_path": "RequestProject/RelativeCanonical/ConormalSheaf.lean",
+      "source_sha256": "8a66fd7a23c5580e1b25c69c21e38f9d44f2204741db1becb83f79acb19e2bec",
+      "source_bytes": 1719,
+      "git_blob": "f137de5512bd657d79a3854790ecdfe55fa7d08c",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.DeterminantCocycleCore",
+      "materialize_as": "RequestProject/RelativeCanonical/DeterminantCocycleCore.lean",
+      "repository_path": "RequestProject/RelativeCanonical/DeterminantCocycleCore.lean",
+      "source_sha256": "578fa3af0a2a7ed61165751cf98a2692a522dd83e867a8b434af1ff62c89a57b",
+      "source_bytes": 2748,
+      "git_blob": "8af87be30e7c34e96f7cc11e10f61b1e601b417c",
+      "imports": [
+        "RequestProject.RelativeCanonical.RankFrameTransitionsCore",
+        "RequestProject.ProjectiveTwists.FiniteChartGluing"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.FreeSheafSections",
+      "materialize_as": "RequestProject/RelativeCanonical/FreeSheafSections.lean",
+      "repository_path": "RequestProject/RelativeCanonical/FreeSheafSections.lean",
+      "source_sha256": "e820db61bffd74e0c8af4360e380d0f760e0adabdd2b0b2b180aba203bda935a",
+      "source_bytes": 2596,
+      "git_blob": "a52814d8a2cc3366adc411bcfd0204dedd55557b",
+      "imports": [
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.Free",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits",
+        "Mathlib.Algebra.Category.ModuleCat.Products",
+        "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products",
+        "Mathlib.CategoryTheory.Preadditive.Biproducts"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.GeometricComplexSectionSupport",
+      "materialize_as": "RequestProject/RelativeCanonical/GeometricComplexSectionSupport.lean",
+      "repository_path": "RequestProject/RelativeCanonical/GeometricComplexSectionSupport.lean",
+      "source_sha256": "e7572cf43bea3135d4b8d6d561346b8789f5c2f6d57258f849467f85b83b5083",
+      "source_bytes": 2648,
+      "git_blob": "4a08ba14df02c0174b419610906966288cf93bcb",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion",
+        "Mathlib.AlgebraicGeometry.PullbackCarrier",
+        "Mathlib.Analysis.Complex.Basic"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LCIAtlasCore",
+      "materialize_as": "RequestProject/RelativeCanonical/LCIAtlasCore.lean",
+      "repository_path": "RequestProject/RelativeCanonical/LCIAtlasCore.lean",
+      "source_sha256": "024f18bd3381fe3165d466c0dda1b93b75310fd1d40f7ab872b37e8a98872a63",
+      "source_bytes": 1824,
+      "git_blob": "7630ab9fc9cb0f22917777adbd7cdf36a51a83c1",
+      "imports": [
+        "RequestProject.Round4E.ProjectiveCurve",
+        "Mathlib.RingTheory.Regular.RegularSequence"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LineRepresentationCore",
+      "materialize_as": "RequestProject/RelativeCanonical/LineRepresentationCore.lean",
+      "repository_path": "RequestProject/RelativeCanonical/LineRepresentationCore.lean",
+      "source_sha256": "f4fd62b96eae5ca301dba388ee16537ed23fec5eb72e7bd3aec35779e2cd389f",
+      "source_bytes": 2978,
+      "git_blob": "dd7a21fe47c963009ae7bfb64325fc380dd6b69a",
+      "imports": [
+        "RequestProject.RelativeCanonical.ModuleLineCoordinatesCore",
+        "RequestProject.RelativeCanonical.LocalIsomorphismCore",
+        "RequestProject.TwistGeneration.ChartMapCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ListConormalBasis",
+      "materialize_as": "RequestProject/RelativeCanonical/ListConormalBasis.lean",
+      "repository_path": "RequestProject/RelativeCanonical/ListConormalBasis.lean",
+      "source_sha256": "232a102b191a8bb2a680f97d24980f2c08e238d66c2ee1f538e0eaf09ace2a00",
+      "source_bytes": 938,
+      "git_blob": "4ff39d6d0e45ae43aa6cbf3e4d07108513cb00e5",
+      "imports": [
+        "RequestProject.RelativeCanonical.ConormalBasis",
+        "RequestProject.RelativeCanonical.RegularSequenceBridge"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LocalFramePullbackSection",
+      "materialize_as": "RequestProject/RelativeCanonical/LocalFramePullbackSection.lean",
+      "repository_path": "RequestProject/RelativeCanonical/LocalFramePullbackSection.lean",
+      "source_sha256": "cda0dcb36f701c90191585b48c4ef7abc7d8ef929b90b36cf8ff857f621ebf5c",
+      "source_bytes": 3284,
+      "git_blob": "021e24ad53eb35a767c6e9ac342db6a212ace3f7",
+      "imports": [
+        "RequestProject.RelativeCanonical.LocalFramePullbackUnit",
+        "RequestProject.RelativeCanonical.SectionFrameRestrictionFormula"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LocalFramePullbackUnit",
+      "materialize_as": "RequestProject/RelativeCanonical/LocalFramePullbackUnit.lean",
+      "repository_path": "RequestProject/RelativeCanonical/LocalFramePullbackUnit.lean",
+      "source_sha256": "3337dda31e9eebc96e050ad62f73210cbf30c144ec527502f7de97035fc4b8e3",
+      "source_bytes": 3332,
+      "git_blob": "363596b18c4ae205a91a8b619e9bd5f86de50b88",
+      "imports": [
+        "RequestProject.Archimedean.OriginalPullbackUnitNaturality",
+        "RequestProject.RelativeCanonical.PullbackUnit"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LocalIsomorphismCore",
+      "materialize_as": "RequestProject/RelativeCanonical/LocalIsomorphismCore.lean",
+      "repository_path": "RequestProject/RelativeCanonical/LocalIsomorphismCore.lean",
+      "source_sha256": "54c8b4605f290938383e2ef05bac28b7ada4ae4554dcfd6b870b3d932dfcf6b4",
+      "source_bytes": 5014,
+      "git_blob": "4016f5a8f6b1a9aafe392bf45b4a9b36c9259c1b",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification",
+        "Mathlib.CategoryTheory.Sites.LocallyBijective",
+        "Mathlib.CategoryTheory.Sites.Localization"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LocalLineFramesCore",
+      "materialize_as": "RequestProject/RelativeCanonical/LocalLineFramesCore.lean",
+      "repository_path": "RequestProject/RelativeCanonical/LocalLineFramesCore.lean",
+      "source_sha256": "96326951ce717d6ab7ed289a8fc05e8ef5d05a4f28b682793fc2fbc57c7c390d",
+      "source_bytes": 1755,
+      "git_blob": "f22b83516160c8d8dab8e916ae6ade4d401be3a1",
+      "imports": [
+        "RequestProject.RelativeCanonical.ModuleRankFramesCore",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ModuleLineCoordinatesCore",
+      "materialize_as": "RequestProject/RelativeCanonical/ModuleLineCoordinatesCore.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/RelativeCanonical/ModuleLineCoordinatesCore.lean",
+      "source_sha256": "0b59690bec6c241c655c66b6bd95644e4c59eb9bdfb9adeb1db8efedc2ab32b6",
+      "source_bytes": 3614,
+      "git_blob": "bf7d299795e1ce5d537b4eb7cf1b20b0a0782bb0",
+      "imports": [
+        "RequestProject.ProjectiveTwists.FiniteChartGluing"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ModuleRankFramesCore",
+      "materialize_as": "RequestProject/RelativeCanonical/ModuleRankFramesCore.lean",
+      "repository_path": "RequestProject/RelativeCanonical/ModuleRankFramesCore.lean",
+      "source_sha256": "6eaed99d91021c9e7b638e4e54d0febd316ad963bffe7a09fb1f88cbbef2bf91",
+      "source_bytes": 3768,
+      "git_blob": "4ee00db03f68ed1dae71ae942898c184ff56a4e4",
+      "imports": [
+        "RequestProject.RelativeCanonical.FreeSheafSections",
+        "RequestProject.ClosedImmersion.OpenRestriction",
+        "RequestProject.RelativeCanonical.ModuleLineCoordinatesCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ModuleSquareComparison",
+      "materialize_as": "RequestProject/RelativeCanonical/ModuleSquareComparison.lean",
+      "repository_path": "verification/faltings-supported-comparison-20261020/source/RequestProject/RelativeCanonical/ModuleSquareComparison.lean",
+      "repository_commit": "this_capsule",
+      "source_sha256": "a0e61dc8ea7898035491f20f7a3945e3080742702aa791686224a46255dd5d39",
+      "source_bytes": 5286,
+      "git_blob": "68c7fd3c88d977b749f66aa44e932c45bc492d10",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.CategoryTheory.Adjunction.Mates"
+      ],
+      "origin": "checked_new_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ModuleSquareUnitNormalization",
+      "materialize_as": "RequestProject/RelativeCanonical/ModuleSquareUnitNormalization.lean",
+      "repository_path": "verification/faltings-supported-comparison-20261020/source/RequestProject/RelativeCanonical/ModuleSquareUnitNormalization.lean",
+      "repository_commit": "this_capsule",
+      "source_sha256": "aba6630dbe770b052a17685a4115033ed22a0113e243900fca86e9c7f13f8e5a",
+      "source_bytes": 2836,
+      "git_blob": "a74c5c806b2b57b6771f023325218b37e21ef5e5",
+      "imports": [
+        "RequestProject.RelativeCanonical.ModuleSquareComparison"
+      ],
+      "origin": "checked_new_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.OriginalModuleHomSection",
+      "materialize_as": "RequestProject/RelativeCanonical/OriginalModuleHomSection.lean",
+      "repository_path": "RequestProject/RelativeCanonical/OriginalModuleHomSection.lean",
+      "source_sha256": "ff0f31ad080dff74976c0d8c05d00493701f157c24f6fb4a982a6641f4c2517e",
+      "source_bytes": 1369,
+      "git_blob": "34ab8100e7397a67d3ad675d37724d4c0bab330d",
+      "imports": [
+        "RequestProject.Vasiu.ModuleLocalHom"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.OriginalRelativeAdjunctionLineCore",
+      "materialize_as": "RequestProject/RelativeCanonical/OriginalRelativeAdjunctionLineCore.lean",
+      "repository_path": "RequestProject/RelativeCanonical/OriginalRelativeAdjunctionLineCore.lean",
+      "source_sha256": "778881cb4629d3c86bae7be8160a8c3b5fc0de19a083d66be0a7497a51340ff6",
+      "source_bytes": 4180,
+      "git_blob": "055a8564690847214b5e989fc2f84ea689fc3746",
+      "imports": [
+        "RequestProject.RelativeCanonical.OriginalRelativeConormalFramesCore",
+        "RequestProject.RelativeCanonical.DeterminantCocycleCore",
+        "RequestProject.RelativeCanonical.ProjectiveCanonicalLineCore",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+        "RequestProject.RelativeCanonical.TensorLocalFramesCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.OriginalRelativeConormalFramesCore",
+      "materialize_as": "RequestProject/RelativeCanonical/OriginalRelativeConormalFramesCore.lean",
+      "repository_path": "RequestProject/RelativeCanonical/OriginalRelativeConormalFramesCore.lean",
+      "source_sha256": "37ef530fe2d73a3495c5f911195a81e621912a052f74c069e48a6f02d06ea6d5",
+      "source_bytes": 8260,
+      "git_blob": "c3b405132aed5d6384964fcf4afbc4663887839f",
+      "imports": [
+        "RequestProject.RelativeCanonical.ConormalChartFrameCore",
+        "RequestProject.RelativeCanonical.AffineSourceConormal",
+        "RequestProject.ClosedImmersion.ClosedImmersionPushforwardQuasicoherentCore",
+        "RequestProject.ClosedImmersion.AffineOpenSectionsCore",
+        "RequestProject.TwistGeneration.AffineDenominators",
+        "Mathlib.Algebra.Category.ModuleCat.Kernels",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ProductChartCocycleCore",
+      "materialize_as": "RequestProject/RelativeCanonical/ProductChartCocycleCore.lean",
+      "repository_path": "RequestProject/RelativeCanonical/ProductChartCocycleCore.lean",
+      "source_sha256": "9d4dfd73ea1f66d319085c2566d75691944e17b12da35917cdf3f3aca0bd1c88",
+      "source_bytes": 945,
+      "git_blob": "81ad71b2d2ccb6a63cbc40bcf247ac6972634ee8",
+      "imports": [
+        "RequestProject.ProjectiveTwists.FiniteChartGluing"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ProjectiveCanonicalLineCore",
+      "materialize_as": "RequestProject/RelativeCanonical/ProjectiveCanonicalLineCore.lean",
+      "repository_path": "RequestProject/RelativeCanonical/ProjectiveCanonicalLineCore.lean",
+      "source_sha256": "6d42681e645dcc264dd576327b02275514d8d7354183884ac670fba603638d6a",
+      "source_bytes": 1164,
+      "git_blob": "733280926b5d46a616c1bac17766fd8d55b364e1",
+      "imports": [
+        "RequestProject.ProjectiveTwists.PNTwist",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+      "materialize_as": "RequestProject/RelativeCanonical/PullbackLocalFramesCore.lean",
+      "repository_path": "RequestProject/RelativeCanonical/PullbackLocalFramesCore.lean",
+      "source_sha256": "6b0a6f8725cc811732dac6f9ab3bb86066192a33267dda19afc8309e1228ea57",
+      "source_bytes": 2256,
+      "git_blob": "c9c45b1c8f0e534fd0fd5f4850c8147c105b9831",
+      "imports": [
+        "RequestProject.RelativeCanonical.PullbackUnit",
+        "Mathlib.AlgebraicGeometry.Restrict"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackUnit",
+      "materialize_as": "RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "repository_path": "RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "source_sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a",
+      "source_bytes": 1412,
+      "git_blob": "fdf56442e927983544d604d460014213dc137d5d",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.RankFrameTransitionsCore",
+      "materialize_as": "RequestProject/RelativeCanonical/RankFrameTransitionsCore.lean",
+      "repository_path": "RequestProject/RelativeCanonical/RankFrameTransitionsCore.lean",
+      "source_sha256": "6e14466aa3689f29a90cd490214c16cce45738be481f7a03060c170877536621",
+      "source_bytes": 3183,
+      "git_blob": "1017cafc82735b2c2075e0b1a79b0f575af58299",
+      "imports": [
+        "RequestProject.RelativeCanonical.ModuleRankFramesCore",
+        "Mathlib.LinearAlgebra.Matrix.ToLin",
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.RegularImmersionConormalChartsCore",
+      "materialize_as": "RequestProject/RelativeCanonical/RegularImmersionConormalChartsCore.lean",
+      "repository_path": "RequestProject/RelativeCanonical/RegularImmersionConormalChartsCore.lean",
+      "source_sha256": "dc77d162a0abf1e074d1fcc1422db4881375910cbfa3236e10e2859d191f63d9",
+      "source_bytes": 2671,
+      "git_blob": "2232f44990d776eca2622e21359f9f5153742fc0",
+      "imports": [
+        "RequestProject.RelativeCanonical.LCIAtlasCore",
+        "RequestProject.RelativeCanonical.ListConormalBasis",
+        "Mathlib.AlgebraicGeometry.Modules.Tilde",
+        "Mathlib.RingTheory.Ideal.Cotangent",
+        "Mathlib.LinearAlgebra.FreeModule.Basic",
+        "Mathlib.RingTheory.Ideal.Quotient.Operations"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.RegularRelations",
+      "materialize_as": "RequestProject/RelativeCanonical/RegularRelations.lean",
+      "repository_path": "RequestProject/RelativeCanonical/RegularRelations.lean",
+      "source_sha256": "b5a8905047ecb7930f23ce8a4802cc8cf8ebd90352958c4fa7e54bf4c52deaff",
+      "source_bytes": 5111,
+      "git_blob": "bfc8d0bc6f303c6daa048710e33d4ee419c9af85",
+      "imports": [
+        "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+        "Mathlib.RingTheory.Ideal.Operations",
+        "Mathlib.RingTheory.Ideal.Quotient.Defs",
+        "Mathlib.Algebra.Regular.SMul",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.RegularSequenceBridge",
+      "materialize_as": "RequestProject/RelativeCanonical/RegularSequenceBridge.lean",
+      "repository_path": "RequestProject/RelativeCanonical/RegularSequenceBridge.lean",
+      "source_sha256": "b5eaba5ba7dd4a64b2b39d0dff52f2a2c605b2a1fdbac0ca86128caf0e54d00f",
+      "source_bytes": 1424,
+      "git_blob": "58c39dbb5a3b7c911ad095cdb91ef28cf6dd3cfe",
+      "imports": [
+        "RequestProject.RelativeCanonical.RegularRelations",
+        "Mathlib.RingTheory.Regular.RegularSequence",
+        "Mathlib.Data.List.OfFn"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.SectionFrameIso",
+      "materialize_as": "RequestProject/RelativeCanonical/SectionFrameIso.lean",
+      "repository_path": "RequestProject/RelativeCanonical/SectionFrameIso.lean",
+      "source_sha256": "115644a43bb114fbc2cdda58e23013e4a1c437ed462b3b7eff29f5348f9e9347",
+      "source_bytes": 2672,
+      "git_blob": "08ebd7d0e594ce37f0c4ef3f46330ca163a75b17",
+      "imports": [
+        "RequestProject.ClosedImmersion.OpenRestriction",
+        "RequestProject.Reuse.AnthropicModuleFrames"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.SectionFrameRestrictionFormula",
+      "materialize_as": "RequestProject/RelativeCanonical/SectionFrameRestrictionFormula.lean",
+      "repository_path": "RequestProject/RelativeCanonical/SectionFrameRestrictionFormula.lean",
+      "source_sha256": "41be4978e08c2486eeac77a6fc9b78c1cace9be5188ff8093e67cb0aa2f29796",
+      "source_bytes": 941,
+      "git_blob": "b0cfa85203a94e3d1202483eff77147922b63cc0",
+      "imports": [
+        "RequestProject.RelativeCanonical.SectionFrameIso"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.SheafTensor",
+      "materialize_as": "RequestProject/RelativeCanonical/SheafTensor.lean",
+      "repository_path": "RequestProject/RelativeCanonical/SheafTensor.lean",
+      "source_sha256": "16994e63e2154dfc755992c10f0df1629b7f28fa821b74fc4aa79c897dce88c2",
+      "source_bytes": 5010,
+      "git_blob": "28c373ca044027a8f82b9df10cd4e91e70ce3e9b",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal",
+        "Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.TensorLocalFramesCore",
+      "materialize_as": "RequestProject/RelativeCanonical/TensorLocalFramesCore.lean",
+      "repository_path": "RequestProject/RelativeCanonical/TensorLocalFramesCore.lean",
+      "source_sha256": "da71b06076dd53937a7e9c57e5d7dbdc7c49d402ca07401951739449a46c02ce",
+      "source_bytes": 1999,
+      "git_blob": "3aedb56b4f7a16ea4a3048a4849b2e6c232b7614",
+      "imports": [
+        "RequestProject.RelativeCanonical.LineRepresentationCore",
+        "RequestProject.RelativeCanonical.ChartTensorCore",
+        "RequestProject.RelativeCanonical.ProductChartCocycleCore",
+        "RequestProject.RelativeCanonical.LocalLineFramesCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicAffineCompat",
+      "materialize_as": "RequestProject/Reuse/AnthropicAffineCompat.lean",
+      "repository_path": "RequestProject/Reuse/AnthropicAffineCompat.lean",
+      "source_sha256": "bc4e7c7df63ac6f7ae667a20edeeda317ca86f5d37461925d4e54023fbab4699",
+      "source_bytes": 1639,
+      "git_blob": "19bea7c426eaca9b63bc11b7e5dd02b1d41a4af0",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Morphisms.Affine"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicAffineSectionBases",
+      "materialize_as": "RequestProject/Reuse/AnthropicAffineSectionBases.lean",
+      "repository_path": "RequestProject/Reuse/AnthropicAffineSectionBases.lean",
+      "source_sha256": "b2c87311843db9d056ed5a6b6c21d979ea16183e6427e342a65421ec10a74b72",
+      "source_bytes": 6733,
+      "git_blob": "4f06a6d66c9a48a6ced0ce14c4829e6963018903",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.AlgebraicGeometry.AffineScheme",
+        "Mathlib.LinearAlgebra.Basis.Defs"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicModuleFrames",
+      "materialize_as": "RequestProject/Reuse/AnthropicModuleFrames.lean",
+      "repository_path": "RequestProject/Reuse/AnthropicModuleFrames.lean",
+      "source_sha256": "b9b748b60bfe0684057a3d26d12781fb5967283d0c8428a47f537fbda04670af",
+      "source_bytes": 5805,
+      "git_blob": "62292f91170eacbffbbf337c05f8578aeeecf72e",
+      "imports": [
+        "RequestProject.Reuse.AnthropicAffineSectionBases",
+        "Mathlib.LinearAlgebra.Basis.Defs"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicRelativeDivisor",
+      "materialize_as": "RequestProject/Reuse/AnthropicRelativeDivisor.lean",
+      "repository_path": "RequestProject/Reuse/AnthropicRelativeDivisor.lean",
+      "source_sha256": "c4839b8ac8e93ea376979f955a42fec3d627961e8f27582f9249a74f1aef25a4",
+      "source_bytes": 15631,
+      "git_blob": "39e3eecae10edbd919440c8299b56261f567cf69",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Pullbacks",
+        "Mathlib.AlgebraicGeometry.IdealSheaf.Functorial",
+        "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion",
+        "Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation",
+        "RequestProject.Reuse.AnthropicSchemeFlatRank",
+        "Mathlib.AlgebraicGeometry.Morphisms.Separated"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicRingFlatRank",
+      "materialize_as": "RequestProject/Reuse/AnthropicRingFlatRank.lean",
+      "repository_path": "RequestProject/Reuse/AnthropicRingFlatRank.lean",
+      "source_sha256": "931cfe5800a9121d6643f0205c0db8a30e3110f6e8c68f78c163c51e8f3709c0",
+      "source_bytes": 3987,
+      "git_blob": "15eb193e2e888d26f22d337c6fdc1ef4f99f08b0",
+      "imports": [
+        "Mathlib.RingTheory.Spectrum.Prime.FreeLocus",
+        "Mathlib.RingTheory.RingHom.Flat",
+        "Mathlib.Algebra.Category.Ring.Constructions"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicSchemeFlatRank",
+      "materialize_as": "RequestProject/Reuse/AnthropicSchemeFlatRank.lean",
+      "repository_path": "RequestProject/Reuse/AnthropicSchemeFlatRank.lean",
+      "source_sha256": "9bf4dc10354c6431db31ea69416628a3fda5f8df2fcf3944db523dff8fa11665",
+      "source_bytes": 9420,
+      "git_blob": "20ae2298ec14e3c7e95ccdb11f6bfff692ac7b62",
+      "imports": [
+        "RequestProject.Reuse.AnthropicRingFlatRank",
+        "RequestProject.Reuse.AnthropicAffineCompat",
+        "Mathlib.AlgebraicGeometry.Morphisms.Flat",
+        "Mathlib.AlgebraicGeometry.Morphisms.Finite",
+        "Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation",
+        "Mathlib.AlgebraicGeometry.PullbackCarrier"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicSectionCartier",
+      "materialize_as": "RequestProject/Reuse/AnthropicSectionCartier.lean",
+      "repository_path": "RequestProject/Reuse/AnthropicSectionCartier.lean",
+      "source_sha256": "ffb89ef8f1d0d77afb1fab7c9c2cb3c3fe3d1f8032a5124f22dfe7992f23ba5a",
+      "source_bytes": 20077,
+      "git_blob": "9fff1e23aa673386d19faff5c9cec5ad338b6cfa",
+      "imports": [
+        "RequestProject.Reuse.AnthropicRelativeDivisor",
+        "Mathlib.AlgebraicGeometry.Morphisms.Smooth",
+        "Mathlib.RingTheory.Etale.Basic",
+        "Mathlib.RingTheory.Unramified.Finite",
+        "Mathlib.RingTheory.Smooth.Flat",
+        "Mathlib.RingTheory.Flat.TorsionFree",
+        "Mathlib.RingTheory.Polynomial.Quotient",
+        "Mathlib.Algebra.MvPolynomial.Equiv",
+        "Mathlib.Tactic.Ring"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Round4E.GradedPieces",
+      "materialize_as": "RequestProject/Round4E/GradedPieces.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/Round4E/GradedPieces.lean",
+      "source_sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+      "source_bytes": 1421,
+      "git_blob": "c649c9c3ee987d52cade4b6ac975e631fe06e7e9",
+      "imports": [
+        "Mathlib.RingTheory.MvPolynomial.Homogeneous",
+        "Mathlib.RingTheory.Finiteness.Subalgebra"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "materialize_as": "RequestProject/Round4E/ProjectiveCurve.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/Round4E/ProjectiveCurve.lean",
+      "source_sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+      "source_bytes": 4132,
+      "git_blob": "469c47b92927df902d12029d6840804be5223320",
+      "imports": [
+        "RequestProject.Round4E.ProjectiveSpaceCover",
+        "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper",
+        "Mathlib.AlgebraicGeometry.Morphisms.Flat",
+        "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion",
+        "Mathlib.AlgebraicGeometry.Fiber",
+        "Mathlib.NumberTheory.NumberField.Basic",
+        "Mathlib.Topology.KrullDimension"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveSpaceCover",
+      "materialize_as": "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "source_sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+      "source_bytes": 3342,
+      "git_blob": "9696ddfe7cb3d69ac5c094b964b275d11980ea44",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic",
+        "RequestProject.Round4E.GradedPieces"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreTarget",
+      "materialize_as": "RequestProject/SerreLambda/ArithmeticSerreTarget.lean",
+      "repository_path": "RequestProject/SerreLambda/ArithmeticSerreTarget.lean",
+      "source_sha256": "7af27127863f63735a37848ab16a833690f1dac80da1f66ea1883b09b47319be",
+      "source_bytes": 2879,
+      "git_blob": "9cab020355dd68cb7755c1de5df34546ec4afcb3",
+      "imports": [
+        "RequestProject.SerreLambda.LineInverseFrames",
+        "RequestProject.RelativeCanonical.OriginalRelativeAdjunctionLineCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.SerreLambda.LineInverseFrames",
+      "materialize_as": "RequestProject/SerreLambda/LineInverseFrames.lean",
+      "repository_path": "RequestProject/SerreLambda/LineInverseFrames.lean",
+      "source_sha256": "c586d355fad9b824da755202f91ab3375387e650df35e091ecd9411982b7db10",
+      "source_bytes": 3242,
+      "git_blob": "91c5a572432df9ea0f3b0a29e5580f694babeac5",
+      "imports": [
+        "RequestProject.RelativeCanonical.TensorLocalFramesCore",
+        "RequestProject.ProjectiveTwists.FiniteChartTrivial"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.SerreLambda.PullbackUnitCoherence",
+      "materialize_as": "RequestProject/SerreLambda/PullbackUnitCoherence.lean",
+      "repository_path": "RequestProject/SerreLambda/PullbackUnitCoherence.lean",
+      "source_sha256": "ecc3f3c46e21d59dc2e56d0d0a92ba16ac3d999d87de77f9d980359ca1f71987",
+      "source_bytes": 2967,
+      "git_blob": "9ab06ea93077270fc4a8473362cee0487b74fe63",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.CategoryTheory.Adjunction.Mates",
+        "Mathlib.CategoryTheory.Adjunction.Unique"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.SerreLambda.SheafTensorFrameCoordinatesCore",
+      "materialize_as": "RequestProject/SerreLambda/SheafTensorFrameCoordinatesCore.lean",
+      "repository_path": "RequestProject/SerreLambda/SheafTensorFrameCoordinatesCore.lean",
+      "source_sha256": "e037a87c1a94c16ece8e3d32d90a3a1174bd870e02d6d7d535a450dd92450019",
+      "source_bytes": 5336,
+      "git_blob": "fd10088a84abb3514da5a95ffaa0ff824b5102bf",
+      "imports": [
+        "RequestProject.SerreLambda.SheafTensorSectionCore",
+        "RequestProject.RelativeCanonical.LineRepresentationCore",
+        "RequestProject.RelativeCanonical.ChartTensorCore",
+        "RequestProject.RelativeCanonical.ProductChartCocycleCore"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.SerreLambda.SheafTensorSectionCore",
+      "materialize_as": "RequestProject/SerreLambda/SheafTensorSectionCore.lean",
+      "repository_path": "RequestProject/SerreLambda/SheafTensorSectionCore.lean",
+      "source_sha256": "54d6a4d0a8ae78cdea2b648904a0c71b3ad387250e862510e07b8ca7f9a28a2d",
+      "source_bytes": 2755,
+      "git_blob": "2dafc729c2eedaab47ba9250311a2f4a10c22462",
+      "imports": [
+        "RequestProject.RelativeCanonical.SheafTensor"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.AbelianSheafExt",
+      "materialize_as": "RequestProject/SheafCohomology/AbelianSheafExt.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/SheafCohomology/AbelianSheafExt.lean",
+      "source_sha256": "364a78ff8648c2195f7f8fa98b2172036a357e882009f34448e99f6749d195f2",
+      "source_bytes": 1811,
+      "git_blob": "2f77cb96a738bbaf0e6d763f67ad7626961a1bf1",
+      "imports": [
+        "Mathlib.Algebra.Category.ModuleCat.AB",
+        "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings",
+        "Mathlib.Algebra.Category.Grp.ZModuleEquivalence",
+        "Mathlib.Algebra.Ring.ULift",
+        "Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf",
+        "Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt",
+        "Mathlib.Topology.Sheaves.Sheaf"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.CechCriterionCore",
+      "materialize_as": "RequestProject/SheafCohomology/CechCriterionCore.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/SheafCohomology/CechCriterionCore.lean",
+      "source_sha256": "515d7cf59af0961ba136c7a788a56c9ec26a0deb28c273cbdb8b029fd7a84211",
+      "source_bytes": 9016,
+      "git_blob": "cc0f828fa9a20b2c12e75e3a7711c1d77454a187",
+      "imports": [
+        "RequestProject.SheafCohomology.H1CriterionCore",
+        "Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing",
+        "Mathlib.CategoryTheory.Sites.EpiMono",
+        "Mathlib.Algebra.Category.Grp.FilteredColimits"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H0SectionsCore",
+      "materialize_as": "RequestProject/SheafCohomology/H0SectionsCore.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/SheafCohomology/H0SectionsCore.lean",
+      "source_sha256": "071f386df379deb08af96843305815f1b2915a935fcfcd45b71ebffe0d2cd6bc",
+      "source_bytes": 5416,
+      "git_blob": "276fc2cbd6ea84ffb722113eda0079fc539c1246",
+      "imports": [
+        "Mathlib.CategoryTheory.Sites.SheafCohomology.Basic",
+        "Mathlib.CategoryTheory.Adjunction.Whiskering"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H1CriterionCore",
+      "materialize_as": "RequestProject/SheafCohomology/H1CriterionCore.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/SheafCohomology/H1CriterionCore.lean",
+      "source_sha256": "b9deec3766e71e9eeb6b868d4b861c85093f468a66e9e3f5a0c54ef0ff74ea5c",
+      "source_bytes": 1993,
+      "git_blob": "c7a240398f63bd0295b50a41d6055afd05f45877",
+      "imports": [
+        "RequestProject.SheafCohomology.H0SectionsCore",
+        "Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.AffineDenominators",
+      "materialize_as": "RequestProject/TwistGeneration/AffineDenominators.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/TwistGeneration/AffineDenominators.lean",
+      "source_sha256": "06589db68d68ec922c4d83fe73075fcfce4d13a54f95fcd853371c4cc7a03462",
+      "source_bytes": 9139,
+      "git_blob": "9190f25bacd3ed8490c9a323162827db5ff6329d",
+      "imports": [
+        "RequestProject.ClosedImmersion.AffineQuasicoherent",
+        "RequestProject.ClosedImmersion.CoherenceDescent"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.AffineKernelPresentationCore",
+      "materialize_as": "RequestProject/TwistGeneration/AffineKernelPresentationCore.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/TwistGeneration/AffineKernelPresentationCore.lean",
+      "source_sha256": "fd32053dc419d20baf6cdf29171b8264c294ef8f6217f68b35c564aa230ee262",
+      "source_bytes": 932,
+      "git_blob": "011ef97f09e3cc082add246e8b8f8d13b55c6fab",
+      "imports": [
+        "RequestProject.TwistGeneration.AffineKernels"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.AffineKernels",
+      "materialize_as": "RequestProject/TwistGeneration/AffineKernels.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/TwistGeneration/AffineKernels.lean",
+      "source_sha256": "e1994859a312d64931b202130790df296f6a7774e23b356038529d203acd8a37",
+      "source_bytes": 4358,
+      "git_blob": "c162e78ffc05a533428c867a100324a0f4614d75",
+      "imports": [
+        "RequestProject.ClosedImmersion.AffineQuasicoherent",
+        "Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono",
+        "Mathlib.CategoryTheory.Abelian.Exact",
+        "Mathlib.Algebra.Homology.ShortComplex.ExactFunctor",
+        "Mathlib.RingTheory.Noetherian.Basic"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.ChartMapCore",
+      "materialize_as": "RequestProject/TwistGeneration/ChartMapCore.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/TwistGeneration/ChartMapCore.lean",
+      "source_sha256": "63d65fc96cafc2ebf49b931c740b2a4fc67d5bfb0aeb654de0198b47a1dd5da6",
+      "source_bytes": 6209,
+      "git_blob": "59b54ba4c70b484426b39edaeead5761f064121e",
+      "imports": [
+        "RequestProject.ProjectiveTwists.FiniteChartGluing"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelQuasicoherentCore",
+      "materialize_as": "RequestProject/TwistGeneration/KernelQuasicoherentCore.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/TwistGeneration/KernelQuasicoherentCore.lean",
+      "source_sha256": "6bda1357130d0544c84bde4da3f18c683d1ee1f37722a6fc5c3d700931e98e6d",
+      "source_bytes": 3291,
+      "git_blob": "18ec72ab53a52575f31e89801fadd14c41f1ffc6",
+      "imports": [
+        "RequestProject.TwistGeneration.AffineKernelPresentationCore",
+        "RequestProject.TwistGeneration.AffineDenominators",
+        "RequestProject.TwistGeneration.RestrictionKernelsCore"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.RestrictionKernelsCore",
+      "materialize_as": "RequestProject/TwistGeneration/RestrictionKernelsCore.lean",
+      "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/TwistGeneration/RestrictionKernelsCore.lean",
+      "source_sha256": "48e4732811c726850e78e16c6c9bfd5ba4ad32e27f924367c98d524a13317b47",
+      "source_bytes": 2524,
+      "git_blob": "67f065dda5db68e28209a2881abf60db3459dd2a",
+      "imports": [
+        "RequestProject.TwistGeneration.AffineDenominators",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous",
+        "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels"
+      ],
+      "receipt_reference": "verification/faltings-projective-cohomology-transport-20261019/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Vasiu.IdealSheafModuleFrames",
+      "materialize_as": "RequestProject/Vasiu/IdealSheafModuleFrames.lean",
+      "repository_path": "RequestProject/Vasiu/IdealSheafModuleFrames.lean",
+      "source_sha256": "ea70c746611cf0cbde9baef4394b50755841f55260b65782cae925ee008dacb3",
+      "source_bytes": 6604,
+      "git_blob": "fe0c084609a9416b15cee3cbfc547663548ce481",
+      "imports": [
+        "RequestProject.Vasiu.IdealSheafModuleSections",
+        "RequestProject.Reuse.AnthropicModuleFrames",
+        "Mathlib.AlgebraicGeometry.Morphisms.Flat",
+        "Mathlib.RingTheory.Flat.TorsionFree",
+        "Mathlib.LinearAlgebra.Basis.Basic"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Vasiu.IdealSheafModuleSections",
+      "materialize_as": "RequestProject/Vasiu/IdealSheafModuleSections.lean",
+      "repository_path": "RequestProject/Vasiu/IdealSheafModuleSections.lean",
+      "source_sha256": "9dd3ddc99cdf77fb842b256135f78dec84bca0a17e7a264ecccb0f20a5f60ffe",
+      "source_bytes": 3891,
+      "git_blob": "ac668c579c6c8b8f12137a1546af5e1318747721",
+      "imports": [
+        "RequestProject.Vasiu.IdealSheafModules",
+        "Mathlib.Algebra.Category.ModuleCat.Kernels",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits",
+        "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Vasiu.IdealSheafModules",
+      "materialize_as": "RequestProject/Vasiu/IdealSheafModules.lean",
+      "repository_path": "RequestProject/Vasiu/IdealSheafModules.lean",
+      "source_sha256": "4a5e8315a9e83b101a1361b1ea8598f2fd7bac12aa2554402ac99fb3ca726c17",
+      "source_bytes": 2251,
+      "git_blob": "69d538815cb61d5a814802280a5c78d86f18b289",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme",
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Vasiu.ModuleDualFrames",
+      "materialize_as": "RequestProject/Vasiu/ModuleDualFrames.lean",
+      "repository_path": "RequestProject/Vasiu/ModuleDualFrames.lean",
+      "source_sha256": "ceaa89c371edf597b64688f970eb131b8be59b49f8cd948bdfe99c25d9a3e32c",
+      "source_bytes": 6238,
+      "git_blob": "48ecf9a59997d8632522afbf380a3bd2abb481cf",
+      "imports": [
+        "RequestProject.Vasiu.ModuleLocalHom",
+        "RequestProject.Vasiu.ModuleLocalHomFrame"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Vasiu.ModuleLocalHom",
+      "materialize_as": "RequestProject/Vasiu/ModuleLocalHom.lean",
+      "repository_path": "RequestProject/Vasiu/ModuleLocalHom.lean",
+      "source_sha256": "c8ec3c03a917d1bda6c7e292898037aeb7fdba400590926a66343ea4bca23a47",
+      "source_bytes": 2910,
+      "git_blob": "15f1c1d110ca13aee493deadaef6eaee489fe06a",
+      "imports": [
+        "RequestProject.Vasiu.ModuleLocalHomScalars",
+        "RequestProject.Vasiu.ModuleLocalHomSheaf",
+        "Mathlib.Topology.Sheaves.Forget"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Vasiu.ModuleLocalHomAdditive",
+      "materialize_as": "RequestProject/Vasiu/ModuleLocalHomAdditive.lean",
+      "repository_path": "RequestProject/Vasiu/ModuleLocalHomAdditive.lean",
+      "source_sha256": "2cc3fb7d1767b732f747a7a825474e786a6808ab9a45a48365660c139ab1228e",
+      "source_bytes": 2846,
+      "git_blob": "fbc3e608d7a8ba808487eac3b295e8c00e774172",
+      "imports": [
+        "RequestProject.Vasiu.ModuleLocalHomPresheaf",
+        "Mathlib.CategoryTheory.Preadditive.FunctorCategory"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Vasiu.ModuleLocalHomFrame",
+      "materialize_as": "RequestProject/Vasiu/ModuleLocalHomFrame.lean",
+      "repository_path": "RequestProject/Vasiu/ModuleLocalHomFrame.lean",
+      "source_sha256": "caebc6943fa88ce01f2b465e4429aa74357e0c70942c9140ca37bc18c2835848",
+      "source_bytes": 3898,
+      "git_blob": "fc03a21ea1c99d3d62ccde07af9d226ee4e9af4a",
+      "imports": [
+        "RequestProject.Vasiu.ModuleLocalHomPresheaf",
+        "RequestProject.Reuse.AnthropicModuleFrames"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Vasiu.ModuleLocalHomPresheaf",
+      "materialize_as": "RequestProject/Vasiu/ModuleLocalHomPresheaf.lean",
+      "repository_path": "RequestProject/Vasiu/ModuleLocalHomPresheaf.lean",
+      "source_sha256": "0de68f602961d80928315377f25adc436b0845ddab82084dd0d9d2a3d037c6c6",
+      "source_bytes": 3190,
+      "git_blob": "a0fa0175cb6e90fd53db20d855f4440a8669a0c3",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.CategoryTheory.Sites.SheafHom",
+        "Mathlib.CategoryTheory.Subfunctor.Basic"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Vasiu.ModuleLocalHomScalars",
+      "materialize_as": "RequestProject/Vasiu/ModuleLocalHomScalars.lean",
+      "repository_path": "RequestProject/Vasiu/ModuleLocalHomScalars.lean",
+      "source_sha256": "85a4f8fbfd1c15d263ca0332260c5d07b6f21efba1f39b8de3309f7cf4d20c24",
+      "source_bytes": 5282,
+      "git_blob": "ac4ce2973f694b6f8e64c35a2f1fb2c851586120",
+      "imports": [
+        "RequestProject.Vasiu.ModuleLocalHomAdditive"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    },
+    {
+      "module": "RequestProject.Vasiu.ModuleLocalHomSheaf",
+      "materialize_as": "RequestProject/Vasiu/ModuleLocalHomSheaf.lean",
+      "repository_path": "RequestProject/Vasiu/ModuleLocalHomSheaf.lean",
+      "source_sha256": "75c54d6611d5a30ce84a4df4cc96b30a344a8fe32991e14249617cb5285b0a4c",
+      "source_bytes": 2811,
+      "git_blob": "08e07a19ce74d98851a3d250e712e36a4fb2b817",
+      "imports": [
+        "RequestProject.Vasiu.ModuleLocalHomPresheaf",
+        "Mathlib.CategoryTheory.Sites.Subsheaf"
+      ],
+      "receipt_reference": "verification/faltings-complex-line-cohomology-20261020/provenance/PRODUCER_RECEIPTS.json",
+      "repository_commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+      "receipt_repository_commit": "edcef4e4aa880f0fd490c55480bd094a914d25a8",
+      "origin": "exact_prior_published_source"
+    }
+  ]
+}

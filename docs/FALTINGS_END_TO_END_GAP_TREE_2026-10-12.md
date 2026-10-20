@@ -415,3 +415,12 @@ The minimal additive payload contains 16 exact accepted source files and a hash-
 Six additional full audits retain 57 complete type/standard-only-axiom pairs and 97,077 log bytes. The combined five-pair/four-print audit actually exited 0 with 22,579 bytes. Its original validator-false capture is preserved alongside the separate fd1bec spec-corrected admission: the printed geometry-only endpoint is a proof-valued def, and no recompile was performed for that correction. The final independently accepted 851 evidence checked 11,420 bindings and retained the old donor and context-specific failure history.
 
 This is publication of checked results with explicit dependency origins, not a new 357-source replay or repository-wide/co-import claim. Historical SOURCE-ONLY comments and pending/false capture flags are retained unchanged and qualified by the later exact producer/audit/acceptance evidence. No compiled artifacts or unfinished proof-source variants are included.
+
+
+## 2026-10-20: supported-comparison normalization milestone
+
+The checked [supported-comparison capsule](../verification/faltings-supported-comparison-20261020/README.md) publishes five source owners, with 173 exact earlier-source references rather than duplicated infrastructure. Actual separate producers and the 17-declaration complete audit passed; independent full-type, proof-origin and final-tail review is complete.
+
+Closed at this scope: the literal support-square mate for the original graph is invertible; its coefficient restriction normalizes to the original insertion-row comparison; the original cokernel has the genuine pulled-support isomorphism and source/target cancellation transport. Only genuine smoothness and local rank one are premises.
+
+Still open for accepted end-to-end comparison: identification of the canonical PROJECTION-square mate with this transport, then finite-filtration canonical-beta induction and the later determinant/coordinate/relative-cohomology/theta/metric comparisons. No diagnostic-only family or induction result is claimed here. Both ambient H1 factors remain. The published raw capture retains its historical pending flags; the independent review is a separate document, not a newly installed recursive context.
