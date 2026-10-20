@@ -886,3 +886,11 @@ no accepted end-to-end Faltings RR, and no donor branch
 was bulk-merged. An independent typecheck is required
 before counting the original Cartier point degree as R.
 
+
+## 2026-10-20: checked actual ordered rectangle comparison
+
+The independent capsule `verification/faltings-ordered-relative-rectangle-comparison-20261020` adds a checked concrete leaf toward relative Čech descent. It proves that the actual rectangles in the original ordered total space are affine, constructs the original projection-linear tensor-to-sections equivalence, normalizes pure tensors to the same global pullback-adjunction unit, and proves both base-open and curve-open restriction compatibility. The ordered endpoint derives quasicoherence from the original locally rank-one frames, for every r including zero and collisions. No distinct-point, H¹-vanishing, equal-rank, or supplied relative determinant assumption is added.
+
+The exact source compiles cleanly; the complete 63-declaration type/axiom audit includes private helpers and generated declarations and uses only propext, Classical.choice, and Quot.sound. This count includes auxiliary/generated declarations, not 63 separate new mathematical theorems. All 117 project prerequisite sources match existing canonical paths byte-for-byte. No new prerequisite, compiled artifact, or unfinished proof candidate is included. See the capsule acceptance and provenance records for exact hashes and bounded receipts.
+
+Remaining: assemble the actual relative Čech chain comparison and acyclicity/cycle-boundary scalar extension, retain the actual derived evaluation map and overlap homotopies, construct finite relative models and determinant descent, then prove the negative-theta/rigidification and metric/arithmetic-degree comparisons. This is not an end-to-end Faltings arithmetic Riemann–Roch theorem. Globalizing arbitrary fibre isomorphisms or coning only H⁰ evaluation and appending a constant H¹ summand remains invalid.

@@ -1,0 +1,713 @@
+{
+  "status": "PASS_EXACT_SOURCE_AND_COMPLETE_DECLARATION_AUDIT",
+  "reviewed_at_utc": "2026-10-20T23:00:27.215335+00:00",
+  "subject": "Affine rectangles and original tensor-to-sections comparison for the genuine ordered family",
+  "source": {
+    "file": "FaltingsOrderedRelativeRectangleComparison.lean",
+    "sha256": "c77bdbd44e56e7519bc15263fca5480212ea37c9098ff4acdcb3a17e4fbdfc1b",
+    "bytes": 33946,
+    "lines": 598
+  },
+  "conclusion": "The source proves actual rectangle affineness, the tensor-to-sections linear equivalence with its original projection action, normalization to the original global pullback unit, and compatibility with both base-open and curve-open restrictions. No supplied relative determinant or cohomology comparison is used as a premise.",
+  "exact_endpoint_claims": [
+    {
+      "declarations": [
+        "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.rectangle",
+        "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.rectangle_isAffineOpen"
+      ],
+      "claim": "For f:X→Spec R and g:Y→Spec R over a commutative ring, the actual open p⁻¹U ∩ π⁻¹V in X×Spec R Y is affine when U and V are affine. Its affineness is proved by transporting the accepted affine-base chart through a constructed open immersion."
+    },
+    {
+      "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv",
+      "claim": "Constructs Γ(Y,V) ⊗[R] Γ(E,U) ≃ₗ[Γ(Y,V)] Γ(p*E, p⁻¹U ∩ π⁻¹V). The action on the target is restriction of scalars through the literal second-projection appLE homomorphism."
+    },
+    {
+      "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv_tmul",
+      "claim": "The image of a⊗s is the original projection scalar π.appLE(a), acting on the restriction of the original adjunction-unit section η_p(E)(U)(s). It is not a separately selected unit on each base chart."
+    },
+    {
+      "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv_restrict_base",
+      "claim": "For affine V′⊆V, actual presheaf restriction agrees with TensorProduct.map ρ id, where ρ is the original section-restriction R-algebra homomorphism Γ(Y,V)→Γ(Y,V′). The statement is an equality on tensors, not a false Γ(Y,V′)-linearity claim for the original source."
+    },
+    {
+      "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv_restrict_curve",
+      "claim": "For affine U′⊆U, actual presheaf restriction agrees with the tensor extension of the original R-linear section-restriction map of E, with Γ(Y,V) fixed."
+    },
+    {
+      "declarations": [
+        "ArithCoh.Archimedean.OrderedFamily.orderedRectangle_isAffineOpen",
+        "ArithCoh.Archimedean.OrderedFamily.orderedRectangleTensorModuleEquiv",
+        "ArithCoh.Archimedean.OrderedFamily.orderedRectangleTensorModuleEquiv_tmul",
+        "ArithCoh.Archimedean.OrderedFamily.orderedRectangleTensorModuleEquiv_restrict_base",
+        "ArithCoh.Archimedean.OrderedFamily.orderedRectangleTensorModuleEquiv_restrict_curve"
+      ],
+      "claim": "Specializes the preceding conclusions to the original orderedParameters, orderedTotal, orderedProjection and orderedCoefficient over ℂ. The affine quasicoherence hypothesis is derived from the original LocallyRankOne frames. The statements cover every natural r, including zero, repeated points and collision loci."
+    }
+  ],
+  "retained_premises": {
+    "generic": "R is a commutative ring; f and g are scheme morphisms to Spec R; U and V are affine opens; the tensor comparison requires quasicoherence of E.restrict hU.fromSpec. Curve restriction requires the analogous hypothesis on U′ as well.",
+    "ordered": "K is a number field, C is the given ProjectiveFlatRelativeCurve K, σ:K→ℂ, r is arbitrary, E is a module on the original complex fibre with LocallyRankOne E, and the stated opens are affine. No smoothness, positive-rank, distinct-point or off-diagonal condition is added.",
+    "not_assumed": [
+      "A supplied rectangle equivalence",
+      "A supplied scalar-action compatibility square",
+      "A supplied original-unit normalization",
+      "A supplied relative cohomology or determinant comparison",
+      "Flatness of the general base-ring homomorphism",
+      "Acyclicity or finite-dimensional cohomology"
+    ]
+  },
+  "semantic_checks": [
+    "The affine-base chart enters the original total space through baseChartIso.inv followed by the actual base-open inclusion. Its first and second projection identities are proved from the pullback square.",
+    "The image of the chart first-projection preimage is proved equal to the literal rectangle, with the infimum-order reversal handled by inf_comm.",
+    "Section transport uses inverse pullback composition, inverse restriction-to-pullback comparison, the original restriction section isomorphism and an equality-induced open identification.",
+    "The scalar comparison identifies the transported ΓSpec scalar homomorphism with the original π.appLE homomorphism. The short restricted-section scalar simplification agrees with the project-defined restrictAppIso.",
+    "Unit normalization uses the original pullback-composition and open-restriction adjunction-unit identities. The public pure-tensor formula therefore determines the map without an arbitrary scalar or unit choice.",
+    "The base restriction square uses appLE_map followed by the inverse map_appLE equality. Its section factor is functorial restriction of the same global unit section.",
+    "The curve restriction proof uses the correct orientation of unit naturality and an explicit equality of the two composite presheaf restriction maps.",
+    "The ordered affine-quasicoherence helper pulls back original rank-one frames and transports quasicoherence through restrictFunctorIsoPullback; it does not add a new hypothesis.",
+    "The elaborated public types agree with these endpoints and retained premises."
+  ],
+  "limits": [
+    "This is an affine-rectangle and section-comparison result. It does not yet assemble a relative Čech complex or prove cycle, boundary, or cohomology-sheaf scalar extension.",
+    "It does not construct a finite perfect model, a relative determinant comparison, or the actual derived evaluation into the moving supported quotient.",
+    "The actual chain-level evaluation and overlap homotopies remain necessary. A global replacement by H⁰ evaluation plus an independent constant H¹ summand is not justified by this result.",
+    "No arithmetic Riemann–Roch, metric, Hodge, negative-theta, or completed Faltings endpoint follows here.",
+    "The 117 previously checked project dependencies are reused; no fresh whole-closure rebuild is claimed."
+  ],
+  "producer_evidence": {
+    "label": "producer06",
+    "receipt_sha256": "0de2670ecf2555f3a66ae61bbeaeee61673e0a1bcdaa5afbb293121af5073815",
+    "exit_code": 0,
+    "seconds": 120.43,
+    "source_matches_receipt": true,
+    "artifact_sha256": "d32506d86be81b72d33c78e3a74611edd7b829351de37ebddd45aab502afad19",
+    "artifact_rehash_matches_receipt": true,
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_log_bytes": 0
+  },
+  "complete_audit": {
+    "label": "audit02",
+    "source_file": "FaltingsOrderedRelativeRectangleComparisonAudit.lean",
+    "source_sha256": "5f728b3811441a4b3184bfb317c45fb95e00d141bfcb14f371344ca8da4e65d3",
+    "receipt_sha256": "3ddbaf5622b8843e46a5e306eb9ebb8f5da677e39f9337704fe0d59eec2dec1e",
+    "exit_code": 0,
+    "seconds": 141.073,
+    "artifact_sha256": "2c877247cc0d733fbc27e8ee449b57f3e26aa8ab7d6afdabe838512ba85ed9c8",
+    "artifact_rehash_matches_receipt": true,
+    "raw_log_sha256": "4712d3e50566d91c2d722851330bfa53f6089f94a00f089080f39434d631db89",
+    "raw_log_bytes": 106882,
+    "enumeration": "Every environment constant owned by FaltingsOrderedRelativeRectangleComparison, selected by module index rather than namespace, sorted by full name; #check @declaration and #print axioms for each.",
+    "reported_declaration_count": 63,
+    "parsed_unique_declaration_count": 63,
+    "source_written_declaration_count": 40,
+    "source_written_declarations_all_present": true,
+    "generated_declaration_count": 23,
+    "includes_private_helpers": true,
+    "includes_both_reassoc_lemmas": true,
+    "includes_generated_proof_and_congruence_helpers": true,
+    "includes_affineSectionRestrictionAlgHom_congr_simp_outside_rectangle_namespace": true,
+    "one_type_and_one_axiom_block_per_declaration": true,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "observed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden_axioms": [],
+    "sorryAx_detected": false,
+    "error_lines": [],
+    "warning_lines": [],
+    "elision_tokens": [],
+    "earlier_output_comparison": "The successful audit02 raw output is byte-for-byte identical to the complete audit01 output after removal of exactly its two unsupported pretty-printer-option error lines. No declaration or axiom block was removed.",
+    "declarations": [
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.coefficient",
+        "type_output_sha256": "a4e9a16fed9e3c1960fdaed651076a298ddc42b0f70a0331c3d0ab01da600158",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.first",
+        "type_output_sha256": "33092f4a4c1b800380d54556a52a4536095a444a0243ffd482bf640a32b2824b",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.projection",
+        "type_output_sha256": "3bee97a25e2ca0912e952f17c5e17588117ccaaf3cea164c70d2dbcfbc29bec6",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.rectangle",
+        "type_output_sha256": "4cfb518dd62384566f7d5c16cc44522e1487151f305108b5e17df1d40a8ff3cb",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.rectangle.eq_1",
+        "type_output_sha256": "bfff1b6e60f6c32d1306e14fafcd3a653b91bc13b03b3524d955f9e7166c5298",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.rectangle_isAffineOpen",
+        "type_output_sha256": "8dc1984921f4151b0b487f78d48c1afceb0488ad6bc8b27e39b72e094536bd70",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv",
+        "type_output_sha256": "352b05cb21a5f5e3a692a6ba1e25a339df75cb79e1c8e7f845eea1bd6d6c5581",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv._proof_1",
+        "type_output_sha256": "e61e16321c715a35cc45292c57732383216d5ebdf059e41835f61979abbf5118",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv._proof_10",
+        "type_output_sha256": "666622c43795370604afab13cee494e869c2c597d2d13cba4da6ece8522b21c1",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv._proof_2",
+        "type_output_sha256": "002dbcf21245e6084ddd3a5268ce7548bd7775cc937acfb6854a2ba31f72537e",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv._proof_3",
+        "type_output_sha256": "cde5179d163f0d4bd2c6cf7d45312fd6f86dfd8386e2cc9d1cbb205b94c041b5",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv._proof_4",
+        "type_output_sha256": "1d27d2cb902cdd1dbbd7b875b9a9a90fd709bece7176d309733a2a80b7b2f040",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv._proof_5",
+        "type_output_sha256": "9efdaa6fa724a2629464911109b22d7c70aa78eff172ba9cc5e861d79f32dc60",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv._proof_6",
+        "type_output_sha256": "a4396cffd1f6ea82f10a8444bb6908a8480ad6d332e6b826c724b2b50aff3106",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv._proof_7",
+        "type_output_sha256": "52b01b9b672dd5b76e3fbad7fb21f179051f4ace977a28556e070e760bf3722c",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv._proof_8",
+        "type_output_sha256": "0ff2c38c0cc7a29641c103a980c22a99644b8a8c2f8d74c94e779cedd396487f",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv._proof_9",
+        "type_output_sha256": "de2349bef65675bddae377b49d9d179f09e9a53cc2aebc95b1e0407d7107bfa4",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv.congr_simp",
+        "type_output_sha256": "827a8eaf3ad4e09d4d38a14169fe6066c5e9acc4537cc1d3735ec139ee64c5bf",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv_restrict_base",
+        "type_output_sha256": "680b03f5f4d5c00137ef0965b932a0c011ee69920b6f9087601a19da3d736298",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv_restrict_curve",
+        "type_output_sha256": "239995bcf6372cbeb1697b784acb2e14f43f5b3269811de06393f6389721a2ed",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.tensorModuleEquiv_tmul",
+        "type_output_sha256": "dea6caab09a4ee26eaaa8d4ae0006e191d4e8f60728324c3dd50e00ddbfb5311",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.total",
+        "type_output_sha256": "6ef67f07f3894da2baa9d942bdcc69c8a9fbe46bad7401336b9038893e2b437f",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.total._proof_1",
+        "type_output_sha256": "dbad7f156f7a9a09a7157263debaa3e2d106e425377eb15cddb94dbe1da8ead8",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.H1BaseChange.affineSectionRestrictionAlgHom.congr_simp",
+        "type_output_sha256": "5a62a9c37302df6868a8a77a95c473ebc90a93fe2c1eadf8c4b9321025d9c7db",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.OrderedFamily.orderedRectangle",
+        "type_output_sha256": "f8a890a1059e997133cf43c8b4ec0551b90bcc1cf8e1624a25b54f351d8fdcc6",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.OrderedFamily.orderedRectangleTensorModuleEquiv",
+        "type_output_sha256": "bb498929134dadb2e5ef782e7375c7b2173ff9492c3c480b5310392382729a06",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.OrderedFamily.orderedRectangleTensorModuleEquiv_restrict_base",
+        "type_output_sha256": "35089cb9ed3c0bec5e146982de75ae97dc8f1ec9acbc6d64a2045170db1f7bbf",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.OrderedFamily.orderedRectangleTensorModuleEquiv_restrict_curve",
+        "type_output_sha256": "abd57d042226b38baedc8752adac2aff5a1db273c17c1b324f60fb54f60f1ff4",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.OrderedFamily.orderedRectangleTensorModuleEquiv_tmul",
+        "type_output_sha256": "ae22c68419a126596d8f5deeb2191be5f140f157161365da0e3ae02abc77c1c8",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Archimedean.OrderedFamily.orderedRectangle_isAffineOpen",
+        "type_output_sha256": "928632eb1a22e1171d24ce000e8c948f8bc90edc97ee7c9b83a984cd1ae2274b",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseChartIso",
+        "type_output_sha256": "2a027a2fedc7934f467c3f32f28b3f6d7b8ea011375f539e3b211711f0e197fd",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseChartIso._proof_1",
+        "type_output_sha256": "f2287ed52ae8fbf7a5ff4e70ea7546ef64a0da39b260ab3c691bfe56da6f58bb",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseChartIso.congr_simp",
+        "type_output_sha256": "6e7b69c29a3ac52926cd45d78459ec315d69bfc92d366ee2f5b35a2ee40bc393",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseChartIso.eq_1",
+        "type_output_sha256": "39bfb829d80c380032aa294be304c15ea571e88bb622abc1295e752cce78d9b9",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseChartMap",
+        "type_output_sha256": "77c52bee09d31edcb9c739f61d5cb2a15df708335101f08ae0010984a839ce50",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseChartMap.congr_simp",
+        "type_output_sha256": "02396fb50374ddadd4ffcddd494eb6f3b096dc7dcc81bcdb062c4eb3af292662",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseChartMap.eq_1",
+        "type_output_sha256": "b6fc80a8fedf4aee962dabbbd7b102a47d5ce4ad88cf7e6971120d16da818542",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseChartMap_first",
+        "type_output_sha256": "f5133bfac92a896e612892161598d70f9361aef94b618ca0f71e224b28a12da1",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseChartMap_first_assoc",
+        "type_output_sha256": "0d6d20d84fcd3507cc8b6a452d0c6e1f87f633c781e5bfae44b2231789d27f72",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseChartMap_image",
+        "type_output_sha256": "d7f9c5328ceddcec62c89133ff071f46d09c89db670e937215683d931e633cf7",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseChartMap_isOpenImmersion",
+        "type_output_sha256": "084203e71cad70ed5053fa0b4b2e70c080b48d71e912d508bbd971f4ea84ff3a",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseChartMap_projection",
+        "type_output_sha256": "d1ae8bb810d613783106ba32b28906b2fd8ee66fcb8f9e6d0b20e43f7b1c1977",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseChartMap_projection_assoc",
+        "type_output_sha256": "c8c14a785843277bad81a47890c220256e38f2a260b864ae8803f083b2863df9",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseChart_isPullback",
+        "type_output_sha256": "5ae63d790b5622462f766fff374059ed275a1f4a6f16c51f47c2de8e07eed475",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseMap",
+        "type_output_sha256": "cb9a64e401d59241bc55129bdcbf2e46123d9ff873bac9daedd3a903031959be",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseOpen",
+        "type_output_sha256": "615bfde40744247e9004c2299cf2d087b2a6cbd2e29b6b94e17fa1c4ac8a954e",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.baseOpen_isPullback",
+        "type_output_sha256": "7bb3888b3dbc367df0274ead9a6e06e167e1276ac3654097a9e520b2ec207951",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.chart",
+        "type_output_sha256": "806d3b9348eae0e41a758dde9402c8106dcb737e70e8eeaa868c73501a649439",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.chart._proof_1",
+        "type_output_sha256": "9af90fd7cee1bbc3e17479e8914d1eab9d9fbd747a341be4137c034e4d6ff02a",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.chartFirst",
+        "type_output_sha256": "3df9e4b7e8ac0467a41cb3123b6191f2f392b74766f6b033a2f5db3cce50cf97",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.chartProjection",
+        "type_output_sha256": "4187da40714e23c7072487e7b0b699294b51ea26f545d317d112006183963fae",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.chartSectionsIso",
+        "type_output_sha256": "80de5039616436651cd4fab90f9320cd32ba77ce012714e54c987672c7f8626e",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.chartSectionsIso._proof_1",
+        "type_output_sha256": "a9e27a5ba71c882924c172690dc3ba3651a1d198e129fe9cf64d92af2048a5c7",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.chartSectionsIso_base_smul",
+        "type_output_sha256": "6413b8197a7b23ff1bc006ed5c2257bc2ea9d503f3d936c18a6cb67d836aa162",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.chartSectionsIso_unit",
+        "type_output_sha256": "7e0a1da6e27fd7d86794ac70b975d77a1bb7138a67288d55148c50d6d9f6de99",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.chart_scalar_map",
+        "type_output_sha256": "2db3a5e8f999e62a8048f1dd8a01c14a612b321e168ccaaa9f73bf5f3316fd78",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.openPullbackSectionsIso",
+        "type_output_sha256": "02387b90fffa98b04c1a127a8a20af18e64b26ee81f049f0615ef8da03d9dd03",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.openPullbackSectionsIsoOfEq",
+        "type_output_sha256": "351e447a23dfe7736e85c9eecf03be02e4fb59d09e45e35a0e6bb7eb36d26a24",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.openPullbackSectionsIsoOfEq_smul",
+        "type_output_sha256": "fbe27d640d900a179ea52961b540ba8c7c6cfa72bbc974e136e281fbcc5dbe66",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.openPullbackSectionsIsoOfEq_unit",
+        "type_output_sha256": "ffcf957e21706e8c8e64ae5ea59ac2f5869d1af991b4f42260d05c2452f50b93",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.openPullbackSectionsIso_smul",
+        "type_output_sha256": "f13e19bbb7aa74d0dd6817ff8b0fa36cd2d2d86debdba0494f7042ba7be7970c",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.openPullbackSectionsIso_unit",
+        "type_output_sha256": "edaf8b9ade961721b0cc448c4e79a9bb93f97be4c1bc7c20728754797435126e",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsOrderedRelativeRectangleComparison.0.ArithCoh.Archimedean.OrderedFamily.orderedRectangle_affineQuasicoherent",
+        "type_output_sha256": "442472edc212de0d31b99a9276dbab5d96248053a24c8c6ac3ef15449806a4de",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  "syntactic_source_check": {
+    "sorry": false,
+    "admit": false,
+    "axiom_declarations": false,
+    "unsafe_declarations": false
+  },
+  "compiler_bounds": {
+    "lean_version": "4.28.0",
+    "timeout_seconds": 180,
+    "threads": 1,
+    "memory_limit_mb": 6500,
+    "max_heartbeats": 200000,
+    "synth_instance_max_heartbeats": 20000,
+    "max_errors": 5,
+    "source_max_rec_depth": 2000
+  },
+  "review_actions": "Source, type output, axiom output, receipts and hashes were inspected. No additional compiler invocation or proof-source change was performed for this review."
+}

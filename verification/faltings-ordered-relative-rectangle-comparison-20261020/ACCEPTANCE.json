@@ -1,0 +1,62 @@
+{
+  "status": "ACCEPTED_CHECKED_RECTANGLE_LEAF",
+  "accepted": true,
+  "utc": "2026-10-20T23:00:44.986587+00:00",
+  "source": {
+    "path": "source/FaltingsOrderedRelativeRectangleComparison.lean",
+    "sha256": "c77bdbd44e56e7519bc15263fca5480212ea37c9098ff4acdcb3a17e4fbdfc1b",
+    "bytes": 33946,
+    "artifact_sha256": "d32506d86be81b72d33c78e3a74611edd7b829351de37ebddd45aab502afad19"
+  },
+  "audit": {
+    "source_path": "source/FaltingsOrderedRelativeRectangleComparisonAudit.lean",
+    "source_sha256": "5f728b3811441a4b3184bfb317c45fb95e00d141bfcb14f371344ca8da4e65d3",
+    "artifact_sha256": "2c877247cc0d733fbc27e8ee449b57f3e26aa8ab7d6afdabe838512ba85ed9c8",
+    "raw_log_path": "audit/complete-types-and-axioms.log",
+    "raw_log_sha256": "4712d3e50566d91c2d722851330bfa53f6089f94a00f089080f39434d631db89",
+    "raw_log_bytes": 106882,
+    "declarations": 63,
+    "complete_types": true,
+    "elision": false,
+    "forbidden_axioms": false,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "producer_seconds": 120.43,
+  "audit_seconds": 141.073,
+  "producer_log_empty": true,
+  "compile_limits": {
+    "timeout_seconds": 180,
+    "jobs": 1,
+    "memory_mb": 6500,
+    "heartbeats": 200000,
+    "synth_heartbeats": 20000,
+    "min_disk_free_gib": 5,
+    "maxRecDepth": 2000
+  },
+  "prerequisites": {
+    "project_sources": 117,
+    "all_byte_exact_at_base_commit": "9e7bf01edf53070412a0dae5027155f88540d691",
+    "new_prerequisite_sources_uploaded": 0,
+    "source_binding_sha256": "8fed4eb179b5099978bc7077655d98a03a34f973b6a766f9196b8958575c328a"
+  },
+  "semantic_review_sha256": "5356c52030b15329f072c327dc64b00888adcddbd68008ce96d5e6a3ea28963a",
+  "proved": [
+    "Affineness of the actual rectangle in the original fibre product.",
+    "Original projection-linear tensor-to-sections equivalence.",
+    "Pure-tensor formula normalized to the same global pullback unit.",
+    "Actual base-open and curve-open restriction compatibility.",
+    "Ordered specialization from original locally rank-one frames for all r, including zero and collisions."
+  ],
+  "not_claimed": [
+    "Relative Cech chain comparison or cohomology-sheaf descent.",
+    "Finite relative model or compatibility of actual derived evaluation homotopies.",
+    "Global relative determinant, negative-theta, metric or arithmetic Riemann-Roch theorem."
+  ],
+  "historical_audits": {
+    "audit01": "Not accepted: two unsupported display options; all 63 mathematical audit blocks were produced. audit02 removes only those unsupported options and is the accepted clean command."
+  }
+}
