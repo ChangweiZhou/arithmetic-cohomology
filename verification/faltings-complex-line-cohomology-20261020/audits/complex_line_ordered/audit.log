@@ -1,0 +1,320 @@
+@ArithCoh.Archimedean.complexFibre_line_cohomology_finite : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ)),
+  ArithCoh.RelativeCanonical.LocallyRankOne E →
+    ∀ (q : Nat),
+      Module.Finite.{0, 0} Complex
+        (ArithCoh.Curves.HR.{0} (ArithCoh.Curves.baseHom.{0} (ArithCoh.Archimedean.complexFibreMap C σ)) E q)
+'ArithCoh.Archimedean.complexFibre_line_cohomology_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledTail_cohomology_finite : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (r : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ (HAdd.hAdd.{0, 0, 0} r 1))))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ (HAdd.hAdd.{0, 0, 0} r 1))))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))),
+  AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ)),
+      ArithCoh.RelativeCanonical.LocallyRankOne E →
+        ∀ (q : Nat),
+          FiniteDimensional.{0, 0} Complex
+            (ArithCoh.Curves.HR.{0} (ArithCoh.Archimedean.ThetaFamily.orderedHeadFibreScalar C σ)
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledTail C σ r b hb E) q)
+'ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledTail_cohomology_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.orderedHeadInsertionPullback_fiveTerm_of_projective_geometry : ∀ {K : Type}
+  [inst : Field.{0} K] [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (σ : RingHom.{0, 0} K Complex) (r : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ (HAdd.hAdd.{0, 0, 0} r 1))))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ (HAdd.hAdd.{0, 0, 0} r 1))))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))))
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ))
+  (hE : ArithCoh.RelativeCanonical.LocallyRankOne E),
+  And
+    (Eq.{1}
+      (ArithCoh.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality.sequenceImageInsertion
+          (ArithCoh.Archimedean.ThetaFamily.orderedHeadFibreScalar C σ)
+          (CategoryTheory.ShortComplex.mk.{0, 1}
+            (CategoryTheory.ShortComplex.f.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+            (CategoryTheory.ShortComplex.g.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+            (CategoryTheory.ShortComplex.zero.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E)))
+          (CategoryTheory.ShortComplex.shortExact_of_iso.{0, 1}
+            (CategoryTheory.Iso.symm.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadStoredInsertionRowIso C σ r b hb E hSmooth hE))
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow_shortExact C σ r b hb E hSmooth hE)) ≪≫ₗ
+        ArithCoh.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality.middleDeterminantTransport
+          (ArithCoh.Archimedean.ThetaFamily.orderedHeadFibreScalar C σ)
+          (CategoryTheory.ShortComplex.mk.{0, 1}
+            (CategoryTheory.ShortComplex.f.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+            (CategoryTheory.ShortComplex.g.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+            (CategoryTheory.ShortComplex.zero.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E)))
+          (CategoryTheory.ShortComplex.mk.{0, 1}
+            (CategoryTheory.ShortComplex.f.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+            (CategoryTheory.ShortComplex.g.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+            (CategoryTheory.ShortComplex.zero.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E)))
+          (ArithCoh.Archimedean.ThetaFamily.orderedHeadStoredInsertionRowIso C σ r b hb E hSmooth hE))
+      (TensorProduct.congr.{0, 0, 0, 0, 0, 0}
+          (ArithCoh.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality.firstDeterminantTransport
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadFibreScalar C σ)
+            (CategoryTheory.ShortComplex.mk.{0, 1}
+              (CategoryTheory.ShortComplex.f.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+              (CategoryTheory.ShortComplex.g.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+              (CategoryTheory.ShortComplex.zero.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E)))
+            (CategoryTheory.ShortComplex.mk.{0, 1}
+              (CategoryTheory.ShortComplex.f.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+              (CategoryTheory.ShortComplex.g.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+              (CategoryTheory.ShortComplex.zero.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E)))
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadStoredInsertionRowIso C σ r b hb E hSmooth hE))
+          (ArithCoh.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality.quotientExteriorTransport
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadFibreScalar C σ)
+            (CategoryTheory.ShortComplex.mk.{0, 1}
+              (CategoryTheory.ShortComplex.f.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+              (CategoryTheory.ShortComplex.g.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+              (CategoryTheory.ShortComplex.zero.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E)))
+            (CategoryTheory.ShortComplex.mk.{0, 1}
+              (CategoryTheory.ShortComplex.f.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+              (CategoryTheory.ShortComplex.g.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+              (CategoryTheory.ShortComplex.zero.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E)))
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadStoredInsertionRowIso C σ r b hb E hSmooth hE)) ≪≫ₗ
+        ArithCoh.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality.sequenceImageInsertion
+          (ArithCoh.Archimedean.ThetaFamily.orderedHeadFibreScalar C σ)
+          (CategoryTheory.ShortComplex.mk.{0, 1}
+            (CategoryTheory.ShortComplex.f.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+            (CategoryTheory.ShortComplex.g.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+            (CategoryTheory.ShortComplex.zero.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E)))
+          (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow_shortExact C σ r b hb E hSmooth hE)))
+    (Eq.{1}
+      (ArithCoh.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality.middleDeterminantTransport
+        (ArithCoh.Archimedean.ThetaFamily.orderedHeadFibreScalar C σ)
+        (CategoryTheory.ShortComplex.mk.{0, 1}
+          (CategoryTheory.ShortComplex.f.{0, 1}
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+          (CategoryTheory.ShortComplex.g.{0, 1}
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+          (CategoryTheory.ShortComplex.zero.{0, 1}
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E)))
+        (CategoryTheory.ShortComplex.mk.{0, 1}
+          (CategoryTheory.ShortComplex.f.{0, 1}
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+          (CategoryTheory.ShortComplex.g.{0, 1}
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+          (CategoryTheory.ShortComplex.zero.{0, 1}
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E)))
+        (ArithCoh.Archimedean.ThetaFamily.orderedHeadStoredInsertionRowIso C σ r b hb E hSmooth hE))
+      (LinearEquiv.refl.{0, 0} Complex
+        (ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyLine
+          (ArithCoh.Archimedean.ThetaFamily.orderedHeadFibreScalar C σ)
+          (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledTail C σ r b hb E))))
+'ArithCoh.Archimedean.ThetaFamily.orderedHeadInsertionPullback_fiveTerm_of_projective_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.SheafCoh.abelianSheaf_hasExt.{u_1} : ∀ (X : TopCat.{u_1}),
+  CategoryTheory.HasExt.{u_1, u_1, u_1 + 1}
+    (CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} ↑X) AddCommGrpCat.{u_1})
+'ArithCoh.SheafCoh.abelianSheaf_hasExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.SheafCoh.abelianSheaf_enoughInjectives.{u_1} : ∀ (X : TopCat.{u_1}),
+  CategoryTheory.EnoughInjectives.{u_1, u_1 + 1}
+    (CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} ↑X) AddCommGrpCat.{u_1})
+'ArithCoh.SheafCoh.abelianSheaf_enoughInjectives' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Curves.baseHom.{u} : {X : AlgebraicGeometry.Scheme.{u}} →
+  {R : Type u} →
+    [inst : CommRing.{u} R] →
+      Quiver.Hom.{u, u + 1} X (AlgebraicGeometry.Spec.{u} (CommRingCat.of.{u} R)) →
+        RingHom.{u, u} R
+          ↑(CategoryTheory.Functor.obj.{u, u, u, u + 1}
+              (AlgebraicGeometry.PresheafedSpace.presheaf.{u, u + 1, u}
+                (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u + 1, u, u}
+                  (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u}
+                    (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u} X))))
+              (Opposite.op.{u + 1} Top.top.{u})) :=
+fun {X} {R} [CommRing.{u} R] f =>
+  RingHom.comp.{u, u, u} (CommRingCat.Hom.hom.{u} (AlgebraicGeometry.Scheme.Hom.appTop.{u} f))
+    (CommRingCat.Hom.hom.{u}
+      (CategoryTheory.Iso.inv.{u, u + 1} (AlgebraicGeometry.Scheme.ΓSpecIso.{u} (CommRingCat.of.{u} R))))
+@[reducible] def ArithCoh.Curves.HR.{u} : {X : AlgebraicGeometry.Scheme.{u}} →
+  {R : Type u} →
+    [inst : CommRing.{u} R] →
+      RingHom.{u, u} R
+          ↑(CategoryTheory.Functor.obj.{u, u, u, u + 1}
+              (AlgebraicGeometry.PresheafedSpace.presheaf.{u, u + 1, u}
+                (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u + 1, u, u}
+                  (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u}
+                    (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u} X))))
+              (Opposite.op.{u + 1} Top.top.{u})) →
+        AlgebraicGeometry.Scheme.Modules.{u} X → Nat → Type u :=
+fun {X} {R} [CommRing.{u} R] φ L j => ArithCoh.SheafCoh.RH.{u, u} (ArithCoh.Curves.baseAction.{u} φ L) j Top.top.{u}
+theorem ArithCoh.Archimedean.complexFibre_line_cohomology_finite : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ)),
+  ArithCoh.RelativeCanonical.LocallyRankOne E →
+    ∀ (q : Nat),
+      Module.Finite.{0, 0} Complex
+        (ArithCoh.Curves.HR.{0} (ArithCoh.Curves.baseHom.{0} (ArithCoh.Archimedean.complexFibreMap C σ)) E q) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ E hE q =>
+  Exists.casesOn.{2}
+    (ArithCoh.ClosedImmersion.exists_finiteAffineAtlas.{0} E (ArithCoh.SerreLambda.localFrames_of_locallyRankOne E hE))
+    fun 𝔘 h =>
+    Nonempty.casesOn.{1} h fun A =>
+      let i := ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding C σ;
+      let P := CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pushforward.{0} i) E;
+      Module.Finite.equiv.{0, 0, 0}
+        (ArithCoh.ClosedImmersion.closedImmersion_sheafH_over_linearEquiv.{0} i E q
+          (ArithCoh.Archimedean.complexFibreMap C σ)
+          (ArithCoh.Projective.structureMap Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C))
+          (ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding_over C σ))
+def ArithCoh.Archimedean.ThetaFamily.orderedHeadInsertionPullback_fiveTerm_of_projective_geometry : ∀ {K : Type}
+  [inst : Field.{0} K] [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (σ : RingHom.{0, 0} K Complex) (r : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ (HAdd.hAdd.{0, 0, 0} r 1))))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ (HAdd.hAdd.{0, 0, 0} r 1))))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))))
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ))
+  (hE : ArithCoh.RelativeCanonical.LocallyRankOne E),
+  And
+    (Eq.{1}
+      (ArithCoh.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality.sequenceImageInsertion
+          (ArithCoh.Archimedean.ThetaFamily.orderedHeadFibreScalar C σ)
+          (CategoryTheory.ShortComplex.mk.{0, 1}
+            (CategoryTheory.ShortComplex.f.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+            (CategoryTheory.ShortComplex.g.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+            (CategoryTheory.ShortComplex.zero.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E)))
+          (CategoryTheory.ShortComplex.shortExact_of_iso.{0, 1}
+            (CategoryTheory.Iso.symm.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadStoredInsertionRowIso C σ r b hb E hSmooth hE))
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow_shortExact C σ r b hb E hSmooth hE)) ≪≫ₗ
+        ArithCoh.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality.middleDeterminantTransport
+          (ArithCoh.Archimedean.ThetaFamily.orderedHeadFibreScalar C σ)
+          (CategoryTheory.ShortComplex.mk.{0, 1}
+            (CategoryTheory.ShortComplex.f.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+            (CategoryTheory.ShortComplex.g.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+            (CategoryTheory.ShortComplex.zero.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E)))
+          (CategoryTheory.ShortComplex.mk.{0, 1}
+            (CategoryTheory.ShortComplex.f.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+            (CategoryTheory.ShortComplex.g.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+            (CategoryTheory.ShortComplex.zero.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E)))
+          (ArithCoh.Archimedean.ThetaFamily.orderedHeadStoredInsertionRowIso C σ r b hb E hSmooth hE))
+      (TensorProduct.congr.{0, 0, 0, 0, 0, 0}
+          (ArithCoh.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality.firstDeterminantTransport
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadFibreScalar C σ)
+            (CategoryTheory.ShortComplex.mk.{0, 1}
+              (CategoryTheory.ShortComplex.f.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+              (CategoryTheory.ShortComplex.g.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+              (CategoryTheory.ShortComplex.zero.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E)))
+            (CategoryTheory.ShortComplex.mk.{0, 1}
+              (CategoryTheory.ShortComplex.f.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+              (CategoryTheory.ShortComplex.g.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+              (CategoryTheory.ShortComplex.zero.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E)))
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadStoredInsertionRowIso C σ r b hb E hSmooth hE))
+          (ArithCoh.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality.quotientExteriorTransport
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadFibreScalar C σ)
+            (CategoryTheory.ShortComplex.mk.{0, 1}
+              (CategoryTheory.ShortComplex.f.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+              (CategoryTheory.ShortComplex.g.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+              (CategoryTheory.ShortComplex.zero.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E)))
+            (CategoryTheory.ShortComplex.mk.{0, 1}
+              (CategoryTheory.ShortComplex.f.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+              (CategoryTheory.ShortComplex.g.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+              (CategoryTheory.ShortComplex.zero.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E)))
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadStoredInsertionRowIso C σ r b hb E hSmooth hE)) ≪≫ₗ
+        ArithCoh.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality.sequenceImageInsertion
+          (ArithCoh.Archimedean.ThetaFamily.orderedHeadFibreScalar C σ)
+          (CategoryTheory.ShortComplex.mk.{0, 1}
+            (CategoryTheory.ShortComplex.f.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+            (CategoryTheory.ShortComplex.g.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+            (CategoryTheory.ShortComplex.zero.{0, 1}
+              (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E)))
+          (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow_shortExact C σ r b hb E hSmooth hE)))
+    (Eq.{1}
+      (ArithCoh.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality.middleDeterminantTransport
+        (ArithCoh.Archimedean.ThetaFamily.orderedHeadFibreScalar C σ)
+        (CategoryTheory.ShortComplex.mk.{0, 1}
+          (CategoryTheory.ShortComplex.f.{0, 1}
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+          (CategoryTheory.ShortComplex.g.{0, 1}
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E))
+          (CategoryTheory.ShortComplex.zero.{0, 1}
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledInsertionRow C σ r b hb E)))
+        (CategoryTheory.ShortComplex.mk.{0, 1}
+          (CategoryTheory.ShortComplex.f.{0, 1}
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+          (CategoryTheory.ShortComplex.g.{0, 1}
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E))
+          (CategoryTheory.ShortComplex.zero.{0, 1}
+            (ArithCoh.Archimedean.ThetaFamily.orderedHeadPointInsertionRow C σ r b hb E)))
+        (ArithCoh.Archimedean.ThetaFamily.orderedHeadStoredInsertionRowIso C σ r b hb E hSmooth hE))
+      (LinearEquiv.refl.{0, 0} Complex
+        (ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyLine
+          (ArithCoh.Archimedean.ThetaFamily.orderedHeadFibreScalar C σ)
+          (ArithCoh.Archimedean.ThetaFamily.orderedHeadPulledTail C σ r b hb E)))) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ r b hb hSmooth E hE =>
+  ArithCoh.Archimedean.ThetaFamily.orderedHeadInsertionPullback_fiveTerm_of_tail_finite C σ r b hb hSmooth E hE

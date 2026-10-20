@@ -1,0 +1,346 @@
+{
+  "status": "EXACT_CONTROLLED_DONOR_REPLACEMENT_AND_ORIGINAL_CAPSULE_HISTORY_VERIFIED",
+  "accepted849": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/ACTUAL_GEOMETRY_PROJECTIVE_JOINED_CHECKED_MANIFEST.json",
+    "sha256": "d6245574235157960e1d064782aaf6ab74d8a4a094aa3b265be08da88f1e6a4d",
+    "bytes": 46266662
+  },
+  "old_donor_record_preserved_verbatim": {
+    "source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source/RequestProject/ClosedImmersion/DerivedTransport.lean",
+    "source_bytes": 9830,
+    "source_sha256": "21f4e8b00efc1b1d5ccf1bd856255ada91284a3117cfbc64a59df9bfc02a1bd7",
+    "is_module": true,
+    "imports": [
+      "RequestProject.ClosedImmersion.ExactPushforward",
+      "RequestProject.ClosedImmersion.DerivedAdjunction",
+      "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+      "RequestProject.SheafCohomology.H0SectionsCore"
+    ],
+    "artifact_facets": {
+      ".olean": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/ClosedImmersion/DerivedTransport.olean",
+        "sha256": "a4cc8c145edd90d1d33eca924f0c283c448e40dab087c6f3425acbdd8edda0de",
+        "bytes": 263088
+      },
+      ".olean.private": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/ClosedImmersion/DerivedTransport.olean.private",
+        "sha256": "92777fae02a4ea6d178ba1c90186b33113c68dcfcfe7697b5874b54d38d16f55",
+        "bytes": 206560
+      },
+      ".olean.server": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/ClosedImmersion/DerivedTransport.olean.server",
+        "sha256": "d576e0a15da52b43986c6c41541fe7d27c8f4492878a12315f414b63696e5f8c",
+        "bytes": 8344
+      },
+      ".ir": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/ClosedImmersion/DerivedTransport.ir",
+        "sha256": "10d19360f2842ddfd091eb42205e4c893346fa04e9e1dab11381371bcc9433a6",
+        "bytes": 14152
+      }
+    },
+    "receipt": {
+      "module": "RequestProject.ClosedImmersion.DerivedTransport",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source/RequestProject/ClosedImmersion/DerivedTransport.lean",
+      "source_sha256": "21f4e8b00efc1b1d5ccf1bd856255ada91284a3117cfbc64a59df9bfc02a1bd7",
+      "command": [
+        "/usr/bin/timeout",
+        "180",
+        "/workspace/shared/faltings-fresh-20261017T2346/runtime/lean-4.28.0-linux/bin/lean",
+        "-j1",
+        "-M6500",
+        "-DmaxHeartbeats=200000",
+        "-DsynthInstance.maxHeartbeats=20000",
+        "-DmaxErrors=1",
+        "-o",
+        "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/ClosedImmersion/DerivedTransport.olean",
+        "RequestProject/ClosedImmersion/DerivedTransport.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 8.67,
+      "log": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/derived-transport-continuation02/run01/01-DerivedTransport/producer.log",
+      "output_exists": true,
+      "exception": null,
+      "producer_was_launched": true
+    },
+    "receipt_origin": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/derived-transport-continuation02/run01/01-DerivedTransport/gate.receipt.jsonl",
+      "sha256": "fbd1e2d47b24de535542a9623ca543daa61df8d038e917b2007ac2ae1b22284e",
+      "bytes": 1038,
+      "line": 1,
+      "line_sha256": "73b0edf95db28cee10357f93dddcdc66349e88cee7d150eac4e58bd4c921cb29"
+    },
+    "log": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/derived-transport-continuation02/run01/01-DerivedTransport/producer.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "producer_capture": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/derived-transport-continuation02/run01/01-DerivedTransport/PRODUCER_CAPTURE.json",
+      "sha256": "6989787a201d13b87bb04cce8897fe442eb87637a723650583249f86fdf9f100",
+      "bytes": 6381
+    },
+    "qualification": "FRESH_NORMAL_LIMIT_PRODUCER_AND_COMPLETE_TYPE_STANDARD_AXIOM_AUDIT_PASSED_PENDING_RECURSIVE_ACCEPTANCE",
+    "producer_diagnostic_result": {
+      "policy": "ALLOW_ONLY_EXACT_UNUSED_VARIABLE_OR_UNNECESSARY_SIMPA_DIAGNOSTICS_V2",
+      "allowed_diagnostic_kinds": [
+        "linter.unusedVariables",
+        "linter.unnecessarySimpa"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_bytes": 0,
+      "diagnostics": [],
+      "diagnostic_count": 0,
+      "all_nonempty_log_content_accounted": true
+    },
+    "producer_diagnostic_policy": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/known-lint-classifier-preparation02/CLASSIFIER_REVIEW.json",
+      "sha256": "7a536b7aca69806a435d2ab7b76d2220ce8ee66550bd8450f7eb2f541a0e4071",
+      "bytes": 1736
+    },
+    "standard_axioms_audit": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/projective-finiteness-transport-audit-preparation01/run01/AUDIT_CAPTURE.json",
+      "sha256": "1217a600bb085d22f27e64213d96c459d0bdb5246c231ae4540c8c02d8c5902d",
+      "bytes": 43316
+    }
+  },
+  "current_donor_record": {
+    "source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/source/RequestProject/ClosedImmersion/DerivedTransport.lean",
+    "source_sha256": "55ad3fad39679eed24bbfa3ac0fbff4ce98b299af9e16a6ad14eb90f1aee08a8",
+    "source_bytes": 9859,
+    "is_module": true,
+    "imports": [
+      "RequestProject.ClosedImmersion.ExactPushforward",
+      "RequestProject.ClosedImmersion.DerivedAdjunction",
+      "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+      "RequestProject.SheafCohomology.H0SectionsCore"
+    ],
+    "artifact_facets": {
+      ".olean": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/build/RequestProject/ClosedImmersion/DerivedTransport.olean",
+        "sha256": "f4464b39a43d98dd7675ee1cebf18f54df6f38fe08f3cecc8d1afafa77d687bb",
+        "bytes": 263072
+      },
+      ".olean.private": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/build/RequestProject/ClosedImmersion/DerivedTransport.olean.private",
+        "sha256": "6d9c886c8f5770307c56ebd82420beda3e281c36f70ab8afebc3026164c27faf",
+        "bytes": 206560
+      },
+      ".olean.server": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/build/RequestProject/ClosedImmersion/DerivedTransport.olean.server",
+        "sha256": "2b7577c9a8d5ce3d449828a5706eaec0877cb3b758f8ed7c59795fbaf4dbe7cf",
+        "bytes": 8344
+      },
+      ".ir": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/build/RequestProject/ClosedImmersion/DerivedTransport.ir",
+        "sha256": "d09f518b83390234287a6e211d15c527c4bc9d84581d859e1108147071a62bd7",
+        "bytes": 14136
+      }
+    },
+    "receipt": {
+      "module": "RequestProject.ClosedImmersion.DerivedTransport",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/source/RequestProject/ClosedImmersion/DerivedTransport.lean",
+      "source_sha256": "55ad3fad39679eed24bbfa3ac0fbff4ce98b299af9e16a6ad14eb90f1aee08a8",
+      "command": [
+        "/usr/bin/timeout",
+        "180",
+        "/workspace/shared/faltings-fresh-20261017T2346/runtime/lean-4.28.0-linux/bin/lean",
+        "-j1",
+        "-M6500",
+        "-DmaxHeartbeats=200000",
+        "-DsynthInstance.maxHeartbeats=20000",
+        "-DmaxErrors=1",
+        "-o",
+        "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/build/RequestProject/ClosedImmersion/DerivedTransport.olean",
+        "RequestProject/ClosedImmersion/DerivedTransport.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.788,
+      "log": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-derived-transport-gate02/run01/01-DerivedTransport/producer.log",
+      "output_exists": true,
+      "exception": null,
+      "producer_was_launched": true
+    },
+    "receipt_origin": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-derived-transport-gate02/run01/01-DerivedTransport/gate.receipt.jsonl",
+      "sha256": "564b540b2c2e74997ada61814f2415716f314ae316200301caf81688ae919cff",
+      "bytes": 1249,
+      "line": 1,
+      "line_sha256": "f5722c014709797f99cdb7b5ac09686355699bb0c5cc39ab9bc76b68e651619e"
+    },
+    "log": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-derived-transport-gate02/run01/01-DerivedTransport/producer.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "producer_capture": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-derived-transport-gate02/run01/01-DerivedTransport/PRODUCER_CAPTURE.json",
+      "sha256": "8cbc503427c1ddfebe79b5073aa23f1b9365dfb2d26b6614732d59dde8d9944f",
+      "bytes": 8136
+    },
+    "qualification": "FRESH_ISOLATED_PRODUCER_AND_COMPLETE_ENDPOINT_INSTANCE_PRINT_AUDIT_PASSED_RECURSIVE_REPLACEMENT_PENDING",
+    "producer_diagnostic_result": {
+      "policy": "ALLOW_ONLY_EXACT_UNUSED_VARIABLE_OR_UNNECESSARY_SIMPA_DIAGNOSTICS_V2",
+      "allowed_diagnostic_kinds": [
+        "linter.unusedVariables",
+        "linter.unnecessarySimpa"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_bytes": 0,
+      "diagnostics": [],
+      "diagnostic_count": 0,
+      "all_nonempty_log_content_accounted": true
+    },
+    "standard_axioms_audit": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-derived-transport-audit01/run01/AUDIT_CAPTURE.json",
+      "sha256": "d481e4fe5dc3f7ebcc8457dec31a3f755f3493e1550e3794d751e32ed993ecd6",
+      "bytes": 29654
+    }
+  },
+  "other848_exact_records": true,
+  "whole_parent_reverse_reconstruction_exact": true,
+  "source_name_only_proposal": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/receiver-import-collision-analysis01/SOURCE_NORMALIZATION_PROPOSAL.json",
+    "sha256": "1c714fec9444f613ae4dfbbecbd33c5acde3b397c1d331bcec3271e54681dbf8",
+    "bytes": 3265
+  },
+  "failed_receiver_preservation": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/receiver-import-collision-analysis01/FAILED_RECEIVER_PRESERVATION.json",
+    "sha256": "f0f75b4b4712ec38b145337067f91507f179ff8aab521831c8e72602e68a856f",
+    "bytes": 838949
+  },
+  "failed_namespace_gate_preservation": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-dependency-view-preparation01/OVERLAY_FAILURE_PRESERVATION.json",
+    "sha256": "5d3ca21780de88edc6423ea2f42500e78c1cfe2b7804d19c99fe1d337a0aec13",
+    "bytes": 10543
+  },
+  "actual_coherent_alias_exposure": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-dependency-view-preparation01/install-run01/ACTUAL_ALIAS_EXPOSURE.json",
+    "sha256": "ce5047bdf3dc3db7fc27537c556f5395dd634c1db32349610b11188d0ff39e15",
+    "bytes": 871552
+  },
+  "historical_first_producer_capture": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/complex-line-gate01/run01/01-ComplexLineCohomologyFinite/PRODUCER_CAPTURE.json",
+    "sha256": "e4911b3fb0cfa9ddc4fd715e31e53d4a0b9fa80c05290fa4ffcb3bdd5e5e98cc",
+    "bytes": 5563
+  },
+  "historical_receiver_failure_capture": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/ordered-receiver-gate01/run01/01-OrderedHeadFiveTermFromLineCohomology/PRODUCER_CAPTURE.json",
+    "sha256": "c0ec6ba6c68aae285f47e1941c6fbaca264704eb820397626d5820290df85e5f",
+    "bytes": 4996
+  },
+  "current_three_producer_captures": [
+    {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-derived-transport-gate02/run01/01-DerivedTransport/PRODUCER_CAPTURE.json",
+      "sha256": "8cbc503427c1ddfebe79b5073aa23f1b9365dfb2d26b6614732d59dde8d9944f",
+      "bytes": 8136
+    },
+    {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-consumers-phase01/run01/01-ComplexLineCohomologyFinite/PRODUCER_CAPTURE.json",
+      "sha256": "4d9e37442512742bf1e63a2e02579eb9ed21a630951261b05007577658f3b17e",
+      "bytes": 6745
+    },
+    {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-consumers-phase01/run01/02-OrderedHeadFiveTermFromLineCohomology/PRODUCER_CAPTURE.json",
+      "sha256": "8a6311cdb531aa0c2f701a25a72ae37f9c0efb9b34d9b8f7e36c51cdb82f3152",
+      "bytes": 6906
+    }
+  ],
+  "focused_audit": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-derived-transport-audit01/run01/AUDIT_CAPTURE.json",
+    "sha256": "d481e4fe5dc3f7ebcc8457dec31a3f755f3493e1550e3794d751e32ed993ecd6",
+    "bytes": 29654
+  },
+  "combined_audit": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-combined-audit02/run01/AUDIT_CAPTURE.json",
+    "sha256": "e61d58973cf4798dfd4879b55fd49db911454cbaaa1f2470ee9ee4d0f12c9ae1",
+    "bytes": 2184
+  },
+  "spec_corrected_audit_revalidation": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-combined-audit-revalidation01/AUDIT_OUTPUT_REVALIDATION_ADMISSION.json",
+    "sha256": "fd1bec016fd4bce45a76460d0060efde91f5a48fb2f8ca26734380bda38ef72f",
+    "bytes": 2765282
+  },
+  "original_audit_validation_false_preserved": true,
+  "preserved_combined_audit_root_cwd_failure": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-combined-audit02/FAILED_AUDIT_ROOT_CWD_PRESERVATION.json",
+    "sha256": "0d5b386d32b6e5d5a8b2788e690c73da22b489ae9d359c3977c44049b08fb1e5",
+    "bytes": 7284
+  },
+  "own_policy_admissions_preserved": [
+    {
+      "module": "RequestProject.TwistGeneration.ProjectiveDenominatorsCore",
+      "admission": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/projective-denominators-diagnostic-admission01/DIAGNOSTIC_ADMISSION.json",
+        "sha256": "fe7e9f8b022b78ac112d29af2d561b9060fd22ce88612ef9a0f3311230c4017b",
+        "bytes": 115387
+      },
+      "own_policy_result": {
+        "policy": "ALLOW_ONLY_EXACT_UNUSED_VARIABLE_DIAGNOSTICS_V1",
+        "allowed_diagnostic_kinds": [
+          "linter.unusedVariables"
+        ],
+        "log_sha256": "f170306a96a2b1d2d452fc9269ce597957e5fee7e73f872f98d6649a89385c80",
+        "log_bytes": 183,
+        "diagnostics": [
+          {
+            "kind": "linter.unusedVariables",
+            "source": "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean",
+            "line": 42,
+            "column": 41,
+            "variable": "hWV",
+            "exact_text": "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean:42:41: warning: unused variable `hWV`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n"
+          }
+        ],
+        "diagnostic_count": 1,
+        "all_nonempty_log_content_accounted": true
+      },
+      "strict_false_preserved": true
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.DerivedAdjunction",
+      "admission": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/derived-adjunction-diagnostic-admission01/DIAGNOSTIC_ADMISSION.json",
+        "sha256": "b517ca27becd883f283fbb2b380422f93db6e99a8144d98977ec91fdf422b5f2",
+        "bytes": 463602
+      },
+      "own_policy_result": {
+        "policy": "ALLOW_ONLY_EXACT_UNUSED_VARIABLE_OR_UNNECESSARY_SIMPA_DIAGNOSTICS_V2",
+        "allowed_diagnostic_kinds": [
+          "linter.unusedVariables",
+          "linter.unnecessarySimpa"
+        ],
+        "log_sha256": "00aa718a067228fb0f0f4b608bcd20fc558f247a88c6eefe15a8dd63e0cde3b8",
+        "log_bytes": 364,
+        "diagnostics": [
+          {
+            "kind": "linter.unnecessarySimpa",
+            "source": "RequestProject/ClosedImmersion/DerivedAdjunction.lean",
+            "line": 39,
+            "column": 4,
+            "suggestion": "try 'simp' instead of 'simpa'",
+            "exact_text": "RequestProject/ClosedImmersion/DerivedAdjunction.lean:39:4: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n"
+          },
+          {
+            "kind": "linter.unnecessarySimpa",
+            "source": "RequestProject/ClosedImmersion/DerivedAdjunction.lean",
+            "line": 43,
+            "column": 4,
+            "suggestion": "try 'simp' instead of 'simpa'",
+            "exact_text": "RequestProject/ClosedImmersion/DerivedAdjunction.lean:43:4: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n"
+          }
+        ],
+        "diagnostic_count": 2,
+        "all_nonempty_log_content_accounted": true
+      },
+      "strict_false_preserved": true
+    }
+  ],
+  "no_original_source_artifact_or_accepted_manifest_replaced": true,
+  "context_specific_attempt_accounting": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-recursive851-packet01/CONTEXT_SPECIFIC_ATTEMPT_ACCOUNTING.json",
+    "sha256": "34714191fa50999ed99bf6584ce39da636412d82e3b96d36c92925f3b6b08ecc",
+    "bytes": 3467
+  }
+}
