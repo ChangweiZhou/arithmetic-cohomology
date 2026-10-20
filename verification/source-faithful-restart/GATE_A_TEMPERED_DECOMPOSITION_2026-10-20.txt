@@ -1,0 +1,29 @@
+GATE A — TEMPERED ARITHMETIC SURJECTIVITY REDUCED TO A DECOMPOSITION-GROUP STATEMENT
+
+Stage 1, Corollary 3.12 and ABC remain unproved.
+
+NEW FILE: workers/shifts-she/ActualOriginalThetaTemperedDecomposition.lean
+Checked with build_worker_closure.py (84-module worker closure; lake-built Iut,
+Iut4Sec1, Challenge, Solution all exit 0).  No sorry.  Axiom printout (log beside the
+file): propext, Classical.choice, Quot.sound only.
+
+PROVED
+1. temperedToEtale_galoisToTempered_eq / genuine_galoisToTempered_eq: for s an automorphism
+   of Omega over L_X (s ∈ Hgp E n M false) preserving the pinned valuation ring of the actual
+   tempered group, the actual comparison sends galoisToTempered s to the quotient class of s
+   in the genuine etale group pi1C.
+2. mk_mem_range_tempToEtale: the same through the exact dependent char-0 presentation used by
+   Orbicurve.tempToEtale.
+3. arithmetic_surjective_of_decompositionLift: tempered arithmetic surjectivity
+     Function.Surjective ((restriction h27 D w).comp (tempToEtale h27 D w))
+   from the single premise DecompositionLift.
+4. arithmeticProjection_of_decompositionLift: the FULL ArithmeticProjection bundle with the
+   constructed constants (nativeConstants) and restriction, from DecompositionLift alone.
+
+REMAINING OBLIGATION (precise)
+DecompositionLift h27 D w: every g in G_K is galRestriction s for some s over L_X preserving
+the pinned valuation ring V.  Equivalent (standard valuation theory, not formalized): the
+restriction of V to L_X has a unique extension to L_X·K̄.  This depends on the arbitrary
+Chevalley choice of V and can fail for some admissible V, so proving it for the pinned V
+needs a change-of-base-point isomorphism of tempered fibre functors, which the pinned
+sources do not provide.
