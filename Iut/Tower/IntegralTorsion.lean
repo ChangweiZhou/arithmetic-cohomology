@@ -1,10 +1,10 @@
 /-
-Copyright (c) 2026 The iut contributors. All rights reserved.
+Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: The iut contributors
+Authors: LANA Project
 -/
 import Iut.Tower.ReductionKernel
-import Iut.Tripod.StableTwo
+import Iut.Tower.IntegralModel
 import Iut.Torsion.EDS
 import Iut.Cor312.ThetaData.VariableChangePoint
 

@@ -1,11 +1,12 @@
 /-
-Copyright (c) 2026 The iut contributors. All rights reserved.
+Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: The iut contributors
+Authors: LANA Project
 -/
 import Iut.Concrete.Main
 import Iut.Cor312.ThetaData.TateFamilyOfTorsion
 import Iut.Anabelian.Torsion
+import Iut.Anabelian.Existence
 
 /-!
 # Existence of initial Θ-data from an elliptic curve (taxis #1469)
@@ -19,7 +20,7 @@ IUT IV, Corollary 2.2, and derives from it the concrete existence statement
 
 The curve is packaged as `Iut.EllipticCurveData` (a number field `F` with an algebraic
 closure and an elliptic curve `E/F`). The construction consumes four kinds of standard
-inputs, each a structure with a precise target statement:
+inputs, each a structure with a precise target statement, and the anabelian construction:
 
 * `EllipticCurveData.CurveArithmetic` (`Prop`): the arithmetic of `E/F` of IUT IV,
   Proposition 1.8 and of the places of `F/F_mod` — `√−1 ∈ F`, everywhere stable
@@ -31,9 +32,10 @@ inputs, each a structure with a precise target statement:
   multiplicative places (the interface of taxis #37).
 * `EllipticCurveData.ModEllRepData ℓ`: the mod-`ℓ` Galois representation on `E[ℓ]` with
   a basis, its characterizing property, and the openness of its kernel (taxis #277).
-* `Iut.AnabelianExistence AG TG` (`Prop`): the anabelian part of Definition 3.1 — for
-  every admissible prime datum, orbicurve data `C̲_K`, `ε` and local theta data `V`
-  exist (taxis #276, #279).
+* the anabelian part of Definition 3.1: the orbicurve data `C̲_K`, `ε` and the local theta
+  data `V` are constructed from the admissible prime datum and the genuine core of `X_F`
+  (`AdmissiblePrimeData.orbicurveData`, `AdmissiblePrimeData.localThetaData`,
+  `Iut.Anabelian.Existence`; taxis #276, #279).
 
 From these, `EllipticCurveData.thetaData` **is** initial Θ-data with `V_mod^bad` the set
 `VBadOf ℓ` of places of `F_mod` not over `2ℓ` at which `E` has multiplicative reduction
@@ -44,16 +46,13 @@ From these, `EllipticCurveData.thetaData` **is** initial Θ-data with `V_mod^bad
 `Iut.CurveInputs T K d` is the form of the inputs of Corollary 2.2 in which the local
 height data of each point is *computed* from its curve (`EllipticCurveData.localHeightData`)
 and the image condition (P6) is the image of the mod-`ℓ` representation. It provides
-`Corollary22Inputs` (`CurveInputs.toCorollary22Inputs`), and
-`CurveInputs.concreteThetaDataExistence` proves `ConcreteThetaDataExistence` for it from
-the anabelian existence and the universal providers of the local theory (taxis #1462),
-the local theta data (taxis #1464) and the tower arithmetic (taxis #1493). The final
-theorem `Iut.cor312Variant_implies_abc_curves` assembles everything.
+`Corollary22Inputs` (`CurveInputs.toCorollary22Inputs`). The existence statement
+`ConcreteThetaDataExistence` is proved for the tripod in `Iut.Tripod.Main`.
 -/
 
 namespace Iut
 
-universe u v
+universe u
 
 open NumberField WeierstrassCurve TateCurvesTheta OrbicurveDataSection
 
@@ -267,47 +266,26 @@ noncomputable def primeData : AdmissiblePrimeData C.F C.E C.Fbar (C.VBadOf ℓ) 
   galois_deg_prime := CA.galois_deg_prime ℓ hℓ h7
   residueChar_coprime v hv :=
     (Nat.coprime_primes hℓ (residueChar_prime v)).mpr (Ne.symm hv.2.1)
-  tate w hw := TI.tate w (C.mem_badAll_of_mem_badPlacesOver hw)
-  tateJ_eq w hw := TI.tateJ_eq w _
-  unif w hw := TI.unif w (C.mem_badAll_of_mem_badPlacesOver hw)
-  unif_isUniformizer w hw := TI.unif_isUniformizer w _
-  q_order_coprime w hw :=
-    (Nat.Prime.coprime_iff_not_dvd hℓ).mpr (hP2 w (C.mem_badAll_of_mem_badPlacesOver hw))
+  q_order_coprime w hw t ht π hπ := by
+    have hw' := C.mem_badAll_of_mem_badPlacesOver hw
+    obtain rfl := TateParameter.tateJ_injective t (TI.tate w hw') (twelve_ne_zero w)
+      (ht.trans (TI.tateJ_eq w hw').symm)
+    change Nat.Coprime ℓ ((TI.tate w hw').toOrdered hπ).orderNat
+    rw [TateParameter.toOrdered_orderNat_eq _ hπ (TI.unif_isUniformizer w hw')]
+    exact (Nat.Prime.coprime_iff_not_dvd hℓ).mpr (hP2 w hw')
 
 end Construct
 
 end EllipticCurveData
 
-/-! ## The anabelian existence -/
-
-/-- **Existence of the anabelian part of initial Θ-data** (IUT I, Definition 3.1(d)–(f);
-*The Étale Theta Function*, Definitions 2.1–2.5; taxis #276, #279): for every admissible
-prime datum over global data whose once-punctured curve `X_F` admits the `F`-core
-`C_F = X_F/{±1}` ([CanLift], Proposition 2.7; taxis #10), there are orbicurve data `C̲_K`,
-`X̲_K`, `ε` and local theta data `V`. Proved for the linear-algebraic model of the
-anabelian interface in `Iut.Anabelian.Existence`. -/
-structure AnabelianExistence (AG : AnabelianGeometry.{u}) (TG : TemperedGeometry AG) :
-    Prop where
-  /-- The existence statement. -/
-  exists_data : ∀ (F : Type u) [Field F] [NumberField F] (E : WeierstrassCurve F)
-    [E.IsElliptic] (Fbar : Type u) [Field Fbar] [Algebra F Fbar] [IsAlgClosure F Fbar]
-    (VBad : Set (FinitePlace ↥(fieldOfModuli F E))) (P : AdmissiblePrimeData F E Fbar VBad)
-    [NumberField ↥P.torsionField] (TF : TateFamily E P.torsionField P.ℓ VBad),
-    IsInitialThetaGlobalData F E Fbar VBad →
-    HasCoreUniversally AG F E →
-    ∃ O : OrbicurveData AG F E Fbar VBad P,
-      Nonempty (LocalThetaData AG TG F E Fbar VBad P O)
-
 namespace EllipticCurveData
 
-variable {AG : AnabelianGeometry.{u}} {TG : TemperedGeometry AG}
 variable (C : EllipticCurveData.{u}) (CA : C.CurveArithmetic) (TI : C.TateInputs) {ℓ : ℕ}
   (hℓ : ℓ.Prime) (h7 : 7 ≤ ℓ) (R : C.ModEllRepData ℓ)
   (hsl : ∀ A : Matrix.SpecialLinearGroup (Fin 2) (ZMod ℓ), A.toGL ∈ R.rep.range)
   (hP2 : ∀ w (hw : w ∈ C.badAll), ¬ ℓ ∣ TI.qOrder w hw)
   (hP5 : ∃ w ∈ C.badAll, residueChar w ≠ 2 ∧ residueChar w ≠ ℓ)
-  (anab : AnabelianExistence AG TG)
-  (hcore : OrbicurveDataSection.HasCoreUniversally AG C.F C.E)
+  (hcore : OrbicurveDataSection.HasCoreUniversally C.F C.E)
 
 include CA TI hℓ h7 R hsl hP2 in
 /-- **The Tate family of `E` over its ℓ-torsion field** (IUT I, Definition 3.1(f)): Tate's
@@ -322,39 +300,37 @@ noncomputable def tateFamily : TateFamily C.E R.torsionField ℓ (C.VBadOf ℓ) 
 
 /-- **The initial Θ-data attached to `(E/F, ℓ)`** (IUT I, Definition 3.1; (P7) in the
 proof of IUT IV, Corollary 2.2), with `V_mod^bad = VBadOf ℓ`. -/
-noncomputable def thetaData : InitialThetaData AG TG :=
-  letI := (C.primeData CA TI hℓ h7 R hsl hP2).numberField_torsionField
-  let h := anab.exists_data C.F C.E C.Fbar (C.VBadOf ℓ) (C.primeData CA TI hℓ h7 R hsl hP2)
-    (C.tateFamily CA TI hℓ h7 R hsl hP2) (C.globalData CA hP5) hcore
+noncomputable def thetaData : InitialThetaData.{u} :=
   { F := C.F
     Fbar := C.Fbar
     E := C.E
     VBad := C.VBadOf ℓ
     global := C.globalData CA hP5
     prime := C.primeData CA TI hℓ h7 R hsl hP2
-    tate := C.tateFamily CA TI hℓ h7 R hsl hP2
-    orb := h.choose
-    localData := h.choose_spec.some }
+    orb := (C.primeData CA TI hℓ h7 R hsl hP2).orbicurveData hcore
+    localData := (C.primeData CA TI hℓ h7 R hsl hP2).localThetaData
+      (C.tateFamily CA TI hℓ h7 R hsl hP2) hcore }
 
-/-- The `q`-pilot inputs of the constructed Θ-data: the bad locus is finite and residue
-degrees are positive. -/
-theorem qPilotInputs : QPilotInputs (C.thetaData CA TI hℓ h7 R hsl hP2 hP5 anab hcore) where
-  bad_finite := CA.badAll_finite.subset fun _ hw => C.mem_badAll_of_mem_badPlacesOver hw
-  inertDeg_pos := CA.inertDeg_pos
+/-- The derived order `ord_w(q_w)` of the constructed Θ-data is the order of the Tate input
+(uniqueness of the Tate parameter with given `j`-invariant, independence of the uniformizer). -/
+theorem thetaData_qOrder (w : FinitePlace C.F) (hw : w ∈ badPlacesOver C.F C.E (C.VBadOf ℓ)) :
+    (C.thetaData CA TI hℓ h7 R hsl hP2 hP5 hcore).qOrder w hw =
+      TI.qOrder w (C.mem_badAll_of_mem_badPlacesOver hw) :=
+  ((C.thetaData CA TI hℓ h7 R hsl hP2 hP5 hcore).orderNat_eq_qOrder hw
+    (TI.tateJ_eq w _) (TI.unif_isUniformizer w _)).symm
 
 open scoped Classical in
 /-- **`log(q)` of the constructed Θ-data is the part of `log(q_∀)` away from `2` and
 `ℓ`.** -/
-theorem logQ_eq (LT : LocalTheory.{u, v} (C.thetaData CA TI hℓ h7 R hsl hP2 hP5 anab hcore).Kt)
-    (TL : ThetaLocalData (C.thetaData CA TI hℓ h7 R hsl hP2 hP5 anab hcore) LT) :
-    (concreteVariantData.{u, v} (C.thetaData CA TI hℓ h7 R hsl hP2 hP5 anab hcore) LT TL
-      (C.qPilotInputs CA TI hℓ h7 R hsl hP2 hP5 anab hcore)).qPilot.logQ =
+theorem logQ_eq :
+    (concreteVariantData.{u} (C.thetaData CA TI hℓ h7 R hsl hP2 hP5 hcore)).qPilot.logQ =
       (C.localHeightData CA TI).heightOther 2 ℓ := by
   have hfin : (badPlacesOver C.F C.E (C.VBadOf ℓ)).Finite :=
     CA.badAll_finite.subset fun _ hw => C.mem_badAll_of_mem_badPlacesOver hw
   change ∑ w ∈ hfin.toFinset.attach,
       ((inertDeg C.F w.1 : ℝ) / Module.finrank ℚ C.F) *
-        ((TI.qOrder w.1 (C.mem_badAll_of_mem_badPlacesOver (hfin.mem_toFinset.mp w.2)) : ℕ) : ℝ) *
+        (((C.thetaData CA TI hℓ h7 R hsl hP2 hP5 hcore).qOrder w.1 (hfin.mem_toFinset.mp w.2) :
+          ℕ) : ℝ) *
         Real.log (residueChar w.1) =
     (∑ w ∈ CA.badAll_finite.toFinset.filter (fun w => residueChar w ≠ 2 ∧ residueChar w ≠ ℓ),
       (((if h : w ∈ C.badAll then TI.qOrder w h else 0 : ℕ) : ℝ) * (inertDeg C.F w : ℝ) *
@@ -368,7 +344,8 @@ theorem logQ_eq (LT : LocalTheory.{u, v} (C.thetaData CA TI hℓ h7 R hsl hP2 hP
   refine (Finset.sum_congr rfl (g := fun w => ((inertDeg C.F w.1 : ℝ) / Module.finrank ℚ C.F) *
       ((if h : w.1 ∈ C.badAll then TI.qOrder w.1 h else 0 : ℕ) : ℝ) *
       Real.log (residueChar w.1)) fun w _ => ?_).trans ?_
-  · rw [dif_pos (C.mem_badAll_of_mem_badPlacesOver (hfin.mem_toFinset.mp w.2))]
+  · rw [dif_pos (C.mem_badAll_of_mem_badPlacesOver (hfin.mem_toFinset.mp w.2)),
+      thetaData_qOrder]
   · rw [Finset.sum_attach _ (fun w => ((inertDeg C.F w : ℝ) / Module.finrank ℚ C.F) *
       ((if h : w ∈ C.badAll then TI.qOrder w h else 0 : ℕ) : ℝ) * Real.log (residueChar w)),
       hfinset]
@@ -379,7 +356,7 @@ end EllipticCurveData
 
 /-! ## The inputs of Corollary 2.2 in terms of curves -/
 
-variable (T : Genl.HeightTheory) (AG : AnabelianGeometry.{u})
+variable (T : Genl.HeightTheory)
 
 /-- **The inputs of IUT IV, Corollary 2.2 in terms of the curves of the points**: to each
 point `x` of `K_V ∩ U_X(ℚ̄)^{≤d}` is attached an elliptic curve `E_x` over the number
@@ -444,7 +421,7 @@ structure CurveInputs (K : T.CBS) (d : ℕ) where
   degree have a once-punctured elliptic curve `X_x` that fails to have the `F_x`-core
   `C_x = X_x/{±1}`. -/
   excCore_finite : {x | ∃ hx : x ∈ T.cbsSet K ∩ T.ptLE T.tripod d,
-    ¬ OrbicurveDataSection.HasCoreUniversally AG (curve x hx).F (curve x hx).E}.Finite
+    ¬ OrbicurveDataSection.HasCoreUniversally (curve x hx).F (curve x hx).E}.Finite
   /-- `log-diff_X(x)` is the normalized degree of the different of `F_tpd`. -/
   logDiff_eq : ∀ x hx,
     T.logDiff T.tripod x = logDifferentDeg ↥(tripodalFieldOf (curve x hx).F (curve x hx).E)
@@ -459,16 +436,16 @@ structure CurveInputs (K : T.CBS) (d : ℕ) where
       logConductorDegOf (curve x hx).F (curve x hx).E ((curve x hx).VBadOf ℓ) +
         Real.log (2 * ℓ)
 
-variable {T AG}
+variable {T}
 
 namespace CurveInputs
 
-variable {K : T.CBS} {d : ℕ} (CI : CurveInputs.{u} T AG K d)
+variable {K : T.CBS} {d : ℕ} (CI : CurveInputs.{u} T K d)
 
 /-- The points whose once-punctured elliptic curve fails to have an `F`-core. -/
 def excCore : Set (T.Pt T.tripod) :=
   {x | ∃ hx : x ∈ T.cbsSet K ∩ T.ptLE T.tripod d,
-    ¬ OrbicurveDataSection.HasCoreUniversally AG (CI.curve x hx).F (CI.curve x hx).E}
+    ¬ OrbicurveDataSection.HasCoreUniversally (CI.curve x hx).F (CI.curve x hx).E}
 
 /-- The inputs of Corollary 2.2 derived from the curves. -/
 noncomputable def toCorollary22Inputs : Corollary22Inputs T K d where
@@ -486,63 +463,10 @@ noncomputable def toCorollary22Inputs : Corollary22Inputs T K d where
   cyclic_bound := CI.cyclic_bound
   SL2Image x ℓ := ∀ hx (hℓ : ℓ.Prime), ∀ A : Matrix.SpecialLinearGroup (Fin 2) (ZMod ℓ),
     A.toGL ∈ (CI.modRep x hx ℓ hℓ).rep.range
-  sl2_of x hx ℓ hp h5 hP2 hcyc hP5 _ hp' := CI.sl2_of x hx ℓ hp' h5 hP2 hcyc hP5
+  sl2_of x hx ℓ _ h5 hP2 hcyc hP5 _ hp' := CI.sl2_of x hx ℓ hp' h5 hP2 hcyc hP5
   excCore := CI.excCore
   excCore_finite := CI.excCore_finite.subset Set.inter_subset_left
 
-variable {TG : TemperedGeometry AG}
-
-open scoped Classical in
-/-- **Existence of suitable initial Θ-data** ((P7) in the proof of IUT IV, Corollary 2.2)
-from the curves of the points, the anabelian existence, and the universal providers of
-the local theory, the local theta data and the tower arithmetic. -/
-theorem concreteThetaDataExistence (anab : AnabelianExistence AG TG)
-    (LTp : ∀ D : InitialThetaData AG TG, LocalTheory.{u, v} D.Kt)
-    (TLp : ∀ (D : InitialThetaData AG TG) (LT : LocalTheory.{u, v} D.Kt), ThetaLocalData D LT)
-    (TAp : ∀ (D : InitialThetaData AG TG) (LT : LocalTheory.{u, v} D.Kt)
-      (TL : ThetaLocalData D LT), TowerArithmetic D LT TL) :
-    ConcreteThetaDataExistence.{u, v} (AG := AG) (TG := TG) CI.toCorollary22Inputs := by
-  intro x hx hxe ℓ hℓ h7 hP2 hP3 hP5 hsl
-  have hcore : OrbicurveDataSection.HasCoreUniversally AG (CI.curve x hx).F (CI.curve x hx).E := by
-    by_contra h
-    exact hxe ⟨hx, h⟩
-  have hP2' : ∀ w (hw : w ∈ (CI.curve x hx).badAll), ¬ ℓ ∣ (CI.tate x hx).qOrder w hw := by
-    intro w hw
-    have := hP2 w ((CI.arith x hx).badAll_finite.mem_toFinset.mpr hw)
-    change ¬ ℓ ∣ (if h : w ∈ (CI.curve x hx).badAll then (CI.tate x hx).qOrder w h else 0)
-      at this
-    rwa [dif_pos hw] at this
-  have hP5' : ∃ w ∈ (CI.curve x hx).badAll, residueChar w ≠ 2 ∧ residueChar w ≠ ℓ := by
-    obtain ⟨w, hw, h⟩ := hP5
-    exact ⟨w, (CI.arith x hx).badAll_finite.mem_toFinset.mp hw, h⟩
-  let D := (CI.curve x hx).thetaData (CI.arith x hx) (CI.tate x hx) hℓ h7 (CI.modRep x hx ℓ hℓ)
-    (hsl hx hℓ) hP2' hP5' anab hcore
-  refine ⟨D, LTp D, TLp D (LTp D),
-    (CI.curve x hx).qPilotInputs (CI.arith x hx) (CI.tate x hx) hℓ h7 (CI.modRep x hx ℓ hℓ)
-      (hsl hx hℓ) hP2' hP5' anab hcore,
-    TAp _ _ _, rfl, CI.dmod_le x hx, ?_, CI.logDiff_eq x hx, CI.logCond_ge x hx ℓ hℓ h7,
-    CI.logCond_le x hx ℓ hℓ h7⟩
-  exact (CI.curve x hx).logQ_eq (CI.arith x hx) (CI.tate x hx) hℓ h7 (CI.modRep x hx ℓ hℓ)
-    (hsl hx hℓ) hP2' hP5' anab hcore _ _
-
 end CurveInputs
-
-/-- **The Corollary 3.12 variant for the concrete data bundles implies ABC**, from the
-curve inputs of Corollary 2.2, the anabelian existence, the universal providers, and the
-analytic inputs. -/
-theorem cor312Variant_implies_abc_curves {AG : AnabelianGeometry.{u}} {TG : TemperedGeometry AG}
-    (A : T.ProofPackage) (CI : ∀ (K : T.CBS) (d : ℕ), CurveInputs.{u} T AG K d)
-    (anab : AnabelianExistence AG TG)
-    (LTp : ∀ D : InitialThetaData AG TG, LocalTheory.{u, v} D.Kt)
-    (TLp : ∀ (D : InitialThetaData AG TG) (LT : LocalTheory.{u, v} D.Kt), ThetaLocalData D LT)
-    (TAp : ∀ (D : InitialThetaData AG TG) (LT : LocalTheory.{u, v} D.Kt)
-      (TL : ThetaLocalData D LT), TowerArithmetic D LT TL)
-    (cheb : ChebyshevBound) (pnt : PrimeCountingBound)
-    (h312 : ∀ (D : InitialThetaData AG TG) (LT : LocalTheory.{u, v} D.Kt)
-      (TL : ThetaLocalData D LT) (QI : QPilotInputs D),
-      Corollary312Variant (concreteVariantData.{u, v} D LT TL QI)) :
-    ABC T :=
-  cor312Variant_implies_abc_concrete A (fun K d => (CI K d).toCorollary22Inputs)
-    (fun K d => (CI K d).concreteThetaDataExistence anab LTp TLp TAp) cheb pnt h312
 
 end Iut

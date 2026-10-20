@@ -1,18 +1,20 @@
 /-
-Copyright (c) 2026 The iut contributors. All rights reserved.
+Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: The iut contributors
+Authors: LANA Project
 -/
-import Iut.Cor312.ThetaData.Orbicurve
 import Iut.Cor312.ThetaData.PointMap
+import Mathlib.Algebra.Module.Torsion.Basic
 
 /-!
-# The linear-algebraic model of the anabelian interface (taxis #276)
+# The model orbicurves (taxis #276)
 
-This module constructs the **model orbicurves** behind a term of `Iut.AnabelianGeometry` —
-the interface behind the initial Θ-data of IUT I, Definition 3.1 — together with a
-residual interface for their fundamental groups. The term itself is assembled in
-`Iut.Anabelian.Geometry`.
+This module constructs the **model orbicurves** `Iut.Anabelian.Orbicurve` on which the initial
+Θ-data of IUT I, Definition 3.1 are stated (`Iut.OrbicurveData`, `Iut.LocalThetaData`), with
+their covers, cusps, base change and type predicates. Their genuine étale fundamental groups,
+the open immersions induced by covers and the genuine `k`-cores are in
+`Iut.Anabelian.Tempered` and `Iut.Anabelian.GenuineEtale`; the tempered fundamental groups are
+in `Iut.Anabelian.Tempered`.
 
 ## The model
 
@@ -38,17 +40,12 @@ records exactly this data: `(E, ℓ, M, ±)`. Then
 * the type `(1, ℤ/ℓℤ)^±` over a valued field, the theta-root models and the canonical
   graph cusp are defined in `Iut.Anabelian.Local` from minimal Weierstrass models.
 
-## The residual interface
+## Fundamental groups and cores
 
-Étale fundamental groups of the model orbicurves, the open immersions attached to
-covers, and the notion of `k`-core (with its stability property: orbicurves related
-by a finite étale cover have the same cores) are the content of `Iut.Anabelian.EtalePi1Theory`, an explicit residual interface (taxis
-#276, #7, #10): the model only records the shapes on which these are evaluated. The
-interface also records [CanLift], Proposition 2.7 — the once-punctured elliptic curve
-`E ∖ {0}` has the `k`-core `(E ∖ {0})/{±1}` unless `j(E)` is one of finitely many
-exceptional values (`excJ`, `hasCore_oncePunctured`) — which is what the tripod strand
-(`Iut.Tripod.coreFiniteness`) consumes. Every other field of `Iut.AnabelianGeometry` is
-constructed.
+The model only records the shapes on which the fundamental groups are evaluated: the genuine
+étale fundamental group of `(E, ℓ, M, ±)` is `Orbicurve.genuinePi1`, a cover induces the open
+immersion `genuinePi1Cover`, `k`-cores are `genuineHasCore` ([CanLift], §2), and [CanLift],
+Proposition 2.7 is `genuineHasCore_oncePunctured` with `Iut.Anabelian.canLift27`.
 -/
 
 namespace Iut.Anabelian
@@ -56,12 +53,12 @@ namespace Iut.Anabelian
 universe u
 
 open WeierstrassCurve
-open scoped Classical
 
 noncomputable section
 
 /-! ## Model orbicurves -/
 
+open scoped Classical in
 /-- **A model orbicurve** over `k`: the data `(E, ℓ, M, ±)` of an elliptic curve `E/k`, a
 level `ℓ`, a subgroup `M ⊆ E(k)[ℓ]` and a `±`-flag, standing for the orbicurve
 `(E/M) ∖ (E[ℓ]/M)` (with `ℓ = 1`, `M = 0`: `X = E ∖ {0}` itself), or its quotient by
@@ -84,50 +81,65 @@ attribute [instance] isElliptic
 
 variable {k K L : Type u} [Field k] [Field K] [Field L]
 
+open scoped Classical in
 /-- The `ℓ`-torsion of `E(k)`. -/
 abbrev torsion (X : Orbicurve k) : AddSubgroup X.E.toAffine.Point :=
   AddSubgroup.torsionBy X.E.toAffine.Point X.level
 
+open scoped Classical in
 /-- **The rank-one quotient** `Q = E(k)[ℓ]/M` (IUT I, Definition 3.1(f)); the set of
 rational cusps of `(E/M) ∖ (E[ℓ]/M)`. -/
 abbrev Q (X : Orbicurve k) : Type u := ↥X.torsion ⧸ X.M.addSubgroupOf X.torsion
 
+open scoped Classical in
 /-- The class of a torsion point in the rank-one quotient. -/
 abbrev toQ (X : Orbicurve k) : ↥X.torsion →+ X.Q :=
   QuotientAddGroup.mk' (X.M.addSubgroupOf X.torsion)
 
+open scoped Classical in
 /-- The relation identifying `q` with `-q` when the `±`-flag is set. -/
 def cuspRel (X : Orbicurve k) (a b : X.Q) : Prop := a = b ∨ (X.pm = true ∧ a = -b)
 
+open scoped Classical in
 /-- **The cusps** of a model orbicurve: the rank-one quotient, modulo `±` when the flag is
 set. -/
 def Cusp (X : Orbicurve k) : Type u := Quot X.cuspRel
 
+open scoped Classical in
 /-- The cusp of an element of the rank-one quotient (IUT I, Definition 3.1(f)). -/
 def cuspOf (X : Orbicurve k) (q : X.Q) : X.Cusp := Quot.mk _ q
 
+open scoped Classical in
 lemma cuspOf_neg (X : Orbicurve k) (hpm : X.pm = true) (q : X.Q) :
     X.cuspOf (-q) = X.cuspOf q :=
   Quot.sound (Or.inr ⟨hpm, rfl⟩)
 
+open scoped Classical in
 /-- The once-punctured elliptic curve `X = E ∖ {0}`: level `1`, `M = 0`. -/
 def oncePunctured (E : WeierstrassCurve k) [E.IsElliptic] : Orbicurve k :=
   ⟨E, 1, ⊥, false⟩
 
+open scoped Classical in
 /-- The quotient by `{±1}`. -/
 def pmQuotient (X : Orbicurve k) : Orbicurve k := { X with pm := true }
 
+open scoped Classical in
 /-- **Base change** along a field embedding: `E`, `M` and the level are transported. -/
 noncomputable def baseChange (f : k →+* K) (X : Orbicurve k) : Orbicurve K :=
   ⟨X.E.map f, X.level, X.M.map (pointMap X.E f), X.pm⟩
 
+open scoped Classical in
 lemma baseChange_E (f : k →+* K) (X : Orbicurve k) : (X.baseChange f).E = X.E.map f := rfl
+open scoped Classical in
 lemma baseChange_level (f : k →+* K) (X : Orbicurve k) :
     (X.baseChange f).level = X.level := rfl
+open scoped Classical in
 lemma baseChange_M (f : k →+* K) (X : Orbicurve k) :
     (X.baseChange f).M = X.M.map (pointMap X.E f) := rfl
+open scoped Classical in
 lemma baseChange_pm (f : k →+* K) (X : Orbicurve k) : (X.baseChange f).pm = X.pm := rfl
 
+open scoped Classical in
 /-- The base change of `E ∖ {0}` is `E_K ∖ {0}`. -/
 lemma baseChange_oncePunctured (f : k →+* K) (E : WeierstrassCurve k) [E.IsElliptic] :
     (oncePunctured E).baseChange f = oncePunctured (E.map f) := by
@@ -135,10 +147,12 @@ lemma baseChange_oncePunctured (f : k →+* K) (E : WeierstrassCurve k) [E.IsEll
   congr 1
   exact AddSubgroup.map_bot _
 
+open scoped Classical in
 /-- Base change commutes with the `±`-quotient. -/
 lemma baseChange_pmQuotient (f : k →+* K) (X : Orbicurve k) :
     (pmQuotient X).baseChange f = pmQuotient (X.baseChange f) := rfl
 
+open scoped Classical in
 /-- Torsion points map to torsion points. -/
 lemma pointMap_mem_torsion (f : k →+* K) (X : Orbicurve k) {P : X.E.toAffine.Point}
     (hP : P ∈ X.torsion) :
@@ -146,16 +160,19 @@ lemma pointMap_mem_torsion (f : k →+* K) (X : Orbicurve k) {P : X.E.toAffine.P
   rw [AddSubgroup.torsionBy.nsmul_iff] at hP ⊢
   rw [← map_nsmul, hP, map_zero]
 
+open scoped Classical in
 /-- The map on torsion induced by base change. -/
 def mapTorsion (f : k →+* K) (X : Orbicurve k) :
     ↥X.torsion →+ ↥(X.baseChange f).torsion :=
   ((pointMap X.E f).restrict X.torsion).codRestrict _ fun P => by
     exact X.pointMap_mem_torsion f P.2
 
+open scoped Classical in
 @[simp] lemma coe_mapTorsion (f : k →+* K) (X : Orbicurve k) (P : ↥X.torsion) :
     ((X.mapTorsion f P : ↥(X.baseChange f).torsion) : (X.baseChange f).E.toAffine.Point) =
       pointMap X.E f P := rfl
 
+open scoped Classical in
 /-- The map on rank-one quotients induced by base change. -/
 def mapQ (f : k →+* K) (X : Orbicurve k) : X.Q →+ (X.baseChange f).Q :=
   QuotientAddGroup.map _ _ (X.mapTorsion f) (by
@@ -164,9 +181,11 @@ def mapQ (f : k →+* K) (X : Orbicurve k) : X.Q →+ (X.baseChange f).Q :=
     rw [AddSubgroup.mem_addSubgroupOf] at hP
     exact AddSubgroup.mem_map_of_mem _ hP)
 
+open scoped Classical in
 lemma mapQ_toQ (f : k →+* K) (X : Orbicurve k) (P : ↥X.torsion) :
     X.mapQ f (X.toQ P) = (X.baseChange f).toQ (X.mapTorsion f P) := rfl
 
+open scoped Classical in
 /-- The map on cusps induced by base change. -/
 def cuspBaseChange (f : k →+* K) (X : Orbicurve k) :
     X.Cusp → (X.baseChange f).Cusp :=
@@ -175,18 +194,22 @@ def cuspBaseChange (f : k →+* K) (X : Orbicurve k) :
     · exact Or.inl (congrArg _ h)
     · exact Or.inr ⟨hpm, by rw [h, map_neg]⟩)
 
+open scoped Classical in
 lemma cuspBaseChange_cuspOf (f : k →+* K) (X : Orbicurve k) (q : X.Q) :
     X.cuspBaseChange f (X.cuspOf q) = (X.baseChange f).cuspOf (X.mapQ f q) := rfl
 
 /-! ### Covers -/
 
+open scoped Classical in
 /-- Transport of a subgroup of points along an equality of curves. -/
 def transportM {E E' : WeierstrassCurve k} (h : E = E')
     (M : AddSubgroup E.toAffine.Point) : AddSubgroup E'.toAffine.Point := h ▸ M
 
+open scoped Classical in
 @[simp] lemma transportM_rfl {E : WeierstrassCurve k} (M : AddSubgroup E.toAffine.Point) :
     transportM rfl M = M := rfl
 
+open scoped Classical in
 /-- **A cover** `(E, ℓ, M, ε) → (E, ℓ', M', ε')` of model orbicurves: the map
 `(E/M) ∖ (E[ℓ]/M) → (E/M') ∖ (E[ℓ']/M')` induced by `[n]`, where `ℓ = n·ℓ'`, which
 exists when `[n](M) ⊆ M'` and the `±`-flags are compatible. -/
@@ -205,6 +228,7 @@ structure Cover (X Y : Orbicurve k) : Type u where
   /-- The `±`-flags are compatible. -/
   pm_le : X.pm = true → Y.pm = true
 
+open scoped Classical in
 /-- Transport along equalities of curves: the composite of two level maps. -/
 lemma transport_comp {E E' E'' : WeierstrassCurve k} (h : E = E') (h' : E' = E'')
     (n n' : ℕ) {M : AddSubgroup E.toAffine.Point} {M' : AddSubgroup E'.toAffine.Point}
@@ -217,6 +241,7 @@ lemma transport_comp {E E' E'' : WeierstrassCurve k} (h : E = E') (h' : E' = E''
   rw [mul_comm, mul_smul]
   exact hM' _ (hM P hP)
 
+open scoped Classical in
 /-- Composition of covers. -/
 def Cover.comp {X Y Z : Orbicurve k} (f : Cover X Y) (g : Cover Y Z) : Cover X Z where
   E_eq := f.E_eq.trans g.E_eq
@@ -226,6 +251,7 @@ def Cover.comp {X Y Z : Orbicurve k} (f : Cover X Y) (g : Cover Y Z) : Cover X Z
   M_le := transport_comp f.E_eq g.E_eq f.n g.n f.M_le g.M_le
   pm_le := fun h => g.pm_le (f.pm_le h)
 
+open scoped Classical in
 /-- Transport along equalities of curves: base change of the level map. -/
 lemma transport_baseChange (f : k →+* K) {E E' : WeierstrassCurve k} (h : E = E') (n : ℕ)
     {M : AddSubgroup E.toAffine.Point} {M' : AddSubgroup E'.toAffine.Point}
@@ -234,10 +260,11 @@ lemma transport_baseChange (f : k →+* K) {E E' : WeierstrassCurve k} (h : E = 
       n • P ∈ transportM (congrArg (WeierstrassCurve.map · f) h).symm (M'.map (pointMap E' f)) := by
   subst h
   rintro _ ⟨P, hP, rfl⟩
-  show n • pointMap E f P ∈ M'.map (pointMap E f)
+  change n • pointMap E f P ∈ M'.map (pointMap E f)
   rw [← map_nsmul]
   exact AddSubgroup.mem_map_of_mem _ (hM P hP)
 
+open scoped Classical in
 /-- Base change of a cover. -/
 def Cover.baseChange (f : k →+* K) {X Y : Orbicurve k} (c : Cover X Y) :
     Cover (X.baseChange f) (Y.baseChange f) where
@@ -248,6 +275,7 @@ def Cover.baseChange (f : k →+* K) {X Y : Orbicurve k} (c : Cover X Y) :
   M_le := transport_baseChange f c.E_eq c.n c.M_le
   pm_le := c.pm_le
 
+open scoped Classical in
 /-- **The cartesian squares recognized by the model**: the `±`-quotient squares
 `A = X_M → B = X_{M'}`, `C = X_M/± → D = X_{M'}/±` (IUT I, Definition 3.1(d), (e): the
 diagram `X̲ → X`, `X̲ → C̲`, `X → C`, `C̲ → C` and its base changes). -/
@@ -259,12 +287,14 @@ def IsCartesianSquare {A B C D : Orbicurve k} (_f : Cover A B) (g : Cover B D)
 
 /-! ### Orbicurve types -/
 
+open scoped Classical in
 /-- **Type `(1, ℓ-tors)`** (*Étale Theta*, Definition 2.1): level a prime `ℓ`, no `±`,
 `E(k)[ℓ]` of order `ℓ²` and `M ⊆ E(k)[ℓ]` of order `ℓ`. -/
 def IsTypeOneEllTors (ℓ : ℕ) (X : Orbicurve k) : Prop :=
   ℓ.Prime ∧ X.level = ℓ ∧ X.pm = false ∧ X.M ≤ X.torsion ∧ Nat.card X.M = ℓ ∧
     Nat.card X.torsion = ℓ ^ 2
 
+open scoped Classical in
 /-- **Type `(1, ℓ-tors)^±`** (*Étale Theta*, Definition 2.1): as `IsTypeOneEllTors`, with
 the `±`. -/
 def IsTypeOneEllTorsPM (ℓ : ℕ) (X : Orbicurve k) : Prop :=
@@ -274,44 +304,5 @@ def IsTypeOneEllTorsPM (ℓ : ℕ) (X : Orbicurve k) : Prop :=
 end Orbicurve
 
 end
-
-/-! ## The residual interface: étale fundamental groups -/
-
-/-- **Étale fundamental groups of the model orbicurves** (residual interface of taxis #276,
-#7, #10): the profinite étale fundamental group of each model orbicurve, the open
-immersions induced by covers, the `k`-core relation with its stability property (a
-finite étale cover of `X` has the same core as `X`), and the content of [CanLift], Proposition 2.7: the once-punctured
-elliptic curve has the core `X/{±1}` unless its `j`-invariant is one of the finitely many
-exceptional values `excJ`. (An earlier version also required cores to be compatible with
-base change; the existence of Θ-data never needs it: the core over the `ℓ`-torsion field is
-obtained from [CanLift], Proposition 2.7 over that field, see
-`Iut.OrbicurveDataSection.HasCoreUniversally`.) -/
-structure EtalePi1Theory : Type (u + 1) where
-  /-- The arithmetic étale fundamental group (basepoint suppressed). -/
-  pi1 : {k : Type u} → [Field k] → Orbicurve k → ProfiniteGrp.{u}
-  /-- The homomorphism induced by a cover. -/
-  pi1Cover : {k : Type u} → [Field k] → {X Y : Orbicurve k} → Orbicurve.Cover X Y →
-    (pi1 X →* pi1 Y)
-  /-- The induced homomorphisms are continuous. -/
-  pi1Cover_continuous : ∀ {k : Type u} [Field k] {X Y : Orbicurve k}
-    (f : Orbicurve.Cover X Y), Continuous (pi1Cover f)
-  /-- The induced homomorphisms are open immersions. -/
-  pi1Cover_isOpenEmbedding : ∀ {k : Type u} [Field k] {X Y : Orbicurve k}
-    (f : Orbicurve.Cover X Y), Topology.IsOpenEmbedding (pi1Cover f)
-  /-- `C` is the `k`-core of `X`. -/
-  HasCore : {k : Type u} → [Field k] → Orbicurve k → Orbicurve k → Prop
-  /-- Orbicurves related by a finite étale cover have the same cores. -/
-  hasCore_iff_of_cover : ∀ {k : Type u} [Field k] [CharZero k] {X Y C : Orbicurve k},
-    Orbicurve.Cover X Y → (HasCore X C ↔ HasCore Y C)
-  /-- **The exceptional `j`-invariants** of [CanLift], Proposition 2.7: the finitely many
-  values of `j` (four of them) for which the once-punctured elliptic curve fails to have
-  the core `X/{±1}`. -/
-  excJ : Finset ℚ
-  /-- **[CanLift], Proposition 2.7**: the once-punctured elliptic curve `X = E ∖ {0}` has
-  the `k`-core `C = X/{±1}` unless `j(E)` is one of the finitely many exceptional values
-  `excJ`. Part of what is postulated of the actual fundamental groups. -/
-  hasCore_oncePunctured : ∀ {k : Type u} [Field k] [CharZero k] (E : WeierstrassCurve k) [E.IsElliptic],
-    (∀ c ∈ excJ, E.j ≠ (c : k)) →
-      HasCore (Orbicurve.oncePunctured E) (Orbicurve.pmQuotient (Orbicurve.oncePunctured E))
 
 end Iut.Anabelian

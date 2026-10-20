@@ -1,9 +1,11 @@
 /-
-Copyright (c) 2026 The iut contributors. All rights reserved.
+Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: The iut contributors
+Authors: LANA Project
 -/
-import Iut.Concrete.ThetaRegion
+import Iut.Concrete.Container
+import Iut.Cor312.ThetaData.Basic
+import Iut.Cor312.ThetaData.TwoTorsion
 import Iut.Concrete.ThetaLocalConstruct.Ordp
 import Iut.Concrete.ThetaLocalConstruct.Roots
 import Iut.Concrete.ThetaLocalConstruct.TateCompat
@@ -13,9 +15,11 @@ import Iut.Cor312.ThetaData.SqrtAtBadPlace
 /-!
 # Construction of the local theta data
 
-The data `Iut.ThetaLocalData D LT` of `Iut.Concrete.ThetaRegion` (the `2ℓ`-th roots
-`q_v = q^{1/2ℓ}` of the Tate parameters at the bad places of the `ℓ`-torsion field `K`, with
-the comparison maps `F_w → K_v`) are constructed here from the initial Θ-data `D`:
+The local theta data of initial Θ-data `D` (IUT I, Example 3.2(iv)) — the `2ℓ`-th roots
+`q_v = q^{1/2ℓ}` of the Tate parameters at the bad places of the `ℓ`-torsion field `K`
+(`InitialThetaData.qroot`), the comparison maps `F_w → K_v` (`InitialThetaData.embedF`) and the
+bad residue characteristics (`InitialThetaData.badChars`) — are constructed here from `D` alone,
+with their properties as theorems:
 
 * the comparison map `F_w → K_v` is `Iut.embedCompletion` (the inclusion `F → K` raises the
   `w`-adic valuation to the power `e(v/w)`, hence is uniformly continuous);
@@ -24,22 +28,23 @@ the comparison maps `F_w → K_v`) are constructed here from the initial Θ-data
   (`Iut.TateStructure.t_q_eq_embedCompletion`, from the uniqueness of the Tate parameter
   with given `j`-invariant), and `q_w` has a `2ℓ`-th root in `K_v` because `E(K_v)[ℓ]` has
   `ℓ²` elements (`E[ℓ] ⊆ E(K)`, `Iut.TateFamily.sq_le_card_torsion`) and `E(K_v)[2]` has `4`
-  elements (`E[2] ⊆ E(F)`, the hypothesis `htwo`; `Iut.TateStructure.exists_pow_eq_q`);
+  elements (`E[2] ⊆ E(F)`, `InitialThetaData.twoTorsionRational`;
+  `Iut.TateStructure.exists_pow_eq_q`);
 * `ord_p(q_v) = ord_w(q_w)/(2ℓ·e_w)` from the invariance of `ord_p` under the comparison map
   (`Iut.ordp_embedCompletion`) and `ord_p(q_w) = ord_w(q_w)/e_w` (`Iut.ordp_tateParameter`);
 * the base-change invariance of the `q`-degree from the fundamental identity
   `∑_{v ∣ w} e_v f_v = [K : F]·e_w f_w` (`Iut.sum_localDeg_liesOver`).
 
-The hypotheses on `D` beyond its fields are the `q`-pilot inputs `QI : QPilotInputs D` (the
-finiteness of the bad locus) and the rationality of the `2`-torsion over `F` in the form
-`htwo : 2 * 2 ≤ Nat.card (E(F)[2])` (a consequence of `SixTorsionRational`, i.e. of IUT I,
-Definition 3.1(b), together with `|E(F̄)[2]| = 4`).
+The two arithmetic facts used beyond the fields of `D` are theorems about every `D`: the
+finiteness of the bad locus (`InitialThetaData.bad_finite`, from the multiplicative reduction
+at the places over `V_mod^bad`, IUT I, Definition 3.1(b)) and the rationality of the
+`2`-torsion over `F` (`InitialThetaData.twoTorsionRational`, from `SixTorsionRational`, IUT I,
+Definition 3.1(b), and `|E(F̄)[2]| = 4`, `Iut.four_le_card_torsionBy_two`).
 -/
 
 namespace Iut
 
 open NumberField WeierstrassCurve Iut.Anabelian TateCurvesTheta
-open scoped Classical
 
 universe u v
 
@@ -51,6 +56,7 @@ section Under
 
 variable {k K : Type*} [Field k] [NumberField k] [Field K] [NumberField K] [Algebra k K]
 
+open scoped Classical in
 /-- The place of `k` below a place of `K` over `w` is `w`. -/
 lemma eq_placeUnder_of_liesOver {v : FinitePlace K} {w : FinitePlace k}
     (hvw : FinitePlace.LiesOver v w) : w = placeUnder v := by
@@ -70,10 +76,12 @@ variable {Fbar : Type u} [Field Fbar] [Algebra F Fbar]
 variable (K : IntermediateField F Fbar) [NumberField ↥K]
 variable {VBad : Set (FinitePlace ↥(fieldOfModuli F E))}
 
+open scoped Classical in
 /-- The classical decidable equality on `K`, as used by the model orbicurves. -/
 local instance (priority := 1100) instDecidableEqIntermediateFieldTLC : DecidableEq ↥K :=
   fun a b => Classical.propDecidable (a = b)
 
+open scoped Classical in
 /-- A place of `K` over a place of `V(F)^bad` is a bad place of `K`. -/
 lemma isBadPlace_of_liesOver {v : FinitePlace ↥K} {w : FinitePlace F}
     (hvw : FinitePlace.LiesOver v w) (hw : w ∈ badPlacesOver F E VBad) :
@@ -81,6 +89,7 @@ lemma isBadPlace_of_liesOver {v : FinitePlace ↥K} {w : FinitePlace F}
   obtain ⟨u, hu, hwu⟩ := hw
   exact ⟨u, hu, FinitePlace.liesOver_trans hvw hwu⟩
 
+open scoped Classical in
 /-- A bad place of `K` lies over a place of `V(F)^bad`. -/
 lemma exists_liesOver_of_isBadPlace {v : FinitePlace ↥K} (hv : IsBadPlace E K VBad v) :
     ∃ w ∈ badPlacesOver F E VBad, FinitePlace.LiesOver v w := by
@@ -91,6 +100,7 @@ lemma exists_liesOver_of_isBadPlace {v : FinitePlace ↥K} (hv : IsBadPlace E K 
   rw [hvu.over, placeUnder_maximalIdeal, Ideal.under_def, Ideal.under_def, Ideal.comap_comap,
     ← IsScalarTower.algebraMap_eq]
 
+open scoped Classical in
 omit [E.IsElliptic] in
 /-- Four rational `2`-torsion points over `F` give four rational `2`-torsion points over
 `K_v`. -/
@@ -126,6 +136,8 @@ variable {VBad : Set (FinitePlace ↥(fieldOfModuli F E))}
 variable (P : AdmissiblePrimeData F E Fbar VBad) [NumberField ↥P.torsionField]
 variable (TF : TateFamily E P.torsionField P.ℓ VBad)
 
+open scoped Classical in
+omit [IsAlgClosure F Fbar] in
 /-- **Existence of the `2ℓ`-th root of the Tate parameter** at a bad place of `K`. -/
 theorem exists_qroot
     (htwo : 2 * 2 ≤ Nat.card ↥(AddSubgroup.torsionBy E.toAffine.Point ((2 : ℕ) : ℤ)))
@@ -143,6 +155,7 @@ section Sum
 
 variable {F K : Type*} [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K]
 
+open scoped Classical in
 /-- The weighted sum `∑_{v ∣ p} ([K_v : ℚ_p]/[K : ℚ])·o(v)` for a function `o` on the places
 of `K` which is `c(w)/e_w` at the places over `w ∈ B` and `0` at the places over no `w ∈ B`,
 equals `∑_{w ∈ B, w ∣ p} (f_w/[F : ℚ])·c(w)`. -/
@@ -225,157 +238,259 @@ end Sum
 
 section Data
 
-variable {AG : AnabelianGeometry.{u}} {TG : TemperedGeometry AG}
-variable (D : InitialThetaData AG TG) (LT : LocalTheory.{u, v} D.Kt)
+variable (D : InitialThetaData.{u})
 
+open scoped Classical in
 /-- The bad places of `K`: the places over `V_mod^bad`. -/
 abbrev IsBadK (v : FinitePlace D.Kt) : Prop := IsBadPlace D.E D.prime.torsionField D.VBad v
 
+open scoped Classical in
 /-- The hypothesis **`E[2] ⊆ E(F)`**, in the form used here: `E(F)[2]` has (at least) four
-elements. A consequence of `SixTorsionRational` (IUT I, Definition 3.1(b)). -/
+elements. A consequence of `SixTorsionRational` (IUT I, Definition 3.1(b);
+`InitialThetaData.twoTorsionRational`). -/
 abbrev TwoTorsionRational : Prop :=
   2 * 2 ≤ Nat.card ↥(AddSubgroup.torsionBy D.E.toAffine.Point ((2 : ℕ) : ℤ))
 
-variable (htwo : TwoTorsionRational D)
+open scoped Classical in
+/-- **`E[2] ⊆ E(F)`** for initial Θ-data, from the rationality of the `6`-torsion (IUT I,
+Definition 3.1(b)). -/
+theorem InitialThetaData.twoTorsionRational : TwoTorsionRational D :=
+  four_le_card_torsionBy_two D.E D.global.six_torsion_rational
 
+open scoped Classical in
+/-- **The bad locus `V(F)^bad` is finite**: `E` has multiplicative reduction at every place of
+`F` over `V_mod^bad` (IUT I, Definition 3.1(b)), where `v_w(j(E)) > 1`, and a nonzero `j(E)` has
+`w`-adic norm `1` at all but finitely many places (for `j(E) = 0` there is no such place). -/
+theorem InitialThetaData.bad_finite : (badPlacesOver D.F D.E D.VBad).Finite := by
+  have hmult : ∀ w ∈ badPlacesOver D.F D.E D.VBad, HasMultiplicativeReductionAt D.E w := by
+    rintro w ⟨v, hv, hwv⟩
+    exact D.global.bad_multiplicative v hv w hwv
+  by_cases hj : D.E.j = 0
+  · refine Set.Finite.subset (Set.finite_empty) fun w hw => ?_
+    have := one_lt_valuation_j_of_mult D.E w (hmult w hw)
+    rw [hj, map_zero] at this
+    exact absurd this (not_lt.2 zero_le_one)
+  refine (FinitePlace.hasFiniteMulSupport hj).subset fun w hw => ?_
+  rw [Function.mem_mulSupport, ← FinitePlace.norm_embedding_eq]
+  intro h
+  exact absurd ((norm_emb_le_one_iff _).1 h.le)
+    (not_le.2 (one_lt_valuation_j_of_mult D.E w (hmult w hw)))
+
+open scoped Classical in
 /-- The chosen `2ℓ`-th root of the Tate parameter at a bad place of `K`; `1` elsewhere. -/
 def qrootOf (v : FinitePlace D.Kt) : completionAt D.Kt v :=
-  if hv : IsBadK D v then Classical.choose (exists_qroot D.prime D.tate htwo hv) else 1
+  if hv : IsBadK D v then
+    Classical.choose (exists_qroot D.prime D.tate D.twoTorsionRational hv)
+  else 1
 
+open scoped Classical in
 lemma qrootOf_spec {v : FinitePlace D.Kt} (hv : IsBadK D v) :
-    qrootOf D htwo v ^ (2 * D.ℓ) = ((D.tate.S v hv).t.q : localCompletion v) := by
+    qrootOf D v ^ (2 * D.ℓ) = ((D.tate.S v hv).t.q : localCompletion v) := by
   unfold qrootOf
   rw [dif_pos hv]
-  exact Classical.choose_spec (exists_qroot D.prime D.tate htwo hv)
+  exact Classical.choose_spec (exists_qroot D.prime D.tate D.twoTorsionRational hv)
 
-lemma qrootOf_of_not {v : FinitePlace D.Kt} (hv : ¬ IsBadK D v) : qrootOf D htwo v = 1 := by
+open scoped Classical in
+lemma qrootOf_of_not {v : FinitePlace D.Kt} (hv : ¬ IsBadK D v) : qrootOf D v = 1 := by
   unfold qrootOf
   rw [dif_neg hv]
 
+open scoped Classical in
 /-- The comparison map `F_w → K_v` of the local theta data. -/
 def embedFOf (v : FinitePlace D.Kt) (w : FinitePlace D.F)
     (h : (Place.finite v).LiesOver (Place.finite w)) : localCompletion w →+* completionAt D.Kt v :=
   embedCompletion (v := v) (w := w) h
 
+open scoped Classical in
 /-- `q_v^{2ℓ}` is the image of the Tate parameter of `E` at `w`. -/
 lemma qrootOf_pow (v : FinitePlace D.Kt) (w : FinitePlace D.F)
     (h : (Place.finite v).LiesOver (Place.finite w)) (hw : w ∈ badPlacesOver D.F D.E D.VBad) :
-    qrootOf D htwo v ^ (2 * D.ℓ) =
-      embedFOf D v w h ((D.prime.tate w hw).q : localCompletion w) := by
+    qrootOf D v ^ (2 * D.ℓ) =
+      embedFOf D v w h ((D.tateParam w hw).q : localCompletion w) := by
   have hvw : FinitePlace.LiesOver v w := h
   have hv : IsBadK D v := isBadPlace_of_liesOver D.E D.prime.torsionField hvw hw
-  rw [qrootOf_spec D htwo hv]
-  exact TateStructure.t_q_eq_embedCompletion hvw (D.tate.S v hv) (D.prime.tate w hw)
-    (D.prime.tateJ_eq w hw)
+  rw [qrootOf_spec D hv]
+  exact TateStructure.t_q_eq_embedCompletion hvw (D.tate.S v hv) (D.tateParam w hw)
+    (D.tateParam_tateJ w hw)
 
-lemma qrootOf_ne_zero (v : FinitePlace D.Kt) : qrootOf D htwo v ≠ 0 := by
+open scoped Classical in
+lemma qrootOf_ne_zero (v : FinitePlace D.Kt) : qrootOf D v ≠ 0 := by
   by_cases hv : IsBadK D v
   · intro h0
-    have := qrootOf_spec D htwo hv
+    have := qrootOf_spec D hv
     rw [h0, zero_pow (by have := D.prime.five_le; unfold InitialThetaData.ℓ; omega)] at this
     exact Units.ne_zero _ this.symm
-  · rw [qrootOf_of_not D htwo hv]
+  · rw [qrootOf_of_not D hv]
     exact one_ne_zero
 
+open scoped Classical in
 /-- `ord_p(q_v) = ord_w(q_w)/(2ℓ e_w)`. -/
 lemma ordp_qrootOf (v : FinitePlace D.Kt) (w : FinitePlace D.F)
     (h : (Place.finite v).LiesOver (Place.finite w)) (hw : w ∈ badPlacesOver D.F D.E D.VBad) :
-    ordp D.Kt v (qrootOf D htwo v) = (D.prime.qOrder w hw : ℝ) / (2 * D.ℓ * ramIdx D.F w) := by
+    ordp D.Kt v (qrootOf D v) = (D.qOrder w hw : ℝ) / (2 * D.ℓ * ramIdx D.F w) := by
   have hvw : FinitePlace.LiesOver v w := h
   have hℓ : (2 * D.ℓ : ℝ) ≠ 0 := by
     have : (5 : ℝ) ≤ D.ℓ := by exact_mod_cast D.prime.five_le
     positivity
-  have h1 := ordp_pow' v (qrootOf D htwo v) (2 * D.ℓ)
-  rw [qrootOf_pow D htwo v w h hw] at h1
+  have h1 := ordp_pow' v (qrootOf D v) (2 * D.ℓ)
+  rw [qrootOf_pow D v w h hw] at h1
   unfold embedFOf at h1
-  rw [ordp_embedCompletion hvw, ordp_tateParameter _ (D.prime.unif_isUniformizer w hw)] at h1
-  have h2 : ordp D.Kt v (qrootOf D htwo v) =
-      ((D.prime.tate w hw).toOrdered (D.prime.unif_isUniformizer w hw)).orderNat /
+  rw [ordp_embedCompletion hvw, ordp_tateParameter _ (isUniformizer_unifAt w)] at h1
+  have h2 : ordp D.Kt v (qrootOf D v) =
+      ((D.tateParam w hw).toOrdered (isUniformizer_unifAt w)).orderNat /
         ramIdx D.F w / (2 * D.ℓ) := by
     rw [h1]
     push_cast
     rw [mul_div_cancel_left₀ _ hℓ]
   rw [h2]
-  unfold AdmissiblePrimeData.qOrder
+  rw [InitialThetaData.qOrder_eq_orderNat]
   ring
 
+open scoped Classical in
 /-- The residue characteristics of the bad places of `F`. -/
-def badCharsOf (QI : QPilotInputs D) : Finset ℕ :=
-  QI.bad_finite.toFinset.image residueChar
+def badCharsOf : Finset ℕ :=
+  D.bad_finite.toFinset.image residueChar
 
-lemma residueChar_mem_badCharsOf (QI : QPilotInputs D) {v : FinitePlace D.Kt}
+open scoped Classical in
+lemma residueChar_mem_badCharsOf {v : FinitePlace D.Kt}
     {w : FinitePlace D.F} (hvw : FinitePlace.LiesOver v w)
-    (hw : w ∈ badPlacesOver D.F D.E D.VBad) : residueChar v ∈ badCharsOf D QI :=
-  Finset.mem_image.mpr ⟨w, QI.bad_finite.mem_toFinset.mpr hw, (residueChar_eq_of_liesOver hvw).symm⟩
+    (hw : w ∈ badPlacesOver D.F D.E D.VBad) : residueChar v ∈ badCharsOf D :=
+  Finset.mem_image.mpr
+    ⟨w, D.bad_finite.mem_toFinset.mpr hw, (residueChar_eq_of_liesOver hvw).symm⟩
 
-lemma not_isBadK_of_notMem (QI : QPilotInputs D) {v : FinitePlace D.Kt}
-    (hv : residueChar v ∉ badCharsOf D QI) : ¬ IsBadK D v := by
+open scoped Classical in
+lemma not_isBadK_of_notMem {v : FinitePlace D.Kt}
+    (hv : residueChar v ∉ badCharsOf D) : ¬ IsBadK D v := by
   intro h
   obtain ⟨w, hw, hvw⟩ := exists_liesOver_of_isBadPlace D.E D.prime.torsionField h
-  exact hv (residueChar_mem_badCharsOf D QI hvw hw)
+  exact hv (residueChar_mem_badCharsOf D hvw hw)
 
-/-- **The local theta data of the initial Θ-data** (IUT I, Example 3.2(iv)). -/
-def thetaLocalData (QI : QPilotInputs D) : ThetaLocalData D LT where
-  badChars := badCharsOf D QI
-  qroot := qrootOf D htwo
-  qroot_ne_zero := qrootOf_ne_zero D htwo
-  ordp_qroot_nonneg v := by
-    by_cases hv : IsBadK D v
-    · obtain ⟨w, hw, hvw⟩ := exists_liesOver_of_isBadPlace D.E D.prime.torsionField hv
-      rw [ordp_qrootOf D htwo v w hvw hw]
-      positivity
-    · rw [qrootOf_of_not D htwo hv]
-      simp [ordp, norm_one]
-  qroot_eq_one v hv := qrootOf_of_not D htwo (not_isBadK_of_notMem D QI hv)
-  embedF := embedFOf D
-  qroot_pow := qrootOf_pow D htwo
-  ordp_qroot := ordp_qrootOf D htwo
-  residueChar_mem v w h hw := residueChar_mem_badCharsOf D QI h hw
-  bad_residueChar_mem w hw :=
-    Finset.mem_image.mpr ⟨w, QI.bad_finite.mem_toFinset.mpr hw, rfl⟩
-  badChars_prime p hp := by
-    obtain ⟨w, -, rfl⟩ := Finset.mem_image.mp hp
-    exact residueChar_prime w
-  sum_weight_ordp_qroot p bad hbad := by
-    haveI := LT.fiber_finite p
-    haveI : Fintype {w : FinitePlace D.Kt // residueChar w = p} := Fintype.ofFinite _
-    have hℓ : (2 * D.ℓ : ℝ) ≠ 0 := by
-      have : (5 : ℝ) ≤ D.ℓ := by exact_mod_cast D.prime.five_le
-      positivity
-    -- the weight function on the places of `K`
-    have h1 : ∑ v : LT.Fiber (.finite p), LT.weight (.finite p) v *
-        ordp D.Kt (LT.fiberPlace v) (qrootOf D htwo (LT.fiberPlace v)) =
-        ∑ u : {w : FinitePlace D.Kt // residueChar w = p},
-          placeWeight D.Kt u.1 * ordp D.Kt u.1 (qrootOf D htwo u.1) := by
-      refine Fintype.sum_equiv (LT.fiberFiniteEquiv p) _ _ fun v => ?_
-      rcases v with ⟨v, hv⟩
-      rcases v with w | w
-      · rfl
-      · exact absurd hv (by simp [LocalTheory.toRational])
-    rw [h1]
-    -- the order function `c` on the places of `F`
-    let c : FinitePlace D.F → ℝ := fun w =>
-      if h : w ∈ badPlacesOver D.F D.E D.VBad then (D.prime.qOrder w h : ℝ) / (2 * D.ℓ) else 0
-    rw [sum_placeWeight_mul p (badPlacesOver D.F D.E D.VBad) bad hbad c
-      (fun v => ordp D.Kt v (qrootOf D htwo v))
-      (fun v w hvw hw => by
-        simp only [c, dif_pos hw]
-        rw [ordp_qrootOf D htwo v w hvw hw]
-        field_simp)
-      (fun v hv => by
-        have : ¬ IsBadK D v := fun h => by
-          obtain ⟨w, hw, hvw⟩ := exists_liesOver_of_isBadPlace D.E D.prime.torsionField h
-          exact hv w hw hvw
-        rw [qrootOf_of_not D htwo this]
-        simp [ordp, norm_one])]
-    -- match the right-hand side
-    rw [Finset.sum_div, Finset.sum_filter, Finset.sum_filter, ← Finset.sum_attach bad]
-    refine Finset.sum_congr rfl fun w _ => ?_
-    have hw : w.1 ∈ badPlacesOver D.F D.E D.VBad := by rw [← hbad]; exact Finset.mem_coe.mpr w.2
-    simp only [c, dif_pos hw]
-    split_ifs
-    · ring
+/-! ### The local theta data of the initial Θ-data (IUT I, Example 3.2(iv))
+
+The `2ℓ`-th roots `q_v = q^{1/2ℓ}` of the Tate parameters at the places of `K` over the bad
+places of `F`, with the comparison maps of completions `F_w → K_v`, as definitions on `D`
+together with their properties. The places whose residue characteristic is not in the
+finite set `badChars` (the residue characteristics of the bad places) carry `q_v = 1`. -/
+
+namespace InitialThetaData
+
+open scoped Classical in
+/-- The residue characteristics of the bad places. -/
+abbrev badChars : Finset ℕ := badCharsOf D
+
+open scoped Classical in
+/-- The `2ℓ`-th root `q_v` of the Tate parameter at `v` (`1` away from the bad places). -/
+abbrev qroot (v : FinitePlace D.Kt) : completionAt D.Kt v := qrootOf D v
+
+open scoped Classical in
+/-- The comparison map of completions `F_w → K_v` for `v ∣ w`. -/
+abbrev embedF (v : FinitePlace D.Kt) (w : FinitePlace D.F)
+    (h : (Place.finite v).LiesOver (Place.finite w)) : localCompletion w →+* completionAt D.Kt v :=
+  embedFOf D v w h
+
+open scoped Classical in
+/-- `q_v ≠ 0`. -/
+theorem qroot_ne_zero (v : FinitePlace D.Kt) : D.qroot v ≠ 0 := qrootOf_ne_zero D v
+
+open scoped Classical in
+/-- `ord_p(q_v) ≥ 0`. -/
+theorem ordp_qroot_nonneg (v : FinitePlace D.Kt) : 0 ≤ ordp D.Kt v (D.qroot v) := by
+  by_cases hv : IsBadK D v
+  · obtain ⟨w, hw, hvw⟩ := exists_liesOver_of_isBadPlace D.E D.prime.torsionField hv
+    rw [qroot, ordp_qrootOf D v w hvw hw]
+    positivity
+  · rw [qroot, qrootOf_of_not D hv]
+    simp [ordp, norm_one]
+
+open scoped Classical in
+/-- Away from the bad residue characteristics, `q_v = 1`. -/
+theorem qroot_eq_one (v : FinitePlace D.Kt) (hv : residueChar v ∉ D.badChars) :
+    D.qroot v = 1 :=
+  qrootOf_of_not D (not_isBadK_of_notMem D hv)
+
+open scoped Classical in
+/-- `q_v^{2ℓ}` is the Tate parameter of `E` at `w` (IUT I, Example 3.2(iv)). -/
+theorem qroot_pow (v : FinitePlace D.Kt) (w : FinitePlace D.F)
+    (h : (Place.finite v).LiesOver (Place.finite w)) (hw : w ∈ badPlacesOver D.F D.E D.VBad) :
+    D.qroot v ^ (2 * D.ℓ) = D.embedF v w h ((D.tateParam w hw).q : localCompletion w) :=
+  qrootOf_pow D v w h hw
+
+open scoped Classical in
+/-- `ord_p(q_v) = ord_w(q_w)/(2ℓ·e_w)`. -/
+theorem ordp_qroot (v : FinitePlace D.Kt) (w : FinitePlace D.F)
+    (h : (Place.finite v).LiesOver (Place.finite w)) (hw : w ∈ badPlacesOver D.F D.E D.VBad) :
+    ordp D.Kt v (D.qroot v) = (D.qOrder w hw : ℝ) / (2 * D.ℓ * ramIdx D.F w) :=
+  ordp_qrootOf D v w h hw
+
+open scoped Classical in
+/-- The bad places of `K` have residue characteristic in `badChars`. -/
+theorem residueChar_mem (v : FinitePlace D.Kt) (w : FinitePlace D.F)
+    (h : (Place.finite v).LiesOver (Place.finite w)) (hw : w ∈ badPlacesOver D.F D.E D.VBad) :
+    residueChar v ∈ D.badChars :=
+  residueChar_mem_badCharsOf D h hw
+
+open scoped Classical in
+/-- The bad places of `F` have residue characteristic in `badChars`. -/
+theorem bad_residueChar_mem (w : FinitePlace D.F) (hw : w ∈ badPlacesOver D.F D.E D.VBad) :
+    residueChar w ∈ D.badChars :=
+  Finset.mem_image.mpr ⟨w, D.bad_finite.mem_toFinset.mpr hw, rfl⟩
+
+open scoped Classical in
+/-- The bad residue characteristics are prime. -/
+theorem badChars_prime (p : ℕ) (hp : p ∈ D.badChars) : p.Prime := by
+  obtain ⟨w, -, rfl⟩ := Finset.mem_image.mp hp
+  exact residueChar_prime w
+
+open scoped Classical in
+/-- **Base-change invariance of the `q`-degree** at each prime `p`: the weighted sum over the
+places `v ∣ p` of `K` of `[K_v : ℚ_p]/[K : ℚ]·ord_p(q_v)` equals
+`(1/2ℓ)·∑_{w ∣ p, w bad} (f_w/[F : ℚ])·ord_w(q_w)` (from `∑_{v ∣ w} e_v f_v = [K : F]·e_w f_w`
+and `ord_p(q_v) = ord_w(q_w)/(2ℓ e_w)`). -/
+theorem sum_weight_ordp_qroot (p : Nat.Primes) (bad : Finset (FinitePlace D.F))
+    (hbad : ↑bad = badPlacesOver D.F D.E D.VBad) :
+    ∑ v : LocalTheory.Fiber D.Kt (.finite p), LocalTheory.weight D.Kt (.finite p) v *
+        ordp D.Kt (LocalTheory.fiberPlace D.Kt v) (D.qroot (LocalTheory.fiberPlace D.Kt v)) =
+      (∑ w ∈ bad.attach.filter (fun w => residueChar w.1 = p),
+        (inertDeg D.F w.1 : ℝ) / Module.finrank ℚ D.F *
+          (D.qOrder w.1 (hbad ▸ Finset.mem_coe.mpr w.2) : ℝ)) / (2 * D.ℓ) := by
+  haveI := LocalTheory.fiber_finite D.Kt p
+  haveI : Fintype {w : FinitePlace D.Kt // residueChar w = p} := Fintype.ofFinite _
+  -- the weight function on the places of `K`
+  have h1 : ∑ v : LocalTheory.Fiber D.Kt (.finite p), LocalTheory.weight D.Kt (.finite p) v *
+      ordp D.Kt (LocalTheory.fiberPlace D.Kt v) (D.qroot (LocalTheory.fiberPlace D.Kt v)) =
+      ∑ u : {w : FinitePlace D.Kt // residueChar w = p},
+        placeWeight D.Kt u.1 * ordp D.Kt u.1 (qrootOf D u.1) := by
+    refine Fintype.sum_equiv (LocalTheory.fiberFiniteEquiv D.Kt p) _ _ fun v => ?_
+    rcases v with ⟨v, hv⟩
+    rcases v with w | w
     · rfl
+    · exact absurd hv (by simp [LocalTheory.toRational])
+  rw [h1]
+  -- the order function `c` on the places of `F`
+  let c : FinitePlace D.F → ℝ := fun w =>
+    if h : w ∈ badPlacesOver D.F D.E D.VBad then (D.qOrder w h : ℝ) / (2 * D.ℓ) else 0
+  rw [sum_placeWeight_mul p (badPlacesOver D.F D.E D.VBad) bad hbad c
+    (fun v => ordp D.Kt v (qrootOf D v))
+    (fun v w hvw hw => by
+      simp only [c, dif_pos hw]
+      rw [ordp_qrootOf D v w hvw hw]
+      field_simp)
+    (fun v hv => by
+      have : ¬ IsBadK D v := fun h => by
+        obtain ⟨w, hw, hvw⟩ := exists_liesOver_of_isBadPlace D.E D.prime.torsionField h
+        exact hv w hw hvw
+      rw [qrootOf_of_not D this]
+      simp [ordp, norm_one])]
+  -- match the right-hand side
+  rw [Finset.sum_div, Finset.sum_filter, Finset.sum_filter, ← Finset.sum_attach bad]
+  refine Finset.sum_congr rfl fun w _ => ?_
+  have hw : w.1 ∈ badPlacesOver D.F D.E D.VBad := by rw [← hbad]; exact Finset.mem_coe.mpr w.2
+  simp only [c, dif_pos hw]
+  split_ifs
+  · ring
+  · rfl
+
+end InitialThetaData
 
 end Data
 

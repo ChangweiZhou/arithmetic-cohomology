@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 The iut contributors. All rights reserved.
+Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: The iut contributors
+Authors: LANA Project
 -/
 import Iut.Implication.Corollary22
 import Genl.GeneralPosition.TheoremTwoOne
@@ -25,19 +25,23 @@ contributes only a bounded discrepancy.
 
 ## The main theorem
 
-`Iut.cor312Variant_implies_abc`: **the Corollary 3.12 variant implies ABC**. Its inputs,
-all explicit:
+`Iut.statementII_of_cor312`: **the Corollary 3.12 variant implies statement (ii)** of
+[GenEll], Theorem 2.1. Its inputs, all explicit:
 
-* `h312`: the Corollary 3.12 variant for all data bundles — the only IUT I–III input;
-* `A`: genl's proof package for [GenEll], Theorem 2.1 (coverings, noncritical Belyi maps);
+* `h312`: the Corollary 3.12 variant for the data bundles satisfying a predicate `P` — the
+  only IUT I–III input;
 * `I`: the standard height-theoretic inputs of Corollary 2.2 for every `K_V` and `d`;
-* `ex`: the existence of suitable initial Θ-data (the anabelian construction (P7));
+* `ex`: the existence of suitable initial Θ-data with data bundles satisfying `P` (the
+  anabelian construction (P7));
 * `cheb`, `pnt`: the prime-number-theorem inputs.
+
+For the tripod, the passage (ii) ⇒ (i) and the classical ABC conjecture are in
+`Iut.Tripod` and `Iut.classicalABC_of_variant` (`Iut/MainTheorem.lean`).
 -/
 
 namespace Iut
 
-universe u v
+universe u
 
 open Finset Real
 
@@ -48,16 +52,15 @@ lemma DiscrepancyLE.of_finite {α : Type*} {f g : α → ℝ} {s : Set α} (hs :
   exact ⟨C, fun x hx => by linarith [hC (Set.mem_image_of_mem _ hx)]⟩
 
 variable {T : Genl.HeightTheory}
-variable {AG : AnabelianGeometry.{u}} {TG : TemperedGeometry AG}
 
 /-- **Corollary 2.3, statement (ii) of [GenEll], Theorem 2.1**: for every compactly
 bounded subset `K` of the tripod, every `d` and every `ε > 0`, the inequality
 `ht_{ω_ℙ(C)} ≲ (1 + ε)·(log-diff_ℙ + log-cond_C)` holds on `K ∩ U_ℙ(ℚ̄)^{≤d}`. -/
-theorem statementII_of_cor312 {P : Corollary312VariantData.{u, v} AG TG → Prop}
+theorem statementII_of_cor312 {P : Corollary312VariantData.{u} → Prop}
     (I : ∀ (K : T.CBS) (d : ℕ), Corollary22Inputs T K d)
     (ex : ∀ K d, ThetaDataExistence P (I K d))
     (cheb : ChebyshevBound) (pnt : PrimeCountingBound)
-    (h312 : ∀ X : Corollary312VariantData.{u, v} AG TG, P X → Corollary312Variant X) :
+    (h312 : ∀ X : Corollary312VariantData.{u}, P X → Corollary312Variant X) :
     T.StatementII := by
   intro d ε hε K
   rcases Nat.eq_zero_or_pos d with hd0 | hd
@@ -110,27 +113,5 @@ theorem statementII_of_cor312 {P : Corollary312VariantData.{u, v} AG TG → Prop
     · exact Or.inr h
     · exact Or.inl ⟨hx, h⟩
   exact (hcomb.union (DiscrepancyLE.of_finite hExc_fin)).mono hsub
-
-/-- **The Corollary 3.12 variant implies ABC** (IUT IV, Corollary 2.3 = [GenEll],
-Theorem 2.1(i)), for every height formalism `T` equipped with its proof package and the
-standard inputs of Corollary 2.2, given the existence of suitable initial Θ-data (with
-data bundles satisfying `P`) and the prime-number-theorem inputs. The only IUT I–III input
-is `h312`, the variant for the data bundles satisfying `P`. -/
-theorem cor312Variant_implies_abc {P : Corollary312VariantData.{u, v} AG TG → Prop}
-    (A : T.ProofPackage) (I : ∀ (K : T.CBS) (d : ℕ), Corollary22Inputs T K d)
-    (ex : ∀ K d, ThetaDataExistence P (I K d))
-    (cheb : ChebyshevBound) (pnt : PrimeCountingBound)
-    (h312 : ∀ X : Corollary312VariantData.{u, v} AG TG, P X → Corollary312Variant X) :
-    ABC T :=
-  T.statementII_implies_statementI A (statementII_of_cor312 I ex cheb pnt h312)
-
-/-- The unrestricted form: the variant for all data bundles implies ABC. -/
-theorem cor312Variant_implies_abc' (A : T.ProofPackage)
-    (I : ∀ (K : T.CBS) (d : ℕ), Corollary22Inputs T K d)
-    (ex : ∀ K d, ThetaDataExistence (fun _ : Corollary312VariantData.{u, v} AG TG => True) (I K d))
-    (cheb : ChebyshevBound) (pnt : PrimeCountingBound)
-    (h312 : ∀ X : Corollary312VariantData.{u, v} AG TG, Corollary312Variant X) :
-    ABC T :=
-  cor312Variant_implies_abc A I ex cheb pnt fun X _ => h312 X
 
 end Iut

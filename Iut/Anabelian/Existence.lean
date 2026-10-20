@@ -1,22 +1,23 @@
 /-
-Copyright (c) 2026 The iut contributors. All rights reserved.
+Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: The iut contributors
+Authors: LANA Project
 -/
-import Iut.Anabelian.Geometry
 import Iut.Anabelian.Torsion
 import Iut.Anabelian.Linear
 import Iut.Anabelian.LocalInputs
-import Iut.Concrete.Existence
+import Iut.Cor312.ThetaData.Basic
 
 /-!
-# Existence of the anabelian part of initial Θ-data for the model (taxis #1469)
+# Existence of the anabelian part of initial Θ-data (taxis #1469)
 
-`Iut.Anabelian.anabelianExistence` proves `Iut.AnabelianExistence` for the linear-algebraic
-model of the anabelian interface (`Iut.Anabelian.modelAG`, `Iut.Anabelian.modelTG`): for
-admissible prime data `P` over global data whose once-punctured curve admits the core
-`C_F = X_F/{±1}`, the orbicurve data `C̲_K`, `X̲_K`, `ε` (IUT I, Definition 3.1(d), (f))
-and the local theta data `V` (Definition 3.1(e), (f)) exist.
+`Iut.AdmissiblePrimeData.orbicurveData` and `Iut.AdmissiblePrimeData.localThetaData` construct,
+for admissible prime data `P` over global data whose once-punctured curve admits the genuine
+core `C_F = X_F/{±1}` after every extension of the base field
+(`OrbicurveDataSection.HasCoreUniversally`, a consequence of [CanLift], Proposition 2.7 for
+non-exceptional `j`), the orbicurve data `C̲_K`, `X̲_K`, `ε` (IUT I, Definition 3.1(d), (f)) and
+the local theta data `V` (Definition 3.1(e), (f)) over the model orbicurves with their genuine
+fundamental groups and cores.
 
 ## The construction (IUT IV, proof of Corollary 2.2, (P7))
 
@@ -24,7 +25,8 @@ Let `K = F(E[ℓ])` and identify `E(K)[ℓ] ≅ 𝔽_ℓ²` through the chosen b
 (`Iut.AdmissiblePrimeData.basisK`). Put `M = ⟨e₁⟩` and `q = e₂ mod M`; then
 `C̲_K = (E_K, ℓ, M, ±)`, `X̲_K = (E_K, ℓ, M, −)`, `ε = cusp of q`. The covering diagram
 `X̲_K → X_K`, `X̲_K → C̲_K`, `X_K → C_K`, `C̲_K → C_K` is the `±`-quotient square of the
-model. `C̲_K` has core `C_K` because `X_F` has core `C_F` (residual stability of cores).
+model. `C̲_K` has core `C_K` because `X_K` has core `C_K` and covers do not change genuine cores
+(`Iut.Anabelian.genuineHasCore_iff_of_cover`).
 
 For the local data, at a place `v ∈ V_mod^bad` one needs a place `w` of `K` over `v` at
 which the **graph line** (the ℓ-torsion of the kernel of reduction, `μ_ℓ` under the Tate
@@ -40,9 +42,10 @@ proof of Corollary 2.2).
 
 ## The reduction-theoretic inputs
 
-The Θ-data carry the Tate uniformizations of `E` over the completions `K_w` at the places
-`w` over `V_mod^bad` (`InitialThetaData.tate : Iut.TateFamily`, chosen data pinned by the
-coordinates of the Tate parametrization, with their Galois equivariance). Everything the
+The construction takes a family of Tate uniformizations of `E` over the completions `K_w` at
+the places `w` over `V_mod^bad` (an `Iut.TateFamily`, pinned by the coordinates of the Tate
+parametrization, with its Galois equivariance); for initial Θ-data this is the derived family
+`InitialThetaData.tate`, constructed by Tate's theorem (`Iut.tateFamilyOfTorsion`). Everything the
 construction needs about the ℓ-torsion at the bad places — the rationality of the local
 ℓ-torsion over `K`, the graph line as a subgroup of order `ℓ`, the canonical generators as
 the cosets `±g + L` — is derived from it in `Iut.Anabelian.LocalInputs` (via the
@@ -56,7 +59,6 @@ namespace Iut.AdmissiblePrimeData
 universe u
 
 open WeierstrassCurve NumberField Iut Iut.Anabelian OrbicurveDataSection
-open scoped Classical
 
 noncomputable section
 
@@ -68,29 +70,39 @@ variable [NumberField ↥P.torsionField]
 
 attribute [local instance 1100] instDecidableEqK
 
+open scoped Classical in
 /-- `ℓ` is prime. -/
 local instance instFactPrime : Fact P.ℓ.Prime := ⟨P.ℓ_prime⟩
 
 /-! ## The chosen line and cusp -/
 
+open scoped Classical in
 /-- The first basis vector `e₁ ∈ E(K)[ℓ]`. -/
 def e₁ : ↥P.TK := P.basisK.symm (Pi.single 0 1)
 
+open scoped Classical in
 /-- The second basis vector `e₂ ∈ E(K)[ℓ]`. -/
 def e₂ : ↥P.TK := P.basisK.symm (Pi.single 1 1)
 
+open scoped Classical in
 /-- **The line `M = ⟨e₁⟩ ⊆ E(K)[ℓ]`** defining `C̲_K`. -/
 def M : AddSubgroup P.EK.toAffine.Point := AddSubgroup.zmultiples (P.e₁ : P.EK.toAffine.Point)
 
+open scoped Classical in
 /-- The line `⟨(1, 0)⟩ ⊆ 𝔽_ℓ²`. -/
 def M₀ : AddSubgroup (Fin 2 → ZMod P.ℓ) := AddSubgroup.zmultiples (Pi.single 0 1)
 
+open scoped Classical in
+omit [IsAlgClosure F Fbar] [NumberField ↥P.torsionField] in
 lemma fact_prime : Fact P.ℓ.Prime := ⟨P.ℓ_prime⟩
 
+open scoped Classical in
 /-- The image in `𝔽_ℓ²` of a subgroup of `E(K)[ℓ]`. -/
 def toV (L : AddSubgroup P.EK.toAffine.Point) : AddSubgroup (Fin 2 → ZMod P.ℓ) :=
   (L.addSubgroupOf P.TK).map P.basisK.toAddMonoidHom
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma mem_toV_iff (L : AddSubgroup P.EK.toAffine.Point) (R : ↥P.TK) :
     P.basisK R ∈ P.toV L ↔ (R : P.EK.toAffine.Point) ∈ L := by
   unfold toV
@@ -103,6 +115,8 @@ lemma mem_toV_iff (L : AddSubgroup P.EK.toAffine.Point) (R : ↥P.TK) :
   · intro h
     exact ⟨R, (AddSubgroup.mem_addSubgroupOf).mpr h, rfl⟩
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma toV_injective {L L' : AddSubgroup P.EK.toAffine.Point} (hL : L ≤ P.TK) (hL' : L' ≤ P.TK)
     (h : P.toV L = P.toV L') : L = L' := by
   ext R
@@ -118,12 +132,16 @@ lemma toV_injective {L L' : AddSubgroup P.EK.toAffine.Point} (hL : L ≤ P.TK) (
     rw [← h] at this
     exact (P.mem_toV_iff L ⟨R, hRT⟩).mp this
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma card_toV {L : AddSubgroup P.EK.toAffine.Point} (hL : L ≤ P.TK) :
     Nat.card (P.toV L) = Nat.card L := by
   unfold toV
   rw [Nat.card_congr (AddSubgroup.equivMapOfInjective _ _ P.basisK.injective).symm.toEquiv,
     Nat.card_congr (AddSubgroup.addSubgroupOfEquivOfLe hL).toEquiv]
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] in
 lemma toV_map_galK (σ : Fbar ≃ₐ[F] Fbar) {L : AddSubgroup P.EK.toAffine.Point}
     (hL : L ≤ P.TK) :
     P.toV (L.map (P.galK (P.restrictK σ))) =
@@ -154,6 +172,8 @@ lemma toV_map_galK (σ : Fbar ≃ₐ[F] Fbar) {L : AddSubgroup P.EK.toAffine.Poi
     rw [← P.basisK_galTK]
     exact (P.mem_toV_iff _ _).mpr (AddSubgroup.mem_map_of_mem _ hR)
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma e₁_ne_zero : (P.e₁ : P.EK.toAffine.Point) ≠ 0 := by
   haveI := P.fact_prime
   intro h
@@ -163,10 +183,16 @@ lemma e₁_ne_zero : (P.e₁ : P.EK.toAffine.Point) ≠ 0 := by
   have := congrFun this 0
   simp at this
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma e₁_mem_TK : (P.e₁ : P.EK.toAffine.Point) ∈ P.TK := P.e₁.2
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma M_le_TK : P.M ≤ P.TK := (AddSubgroup.zmultiples_le).mpr P.e₁_mem_TK
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma card_M : Nat.card P.M = P.ℓ := by
   haveI := P.fact_prime
   unfold M
@@ -174,6 +200,8 @@ lemma card_M : Nat.card P.M = P.ℓ := by
   refine addOrderOf_eq_prime ?_ P.e₁_ne_zero
   exact (AddSubgroup.torsionBy.nsmul_iff).mp P.e₁_mem_TK
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma toV_M : P.toV P.M = P.M₀ := by
   ext v
   unfold toV M M₀
@@ -194,9 +222,13 @@ lemma toV_M : P.toV P.M = P.M₀ := by
       exact AddSubgroup.mem_zmultiples_iff.mpr ⟨n, rfl⟩
     · simp only [map_zsmul, e₁, AddEquiv.coe_toAddMonoidHom, AddEquiv.apply_symm_apply]
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma card_M₀ : Nat.card P.M₀ = P.ℓ := by
   rw [← P.toV_M, P.card_toV P.M_le_TK, P.card_M]
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma e₂_not_mem_M : (P.e₂ : P.EK.toAffine.Point) ∉ P.M := by
   haveI := P.fact_prime
   intro h
@@ -208,34 +240,45 @@ lemma e₂_not_mem_M : (P.e₂ : P.EK.toAffine.Point) ∉ P.M := by
   have := congrFun hn 1
   simp at this
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma single_one_not_mem_M₀ : (Pi.single 1 1 : Fin 2 → ZMod P.ℓ) ∉ P.M₀ := by
   have := P.e₂_not_mem_M
   rwa [← P.mem_toV_iff P.M P.e₂, P.toV_M, e₂, AddEquiv.apply_symm_apply] at this
 
 /-! ## The orbicurve data -/
 
+open scoped Classical in
 /-- **`C̲_K = (E_K, ℓ, M, ±)`.** -/
 def CKu : Orbicurve ↥P.torsionField := ⟨P.EK, P.ℓ, P.M, true⟩
 
+open scoped Classical in
 /-- **`X̲_K = (E_K, ℓ, M, −)`.** -/
 def XKu : Orbicurve ↥P.torsionField := ⟨P.EK, P.ℓ, P.M, false⟩
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma nsmul_mem_of_mem_M (R : P.EK.toAffine.Point) (hR : R ∈ P.M) : P.ℓ • R = 0 :=
   (AddSubgroup.torsionBy.nsmul_iff).mp (P.M_le_TK hR)
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma nsmul_mem_of_mem_M' (R : P.EK.toAffine.Point) (hR : R ∈ P.M)
     (S : AddSubgroup P.EK.toAffine.Point) : P.ℓ • R ∈ S := by
   rw [P.nsmul_mem_of_mem_M R hR]
   exact zero_mem _
 
+open scoped Classical in
 /-- `X_K` in the model. -/
 abbrev XK' : Orbicurve ↥P.torsionField :=
   (Orbicurve.oncePunctured E).baseChange (algebraMap F ↥P.torsionField)
 
+open scoped Classical in
 /-- `C_K` in the model. -/
 abbrev CK' : Orbicurve ↥P.torsionField :=
   (Orbicurve.pmQuotient (Orbicurve.oncePunctured E)).baseChange (algebraMap F ↥P.torsionField)
 
+open scoped Classical in
 /-- `X̲_K → X_K`. -/
 def coverXKu_XK : Orbicurve.Cover P.XKu P.XK' where
   E_eq := rfl
@@ -245,6 +288,7 @@ def coverXKu_XK : Orbicurve.Cover P.XKu P.XK' where
   M_le R hR := P.nsmul_mem_of_mem_M' R hR _
   pm_le h := absurd h Bool.false_ne_true
 
+open scoped Classical in
 /-- `X̲_K → C̲_K`. -/
 def coverXKu_CKu : Orbicurve.Cover P.XKu P.CKu where
   E_eq := rfl
@@ -257,6 +301,7 @@ def coverXKu_CKu : Orbicurve.Cover P.XKu P.CKu where
     exact hR
   pm_le _ := rfl
 
+open scoped Classical in
 /-- `X_K → C_K`. -/
 def coverXK_CK : Orbicurve.Cover P.XK' P.CK' where
   E_eq := rfl
@@ -269,6 +314,7 @@ def coverXK_CK : Orbicurve.Cover P.XK' P.CK' where
     exact hR
   pm_le _ := rfl
 
+open scoped Classical in
 /-- `C̲_K → C_K`. -/
 def coverCKu_CK : Orbicurve.Cover P.CKu P.CK' where
   E_eq := rfl
@@ -278,12 +324,13 @@ def coverCKu_CK : Orbicurve.Cover P.CKu P.CK' where
   M_le R hR := P.nsmul_mem_of_mem_M' R hR _
   pm_le _ := rfl
 
-variable (Pi1 : EtalePi1Theory.{u})
-
+open scoped Classical in
 /-- The second coordinate `E(K)[ℓ] → 𝔽_ℓ`, with kernel `M`. -/
 def coord₂ : ↥P.TK →+ ZMod P.ℓ :=
   (Pi.evalAddMonoidHom (fun _ => ZMod P.ℓ) 1).comp P.basisK.toAddMonoidHom
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma coord₂_ker : P.coord₂.ker = P.M.addSubgroupOf P.TK := by
   ext R
   rw [AddMonoidHom.mem_ker, AddSubgroup.mem_addSubgroupOf, ← P.mem_toV_iff, P.toV_M]
@@ -302,35 +349,44 @@ lemma coord₂_ker : P.coord₂.ker = P.M.addSubgroupOf P.TK := by
     have := congrFun hn 1
     simpa using this.symm
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma coord₂_surjective : Function.Surjective P.coord₂ := by
   intro a
   refine ⟨P.basisK.symm (Pi.single 1 a), ?_⟩
   simp [coord₂]
 
+open scoped Classical in
 /-- **The identification `Q = E(K)[ℓ]/M ≃ ℤ/ℓℤ`.** -/
 def QIso : P.CKu.Q ≃ ZMod P.ℓ :=
   ((QuotientAddGroup.quotientAddEquivOfEq P.coord₂_ker.symm).trans
     (QuotientAddGroup.quotientKerEquivOfSurjective P.coord₂ P.coord₂_surjective)).toEquiv
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma QIso_toQ (R : ↥P.TK) : P.QIso (P.CKu.toQ R) = P.coord₂ R := rfl
 
+open scoped Classical in
 /-- **The element `q = e₂ mod M`.** -/
 def q : P.CKu.Q := P.CKu.toQ P.e₂
 
+open scoped Classical in
+omit [NumberField ↥P.torsionField] [IsAlgClosure F Fbar] in
 lemma QIso_q : P.QIso P.q = 1 := by
   rw [q, QIso_toQ]
   simp [coord₂, e₂]
 
+open scoped Classical in
 /-- **The orbicurve data** `C̲_K`, `X̲_K`, `ε` of IUT I, Definition 3.1(d), (f), for the
 model. -/
-def orbicurveData (hcore : OrbicurveDataSection.HasCoreUniversally (modelAG Pi1) F E) :
-    OrbicurveData (modelAG Pi1) F E Fbar VBad P where
+def orbicurveData (hcore : OrbicurveDataSection.HasCoreUniversally F E) :
+    OrbicurveData F E Fbar VBad P where
   CKu := P.CKu
   CKu_type := ⟨P.ℓ_prime, rfl, rfl, P.M_le_TK, P.card_M, P.card_TK⟩
   CKu_core := by
     have h1 := hcore ↥P.torsionField (algebraMap F ↥P.torsionField)
-    have h2 := (Pi1.hasCore_iff_of_cover P.coverXK_CK).mp h1
-    exact (Pi1.hasCore_iff_of_cover P.coverCKu_CK).mpr h2
+    have h2 := (genuineHasCore_iff_of_cover P.coverXK_CK).mp h1
+    exact (genuineHasCore_iff_of_cover P.coverCKu_CK).mpr h2
   XKu := P.XKu
   XKu_type := ⟨P.ℓ_prime, rfl, rfl, P.M_le_TK, P.card_M, P.card_TK⟩
   XKu_to_XK := P.coverXKu_XK
@@ -341,12 +397,13 @@ def orbicurveData (hcore : OrbicurveDataSection.HasCoreUniversally (modelAG Pi1)
   QIso := P.QIso
   q := P.q
   q_ne_zero := by
-    show P.QIso P.q ≠ 0
+    change P.QIso P.q ≠ 0
     rw [P.QIso_q]
     exact one_ne_zero
   epsilon := P.CKu.cuspOf P.q
   epsilon_spec := rfl
 
+open scoped Classical in
 /-- `F̄` is algebraic over `K`. -/
 instance : Algebra.IsIntegral ↥P.torsionField Fbar :=
   have : Algebra.IsAlgebraic F Fbar := IsAlgClosure.isAlgebraic
@@ -356,6 +413,8 @@ instance : Algebra.IsIntegral ↥P.torsionField Fbar :=
 
 variable (TF : TateFamily E P.torsionField P.ℓ VBad)
 
+open scoped Classical in
+omit [IsAlgClosure F Fbar] [NumberField ↥P.torsionField] in
 lemma map_map_symm (σ : ↥P.torsionField ≃ₐ[F] ↥P.torsionField)
     (R : (Affine.baseChange E ↥P.torsionField).Point) :
     Affine.Point.map (W' := E) (S := F) (σ : ↥P.torsionField →ₐ[F] ↥P.torsionField)
@@ -368,13 +427,18 @@ lemma map_map_symm (σ : ↥P.torsionField ≃ₐ[F] ↥P.torsionField)
   rw [this]
   exact Affine.Point.map_id R
 
+open scoped Classical in
+omit [IsAlgClosure F Fbar] [NumberField ↥P.torsionField] in
 lemma galK_galK_symm (σ : ↥P.torsionField ≃ₐ[F] ↥P.torsionField) (R : P.EK.toAffine.Point) :
     P.galK σ (P.galK σ.symm R) = R :=
   P.map_map_symm σ R
 
+open scoped Classical in
+omit [IsAlgClosure F Fbar] [NumberField ↥P.torsionField] in
 lemma galK_eq (σ : ↥P.torsionField ≃ₐ[F] ↥P.torsionField) :
     Iut.galK E P.torsionField σ = P.galK σ := rfl
 
+open scoped Classical in
 /-- **The good place over `v ∈ V_mod^bad`**: a place at which the graph line is `M` and the
 canonical generators are `±e₂ (mod M)`. -/
 theorem exists_good_place {v : FinitePlace ↥(fieldOfModuli F E)} (hv : v ∈ VBad) :
@@ -433,11 +497,13 @@ theorem exists_good_place {v : FinitePlace ↥(fieldOfModuli F E)} (hv : v ∈ V
     have h4 : R + P.galK σ g₀ - (P.galK σ g₀ - P.e₂) = R + P.e₂ := by abel
     rwa [h4] at h3
 
+open scoped Classical in
 /-- The chosen finite place of `K` over a finite place of `F_mod`. -/
 def sectFin (v : FinitePlace ↥(fieldOfModuli F E)) : FinitePlace ↥P.torsionField :=
   if hv : v ∈ VBad then (P.exists_good_place TF hv).choose
   else (FinitePlace.exists_liesOver (K := ↥P.torsionField) v).choose
 
+open scoped Classical in
 lemma sectFin_liesOver (v : FinitePlace ↥(fieldOfModuli F E)) :
     FinitePlace.LiesOver (P.sectFin TF v) v := by
   unfold sectFin
@@ -445,38 +511,47 @@ lemma sectFin_liesOver (v : FinitePlace ↥(fieldOfModuli F E)) :
   · exact (P.exists_good_place TF hv).choose_spec.choose
   · exact (FinitePlace.exists_liesOver (K := ↥P.torsionField) v).choose_spec
 
+open scoped Classical in
 lemma sectFin_isBad {v : FinitePlace ↥(fieldOfModuli F E)} (hv : v ∈ VBad) :
     IsBadPlace E P.torsionField VBad (P.sectFin TF v) :=
   ⟨v, hv, P.sectFin_liesOver TF v⟩
 
+open scoped Classical in
 lemma sectFin_eq {v : FinitePlace ↥(fieldOfModuli F E)} (hv : v ∈ VBad) :
     P.sectFin TF v = (P.exists_good_place TF hv).choose := by
   unfold sectFin
   rw [dif_pos hv]
 
+open scoped Classical in
+omit [IsAlgClosure F Fbar] in
 lemma _root_.Iut.TateFamily.graphLineAt_congr {w w' : FinitePlace ↥P.torsionField} (h : w = w')
     (hw : IsBadPlace E P.torsionField VBad w) (hw' : IsBadPlace E P.torsionField VBad w') :
     TF.graphLineAt w hw = TF.graphLineAt w' hw' := by
   subst h
   rfl
 
+open scoped Classical in
+omit [IsAlgClosure F Fbar] in
 lemma _root_.Iut.TateFamily.isCanonicalAt_congr {w w' : FinitePlace ↥P.torsionField} (h : w = w')
     (hw : IsBadPlace E P.torsionField VBad w) (hw' : IsBadPlace E P.torsionField VBad w')
     (R : P.EK.toAffine.Point) : TF.IsCanonicalAt w hw R ↔ TF.IsCanonicalAt w' hw' R := by
   subst h
   exact Iff.rfl
 
+open scoped Classical in
 lemma sectFin_graphLine {v : FinitePlace ↥(fieldOfModuli F E)} (hv : v ∈ VBad) :
     TF.graphLineAt (P.sectFin TF v) (P.sectFin_isBad TF hv) = P.M :=
   (TF.graphLineAt_congr P (P.sectFin_eq TF hv) _ _).trans
     (P.exists_good_place TF hv).choose_spec.choose_spec.1
 
+open scoped Classical in
 lemma sectFin_canonical {v : FinitePlace ↥(fieldOfModuli F E)} (hv : v ∈ VBad) (R)
     (hR : TF.IsCanonicalAt (P.sectFin TF v) (P.sectFin_isBad TF hv) R) :
     R - P.e₂ ∈ P.M ∨ R + P.e₂ ∈ P.M :=
   (P.exists_good_place TF hv).choose_spec.choose_spec.2 R
     ((TF.isCanonicalAt_congr P (P.sectFin_eq TF hv) _ _ R).mp hR)
 
+open scoped Classical in
 /-- **The valuation section `V ⊆ V(K)`** (IUT I, Definition 3.1(e)). -/
 def sect : ValuationSection F E Fbar VBad P where
   sectFin := P.sectFin TF
@@ -488,6 +563,7 @@ def sect : ValuationSection F E Fbar VBad P where
 
 variable {P TF}
 
+open scoped Classical in
 /-- The bad-place conditions hold at the chosen place. -/
 lemma localType {v : FinitePlace ↥(fieldOfModuli F E)} (hv : v ∈ VBad) (b : Bool) :
     Orbicurve.IsTypeOneZModPM P.ℓ
@@ -504,15 +580,13 @@ lemma localType {v : FinitePlace ↥(fieldOfModuli F E)} (hv : v ∈ VBad) (b : 
 
 variable (P TF)
 
+open scoped Classical in
 /-- **The local theta data** `V` with the local conditions of IUT I, Definition 3.1(e), (f),
 for the model. -/
-def localThetaData (hcore : OrbicurveDataSection.HasCoreUniversally (modelAG Pi1) F E)
-    (T : TemperedPi1Theory Pi1) :
-    LocalThetaData (modelAG Pi1) (modelTG Pi1 T) F E Fbar VBad P (P.orbicurveData Pi1 hcore) where
+def localThetaData (hcore : OrbicurveDataSection.HasCoreUniversally F E) :
+    LocalThetaData F E Fbar VBad P (P.orbicurveData hcore) where
   sect := P.sect TF
   local_diagram_cartesian _ := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-  decomp w := decompGroup ↥P.torsionField Fbar w
-  decomp_isClosed w := decompGroup_isClosed ↥P.torsionField Fbar w
   tateX v hv := TF.S _ (P.sectFin_isBad TF hv)
   tateC v hv := TF.S _ (P.sectFin_isBad TF hv)
   bad_type v hv := localType hv false
@@ -562,41 +636,3 @@ def localThetaData (hcore : OrbicurveDataSection.HasCoreUniversally (modelAG Pi1
 end
 
 end Iut.AdmissiblePrimeData
-
-namespace Iut.Anabelian
-
-universe v
-
-open WeierstrassCurve NumberField Iut Iut.AdmissiblePrimeData
-
-/-! ## The existence theorem -/
-
-/-- **The anabelian part of initial Θ-data exists for the model** (IUT I, Definition
-3.1(d)–(f); (P7) in the proof of IUT IV, Corollary 2.2), given the residual fundamental
-group theories. -/
-theorem anabelianExistence (Pi1 : EtalePi1Theory.{u}) (T : TemperedPi1Theory Pi1) :
-    AnabelianExistence (modelAG Pi1) (modelTG Pi1 T) where
-  exists_data F _ _ E _ Fbar _ _ _ _ P _ TF _ hcore :=
-    ⟨P.orbicurveData Pi1 hcore, ⟨P.localThetaData Pi1 TF hcore T⟩⟩
-
-/-- **The Corollary 3.12 variant for the model implies ABC**: with the anabelian interface
-instantiated by the linear-algebraic model, the existence of initial Θ-data is a theorem,
-and the remaining hypotheses are the residual fundamental-group theories, the curve inputs
-of Corollary 2.2, the universal providers of the local theory, the local theta data and the
-tower arithmetic, the analytic inputs, and the Corollary 3.12 variant itself. -/
-theorem cor312Variant_implies_abc_model {T : Genl.HeightTheory} (Pi1 : EtalePi1Theory.{u})
-    (Tp : TemperedPi1Theory Pi1)
-    (A : T.ProofPackage) (CI : ∀ (K : T.CBS) (d : ℕ), CurveInputs.{u} T (modelAG Pi1) K d)
-    (LTp : ∀ D : InitialThetaData (modelAG Pi1) (modelTG Pi1 Tp), LocalTheory.{u, v} D.Kt)
-    (TLp : ∀ (D : InitialThetaData (modelAG Pi1) (modelTG Pi1 Tp))
-      (LT : LocalTheory.{u, v} D.Kt), ThetaLocalData D LT)
-    (TAp : ∀ (D : InitialThetaData (modelAG Pi1) (modelTG Pi1 Tp))
-      (LT : LocalTheory.{u, v} D.Kt) (TL : ThetaLocalData D LT), TowerArithmetic D LT TL)
-    (cheb : ChebyshevBound) (pnt : PrimeCountingBound)
-    (h312 : ∀ (D : InitialThetaData (modelAG Pi1) (modelTG Pi1 Tp))
-      (LT : LocalTheory.{u, v} D.Kt) (TL : ThetaLocalData D LT) (QI : QPilotInputs D),
-      Corollary312Variant (concreteVariantData.{u, v} D LT TL QI)) :
-    ABC T :=
-  cor312Variant_implies_abc_curves A CI (anabelianExistence Pi1 Tp) LTp TLp TAp cheb pnt h312
-
-end Iut.Anabelian

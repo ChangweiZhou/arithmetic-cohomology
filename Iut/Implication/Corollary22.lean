@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 The iut contributors. All rights reserved.
+Copyright (c) 2026 LANA Project. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: The iut contributors
+Authors: LANA Project
 -/
 import Iut.Implication.Theorem110
 import Iut.Implication.PrimeSelection
@@ -36,9 +36,11 @@ The proof mixes three kinds of input, which are separated here:
 3. **The existence of the anabelian part of the Θ-data** (`ThetaDataExistence`, (P7)):
    given a curve and a prime `ℓ` satisfying (P1)–(P6), initial Θ-data in the situation
    of Theorem 1.10 with the expected invariants. This is the one input of IUT-theoretic
-   nature (IUT I, Definition 3.1(d)–(f); *The Étale Theta Function*, §2); it cannot be
-   discharged before the anabelian interfaces have constructions (taxis #276, #279) and
-   is tracked as an open obligation of this repository.
+   nature (IUT I, Definition 3.1(d)–(f); *The Étale Theta Function*, §2). It is an
+   explicit hypothesis of this file; it is discharged for the tripod, with the concrete data
+   bundles, in `Iut.Tripod.concreteThetaDataExistence'` (`Iut/Tripod/Main.lean`, from the
+   construction of `Iut/Concrete/Existence.lean` and the anabelian construction,
+   taxis #276, #279, #1469) via `ConcreteThetaDataExistence.toThetaDataExistence`.
 
 Everything else — the choice of `ℓ` (`LocalHeightData.exists_prime_selection`), the
 arguments for (P4) and (P5) at large height, the application of Theorem 1.10 and the
@@ -47,7 +49,7 @@ derivation of (C2), and assertion (iii) — is proved here.
 
 namespace Iut
 
-universe u v w
+universe u w
 
 open Finset Real
 
@@ -338,7 +340,6 @@ structure Corollary22Inputs (K : T.CBS) (d : ℕ) where
   excCore_finite : (excCore ∩ (T.cbsSet K ∩ T.ptLE T.tripod d)).Finite
 
 variable {T}
-variable {AG : AnabelianGeometry.{u}} {TG : TemperedGeometry AG}
 
 /-- **Existence of suitable initial Θ-data** ((P7) in the proof of Corollary 2.2): for a
 point `x` outside the exceptional set and a prime `ℓ ≥ 7` satisfying (P2), (P3), (P5),
@@ -352,9 +353,11 @@ ones of `Iut.concreteVariantData`); the Corollary 3.12 variant is only assumed o
 
 This is the IUT-theoretic input of Corollary 2.2 (IUT I, Definition 3.1(d)–(f); *The
 Étale Theta Function*, Definitions 2.1–2.5): the construction of `C̲_K`, `V`, `ε` from
-the `SL₂` image. It is an open obligation of this repository, blocked on the anabelian
-interfaces (taxis #276, #279). -/
-structure ThetaDataExistence (P : Corollary312VariantData.{u, v} AG TG → Prop)
+the `SL₂` image. It is an explicit hypothesis here; for the tripod it is proved
+(`Iut.Tripod.concreteThetaDataExistence'` in `Iut/Tripod/Main.lean`, with
+`ConcreteThetaDataExistence.toThetaDataExistence`; the construction is in
+`Iut/Concrete/Existence.lean`). -/
+structure ThetaDataExistence (P : Corollary312VariantData.{u} → Prop)
     {K : T.CBS} {d : ℕ} (I : Corollary22Inputs T K d) : Prop where
   thetaData : ∀ x (hx : x ∈ T.cbsSet K ∩ T.ptLE T.tripod d), x ∉ I.excCore →
     ∀ ℓ : ℕ, ℓ.Prime → 7 ≤ ℓ →
@@ -363,7 +366,7 @@ structure ThetaDataExistence (P : Corollary312VariantData.{u, v} AG TG → Prop)
       ((I.localData x hx).hv v : ℝ) < Real.sqrt (I.h x)) →
     (∃ v ∈ (I.localData x hx).bad, (I.localData x hx).p v ≠ 2 ∧ (I.localData x hx).p v ≠ ℓ) →
     I.SL2Image x ℓ →
-    ∃ (X : Corollary312VariantData.{u, v} AG TG) (inv : Theorem110Invariants X), P X ∧
+    ∃ (X : Corollary312VariantData.{u}) (inv : Theorem110Invariants X), P X ∧
       Theorem110Certificate inv ∧ Nonempty inv.LocalEstimate ∧ X.ℓ = ℓ ∧ X.dmod ≤ d ∧
       X.qPilot.logQ = (I.localData x hx).heightOther 2 ℓ ∧
       T.logDiff T.tripod x = inv.logDtpd ∧
@@ -383,9 +386,9 @@ noncomputable def threshold (cheb : ChebyshevBound) : ℝ :=
 /-- **Corollary 2.2(ii), the inequality (C2)**: outside the exceptional set and above the
 threshold, `(1/6)·log(q_∀(x)) ≤ (1 + ε_E)·(log-diff_X(x) + log-cond_D(x)) + C_K` with
 `C_K = 40·η_prm + B_K/3`, `ε_E ≤ 1`, and `log-diff_X(x) + log-cond_D(x) ≥ 0`. -/
-theorem c2 {P : Corollary312VariantData.{u, v} AG TG → Prop} (hd : 1 ≤ d)
+theorem c2 {P : Corollary312VariantData.{u} → Prop} (hd : 1 ≤ d)
     (ex : ThetaDataExistence P I) (cheb : ChebyshevBound) (pnt : PrimeCountingBound)
-    (h312 : ∀ X : Corollary312VariantData.{u, v} AG TG, P X → Corollary312Variant X)
+    (h312 : ∀ X : Corollary312VariantData.{u}, P X → Corollary312Variant X)
     (x : T.Pt T.tripod) (hx : x ∈ T.cbsSet K ∩ T.ptLE T.tripod d) (hxe : x ∉ I.excCore)
     (hH : I.threshold cheb ≤ I.h x) :
     1 / 6 * I.h x ≤ (1 + epsilonE (deltaBound d) (I.h x)) *
