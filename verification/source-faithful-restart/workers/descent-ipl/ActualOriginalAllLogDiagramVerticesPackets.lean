@@ -18,8 +18,7 @@ open scoped TensorProduct
 open NumberField Iut.LocalConstruct
 open ActualOriginalAllLogDiagramVerticesFields ActualSourceDeterminantWeights
 open ActualInitialThetaWeightedArch
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG)
+variable (D : Iut.InitialThetaData.{u})
 
 abbrev Stage := Fin (((D.ℓ-1)/2)+1)
 abbrev Labels (j : Stage D) := Fin (j.val+1)

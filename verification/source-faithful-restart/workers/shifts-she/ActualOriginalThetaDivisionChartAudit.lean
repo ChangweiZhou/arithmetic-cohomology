@@ -1,0 +1,19 @@
+import ActualOriginalThetaDivisionChartIso
+
+/-! Standard-axiom audit of the marked multiplication-cover normalization chart chain. -/
+
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDivisionChartField.functionFieldMap
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDivisionChartField.coordinateMap_injective
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDivisionChartFieldEquiv.markedFieldEquiv
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDivisionChartMultiple.ambientMap_x_multiple
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDivisionChartOpenCriterion.nsmul_eq_zero_iff_ΨSq
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDivisionChartXFormula.xG_eq_Φ_div_ΨSq
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDivisionChartXFormula.ΨSq_eval_divisionX_ne_zero
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDivisionChartIntegral.ptX_integral
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDivisionChartIntegral.ptY_integral
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDivisionChartIntegral.chartPreMap_injective
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDivisionChartCoprime.isCoprime_Φ_ΨSq
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDivisionChartCoprime.inv_ΨSq_integral
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDivisionChartIso.chartEquiv
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDivisionChartIso.chartEquiv_x
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDivisionChartIso.chartEquiv_y

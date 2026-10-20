@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualOriginalAllLogDiagramVerticesFields
 import ActualHolomorphicPrimeStrip
 import Iut.Anabelian.Genuine.Realize
@@ -26,7 +27,8 @@ open NumberField Iut.Anabelian
 open ActualHolomorphicPrimeStrip ActualOriginalAllLogDiagramVerticesFields
 open scoped TensorProduct
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 
 /-- The ORIGINAL F-core, as its genuine affine root-stack coarse presentation. -/
 def nativeCore : AffOrbicurve D.F := Genuine.realize D.E 1 ⊥ true

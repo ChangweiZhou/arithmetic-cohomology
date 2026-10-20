@@ -79,8 +79,7 @@ theorem ind2Images_admissible {U : Set (Tensor F (.finite p) c)}
   exact ⟨hn, hb.isCompact_closure, ho.measurableSet, ho.measure_pos _ hn, hb.measure_lt_top⟩
 
 section Gaussian
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (htwo : Iut.TwoTorsionRational D)
+variable (D : Iut.InitialThetaData.{u}) (htwo : Iut.TwoTorsionRational D)
 variable (i : GaussianLabel D)
 variable (d : ActualInitialThetaGaussianPilot.Capsule D i → Place D.Kt)
 variable [hd : ∀ j, Fact (IsOver D.Kt p (d j))]

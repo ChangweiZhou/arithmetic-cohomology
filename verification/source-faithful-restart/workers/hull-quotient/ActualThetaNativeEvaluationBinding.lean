@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualEtThJointSourceInterface
 import ActualThetaRelativeRestriction
 import ActualOriginalThetaResiduePaths
@@ -36,7 +37,8 @@ open ActualInitialThetaGaussianPilot ActualOriginalThetaQEvaluationPoints
 open ActualOriginalThetaResidueLocal ActualOriginalThetaResiduePaths
 open ActualOriginalThetaQEvaluationAnalytic
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (w : Index h27 D)
 variable (A : ArithmeticProjection h27 D w) (C : GraphCharacter h27 D w)
 variable (H : Subgroup (PiY h27 D w C))

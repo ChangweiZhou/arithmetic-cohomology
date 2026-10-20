@@ -21,8 +21,7 @@ universe u
 namespace Iut.SourceFaithful.ActualQuadraticThetaDivisor
 open NumberField Iut.LocalConstruct LaurentPolynomial
 open ActualNativeTateBase
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (w : FinitePlace D.Kt)
+variable (D : Iut.InitialThetaData.{u}) (w : FinitePlace D.Kt)
 variable (htwo : Iut.TwoTorsionRational D) (hw : Iut.IsBadK D w)
 
 /-- The actual local quadratic divisor equation in the ORIGINAL integer polynomial chart. -/

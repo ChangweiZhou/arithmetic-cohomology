@@ -3,8 +3,8 @@ marked-path: fixed generic endpoint defined
 marked-path: original residue endpoint defined
 marked-path: literal ALL-cover path restriction defined
 marked-path: actual finite-constant sections checked
-restrictedPath_pointed : ∀ (h27 : AffOrbicurve.CanLift27) (D : InitialThetaData (genuineAG h27) (genuineTG h27))
-  (w : Index h27 D) (A : ArithmeticProjection h27 D w) (htwo : TwoTorsionRational D) (hw : w ∈ D.VBad)
-  (z : ↑(rootFiber D htwo (D.V.sectFin w))) (j : ℕ) (S : OriginalPointResidue h27 D w htwo hw z j)
+restrictedPath_pointed : ∀ (h27 : AffOrbicurve.CanLift27) (D : ThetaData h27) (w : Index h27 D)
+  (A : ConstantRestrictionData h27 D w) (htwo : TwoTorsionRational D) (hw : w ∈ D.VBad)
+  (z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))) (j : ℕ) (S : OriginalPointResidue h27 D w htwo hw z j)
   (beta : geometricEvaluationFibre h27 D w htwo hw z j S ≅ geometricGenericFibre h27 D w A),
   IsNativeConstantPointed h27 D w htwo hw z j S (restrictedPath h27 D w A htwo hw z j S beta) A

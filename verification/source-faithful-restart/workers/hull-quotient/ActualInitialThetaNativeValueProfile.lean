@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualInitialThetaSourcePacket
 import ActualOriginalThetaQEvaluationAnalytic
 
@@ -19,8 +20,7 @@ namespace Iut.SourceFaithful.ActualInitialThetaNativeValueProfile
 open NumberField Iut.LocalConstruct Iut.Anabelian
 open ActualInitialThetaGaussianPilot ActualInitialThetaSourcePacket
 open ActualSourceInd2TensorAction
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (p : Nat.Primes)
+variable (D : Iut.SourceFaithful.ThetaData h27) (p : Nat.Primes)
 variable (htwo : Iut.TwoTorsionRational D)
 
 /-- Every actual native branch choice, independently by original label and place. -/
@@ -108,7 +108,8 @@ theorem rootInd2_subset_profileInd2
 namespace Native
 open ActualHolomorphicPrimeStrip ActualOriginalThetaQEvaluationAnalytic
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D0 : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D0 : Iut.InitialThetaData.{u})
 variable (p0 : Nat.Primes) (htwo0 : Iut.TwoTorsionRational D0)
 
 /-- Every retained native branch is a genuine signed reciprocal-ell SERIES value.

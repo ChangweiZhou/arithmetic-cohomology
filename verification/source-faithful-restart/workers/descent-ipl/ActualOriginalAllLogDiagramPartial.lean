@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualOriginalAllLogDiagramUnits
 import ActualOriginalArchInd1Native
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
@@ -22,7 +23,8 @@ open ActualGaloisUnits ActualTautologicalLogFrobenioid ActualOriginalAllLogDiagr
 
 section Nonarch
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (w : Index h27 D) (A : ArithmeticProjection h27 D w)
 local notation "p" => ActualNonarchPrimeStrip.prime D w
 variable (L : NativeLogarithm (ActualNonarchPrimeStrip.prime D w))
@@ -90,8 +92,7 @@ theorem one_not_successorDomain (B : Base h27 D w) :
 end Nonarch
 
 section Arch
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (v : InfinitePlace D.Kt)
+variable (D : Iut.SourceFaithful.ThetaData h27) (v : InfinitePlace D.Kt)
 open ActualInitialThetaWeightedArch
 local instance : Algebra ℝ v.Completion := realAlgebra D v
 

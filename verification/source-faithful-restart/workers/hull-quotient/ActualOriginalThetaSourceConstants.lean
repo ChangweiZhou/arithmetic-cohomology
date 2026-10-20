@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualThetaNativeEvaluationBinding
 
 /-!
@@ -20,7 +21,8 @@ open ActualHolomorphicPrimeStrip ActualThetaKummerSourceTypes
 open ActualOriginalThetaQEvaluationPoints ActualThetaNativeEvaluationBinding
 open ActualNativeKummerTwist ActualInitialThetaGaussianPilot ActualLocalFieldRealization
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (htwo : Iut.TwoTorsionRational D) (w : Index h27 D)
 variable (hw : w ∈ D.VBad) (hb : Iut.IsBadK D (D.V.sectFin w))
 

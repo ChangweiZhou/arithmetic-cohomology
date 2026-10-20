@@ -28,8 +28,7 @@ open ActualTautologicalLogFrobenioid ActualOriginalArchInd1Tensor
 open ActualInitialThetaWeightedInd1Common
 open scoped Pointwise
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG)
+variable (D : Iut.InitialThetaData.{u})
 variable (logs : ∀ p : Nat.Primes, NativeLogarithm p)
 variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
 variable (R : ActualInitialThetaInd1Procession.NativeReconstruction D logs)

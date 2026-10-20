@@ -19,8 +19,7 @@ open ActualTautologicalLogFrobenioid ActualInitialThetaGaussianPilot
 open ActualInitialThetaSourcePacket ActualSelectedFactorStructure
 open ActualInitialThetaWeightedDeterminant ActualCompletionTower
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (p : Nat.Primes) (i : GaussianLabel D)
+variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes) (i : GaussianLabel D)
 
 local instance modPadic (w : ModFiber D p) : Algebra ℚ_[p] (completionAt (ModField D) w.val) :=
   padicAlgebra w.property

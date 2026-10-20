@@ -23,8 +23,7 @@ open NumberField Iut.LocalConstruct
 open ActualTautologicalLogFrobenioid ActualInitialThetaGaussianPilot
 open ActualSourceInd2TensorAction ActualSourceInd2Family ActualSourceDeterminantWeights
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG)
+variable (D : Iut.InitialThetaData.{u})
 variable (p : Nat.Primes) (L : NativeLogarithm p)
 variable (i : GaussianLabel D)
 

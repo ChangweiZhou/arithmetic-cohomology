@@ -1,8 +1,5 @@
 Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.nativeComparison_fixed : ∀ (h27 : AffOrbicurve.CanLift27)
-  (D :
-    Iut.InitialThetaData (Iut.SourceFaithful.ActualHolomorphicPrimeStrip.genuineAG h27)
-      (Iut.SourceFaithful.ActualHolomorphicPrimeStrip.genuineTG h27))
-  (w : Iut.SourceFaithful.ActualHolomorphicPrimeStrip.Index h27 D)
+  (D : Iut.SourceFaithful.ThetaData h27) (w : Iut.SourceFaithful.ActualHolomorphicPrimeStrip.Index h27 D)
   (g : ↥(Iut.SourceFaithful.ActualThetaKummerSourceTypes.CurveGalois h27 D w))
   (f : Pi1.Orbifold.FibreAut (Iut.SourceFaithful.ActualOriginalThetaResiduePaths.genericFibre h27 D w)),
   (Iut.SourceFaithful.ActualOriginalThetaResiduePaths.nativeComparison h27 D w) f =

@@ -79,8 +79,7 @@ theorem coefficient_norm_one (a : (ActualSelectedFactorStructure.Packet p c)ˣ)
   exact hn
 end Arithmetic
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (p : Nat.Primes) (L : NativeLogarithm p)
+variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes) (L : NativeLogarithm p)
 variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
 variable (QI : Iut.QPilotInputs D) (hp : (p : ℕ) ∉ exceptionalChars D QI)
 

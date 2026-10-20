@@ -18,8 +18,7 @@ universe u
 namespace Iut.SourceFaithful.ActualOriginalAllLogDiagramVerticesFields
 open NumberField Iut.Frobenioid Iut.LocalConstruct
 open ActualLocalFieldRealization ActualTautologicalLogFrobenioid
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG)
+variable (D : Iut.InitialThetaData.{u})
 
 abbrev WholeField := ↥(Iut.fieldOfModuli D.F D.E)
 

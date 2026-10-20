@@ -25,8 +25,7 @@ open NumberField Module
 open ActualInitialThetaSourcePacket ActualInitialThetaGaussianPilot
 open scoped TensorProduct Pointwise
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG)
+variable (D : Iut.InitialThetaData.{u})
 
 /-- Source sqrt(-1), rather than an arbitrary complex-field declaration. -/
 theorem all_complex (v : InfinitePlace D.Kt) : v.IsComplex := by

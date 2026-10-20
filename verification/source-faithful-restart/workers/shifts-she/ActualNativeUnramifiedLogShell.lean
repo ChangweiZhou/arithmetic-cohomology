@@ -97,7 +97,7 @@ theorem sourceCompletionShell_subset_integers (hodd : Odd (p : ℕ))
     change completionEmbedding p (finPart F v) (a ^ m) =
       (((u : (PadicAlgCl p)ˣ) : PadicAlgCl p)) ^ m
     rw [map_pow, ha]
-  have hlogpow : completionEmbedding p (finPart F v) (Iut.padicLog (a ^ m)) =
+  have hlogpow : completionEmbedding p (finPart F v) (PadicLogVolume.padicLog (a ^ m)) =
       (m : PadicAlgCl p) * L.log (Additive.ofMul (quotientMap p u)) := by
     rw [← nativeLog_completion p (finPart F v) L (a ^ m) hm, hpu, map_pow]
     change L.log (m • Additive.ofMul (quotientMap p u)) = _
@@ -109,14 +109,14 @@ theorem sourceCompletionShell_subset_integers (hodd : Odd (p : ℕ))
     rw [shellScalar_odd p hodd, Algebra.smul_def, map_inv₀, map_natCast,
       mul_inv_cancel_left₀ (Nat.cast_ne_zero.mpr p.property.ne_zero)] at h
     exact h.symm
-  have heq : (m : completionAt F (finPart F v)) * (p : ℕ) * x = Iut.padicLog (a ^ m) := by
+  have heq : (m : completionAt F (finPart F v)) * (p : ℕ) * x = PadicLogVolume.padicLog (a ^ m) := by
     apply (completionEmbedding p (finPart F v)).injective
     simp only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, map_mul, map_natCast]
     rw [mul_assoc, hpx, ← hlogpow]
-  have hb := Iut.norm_padicLog_le_norm_p p.property
+  have hb := PadicLogVolume.norm_padicLog_le_norm_p p.property
     (norm_natCast_lt_one_completion hv.out.residueChar_finPart)
       (unramified_uniformizer p v hur _ hm)
-  rw [← heq, norm_mul, norm_mul, Iut.norm_natCast_eq_one_of_not_dvd p.property
+  rw [← heq, norm_mul, norm_mul, PadicLogVolume.norm_natCast_eq_one_of_not_dvd p.property
     (norm_natCast_lt_one_completion hv.out.residueChar_finPart) hmp, one_mul] at hb
   have hp0 : 0 < ‖((p : ℕ) : completionAt F (finPart F v))‖ :=
     norm_pos_iff.mpr (Nat.cast_ne_zero.mpr p.property.ne_zero)
@@ -130,14 +130,14 @@ theorem integers_subset_sourceCompletionShell (hodd : Odd (p : ℕ)) :
   have hpk := norm_natCast_lt_one_completion hv.out.residueChar_finPart
   have hsmall : ‖((p : ℕ) : completionAt F (finPart F v)) * x‖ ≤
       ‖2 * ((p : ℕ) : completionAt F (finPart F v))‖ := by
-    rw [norm_mul, norm_mul, Iut.norm_two_eq_one p.property hpk hodd, one_mul]
+    rw [norm_mul, norm_mul, PadicLogVolume.norm_two_eq_one p.property hpk hodd, one_mul]
     exact mul_le_of_le_one_right (norm_nonneg _) hx'
-  obtain ⟨b, hb, hlog⟩ := Iut.exists_padicLog_eq p.property hpk hsmall
+  obtain ⟨b, hb, hlog⟩ := PadicLogVolume.exists_padicLog_eq p.property hpk hsmall
   have hu : ‖(1 + b : completionAt F (finPart F v)) - 1‖ < 1 := by
-    simpa using hb.trans_lt (Iut.norm_two_mul_lt_one hpk)
+    simpa using hb.trans_lt (PadicLogVolume.norm_two_mul_lt_one hpk)
   change completionEmbedding p (finPart F v) x ∈ shellScalar p •
     logUnitLattice p L (completionImage p (finPart F v)) ⊤
-  refine ⟨completionEmbedding p (finPart F v) (Iut.padicLog (1 + b)),
+  refine ⟨completionEmbedding p (finPart F v) (PadicLogVolume.padicLog (1 + b)),
     completion_padicLog_mem_logUnitLattice p (finPart F v) L (1 + b) hu, ?_⟩
   rw [hlog]
   have hm : shellScalar p • (((p : ℕ) : completionAt F (finPart F v)) * x) = x := by

@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualOriginalAllLogDiagramVerticesCore
 import Pi1.Orbicurve.Morphisms
 import Pi1.Orbifold.GaloisAction
@@ -24,7 +25,8 @@ open CategoryTheory Iut.Anabelian Pi1.Orbifold
 open ActualHolomorphicPrimeStrip ActualOriginalAllLogDiagramVerticesFields
 open ActualOriginalAllLogDiagramVerticesCore
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (S : CoreDescent h27 D)
 
 /-- ALL genuine connected finite-etale covers, retaining root-stack multiplicities. -/

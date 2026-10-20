@@ -23,8 +23,7 @@ open ActualGaloisMuFrobenioid ActualLocalMuRealification ActualNativeLocalizatio
 open ActualLocalRealification
 open ActualSourceCommonRootNormalization
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (p : Nat.Primes)
+variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes)
 variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
 
 local instance nativePrime (w : ModFiber D p) :

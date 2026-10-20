@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualThetaGeometricQuotient
 
 /-!
@@ -20,7 +21,8 @@ open NumberField Iut.Anabelian
 open scoped commutatorElement
 open ActualHolomorphicPrimeStrip ActualThetaKummerSourceTypes ActualThetaGeometricQuotient
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (w : Index h27 D)
 variable (A : ArithmeticProjection h27 D w) (B : CoreArithmeticData h27 D w A)
 

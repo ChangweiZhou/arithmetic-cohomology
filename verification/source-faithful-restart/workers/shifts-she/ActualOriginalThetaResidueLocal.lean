@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualOriginalThetaQEvaluationPoints
 import ActualThetaKummerSourceTypes
 import Iut.Anabelian.Genuine.Homs
@@ -24,7 +25,8 @@ open ActualHolomorphicPrimeStrip ActualThetaKummerSourceTypes
 open ActualOriginalThetaQEvaluationPoints ActualInitialThetaGaussianPilot
 attribute [local instance low] Classical.propDecidable
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (w : Index h27 D)
 
 /-- SAME original elliptic curve used by the genuine native affine presentation. -/

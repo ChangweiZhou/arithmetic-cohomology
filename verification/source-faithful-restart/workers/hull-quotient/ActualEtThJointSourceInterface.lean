@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualThetaCoverEta
 
 /-!
@@ -21,7 +22,8 @@ open NumberField Iut.Anabelian
 open ActualHolomorphicPrimeStrip ActualThetaKummerSourceTypes ActualThetaSectionExtension
 open ActualThetaGeometricQuotient ActualThetaCyclotomicScale ActualThetaCoverEta
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (w : Index h27 D)
 variable (A : ArithmeticProjection h27 D w) (C : GraphCharacter h27 D w)
 variable (H : Subgroup (PiY h27 D w C)) (B : CoreArithmeticData h27 D w A)

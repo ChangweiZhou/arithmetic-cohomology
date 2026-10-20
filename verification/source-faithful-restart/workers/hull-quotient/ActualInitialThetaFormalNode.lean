@@ -25,8 +25,7 @@ namespace Iut.SourceFaithful.ActualInitialThetaFormalNode
 open NumberField AlgebraicGeometry Iut.LocalConstruct
 open ActualInitialThetaGaussianPilot
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (htwo : Iut.TwoTorsionRational D)
+variable (D : Iut.InitialThetaData.{u}) (htwo : Iut.TwoTorsionRational D)
 variable (w : FinitePlace D.Kt) (hw : Iut.IsBadK D w)
 
 /-- The ACTUAL selected local integer ring, using its genuine nonarchimedean valuation. -/

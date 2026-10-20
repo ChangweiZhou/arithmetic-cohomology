@@ -26,8 +26,7 @@ open ActualTautologicalLogFrobenioid ActualInitialThetaGaussianPilot
 open ActualInitialThetaSourcePacket ActualInitialThetaWeightedSupport
 open ActualInitialThetaWeightedCofinite ActualInitialThetaWeightedArchLines
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (logs : ∀ p : Nat.Primes, NativeLogarithm p)
+variable (D : Iut.InitialThetaData.{u}) (logs : ∀ p : Nat.Primes, NativeLogarithm p)
 variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D) (QI : Iut.QPilotInputs D)
 
 local instance (w : InfinitePlace (ModField D)) : Module.Finite ℂ (WeightedLine D i w) :=

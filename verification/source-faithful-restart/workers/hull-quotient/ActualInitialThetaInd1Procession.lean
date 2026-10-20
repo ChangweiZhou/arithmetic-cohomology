@@ -23,8 +23,7 @@ open CategoryTheory
 open ActualNonarchPrimeStrip ActualNonarchPrimeStripProcession
 open ActualNativeCategoryReconstruction ActualTautologicalLogFrobenioid
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG)
+variable (D : Iut.InitialThetaData.{u})
 variable (nativeLog : ∀ p : Nat.Primes, NativeLogarithm p)
 
 /-- EXACT earlier native reconstruction input at each ORIGINAL selected local field. -/

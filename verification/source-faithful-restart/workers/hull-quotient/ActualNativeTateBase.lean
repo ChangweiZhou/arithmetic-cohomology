@@ -15,8 +15,7 @@ noncomputable section
 universe u
 namespace Iut.SourceFaithful.ActualNativeTateBase
 open NumberField Iut.LocalConstruct Topology
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (w : FinitePlace D.Kt)
+variable (D : Iut.InitialThetaData.{u}) (w : FinitePlace D.Kt)
 
 /-- The actual integer ring for the genuine discrete valuation of the selected completion. -/
 abbrev Integers := w.maximalIdeal.adicCompletionIntegers D.Kt

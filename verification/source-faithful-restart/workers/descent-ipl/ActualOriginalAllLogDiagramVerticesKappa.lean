@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualOriginalAllLogDiagramVerticesCoric
 import Mathlib.FieldTheory.Galois.Infinite
 
@@ -18,7 +19,8 @@ open ActualHolomorphicPrimeStrip ActualOriginalAllLogDiagramVerticesFields
 open ActualOriginalAllLogDiagramVerticesCore ActualOriginalAllLogDiagramVerticesCoreCovers
 open ActualOriginalAllLogDiagramVerticesCoric
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (S : CoreDescent h27 D) (c : CoarseCoordinate h27 D S)
 
 abbrev CoricRoots := {x : Closure h27 D S // InfinityCoric h27 D S c x}

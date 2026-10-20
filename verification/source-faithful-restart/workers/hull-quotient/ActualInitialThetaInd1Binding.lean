@@ -19,8 +19,7 @@ open ActualTautologicalLogFrobenioid ActualInitialThetaGaussianPilot
 open ActualInitialThetaSourcePacket ActualNonarchPrimeStrip
 open ActualInitialThetaInd1Procession ActualInitialThetaInd1Packet
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG)
+variable (D : Iut.InitialThetaData.{u})
 variable (nativeLog : ∀ p : Nat.Primes, NativeLogarithm p)
 
 /-- The original procession includes the zero-stage and every Gaussian j-stage. -/

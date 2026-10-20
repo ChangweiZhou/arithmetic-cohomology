@@ -21,8 +21,7 @@ open ActualInitialThetaSourcePacket ActualInitialThetaGaussianPilot
 open ActualInitialThetaWeightedArch
 open scoped TensorProduct NumberField.LiesOver
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (i : GaussianLabel D)
+variable (D : Iut.InitialThetaData.{u}) (i : GaussianLabel D)
 
 local instance (v : InfinitePlace D.Kt) : Algebra ℝ v.Completion := realAlgebra D v
 local instance (t : ArchTuple D i) : Algebra ℂ (ActualInitialThetaWeightedArch.Packet D i t) :=

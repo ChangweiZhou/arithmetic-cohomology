@@ -37,9 +37,9 @@ theorem divisionField_le_range : (QFieldX E n).restrictScalars k ≤
     exact multiple_x_mem E n L hx hy
   change (IntermediateField.adjoin (xLine E)
     {ptX (Qpt E n), ptY (Qpt E n)}).restrictScalars k ≤ L
-  rw [IntermediateField.restrictScalars_adjoin_eq_sup, sup_le_iff,
-    IntermediateField.adjoin_le_iff]
+  rw [IntermediateField.restrictScalars_adjoin_eq_sup, sup_le_iff]
   refine ⟨hbase, ?_⟩
+  rw [IntermediateField.adjoin_le_iff]
   rintro x (rfl | rfl)
   · exact hx
   · exact hy

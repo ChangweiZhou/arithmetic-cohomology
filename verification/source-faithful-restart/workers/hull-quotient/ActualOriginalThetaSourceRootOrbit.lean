@@ -18,8 +18,7 @@ namespace Iut.SourceFaithful.ActualOriginalThetaSourceRootOrbit
 open NumberField Iut.LocalConstruct
 open ActualInitialThetaGaussianPilot ActualInitialThetaSourcePacket
 open ActualInitialThetaNativeValueProfile
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (p : Nat.Primes)
+variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes)
 variable (htwo : Iut.TwoTorsionRational D)
 
 /-- Actual root changes give actual mu_(2ell), with no forgotten marking. -/

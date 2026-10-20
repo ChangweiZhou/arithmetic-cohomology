@@ -1,0 +1,13 @@
+Completed Aristotle source-export recovery, 2026-10-20.
+
+Restored both missing chart modules and the corrected constant-cover comparison,
+with all omitted worker interface ports and existing logs. All 435 source files
+and 127 log/record payloads match the recovery JSON hashes. Dependency pins match.
+Both worker import closures resolve exactly (111 and 84 modules respectively).
+All 14 source hashes and 14 log hashes in the constructed-path certificate match.
+No production Iut source changed during this recovery.
+
+These checks verify source delivery and certificate consistency. A fresh local
+Lean build was not run. Included compile logs are Aristotle's existing evidence.
+DecompositionLift is still unproved; Stage 1, Corollary 3.12 and ABC remain open.
+The completed job was export repair only, with no new mathematical proof.

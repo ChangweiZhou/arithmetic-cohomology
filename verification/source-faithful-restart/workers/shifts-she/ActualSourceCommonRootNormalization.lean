@@ -14,8 +14,7 @@ open NumberField Iut.LocalConstruct
 open ActualInitialThetaSourcePacket ActualInitialThetaGaussianPilot
 open ActualSourceCommonNormalization
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (p : Nat.Primes) (i : GaussianLabel D)
+variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes) (i : GaussianLabel D)
 
 theorem enlargement_pos : 0 < enlargement D p i := by
   have ht := commonPower_enlargement D p i

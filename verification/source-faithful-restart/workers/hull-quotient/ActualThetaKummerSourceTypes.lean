@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualHolomorphicPrimeStrip
 import ActualNonarchPrimeStrip
 import Mathlib.GroupTheory.QuotientGroup.Basic
@@ -25,7 +26,8 @@ namespace Iut.SourceFaithful.ActualThetaKummerSourceTypes
 open NumberField CategoryTheory Iut.Frobenioid Iut.Anabelian
 open ActualHolomorphicPrimeStrip ActualLocalFieldRealization
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (w : Index h27 D)
 
 /-- The ORIGINAL local arithmetic tempered group, with its actual topology. -/
@@ -68,10 +70,10 @@ def curveQuotient : CurveGalois h27 D w →* PiEtale h27 D w :=
 
 /-- Existing genuine tempered-to-étale comparison, on the SAME localized curve. -/
 def tempToEtale : PiX h27 D w →* PiEtale h27 D w :=
-  (temperedTheory (genuineEtaleData h27)).tempToEtale (localCurve h27 D w)
+  (localCurve h27 D w).tempToEtale
 
 theorem tempToEtale_continuous : Continuous (tempToEtale h27 D w) :=
-  (temperedTheory (genuineEtaleData h27)).tempToEtale_continuous (localCurve h27 D w)
+  (localCurve h27 D w).continuous_tempToEtale
 
 set_option maxHeartbeats 1000000 in
 /-- The actual base-completion inclusion into the genuine function-field closure. -/

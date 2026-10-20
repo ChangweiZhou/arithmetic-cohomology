@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualOriginalThetaResidueLocal
 import ActualNativeKummerTwist
 import Pi1.Orbifold.GaloisAction
@@ -20,7 +21,8 @@ open ActualHolomorphicPrimeStrip ActualThetaKummerSourceTypes
 open ActualOriginalThetaQEvaluationPoints ActualInitialThetaGaussianPilot
 open ActualOriginalThetaResidueLocal
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (w : Index h27 D) (htwo : Iut.TwoTorsionRational D) (hw : w ∈ D.VBad)
 variable (z : rootFiber D htwo (D.V.sectFin w)) (j : ℕ)
 variable (S : OriginalPointResidue h27 D w htwo hw z j)

@@ -29,8 +29,7 @@ theorem canonical_map_factorization :
       (algebraMap F ↥K).comp (algebraMap ↥(fieldOfModuli F E) F) := rfl
 end Canonical
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG)
+variable (D : Iut.InitialThetaData.{u})
 
 /-- The actual original field of moduli; no copied field. -/
 abbrev ModField := ↥(fieldOfModuli D.F D.E)

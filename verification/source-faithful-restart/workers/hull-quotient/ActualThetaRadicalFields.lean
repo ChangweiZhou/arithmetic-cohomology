@@ -115,8 +115,7 @@ theorem radicalField_galois (σ : GK p K) {x : PadicAlgCl p} (hx : x ∈ radical
 section InitialTheta
 universe u
 open NumberField Iut.LocalConstruct ActualInitialThetaGaussianPilot ActualLocalFieldRealization
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (htwo : Iut.TwoTorsionRational D)
+variable (D : Iut.InitialThetaData.{u}) (htwo : Iut.TwoTorsionRational D)
 variable (prime : Nat.Primes) (w : FinitePlace D.Kt) [Fact (residueChar w = prime)]
 
 /-- The ORIGINAL Tate parameter in its true selected completion image; not a free scalar. -/

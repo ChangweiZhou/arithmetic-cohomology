@@ -23,8 +23,7 @@ universe u
 namespace Iut.SourceFaithful.ActualOriginalTateChain
 open NumberField Iut.LocalConstruct AlgebraicGeometry CategoryTheory
 open ActualNativeTateBase
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (w : FinitePlace D.Kt)
+variable (D : Iut.InitialThetaData.{u}) (w : FinitePlace D.Kt)
 variable (htwo : Iut.TwoTorsionRational D) (hw : Iut.IsBadK D w)
 
 /-- The native topology and completeness on the ORIGINAL true integer ring supply the adic base. -/

@@ -21,8 +21,7 @@ open ActualInitialThetaSourcePacket ActualInitialThetaNativeValueProfile
 open ActualSourceInd2TensorAction ActualGaussianRootOrbitTopology
 open ActualGaussianInd2Hull ActualSourceLogShellTopology ActualSourceTensorHull
 open scoped Pointwise
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (p : Nat.Primes) (L : NativeLogarithm p)
+variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes) (L : NativeLogarithm p)
 variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
 variable (t : SourceTuple D p i)
 

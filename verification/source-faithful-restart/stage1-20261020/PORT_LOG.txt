@@ -1,0 +1,29 @@
+Stage 1 interface port log (2026-10-20). Only interface renames/imports; no statement strengthened
+or weakened, no sorry/axiom introduced.
+
+1. SourceThetaDataCarrier (new, workers/hull-quotient): abbrev ThetaData (h27) := Iut.InitialThetaData.
+   The previous mechanical port replaced `InitialThetaData (genuineAG h27) (genuineTG h27)` with
+   `Iut.InitialThetaData.{u}`; then definitions no longer took h27 (Lean `include` does not
+   force section variables into definitions), breaking every downstream call `Index h27 D`,
+   `localCurve h27 D w`, ...  In the 40 worker files declaring `variable (h27 ...)` the line
+   `variable (D : Iut.InitialThetaData.{u})` became `variable (D : Iut.SourceFaithful.ThetaData h27)`
+   (plus `import SourceThetaDataCarrier`). This restores the drafts' original call convention.
+2. ActualHolomorphicPrimeStrip: added `import Iut.Cor312.ThetaData.Basic` (InitialThetaData,
+   localize, localCompletion, fieldOfModuli are no longer re-exported by GenuineEtale).
+3. ActualThetaKummerSourceTypes: `(temperedTheory (genuineEtaleData h27)).tempToEtale X` (removed
+   API) replaced by the current `X.tempToEtale` / `X.continuous_tempToEtale`
+   (Iut/Anabelian/Tempered.lean) on the same X = localCurve h27 D w; PiX/PiEtale are unchanged
+   and are definitionally X.temperedPi1 / X.genuinePi1.
+4. ActualInitialThetaGaussianPilot: current `Iut.qrootOf D w`, `qrootOf_ne_zero D w`,
+   `qrootOf_spec D hw` no longer take the (now proved, `InitialThetaData.twoTorsionRational`)
+   hypothesis htwo.  The body uses the current API; `qrootUnit` keeps an explicit (unused)
+   `_htwo` binder so that the drafts' call convention `qrootUnit D htwo w`, `rootFiber D htwo w`
+   is preserved.  Same root, same Tate-power statement.
+5. `Iut.padicLog`, `Iut.logTerm`, `Iut.hasSum_padicLog`, `Iut.ne_zero_of_norm_sub_one_lt` now live
+   (same definitions/statements) in the pinned dependency as `PadicLogVolume.*`
+   (padic-log-volume, PadicLogVolume/PadicLog.lean); renamed in the worker files that used them.
+6. ActualThetaSectionExtension: `set_option maxHeartbeats 1000000 in` on restrictedSection (heartbeat timeout only).
+7. Removed host-path progress-marker lines `run_cmd ... IO.FS.writeFile "/Users/..."` (diagnostic side effects only, no declarations) from the files listed by grep at port time.
+8. ActualThetaGeometricQuotient: `XK (genuineAG h27) F E Fbar VBad P` -> current `XK F E Fbar VBad P`;
+   `(genuineAG h27).coverBaseChange f c` -> current `Orbicurve.Cover.baseChange f c`
+   (Iut/Anabelian/Model.lean), applied to the same cover `D.orb.XKu_to_XK` and embedding.

@@ -25,8 +25,7 @@ namespace Iut.SourceFaithful.ActualInitialThetaGaussianPilot
 open NumberField Iut.LocalConstruct
 open ActualTautologicalLogFrobenioid ActualSourceInd2TensorAction
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (htwo : Iut.TwoTorsionRational D)
+variable (D : Iut.InitialThetaData.{u}) (htwo : Iut.TwoTorsionRational D)
 variable (p : Nat.Primes) (L : NativeLogarithm p)
 
 /-- The genuine positive Gaussian labels j=1,...,(ell-1)/2. -/
@@ -39,8 +38,8 @@ abbrev Capsule (i : GaussianLabel D) := Fin (i.val + 2)
 def distinguished (i : GaussianLabel D) : Capsule D i := Fin.last (i.val + 1)
 
 /-- The checked 2ell-th root constructed from the ORIGINAL Tate uniformization. -/
-def qrootUnit (w : FinitePlace D.Kt) : (completionAt D.Kt w)ˣ :=
-  Units.mk0 (Iut.qrootOf D htwo w) (Iut.qrootOf_ne_zero D htwo w)
+def qrootUnit (_htwo : Iut.TwoTorsionRational D) (w : FinitePlace D.Kt) : (completionAt D.Kt w)ˣ :=
+  Units.mk0 (Iut.qrootOf D w) (Iut.qrootOf_ne_zero D w)
 
 /-- Keep EVERY root choice with the same actual Tate-parameter power. -/
 def rootFiber (w : FinitePlace D.Kt) : Set (completionAt D.Kt w)ˣ :=
@@ -54,7 +53,7 @@ theorem rootFiber_tate {w : FinitePlace D.Kt} (hw : Iut.IsBadK D w)
     {z : (completionAt D.Kt w)ˣ} (hz : z ∈ rootFiber D htwo w) :
     (z : completionAt D.Kt w) ^ (2 * D.ℓ) = ((D.tate.S w hw).t.q : Iut.localCompletion w) := by
   have h := congrArg (fun z : (completionAt D.Kt w)ˣ => (z : completionAt D.Kt w)) hz
-  exact h.trans (Iut.qrootOf_spec D htwo hw)
+  exact h.trans (Iut.qrootOf_spec D hw)
 
 /-- Different genuine root choices differ by an ACTUAL 2ell-th root of unity. -/
 theorem rootFiber_twist_pow (w : FinitePlace D.Kt)

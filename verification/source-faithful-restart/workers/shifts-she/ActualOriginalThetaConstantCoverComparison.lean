@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualOriginalThetaConstantCoverPath
 
 /-!
@@ -24,7 +25,6 @@ open ActualOriginalThetaResidueLocal ActualOriginalThetaResidueFibres ActualOrig
 open ActualOriginalThetaConstantCoverFibres ActualOriginalThetaConstantCoverPath
 
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"imports_and_setup\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 section Transport
 variable {k O : Type u} [Field k] [Field O] [Algebra k O]
@@ -53,7 +53,6 @@ theorem transport_mk (s : H) :
     _ = QuotientGroup.mk s := by with_unfolding_all rfl
     _ = _ := congrArg QuotientGroup.mk hs.symm
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"transport_mk\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 /-- A cast of the reflexive quotient equivalence along an equality of the
 actual defining sets preserves each original quotient representative. -/
@@ -65,7 +64,6 @@ theorem cast_refl_mk {S0 S1 : Set (O ≃ₐ[F] O)} (he : S1 = S0)
   subst S1
   rfl
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"cast_refl_mk\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 end Transport
 
@@ -79,13 +77,11 @@ def galoisLift (s : Genuine.Hgp E n M pm) : (Genuine.galoisData E n M pm).H :=
   ⟨Genuine.galEquiv E s.val,(Genuine.mem_galoisData_H E s.val).mpr s.property⟩
 
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"galoisLift\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 theorem galoisLift_value (s : Genuine.Hgp E n M pm) (x : Genuine.Ω E) :
     (galoisLift E n M pm s).val x = s.val x := Genuine.galEquiv_apply E s.val x
 
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"galoisLift_value\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 /-- Native pi1Of field transport keeps exactly the original quotient representative. -/
 theorem pi1Equiv_mk (s : Genuine.Hgp E n M pm) :
@@ -94,7 +90,6 @@ theorem pi1Equiv_mk (s : Genuine.Hgp E n M pm) :
   exact transport_mk (Genuine.hbase E) _ _ _ _ s
 
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"pi1Equiv_mk\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 /-- The characteristic-zero presentation changes no original quotient element. -/
 theorem pi1EquivC_mk (s : Genuine.Hgp E n M pm) :
@@ -102,7 +97,6 @@ theorem pi1EquivC_mk (s : Genuine.Hgp E n M pm) :
   exact Genuine.pi1EquivC_mk E n M pm s
 
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"pi1EquivC_mk\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 /-- Direct application of the source's genuine etale/Galois equivalence. -/
 theorem etaleEquiv_inverse_mk (s : Genuine.Hgp E n M pm) :
@@ -114,7 +108,6 @@ theorem etaleEquiv_inverse_mk (s : Genuine.Hgp E n M pm) :
   rw [pi1Equiv_mk]
 
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"etaleEquiv_inverse_mk\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 /-- The actual comparison acts on EVERY genuine cover fiber by the existing
 semilinear Galois action; this is not a new compatibility input. -/
@@ -126,7 +119,6 @@ theorem etaleEquiv_inverse_mk_app (s : Genuine.Hgp E n M pm)
   rw [etaleEquiv_inverse_mk]
   exact (Genuine.galoisData E n M pm).equivPi1_symm_mk_app _ X t
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"etaleEquiv_inverse_mk_app\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 /-- On a genuinely constant cover element, the source semilinear action is
 ordinary postcomposition by the SAME original function automorphism. -/
@@ -141,7 +133,6 @@ theorem etaleEquiv_inverse_mk_fixed (s : Genuine.Hgp E n M pm)
   rw [(Genuine.galoisData E n M pm).fibreSmul_apply, hb]
   exact galoisLift_value E n M pm s (t b)
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"etaleEquiv_inverse_mk_fixed\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 end GenuineChart
 
@@ -154,7 +145,6 @@ def presentationOmega : C.temperedPresentation.1.Ω ≃ₐ[k] Genuine.Ω C.E := 
   exact AlgEquiv.refl
 
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"presentationOmega\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 /-- Equality elimination for the exact dependent presentation/closure pair. -/
 theorem pair_cast {P : Type*} {T : P → Type*} {x y : P} (h : x = y)
@@ -164,7 +154,6 @@ theorem pair_cast {P : Type*} {T : P → Type*} {x y : P} (h : x = y)
   rfl
 
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"pair_cast\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 /-- The native closure chart retains the SAME dependent original presentation. -/
 theorem presentation_pair :
@@ -181,7 +170,6 @@ theorem presentation_pair :
   exact pair_cast (Orbicurve.temperedPresentation_of_charZero C) _ _
 
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"presentation_pair\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 /-- The actual fixed-cover action proposition, packaged solely to eliminate
 all dependent cover/category/closure transports in ONE original chart equality. -/
@@ -196,7 +184,6 @@ def FixedAt (g : Genuine.Hgp C.E C.level C.M C.pm)
       S.2 ((show X.B →ₐ[_] _ from f.app X t) b) = g.val (S.2 (t b))
 
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"FixedAt\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 /-- The source native char0 chart computes the actual constant action. -/
 theorem presentation_fixed (g : Genuine.Hgp C.E C.level C.M C.pm)
@@ -220,13 +207,13 @@ theorem presentation_fixed (g : Genuine.Hgp C.E C.level C.M C.pm)
   rw [hf]
   exact etaleEquiv_inverse_mk_fixed _ _ _ _ g X t b hb
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"presentation_fixed\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 end Presentation
 
 section NativeChart
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (w : Index h27 D)
 
 /-- The original native chart is exactly this presentation's closure identification. -/
@@ -251,7 +238,6 @@ theorem nativeOmega_eq_presentation : nativeOmegaEquiv h27 D w =
     (i := C.temperedPresentation) (hn.trans (presentation_pair C).symm)
 
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"nativeOmega_eq_presentation\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 /-- The actual native comparison computes the action on any fixed cover
 coefficient, using precisely the same characteristic-zero presentation. -/
@@ -287,7 +273,6 @@ theorem nativeComparison_fixed (g : CurveGalois h27 D w)
   rw [hf]
   exact etaleEquiv_inverse_mk_fixed _ _ _ _ g X t b hb
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-kernel-stage.json" "{\"after_declaration_command\": \"nativeComparison_fixed\", \"Elab.async\": false, \"proof_pass_requires_zero_diagnostics\": true}")
 
 end NativeChart
 

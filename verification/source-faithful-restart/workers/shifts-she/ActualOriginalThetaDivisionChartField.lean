@@ -104,7 +104,11 @@ theorem divisionX_transcendental : Transcendental k (ptX (Qpt E n)) := by
           algebraMap k (Ω E) E.a₂ * ptX (Qpt E n) ^ 2 +
           algebraMap k (Ω E) E.a₄ * ptX (Qpt E n) + algebraMap k (Ω E) E.a₆)) = 0
       simp only [baseChange, map_a₁, map_a₂, map_a₃, map_a₄, map_a₆] at he
-      simpa only [add_mul, add_sub_assoc, ← add_assoc] using sub_eq_zero.mpr he
+      have he' : ptY (Qpt E n) ^ 2 + algebraMap k (Ω E) E.a₁ * ptX (Qpt E n) * ptY (Qpt E n) +
+          algebraMap k (Ω E) E.a₃ * ptY (Qpt E n) = ptX (Qpt E n) ^ 3 +
+          algebraMap k (Ω E) E.a₂ * ptX (Qpt E n) ^ 2 + algebraMap k (Ω E) E.a₄ * ptX (Qpt E n) +
+          algebraMap k (Ω E) E.a₆ := he
+      linear_combination he'
   have hyL : ptY (Qpt E n) ∈ L :=
     mem_algebraicClosure_iff'.mpr (isIntegral_trans (R := k) (A := L)
       (ptY (Qpt E n)) hyInt)
@@ -118,14 +122,9 @@ def coordinateMap : E.toAffine.CoordinateRing →ₐ[k] QFieldX E n :=
       rw [Affine.equation_iff] at h
       simp only [Affine.polynomial, eval₂_add, eval₂_sub, eval₂_mul, eval₂_pow,
         eval₂_X, eval₂_C]
-      change divisionY E n ^ 2 +
-        (algebraMap k (QFieldX E n) E.a₁ * divisionX E n +
-          algebraMap k (QFieldX E n) E.a₃) * divisionY E n -
-        (divisionX E n ^ 3 + algebraMap k (QFieldX E n) E.a₂ * divisionX E n ^ 2 +
-          algebraMap k (QFieldX E n) E.a₄ * divisionX E n +
-          algebraMap k (QFieldX E n) E.a₆) = 0
+      simp only [RingHom.coe_coe, map_add, map_mul, map_pow, aeval_X, aeval_C]
       simp only [baseChange, map_a₁, map_a₂, map_a₃, map_a₄, map_a₆] at h
-      simpa only [add_mul, ← add_assoc] using sub_eq_zero.mpr h)
+      linear_combination h)
 
 theorem coordinateMap_x : coordinateMap E n (Affine.CoordinateRing.mk E.toAffine (C X)) =
     divisionX E n := by

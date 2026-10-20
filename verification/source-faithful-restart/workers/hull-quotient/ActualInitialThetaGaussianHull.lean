@@ -25,8 +25,7 @@ open ActualTautologicalLogFrobenioid ActualInitialThetaGaussianPilot
 open ActualInitialThetaSourcePacket ActualGaussianInd2Hull
 open scoped Pointwise
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (p : Nat.Primes) (L : NativeLogarithm p)
+variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes) (L : NativeLogarithm p)
 variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D) (t : SourceTuple D p i)
 
 /-- The ORIGINAL actual native Gaussian/root/Ind2 region on this actual source tuple. -/

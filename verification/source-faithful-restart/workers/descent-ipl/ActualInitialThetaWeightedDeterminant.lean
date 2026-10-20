@@ -29,8 +29,7 @@ open ActualInitialThetaSourcePacket ActualSelectedFactorStructure
 open ActualLocalFieldRealization
 open scoped Pointwise
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (p : Nat.Primes) (L : NativeLogarithm p)
+variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes) (L : NativeLogarithm p)
 variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
 
 abbrev Tail := Fin (i.val + 1) → ModFiber D p

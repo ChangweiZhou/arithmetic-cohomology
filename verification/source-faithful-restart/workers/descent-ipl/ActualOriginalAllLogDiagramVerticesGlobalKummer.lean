@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualOriginalAllLogDiagramVerticesCoric
 import Mathlib.Algebra.Group.Units.Equiv
 
@@ -21,7 +22,8 @@ open ActualHolomorphicPrimeStrip ActualOriginalAllLogDiagramVerticesFields
 open ActualOriginalAllLogDiagramVerticesCore ActualOriginalAllLogDiagramVerticesCoreCovers
 open ActualOriginalAllLogDiagramVerticesCoric
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (S : CoreDescent h27 D)
 
 abbrev ConstantGalois := AlgebraicConstants h27 D S ≃ₐ[WholeField D] AlgebraicConstants h27 D S

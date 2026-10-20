@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualThetaKummerSourceTypes
 import Mathlib.GroupTheory.SemidirectProduct
 
@@ -22,7 +23,8 @@ namespace Iut.SourceFaithful.ActualThetaSectionExtension
 open NumberField CategoryTheory Iut.Frobenioid Iut.Anabelian
 open ActualHolomorphicPrimeStrip ActualThetaKummerSourceTypes
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (w : Index h27 D)
 
 /-- The TRUE cyclotomic automorphism on actual field roots of unity. -/
@@ -162,6 +164,8 @@ theorem restrictedCoefficient_continuous (A : ArithmeticProjection h27 D w)
     Continuous (restrictedCoefficient h27 D w A C m c H hc) :=
   ((c.continuous_value.comp continuous_subtype_val).subtype_val).subtype_mk _
 
+set_option maxHeartbeats 1000000 in
+-- Elaboration of the nested semidirect-product proofs is slower under the current Mathlib.
 /-- The actual modN section obtained after the source half-denominator has disappeared.
 All arithmetic actions are pulled from the SAME original PiY; the domain remains the actual H. -/
 def restrictedSection (A : ArithmeticProjection h27 D w) (C : GraphCharacter h27 D w)

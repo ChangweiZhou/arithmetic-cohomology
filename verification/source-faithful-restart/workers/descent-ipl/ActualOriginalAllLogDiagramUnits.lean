@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualThetaDeckAction
 import ActualTautologicalLogFrobenioid
 import Mathlib.Algebra.Category.Grp.Basic
@@ -26,7 +27,8 @@ open ActualHolomorphicPrimeStrip ActualThetaKummerSourceTypes
 open ActualGaloisUnits ActualTautologicalLogFrobenioid
 
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (w : Index h27 D) (A : ArithmeticProjection h27 D w)
 local notation "p" => ActualNonarchPrimeStrip.prime D w
 local notation "K" => ActualNonarchPrimeStrip.localField D w

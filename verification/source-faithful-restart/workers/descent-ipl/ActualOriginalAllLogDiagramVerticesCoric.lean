@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualOriginalAllLogDiagramVerticesCoreCovers
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
 import Mathlib.FieldTheory.AlgebraicClosure
@@ -28,7 +29,8 @@ open NumberField Iut.Anabelian
 open ActualHolomorphicPrimeStrip ActualOriginalAllLogDiagramVerticesFields
 open ActualOriginalAllLogDiagramVerticesCore ActualOriginalAllLogDiagramVerticesCoreCovers
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (S : CoreDescent h27 D)
 
 /-- Source I3.1.7(i)'s genuine coarse-coordinate choice, on the SAME actual core. -/

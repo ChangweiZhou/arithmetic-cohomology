@@ -29,8 +29,7 @@ namespace Coarse
 export SourceCategoryIsomorphismClasses (IsoClass ofEquivalence compose identity inverse)
 end Coarse
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG)
+variable (D : Iut.InitialThetaData.{u})
 
 abbrev ModField := ↥(Iut.fieldOfModuli D.F D.E)
 abbrev Index := FinitePlace (ModField D)

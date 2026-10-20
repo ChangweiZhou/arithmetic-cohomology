@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualOriginalAllLogDiagramVerticesPackets
 import ActualOriginalAllLogDiagramVerticesBundles
 import ActualOriginalAllLogDiagramPartial
@@ -25,10 +26,11 @@ open ActualTautologicalLogFrobenioid
 open ActualOriginalAllLogDiagramVerticesFields
 
 variable (h27 : AffOrbicurve.CanLift27.{u})
+include h27
 
 /-- Actual native source choices. It contains no arbitrary regions or gluing claim. -/
 structure Vertex where
-  initial : Iut.InitialThetaData (genuineAG h27) (genuineTG h27)
+  initial : Iut.InitialThetaData.{u}
   coreDescent : ActualOriginalAllLogDiagramVerticesCore.CoreDescent h27 initial
   nativeLog : ∀ p : Nat.Primes, NativeLogarithm p
   arithmetic : ∀ w : Index h27 initial, ArithmeticProjection h27 initial w

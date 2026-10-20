@@ -117,8 +117,7 @@ end Tensor
 
 open ActualInitialThetaGaussianPilot ActualInitialThetaSourcePacket
 open ActualInitialThetaInd1Packet
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (p : Nat.Primes) (L : NativeLogarithm p)
+variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes) (L : NativeLogarithm p)
 variable (i : GaussianLabel D)
 
 /-- The inverse of the SAME true tensor reindexing respects the exact source
@@ -366,7 +365,7 @@ end Weighted
 /-- Every ORIGINAL full-Ind1 finite object has zero divisor away from the
 proved original bad/ramified/2 set; there is no support premise. -/
 theorem allFinite_divisor_zero
-    (D : Iut.InitialThetaData AG TG) (logs : ∀ p : Nat.Primes, NativeLogarithm p)
+    (D : Iut.InitialThetaData.{u}) (logs : ∀ p : Nat.Primes, NativeLogarithm p)
     (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
     (R : ActualInitialThetaInd1Procession.NativeReconstruction D logs) (QI : Iut.QPilotInputs D)
     (w : FinitePlace (ModField D))
@@ -377,7 +376,7 @@ theorem allFinite_divisor_zero
 /-- Finite support DERIVED for the SAME original full categorical Ind1
 weighted determinant family, at every original finite place. -/
 theorem allFinite_support
-    (D : Iut.InitialThetaData AG TG) (logs : ∀ p : Nat.Primes, NativeLogarithm p)
+    (D : Iut.InitialThetaData.{u}) (logs : ∀ p : Nat.Primes, NativeLogarithm p)
     (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
     (R : ActualInitialThetaInd1Procession.NativeReconstruction D logs) (QI : Iut.QPilotInputs D) :
     {w : FinitePlace (ModField D) |

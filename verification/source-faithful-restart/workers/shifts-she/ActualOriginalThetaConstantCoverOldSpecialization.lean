@@ -14,7 +14,6 @@ variable {k : Type u} [Field k] [CharZero k]
 variable (E : WeierstrassCurve k) [E.IsElliptic]
 variable (n : ℕ) (M : AddSubgroup E.toAffine.Point) (pm : Bool)
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile
   "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-old-specialization-stage.json"
   "{\"stage\":\"imports_ready\",\"async\":false}")
 
@@ -25,7 +24,6 @@ theorem old_pi1EquivC_mk (s : Genuine.Hgp E n M pm) :
     (Genuine.SgenC_of_charZero E n M) (QuotientGroup.mk s) = QuotientGroup.mk s
   exact canonicalEquiv_mk _ _ s
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile
   "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-old-specialization-stage.json"
   "{\"stage\":\"old_pi1EquivC_mk_checked_command\",\"async\":false}")
 
@@ -38,7 +36,6 @@ theorem old_pi1EquivC_eq_identityEquiv :
   obtain ⟨s, rfl⟩ := QuotientGroup.mk_surjective a
   rw [old_pi1EquivC_mk, identityEquiv_mk]
 
-run_cmd Lean.Elab.Command.liftIO (IO.FS.writeFile
   "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/constant-cover-old-specialization-stage.json"
   "{\"stage\":\"old_eq_identity_checked_command\",\"async\":false}")
 

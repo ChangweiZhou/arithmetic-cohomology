@@ -52,14 +52,14 @@ theorem sourceCompletionShell_contains_ball :
     rw [norm_mul, norm_inv]
     exact (mul_le_mul_of_nonneg_left hx' (inv_nonneg.mpr (norm_nonneg a))).trans_eq
       (inv_mul_cancel_left₀ (norm_ne_zero_iff.mpr ha) _)
-  obtain ⟨b, hb, hlog⟩ := Iut.exists_padicLog_eq p.property
+  obtain ⟨b, hb, hlog⟩ := PadicLogVolume.exists_padicLog_eq p.property
     (norm_natCast_lt_one_completion hv.out.residueChar_finPart) hax
   have hu : ‖(1 + b : completionAt F (finPart F v)) - 1‖ < 1 := by
-    simpa using hb.trans_lt (Iut.norm_two_mul_lt_one
+    simpa using hb.trans_lt (PadicLogVolume.norm_two_mul_lt_one
       (norm_natCast_lt_one_completion hv.out.residueChar_finPart))
   change completionEmbedding p (finPart F v) x ∈ shellScalar p •
     logUnitLattice p L (completionImage p (finPart F v)) ⊤
-  refine ⟨completionEmbedding p (finPart F v) (Iut.padicLog (1 + b)), ?_, ?_⟩
+  refine ⟨completionEmbedding p (finPart F v) (PadicLogVolume.padicLog (1 + b)), ?_, ?_⟩
   · rw [← nativeLog_completion p (finPart F v) L (1 + b) hu, mem_logUnitLattice]
     exact completionPrincipalUnit_mem_invariantLattice p (finPart F v) (1 + b) hu
   · rw [hlog]

@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualThetaKummerSourceTypes
 import Mathlib.Topology.Algebra.Group.TopologicalAbelianization
 
@@ -20,17 +21,18 @@ namespace Iut.SourceFaithful.ActualThetaGeometricQuotient
 open NumberField Iut.Anabelian
 open ActualHolomorphicPrimeStrip ActualThetaKummerSourceTypes ActualLocalFieldRealization
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (w : Index h27 D)
 
 /-- The ORIGINAL once-punctured E, localized at the SAME selected completion. -/
 def coreCurve : Orbicurve (Iut.localCompletion (D.V.sectFin w)) :=
   Iut.localize (D.V.sectFin w)
-    (Iut.OrbicurveDataSection.XK (genuineAG h27) D.F D.E D.Fbar D.VBad D.prime)
+    (Iut.OrbicurveDataSection.XK D.F D.E D.Fbar D.VBad D.prime)
 
 /-- The genuine original localized cover, with its actual field/level/subgroup maps. -/
 def coreCover : Orbicurve.Cover (localCurve h27 D w) (coreCurve h27 D w) :=
-  (genuineAG h27).coverBaseChange (FinitePlace.embedding (D.V.sectFin w).maximalIdeal)
+  Orbicurve.Cover.baseChange (FinitePlace.embedding (D.V.sectFin w).maximalIdeal)
     D.orb.XKu_to_XK
 
 /-- Actual once-punctured arithmetic etale fundamental group. -/

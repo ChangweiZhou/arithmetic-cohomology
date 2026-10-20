@@ -15,8 +15,7 @@ namespace Iut.SourceFaithful.ActualGaussianRootOrbitTopology
 open NumberField Iut.LocalConstruct
 open ActualInitialThetaGaussianPilot
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (htwo : Iut.TwoTorsionRational D)
+variable (D : Iut.InitialThetaData.{u}) (htwo : Iut.TwoTorsionRational D)
 
 /-- All choices of the genuine normalized Tate root form a finite set. -/
 theorem rootFiber_finite (w : FinitePlace D.Kt) : (rootFiber D htwo w).Finite := by

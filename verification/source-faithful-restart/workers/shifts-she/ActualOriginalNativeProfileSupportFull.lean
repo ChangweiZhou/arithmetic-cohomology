@@ -20,8 +20,7 @@ open ActualInitialThetaSourcePacket ActualInitialThetaWeightedSupport
 open ActualInitialThetaNativeValueProfile ActualInitialThetaWeightedGoodHull
 open ActualSourceInd2TensorAction
 open scoped Pointwise
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (p : Nat.Primes)
+variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes)
 variable (logs : ∀ p : Nat.Primes, NativeLogarithm p)
 variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
 variable (QI : Iut.QPilotInputs D) (hp : (p : ℕ) ∉ exceptionalChars D QI)

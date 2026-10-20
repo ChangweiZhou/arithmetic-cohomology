@@ -20,8 +20,7 @@ open NumberField Iut.LocalConstruct Iut.Frobenioid
 open ActualTautologicalLogFrobenioid ActualInitialThetaGaussianPilot
 open ActualInitialThetaSourcePacket ActualInitialThetaWeightedDeterminant
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (logs : ∀ p : Nat.Primes, NativeLogarithm p)
+variable (D : Iut.InitialThetaData.{u}) (logs : ∀ p : Nat.Primes, NativeLogarithm p)
 variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
 
 instance selectedOver (w : FinitePlace (ModField D)) :

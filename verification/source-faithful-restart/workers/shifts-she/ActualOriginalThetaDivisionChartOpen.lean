@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import Iut.Tower.IntegralTorsion
 import ActualOriginalThetaQEvaluationPoints
 
@@ -70,7 +71,8 @@ open NumberField Iut.Anabelian AffOrbicurve
 open ActualHolomorphicPrimeStrip ActualThetaKummerSourceTypes
 open ActualOriginalThetaQEvaluationPoints
 variable (h27 : CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (w : Index h27 D) (hw : w ∈ D.VBad)
 
 theorem ell_muMinus : D.ℓ • muMinus h27 D w hw = muMinus h27 D w hw := by

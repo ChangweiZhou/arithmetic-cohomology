@@ -52,7 +52,7 @@ theorem embedding_principal {a : completionAt F w} (ha : ‖a - 1‖ < 1) :
 def completionPrincipalUnit (a : completionAt F w) (ha : ‖a - 1‖ < 1) : UnitsBar prime :=
   ⟨Units.mk0 (completionEmbedding prime w a)
     (by simpa only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, map_zero] using
-      (completionEmbedding prime w).injective.ne (Iut.ne_zero_of_norm_sub_one_lt ha)), by
+      (completionEmbedding prime w).injective.ne (PadicLogVolume.ne_zero_of_norm_sub_one_lt ha)), by
     change ‖completionEmbedding prime w a‖ = 1
     have h := embedding_principal prime w ha
     have he := IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm
@@ -70,17 +70,17 @@ it does not assert equality of whole source hulls or all-unit lattices. -/
 theorem nativeLog_completion (L : NativeLogarithm prime)
     (a : completionAt F w) (ha : ‖a - 1‖ < 1) :
     L.log (Additive.ofMul (quotientMap prime (completionPrincipalUnit prime w a ha))) =
-      completionEmbedding prime w (Iut.padicLog a) := by
-  have hs0 := (Iut.hasSum_padicLog prime.property
+      completionEmbedding prime w (PadicLogVolume.padicLog a) := by
+  have hs0 := (PadicLogVolume.hasSum_padicLog prime.property
     (norm_natCast_lt_one_completion hw.out) ha).map
       (completionEmbedding prime w).toRingHom (completionEmbedding_continuous prime w)
-  have hs : HasSum ((completionEmbedding prime w) ∘ Iut.logTerm a)
-      (completionEmbedding prime w (Iut.padicLog a)) := by
+  have hs : HasSum ((completionEmbedding prime w) ∘ PadicLogVolume.logTerm a)
+      (completionEmbedding prime w (PadicLogVolume.padicLog a)) := by
     simpa only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom] using hs0
-  have ht : ((completionEmbedding prime w) ∘ Iut.logTerm a) =
+  have ht : ((completionEmbedding prime w) ∘ PadicLogVolume.logTerm a) =
       nativeLogTerm prime (completionPrincipalUnit prime w a ha) := by
     funext n
-    simp only [Function.comp_apply, Iut.logTerm, nativeLogTerm,
+    simp only [Function.comp_apply, PadicLogVolume.logTerm, nativeLogTerm,
       completionPrincipalUnit_val, map_div₀, map_mul, map_pow, map_neg, map_one,
       map_sub, map_add, map_natCast]
   rw [ht] at hs

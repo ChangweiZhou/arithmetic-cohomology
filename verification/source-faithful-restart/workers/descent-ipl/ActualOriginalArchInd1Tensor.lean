@@ -22,8 +22,7 @@ open ActualInitialThetaWeightedArch
 open ActualTautologicalLogFrobenioid
 open scoped TensorProduct Pointwise
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG)
+variable (D : Iut.InitialThetaData.{u})
 variable (logs : ∀ p : Nat.Primes, NativeLogarithm p)
 variable (i : GaussianLabel D)
 

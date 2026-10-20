@@ -19,8 +19,7 @@ open NumberField Module
 open ActualOriginalArchInd1
 open ActualInitialThetaWeightedArch
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (v : InfinitePlace D.Kt)
+variable (D : Iut.InitialThetaData.{u}) (v : InfinitePlace D.Kt)
 
 local instance : Algebra ℝ v.Completion := realAlgebra D v
 

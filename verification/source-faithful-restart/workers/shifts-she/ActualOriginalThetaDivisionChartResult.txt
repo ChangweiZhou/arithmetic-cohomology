@@ -1,0 +1,31 @@
+MARKED MULTIPLICATION-COVER NORMALIZATION CHART — CONSTRUCTED (2026-10-20)
+
+Statement (ActualOriginalThetaDivisionChartIso.chartEquiv), for the ORIGINAL elliptic
+E/k, char k = 0, arbitrary Weierstrass coefficients, N = effLevel n:
+
+  Localization.Away s  ≃ₐ[k]  coordRing k (xG E) (QFieldX E n)   (as k-subalgebra normRing E n)
+  s = algebraMap k[X] E.toAffine.CoordinateRing (E.ΨSq N)
+
+with chartEquiv_x / chartEquiv_y: the universal X, Y go to the LITERAL coordinates
+divisionX / divisionY, i.e. ptX / ptY (Qpt E n) of the existing Genuine.Qpt.
+
+Chain (each file checked with ActualOriginalThetaDivisionChartCheck.py, empty log under
+-Dwarn.sorry=true; standard axioms only, see ActualOriginalThetaDivisionChartAudit.log):
+  Field          literal coordinate map k[E_aff] → QFieldX, injective; function-field map
+  FieldEquiv     k(E) ≃ₐ[k] QFieldX E n  (xF ↦ x(Q), yF ↦ y(Q))
+  Multiple       [N] G_{k(E)} ↦ original generic point G under the marked identification
+  OpenCriterion  original-model criterion N•P = 0 ↔ ΨSq_N(x) = 0 (split from the Open draft,
+                 which imports worker modules built against an earlier Iut interface)
+  XFormula       xG = Φ_N(x(Q)) / ΨSq_N(x(Q)), ΨSq_N(x(Q)) ≠ 0, Q non-torsion
+  Integral       x(Q), y(Q) integral over k[xG]; k[E_aff] ↪ normalization
+  Coprime        IsCoprime Φ_N ΨSq_N; ΨSq_N(x(Q))⁻¹ integral over k[xG]
+  Iso            the chart: localization is integrally closed (normality of the elliptic
+                 coordinate ring from elliptic-curves CoordinateRingNormalGeneral), has
+                 fraction field QFieldX, contains k[xG]; hence equals the normalization.
+
+External inputs used: Mathlib; elliptic-curves (nsmul_eq_some_Φ_div_ΨSq,
+CoordinateRingNormalGeneral instance); Iut.Torsion.Count; Iut.Tower.IntegralTorsion;
+Iut.Anabelian.Genuine.  No new assumption, structure field or axiom.
+
+NOT done here: the muMinus specialization / residue S0, geometric connectedness of Spec Rbar,
+the native arithmetic/tempered exact sequence. No Stage1 / Corollary 3.12 / ABC claim.

@@ -41,8 +41,7 @@ theorem completionRank_le_global {F : Type u} [Field F] [NumberField F]
     Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_one] using
       LinearMap.finrank_le_finrank_of_surjective hs
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (p : Nat.Primes) (i : GaussianLabel D)
+variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes) (i : GaussianLabel D)
 
 /-- Bound uses ONLY actual global field degrees; in particular no p or q-bound. -/
 def arithmeticBound : ℕ := max (Module.finrank ℚ D.Kt)

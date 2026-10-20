@@ -1,0 +1,70 @@
+ARISTOTLE SOURCE RECOVERY STATUS — 2026-10-20
+Scope: source recovery / export maintenance only. No new proofs, no new builds or checks.
+
+Recovery file: ARISTOTLE_SOURCE_RECOVERY_20261020.json  (root level, self-contained)
+SHA256: 07a79ecfb092593ecf79aac68cb6cfd671fd6f8ab561731b50cbf4268ad23e38  (4579702 bytes)
+Schema: scope, files{path:{sha256,content}}, logs{path:{sha256,content}}, pins, closures,
+        validation, missing, stage1_complete.
+
+Source of recovery: the existing project workspace. Every exported file is tracked in the
+local git commit named in pins.git_HEAD_of_export_workspace, and each byte-for-byte equals
+the workspace file. No oleans, stubs, sorry/admit, axioms or regenerated sources were used.
+
+Contents
+- files: 435 .lean sources. These are ALL 333 .lean files under
+  verification/source-faithful-restart (every worker directory), plus the 102 production
+  Iut/* modules that the two targets import transitively. The production modules include
+  the repaired Iut/Anabelian/Genuine/Theory.lean and Iut/Anabelian/Genuine/QuotientTransport.lean.
+- logs: 127 entries. These are the existing .log file of every worker module in either
+  closure, plus the existing certificates and records:
+  GATE_A_CONSTRUCTED_PATH_2026-10-20.{json,txt}, GATE_A_TEMPERED_DECOMPOSITION_2026-10-20.txt,
+  build_worker_closure.py, stage1-20261020/{check-records.json,PORT_LOG.txt,stage1_check.py,
+  Stage1Audit.log}, and the ConstantCover install receipt, patch, revalidation and verification
+  records. The exact per-module commands are recorded in check-records.json and in the
+  certificate's "command" field.
+- pins: lean-toolchain leanprover/lean4:v4.32.0, plus every lake-manifest package rev,
+  including mathlib 81a5d257c8e410db227a6665ed08f64fea08e997. The pins are unchanged, so the
+  dependency sources are not duplicated.
+
+Validation (Python, at export time)
+- Every sha256 in files/logs matches its embedded content and the workspace bytes.
+- Import closures were computed with the same resolution rule as build_worker_closure.py.
+  ActualOriginalThetaConstructedMarkedPath has 111 worker modules and
+  ActualOriginalThetaTemperedDecomposition has 84 (each count includes the target). Every
+  project-local import resolves to an exported file. There are no unresolved or ambiguous
+  modules. The only external packages are Mathlib, EllipticCurves, OrbicurveCores,
+  PadicLogVolume, Pi1, TateCurvesTheta and TemperedFundamentalGroups.
+- The 214 closure source files contain no sorry, admit, axiom or implemented_by outside
+  comments.
+- These files are present and in both closures, unless noted:
+    SourceThetaDataCarrier                         02f8340a862803726c212acc43d6ca711f54200b8dab6c9cd7e17326bd88bec4
+    ActualOriginalThetaDivisionChartMultiple       32aed5237605bb8e285e93c1849609d9b827718b6eb319e8fe224947a96128a6 (ConstructedMarkedPath closure only)
+    ActualOriginalThetaDivisionChartOpenCriterion  043cb72d6bfd1d2205c414c19a06e61ba941cbb06d4c61c5e3b2f51156694757 (ConstructedMarkedPath closure only)
+    ActualHolomorphicPrimeStrip                    4cabaf922d18d91af669626e495ad5256cd2232afd3370fa16c97cdc243a10f0
+    ActualOriginalThetaConstantCoverComparison     6e5da380298ebbde5f5ee8629ddd25870f767bebfe650d7d64fa3b4657b12471
+- ConstantCoverComparison: the exported file EQUALS the certified hash 6e5da380… in
+  GATE_A_CONSTRUCTED_PATH_2026-10-20.json. The hash e5a01b0f… belongs to the older
+  2026-10-19 version, which is recorded in IUT_FINISHED_RESULTS_20261019.json and in the
+  2026-10-19 revalidation record. That version is superseded.
+- All 14 source hashes and 14 log hashes in GATE_A_CONSTRUCTED_PATH_2026-10-20.json match
+  the export.
+- Every other closure worker module matches the source_sha256 of its latest record in
+  stage1-20261020/check-records.json. There are six exceptions in the ConstructedMarkedPath
+  closure; one of them, ConstantCoverPath, is also the single exception in the
+  TemperedDecomposition closure. In all six cases the check record predates the change, and
+  the 2026-10-20 certificate covers the current hash.
+- ActualOriginalThetaTemperedDecomposition.lean itself has no recorded source hash. It was
+  checked with build_worker_closure.py, as stated in GATE_A_TEMPERED_DECOMPOSITION_2026-10-20.txt.
+  Its existing log is included, but there is no hash-pinned certificate for its source.
+- Iut/Anabelian/Genuine/QuotientTransport.lean matches the install receipt (4aff17f5…).
+  Iut/Anabelian/Genuine/Theory.lean (7d834515…) differs from the 2026-10-19 receipt hash
+  (166c7911…). The exported copy is the current workspace version, the one that the
+  2026-10-20 lake build of Iut compiled.
+- The certificate text says the closure has "112" worker modules. Both build_worker_closure.py
+  and this export compute 111, and nothing is missing. This export does not re-derive the
+  figure 112.
+
+missing: []  (no checked source was unrecoverable)
+
+Stage 1 is NOT complete (stage1_complete=false). The DecompositionLift premise and Gates B–F
+remain open. No mathematics was advanced in this maintenance step.

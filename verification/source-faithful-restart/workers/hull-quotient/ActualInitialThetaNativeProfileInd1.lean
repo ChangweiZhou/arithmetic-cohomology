@@ -23,8 +23,7 @@ open ActualTautologicalLogFrobenioid ActualInitialThetaGaussianPilot
 open ActualInitialThetaSourcePacket ActualSourceInd2Family ActualSourceInd2TensorAction
 open ActualInitialThetaNativeValueProfile
 open scoped Pointwise
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG)
+variable (D : Iut.InitialThetaData.{u})
 variable (nativeLog : ∀ p : Nat.Primes, NativeLogarithm p)
 variable (p : Nat.Primes) (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
 local instance tupleOver (t : SourceTuple D p i) (a : Label D i) :

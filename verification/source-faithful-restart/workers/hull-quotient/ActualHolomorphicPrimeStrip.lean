@@ -1,4 +1,6 @@
+import SourceThetaDataCarrier
 import Iut.Anabelian.GenuineEtale
+import Iut.Cor312.ThetaData.Basic
 import SourceCategoryIsomorphismClasses
 import SourceFrobenioidOrbitBase
 import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
@@ -46,14 +48,10 @@ instance countableForget_faithful : (countableForget G).Faithful := by
 end CountableCovers
 
 variable (h27 : AffOrbicurve.CanLift27.{u})
+include h27
 
-/-- The existing genuine arithmetic geometry, with only the exact CanLift27 upstream input. -/
-abbrev genuineAG := modelAG (genuinePi1Theory h27)
 
-/-- The existing actual integral-model tempered theory over the SAME genuine etale theory. -/
-abbrev genuineTG := modelTG (genuinePi1Theory h27) (temperedTheory (genuineEtaleData h27))
-
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+variable (D : Iut.SourceFaithful.ThetaData h27)
 
 abbrev ModField := ↥(Iut.fieldOfModuli D.F D.E)
 abbrev Index := FinitePlace (ModField h27 D)
@@ -120,8 +118,6 @@ end Iut.SourceFaithful.ActualHolomorphicPrimeStrip
 #print axioms Iut.SourceFaithful.ActualHolomorphicPrimeStrip.countableForget
 #print axioms Iut.SourceFaithful.ActualHolomorphicPrimeStrip.countableForget_full
 #print axioms Iut.SourceFaithful.ActualHolomorphicPrimeStrip.countableForget_faithful
-#print axioms Iut.SourceFaithful.ActualHolomorphicPrimeStrip.genuineAG
-#print axioms Iut.SourceFaithful.ActualHolomorphicPrimeStrip.genuineTG
 #print axioms Iut.SourceFaithful.ActualHolomorphicPrimeStrip.ModField
 #print axioms Iut.SourceFaithful.ActualHolomorphicPrimeStrip.Index
 #print axioms Iut.SourceFaithful.ActualHolomorphicPrimeStrip.localCurve

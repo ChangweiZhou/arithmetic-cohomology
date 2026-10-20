@@ -24,8 +24,7 @@ open ActualSourceInd2TensorAction ActualSourceInd2Family
 open ActualTautologicalLogFrobenioid ActualNativeCategoryReconstruction
 open ActualSourceInd1TensorAction
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG)
+variable (D : Iut.InitialThetaData.{u})
 variable (p : Nat.Primes) (L : NativeLogarithm p) (i : GaussianLabel D)
 
 local instance chosenOver (a : Label D i) (w : ModFiber D p) :

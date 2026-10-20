@@ -1,3 +1,4 @@
+import SourceThetaDataCarrier
 import ActualThetaSectionExtension
 import Mathlib.Topology.LocallyConstant.Basic
 
@@ -19,7 +20,8 @@ open NumberField Iut.Anabelian
 open scoped Pointwise
 open ActualHolomorphicPrimeStrip ActualThetaKummerSourceTypes ActualThetaSectionExtension
 variable (h27 : AffOrbicurve.CanLift27.{u})
-variable (D : Iut.InitialThetaData (genuineAG h27) (genuineTG h27))
+include h27
+variable (D : Iut.SourceFaithful.ThetaData h27)
 variable (w : Index h27 D)
 
 /-- The actual field-valued Galois orbit of a root is locally constant in the native Krull topology. -/

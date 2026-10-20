@@ -19,8 +19,7 @@ open ActualQFrobenioidMarking ActualQMarkingDiagram ActualLocalEmbeddingSystem
 open ActualOriginalQDeterminantStructure ActualOriginalQDeterminantNative
 open ActualSourceCommonRootNormalization
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (p : Nat.Primes)
+variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes)
 variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
 variable (w : ModFiber D p) (z : rootFiber D htwo (D.V.sectFin w.val))
 

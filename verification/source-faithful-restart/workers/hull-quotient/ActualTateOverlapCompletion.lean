@@ -117,8 +117,7 @@ end AdicMaps
 
 open NumberField Iut.LocalConstruct
 open ActualInitialThetaFormalNode ActualInitialThetaNodeOverlap
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG) (htwo : Iut.TwoTorsionRational D)
+variable (D : Iut.InitialThetaData.{u}) (htwo : Iut.TwoTorsionRational D)
 variable (w : FinitePlace D.Kt) (hw : Iut.IsBadK D w)
 
 /-- The actual completed Tate branch is equivalent to the actual completed Laurent annulus. -/

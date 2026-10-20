@@ -22,8 +22,7 @@ namespace Iut.SourceFaithful.ActualNonarchPrimeStripProcession
 open CategoryTheory
 open ActualNonarchPrimeStrip
 
-variable {AG : Iut.AnabelianGeometry.{u}} {TG : Iut.TemperedGeometry AG}
-variable (D : Iut.InitialThetaData AG TG)
+variable (D : Iut.InitialThetaData.{u})
 
 /-- The source finite capsule, with actual arithmetic prime-strip components. -/
 structure Capsule where

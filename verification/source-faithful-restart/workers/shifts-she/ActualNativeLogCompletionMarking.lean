@@ -47,7 +47,7 @@ theorem completionPrincipalUnit_mem_invariantLattice
 /-- The actual checked completion series lands in the original source lattice. -/
 theorem completion_padicLog_mem_logUnitLattice (L : NativeLogarithm prime)
     (a : completionAt F w) (ha : ‖a - 1‖ < 1) :
-    completionEmbedding prime w (Iut.padicLog a) ∈
+    completionEmbedding prime w (PadicLogVolume.padicLog a) ∈
       logUnitLattice prime L (completionImage prime w) ⊤ := by
   rw [← nativeLog_completion prime w L a ha, mem_logUnitLattice]
   exact completionPrincipalUnit_mem_invariantLattice prime w a ha
