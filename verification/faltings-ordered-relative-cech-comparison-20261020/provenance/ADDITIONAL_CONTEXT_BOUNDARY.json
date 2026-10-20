@@ -1,0 +1,1645 @@
+{
+  "status": "PASS",
+  "manifest": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/ACTUAL_COMPLEX_LINE_COHOMOLOGY_FINITE_CHECKED_MANIFEST.json",
+  "manifest_sha256": "5897890b969348608dc31afe0e9200df08fe066165df82c203d79a21182ed329",
+  "prior_rectangle_acceptance": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/ACCEPTANCE.json",
+  "prior_rectangle_acceptance_sha256": "d0d752ab56b48b21a526c23326ee0fd3d3903b9bb93094482371a165fdf4edb4",
+  "roots": [
+    "RequestProject.PNCohomology.CechSystemCore",
+    "RequestProject.PNCohomology.SheafOpenSystemCore",
+    "RequestProject.Archimedean.ComplexProjectiveAmbientComparison",
+    "RequestProject.PNCohomology.StandardAffineIntersectionsCore"
+  ],
+  "additional_closure_size": 57,
+  "sources": [
+    {
+      "module": "RequestProject.PNCohomology.CechSystemCore",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source/RequestProject/PNCohomology/CechSystemCore.lean",
+      "source_sha256": "3690af695b32d5327611da2b491da7fb5effc3710b6733325c5eae2303a1ac7f",
+      "source_bytes": 6628,
+      "git_blob_sha1": "3a0b18e30a66e29909fc6ae581f6cec896bd09ee",
+      "imports": [
+        "Mathlib.LinearAlgebra.Pi",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Pi",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/PNCohomology/CechSystemCore.olean",
+          "sha256": "bec7742cf9c926f33d2658f1f4020eb27f7ad487fcb5420f2a4fafa23fb313a5",
+          "accepted_sha256": "bec7742cf9c926f33d2658f1f4020eb27f7ad487fcb5420f2a4fafa23fb313a5"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/PNCohomology/CechSystemCore.olean.private",
+          "sha256": "f057c744375dbe1e2a7e66240af8f14b305555b45f630a5840747041b2e31bf2",
+          "accepted_sha256": "f057c744375dbe1e2a7e66240af8f14b305555b45f630a5840747041b2e31bf2"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/PNCohomology/CechSystemCore.olean.server",
+          "sha256": "8de4e656995bd3444c21ef68fd958f1b165c40687ba92a8ad15cb42191c82f9a",
+          "accepted_sha256": "8de4e656995bd3444c21ef68fd958f1b165c40687ba92a8ad15cb42191c82f9a"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/PNCohomology/CechSystemCore.ir",
+          "sha256": "3e4d6d6116bdcbdecaf9416fe97fea13038b39ccebaa5623c6a39cf37b58ace4",
+          "accepted_sha256": "3e4d6d6116bdcbdecaf9416fe97fea13038b39ccebaa5623c6a39cf37b58ace4"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.PNCohomology.SheafOpenSystemCore",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source/RequestProject/PNCohomology/SheafOpenSystemCore.lean",
+      "source_sha256": "cc50eaedf2167be5ef47757ecfe5864ac71afbe9aebf6057160e1c391edf27a0",
+      "source_bytes": 1771,
+      "git_blob_sha1": "6e08c91d9ea6f74808a3ac3c6390f9cd7c3434d9",
+      "imports": [
+        "RequestProject.PNCohomology.CechSystemCore",
+        "RequestProject.SheafCohomology.CechCriterionCore"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/PNCohomology/SheafOpenSystemCore.olean",
+          "sha256": "e7d5cb1e5f271772116a12158c2f4f14ce3f09997828f85d26f374b08d1afb50",
+          "accepted_sha256": "e7d5cb1e5f271772116a12158c2f4f14ce3f09997828f85d26f374b08d1afb50"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/PNCohomology/SheafOpenSystemCore.olean.private",
+          "sha256": "150f195726487e35781a2348d94da7ff2f2fabca207e274a1510bf845ff192b6",
+          "accepted_sha256": "150f195726487e35781a2348d94da7ff2f2fabca207e274a1510bf845ff192b6"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/PNCohomology/SheafOpenSystemCore.olean.server",
+          "sha256": "61cb849a061967e98fe1a9b95187c3f7cee52ea140e08d8e5a913e14b5136193",
+          "accepted_sha256": "61cb849a061967e98fe1a9b95187c3f7cee52ea140e08d8e5a913e14b5136193"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/PNCohomology/SheafOpenSystemCore.ir",
+          "sha256": "3512fcce395f490f424e4181871672e24ffe9636d9b8dcbc4de1b98b3545618b",
+          "accepted_sha256": "3512fcce395f490f424e4181871672e24ffe9636d9b8dcbc4de1b98b3545618b"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.SheafCohomology.CechCriterionCore",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/SheafCohomology/CechCriterionCore.lean",
+      "source_sha256": "515d7cf59af0961ba136c7a788a56c9ec26a0deb28c273cbdb8b029fd7a84211",
+      "source_bytes": 9016,
+      "git_blob_sha1": "cc0f828fa9a20b2c12e75e3a7711c1d77454a187",
+      "imports": [
+        "RequestProject.SheafCohomology.H1CriterionCore",
+        "Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing",
+        "Mathlib.CategoryTheory.Sites.EpiMono",
+        "Mathlib.Algebra.Category.Grp.FilteredColimits"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/CechCriterionCore.olean",
+          "sha256": "30fa0e1c720255ccd28212d91bef9dbe2d8436de8e9fa2b8cd4d8593218509af",
+          "accepted_sha256": "30fa0e1c720255ccd28212d91bef9dbe2d8436de8e9fa2b8cd4d8593218509af"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/CechCriterionCore.olean.private",
+          "sha256": "474f8725153043b6f7f9f14540e6f83db6e7799d1c6483b41f0a1f4fbd4b9b2f",
+          "accepted_sha256": "474f8725153043b6f7f9f14540e6f83db6e7799d1c6483b41f0a1f4fbd4b9b2f"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/CechCriterionCore.olean.server",
+          "sha256": "56f3253f5872f948f4453dd21b6d136f615fe0d3480ba18f6c0632af0120e688",
+          "accepted_sha256": "56f3253f5872f948f4453dd21b6d136f615fe0d3480ba18f6c0632af0120e688"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/CechCriterionCore.ir",
+          "sha256": "9efbe275be50efa9c685c275c0d3f9e0ee409b83531715facf1e36a2c3a71cc0",
+          "accepted_sha256": "9efbe275be50efa9c685c275c0d3f9e0ee409b83531715facf1e36a2c3a71cc0"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H1CriterionCore",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/SheafCohomology/H1CriterionCore.lean",
+      "source_sha256": "b9deec3766e71e9eeb6b868d4b861c85093f468a66e9e3f5a0c54ef0ff74ea5c",
+      "source_bytes": 1993,
+      "git_blob_sha1": "c7a240398f63bd0295b50a41d6055afd05f45877",
+      "imports": [
+        "RequestProject.SheafCohomology.H0SectionsCore",
+        "Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/H1CriterionCore.olean",
+          "sha256": "7666d9ffbc4e06c007905eba0bfc837f226b92ea098b5307973c781cad1a0050",
+          "accepted_sha256": "7666d9ffbc4e06c007905eba0bfc837f226b92ea098b5307973c781cad1a0050"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/H1CriterionCore.olean.private",
+          "sha256": "276dd616b8f829606d9ace37a16bac5449046c4682a6769a10af7d8dfd26cbbd",
+          "accepted_sha256": "276dd616b8f829606d9ace37a16bac5449046c4682a6769a10af7d8dfd26cbbd"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/H1CriterionCore.olean.server",
+          "sha256": "e8113260842f63a045dbd89ab834351001fce90bef4c9e145092351a983b4a36",
+          "accepted_sha256": "e8113260842f63a045dbd89ab834351001fce90bef4c9e145092351a983b4a36"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/H1CriterionCore.ir",
+          "sha256": "969b1ba1fd543d162b9695a719265170485851867f32f29b734a0939c456bea9",
+          "accepted_sha256": "969b1ba1fd543d162b9695a719265170485851867f32f29b734a0939c456bea9"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H0SectionsCore",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/SheafCohomology/H0SectionsCore.lean",
+      "source_sha256": "071f386df379deb08af96843305815f1b2915a935fcfcd45b71ebffe0d2cd6bc",
+      "source_bytes": 5416,
+      "git_blob_sha1": "276fc2cbd6ea84ffb722113eda0079fc539c1246",
+      "imports": [
+        "Mathlib.CategoryTheory.Sites.SheafCohomology.Basic",
+        "Mathlib.CategoryTheory.Adjunction.Whiskering"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/H0SectionsCore.olean",
+          "sha256": "ec16119bf9867b8569c1fad666f56570e43aa2d661d9b4677cf2f472dbd64772",
+          "accepted_sha256": "ec16119bf9867b8569c1fad666f56570e43aa2d661d9b4677cf2f472dbd64772"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/H0SectionsCore.olean.private",
+          "sha256": "f345d4456bc8440c368629f378f2a3ea139b5f0701d308124009dc1d06820714",
+          "accepted_sha256": "f345d4456bc8440c368629f378f2a3ea139b5f0701d308124009dc1d06820714"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/H0SectionsCore.olean.server",
+          "sha256": "50df244ceca588fab948e71250ad85b40393ffebc0fdc996975438e280429b2f",
+          "accepted_sha256": "50df244ceca588fab948e71250ad85b40393ffebc0fdc996975438e280429b2f"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/H0SectionsCore.ir",
+          "sha256": "74c54652ccd04f6b9b401b70c4c51f01760aae8c73152bfc9173cdeb3f651e7f",
+          "accepted_sha256": "74c54652ccd04f6b9b401b70c4c51f01760aae8c73152bfc9173cdeb3f651e7f"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientComparison",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-projective-ambient-comparison01/final-comparison-gate-preparation01/final-inverse-preimage-repair03/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparison.lean",
+      "source_sha256": "ce2ea89e40ce76c7196381dbcc3bb87b00047288b062ac91416e38183a545082",
+      "source_bytes": 11826,
+      "git_blob_sha1": "30c87c9087292f03674cda8116ddeca928022a89",
+      "imports": [
+        "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonCompatibility",
+        "Mathlib.AlgebraicGeometry.Gluing"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-projective-ambient-comparison01/final-comparison-gate-preparation01/final-inverse-preimage-repair03/final-comparison-attempt03/build/RequestProject/Archimedean/ComplexProjectiveAmbientComparison.olean",
+          "sha256": "63087261c13f2826e82055285fce08582c403611b2402978c2a40988bbd93d76",
+          "accepted_sha256": "63087261c13f2826e82055285fce08582c403611b2402978c2a40988bbd93d76"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonCompatibility",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-projective-ambient-comparison01/mapext-gate-preparation01/mapext-apptop-normalization-repair02/exposure-compatibility-preparation01/compatibility-topiso-hom-repair06/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonCompatibility.lean",
+      "source_sha256": "9fe7877730eade778c4d8452381cd7b7f814e2c08bc611d2abb2d3476765dd9b",
+      "source_bytes": 9722,
+      "git_blob_sha1": "881003a89b85eada6332251a2f0ba2087dc684b4",
+      "imports": [
+        "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonMapExt"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-projective-ambient-comparison01/mapext-gate-preparation01/mapext-apptop-normalization-repair02/exposure-compatibility-preparation01/compatibility-topiso-hom-repair06/compatibility-attempt06/build/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonCompatibility.olean",
+          "sha256": "9b99eb2a2d20f129c707b92dd54216ccef2af850d219ba6a9fd626c9e0a1a73c",
+          "accepted_sha256": "9b99eb2a2d20f129c707b92dd54216ccef2af850d219ba6a9fd626c9e0a1a73c"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonMapExt",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-projective-ambient-comparison01/mapext-gate-preparation01/mapext-apptop-normalization-repair02/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonMapExt.lean",
+      "source_sha256": "8e54c7b35c7c625862234a0cccea2afd8020190f730b43a491aefe5bb7776615",
+      "source_bytes": 6258,
+      "git_blob_sha1": "144195d1c857331902d9cdedfdb97ba0bd257b5a",
+      "imports": [
+        "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonChartMaps"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-projective-ambient-comparison01/mapext-gate-preparation01/mapext-apptop-normalization-repair02/mapext-attempt02/build/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonMapExt.olean",
+          "sha256": "0cfcd680f9856b3ee6872950531b0a36297b42fe6c1df8b42ae773e5486a94d4",
+          "accepted_sha256": "0cfcd680f9856b3ee6872950531b0a36297b42fe6c1df8b42ae773e5486a94d4"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonChartMaps",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-projective-ambient-comparison01/overlaps-gate-preparation01/exposure-chartmaps-preparation01/chartmaps-lattice-name-repair03/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonChartMaps.lean",
+      "source_sha256": "32ae26026e44f791855ae216460467c53e299fe2a8f84743ef53c265e3ab3b4a",
+      "source_bytes": 6747,
+      "git_blob_sha1": "d961530b84cc402bb663ced47b9847fb8cd2f60f",
+      "imports": [
+        "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonOverlaps"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-projective-ambient-comparison01/overlaps-gate-preparation01/exposure-chartmaps-preparation01/chartmaps-lattice-name-repair03/chartmaps-attempt03/build/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonChartMaps.olean",
+          "sha256": "6dab61d30b3ce561c6368e5ce76b65f00d1106b2ef63dcf523c0dcc1ddbfa3e8",
+          "accepted_sha256": "6dab61d30b3ce561c6368e5ce76b65f00d1106b2ef63dcf523c0dcc1ddbfa3e8"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonOverlaps",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-projective-ambient-comparison01/overlaps-gate-preparation01/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonOverlaps.lean",
+      "source_sha256": "a652102d6e306b8d2dd79afc1690de1ec1db04e152f86ce1e0ccc8e6320ba61d",
+      "source_bytes": 4782,
+      "git_blob_sha1": "c112475e738d85946f368a2d1a7e19315714f529",
+      "imports": [
+        "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonCharts",
+        "RequestProject.TwistGeneration.CoordinateBasicOpen"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-projective-ambient-comparison01/overlaps-gate-preparation01/overlaps-attempt01/build/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonOverlaps.olean",
+          "sha256": "dd683cb4751dadb047539f6b608a873443e2daafd10716e114ae207cee283ae9",
+          "accepted_sha256": "dd683cb4751dadb047539f6b608a873443e2daafd10716e114ae207cee283ae9"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonCharts",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-projective-ambient-comparison01/charts-scalar-instance-repair02/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonCharts.lean",
+      "source_sha256": "a15d6ed01519dd9dbcb5dc47b10c4c5c5a8830baf34688f905be4952aae55aa1",
+      "source_bytes": 10840,
+      "git_blob_sha1": "9cd08a2f17b949bed5f2541612e3121dd0eea566",
+      "imports": [
+        "RequestProject.Archimedean.ComplexProjectiveAmbientSections"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-projective-ambient-comparison01/charts-scalar-instance-repair02/charts-attempt02/build/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonCharts.olean",
+          "sha256": "c68a9def5e49c16d7822b24bd9acf786af7bdc823fe7b92a08eb74793db1e1fc",
+          "accepted_sha256": "c68a9def5e49c16d7822b24bd9acf786af7bdc823fe7b92a08eb74793db1e1fc"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientSections",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/source/RequestProject/Archimedean/ComplexProjectiveAmbientSections.lean",
+      "source_sha256": "375d535355b9557d3428c898e88545a7a47f0e5832b6f3bccf873d1dbb6002c8",
+      "source_bytes": 8714,
+      "git_blob_sha1": "f65bc552de57c4db283247a6fc1344db2a15a399",
+      "imports": [
+        "RequestProject.Archimedean.ComplexProjectiveAmbientProjections",
+        "RequestProject.Archimedean.AffineOpenSpecSections"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/build/RequestProject/Archimedean/ComplexProjectiveAmbientSections.olean",
+          "sha256": "6d25e4aa5ed18f7b15282e0a6952e1fbcc8972073bf2d32a502332b6a0dec5fd",
+          "accepted_sha256": "6d25e4aa5ed18f7b15282e0a6952e1fbcc8972073bf2d32a502332b6a0dec5fd"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientProjections",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/source/RequestProject/Archimedean/ComplexProjectiveAmbientProjections.lean",
+      "source_sha256": "350be83f3f728da8420c93edd4a7047dc3fe5daa05561d6364811445c0f67ba6",
+      "source_bytes": 3216,
+      "git_blob_sha1": "2dcf7ed1726bc6dda8c1e7331cb200bdfd6fd0a4",
+      "imports": [
+        "RequestProject.Archimedean.ComplexProjectiveAmbientChart"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/build/RequestProject/Archimedean/ComplexProjectiveAmbientProjections.olean",
+          "sha256": "bdf1564333e1afb8ebd3f7033bdf1d06af222f7b307aceae3b3755559c581539",
+          "accepted_sha256": "bdf1564333e1afb8ebd3f7033bdf1d06af222f7b307aceae3b3755559c581539"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientChart",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/source/RequestProject/Archimedean/ComplexProjectiveAmbientChart.lean",
+      "source_sha256": "476992fe26b340126b58c47366b132ac032cfdab8553cfa37ef3ed6eae932238",
+      "source_bytes": 4469,
+      "git_blob_sha1": "39f23d6eddc356bcfe6c8d6cebb628758dc61ffe",
+      "imports": [
+        "RequestProject.Archimedean.ComplexFibreProjectiveEmbedding",
+        "RequestProject.Archimedean.AffineBaseChangeChartTensor",
+        "RequestProject.Archimedean.ProjectivePolynomialScalarExtension"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/build/RequestProject/Archimedean/ComplexProjectiveAmbientChart.olean",
+          "sha256": "4ddfac72019a1892cf1edb9fc83adf26962a97696e4d3254763536deaaf6b819",
+          "accepted_sha256": "4ddfac72019a1892cf1edb9fc83adf26962a97696e4d3254763536deaaf6b819"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreProjectiveEmbedding",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/source/RequestProject/Archimedean/ComplexFibreProjectiveEmbedding.lean",
+      "source_sha256": "9cff07722f37478e34e5cb805ad4c3148ed116c23225418009c1c4b4c3085efa",
+      "source_bytes": 2827,
+      "git_blob_sha1": "f65c5c214ce11657c15bdcc83d71e710fbfd88dd",
+      "imports": [
+        "RequestProject.Archimedean.ComplexFibreChartTensor"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ComplexFibreProjectiveEmbedding.olean",
+          "sha256": "918084a895e4bc884f9ccda4f1e3b762a26a0b30aafbde0c48e0d90311755baa",
+          "accepted_sha256": "918084a895e4bc884f9ccda4f1e3b762a26a0b30aafbde0c48e0d90311755baa"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartTensor",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/Archimedean/ComplexFibreChartTensor.lean",
+      "source_sha256": "9734491d8fcb4629704c1a0c3c526de535972b561648dc6ce16e99606b640791",
+      "source_bytes": 9209,
+      "git_blob_sha1": "7fa0866669033ec6f63a415ef89c3021e88e0bfe",
+      "imports": [
+        "RequestProject.Archimedean.OriginalCurveSectionGeneration",
+        "RequestProject.Archimedean.AlgebraicFibres",
+        "RequestProject.Archimedean.AffineSchemePoint",
+        "Mathlib.AlgebraicGeometry.Pullbacks"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/ComplexFibreChartTensor.olean",
+          "sha256": "36a0e8c3f87202effda47a5bd7d7c7339d45ded88676db851a439fac59bd40ba",
+          "accepted_sha256": "36a0e8c3f87202effda47a5bd7d7c7339d45ded88676db851a439fac59bd40ba"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/ComplexFibreChartTensor.olean.private",
+          "sha256": "ee50f4df47b053677e82ba81d44a20122d59b8471405b927947e93fa65009c32",
+          "accepted_sha256": "ee50f4df47b053677e82ba81d44a20122d59b8471405b927947e93fa65009c32"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/ComplexFibreChartTensor.olean.server",
+          "sha256": "ceb9772bfa44d4cc9951ccfc2cbe6cd793c027a7fcc1bc5b5043c5e314bc0478",
+          "accepted_sha256": "ceb9772bfa44d4cc9951ccfc2cbe6cd793c027a7fcc1bc5b5043c5e314bc0478"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/ComplexFibreChartTensor.ir",
+          "sha256": "ec3fbcec104ed22a2e0e5391f4f3c968b113788f6a2453a90d7146d32896bf08",
+          "accepted_sha256": "ec3fbcec104ed22a2e0e5391f4f3c968b113788f6a2453a90d7146d32896bf08"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalCurveSectionGeneration",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/Archimedean/OriginalCurveSectionGeneration.lean",
+      "source_sha256": "39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8",
+      "source_bytes": 5835,
+      "git_blob_sha1": "ed4faf9c879fbd14fdb137ba82c486748b509e06",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveSectionGeneration"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/OriginalCurveSectionGeneration.olean",
+          "sha256": "fc459d76f5e5eefe0ae8d6eca7671e4bbff2ba5c306ae9f718a091a7d48837b0",
+          "accepted_sha256": "fc459d76f5e5eefe0ae8d6eca7671e4bbff2ba5c306ae9f718a091a7d48837b0"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/OriginalCurveSectionGeneration.olean.private",
+          "sha256": "906f5f0d1239c0e03e32576d1a94d684364ed3ede609a7b0918ab8a3bfda1faa",
+          "accepted_sha256": "906f5f0d1239c0e03e32576d1a94d684364ed3ede609a7b0918ab8a3bfda1faa"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/OriginalCurveSectionGeneration.olean.server",
+          "sha256": "b1dd8c77df17d4361e8459b9055e7b3482ba2d6899736a0dd0029853b44ff026",
+          "accepted_sha256": "b1dd8c77df17d4361e8459b9055e7b3482ba2d6899736a0dd0029853b44ff026"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/OriginalCurveSectionGeneration.ir",
+          "sha256": "7ed8785986b927328317401066e3ae0019fcaca415e1cd86f7ef24fd80021def",
+          "accepted_sha256": "7ed8785986b927328317401066e3ae0019fcaca415e1cd86f7ef24fd80021def"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveSectionGeneration",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/Archimedean/ProjectiveSectionGeneration.lean",
+      "source_sha256": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+      "source_bytes": 6745,
+      "git_blob_sha1": "7ac0829edbeefd9a3e362dd8b236c14e02797c77",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveCoordinateGeneration",
+        "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+        "RequestProject.Round4E.ProjectiveCurve"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/ProjectiveSectionGeneration.olean",
+          "sha256": "522377e1a3f925f5a9234db9d295707bec7178124731e4726637a60e672058c6",
+          "accepted_sha256": "522377e1a3f925f5a9234db9d295707bec7178124731e4726637a60e672058c6"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/ProjectiveSectionGeneration.olean.private",
+          "sha256": "5cbe249104f6e2b0ab9c5b14a5448dc85fa075c5b566729e46d379a76bcd0664",
+          "accepted_sha256": "5cbe249104f6e2b0ab9c5b14a5448dc85fa075c5b566729e46d379a76bcd0664"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/ProjectiveSectionGeneration.olean.server",
+          "sha256": "f00fb10ef9161b431b5fa3b0f9db5589c7070cfe71a8ed3431c86ba77ee8608f",
+          "accepted_sha256": "f00fb10ef9161b431b5fa3b0f9db5589c7070cfe71a8ed3431c86ba77ee8608f"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/ProjectiveSectionGeneration.ir",
+          "sha256": "bbdda9882830a888cb7cde2682a6da41cccf7c449f241659f46aff075467aa8d",
+          "accepted_sha256": "bbdda9882830a888cb7cde2682a6da41cccf7c449f241659f46aff075467aa8d"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveCoordinateGeneration",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean",
+      "source_sha256": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+      "source_bytes": 4325,
+      "git_blob_sha1": "f8e5684fa24dc85b6b85ae472689f7d7838ce2c0",
+      "imports": [
+        "RequestProject.ProjectiveTwists.CoordinateRatios"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/ProjectiveCoordinateGeneration.olean",
+          "sha256": "3a7bc787e086c7a993cec81d9d86a75f625429f99133a213b4ef1b3910692b62",
+          "accepted_sha256": "3a7bc787e086c7a993cec81d9d86a75f625429f99133a213b4ef1b3910692b62"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/ProjectiveCoordinateGeneration.olean.private",
+          "sha256": "781d8cf5e3df3afc98c664ca16f2727b617d26f08e9ac4532e9c7a4a8a316fee",
+          "accepted_sha256": "781d8cf5e3df3afc98c664ca16f2727b617d26f08e9ac4532e9c7a4a8a316fee"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/ProjectiveCoordinateGeneration.olean.server",
+          "sha256": "9c1d54381e021a3e874a710e60a67299e782a59703e5aec3f9cdf7cf848b2e1d",
+          "accepted_sha256": "9c1d54381e021a3e874a710e60a67299e782a59703e5aec3f9cdf7cf848b2e1d"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/ProjectiveCoordinateGeneration.ir",
+          "sha256": "b912047f8176a3c050d00152ee2558515407817e109917ce12f036d46f1eaef2",
+          "accepted_sha256": "b912047f8176a3c050d00152ee2558515407817e109917ce12f036d46f1eaef2"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateRatios",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/ProjectiveTwists/CoordinateRatios.lean",
+      "source_sha256": "bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650",
+      "source_bytes": 7922,
+      "git_blob_sha1": "b871e181b44d7a24dd70823b03bc79d0da6b73bb",
+      "imports": [
+        "RequestProject.Round4E.ProjectiveSpaceCover",
+        "RequestProject.ProjectiveTwists.FiniteChartGluing"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/CoordinateRatios.olean",
+          "sha256": "b3fd70147500e6ae632cfc726942ac269544604c57a7ae1ae76dc66bc891b888",
+          "accepted_sha256": "b3fd70147500e6ae632cfc726942ac269544604c57a7ae1ae76dc66bc891b888"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/CoordinateRatios.olean.private",
+          "sha256": "6741d2810fcde341d66fb21d6377b574e788641de7a2b8c0767e79e3b39b845d",
+          "accepted_sha256": "6741d2810fcde341d66fb21d6377b574e788641de7a2b8c0767e79e3b39b845d"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/CoordinateRatios.olean.server",
+          "sha256": "f5fdd990e778d2adf1fa0f636a611b320d73c4d797579bd46ed1a830a344a03d",
+          "accepted_sha256": "f5fdd990e778d2adf1fa0f636a611b320d73c4d797579bd46ed1a830a344a03d"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/CoordinateRatios.ir",
+          "sha256": "65ef70343ee5457d47d03e656fa149c46cf9b808230353702a98506050c82d17",
+          "accepted_sha256": "65ef70343ee5457d47d03e656fa149c46cf9b808230353702a98506050c82d17"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveSpaceCover",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "source_sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+      "source_bytes": 3342,
+      "git_blob_sha1": "9696ddfe7cb3d69ac5c094b964b275d11980ea44",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic",
+        "RequestProject.Round4E.GradedPieces"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Round4E/ProjectiveSpaceCover.olean",
+          "sha256": "1e84f6fd27b6002bff70dd64a73891858a51ac8d2d3f3c902403de1d49df3627",
+          "accepted_sha256": "1e84f6fd27b6002bff70dd64a73891858a51ac8d2d3f3c902403de1d49df3627"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Round4E/ProjectiveSpaceCover.olean.private",
+          "sha256": "9277e8b8e33d9a7c66a2c1d003aac73957e72c1923760e088043078048d4c383",
+          "accepted_sha256": "9277e8b8e33d9a7c66a2c1d003aac73957e72c1923760e088043078048d4c383"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Round4E/ProjectiveSpaceCover.olean.server",
+          "sha256": "2731def5d529977773084fbc6d9c706868072e9b2e18e526ae8439688dfd3a51",
+          "accepted_sha256": "2731def5d529977773084fbc6d9c706868072e9b2e18e526ae8439688dfd3a51"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Round4E/ProjectiveSpaceCover.ir",
+          "sha256": "e7ec3f3d877e73015b957831613ad8a03fa65082b1694dc314537ddfe2266475",
+          "accepted_sha256": "e7ec3f3d877e73015b957831613ad8a03fa65082b1694dc314537ddfe2266475"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Round4E.GradedPieces",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/Round4E/GradedPieces.lean",
+      "source_sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+      "source_bytes": 1421,
+      "git_blob_sha1": "c649c9c3ee987d52cade4b6ac975e631fe06e7e9",
+      "imports": [
+        "Mathlib.RingTheory.MvPolynomial.Homogeneous",
+        "Mathlib.RingTheory.Finiteness.Subalgebra"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Round4E/GradedPieces.olean",
+          "sha256": "5cd2992b7938d913eb13d92b0866b90bf89f424e8812fd207489e077ff9ed23a",
+          "accepted_sha256": "5cd2992b7938d913eb13d92b0866b90bf89f424e8812fd207489e077ff9ed23a"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Round4E/GradedPieces.olean.private",
+          "sha256": "66ccaacf341973ee294218b959d41ad602b2cf4cd5f6098ca57e3d9237c371ef",
+          "accepted_sha256": "66ccaacf341973ee294218b959d41ad602b2cf4cd5f6098ca57e3d9237c371ef"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Round4E/GradedPieces.olean.server",
+          "sha256": "339eee2ca1cc5a9645a1230d74c2dd798e66665ff45186e0df919f6487b7fb91",
+          "accepted_sha256": "339eee2ca1cc5a9645a1230d74c2dd798e66665ff45186e0df919f6487b7fb91"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Round4E/GradedPieces.ir",
+          "sha256": "589cbb5eaa4b65a43f6603a9be30d6505ba90e6ced222981356f4a1905c2a378",
+          "accepted_sha256": "589cbb5eaa4b65a43f6603a9be30d6505ba90e6ced222981356f4a1905c2a378"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.FiniteChartGluing",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+      "source_sha256": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68",
+      "source_bytes": 11764,
+      "git_blob_sha1": "248ebfeda6dc5ee305dee4809e19514bfd0a1caf",
+      "imports": [
+        "RequestProject.Geometry.TwoChartCharts"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/FiniteChartGluing.olean",
+          "sha256": "3e97b096f94c8d4517c96890cff93e37c64dd6de12687e67aeaaf3146b5dc56d",
+          "accepted_sha256": "3e97b096f94c8d4517c96890cff93e37c64dd6de12687e67aeaaf3146b5dc56d"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/FiniteChartGluing.olean.private",
+          "sha256": "49c7052b2e39dcc5829588ee97131710de8c9f378dd1bb0ae7548a095d9ec414",
+          "accepted_sha256": "49c7052b2e39dcc5829588ee97131710de8c9f378dd1bb0ae7548a095d9ec414"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/FiniteChartGluing.olean.server",
+          "sha256": "6230dc0ae372ef07295deb4fc60e4d54169d2e1397620c6fac24788840a70aad",
+          "accepted_sha256": "6230dc0ae372ef07295deb4fc60e4d54169d2e1397620c6fac24788840a70aad"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/FiniteChartGluing.ir",
+          "sha256": "bee6972fe0cf9c071e85c0308528df6a66e20f9a11c6a01bff4f21a336d614d2",
+          "accepted_sha256": "bee6972fe0cf9c071e85c0308528df6a66e20f9a11c6a01bff4f21a336d614d2"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartCharts",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/Geometry/TwoChartCharts.lean",
+      "source_sha256": "beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81",
+      "source_bytes": 13072,
+      "git_blob_sha1": "2811d49262a1d1dfe495d413adf41a58c5bc1a6f",
+      "imports": [
+        "RequestProject.Geometry.TwoChartMorphisms",
+        "Mathlib.AlgebraicGeometry.Restrict",
+        "Mathlib.Topology.Sheaves.CommRingCat"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Geometry/TwoChartCharts.olean",
+          "sha256": "bb22623fa7aea4aabd4ac994cb48c92bdb86fc2992f875e0b39f68dd23674943",
+          "accepted_sha256": "bb22623fa7aea4aabd4ac994cb48c92bdb86fc2992f875e0b39f68dd23674943"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Geometry/TwoChartCharts.olean.private",
+          "sha256": "6801ee05ea85bbdfac3fea1169e17b26c27db7f376cb924d0f297a920ab4534d",
+          "accepted_sha256": "6801ee05ea85bbdfac3fea1169e17b26c27db7f376cb924d0f297a920ab4534d"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Geometry/TwoChartCharts.olean.server",
+          "sha256": "70e40b4be7935f67494906ae8cc30c2fa7c8d49f9e8ec7ba2b85c452296f3d4d",
+          "accepted_sha256": "70e40b4be7935f67494906ae8cc30c2fa7c8d49f9e8ec7ba2b85c452296f3d4d"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Geometry/TwoChartCharts.ir",
+          "sha256": "c3e56939ee7e6ac4d223f61a9b4dc2a51dc8f9044f4ff4102cb4785b1cc6c138",
+          "accepted_sha256": "c3e56939ee7e6ac4d223f61a9b4dc2a51dc8f9044f4ff4102cb4785b1cc6c138"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartMorphisms",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/Geometry/TwoChartMorphisms.lean",
+      "source_sha256": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c",
+      "source_bytes": 6886,
+      "git_blob_sha1": "e3eff11dc780f050a0e28060069ccd988ebbfa3f",
+      "imports": [
+        "RequestProject.Geometry.TwoChartGluing"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Geometry/TwoChartMorphisms.olean",
+          "sha256": "4d6acb4a4fa2626854c0e947f1d4b71fbeaa7f91b681b39b5de427c78a90266e",
+          "accepted_sha256": "4d6acb4a4fa2626854c0e947f1d4b71fbeaa7f91b681b39b5de427c78a90266e"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Geometry/TwoChartMorphisms.olean.private",
+          "sha256": "b6f876764f1e72e5384be84eb6d5d3a2f4d97f7218fe5418a1f161b877158e1b",
+          "accepted_sha256": "b6f876764f1e72e5384be84eb6d5d3a2f4d97f7218fe5418a1f161b877158e1b"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Geometry/TwoChartMorphisms.olean.server",
+          "sha256": "35f709183aad17e2247a85c689058a2ca3a68ed15ae3c9b063e859faa29d3208",
+          "accepted_sha256": "35f709183aad17e2247a85c689058a2ca3a68ed15ae3c9b063e859faa29d3208"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Geometry/TwoChartMorphisms.ir",
+          "sha256": "00a4000b47e0c93a298bd88522b366fd97c36e425babad940de8ca16709d9216",
+          "accepted_sha256": "00a4000b47e0c93a298bd88522b366fd97c36e425babad940de8ca16709d9216"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartGluing",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/Geometry/TwoChartGluing.lean",
+      "source_sha256": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9",
+      "source_bytes": 10478,
+      "git_blob_sha1": "1aa7668d4c798247a1f558dc3a3329f4c8a704d4",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing",
+        "Mathlib.Tactic.Ring"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Geometry/TwoChartGluing.olean",
+          "sha256": "92a29b537669238f2add7333b98a49b8f7872c4c110d3b4a6f2916283d96c570",
+          "accepted_sha256": "92a29b537669238f2add7333b98a49b8f7872c4c110d3b4a6f2916283d96c570"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Geometry/TwoChartGluing.olean.private",
+          "sha256": "a6f7bbcbb243493511ee64a9d466c41110aac4c3879514477548aef1b6d5a1c2",
+          "accepted_sha256": "a6f7bbcbb243493511ee64a9d466c41110aac4c3879514477548aef1b6d5a1c2"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Geometry/TwoChartGluing.olean.server",
+          "sha256": "e2f115ec3ad93fa64bb4f04e27f2b68486b4cc18ced61ad141c14cd98d884933",
+          "accepted_sha256": "e2f115ec3ad93fa64bb4f04e27f2b68486b4cc18ced61ad141c14cd98d884933"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Geometry/TwoChartGluing.ir",
+          "sha256": "d439027eaf7fbb731b4d466ae3fbd8d81a4aae50987ad97291b20c0b70e17ac9",
+          "accepted_sha256": "d439027eaf7fbb731b4d466ae3fbd8d81a4aae50987ad97291b20c0b70e17ac9"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/ProjectiveTwists/BasicSectionLocalization.lean",
+      "source_sha256": "1ff8a432f6ebf81b6e71a328fa33cad5f32bbecbec73319bf69009d16349d1e5",
+      "source_bytes": 3222,
+      "git_blob_sha1": "c7e7a2453f45aa5d7f855d772f91d8a6c0edee1e",
+      "imports": [
+        "RequestProject.ProjectiveTwists.CoordinateRatios",
+        "RequestProject.ProjectiveTwists.LocalizationRestriction"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/BasicSectionLocalization.olean",
+          "sha256": "4cdb608507891ab72663d42ae513e64912cd9c00d9a20828b61b69d38a181761",
+          "accepted_sha256": "4cdb608507891ab72663d42ae513e64912cd9c00d9a20828b61b69d38a181761"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/BasicSectionLocalization.olean.private",
+          "sha256": "101b369a56ef9a29b263b27a294e6d1d2e796b81b5433f8f74ba81683aa1b4dc",
+          "accepted_sha256": "101b369a56ef9a29b263b27a294e6d1d2e796b81b5433f8f74ba81683aa1b4dc"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/BasicSectionLocalization.olean.server",
+          "sha256": "1adf002ebe94b6e4ecc46b8ee3769301c119901b8d5528a448f705ed0b20b6ef",
+          "accepted_sha256": "1adf002ebe94b6e4ecc46b8ee3769301c119901b8d5528a448f705ed0b20b6ef"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/BasicSectionLocalization.ir",
+          "sha256": "8aff638fe5536b714a4ce4eb9e6edd79a2406eb6f86d1286897ad792c18043f6",
+          "accepted_sha256": "8aff638fe5536b714a4ce4eb9e6edd79a2406eb6f86d1286897ad792c18043f6"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizationRestriction",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/ProjectiveTwists/LocalizationRestriction.lean",
+      "source_sha256": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076",
+      "source_bytes": 5910,
+      "git_blob_sha1": "9bf525452c07438f16b6c24f17b3d1d939048327",
+      "imports": [
+        "RequestProject.ProjectiveTwists.LocalizedDegree"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/LocalizationRestriction.olean",
+          "sha256": "1c69e0343ced96ae4633b2ed7167af6ec71d51ffc83716184d5560918b31b259",
+          "accepted_sha256": "1c69e0343ced96ae4633b2ed7167af6ec71d51ffc83716184d5560918b31b259"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/LocalizationRestriction.olean.private",
+          "sha256": "e2d3cbb81bc49ed6b051f2b1e5dba30808d9299e91d460ce1bf311a7278378ba",
+          "accepted_sha256": "e2d3cbb81bc49ed6b051f2b1e5dba30808d9299e91d460ce1bf311a7278378ba"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/LocalizationRestriction.olean.server",
+          "sha256": "ef91ffad31336f7895e253ef65a6e35a355ec24fbdb757d8574ac1716897c2c7",
+          "accepted_sha256": "ef91ffad31336f7895e253ef65a6e35a355ec24fbdb757d8574ac1716897c2c7"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/LocalizationRestriction.ir",
+          "sha256": "18a1c809d25c2415f29f349db29b9f7d6dad4b3621cb441ac89a095d997c2be9",
+          "accepted_sha256": "18a1c809d25c2415f29f349db29b9f7d6dad4b3621cb441ac89a095d997c2be9"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizedDegree",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/ProjectiveTwists/LocalizedDegree.lean",
+      "source_sha256": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b",
+      "source_bytes": 5112,
+      "git_blob_sha1": "b08827ad03c16489b30e06c2d66e5aea66163a64",
+      "imports": [
+        "Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/LocalizedDegree.olean",
+          "sha256": "a1e4ceaeec153a5013183009364e936e35a018be45829ce5d62c8492d51544d8",
+          "accepted_sha256": "a1e4ceaeec153a5013183009364e936e35a018be45829ce5d62c8492d51544d8"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/LocalizedDegree.olean.private",
+          "sha256": "d8c546ea3a5be43191d366d77bdd30478666de5d393dc2865f13db9889f0e6bd",
+          "accepted_sha256": "d8c546ea3a5be43191d366d77bdd30478666de5d393dc2865f13db9889f0e6bd"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/LocalizedDegree.olean.server",
+          "sha256": "e1d06b9db0450e7fbc4999982c19c7f977d52aa13177b517e94c3b6c58443988",
+          "accepted_sha256": "e1d06b9db0450e7fbc4999982c19c7f977d52aa13177b517e94c3b6c58443988"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/ProjectiveTwists/LocalizedDegree.ir",
+          "sha256": "67af83e09c8e22b57cafbdf23050dadd970f5827b8806581a7d38680be5cca8f",
+          "accepted_sha256": "67af83e09c8e22b57cafbdf23050dadd970f5827b8806581a7d38680be5cca8f"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/Round4E/ProjectiveCurve.lean",
+      "source_sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+      "source_bytes": 4132,
+      "git_blob_sha1": "469c47b92927df902d12029d6840804be5223320",
+      "imports": [
+        "RequestProject.Round4E.ProjectiveSpaceCover",
+        "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper",
+        "Mathlib.AlgebraicGeometry.Morphisms.Flat",
+        "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion",
+        "Mathlib.AlgebraicGeometry.Fiber",
+        "Mathlib.NumberTheory.NumberField.Basic",
+        "Mathlib.Topology.KrullDimension"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Round4E/ProjectiveCurve.olean",
+          "sha256": "4141dfb126becbbcc90e06b31f43d795c14251c244bee6aac5ab721c3d2b2617",
+          "accepted_sha256": "4141dfb126becbbcc90e06b31f43d795c14251c244bee6aac5ab721c3d2b2617"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Round4E/ProjectiveCurve.olean.private",
+          "sha256": "23f6d54cc0c9ea9d995acba2c5c1ab3862ed8ee24c1140483a0be14e40f7fdb1",
+          "accepted_sha256": "23f6d54cc0c9ea9d995acba2c5c1ab3862ed8ee24c1140483a0be14e40f7fdb1"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Round4E/ProjectiveCurve.olean.server",
+          "sha256": "f32bd9ee1c1b89aee0a56ebf992d0fe24fd07e4d76df2a081686fec9fc5044da",
+          "accepted_sha256": "f32bd9ee1c1b89aee0a56ebf992d0fe24fd07e4d76df2a081686fec9fc5044da"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Round4E/ProjectiveCurve.ir",
+          "sha256": "28a6ca23207c03b19e249916fe3efd04491e13850ac50f59ff8df2372313a5a7",
+          "accepted_sha256": "28a6ca23207c03b19e249916fe3efd04491e13850ac50f59ff8df2372313a5a7"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.AlgebraicFibres",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/Archimedean/AlgebraicFibres.lean",
+      "source_sha256": "afd428cbcc3efc4580de325bbcc76b8d49dcd2c5e25f01a8b709f4885a4b30c4",
+      "source_bytes": 10597,
+      "git_blob_sha1": "4cd0c1ceccffee992322afc9de2895d7b2b0ad7b",
+      "imports": [
+        "RequestProject.Round4E.ProjectiveCurve",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+        "Mathlib.AlgebraicGeometry.Morphisms.Smooth",
+        "Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting",
+        "Mathlib.Data.Complex.Basic"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Archimedean/AlgebraicFibres.olean",
+          "sha256": "343a1d9b02023069b9fcba08ad45f0dce198cf0b9a340d5659233006db3b8df3",
+          "accepted_sha256": "343a1d9b02023069b9fcba08ad45f0dce198cf0b9a340d5659233006db3b8df3"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Archimedean/AlgebraicFibres.olean.private",
+          "sha256": "372a817baba77600755de456d8a7247a396548c821a66468b9a20a1a13b14aef",
+          "accepted_sha256": "372a817baba77600755de456d8a7247a396548c821a66468b9a20a1a13b14aef"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Archimedean/AlgebraicFibres.olean.server",
+          "sha256": "98b5b9f9ba05593c569fbc003badc23ff80daabdc4d7e41d5bbb2382a18ec1e3",
+          "accepted_sha256": "98b5b9f9ba05593c569fbc003badc23ff80daabdc4d7e41d5bbb2382a18ec1e3"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Archimedean/AlgebraicFibres.ir",
+          "sha256": "19c643c9d00d7a06fdb3b5cf68841fcad59c0ba54a02b04f16afdcf3119cdca4",
+          "accepted_sha256": "19c643c9d00d7a06fdb3b5cf68841fcad59c0ba54a02b04f16afdcf3119cdca4"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/RelativeCanonical/PullbackLocalFramesCore.lean",
+      "source_sha256": "6b0a6f8725cc811732dac6f9ab3bb86066192a33267dda19afc8309e1228ea57",
+      "source_bytes": 2256,
+      "git_blob_sha1": "c9c45b1c8f0e534fd0fd5f4850c8147c105b9831",
+      "imports": [
+        "RequestProject.RelativeCanonical.PullbackUnit",
+        "Mathlib.AlgebraicGeometry.Restrict"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/RelativeCanonical/PullbackLocalFramesCore.olean",
+          "sha256": "5428f95b481b16d2c61caefd185737a187c7fa7e928e7b6e67cdd89c772393f8",
+          "accepted_sha256": "5428f95b481b16d2c61caefd185737a187c7fa7e928e7b6e67cdd89c772393f8"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/RelativeCanonical/PullbackLocalFramesCore.olean.private",
+          "sha256": "cfdb9def0cd712ba2c2cb1c7d875c5df092b82e980c4f2bdb51ea6e95b9ecd61",
+          "accepted_sha256": "cfdb9def0cd712ba2c2cb1c7d875c5df092b82e980c4f2bdb51ea6e95b9ecd61"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/RelativeCanonical/PullbackLocalFramesCore.olean.server",
+          "sha256": "0362325dad24df96de92df0ad497d2014d6dae95655d3e0c7b6f0b15bd644686",
+          "accepted_sha256": "0362325dad24df96de92df0ad497d2014d6dae95655d3e0c7b6f0b15bd644686"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/RelativeCanonical/PullbackLocalFramesCore.ir",
+          "sha256": "a3070bd1257a336c70cd1a038100f3130bde4f2935163da0f53ea59cab482ac6",
+          "accepted_sha256": "a3070bd1257a336c70cd1a038100f3130bde4f2935163da0f53ea59cab482ac6"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackUnit",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "source_sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a",
+      "source_bytes": 1412,
+      "git_blob_sha1": "fdf56442e927983544d604d460014213dc137d5d",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/RelativeCanonical/PullbackUnit.olean",
+          "sha256": "6fcf6d43d9ea153d943540e56bc63dd68e2258a677ce597bd7ba26c625267eef",
+          "accepted_sha256": "6fcf6d43d9ea153d943540e56bc63dd68e2258a677ce597bd7ba26c625267eef"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/RelativeCanonical/PullbackUnit.olean.private",
+          "sha256": "db05c6acf59b25e9320061a7017eb02fb925aeee4236c84bc9007b2f8f0c1d31",
+          "accepted_sha256": "db05c6acf59b25e9320061a7017eb02fb925aeee4236c84bc9007b2f8f0c1d31"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/RelativeCanonical/PullbackUnit.olean.server",
+          "sha256": "1ead3b3d54a1dafb75bfc42d1f37feb5bbe77b88bbd474d0a0bbd190b3e4cc99",
+          "accepted_sha256": "1ead3b3d54a1dafb75bfc42d1f37feb5bbe77b88bbd474d0a0bbd190b3e4cc99"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/RelativeCanonical/PullbackUnit.ir",
+          "sha256": "8f2e29e9da93ebb401c4a84442792119d2e106083d9f2d9d8ef5277c13c7d35f",
+          "accepted_sha256": "8f2e29e9da93ebb401c4a84442792119d2e106083d9f2d9d8ef5277c13c7d35f"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemePoint",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/Archimedean/AffineSchemePoint.lean",
+      "source_sha256": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+      "source_bytes": 8927,
+      "git_blob_sha1": "93f83ade027f470fd9698cde571eceb54628cd05",
+      "imports": [
+        "RequestProject.Archimedean.AffineComplexPoint",
+        "Mathlib.AlgebraicGeometry.AffineScheme"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/AffineSchemePoint.olean",
+          "sha256": "3549b3d8797a77fae6a321277ab73e2f20b389377f1559148b5ae9ab3c9dd46b",
+          "accepted_sha256": "3549b3d8797a77fae6a321277ab73e2f20b389377f1559148b5ae9ab3c9dd46b"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/AffineSchemePoint.olean.private",
+          "sha256": "d0724a8a914051ab78935415aeb0960f8c29f930578f2e17aaea387614266a0c",
+          "accepted_sha256": "d0724a8a914051ab78935415aeb0960f8c29f930578f2e17aaea387614266a0c"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/AffineSchemePoint.olean.server",
+          "sha256": "10bf1a10445e67824c73a08ab0c60538e5d4f2f76078748c50758f095b9956e5",
+          "accepted_sha256": "10bf1a10445e67824c73a08ab0c60538e5d4f2f76078748c50758f095b9956e5"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/AffineSchemePoint.ir",
+          "sha256": "da94777994070d1043c2b726900a0cad41704e5c753b76524f8baf5c6e36970d",
+          "accepted_sha256": "da94777994070d1043c2b726900a0cad41704e5c753b76524f8baf5c6e36970d"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineComplexPoint",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/Archimedean/AffineComplexPoint.lean",
+      "source_sha256": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+      "source_bytes": 2574,
+      "git_blob_sha1": "a9b79b8d27055b812b03d96f7ffe10ca8bbbdcbf",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Hom",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Topology.Constructions",
+        "Mathlib.Topology.Separation.Hausdorff"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/AffineComplexPoint.olean",
+          "sha256": "1f1acbdfbd696f5099c1593c4632ce3008de961d4a58c1e161c2271fd8853814",
+          "accepted_sha256": "1f1acbdfbd696f5099c1593c4632ce3008de961d4a58c1e161c2271fd8853814"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/AffineComplexPoint.olean.private",
+          "sha256": "58f38e4f9a46d469b8bd5c6abda224b4c35d807d619cb969efac47d6cfa14a88",
+          "accepted_sha256": "58f38e4f9a46d469b8bd5c6abda224b4c35d807d619cb969efac47d6cfa14a88"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/AffineComplexPoint.olean.server",
+          "sha256": "f838aec50e9fbf5d9e777a1cb5beba332e8e2c308845484d0af1539d1ac3aa98",
+          "accepted_sha256": "f838aec50e9fbf5d9e777a1cb5beba332e8e2c308845484d0af1539d1ac3aa98"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/Archimedean/AffineComplexPoint.ir",
+          "sha256": "55095037cf4b5a6925947427f808e27ba1bc150953d7a0b6baf38ff1419445f7",
+          "accepted_sha256": "55095037cf4b5a6925947427f808e27ba1bc150953d7a0b6baf38ff1419445f7"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineBaseChangeChartTensor",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/source/RequestProject/Archimedean/AffineBaseChangeChartTensor.lean",
+      "source_sha256": "a5f437f8fb6517ef7c85bc7594c971ec029a6f357f4a2c92c4e8ffd9add2dc33",
+      "source_bytes": 2952,
+      "git_blob_sha1": "c895c0142d53fe06ca4ee324f4bc363b579342e2",
+      "imports": [
+        "RequestProject.Reuse.AnthropicKaehlerModule",
+        "Mathlib.AlgebraicGeometry.Pullbacks"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/build/RequestProject/Archimedean/AffineBaseChangeChartTensor.olean",
+          "sha256": "17845de61648e29f1606cf98107497b979e4546abf52e3df8202f0a71e9a97a6",
+          "accepted_sha256": "17845de61648e29f1606cf98107497b979e4546abf52e3df8202f0a71e9a97a6"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicKaehlerModule",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/source/RequestProject/Reuse/AnthropicKaehlerModule.lean",
+      "source_sha256": "eecd08aae0c3b4b76a5131cd7f8901da20dfc4316a52891550c84b8768b33d50",
+      "source_bytes": 5440,
+      "git_blob_sha1": "5618604202c42bb6bcd12cd9919c6ca820b2183a",
+      "imports": [
+        "RequestProject.Reuse.AnthropicModuleExteriorPower",
+        "Mathlib.Algebra.Category.ModuleCat.Differentials.Presheaf",
+        "Mathlib.RingTheory.Kaehler.Polynomial"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/build/RequestProject/Reuse/AnthropicKaehlerModule.olean",
+          "sha256": "a21361121d31043039a50787831c8433efa093daed3c5961e20a525b88e8ae19",
+          "accepted_sha256": "a21361121d31043039a50787831c8433efa093daed3c5961e20a525b88e8ae19"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicModuleExteriorPower",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/source/RequestProject/Reuse/AnthropicModuleExteriorPower.lean",
+      "source_sha256": "d27d2add65eacca640b2beacea450a33c68840e8fbcefc4546047143f0b0a78b",
+      "source_bytes": 1478,
+      "git_blob_sha1": "a889e7ca4ee8d62e8340594b41b6599c1cb80c33",
+      "imports": [
+        "RequestProject.Reuse.AnthropicPresheafExteriorPower",
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/build/RequestProject/Reuse/AnthropicModuleExteriorPower.olean",
+          "sha256": "d18e33b826e7bdb68d7893d4465579d74dc35cd5e42dcd930a1d5485974c481c",
+          "accepted_sha256": "d18e33b826e7bdb68d7893d4465579d74dc35cd5e42dcd930a1d5485974c481c"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/build/RequestProject/Reuse/AnthropicModuleExteriorPower.olean.private",
+          "sha256": "44dbf4c7dc09379cfd9ac7db2830b1c787bd81ad53f31a3874cda1d5b43b68e3",
+          "accepted_sha256": "44dbf4c7dc09379cfd9ac7db2830b1c787bd81ad53f31a3874cda1d5b43b68e3"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/build/RequestProject/Reuse/AnthropicModuleExteriorPower.olean.server",
+          "sha256": "5f5bff60bf728665f3429c4dd63eac0ad48cec913ce5e655248806698f2d4e57",
+          "accepted_sha256": "5f5bff60bf728665f3429c4dd63eac0ad48cec913ce5e655248806698f2d4e57"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/build/RequestProject/Reuse/AnthropicModuleExteriorPower.ir",
+          "sha256": "a646c8b732c2114a71c9dfe2451b083e91fc1cb2ca326a0d7c46e39e9215bf08",
+          "accepted_sha256": "a646c8b732c2114a71c9dfe2451b083e91fc1cb2ca326a0d7c46e39e9215bf08"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicPresheafExteriorPower",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/source/RequestProject/Reuse/AnthropicPresheafExteriorPower.lean",
+      "source_sha256": "ca7fb4f321f6051a0f421345e2ca2607158af0bd47833a9c2605b20d83143d3a",
+      "source_bytes": 9845,
+      "git_blob_sha1": "1342563c7ad0a46fc9769bdb6b1839e6bd28c270",
+      "imports": [
+        "Mathlib.Algebra.Category.ModuleCat.Presheaf",
+        "Mathlib.LinearAlgebra.ExteriorPower.Basic"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/build/RequestProject/Reuse/AnthropicPresheafExteriorPower.olean",
+          "sha256": "231555f2f9343985c19f49c07d7e7c5f0857f6134e5313fbd2235eeb6f027df1",
+          "accepted_sha256": "231555f2f9343985c19f49c07d7e7c5f0857f6134e5313fbd2235eeb6f027df1"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/build/RequestProject/Reuse/AnthropicPresheafExteriorPower.olean.private",
+          "sha256": "f466eb58950fd3f122b8a78e42fc054f2ca022491b7d59fe5c5df018ccb6dd62",
+          "accepted_sha256": "f466eb58950fd3f122b8a78e42fc054f2ca022491b7d59fe5c5df018ccb6dd62"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/build/RequestProject/Reuse/AnthropicPresheafExteriorPower.olean.server",
+          "sha256": "509f1f845e7155b248babd744863fab0e71ee2cdd03b3b10046b031a411476d9",
+          "accepted_sha256": "509f1f845e7155b248babd744863fab0e71ee2cdd03b3b10046b031a411476d9"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/build/RequestProject/Reuse/AnthropicPresheafExteriorPower.ir",
+          "sha256": "605e53cf8284b59e86d37ef2fc383f7574881dfeae3f606883e076344366eb60",
+          "accepted_sha256": "605e53cf8284b59e86d37ef2fc383f7574881dfeae3f606883e076344366eb60"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectivePolynomialScalarExtension",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/source/RequestProject/Archimedean/ProjectivePolynomialScalarExtension.lean",
+      "source_sha256": "f89d6d3f973871b146fc1e70e69698993d2cf9ad34cc90adff1571dcb728e411",
+      "source_bytes": 1556,
+      "git_blob_sha1": "0d933f34cb0690fc58edf14eef1c5747b63215e1",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveOriginalScalarPolynomialEquiv",
+        "Mathlib.RingTheory.TensorProduct.MvPolynomial"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/build/RequestProject/Archimedean/ProjectivePolynomialScalarExtension.olean",
+          "sha256": "c1778bb2a25fa7a2b06e843d31c12d52cffe443fb6950e2828da9a629a99ce91",
+          "accepted_sha256": "c1778bb2a25fa7a2b06e843d31c12d52cffe443fb6950e2828da9a629a99ce91"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveOriginalScalarPolynomialEquiv",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/source/RequestProject/Archimedean/ProjectiveOriginalScalarPolynomialEquiv.lean",
+      "source_sha256": "df0e1eef5b3348c0dbe175766e63fd0d0bd1cd55497b00975f516a6a3ad3bd07",
+      "source_bytes": 2955,
+      "git_blob_sha1": "56ef093052d846c742f39c21498155fb317d41f9",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveChartSectionKaehlerBasis",
+        "RequestProject.Archimedean.ProjectiveCoordinatePolynomialEquiv"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/build/RequestProject/Archimedean/ProjectiveOriginalScalarPolynomialEquiv.olean",
+          "sha256": "48b8fd2fac7a638d62450572c64870a01783d188324933046e13ea10c24945d2",
+          "accepted_sha256": "48b8fd2fac7a638d62450572c64870a01783d188324933046e13ea10c24945d2"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveChartSectionKaehlerBasis",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/source/RequestProject/Archimedean/ProjectiveChartSectionKaehlerBasis.lean",
+      "source_sha256": "ca21ecfa6ec927dbeebe885cc699e92bdfef836cf2086234a2020993f8061fb0",
+      "source_bytes": 5290,
+      "git_blob_sha1": "6c45f860fc806686a9de64affddff7726f5536a9",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveSectionGeneration",
+        "RequestProject.Archimedean.ProjectiveCoordinateBaseKaehlerBasis",
+        "RequestProject.Reuse.AnthropicKaehlerModule"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/ambient-factor/build/RequestProject/Archimedean/ProjectiveChartSectionKaehlerBasis.olean",
+          "sha256": "fbb79d751ce5e5b952d46a21f98cfd71f7f520a333bf1da32085e92821803a16",
+          "accepted_sha256": "fbb79d751ce5e5b952d46a21f98cfd71f7f520a333bf1da32085e92821803a16"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveCoordinateBaseKaehlerBasis",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/source/RequestProject/Archimedean/ProjectiveCoordinateBaseKaehlerBasis.lean",
+      "source_sha256": "e1926d60b72b1a7373c4ad9e45b007fe68c2a412ceed2ca71884d8c6f2c9db83",
+      "source_bytes": 2276,
+      "git_blob_sha1": "a9d61e45fd7aa4ab9ae0b3d1424c155135e345e8",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveCoordinateKaehlerBasis",
+        "RequestProject.Vasiu.KaehlerCoefficientChange"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveCoordinateBaseKaehlerBasis.olean",
+          "sha256": "6c025eecfa28046b998af039617b1a8b08e93593d854c920218c6957868af670",
+          "accepted_sha256": "6c025eecfa28046b998af039617b1a8b08e93593d854c920218c6957868af670"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveCoordinateKaehlerBasis",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/source/RequestProject/Archimedean/ProjectiveCoordinateKaehlerBasis.lean",
+      "source_sha256": "53a7ec70a73011d264251124b83e232e8980c26d8962fd1bf0876a36b00fbd70",
+      "source_bytes": 1318,
+      "git_blob_sha1": "803e35992f101a58a43fb96005783f14870ee450",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveCoordinatePolynomialEquiv",
+        "Mathlib.RingTheory.Kaehler.Polynomial",
+        "RequestProject.Archimedean.KaehlerBasisAlgEquiv"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveCoordinateKaehlerBasis.olean",
+          "sha256": "dc6201cfd3195e961b95a21a7a82069f3ef9a86157ed4d50b1a7996f4fa13dfd",
+          "accepted_sha256": "dc6201cfd3195e961b95a21a7a82069f3ef9a86157ed4d50b1a7996f4fa13dfd"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveCoordinateKaehlerBasis.olean.private",
+          "sha256": "659a450042818a8e9a8c7a04ebb1448196e0a125dfb5125607a51a51f74dafca",
+          "accepted_sha256": "659a450042818a8e9a8c7a04ebb1448196e0a125dfb5125607a51a51f74dafca"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveCoordinateKaehlerBasis.olean.server",
+          "sha256": "a887595f4a81e0c7b9ce3a3064d20d62162e8568f9fcd6084d5304b4b0100811",
+          "accepted_sha256": "a887595f4a81e0c7b9ce3a3064d20d62162e8568f9fcd6084d5304b4b0100811"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveCoordinateKaehlerBasis.ir",
+          "sha256": "9b9d21b3246b27c56f4f6680bd9537f07aea111153c72248aa7f4cfb7f207956",
+          "accepted_sha256": "9b9d21b3246b27c56f4f6680bd9537f07aea111153c72248aa7f4cfb7f207956"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveCoordinatePolynomialEquiv",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/source/RequestProject/Archimedean/ProjectiveCoordinatePolynomialEquiv.lean",
+      "source_sha256": "6db61b6a29aaa507025709b378edf13ce3d65f13b55927028e137f1c77f9037c",
+      "source_bytes": 2769,
+      "git_blob_sha1": "c5006355323e4f35abbbc9997cea5c69e19f95de",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveCoordinateComplementGeneration",
+        "RequestProject.Archimedean.ProjectiveDehomogenization"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveCoordinatePolynomialEquiv.olean",
+          "sha256": "10a672c9148d9e3bb23876b42783b0b88c8b90e2d18921500d0a850f195dd7e2",
+          "accepted_sha256": "10a672c9148d9e3bb23876b42783b0b88c8b90e2d18921500d0a850f195dd7e2"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveCoordinatePolynomialEquiv.olean.private",
+          "sha256": "75a5b69e176d81b3f59146f134fa40bac9af9c0307f6a093e727bd49f0b6c9fc",
+          "accepted_sha256": "75a5b69e176d81b3f59146f134fa40bac9af9c0307f6a093e727bd49f0b6c9fc"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveCoordinatePolynomialEquiv.olean.server",
+          "sha256": "17e5cb0d606c217004a2681353a587151e7c02d5a1aa715b8903c6a5caa0ed85",
+          "accepted_sha256": "17e5cb0d606c217004a2681353a587151e7c02d5a1aa715b8903c6a5caa0ed85"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveCoordinatePolynomialEquiv.ir",
+          "sha256": "4d1c0e8c2c3f96a899b70357f6f0000facd8d6ca903f64f12589eed1a78a5595",
+          "accepted_sha256": "4d1c0e8c2c3f96a899b70357f6f0000facd8d6ca903f64f12589eed1a78a5595"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveCoordinateComplementGeneration",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/source/RequestProject/Archimedean/ProjectiveCoordinateComplementGeneration.lean",
+      "source_sha256": "a5e579044272b306ec1c0b4cf0df2e98fed98df34cae151d293226c2b5370710",
+      "source_bytes": 1091,
+      "git_blob_sha1": "85d99738d164b2c9356a123149c44162830767ab",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveCoordinateGeneration"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveCoordinateComplementGeneration.olean",
+          "sha256": "0de1c2ed6dc5c1511477ef33f121274fff278eb904b0da50503ed531830417ae",
+          "accepted_sha256": "0de1c2ed6dc5c1511477ef33f121274fff278eb904b0da50503ed531830417ae"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveCoordinateComplementGeneration.olean.private",
+          "sha256": "d7629a32cd7c686a86b8d1f2462945704253a50de781d079dd5f050d3d2de476",
+          "accepted_sha256": "d7629a32cd7c686a86b8d1f2462945704253a50de781d079dd5f050d3d2de476"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveCoordinateComplementGeneration.olean.server",
+          "sha256": "1f99c4de537df50b41b640f7c5c1d6dcb3f298be239afd518aa7130534da1523",
+          "accepted_sha256": "1f99c4de537df50b41b640f7c5c1d6dcb3f298be239afd518aa7130534da1523"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveCoordinateComplementGeneration.ir",
+          "sha256": "2079ce471f3790f12b3dfd109c72ae76937abe9a1fd5804974a29b4f4bea0640",
+          "accepted_sha256": "2079ce471f3790f12b3dfd109c72ae76937abe9a1fd5804974a29b4f4bea0640"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveDehomogenization",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/source/RequestProject/Archimedean/ProjectiveDehomogenization.lean",
+      "source_sha256": "bc42e1d587f71291367f8dfaaa85fa06cbf692b8d849e832168de67a3dc28886",
+      "source_bytes": 3078,
+      "git_blob_sha1": "7297c351b276106e9f0431f74c4141f2f104780e",
+      "imports": [
+        "RequestProject.ProjectiveTwists.CoordinateRatios",
+        "RequestProject.Round4E.ProjectiveCurve"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveDehomogenization.olean",
+          "sha256": "a20a377953b6018c6ba33e8f4c9b431d9ccb20ab62dfd356fddb9e25335c8443",
+          "accepted_sha256": "a20a377953b6018c6ba33e8f4c9b431d9ccb20ab62dfd356fddb9e25335c8443"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveDehomogenization.olean.private",
+          "sha256": "104f7dc10aafc5eb5d8976c4e032a2287df49fef1f5f8ac4e3f2bc4a1552620a",
+          "accepted_sha256": "104f7dc10aafc5eb5d8976c4e032a2287df49fef1f5f8ac4e3f2bc4a1552620a"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveDehomogenization.olean.server",
+          "sha256": "f4f7a9e5d8a13c4eab170b8c733a1d1d24ef8899c865040321e935f1a449a5c3",
+          "accepted_sha256": "f4f7a9e5d8a13c4eab170b8c733a1d1d24ef8899c865040321e935f1a449a5c3"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/ProjectiveDehomogenization.ir",
+          "sha256": "a92d693bb0044ddec6e83aa1318399173b596328be8d5a8a0df4c92cfc85ae0e",
+          "accepted_sha256": "a92d693bb0044ddec6e83aa1318399173b596328be8d5a8a0df4c92cfc85ae0e"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.KaehlerBasisAlgEquiv",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/source/RequestProject/Archimedean/KaehlerBasisAlgEquiv.lean",
+      "source_sha256": "3d0d611c165772ba876df1f788d8865f49e2d40ee1a2dad8288a647ff440db7f",
+      "source_bytes": 1652,
+      "git_blob_sha1": "825eeb9e5e47e395ca9c0177e78eddb0ab7e40eb",
+      "imports": [
+        "Mathlib.RingTheory.Etale.Kaehler",
+        "Mathlib.RingTheory.TensorProduct.Free"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/KaehlerBasisAlgEquiv.olean",
+          "sha256": "c70155d0c7f0032094b8e5200b706f9aaa64d6fae78fc4806112abdc882caf60",
+          "accepted_sha256": "c70155d0c7f0032094b8e5200b706f9aaa64d6fae78fc4806112abdc882caf60"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/KaehlerBasisAlgEquiv.olean.private",
+          "sha256": "9e2c031a480f8528b430396937e9c9f1d8c091fab61370158d56d13ab8018c3c",
+          "accepted_sha256": "9e2c031a480f8528b430396937e9c9f1d8c091fab61370158d56d13ab8018c3c"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/KaehlerBasisAlgEquiv.olean.server",
+          "sha256": "091375c0551f7274992ceba121d8eb9e1d907a1c85323bc0c781783836937de7",
+          "accepted_sha256": "091375c0551f7274992ceba121d8eb9e1d907a1c85323bc0c781783836937de7"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/KaehlerBasisAlgEquiv.ir",
+          "sha256": "ccea25701cfe15b6785aac0c1ea772969593c2b7d7fc176623f2e634fec3aca3",
+          "accepted_sha256": "ccea25701cfe15b6785aac0c1ea772969593c2b7d7fc176623f2e634fec3aca3"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Vasiu.KaehlerCoefficientChange",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/source/RequestProject/Vasiu/KaehlerCoefficientChange.lean",
+      "source_sha256": "ddccef5a258e38de83fef6da0898c1c4734171a4bcce263a58319003b99ea3c0",
+      "source_bytes": 2243,
+      "git_blob_sha1": "919a59425c257793d08f9621daefa982f2221046",
+      "imports": [
+        "Mathlib.RingTheory.Unramified.Basic"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Vasiu/KaehlerCoefficientChange.olean",
+          "sha256": "106bae6b18c7456fa06c0e21ba7b260041e57bd54f325f5846c6ea1f846413f3",
+          "accepted_sha256": "106bae6b18c7456fa06c0e21ba7b260041e57bd54f325f5846c6ea1f846413f3"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineOpenSpecSections",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/source/RequestProject/Archimedean/AffineOpenSpecSections.lean",
+      "source_sha256": "5554ae90b9c9f5ba8fda03a3c2d4067761a7b004dc68498da527400bfb1e0e50",
+      "source_bytes": 2571,
+      "git_blob_sha1": "3ffc8e0d057593d02090a30161dcefd34e126aee",
+      "imports": [
+        "RequestProject.Archimedean.AffineSchemePoint"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/conormal-basechange/build/RequestProject/Archimedean/AffineOpenSpecSections.olean",
+          "sha256": "7b2580c2697521499bf736786d56d65ee3135ff43388f4839a74d91b1dac1015",
+          "accepted_sha256": "7b2580c2697521499bf736786d56d65ee3135ff43388f4839a74d91b1dac1015"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.TwistGeneration.CoordinateBasicOpen",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/TwistGeneration/CoordinateBasicOpen.lean",
+      "source_sha256": "94216096e436a5801bb583d36495efd0a7af3912966f3f8eddd4bd8e19801846",
+      "source_bytes": 4738,
+      "git_blob_sha1": "2fb5a9d5f3b18b7747a74b25878903cdb5bcd3fe",
+      "imports": [
+        "RequestProject.ProjectiveTwists.CoordinateRatios"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/TwistGeneration/CoordinateBasicOpen.olean",
+          "sha256": "80943aafd373557042603bfd9e8baee4ebafbeae014fa3447afd61843bc61507",
+          "accepted_sha256": "80943aafd373557042603bfd9e8baee4ebafbeae014fa3447afd61843bc61507"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/TwistGeneration/CoordinateBasicOpen.olean.private",
+          "sha256": "996cbc99604483c7ded1916afa328b1c962288dc09f9f676cbb6419e94f2ca2b",
+          "accepted_sha256": "996cbc99604483c7ded1916afa328b1c962288dc09f9f676cbb6419e94f2ca2b"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/TwistGeneration/CoordinateBasicOpen.olean.server",
+          "sha256": "6b22be3590fd99c9b50dacb690aa870b2af9ac53a3cccccb5fca081c75f472be",
+          "accepted_sha256": "6b22be3590fd99c9b50dacb690aa870b2af9ac53a3cccccb5fca081c75f472be"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/analytic-green/build/RequestProject/TwistGeneration/CoordinateBasicOpen.ir",
+          "sha256": "7824cb91ce2a8dca76a2365a1fb09ae67bf60ea70232beded494a41fe3e2ff0e",
+          "accepted_sha256": "7824cb91ce2a8dca76a2365a1fb09ae67bf60ea70232beded494a41fe3e2ff0e"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.PNCohomology.StandardAffineIntersectionsCore",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source/RequestProject/PNCohomology/StandardAffineIntersectionsCore.lean",
+      "source_sha256": "382f50b66470772c7e4859218d0e95c76fa89a50cd3f7625b39deb9454f28805",
+      "source_bytes": 2172,
+      "git_blob_sha1": "fcad83f4e0241a175c4bf3280b8bf731be6d5c97",
+      "imports": [
+        "RequestProject.PNCohomology.StandardCechCoverCore"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/PNCohomology/StandardAffineIntersectionsCore.olean",
+          "sha256": "b0c81e3bb9ea0290bb321ca7b0733320d0ef26181b63e31c30ef0e1b90ff3c3c",
+          "accepted_sha256": "b0c81e3bb9ea0290bb321ca7b0733320d0ef26181b63e31c30ef0e1b90ff3c3c"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/PNCohomology/StandardAffineIntersectionsCore.olean.private",
+          "sha256": "97b244a13f8fc6df291d5dab8a2f0c33a3c25d5a5afc95fc385792d38534f0e3",
+          "accepted_sha256": "97b244a13f8fc6df291d5dab8a2f0c33a3c25d5a5afc95fc385792d38534f0e3"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/PNCohomology/StandardAffineIntersectionsCore.olean.server",
+          "sha256": "e3085d660bce075fcb1eeb22b5252d8b938a78292b27941e64450b133e635bfc",
+          "accepted_sha256": "e3085d660bce075fcb1eeb22b5252d8b938a78292b27941e64450b133e635bfc"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/PNCohomology/StandardAffineIntersectionsCore.ir",
+          "sha256": "edbe96d1d14ae8c233e530fc9f21bad3f4d84edeb21dcb5c2cf353f8ec34e2ba",
+          "accepted_sha256": "edbe96d1d14ae8c233e530fc9f21bad3f4d84edeb21dcb5c2cf353f8ec34e2ba"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.PNCohomology.StandardCechCoverCore",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source/RequestProject/PNCohomology/StandardCechCoverCore.lean",
+      "source_sha256": "24945e6a07d8521f77839c94a5f3c4111eb9844cfc7960719a229f1816b1b08a",
+      "source_bytes": 2026,
+      "git_blob_sha1": "de88fb26397ccf3202b8e74d6148f17d49e6d5c5",
+      "imports": [
+        "RequestProject.PNCohomology.SheafOpenSystemCore",
+        "RequestProject.Round4E.ProjectiveCurve",
+        "RequestProject.BaseLinear.SchemeActionCore"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/PNCohomology/StandardCechCoverCore.olean",
+          "sha256": "b2828a374aafa2bc3f706b2886432d03758135c90a20147e5e71e1383babf36b",
+          "accepted_sha256": "b2828a374aafa2bc3f706b2886432d03758135c90a20147e5e71e1383babf36b"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/PNCohomology/StandardCechCoverCore.olean.private",
+          "sha256": "06eeb8bad1461feb4a59c56f5eaa17ff6ba4182e3a86376f743d53a43f36f4c7",
+          "accepted_sha256": "06eeb8bad1461feb4a59c56f5eaa17ff6ba4182e3a86376f743d53a43f36f4c7"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/PNCohomology/StandardCechCoverCore.olean.server",
+          "sha256": "f61a509876461d25a34a00cf04fffd1e0e76420bcc3442244d62b223cb2e2e3f",
+          "accepted_sha256": "f61a509876461d25a34a00cf04fffd1e0e76420bcc3442244d62b223cb2e2e3f"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/PNCohomology/StandardCechCoverCore.ir",
+          "sha256": "ebeb9f5de414ff8bdcc8bb254450892d9fd7d68e821faa00111b76a1a17745cc",
+          "accepted_sha256": "ebeb9f5de414ff8bdcc8bb254450892d9fd7d68e821faa00111b76a1a17745cc"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.BaseLinear.SchemeActionCore",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/source/RequestProject/BaseLinear/SchemeActionCore.lean",
+      "source_sha256": "28fa9c6f50ceb43793a9153b909357eebf76e88e83318b9f61d65d00041358a8",
+      "source_bytes": 3046,
+      "git_blob_sha1": "4f81b2a8a13b8bed9380f75b20058cb18ed6593c",
+      "imports": [
+        "RequestProject.SheafCohomology.SheafActionCohomologyCore",
+        "RequestProject.SheafCohomology.AbelianSheafExt",
+        "RequestProject.Curves.ModuleAbSheaf",
+        "RequestProject.Geometry.TwoChartGluing"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/BaseLinear/SchemeActionCore.olean",
+          "sha256": "3503f6b048131283cc549f19fcacb001165e37ff7e499d0c7b68e5a85ba9093d",
+          "accepted_sha256": "3503f6b048131283cc549f19fcacb001165e37ff7e499d0c7b68e5a85ba9093d"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/BaseLinear/SchemeActionCore.olean.private",
+          "sha256": "21704d65f1d4fad2bbe7d1ce834b2f946f1c565fb6e2ce9640205bf08cba1b81",
+          "accepted_sha256": "21704d65f1d4fad2bbe7d1ce834b2f946f1c565fb6e2ce9640205bf08cba1b81"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/BaseLinear/SchemeActionCore.olean.server",
+          "sha256": "628c448b7aa00b87d8e2be894668fcc700f7e46ef84630300396a404e8e65d77",
+          "accepted_sha256": "628c448b7aa00b87d8e2be894668fcc700f7e46ef84630300396a404e8e65d77"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/BaseLinear/SchemeActionCore.ir",
+          "sha256": "effed4bf2503ebec377ec69bb039747128ddba440e82bc062e100305fede1459",
+          "accepted_sha256": "effed4bf2503ebec377ec69bb039747128ddba440e82bc062e100305fede1459"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.SheafCohomology.SheafActionCohomologyCore",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/source/RequestProject/SheafCohomology/SheafActionCohomologyCore.lean",
+      "source_sha256": "b5c8c46bc4a3311b7c943ac2ad3e463fedb4e43911bdf7637a0e6aafe6f70761",
+      "source_bytes": 5576,
+      "git_blob_sha1": "4cb7e324abc90e43b856aaf34097599aebdb6341",
+      "imports": [
+        "Mathlib.CategoryTheory.Sites.SheafCohomology.Basic",
+        "Mathlib.Topology.Sheaves.Sheaf",
+        "RequestProject.SheafCohomology.AbelianSheafExt"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/SheafActionCohomologyCore.olean",
+          "sha256": "54067bd636a502f5675718eeaeb06b598acf15e5042b3b07a23ada76d1dfc3d3",
+          "accepted_sha256": "54067bd636a502f5675718eeaeb06b598acf15e5042b3b07a23ada76d1dfc3d3"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/SheafActionCohomologyCore.olean.private",
+          "sha256": "d9a666edf727387dd441d25d16c6bba283c0eb76babd4ea803c3526907228961",
+          "accepted_sha256": "d9a666edf727387dd441d25d16c6bba283c0eb76babd4ea803c3526907228961"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/SheafActionCohomologyCore.olean.server",
+          "sha256": "b2b31fa89bc6eed60f525fc5098761d67033391c83a21757f8379e44f379a818",
+          "accepted_sha256": "b2b31fa89bc6eed60f525fc5098761d67033391c83a21757f8379e44f379a818"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/SheafActionCohomologyCore.ir",
+          "sha256": "5d4cc67a5a7f8af50892ef1a1667c25f489d925cc0236cdc46e558b8a4d38e1f",
+          "accepted_sha256": "5d4cc67a5a7f8af50892ef1a1667c25f489d925cc0236cdc46e558b8a4d38e1f"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.SheafCohomology.AbelianSheafExt",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/SheafCohomology/AbelianSheafExt.lean",
+      "source_sha256": "364a78ff8648c2195f7f8fa98b2172036a357e882009f34448e99f6749d195f2",
+      "source_bytes": 1811,
+      "git_blob_sha1": "2f77cb96a738bbaf0e6d763f67ad7626961a1bf1",
+      "imports": [
+        "Mathlib.Algebra.Category.ModuleCat.AB",
+        "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings",
+        "Mathlib.Algebra.Category.Grp.ZModuleEquivalence",
+        "Mathlib.Algebra.Ring.ULift",
+        "Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf",
+        "Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt",
+        "Mathlib.Topology.Sheaves.Sheaf"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/AbelianSheafExt.olean",
+          "sha256": "9ccf70c235778be6aa4df94aee16cb3520cb72131b858d121a1c1f054e6ead91",
+          "accepted_sha256": "9ccf70c235778be6aa4df94aee16cb3520cb72131b858d121a1c1f054e6ead91"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/AbelianSheafExt.olean.private",
+          "sha256": "56ab4b3d6847bc3f8b4d7667bf7232de2ca7f3bb81ce2bf1c9af89f55b0940ed",
+          "accepted_sha256": "56ab4b3d6847bc3f8b4d7667bf7232de2ca7f3bb81ce2bf1c9af89f55b0940ed"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/AbelianSheafExt.olean.server",
+          "sha256": "f5f3c9deef236329ec32fe87e6f12d9527e5da6cb4870c83084cbc0e90a31783",
+          "accepted_sha256": "f5f3c9deef236329ec32fe87e6f12d9527e5da6cb4870c83084cbc0e90a31783"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/SheafCohomology/AbelianSheafExt.ir",
+          "sha256": "c5f52dbe4f3f7a32764913d15af9018262153028457e4b0e107c8ef5752c912f",
+          "accepted_sha256": "c5f52dbe4f3f7a32764913d15af9018262153028457e4b0e107c8ef5752c912f"
+        }
+      }
+    },
+    {
+      "module": "RequestProject.Curves.ModuleAbSheaf",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/bergman-publication-compatibility/source/RequestProject/Curves/ModuleAbSheaf.lean",
+      "source_sha256": "1191527fc750c657d2441fa71ea194c91d8fbf9699c23496f35e098157dc9734",
+      "source_bytes": 443,
+      "git_blob_sha1": "4b3b9955168c4ec840b183ca345ec49c75f438aa",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf"
+      ],
+      "facets": {
+        ".olean": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Curves/ModuleAbSheaf.olean",
+          "sha256": "145a89042b5e2f374a59f2631828733c3521078f53288e97a2a30806f8584f1e",
+          "accepted_sha256": "145a89042b5e2f374a59f2631828733c3521078f53288e97a2a30806f8584f1e"
+        },
+        ".olean.private": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Curves/ModuleAbSheaf.olean.private",
+          "sha256": "adc33998c6ab51d8cabef6a2d0f5ea3d2414b249712662fff74057e330044a74",
+          "accepted_sha256": "adc33998c6ab51d8cabef6a2d0f5ea3d2414b249712662fff74057e330044a74"
+        },
+        ".olean.server": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Curves/ModuleAbSheaf.olean.server",
+          "sha256": "17540673209ff9eef1f7335269cc3cdce82944b0a04458ec2c5da809ca2a5c92",
+          "accepted_sha256": "17540673209ff9eef1f7335269cc3cdce82944b0a04458ec2c5da809ca2a5c92"
+        },
+        ".ir": {
+          "resolved": "/workspace/shared/faltings-fresh-20261017T2346/repair-variant/build/RequestProject/Curves/ModuleAbSheaf.ir",
+          "sha256": "50f55329be5193ecd3329e5a8166b997d74e4430173ad39ac54a6abbb9175df3",
+          "accepted_sha256": "50f55329be5193ecd3329e5a8166b997d74e4430173ad39ac54a6abbb9175df3"
+        }
+      }
+    }
+  ],
+  "conflicts": []
+}

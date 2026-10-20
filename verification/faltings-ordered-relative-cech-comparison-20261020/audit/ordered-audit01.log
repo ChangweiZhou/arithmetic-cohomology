@@ -1,0 +1,299 @@
+AUDITED_DECLARATION_COUNT 12
+AUDIT_DECLARATION ArithCoh.Archimedean.OrderedFamily.orderedCechComplexIso
+@ArithCoh.Archimedean.OrderedFamily.orderedCechComplexIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (r : Nat) →
+            (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ)) →
+              ArithCoh.RelativeCanonical.LocallyRankOne E →
+                (V :
+                    AlgebraicGeometry.Scheme.Opens.{0}
+                      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r))) →
+                  AlgebraicGeometry.IsAffineOpen.{0} V →
+                    CategoryTheory.Iso.{0, 1}
+                      (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                        (CategoryTheory.Functor.mapHomologicalComplex.{0, 0, 1, 0, 1}
+                          (ModuleCat.extendScalars.{0, 0, 0}
+                            (algebraMap.{0, 0} Complex
+                              ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                                  (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                                    (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                                      (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                                        (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0}
+                                          (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                                            (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r))))))
+                                  (Opposite.op.{1} V))))
+                          (ComplexShape.up.{0} Nat))
+                        (ArithCoh.PNSerre.systemCechComplex.{0, 0, 0}
+                          (ArithCoh.Archimedean.H1BaseChange.RelativeCech.curveSystem
+                            (ArithCoh.Archimedean.complexFibreMap C σ) E
+                            (ArithCoh.Archimedean.complexFibreCanonicalOpenSys C σ))))
+                      (ArithCoh.PNSerre.systemCechComplex.{0, 0, 0}
+                        (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleSystem
+                          (ArithCoh.Archimedean.complexFibreMap C σ)
+                          (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                            (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r))
+                          E (ArithCoh.Archimedean.complexFibreCanonicalOpenSys C σ) V))
+'ArithCoh.Archimedean.OrderedFamily.orderedCechComplexIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.OrderedFamily.orderedCechCurveTerm
+@ArithCoh.Archimedean.OrderedFamily.orderedCechCurveTerm : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ)) →
+            Nat →
+              Submodule.{0, 0} Complex
+                (ArithCoh.CechSys.System.Cochain.{0, 0, 0}
+                  (ArithCoh.Archimedean.H1BaseChange.RelativeCech.curveSystem (ArithCoh.Archimedean.complexFibreMap C σ)
+                    E (ArithCoh.Archimedean.complexFibreCanonicalOpenSys C σ)))
+'ArithCoh.Archimedean.OrderedFamily.orderedCechCurveTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.OrderedFamily.orderedCechOpenSys
+@ArithCoh.Archimedean.OrderedFamily.orderedCechOpenSys : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (r : Nat) →
+            AlgebraicGeometry.Scheme.Opens.{0}
+                (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                  (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r)) →
+              ArithCoh.SheafCech.OpenSys.{0, 0}
+                (AlgebraicGeometry.LocallyRingedSpace.toTopCat.{0}
+                  (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0}
+                    (ArithCoh.Archimedean.H1BaseChange.RelativeRectangle.total
+                      (ArithCoh.Archimedean.complexFibreMap C σ)
+                      (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r)))))
+                (Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1))
+'ArithCoh.Archimedean.OrderedFamily.orderedCechOpenSys' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.OrderedFamily.orderedCechOpenSys_cov
+@ArithCoh.Archimedean.OrderedFamily.orderedCechOpenSys_cov : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (r : Nat)
+  (V :
+    AlgebraicGeometry.Scheme.Opens.{0}
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r))),
+  LE.le.{0}
+    (ArithCoh.SheafCech.OpenSys.O.{0, 0} (ArithCoh.Archimedean.OrderedFamily.orderedCechOpenSys C σ r V)
+      EmptyCollection.emptyCollection.{0})
+    (⨆ i,
+      ArithCoh.SheafCech.OpenSys.O.{0, 0} (ArithCoh.Archimedean.OrderedFamily.orderedCechOpenSys C σ r V)
+        (Singleton.singleton.{0, 0} i))
+'ArithCoh.Archimedean.OrderedFamily.orderedCechOpenSys_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.OrderedFamily.orderedCechOpenSys_empty
+@ArithCoh.Archimedean.OrderedFamily.orderedCechOpenSys_empty : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (r : Nat)
+  (V :
+    AlgebraicGeometry.Scheme.Opens.{0}
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r))),
+  Eq.{1}
+    (ArithCoh.SheafCech.OpenSys.O.{0, 0} (ArithCoh.Archimedean.OrderedFamily.orderedCechOpenSys C σ r V)
+      EmptyCollection.emptyCollection.{0})
+    (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+      (TopologicalSpace.Opens.map.{0}
+        (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+          (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}
+            (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ r)))))
+      V)
+'ArithCoh.Archimedean.OrderedFamily.orderedCechOpenSys_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.OrderedFamily.orderedCechOpenSys_isAffine
+@ArithCoh.Archimedean.OrderedFamily.orderedCechOpenSys_isAffine : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (r : Nat)
+  (V :
+    AlgebraicGeometry.Scheme.Opens.{0}
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r))),
+  AlgebraicGeometry.IsAffineOpen.{0} V →
+    ∀ {I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1))},
+      Finset.Nonempty.{0} I →
+        AlgebraicGeometry.IsAffineOpen.{0}
+          (ArithCoh.SheafCech.OpenSys.O.{0, 0} (ArithCoh.Archimedean.OrderedFamily.orderedCechOpenSys C σ r V) I)
+'ArithCoh.Archimedean.OrderedFamily.orderedCechOpenSys_isAffine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.OrderedFamily.orderedCechRectangleTerm
+@ArithCoh.Archimedean.OrderedFamily.orderedCechRectangleTerm : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (r : Nat) →
+            (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ)) →
+              (V :
+                  AlgebraicGeometry.Scheme.Opens.{0}
+                    (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r))) →
+                Nat →
+                  Submodule.{0, 0}
+                    (↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                        (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0}
+                                (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                                  (CategoryTheory.Functor.id.{0, 1} AlgebraicGeometry.Scheme.{0})
+                                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r)))))))
+                        (Opposite.op.{1} V)))
+                    (ArithCoh.CechSys.System.Cochain.{0, 0, 0}
+                      (ArithCoh.Archimedean.H1BaseChange.RelativeCech.rectangleSystem
+                        (ArithCoh.Archimedean.complexFibreMap C σ)
+                        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                          (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r))
+                        E (ArithCoh.Archimedean.complexFibreCanonicalOpenSys C σ) V))
+'ArithCoh.Archimedean.OrderedFamily.orderedCechRectangleTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.OrderedFamily.orderedCechTensorEquiv
+@ArithCoh.Archimedean.OrderedFamily.orderedCechTensorEquiv : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (r : Nat) →
+            (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ)) →
+              ArithCoh.RelativeCanonical.LocallyRankOne E →
+                (V :
+                    AlgebraicGeometry.Scheme.Opens.{0}
+                      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r))) →
+                  AlgebraicGeometry.IsAffineOpen.{0} V →
+                    (q : Nat) →
+                      LinearEquiv.{0, 0, 0, 0}
+                        (RingHom.id.{0}
+                          ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                              (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                                (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                                  (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                                    (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0}
+                                      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r))))))
+                              (Opposite.op.{1} V)))
+                        (TensorProduct.{0, 0, 0} Complex
+                          ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                              (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                                (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                                  (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                                    (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0}
+                                      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r))))))
+                              (Opposite.op.{1} V))
+                          ↥(ArithCoh.Archimedean.OrderedFamily.orderedCechCurveTerm C σ E q))
+                        ↥(ArithCoh.Archimedean.OrderedFamily.orderedCechRectangleTerm C σ r E V q)
+'ArithCoh.Archimedean.OrderedFamily.orderedCechTensorEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.OrderedFamily.orderedCechTensorEquiv_restrict_base
+@ArithCoh.Archimedean.OrderedFamily.orderedCechTensorEquiv_restrict_base : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (r : Nat) (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ))
+  (hE : ArithCoh.RelativeCanonical.LocallyRankOne E)
+  {V' V :
+    AlgebraicGeometry.Scheme.Opens.{0}
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r))}
+  (h : LE.le.{0} V' V) (hV : AlgebraicGeometry.IsAffineOpen.{0} V) (hV' : AlgebraicGeometry.IsAffineOpen.{0} V')
+  (q : Nat)
+  (t :
+    TensorProduct.{0, 0, 0} Complex
+      ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+          (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0}
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r))))))
+          (Opposite.op.{1} V))
+      ↥(ArithCoh.Archimedean.OrderedFamily.orderedCechCurveTerm C σ E q)),
+  Eq.{1}
+    ((ArithCoh.Archimedean.H1BaseChange.RelativeCech.baseRestriction (ArithCoh.Archimedean.complexFibreMap C σ)
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r)) E
+        (ArithCoh.Archimedean.complexFibreCanonicalOpenSys C σ) h q)
+      ((ArithCoh.Archimedean.OrderedFamily.orderedCechTensorEquiv C σ r E hE V hV q) t))
+    ((ArithCoh.Archimedean.OrderedFamily.orderedCechTensorEquiv C σ r E hE V' hV' q)
+      ((TensorProduct.map.{0, 0, 0, 0, 0, 0}
+          (AlgHom.toLinearMap.{0, 0, 0}
+            (ArithCoh.Archimedean.H1BaseChange.affineSectionRestrictionAlgHom
+              (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r))
+              h))
+          LinearMap.id.{0, 0})
+        t))
+'ArithCoh.Archimedean.OrderedFamily.orderedCechTensorEquiv_restrict_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.OrderedFamily.orderedCechTensorEquiv_tmul_apply
+@ArithCoh.Archimedean.OrderedFamily.orderedCechTensorEquiv_tmul_apply : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (r : Nat) (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ))
+  (hE : ArithCoh.RelativeCanonical.LocallyRankOne E)
+  (V :
+    AlgebraicGeometry.Scheme.Opens.{0}
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r)))
+  (hV : AlgebraicGeometry.IsAffineOpen.{0} V) (q : Nat)
+  (a :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0}
+                (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                  (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r))))))
+        (Opposite.op.{1} V)))
+  (c : ↥(ArithCoh.Archimedean.OrderedFamily.orderedCechCurveTerm C σ E q))
+  (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1))),
+  Eq.{1} (Finset.card.{0} I) (HAdd.hAdd.{0, 0, 0} q 1) →
+    Eq.{1}
+      (↑((ArithCoh.Archimedean.OrderedFamily.orderedCechTensorEquiv C σ r E hE V hV q)
+            (TensorProduct.tmul.{0, 0, 0} Complex a c))
+        I)
+      (HSMul.hSMul.{0, 0, 0}
+        ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+            (AlgebraicGeometry.Scheme.Hom.appLE.{0} (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ r) V
+              (ArithCoh.Archimedean.OrderedFamily.orderedRectangle C σ r
+                (ArithCoh.SheafCech.OpenSys.O.{0, 0} (ArithCoh.Archimedean.complexFibreCanonicalOpenSys C σ) I) V)
+              inf_le_right.{0}))
+          a)
+        ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+            (CategoryTheory.Functor.map.{0, 0, 0, 1}
+              (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                (ArithCoh.Archimedean.OrderedFamily.orderedCoefficient C σ r E))
+              (Quiver.Hom.op.{0, 0}
+                (CategoryTheory.homOfLE.{0}
+                  (have this := inf_le_left.{0};
+                  this)))))
+          ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+              (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+                (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+                  (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+                    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+                      (CategoryTheory.Limits.pullback.fst.{0, 1} (ArithCoh.Archimedean.complexFibreMap C σ)
+                        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                          (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r)))))
+                  E)
+                (ArithCoh.SheafCech.OpenSys.O.{0, 0} (ArithCoh.Archimedean.complexFibreCanonicalOpenSys C σ) I)))
+            (↑c I))))
+'ArithCoh.Archimedean.OrderedFamily.orderedCechTensorEquiv_tmul_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION ArithCoh.Archimedean.OrderedFamily.orderedCechTensorEquiv_tmul_apply._proof_1_1
+@ArithCoh.Archimedean.OrderedFamily.orderedCechTensorEquiv_tmul_apply._proof_1_1 : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (q : Nat)
+  (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1))),
+  Eq.{1} (Finset.card.{0} I) (HAdd.hAdd.{0, 0, 0} q 1) → Not (LT.lt.{0} 0 (Finset.card.{0} I)) → False
+'ArithCoh.Archimedean.OrderedFamily.orderedCechTensorEquiv_tmul_apply._proof_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT_DECLARATION _private.FaltingsOrderedRelativeCechOrderedSpecialization.0.ArithCoh.Archimedean.OrderedFamily.orderedCech_affineQuasicoherent
+@ArithCoh.Archimedean.OrderedFamily.orderedCech_affineQuasicoherent✝ : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ)),
+  ArithCoh.RelativeCanonical.LocallyRankOne E →
+    ∀ (I : Finset.{0} (Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1)))
+      (hI : Finset.Nonempty.{0} I),
+      SheafOfModules.IsQuasicoherent.{0, 0, 0}
+        (AlgebraicGeometry.Scheme.Modules.restrict.{0} E
+          (AlgebraicGeometry.IsAffineOpen.fromSpec.{0}
+            (ArithCoh.Archimedean.complexFibreCanonicalOpenSys_isAffine C σ hI)))
+'_private.FaltingsOrderedRelativeCechOrderedSpecialization.0.ArithCoh.Archimedean.OrderedFamily.orderedCech_affineQuasicoherent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
