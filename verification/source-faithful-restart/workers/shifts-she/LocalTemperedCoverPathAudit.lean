@@ -1,0 +1,13 @@
+import LocalTemperedCoverPath
+
+#print axioms Iut.SourceFaithful.LocalTemperedCoverPath.pathLift
+#print axioms Iut.SourceFaithful.LocalTemperedCoverPath.pathLift_source
+#print axioms Iut.SourceFaithful.LocalTemperedCoverPath.pathLift_over
+#print axioms Iut.SourceFaithful.LocalTemperedCoverPath.fibreTransport
+#print axioms Iut.SourceFaithful.LocalTemperedCoverPath.fibreTransport_value
+#print axioms Iut.SourceFaithful.LocalTemperedCoverPath.endpointEquiv
+#print axioms Iut.SourceFaithful.LocalTemperedCoverPath.endpointEquiv_apply
+#print axioms Iut.SourceFaithful.LocalTemperedCoverPath.fibreTransport_homotopic
+#print axioms Iut.SourceFaithful.LocalTemperedCoverPath.map_pathLift
+#print axioms Iut.SourceFaithful.LocalTemperedCoverPath.fibreTransport_natural
+#print axioms Iut.SourceFaithful.LocalTemperedCoverPath.endpointEquiv_natural

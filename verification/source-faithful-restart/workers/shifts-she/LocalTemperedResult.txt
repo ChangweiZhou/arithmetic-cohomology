@@ -1,0 +1,88 @@
+LOCAL TEMPERED CRITICAL-PATH CONTINUATION — 2026-10-20
+
+CHECKED: LocalTemperedRationalPoint.lean (exit 0)
+Exact command, source/log/olean SHA256 and audit scope are recorded in
+LocalTemperedRationalPoint-check.json. Five printed declarations use only
+propext, Classical.choice and Quot.sound.
+
+For the actual TempObj category over a complete DVR base field K, with an
+algebraic geometric-point field Omega and a rational point R -> K:
+- Every Gal(Omega/K) automorphism preserves the extending valuation ring.
+  This is derived from pinned UniqueExtDVR.eq_of_comap_eq_dvr; no preservation
+  field or hypothesis is added.
+- The FULL Galois group therefore acts on each actual tempered cover fibre.
+- The action is continuous in the Krull and full fibre-automorphism topologies,
+  by fixing finitely many algebraic cover-coordinate values.
+- The action commutes with the original temperedToEtale comparison.
+
+SOURCE ADAPTER DRAFT: LocalTemperedNativePoint.lean
+Uses the original native coordinate ring and acting group, the original
+completion's canonical DVR, completionEmbedding and the constructed
+originalPointResidue (both coordinates/sign are inherited unchanged).
+The final originalPointAction takes no arbitrary residue, valuation-
+preservation, continuity, arithmetic projection, or surjectivity premise.
+Universe 0 is used, matching the actual number-field arithmetic route.
+This source adapter is not yet claimed checked in this worker's record.
+
+CHECKED: LocalTemperedLevelLength.lean (exit 0, 82.01 seconds)
+The focused compiler check and hashes are recorded in
+../../local-continuation-20261020/level-length-checks.json. All EIGHT printed
+declarations use only propext, Classical.choice and Quot.sound. Output:
+../../.worker-build/LocalTemperedLevelLength.olean.
+
+For TWO actual geometric endpoints (possibly distinct fields/algebra maps),
+on the same actual scheme-level Pres/W-model universal covering trees:
+- crossLength_map_le derives refinement monotonicity from the PROVED pinned
+  harmonicXS and nodeOfTwoComponents results.
+- finite_crossLength_le proves target fibre balls finite, centered at the
+  other endpoint; crossLength_ne_top proves every individual distance finite.
+- map_crossLength_ball derives actual pointed-refinement stability.
+- crossHCW_map derives refinement stability for the HEIGHT-CORRECTED predicate.
+- finite_crossHCW proves the corrected target sets finite when the model
+  retains a component.
+These are actual geometry, not assumed stable finite sets. No uniform bound
+with nonempty target sets across the whole tower is supplied. In particular,
+the raw lengths are NOT asserted uniformly bounded under refinement: the
+pinned Andre/TheoremBW.lean source explicitly warns against that strategy.
+
+BOUNDARY AND NEXT LEMMA
+The rational endpoint and the pinned generic endpoint have different fibre
+functors on the SAME actual TempObj category. This result does not identify
+them. A natural isomorphism gammaT between these full tempered fibre functors,
+with native constant pointing on its finite-etale restriction, would suffice
+to transport the new action and derive the source arithmetic section.
+It is unnecessary and potentially stronger to demand that an arbitrarily
+preselected finite-etale path extend to a tempered path.
+
+Concrete construction to investigate: CoveringCode fibre transport over a
+single fixed path in a model's special fibre, using Mathlib
+IsCoveringMap.liftPath/monodromy and uniqueness. Then prove compatibility of
+these transports under all semistable-level/model refinements and H0 actions.
+Existing scheme connectedness alone is not that coherence theorem.
+GaloisLimit/LengthLimit supply compatible finite-bounded inverse-limit tools;
+no cross-endpoint coherent-path constructor was found in the pinned sources.
+The above is a sufficient construction plan, not a proved necessity claim.
+
+PRIMARY-SOURCE ROUTE AND ITS MISSING BRIDGE
+A.J. de Jong, Etale fundamental groups of non-Archimedean analytic spaces,
+Compositio Mathematica 97 (1995), 89-118, Theorem 2.9 and proof pp.97-98:
+https://www.numdam.org/item/CM_1995__97_1-2_89_0.pdf
+For a connected analytic space, its geometric-endpoint fibre functors are
+isomorphic. The proof uses an analytic arc, compact nonempty sets of local
+finite-etale path compositions, and a compatible compact inverse limit.
+Geometric endpoints there have algebraically closed COMPLETE valued fields.
+Proposition 2.12 (p.99) gives the analytic arithmetic projection's surjectivity
+under geometric connectedness. These are reference statements, NOT new Lean
+assumptions or proved declarations of this continuation.
+
+The exact missing bridge for applying that route here is a faithful natural
+identification of the ORIGINAL semistable-model TempObj category/fibres with
+the relevant analytic cover category/fibres, including valued geometric
+endpoint completion and the original constants/arithmetic comparison map.
+Existing andreEquiv' is same-endpoint restriction, not that cross-endpoint
+analytic identification. Supplying analytic surjectivity as a record field
+would simply assume the desired result and is not being done.
+
+DecompositionLift remains unproved; it is not declared false or equivalent
+to all possible methods of proving tempered arithmetic surjectivity.
+Stage 1, Corollary 3.12, and ABC remain incomplete.

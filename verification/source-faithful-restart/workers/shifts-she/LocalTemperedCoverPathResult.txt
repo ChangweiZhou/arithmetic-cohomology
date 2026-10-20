@@ -1,0 +1,19 @@
+ACTUAL COVERING-CODE PATH PRIMITIVE — 2026-10-20
+CHECKED: LocalTemperedCoverPath and LocalTemperedCoverPathAudit exit 0.
+All11 printed declarations use only propext, Classical.choice, Quot.sound.
+Commands, source/import/output hashes, times and exits are recorded in
+local-continuation-20261020/path-primitive-checks.json. Existing pinned
+library artifacts were reused; no full/default Lake build was run.
+
+LocalTemperedCoverPath.lean uses package-original CoveringCode, its actual
+carrier/stored topology/isCoveringMap, and package-original Hom. Covering-space
+path lifting derives the actual endpoint fibre equivalence, homotopy invariance,
+and naturality on EVERY original Hom over a specified continuous model map.
+The case of one fixed model special-fibre path is psi=id. No cover objects are
+replaced, no discrete topology is imposed, and no naturality premise is assumed.
+
+Boundary: a path in the actual special-fibre space is still an input. Coherent
+paths across semistable levels, their pullback/orbit coherence, and hence a full
+natural tempered basepoint isomorphism are NOT constructed or assumed here.
+No arithmetic surjectivity, canonical-valuation invariance, or Gate A completion
+is claimed. LocalTemperedCoverPathAudit.lean prints the11 declarations' axioms.
