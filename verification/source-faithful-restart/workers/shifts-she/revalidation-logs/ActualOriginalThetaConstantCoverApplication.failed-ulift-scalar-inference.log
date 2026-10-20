@@ -1,0 +1,20 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaConstantCoverApplication.lean:85:6: error: typeclass instance problem is stuck
+  Module ?m.177 ↥F0
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Module` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Iut.SourceFaithful.ActualOriginalThetaConstantCoverApplication.arithmetic_section_square : ∀
+  (h27 : AffOrbicurve.CanLift27)
+  (D :
+    Iut.InitialThetaData (Iut.SourceFaithful.ActualHolomorphicPrimeStrip.genuineAG h27)
+      (Iut.SourceFaithful.ActualHolomorphicPrimeStrip.genuineTG h27))
+  (w : Iut.SourceFaithful.ActualHolomorphicPrimeStrip.Index h27 D) (htwo : Iut.TwoTorsionRational D) (hw : w ∈ D.VBad)
+  (z : ↑(Iut.SourceFaithful.ActualInitialThetaGaussianPilot.rootFiber D htwo (D.V.sectFin w))) (j : ℕ)
+  (S : Iut.SourceFaithful.ActualOriginalThetaResidueLocal.OriginalPointResidue h27 D w htwo hw z j)
+  (gamma : Iut.SourceFaithful.ActualOriginalThetaResiduePaths.GeometricPath h27 D w htwo hw z j S)
+  (A : Iut.SourceFaithful.ActualThetaKummerSourceTypes.ArithmeticProjection h27 D w),
+  Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.IsNativeConstantPointed h27 D w htwo hw z j S gamma A →
+    (Iut.SourceFaithful.ActualThetaKummerSourceTypes.ArithmeticProjection.etaleProjection h27 D w A).comp
+        (Iut.SourceFaithful.ActualOriginalThetaResiduePaths.etaleDecomposition h27 D w htwo hw z j S gamma) =
+      MonoidHom.id (Iut.SourceFaithful.ActualThetaKummerSourceTypes.GK h27 D w)

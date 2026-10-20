@@ -1,0 +1,199 @@
+CURRENT STATUS — 2026-10-18
+See END_TO_END_BOUNDARY.txt and CRITICAL_PATH.txt for the corrected scope.
+The full original source reconstruction remains incomplete. Component
+passes do not verify complete arithmetic stages. There is no supported
+completion-time estimate and no established mathematical counterexample.
+The final original-marked comparison and Corollary3.12 remain unproved.
+The user's conditional full build has not been triggered.
+
+HISTORICAL INVENTORY FOLLOWS
+
+STATUS — 2026-10-18, AFTER IMPLEMENTATION PASS
+
+Controlling instruction
+  No simplified models. Earlier exploration models remain excluded.
+
+Critical-path follow-up
+  The current A/V/O/D state table is at the start of CRITICAL_PATH.txt.
+  A means accepted upstream input; V means a Lean-checked general implication
+  with hypotheses still to instantiate; O means actual arithmetic work open;
+  D means the final definitional implication checked at the paper level.
+  Three additional GENERAL source constructions now compile and pass their
+  axiom audits (40 named declarations; standard logical axioms only):
+    SourceFunctorialDescent: the source's natural-isomorphism definition
+      of descent, transport of the actual retained link, and the exact
+      criterion for agreement with a separately PRESCRIBED IPL link.
+    SourceLocalGlobalCollections: the lc-gl1-3 category with localization
+      isomorphisms, compatible morphisms, whole-collection isomorphisms,
+      and the functor forgetting local decoration while retaining gluing.
+    SourceIPLPath: the specified coherent path and the full poly-isomorphism
+      calculation, with all endpoint automorphisms retained.
+  Run verify_critical_path.py; result critical-path-verification.json.
+  The earlier fifteen-module source bindings are checked unchanged, not
+  rebuilt in this follow-up. These general definitions are permitted by
+  CONSTRAINTS rule3; they are NOT replacement models of arithmetic BPS.
+
+  CRITICAL_PATH.txt is the reconstructed dependency path and bisection.
+  DESCENT_OBLIGATION.txt identifies the remaining actual application gates.
+  No entire unverified arithmetic arrow has been closed. Constructing an
+  abstractly transported link does not prove agreement with the source's
+  prescribed IPL link. The actual arithmetic functors/comparison, source
+  actions/indeterminacies, and later q-volume interpretation remain open.
+
+Implemented in this pass
+
+  ActualTateQuotientMaps.lean / ActualTateQuotientKernels.lean /
+  ActualTateCurveMaps.lean
+    Genuine Tate analytic quotients for s^2=q, with the quotient topology.
+    The continuous covering [u]_s -> [u^2]_q and its continuous dual
+    [u]_q -> [u]_s, with both composites equal to multiplication by 2.
+    Exact dual kernel {1,[s]}; covering kernel {1,[-1]}, and its fibres.
+    Transfer to the actual Weierstrass Tate-curve point groups using the
+    existing Tate uniformization theorem. Its membership premise is
+    discharged by the genuine proved tatePoint_mem', not assumed.
+    The selected point is the ACTUAL point with series coordinates
+    (X_q(s),Y_q(s)); it is nonzero, doubles to zero, and satisfies the
+    required two-torsion coordinate equation. The finite etale cover is
+    instantiated there, including its two-point geometric fibres and
+    the chart containing the selected point.
+    Scope: complete nonarchimedean K with norm(2)=1 and 12!=0, matching
+    the reused uniformization theorem. K contains the chosen s by input;
+    covering surjectivity on K-points is asserted only if K is algebraically
+    closed. The two quotient maps use actual TateParameter objects.
+    Point-group maps do NOT establish a morphism of algebraic curves or
+    identify its pullback with the covering coordinate algebra.
+
+  ActualTwoTorsionCover.lean and five supporting geometry modules
+    Genuine finite etale quadratic cover on the ORIGINAL affine coordinate
+    ring of an elliptic Weierstrass curve, for any selected rational affine
+    two-torsion point (e,d), in characteristic different from 2.
+    The point satisfies the actual curve equation and 2d+a1*e+a3=0.
+    Ellipticity proves the nonzero coefficient needed for the charts.
+    No assumption of invertibility of x-e on the entire base is made.
+    The first chart adjoins an invertible square root of x-e. The second
+    chart contains the previously excluded two-torsion point. Their union
+    covers the entire affine base. Finiteness, etaleness, the involution,
+    existence of geometric fibre points, and exactly two points in every
+    geometric fibre are proved. An actual admissible Weierstrass coordinate
+    change and the required coefficient identities are also checked.
+    This is the algebraic covering prerequisite, NOT its identification
+    with the analytic Tate isogeny, an integrated tempered covering, the
+    infinite theta-root tower, or the global etale theta class.
+
+  ActualLocalUnitSystem.lean — 43 named declarations audited
+    All actual finite intermediate extensions of the fixed PadicAlgCl.
+    Their norm-one units and quotients by their own full torsion subgroups,
+    with inherited norm topologies and quotient topologies.
+    Continuous injective transitions, identity/composition laws, directedness
+    via actual composita, joint coverage of the closure-unit quotient, and
+    extensionality of maps agreeing on every actual stage.
+    Continuous field-induced Galois transport of the stages.
+    Compactness of stages and stage quotients when K is finite over Qp.
+    Exact correspondence of stage images and open-subgroup unit-image
+    lattices, proved using infinite Galois correspondence.
+
+  ActualLocalIsometries.lean — 20 named declarations audited
+    Continuous finite-stage factorizations for actual endomorphisms.
+    The underlying group of automorphisms with stage-continuity in both
+    directions, Galois equivariance, and invariant-unit-image preservation.
+    Compatibility of finite-stage factorizations after passage to a common
+    target. Its faithful action, restriction homomorphisms on actual lattices, and
+    faithfulness of the whole restriction family.
+    Native lattice-image classification (IUT II Definition4.9(i)):
+    two Galois-equivariant stage-continuous native identifications have the
+    same lattice images iff their difference belongs to this isometry group.
+
+  ActualArchimedeanUnits.lean — 38 named declarations audited
+    Actual complex unit circle modulo finite N-torsion, with quotient
+    topologies; cofinal factorial levels N=(n+1)!.
+    Compact Hausdorff stages, compatible continuous surjections and
+    transitions, exact projection kernels.
+    Finiteness of the actual N-torsion groups for nonzero N.
+    Simultaneous inversion on the entire native projection family.
+
+Previously checked components retained
+  ActualGaloisUnits.lean — 21 declarations audited.
+  SourcePolymorphisms.lean — 20 declarations audited.
+  SourceCategoryIsomorphisms.lean — 30 declarations audited.
+
+Verification
+  Run: python3 verification/source-faithful-restart/verify.py
+  The expanded run passed all fifteen modules and their combined audit.
+  334 named declarations audited, including 51 new Tate declarations.
+  All axioms are checked in one Lean process to avoid repeatedly loading
+  the Tate dependencies. Independent per-module audit files are retained.
+  The authoritative completion record is verification-result.json.
+  Only propext, Classical.choice, and Quot.sound occur.
+  No proof placeholders, custom axioms, or exploration imports.
+  Exact source hashes/results: verification-result.json.
+  Lean4.32.0, Mathlib81a5d257c8e410db227a6665ed08f64fea08e997.
+
+Remaining local work
+  The nonarchimedean system retains ALL actual finite stages. Its conversion
+  to a strictly countable cofinal presentation remains unproved.
+  No countability or cofinality hypothesis was silently added.
+  The compact TOPOLOGY on Ism remains unconstructed. The underlying group's
+  source conditions and group laws are checked; this is not the entire
+  topological Ism package.
+  Full joint Galois-action continuity in the ind-category remains; individual
+  field automorphisms and their finite-stage transports are continuous.
+  Group-theoretic reconstruction from an abstract MLF-Galois group remains.
+  The archimedean unit system does not supply its Aut-holomorphic orbispace
+  or its full split Frobenioid.
+
+Remaining global work
+  The algebraic double cover is now instantiated at the actual Tate
+  dual-kernel point, and the squaring/dual maps of actual point groups are
+  supplied. Still missing: the algebraic/analytic curve morphism with
+  those point values, its coordinate pullback identification with the
+  finite covering algebra, and integration with the tempered covering,
+  projective models and Galois/deck actions. Neither curve-morphism nor
+  pullback identification is inferred merely from kernel size or degree.
+  Structure sheaf on the infinite formal covering, global theta function,
+  compatible theta-root coverings/line bundles/trivializations, global
+  etale theta class, and geometric mono-theta environment.
+  Full BPS objects with prime, localization, splitting, and Kummer data.
+  Actual tensor-packet/procession reconstruction and descent, then hulls,
+  normalized determinant, and unit-equivariant local-global quotient
+  categories retaining the prescribed gluing.
+  III Remark3.9.5(ix)'s simultaneous-intertwining claim and its passage to
+  Corollary3.12 after these constructions are present.
+
+Audit correction
+  TemperedDouble.lean already constructs a double cover under the actual
+  DoubleData assumptions (2 and x-e units). The older header in
+  TemperedCovering.lean saying the cover is absent is superseded in part.
+  That restricted construction excludes the two-torsion point. The new
+  ActualTwoTorsionCover supplies an algebraic finite etale extension across
+  it; identification with the specified Tate isogeny remains. The larger
+  missing prerequisite for
+  the theta class is the structure sheaf and theta-root coverings on the
+  infinite formal covering (README scope S2'), not merely the bare subgroup
+  associated to a double cover. The previous audit overstated the absence.
+
+  Checked local pieces implement necessary source constructions; they do
+  not establish the later comparison. Missing implementation is not itself
+  evidence of a mathematical counterexample or a gap in the paper.
+
+Outcome
+  The full global theta/prime-strip/descent pipeline is NOT implemented.
+  Corollary3.12 and ABC remain unproved.
+  No complete faithful route has succeeded, so the conditional caffeinated
+  full-build instruction has not been triggered. No full upstream build
+  was launched in this pass.
+
+Sources
+  references/AbsTopIII.pdf, §0 p28 and Definition3.1 pp66–67.
+  references/iut2.pdf, Example1.8(iv) pp38–39 and Definition4.9 pp154–158.
+  references/EtTh.pdf, section1 pp12–20, including Proposition1.4.
+  The genuine Tate uniformization and Weierstrass-membership theorems in
+  the pinned tate-curves-theta dependency are reused, with source hashes
+  and package revision recorded by the verifier.
+  PDFs, extractions, and provenance records are saved in the project.
+  SOURCE_LEDGER.txt records broader dependencies and checkout limits.
+  SOURCE_DERIVATION.txt records the source-level IPL path.
+
+Author's skeletal code
+  An official-site search on2026-10-18 found the April2026 report describing
+  the work, but did not locate a downloadable Lean project. This does not
+  establish that no release exists elsewhere.

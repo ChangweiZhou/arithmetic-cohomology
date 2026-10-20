@@ -1,0 +1,21 @@
+import ActualOriginalThetaResiduePaths
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueFibres.point
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueFibres.Covers
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueFibres.fibre
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueFibres.fibreEquiv
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueFibres.evaluationAction
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueFibres.evaluationAction_value
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueFibres.isOpen_value_stabilizer
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueFibres.evaluationAction_continuous
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResiduePaths.genericFibre
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResiduePaths.GeometricPath
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResiduePaths.pathTransport
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResiduePaths.pathTransport_continuous
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResiduePaths.genericAction
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResiduePaths.genericAction_app
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResiduePaths.genericAction_continuous
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResiduePaths.nativeComparison
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResiduePaths.nativeComparison_continuous
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResiduePaths.etaleDecomposition
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResiduePaths.etaleDecomposition_continuous
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResiduePaths.etaleDecomposition_eq

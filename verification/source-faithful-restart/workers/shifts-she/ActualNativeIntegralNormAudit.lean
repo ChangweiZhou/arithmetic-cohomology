@@ -1,0 +1,6 @@
+import ActualInitialThetaWeightedIntegralNorm
+
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedIntegralNorm.integer_map_norm
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedIntegralNorm.norm_le_one_of_integral
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedIntegralNorm.completion_norm_le_one
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedIntegralNorm.completion_unit_norm

@@ -1,0 +1,26 @@
+import ActualOriginalThetaResidueLocal
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.E
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.DivisionField
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.DivisionRing
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.divisionCommRing
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.divisionAlgebra
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.NativeCoordinateRing
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.nativeCoordinateEquiv
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.nativeToDivision
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.nativeToDivision_base
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.divisionVal
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.divisionX
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.divisionY
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.OriginalRationalResidue
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.pointX
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.pointY
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.OriginalXResidue
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.OriginalYResidue
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.OriginalPointResidue
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.zero_label_point
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.ideal_isMaximal
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.divisionEvaluation
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.nativeEvaluation
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.actual_x_residue
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.actual_y_residue
+#print axioms Iut.SourceFaithful.ActualOriginalThetaResidueLocal.nativeEvaluation_restricts

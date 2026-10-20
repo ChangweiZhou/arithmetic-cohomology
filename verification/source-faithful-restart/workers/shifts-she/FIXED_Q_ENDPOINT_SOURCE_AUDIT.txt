@@ -1,0 +1,132 @@
+FIXED NATIVE Q-PILOT ENDPOINT: READ-ONLY SOURCE AUDIT
+===================================================
+Bounded audit only; no implementation, Lean invocation, or full build.
+Completed original GoodSupport24 and common-normalization70 remain intact.
+
+1. Exact source data
+--------------------
+IUT I Example3.2(iv), pp71-72: underlined q_v is the ORIGINAL 2ell-th root
+of the Tate q-parameter, defined up to mu_(2ell). Its image log_Phi(q_v)
+generates the restricted local divisor monoid. IUT II Definition4.9(ii)-(iii),
+pp155-156, forms the split q monoid modulo torsion and retains that generator.
+It does not insert a root of degree [K_v:(Fmod)_w].
+
+IUT I Example3.5(i), p84 (rendered formula visually checked):
+  rho_v(log_mod(p)) = (1/d_v) log_Phi(p), d_v=[K_v:(Fmod)_w].
+Example3.5(ii), pp84-85, retains this degree factor in the theta version.
+IUT I Definition5.2(iv)(a)-(f), pp134-135, requires the WHOLE globally
+realified prime-strip, including prime labels and ALL rhos, to be isomorphic
+to the indicated original collection. Individual abstract R-monoid isomorphisms
+or equality of global degrees do not supply that marked identification.
+
+IUT II Definition4.9(viii), p158, and III Definition3.8(i), pp111-112:
+the original local splitting generators together with the retained rhos
+specify the particular negative-degree global q-pilot up to isomorphism.
+This is stronger data than an arbitrary global object of the desired degree.
+
+IUT III Remark2.4.2(ii), p89:
+  r_v = [(Fmod)_w:Q_p] ord_p(underlined q_v) log(p) at bad v,
+  ord_p(p)=1;  r'_v = -r_v / sum_(bad w) r_w.
+Remarks2.4.2(iii)-(v), pp89-91, reconstruct the marked value-group/gluing
+presentation from the ordered Picard object and pilot; the relative weights
+are part of that presentation.
+
+IUT III Remark3.1.1(ii)-(iv), pp94-97, applies the reciprocal relative
+completion degrees, and then packet weights. Proposition3.9(i)-(iii),
+pp115-117, specifies packet/procession normalization and comparison with
+arithmetic degree RELATIVE TO suitable normalization. Remark3.9.4(iii)-(v),
+pp122-125, computes actual local q-lattice log-volume; Corollary3.12,
+pp173-174, uses the procession-normalized log-volume of the q-pilot IMAGE
+under the specified Kummer representation. It is not a definition equating
+that image with the ordinary degree of every possible realization.
+
+2. What the current arithmetic implementation proves
+----------------------------------------------------
+ActualNativeLocalization.lean:91-150:
+  nativeScale = 1/(d_v * e_w),
+where e_w is the ACTUAL Fmod ramification index. The actual supported
+p-divisor has coefficient e_w, and the local spectral order has ord_p(p)=1.
+Thus the implemented p-generator assignment is verified.
+
+ActualNativeGlobalPilot.lean:76-105 constructs a generic actual arithmetic
+object for arbitrary number field, finitely many genuine local units, and n;
+its degree and 2ell-root normalization are proved. It does NOT instantiate
+original D as the source II4.9/III3.8 marked q-pilot, prove descent of the
+particular original parameters to Fmod, or identify its localizations with
+the original split q generators. No existing use found that proves this.
+
+ActualNonarchGlobalCollection.lean:84-114 glues a local realified family
+with coefficients alpha_v to a global arithmetic divisor having coordinates
+alpha_v/nativeScale_v. This proves the specified actual localizations, not
+provenance from the original fixed q-prime-strip.
+
+3. Genuine common-M reconciliation route (correction to earlier degree reading)
+-------------------------------------------------------------------------------
+IMPORTANT: ActualInitialThetaWeightedPower.lean:45 defines selectedDegree
+as the RELATIVE degree [K_v:(Fmod)_w], not absolute Q_p rank. chosenRank:42
+is absolute, and chosenRank_tower:47 supplies their factorization. My earlier
+message confusing these was incorrect and was explicitly retracted.
+
+WeightedPower.nativePower_common:127 and
+ActualSourceCommonRootNormalization.nativePower_procession:96, applied in
+ActualInitialThetaWeightedInd1Common.native_exponent:51, prove on the actual
+original tuples, uniformly in the rational prime,
+  d_v * k_v = M,
+where k_v = nativePower * processionEnlargement and M=processionM D.
+Ind1Common.coefficient_scalar:39 is an actual norm/determinant covariance
+identity. Substituting a genuine scalar q into THAT native line operation
+produces relative coefficient q^(k_v), with raw order k_v*ord_p(q).
+
+Consequently the local-to-global coordinate arithmetic WOULD be:
+  rho^-1(q^k_v): d_v*e_w*k_v*ord_p(q) = M*e_w*ord_p(q).
+After the specified M-root, its ordinary arithmetic degree contribution is
+  e_w*ord_p(q)*log(N(w))
+    = [(Fmod)_w:Q_p]*ord_p(q)*log(p) = r_v.
+Signs reverse for the inverse section/small-lattice convention.
+This cancels d WITHOUT changing the ORIGINAL split q monoid generator.
+The original 2ell root must be used ONCE: underlined q^2ell=Tate q; using
+an already-rooted underlined q with another division by2ell double counts it.
+
+This route is supported in principle by III Remark3.9.5(vii)(Ob3-1),(Ob3-2),
+pp131-132: the normalized determinant operation must send O tensor L to
+L^tensor M. (Ob3-1-2) retains the inverse structure-sheaf determinant.
+(Ob4), pp133-134, explicitly retains the internal Frobenioids AND their
+localization functors; extracting M-roots retains the tensor-power twists.
+Thus M is a permitted determinant/root device; it is NOT permission to
+replace the source split q generator by q^(1/d), discard root twists, or
+conclude powers commute with additive Ind1/Ind2/log/hull operations.
+
+4. First missing endpoint equality, precisely scoped
+----------------------------------------------------
+The arithmetic d*k=M calculation is available. The missing APPLICATION is:
+construct the original q-pilot arithmetic line/marked representation from
+II4.9(viii), III3.8(i), with its fixed prime labels, split q root/torsion
+classes, and rhos; prove that applying the SAME source-normalized relative
+determinant functor to its actual O-twisted local q ideals gives the actual
+native determinant sections with the exponents k_v above. Prove the resulting
+local/global isomorphisms preserve the original Kummer q mark and the prescribed
+formal M-root/twists, so the procession-normalized volume is the source r_v
+quantity. This is an ordinary source-specific determinant/marked-realization
+bridge to TRY; the existing generic scalar covariance alone is not that
+application. One must not install its conclusion as a compatibility premise.
+
+A useful diagnostic: directly inverting the implemented rho on an UNPROCESSED
+raw local q object instead gives coordinate d_v*e_w*ord_p(q), hence degree
+d_v*r_v. It demonstrates that this naive realization differs from the
+normalized determinant IMAGE; it does NOT disprove IUT or establish that
+no source-faithful realization exists. Conversely, writing q^k_v in a new
+local object without proving the source functor/marking square would merely
+choose a convenient normalization. The two constructions must be joined by
+actual source-prescribed line and Kummer operations, not by degree alone.
+
+5. Critical-path boundary
+-------------------------
+This audit identifies a concrete reconciliation candidate, not a new proof
+of Corollary3.12. Even after its endpoint application, the full original
+all-integer log-Kummer/Ind3 family, prescribed formal hull approximations,
+fixed horizontal link, and fixed q-side family-membership/comparison remain
+unverified. Exact genuine upstream statements may be explicit inputs; this
+observation does not require formalizing all earlier IUT first.
+
+Existing common-M/full-nonarch-Ind1 arithmetic integration is real progress.
+It must be distinguished from the original all-log/full-family/q comparison.

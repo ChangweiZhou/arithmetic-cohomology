@@ -1,0 +1,285 @@
+{
+  "scope": "15 source-construction components; not Corollary 3.12 or a full IUT build",
+  "lean_toolchain": "leanprover/lean4:v4.32.0",
+  "upstream_source_bindings": {
+    "package": "https://github.com/lana-agents/tate-curves-theta",
+    "revision": "ca6c2279d3cea0690cdb01328e727118d5485d68",
+    "source_sha256": {
+      "TateCurvesTheta/TateCurve/Quotient.lean": "084c8fcd2cb470387e4a3839ebf225a225331e06a7addea569c8470f6b31a6cf",
+      "TateCurvesTheta/TateCurve/TatePointOnCurve.lean": "538d203ebc87b95548eee52ea79916bb0eeb3176fe16786470bd2fd41821c944",
+      "TateCurvesTheta/TateCurve/TateUniformization.lean": "53372c6a3b68884cd412bc834d292bb815b2b7d6f89e598250cd59fa6e4c53d5"
+    }
+  },
+  "records": [
+    {
+      "module": "ActualGaloisUnits",
+      "exit_code": 0,
+      "log": "ActualGaloisUnits.log",
+      "source_sha256": "d7e94037018cb5a927b08bd275f67a3c704e9b07d6e9322464c2a8890a593b66"
+    },
+    {
+      "module": "ActualGaloisUnitsAudit",
+      "exit_code": 0,
+      "log": "ActualGaloisUnitsAudit.log",
+      "audited_declarations": 21,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_source_sha256": "0c1dc284cf597d28ba67bf328577b49ad4b0c47b34394ea2f049cafb76b0df07"
+    },
+    {
+      "module": "SourcePolymorphisms",
+      "exit_code": 0,
+      "log": "SourcePolymorphisms.log",
+      "source_sha256": "e372f38029dd33c48a336dee910f0eb8b4971b8a4031d4f34b8c1636f827f768"
+    },
+    {
+      "module": "SourcePolymorphismsAudit",
+      "exit_code": 0,
+      "log": "SourcePolymorphismsAudit.log",
+      "audited_declarations": 20,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_source_sha256": "12b56ebb06c9c8a417342b800ef48bce01d969219891fe77b3d932d0405ac559"
+    },
+    {
+      "module": "SourceCategoryIsomorphisms",
+      "exit_code": 0,
+      "log": "SourceCategoryIsomorphisms.log",
+      "source_sha256": "48a0de1f2c18bf80e1ba4d7770caa1b7f54cd40e9103d6041f6fbeb22485bc50"
+    },
+    {
+      "module": "SourceCategoryIsomorphismsAudit",
+      "exit_code": 0,
+      "log": "SourceCategoryIsomorphismsAudit.log",
+      "audited_declarations": 30,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_source_sha256": "ab5c9ee06a3d9dfb0cbfc6a9aefefb3e16a32309f15547d420e783ab9c8a275e"
+    },
+    {
+      "module": "ActualLocalUnitSystem",
+      "exit_code": 0,
+      "log": "ActualLocalUnitSystem.log",
+      "source_sha256": "b264eace4fe7c49e52b3f4cb2803f6a228fb349f762d7d58bcfa9abced108eb7"
+    },
+    {
+      "module": "ActualLocalUnitSystemAudit",
+      "exit_code": 0,
+      "log": "ActualLocalUnitSystemAudit.log",
+      "audited_declarations": 43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_source_sha256": "0449fbd07df4d60e721d642903ba1610a182cc2d6e75ff3dafd28bf2dd79abd2"
+    },
+    {
+      "module": "ActualLocalIsometries",
+      "exit_code": 0,
+      "log": "ActualLocalIsometries.log",
+      "source_sha256": "23177adbcd4dde24587b74719e418a00972bcb35b59fb4859212eb288303c0be"
+    },
+    {
+      "module": "ActualLocalIsometriesAudit",
+      "exit_code": 0,
+      "log": "ActualLocalIsometriesAudit.log",
+      "audited_declarations": 20,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_source_sha256": "fee74c6fa291d779099deacd2aeb29fbb35bb293b99a5153726748b5fdce970c"
+    },
+    {
+      "module": "ActualArchimedeanUnits",
+      "exit_code": 0,
+      "log": "ActualArchimedeanUnits.log",
+      "source_sha256": "1b46efc077bcb10046dbdf69e99421da84fe006d266d8e45c919ea826ece7f04"
+    },
+    {
+      "module": "ActualArchimedeanUnitsAudit",
+      "exit_code": 0,
+      "log": "ActualArchimedeanUnitsAudit.log",
+      "audited_declarations": 38,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_source_sha256": "b953e1619a2a58659569eaacf09dae4b2034e4bbbfd7365663b4d06f4f635c59"
+    },
+    {
+      "module": "UnramifiedQuadraticCover",
+      "exit_code": 0,
+      "log": "UnramifiedQuadraticCover.log",
+      "source_sha256": "ab1c53c66ffafa632e51b0341b00ed50d5b94a96626e6ff503fd3a34894976af"
+    },
+    {
+      "module": "UnramifiedQuadraticCoverAudit",
+      "exit_code": 0,
+      "log": "UnramifiedQuadraticCoverAudit.log",
+      "audited_declarations": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_source_sha256": "5e745451b4267c63d109eb84cd69872867265a778ccbc950d393c9d1967b1d34"
+    },
+    {
+      "module": "QuadraticCoverCharts",
+      "exit_code": 0,
+      "log": "QuadraticCoverCharts.log",
+      "source_sha256": "c7c40acfe71ffbfff1364c1fbbf56658bec354f809a60f3e92d9799f896552f2"
+    },
+    {
+      "module": "QuadraticCoverChartsAudit",
+      "exit_code": 0,
+      "log": "QuadraticCoverChartsAudit.log",
+      "audited_declarations": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_source_sha256": "5ea459c92581e5dbcfb088d13709aaf825810f2b20ccc528b02b97d478a17669"
+    },
+    {
+      "module": "QuadraticCoverFibres",
+      "exit_code": 0,
+      "log": "QuadraticCoverFibres.log",
+      "source_sha256": "f8d2b801dc0e745b9c7b4a1a1ad0bd53f2bf6eb74317e2a9e1f9abe135996fb7"
+    },
+    {
+      "module": "QuadraticCoverFibresAudit",
+      "exit_code": 0,
+      "log": "QuadraticCoverFibresAudit.log",
+      "audited_declarations": 9,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_source_sha256": "bd9623f592deacf8600a18fde12264b8e84e2f41b7752525efce33c617b01d25"
+    },
+    {
+      "module": "ActualWeierstrassCover",
+      "exit_code": 0,
+      "log": "ActualWeierstrassCover.log",
+      "source_sha256": "140160cc935cb1dffb2691134a58ae1c15ae8447d9f6d52e283b077b2c360e03"
+    },
+    {
+      "module": "ActualWeierstrassCoverAudit",
+      "exit_code": 0,
+      "log": "ActualWeierstrassCoverAudit.log",
+      "audited_declarations": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_source_sha256": "4ea9d01a93c964ac7913589722851cde942d374339067013f0a0f39a237e0949"
+    },
+    {
+      "module": "WeierstrassTwoTorsionNormalization",
+      "exit_code": 0,
+      "log": "WeierstrassTwoTorsionNormalization.log",
+      "source_sha256": "c3d3441b14e59953507e1cfa253e3e30e49e613a6745896bf5dae5d7e6befc66"
+    },
+    {
+      "module": "WeierstrassTwoTorsionNormalizationAudit",
+      "exit_code": 0,
+      "log": "WeierstrassTwoTorsionNormalizationAudit.log",
+      "audited_declarations": 8,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_source_sha256": "d3ce11fc05737ee6e5ddf534fd3ef959d34eae32e933be7162fb578119ffe8ce"
+    },
+    {
+      "module": "ActualTwoTorsionCover",
+      "exit_code": 0,
+      "log": "ActualTwoTorsionCover.log",
+      "source_sha256": "9d1572ae2419756dfe6930e3e4f198d891170ff8bbda16dec43bf8bb0321a530"
+    },
+    {
+      "module": "ActualTwoTorsionCoverAudit",
+      "exit_code": 0,
+      "log": "ActualTwoTorsionCoverAudit.log",
+      "audited_declarations": 20,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_source_sha256": "879489a8257ec58b54ec48da5bf5159705c6549f09feb9053969734cf2958360"
+    },
+    {
+      "module": "ActualTateQuotientMaps",
+      "exit_code": 0,
+      "log": "ActualTateQuotientMaps.log",
+      "source_sha256": "d177a903fd4205c0999d180b34daac6ebcf5f2fb4665fa9b026f0b0f5c0f010c"
+    },
+    {
+      "module": "ActualTateQuotientMapsAudit",
+      "exit_code": 0,
+      "log": "ActualTateQuotientMapsAudit.log",
+      "audited_declarations": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_source_sha256": "83eeb9c24121616c4901f13ffd888db92c27d9562e387834bcd31328d499dced"
+    },
+    {
+      "module": "ActualTateQuotientKernels",
+      "exit_code": 0,
+      "log": "ActualTateQuotientKernels.log",
+      "source_sha256": "565c3affebdb9dcdf16c21f2d961318b794cd8cc478639d14c0a36cefb3ac0d1"
+    },
+    {
+      "module": "ActualTateQuotientKernelsAudit",
+      "exit_code": 0,
+      "log": "ActualTateQuotientKernelsAudit.log",
+      "audited_declarations": 8,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_source_sha256": "f187474667add2b3421435f2e137403a09615b03896ed7e23c5bd32a6d7fabaa"
+    },
+    {
+      "module": "ActualTateCurveMaps",
+      "exit_code": 0,
+      "log": "ActualTateCurveMaps.log",
+      "source_sha256": "6cbd63b1150e237af952a05309203e394586df4616ca45720e320c13dd38f6b3"
+    },
+    {
+      "module": "ActualTateCurveMapsAudit",
+      "exit_code": 0,
+      "log": "ActualTateCurveMapsAudit.log",
+      "audited_declarations": 25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "audit_source_sha256": "f71c1f7f716d3a3961c1d171f7da1e174242a59ed8736fe8941e9cf8fa394343"
+    }
+  ]
+}

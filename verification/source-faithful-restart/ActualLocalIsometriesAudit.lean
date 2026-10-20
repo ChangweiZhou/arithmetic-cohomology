@@ -1,0 +1,22 @@
+import ActualLocalIsometries
+
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.IndContinuous
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.indContinuous_id
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.indContinuous_comp
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.indContinuous_galois
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.GaloisEquivariant
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.PreservesUnitLattices
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.ismSubgroup
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.IsmGroup
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.ism_indContinuous
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.ism_inverse_indContinuous
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.ism_galoisEquivariant
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.ism_preservesUnitLattices
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.ismAction
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.ism_smul_galois
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.ism_smul_mem_lattice_iff
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.ismAction_faithful
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.latticeRestriction
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.latticeRestrictions_faithful
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.same_lattice_images_iff
+#print axioms Iut.SourceFaithful.ActualLocalIsometries.stageFactorizations_compatible

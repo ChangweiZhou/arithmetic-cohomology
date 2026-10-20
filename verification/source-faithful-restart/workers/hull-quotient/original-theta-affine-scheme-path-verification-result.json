@@ -1,0 +1,90 @@
+{
+  "scope": "Actual forward Spec functor on genuine finite-etale R-algebras, exact literal algebra-Hom/over-Spec-Hom equivalence and actual scheme fiber natural isomorphism; ordinary same-connected-Spec path theorem restricted to actual ring fibers. No affine equivalence/orbifold GaloisCategory replacement, no beta/hm/path premise. Original Rbar connectedness, canonical S/A and scalar/ULift application remain separate.",
+  "started_at": "2026-10-19T15:31:42.326038+00:00",
+  "verified_at": "2026-10-19T15:31:57.073821+00:00",
+  "module": "ActualOriginalThetaAffineSchemePath",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient",
+    "-DElab.async=false",
+    "-DrelaxedAutoImplicit=false",
+    "-Dwarn.sorry=true",
+    "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualOriginalThetaAffineSchemePath.lean",
+    "-o",
+    "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualOriginalThetaAffineSchemePath.olean"
+  ],
+  "inner_compiler_exit": 0,
+  "audited_declarations": 10,
+  "declarations": [
+    "Iut.SourceFaithful.ActualOriginalThetaAffineSchemePath.specObject",
+    "Iut.SourceFaithful.ActualOriginalThetaAffineSchemePath.affineSpec",
+    "Iut.SourceFaithful.ActualOriginalThetaAffineSchemePath.basePoint",
+    "Iut.SourceFaithful.ActualOriginalThetaAffineSchemePath.algHomToOverHom",
+    "Iut.SourceFaithful.ActualOriginalThetaAffineSchemePath.overHomToAlgHom",
+    "Iut.SourceFaithful.ActualOriginalThetaAffineSchemePath.algHomEquivOverHom",
+    "Iut.SourceFaithful.ActualOriginalThetaAffineSchemePath.algHomToOverHom_naturality",
+    "Iut.SourceFaithful.ActualOriginalThetaAffineSchemePath.algebraFiberIsoSchemeFiber",
+    "Iut.SourceFaithful.ActualOriginalThetaAffineSchemePath.nonempty_algebraFiberIso",
+    "Iut.SourceFaithful.ActualOriginalThetaAffineSchemePath.nonempty_typeFiberIso"
+  ],
+  "source_sha256": "a0e51470c8d587793619e8ceef3d215be9afa13532e84243fc3ace3b5b53f8ff",
+  "olean_sha256": "739efed414be2720c12747c5ba1b26e26e314469f24309f434ba19deb2d1f1f0",
+  "log_sha256": "db6e4795efdd1a8c042ac894d9562f859b5483e86e213555dbc0fb005231246a",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_bindings": [
+    {
+      "path": "verification/source-faithful-restart/workers/hull-quotient/ActualOriginalThetaAffineSchemePath.lean",
+      "sha256": "a0e51470c8d587793619e8ceef3d215be9afa13532e84243fc3ace3b5b53f8ff"
+    },
+    {
+      "path": "verification/source-faithful-restart/workers/hull-quotient/ActualOriginalThetaFiberFunctorPath.lean",
+      "sha256": "8df799431a43e99d37d78391ce0b0c96bf74ae7503bd01135b2a0c33ce32a157"
+    },
+    {
+      "path": ".lake/packages/pi1/Pi1/FundamentalGroup/Point.lean",
+      "sha256": "0e14649c6a62123066c90b8147a7a65e16cdc35c633a0613ea23fa32b88a58f5"
+    },
+    {
+      "path": ".lake/packages/pi1/Pi1/FundamentalGroup/Galois.lean",
+      "sha256": "fcb9ce1454e679c122c1fca138ba0e6ba7ac4449ae1a563bb0b7d7cac3441260"
+    },
+    {
+      "path": ".lake/packages/pi1/Pi1/FundamentalGroup/FiniteEtale.lean",
+      "sha256": "a6079bd446a350e792c1ee1846ffd0a120b68d843bacf2ff8d9fa7948f23a141"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/RingTheory/Etale/Finite.lean",
+      "sha256": "af7fb1efcb26c9228102d8170b9faff2230eddcb0ef7b7d09d9c33a3bc300bd3"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/AlgebraicGeometry/GammaSpecAdjunction.lean",
+      "sha256": "35b4a56d90b58940b9f22d73d51134f79ff34b1d875b86bbb4d85a5dbaf6ea5a"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "55d129c9260541912fa7262f2806a1747a6d41b70c300aaf6456fe09e061cc91"
+    }
+  ],
+  "public_assumptions": "R,T,U:Typeu, CommRingR, FieldT/U, actual AlgebraR T/U, IsSepClosedT/U, ConnectedSpace(Spec R). No chosen beta/relative marking.",
+  "remaining": "Instantiate SAME original geometric Rbar and actual target scalar/ULift fields and prove connectedness; canonical source witness and full IUT comparison/Cor3.12/E1/E2 are not supplied.",
+  "required_dependency_build": {
+    "record": "verification/source-faithful-restart/workers/hull-quotient/tmp/point-dependency-build-result.json",
+    "sha256": "ca6ad47aca0870e68092734c54263644d09da4328b5bdbd546bb83fd3fa5eace",
+    "missing_modules": 20,
+    "all_inner_exits": 0,
+    "all_sources_unchanged": true,
+    "sequential_one_child": true,
+    "full_build": false
+  },
+  "failed_source_retry": "After dependency cache was supplied, one actual Over.w endpoint elaboration mismatch was fixed by explicitly exposing the SAME actual scalar Spec square. No premise or mathematical object changed; failed-source/log checkpoints retained in tmp/affine-scheme-path-failed-*"
+}

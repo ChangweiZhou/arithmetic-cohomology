@@ -1,0 +1,45 @@
+ACTUAL MARKED MULTIPLICATION-COVER NORMALIZATION — CONSTRUCTION TASK
+
+Scope: user-authorized continuation after finished-results push 45280a1.
+This is an unfinished construction, not an accepted chart axiom or a source witness.
+
+Exact objects: original E/k, Qpt E n in Genuine.Omega, its own QFieldX E n,
+and integral closure coordRing k (xG E) (QFieldX E n).
+Preserve BOTH literal coordinates of Qpt; no arbitrary field embedding may select
+another division point. Original Weierstrass coefficients are retained.
+
+Construction route under investigation:
+1. Descend actual Qpt to its own QFieldX and its genuine coordinate ring map.
+2. Establish injectivity using transcendence of Qpt's x-coordinate; then lift
+   to the actual elliptic function field with literal coordinate identities.
+3. Under this marked field identification, identify the original xG with
+   x([effLevel n]Q). This is the multiplication map, not x(Q).
+4. Prove the relevant localization of the affine coordinate ring is normal
+   and integral over the original xG-polynomial ring. These properties must
+   be proved or supplied by independently justified earlier geometry; they
+   are NOT automatic from the existing ring name or module documentation.
+5. Use the integral-closure universal property to obtain the chart. Only
+   then evaluate the original muMinus point and construct its SAME residue.
+
+Important available APIs:
+- Genuine/Homs.lean:171ff descends Qpt and its multiplication equation.
+- Pi1/Orbicurve/Embed.lean:176-204 contains the normal-ring integral-closure
+  bijection proof pattern, but assumes the normality/integrality inputs.
+- IntegralTorsion.completeSquare preserves x and prePsi-prime; existing
+  transport in Iut/Tower/IntegralTorsion.lean:109-116 handles general models.
+- Iut.Torsion.Count.smul_eq_zero_iff_PsiSq is short-model-only. Do not apply
+  directly to the original arbitrary Weierstrass curve.
+
+Separate later obligations: actual geometric base connectedness; fixed native
+arithmetic projection including tempered surjectivity. No Stage1/Cor3.12 claim.
+
+Additional constructive normality route located (not yet checked here):
+WeierstrassCurve.twoTorsionPolynomial is the original cubic (4,b2,2*b4,b6).
+Mathlib Weierstrass.lean:308 already proves its discriminant =16*Delta;
+:438 gives nonzero discriminant for elliptic E with invertible2. The Cubic
+roots-nodup criterion and Polynomial.nodup_aroots_iff_of_splits can establish
+squarefreeness of the original Psi2Sq, without a short-model assumption.
+An integral element a+b*y in k(E) can then be analyzed via trace/norm and
+squarefree denominators. Algebra.isIntegral_trace and
+Squarefree.dvd_of_squarefree_of_mul_dvd_mul_right are existing helper APIs.
+This is a proposed proof route, not a supplied normality theorem or finished chart.

@@ -1,0 +1,33 @@
+import ActualFixedStageQMonoid
+
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.stageUnits
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.stageQMonoid
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.stageQGenerator
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.splitMap
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.root_exponent_injective
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.splitMap_injective
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.splitMap_surjective
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.splitEquiv
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.unitPullback
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.orbitRootTwist
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.orbitRootTwist_nsmul
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.orbitRootTwist_torsion
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.qPullback
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.qPullback_split
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.stageMuQMonoid
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.rootMu_mem
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.muQPullback
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.muQPullback_generator
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.qPullback_id
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.qPullback_comp
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.muQPullback_id
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.muQPullback_comp
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.stageMuUnits
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.stageMuUnits_mem
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.stageMuUnits_divisor
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.muSplitMap
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.muSplitMap_injective
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.muSplitMap_surjective
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.muSplitEquiv
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.muUnitPullback
+#print axioms Iut.SourceFaithful.ActualFixedStageQMonoid.muQPullback_split

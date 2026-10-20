@@ -1,0 +1,101 @@
+Since there's no Lean toolchain installed, I'll verify by careful reading and manual arithmetic checks instead, starting with what Theorem 3.11 states and what Corollary 3.12's proof relies on beyond it.
+
+Step (xi) of the proof uses IPL and SHE from Remark 3.11.1, not just the theorem statement. That matters for what "assume 3.11" covers, so I'll read Theorem 3.11 itself and Remark 3.11.1.
+
+I found that Theorem 3.11's statement omits the IPL and SHE properties, which only appear in Remark 3.11.1(iii) yet are relied on in Step (xi) of the 3.12 proof. Next I'll check how the project's ledger (U1–U5 accepted inputs, the descent obligation, and the end-to-end boundary) handles this gap.
+
+The crux—moving from the formal quotient and synchronized shifts to a simultaneous Θ-intertwining on the fixed q-intertwined prime-strip—is actually stated in Remark 3.9.5(ix), not Theorem 3.11. I'll now read that remark along with Remark 3.12.2 to pin down the exact claim.
+
+Now the Lean side: where the branch encodes 3.11 (the `Thm311Package` the countermodel targets), and how the variant reaches ABC.
+
+The hypothesis concerns `concreteVariantData`, the repo's own concrete instance, so I need to see how it builds the theta-pilot region—checking `Concrete/Main.lean` and `ThetaRegion.lean` next.
+
+Correcting myself: the theta-pilot region isn't actually a free input on the ABC path—`concreteVariantData` fixes it to the explicit IUT IV Step (v) container. Now checking the variant-versus-literal lemma to see which direction is proved and why.
+
+These drafts rely on code from a different upstream commit that isn't present in this branch, so I'll verify the countermodel's claims and arithmetic manually instead.
+
+The countermodel checks out: the package's coupling holds (−14/3 ≤ −2) while the target fails (−1 ≤ −2), though the draft's separate `Xi` predicate can't be verified from this branch since it's not part of the 3.11 package's field list. I'll move on to the worker state files to see how far steps [1]–[3] actually progressed.
+
+Found the exact gate in `MARKED_ALL_LOG_BRIDGE.txt`: an ε-approximation of the fixed native q-degree by members of H(D, Λ), with the assertion located at (xi-f). I'll now move on to the remaining worker states—theta/Kummer, hull-quotient, archimedean, and the shift derivation.
+
+Last source check: Remark 3.12.2(ii), where the paper states the simultaneous intertwining (citw/eitw/fitw) that the branch's `CompatibleAssignments.lean` models.
+
+Before writing up, I'll verify one claim I plan to make: that no Lean statement of Theorem 3.11 itself exists anywhere on the branch.
+
+I went through the branch's copy of IUT III, the status ledger, the worker reports and the Lean files that connect Corollary 3.12 to ABC. I couldn't compile anything: there's no Lean toolchain here, and the upstream code the key drafts were written against isn't on this branch.
+
+**The main finding:** "assume 3.11" doesn't, on the most natural reading, cover the step that actually proves 3.12. That step is (xi-f): "the output possibilities construct, perhaps only approximately, the fixed q-pilot volume, so −|log q| ∈ R≤−|log Θ|." The paper then says the inequality "follows formally" from that membership.
+
+## 1. What assuming 3.11 gives you, and what it doesn't
+
+Theorem 3.11 as printed (pp. 153–159) gives three things:
+- **(i)** the multiradial output R_LGP, its construction and its symmetries, up to Ind1 and Ind2;
+- **(ii)** the log-Kummer correspondence, Ind3, and exact log-volume compatibility down each column;
+- **(iii)** compatibility with arbitrary automorphisms of the Θ-link arrows.
+
+Step (xi) of the 3.12 proof also uses things that are only in remarks:
+
+| Used in Step (xi) | Where the paper says it | Status on the branch |
+|---|---|---|
+| IPL: the output is linked to the fixed q-pilot prime-strip | Remark 3.11.1(iii) | Derived and checked (`KummerDefinedIPL.lean`). It follows from how Remark 3.10.2 builds the lower arrows. |
+| SHE: the construction is valid in both holomorphic structures | Remark 3.11.1(iii) | Neither assumed nor derived |
+| Hull → determinant → objects comparable with the q-pilot | Remark 3.9.5(vii) Ob1–Ob9 and (ix) cQ3 | Built for limited subfamilies only |
+| Closed loop: Θ- and q-intertwining hold at once on the fixed prime-strip | Remark 3.9.5(ix) pp. 143–144; Remark 3.12.2 (eitw)–(fitw) | Neither assumed nor derived |
+
+So the remaining work depends on what you mean by "3.11":
+
+- **Narrow reading: the theorem as printed.** This is what the branch uses; its ledger explicitly refuses to take SHE, the closed loop or the fixed-q inclusion as inputs. Then (xi-f) is a theorem still to be proved, and it's the step at the centre of the Scholze–Stix dispute. `shifts-she/MARKED_ALL_LOG_BRIDGE.txt` states it precisely: for every ε > 0, some member C of the source output family H(D, Λ) has |deg_q(C) − deg(Q₀)| < ε.
+- **Broad reading: 3.11 plus Remarks 3.11.1 and 3.9.5.** This is the April report's "3.11.5", and with it 3.12 becomes nearly a formal step. But the branch's own audit (`ConditionalAudit.lean`, never compiled) argues that assuming those properties this way is equivalent to the 3.12 variant itself. A conditional proof of that kind would be very close to assuming 3.12.
+
+## 2. Why the decisive step can't be tested yet
+
+Every simplified version on the branch shows the inference failing once the data is reduced to numbers:
+- **`CompatibleAssignments.lean`** (Remark 3.12.2's toy model): two separate assignments always exist, but a single joint assignment is equivalent to the inequality itself.
+- **`OneSidedDiagnostic`** (in `FixedGluingRecovery.lean`): recovering the native q-pilot doesn't follow from the weakened abstract setup.
+- **The `Thm311Package` countermodel**, discussed in §5.
+
+The paper's answer (Remark 3.9.5(ix)) is that the step works only because the Galois and unit data is kept through the hull and log-shift stages and dropped only at the very end. So the claim can only be tested on Lean types that keep that data. That's why the "bind the original family" work matters. ChatGPT's "bottleneck" is right in a practical sense, but it's what blocks *testing* 3.12, not the final step of proving it.
+
+## 3. Remaining work, in dependency order (narrow reading)
+
+1. **Theta/Kummer class.** The basic Lean types for the groups, cohomology classes and evaluation maps are checked (69 + 21 + 32 declarations). Still missing is one combined accepted statement from EtTh 1.3/2.13/2.18 and IUT II 4.6/4.10 about these same objects (`JOINT_SOURCE_INTERFACE_DELTA.txt`).
+   - It must give the canonical graph cover Π_Y and the η_Θ class family, with its unit ambiguity and the ℓ-normalization.
+   - It must give the normalized ℓ-th-root theta, evaluated at the actual μ₋ point.
+   - The repository's `IsThetaRootModel` is only an alias and doesn't provide this.
+2. **A faithful Lean version of Theorem 3.11's output.** No Lean statement of Theorem 3.11 exists anywhere on the branch; I searched.
+   - It needs the full R_LGP data: (a) the tensor packets, (b) the splitting monoids, (c) the whole number fields with both global Frobenioid versions.
+   - It needs full Ind1 and Ind2. So far these are checked only for the Gaussian/Ind2 part plus nonarchimedean Ind1.
+   - It needs Ind3 as non-invertible inclusions and surjections across every integer level, with the original Θ-gluing Λ kept throughout.
+3. **Archimedean part.** The determinant, metric and global assembly code is checked (92 declarations). The actual archimedean local object D_v, its complex-field reconstruction and the Kummer map are missing (`ARCH_INTEGRATION_RESULT.txt` §5).
+4. **The marked q-pilot.**
+   - The degree arithmetic is done: d_v·k_v = M cancels the relative degree.
+   - Still needed: build the original q-pilot, with its localizations and root markings, and show the same normalized determinant functor sends it to the native objects while keeping the q marking (`FIXED_Q_ENDPOINT_SOURCE_AUDIT.txt` §4).
+5. **Synchronizing all log shifts.**
+   - Needed: the cQ3 output as a full local-global diagram, relabelled across all integer levels m, with every allowed ambiguity carried along together.
+   - Compatibility of log-volumes down the column is covered by 3.11(ii); the diagram itself isn't built.
+6. **The (xi-f) approximation statement, on the objects from items 1–5.** This is the open mathematical step. Nothing on the branch proves it or refutes it.
+
+## 4. What the ABC path actually needs
+
+**Correction to my previous answer:** on the ABC path the right-hand side is *not* a free input.
+- `classicalABC_of_variant` assumes the variant for `concreteVariantData`.
+- `Iut/Concrete/ThetaRegion.lean` fixes the theta region there as the explicit region from IUT IV, Step (v).
+- So the literal 3.12 reaches ABC only together with IUT IV's claim that the possible images lie inside that region. That claim comes from IUT IV, not 3.11.
+
+`RESULT.txt` adds that the repository proves variant ⇒ literal but not the reverse direction ABC needs. It points to an Ind1 mismatch: the region fixes one distinguished label per capsule, while the literal statement takes the hull of the union over all relabellings. I couldn't find that lemma on this branch; it's probably in the upstream checkout. So neither direction is checked here.
+
+## 5. Corrections to my earlier answer and to the ChatGPT report
+
+- **The `Thm311Package` countermodel** was written against upstream commit `0fdaadca`. Neither that package nor the `Iut.Wall` modules it imports are on this branch.
+  - I checked only the arithmetic: ℓ=7 and log q=14 give a=1; the package's condition −14/3 ≤ −2 holds, while the target −1 ≤ −2 fails.
+  - I didn't check the package's actual field list.
+  - The draft also relies on a separate upstream predicate `Xi` (Step (xi)) that is not part of the package, which matches §1.
+- **My worker-numbering nitpick was wrong.** "Worker 4" matches the earlier assignment list.
+- **The ChatGPT rows** are a fair summary of the ledger, with three gaps:
+  - Its last row ("all-integer log/Ind3 diagram, then fixed-q comparison: Open") lumps construction work (item 5) together with the decisive proof step (item 6).
+  - "Checked" means limited audits recorded earlier; they weren't re-run for the snapshot, and no full build was ever run.
+  - It never separates Theorem 3.11 from the remarks that Step (xi) depends on.
+
+**Decision for you:** which reading of "assume 3.11" should the project use? The narrow one keeps (xi-f) as the real target; the broad one makes 3.12 nearly a formal step, at the cost of being close to assuming 3.12. I'd go narrow, with IPL counted as already derived; it's the only version where "conditional on 3.11" proves something substantive.
+
+I can also turn this into a shareable page for the team if that's useful.

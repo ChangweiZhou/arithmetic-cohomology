@@ -1,0 +1,84 @@
+FINAL ABC ATTEMPT — 2026-10-03 (America/New_York)
+
+Result
+No unconditional proof of ABC was obtained. The original ClassicalABC proposition was kept unchanged. The final attempt isolated a conditional numerical route without the separate genuine-core hypothesis, but did not prove its arithmetic comparison.
+
+Repository snapshot
+https://github.com/lana-agents/iut.git
+HEAD a36b42b9a221e1baaf434bb76c85b3a0dfbf33a7.
+No tracked repository proof was edited. Experiments are standalone modules under exploration/. No commit, push, or new project build target was made.
+
+The remaining mathematical obligation
+Let Q be the normalized q-pilot degree and let A be the positive arithmetic part of the existing local upper envelope:
+  A = (ell+5)/4 * logDKtot + logSQ
+      + (ell+5) * (lmod * logSle) + (ell+5)/4 * log(pi).
+The sought comparison with defect is
+  -Q/(2*ell) <= A - (ell+1)*Q/24 + Delta.
+It is equivalent, for ell >= 7, to
+  (ell^2+ell-12)*Q/(24*ell) <= A + Delta.
+
+The checked conditional reduction tolerates Delta <= C*ell^2. For each fixed compact set and degree bound, C and a height threshold must be chosen BEFORE the point, the selected prime, and its torsion field. The same witness must satisfy the actual certificate, height comparison, degree bound, different/conductor matching, and selected-prime bounds. A point-dependent C, a bound with no matching certificate, or a replacement ABC statement does not finish this route.
+
+What the final attempt established
+1. AuxiliaryGeometry.lean constructs a closed auxiliary instance of the etale/tempered interfaces: singleton groups and a universal core relation. This is not genuine fundamental-group geometry and does not prove CanLift27. It specializes the prior conditional reduction to
+     RemainingComparison -> ClassicalABC.
+   The conclusion is unchanged ABC. The remaining comparison is explicit, unproved, and indexed by this auxiliary model. No transfer from a comparison in genuine geometry is asserted.
+
+2. CalibrationCost.lean checks the exact scalar cost of the direct coefficient cancellation. Put
+     gap = (ell+1)/24 - 1/(2*ell)
+         = (ell^2+ell-12)/(24*ell).
+   Charging Delta = gap*Q gives
+     4*ell*Delta/(ell^2+ell-12) = Q/6.
+   This consumes the entire height term the argument was supposed to bound. A larger correction costs at least as much for Q >= 0. Alternatively, changing the upper coefficient consistently leaves no positive coefficient of Q in the two-sided comparison.
+
+3. NumericalObstruction.lean gives, for every fixed C >= 0, explicit REAL SCALAR values satisfying the upper-certificate conditions used in numerical assembly while violating the comparison with Delta=C*ell^2. It does not instantiate the whole point-indexed witness or claim those values arise from number fields, curves, or theta regions. It is not a counterexample to ABC or published Corollary 3.12. It shows that those scalar upper estimates alone do not imply the missing lower comparison.
+
+Other routes examined
+- Variable integral structures: S_j=q_root^(1-j^2)*O makes q_root^(j^2)*S_j=q_root*O. Ordinary normalized Haar volume charges exactly the missing pilot-coefficient difference after averaging. Admissibility inside the prescribed log-shell/Ind3 family was not proved. Keeping the old upper bound without charging that enlargement would assume the missing estimate.
+- Full reconstruction and descent: the July 2026 LANA report and the author's April 2026 formalization outline did not provide an explicit bounded-distortion estimate usable for this construction. This finding is limited to the sources and construction examined; it is not a disproof of published IUT.
+- Cyclic kernels after field extension: the existing graph-line argument needs both Galois stability and ell not dividing the local Tate order. Nongraph kernels lose that simultaneous condition; Tate order multiplies by ramification, and full torsion forces ell to divide the resulting order. Degree normalization itself is already available.
+- Averaging all kernels: the Tate presentation gives one graph quotient of q-order ell*v(q) and ell nongraph quotients of order v(q)/ell. Their mean is v(q), so this averaging supplies no amplification. This quotient-parameter calculation was mathematical source review, not an additional checked Lean theorem.
+- Prime windows, weights, and relative errors: enlarging ell enough to hide the native deficit makes the existing O(ell) height allowance non-negligible. Fixed relative error loses the sharp limiting coefficient; a uniform vanishing relative error would be another unproved arithmetic estimate. Tightening existing upper bounds alone does not provide the missing lower comparison.
+
+Verification
+The original full lake build completed successfully (9,084 jobs); see .lake/logs/lake-build-final.log. A successful build does not prove the comparison that remains a hypothesis.
+
+All four final experiment modules were checked successfully, exit code 0:
+  AuxiliaryGeometry.lean
+  NumericalObstruction.lean
+  CalibrationCost.lean
+  Check.lean
+The first three were also exported to .lake/build/lib/lean for the final import check. All checks explicitly enabled warn.sorry=true. These standalone experiments were checked individually; they were not added to the repository's default Lake targets.
+
+The seven audited headline results depend only on propext, Classical.choice, and Quot.sound. No sorryAx, custom axiom, or compiler-trust axiom occurs in their dependency lists. This verifies the CONDITIONAL theorem and scalar results, not its unproved comparison premise.
+
+Logs:
+  .lake/logs/final-attempt-auxiliary.log
+  .lake/logs/final-attempt-numerical.log
+  .lake/logs/final-attempt-calibration.log
+  .lake/logs/final-attempt-axioms.log
+The first three logs are empty on successful verification. The last contains the theorem signatures and printed axiom dependencies.
+
+Check command pattern, run from the repository root:
+  LEAN_NUM_THREADS=2 XDG_CACHE_HOME="$PWD/.cache-home" \
+    LEAN_PATH="$PWD/.lake/build/lib/lean" lake env lean \
+    --root=exploration/final-attempt -Dwarn.sorry=true \
+    exploration/final-attempt/<module>.lean
+For the first three modules, the additional argument was
+  -o .lake/build/lib/lean/<module>.olean
+
+All final verification processes have exited. No background proof or build task remains from this attempt.
+
+Sources reviewed
+- Iut/Cor312/Statement.lean: Corollary312Variant is a definition, not a proved theorem identified with the published corollary.
+- Iut/Concrete/ThetaRegion.lean, LocalTheory.lean, LocalConstruct/Prop14.lean, and LocalConstruct/Volume.lean: native region, integral-preservation/upper-estimate obligations, and Haar normalization.
+- Iut/Tripod/CyclicLocal.lean and CyclicIsogeny.lean: local graph condition, base extension, and the product-formula height argument.
+- Iut/Tower/Different.lean and Concrete/Existence.lean: available arithmetic certificates.
+- exploration/defect-route/AbcReduction.lean: the previously checked reduction with a uniform quadratic defect.
+- Downloaded LANA report: references/LANA_report_202607.pdf and .tex; provenance in the adjacent .provenance.json.
+  https://github.com/katobungen/LANA_report_202607/tree/293bdd89463473ae13d40834d70fb4b7ba81da1f
+- https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf
+- https://www.kurims.kyoto-u.ac.jp/~motizuki/Formalization%20of%20IUT%20(2026-04).pdf
+
+Closeout
+No interface-only repair yielded ABC. The examined route still requires a substantive arithmetic comparison, or a geometric construction that proves it with a sufficiently small uniform cost. This attempt does not prove that the comparison is false or every formulation of the broader strategy is impossible. Project work stops after this final verification, as requested.

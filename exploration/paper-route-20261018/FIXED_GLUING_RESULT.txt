@@ -1,0 +1,104 @@
+Fixed-gluing attempt, 18 October 2026
+
+OUTCOME
+
+The fixed-gluing route has been narrowed to an explicit structural blueprint,
+but its genuine IUT instance has not been constructed. Corollary 3.12 and ABC
+remain unproved in this project experiment. No new height estimate is claimed.
+
+CHECKED PARTS
+
+FixedGluingMR.lean uses the current upstream Iut.Multiradial.Spec module to
+check that a marked original representative survives functorial transport and
+enlargement to the complete family of possible images. It also checks the
+corresponding inclusion for Ind3 subregions and independence from the chosen
+input isomorphism after taking the full orbit. These are generic structural
+results; they do not instantiate the geometric multiradial algorithm.
+
+An important type distinction is retained: a Theta-link between weak
+prime-strips is not automatically an isomorphism of the richer processions
+used as input to Theorem 3.11(i). Descent to the weaker input must precede
+using that link. We do not pass a Theta-link to a theorem about processions
+without supplying that descent.
+
+FixedGluingRecovery.lean checks the following more precise schematic route.
+Let P denote richer inputs, B the weaker gluing data, and C the formal
+endpoint category after allowed indeterminacies. Supply:
+
+  U : P -> B                 (forgetting)
+  Phi : P -> C               (original construction)
+  Psi : B -> C               (descended construction)
+  Phi ~= U followed by Psi   (functorial descent)
+
+For a given rich theta input p and the fixed weak q-input b, the original
+gluing U(p) ~= b induces Phi(p) ~= Psi(b). If the latter formal object
+recovers the native q-object Q in C, then Phi(p) ~= Q. An isomorphism-invariant
+coarse degree reading into the collapsed hull classes gives the comparison.
+The checked theorem is comparison_of_descent_and_native_recovery.
+
+C is an abstract parameter, not a category of actual IUT formal objects
+constructed here. Phi(p) represents the formal enlarged theta output, not
+the original native theta arithmetic line bundle. Thus this theorem asks
+neither for equality of the two original native pilot volumes nor for an
+actual algorithm output of exactly the native q-degree.
+
+NATIVE RECOVERY IS STILL A HYPOTHESIS
+
+The native recovery Psi(b) ~= Q is a sufficient structural bridge for this
+particular blueprint. We have not shown it follows from the published
+upstream statements in these exact types. Nor have we shown that this
+isomorphism is necessary: the genuine construction might provide a weaker
+correlated containment statement sufficient for the final comparison.
+
+We must construct the actual formal category, the descent, its permitted
+indeterminacies and the native reading, or justify faithful upstream
+blackboxes for them. Merely choosing arbitrary categories and postulating
+these structures would not settle the mathematical dispute.
+
+The finite OneSidedDiagnostic example checks a possible logical shortcut.
+Forgetting identifies two strong objects; reconstruction recovers theta,
+and forgetting after reconstruction recovers the weak input. The original
+weak gluing is fixed. An isomorphism-stable family contains theta but not
+the marked q; its constant vertical family is shift-invariant and bounded.
+The missing native-q recovery does not follow. This diagnoses that weakened
+abstract schema only. It contains no actual Kummer theory or IUT objects,
+and is not a counterexample to Mochizuki's full argument or to ABC.
+
+SOURCE CHECK
+
+The logical-structure report's section 3.9 gives the natural-isomorphism
+shape of descent (pp.142-143); Stp7-8 handles the labeled log-shift and scalar
+passage (pp.151-154); FrgInv/GluDt discusses reconstruction and fixed gluing
+(pp.163-164). These are the source locations the blueprint must instantiate.
+
+Theorem 3.11(ii), final paragraph (IUT III p.156), explicitly asserts precise
+compatibility with log-volumes along log-links, citing Proposition 3.9(iv).
+Under the user's permission to assume upstream results, that stated clause
+is available. The issue is not simply absence of a vertical volume clause;
+its integration with the native q-marking and actual formal descent remains
+to be checked. No discrepancy between the two source texts is asserted.
+
+The current upstream Spec.lean header explicitly calls its implementation
+generic, with the genuine instance a separate MR30 target. Its generic
+functoriality cannot itself supply the geometric instance missing here.
+
+VERIFICATION
+
+Lean 4.32.0; Mathlib 81a5d257c8e410db227a6665ed08f64fea08e997.
+Upstream source commit: 0fdaadca72db4e95854ad3daa4fc9fb6a42d7726.
+Iut/Multiradial/Spec.lean SHA256:
+063b5969b23105a7b13ee9eae6ebb74a35d6a9a8971179fac078a9d240b7b358.
+
+The pinned upstream Spec module and both new modules compiled successfully.
+The 17-declaration audit passed: only propext, Classical.choice, Quot.sound,
+or no axioms. These kernel checks verify the stated conditional results;
+they do not discharge their explicit structural hypotheses.
+
+Reproduce with ./verify-fixed-gluing.sh. Output is in
+FixedGluingVerification.log and FixedGluingAudit.log. The upstream module
+was compiled in isolation into this directory using the matching Mathlib
+cache. This is not a full build or audit of the newer Iut source tree.
+
+No tracked mathematical source was changed. No global axioms or sorry were
+introduced. The user's condition for a caffeinated full build has not been
+met, so no full build was started and no wake guard was left running.

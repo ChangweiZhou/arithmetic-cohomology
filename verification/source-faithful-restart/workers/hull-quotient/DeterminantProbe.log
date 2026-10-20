@@ -1,0 +1,45 @@
+verification/source-faithful-restart/workers/hull-quotient/DeterminantProbe.lean:7:35: error(lean.unknownIdentifier): Unknown identifier `Place`
+
+Note: It is not possible to treat `Place` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+verification/source-faithful-restart/workers/hull-quotient/DeterminantProbe.lean:8:68: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+verification/source-faithful-restart/workers/hull-quotient/DeterminantProbe.lean:8:68: warning: 'infer_instance' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+verification/source-faithful-restart/workers/hull-quotient/DeterminantProbe.lean:10:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+verification/source-faithful-restart/workers/hull-quotient/DeterminantProbe.lean:11:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+verification/source-faithful-restart/workers/hull-quotient/DeterminantProbe.lean:10:2: warning: 'haveI := finite_integralClosure p c' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+verification/source-faithful-restart/workers/hull-quotient/DeterminantProbe.lean:11:2: warning: 'infer_instance' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Module.Basis.det_comp.{u_2, u_4, u_5} {M : Type u_2} [AddCommGroup M] {ι : Type u_4} [DecidableEq ι] [Fintype ι]
+  {A : Type u_5} [CommRing A] [Module A M] (e : Basis ι A M) (f : M →ₗ[A] M) (v : ι → M) :
+  e.det (⇑f ∘ v) = LinearMap.det f * e.det v
+Submodule.map_span.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_5} [Semiring R]
+  [AddCommMonoid M] [Module R M] [Semiring R₂] {σ₁₂ : R →+* R₂} [AddCommMonoid M₂] [Module R₂ M₂]
+  [RingHomSurjective σ₁₂] (f : M →ₛₗ[σ₁₂] M₂) (s : Set M) :
+  Submodule.map f (Submodule.span R s) = Submodule.span R₂ (⇑f '' s)
+LinearMap.mul.{u_1, u_2} (R : Type u_1) (A : Type u_2) [CommSemiring R] [NonUnitalNonAssocSemiring A] [Module R A]
+  [SMulCommClass R A A] [IsScalarTower R A A] : A →ₗ[R] A →ₗ[R] A
+Algebra.lmul.{u_1, u_2} (R : Type u_1) (A : Type u_2) [CommSemiring R] [Semiring A] [Algebra R A] : A →ₐ[R] End R A
+LinearMap.restrictScalars.{u_1, u_5, u_8, u_10} (R : Type u_1) {S : Type u_5} {M : Type u_8} {M₂ : Type u_10}
+  [Semiring R] [Semiring S] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R M₂] [Module S M] [Module S M₂]
+  [LinearMap.CompatibleSMul M M₂ R S] (fₗ : M →ₗ[S] M₂) : M →ₗ[R] M₂
+FractionalIdeal.{u_1, u_2} {R : Type u_1} [CommRing R] (S : Submonoid R) (P : Type u_2) [CommRing P] [Algebra R P] :
+  Type u_2
+IsLocalization.IsInteger.{u_1, u_2} (R : Type u_1) [CommSemiring R] {S : Type u_2} [CommSemiring S] [Algebra R S]
+  (a : S) : Prop
+Module.Basis.ofIsLocalizedModule.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} (Rₛ : Type u_2) [CommSemiring R]
+  (S : Submonoid R) [CommSemiring Rₛ] [Algebra R Rₛ] [IsLocalization S Rₛ] {M : Type u_3} {Mₛ : Type u_4}
+  [AddCommMonoid M] [Module R M] [AddCommMonoid Mₛ] [Module R Mₛ] [Module Rₛ Mₛ] [IsScalarTower R Rₛ Mₛ]
+  (f : M →ₗ[R] Mₛ) [IsLocalizedModule S f] {ι : Type u_5} (b : Basis ι R M) : Basis ι Rₛ Mₛ
+verification/source-faithful-restart/workers/hull-quotient/DeterminantProbe.lean:20:7: error(lean.unknownIdentifier): Unknown constant `IsLocalizedModule.basis`
+IsLocalization.Away.{u_1, u_4} {R : Type u_1} [CommSemiring R] (x : R) (S : Type u_4) [CommSemiring S] [Algebra R S] :
+  Prop

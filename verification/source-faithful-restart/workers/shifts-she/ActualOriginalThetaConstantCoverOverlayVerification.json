@@ -1,0 +1,101 @@
+{
+  "verified_at": "2026-10-19T14:10:18.006496+00:00",
+  "compile_passed": true,
+  "audit_passed": true,
+  "named_changed_or_new_declarations": 10,
+  "axioms": {
+    "GaloisPi1.equivOfSetEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaloisPi1.equivOfSetEq_mk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaloisPi1.canonicalEquivOfSetEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaloisPi1.equivOfSetEq_eq_canonical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "GaloisPi1.canonicalEquivOfSetEq_mk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.Anabelian.Genuine.pi1EquivC": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.Anabelian.Genuine.pi1EquivC_mk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.Anabelian.Genuine.pi1EquivC_eq_canonical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalThetaConstantCoverOverlaySpecialization.source_mk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalThetaConstantCoverOverlaySpecialization.source_eq_canonical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "production_modified": false,
+  "source_representation_checked_in_isolated_overlay": true,
+  "literal_previous_old_specialization": "Incomplete; preserved separately, not reported as passed. Generic equality-to-original-form canonical transport and specialized new-source canonical relation ARE kernel-checked.",
+  "complete_native_arithmetic_square_verified": false,
+  "modules": {
+    "Iut.Anabelian.Genuine.QuotientTransport": {
+      "audited_declarations": [
+        "equivOfSetEq",
+        "equivOfSetEq_mk",
+        "canonicalEquivOfSetEq",
+        "equivOfSetEq_eq_canonical",
+        "canonicalEquivOfSetEq_mk"
+      ],
+      "source_sha256": "d2d7a4720d31e8077c72850313033936f613ae9150541259ebb8fb625b1ccc53",
+      "olean_sha256": "723f1218559fb26cc19709dcccbdaee517b1b0054c3013abe6ec9f540c03ac43",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Iut.Anabelian.Genuine.Theory": {
+      "audited_declarations": [
+        "pi1EquivC",
+        "pi1EquivC_mk",
+        "pi1EquivC_eq_canonical"
+      ],
+      "source_sha256": "166c79110e459a55a539cedd37349e65794461b818e4a145242fc023731b9266",
+      "olean_sha256": "d62d98439c6c7b440ebcf4323c8242efa8eb951179e6455886965f08aae58813",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ActualOriginalThetaConstantCoverOverlaySpecialization": {
+      "audited_declarations": [
+        "source_mk",
+        "source_eq_canonical"
+      ],
+      "source_sha256": "9b388cd8687112aa5c69aadd95a7087d8cec833f1bf36650bd9362e34ac49814",
+      "olean_sha256": "1d6c9a75d8ec85e47e2c1caaa20a69b04ac52f04a9bef0a4c1d72d88189f65dd",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "audit_source_sha256": "c0c04c90ef10feb324be55882df05d607ddbcfae5a50a79d566f053b735f06bd",
+  "audit_log_sha256": "1bdd80f3b739a0e4ee22ab0da0f16090805147d9fff1cb229d76946672de8072",
+  "production_theory_sha256_unchanged": "c35fd84c2ca96d4592442f14dcff75e17d81d04095c9737d810d452b9e4a1d19",
+  "source_patch_sha256": "1d077c921f293496b88c67d78878e1ed3455867d0777477623ded40fa590f059",
+  "affected_dependency_manifest_sha256": "4ff38e218e7431544685f9a21a42ae1b30a7e27eb0f20ef4185bc59eaa3685cf",
+  "scope": "SAME actual GaloisPi1 closed subgroup, fields, inertia sets and quotient representatives. Explicit identity quotient maps are PROVED equal to canonical equality transport; public source equivalence type retained, new source representative and canonical-relation theorems pass, independent specialized consumer passes. No arithmetic square/marking/Theta link/height inequality assumption added. Production installation and fresh downstream dependent check remain separate."
+}

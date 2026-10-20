@@ -1,0 +1,27 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaConstantCoverComparison.lean:247:27: error: Application type mismatch: The argument
+  Eq.trans hn (Eq.symm (presentation_pair C))
+has type
+  Eq.{u + 2} ⟨C.temperedPresentation, nativeOmegaEquiv h27 D w⟩ ⟨C.temperedPresentation, presentationOmega C⟩
+but is expected to have type
+  Eq.{u + 1} ⟨AlgebraicClosure.instAlgebra (localCurve h27 D w).E.toAffine.FunctionField, nativeOmegaEquiv h27 D w⟩
+    ⟨AlgebraicClosure.instAlgebra (localCurve h27 D w).E.toAffine.FunctionField, presentationOmega (localCurve h27 D w)⟩
+in the application
+  sigma_mk_injective (Eq.trans hn (Eq.symm (presentation_pair C)))
+Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.nativeComparison_fixed : ∀ (h27 : AffOrbicurve.CanLift27)
+  (D :
+    Iut.InitialThetaData (Iut.SourceFaithful.ActualHolomorphicPrimeStrip.genuineAG h27)
+      (Iut.SourceFaithful.ActualHolomorphicPrimeStrip.genuineTG h27))
+  (w : Iut.SourceFaithful.ActualHolomorphicPrimeStrip.Index h27 D)
+  (g : ↥(Iut.SourceFaithful.ActualThetaKummerSourceTypes.CurveGalois h27 D w))
+  (f : Pi1.Orbifold.FibreAut (Iut.SourceFaithful.ActualOriginalThetaResiduePaths.genericFibre h27 D w)),
+  (Iut.SourceFaithful.ActualOriginalThetaResiduePaths.nativeComparison h27 D w) f =
+      (Iut.SourceFaithful.ActualThetaKummerSourceTypes.curveQuotient h27 D w) g →
+    ∀ (X : Iut.SourceFaithful.ActualOriginalThetaResidueFibres.Covers h27 D w)
+      (t : (Iut.SourceFaithful.ActualOriginalThetaResiduePaths.genericFibre h27 D w).obj X)
+      (b : Pi1.Orbifold.EquivEtale.B X),
+      (∀ (a : (Iut.SourceFaithful.ActualThetaKummerSourceTypes.nativeAffine h27 D w).A), (X.act a).σ b = b) →
+        (Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.nativeOmegaEquiv h27 D w)
+            (Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.genericValue h27 D w X (f.app X t) b) =
+          Iut.SourceFaithful.ActualThetaKummerSourceTypes.curveAction h27 D w g
+            ((Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.nativeOmegaEquiv h27 D w)
+              (Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.genericValue h27 D w X t b))

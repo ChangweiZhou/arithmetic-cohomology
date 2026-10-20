@@ -1,0 +1,15 @@
+import ActualNonarchGlobalCollection
+
+/-! Unique scoped audit of the actual nonarchimedean local-global assembly. -/
+
+#print axioms Iut.SourceFaithful.ActualNonarchGlobalCollection.scale_pos
+#print axioms Iut.SourceFaithful.ActualNonarchGlobalCollection.global_support_finite
+#print axioms Iut.SourceFaithful.ActualNonarchGlobalCollection.globalObject
+#print axioms Iut.SourceFaithful.ActualNonarchGlobalCollection.globalObject_finite_coordinate
+#print axioms Iut.SourceFaithful.ActualNonarchGlobalCollection.globalObject_arch_coordinate
+#print axioms Iut.SourceFaithful.ActualNonarchGlobalCollection.localized_divisor
+#print axioms Iut.SourceFaithful.ActualNonarchGlobalCollection.localized_object_eq
+#print axioms Iut.SourceFaithful.ActualNonarchGlobalCollection.decoratedCollection
+#print axioms Iut.SourceFaithful.ActualNonarchGlobalCollection.decoratedCollection_local_object
+#print axioms Iut.SourceFaithful.ActualNonarchGlobalCollection.decoratedCollection_structure_orbit
+#print axioms Iut.SourceFaithful.ActualNonarchGlobalCollection.decoratedCollection_global

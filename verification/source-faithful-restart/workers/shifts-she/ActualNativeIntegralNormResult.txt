@@ -1,0 +1,40 @@
+HANDED-OFF INTEGRAL-NORM BRIDGE — 2026-10-18
+
+Authorized file edited
+  workers/descent-ipl/ActualInitialThetaWeightedIntegralNorm.lean ONLY.
+  Other weighted-globalization files remain owned by worker3.
+
+Concrete endpoint
+  ActualInitialThetaWeightedIntegralNorm.completion_unit_norm p w hx hi
+  proves norm(completionEmbedding p w x)=1 for an ACTUAL unit x of the
+  original number-field completion, assuming x and its inverse are integral
+  over the ACTUAL Z_p scalar ring. No numeric isometry between completion
+  residue-cardinality norm and closure spectral norm is asserted.
+
+Corrections
+  * Used Mathlib's existing canonical Z_p/Q_p/algebraic-closure tower,
+    removing a conflicting second Algebra.toSMul on the same closure.
+  * Normalized the actual composite algebraMap explicitly in injectivity.
+  * Used Valuation.map_neg in the monic integral-equation norm proof;
+    the unrelated additive-hom map_neg did not apply to valuations.
+  * Transported actual integrality directly with hx.map(completionEmbedding),
+    with the genuine scalar towers. No replacement arithmetic map introduced.
+
+Four declarations
+  integer_map_norm
+  norm_le_one_of_integral
+  completion_norm_le_one
+  completion_unit_norm
+
+Boundary
+  All are unconditional ordinary arithmetic statements on actual p-adic
+  rings/fields. No NativeLogarithm, finite-support assertion, hull-triviality
+  assertion or q-comparison is an additional input. The source's integral
+  unit assumptions hx/hi are supplied by the caller's actual determinant
+  construction. Worker3 owns the cofinite application and global assembly.
+
+Checks
+  LSP clean, no warnings. CLI export exit0, empty log, .olean cached.
+  Scoped4-declaration axiom audit PASS: only propext, Classical.choice, Quot.sound.
+  ActualNativeIntegralNormVerification.json records source/hash/evidence.
+  No full lake build. Corollary3.12/final marked comparison not proved here.

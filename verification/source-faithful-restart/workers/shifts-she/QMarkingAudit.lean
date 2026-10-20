@@ -1,0 +1,22 @@
+import ActualQMarkingDiagram
+
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.stageAmbientUnits
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.stageAmbientUnits_injective
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.stageAmbientUnits_continuous
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.torsion_comap_stageAmbient
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.ambientEmbedding
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.ambientEmbedding_mk
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.ambientEmbedding_injective
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.ambientEmbedding_continuous
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.galois_ambient_square
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.ambient_square_lift_independent
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.stageAmbient_baseUnit
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.ambient_root_equation
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.normalized_marking_independent
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.normalized_marking_galois
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.NormalizedRootStage
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.normalizedRootStageCategory
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.forgetRootStage
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.marked_embedding_commutes
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.adjoinRootStage
+#print axioms Iut.SourceFaithful.ActualQMarkingDiagram.normalizedRootStage_nonempty

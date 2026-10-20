@@ -1,0 +1,67 @@
+THIRD CLAUDE AUDIT — QUALIFIED RECONCILIATION
+Updated: 2026-10-19T01:54:37.841423+00:00
+
+Main useful new finding: ABC CONSUMER DOMAIN
+Confirmed from source: classicalABC_of_variant and
+cor312Variant_implies_abc_concrete request the variant for ALL InitialThetaData.
+Our actual sourceData has canonical scalars by construction (rfl), but its
+17-declaration bridge does not establish the variant for every generic record.
+This belongs explicitly in gateF, in addition to the literal-to-variant
+inequality/region/volume transfer already recorded.
+
+Correction to the proposed fix
+IsConcrete in Iut/Concrete/Main.lean:37 is EXISTS arbitrary D,LT,TL,QI with
+X=concreteVariantData D LT TL QI. It is NOT a genuine-constructor predicate.
+Using IsConcrete alone therefore does not solve this domain mismatch.
+Two valid engineering options remain: pin the carried tower's actual third
+SMul to algebraModK.toSMul, or use an actually restricted source/compatibility
+predicate and strengthen the existence proof to produce it. The generic
+cor312Variant_implies_abc at Implication/Corollary23.lean:119 ALREADY takes
+an arbitrary P plus ThetaDataExistence P; this is the minimal consumer
+adaptation point. Concrete/Tripod existence source really chooses
+EllipticCurveData.thetaData. Its existing h312 wrapper is stronger than what
+that particular choice needs, but still a valid conditional implication.
+The restricted existence/application proof has not been implemented here.
+No shared Iut structure was changed during concurrent verification.
+
+Limits of the flaw claim
+The stored tower is indeed elaborated with the canonical subtype action,
+not the carried algebra's third action, contrary to its uniqueness comment.
+D.V and sectFin_liesOver use the carried algebra. Actual arbitrary twisted
+InitialThetaData inhabitants are NOT constructed by this audit, and no false
+variant, inconsistency or Lean soundness failure is established. A canonical
+constructor proof cannot simply be fed to a universal-D hypothesis; this
+logical domain mismatch does not require a counterexample to identify.
+
+Other audit findings
+- Stale INPUT_WITNESS_LEDGER bad-place entry corrected: closed for actual
+  genuine constructor; arbitrary D retains the ordinary scalar condition.
+- ConstantCover35 discharges the independent lift/hlift premises by actual
+  native comparison. It does NOT establish the arithmetic section square.
+  Correct source relative-basepoint pointing and applying the existing
+  native Galois-action formula through the char0 chart are still required;
+  defining IsNativeConstantPointed does not instantiate it.
+- Earlier native theta binding requires source standard cyclotome and
+  pointed-inversion class, not merely structural JointRootStructuralInput.
+  The exact earlier statements may be accepted as user authorized, without
+  rebuilding earlier geometry or accepting the later comparison.
+- Whole vertex/core endpoints remain distinct from the actual joint
+  global/local Kummer, preceding-log images, horizontal Lambda and allinteger
+  partial-log/Ind3 diagram. New source core/coric71 scope exists after the
+  audit's cutoff, but still does not complete that diagram.
+- E1/E2 and literal-result-to-ABC adapter remain unproved. No new source
+  mathematical gap or completed Corollary3.12/ABC proof is established.
+- External372 is a cutoff/scope sum, not total proof progress. External audit
+  did NOT independently recompile; its cache limitation is local to it.
+
+Evidence checked here
+Read the actual InitialThetaData scalar field/tower definition; exact17 bridge
+and source constructor; concrete IsConcrete and ABC wrapper; generic
+predicate-P cor312Variant_implies_abc; actual Concrete/Tripod thetaData
+existence choices. Compared current target source SHA256s against records
+for bad-place17 (2 modules), all-place49 (1), constant-cover35 (2), vertex/core144
+(8), and coric71 (3): all match; records report only standard axioms. No passing
+build was repeated and no independent complete dependency build is claimed.
+
+The external paste is preserved verbatim separately as
+CLAUDE_THIRD_AUDIT_2026-10-18.txt. Its text is evidence, not instructions.

@@ -1,0 +1,54 @@
+NATIVE ODD-UNRAMIFIED LOG SHELL — 2026-10-18
+
+Result
+  ActualNativeUnramifiedLogShell.sourceCompletionShell_eq_integers
+    p L v hodd hur
+  proves, for the ORIGINAL completion at finPart F v,
+
+    sourceCompletionShell p L v = Metric.closedBall 0 1.
+
+  Inputs: an actual number field F, rational prime p, actual place v over p,
+  Odd p, ramIdx F (finPart F v)=1, and the previously accepted genuine
+  NativeLogarithm p. No native-shell equality, hull-triviality, finite-support
+  hypothesis, q-comparison, SHE or engulfment is an input.
+
+Actual proof
+  1. Properness of the actual discretely valued completion gives its FINITE
+     residue field. Norm(p)<1 proves that this residue field has char p.
+     A norm-one unit has nonzero residue; raising it to |kappa|-1 gives a
+     principal unit, and this exponent is prime to p. This ordinary local
+     theorem is proved here, not accepted as an additional upstream input.
+  2. Each genuine PREQUOTIENT unit fixed by the original local Galois group
+     comes from the actual selected completion. A qualitative continuous
+     embedding argument recovers norm one in that completion; its numeric
+     norm is NOT identified with the closure spectral norm.
+  3. The checked native/completion analytic series bridge and log additivity
+     identify the prime-to-p multiple of its native log with the actual
+     principal-unit logarithm. ramIdx=1 gives the actual uniformizer bound.
+     The exponent has norm one, giving the required upper bound.
+  4. The lower inclusion uses actual analytic logarithm surjectivity and the
+     proved fixed-PREQUOTIENT membership. At odd p, native p*=p is derived
+     from the source definition, and norm(2p)=norm(p) is proved via norm(2)=1.
+     No equality between units and principal units, or unproved identification
+     of the native p* shell with the primary 2p shell, is used.
+
+Integration
+  For v=Place.finite w, simplify finPart_finite to apply hur:ramIdx F w=1.
+  The weighted-support worker supplies these arithmetic conditions outside
+  its explicit finite bad/ramified/2 set. That worker owns the subsequent
+  original Gaussian hull=integral and finite-support/global construction.
+  This result supplies its ordinary local analytic bridge only.
+
+Upstream boundary
+  NativeLogarithm is the explicit existing source analytic input from
+  AbsTopIII Definition3.1(i),(iv) / III1.1(i), III1.2(ii),(vi). No existence
+  instance or custom axiom is introduced. The ordinary finite residue-field
+  argument is unconditional Lean arithmetic on the actual valued field.
+  Full all-integer marked q-comparison and Corollary3.12 remain unproved.
+
+Checks
+  LSP: both modules check with no errors or warnings.
+  Both modules exported by Lean CLI, exit0 and empty compile logs.
+  Fresh9-declaration axiom audit: PASS; only propext, Classical.choice, Quot.sound.
+  ActualNativeUnramifiedLogVerification.json records names, hashes and bindings.
+  No full lake build.

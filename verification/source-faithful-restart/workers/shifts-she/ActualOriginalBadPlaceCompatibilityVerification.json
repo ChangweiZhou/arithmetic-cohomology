@@ -1,0 +1,214 @@
+{
+  "verified_at": "2026-10-19T00:46:43.655154+00:00",
+  "compile_passed": true,
+  "audit_passed": true,
+  "named_declarations": 17,
+  "modules": {
+    "ActualOriginalBadPlaceCompatibility": {
+      "named_declarations": 13,
+      "source_sha256": "0b62c0be0091d50337d3a987d5d810c160d52c930c19686d65fe138630e014de",
+      "olean_sha256": "8aaa119d69a9f9a0c7d5d42aad8c06719e14fe6ead35f924ef435373b4935f26",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ActualOriginalBadPlaceCompatibilityConcrete": {
+      "named_declarations": 4,
+      "source_sha256": "f692fc0d9978db1564253c310c8a4a783b2b55fda81319c22235f88936082a75",
+      "olean_sha256": "727b78be0189228d6a1a11daa5cd9adcfdb3be436a735c78f44c7ebcc45cf0d8",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "axioms": {
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibility.canonicalModAlgebra": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibility.canonical_map_factorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibility.ModField": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibility.ScalarMapCompatibility": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibility.ExactCarriedTower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibility.storedTower_isCanonical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibility.compatible_iff_algebra_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibility.compatible_of_exactTower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibility.exactTower_of_compatible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibility.compatible_iff_exactTower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibility.selected_liesOver": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibility.selected_isBad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibility.selected_isBad_of_exactTower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibilityConcrete.sourceData": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibilityConcrete.source_compatible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibilityConcrete.source_exactTower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Iut.SourceFaithful.ActualOriginalBadPlaceCompatibilityConcrete.source_selected_isBad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "audit_sha256": "900f739d3c563e2e773253105ba32fb5d1dab1f7cc85b9913967abdfb8289e87",
+  "audit_log_sha256": "3ba391fb156d7c6e54b2f4e6a5bf3631b555f5c7e6978c1377134e8e2cf25ffb",
+  "inspected_stored_tower_does_not_mention_carried_algebra": true,
+  "inspected_valuation_section_uses_carried_algebra": true,
+  "inspection_sha256": "ce24c397ce20dd8792aa7f215aa0e56d5f3e28e531fb543565daf794909e1e3d",
+  "source_closure": {
+    "verification/source-faithful-restart/workers/shifts-she/ActualOriginalBadPlaceCompatibilityConcrete.lean": "f692fc0d9978db1564253c310c8a4a783b2b55fda81319c22235f88936082a75",
+    "verification/source-faithful-restart/workers/shifts-she/ActualOriginalBadPlaceCompatibility.lean": "0b62c0be0091d50337d3a987d5d810c160d52c930c19686d65fe138630e014de",
+    "Iut/Concrete/ThetaLocalConstruct/Data.lean": "aed3eb393cfb77b6572f987e22ddbe8e042d5cf8c50e1625aeaf7190370c567c",
+    "Iut/Concrete/ThetaRegion.lean": "ff4529ff0b041b7d60c517c163a53624c52413e023ef5805b45f3d2417054ac8",
+    "Iut/Concrete/Container.lean": "e269ee05fef10bbb00e302a11ff8647ab459e491963890685b6d9176e6eb5a01",
+    "Iut/Concrete/LocalTheory.lean": "e3e4c9db67a8e69f6a0e818f6d503f785a7c4f2b4a210853c01c7922de109403",
+    "Iut/Cor312/Statement.lean": "26ae504b38e02d3df5626b2af5850f118a089f176cad9e35b78fc6a96703e44e",
+    "Iut/Cor312/LeftHandSide.lean": "26cf7edac5af17959e1f4635af8f9c77b368e22a8755df662f8b2f968500857f",
+    "Iut/Cor312/ThetaData/Basic.lean": "4bac6a309ec34b41a2cc4c5c0148c5a463c0a8b4bcd01a6c4726f1854d683563",
+    "Iut/Cor312/ThetaData/LocalConditions.lean": "1f727114faa89a67829793eb184d7db492687aabe2c6d89fd78c2f260f7903d6",
+    "Iut/Cor312/ThetaData/Orbicurve.lean": "b21404347fe9ea6557bf72421328bfd9e522a66c912b8c97d94dbe09a1259b0b",
+    "Iut/Cor312/ThetaData/AdmissiblePrime.lean": "964a1edc1a7e46101e00b60d34920007542c76c6cdee52516e0ae26e0a6e5e59",
+    "Iut/Cor312/ThetaData/GlobalField.lean": "8570120aef25328035ff4b4768248fc2ba924e1f83922bb4a9ab919f0cb95c35",
+    "Iut/Cor312/ThetaData/Places.lean": "89f2ac970ed85ad962dd69e0bd29fe1ea2323d67f0a69acb2b1cfdb7a626a415",
+    "Iut/Cor312/ThetaData/TateFamily.lean": "373a7a1e2a874cc4ee070da81fa748c45226e255894f13c6a33f82bcc57f4af1",
+    "Iut/Cor312/ThetaData/TateStructure.lean": "b9b5b39a2bc18f7354f25f48d542fb5c4fa42da54afdc40c22ea2b5542a3245a",
+    "Iut/Cor312/ThetaData/PointMap.lean": "9ae2050c53e47f0c325622e031ee6db86f9e8b7512b98c874831dd47c5867eb9",
+    "Iut/Cor312/ThetaData/PlacesOver.lean": "b4c47252d45299fe83fc6bf23657d046362c44d18dad1c4ec15850a0437c63d2",
+    "Iut/Cor312/RightHandSide.lean": "3bb1a972b8b3d20c06b25a5729507f1317e4d700115642a009224b9618a6a82a",
+    "Iut/Cor312/ContainerHull.lean": "fe449dedeab6c33724f362f4c34e58a2dd07295e652f1ab8136116cb43cf5467",
+    "Iut/Cor312/Container.lean": "218a9a5afecf007f13119537c8e8826eba47958d923682d1c91befca8003ab3a",
+    "Iut/Cor312/Procession.lean": "9a69b33a65a6754617b11f612531b048594a5c74da1edd344c14828ad7bb52f4",
+    "Iut/Cor312/RationalPlace.lean": "1aa27b7930fda145d566b3b34780d3b2e9ff8cac8db79ab0e284c209ff1b4af3",
+    "Iut/Cor312/PacketPresentation.lean": "acb70ab583caca3ff85064bb8dc3b23991150937356df2e545b73213609e8972",
+    "Iut/Cor312/HolomorphicHull.lean": "a35b4af42da5a643992551c94a7681962d3f504c5d8380e9d2df1dcf45547fde",
+    "Iut/Cor312/LogVolume.lean": "79f0f12f1c82d6a0b6b83a42197527542fa946e9a5bb8dd4fd3572fd88edaf15",
+    "Iut/Concrete/ThetaLocalConstruct/Ordp.lean": "d541992c44c62eedd0009700bb2d47b7d149fbfd15bfdb8288da176ae3374963",
+    "Iut/Concrete/ThetaLocalConstruct/EmbedCompletion.lean": "824d4543bc681347421afb8ffdc79170b6a014b7d71a26ad6889211af4047ca2",
+    "Iut/Cor312/ThetaData/GalCompletion.lean": "7346dbc613e67dfed0382721636ca4b8782dc65115843af187893f2517f9ac7e",
+    "Iut/Cor312/ThetaData/ValuationTransfer.lean": "635e4e777680b539b7fe226aa9becd810e71a33eccd9ade98f85cba22c6aaced",
+    "Iut/Cor312/ThetaData/ReductionNorm.lean": "c21f07c97e8a5b720b8e21fa075b095a51a3845351f46d18b4cc930efe8be9ac",
+    "Iut/Concrete/ThetaLocalConstruct/Roots.lean": "fbd9cf23136f5b833572ac4ddde892107aea89dcc736ddc53a3004cfe5640c2c",
+    "Iut/Anabelian/TateTorsion.lean": "35c4dfa793dc4c9ee28340633c8f22bc0ed8be7ce71fd2398f22524b7866e5ae",
+    "Iut/Concrete/ThetaLocalConstruct/TateCompat.lean": "be1d075ffc4806f39e6442c9e65d878a7d911b374b20fba89c7bf963a201b4bf",
+    "Iut/Cor312/ThetaData/BadPlaceNorm.lean": "fa6c5a16f93cd2832fe1ebbe05a6b3deac6f97e14cfe95d0db990f19f3c1be71",
+    "Iut/Anabelian/LocalInputs.lean": "1c60633cbb989902ab82cc4bbed0f6caed0d2f4e942c1b63ac1b810e01b92294",
+    "Iut/Anabelian/Torsion.lean": "30bced78ad1a3fc1a8d05472169ed1d6e3cdbb801496454f5c23803d4f606eca",
+    "Iut/Anabelian/Model.lean": "112c37382ca2a1d6f26dedde6a1d7c1c29eda17f00b875982e1c5ebbfd9adb51",
+    "Iut/Cor312/ThetaData/SqrtAtBadPlace.lean": "a89c5873c14a0a3d647da1f1f35025223cfe151430948ff9860ec9620cf01033",
+    "Iut/Cor312/ThetaData/QuadraticExtension.lean": "b7dcc2dcd45ac1f7482fc38f016af098b75a02d5b773f621a3a725dd1daa81c2",
+    "Iut/Cor312/ThetaData/PlaceUnder.lean": "1112ba41be60bba557271c8135263766963792b24080e13615447f122b98ab08",
+    "Iut/Cor312/ThetaData/LocalAut.lean": "c13c8a6a5a5b390187e2192bf6f13b4e62ed8e588ab34d5e0599946402fc5274",
+    "Iut/Cor312/ThetaData/TateFamilyGalois.lean": "71f49caa4aa325f5ce810726e937c65a94e1bad292eced6f15e9f79bc67a8f0d",
+    "Iut/Cor312/ThetaData/TateStructureTransport.lean": "ec983fc95cc649f5ca6e6af803d3fb85980b44c79c9e5a4ac3254eab1bba0086",
+    "Iut/Cor312/ThetaData/TateStructureOfIso.lean": "de90b12ae147a682628c84d414e8a4d1af1ad7cec6b4c79f573e7d604645b17f",
+    "Iut/Cor312/ThetaData/VariableChangePoint.lean": "a3269577c3d424ed48eb99153116e2aea150264e292f2e961c45b37b19f40623",
+    "Iut/Cor312/ThetaData/TateStructureUnique.lean": "c85b125ea63666a495e35df8c74b40ab0f2b958e77ef05b5d662b95a28a9a512",
+    "Iut/Cor312/ThetaData/TateIsomorphism.lean": "dae4a99bdaeb75adbb8e489f5abd2c060d6f26ad33a32b5b176ed0546fce3f18",
+    "Iut/Cor312/ThetaData/UltrametricSqrt.lean": "76614cfb3215dfbb3ed92eebb62b7ed62b86edbe5b7716d4ea0b99c4b6dac3cb",
+    "Iut/Cor312/ThetaData/TateSign.lean": "f28f320bf8803026ed4ef92e31835b4492a02e73ceb86d69eeeff52d125d1285",
+    "Iut/Cor312/ThetaData/TateFamilyOfSplit.lean": "57a231687beeed0f92aca1746f0aef5ab0bc715cd257a152107aa5f0c8d875de",
+    "Iut/Concrete/Existence.lean": "7f13d5adf2ed0b72f2b0f78059fd7f1731422ce24c7a66deb3b2902a3ba3b314",
+    "Iut/Concrete/Main.lean": "8a357972e406e3515f5c4afdbf2510b6f308cdd837acb7a3fcc37bfab996287a",
+    "Iut/Concrete/LocalEstimate.lean": "959bf4c0b2c79c1dcabfc206646b65ae40147572ffece43cd321d764a2a91533",
+    "Iut/Concrete/Invariants.lean": "adc5100b9cb75abacee2387c5d83696c74a1c8548e4ea44a835edb61cf29ffe7",
+    "Iut/Implication/Theorem110.lean": "f121c6299e6c5aed8d2904d8342c51c150a7421d3c23aec16ec01eebcf921788",
+    "Iut/Implication/LogVolumeBound.lean": "6924a12a53a97620068d01bfc37a7ef74807b001cf26f91bd7ca9f60b7a9f71f",
+    "Iut/Implication/Invariants.lean": "cef53e39e80da02efc741741d70801f167ea34cdf8b5ce87f42f2e28178018a0",
+    "Iut/Implication/Corollary23.lean": "9850a3e8ec1c3bb7fef9fd562c9ceedaa67291b97718624596d32b23e4a3cb43",
+    "Iut/Implication/Corollary22.lean": "ffec17b8d1552155acca3886ee0b73ab9c410916e5128370186978b6d34d2d15",
+    "Iut/Implication/PrimeSelection.lean": "c9d997817cd3e8d75405195ebec76c77692b4473036615c5a9f0d40f40171580",
+    "Iut/Abc/Target.lean": "89ed828e0b25a6ba21108a9ff2ef888d8bb105dd181e345f7c5d474c8daf8205",
+    "Iut/Cor312/ThetaData/TateFamilyOfTorsion.lean": "0d496a779fb0e8b42c21f693fe85c7305034770ac594a616efe26d791a78c6f1",
+    "verification/source-faithful-restart/workers/hull-quotient/ActualHolomorphicPrimeStrip.lean": "6c25095594f25eff6bde96db19066c3de2f1dc735b9c5d05aff4036664b9f13a",
+    "Iut/Anabelian/GenuineEtale.lean": "09b4c76f7849c404ea336344e1637973d70474f2d3f88fc6a1e0064faaa51fce",
+    "Iut/Anabelian/Tempered.lean": "ba2ae7ecc6bd1f33196bcaf7cdf6181f21844406bacfcfaee39480f903e42f1e",
+    "Iut/Anabelian/Geometry.lean": "2f0741bb1a2994a07c1f44f65c6a1b4a53b6697df17ff24460c0dc708f2a2c33",
+    "Iut/Anabelian/Local.lean": "53a0af42a60984cdef39ae5c46f64516d55c409af57f974552e6dd1bcc3c4f09",
+    "Iut/Anabelian/Genuine/Orbifold.lean": "4a4620dfb7e35be8084d700055d1d2744a9c08cba1307e56953a6abf786719d2",
+    "Iut/Anabelian/Genuine/Pi1.lean": "4b06d1b7bdeffeb36e9a00b1c8f8b117bf35c602c1f7d9266d7d5fde80c3f45c",
+    "Iut/Anabelian/Genuine/Basic.lean": "a5791f440e40f9bb89e6e59e66ddcaa53804d07b54867cb2dba8fc1be0bf76c5",
+    "Iut/Torsion/Divisible.lean": "892ff638aea3f1c72b07ee380741ab904c355e3c79c4470ee18c59b80e467d02",
+    "Iut/Torsion/Count.lean": "e032217cfa3242cf2e5161135cfe29a8b6631b319a53ebd998b5f3424b885a8e",
+    "Iut/Torsion/EDS.lean": "8f05a43d6077c9812763dccc0be831e69d6651e589d8ccbe832e3e0f1976d878",
+    "Iut/Torsion/Identities.lean": "f0f23d453f1f53f0298a88c7038759a409f93178979cfdc6b8a8bd1eae2fd2a8",
+    "Iut/Tower/IntegralTorsion.lean": "5c1237fb323ac2284e399b18ef80aee6cf5f20d6db6414d4f9a3f1950b0eb777",
+    "Iut/Tower/ReductionKernel.lean": "0043087ab84b5860025e89e475bd54b1cfecb8ae5244ab8b74bdcf423a7d2445",
+    "Iut/Tripod/StableTwo.lean": "34f288d024e4ad80620de2cbc0ee63a9be8e8eb82853596c42e3ce4e44653d24",
+    "Iut/Tripod/StableOdd.lean": "330826858683c36681d4007fb9555cb8d7c5473095131a35b0a95bd80bccdac0",
+    "Iut/Tripod/CurveFacts.lean": "99c2785fdfdfb7a7e9d5f584a6d19ad15ee8a21d25e45e6ca26e125b946857fb",
+    "Iut/Tripod/CurveOf.lean": "bbe710b978f8b77f1fee913119c3a2d61996e620a286a9443d71d98b93fe2429",
+    "Iut/Tripod/Basic.lean": "ef9ae664dc1d770221b7153f3ea3c8ab703183233657931b3d26cbbfac9566e4",
+    "Iut/Tripod/Legendre.lean": "69c69c8bb80cf9c81961ff9b7905c1bf1800ce9da5b3fff94ee99edfe3c63f10",
+    "Iut/Concrete/TateInputsConstruct.lean": "32d99a2aac402f7f99f66df5fa28e68c8656f5cd7971f38e4fd3fbb3c1cb87a3",
+    "Iut/Concrete/CyclicSubgroup.lean": "e8bd2657d9d5db53ce1b95193f13942ef247c184b07aa1a54950a1416fb4173b",
+    "Iut/Concrete/SL2Image.lean": "fd69ae35a4f7590947b52b39e644b7d3fcb5fe067fbdb50b376c358e4413d317",
+    "Iut/Concrete/ModEllRepGalois.lean": "33f4605102e7e82c3030e63970c9ac86062395fd865d1344d93e1cf7ebc6123f",
+    "Iut/Tripod/SL2Generation.lean": "7d3fba9b834ec7b43a2ab140852b748db8225e13f2c3a2c2d84f2cc2a1a75bb7",
+    "Iut/Concrete/CurveArithmeticProved.lean": "fde1a1685c056661466dd5497def021efabafc42cbf8eda49300ae9f99316225",
+    "Iut/Anabelian/Genuine/Theory.lean": "c35fd84c2ca96d4592442f14dcff75e17d81d04095c9737d810d452b9e4a1d19",
+    "Iut/Anabelian/Genuine/Cover.lean": "a0e24a96ac4fca9d6e22f1103a37248769c2d4fb8c093114a087599545f0ffab",
+    "Iut/Anabelian/Genuine/Inertia.lean": "299577a8018fbb0df506da29e190f7b6ac985d40bcc2821fd1f4172d400e6142",
+    "Iut/Anabelian/Genuine/Punctured.lean": "131bfbb974823974e4cc91096dec1151ee288be2da29dcabc578a3fb4e8a82aa",
+    "Iut/Anabelian/Genuine/Core.lean": "33c124baeb139e8c8ce7abf4b7d8620419a6a8dd5843dea29d30511eb7ab4202",
+    "Iut/Anabelian/Genuine/Homs.lean": "c0d5ef37dcb7f7f1590789e1c59c169d2dadb6a66349c3e961e0039807c8d265",
+    "Iut/Anabelian/Genuine/Realize.lean": "b8e33a472cfdd5ce3778ebb98a0f152121640d89e2f2690face4aaf4ec165d9b",
+    "verification/source-faithful-restart/workers/hull-quotient/SourceCategoryIsomorphismClasses.lean": "a62fb15ca65ec42351ed5dfe3f28b8d806b15563959a11d8295d37ba420c1e16",
+    "verification/source-faithful-restart/workers/descent-ipl/SourceFrobenioidOrbitBase.lean": "bcc6abff88177b42dd8ca4c8f65c68dd99b18503549fe62e446937970cff8e5b",
+    "verification/source-faithful-restart/workers/hull-quotient/SourceFrobenioidBasic.lean": "5fef16831b9aaf7871a0197aa5a41695a06c766ca4e7c64b47b438bfa6bb0c63"
+  },
+  "scope": "Exact original F_mod to F to K scalar-map compatibility and its equivalence to the correctly explicit carried scalar tower; derived original hw-to-hb implication. Direct genuine EllipticCurveData.thetaData application proves compatibility by construction, without an extra badness premise. Arbitrary existing InitialThetaData still needs compatibility or corrected field typing. No canonical eta, horizontal Theta-link, all-log membership or height comparison claimed."
+}

@@ -1,0 +1,55 @@
+Reading done. Last, I'm checking the new audit logs and scanning for `sorry` or axioms, then I'll write up.
+
+Two more commits landed (`83cf982d` and `12619340`, Oct 18 evening; 147 files, again only under `verification/source-faithful-restart/`). The project adopted all five points from my second review. The new work is mostly gates A, B and C, plus a fix for the bad-place issue. Gates E and F have no new proofs, so 3.12 is still where it was: the decisive step can't be attempted until A–D are finished.
+
+## My suggestions were adopted
+
+`CLAUDE_SECOND_AUDIT_RECONCILIATION_2026-10-18.txt` records the following, and the ledger matches:
+- **Gate E** is now E1 (every permitted output has q-side degree ≤ −|log Θ|) plus E2 (the one-sided ε-approximation of the q-pilot degree). The "E1 + E2 ⇒ inequality" argument is written out, and both are marked unproved.
+- **A new `INPUT_WITNESS_LEDGER.txt`** separates accepted earlier theorems from inputs that have actually been supplied. It also correctly notes that an input nobody has built yet isn't evidence it's contradictory.
+- **The j=1 theta/q equality** is now explicitly labelled as holding inside one holomorphic structure, not across the Θ-link.
+- **The stale status lines are fixed.**
+
+Their qualifications are fair. Two points: E1 isn't proved by the one-packet hull result, and my 304-declaration count was just a sum of the scoped checks up to that date, not a measure of progress.
+
+## New work
+
+| Gate | What shipped | Declarations |
+|---|---|---|
+| D | The two bad-place hypotheses (`hw` and `hb`) are now linked; details below | 17 |
+| A | Native theta chain: per-label value branches, hull/Ind2/Ind1 on that whole family, conditional consumers of the joint EtTh input, source constants | 105 (334 total) |
+| A | Constant covers plus same-path transport. The `lift`/`hlift` premises are discharged; one pointing condition remains (below) | 35 |
+| A | Residue / all-cover action / path transport, conditional on the specified point and path existing | 45 |
+| C | Enlarged native-profile family applied at all places with one shared procession choice; full-profile finite support | 49 + 36 |
+| B | Eight whole-vertex / global-core endpoint modules | 144 |
+
+New audit logs: 372 declarations, each depending only on standard axioms (`propext`, `Classical.choice`, `Quot.sound`; one uses just two of them). No `sorry`, `admit` or `axiom` appears in any new file. I couldn't recompile any of this; the Mathlib cache is still blocked here.
+
+## The bad-place fix revealed a real flaw in `InitialThetaData`
+
+The worker found that `InitialThetaData` (`Iut/Cor312/ThetaData/Basic.lean:96`) stores the algebra structure `algebraModK : Algebra F_mod K` as unconstrained data. The tower field `towerModK` that is supposed to pin it was elaborated against the canonical subtype action, so it doesn't constrain the stored algebra at all. The docstring's claim that it is "pinned uniquely" is false.
+- For the genuine constructor `EllipticCurveData.thetaData`, compatibility holds by `rfl`, so hw ⇒ hb is proved there. That's fine.
+- **But it matters for gate F, which the ledger hasn't noticed.** `classicalABC_of_variant` and `cor312Variant_implies_abc_concrete` assume the variant for every `D : InitialThetaData`, including ones whose stored algebra is a twisted, meaningless embedding.
+  - A future proof of 3.12 on genuine data would not cover those D, so it couldn't discharge the hypothesis as written.
+  - **Fix:** either pin the field in the structure (make the tower use `algebraModK.toSMul`, or drop the field), or restrict the ABC hypothesis to genuine-constructor D, as the `IsConcrete` predicate does.
+  - First, check whether anything on the concrete variant's path (the valuation section, bad places, the `ThetaLocalData` embeddings) actually depends on the stored algebra.
+
+## Other observations
+
+- **The witness ledger is already partly stale.** Its `BAD_PLACE_ALGEBRA_COMPATIBILITY` entry still says the derivation is "not yet proved", while `CRITICAL_PATH.txt` correctly says it is closed for the genuine constructor and open only for arbitrary D.
+- **Gate A narrowed to one equation.** The constant-cover result reduces the remaining path problem to `IsNativeConstantPointed`: the geometric path must agree with the fixed arithmetic projection on constants. This is an ordinary geometry fact (a basepoint compatible over the base field), not an IUT claim, and a good next target. The canonical η / doubled-cover identification is still conditional on `JointRootStructuralInput`, which `CANONICAL_GATE_A_SOURCE_CORRESPONDENCE.txt` rightly says must not be treated as automatically filled in.
+- **Gate B is still far.** The new modules provide endpoint pieces only. `ActualOriginalAllLogDiagramVerticesRemainingChecklist.txt` lists what's missing:
+  - descent of the curve's global core to F_mod, and its localizations;
+  - the joint global/local Kummer identification for both whole number fields (the MOD and mod copies);
+  - the full horizontal prime-strip link Λ;
+  - the all-integer partial-log / Ind3 diagram.
+
+## Open, in order
+
+1. **A:** the canonical η / doubled cover / μ₋ pointing, starting with `IsNativeConstantPointed`.
+2. **B:** the whole items in the checklist above.
+3. **D:** showing the constructed q-object is the source's actual q-pilot image.
+4. **E1 and E2:** stated, not attempted.
+5. **F:** literal 3.12 ⇒ the concrete variant, plus the `algebraModK` issue above.
+
+The two elementary inputs (archimedean `NativeReconstruction` and `FiniteCompletionDegreeFormula`) are logged as candidates but still not proved.

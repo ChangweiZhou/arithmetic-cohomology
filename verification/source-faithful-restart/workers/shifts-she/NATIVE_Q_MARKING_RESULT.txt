@@ -1,0 +1,129 @@
+ACTUAL NATIVE q MARKING BEFORE NUMERICAL OPERATIONS
+Worker3 continuation, 2026-10-18
+
+Source scope
+
+  IUT III Remark3.9.4(iv), p124, uses the actual local submonoid
+  O_k^x times underlined_q_v^N. The selected underlined_q_v is a 2*l-th
+  root of the ordinary Tate parameter. Remark3.9.5(Ob7), pp135--137,
+  requires keeping the full unit and Galois portions. IUT II4.9 describes
+  the actual local field-unit systems and pilot markings; the global pilot
+  also requires localization and the global realified Frobenioid.
+
+What has now actually been constructed
+
+  ActualNativeQMonoid.lean works in the actual PadicAlgCl p, with its
+  genuine p-adic norm and genuine Gal(PadicAlgCl p/K). Its qMonoid is the
+  actual submonoid of field units consisting of u*q^n, where n>=0 and
+  u ranges over ALL actual norm-one units of the algebraic closure.
+
+  There is an explicit multiplicative equivalence
+
+    (all closure norm-one units) times (Multiplicative N) ~= qMonoid,
+
+  retaining BOTH factors. The selected q is an actual distinguished
+  element, not merely an exponent. Every element lies in the native
+  closed unit ball when norm(q)<1. No compactness of the algebraic
+  closure or replacement of its ind-topology is claimed.
+
+  For every genuine Galois automorphism sigma, the unit
+
+    c_sigma = sigma(q)/q
+
+  is constructed. Its cocycle law is proved. The Galois action on the
+  full monoid is genuine, continuous for each automorphism in the native
+  norm topology, and in split coordinates is
+
+    (u,n) |-> (sigma(u) * c_sigma^n, n).
+
+  Thus the unit action has NOT been replaced by a trivial action.
+
+  When q^M=Q for an actual Q in K^x (M=2*l in the source), c_sigma^M=1.
+  It belongs to the ACTUAL full torsion subgroup of the closure's unit
+  group. The ambient group Omega^x / torsion(Omega^x) and its genuine
+  Galois action are constructed, and the distinguished native q class
+  is fixed there. This holds for all integer Galois iterates, including
+  negative ones. These iterates are expressly NOT log-links.
+
+  The q-root exists in the actual algebraic closure by algebraic closedness;
+  an actual chosen root and its equation are supplied. Norm(Q)<1 implies
+  norm(q)<1. Any two actual choices of the same normalized root have the
+  same ambient full-torsion class. No target comparison is a hypothesis.
+
+Cross-worker integration: the actual finite-field marking diagram
+
+  ActualQMarkingDiagram.lean imports the coordinator's actual finite-field
+  embedding construction in workers/descent-ipl/ActualLocalEmbeddingSystem.
+
+  Every finite intermediate field's ENTIRE field-unit mu quotient has an
+  injective continuous map to the actual ambient field-unit mu quotient.
+  No additional roots of unity are silently killed in that map.
+
+  For every actual K-algebra embedding f:E->F and EVERY ambient Galois
+  automorphism sigma extending f, Lean checks the whole square
+
+    E^x/mu(E) -- f --> F^x/mu(F)
+        |                   |
+        v                   v
+    Omega^x/mu -- sigma --> Omega^x/mu.
+
+  Different ambient lifts give exactly the same action ON THE EMBEDDED
+  STAGE. The bottom arrow is sigma, not an identity imposed on all units.
+
+  The NormalizedRootStage category has actual finite intermediate fields,
+  actual roots r satisfying r^M=Q, and ALL K-algebra embeddings. Its
+  particular normalized q-root marking is preserved in the full mu
+  quotient by every arrow. Markings from any two actual finite fields
+  agree in the ambient mu quotient; no comparison embedding between the
+  fields and no compatible root choices have to be postulated.
+
+  This category is concretely inhabited: adjoinRootStage chooses an actual
+  q-root, adjoins that element to K, proves the extension finite by
+  integrality, and retains the actual root equation. It is not a bare
+  interface for hypothetical arithmetic objects.
+
+What this closes
+
+  There is now a checked genuine local q-monoid and q-root marking, with
+  units, Galois action, full roots-of-unity quotients, actual finite
+  embeddings, lift independence, and a concrete finite realization.
+  The particular LOCAL marking is retained BEFORE taking any volume.
+
+  Together with the earlier actual holomorphic unit-absorption module,
+  this supplies genuine native local ingredients for the marked cQ3/HDD
+  application. It goes beyond only asserting native q-degree invariance.
+
+What this does NOT close
+
+  The selected root class in Omega^x/mu is not itself the entire GLOBAL
+  q-pilot object of II4.9(viii). Its global Frobenioid, all places and
+  localization maps, normalizations and original Theta gluing must still
+  be constructed and connected to the cQ3/HDD output.
+
+  An actual local Galois diagram is not a realization of the nonlinear
+  log-link or of logarithmic conjugate ring structures. No all-integer
+  synchronized LOG-SHIFT diagram, full SHE, fixed native q-volume output
+  membership, Corollary3.12 or ABC theorem follows from these files alone.
+  Native local marking coherence is now proved; the global/logarithmic
+  application remains a distinct obligation.
+
+  The all-embedding category is NOT asserted to be filtered: distinct
+  parallel embeddings cannot in general be equalized by an injective
+  field map. Their actual automorphism/Galois content is retained.
+
+Reproduce
+
+  python3 verification/source-faithful-restart/workers/shifts-she/verify_q_monoid.py
+  python3 verification/source-faithful-restart/workers/shifts-she/verify_q_monoid.py --diagram
+
+  These are bounded source compiles and axiom audits, not a full lake build.
+  Per-module records and source hashes are q-monoid-verification-result.json
+  and q-marking-verification-result.json. The earlier 26-declaration hull
+  audit remains separately recorded in verification-result.json.
+
+  FINAL AUDIT: ActualNativeQMonoid has 50 named declarations and
+  ActualQMarkingDiagram has 20. Both source compiles and every axiom audit
+  pass, using only propext, Classical.choice, Quot.sound. Together with
+  the earlier 26 hull declarations, the worker's three modules account
+  for 96 audited named declarations. worker-verification-result.json
+  binds the three current source hashes to their completed records.

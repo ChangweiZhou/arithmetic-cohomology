@@ -1,0 +1,46 @@
+SOURCE-FAITHFUL RESTART — 2026-10-18
+
+Controlling user instruction
+  “No, simplified models are NOT allowed. Now restart the work.”
+
+Scope
+  Restart from the constructions used in the original IUT papers and the
+  author's two explanatory reports. Work toward Corollary 3.12 and ultimately
+  ABC. A checked theorem about a replacement object does not count as a
+  translation of the corresponding IUT theorem.
+
+Rules for this restart
+  1. Bind every new mathematical definition to an identified source definition.
+     Retain the group actions, localization maps, topologies/ind-topologies,
+     gluing scope, and indeterminacies required there. If only an algebraic
+     portion has been constructed, say so explicitly.
+  2. Use the actual arithmetic objects. Do not replace a prime-strip, theta
+     class, Frobenioid, log-shell, or tensor packet with a scalar, an arbitrary
+     groupoid, a discrete theta lattice, or an anonymous interface.
+  3. General infrastructure is allowed when it is the source's actual general
+     definition (for example, polymorphisms as subsets of Hom). Such work is
+     not evidence that the arithmetic objects have been instantiated.
+  4. Do not assert the desired containment or simultaneous intertwining as a
+     new hypothesis and call the resulting implication a proof. The user has
+     permitted taking genuine upstream statements as proved. If used, record
+     their exact source and content and distinguish an assumption from a
+     verified construction. In particular, assuming the claimed consequence
+     in III Remark 3.9.5(ix) would not independently verify that consequence.
+  5. Preserve full poly-isomorphisms and root-of-unity orbits. Do not cancel a
+     full poly-isomorphism with its inverse as a singleton identity. Do not
+     replace the image of invariant units under a quotient by the invariants
+     of that quotient without proving the requisite statement.
+  6. No new unproved axioms, sorry, or placeholder instances in the checked
+     files. Audit the axioms of the important declarations.
+
+Historical experiments
+  All earlier exploration/ models are excluded from the proof attempted in
+  this directory. Their successful Lean checks establish only their own
+  statements. They are retained as historical files, not imported here.
+
+Build scope
+  Small checks in this directory use Mathlib and the primary checkout's
+  matching Lean 4.32.0 cache. They are not a full lake build of the updated
+  upstream checkout. The earlier full-build record cannot certify the newer
+  checkout. The user's conditional instruction to run a caffeinated full
+  build after a successful complete route has not yet been triggered.

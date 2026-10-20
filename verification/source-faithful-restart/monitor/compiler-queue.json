@@ -1,0 +1,39 @@
+{
+  "updated_at": "2026-10-19T15:56:50.354702+00:00",
+  "reason": "Observed substantial memory compression during three concurrent cold Lean import/check processes; user requested faster progress.",
+  "policy": "Drain existing processes safely. Start at most ONE subsequent memory-heavy Lean/LSP/CLI at a time, granted by coordinator after current reported processes close. Source review/editing can continue. No passing rebuilds, model changes or blind compiler interruption.",
+  "phase": "exclusive_granted",
+  "current_grant": {
+    "worker": "shifts-she",
+    "granted_at": "2026-10-19T15:56:50.354702+00:00",
+    "scope": "Actual marked division normalization chart construction; sole targeted compiler; no full build or passing rebuild",
+    "release_required": true
+  },
+  "reported_existing_processes": {
+    "hull-quotient": {
+      "target": "Ordinary Galois-category fiber-functor path3",
+      "state": "confirmed_closed",
+      "exit_code": 0,
+      "completion_scope": "Generic actual GaloisCategory/FiberFunctor path theorem, no literal witness yet."
+    },
+    "shifts-she": {
+      "session": "55952",
+      "state": "confirmed_closed",
+      "lean_exit": 1,
+      "wrapper_exit": 0,
+      "completion_scope": "Failed witness-definition attempt, no export accepted."
+    },
+    "descent-ipl": {
+      "session": "32215",
+      "state": "confirmed_closed",
+      "exit_code": 0,
+      "completion_scope": "Three scoped exports + new-three63 standard-axiom audit; full source/Psi/E open."
+    }
+  },
+  "next_priority": [],
+  "source_of_process_state": "Worker1 confirms sequential one-thread dependency orchestrator; Worker2 compiler closed.",
+  "source_only_assignments": {
+    "shifts-she": "Preserve PASS28; prepare literal existence consumer; no concurrent compiler.",
+    "descent-ipl": "Read-only zero-label residue audit finished: marked division-cover normalization chart still absent."
+  }
+}

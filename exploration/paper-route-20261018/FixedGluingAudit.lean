@@ -1,0 +1,19 @@
+import FixedGluingMR
+
+#print axioms IutPaperRoute.recoveredGluing
+#print axioms IutPaperRoute.recoveredGluingOfUnit
+#print axioms IutPaperRoute.fixed_gluing_family_contains_q
+#print axioms IutPaperRoute.weak_fibre_iff_reconstructed_iso
+#print axioms IutPaperRoute.comparison_of_fixed_gluing_recovery
+#print axioms IutPaperRoute.descendedFixedGluing
+#print axioms IutPaperRoute.comparison_of_descent_and_native_recovery
+#print axioms IutPaperRoute.OneSidedDiagnostic.family_isoSaturated
+#print axioms IutPaperRoute.OneSidedDiagnostic.no_native_q_recovery
+#print axioms IutPaperRoute.OneSidedDiagnostic.vertical_shift_invariant
+#print axioms IutPaperRoute.OneSidedDiagnostic.family_degree_bound
+#print axioms IutPaperRoute.OneSidedDiagnostic.native_q_exceeds_bound
+#print axioms IutPaperRoute.OneSidedDiagnostic.one_sided_recovery_is_insufficient
+#print axioms IutPaperRoute.marked_seed_descends
+#print axioms IutPaperRoute.marked_region_in_descended_family
+#print axioms IutPaperRoute.marked_ind3_in_descended_family
+#print axioms IutPaperRoute.marked_family_independent_of_iso

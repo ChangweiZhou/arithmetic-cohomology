@@ -1,0 +1,115 @@
+Paper-based reconstruction of Corollary 3.12, 18 October 2026
+
+STATUS
+
+FOLLOW-UP ATTEMPT: FIXED_GLUING_RESULT.txt records the checked categorical
+blueprint and its remaining native-q recovery obligation. FixedGluingMR.lean
+uses the pinned current upstream generic orbit module, compiled in isolation;
+FixedGluingRecovery.lean checks the structural conditional route and a finite
+diagnostic of a weaker schema. The additional audit passed. No genuine IUT
+instance or new height comparison was obtained.
+
+LATER READING: NEW_DOCUMENT_REVIEW.txt records a clarification prompted by
+Mochizuki's March 2024 logical-structure exposition. Our remaining obligation
+must not be confused with equality of native pilot volumes across the
+Theta-link, or with agreement of two independently chosen mappings. The
+author's intended account fixes the initial gluing and enlarges/descends
+one side. Our existing scalar modules do not implement that account.
+
+The final scalar and ordinary set-quotient steps have been checked in Lean.
+Neither Corollary 3.12 nor ABC has been proved by this experiment. The actual
+geometric closed-loop compatibility has not been formalized here. Mochizuki's
+own skeletal Lean project has not been obtained or inspected.
+
+CORRECTION TO THE PREVIOUS RECONSTRUCTION
+
+The previous experiment demanded an actual algorithm output whose degree was
+exactly the native q-pilot degree. That is stronger than the source's comparison
+with the holomorphic hull of all possibilities, its formal quotient, and the
+downward-closed set of allowed degrees. The elementary example in
+hull_comparison_without_exact_output checks why an upper hull bound need not
+provide an exact output witness. Failure of that earlier contract does not
+establish failure of the published construction.
+
+SOURCE-TO-CODE MAP
+
+Official IUT III, May 2020 version, 199 pages:
+https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf
+Local source: references/iut3.pdf and references/iut3.txt.
+
+1. Remark 3.9.5(v), pp.129-130, collapses a subset S of E to a point.
+   CollapsedHull.lean constructs the ordinary quotient, proves that the fibre
+   of the collapsed class is exactly S, and proves that a nonempty subset A
+   maps to that singleton exactly when A is contained in S.
+
+   The source also uses formal empty intersections as categorical inverse
+   systems. They are NOT represented here by ordinary empty subsets: an
+   ordinary empty subset has empty image, as checked by actual_empty_image.
+   No category of such formal objects is implemented in this experiment.
+
+2. Remark 3.9.5(vii)-(ix), especially pp.143-144, asserts a closed loop of
+   prime-strip poly-isomorphisms, up to formal quotient indeterminacies.
+   It retains Galois/unit data through hull/determinant operations and the
+   log-Kummer adjustment. Passing to log-volumes forgets that data.
+
+   This geometric assertion is stronger than existence of an arbitrary
+   prime-strip isomorphism or two independently executable algorithms.
+   It must preserve q-intertwining while also producing Theta-intertwining
+   up to the specified indeterminacies. No theorem implementing this actual
+   construction and compatibility is proved in the new files.
+
+3. Corollary 3.12(xi-d)-(xi-f), pp.183-184, compares the native q-degree
+   with the downward-closed interval determined by the hull degree. For a
+   scalar quotient by that interval, pilot_class_iff_bound checks that the
+   required pointed equality is equivalent to the numerical comparison.
+   comparison_of_pointed_quotient proves the conditional last inference.
+   positive_tensor_power_iff checks the elementary positive scaling step.
+   It does not implement arithmetic determinants or their normalization.
+
+4. Remark 3.12.2(ii), pp.189-191, explains the intended simultaneous
+   preservation with a rough scalar example. CompatibleAssignments.lean
+   checks its scalar logic: separate assignments always exist, whereas a
+   single assignment satisfying both specifications is equivalent to the
+   inequality. Its toy_height_bound proves the displayed h <= epsilon
+   calculation. The file does not identify genuine IUT objects with these
+   assignments. The equivalences locate an obligation; they do not refute
+   the possibility of supplying it from an independent geometric theorem.
+
+WHAT REMAINS
+
+The critical obligation is to implement the particular closed loop, with its
+formal quotient, unit data and log-Kummer adjustment, and prove that its
+induced scalar reading preserves the native q-pilot constraint. The explicit
+composite in Remark 3.10.2 and Remark 3.11.1(iii), rather than a bare abstract
+isomorphism, must be used. Postulating the resulting scalar pointed equality
+would postulate a statement equivalent to the desired comparison; it is not
+an independent reconstruction of that geometric argument.
+
+The user permits assuming upstream theorems. That makes a conditional
+formalization legitimate, provided their statements and constructions are
+faithful to the paper and the remaining compatibility follows from them.
+This experiment has not completed that identification. It has not shown
+that the compatibility is false or that it cannot be proved.
+
+A further binding to the repository's ABC path must distinguish its
+single-Ind1-image variant from the paper's hull of a union over possible
+images. The existing variant-to-literal implication does not by itself give
+the converse needed to use the literal comparison for that encoded path.
+
+VERIFICATION
+
+Lean: leanprover/lean4:v4.32.0.
+Mathlib: 81a5d257c8e410db227a6665ed08f64fea08e997.
+Both new source modules compiled successfully; Audit.lean also passed.
+All twelve audited declarations depend only on propext, Classical.choice
+and/or Quot.sound. Audit.log records the exact output. No sorryAx or custom
+axiom appears in their audited dependencies.
+
+These modules import Mathlib only. They were checked using the primary
+checkout's dependency cache, not a completed build of the newer Iut checkout.
+No existing mathematical source was changed. The earlier upstream-assumed
+drafts remain uncompiled. No full current-revision lake build was started:
+the user's condition that a proof route first work has not been satisfied.
+
+Run ./verify.sh from this directory to reproduce the isolated checks using
+the repository root that contains this directory.

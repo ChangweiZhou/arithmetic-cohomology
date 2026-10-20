@@ -1,0 +1,52 @@
+import SourceFrobenioidStructurePoly
+import SourceFrobenioidPullbackActions
+import SourceFrobenioidFormalQuotient
+
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.targetOrbit
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.mem_targetOrbit
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.self_mem_targetOrbit
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.postcompose_mem_targetOrbit
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.targetOrbit_eq_of_mem
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.mem_targetOrbit_linear
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.structurePoly_nonempty
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.structurePoly_linear
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.structurePoly_postcompose
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.structurePoly_eq_orbit
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.Hom
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.image_structurePoly
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.hom_linear
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.forget
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.forget_aut_injective
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.ofLinear
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.target
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.targetAut
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.targetAut_injective
+#print axioms Iut.SourceFaithful.SourceFrobenioidStructurePoly.Object.forget_targetAut
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.pullback_ext
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.symm
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.liftHom
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.liftHom_comp
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.liftHom_base
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.lift
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.comp
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.liftHom_comp_pair
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.refl
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.liftHom_refl
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.structureLift
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.CompatibleAut.structureLift_base
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.BaseDeckAut
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.baseDeckDatum
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.baseDeck_structureLift_injective
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.SourceUnitAut
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.unitDatum
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.unit_structureLift_injective
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.unit_lift_isUnit
+#print axioms Iut.SourceFaithful.SourceFrobenioidPullbackActions.unit_lift_naturality
+#print axioms Iut.SourceFaithful.SourceFrobenioidFormalQuotient.DecoratedCollections
+#print axioms Iut.SourceFaithful.SourceFrobenioidFormalQuotient.OrdinaryCollections
+#print axioms Iut.SourceFaithful.SourceFrobenioidFormalQuotient.forgetDecoration
+#print axioms Iut.SourceFaithful.SourceFrobenioidFormalQuotient.forgetDecoration_global
+#print axioms Iut.SourceFaithful.SourceFrobenioidFormalQuotient.forgetDecoration_localization
+#print axioms Iut.SourceFaithful.SourceFrobenioidFormalQuotient.forgetDecoration_aut_injective

@@ -1,0 +1,88 @@
+{
+  "state": "pass",
+  "started_at": "2026-10-19T13:39:36.756260+00:00",
+  "scope": "EXISTING three direct files only; exclusive serialized Lean; no full build",
+  "new_source_sha256": {
+    "ActualOriginalAllLogDiagramVerticesLogImages": "62dba7b32c69c26c9222051488429915c03a0fe4ced626aa5ddb5946ae2328e7",
+    "ActualOriginalAllLogDiagramVerticesLogImageFrobenioids": "31e1566a3e00661fb93eec14a685f29d2dc9acade7cc75bd248eeb10a5ced443",
+    "ActualOriginalAllLogDiagramVerticesLogImageKummer": "b9ef6036d4d3d890609261ba3f3819a3aaf9edaa0d4d1622fd3b6f6f8f2bc452"
+  },
+  "stages": [
+    {
+      "module": "ActualOriginalAllLogDiagramVerticesLogImages",
+      "state": "pass",
+      "kind": "sole CLI export",
+      "session_id": 93550,
+      "exit_code": 0,
+      "log_empty": true,
+      "olean_sha256": "5982eb00acbed2d83b94bb965fdf60b30a40c0ff62187a1c05b8d25561f5a8fd",
+      "finished_at": "2026-10-19T13:40:23.610994+00:00"
+    },
+    {
+      "module": "ActualOriginalAllLogDiagramVerticesLogImageFrobenioids",
+      "state": "pass",
+      "kind": "first check then CLI export",
+      "lsp_version": 4,
+      "diagnostics": [],
+      "source_sha256": "9b9298a84210e103a50db40c4ecb47dce7af9604cebb02744486401678d1b386",
+      "started_at": "2026-10-19T13:45:50.201632+00:00",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl",
+        "-DrelaxedAutoImplicit=false",
+        "-Dwarn.sorry=true",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/ActualOriginalAllLogDiagramVerticesLogImageFrobenioids.lean",
+        "-o",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/ActualOriginalAllLogDiagramVerticesLogImageFrobenioids.olean"
+      ],
+      "exit_code": 0,
+      "finished_at": "2026-10-19T13:46:12.804133+00:00",
+      "log_empty": true,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "56264c7c4a7ba693d447afc1d96be9dc19ac753a73b750e95e2baa855c485886"
+    },
+    {
+      "module": "ActualOriginalAllLogDiagramVerticesLogImageKummer",
+      "state": "pass",
+      "kind": "first check then CLI export",
+      "lsp_version": 1,
+      "diagnostics": [],
+      "started_at": "2026-10-19T13:46:12.805170+00:00",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl",
+        "-DrelaxedAutoImplicit=false",
+        "-Dwarn.sorry=true",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/ActualOriginalAllLogDiagramVerticesLogImageKummer.lean",
+        "-o",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/ActualOriginalAllLogDiagramVerticesLogImageKummer.olean"
+      ],
+      "source_sha256": "b9ef6036d4d3d890609261ba3f3819a3aaf9edaa0d4d1622fd3b6f6f8f2bc452",
+      "exit_code": 0,
+      "finished_at": "2026-10-19T13:46:28.778631+00:00",
+      "log_empty": true,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "f8cc5859520d85833f30e43cda6c08e4a30927e5d5f2793bd51fa4bcbc5a579a"
+    },
+    {
+      "state": "pass",
+      "kind": "new-three declarations only axiom audit",
+      "started_at": "2026-10-19T13:46:28.779379+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-10-19T13:46:34.420677+00:00"
+    }
+  ],
+  "full_source_provenance_supplied": false,
+  "whole_B_proved": false,
+  "E1_E2_proved": false,
+  "finished_at": "2026-10-19T13:46:34.420736+00:00",
+  "final_source_sha256": {
+    "ActualOriginalAllLogDiagramVerticesLogImages": "62dba7b32c69c26c9222051488429915c03a0fe4ced626aa5ddb5946ae2328e7",
+    "ActualOriginalAllLogDiagramVerticesLogImageFrobenioids": "9b9298a84210e103a50db40c4ecb47dce7af9604cebb02744486401678d1b386",
+    "ActualOriginalAllLogDiagramVerticesLogImageKummer": "b9ef6036d4d3d890609261ba3f3819a3aaf9edaa0d4d1622fd3b6f6f8f2bc452"
+  }
+}

@@ -1,0 +1,242 @@
+ACTUAL DESCENT AND IPL: FIRST-PASS SOURCE RECONSTRUCTION
+2026-10-18
+
+Scope and verdict
+
+This investigates obligation 1 on the actual source objects. Genuine upstream
+statements are accepted under the user's authorization; the disputed simultaneous
+intertwining and fixed q-volume membership are NOT accepted as inputs.
+
+Positive result: the basic-prime-strip IPL composite and its relation to the
+ORIGINAL horizontal gluing are conditionally justified at the source level. The
+previous demand to compare two independently specified links was misleading:
+Remark 3.10.2 CONSTRUCTS the lower arrows by Kummer conjugation. The relevant
+comparison on the linked diagram is therefore computed, not postulated.
+
+The arithmetic Lean instance has not been constructed. The new Lean file checks
+this conjugation calculation and its linked-diagram equivariance, without adding
+three coherence assumptions. This is eleven general source-calculation
+declarations; it is not eleven arithmetic theorems or a proof of Corollary 3.12.
+
+The complete reinterpretation of output regions as a global realified
+Frobenioid/BPS with pilot rigidification still uses the sign, product-formula,
+inverse-region and hull/determinant operations explicitly cited on III p.161.
+Those belong to obligation 2 and are not silently included in this verdict.
+
+1. Exact accepted upstream content
+
+Fix the ACTUAL initial Theta-data of I Definition 3.1 and the actual LGP-Gaussian
+log-theta-lattice of III Definition 3.8(iii). Keep its fixed horizontal Theta-link.
+
+U1. III Proposition 1.2(vi),(vii), pp.32-33:
+    At nonarchimedean v, the reconstruction from the actual category
+    D_v = B(G_v)^0 produces an ind-topological module and mono-analytic
+    log-shell. The actual F_v^(xmu) data produces an Ism-orbit of comparison
+    isomorphisms to its module. These comparisons respect the G_v-action,
+    log-shells and log-volumes. At archimedean v the comparison is the stated
+    poly-isomorphism with independent order-two actions. These exact orbit
+    statements explain the change from group-only input to BPS unit input;
+    it is not an assumed arbitrary identification of units with a scalar.
+
+U2. III Theorem 3.11(i), pp.153-155:
+    R_LGP is the actual collection (a) tensor modules/log-shells/log-volumes,
+    (b) splitting monoids embedded in the tensor packets with their actions,
+    and (c) embedded whole number fields and their global Frobenioids and
+    natural MOD/mod comparison. It is considered up to precisely Ind1 and
+    Ind2. The theorem gives its algorithm on the actual mono-analytic
+    procession and functoriality with respect to isomorphisms of processions,
+    compatible with the stated etale-picture permutation poly-isomorphisms
+    and the bi-coric distinguished prime-strip.
+
+U3. III Theorem 3.11(ii), pp.155-156:
+    The genuine Kummer isomorphisms give comparisons to the data arising
+    from each actual (n,m) Hodge theater. The log-shell comparisons have
+    Ind3 upper semi-compatibility: natural inclusions at nonarchimedean
+    places and natural surjections at archimedean places. Splitting monoids
+    and whole fields have the exact roots-of-unity compatibility stated
+    there. MOD Frobenioids have vertical compatibility; mod Frobenioids
+    generally do not. This is not replaced by horizontal degree invariance.
+
+U4. III Theorem 3.11(iii)(c),(d), pp.157-159:
+    The algorithms constructing the actual Kummer/poly-isomorphisms and
+    evaluation maps are stabilized/equivariant/functorial under ARBITRARY
+    automorphisms of the domain AND codomain of the horizontal arrows,
+    up to the specified Ind1, Ind2, Ind3. In (d) the displayed data include
+    the global Kummer data and the whole family of localization maps to
+    local Kummer monoids. This is more than equivariance of each local
+    tensor packet in isolation.
+
+U5. III Proposition 2.1(ii)-(vi), Proposition 3.7(iii)-(iv), Proposition
+    3.10(i), and II Corollary 4.10(ii): the actual prime-strips and arrows
+    assembled in the diagram of III Remark 3.10.2, p.152. These provide
+    the actual comparisons before the later hull/volume reinterpretation.
+
+The proof of Theorem 3.11 is not re-proved here. These are conditional inputs,
+not axioms added to Lean. No anonymous substitute for their arithmetic objects
+is introduced into checked code.
+
+2. Name the actual arrows, without inventing comparison maps
+
+All prime-strips below are the ACTUAL strips displayed in Remark 3.10.2 for
+one fixed (n,m). Prime denotes the corresponding etale-like (n,circle) strip.
+The labels are abbreviated to make the composite readable.
+
+  Env --a--> Gau --b--> LGP --c--> lgp
+   |ke        |kg        |kL        |kl
+   v          v          v          v
+  Env'--a'-->Gau'--b'-->LGP'--c'-->lgp'
+
+(The source draws the etale-like row ABOVE the Frobenius-like row; this display
+puts the source below/target above direction downward solely for readability.)
+
+  ke: induced Kummer isomorphism from Proposition 2.1(ii), final display.
+  kg,kL,kl: induced Kummer isomorphisms from Proposition 3.10(i), final display.
+  a: evaluation from II Corollary 4.10(ii), final display.
+  b,c: tautological isomorphisms from Proposition 3.7(iii),(iv), final displays.
+  a': etale-like evaluation implicit in II Corollary 4.6(iv),(v).
+  b',c': natural isomorphisms from Proposition 3.10(i), second display.
+
+Composition below is traversal order: f ; g means first f then g.
+
+The final paragraph of p.152 says that the lower horizontal arrows may be
+CONSTRUCTED by conjugating the upper arrows with the Kummer isomorphisms:
+
+  a = ke ; a' ; kg^(-1)
+  b = kg ; b' ; kL^(-1)
+  c = kL ; c' ; kl^(-1).
+
+This specifies coherent representatives. It is not a claim that arbitrary
+independently selected representatives of full poly-isomorphisms commute.
+
+3. Compute the prescribed IPL, using its source definition
+
+III Remark 3.11.1(iii), pp.160-161, explicitly prescribes the path
+
+  p = b^(-1) ; a^(-1) ; ke ; a' ; b' ; c' : LGP -> lgp'.
+
+Substitute the preceding CONSTRUCTIONS:
+
+  p = kL ; (b')^(-1) ; kg^(-1)
+         ; kg ; (a')^(-1) ; ke^(-1)
+         ; ke ; a' ; b' ; c'
+    = kL ; c'
+    = c ; kl.
+
+Each cancellation uses correlated inverse representatives of the SAME map.
+There is no cancellation of an independent full poly-isomorphism with another
+independent full poly-isomorphism. The new Lean theorem ipl_eq verifies this
+exact construction; ipl_eq_last_lower verifies the second expression.
+
+Consequently, the prior generic coherence equations in SourceIPLPath.lean are
+not additional arithmetic hypotheses: in the actual source diagram they hold
+by the construction in p.152, conditionally on U5.
+
+4. Keep the original horizontal gluing throughout
+
+Let Bq be the actual input BPS in the codomain of the ORIGINAL Theta-link and
+let theta: LGP -> Bq be one coherent representative of that given full
+poly-isomorphism. Define the output's marking by
+
+  lambda = p^(-1) ; theta : lgp' -> Bq.
+
+Then p ; lambda = theta, literally as a diagram identity. Moreover
+
+  lambda = (c')^(-1) ; kL^(-1) ; theta.
+
+Thus the two computations of the link agree because they are composites of
+those actual source maps. We do not posit an unrelated map and hypothesize
+that it equals this lambda. This corrects the artificial comparison gate in
+the earlier DESCENT_OBLIGATION.txt formulation when applied to this source
+portion of IPL.
+
+The construction applies to EVERY theta in the original full-poly collection.
+It is not allowed to pick one representative and forget its companions.
+For arbitrary whole-strip endpoint automorphisms alpha, beta, gamma, changing
+
+  p -> alpha^(-1) ; p ; beta,
+  theta -> alpha^(-1) ; theta ; gamma
+
+changes the induced marking by
+
+  lambda -> beta^(-1) ; lambda ; gamma.
+
+This is the exact linked-diagram transformation law, checked by the new Lean
+theorem linked_diagram_equivariant. U4 supplies the arithmetic equivariance
+needed to use this calculation with the actual reconstruction operations.
+In particular, the Galois/unit actions and the global localization collection
+are not erased by this argument. They remain part of the objects and of the
+whole-collection isomorphisms furnished by U4/U5. The existing simplified
+repository PrimeStrip definition does NOT furnish such an instance: its own
+header explicitly omits the nontrivial unit action, archimedean structures,
+and the global localization identifications.
+
+5. Where the actual descent comparison comes from, conditionally
+
+The source's descent is reconstruction followed by the prescribed weakening,
+not arbitrary choice of an isomorphic object. To construct the un-hulled output
+from BPS+etHT, use the ACTUAL etHT to form its procession and apply U2. Then
+use U1 to express the mono-analytic tensor modules on the BPS's unit data.
+Take the WHOLE comparison orbit of U1: changing this comparison is exactly
+among the independent factorwise Ind2 choices already permitted by U2.
+The Ind1 procession symmetry and U2 functoriality remove the corresponding
+procession marking. U3 relates the original Frobenius-like data to the output,
+with its stated Ind3 approximation. U4 provides compatibility with changing
+the actual etale gluing and with the horizontal source/codomain automorphisms.
+The marking of Section 4 is retained as part of this output.
+
+Accordingly, at the level of the source's full collections/poly-isomorphisms,
+these accepted upstream statements provide the advertised reconstruction with
+retained input link. This does not derive the later SHE property or the fixed
+q-volume inclusion; neither has appeared in the argument.
+
+Important typing limitation: U3 does NOT give an exact natural isomorphism
+between independently selected rigid regions at all log levels. Ind3 contains
+noninvertible inclusions/surjections. A faithful Lean descent object must
+therefore carry the ENTIRE permitted output collection/diagram and those
+transition relations. The generic exact-alpha lemma can be applied only after
+that object is constructed, at the level at which a genuine comparison is
+invertible. Merely writing alpha for the single native theta region would
+strengthen the upstream theorem and would be invalid.
+
+6. Exact remaining implementation and application boundary
+
+Paper-level result of this bounded pass:
+  - IPL path identity for the actual source diagram: conditionally justified.
+  - Relation of that path to the given horizontal gluing: conditionally
+    justified, with all full-poly choices and the exact linked-diagram law.
+  - Descent of the un-hulled reconstruction: justified using the ACTUAL
+    algorithm/functoriality/orbit comparisons U1-U4 as upstream inputs.
+
+Not a result of this pass:
+  - A kernel-checked arithmetic category of BPS+etHT, the R_LGP diagram,
+    its Ind1-3 transitions, or the actual reconstruction functor.
+  - The global realified Frobenioid/pilot reinterpretation AFTER the
+    evaluation/region steps. III p.161 expressly conditions this on the
+    sign conditions in Remark 2.4.2(iv)-(vi), the product-formula treatment
+    of Remark 3.9.6, and the inverse-system treatment of Remark 3.9.7.
+  - The hull/determinant/formal quotient, synchronized SHE, fixed q-volume
+    inclusion or Corollary 3.12.
+
+The first undischarged Lean inference is therefore REPRESENTING U1-U4 on
+faithful types and building their full output diagram, not finding an
+independent compatibility map for the path of Section 3. The next substantive
+source-level inference is the global/hull reinterpretation just listed; other
+workers own that and the numerical stages.
+
+There is no contradiction or counterexample here. This pass narrows an
+overstrong earlier obstruction, rather than demonstrating an error in IUT.
+
+Verification and provenance
+
+  Files: KummerDefinedIPL.lean, KummerDefinedIPLAudit.lean, verify.py,
+         verification-result.json and the two compiler/audit logs.
+  Eleven named declarations; standard logical axioms only; no custom axiom,
+  sorry, admit or placeholder instance. Run this directory's verify.py.
+  That script compiles only this scoped source and its audit; not lake build.
+  The JSON binds the source/audit, existing helper files and the two source
+  PDFs by SHA256. It does not pretend to rebuild the whole repository.
+
+  Source pages visually inspected in this pass: III pp.152,158,161.
+  Complete relevant text also inspected: III pp.32-33,153-161,171-173;
+  March explanation Section3.9 pp.140-143, Stp1-3 pp.148-150,
+  FrgInv/GluDt pp.163-164; April report pp.9-11.

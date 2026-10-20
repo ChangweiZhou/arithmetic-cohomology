@@ -1,0 +1,78 @@
+Grouped source determinant normalization — fixed rational prime
+==============================================================
+
+Source: IUT III Remark3.1.1(ii)-(iv), pp94-97, and Remark3.9.5(vii),
+Ob3-1-1, Ob3-2, Ob3-3, pp131-133.
+
+ActualGroupedDeterminantNormalization.lean reindexes the actual capsule as
+Option A: none is the selected0label; some alpha runs through every other
+original label. The index of the source direct summands is the product of
+the ACTUAL Fmod finite places above p. The chosen upstairs places are the
+original chosen lift/section input; their genuine completion embeddings and
+dimensions are supplied by ActualCompletionTower. No original region or
+hull is replaced by a new region in this dimension calculation.
+
+Exact result
+------------
+Write
+  f_w = finrank_Qp(completionAt Fmod w),
+  d_(alpha,w) = [completionAt K(chosen alpha w):completionAt Fmod w],
+  N_v = product_alpha d_(alpha,v_alpha),
+  N_E = product_(all source tuples v) N_v,
+  weight_v = product_(u != v) N_u = N_E/N_v,
+  r_(w0,tail) = finrank_(actual selected K_v0)(actual tensor packet),
+  m_w0 = sum_tail weight_(w0,tail) * r_(w0,tail),
+  S_p = sum_(actual Fmod places w|p) f_w.
+
+The checked normalization identity is
+
+  d_(0,w0) * m_w0 = N_E * S_p^(card A).
+
+Its proof uses the ACTUAL tensor-product basis dimension, the genuine
+Qp/selected-field/tensor scalar tower, the ACTUAL completion-extension tower
+law, the source integer clearing weights and the product-of-sums identity.
+Thus the right side is the SAME integer for every selected0place at this
+rational prime. Positivity and exact divisibility by every selected d0
+are proved. No ramification e_w is inserted into this integer; e_w belongs
+to the discrete/spectral divisor-coordinate conversion in nativeLocalize.
+
+The normalization denominator S_p^(card A+1) in III3.1.1(ii) concerns the
+later arithmetic-degree to normalized-log-volume conversion (Ob3-3).
+It is not silently divided into the integer tensor powers of Ob3-2.
+
+Verification evidence is grouped-normalization-verification-result.json.
+The new module exports its cache and prints axioms of only its own named
+declarations in the same compiler invocation. Earlier146 arithmetic and
+integration declarations are not re-audited in this pass.
+
+Exact arithmetic boundary
+-------------------------
+The following STANDARD arithmetic identification has not been checked in
+this checkout with the actual prescribed padicAlgebra scalar structures:
+
+  for every rational prime p,
+    sum_(w:FinitePlace Fmod, residueChar w=p)
+      finrank_Qp(completionAt Fmod w)
+      = finrank_Q Fmod.
+
+Existing LocalConstruct.sum_localDeg proves the sum of the DEFINED integers
+localDeg(w)=ramIdx(w)*inertDeg(w) equals finrank_Q Fmod. It does not prove
+that those integers are the actual Qp completion dimensions. No renaming
+or unproved identification is used above. The missing bridge is ordinary
+local number-field arithmetic, separate from the disputed IUT comparison.
+
+Even after that identification, N_E can depend on p. For a SPECIFIED source
+B-family with proved finite nontrivial support, a positive common multiple
+of the finitely many fixed-prime exponents gives one object-level exponent:
+raise the local determinant at p by M/M_p, then take its formal M-root.
+This is consistent with Ob3-2 allowing arbitrarily divisible positive tensor
+powers. It avoids the dimension=e*f bridge merely for existence of that
+common integer on this finite family. It does not establish the source
+normalized-log-volume formula, prove source finite support, or construct
+coherent source root/twist/linear-arrow data under the primewise rescaling.
+
+Original source phi(P_B), its actual hull family, its weighted determinant
+objects, archimedean components and one whole marked global collection still
+need their original arithmetic instantiation. The normalization proved here
+removes the selected0place exponent discrepancy at a fixed rational prime;
+it does not prove Corollary3.12 or a native-q containment.

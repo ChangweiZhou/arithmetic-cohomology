@@ -1,0 +1,37 @@
+import ActualInitialThetaWeightedCorrelated
+import ActualInitialThetaWeightedInd1
+
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCorrelated.tupleOver
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCorrelated.region
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCorrelated.component_mem
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCorrelated.extendRoots
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCorrelated.extendIsm
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCorrelated.extendShell
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCorrelated.extendShell_mem
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCorrelated.projection_eq
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCorrelated.actualHullValue
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCorrelated.component_hull
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCorrelated.region_isBounded
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCorrelated.shell_isCompact
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCorrelated.shell_mem_nhds
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedCorrelated.exists_scale_into_shell
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.tupleOver
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.Choices
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.region
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.action_mem
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.region_isBounded
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.gaussianSectionUnit
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.shell_isOpen
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.correlated_isOpen
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.region_isOpen
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.choices_nonempty
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.zero_mem_correlated
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.zero_mem
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.componentRegion
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.component_isBounded
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.component_isOpen
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.component_admissible
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.component_hull_exists
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.hullUnit
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.component_subset_hull
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedInd1.hull_least

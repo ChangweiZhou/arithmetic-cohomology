@@ -1,0 +1,70 @@
+BOUNDED TASK: BAD_PLACE_ALGEBRA_COMPATIBILITY
+VERIFIED BOUNDED PASS: both scoped exports passed with empty logs.
+17 fresh unique declarations audited with only propext, Classical.choice and
+Quot.sound. Evidence: ActualOriginalBadPlaceCompatibilityVerification.json.
+All own Lean/LSP processes closed. No full or passing rebuild.
+Prior residue45/evaluation62/q96 files/exports preserved. No full or passing rebuild.
+
+EXACT INSPECTED DISCREPANCY
+- Iut/Cor312/ThetaData/Basic.lean:96 carries an Algebra(F_mod,K) as DATA.
+- Its towerModK at line99 was elaborated with IntermediateField.instSMulSubtypeMem
+  for the third action, NOT algebraModK.toSMul. Actual #print output is retained
+  in ActualOriginalBadPlaceCompatibilityInspect.log. The printed tower segment
+  contains no InitialThetaData.algebraModK reference.
+- InitialThetaData.V and ValuationSection.sectFin_liesOver DO explicitly use the
+  carried algebraModK. Thus the stored canonical tower alone does not identify
+  the algebra in the valuation section with the algebra in IsBadPlace/IsBadK.
+- This corrects the data comment saying that the stored tower pins the carried
+  algebra uniquely. Algebra structures are data, not proof-irrelevant propositions.
+
+VERIFIED ORDINARY BRIDGE
+ActualOriginalBadPlaceCompatibility:
+- canonicalModAlgebra freezes the ACTUAL same subtype inclusion used by
+  IsBadPlace, before the arbitrary D instance is available.
+- canonical_map_factorization proves its map is the original composite
+       F_mod -> F -> K.
+- ScalarMapCompatibility D is equality of the actual carried/canonical maps.
+- ExactCarriedTower D explicitly supplies algebraModK.toSMul as the THIRD action.
+- Proved: ScalarMapCompatibility iff equality of the two algebra structures,
+  and iff ExactCarriedTower. This is precisely the correctly typed ordinary
+  source scalar condition, not a height/comparison premise.
+- selected_liesOver transports the actual SAME selected prime along that
+  algebra equality, without moving the place or changing VBad.
+- selected_isBad derives hw:w in VBad -> IsBadK D (D.V.sectFin w).
+
+DIRECT GENUINE SOURCE APPLICATION (EXPORTED AND AUDITED)
+ActualOriginalBadPlaceCompatibilityConcrete uses the EXISTING arithmetic
+EllipticCurveData.thetaData constructor with actual genuineAG/genuineTG and
+its original arithmetic parameters. The constructor omits algebraModK and
+synthesizes the canonical original subtype algebra. source_compatible is proved by rfl, source_exactTower supplies the correctly
+pinned action, and source_selected_isBad derives hw->hb with NO extra scalar
+or badness premise. No toy/model provider is instantiated. The original genuine
+AnabelianExistence and arithmetic parameters remain precisely the existing
+constructor inputs; their existence is not newly proved in this pass.
+
+EXACT LIBRARY DATA CORRECTION IF A GENERIC D THEOREM IS REQUIRED
+Replace/pin the tower field's third scalar action EXPLICITLY to the carried
+algebraModK.toSMul (ExactCarriedTower is the fully typed statement), or carry
+ScalarMapCompatibility as the ordinary source inclusion equality. Existing
+compiled generic D statements do not silently acquire this field. No shared
+source file was edited in this bounded task.
+
+SCOPE / NONCLAIMS
+This is an ordinary formal data-typing issue. No contradiction or failure of
+IUT mathematics follows from the printed mismatch, and no claim that arbitrary
+unrelated input records are satisfiable is made. Exact earlier source witnesses
+are permitted inputs, with provenance and uninstantiated status recorded.
+Canonical eta/evaluation, original horizontal Theta-link, all-integer log/Ind3
+family and the final fixed-q comparison remain separate obligations. In
+particular local j=1 analytic equality is not the horizontal Theta-link.
+
+RESULT FOR COORDINATOR / WORKER1
+The bad-place obligation is CLOSED for the actual genuine sourceData (= the
+existing EllipticCurveData.thetaData constructor with all original parameters).
+Use source_selected_isBad ... w hw to supply the hb of the existing q96/
+evaluation62/native evaluation consumer. No new scalar or badness premise is
+required on this source constructor. For an arbitrary generic D, use
+selected_isBad D hcompat w hw, where hcompat is the precisely typed ordinary
+source inclusion condition; the old stored tower alone still does not supply it.
+This bounded result does not close the canonical theta evaluation, horizontal
+Theta-link, all-log/Ind3 prescribed family, or final fixed-q comparison.

@@ -1,0 +1,31 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaDivisionChartField.lean:107:6: error: Type mismatch: After simplification, term
+  sub_eq_zero.mpr he
+ has type
+  @Eq (Ω E)
+    (ptY (Qpt E n) ^ 2 + (algebraMap k (Ω E)) E.a₁ * ptX (Qpt E n) * ptY (Qpt E n) +
+      ((algebraMap k (Ω E)) E.a₃ * ptY (Qpt E n) -
+        (ptX (Qpt E n) ^ 3 + (algebraMap k (Ω E)) E.a₂ * ptX (Qpt E n) ^ 2 + (algebraMap k (Ω E)) E.a₄ * ptX (Qpt E n) +
+          (algebraMap k (Ω E)) E.a₆)))
+    0
+but is expected to have type
+  @Eq (Ω E)
+    (ptY (Qpt E n) ^ 2 + (algebraMap k (Ω E)) E.a₁ * ptX (Qpt E n) * ptY (Qpt E n) +
+      ((algebraMap k (Ω E)) E.a₃ * ptY (Qpt E n) -
+        (ptX (Qpt E n) ^ 3 + (algebraMap k (Ω E)) E.a₂ * ptX (Qpt E n) ^ 2 + (algebraMap k (Ω E)) E.a₄ * ptX (Qpt E n) +
+          (algebraMap k (Ω E)) E.a₆)))
+    0
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaDivisionChartField.lean:121:6: error: 'change' tactic failed, pattern
+  divisionY E n ^ 2 +
+        ((algebraMap k ↥(QFieldX E n)) E.a₁ * divisionX E n + (algebraMap k ↥(QFieldX E n)) E.a₃) * divisionY E n -
+      (divisionX E n ^ 3 + (algebraMap k ↥(QFieldX E n)) E.a₂ * divisionX E n ^ 2 +
+          (algebraMap k ↥(QFieldX E n)) E.a₄ * divisionX E n +
+        (algebraMap k ↥(QFieldX E n)) E.a₆) =
+    0
+is not definitionally equal to target
+  divisionY E n ^ 2 + ↑(aeval (divisionX E n)) (C E.toAffine.a₁ * X + C E.toAffine.a₃) * divisionY E n -
+      ↑(aeval (divisionX E n)) (X ^ 3 + C E.toAffine.a₂ * X ^ 2 + C E.toAffine.a₄ * X + C E.toAffine.a₆) =
+    0
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaDivisionChartField.lean:130:8: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaDivisionChartField.lean:132:6: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaDivisionChartField.lean:135:8: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaDivisionChartField.lean:140:8: warning: declaration uses `sorry`

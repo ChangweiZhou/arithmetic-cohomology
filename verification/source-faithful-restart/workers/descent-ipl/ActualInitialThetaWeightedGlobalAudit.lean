@@ -1,0 +1,9 @@
+import ActualInitialThetaWeightedGlobal
+
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedGlobal.nativeFiniteSection
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedGlobal.nativeFiniteSection_divisor
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedGlobal.collection
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedGlobal.globalObject
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedGlobal.global_finite_coordinate
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedGlobal.global_arch_coordinate
+#print axioms Iut.SourceFaithful.ActualInitialThetaWeightedGlobal.global_arch_pos

@@ -1,0 +1,7 @@
+Working directory: /Users/pencilbard/Documents/ChatGPT/Mochizuki project
+
+LEAN_NUM_THREADS=2 LEAN_PATH='/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart' XDG_CACHE_HOME='/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.cache-home' lake env lean --root='/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart' -DrelaxedAutoImplicit=false -Dwarn.sorry=true verification/source-faithful-restart/ActualGaloisUnits.lean -o verification/source-faithful-restart/ActualGaloisUnits.olean > verification/source-faithful-restart/ActualGaloisUnits.log 2>&1
+
+LEAN_NUM_THREADS=2 LEAN_PATH='/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart' XDG_CACHE_HOME='/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.cache-home' lake env lean --root='/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart' -DrelaxedAutoImplicit=false -Dwarn.sorry=true verification/source-faithful-restart/ActualGaloisUnitsAudit.lean > verification/source-faithful-restart/ActualGaloisUnitsAudit.log 2>&1
+
+LEAN_NUM_THREADS=2 LEAN_PATH='/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart' XDG_CACHE_HOME='/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.cache-home' lake env lean --deps verification/source-faithful-restart/ActualGaloisUnits.lean > verification/source-faithful-restart/ActualGaloisUnits.deps.log 2>&1

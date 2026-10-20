@@ -1,0 +1,253 @@
+Port of worker drafts to the current Iut interface (2026-10-20)
+================================================================
+
+Many worker modules under workers/ were written against an older Iut
+interface (Iut.AnabelianGeometry / TemperedGeometry variables, modelAG,
+InitialThetaData AG TG, genuineAG/genuineTG). A purely mechanical port was
+applied to the files listed below:
+  * removed the AG/TG section variables;
+  * 'InitialThetaData AG TG' and '(genuineAG h27) (genuineTG h27)' arguments
+    replaced by 'Iut.InitialThetaData.{u}';
+  * 'include h27' added after 'variable (h27 : ...CanLift27.{u})';
+  * genuineAG/genuineTG local definitions removed in ActualHolomorphicPrimeStrip.
+No statement was strengthened or weakened beyond this renaming; no sorry or
+axiom was introduced. Recorded certificate hashes of the touched files in
+older logs/Attempts.json no longer match the edited bytes.
+
+Compilation status after the port (each module compiled with lake env lean,
+worker directories on LEAN_PATH, -Dwarn.sorry=true): before 121 pass /
+9 fail / 132 blocked by a failing import; after 125 pass / 7 fail / 130 blocked.
+No passing module reports sorry.
+
+Still failing (deeper interface drift, not ported):
+  - ActualHolomorphicPrimeStrip
+  - ActualInitialThetaGaussianPilot
+  - ActualNativeLogCompletion
+  - ActualOriginalBadPlaceCompatibility
+  - ActualOriginalBadPlaceCompatibilityInspect
+  - ActualOriginalThetaConstantCoverOldSpecialization
+  - DeterminantProbe
+  Reasons: InitialThetaData field layout changed (D.V.sectFin, algebraModK,
+  towerModK); qrootOf signature changed; Iut.padicLog lemmas absent;
+  historical drafts referencing absent files / old Mathlib names.
+
+Files touched by the port:
+  workers/descent-ipl/ActualInitialThetaWeightedArch.lean
+  workers/descent-ipl/ActualInitialThetaWeightedArchLines.lean
+  workers/descent-ipl/ActualInitialThetaWeightedCofinite.lean
+  workers/descent-ipl/ActualInitialThetaWeightedCorrelated.lean
+  workers/descent-ipl/ActualInitialThetaWeightedDeterminant.lean
+  workers/descent-ipl/ActualInitialThetaWeightedGlobal.lean
+  workers/descent-ipl/ActualInitialThetaWeightedGoodHull.lean
+  workers/descent-ipl/ActualInitialThetaWeightedInd1.lean
+  workers/descent-ipl/ActualInitialThetaWeightedInd1Common.lean
+  workers/descent-ipl/ActualInitialThetaWeightedInd1Determinant.lean
+  workers/descent-ipl/ActualInitialThetaWeightedInd1Global.lean
+  workers/descent-ipl/ActualInitialThetaWeightedInd1Local.lean
+  workers/descent-ipl/ActualInitialThetaWeightedLocal.lean
+  workers/descent-ipl/ActualInitialThetaWeightedPower.lean
+  workers/descent-ipl/ActualInitialThetaWeightedSupport.lean
+  workers/descent-ipl/ActualOriginalAllLogDiagramCheck.lean
+  workers/descent-ipl/ActualOriginalAllLogDiagramPartial.lean
+  workers/descent-ipl/ActualOriginalAllLogDiagramUnits.lean
+  workers/descent-ipl/ActualOriginalAllLogDiagramVerticesCore.lean
+  workers/descent-ipl/ActualOriginalAllLogDiagramVerticesCoreCovers.lean
+  workers/descent-ipl/ActualOriginalAllLogDiagramVerticesCoric.lean
+  workers/descent-ipl/ActualOriginalAllLogDiagramVerticesFields.lean
+  workers/descent-ipl/ActualOriginalAllLogDiagramVerticesGlobalKummer.lean
+  workers/descent-ipl/ActualOriginalAllLogDiagramVerticesKappa.lean
+  workers/descent-ipl/ActualOriginalAllLogDiagramVerticesNative.lean
+  workers/descent-ipl/ActualOriginalAllLogDiagramVerticesPackets.lean
+  workers/descent-ipl/ActualOriginalArchInd1Global.lean
+  workers/descent-ipl/ActualOriginalArchInd1Native.lean
+  workers/descent-ipl/ActualOriginalArchInd1Tensor.lean
+  workers/hull-quotient/ActualEtThJointSourceInterface.lean
+  workers/hull-quotient/ActualGaussianInd2Hull.lean
+  workers/hull-quotient/ActualGaussianRootOrbitTopology.lean
+  workers/hull-quotient/ActualHolomorphicPrimeStrip.lean
+  workers/hull-quotient/ActualInitialThetaFormalNode.lean
+  workers/hull-quotient/ActualInitialThetaGaussianHull.lean
+  workers/hull-quotient/ActualInitialThetaGaussianPilot.lean
+  workers/hull-quotient/ActualInitialThetaInd1Binding.lean
+  workers/hull-quotient/ActualInitialThetaInd1Packet.lean
+  workers/hull-quotient/ActualInitialThetaInd1Procession.lean
+  workers/hull-quotient/ActualInitialThetaNativeProfileHull.lean
+  workers/hull-quotient/ActualInitialThetaNativeProfileInd1.lean
+  workers/hull-quotient/ActualInitialThetaNativeValueProfile.lean
+  workers/hull-quotient/ActualInitialThetaNodeOverlap.lean
+  workers/hull-quotient/ActualInitialThetaSourceHull.lean
+  workers/hull-quotient/ActualInitialThetaSourcePacket.lean
+  workers/hull-quotient/ActualNativeKummerTwist.lean
+  workers/hull-quotient/ActualNativeTateBase.lean
+  workers/hull-quotient/ActualNonarchPrimeStripProcession.lean
+  workers/hull-quotient/ActualOriginalTateChain.lean
+  workers/hull-quotient/ActualOriginalThetaJointNativeValues.lean
+  workers/hull-quotient/ActualOriginalThetaJointPacket.lean
+  workers/hull-quotient/ActualOriginalThetaSourceArithmetic.lean
+  workers/hull-quotient/ActualOriginalThetaSourceConstants.lean
+  workers/hull-quotient/ActualOriginalThetaSourceRootOrbit.lean
+  workers/hull-quotient/ActualQuadraticThetaDivisor.lean
+  workers/hull-quotient/ActualTateOverlapCompletion.lean
+  workers/hull-quotient/ActualThetaCoverEta.lean
+  workers/hull-quotient/ActualThetaCyclotomicScale.lean
+  workers/hull-quotient/ActualThetaDeckAction.lean
+  workers/hull-quotient/ActualThetaGeometricQuotient.lean
+  workers/hull-quotient/ActualThetaKummerSourceTypes.lean
+  workers/hull-quotient/ActualThetaNativeEvaluationBinding.lean
+  workers/hull-quotient/ActualThetaOuterEnvironment.lean
+  workers/hull-quotient/ActualThetaRadicalFields.lean
+  workers/hull-quotient/ActualThetaRelativeRestriction.lean
+  workers/hull-quotient/ActualThetaSectionExtension.lean
+  workers/shifts-she/ActualOriginalBadPlaceCompatibility.lean
+  workers/shifts-she/ActualOriginalInd1GoodSupport.lean
+  workers/shifts-she/ActualOriginalNativeProfileGlobal.lean
+  workers/shifts-she/ActualOriginalNativeProfileSupportFull.lean
+  workers/shifts-she/ActualOriginalNativeProfileSupportLocal.lean
+  workers/shifts-she/ActualOriginalNativeProfileSupportWeighted.lean
+  workers/shifts-she/ActualOriginalQDeterminantLocalization.lean
+  workers/shifts-she/ActualOriginalQDeterminantNative.lean
+  workers/shifts-she/ActualOriginalQDeterminantRoots.lean
+  workers/shifts-she/ActualOriginalQDeterminantStructure.lean
+  workers/shifts-she/ActualOriginalQDeterminantTensorTwist.lean
+  workers/shifts-she/ActualOriginalThetaConstantCoverApplication.lean
+  workers/shifts-she/ActualOriginalThetaConstantCoverComparison.lean
+  workers/shifts-she/ActualOriginalThetaConstantCoverFibres.lean
+  workers/shifts-she/ActualOriginalThetaConstantCoverPath.lean
+  workers/shifts-she/ActualOriginalThetaDivisionChartOpen.lean
+  workers/shifts-she/ActualOriginalThetaMarkedPathExistence.lean
+  workers/shifts-she/ActualOriginalThetaMarkedPathWitness.lean
+  workers/shifts-she/ActualOriginalThetaQEvaluationAnalytic.lean
+  workers/shifts-she/ActualOriginalThetaQEvaluationEndpoint.lean
+  workers/shifts-she/ActualOriginalThetaQEvaluationIntegral.lean
+  workers/shifts-she/ActualOriginalThetaQEvaluationPoints.lean
+  workers/shifts-she/ActualOriginalThetaResidueFibres.lean
+  workers/shifts-she/ActualOriginalThetaResidueLocal.lean
+  workers/shifts-she/ActualOriginalThetaResiduePaths.lean
+  workers/shifts-she/ActualSourceCommonNormalization.lean
+  workers/shifts-she/ActualSourceCommonRootNormalization.lean
+Passing modules:
+  ActualArchDeterminantMetric
+  ActualArchGlobalLocalization
+  ActualArchIntegrationAudit
+  ActualArchimedeanCAF
+  ActualArchimedeanUnits
+  ActualArchimedeanUnitsAudit
+  ActualArithmeticFractionalIdeal
+  ActualArithmeticLineBundle
+  ActualCocyclotomicUnitLattices
+  ActualCompletionTower
+  ActualFixedStageQMonoid
+  ActualGaloisFrobenioidModel
+  ActualGaloisMuFrobenioid
+  ActualGaloisUnits
+  ActualGaloisUnitsAudit
+  ActualGlobalLocalCoordinate
+  ActualGlobalRealified
+  ActualGroupedDeterminantNormalization
+  ActualHolomorphicUnitAbsorption
+  ActualHullApproximants
+  ActualHullApproximantsAudit
+  ActualHullDeterminantVolume
+  ActualHullFrobenioidObject
+  ActualInitialThetaInd1Procession
+  ActualIsmMarkedQDiagram
+  ActualLocalEmbeddingSystem
+  ActualLocalFieldRealization
+  ActualLocalIsometries
+  ActualLocalIsometriesAudit
+  ActualLocalMuRealification
+  ActualLocalPrincipalSpan
+  ActualLocalRealification
+  ActualLocalRealificationAudit
+  ActualLocalUnitSystem
+  ActualLocalUnitSystemAudit
+  ActualMarkedQFunctor
+  ActualMonoanalyticIsometries
+  ActualMuQMonoanalyticAction
+  ActualNativeCategoryReconstruction
+  ActualNativeGlobalPilot
+  ActualNativeLocalization
+  ActualNativeLocalizationAudit
+  ActualNativeLogLattice
+  ActualNativeQMonoid
+  ActualNonarchGlobalCollection
+  ActualNonarchGlobalCollectionAudit
+  ActualNonarchPrimeStrip
+  ActualNonarchPrimeStripProcession
+  ActualOrbitTransport
+  ActualOriginalAllLogDiagramLinksUnits
+  ActualOriginalAllLogDiagramVerticesArithmetic
+  ActualOriginalAllLogDiagramVerticesBundles
+  ActualOriginalThetaAffineSchemePath
+  ActualOriginalThetaConstantCoverQuotientTransport
+  ActualOriginalThetaConstantCoverQuotientTransportAudit
+  ActualOriginalThetaConstantCoverSourceAudit
+  ActualOriginalThetaDivisionChartAudit
+  ActualOriginalThetaFiberFunctorPath
+  ActualPAdicGaloisFrobenioid
+  ActualQFrobenioidMarking
+  ActualQMarkingDiagram
+  ActualSelectedFactorStructure
+  ActualSemilinearNativeLogAction
+  ActualSourceDeterminantWeights
+  ActualSourceInd2Family
+  ActualSourceInd2TensorAction
+  ActualSourceLogShellTopology
+  ActualTateCurveMaps
+  ActualTateCurveMapsAudit
+  ActualTateQuotientKernels
+  ActualTateQuotientKernelsAudit
+  ActualTateQuotientMaps
+  ActualTateQuotientMapsAudit
+  ActualTautologicalLogFrobenioid
+  ActualTensorHullDeterminant
+  ActualTensorIntegralLattice
+  ActualTwoTorsionCover
+  ActualTwoTorsionCoverAudit
+  ActualWeierstrassCover
+  ActualWeierstrassCoverAudit
+  ActualWeightedNativeDeterminant
+  ArithmeticCombinedAudit
+  ArithmeticRealizationAudit
+  Audit
+  CombinedAudit
+  FixedStageQAudit
+  IntegrationCombinedAudit
+  KummerDefinedIPL
+  KummerDefinedIPLAudit
+  LocalEmbeddingCombinedAudit
+  MarkedQFunctorAudit
+  MuFrobenioidAudit
+  PadicDeterminantVolumeAudit
+  PadicMatrixHaar
+  PadicScalarHaar
+  QFrobenioidAudit
+  QMarkingAudit
+  QMonoidAudit
+  QuadraticCoverCharts
+  QuadraticCoverChartsAudit
+  QuadraticCoverFibres
+  QuadraticCoverFibresAudit
+  SourceCategoryIsomorphismClasses
+  SourceCategoryIsomorphisms
+  SourceCategoryIsomorphismsAudit
+  SourceFrobenioidBasic
+  SourceFrobenioidDefs
+  SourceFrobenioidFormalQuotient
+  SourceFrobenioidModel
+  SourceFrobenioidModelFrobenioid
+  SourceFrobenioidOrbitBase
+  SourceFrobenioidPullbackActions
+  SourceFrobenioidStructurePoly
+  SourceFunctorialDescent
+  SourceFunctorialDescentAudit
+  SourceIPLPath
+  SourceIPLPathAudit
+  SourceLocalGlobalCollections
+  SourceLocalGlobalCollectionsAudit
+  SourcePolymorphisms
+  SourcePolymorphismsAudit
+  UnramifiedQuadraticCover
+  UnramifiedQuadraticCoverAudit
+  WeierstrassTwoTorsionNormalization
+  WeierstrassTwoTorsionNormalizationAudit

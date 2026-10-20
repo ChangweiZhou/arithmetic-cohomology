@@ -61,12 +61,14 @@ def pi1EquivC [CharZero k] (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point) (pm : 
     pi1Of E ℓ M pm ≃ₜ* pi1C E ℓ M pm :=
   GaloisPi1.equivOfSetEq (isClosed_Hgp E ℓ M pm) (SgenC_of_charZero E ℓ M)
 
+open scoped Classical in
 /-- The characteristic-zero equivalence uses the unchanged quotient representative. -/
 @[simp] theorem pi1EquivC_mk [CharZero k] (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point)
     (pm : Bool) (s : Hgp E ℓ M pm) :
     pi1EquivC E ℓ M pm (QuotientGroup.mk s) = QuotientGroup.mk s :=
   GaloisPi1.equivOfSetEq_mk (isClosed_Hgp E ℓ M pm) (SgenC_of_charZero E ℓ M) s
 
+open scoped Classical in
 /-- The explicit map equals canonical equality transport, as in the original implementation. -/
 theorem pi1EquivC_eq_canonical [CharZero k] (ℓ : ℕ) (M : AddSubgroup E.toAffine.Point)
     (pm : Bool) :

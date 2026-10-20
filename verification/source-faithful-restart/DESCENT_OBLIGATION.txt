@@ -1,0 +1,119 @@
+DESCENT WITH THE PRESCRIBED IPL LINK: EXACT APPLICATION OBLIGATION
+2026-10-18
+
+Implemented general source definitions
+
+  SourceFunctorialDescent.lean formalizes the definition in the March
+  explanation, Section 3.9, pp.140-142:
+
+      original-data category C --U--> underlying-data category D
+                  |                                  |
+                 Phi                                Psi
+                  |                                  |
+                  +------------ output E ------------+
+
+      alpha : Phi ~= U followed by Psi, NATURALLY.
+
+  This is a general definition explicitly given by the source, not a
+  replacement arithmetic model. A Descent datum contains Psi and alpha.
+  The code does not assert that the actual IUT datum has been constructed.
+
+  Let retained : E -> T select the data actually glued to a fixed target B.
+  Retain an original link lambda_X : retained(Phi(X)) ~= B. The transported
+  link is computed, rather than chosen independently:
+
+      lambda_transported = retained(alpha_X)^(-1) ; lambda_X.
+
+  Lean proves
+
+      retained(alpha_X) ; lambda_transported = lambda_X,
+
+  and proves this construction is functorial. It also verifies compatibility
+  with every target automorphism, transport of gluing-preserving morphisms,
+  and the explicit relative automorphism when alpha is changed.
+
+What this closes
+
+  The purely categorical implication "a natural descent comparison supplies
+  a transport of the given gluing" is now checked. The fixed target is the
+  same object throughout. No scalar, trivial action, or replacement BPS is
+  used to obtain an arithmetic consequence.
+
+What this does NOT close
+
+  The actual algorithm specifies its own IPL link. The fact that we CAN
+  transport a link does not establish that the source's PRESCRIBED link
+  is the transported one.
+
+  Descent.prescribed_link_iff makes this obligation explicit. For a given
+  prescribed link lambda_IPL on the descended output, it proves:
+
+      retained(alpha_X) ; lambda_IPL = lambda_X
+          iff
+      lambda_IPL = lambda_transported.
+
+  In IUT the links are full poly-isomorphisms, so the application must be
+  formulated at the source's full orbit/class level, with coherent
+  representatives where appropriate. This individual-link criterion is
+  not permission to discard the full poly-isomorphism ambiguity.
+
+Actual application gates still open
+
+  G1. Supply the source's actual categories: BPS+0-column (glued on the
+      whole BPS), BPS+etHT (glued on the specified etale portion), and
+      multiradial output data, retaining all required structure and Ind1-3.
+
+  G2. Construct their actual forgetting functor U and the two reconstruction
+      functors Phi and Psi, and extract/prove the natural comparison alpha
+      from the exact upstream reconstruction statements. The user's
+      authorization allows genuine upstream theorems as inputs; it does
+      not provide missing Lean definitions of their domains or conclusions.
+
+  G3. Retain the original fixed q/Theta gluing. Identify the prescribed IPL
+      link with the transported link, modulo precisely the source's allowed
+      indeterminacies. The comparison must concern the whole glued data,
+      including the unit/Galois actions and localization maps.
+
+  G4. Carry those same data through the actual local structure-poly-morphism
+      categories, hull/normalized determinant and formal quotient, then
+      the synchronized log-Kummer shifts. Ind3 includes noninvertible
+      inclusions/surjections; it is not silently treated as a group action.
+
+  G5. Check the fixed q-side interpretation of the normalized numerical
+      output, including the claimed lower-ray membership in (xi-f).
+
+Other completed categorical components
+
+  SourceLocalGlobalCollections.lean implements precisely the general
+  collection category described in III Remark3.9.5(ix), cQ3, lc-gl1-3.
+  Local objects, one global object, localization isomorphisms, and the
+  compatibility equations are retained. Component isomorphisms require
+  the localization squares to produce a whole-collection isomorphism.
+  Forgetting local decoration keeps the global object and localization
+  isomorphisms literally unchanged. Faithfulness is proved IF the local
+  forgetting functors are faithful; this hypothesis is not asserted for
+  an unconstructed arithmetic instance. The actual local structure-poly-
+  morphism categories and their functors remain to be supplied.
+
+  SourceIPLPath.lean proves the exact diagram identity in SOURCE_DERIVATION.txt
+  and the full-poly-isomorphism composite. The coherent IPL path reduces to
+  c ; kl under the three source squares. The independently full path remains
+  the collection of ALL endpoint isomorphisms; no endpoint automorphisms
+  disappear. The arithmetic diagram and its compatibility with alpha are
+  still needed.
+
+Relation to the critical path
+
+  The general categorical part of [1]->[2] and part of the definition at [3]
+  now have checked implementations. No entire arithmetic arrow [1]->[2],
+  [2]->[3], [3]->[4], or [4]->[5] is marked closed by these results.
+  No new hypothesis equivalent to the final numerical inequality is
+  introduced. No Corollary3.12 or ABC theorem is claimed.
+
+Verification
+
+  Run python3 verification/source-faithful-restart/verify_critical_path.py.
+  critical-path-verification.json contains the completed source/axiom audit.
+  The script also checks that the source and upstream bindings underlying
+  the earlier 15-module verification have not changed. It does not rerun
+  that earlier build or perform a full IUT build.

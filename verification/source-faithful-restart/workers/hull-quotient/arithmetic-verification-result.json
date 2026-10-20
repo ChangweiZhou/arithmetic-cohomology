@@ -1,0 +1,144 @@
+{
+  "scope": "Actual finite nonarchimedean tensor determinants, selected native field/integer structure, relative determinant fractional ideal normalized by actual structure-sheaf determinant; no global marked cQ3 realization or Cor3.12",
+  "verified_at": "2026-10-18T19:17:30.040819+00:00",
+  "records": [
+    {
+      "module": "ActualTensorHullDeterminant",
+      "source_sha256": "da5d66324a980bcb65ece14d9588ca014817ca34d307dcfa7864846f845be458",
+      "returncode": 0,
+      "log": "verification/source-faithful-restart/workers/hull-quotient/ActualTensorHullDeterminant.log"
+    },
+    {
+      "module": "ActualTensorIntegralLattice",
+      "source_sha256": "b0490acbabd938ed01153ec3e2418a8ae7b77288884160417485e78cc59e9a05",
+      "returncode": 0,
+      "log": "verification/source-faithful-restart/workers/hull-quotient/ActualTensorIntegralLattice.log"
+    },
+    {
+      "module": "ActualSelectedFactorStructure",
+      "source_sha256": "21e8d8d70f676524b7301c3e43a9baa41b85e31bbf1098c746bb8a3137d0629e",
+      "returncode": 0,
+      "log": "verification/source-faithful-restart/workers/hull-quotient/ActualSelectedFactorStructure.log"
+    }
+  ],
+  "audit": {
+    "module": "ArithmeticCombinedAudit",
+    "source_sha256": "59a80ed0f4b0e9bddc6b0b73f20ed82852cf9b95ac6dbaa30236a3cee8312755",
+    "returncode": 0,
+    "log": "verification/source-faithful-restart/workers/hull-quotient/ArithmeticCombinedAudit.log"
+  },
+  "audited_declarations": 80,
+  "declarations": [
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.Packet",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.Order",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.integralLattice",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.coe_integralLattice",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.hullLattice",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.coe_hullLattice",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.determinantValues",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.determinantLattice",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.lineMul",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.lineMul_apply",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.determinantValues_map",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.determinantLattice_map",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.determinant_hull",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.determinantValues_changeBasis",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.integralLattice_fg",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.exists_nonzero_smul_mem_integral",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.integralLattice_spans",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.integralLattice_isLattice",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.IntegralBasisIndex",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.integralBasis",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.integralBasisExtension",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.integralBasisExtension_apply",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.integralBasisExtension_repr",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.integralBasisExtension_det",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.determinant_integral_basis",
+    "Iut.SourceFaithful.ActualTensorHullDeterminant.determinant_hull_integral_basis",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.SelectedField",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.Packet",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.selectedEmbedding",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.selectedAlgebra",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.selectedPadicAlgebra",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.selectedEmbedding_commutes",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.selectedScalarTower",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.selected_finite",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.relativeNorm",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.relativeNorm_eq_det",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.absoluteNorm_from_relative",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.selectedIntAlgebra",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.selectedIntScalarTower",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.SelectedIntegers",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.selectedIntegerMap",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.selectedIntegerEmbedding",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.selectedIntegerAlgebra",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeFieldTower",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeIntegralLattice",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.coe_nativeIntegralLattice",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeOrderAlgebra",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeOrderScalarTower",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeOrder_finite",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeOrderLinearEquiv",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeIntegralLattice_fg",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeIntegralLattice_spans",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeIntegralLattice_isLattice",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeHullLattice",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.coe_nativeHullLattice",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.selectedIntegers_fractionRing",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.selectedIntegers_dedekind",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeHullLattice_fg",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeDeterminantValues",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeDeterminantLattice",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeLineMul",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeDeterminantValues_map",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeDeterminantLattice_map",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.relativeDeterminant_hull",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeAlternating",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeExteriorDeterminant",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeDeterminantLattice_eq_range",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeDeterminantLattice_fg",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeDeterminantFractionalIdeal",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.nativeIntegralDeterminant_ne_bot",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.hullDeterminantIdeal",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.structureDeterminantIdeal",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.hullDeterminantIdeal_eq",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.structureDeterminantIdeal_ne_zero",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.normalizedDeterminantIdeal",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.normalizedDeterminantIdeal_eq",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.torsionIntegerUnit",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.torsionIntegerUnit_val",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.principalIdeal_torsion_twist",
+    "Iut.SourceFaithful.ActualSelectedFactorStructure.normalizedDeterminantIdeal_tensorPower"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_bindings": [
+    {
+      "path": "Iut/Concrete/LocalConstruct/Packet.lean",
+      "sha256": "192bedd1d56d25d49df5e410bac3e53f813a3b84e77c3c0174c4eb6fe5f47b1b"
+    },
+    {
+      "path": "Iut/Concrete/LocalConstruct/Integral.lean",
+      "sha256": "4d4565975ce446d1f15ac4893ff8535449011e0ec7728ea40a98b0d60a60bd6a"
+    },
+    {
+      "path": "Iut/Concrete/LocalConstruct/MaximalOrder.lean",
+      "sha256": "6c51bd03bf0128442343286c3da6b3d08116ea4d42f349d16cb93f862e451d3f"
+    },
+    {
+      "path": "Iut/Concrete/LocalConstruct/Hull.lean",
+      "sha256": "678faa28f66646f6efa3657a8b2ee0e6755477539a2b9e0c262e8e2f58f08b18"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "55d129c9260541912fa7262f2806a1747a6d41b70c300aaf6456fe09e061cc91"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+CURRENT ARITHMETIC UPDATE: see ARITHMETIC_DETERMINANT_STATE.txt, arithmetic-verification-result.json (80 declarations), and integration-verification-result.json (66 additional declarations). The historical first-pass inventory below predates those actual arithmetic constructions.
+
+WORKER 2 — HULL, NORMALIZED DETERMINANT, AND cQ3
+2026-10-18
+
+SOURCE AND SCOPE
+  IUT III Remark 3.9.5(i)-(vi), (vii)(Ob1)-(Ob7), (ix)(cQ3), pp127-142.
+  Essential Logical Structure, Stp4-Stp6, pp150-151.
+  FrdI Definitions1.1-1.3, especially pullback universal property1.2(ii).
+
+  The worker implements the literal general Frobenioid construction prescribed
+  by cQ3, not a replacement arithmetic model. It constructs no scalar cQ3
+  quotient, assumes no q-pilot containment, and proves no arithmetic Cor3.12.
+
+NEW CHECKED RESULTS
+  SourceFrobenioidStructurePoly.lean:
+    A local object has an ACTUAL Frobenioid presentation P:C->Elem(Phi), an
+    underlying object X, and the ENTIRE Aut(B)-orbit of a LINEAR arrow X->B.
+    Linear is precisely Frobenius degree1 (FrdI Definition1.2(i)). No chosen
+    representative is stored as extra structure. Compatibility by inclusion
+    under precomposition is proved equivalent to exact equality of composed
+    structure poly-morphisms, using orbit transitivity. Compatible arrows are
+    proved linear. The forgetful functor retains the actual underlying arrows
+    faithfully. In particular, Aut(B) is not collapsed to a singleton.
+
+  SourceFrobenioidPullbackActions.lean:
+    From the actual FrdI pullback universal property, constructs the unique lift
+    of COMPATIBLE base and target automorphisms. Constructs its inverse and
+    proves lifting respects composition/identity. The lift is an automorphism
+    in the structure-poly-morphism category. Its base automorphism is recovered
+    literally, proving faithful action of the base deck automorphisms. Literal
+    Frobenioid units (base-identity linear automorphisms) lift to units and act
+    faithfully when C is totally epimorphic, as it is for a Frobenioid. Unit
+    lifts commute with strict structure maps between pullback objects.
+
+    These faithfulness conclusions are DERIVED, not inserted as additional
+    faithful-action hypotheses. The particular local Galois groups and the
+    OF_v^(x mu) source groups still need identification through the ACTUAL IUT
+    arithmetic Frobenioids/pullback systems. No such identification is inferred
+    solely from the categorical results.
+
+  SourceFrobenioidFormalQuotient.lean:
+    Supplies exactly the two collection categories in cQ3(fQ1),(fQ2) and their
+    comparison. Local categories in(fQ1) are the above FULL-orbit categories;
+    (fQ2) uses the ordinary Frobenioids. Forgetting retains the SAME global
+    object and the ORIGINAL localization isomorphisms literally. Its faithful
+    map on automorphisms is proved. No ordinary set quotient or unmentioned
+    categorical universal quotient property is claimed for the source's pair.
+
+  SourceFrobenioidBasic.lean / SourceFrobenioidDefs.lean:
+    Exact ports of updated upstream Basic/Defs, with only the Defs import path
+    changed. These define source divisorial monoids, elementary Frobenioids,
+    Frobenius degree, pullbacks, literal units, and Frobenioid conditions. All
+    source provenance hashes are recorded in ported-source-bindings.json.
+    These 682 ported lines are not counted as new results in the audit count.
+
+VERIFICATION
+  python3 verification/source-faithful-restart/workers/hull-quotient/verify.py
+  All five modules compile. The audit checks48 new explicitly named
+  declarations; only propext, Classical.choice, Quot.sound occur.
+  No custom axioms, proof placeholders, opaque unproved declarations, or
+  exploration imports. Evidence: verification-result.json, CombinedAudit.log.
+  The scope is this bounded construction audit, not a full upstream lake build.
+
+EXISTING ACTUAL ARITHMETIC HULL RESULT — INVENTORY CORRECTION
+  The primary checkout already has Iut/Concrete/LocalConstruct/Hull.lean:
+    LocalConstruct.exists_leastHull_finite
+  This is actual nonarchimedean tensor-packet least-hull existence for number
+  fields, not merely the HullSystem interface. It uses spectral residue fields,
+  discreteness, and positive actual Haar measure to ensure nonzero projections.
+  The independent shifts/SHE worker now checks actual maximal-order-unit
+  absorption of such hulls and its compatibility with tensor automorphisms.
+  Thus it would be incorrect to say that no genuine local hull exists in code.
+
+  This worker's new48-declaration audit does not independently recompile that
+  existing arithmetic hull theorem; the shifts/SHE worker supplies its own
+  arithmetic audit. The actual hull theorem is not counted as new here.
+
+FIRST REMAINING ACTUAL ARITHMETIC OBLIGATION
+  Construct the prescribed determinant object B_v from the ACTUAL hull under
+  the chosen alpha holomorphic structure, as in Ob3:
+    1. use the source's exact weights (Remark3.1.1(ii)-(iv));
+    2. take the corresponding tensor powers of determinant lines;
+    3. tensor by the INVERSE weighted determinant of the actual structure sheaf;
+    4. retain M and all tensor-power-root twists (Ob3-2, Ob4-2/3);
+    5. realize these as local Frobenioid objects and one GLOBAL realified object,
+       with the actual localization isomorphisms and original prime/place map;
+    6. identify the pullback deck/unit action systems with the prescribed
+       local Galois/unit portions of the genuine BPS.
+
+  The source permits a global exact-volume hull-approximant Xi, using the
+  archimedean factor (iv)(Xi2). It does NOT assert local Xi(P) is always
+  nonempty. No such invalid local nonemptiness assumption was introduced.
+
+WHAT THIS MEANS FOR THE CRITICAL PATH
+  The construction and action mechanism of cQ3 is no longer merely an
+  anonymous decorated-collection interface: its local category and pullback
+  action mechanism have literal source definitions and checked proofs.
+
+  Given the actual normalized determinant/local-global Frobenioid data, these
+  modules supply cQ3's general category pair and retain their actions/gluing.
+  They do NOT produce those arithmetic data or prove that descent reaches
+  them in agreement with the prescribed IPL link. No entire arithmetic arrow
+  [2]->[3] is marked closed. No fixed q-volume membership is proved or assumed.
+  No mathematical contradiction in the source has been established.

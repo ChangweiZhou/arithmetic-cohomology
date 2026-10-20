@@ -1,0 +1,10 @@
+import ActualTateQuotientKernels
+
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.root_zpow_sq
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.negative_unit_sq
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.negativeClass
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.negative_unit_ne_one
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.negativeClass_ne_one
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.negativeClass_sq
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.covering_eq_one_iff
+#print axioms Iut.SourceFaithful.ActualTateQuotientMaps.covering_fibre

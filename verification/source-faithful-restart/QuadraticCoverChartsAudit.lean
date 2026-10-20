@@ -1,0 +1,30 @@
+import QuadraticCoverCharts
+
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.hom_ext_of_unit_s
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.hom_ext_of_unit_t
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.chart
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.chart_root_sq
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.chart_root_unit
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.chartRootUnit
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.chartRootUnit_val
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.toChart
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.toChart_s
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.AwayF
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.AwayG
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.away_s_unit
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.away_t_unit
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.awayToChart
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.awayToChart_map
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.chartToAway
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.chartToAway_root
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.equivAwayF
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.awayF_etale
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.toChartG
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.toChartG_t
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.awayGToChart
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.awayGToChart_map
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.chartGToAway
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.chartGToAway_root
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.equivAwayG
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.awayG_etale
+#print axioms Iut.SourceFaithful.UnramifiedQuadraticCover.etale

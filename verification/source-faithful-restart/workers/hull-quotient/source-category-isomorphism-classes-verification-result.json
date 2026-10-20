@@ -1,0 +1,46 @@
+{
+  "module": "SourceCategoryIsomorphismClasses",
+  "source_sha256": "a62fb15ca65ec42351ed5dfe3f28b8d806b15563959a11d8295d37ba420c1e16",
+  "returncode": 0,
+  "log": "verification/source-faithful-restart/workers/hull-quotient/SourceCategoryIsomorphismClasses.log",
+  "scope": "Literal IUT I section0 natural-iso classes of ALL category equivalences, composition/inversion well defined and exact coarsified isomorphism groupoid. Used on actual arithmetic connected Galois/tempered categories; not yet the arithmetic Ind1 image reconstruction.",
+  "verified_at": "2026-10-18T20:54:43.724537+00:00",
+  "audited_declarations": 16,
+  "declarations": [
+    "Iut.SourceFaithful.SourceCategoryIsomorphismClasses.equivalenceSetoid",
+    "Iut.SourceFaithful.SourceCategoryIsomorphismClasses.IsoClass",
+    "Iut.SourceFaithful.SourceCategoryIsomorphismClasses.ofEquivalence",
+    "Iut.SourceFaithful.SourceCategoryIsomorphismClasses.ofEquivalence_eq_iff",
+    "Iut.SourceFaithful.SourceCategoryIsomorphismClasses.compose",
+    "Iut.SourceFaithful.SourceCategoryIsomorphismClasses.compose_ofEquivalence",
+    "Iut.SourceFaithful.SourceCategoryIsomorphismClasses.identity",
+    "Iut.SourceFaithful.SourceCategoryIsomorphismClasses.identity_compose",
+    "Iut.SourceFaithful.SourceCategoryIsomorphismClasses.compose_identity",
+    "Iut.SourceFaithful.SourceCategoryIsomorphismClasses.compose_assoc",
+    "Iut.SourceFaithful.SourceCategoryIsomorphismClasses.inverseNatIso",
+    "Iut.SourceFaithful.SourceCategoryIsomorphismClasses.inverse",
+    "Iut.SourceFaithful.SourceCategoryIsomorphismClasses.inverse_compose",
+    "Iut.SourceFaithful.SourceCategoryIsomorphismClasses.compose_inverse",
+    "Iut.SourceFaithful.SourceCategoryIsomorphismClasses.Object",
+    "Iut.SourceFaithful.SourceCategoryIsomorphismClasses.objectGroupoid"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_bindings": [
+    {
+      "path": "verification/source-faithful-restart/workers/shifts-she/ActualTautologicalLogFrobenioid.lean",
+      "sha256": "ad290dd57992f3b5c71fd4b25f093e8951e84313a70bbca92e3e1247888c02a7"
+    },
+    {
+      "path": "verification/source-faithful-restart/ActualLocalUnitSystem.lean",
+      "sha256": "b264eace4fe7c49e52b3f4cb2803f6a228fb349f762d7d58bcfa9abced108eb7"
+    },
+    {
+      "path": "verification/source-faithful-restart/ActualGaloisUnits.lean",
+      "sha256": "d7e94037018cb5a927b08bd275f67a3c704e9b07d6e9322464c2a8890a593b66"
+    }
+  ]
+}

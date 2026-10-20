@@ -1,0 +1,38 @@
+ACTUAL AFFINE-SCHEME FIBER PATH — BOUNDED VERIFIED RESULT
+
+Checked UTC: 2026-10-19T15:31:57.073821+00:00
+Final affine target synchronous inner Lean0; complete10 named audits standard3 only.
+Required standard Point closure: exactly20 previously missing Pi1 modules, each sequential
+synchronous inner Lean0, all source hashes unchanged; no dependency source edits/ports.
+No full/default lake build and no concurrent compiler. Slot released; no owned Lean/LSP.
+
+Checked actual construction:
+  Forward affineSpec : (CommAlgCat.FiniteEtale R)^op -> FiniteEtale(Spec R),
+  literal Spec.map on actual algebras and their actual scalar maps.
+  Actual AlgHom_R(B,T) <-> Hom_over_SpecR(SpecT,SpecB), using Spec full faithfulness.
+  Actual algebra-fiber/scheme-fiber natural isomorphism via fiberObjEquivHom.
+  Apply already-proved ordinary two-fiber theorem to SAME actual connected SpecR,
+  then restrict along forward Spec, with no full affine equivalence required.
+
+Public theorem:
+  ActualOriginalThetaAffineSchemePath.nonempty_typeFiberIso R T U
+  R,T,U:Typeu; CommRingR; FieldT/U; actual AlgebraR T/U; IsSepClosedT/U;
+  ConnectedSpace(SpecR). Conclusion Nonempty(fiberR T⋙incl ≅ fiberR U⋙incl).
+  No beta/path, finite-constant marking, hconstants/hsquare, theta class, source bound
+  or opaque existence oracle is a premise.
+
+Boundary:
+  Actual original geometric Rbar must be proved connected, and actual endpoint scalar
+  structures/ULift maps identified, before this constructs the original beta.
+  Canonical S/A source existence and joint eta/theta evaluation are not asserted.
+  Whole IUT all-log/horizontal compatibility, E1/E2, Cor3.12 and ABC remain open.
+
+Evidence:
+  Certificate original-theta-affine-scheme-path-verification-result.json
+  Certificate SHA256 df436cc95cc55f6fbb3412e5699a2f346767732653db9768dc316ac7ea8c6b73
+  Source a0e51470c8d587793619e8ceef3d215be9afa13532e84243fc3ace3b5b53f8ff
+  Olean 739efed414be2720c12747c5ba1b26e26e314469f24309f434ba19deb2d1f1f0
+  Log db6e4795efdd1a8c042ac894d9562f859b5483e86e213555dbc0fb005231246a
+  Dependency record tmp/point-dependency-build-result.json SHA256 ca6ad47aca0870e68092734c54263644d09da4328b5bdbd546bb83fd3fa5eace
+  Scope inventory tmp/affine-scheme-path-dependency-scope.json
+  Failed source/log checkpoints retained; no failed artifact was accepted.

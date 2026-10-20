@@ -1,0 +1,303 @@
+{
+  "targets": [
+    "ActualOriginalThetaConstantCoverComparison",
+    "ActualOriginalThetaConstantCoverApplication"
+  ],
+  "ancestor_source_count": 197,
+  "affected_compile_count": 26,
+  "new_first_module": "Iut.Anabelian.Genuine.QuotientTransport",
+  "primary_affected_order": [
+    "Iut.Anabelian.Genuine.Theory",
+    "Iut.Anabelian.Tempered",
+    "Iut.Anabelian.GenuineEtale"
+  ],
+  "worker_affected_order": [
+    "ActualHolomorphicPrimeStrip",
+    "ActualThetaKummerSourceTypes",
+    "ActualOriginalThetaQEvaluationPoints",
+    "ActualOriginalThetaResidueLocal",
+    "ActualThetaSectionExtension",
+    "ActualNativeKummerTwist",
+    "ActualOriginalThetaResidueFibres",
+    "ActualOriginalThetaResiduePaths",
+    "ActualOriginalThetaConstantCoverFibres",
+    "ActualOriginalThetaConstantCoverPath",
+    "ActualOriginalThetaConstantCoverComparison",
+    "ActualThetaDeckAction",
+    "ActualThetaOuterEnvironment",
+    "ActualThetaGeometricQuotient",
+    "ActualThetaCyclotomicScale",
+    "ActualThetaCoverEta",
+    "ActualEtThJointSourceInterface",
+    "ActualThetaRelativeRestriction",
+    "ActualOriginalThetaQEvaluationAnalytic",
+    "ActualThetaNativeEvaluationBinding",
+    "ActualOriginalThetaSourceArithmetic",
+    "ActualOriginalThetaConstantCoverApplication"
+  ],
+  "ordered_sources": [
+    {
+      "module": "Iut.Anabelian.Genuine.Theory",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Anabelian/Genuine/Theory.lean",
+      "source_sha256": "166c79110e459a55a539cedd37349e65794461b818e4a145242fc023731b9266",
+      "imports": [
+        "Iut.Anabelian.Genuine.Cover"
+      ],
+      "pre_repair_source_sha256": "c35fd84c2ca96d4592442f14dcff75e17d81d04095c9737d810d452b9e4a1d19"
+    },
+    {
+      "module": "Iut.Anabelian.Tempered",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Anabelian/Tempered.lean",
+      "source_sha256": "ba2ae7ecc6bd1f33196bcaf7cdf6181f21844406bacfcfaee39480f903e42f1e",
+      "imports": [
+        "Iut.Anabelian.Geometry",
+        "Iut.Anabelian.Genuine.Orbifold",
+        "Iut.Anabelian.Genuine.Theory",
+        "TemperedFundamentalGroups"
+      ],
+      "pre_repair_source_sha256": "ba2ae7ecc6bd1f33196bcaf7cdf6181f21844406bacfcfaee39480f903e42f1e"
+    },
+    {
+      "module": "Iut.Anabelian.GenuineEtale",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Anabelian/GenuineEtale.lean",
+      "source_sha256": "09b4c76f7849c404ea336344e1637973d70474f2d3f88fc6a1e0064faaa51fce",
+      "imports": [
+        "Iut.Anabelian.Tempered",
+        "Iut.Anabelian.Genuine.Punctured"
+      ],
+      "pre_repair_source_sha256": "09b4c76f7849c404ea336344e1637973d70474f2d3f88fc6a1e0064faaa51fce"
+    },
+    {
+      "module": "ActualHolomorphicPrimeStrip",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualHolomorphicPrimeStrip.lean",
+      "source_sha256": "6c25095594f25eff6bde96db19066c3de2f1dc735b9c5d05aff4036664b9f13a",
+      "imports": [
+        "Iut.Anabelian.GenuineEtale",
+        "SourceCategoryIsomorphismClasses",
+        "SourceFrobenioidOrbitBase",
+        "Mathlib.CategoryTheory.ObjectProperty.FullSubcategory"
+      ],
+      "pre_repair_source_sha256": "6c25095594f25eff6bde96db19066c3de2f1dc735b9c5d05aff4036664b9f13a"
+    },
+    {
+      "module": "ActualThetaKummerSourceTypes",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualThetaKummerSourceTypes.lean",
+      "source_sha256": "cda72fb4249069b0b7175b82178c3d79c0e7dbe5517952fdb79cf96084d7fc80",
+      "imports": [
+        "ActualHolomorphicPrimeStrip",
+        "ActualNonarchPrimeStrip",
+        "Mathlib.GroupTheory.QuotientGroup.Basic",
+        "Mathlib.GroupTheory.FreeGroup.IsFreeGroup",
+        "Mathlib.RingTheory.RootsOfUnity.Basic",
+        "Mathlib.Topology.Algebra.GroupWithZero"
+      ],
+      "pre_repair_source_sha256": "cda72fb4249069b0b7175b82178c3d79c0e7dbe5517952fdb79cf96084d7fc80"
+    },
+    {
+      "module": "ActualOriginalThetaQEvaluationPoints",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaQEvaluationPoints.lean",
+      "source_sha256": "ad2b27efc8f15066acd6dffa6f30a8632823b9975174f6fddbc9607b08bdeea8",
+      "imports": [
+        "ActualThetaKummerSourceTypes",
+        "ActualOriginalQDeterminantLocalization",
+        "Iut.Cor312.ThetaData.TateFamilyGalois",
+        "Iut.Anabelian.TateTorsion"
+      ],
+      "pre_repair_source_sha256": "ad2b27efc8f15066acd6dffa6f30a8632823b9975174f6fddbc9607b08bdeea8"
+    },
+    {
+      "module": "ActualOriginalThetaResidueLocal",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaResidueLocal.lean",
+      "source_sha256": "fb71bf743a90c232db90ffb4d996193f2ea9357e3173cab2e283f946a21a191b",
+      "imports": [
+        "ActualOriginalThetaQEvaluationPoints",
+        "ActualThetaKummerSourceTypes",
+        "Iut.Anabelian.Genuine.Homs"
+      ],
+      "pre_repair_source_sha256": "fb71bf743a90c232db90ffb4d996193f2ea9357e3173cab2e283f946a21a191b"
+    },
+    {
+      "module": "ActualThetaSectionExtension",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualThetaSectionExtension.lean",
+      "source_sha256": "a381080738f50af39c7e24a767a5f6fed61af7939154b5a4a0c2514aebe1ab83",
+      "imports": [
+        "ActualThetaKummerSourceTypes",
+        "Mathlib.GroupTheory.SemidirectProduct"
+      ],
+      "pre_repair_source_sha256": "a381080738f50af39c7e24a767a5f6fed61af7939154b5a4a0c2514aebe1ab83"
+    },
+    {
+      "module": "ActualNativeKummerTwist",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualNativeKummerTwist.lean",
+      "source_sha256": "16fe94df73b590b57ae828de299b4ca3869626314a9fa0720d33efda5da34d8f",
+      "imports": [
+        "ActualThetaSectionExtension",
+        "Mathlib.Topology.LocallyConstant.Basic"
+      ],
+      "pre_repair_source_sha256": "16fe94df73b590b57ae828de299b4ca3869626314a9fa0720d33efda5da34d8f"
+    },
+    {
+      "module": "ActualOriginalThetaResidueFibres",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaResidueFibres.lean",
+      "source_sha256": "5f95dc3e53b628a039677ac74816722380ecdeb9b83348c668a84349f5bc1346",
+      "imports": [
+        "ActualOriginalThetaResidueLocal",
+        "ActualNativeKummerTwist",
+        "Pi1.Orbifold.GaloisAction"
+      ],
+      "pre_repair_source_sha256": "5f95dc3e53b628a039677ac74816722380ecdeb9b83348c668a84349f5bc1346"
+    },
+    {
+      "module": "ActualOriginalThetaResiduePaths",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaResiduePaths.lean",
+      "source_sha256": "4b07f63e6b4bd0f312e32beefb98ed0596070a99a0b3268b9208f7de2c9a7682",
+      "imports": [
+        "ActualOriginalThetaResidueFibres",
+        "Mathlib.CategoryTheory.Conj"
+      ],
+      "pre_repair_source_sha256": "4b07f63e6b4bd0f312e32beefb98ed0596070a99a0b3268b9208f7de2c9a7682"
+    },
+    {
+      "module": "ActualOriginalThetaConstantCoverFibres",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaConstantCoverFibres.lean",
+      "source_sha256": "99d2df323972bf8c9ea52a7ffcce49e489f412575b957f0173c6c545af1b804e",
+      "imports": [
+        "ActualOriginalThetaResiduePaths",
+        "Pi1.Orbifold.EtaleOfAlgebra",
+        "Mathlib.RingTheory.Etale.Field"
+      ],
+      "pre_repair_source_sha256": "99d2df323972bf8c9ea52a7ffcce49e489f412575b957f0173c6c545af1b804e"
+    },
+    {
+      "module": "ActualOriginalThetaConstantCoverPath",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaConstantCoverPath.lean",
+      "source_sha256": "63887f88a0adfac5475aa1264d0bade4073625e0f217227b3e94b571c4640342",
+      "imports": [
+        "ActualOriginalThetaConstantCoverFibres"
+      ],
+      "pre_repair_source_sha256": "63887f88a0adfac5475aa1264d0bade4073625e0f217227b3e94b571c4640342"
+    },
+    {
+      "module": "ActualOriginalThetaConstantCoverComparison",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaConstantCoverComparison.lean",
+      "source_sha256": "e5a01b0f2995486cd6e065fa033636c5027dc2cd198aecbd1de9cb1d78c5977c",
+      "imports": [
+        "ActualOriginalThetaConstantCoverPath"
+      ],
+      "pre_repair_source_sha256": "85e7caed073419aef6cb9f3822cb2f007edf4a8c176348bdaa1358cbd7eacaed"
+    },
+    {
+      "module": "ActualThetaDeckAction",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualThetaDeckAction.lean",
+      "source_sha256": "7958a7c20189d1ad76c1757fd31df8fef53776fd790b76cf9b7551bad1dac3ea",
+      "imports": [
+        "ActualNativeKummerTwist"
+      ],
+      "pre_repair_source_sha256": "7958a7c20189d1ad76c1757fd31df8fef53776fd790b76cf9b7551bad1dac3ea"
+    },
+    {
+      "module": "ActualThetaOuterEnvironment",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualThetaOuterEnvironment.lean",
+      "source_sha256": "7ca9707df32ef3f22377d7381dfcba049d880c2ad76605a1fed0cc56f492e28a",
+      "imports": [
+        "ActualThetaDeckAction"
+      ],
+      "pre_repair_source_sha256": "7ca9707df32ef3f22377d7381dfcba049d880c2ad76605a1fed0cc56f492e28a"
+    },
+    {
+      "module": "ActualThetaGeometricQuotient",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualThetaGeometricQuotient.lean",
+      "source_sha256": "a57f9f3c439304d99359de44db1e878878c8f87e094edf3fbfbb32abc9282d1d",
+      "imports": [
+        "ActualThetaKummerSourceTypes",
+        "Mathlib.Topology.Algebra.Group.TopologicalAbelianization"
+      ],
+      "pre_repair_source_sha256": "a57f9f3c439304d99359de44db1e878878c8f87e094edf3fbfbb32abc9282d1d"
+    },
+    {
+      "module": "ActualThetaCyclotomicScale",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualThetaCyclotomicScale.lean",
+      "source_sha256": "8a85d258c6002953268af80fd1cbdf37ff5e25f4628c8623f63a1af4a4dc5b10",
+      "imports": [
+        "ActualThetaGeometricQuotient"
+      ],
+      "pre_repair_source_sha256": "8a85d258c6002953268af80fd1cbdf37ff5e25f4628c8623f63a1af4a4dc5b10"
+    },
+    {
+      "module": "ActualThetaCoverEta",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualThetaCoverEta.lean",
+      "source_sha256": "a58ea0ebbae22b32ba2ccf802ce0cc9183bb36bdafba4cf0050d5199f0e6d386",
+      "imports": [
+        "ActualThetaOuterEnvironment",
+        "ActualThetaCyclotomicScale"
+      ],
+      "pre_repair_source_sha256": "a58ea0ebbae22b32ba2ccf802ce0cc9183bb36bdafba4cf0050d5199f0e6d386"
+    },
+    {
+      "module": "ActualEtThJointSourceInterface",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualEtThJointSourceInterface.lean",
+      "source_sha256": "f17a77c4bc95d4ce9a36f7d640892390520ce99ce60784619f9a7c9420736db6",
+      "imports": [
+        "ActualThetaCoverEta"
+      ],
+      "pre_repair_source_sha256": "f17a77c4bc95d4ce9a36f7d640892390520ce99ce60784619f9a7c9420736db6"
+    },
+    {
+      "module": "ActualThetaRelativeRestriction",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualThetaRelativeRestriction.lean",
+      "source_sha256": "1e39392be27b15ed82745bb449715c3af9611b479c90b36f62106fd1f05bdf4a",
+      "imports": [
+        "ActualThetaCoverEta"
+      ],
+      "pre_repair_source_sha256": "1e39392be27b15ed82745bb449715c3af9611b479c90b36f62106fd1f05bdf4a"
+    },
+    {
+      "module": "ActualOriginalThetaQEvaluationAnalytic",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaQEvaluationAnalytic.lean",
+      "source_sha256": "53d38ad6e0b2a2b89cd8b2c25f63b783f1ce25612a30f5be6d34f4dda925e4c0",
+      "imports": [
+        "ActualOriginalThetaQEvaluationPoints",
+        "TateCurvesTheta.Theta.Inversion"
+      ],
+      "pre_repair_source_sha256": "53d38ad6e0b2a2b89cd8b2c25f63b783f1ce25612a30f5be6d34f4dda925e4c0"
+    },
+    {
+      "module": "ActualThetaNativeEvaluationBinding",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualThetaNativeEvaluationBinding.lean",
+      "source_sha256": "359b8317e5fc8e3d39a936919a40d7f8622b48a962ec1c73ed239d92cd18a9bd",
+      "imports": [
+        "ActualEtThJointSourceInterface",
+        "ActualThetaRelativeRestriction",
+        "ActualOriginalThetaResiduePaths",
+        "ActualOriginalThetaQEvaluationAnalytic"
+      ],
+      "pre_repair_source_sha256": "359b8317e5fc8e3d39a936919a40d7f8622b48a962ec1c73ed239d92cd18a9bd"
+    },
+    {
+      "module": "ActualOriginalThetaSourceArithmetic",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/ActualOriginalThetaSourceArithmetic.lean",
+      "source_sha256": "3e60ba710817ce9de09b7223080bf34a35dee8071208e45a7469924f73011e47",
+      "imports": [
+        "ActualThetaNativeEvaluationBinding"
+      ],
+      "pre_repair_source_sha256": "3e60ba710817ce9de09b7223080bf34a35dee8071208e45a7469924f73011e47"
+    },
+    {
+      "module": "ActualOriginalThetaConstantCoverApplication",
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualOriginalThetaConstantCoverApplication.lean",
+      "source_sha256": "cca61bc8dcc01b71df725dba6c25f375d47b92e1deeb8615be4095e5983eed06",
+      "imports": [
+        "ActualOriginalThetaConstantCoverComparison",
+        "ActualOriginalThetaSourceArithmetic",
+        "Mathlib.Algebra.Field.ULift",
+        "Mathlib.Algebra.Module.ULift"
+      ],
+      "pre_repair_source_sha256": "81b450614a04c959b69bdf811562776737fbdbab9a0585e5591e2ec9047c7065"
+    }
+  ],
+  "coherence": "New generic source must compile first; then ordered affected ancestors only. Each existing target .olean must be fresh against new dependencies. No overlay or old dependent body mixed. Old certificates remain old-body evidence.",
+  "source_patch_installed_at": "2026-10-19T14:16:37.327806+00:00",
+  "production_Theory_after_sha256": "166c79110e459a55a539cedd37349e65794461b818e4a145242fc023731b9266",
+  "new_generic_source_sha256": "4aff17f55e76c65ab9856ff2fb0830bc454062927fbff3ced20eb7b2b013e3dc",
+  "backup_directory": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/tmp/source-repair-preinstall-20261019T141637Z"
+}

@@ -1,0 +1,186 @@
+SYNCHRONIZED SHIFTS, SHE, AND THE NATIVE q-SIDE INTERPRETATION
+Worker assessment, 2026-10-18
+
+This is a conditional source reconstruction, separate from the Lean result
+in ActualHolomorphicUnitAbsorption.lean. It takes the exact genuine upstream
+results as authorized inputs. It does not assume III Remark3.9.5(ix)'s
+simultaneous-intertwining conclusion or the fixed q-volume membership.
+
+1. The original gluing stays fixed
+
+  Fix the original q-pilot at (1,0), the original Theta-pilot at (0,0),
+  and the Theta-link between their whole prime-strips. March2024 Stp7--8,
+  pp151--156, especially FxGl/NoCmpIss/Englf on pp155--156, says that this
+  ONE glued pair is enlarged on its Theta side. It is not replaced by two
+  independent abstract prime-strip maps. None of the argument below asks
+  for equality between two arbitrarily chosen maps.
+
+2. Which shift is actually needed
+
+  Hull/determinant output computed from input at (1,m) initially has the
+  holomorphic structure at (1,m+1): III Ob8, pp137--138; March Stp7 p151.
+  Keep refined labels (1,m)in, out(1,m+1), and out(1,m)in. The input and
+  output refinements must NOT be forgotten during Stp1--6. The family of
+  diagonal algorithms is indexed by ALL m in Z, not by m>=0 or a chosen
+  finite range. March p152 describes translation on the entire refined
+  family, rather than identifying two point-level ring structures.
+
+3. Exact native q-side volume compatibility is upstream, not a new guess
+
+  III Remark3.9.4(iii), pp122--124, applies the accepted local logarithm/Haar
+  theorem to a compact ample subset S of O_k^x on which log is injective.
+  This produces realified semisimplification isomorphisms
+
+      Rss(k) <- Rss(O_k^x) <- Rss(S)
+             -> Rss(log S) -> Rss(log O_k^x) -> Rss(k)
+
+  compatible with actual measures. Their composite does not depend on S.
+  This is not a pointwise bijection between arbitrary regions and their
+  logarithmic images. In particular, it must not be formalized as such a
+  bijection or as preservation of the measure of every log-image.
+
+  Remark3.9.4(iv), p124, includes the ACTUAL submonoid
+
+      O_k^x times q^N subset k.
+
+  The q^N portion does not interfere with the vertical log-Kummer chain,
+  except for roots of unity, which do not change the numerical output.
+  The native q-monoid embedding
+
+      N -> Rss(k) -> R union {-infinity}
+
+  sends 1 to -log(q) = -ord_v(q) * log(p_v). Thus it is the original native
+  q-generator's numerical interpretation which is retained. There is no
+  permission to multiply it by an independently chosen scaling factor.
+
+  NOTATION: the q in this source display is UNDERLINED q_v, the selected
+  2*l-th root of the ordinary Tate parameter q_v (I Example3.2(iv), also
+  restated in the introduction of II). It must not be replaced by unrooted
+  Tate q_v without the corresponding 2*l normalization. III2.4.2(ii) also
+  includes [(F_mod)_v:Q_{v_Q}] in its local weight r_v, before the specified
+  global weighting r'_v. The display above is local, not the global pilot
+  degree without those weights.
+
+  Remark3.9.4(v), pp124--125, extends this to actual finite tensor packets:
+  finite extension degrees d_alpha and d_A enter as the corresponding
+  tensor powers before the prescribed normalization. Remark3.9.4(vi),
+  pp125--126, gives the separate radial/angular archimedean construction.
+  The latter is not supplied by the Lean module in this worker directory.
+
+  Proposition3.9(iv) and the FINAL paragraph of Theorem3.11(ii), p156,
+  explicitly supply precise vertical log-volume compatibility. The same
+  theorem distinguishes this equality from Ind3, which is a nonarchimedean
+  inclusion / archimedean surjection at the level of tensor-packet regions.
+
+  Therefore, under the accepted upstream results, native q-side numerical
+  invariance along the vertical chain is CONDITIONALLY ACCOUNTED FOR at
+  the paper level. It should not remain listed as an independent unknown
+  scalar equality. It does not yet put the q-value in the Theta output set.
+
+4. Why mod and MOD cannot be interchanged
+
+  III Theorem3.11(ii), p156, asserts vertical compatibility for the global
+  MOD Frobenioids and explicitly denies the analogous exact compatibility
+  for the mod Frobenioids. The mod construction depends on the local
+  integral monoids; see III Remark3.10.1(i), pp149--150.
+
+  The native 1-column interpretation in Remark3.12.2(v), pp194--195, does
+  not fix this by declaring mod vertically invariant. Instead:
+
+    (a) use the actual ring structure at the chosen coordinate;
+    (b) absorb O_v^x local-trivialization changes by holomorphic hulls;
+    (c) pass through the realified semisimplification / normalized volume
+        to absorb the choice of logarithmic conjugate ring structure.
+
+  This yields precise q-side equalities. In the Theta-side mono-analytic
+  construction Ind3 gives upper bounds. Conflating those two treatments
+  would assume precisely what has to be checked.
+
+5. Actual arithmetic substep proved by this worker
+
+  ActualHolomorphicUnitAbsorption.lean works on the ACTUAL native tensor
+  packet T = tensor_{Q_p,j} K_{c(j)} and its actual maximal order
+  I = integralClosure Z_p T, using the existing construction and topology.
+
+  It proves, with all units u of I and every hull a I:
+
+      u I = I;
+      u (a I) = a I;
+      Saturation_{I^x}(U) subset a I iff U subset a I.
+
+  Thus the least containing hull of an admissible U, furnished by the
+  genuine exists_leastHull_finite theorem, is also the least containing
+  hull of its complete native-unit saturation. Its actual normalized Haar
+  component log-volume is unchanged. Genuine norm-one units of each actual
+  completion K_v are embedded in I^x, so the result applies to the source's
+  local factor-unit ambiguity, not just formally named coefficients.
+
+  This discharges the nonarchimedean local O_v^x absorption in 4(b).
+  It does not assert absorption of arbitrary Ism maps or all Ind1--3 as
+  maximal-order units. Those are different ambiguities.
+
+  The unitTransport/image_unitSaturation declarations additionally check
+  covariance of the ENTIRE unit-saturated region under actual Q_p-algebra
+  automorphisms of the packet. Such an automorphism restricts to its actual
+  integral closure and transports that closure's actual units. Thus the
+  absorption statement remains compatible with Galois-induced algebra
+  automorphisms rather than silently discarding their actions. This does
+  not construct a missing source group-theoretic reconstruction theorem.
+
+  FURTHER ACTUAL CONSTRUCTION: ActualNativeQMonoid.lean now constructs
+  O_Omega^x times q^N as an actual submonoid, retaining all units and the
+  genuine Galois cocycle. Under q^M=Q in the fixed base field (M=2*l in
+  the source), the cocycle is M-torsion and the actual q class in the
+  full field-unit mu quotient is fixed. ActualQMarkingDiagram.lean embeds
+  actual finite-stage mu quotients in this ambient quotient, verifies the
+  square for EVERY Galois lift of every field embedding, and constructs
+  an actual finite marked root stage by adjoining a chosen actual root.
+  Thus the native LOCAL q marking is coherently realized before taking
+  volume. NATIVE_Q_MARKING_RESULT.txt records the exact checked scope.
+  These Galois operations are not log-links, and the global Frobenioid
+  pilot with all localization data is still a separate construction.
+
+6. What is still needed for the whole [3]->[4] arrow
+
+  cQ4, III p142, describes compatibility with local Galois groups and the
+  etale-like units as tautological from the log-Kummer correspondence.
+  Replacing etale-like units by Frobenius-like units requires retaining
+  arbitrary log iterates as formal quotient indeterminacies. March Stp7
+  p153 then uses exact log-volume compatibility on the diagonally
+  symmetrized family. Stp8 p154 invokes translation symmetries compatible
+  with BOTH diagonal algorithms AND the log-Kummer arrows to synchronize
+  the monodromy indeterminacies.
+
+  To turn that into a checked application, the cQ3 output must first exist
+  as the actual decorated local-global diagram, with the original Theta
+  gluing, Galois/unit actions, localizations, tensor-power normalization and
+  refined labels still attached. One must then construct its relabelled
+  all-integer family and show that the prescribed allowed ambiguities and
+  log-Kummer arrows are transported together. This is an obligation on the
+  WHOLE construction. Volume invariance by itself does not construct it.
+
+  Conditional on such an actual shift-coherent cQ3 diagram, the numerical
+  vertical identification uses the accepted upstream theorem in section3;
+  it does not require a further conjectural numerical lemma. The current
+  checked code does not yet instantiate this whole diagram, so the full
+  [3]->[4] arrow remains open as a checked arithmetic application.
+
+  The April report p10 realizes this as specialization of the SAME HDD
+  construction along q-pilot+etHT -> BPS+etHT. Its fourth triangle is not a
+  request to invent an independent new map of abstract prime-strips. The
+  exact construction gate therefore depends on workers1--2 supplying the
+  actual retained-gluing descent and hull/determinant diagram. This worker
+  found no independent numerical obstruction at the shift stage.
+
+  In particular, do NOT assume that the fixed q-pilot is an output of the
+  Theta algorithm and call that assumption SHE. That membership is the next
+  worker's separate endpoint obligation. Neither a common real codomain
+  nor the unit-absorption theorem in section5 supplies it.
+
+Verification boundary
+
+  Source-reading conclusions in sections1--4 and6 are conditional paper
+  analysis, not kernel-checked theorems about the full IUT objects. The new
+  Lean module verifies the actual nonarchimedean local arithmetic substep
+  of section5 only. Its own source, compilation and axiom audit are saved
+  alongside this report. No Corollary3.12/ABC or full-build success is claimed.

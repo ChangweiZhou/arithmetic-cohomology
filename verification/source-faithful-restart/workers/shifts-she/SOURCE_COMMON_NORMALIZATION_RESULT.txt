@@ -1,0 +1,95 @@
+SOURCE COMMON NORMALIZATION — BOTH NEW MODULES COMPILE AND AXIOM AUDIT PASS
+
+Read source: IUT III Remark3.1.1(ii)-(iv), pp94-97; Remark3.9.5(vii),
+(Ob3-1-1), (Ob3-1-2), (Ob3-2), pp131-132.
+The source explicitly permits multiplicative enlargement of the determinant
+operation. The per-prime N_E products need not coincide, and are not asserted
+to do so in this construction.
+
+Main module: ActualSourceCommonNormalization.lean
+CLI export clean;49 named declarations audited standard axioms only.
+
+For the ACTUAL original data D and capsule i, put
+  S = max([Kt:Q], max([Fmod:Q],2)), m=i.val+2,
+  C = (S^m)^(S^m) * (S^2)^(m-1),
+  M_i = (2ell) * C!.
+All these integers depend on original global data, never the rational prime.
+The proof derives actual completion-rank bounds from images of true global
+bases, and actual place-fiber cardinal bounds from the proved e*f degree sum.
+This is not an assumed completion-rank=e*f identification.
+
+PROVED for EVERY rational prime p and original selected place w:
+  d_w * nativePower(p,i,w) = C_(p,i),
+  C_(p,i) | M_i,
+  d_w * nativePower(p,i,w) * (M_i/C_(p,i)) = M_i.
+C_(p,i) is the existing actual per-prime commonPower, not replaced by a new
+chosen number. Actual enlargedCoefficient is the ORIGINAL weighted native
+coefficient raised to M_i/C_(p,i); its native scalar covariance is computed.
+
+The ACTUAL arch tensor of m complex completions over R, endowed with its
+original label0 complex structure, has complex rank2^(m-1), proved using its
+true real tensor basis and scalar tower. For EVERY original arch place w:
+  actual sourceDegree(w) * base-place multiplicity(w) =2,
+  sourceDegree(w) * archNativePower(i,w)
+    = N_E,arch(i) * [Fmod:Q]^(m-1).
+The SAME M_i clears this exact arch common power as well. No assigned complex
+packet or free source degree is used.
+
+The actual2ell root denominator divides M_i. All genuine original Tate-root
+fiber members and their tensor Gaussian units have equal M_i-th powers.
+These statements are BEFORE additive isometries/log links/hulls. They do not
+permit commuting powers through a nonmultiplicative additive isometry.
+
+SEPARATE ORDINARY UPSTREAM INPUT:
+Conditional.FiniteCompletionDegreeFormula D is the exact typed assertion:
+  for every p:Nat.Primes and actual Fmod place w over p, using the actual
+  padicAlgebra(w.property),
+    finrank_Qp(completionAt Fmod w)=localDeg Fmod w=(ramIdx*inertDeg).
+It is not declared as an axiom and no existence proof is asserted. Under
+that explicit standard local-field statement, three conditional theorems
+identify actual baseDegreeSum with [Fmod:Q] and expose the common global-degree
+factor in finite and arch formulas. NO theorem constructing M_i, clearing
+its local powers, or clearing root ambiguity uses this extra input.
+
+APPLICATION MODULE COMPILE/AUDIT PASS (21 declarations):
+ActualSourceCommonRootNormalization.lean proves positive enlargement factors
+and exact M_i/(2ell) powers of the original actual Tate parameter. It also
+forms a finite product of the M_i over ALL original Gaussian labels to get
+one common integer for the entire original procession, all rational primes,
+and all arch places, with derived local tensor powers of original coefficients.
+
+STILL NOT CONCLUDED:
+* coherent all-integer logarithmic/Kummer root system and source stack twists;
+* complete source Ind1/Kummer/noninvertibleInd3 R_LGP and its original marking;
+* a global determinant/root functor identified with that complete source family;
+* original fixed-horizontal-link q-side family membership/approximation;
+* Corollary3.12 comparison or ABC.
+The integer normalization is a source-permitted arithmetic construction on the
+actual audited Gaussian/Ind2 determinant subfamily. It is not a substitute
+compatibility hypothesis or a proof that the full source diagram commutes.
+No prior passing module was rebuilt, and no full lake build was run.
+
+FINAL VERIFIED APIS:
+  ActualSourceCommonRootNormalization.processionM D
+    = product over ALL original Gaussian labels i of M_i.
+  processionM_pos; uniformM_dvd_processionM;
+  commonPower_dvd_processionM; arch_commonPower_dvd_processionM;
+  nativePower_procession; arch_nativePower_procession;
+  processionEnlargement_pos; archProcessionEnlargement_pos.
+  processionCoefficient and archProcessionCoefficient are literal positive
+    tensor powers of the same original weighted native coefficients.
+  processionCoefficient_scalar computes the original native scalar action.
+  rootFiber_processionM clears original2ell root ambiguity with this same P.
+  rootFiber_uniformM_tate_div retains the ACTUAL original Tate parameter
+    with exponent M_i/(2ell).
+
+Both new module exports exit0 with empty logs. Main49+application21=70 new
+named declarations freshly audited, standard propext/Classical.choice/
+Quot.sound only. Four main Conditional namespace declarations are explicitly
+scoped to the unproved standard completion-degree formula; all common-M/root
+constructions are independent of that extra input. Hash-bound verification:
+  ActualSourceCommonNormalizationVerification.json
+  ActualSourceCommonRootNormalizationVerification.json
+No own Lean/LSP process remains active. No old passing module or full lake
+build was rerun. Bounded arithmetic normalization pass complete; original
+all-log/Ind3 source compatibility and Corollary3.12 remain unproved.

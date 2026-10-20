@@ -1,0 +1,76 @@
+{
+  "completed_at": "2026-10-18T19:43:40.570544+00:00",
+  "scope": "Actual nonarch DecoratedCollections on genuine local-mu/global arithmetic Frobenioids and derived native localizations, for actual finite-support top-orbit local B_w; not the original marked Theta output or arbitrary archimedean Xi assembly",
+  "records": [
+    {
+      "module": "ActualNonarchGlobalCollection",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison",
+        "-DrelaxedAutoImplicit=false",
+        "-Dwarn.sorry=true",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualNonarchGlobalCollection.lean",
+        "-o",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualNonarchGlobalCollection.olean"
+      ],
+      "exit_code": 0,
+      "source_sha256": "c77abea4ff2052aef1897d7747c2d07740f7528ede16514ab4cfd4f5a505c674",
+      "reused_scoped_compilation": true,
+      "olean_sha256": "38fbb7d950b9ac13040891487218b51bff1bdaa59211baffef77da31ef654c05"
+    },
+    {
+      "module": "ActualNonarchGlobalCollectionAudit",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison",
+        "-DrelaxedAutoImplicit=false",
+        "-Dwarn.sorry=true",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualNonarchGlobalCollectionAudit.lean"
+      ],
+      "exit_code": 0,
+      "source_sha256": "e62d3c1b1a411c94d969c28f46b08584a4476be21372793987fcb028f0d13196",
+      "reused_scoped_compilation": false
+    }
+  ],
+  "audited_declarations": 11,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "input_kernel_bindings": {
+    "ActualNativeLocalization": {
+      "source_path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualNativeLocalization.lean",
+      "source_sha256": "3ed7e53c2c27632dfbe2d030b6a8c4d2ea2de00b69725dfbc564701304943b1a",
+      "olean_sha256": "debd7af401aa0771880679692e8a356738fc46e46fc2208339889e279737d9f5"
+    },
+    "ActualLocalMuRealification": {
+      "source_path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/volume-comparison/ActualLocalMuRealification.lean",
+      "source_sha256": "33f3d47a4ce6f390af495c3e1661d29cadcc43980000bfafdfab99d57ef17151",
+      "olean_sha256": "4e8c71c72ad831b1856ef39b02494edc306a9bcc0688ab1b8a0d483e33aaf31c"
+    },
+    "SourceFrobenioidFormalQuotient": {
+      "source_path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/SourceFrobenioidFormalQuotient.lean",
+      "source_sha256": "4d029b8c9dac9ef69a3757685efec43c3ad3b725981b21c677c58d96db7aad25",
+      "olean_sha256": "99bce6cac76319aa8e3678ecf02adb3cb5e36dceb79d33b23a786f5e42ab479c"
+    },
+    "SourceFrobenioidStructurePoly": {
+      "source_path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/SourceFrobenioidStructurePoly.lean",
+      "source_sha256": "89c1f68a76ca999bcfdad74966adeb1c2d9653f89183f518be3a9c32783cba25",
+      "olean_sha256": "3ee90954b852a6fb8a086fb9b58f0af96f8f16d0b187e0e0d7e63aa27f20832a"
+    },
+    "SourceLocalGlobalCollections": {
+      "source_path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/SourceLocalGlobalCollections.lean",
+      "source_sha256": "60a155ab35a95ee27e3dc405522c9bdee5b151bcf00bbe4ece366e68e4f0a281",
+      "olean_sha256": "17f39c29366df976bc4d5c723751889f4b2c6d44da326dfbab6283afefcdcc55"
+    }
+  },
+  "lean_toolchain": "leanprover/lean4:v4.32.0",
+  "mathlib_commit": "81a5d257c8e410db227a6665ed08f64fea08e997",
+  "source_binding": "IUT III Remark3.9.5(ix), cQ3 lc-gl1--3/fQ1--2, pp141--142; actual nonarch gluing portion",
+  "full_lake_build": false
+}

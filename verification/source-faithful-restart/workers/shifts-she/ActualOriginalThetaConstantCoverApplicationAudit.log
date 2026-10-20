@@ -1,0 +1,75 @@
+Iut.SourceFaithful.ActualOriginalThetaConstantCoverApplication.arithmetic_section_square : ∀
+  (h27 : AffOrbicurve.CanLift27)
+  (D :
+    Iut.InitialThetaData (Iut.SourceFaithful.ActualHolomorphicPrimeStrip.genuineAG h27)
+      (Iut.SourceFaithful.ActualHolomorphicPrimeStrip.genuineTG h27))
+  (w : Iut.SourceFaithful.ActualHolomorphicPrimeStrip.Index h27 D) (htwo : Iut.TwoTorsionRational D) (hw : w ∈ D.VBad)
+  (z : ↑(Iut.SourceFaithful.ActualInitialThetaGaussianPilot.rootFiber D htwo (D.V.sectFin w))) (j : ℕ)
+  (S : Iut.SourceFaithful.ActualOriginalThetaResidueLocal.OriginalPointResidue h27 D w htwo hw z j)
+  (gamma : Iut.SourceFaithful.ActualOriginalThetaResiduePaths.GeometricPath h27 D w htwo hw z j S)
+  (A : Iut.SourceFaithful.ActualThetaKummerSourceTypes.ArithmeticProjection h27 D w),
+  Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.IsNativeConstantPointed h27 D w htwo hw z j S gamma A →
+    (Iut.SourceFaithful.ActualThetaKummerSourceTypes.ArithmeticProjection.etaleProjection h27 D w A).comp
+        (Iut.SourceFaithful.ActualOriginalThetaResiduePaths.etaleDecomposition h27 D w htwo hw z j S gamma) =
+      MonoidHom.id (Iut.SourceFaithful.ActualThetaKummerSourceTypes.GK h27 D w)
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.transport_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.cast_refl_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.galoisLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.galoisLift_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.pi1Equiv_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.pi1EquivC_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.etaleEquiv_inverse_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.etaleEquiv_inverse_mk_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.etaleEquiv_inverse_mk_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.presentationOmega' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.pair_cast' does not depend on any axioms
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.presentation_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.FixedAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.presentation_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.nativeOmega_eq_presentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverComparison.nativeComparison_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverApplication.nativePadic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverApplication.constantsAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverApplication.decompositionLift_constant_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverApplication.decompositionLift_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.ActualOriginalThetaConstantCoverApplication.arithmetic_section_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

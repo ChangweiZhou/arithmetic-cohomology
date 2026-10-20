@@ -1,0 +1,22 @@
+import ActualHullDeterminantVolume
+
+/-! Unique audit for the actual p-adic determinant/Haar bridge. -/
+
+#print axioms Iut.SourceFaithful.PadicScalarHaar.scalarEquiv_one
+#print axioms Iut.SourceFaithful.PadicScalarHaar.scalarEquiv_mul
+#print axioms Iut.SourceFaithful.PadicScalarHaar.modulus_eq_one_of_norm_one
+#print axioms Iut.SourceFaithful.PadicScalarHaar.modulus_prime
+#print axioms Iut.SourceFaithful.PadicScalarHaar.modulus_eq_nnnorm
+#print axioms Iut.SourceFaithful.PadicScalarHaar.nnnorm_mul_measure_preimage
+#print axioms Iut.SourceFaithful.PadicMatrixHaar.norm_smul_map_diagonal
+#print axioms Iut.SourceFaithful.PadicMatrixHaar.measurePreserving_transvection
+#print axioms Iut.SourceFaithful.PadicMatrixHaar.map_matrix_pi_eq_norm_inv_smul
+#print axioms Iut.SourceFaithful.PadicMatrixHaar.map_linearMap_pi_eq_norm_inv_smul
+#print axioms Iut.SourceFaithful.PadicMatrixHaar.map_linearMap_addHaar_pi_eq_norm_inv_smul
+#print axioms Iut.SourceFaithful.PadicMatrixHaar.map_linearMap_addHaar_eq_norm_inv_smul
+#print axioms Iut.SourceFaithful.ActualHullDeterminantVolume.norm_unit_ne_zero
+#print axioms Iut.SourceFaithful.ActualHullDeterminantVolume.norm_unit_inv
+#print axioms Iut.SourceFaithful.ActualHullDeterminantVolume.haar_unit_smul
+#print axioms Iut.SourceFaithful.ActualHullDeterminantVolume.componentVol_unit_hull
+#print axioms Iut.SourceFaithful.ActualHullDeterminantVolume.componentVol_hull
+#print axioms Iut.SourceFaithful.ActualHullDeterminantVolume.Phi_determinant_bound

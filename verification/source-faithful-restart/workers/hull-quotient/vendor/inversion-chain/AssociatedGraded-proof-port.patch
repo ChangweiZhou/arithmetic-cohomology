@@ -1,0 +1,10 @@
+--- upstream/FormalSchemes/AssociatedGraded.lean
++++ vendor/FormalSchemes/AssociatedGraded.lean
+@@ -324,6 +324,7 @@
+   have := coeff_mem_of_mem_shiftIdeal K h n
+   rwa [monomialRees_coe, coeff_monomial, if_pos rfl] at this
+ 
++set_option backward.isDefEq.respectTransparency false in
+ /-- The leading-form maps `deg n` are jointly injective: the canonical map `⨁_n grPiece n → gr_K(B)`
+ is injective. This is the directness of the grading. -/
+ theorem coeLinearMap_grPiece_injective :
