@@ -1,0 +1,14 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverRationalRestriction.lean:38:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.LocalTemperedNativeCoverRationalRestriction.preRational_restrict`:
+  [IsScalarTower R R' K]
+  [SMulCommClass A K R]
+  [SMulCommClass A' K R']
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsScalarTower R R' K] [SMulCommClass A K R] [SMulCommClass A' K R'] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Iut.SourceFaithful.LocalTemperedNativeCoverRationalRestriction.preRational_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverRationalRestriction.rationalAction_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

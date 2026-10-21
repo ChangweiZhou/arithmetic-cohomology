@@ -1,0 +1,271 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleResidue.lean:116:71: error: unsolved goals
+case e'_2
+k : Type u
+inst✝² : Field k
+inst✝¹ : CharZero k
+E : WeierstrassCurve k
+inst✝ : E.IsElliptic
+ell ell' : ℕ
+hell : 2 * ell' = ell
+hell' : 0 < ell'
+hc : Qpt E ell' = 2 • Qpt E ell
+h2 : 2 • Qpt E ell ≠ 0
+h :
+  tangentDen (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) ^ 2 * ptX (2 • Qpt E ell) =
+    tangentNum (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) ^ 2 +
+        (E⁄(Genuine.Ω E)).a₁ * tangentNum (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) *
+          tangentDen (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) -
+      ((E⁄(Genuine.Ω E)).a₂ + 2 * ptX (Qpt E ell)) *
+        tangentDen (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) ^ 2
+x : Genuine.Ω E := ptX (Qpt E ell)
+y : Genuine.Ω E := ptY (Qpt E ell)
+d : Genuine.Ω E := 2 * y + (algebraMap k (Genuine.Ω E)) E.a₁ * x + (algebraMap k (Genuine.Ω E)) E.a₃
+b : Genuine.Ω E :=
+  3 * x ^ 2 + 2 * (algebraMap k (Genuine.Ω E)) E.a₂ * x + (algebraMap k (Genuine.Ω E)) E.a₄ -
+    (algebraMap k (Genuine.Ω E)) E.a₁ * y
+⊢ ptY (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₁ * ptX (Qpt E ell) * ptX (2 • Qpt E ell) * 4 +
+              ptY (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₃ * ptX (2 • Qpt E ell) * 4 +
+            ptY (Qpt E ell) ^ 2 * ptX (2 • Qpt E ell) * 4 +
+          (algebraMap k (Genuine.Ω E)) E.a₁ * ptX (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₃ *
+              ptX (2 • Qpt E ell) *
+            2 +
+        (algebraMap k (Genuine.Ω E)) E.a₁ ^ 2 * ptX (Qpt E ell) ^ 2 * ptX (2 • Qpt E ell) +
+      (algebraMap k (Genuine.Ω E)) E.a₃ ^ 2 * ptX (2 • Qpt E ell) =
+    ptY (Qpt E ell) * ptX (Qpt E ell) * ptX (2 • Qpt E ell) * (E⁄(Genuine.Ω E)).a₁ * 4 +
+              ptY (Qpt E ell) * ptX (2 • Qpt E ell) * (E⁄(Genuine.Ω E)).a₃ * 4 +
+            ptY (Qpt E ell) ^ 2 * ptX (2 • Qpt E ell) * 4 +
+          ptX (Qpt E ell) * ptX (2 • Qpt E ell) * (E⁄(Genuine.Ω E)).a₁ * (E⁄(Genuine.Ω E)).a₃ * 2 +
+        ptX (Qpt E ell) ^ 2 * ptX (2 • Qpt E ell) * (E⁄(Genuine.Ω E)).a₁ ^ 2 +
+      ptX (2 • Qpt E ell) * (E⁄(Genuine.Ω E)).a₃ ^ 2
+
+case e'_3
+k : Type u
+inst✝² : Field k
+inst✝¹ : CharZero k
+E : WeierstrassCurve k
+inst✝ : E.IsElliptic
+ell ell' : ℕ
+hell : 2 * ell' = ell
+hell' : 0 < ell'
+hc : Qpt E ell' = 2 • Qpt E ell
+h2 : 2 • Qpt E ell ≠ 0
+h :
+  tangentDen (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) ^ 2 * ptX (2 • Qpt E ell) =
+    tangentNum (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) ^ 2 +
+        (E⁄(Genuine.Ω E)).a₁ * tangentNum (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) *
+          tangentDen (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) -
+      ((E⁄(Genuine.Ω E)).a₂ + 2 * ptX (Qpt E ell)) *
+        tangentDen (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) ^ 2
+x : Genuine.Ω E := ptX (Qpt E ell)
+y : Genuine.Ω E := ptY (Qpt E ell)
+d : Genuine.Ω E := 2 * y + (algebraMap k (Genuine.Ω E)) E.a₁ * x + (algebraMap k (Genuine.Ω E)) E.a₃
+b : Genuine.Ω E :=
+  3 * x ^ 2 + 2 * (algebraMap k (Genuine.Ω E)) E.a₂ * x + (algebraMap k (Genuine.Ω E)) E.a₄ -
+    (algebraMap k (Genuine.Ω E)) E.a₁ * y
+⊢ ptX (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₂ * (algebraMap k (Genuine.Ω E)) E.a₄ * 4 -
+                                              ptX (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₂ *
+                                                    (algebraMap k (Genuine.Ω E)) E.a₁ *
+                                                  ptY (Qpt E ell) *
+                                                4 +
+                                            ptX (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₄ *
+                                              (algebraMap k (Genuine.Ω E)) E.a₁ ^ 2 -
+                                          ptX (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₁ ^ 3 * ptY (Qpt E ell) -
+                                        ptX (Qpt E ell) * ptY (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₃ * 8 -
+                                      ptX (Qpt E ell) * ptY (Qpt E ell) ^ 2 * 8 -
+                                    ptX (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₃ ^ 2 * 2 +
+                                  ptX (Qpt E ell) ^ 2 * (algebraMap k (Genuine.Ω E)) E.a₂ *
+                                    (algebraMap k (Genuine.Ω E)) E.a₁ ^ 2 +
+                                ptX (Qpt E ell) ^ 2 * (algebraMap k (Genuine.Ω E)) E.a₂ ^ 2 * 4 +
+                              ptX (Qpt E ell) ^ 2 * (algebraMap k (Genuine.Ω E)) E.a₄ * 6 -
+                            ptX (Qpt E ell) ^ 2 * (algebraMap k (Genuine.Ω E)) E.a₁ * ptY (Qpt E ell) * 8 -
+                          ptX (Qpt E ell) ^ 2 * (algebraMap k (Genuine.Ω E)) E.a₁ * (algebraMap k (Genuine.Ω E)) E.a₃ +
+                        ptX (Qpt E ell) ^ 3 * (algebraMap k (Genuine.Ω E)) E.a₂ * 12 +
+                      ptX (Qpt E ell) ^ 3 * (algebraMap k (Genuine.Ω E)) E.a₁ ^ 2 +
+                    ptX (Qpt E ell) ^ 4 * 9 -
+                  (algebraMap k (Genuine.Ω E)) E.a₂ * ptY (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₃ * 4 -
+                (algebraMap k (Genuine.Ω E)) E.a₂ * ptY (Qpt E ell) ^ 2 * 4 -
+              (algebraMap k (Genuine.Ω E)) E.a₂ * (algebraMap k (Genuine.Ω E)) E.a₃ ^ 2 +
+            (algebraMap k (Genuine.Ω E)) E.a₄ * (algebraMap k (Genuine.Ω E)) E.a₁ * (algebraMap k (Genuine.Ω E)) E.a₃ +
+          (algebraMap k (Genuine.Ω E)) E.a₄ ^ 2 -
+        (algebraMap k (Genuine.Ω E)) E.a₁ ^ 2 * ptY (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₃ -
+      (algebraMap k (Genuine.Ω E)) E.a₁ ^ 2 * ptY (Qpt E ell) ^ 2 =
+    -(ptX (Qpt E ell) * ptY (Qpt E ell) * (E⁄(Genuine.Ω E)).a₂ * (E⁄(Genuine.Ω E)).a₁ * 4) -
+                                              ptX (Qpt E ell) * ptY (Qpt E ell) * (E⁄(Genuine.Ω E)).a₁ ^ 3 -
+                                            ptX (Qpt E ell) * ptY (Qpt E ell) * (E⁄(Genuine.Ω E)).a₃ * 8 -
+                                          ptX (Qpt E ell) * ptY (Qpt E ell) ^ 2 * 8 +
+                                        ptX (Qpt E ell) * (E⁄(Genuine.Ω E)).a₂ * (E⁄(Genuine.Ω E)).a₄ * 4 +
+                                      ptX (Qpt E ell) * (E⁄(Genuine.Ω E)).a₄ * (E⁄(Genuine.Ω E)).a₁ ^ 2 -
+                                    ptX (Qpt E ell) * (E⁄(Genuine.Ω E)).a₃ ^ 2 * 2 -
+                                  ptX (Qpt E ell) ^ 2 * ptY (Qpt E ell) * (E⁄(Genuine.Ω E)).a₁ * 8 +
+                                ptX (Qpt E ell) ^ 2 * (E⁄(Genuine.Ω E)).a₂ * (E⁄(Genuine.Ω E)).a₁ ^ 2 +
+                              ptX (Qpt E ell) ^ 2 * (E⁄(Genuine.Ω E)).a₂ ^ 2 * 4 +
+                            ptX (Qpt E ell) ^ 2 * (E⁄(Genuine.Ω E)).a₄ * 6 -
+                          ptX (Qpt E ell) ^ 2 * (E⁄(Genuine.Ω E)).a₁ * (E⁄(Genuine.Ω E)).a₃ +
+                        ptX (Qpt E ell) ^ 3 * (E⁄(Genuine.Ω E)).a₂ * 12 +
+                      ptX (Qpt E ell) ^ 3 * (E⁄(Genuine.Ω E)).a₁ ^ 2 +
+                    ptX (Qpt E ell) ^ 4 * 9 -
+                  ptY (Qpt E ell) * (E⁄(Genuine.Ω E)).a₂ * (E⁄(Genuine.Ω E)).a₃ * 4 -
+                ptY (Qpt E ell) * (E⁄(Genuine.Ω E)).a₁ ^ 2 * (E⁄(Genuine.Ω E)).a₃ -
+              ptY (Qpt E ell) ^ 2 * (E⁄(Genuine.Ω E)).a₂ * 4 -
+            ptY (Qpt E ell) ^ 2 * (E⁄(Genuine.Ω E)).a₁ ^ 2 -
+          (E⁄(Genuine.Ω E)).a₂ * (E⁄(Genuine.Ω E)).a₃ ^ 2 +
+        (E⁄(Genuine.Ω E)).a₄ * (E⁄(Genuine.Ω E)).a₁ * (E⁄(Genuine.Ω E)).a₃ +
+      (E⁄(Genuine.Ω E)).a₄ ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleResidue.lean:146:47: error: unsolved goals
+case e'_2
+k : Type u
+inst✝² : Field k
+inst✝¹ : CharZero k
+E : WeierstrassCurve k
+inst✝ : E.IsElliptic
+ell ell' : ℕ
+hell : 2 * ell' = ell
+hell' : 0 < ell'
+hc : Qpt E ell' = 2 • Qpt E ell
+h2 : 2 • Qpt E ell ≠ 0
+h :
+  tangentDen (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) * ptY (2 • Qpt E ell) =
+    -tangentNum (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) * (ptX (2 • Qpt E ell) - ptX (Qpt E ell)) -
+          tangentDen (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) * ptY (Qpt E ell) -
+        (E⁄(Genuine.Ω E)).a₁ * tangentDen (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) * ptX (2 • Qpt E ell) -
+      (E⁄(Genuine.Ω E)).a₃ * tangentDen (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell))
+x : Genuine.Ω E := ptX (Qpt E ell)
+y : Genuine.Ω E := ptY (Qpt E ell)
+d : Genuine.Ω E := 2 * y + (algebraMap k (Genuine.Ω E)) E.a₁ * x + (algebraMap k (Genuine.Ω E)) E.a₃
+b : Genuine.Ω E :=
+  3 * x ^ 2 + 2 * (algebraMap k (Genuine.Ω E)) E.a₂ * x + (algebraMap k (Genuine.Ω E)) E.a₄ -
+    (algebraMap k (Genuine.Ω E)) E.a₁ * y
+⊢ ptY (Qpt E ell) * ptY (2 • Qpt E ell) * 2 +
+        (algebraMap k (Genuine.Ω E)) E.a₁ * ptX (Qpt E ell) * ptY (2 • Qpt E ell) +
+      (algebraMap k (Genuine.Ω E)) E.a₃ * ptY (2 • Qpt E ell) =
+    ptY (Qpt E ell) * ptY (2 • Qpt E ell) * 2 + ptX (Qpt E ell) * ptY (2 • Qpt E ell) * (E⁄(Genuine.Ω E)).a₁ +
+      ptY (2 • Qpt E ell) * (E⁄(Genuine.Ω E)).a₃
+
+case e'_3
+k : Type u
+inst✝² : Field k
+inst✝¹ : CharZero k
+E : WeierstrassCurve k
+inst✝ : E.IsElliptic
+ell ell' : ℕ
+hell : 2 * ell' = ell
+hell' : 0 < ell'
+hc : Qpt E ell' = 2 • Qpt E ell
+h2 : 2 • Qpt E ell ≠ 0
+h :
+  tangentDen (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) * ptY (2 • Qpt E ell) =
+    -tangentNum (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) * (ptX (2 • Qpt E ell) - ptX (Qpt E ell)) -
+          tangentDen (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) * ptY (Qpt E ell) -
+        (E⁄(Genuine.Ω E)).a₁ * tangentDen (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell)) * ptX (2 • Qpt E ell) -
+      (E⁄(Genuine.Ω E)).a₃ * tangentDen (E⁄(Genuine.Ω E)) (ptX (Qpt E ell)) (ptY (Qpt E ell))
+x : Genuine.Ω E := ptX (Qpt E ell)
+y : Genuine.Ω E := ptY (Qpt E ell)
+d : Genuine.Ω E := 2 * y + (algebraMap k (Genuine.Ω E)) E.a₁ * x + (algebraMap k (Genuine.Ω E)) E.a₃
+b : Genuine.Ω E :=
+  3 * x ^ 2 + 2 * (algebraMap k (Genuine.Ω E)) E.a₂ * x + (algebraMap k (Genuine.Ω E)) E.a₄ -
+    (algebraMap k (Genuine.Ω E)) E.a₁ * y
+⊢ -(ptX (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₂ * ptX (2 • Qpt E ell) * 2) +
+                              ptX (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₄ -
+                            ptX (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₁ * ptY (Qpt E ell) * 2 -
+                          ptX (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₁ * (algebraMap k (Genuine.Ω E)) E.a₃ -
+                        ptX (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₁ ^ 2 * ptX (2 • Qpt E ell) +
+                      ptX (Qpt E ell) ^ 2 * (algebraMap k (Genuine.Ω E)) E.a₂ * 2 -
+                    ptX (Qpt E ell) ^ 2 * ptX (2 • Qpt E ell) * 3 +
+                  ptX (Qpt E ell) ^ 3 * 3 -
+                (algebraMap k (Genuine.Ω E)) E.a₄ * ptX (2 • Qpt E ell) -
+              (algebraMap k (Genuine.Ω E)) E.a₁ * ptY (Qpt E ell) * ptX (2 • Qpt E ell) -
+            (algebraMap k (Genuine.Ω E)) E.a₁ * ptX (2 • Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₃ -
+          ptY (Qpt E ell) * (algebraMap k (Genuine.Ω E)) E.a₃ * 3 -
+        ptY (Qpt E ell) ^ 2 * 2 -
+      (algebraMap k (Genuine.Ω E)) E.a₃ ^ 2 =
+    -(ptX (Qpt E ell) * ptY (Qpt E ell) * (E⁄(Genuine.Ω E)).a₁ * 2) -
+                              ptX (Qpt E ell) * ptX (2 • Qpt E ell) * (E⁄(Genuine.Ω E)).a₂ * 2 -
+                            ptX (Qpt E ell) * ptX (2 • Qpt E ell) * (E⁄(Genuine.Ω E)).a₁ ^ 2 +
+                          ptX (Qpt E ell) * (E⁄(Genuine.Ω E)).a₄ -
+                        ptX (Qpt E ell) * (E⁄(Genuine.Ω E)).a₁ * (E⁄(Genuine.Ω E)).a₃ -
+                      ptX (Qpt E ell) ^ 2 * ptX (2 • Qpt E ell) * 3 +
+                    ptX (Qpt E ell) ^ 2 * (E⁄(Genuine.Ω E)).a₂ * 2 +
+                  ptX (Qpt E ell) ^ 3 * 3 -
+                ptY (Qpt E ell) * ptX (2 • Qpt E ell) * (E⁄(Genuine.Ω E)).a₁ -
+              ptY (Qpt E ell) * (E⁄(Genuine.Ω E)).a₃ * 3 -
+            ptY (Qpt E ell) ^ 2 * 2 -
+          ptX (2 • Qpt E ell) * (E⁄(Genuine.Ω E)).a₄ -
+        ptX (2 • Qpt E ell) * (E⁄(Genuine.Ω E)).a₁ * (E⁄(Genuine.Ω E)).a₃ -
+      (E⁄(Genuine.Ω E)).a₃ ^ 2
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleResidue.lean:185:22: warning: This simp argument is unused:
+  map_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [map_mul, m̵a̵p̵_̵p̵o̵w̵,̵ ̵map_add, map_sub, map_neg, map_ofNat, AlgHom.commutes, evaluation_den,
+  ̲  ̲ ̲ ̲evaluation_num, evaluation_x, evaluation_y, evaluation_double_x E hell hell' P hP h2] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleResidue.lean:185:31: warning: This simp argument is unused:
+  map_add
+
+Hint: Omit it from the simp argument list.
+  simp only [map_mul, map_pow, m̵a̵p̵_̵a̵d̵d̵,̵ ̵map_sub, map_neg, map_ofNat, AlgHom.commutes, evaluation_den,
+  ̲  ̲ ̲ ̲evaluation_num, evaluation_x, evaluation_y, evaluation_double_x E hell hell' P hP h2] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleResidue.lean:185:58: warning: This simp argument is unused:
+  map_ofNat
+
+Hint: Omit it from the simp argument list.
+  simp only [map_mul, map_pow, map_add, map_sub, map_neg, m̵a̵p̵_̵o̵f̵N̵a̵t̵,̵ ̵AlgHom.commutes, evaluation_den,
+  ̲  ̲ ̲ ̲evaluation_num, evaluation_x, evaluation_y, evaluation_double_x E hell hell' P hP h2] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleResidue.evaluation_x' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleResidue.evaluation_y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleResidue.evaluation_ext' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleResidue.normalization_x' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleResidue.normalization_y' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleResidue.evaluation_double_x' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleResidue.evaluation_double_y' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleResidue.evaluation_double' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

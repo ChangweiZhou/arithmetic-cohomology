@@ -85,17 +85,17 @@ instance integersAdicComplete : IsAdicComplete (maximalIdeal D w) (Integers D w)
   toIsHausdorff := (integers_isAdic D w).isHausdorff_iff.mpr inferInstance
 
 variable (htwo : Iut.TwoTorsionRational D) (hw : Iut.IsBadK D w)
-include hw in
+include htwo hw in
 /-- The genuine original normalized Tate root contracts in its prescribed local field. -/
-theorem qroot_norm_lt_one : ‖Iut.qrootOf D htwo w‖ < 1 := by
+theorem qroot_norm_lt_one : ‖Iut.qrootOf D w‖ < 1 := by
   have hn : 2 * D.ℓ ≠ 0 := Nat.mul_ne_zero (by decide) D.prime.ℓ_prime.ne_zero
   apply (pow_lt_one_iff_of_nonneg (norm_nonneg _) hn).mp
-  rw [← norm_pow,Iut.qrootOf_spec D htwo hw]
+  rw [← norm_pow,Iut.qrootOf_spec D hw]
   exact (D.tate.S w hw).t.norm_lt_one
 
 /-- The ORIGINAL source root as an element of the true completion integers. -/
 def parameter : Integers D w :=
-  ⟨Iut.qrootOf D htwo w,(mem_integers_iff D w _).mpr (qroot_norm_lt_one D w htwo hw).le⟩
+  ⟨Iut.qrootOf D w,(mem_integers_iff D w _).mpr (qroot_norm_lt_one D w htwo hw).le⟩
 
 /-- The true source root belongs to the proved ideal of definition. -/
 theorem parameter_mem : parameter D w htwo hw ∈ maximalIdeal D w := by

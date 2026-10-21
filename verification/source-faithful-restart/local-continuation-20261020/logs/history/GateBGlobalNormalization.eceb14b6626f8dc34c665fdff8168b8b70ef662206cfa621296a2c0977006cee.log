@@ -1,0 +1,37 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBGlobalNormalization.lean:25:14: error(lean.unknownIdentifier): Unknown constant `RingHom.ker_eq_bot.mpr`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBGlobalNormalization.lean:25:7: error: unsolved goals
+R : Type u_1
+A : Type u_2
+inst✝⁴ : CommRing R
+inst✝³ : IsDomain R
+inst✝² : CommRing A
+inst✝¹ : IsDomain A
+inst✝ : Ring.DimensionLEOne A
+f : R →+* A
+hf : Function.Injective ⇑f
+hi : f.IsIntegral
+this✝¹ : Algebra R A := f.toAlgebra
+this✝ : Algebra.IsIntegral R A := { isIntegral := hi }
+p : Ideal R
+hp : p ≠ ⊥
+hpprime : p.IsPrime
+this : p.IsPrime := hpprime
+⊢ RingHom.ker (algebraMap R A) ≤ p
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBGlobalNormalization.lean:51:7: error: failed to synthesize
+  Order.KrullDimLE 1 (PrimeSpectrum (MvPolynomial (Fin s) k))
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBGlobalNormalization.lean:61:4: error: failed to synthesize
+  Algebra.IsIntegral ?R S.core.A
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBGlobalNormalization.lean:68:9: error(lean.unknownIdentifier): Unknown constant `RingHom.IsIntegral.of_surjective`
+'Iut.SourceFaithful.GateBGlobalNormalization.exists_polynomialNormalization' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

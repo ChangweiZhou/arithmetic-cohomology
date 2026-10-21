@@ -62,7 +62,8 @@ theorem forward_localEquation (j : ℤ) :
       ring
     simp only [localEquation,if_pos hj,forward,map_mul,map_pow,MvPolynomial.eval₂Hom_C,
       MvPolynomial.eval₂Hom_X',if_neg (by decide : (1:Fin 2) ≠ 0),mul_pow,T_pow,
-      ← map_pow,← map_mul,← pow_add,he]
+      ← mul_assoc]
+    rw [← pow_add, he]
     congr 1
     congr 1
     rw [Int.toNat_of_nonneg hk]
@@ -94,7 +95,8 @@ theorem backward_localEquation (j : ℤ) :
         Int.toNat_of_nonneg (sq_nonneg (j+1))]
       ring
     simp only [localEquation,if_neg hj,backward,map_mul,map_pow,MvPolynomial.eval₂Hom_C,
-      MvPolynomial.eval₂Hom_X',ite_true,mul_pow,T_pow,← map_pow,← map_mul,← pow_add,he]
+      MvPolynomial.eval₂Hom_X',ite_true,mul_pow,T_pow,← mul_assoc]
+    rw [← pow_add, he]
     congr 1
     congr 1
     rw [Int.toNat_of_nonneg hk]

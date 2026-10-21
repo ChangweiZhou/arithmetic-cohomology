@@ -1,0 +1,90 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:40:0: warning: Definition `Iut.SourceFaithful.LocalTemperedNativeCoverMarkedAction.coverAlgebra` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:71:18: error: failed to synthesize
+  CommGroup
+    ↥(galoisData (localCurve h27 D w).E (doubledCurve h27 D htwo w hw z).level (doubledCurve h27 D htwo w hw z).M
+          false).H
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:72:4: error: Tactic `subst` failed: did not find equation for eliminating 'a'
+
+case refine_1.refine_2
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+this✝² : Algebra (nativeAffine h27 D w).R (UpperR h27 D htwo w hw z) := coverAlgebra h27 D htwo w hw z
+this✝¹ : Subsingleton
+  (galoisData (localCurve h27 D w).E (doubledCurve h27 D htwo w hw z).level (doubledCurve h27 D htwo w hw z).M
+      false).A :=
+  LocalTemperedNativeCoverGenuine.native_scheme_subsingleton (localCurve h27 D w).E
+    (doubledCurve h27 D htwo w hw z).level (doubledCurve h27 D htwo w hw z).M
+U : GaloisData (localCompletion ((InitialThetaData.V D).sectFin w)) (xG (localCurve h27 D w).E) :=
+  galoisData (localCurve h27 D w).E (doubledCurve h27 D htwo w hw z).level (doubledCurve h27 D htwo w hw z).M false
+this✝ : (U.HL.subgroupOf U.H).Normal :=
+  {
+    conj_mem := fun n hn g =>
+      Eq.mpr (id (congrArg (fun _a => _a) (propext Subgroup.mem_subgroupOf)))
+        (U.conj_mem (↑g) g.property (↑n) (Eq.mp (congrArg (fun _a => _a) (propext Subgroup.mem_subgroupOf)) hn)) }
+this : Group (UpperA h27 D htwo w hw z) := QuotientGroup.Quotient.group (U.HL.subgroupOf U.H)
+a : UpperA h27 D htwo w hw z
+r : (nativeAffine h27 D w).R
+ha : a = 1
+⊢ (algebraMap (nativeAffine h27 D w).R (UpperR h27 D htwo w hw z)) (1 a • r) =
+    a • (algebraMap (nativeAffine h27 D w).R (UpperR h27 D htwo w hw z)) r
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:134:6: error: Type mismatch
+  congrArg (⇑(algebraMap (K h27 D w) (LocalTemperedNativePoint.Closure h27 D w)))
+    (Eq.symm (doubledEvaluation_restricts_original h27 D htwo w hw z tau htau j a))
+has type
+  (algebraMap (K h27 D w) (LocalTemperedNativePoint.Closure h27 D w))
+      (↑(nativeEvaluation h27 D w htwo hw z j (originalPointResidue h27 D w htwo hw z j)) a) =
+    (algebraMap (K h27 D w) (LocalTemperedNativePoint.Closure h27 D w))
+      ((doubledEvaluation h27 D htwo w hw z tau htau j)
+        ((sourceNativeInclusion h27 D htwo w hw z) ((nativeCoordinateEquiv h27 D w) a)))
+but is expected to have type
+  (algebraMap (nativeAffine h27 D w).R (LocalTemperedNativePoint.Closure h27 D w)) a =
+    (algebraMap (UpperR h27 D htwo w hw z) (LocalTemperedNativePoint.Closure h27 D w))
+      ((algebraMap (nativeAffine h27 D w).R (UpperR h27 D htwo w hw z)) a)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:149:78: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+htau : tau ^ 2 = -1
+j : ℕ
+sigma : GK h27 D w
+this✝³ : Algebra (nativeAffine h27 D w).R (UpperR h27 D htwo w hw z) := coverAlgebra h27 D htwo w hw z
+this✝² : IsScalarTower (K h27 D w) (nativeAffine h27 D w).R (UpperR h27 D htwo w hw z) := coverTower h27 D htwo w hw z
+this✝¹ : Algebra (LocalTemperedNativePoint.Coordinate h27 D w) (LocalTemperedNativePoint.Base h27 D w) :=
+  LocalTemperedNativePoint.pointBaseAlgebra h27 D w
+    (nativeEvaluation h27 D w htwo hw z j (originalPointResidue h27 D w htwo hw z j))
+this✝ : Algebra
+  (galoisData (localCurve h27 D w).E (doubledCurve h27 D htwo w hw z).level (doubledCurve h27 D htwo w hw z).M false).R
+  (K h27 D w) :=
+  (doubledEvaluation h27 D htwo w hw z tau htau j).toAlgebra
+this : Algebra (LocalTemperedNativePoint.Coordinate h27 D w) (LocalTemperedNativePoint.Closure h27 D w) :=
+  LocalTemperedNativePoint.pointClosureAlgebra h27 D w
+    (nativeEvaluation h27 D w htwo hw z j (originalPointResidue h27 D w htwo hw z j))
+⊢ (temperedPi1Map (coverOrbMap h27 D htwo w hw z) (LocalTemperedNativePoint.pointValuation h27 D w) ⋯)
+      ((LocalTemperedNativeCoverAction.pointAction (localCurve h27 D w).E (doubledCurve h27 D htwo w hw z).level
+          (doubledCurve h27 D htwo w hw z).M (branchPoint h27 D htwo w hw z tau j) ⋯
+          (LocalTemperedNativePoint.BaseValuation h27 D w) (LocalTemperedNativePoint.pointValuation h27 D w) ⋯)
+        ((LocalTemperedNativePoint.nativeAut h27 D w) sigma)) =
+    (LocalTemperedNativePoint.originalPointAction h27 D w htwo hw z j) sigma
+'Iut.SourceFaithful.LocalTemperedNativeCoverMarkedAction.coverOrbMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverMarkedAction.coveringPointTower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:191:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.LocalTemperedNativeCoverMarkedAction.coveringPointAction_restrict`

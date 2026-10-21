@@ -1,0 +1,51 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBCompletedCoverEtale.lean:27:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateBCompletedCoverEtale.constantsInclusion`:
+  [Algebra k K]
+  [IsScalarTower k K Ω]
+  [IsAlgClosed Ω]
+  [CharZero k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra k K] [IsScalarTower k K Ω] [IsAlgClosed Ω] [CharZero k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBCompletedCoverEtale.lean:76:19: error: unsolved goals
+k K Ω : Type u
+inst✝⁹ : Field k
+inst✝⁸ : Field K
+inst✝⁷ : Field Ω
+inst✝⁶ : Algebra k K
+inst✝⁵ : Algebra K Ω
+inst✝⁴ : Algebra k Ω
+inst✝³ : IsScalarTower k K Ω
+inst✝² : IsAlgClosed Ω
+inst✝¹ : CharZero k
+z : Ω
+ht : Transcendental K z
+Lg LX : IntermediateField (↥(K₀ k z)) Ω
+Ll : IntermediateField (↥(K₀ K z)) Ω
+inst✝ : FiniteDimensional ↥(K₀ k z) ↥LX
+h : Lg ≤ LX
+hl : Ll = completedField z Lg
+mG : Ideal ↥(coordRing k z Lg) → ℕ
+mX : Ideal ↥(coordRing k z LX) → ℕ
+mL : Ideal ↥(coordRing K z Ll) → ℕ
+hs : StabilizerBaseChange (bcMap ⋯) mG mL
+he :
+  ∀ (q : Ideal ↥(coordRing k z LX)),
+    q.IsMaximal → q.ramificationIdx ↥(coordRing k z Lg) * mX q = mG (Ideal.comap (ringMap z h) q)
+h1 : ∀ x ∈ Lg, x ∈ Ll := coreInclusion z Lg Ll hl
+hlocal : Ll ≤ completedField z LX
+q : Ideal ↥(coordRing K z (completedField z LX))
+x✝ : q.IsMaximal
+hz : Ideal.comap (bcMap ⋯) q ≠ ⊥
+⊢ (if False then 1 else mX (Ideal.comap (bcMap ⋯) q)) = mX (Ideal.comap (bcMap ⋯) q)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBCompletedCoverEtale.lean:76:60: warning: This simp argument is unused:
+  if_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [completedMultiplicity, hz,̵ ̵i̵f̵_̵n̵e̵g̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.GateBCompletedCoverEtale.completed_etale' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

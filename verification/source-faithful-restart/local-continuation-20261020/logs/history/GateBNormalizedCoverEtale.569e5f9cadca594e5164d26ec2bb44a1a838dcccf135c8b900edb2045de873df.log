@@ -1,0 +1,43 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoverEtale.lean:33:13: error: failed to synthesize
+  IsDedekindDomain ↥(coordRing k z L)
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoverEtale.lean:39:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.comap ψX.symm.toRingEquiv.toRingHom p
+in the target expression
+  p.ramificationIdx C.A = (Ideal.comap ψX.toRingEquiv.symm.toRingHom p).ramificationIdx ↥(coordRing k z L)
+
+k Ω : Type u
+inst✝⁷ : Field k
+inst✝⁶ : CharZero k
+inst✝⁵ : Field Ω
+inst✝⁴ : Algebra k Ω
+inst✝³ : IsAlgClosed Ω
+C X : AffOrbicurve k
+φ : X.Hom C
+z : Ω
+L LX : IntermediateField (↥(K₀ k z)) Ω
+inst✝² : FiniteDimensional ↥(K₀ k z) ↥L
+inst✝¹ : FiniteDimensional ↥(K₀ k z) ↥LX
+hL : L ≤ LX
+ψ : C.A ≃ₐ[k] ↥(coordRing k z L)
+ψX : X.A ≃ₐ[k] ↥(coordRing k z LX)
+hψ : ∀ (b : ↥(coordRing k z L)), ψX (φ.f (ψ.symm b)) = (ringMap z hL) b
+q : Ideal ↥(coordRing k z LX)
+inst✝ : q.IsMaximal
+p : Ideal X.A := Ideal.comap ψX.toRingEquiv.toRingHom q
+this : p.IsMaximal
+hs : ∀ (a : C.A), ψX (φ.f a) = (ringMap z hL) (ψ a)
+hr : p.ramificationIdx C.A = (Ideal.comap ψX.toRingEquiv.symm.toRingHom p).ramificationIdx ↥(coordRing k z L)
+hp : Ideal.comap ψX.symm.toRingEquiv.toRingHom p = q
+⊢ q.ramificationIdx ↥(coordRing k z L) * X.mult (Ideal.comap ψX.toRingEquiv.toRingHom q) =
+    C.mult (Ideal.comap ψ.toRingEquiv.toRingHom (Ideal.comap (ringMap z hL) q))
+'Iut.SourceFaithful.GateBNormalizedCoverEtale.normalized_etale' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

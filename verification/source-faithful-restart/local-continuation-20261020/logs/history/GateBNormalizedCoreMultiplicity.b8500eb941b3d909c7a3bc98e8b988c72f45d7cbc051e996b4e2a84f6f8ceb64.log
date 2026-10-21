@@ -1,0 +1,49 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:93:35: error(lean.unknownIdentifier): Unknown identifier `hψg`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:93:39: error(lean.unknownIdentifier): Unknown identifier `hψl`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:104:59: error(lean.unknownIdentifier): Unknown identifier `hψg`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:104:63: error(lean.unknownIdentifier): Unknown identifier `hψl`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:100:49: error: unsolved goals
+h27 : CanLift27
+D : ThetaData h27
+S : CoreDescent h27 D
+w : FinitePlace (WholeField D)
+z : Ω
+Lg : IntermediateField ↥(K₀ (WholeField D) z) Ω
+Ll : IntermediateField ↥(K₀ (localCompletion ((InitialThetaData.V D).sectFin w)) z) Ω
+inst✝¹ : FiniteDimensional ↥(K₀ (WholeField D) z) ↥Lg
+inst✝ : FiniteDimensional ↥(K₀ (localCompletion ((InitialThetaData.V D).sectFin w)) z) ↥Ll
+ψg : S.core.A ≃ₐ[WholeField D] ↥(coordRing (WholeField D) z Lg)
+ψl :
+  LocalCoreRing D w ≃ₐ[localCompletion ((InitialThetaData.V D).sectFin w)]
+    ↥(coordRing (localCompletion ((InitialThetaData.V D).sectFin w)) z Ll)
+hL : ∀ x ∈ Lg, x ∈ Ll
+q : Ideal ↥(coordRing (localCompletion ((InitialThetaData.V D).sectFin w)) z Ll)
+a : S.core.A
+⊢ ψl ((globalCoordinateValue h27 D S w (coreCoordinateBaseChange h27 D S w)) a) ∈ q ↔ (bcMap hL) (ψg a) ∈ q
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:114:69: error(lean.unknownIdentifier): Unknown identifier `S`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:115:36: error(lean.unknownIdentifier): Unknown identifier `S`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:115:48: error(lean.unknownIdentifier): Unknown identifier `ψg`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:115:54: error(lean.unknownIdentifier): Unknown identifier `hψg`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:115:58: error(lean.unknownIdentifier): Unknown identifier `hψl`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:111:90: error: unsolved goals
+h27 : CanLift27
+D : ThetaData h27
+w : FinitePlace (WholeField D)
+z : Ω
+Lg : IntermediateField ↥(K₀ (WholeField D) z) Ω
+Ll : IntermediateField ↥(K₀ (localCompletion ((InitialThetaData.V D).sectFin w)) z) Ω
+inst✝² : FiniteDimensional ↥(K₀ (WholeField D) z) ↥Lg
+inst✝¹ : FiniteDimensional ↥(K₀ (localCompletion ((InitialThetaData.V D).sectFin w)) z) ↥Ll
+ψl :
+  LocalCoreRing D w ≃ₐ[localCompletion ((InitialThetaData.V D).sectFin w)]
+    ↥(coordRing (localCompletion ((InitialThetaData.V D).sectFin w)) z Ll)
+hL : ∀ x ∈ Lg, x ∈ Ll
+q : Ideal ↥(coordRing (localCompletion ((InitialThetaData.V D).sectFin w)) z Ll)
+inst✝ : q.IsMaximal
+hq : Ideal.comap (bcMap hL) q = ⊥
+this : (Ideal.comap ψl.toRingEquiv.toRingHom q).IsMaximal := ⋯
+⊢ Ideal.comap (globalCoordinateValue h27 D sorry w (coreCoordinateBaseChange h27 D sorry w))
+      (Ideal.comap ψl.toRingEquiv.toRingHom q) =
+    ⊥
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:129:56: error(lean.unknownIdentifier): Unknown identifier `hψg`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:129:60: error: maximum number of errors (12; from option `maxErrors`) reached, exiting

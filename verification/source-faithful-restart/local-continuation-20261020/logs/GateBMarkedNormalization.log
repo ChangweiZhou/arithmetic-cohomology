@@ -1,0 +1,14 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBMarkedNormalization.lean:25:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateBMarkedNormalization.exists_marked_coordRing`:
+  [IsAlgClosed Ω]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsAlgClosed Ω] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBMarkedNormalization.lean:26:35: warning: Variable name `hg` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Iut.SourceFaithful.GateBMarkedNormalization.exists_marked_coordRing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

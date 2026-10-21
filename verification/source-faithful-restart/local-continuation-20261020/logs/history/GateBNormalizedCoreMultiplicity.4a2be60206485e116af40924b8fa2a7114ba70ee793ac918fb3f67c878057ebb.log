@@ -1,0 +1,80 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:116:101: error(lean.invalidField): Invalid field `toRingHom`: The environment does not contain `RingHom.toRingHom`, so it is not possible to project the field `toRingHom` from an expression
+  bcMap hL
+of type
+  ↥(coordRing (WholeField D) z Lg) →+* ↥(coordRing (localCompletion ((InitialThetaData.V D).sectFin w)) z Ll)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:112:90: error: unsolved goals
+h27 : CanLift27
+D : ThetaData h27
+S : CoreDescent h27 D
+w : FinitePlace (WholeField D)
+z : Ω
+Lg : IntermediateField ↥(K₀ (WholeField D) z) Ω
+Ll : IntermediateField ↥(K₀ (localCompletion ((InitialThetaData.V D).sectFin w)) z) Ω
+inst✝² : FiniteDimensional ↥(K₀ (WholeField D) z) ↥Lg
+inst✝¹ : FiniteDimensional ↥(K₀ (localCompletion ((InitialThetaData.V D).sectFin w)) z) ↥Ll
+ψg : S.core.A ≃ₐ[WholeField D] ↥(coordRing (WholeField D) z Lg)
+ψl :
+  LocalCoreRing D w ≃ₐ[localCompletion ((InitialThetaData.V D).sectFin w)]
+    ↥(coordRing (localCompletion ((InitialThetaData.V D).sectFin w)) z Ll)
+hψg : ∀ (a : S.core.A), ↑↑(ψg a) = (coreValue h27 D S w) a
+hψl : ∀ (a : LocalCoreRing D w), ↑↑(ψl a) = (completedCoreValue h27 D S w) a
+hL : ∀ x ∈ Lg, x ∈ Ll
+q : Ideal ↥(coordRing (localCompletion ((InitialThetaData.V D).sectFin w)) z Ll)
+inst✝ : q.IsMaximal
+hq : Ideal.comap (bcMap hL) q = ⊥
+this : (Ideal.comap ψl.toRingEquiv.toRingHom q).IsMaximal := ⋯
+⊢ Ideal.comap (globalCoordinateValue h27 D S w (coreCoordinateBaseChange h27 D S w))
+      (Ideal.comap ψl.toRingEquiv.toRingHom q) =
+    ⊥
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:130:103: error(lean.invalidField): Invalid field `toRingHom`: The environment does not contain `RingHom.toRingHom`, so it is not possible to project the field `toRingHom` from an expression
+  bcMap hL
+of type
+  ↥(coordRing (WholeField D) z Lg) →+* ↥(coordRing (localCompletion ((InitialThetaData.V D).sectFin w)) z Ll)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:134:102: error(lean.invalidField): Invalid field `toRingHom`: The environment does not contain `RingHom.toRingHom`, so it is not possible to project the field `toRingHom` from an expression
+  bcMap hL
+of type
+  ↥(coordRing (WholeField D) z Lg) →+* ↥(coordRing (localCompletion ((InitialThetaData.V D).sectFin w)) z Ll)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNormalizedCoreMultiplicity.lean:125:63: error: unsolved goals
+h27 : CanLift27
+D : ThetaData h27
+S : CoreDescent h27 D
+w : FinitePlace (WholeField D)
+z : Ω
+Lg : IntermediateField ↥(K₀ (WholeField D) z) Ω
+Ll : IntermediateField ↥(K₀ (localCompletion ((InitialThetaData.V D).sectFin w)) z) Ω
+inst✝² : FiniteDimensional ↥(K₀ (WholeField D) z) ↥Lg
+inst✝¹ : FiniteDimensional ↥(K₀ (localCompletion ((InitialThetaData.V D).sectFin w)) z) ↥Ll
+ψg : S.core.A ≃ₐ[WholeField D] ↥(coordRing (WholeField D) z Lg)
+ψl :
+  LocalCoreRing D w ≃ₐ[localCompletion ((InitialThetaData.V D).sectFin w)]
+    ↥(coordRing (localCompletion ((InitialThetaData.V D).sectFin w)) z Ll)
+hψg : ∀ (a : S.core.A), ↑↑(ψg a) = (coreValue h27 D S w) a
+hψl : ∀ (a : LocalCoreRing D w), ↑↑(ψl a) = (completedCoreValue h27 D S w) a
+hL : ∀ x ∈ Lg, x ∈ Ll
+q : Ideal ↥(coordRing (localCompletion ((InitialThetaData.V D).sectFin w)) z Ll)
+inst✝ : q.IsMaximal
+hq : Ideal.comap (bcMap hL) q ≠ ⊥
+this : (Ideal.comap ψl.toRingEquiv.toRingHom q).IsMaximal :=
+  Ideal.comap_isMaximal_of_surjective ψl (AlgEquiv.surjective ψl)
+hn :
+  Ideal.comap (globalCoordinateValue h27 D S w (coreCoordinateBaseChange h27 D S w))
+      (Ideal.comap ψl.toRingEquiv.toRingHom q) ≠
+    ⊥
+h :
+  (GateBCoreMultiplicityTransport.LocalizedCore D w).mult (Ideal.comap ψl.toRingEquiv.toRingHom q) =
+    S.core.mult
+      (Ideal.comap (globalCoordinateValue h27 D S w (coreCoordinateBaseChange h27 D S w))
+        (Ideal.comap ψl.toRingEquiv.toRingHom q))
+⊢ (GateBCoreMultiplicityTransport.LocalizedCore D w).mult (Ideal.comap ψl.toRingEquiv.toRingHom q) =
+    S.core.mult (Ideal.comap ψg.toRingEquiv.toRingHom (Ideal.comap (bcMap hL) q))
+'Iut.SourceFaithful.GateBNormalizedCoreMultiplicity.normalized_coordinate_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBNormalizedCoreMultiplicity.normalized_stabilizer_generic' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBNormalizedCoreMultiplicity.normalized_stabilizer_nongeneric' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,10 +1,78 @@
---- upstream/FormalSchemes/AssociatedGraded.lean
-+++ vendor/FormalSchemes/AssociatedGraded.lean
-@@ -324,6 +324,7 @@
-   have := coeff_mem_of_mem_shiftIdeal K h n
-   rwa [monomialRees_coe, coeff_monomial, if_pos rfl] at this
- 
-+set_option backward.isDefEq.respectTransparency false in
- /-- The leading-form maps `deg n` are jointly injective: the canonical map `⨁_n grPiece n → gr_K(B)`
- is injective. This is the directness of the grading. -/
+diff --git a/verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/AssociatedGraded.lean b/verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/AssociatedGraded.lean
+index dc5a731a..2799fdc5 100644
+--- a/verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/AssociatedGraded.lean
++++ b/verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/AssociatedGraded.lean
+@@ -330,37 +330,42 @@ is injective. This is the directness of the grading. -/
  theorem coeLinearMap_grPiece_injective :
+     Function.Injective (DirectSum.coeLinearMap (grPiece K)) := by
+   classical
+-  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+-  intro x hx
+-  have hchoose : ∀ n, ∃ k : (K ^ n : Ideal B), deg K n k = (x n : AssociatedGraded K) :=
+-    fun n => LinearMap.mem_range.mp (x n).2
+-  choose rep hrep using hchoose
+-  set P : reesAlgebra K := ∑ n ∈ x.support, monomialRees K n (rep n) with hP
+-  -- The image of `x` under the sum map is `mk P`.
+-  have hRHS : DirectSum.coeLinearMap (grPiece K) x
+-      = ∑ n ∈ x.support, ((x n : grPiece K n) : AssociatedGraded K) := by
+-    conv_lhs => rw [← DirectSum.sum_support_of x]
+-    rw [map_sum]
+-    exact Finset.sum_congr rfl fun n _ => DirectSum.coeLinearMap_of _ n _
+-  have hmkP : mk K P = ∑ n ∈ x.support, ((x n : grPiece K n) : AssociatedGraded K) := by
+-    rw [hP, map_sum]
+-    exact Finset.sum_congr rfl fun n _ => by rw [← deg_apply]; exact hrep n
+-  have hP0 : mk K P = 0 := by rw [hmkP, ← hRHS]; exact hx
+-  have hcoeff := coeff_mem_of_mem_shiftIdeal K ((mk_eq_zero_iff K P).mp hP0)
+-  -- Read off each component of `x` from a coefficient of `P`.
+-  refine DFinsupp.ext fun n => ?_
+-  change (x n : grPiece K n) = 0
+-  by_cases hn : n ∈ x.support
+-  · have hcoeffn : ((P : reesAlgebra K) : B[X]).coeff n = (rep n : B) := by
+-      rw [hP, AddSubmonoidClass.coe_finsetSum, Polynomial.finsetSum_coeff,
+-        Finset.sum_eq_single n (fun m _ hmn => by
+-            rw [monomialRees_coe, coeff_monomial, if_neg hmn])
+-          (fun h => absurd hn h), monomialRees_coe, coeff_monomial, if_pos rfl]
+-    have hmem : (rep n : B) ∈ K ^ (n + 1) := hcoeffn ▸ hcoeff n
+-    have hz : (↑(x n) : AssociatedGraded K) = 0 := by
+-      rw [← hrep n]; exact (deg_eq_zero_iff K n (rep n)).mpr hmem
+-    exact Subtype.ext (hz.trans (ZeroMemClass.coe_zero _).symm)
+-  · rw [DFinsupp.mem_support_iff, not_not] at hn; exact hn
++  have hz : ∀ x : (DirectSum ℕ fun n => grPiece K n),
++      DirectSum.coeLinearMap (grPiece K) x = 0 → x = 0 := by
++    intro x hx
++    have hchoose : ∀ n, ∃ k : (K ^ n : Ideal B), deg K n k = (x n : AssociatedGraded K) :=
++      fun n => LinearMap.mem_range.mp (x n).2
++    choose rep hrep using hchoose
++    set P : reesAlgebra K := ∑ n ∈ x.support, monomialRees K n (rep n) with hP
++    -- The image of `x` under the sum map is `mk P`.
++    have hRHS : DirectSum.coeLinearMap (grPiece K) x
++        = ∑ n ∈ x.support, ((x n : grPiece K n) : AssociatedGraded K) := by
++      conv_lhs => rw [← DirectSum.sum_support_of x]
++      rw [map_sum]
++      exact Finset.sum_congr rfl fun n _ => DirectSum.coeLinearMap_of _ n _
++    have hmkP : mk K P = ∑ n ∈ x.support, ((x n : grPiece K n) : AssociatedGraded K) := by
++      rw [hP, map_sum]
++      exact Finset.sum_congr rfl fun n _ => by rw [← deg_apply]; exact hrep n
++    have hP0 : mk K P = 0 := by rw [hmkP, ← hRHS]; exact hx
++    have hcoeff := coeff_mem_of_mem_shiftIdeal K ((mk_eq_zero_iff K P).mp hP0)
++    -- Read off each component of `x` from a coefficient of `P`.
++    refine DFinsupp.ext fun n => ?_
++    change (x n : grPiece K n) = 0
++    by_cases hn : n ∈ x.support
++    · have hcoeffn : ((P : reesAlgebra K) : B[X]).coeff n = (rep n : B) := by
++        rw [hP, AddSubmonoidClass.coe_finsetSum, Polynomial.finsetSum_coeff,
++          Finset.sum_eq_single n (fun m _ hmn => by
++              rw [monomialRees_coe, coeff_monomial, if_neg hmn])
++            (fun h => absurd hn h), monomialRees_coe, coeff_monomial, if_pos rfl]
++      have hmem : (rep n : B) ∈ K ^ (n + 1) := hcoeffn ▸ hcoeff n
++      have hz : (↑(x n) : AssociatedGraded K) = 0 := by
++        rw [← hrep n]; exact (deg_eq_zero_iff K n (rep n)).mpr hmem
++      exact Subtype.ext (hz.trans (ZeroMemClass.coe_zero _).symm)
++    · rw [DFinsupp.mem_support_iff, not_not] at hn; exact hn
++  intro x y hxy
++  apply sub_eq_zero.mp
++  apply hz
++  rw [map_sub, hxy, sub_self]
+ 
+ /-- The graded pieces of `gr_K(B)` form an **internal direct sum**: `gr_K(B) = ⨁_n Kⁿ/Kⁿ⁺¹`. -/
+ theorem isInternal_grPiece : DirectSum.IsInternal (grPiece K) :=

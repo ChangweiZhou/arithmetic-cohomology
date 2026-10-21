@@ -1,0 +1,87 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:40:0: warning: Definition `Iut.SourceFaithful.LocalTemperedNativeCoverMarkedAction.coverAlgebra` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:63:18: error: failed to synthesize
+  CommGroup
+    ↥(galoisData (localCurve h27 D w).E (doubledCurve h27 D htwo w hw z).level (doubledCurve h27 D htwo w hw z).M
+          false).H
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:64:4: error: Tactic `subst` failed: did not find equation for eliminating 'a'
+
+case refine_1.refine_2
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+this✝ : Algebra (nativeAffine h27 D w).R (UpperR h27 D htwo w hw z) := coverAlgebra h27 D htwo w hw z
+this : Subsingleton
+  (galoisData (localCurve h27 D w).E (doubledCurve h27 D htwo w hw z).level (doubledCurve h27 D htwo w hw z).M
+      false).A :=
+  LocalTemperedNativeCoverGenuine.native_scheme_subsingleton (localCurve h27 D w).E
+    (doubledCurve h27 D htwo w hw z).level (doubledCurve h27 D htwo w hw z).M
+a : UpperA h27 D htwo w hw z
+r : (nativeAffine h27 D w).R
+ha : a = 1
+⊢ (algebraMap (nativeAffine h27 D w).R (UpperR h27 D htwo w hw z)) (1 a • r) =
+    a • (algebraMap (nativeAffine h27 D w).R (UpperR h27 D htwo w hw z)) r
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:99:0: error: This instance has 4 arguments that cannot be inferred using typeclass synthesis. Specifically
+
+  argument 3: `(htwo : TwoTorsionRational D)`
+  argument 5: `(hw : w ∈ D.VBad)`
+  argument 6: `(z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w)))`
+  argument 7: `(j : ℕ)`
+
+These arguments are not instance-implicit and appear neither in another instance-implicit argument nor the return type, so they cannot be inferred using typeclass synthesis.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:103:0: error: This instance has 3 arguments that cannot be inferred using typeclass synthesis. Specifically
+
+  argument 7: `(tau : (K h27 D w)ˣ)`
+  argument 8: `(htau : tau ^ 2 = -1)`
+  argument 9: `(j : ℕ)`
+
+These arguments are not instance-implicit and appear neither in another instance-implicit argument nor the return type, so they cannot be inferred using typeclass synthesis.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:106:0: error: This instance has 4 arguments that cannot be inferred using typeclass synthesis. Specifically
+
+  argument 3: `(htwo : TwoTorsionRational D)`
+  argument 5: `(hw : w ∈ D.VBad)`
+  argument 6: `(z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w)))`
+  argument 7: `(j : ℕ)`
+
+These arguments are not instance-implicit and appear neither in another instance-implicit argument nor the return type, so they cannot be inferred using typeclass synthesis.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:111:0: error: This instance has 3 arguments that cannot be inferred using typeclass synthesis. Specifically
+
+  argument 7: `(tau : (K h27 D w)ˣ)`
+  argument 8: `(htau : tau ^ 2 = -1)`
+  argument 9: `(j : ℕ)`
+
+These arguments are not instance-implicit and appear neither in another instance-implicit argument nor the return type, so they cannot be inferred using typeclass synthesis.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:118:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SMul (nativeAffine h27 D w).R (LocalTemperedNativePoint.Closure h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:123:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SMul (nativeAffine h27 D w).R (K h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:128:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SMul (UpperR h27 D htwo w hw z) (LocalTemperedNativePoint.Closure h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:135:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SMul (UpperR h27 D htwo w hw z) (K h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:142:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SMul (UpperR h27 D htwo w hw z) (K h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:146:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SMul (UpperR h27 D htwo w hw z) (LocalTemperedNativePoint.Closure h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedAction.lean:159:4: error: maximum number of errors (12; from option `maxErrors`) reached, exiting

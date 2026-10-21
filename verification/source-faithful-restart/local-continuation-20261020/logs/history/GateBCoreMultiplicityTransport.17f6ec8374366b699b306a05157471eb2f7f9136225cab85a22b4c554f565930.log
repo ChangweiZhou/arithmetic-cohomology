@@ -1,0 +1,44 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBCoreMultiplicityTransport.lean:34:8: warning: automatically included section variable(s) unused in theorem `_private.GateBCoreMultiplicityTransport.0.Iut.SourceFaithful.GateBCoreMultiplicityTransport.hemi_mult_curve_eq`:
+  [E.IsElliptic]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [E.IsElliptic] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBCoreMultiplicityTransport.lean:131:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.comap (mapRingHom (initialCompletionValue h27 D w))
+    (Ideal.comap (localNativeCoordinate h27 D w).symm.toRingEquiv.toRingHom q)
+in the target expression
+  (LocalSourceAssemblyNativeHemiRamification.nativeLocalHemi D.E).mult p =
+    (hemi D.E).mult (Ideal.comap (mapRingHom (algebraMap D.F (localCompletion ((InitialThetaData.V D).sectFin w)))) p)
+
+h27 : CanLift27
+D : ThetaData h27
+w : FinitePlace (WholeField D)
+q : Ideal (LocalCoreRing D w)
+inst✝ : q.IsMaximal
+hq : Ideal.comap (nativeCoreMap h27 D w) q ≠ ⊥
+n : Ideal (nativeCore h27 D).A := Ideal.comap (nativeCoreMap h27 D w) q
+hn : n.IsMaximal
+p : Ideal (localCompletion ((InitialThetaData.V D).sectFin w))[X] :=
+  Ideal.comap (localNativeCoordinate h27 D w).symm.toRingEquiv.toRingHom q
+this : p.IsMaximal :=
+  Ideal.comap_isMaximal_of_surjective (localNativeCoordinate h27 D w).symm
+    (AlgEquiv.surjective (localNativeCoordinate h27 D w).symm)
+hpn : polynomialIdeal D.E n ≠ ⊥
+hpc :
+  Ideal.comap (mapRingHom (initialCompletionValue h27 D w))
+      (Ideal.comap (localNativeCoordinate h27 D w).symm.toRingEquiv.toRingHom q) =
+    polynomialIdeal D.E (Ideal.comap (nativeCoreMap h27 D w) q)
+hp0 : Ideal.comap (mapRingHom (initialCompletionValue h27 D w)) p ≠ ⊥
+hm :
+  (LocalSourceAssemblyNativeHemiRamification.nativeLocalHemi D.E).mult p =
+    (hemi D.E).mult (Ideal.comap (mapRingHom (algebraMap D.F (localCompletion ((InitialThetaData.V D).sectFin w)))) p)
+⊢ (Ideal.comap (nativeCoreMap h27 D w) q).IsMaximal ∧
+    (LocalizedCore D w).mult q = (nativeCore h27 D).mult (Ideal.comap (nativeCoreMap h27 D w) q)
+'Iut.SourceFaithful.GateBCoreMultiplicityTransport.core_stabilizer_generic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBCoreMultiplicityTransport.core_stabilizer_nongeneric' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

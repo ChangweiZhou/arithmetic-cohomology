@@ -1,0 +1,45 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedPoint.lean:34:26: error(lean.unknownIdentifier): Unknown identifier `hw`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedPoint.lean:33:63: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+w : Index h27 D
+⊢ 0 < (localCurve h27 D w).level
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedPoint.lean:83:46: error: Function expected at
+  original_level_pos h27 D w
+but this term has type
+  0 < (localCurve h27 D w).level
+
+Note: Expected a function because this term is being applied to the argument
+  hw
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverMarkedPoint.lean:89:2: error: Type mismatch: After simplification, term
+  hv
+ has type
+  @Eq (localCompletion ((InitialThetaData.V D).sectFin w))
+    (((nativePointEvaluation (localCurve h27 D w).E (doubledCurve h27 D htwo w hw z).level
+            (doubledCurve h27 D htwo w hw z).M (branchPoint h27 D htwo w hw z tau j) ⋯).comp
+        (nativeInclusion (localCurve h27 D w).E ⋯ ⋯))
+      ((nativeCoordinateEquiv h27 D w) a))
+    ((nativePointEvaluation (localCurve h27 D w).E (localCurve h27 D w).level (localCurve h27 D w).M
+        (evaluationPoint h27 D htwo w hw z j) ⋯)
+      ((nativeCoordinateEquiv h27 D w) a))
+but is expected to have type
+  @Eq (K h27 D w)
+    ((doubledEvaluation h27 D htwo w hw z tau htau j)
+      ((sourceNativeInclusion h27 D htwo w hw z) ((nativeCoordinateEquiv h27 D w) a)))
+    ((nativePointEvaluation (localCurve h27 D w).E (localCurve h27 D w).level (localCurve h27 D w).M
+        (evaluationPoint h27 D htwo w hw z j) ⋯)
+      ((nativeCoordinateEquiv h27 D w) a))
+'Iut.SourceFaithful.LocalTemperedNativeCoverMarkedPoint.original_level_pos' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverMarkedPoint.coverMembership' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverMarkedPoint.originalEvaluation_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverMarkedPoint.doubledEvaluation_restricts_original' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

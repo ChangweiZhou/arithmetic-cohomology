@@ -1,0 +1,28 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverPointRestriction.lean:54:35: error(lean.unknownIdentifier): Unknown identifier `hell'`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverPointRestriction.lean:49:53: error: unsolved goals
+k : Type u
+inst✝² : Field k
+inst✝¹ : CharZero k
+E : WeierstrassCurve k
+inst✝ : E.IsElliptic
+ell ell' : ℕ
+hell : 2 * ell' = ell
+M M' : AddSubgroup E.toAffine.Point
+hM : ∀ P ∈ M, 2 • P ∈ M'
+P : E.toAffine.Point
+hP : effLevel ell • P ≠ 0
+h2 : 2 • P ≠ 0
+hP' : effLevel ell' • 2 • P ≠ 0
+a : (galoisData E ell' M' false).R
+⊢ (evaluation E ell P hP) ((nativeDivisionInclusion E ell M) ((nativeInclusion E hell hM) a)) =
+    (evaluation E ell' (2 • P) hP') ((nativeDivisionInclusion E ell' M') a)
+'Iut.SourceFaithful.LocalTemperedNativeCoverPointRestriction.nativeDivision_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverPointRestriction.nativePointEvaluation_double' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverPointRestriction.nativeInclusion_algebraMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

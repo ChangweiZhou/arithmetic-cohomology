@@ -45,7 +45,7 @@ theorem tateParameter_mem : tateParameter D w hw ∈ maximalIdeal D w := by
 /-- The normalization relation is the literal one supplied by the original Tate uniformization. -/
 theorem parameter_pow : parameter D w htwo hw ^ (2*D.ℓ) = tateParameter D w hw := by
   apply Subtype.ext
-  exact Iut.qrootOf_spec D htwo hw
+  exact Iut.qrootOf_spec D hw
 
 /-- Actual infinite formal Tate chain of period parameter q_X on the ORIGINAL integer base. -/
 def originalChain : FormalScheme.{u} :=

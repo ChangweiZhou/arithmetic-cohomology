@@ -1,0 +1,90 @@
+GATE A — EXACT NEXT SECTION / ROOT BOUNDARIES (static inspection, 2026-10-21)
+
+STATUS
+No Lean certificate is claimed for this note or GateAFormalChartSections.
+GateAFormalDivisorChartMaps and A compiler lane are owned by gates_cd until
+explicit return. Passing formal foundation files remain frozen.
+
+1. ACTUAL SECTION RESTRICTIONS
+Let Y be ActualOriginalTateChain.rootChain, V_i its actual integer node image,
+f_i = nodeSection (ULift.up i) (ActualQuadraticThetaDivisor.localEquation i).
+The needed equations are restrictions in Y.presheaf on V_i meet V_(i+1):
+  res f_i = intersectionTransition(i,i+1) * res f_(i+1).
+The existing original_divisor_transition proves the analogous Laurent equation,
+not this sheaf restriction equation. The remaining bridge must use the actual
+nodePolynomialMap, globalSectionsEquiv, open-immersion invApp, and actual
+annulusOverlapChart. Generic chart coordinate equality alone does not prove
+naturality of inverse structure-sheaf maps.
+
+Minimal route:
+  (a) globalSectionsMap_locallyRingedSpaceMap gives the map of the original
+      formal overlap chart as awayCompletionHom (draft GateAFormalChartSections).
+  (b) PresheafedSpace.IsOpenImmersion.inv_naturality, invApp_app and app_invApp
+      compare inverse section maps for rootChart and overlapMap. Prove this
+      identity once on arbitrary node-ring elements, before polynomial eval.
+  (c) CD's actual completed-localization coordinate equations identify the
+      resulting polynomial map with original forward Laurent map. The neighbor
+      must use the ORIGINAL inversion gluing and backward Laurent map, not swap.
+  (d) original_divisor_transition then supplies the adjacent compatibility.
+      Reverse compatibility follows using the proved inverse unit. Nonadjacent
+      intersections are empty by original chain geometry; do not use triple
+      emptiness to assert pair emptiness. Self compatibility is restriction id.
+
+2. CONSTRUCT THE SECTION, DO NOT ASSUME ITS EXISTENCE
+GateAThetaLine.quadraticLine is literally LocallyRingedSpace.modTwist of the
+unit module by divisorCocycle. Oka's modTwistMk is already the direct constructor:
+its components on W are sections on W meet V_i satisfying
+  res s_i = (res c_ij) * res s_j.
+At W=top use the f_i above transported through top_inf_eq, and discharge its
+compatibility using step1. This gives a global SECTION of the actual line.
+Then construct its O-linear unit-module morphism by scalar multiplication and
+restriction. Verify sectionCoefficient(sourceLine,section,i)=f_i using the
+existing quadraticLine_sectionsEquiv. Avoid an existential line or section
+premise: both are concrete constructions here.
+
+3. ROOT-ALGEBRA DOMAIN RESTRICTION IS ESSENTIAL
+The actual f_i are divisor equations; they are generally NOT units on the whole
+node. LocalSourceBindingFormalRootAlgebra.RootPresentation takes s1 : A^x.
+It therefore cannot be applied to entire node rings merely because the line's
+TRANSITION FUNCTIONS are units. Those are different claims.
+Before invoking its markedBranch/rootUnit results, identify the actual open
+complement of the divisor (or actual source chart) on which the original section
+is invertible, and derive that unit property there. Alternatively a graded
+root algebra over the entire line must be constructed without unit assumptions;
+only its restriction to the complement can use the existing unit-root helper.
+The new formal divisor section alone does not identify canonical EtTh L_N,
+its doubled-line tau_N, or the all-N normalized cover.
+
+4. CANONICAL ALL-N / SOURCE ACTIONS STILL REQUIRED
+A source identification must compare actual L_N and s1 with this concrete line
+and section using exact earlier EtTh geometry. Preserve the chosen original
+root/sheet and all coordinate units. RN's tautological root and tau_N's line
+trivialization are distinct. Construct the two source actions on the SAME RN
+and derive action-difference E with all-N transition coherence. Then compare
+these actual marked covers/actions with the pinned tempered model and original
+H. Neither a germ equation nor an inhabited CompatibleCoverEtaSystem proves
+that comparison. Only after it is proved may native germ uniqueness and the
+checked all-label Kummer specialization supply JointNativeAt.
+
+REFINEMENT: FORMAL VERSUS ANALYTIC UNIT LOCUS
+The parameter r lies in the ideal of definition. For j>=1 (or j<=-2),
+the literal local equation has a positive r-power factor. Consequently its
+principal invertibility open in the FORMAL Spf topology may be empty. Do not
+claim that a formal divisor complement supplies the analytic root chart.
+The correct unit domain must be the actual analytic generic fiber/source
+(where r becomes invertible), with its source comparison, or first a global
+graded-root algebra followed by the correct generic-fiber restriction.
+This observation is a source/domain obstruction, not a contradiction in the
+original proof and not a verified gap in Mochizuki's argument.
+
+EXACT EtTh SECTION DISTINCTION (source text re-read)
+EtTh.txt lines784-809 defines RN by extracting an N-th root of s1, using
+multiplication by s1 : L_N^(-N) -> O. Its cusp zeroes give the connectedness
+argument. EtTh.txt lines883-919 defines the VERTICAL quadratic divisor DN
+and tau_N, a section of doubled L_N, via O(DN) ~= doubled L_N.
+Our localEquation/globalDivisorSection is on the tau/DN side. It must NOT be
+fed into RootPresentation as though it were s1. Both the original s1 and its
+appropriate cusp-complement unit chart must be identified separately. The
+formal/analytic invertibility warning above concerns the vertical tau factors;
+it does not assert s1 is that vertical section. The actual normalized-root
+helper keeps s1 and tau as separate inputs, correctly.

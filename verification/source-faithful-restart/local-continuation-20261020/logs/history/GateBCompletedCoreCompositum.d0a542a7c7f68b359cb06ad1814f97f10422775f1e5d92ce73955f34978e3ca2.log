@@ -1,0 +1,40 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBCompletedCoreCompositum.lean:44:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑⟨x, hx⟩
+in the target expression
+  x ∈ C
+
+k K Ω A : Type u
+inst✝⁹ : Field k
+inst✝⁸ : Field K
+inst✝⁷ : Field Ω
+inst✝⁶ : Algebra k K
+inst✝⁵ : Algebra K Ω
+inst✝⁴ : Algebra k Ω
+inst✝³ : IsScalarTower k K Ω
+inst✝² : CommRing A
+inst✝¹ : Algebra k A
+value : K ⊗[k] A →ₐ[K] Ω
+ι : A →ₐ[k] Ω
+hv : ∀ (a : A), value (1 ⊗ₜ[k] a) = ι a
+z : Ω
+L : IntermediateField (↥(K₀ k z)) Ω
+inst✝ : FiniteDimensional ↥(K₀ k z) ↥L
+ψ : A ≃ₐ[k] ↥(coordRing k z L)
+hψ : ∀ (a : A), ↑↑(ψ a) = ι a
+C : IntermediateField K Ω := adjoin K (Set.range ⇑value)
+LK : IntermediateField (↥(K₀ K z)) Ω := adjoin ↥(K₀ K z) ↑L
+hιC : ∀ (a : A), ι a ∈ C
+x : Ω
+hx : x ∈ L
+this : IsFractionRing ↥(coordRing k z L) ↥L
+a b : ↥(coordRing k z L)
+left✝ : b ∈ nonZeroDivisors ↥(coordRing k z L)
+hab : (algebraMap ↥(coordRing k z L) ↥L) a / (algebraMap ↥(coordRing k z L) ↥L) b = ⟨x, hx⟩
+hval : ∀ (c : ↥(coordRing k z L)), ↑((algebraMap ↥(coordRing k z L) ↥L) c) = ι (ψ.symm c)
+he : ι (ψ.symm a) / ι (ψ.symm b) = ↑⟨x, hx⟩
+⊢ x ∈ C
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBCompletedCoreCompositum.lean:61:61: error: `simp` made no progress
+'Iut.SourceFaithful.GateBCompletedCoreCompositum.completedCoreField_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

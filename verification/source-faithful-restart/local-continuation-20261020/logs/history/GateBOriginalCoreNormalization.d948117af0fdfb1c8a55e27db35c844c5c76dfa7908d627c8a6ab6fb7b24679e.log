@@ -1,0 +1,50 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBOriginalCoreNormalization.lean:27:2: error: Type mismatch
+  IsScalarTower.of_algebraMap_eq fun x => rfl
+has type
+  IsScalarTower ?m.21 ?m.21 ?m.33
+but is expected to have type
+  IsScalarTower (WholeField D) (localCompletion ((InitialThetaData.V D).sectFin w)) Ω
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBOriginalCoreNormalization.lean:59:11: error: failed to synthesize
+  Algebra (WholeField D) ↥(coordRing (WholeField D) z L)
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBOriginalCoreNormalization.lean:67:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsScalarTower (WholeField D) (completionAt (InitialThetaData.Kt D) ((InitialThetaData.V D).sectFin w)) Ω
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBOriginalCoreNormalization.lean:69:18: error: failed to synthesize
+  Algebra (WholeField D) ↥(coordRing (WholeField D) z ⊥)
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBOriginalCoreNormalization.lean:60:54: error: unsolved goals
+h27 : CanLift27
+D : ThetaData h27
+S : CoreDescent h27 D
+w : FinitePlace (WholeField D)
+f : (WholeField D)[X] →ₐ[WholeField D] S.core.A
+hf : Function.Injective ⇑f
+hi : f.IsIntegral
+z : Ω := (coreValue h27 D S w) (f X)
+hzK : Transcendental (localCompletion ((InitialThetaData.V D).sectFin w)) z
+hz : Transcendental (WholeField D) z
+e : (WholeField D)[X] ≃ₐ[WholeField D] ↥(coordRing (WholeField D) z ⊥) := coordRingBotEquiv hz
+⊢ ∃ z,
+    ∃ (_ : Transcendental (localCompletion ((InitialThetaData.V D).sectFin w)) z),
+      ∃ L, ∃ (_ : FiniteDimensional ↥(K₀ (WholeField D) z) ↥L), ∃ ψ, ∀ (a : S.core.A), ↑sorry = (coreValue h27 D S w) a
+'Iut.SourceFaithful.GateBOriginalCoreNormalization.coreValue_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBOriginalCoreNormalization.exists_originalCoreNormalization' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

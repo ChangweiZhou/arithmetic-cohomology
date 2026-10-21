@@ -1,0 +1,214 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleResidue.lean:88:2: error: Type mismatch
+  congrArg (fun h => h (e.symm a)) he
+has type
+  (f.comp ↑e) (e.symm a) = (g.comp ↑e) (e.symm a)
+but is expected to have type
+  f a = g a
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleResidue.lean:98:76: error: unsolved goals
+k : Type u
+inst✝² : Field k
+inst✝¹ : CharZero k
+E : WeierstrassCurve k
+inst✝ : E.IsElliptic
+ell : ℕ
+P : E.toAffine.Point
+hP : effLevel ell • P ≠ 0
+⊢ ptY P * 2 + (algebraMap k k) E.a₁ * ptX P + (algebraMap k k) E.a₃ = ptY P * 2 + ptX P * E.toAffine.a₁ + E.toAffine.a₃
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleResidue.lean:104:76: error: unsolved goals
+k : Type u
+inst✝² : Field k
+inst✝¹ : CharZero k
+E : WeierstrassCurve k
+inst✝ : E.IsElliptic
+ell : ℕ
+P : E.toAffine.Point
+hP : effLevel ell • P ≠ 0
+⊢ 3 * ptX P ^ 2 + 2 * (algebraMap k k) E.a₂ * ptX P + (algebraMap k k) E.a₄ - (algebraMap k k) E.a₁ * ptY P =
+    3 * ptX P ^ 2 + 2 * E.a₂ * ptX P + E.a₄ - E.a₁ * ptY P
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleResidue.lean:125:41: error: Ambiguous term
+  baseChange
+Possible interpretations:
+  Affine.baseChange : Affine ?m.206 → (S : Type ?u.183) → [inst : CommRing S] → [Algebra ?m.206 S] → Affine S
+  
+  WeierstrassCurve.baseChange : WeierstrassCurve ?m.206 →
+    (A : Type ?u.181) → [inst : CommRing A] → [Algebra ?m.206 A] → WeierstrassCurve A
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleResidue.lean:123:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  (ptY (Qpt E ell) -
+          (-ptY (Qpt E ell) - (toAffine E⁄(Genuine.Ω E)).a₁ * ptX (Qpt E ell) - (toAffine E⁄(Genuine.Ω E)).a₃)) ^
+        2 *
+      ptX (2 • Qpt E ell) =
+    (3 * ptX (Qpt E ell) ^ 2 + 2 * (E⁄(Genuine.Ω E)).a₂ * ptX (Qpt E ell) + (E⁄(Genuine.Ω E)).a₄ -
+            (E⁄(Genuine.Ω E)).a₁ * ptY (Qpt E ell)) ^
+          2 +
+        (E⁄(Genuine.Ω E)).a₁ *
+            (3 * ptX (Qpt E ell) ^ 2 + 2 * (E⁄(Genuine.Ω E)).a₂ * ptX (Qpt E ell) + (E⁄(Genuine.Ω E)).a₄ -
+              (E⁄(Genuine.Ω E)).a₁ * ptY (Qpt E ell)) *
+          (ptY (Qpt E ell) -
+            (-ptY (Qpt E ell) - (toAffine E⁄(Genuine.Ω E)).a₁ * ptX (Qpt E ell) - (toAffine E⁄(Genuine.Ω E)).a₃)) -
+      ((E⁄(Genuine.Ω E)).a₂ + 2 * ptX (Qpt E ell)) *
+        (ptY (Qpt E ell) -
+            (-ptY (Qpt E ell) - (toAffine E⁄(Genuine.Ω E)).a₁ * ptX (Qpt E ell) - (toAffine E⁄(Genuine.Ω E)).a₃)) ^
+          2
+but is expected to have type
+  ↑↑((2 * (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptY (Qpt E ell), ⋯⟩, ⋯⟩ +
+                (algebraMap k (DivRing E ell)) E.a₁ * (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptX (Qpt E ell), ⋯⟩, ⋯⟩ +
+              (algebraMap k (DivRing E ell)) E.a₃) ^
+            2 *
+          { toFun := fun a => ⟨(IntermediateField.inclusion ⋯) ↑a, ⋯⟩, map_one' := ⋯, map_mul' := ⋯, map_zero' := ⋯,
+              map_add' := ⋯ }
+            ((RingEquiv.refl (DivRing E ell')).symm ⟨⟨ptX (2 • Qpt E ell), ⋯⟩, ⋯⟩)) =
+    ↑↑((3 * (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptX (Qpt E ell), ⋯⟩, ⋯⟩ ^ 2 +
+                    2 * (algebraMap k (DivRing E ell)) E.a₂ *
+                      (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptX (Qpt E ell), ⋯⟩, ⋯⟩ +
+                  (algebraMap k (DivRing E ell)) E.a₄ -
+                (algebraMap k (DivRing E ell)) E.a₁ * (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptY (Qpt E ell), ⋯⟩, ⋯⟩) ^
+              2 +
+            (algebraMap k (DivRing E ell)) E.a₁ *
+                (3 * (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptX (Qpt E ell), ⋯⟩, ⋯⟩ ^ 2 +
+                      2 * (algebraMap k (DivRing E ell)) E.a₂ *
+                        (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptX (Qpt E ell), ⋯⟩, ⋯⟩ +
+                    (algebraMap k (DivRing E ell)) E.a₄ -
+                  (algebraMap k (DivRing E ell)) E.a₁ *
+                    (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptY (Qpt E ell), ⋯⟩, ⋯⟩) *
+              (2 * (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptY (Qpt E ell), ⋯⟩, ⋯⟩ +
+                  (algebraMap k (DivRing E ell)) E.a₁ *
+                    (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptX (Qpt E ell), ⋯⟩, ⋯⟩ +
+                (algebraMap k (DivRing E ell)) E.a₃) -
+          ((algebraMap k (DivRing E ell)) E.a₂ + 2 * (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptX (Qpt E ell), ⋯⟩, ⋯⟩) *
+            (2 * (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptY (Qpt E ell), ⋯⟩, ⋯⟩ +
+                  (algebraMap k (DivRing E ell)) E.a₁ *
+                    (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptX (Qpt E ell), ⋯⟩, ⋯⟩ +
+                (algebraMap k (DivRing E ell)) E.a₃) ^
+              2)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleResidue.lean:146:41: error: Ambiguous term
+  baseChange
+Possible interpretations:
+  Affine.baseChange : Affine ?m.225 → (S : Type ?u.183) → [inst : CommRing S] → [Algebra ?m.225 S] → Affine S
+  
+  WeierstrassCurve.baseChange : WeierstrassCurve ?m.225 →
+    (A : Type ?u.181) → [inst : CommRing A] → [Algebra ?m.225 A] → WeierstrassCurve A
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleResidue.lean:144:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  (ptY (Qpt E ell) -
+        (-ptY (Qpt E ell) - (toAffine E⁄(Genuine.Ω E)).a₁ * ptX (Qpt E ell) - (toAffine E⁄(Genuine.Ω E)).a₃)) *
+      ptY (2 • Qpt E ell) =
+    -(3 * ptX (Qpt E ell) ^ 2 + 2 * (E⁄(Genuine.Ω E)).a₂ * ptX (Qpt E ell) + (E⁄(Genuine.Ω E)).a₄ -
+                (E⁄(Genuine.Ω E)).a₁ * ptY (Qpt E ell)) *
+            (ptX (2 • Qpt E ell) - ptX (Qpt E ell)) -
+          (ptY (Qpt E ell) -
+              (-ptY (Qpt E ell) - (toAffine E⁄(Genuine.Ω E)).a₁ * ptX (Qpt E ell) - (toAffine E⁄(Genuine.Ω E)).a₃)) *
+            ptY (Qpt E ell) -
+        (E⁄(Genuine.Ω E)).a₁ *
+            (ptY (Qpt E ell) -
+              (-ptY (Qpt E ell) - (toAffine E⁄(Genuine.Ω E)).a₁ * ptX (Qpt E ell) - (toAffine E⁄(Genuine.Ω E)).a₃)) *
+          ptX (2 • Qpt E ell) -
+      (E⁄(Genuine.Ω E)).a₃ *
+        (ptY (Qpt E ell) -
+          (-ptY (Qpt E ell) - (toAffine E⁄(Genuine.Ω E)).a₁ * ptX (Qpt E ell) - (toAffine E⁄(Genuine.Ω E)).a₃))
+but is expected to have type
+  ↑↑((2 * (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptY (Qpt E ell), ⋯⟩, ⋯⟩ +
+              (algebraMap k (DivRing E ell)) E.a₁ * (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptX (Qpt E ell), ⋯⟩, ⋯⟩ +
+            (algebraMap k (DivRing E ell)) E.a₃) *
+          { toFun := fun a => ⟨(IntermediateField.inclusion ⋯) ↑a, ⋯⟩, map_one' := ⋯, map_mul' := ⋯, map_zero' := ⋯,
+              map_add' := ⋯ }
+            ((RingEquiv.refl (DivRing E ell')).symm ⟨⟨ptY (2 • Qpt E ell), ⋯⟩, ⋯⟩)) =
+    ↑↑(-(3 * (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptX (Qpt E ell), ⋯⟩, ⋯⟩ ^ 2 +
+                        2 * (algebraMap k (DivRing E ell)) E.a₂ *
+                          (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptX (Qpt E ell), ⋯⟩, ⋯⟩ +
+                      (algebraMap k (DivRing E ell)) E.a₄ -
+                    (algebraMap k (DivRing E ell)) E.a₁ *
+                      (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptY (Qpt E ell), ⋯⟩, ⋯⟩) *
+                ({ toFun := fun a => ⟨(IntermediateField.inclusion ⋯) ↑a, ⋯⟩, map_one' := ⋯, map_mul' := ⋯,
+                      map_zero' := ⋯, map_add' := ⋯ }
+                    ((RingEquiv.refl (DivRing E ell')).symm ⟨⟨ptX (2 • Qpt E ell), ⋯⟩, ⋯⟩) -
+                  (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptX (Qpt E ell), ⋯⟩, ⋯⟩) -
+              (2 * (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptY (Qpt E ell), ⋯⟩, ⋯⟩ +
+                    (algebraMap k (DivRing E ell)) E.a₁ *
+                      (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptX (Qpt E ell), ⋯⟩, ⋯⟩ +
+                  (algebraMap k (DivRing E ell)) E.a₃) *
+                (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptY (Qpt E ell), ⋯⟩, ⋯⟩ -
+            (algebraMap k (DivRing E ell)) E.a₁ *
+                (2 * (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptY (Qpt E ell), ⋯⟩, ⋯⟩ +
+                    (algebraMap k (DivRing E ell)) E.a₁ *
+                      (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptX (Qpt E ell), ⋯⟩, ⋯⟩ +
+                  (algebraMap k (DivRing E ell)) E.a₃) *
+              { toFun := fun a => ⟨(IntermediateField.inclusion ⋯) ↑a, ⋯⟩, map_one' := ⋯, map_mul' := ⋯, map_zero' := ⋯,
+                  map_add' := ⋯ }
+                ((RingEquiv.refl (DivRing E ell')).symm ⟨⟨ptX (2 • Qpt E ell), ⋯⟩, ⋯⟩) -
+          (algebraMap k (DivRing E ell)) E.a₃ *
+            (2 * (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptY (Qpt E ell), ⋯⟩, ⋯⟩ +
+                (algebraMap k (DivRing E ell)) E.a₁ * (RingEquiv.refl (DivRing E ell)).symm ⟨⟨ptX (Qpt E ell), ⋯⟩, ⋯⟩ +
+              (algebraMap k (DivRing E ell)) E.a₃))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleResidue.lean:166:22: warning: This simp argument is unused:
+  map_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [map_mul, m̵a̵p̵_̵p̵o̵w̵,̵ ̵map_add, map_sub, map_neg, map_ofNat, AlgHom.commutes, evaluation_den,
+  ̲  ̲ ̲ ̲evaluation_num, evaluation_x, evaluation_y, evaluation_double_x E hell hell' P hP h2] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleResidue.lean:166:31: warning: This simp argument is unused:
+  map_add
+
+Hint: Omit it from the simp argument list.
+  simp only [map_mul, map_pow, m̵a̵p̵_̵a̵d̵d̵,̵ ̵map_sub, map_neg, map_ofNat, AlgHom.commutes, evaluation_den,
+  ̲  ̲ ̲ ̲evaluation_num, evaluation_x, evaluation_y, evaluation_double_x E hell hell' P hP h2] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleResidue.lean:166:58: warning: This simp argument is unused:
+  map_ofNat
+
+Hint: Omit it from the simp argument list.
+  simp only [map_mul, map_pow, map_add, map_sub, map_neg, m̵a̵p̵_̵o̵f̵N̵a̵t̵,̵ ̵AlgHom.commutes, evaluation_den,
+  ̲  ̲ ̲ ̲evaluation_num, evaluation_x, evaluation_y, evaluation_double_x E hell hell' P hP h2] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleResidue.lean:177:8: error: failed to synthesize
+  CoeT (↥(coordRing k (xG E) (QFieldX E ell')) →ₐ[k] ↥(coordRing k (xG E) (QFieldX E ell))) (ringMap (xG E) ⋯)
+    (DivRing E ell' →ₐ[k] DivRing E ell)
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleResidue.evaluation_x' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleResidue.evaluation_y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleResidue.evaluation_ext' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleResidue.normalization_x' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleResidue.normalization_y' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleResidue.evaluation_double_x' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleResidue.evaluation_double_y' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleResidue.evaluation_double' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

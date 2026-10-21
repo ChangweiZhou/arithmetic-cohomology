@@ -1,0 +1,44 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBMarkedNormalization.lean:82:34: error(lean.unknownIdentifier): Unknown identifier `hval`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBMarkedNormalization.lean:82:27: error: unsolved goals
+k Ω : Type u
+inst✝⁹ : Field k
+inst✝⁸ : Field Ω
+inst✝⁷ : Algebra k Ω
+t : Ω
+inst✝⁶ : IsAlgClosed Ω
+B : IntermediateField (↥(K₀ k t)) Ω
+inst✝⁵ : FiniteDimensional ↥(K₀ k t) ↥B
+Z : Type u
+inst✝⁴ : CommRing Z
+inst✝³ : IsDomain Z
+inst✝² : Algebra k Z
+inst✝¹ : IsIntegrallyClosed Z
+inst✝ : Algebra.FiniteType k Z
+g : ↥(coordRing k t B) →ₐ[k] Z
+hg : Function.Injective ⇑g
+hgi : g.IsIntegral
+ι : Z →ₐ[k] Ω
+hι : Function.Injective ⇑ι
+hιg : ∀ (b : ↥(coordRing k t B)), ι (g b) = (coordRingVal t) b
+hιk : ∀ (c : k), ι ((algebraMap k Z) c) = (algebraMap k Ω) c
+hA₀ : ∀ (a : ↥(A₀ k t)), ∃ z, ι z = ↑a
+K : Type u := FractionRing Z
+ιK : K →+* Ω := IsFractionRing.lift hι
+hιK : ∀ (z : Z), ιK ((algebraMap Z K) z) = ι z
+S : Subfield Ω := ιK.fieldRange
+hιS : ∀ (z : Z), ι z ∈ S
+Sk : IntermediateField k Ω := S.toIntermediateField ⋯
+hK₀S : ∀ (x : ↥(K₀ k t)), ↑x ∈ S
+L : IntermediateField (↥(K₀ k t)) Ω := S.toIntermediateField ⋯
+hmemL : ∀ {x : Ω}, x ∈ L ↔ ∃ a b, ι b ≠ 0 ∧ x = ι a / ι b
+hBL : B ≤ L
+z : Z
+p : (↥(coordRing k t B))[X]
+hp : p.Monic
+hpz : eval₂ g.toRingHom z p = 0
+b : ↥(coordRing k t B)
+⊢ (algebraMap (↥(coordRing k t B)) Ω) b = (ι.comp g.toRingHom) b
+'Iut.SourceFaithful.GateBMarkedNormalization.exists_marked_coordRing' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

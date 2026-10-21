@@ -1,0 +1,22 @@
+Gate A narrow reused-code provenance
+
+GateAOpenImage.lean transcribes only the needed pullback-image calculations
+from Oka/Geometry/RingedSpace/OpenImmersion.lean, avoiding that module's
+isoOfRangeEq declaration conflict with the corrected FormalSchemes vendor.
+Original notice:
+Copyright (c) 2026 Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Yuichiro Hoshi, Junnosuke Koizumi, Christian Merten
+
+GateAThetaLine.lean transcribes only the sectionwise-equivalence to sheaf-over
+isomorphism construction from
+Oka/Geometry/RingedSpace/LocallyRingedSpace/CocycleTwistLocal.lean,
+so the actual formal line can be constructed without unrelated coherent-module
+and free-resolution dependencies. Original notice:
+Copyright (c) 2026 Christian Merten. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Christian Merten
+
+The applicable Apache 2.0 license is retained at .lake/packages/oka/LICENSE.
+These narrow transcriptions change neither the original theorem hypotheses
+nor the actual source formal space used by the Gate A construction.

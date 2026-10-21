@@ -1,0 +1,34 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBOriginalCoreNormalization.lean:79:65: error: Tactic `rfl` failed: The left-hand side
+  ((coreValue h27 D S w).comp f) X
+is not definitionally equal to the right-hand side
+  (aeval z) X
+
+h27 : CanLift27
+D : ThetaData h27
+S : CoreDescent h27 D
+w : FinitePlace (WholeField D)
+f : (WholeField D)[X] →ₐ[WholeField D] S.core.A
+hf : Function.Injective ⇑f
+hi : f.IsIntegral
+z : Ω := ⋯
+hzK : Transcendental (localCompletion ((InitialThetaData.V D).sectFin w)) z
+hz : Transcendental (WholeField D) z
+e : (WholeField D)[X] ≃ₐ[WholeField D] ↥(coordRing (WholeField D) z ⊥) := ⋯
+g : ↥(coordRing (WholeField D) z ⊥) →ₐ[WholeField D] S.core.A := ⋯
+hg : Function.Injective ⇑g
+hgi : g.IsIntegral
+⊢ ((coreValue h27 D S w).comp f) X = (aeval z) X
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBOriginalCoreNormalization.lean:82:4: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBOriginalCoreNormalization.lean:66:54: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'Iut.SourceFaithful.GateBOriginalCoreNormalization.coreValue_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBOriginalCoreNormalization.lean:97:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.GateBOriginalCoreNormalization.exists_originalCoreNormalization`

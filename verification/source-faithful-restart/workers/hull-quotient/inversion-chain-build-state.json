@@ -1,9 +1,9 @@
 {
-  "state": "failed",
-  "started_at": "2026-10-18T22:19:36.129346+00:00",
+  "state": "completed",
+  "started_at": "2026-10-21T20:32:36.755068+00:00",
   "scope": "Only pinned 59-module corrected inversion-chain closure; no full lake build. Primary formal-scheme cache explicitly removed from LEAN_PATH. One Lean thread.",
-  "manifest_sha256": "5439e90031a1088e55913e2c52023b3a71925b8fc5d79f1761541dd5cc7a59f5",
-  "completed": 14,
+  "manifest_sha256": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0",
+  "completed": 59,
   "total": 59,
   "records": [
     {
@@ -117,15 +117,371 @@
       "source_sha256": "1b563c488050831cefddff2c2b3216e1f2bd60c61561effe3aa23fc3a1facd01",
       "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/AdicQuotient.log",
       "olean_sha256": "ee2e37740756ec5b161e4c84f23320578fde7453d7a334aafba0e81569550a4e"
+    },
+    {
+      "module": "FormalSchemes.AssociatedGraded",
+      "returncode": 0,
+      "elapsed_seconds": 7.29,
+      "source_sha256": "f7359e411f210bc25d7a97e4a13fd34c36a847a426bc4cc2220f749b8e83c217",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/AssociatedGraded.log",
+      "olean_sha256": "9bf4a618265552ab92ec47ca47c2204360b4c0c1b79d7eea73c70c48206a796d"
+    },
+    {
+      "module": "FormalSchemes.CompleteNoetherian",
+      "returncode": 0,
+      "elapsed_seconds": 4.77,
+      "source_sha256": "a29e41da3cf2ada75f6795eaeee37f20ad37a530090360482bbbfd70b2c514f4",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/CompleteNoetherian.log",
+      "olean_sha256": "896ca044ea59e6814494e8e9842710ca9569f9357c9398031e10ef340f0a6a8a"
+    },
+    {
+      "module": "FormalSchemes.AdicExtend",
+      "returncode": 0,
+      "elapsed_seconds": 3.61,
+      "source_sha256": "c47d30ce5d19dc39de6ed78872870f431255ba9824393b995500837ea9ac6743",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/AdicExtend.log",
+      "olean_sha256": "131b2878c8f71562771da58161f36fb8eb93bed7799fec047ecc8ac129f20210"
+    },
+    {
+      "module": "FormalSchemes.SpfMap",
+      "returncode": 0,
+      "elapsed_seconds": 45.92,
+      "source_sha256": "120a3fc622d4f8567112e607d7cc26ea5f0d3f7e1f19d34b089d6f41d519f84d",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/SpfMap.log",
+      "olean_sha256": "251910dcf5a78fbfbf70d9b2bbe457e419ec3a1501e9e28637ee14ec29a2c3d7"
+    },
+    {
+      "module": "FormalSchemes.SpfFunctorial",
+      "returncode": 0,
+      "elapsed_seconds": 13.56,
+      "source_sha256": "0d53e4280bc8f6330ff4765703fdb20c5e3f4405b828c962a2af5408f1615624",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/SpfFunctorial.log",
+      "olean_sha256": "e3a4005368a03b3eac8a2a711d7a01bf8b0e9d34d3ea756222ec998937e4f876"
+    },
+    {
+      "module": "FormalSchemes.Completion",
+      "returncode": 0,
+      "elapsed_seconds": 2.71,
+      "source_sha256": "c557eacefc2a1848b55d2e3218dc4b12f9bb323d4e35f7ba83b96845fe7abf15",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/Completion.log",
+      "olean_sha256": "c410ead3232e238394de3c7f0b863bdd09039c32cdf869254775969c3e90f3e3"
+    },
+    {
+      "module": "FormalSchemes.AssociatedGradedCompletion",
+      "returncode": 0,
+      "elapsed_seconds": 2.49,
+      "source_sha256": "f30ff3e58a063c8780740b6f798949e0bb69cf2c1f2401998bf47fa809c8f2b6",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/AssociatedGradedCompletion.log",
+      "olean_sha256": "be61afb923e39eff9a7b8f78c7c3c205205e4226f8cd06e2d0d3d55ae862c10e"
+    },
+    {
+      "module": "FormalSchemes.RestrictedPowerSeriesNoetherian",
+      "returncode": 0,
+      "elapsed_seconds": 1.9,
+      "source_sha256": "5198595b9eb582ff1d985b6bdd40904cbf2a32ecbc6394bfbcb0864bb5eda3b0",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/RestrictedPowerSeriesNoetherian.log",
+      "olean_sha256": "789b27b62d0d1b68fc0dc556b0124e6a2b892ed781bbb46b59cf98894e661924"
+    },
+    {
+      "module": "FormalSchemes.TopFiniteType",
+      "returncode": 0,
+      "elapsed_seconds": 2.33,
+      "source_sha256": "f6846d0db77109ca8dfa4143555ddec1ba733e5837ae2c08b7d38ccdd1a9a1ff",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/TopFiniteType.log",
+      "olean_sha256": "5a74daa7b07e94303ecce8f0de730820fe74aaa1184ed1aee61aaf4385a81423"
+    },
+    {
+      "module": "FormalSchemes.CompletedTensor",
+      "returncode": 0,
+      "elapsed_seconds": 4.45,
+      "source_sha256": "96b15a2e82c170bd085d797e8ea5f919e755a7a4b5b7c2db09f22eeac0a54b2d",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/CompletedTensor.log",
+      "olean_sha256": "09b35e64bff5439cc6f2f066109d9eadc569e439bef42476234b0a8080fb5896"
+    },
+    {
+      "module": "FormalSchemes.CompletedTensorAssoc",
+      "returncode": 0,
+      "elapsed_seconds": 13.12,
+      "source_sha256": "a86ac4476c70f368526b43de7d32baba4c4da9d2f3fcf19acf5a88d507be5514",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/CompletedTensorAssoc.log",
+      "olean_sha256": "b6b9d86bb6336d250c64497c4b680a77c50d33a3462f4199d9512f916e11a52d"
+    },
+    {
+      "module": "FormalSchemes.BaseChange",
+      "returncode": 0,
+      "elapsed_seconds": 10.17,
+      "source_sha256": "d59e69747425b7a82939e0175dd442dc0a38c3649268ed9b3f09ca7e130d630a",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/BaseChange.log",
+      "olean_sha256": "91c3c88fc0c31d86d4ff0ff12735cce3466cb1b66ac8793b8d3ecddf99d70dfb"
+    },
+    {
+      "module": "FormalSchemes.AdicMorphism",
+      "returncode": 0,
+      "elapsed_seconds": 9.0,
+      "source_sha256": "425c66ebfa517e652b3b55887164e9a919be3616ef3c7158f9197677a254fea8",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/AdicMorphism.log",
+      "olean_sha256": "109dd358d74e762d16c0cff0c22cb3143842d001f1e9edfeb00ce47ec12611fd"
+    },
+    {
+      "module": "FormalSchemes.CompletedTensorFunctor",
+      "returncode": 0,
+      "elapsed_seconds": 6.3,
+      "source_sha256": "42c58099ab75285444c30880e1800dd988d060a3239bbf72c714c171d56fe3a8",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/CompletedTensorFunctor.log",
+      "olean_sha256": "4a35e4f2ae9a647dedef4e7bdb647946447ddf75a35169159993e3fc4399c672"
+    },
+    {
+      "module": "FormalSchemes.TopFiniteTypeBaseChange",
+      "returncode": 0,
+      "elapsed_seconds": 5.52,
+      "source_sha256": "a16743fbffd0d511037378fe9ddb16bfa6406942401c375b12795b9dd980e08f",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/TopFiniteTypeBaseChange.log",
+      "olean_sha256": "51455fe8acc89649351d07294a3a54e26f9c0affa80e8e4a8b9b8dee77fb9efd"
+    },
+    {
+      "module": "FormalSchemes.TateAnnulus",
+      "returncode": 0,
+      "elapsed_seconds": 2.11,
+      "source_sha256": "4ab328d50fff1d1137f2b13501d5c43d2c3a47d61963a985e0793b15b6d1409e",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/TateAnnulus.log",
+      "olean_sha256": "9d90dcc05e6604bb523096a2e7664c35e760efed3c889cc9de6ded519387149a"
+    },
+    {
+      "module": "FormalSchemes.FormalGm",
+      "returncode": 0,
+      "elapsed_seconds": 13.8,
+      "source_sha256": "c7862f89825679c379928244a568f13e02c9f10a4a0deb43eae3228ad2ca711d",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/FormalGm.log",
+      "olean_sha256": "b0253b16b78402727fa38b43c817bfc696874cf40d5203a3c0460649906c541b"
+    },
+    {
+      "module": "FormalSchemes.TateOverlap",
+      "returncode": 0,
+      "elapsed_seconds": 4.79,
+      "source_sha256": "aee058c1023ceebd0efe8e2c084fb675b3685b5f13aee4a6201a7fd4769fc82f",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/TateOverlap.log",
+      "olean_sha256": "3aa0586f344c38052c60fa40c838fbcfad3676dc691a867fb91859e1292b7971"
+    },
+    {
+      "module": "FormalSchemes.BasicOpenChart",
+      "returncode": 0,
+      "elapsed_seconds": 2.45,
+      "source_sha256": "affc1ee0277dc33d69a1b2174f6c71e0647659fe5720be06e929b978d9c25230",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/BasicOpenChart.log",
+      "olean_sha256": "719ea89c34caccbb9ad27a6fd411987f2bc585eddd6ff59d177366c5d565e1ff"
+    },
+    {
+      "module": "FormalSchemes.AwayCompletionAway",
+      "returncode": 0,
+      "elapsed_seconds": 3.58,
+      "source_sha256": "2d259d339e6d3f52679917cb82f1691682909c35310984c0306da5a1fb366739",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/AwayCompletionAway.log",
+      "olean_sha256": "642b4ec053c516ce1350e3ebda1a33e068bf1c00182eebe7cd70efeb30daa718"
+    },
+    {
+      "module": "FormalSchemes.AwayCompletionInterchange",
+      "returncode": 0,
+      "elapsed_seconds": 4.45,
+      "source_sha256": "ec2a9443d1549ace5c2d8d226e89739e97828f15d5af840f333c503015204dbe",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/AwayCompletionInterchange.log",
+      "olean_sha256": "18dc51865bfef4e85a2678d1c758250e3dab347dd4587b3d6de4672f6705b5c8"
+    },
+    {
+      "module": "FormalSchemes.SpfGamma",
+      "returncode": 0,
+      "elapsed_seconds": 2.46,
+      "source_sha256": "8a1b92b3e0db7ca95f2204dac59496cb0a74b3da0a2d339903c1f44cf7088088",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/SpfGamma.log",
+      "olean_sha256": "c15c6c7420d87e677d6c5a50ce7a70f700b32a2a263aa3bd5f50712bb220e672"
+    },
+    {
+      "module": "FormalSchemes.BasicOpenChartComponent",
+      "returncode": 0,
+      "elapsed_seconds": 2.21,
+      "source_sha256": "343ef8637d91f9e5a7817f600674623e0322d9808056b28e0d4baa19cd85e9eb",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/BasicOpenChartComponent.log",
+      "olean_sha256": "6a74192cf450edeab4fb8c36844be7253538dd54602c6ce8033597d3451a467f"
+    },
+    {
+      "module": "FormalSchemes.BasicOpenImmersion",
+      "returncode": 0,
+      "elapsed_seconds": 3.82,
+      "source_sha256": "1d5292eec4b73921aa0eb4cde5357a3be5e6f530b22f3ca81e626464d856edc5",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/BasicOpenImmersion.log",
+      "olean_sha256": "a5eec5f5f2e97f20484f99110c0ebd67a68e39b64990f4ec598cc9c14434a566"
+    },
+    {
+      "module": "FormalSchemes.BasicOpenImmersionSheaf",
+      "returncode": 0,
+      "elapsed_seconds": 4.97,
+      "source_sha256": "87c36df9881d6b2b7bc76993700188d5a7e13c76a4ef23d95019965d42c2fa10",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/BasicOpenImmersionSheaf.log",
+      "olean_sha256": "1c4b31ab54e74ba0ce9601d5ddc302ebfd958e5c66beca4178712f655d56e6aa"
+    },
+    {
+      "module": "FormalSchemes.BasicOpenImmersionAssembly",
+      "returncode": 0,
+      "elapsed_seconds": 7.32,
+      "source_sha256": "3219b782b12a2c80314d9f869e18a6327ebfb4162f4d6bc9b7c82744e5975125",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/BasicOpenImmersionAssembly.log",
+      "olean_sha256": "7eb25abbf389c359159d4f5112098dbb9685234197a933f6826b8179e31fc828"
+    },
+    {
+      "module": "FormalSchemes.BasicOpenImmersionLRS",
+      "returncode": 0,
+      "elapsed_seconds": 2.4,
+      "source_sha256": "eb9327b88bac0a34d948fabea0d2962d896139ea1fa95ebd99d5f41c1fc4471b",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/BasicOpenImmersionLRS.log",
+      "olean_sha256": "bea9406a83aafa39003b143db8cded030ec944a2c97b98ad1ffa700fbc9cc4e4"
+    },
+    {
+      "module": "FormalSchemes.TateOverlapImmersion",
+      "returncode": 0,
+      "elapsed_seconds": 2.41,
+      "source_sha256": "285cdcab2b5f5326e15bd87b1edd044585f2ef44fcbecdc5896a80377c2dab29",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/TateOverlapImmersion.log",
+      "olean_sha256": "5343796a1ae339feaab06f7f95c0b3ebd740a5c677a1e56fbcd822d7d3a2da22"
+    },
+    {
+      "module": "FormalSchemes.TateTransition",
+      "returncode": 0,
+      "elapsed_seconds": 5.03,
+      "source_sha256": "c5eda5b75ce9f65a3dffb85446768b62b9386b92739da51d2eb0c83492bd917e",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/TateTransition.log",
+      "olean_sha256": "8ffdd006c29deebdcaff06658c71fc7105c8fe529396f3b37e2da89d424fba81"
+    },
+    {
+      "module": "FormalSchemes.TateOverlapTransitionIso",
+      "returncode": 0,
+      "elapsed_seconds": 2.86,
+      "source_sha256": "faaced45e561e43bff9af6ca2e81110e3b26746fe0ac7703014e3107174fe2d1",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/TateOverlapTransitionIso.log",
+      "olean_sha256": "9790ad0d88713d529880de0d02d531207a443970cda9747b62eee86bf9ef5297"
+    },
+    {
+      "module": "FormalSchemes.TateChartTransition",
+      "returncode": 0,
+      "elapsed_seconds": 4.88,
+      "source_sha256": "7a33d6f2f6abcefc14c899d98f43878dc296990dd872f3ac86a32a16220365eb",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/TateChartTransition.log",
+      "olean_sha256": "01c2068a7b64b1c79e3d4c146a01f29ad132d6c99e09e5d1a85e31b90b172824"
+    },
+    {
+      "module": "FormalSchemes.EmptyLocallyRingedSpace",
+      "returncode": 0,
+      "elapsed_seconds": 2.51,
+      "source_sha256": "05db7e1f5eeae1c196c4936394c2bc61b370a5e538f54acc2b2986b32dd0b22d",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/EmptyLocallyRingedSpace.log",
+      "olean_sha256": "0ff6109e6380c4faf5504987ae241fdea03be366d0b73833a63a978e59e0e720"
+    },
+    {
+      "module": "FormalSchemes.TateOverlapDisjoint",
+      "returncode": 0,
+      "elapsed_seconds": 2.98,
+      "source_sha256": "1e31ddb8b0e89cb5fd3a98bdb4473b115e14e263302ac0d95647ca0531eaa446",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/TateOverlapDisjoint.log",
+      "olean_sha256": "f90042d4a49d84c086bd073e42d67d510225a7b727f70abd84407d9eec452129"
+    },
+    {
+      "module": "FormalSchemes.CoproductOpenImmersion",
+      "returncode": 0,
+      "elapsed_seconds": 2.26,
+      "source_sha256": "807a4eff9c5c9c4cb03bee029e495e5c0e306fc659730a4d37aed1068c8a78a6",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/CoproductOpenImmersion.log",
+      "olean_sha256": "26b88bbb45a20add1a6f91647109f8a977a3cf8320db5caf9ef7c44b24652f2f"
+    },
+    {
+      "module": "FormalSchemes.OpenImmersionIsoOfRangeEq",
+      "returncode": 0,
+      "elapsed_seconds": 2.5,
+      "source_sha256": "01e77bebe4d3242fbf46359b0fddfdb4b386ed668c4cda0309e6fd0213c1b877",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/OpenImmersionIsoOfRangeEq.log",
+      "olean_sha256": "8cb89be5c85765ad078cd8d4637b64056531631d6f6f8d460a37174fc89aa049"
+    },
+    {
+      "module": "FormalSchemes.Gluing",
+      "returncode": 0,
+      "elapsed_seconds": 4.97,
+      "source_sha256": "a0864a686c79dcd964f2ea6d68590af08bb4dd34291e22fb103a3cbc00623ebe",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/Gluing.log",
+      "olean_sha256": "c7e9e268ef3c224d6fac7d60eefcd825adccb88a4b12e8ea1ce0c01f08494da2"
+    },
+    {
+      "module": "FormalSchemes.LocallyRingedSpaceRange",
+      "returncode": 0,
+      "elapsed_seconds": 2.0,
+      "source_sha256": "6666f1a5d833d1bc2e4a8ca5e20fb3571d97b053faa7ea7bdc435662fbaffe9c",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/LocallyRingedSpaceRange.log",
+      "olean_sha256": "98b14c3cbc9358b1b170b441f7a0832275bc6acbd2c00126580122058a03613c"
+    },
+    {
+      "module": "FormalSchemes.TateChainGlue",
+      "returncode": 0,
+      "elapsed_seconds": 2.59,
+      "source_sha256": "0f83c02a599816b647379580719cf31ae2baca9d5230424d451b0d50128d2da1",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/TateChainGlue.log",
+      "olean_sha256": "fe29178d556629559ac1914318de58aba8e265f63bc79827baa9d9e1ab3d2d17"
+    },
+    {
+      "module": "FormalSchemes.LocallyRingedSpaceGlueDesc",
+      "returncode": 0,
+      "elapsed_seconds": 2.71,
+      "source_sha256": "62df5a16036dcb8ca0e37fcab7b0bbb9aa3f320ee35e9d032a2f86df7e0e1e6f",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/LocallyRingedSpaceGlueDesc.log",
+      "olean_sha256": "5cd4f9f65718ca035d4c30c4881df959f952722f36698e10777e3ecc6fdfcf75"
+    },
+    {
+      "module": "FormalSchemes.GlueMorphisms",
+      "returncode": 0,
+      "elapsed_seconds": 3.01,
+      "source_sha256": "1714112180f7ae5739c1208cb438a9ea60d6d51c3eaa8dd2603642241172bd23",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/GlueMorphisms.log",
+      "olean_sha256": "c28b17ff2d64d25bbd88b2eff88a1c4473c6bb420dee38979aadd2ddcaf1970d"
+    },
+    {
+      "module": "FormalSchemes.TateChainStructMap",
+      "returncode": 0,
+      "elapsed_seconds": 6.97,
+      "source_sha256": "8842cb81d53e7bef041b700a88cd4e289db1eec505a46f5f5070a3f7caf5d64d",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/TateChainStructMap.log",
+      "olean_sha256": "59335d73e9c83ccc0c18c0241a971f5846237fc2ca82d2e77011e7f76496508a"
+    },
+    {
+      "module": "FormalSchemes.TateOverlapInversion",
+      "returncode": 0,
+      "elapsed_seconds": 3.36,
+      "source_sha256": "300cb868638ffc0ca241190af959c63faea93c53a801f864cfd622f316feb739",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/TateOverlapInversion.log",
+      "olean_sha256": "5880f2a07f823be38a6acb927f2c166e1a6408ebc3df5ad09a2a26c0c5cf4d8d"
+    },
+    {
+      "module": "FormalSchemes.TateOverlapInversionIso",
+      "returncode": 0,
+      "elapsed_seconds": 5.44,
+      "source_sha256": "95de2e360cbb5e759905a2f5999497943ccfd83d299ccea72f3392d31669117a",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/TateOverlapInversionIso.log",
+      "olean_sha256": "3f1a84ed3586344b07c420712eac77c54ba886098b6d657dced2b98a6b2ffa39"
+    },
+    {
+      "module": "FormalSchemes.TateChainStructMapInv",
+      "returncode": 0,
+      "elapsed_seconds": 5.7,
+      "source_sha256": "971e44aa4ce6813d83b04d32445e4cd5586109808ae391a3537cbfaff94b33c8",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/TateChainStructMapInv.log",
+      "olean_sha256": "5ee09c78e8a97134ecc14430d1a2958364c053fb34aeac2dbcc9241856461af0"
+    },
+    {
+      "module": "FormalSchemes.TateChainInvGlue",
+      "returncode": 0,
+      "elapsed_seconds": 10.39,
+      "source_sha256": "d6a1ef22938780bc0cf1f6a44b3ff85351b2e43b5c804c9c25deca1fb3a7b980",
+      "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/TateChainInvGlue.log",
+      "olean_sha256": "781e175f286279dad34988eaeb749279ed25adb1f293322cad73c71d567ba516"
     }
   ],
-  "current": "FormalSchemes.AssociatedGraded",
-  "updated_at": "2026-10-18T22:19:42.502085+00:00",
-  "failure": {
-    "module": "FormalSchemes.AssociatedGraded",
-    "returncode": 1,
-    "elapsed_seconds": 6.36,
-    "source_sha256": "000879389275e75ea402402a774aafb26678522aaecd1de91c4b64a0ca41523c",
-    "log": "verification/source-faithful-restart/workers/hull-quotient/vendor/inversion-chain/FormalSchemes/AssociatedGraded.log"
-  }
+  "current": "FormalSchemes.TateChainInvGlue",
+  "updated_at": "2026-10-21T20:36:56.927026+00:00",
+  "completed_at": "2026-10-21T20:36:56.927017+00:00",
+  "elapsed_seconds": 260.17,
+  "metadata_note": "Manifest patch provenance refreshed after closure completion; all59 source/olean record hashes unchanged."
 }

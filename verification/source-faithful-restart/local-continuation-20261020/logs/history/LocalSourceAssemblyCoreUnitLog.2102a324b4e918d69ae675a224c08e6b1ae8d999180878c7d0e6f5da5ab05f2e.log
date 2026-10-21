@@ -1,0 +1,47 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreUnitLog.lean:39:11: warning: Variable name `u` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreUnitLog.lean:39:13: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreUnitLog.lean:75:20: error: Application type mismatch: The argument
+  rootInDomain h27 D S w n hn a x ha
+has type
+  ↥(UnitLogDomain h27 D S w)
+of sort `Type u` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  Additive.ofMul (rootInDomain h27 D S w n hn a x ha)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreUnitLog.lean:74:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FunLike (Additive ↥(UnitLogDomain h27 D S w) →+ LogField (nativeLogarithm ↑p)) ℕ ?m.35
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreUnitLog.lean:72:34: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+S : CoreDescent h27 D
+w : FinitePlace (WholeField D)
+n : ℕ
+hn : 0 < n
+a : (↥C)ˣ
+x : ↥(UnitLogDomain h27 D S w)
+ha : a ^ n = ↑x
+hp : rootInDomain h27 D S w n hn a x ha ^ n = x
+⊢ n • unitLogValue h27 D S w (rootInDomain h27 D S w n hn a x ha) = unitLogValue h27 D S w x
+'Iut.SourceFaithful.LocalSourceAssemblyCoreUnitLog.root_mem_domain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyCoreUnitLog.unitLog_root' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyCoreUnitLog.unitLog_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyCoreUnitLog.unitLog_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
