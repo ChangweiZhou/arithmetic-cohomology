@@ -1,0 +1,58 @@
+{
+  "module": "FaltingsRRVerticalOwnCoordinateCovolumeAudit",
+  "source_sha256": "87c499d90a6780d31c3b4eb58904eae477354579a1912ce1df19be91e51607d4",
+  "publication_path": "verification/faltings-rr-20261021/isolated/87c499d90a67/FaltingsRRVerticalOwnCoordinateCovolumeAudit.lean",
+  "source_bytes": 813,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "f33508aa74737c12f3ba800a09f1b880f0041b5f98f0cccb7e57685f73ece8dc",
+    "original_log_sha256": "725a61db668a34d0d43ab42da01269ed9e549d5e4296c97ff27d9661cd21b929",
+    "portable_log": "verification/faltings-rr-20261021/logs/725a61db668a34d0d43ab42da01269ed9e549d5e4296c97ff27d9661cd21b929.log",
+    "portable_log_sha256": "725a61db668a34d0d43ab42da01269ed9e549d5e4296c97ff27d9661cd21b929",
+    "compiler_source_argument": "FaltingsRRVerticalOwnCoordinateCovolumeAudit.lean"
+  },
+  "audit_status": "printed_imported_declaration_audits_standard_only_no_own_endpoint_print",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsRRVerticalOwnCoordinateCovolume.0.ArithCoh.Faltings.RiemannRochConstruction.verticalOwnImage_covolume",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 5
+    },
+    {
+      "declaration": "_private.FaltingsRRVerticalOwnCoordinateCovolume.0.ArithCoh.Faltings.RiemannRochConstruction.verticalOwnImage_eq_coherent0",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 8
+    },
+    {
+      "declaration": "_private.FaltingsRRVerticalOwnCoordinateCovolume.0.ArithCoh.Faltings.RiemannRochConstruction.verticalOwnImage_eq_coherent1",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 11
+    }
+  ],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsRRVerticalOwnCoordinateCovolume",
+  "imports": [
+    "FaltingsRRVerticalOwnCoordinateCovolume",
+    "Lean.Util.CollectAxioms"
+  ],
+  "joint_final_RR_checked": false
+}

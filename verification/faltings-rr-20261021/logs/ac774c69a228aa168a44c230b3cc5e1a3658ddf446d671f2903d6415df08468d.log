@@ -1,0 +1,13 @@
+RequestProject/Faltings/OriginalSupportedQuotientFlagHaarStep.lean:208:8: warning: automatically included section variable(s) unused in theorem `_private.RequestProject.Faltings.OriginalSupportedQuotientFlagHaarStep.0.ArithCoh.Faltings.RiemannRochConstruction.flagSplit_measurePreserving`:
+  [DiscreteTopology ↥(flagNext C E N hN i)]
+  [IsZLattice ℝ (flagNext C E N hN i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DiscreteTopology ↥(flagNext C E N hN i)] [IsZLattice ℝ (flagNext C E N hN i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ArithCoh.Faltings.RiemannRochConstruction.originalQuotientFlag_previous_lattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.originalQuotientFlagHaar_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

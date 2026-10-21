@@ -1,0 +1,67 @@
+{
+  "module": "RequestProject.Vasiu.IdentityChartAugmentation",
+  "source_sha256": "73dc93227d1734eba279783c76911ba3742ca884b5becff5d6181f76b781e403",
+  "publication_path": "RequestProject/Vasiu/IdentityChartAugmentation.lean",
+  "source_bytes": 6630,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "9e1b83918ee2e0afee2399ca877f04f4474533e4f7ca271a7965e07cbb8efe54",
+    "original_log_sha256": "4610bf37cb1bd35a9bd0d5f39e158e113734d550a8cf7a2b7d196c8b97be5069",
+    "portable_log": "verification/faltings-rr-20261021/logs/4610bf37cb1bd35a9bd0d5f39e158e113734d550a8cf7a2b7d196c8b97be5069.log",
+    "portable_log_sha256": "4610bf37cb1bd35a9bd0d5f39e158e113734d550a8cf7a2b7d196c8b97be5069",
+    "compiler_source_argument": "RequestProject/Vasiu/IdentityChartAugmentation.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "VasiuICM.IdentityChart.augmentation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "VasiuICM.IdentityChart.augmentation_ker",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 2
+    },
+    {
+      "declaration": "VasiuICM.IdentityChart.conormalEquiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 3
+    },
+    {
+      "declaration": "VasiuICM.IdentityChart.exists_idealConormalEquiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    }
+  ],
+  "own_source_endpoint_audit_count": 4,
+  "provenance_notes": [],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "already_present_identical",
+  "isolation_reason": null,
+  "imports": [
+    "Mathlib.AlgebraicGeometry.IdealSheaf.Basic",
+    "RequestProject.Vasiu.SplitAugmentationConormal"
+  ],
+  "joint_final_RR_checked": false
+}

@@ -1,0 +1,60 @@
+{
+  "module": "RequestProject.Faltings.OriginalHaarPointFrames",
+  "source_sha256": "023649baab4b5f86b820d0ec48c060a2e1a3ca9441575a426aabdfe8579473c4",
+  "publication_path": "verification/faltings-rr-20261021/isolated/023649baab4b/RequestProject/Faltings/OriginalHaarPointFrames.lean",
+  "source_bytes": 9890,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "49b250e005ffa686a9d54bbfcfdbe2c12e9edb4e7b5f462e1940ea7129d488b7",
+    "original_log_sha256": "a5d4f147569852b6a4843ecbdde9ac78240847f153a10ad6c505b4a0a866167a",
+    "portable_log": "verification/faltings-rr-20261021/logs/a5d4f147569852b6a4843ecbdde9ac78240847f153a10ad6c505b4a0a866167a.log",
+    "portable_log_sha256": "a5d4f147569852b6a4843ecbdde9ac78240847f153a10ad6c505b4a0a866167a",
+    "compiler_source_argument": "RequestProject/Faltings/OriginalHaarPointFrames.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalHaarPointTopBasis_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalHaarPointTopBasis_transport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalHaarPointLambdaScalarExtension_volume",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    }
+  ],
+  "own_source_endpoint_audit_count": 3,
+  "provenance_notes": [],
+  "scope": "checked complete source unit",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: RequestProject.Faltings.OriginalPointNormHaarDensityContinuation",
+  "imports": [
+    "RequestProject.Faltings.OriginalPointNormHaarDensityContinuation",
+    "FaltingsImageDensityFrames",
+    "FaltingsImageRowBaseChange",
+    "FaltingsOriginalImageGeneratorCongruence"
+  ],
+  "joint_final_RR_checked": false
+}
