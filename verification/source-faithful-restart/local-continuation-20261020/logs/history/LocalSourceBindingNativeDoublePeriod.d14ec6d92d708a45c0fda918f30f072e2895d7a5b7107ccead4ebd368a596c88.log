@@ -1,0 +1,47 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoublePeriod.lean:28:42: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSMul ℤ (localCurve h27 D w).E.toAffine.Point ?m.46
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoublePeriod.lean:59:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommGroup (localCurve h27 D w).E.toAffine.Point
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoublePeriod.lean:62:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddGroup (localCurve h27 D w).E.toAffine.Point
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoublePeriod.lean:65:45: error(lean.unknownIdentifier): Unknown identifier `ofUnit_zpow`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoublePeriod.lean:71:66: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+u : (K h27 D w)ˣ
+hu : (localTate h27 D w hw).ofUnit u ∈ doubledM h27 D htwo w hw z
+a : (localCurve h27 D w).E.toAffine.Point
+v : (localCompletion ((InitialThetaData.V D).sectFin w))ˣ
+hv : v ^ InitialThetaData.ℓ D = 1
+hva : (localTate h27 D w hw).ofUnit v = a
+n : ℤ
+hb' : n • halfPeriodPoint h27 D htwo w hw z ∈ AddSubgroup.zmultiples (halfPeriodPoint h27 D htwo w hw z)
+hab : a + n • halfPeriodPoint h27 D htwo w hw z = (localTate h27 D w hw).ofUnit u
+he : (localTate h27 D w hw).ofUnit u = (localTate h27 D w hw).ofUnit (v * (↑z ^ InitialThetaData.ℓ D) ^ n)
+m : ℤ
+hm : v * (↑z ^ InitialThetaData.ℓ D) ^ n = (localTate h27 D w hw).t.q ^ m * u
+hu' : u = ((localTate h27 D w hw).t.q ^ m)⁻¹ * (v * (↑z ^ InitialThetaData.ℓ D) ^ n)
+⊢ (↑z ^ InitialThetaData.ℓ D) ^ (↑2 * m) = (↑z ^ InitialThetaData.ℓ D) ^ (2 * m)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoublePeriod.lean:88:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSMul ℤ (OriginalPoint h27 D w) ?m.453
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoublePeriod.lean:89:10: error: Failed to rewrite using equation theorems for `halfPeriodPoint`
+'Iut.SourceFaithful.LocalSourceBindingNativeDoublePeriod.doubledPeriod_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingNativeDoublePeriod.ofUnit_mem_doubledM_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

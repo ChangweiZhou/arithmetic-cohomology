@@ -26,7 +26,7 @@ function node(tag, text, className) {
   return n;
 }
 function render(data) {
-  const next = JSON.stringify([data.workers, data.gates, data.evidence]);
+  const next = JSON.stringify([data.workers, data.gates, data.evidence, data.compiler]);
   if (next === signature) { tick(); return; }
   signature = next;
   const opened = new Set([...document.querySelectorAll("article.worker details[open]")].map(n => n.closest("article").dataset.id));
@@ -52,7 +52,7 @@ function render(data) {
       ? "Previous component report: " + worker.summary : worker.summary;
     card.querySelector(".remaining p").textContent = worker.remaining;
     card.querySelector(".runtime-note").textContent = runtime.runtime_state
-      ? "Runtime observation: " + runtime.runtime_state.replaceAll("_", " ") +
+      ? "Activity: " + runtime.runtime_state.replaceAll("_", " ") + " · observed " + age(runtime.checked_at) +
         (runtime.reason ? " · " + runtime.reason : "")
       : "No actual runtime observation available.";
     const audit = card.querySelector(".audit");
@@ -107,7 +107,10 @@ function tick() {
     const overdue = health.enabled && (!health.checked_at ||
       !Number.isFinite(Date.parse(health.checked_at)) ||
       Date.now() - Date.parse(health.checked_at) > 360000);
-    if (health.mode === "explicit_runtime_snapshot") {
+    if (health.mode === "worker_progress_and_live_compilers") {
+      $("worker-health").textContent = "Live compiler processes checked each refresh. Proof workers publish their own progress on transitions; each card shows the report age. An overdue report is unconfirmed, not an idle or healthy worker claim.";
+      $("worker-health").classList.remove("old");
+    } else if (health.mode === "explicit_runtime_snapshot") {
       $("worker-health").textContent = "Collaboration runtime observed " + age(health.checked_at) +
         ". Compiler process is checked on each page refresh. Agent observations are snapshots, not an automatic recovery service.";
       $("worker-health").classList.toggle("old", !health.checked_at || Date.now() - Date.parse(health.checked_at) > 600000);

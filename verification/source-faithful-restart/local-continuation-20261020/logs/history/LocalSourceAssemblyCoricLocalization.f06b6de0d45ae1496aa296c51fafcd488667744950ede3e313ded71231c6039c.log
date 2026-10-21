@@ -1,0 +1,81 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoricLocalization.lean:38:46: error: Function expected at
+  AlgEquiv.refl K
+but this term has type
+  Type u_2
+
+Note: Expected a function because this term is being applied to the argument
+  K
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoricLocalization.lean:48:35: error: Function expected at
+  AlgEquiv.refl K
+but this term has type
+  Type u_2
+
+Note: Expected a function because this term is being applied to the argument
+  K
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoricLocalization.lean:92:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Semiring (localCompletion ((InitialThetaData.V D).sectFin w) ⊗[WholeField D] S.core.A)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoricLocalization.lean:94:14: error: Function expected at
+  CoreCoordinateBaseChange
+but this term has type
+  Type ?u.12
+
+Note: Expected a function because this term is being applied to the argument
+  h27
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoricLocalization.lean:97:4: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoricLocalization.lean:102:4: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoricLocalization.lean:110:37: error(lean.unknownIdentifier): Unknown identifier `b`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoricLocalization.lean:116:66: error: typeclass instance problem is stuck
+  Semiring ?m.7
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Semiring` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoricLocalization.lean:120:4: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoricLocalization.lean:128:30: error: Application type mismatch: The argument
+  S
+has type
+  CoreDescent h27 D
+of sort `Type (u + 1)` but is expected to have type
+  FinitePlace (WholeField D)
+of sort `Type u` in the application
+  coordinateInClosure h27 D S
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoricLocalization.lean:130:38: error(lean.unknownIdentifier): Unknown identifier `b`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoricLocalization.lean:137:30: error: Application type mismatch: The argument
+  S
+has type
+  CoreDescent h27 D
+of sort `Type (u + 1)` but is expected to have type
+  FinitePlace (WholeField D)
+of sort `Type u` in the application
+  coordinateInClosure h27 D S
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoricLocalization.lean:146:30: error: Application type mismatch: The argument
+  S
+has type
+  CoreDescent h27 D
+of sort `Type (u + 1)` but is expected to have type
+  FinitePlace (WholeField D)
+of sort `Type u` in the application
+  coordinateInClosure h27 D S
+'Iut.SourceFaithful.LocalSourceAssemblyCoricLocalization.coordinateBaseChange_right' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyCoricLocalization.localCoordinate_global' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoricLocalization.lean:157:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.LocalSourceAssemblyCoricLocalization.localCoordinate_variable`
+'Iut.SourceFaithful.LocalSourceAssemblyCoricLocalization.coordinateInClosure_global' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyCoricLocalization.coordinateInClosure_numerator' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyCoricLocalization.coordinateInClosure_denominator' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

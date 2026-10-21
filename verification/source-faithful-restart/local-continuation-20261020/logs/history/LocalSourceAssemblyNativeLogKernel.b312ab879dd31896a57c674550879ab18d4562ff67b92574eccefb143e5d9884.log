@@ -1,0 +1,48 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogKernel.lean:32:26: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LinearOrderedCommGroupWithZero ℤ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogKernel.lean:31:34: error: unsolved goals
+p : ℕ
+hp : Fact (Nat.Prime p)
+Ω : Type u_1
+inst✝³ : Field Ω
+inst✝² : Algebra ℚ_[p] Ω
+inst✝¹ : Algebra.IsAlgebraic ℚ_[p] Ω
+F : IntermediateField ℚ_[p] Ω
+inst✝ : FiniteDimensional ℚ_[p] ↥F
+u : ↥(unitGroup p ↥F)
+hu : Multiplicative.toAdd ((logU ⋯) u) = 0
+this : NormedField ↥F := sorry
+⊢ ∃ n, n ≠ 0 ∧ u ^ n = 1
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogKernel.lean:32:50: error: unexpected token 'ᵐ'; expected command
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogKernel.lean:80:4: error: Type mismatch: After simplification, term
+  he
+ has type
+  @Eq Ω ↑(↑↑(finUnit F u ⋯) ^ n) ↑1
+but is expected to have type
+  @Eq Ω (↑↑u ^ n) 1
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogKernel.lean:92:26: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LinearOrderedCommGroupWithZero ℤ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogKernel.lean:90:65: error: unsolved goals
+p : ℕ
+hp : Fact (Nat.Prime p)
+Ω : Type u_1
+inst✝² : Field Ω
+inst✝¹ : Algebra ℚ_[p] Ω
+inst✝ : Algebra.IsAlgebraic ℚ_[p] Ω
+y : Ω
+F : IntermediateField ℚ_[p] Ω := ℚ_[p]⟮y⟯
+this : NormedField ↥F := sorry
+⊢ ∃ s, s ≠ 0 ∧ ∃ u, ↑s * y = logΩ p u
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogKernel.lean:92:50: error: unexpected token 'ᵐ'; expected command
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogKernel.logΩ_eq_zero_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogKernel.exists_logΩ_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

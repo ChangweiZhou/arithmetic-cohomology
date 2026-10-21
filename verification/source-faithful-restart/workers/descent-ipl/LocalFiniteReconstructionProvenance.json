@@ -1,0 +1,143 @@
+{
+  "scope": "Exact needed upstream finite-link reconstruction proof ports; passing Source/Actual foundational carriers unchanged",
+  "ports": [
+    {
+      "module": "LocalFiniteReconstructionInvariance",
+      "source": "Iut/Frobenioid/Invariance.lean",
+      "source_sha256": "9f0ab13094d38b6540f0cf35c6bae82051a19164e3b99b442e649ddeb7f1e0f7",
+      "selection": "entire file; only imports adjusted"
+    },
+    {
+      "module": "LocalFiniteReconstructionModelTypes",
+      "source": "Iut/Frobenioid/ModelTypes.lean",
+      "source_sha256": "fec5f7203ef855ba053ed99dab42416c0e019911032945d1f9a41f5b26645663",
+      "selection": "entire file; only imports adjusted"
+    },
+    {
+      "module": "LocalFiniteReconstructionStatements",
+      "source": "Iut/Frobenioid/Theoreticity.lean",
+      "source_sha256": "94fa2ec8bc306c838e8628b782ebc538c794d938aff8cc9319c325df61cd77b2",
+      "selection": "Statements section only; exclude unrelated GlobalRealified/Wall proofs"
+    },
+    {
+      "module": "LocalFiniteReconstructionThm34",
+      "source": "Iut/Frobenioid/Thm34.lean",
+      "source_sha256": "a6696e3edbb80598e99868b819ab8d08916b256f7886ccb5a03f271a7cbfbf6f",
+      "selection": "entire file; only imports adjusted"
+    },
+    {
+      "module": "LocalFiniteReconstructionThm34Base",
+      "source": "Iut/Frobenioid/Thm34Base.lean",
+      "source_sha256": "5d54fbaf3d066bd13afccd322010c28ffe68a83aa1d589c8ab8d99b049376ff7",
+      "selection": "entire file; only imports adjusted"
+    },
+    {
+      "module": "LocalFiniteReconstructionGaloisBase",
+      "source": "Iut/Frobenioid/GaloisBase.lean",
+      "source_sha256": "091dd1e1dcab4e790a2453ef74d24badcab5335e52094ac7ba8c14619795a6b5",
+      "selection": "entire file; only imports adjusted"
+    },
+    {
+      "module": "LocalFiniteReconstructionGaloisSlim",
+      "source": "Iut/Frobenioid/GaloisSlim.lean",
+      "source_sha256": "d722e0874f1a983b54f4f0c6d3d0ea5b925d93c2cdbb21877e20ff9bdac1372a",
+      "selection": "entire file; only imports adjusted"
+    },
+    {
+      "module": "LocalFiniteReconstructionGaloisRecon",
+      "source": "Iut/Frobenioid/GaloisRecon.lean",
+      "source_sha256": "b457ce07bb9330834e9f5bf3839dfd7327bd664d2d255bc312c650ea7ef2686c",
+      "selection": "entire file; only imports adjusted"
+    },
+    {
+      "module": "LocalFiniteReconstructionBaseEquiv",
+      "source": "Iut/Frobenioid/BaseEquiv.lean",
+      "source_sha256": "8490061eb8be7c7ecd17dbf6347d96bc6ce8a6005a166d68c4ade7c84d0a5c0f",
+      "selection": "entire file; only imports adjusted"
+    },
+    {
+      "module": "LocalFiniteReconstructionTorsion",
+      "source": "Iut/Frobenioid/GaloisModel.lean",
+      "source_sha256": "cba9e183336246ca7bbe1645d45e5d8af9385584f5c4dc3d4e558fb0de6ce45a",
+      "selection": "hasAllTorsion theorem only"
+    },
+    {
+      "module": "LocalFiniteReconstructionTorsion",
+      "source": "Iut/Frobenioid/PAdicGalois.lean",
+      "source_sha256": "e9ec8ab383a885a85320dd5eeb5b4db11fe08445fc9011503215bd3fbc6da474",
+      "selection": "Algebra.IsIntegral instance, torsion theorem, IsGalois instance only"
+    },
+    {
+      "module": "LocalFiniteReconstructionPAdicSlim",
+      "source": "Iut/Frobenioid/PAdicSlim.lean",
+      "source_sha256": "f5beaa3e8eb5f1bfc166b788b6f7dc6f6049ede39e107e196f0aefa52e0d7a8e",
+      "selection": "fixes_of_commute, isSlimGroup and original T2Space instance; omit irrelevant Frobenioid corollaries"
+    },
+    {
+      "module": "LocalFiniteReconstructionCoverAction",
+      "source": "Iut/Frobenioid/KummerFrob.lean",
+      "source_sha256": "eea64468d004c31e4b63cccaa0b9955454ccff854e04fcf5b022dd92602ab05a",
+      "selection": "Model.conj definition and GaloisModel.galAut only"
+    },
+    {
+      "module": "LocalFiniteReconstructionCoverAction",
+      "source": "Iut/Frobenioid/KummerClassFrob.lean",
+      "source_sha256": "858cf8108e9ba95fc8728082acbad0ae59b4b4ac8e97c4452feeab8ac5eb2b38",
+      "selection": "autEquiv and autEquiv_hom only"
+    },
+    {
+      "module": "LocalFiniteReconstructionCoverAction",
+      "source": "Iut/Frobenioid/KummerGalois.lean",
+      "source_sha256": "9e84f658fdeccb6ba4d9c41409b343773b5ffebb974a6d1747d68040617c489a",
+      "selection": "XN, galAut_hom_eq_id, galHom, galHom_hom, continuous_galHom only"
+    },
+    {
+      "module": "LocalFiniteReconstructionCoverAction",
+      "source": "Iut/Frobenioid/GalHomCompat.lean",
+      "source_sha256": "54d4304eeeac05508eb915de63fca8b642439cfc09a64792810dafbe43a1c05e",
+      "selection": "OrbitObj.rep_conj_mem only"
+    },
+    {
+      "module": "LocalFiniteReconstructionOrhd",
+      "source": "Iut/Frobenioid/OrhdPsi.lean",
+      "source_sha256": "9062fcc662884a15f5d3015468c57e1f0c5b11f861a5b8999351271f86ab7c87",
+      "selection": "all declarations except unused mem_orhd_iff; narrow prerequisite imports"
+    },
+    {
+      "module": "LocalFiniteReconstructionOrhdPreservation",
+      "source": "Iut/Frobenioid/Thm34iv.lean",
+      "source_sha256": "b756895d642d260bd8722913bbd75af00c7c419b88c62b9c7b9884fa65de46e4",
+      "selection": "map_mem_orhd/map_mem_ounits and their iff results only; exclude unrelated degree section"
+    },
+    {
+      "module": "LocalFiniteReconstructionOrhdMap",
+      "source": "Iut/Frobenioid/OrhdPsiMap.lean",
+      "source_sha256": "beab993bbddf63515ece0d518597a21bac70c0d141bda520d739b1ffbf00f564",
+      "selection": "through exists_Bmap_eq only; exclude unused saturated Kummer pairing comparison; add exact original mem_orhd_iff and pb_galAut_inv prerequisites"
+    },
+    {
+      "module": "LocalFiniteReconstructionOrhdMap",
+      "source": "Iut/Frobenioid/OrhdPsi.lean",
+      "source_sha256": "9062fcc662884a15f5d3015468c57e1f0c5b11f861a5b8999351271f86ab7c87",
+      "selection": "mem_orhd_iff only, reused unchanged in OrhdMap"
+    },
+    {
+      "module": "LocalFiniteReconstructionOrhdMap",
+      "source": "Iut/Frobenioid/KummerFrob.lean",
+      "source_sha256": "eea64468d004c31e4b63cccaa0b9955454ccff854e04fcf5b022dd92602ab05a",
+      "selection": "pb_galAut_inv only, reused unchanged in OrhdMap"
+    },
+    {
+      "module": "LocalFiniteReconstructionOrhd",
+      "source": "Iut/Frobenioid/KummerFrob.lean",
+      "source_sha256": "eea64468d004c31e4b63cccaa0b9955454ccff854e04fcf5b022dd92602ab05a",
+      "selection": "iso_deg and iso_base exact prerequisites for original conjugation lemmas"
+    }
+  ],
+  "derived_modules": [
+    {
+      "module": "LocalFiniteReconstructionPostMonoid",
+      "scope": "same original nativePostEquivalence/postGalois; choose actual inner factor from postGalois_action; derive corrected Orhd map and its composition/equivariance/injectivity/surjectivity without additive-field premise"
+    }
+  ]
+}

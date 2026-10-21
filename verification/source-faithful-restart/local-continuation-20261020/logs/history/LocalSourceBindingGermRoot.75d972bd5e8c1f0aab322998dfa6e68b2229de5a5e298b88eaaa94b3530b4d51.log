@@ -1,0 +1,79 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingGermRoot.lean:36:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  GetElem (Type u_1) ?m.33⟦X⟧ ?m.30 ?m.31
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingGermRoot.lean:36:10: error: failed to prove index is valid, possible solutions:
+  - Use `have`-expressions to prove the index is valid
+  - Use `a[i]!` notation instead, runtime check is performed, and 'Panic' error message is produced if index is not valid
+  - Use `a[i]?` notation instead, result is an `Option` type
+  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid
+k : Type u_1
+inst✝¹ : Field k
+inst✝ : CharZero k
+g : k⟦X⟧
+n : ℕ
+hn : 0 < n
+a : k
+ha : a ≠ 0
+hpow : a ^ n = constantCoeff g
+⊢ ?m.31 k⟦X⟧ X
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingGermRoot.lean:35:49: error: unsolved goals
+k : Type u_1
+inst✝¹ : Field k
+inst✝ : CharZero k
+g : k⟦X⟧
+n : ℕ
+hn : 0 < n
+a : k
+ha : a ≠ 0
+hpow : a ^ n = constantCoeff g
+⊢ ∃ r, r ^ n = g ∧ constantCoeff r = a
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingGermRoot.lean:138:2: error: 'change' tactic failed, pattern
+  (↑↑z ^ j ^ 2) ^ InitialThetaData.ℓ D =
+    (↑((Units.map ↑pointEval.toRingHom) (nativeRelativeOddGermUnit h27 D htwo w hw hb z tau htau j)))⁻¹
+is not definitionally equal to target
+  ↑((↑z ^ j ^ 2) ^ InitialThetaData.ℓ D) =
+    ↑((Units.map ↑constantCoeff) (nativeRelativeOddGermUnit h27 D htwo w hw hb z tau htau j)⁻¹)
+'Iut.SourceFaithful.LocalSourceBindingGermRoot.exists_root_with_constant' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGermRoot.root_unique_with_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGermRoot.exists_unit_root_with_constant' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGermRoot.markedRoot' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGermRoot.markedRoot_pow' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGermRoot.markedRoot_constant' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGermRoot.native_residue_root_equation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGermRoot.nativeRootGerm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGermRoot.nativeRootGerm_pow' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGermRoot.nativeRootGerm_value' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGermRoot.nativeRootGerm_kummerValue' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

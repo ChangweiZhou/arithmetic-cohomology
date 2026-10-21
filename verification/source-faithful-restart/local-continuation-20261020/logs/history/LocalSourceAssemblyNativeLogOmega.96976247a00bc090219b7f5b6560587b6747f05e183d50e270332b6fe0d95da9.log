@@ -1,0 +1,34 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogOmega.lean:39:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.LocalSourceAssemblyNativeLogOmega.norm_sub_one_lt_map`:
+  [CompleteSpace K]
+  [CharZero K]
+  [CompleteSpace K']
+  [CharZero K']
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace K] [CharZero K] [CompleteSpace K'] [CharZero K'] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogOmega.lean:165:8: error(lean.unknownIdentifier): Unknown identifier `mem_unitGroup`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogOmega.lean:164:80: error: unsolved goals
+p : ℕ
+hp : Fact (Nat.Prime p)
+Ω : Type u_1
+inst✝³ : Field Ω
+inst✝² : Algebra ℚ_[p] Ω
+inst✝¹ : Algebra.IsAlgebraic ℚ_[p] Ω
+F : IntermediateField ℚ_[p] Ω
+inst✝ : FiniteDimensional ℚ_[p] ↥F
+u : ↥(unitsΩ p Ω)
+hF : ↑↑u ∈ F
+⊢ Units.mk0 ⟨↑↑u, hF⟩ ⋯ ∈ unitGroup p ↥F
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogOmega.logΩ_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogOmega.logΩ_unitsΩMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogOmega.logΩHom' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,42 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyOrbitEquivalence.lean:52:2: error: Type mismatch
+  fun f g h => ?m.24
+has type
+  (f : (functor sigma).map a₁✝ = (functor sigma).map a₂✝) → (g : ?m.25 f) → (h : ?m.26 f g) → ?m.27 f g h
+but is expected to have type
+  (functor sigma).map a₁✝ = (functor sigma).map a₂✝ → a₁✝ = a₂✝
+the following variables have been introduced by the implicit lambda feature
+  X✝ : OrbitObj G
+  Y✝ : OrbitObj G
+  a₁✝ : X✝ ⟶ Y✝
+  a₂✝ : X✝ ⟶ Y✝
+you can disable implicit lambdas using `@` or writing a lambda expression with `{}` or `[]` binder annotations.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyOrbitEquivalence.lean:52:25: error: unsolved goals
+G H : Type u
+inst✝³ : Group G
+inst✝² : Group H
+inst✝¹ : TopologicalSpace G
+inst✝ : TopologicalSpace H
+sigma : G ≃ₜ* H
+X✝ Y✝ : OrbitObj G
+a₁✝ a₂✝ : X✝ ⟶ Y✝
+f : (functor sigma).map a₁✝ = (functor sigma).map a₂✝
+g : ?m.25 f
+h : ?m.50 f g = ?m.51 f g
+⊢ ?m.27 f g h
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyOrbitEquivalence.lean:69:4: error: Type mismatch: After simplification, term
+  hz
+ has type
+  z ∈ ↑B.H
+but is expected to have type
+  sigma.toMonoidHom (sigma.symm.toMonoidHom z) ∈ B.H
+'Iut.SourceFaithful.LocalSourceAssemblyOrbitEquivalence.unmap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyOrbitEquivalence.object_inverse' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyOrbitEquivalence.equivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

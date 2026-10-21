@@ -1,0 +1,73 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:48:20: error: Type mismatch
+  Eq.symm (NormedField.dist_eq x y)
+has type
+  ‖-x + y‖ = @dist (↥F) (@PseudoMetricSpace.toDist (↥F) (finiteNormedField p F).toPseudoMetricSpace) x y
+but is expected to have type
+  ‖-x + y‖ = @dist (↥F) (@PseudoMetricSpace.toDist (↥F) Subtype.pseudoMetricSpace) x y
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:59:4: error: Type mismatch: After simplification, term
+  finite_norm_eq p F (↑↑v - 1)
+ has type
+  @Eq ℝ ‖↑↑v - 1‖ ‖↑(↑↑v - 1)‖
+but is expected to have type
+  @Eq ℝ ‖↑↑v - 1‖ ‖↑↑u - 1‖
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:61:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  logΩ p u
+in the target expression
+  logΩ p ((unitEquiv p) u) = F.val (padicLog ↑↑v)
+
+p : ℕ
+hp : Fact (Nat.Prime p)
+u : ↥(UnitsBar p)
+hu : ‖↑↑u - 1‖ < 1
+F : IntermediateField ℚ_[p] (PadicAlgCl p) := ℚ_[p]⟮↑↑u⟯
+v : ↥(unitGroup p ↥F) := finUnit F ((unitEquiv p) u) ⋯
+hnorm : ‖↑↑v - 1‖ = ‖↑↑u - 1‖
+⊢ logΩ p ((unitEquiv p) u) = F.val (padicLog ↑↑v)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:81:13: error: unexpected token ';'; expected ':='
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:71:4: error: Type mismatch: After simplification, term
+  finite_norm_eq p F (↑↑v - 1)
+ has type
+  @Eq ℝ ‖↑↑v - 1‖ ‖↑(↑↑v - 1)‖
+but is expected to have type
+  @Eq ℝ ‖↑↑v - 1‖ ‖↑↑u - 1‖
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:73:4: error: Type mismatch: After simplification, term
+  finite_norm_eq p F (2 * ↑p)
+ has type
+  @Eq ℝ ‖2 * ↑p‖ ‖↑(2 * ↑p)‖
+but is expected to have type
+  @Eq ℝ ‖2 * ↑p‖ ‖2 * ↑p‖
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:117:4: error: Type mismatch: After simplification, term
+  finite_norm_eq p F (↑↑v - 1)
+ has type
+  @Eq ℝ ‖↑↑v - 1‖ ‖↑(↑↑v - 1)‖
+but is expected to have type
+  @Eq ℝ ‖↑↑v - 1‖ ‖↑↑u - 1‖
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:119:35: error: Application type mismatch: The argument
+  finite_inclusion_continuous p F
+has type
+  @Continuous (↥F) (PadicAlgCl p) instTopologicalSpaceSubtype (PadicAlgCl.valued p).toTopologicalSpace ⇑F.val
+but is expected to have type
+  @Continuous (↥F) (PadicAlgCl p) (instValued F).toTopologicalSpace ?m.133 ⇑F.val
+in the application
+  HasSum.map (hasSum_padicLog Fact.out norm_p_lt_one_auto (Eq.trans_lt hnorm hu)) F.val
+    (finite_inclusion_continuous p F)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:118:13: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  instTopologicalSpaceSubtype
+inferred
+  (instValued F).toTopologicalSpace
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogAnalysis.rawLog_small_norm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogAnalysis.rawLogHom_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogAnalysis.analyticLog_series' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogAnalysis.nativeLogarithm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

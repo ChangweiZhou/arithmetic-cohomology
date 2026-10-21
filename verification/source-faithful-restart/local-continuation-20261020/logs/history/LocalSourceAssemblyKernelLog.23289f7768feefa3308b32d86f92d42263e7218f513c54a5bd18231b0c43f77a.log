@@ -1,0 +1,45 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyKernelLog.lean:107:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?x = 1
+in the target expression
+  (muMap h27 D w A B) (Additive.toMul y) = 1 ↔
+    (rawKernelEquiv h27 D w A Γ B) y ∈ AddCommGroup.torsion ↥(fixedUnits h27 D w A Γ B)
+
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+w : Index h27 D
+A : ArithmeticProjection h27 D w
+Γ : AddSubgroup ℝ
+L : NativeLogarithm ↑(ActualNonarchPrimeStrip.prime D w)
+B : ActualOriginalAllLogDiagramUnits.Base h27 D w
+y : Additive ↥(rawUnits h27 D w A B)
+hz : tautologicalLog L ↑(Additive.toMul y) = 0 ↔ (muMap h27 D w A B) (Additive.toMul y) = 1
+⊢ (muMap h27 D w A B) (Additive.toMul y) = 1 ↔
+    (rawKernelEquiv h27 D w A Γ B) y ∈ AddCommGroup.torsion ↥(fixedUnits h27 D w A Γ B)
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ActualNonarchPrimeStrip.prime D w
+  has type
+    Nat.Primes
+  but is expected to have type
+    { p // Nat.Prime p }
+  in the application
+    ↑(ActualNonarchPrimeStrip.prime D w)
+'Iut.SourceFaithful.LocalSourceAssemblyKernelLog.rawKernelEquiv_natural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyKernelLog.kernelLog_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyKernelLog.kernelLog_ker' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyKernelLog.kernelMuLogEquiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyKernelLog.kernelLog_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -115,3 +115,111 @@ Until these actual source applications are typed, neither current structural
 T nor the new zero-normalization construction inhabits HasNativeThetaEvaluationAt.
 No full hEval/J witness, horizontal all-log identification, SHE, E1/E2,
 Corollary3.12, or ABC result is claimed.
+
+CONTINUATION — 2026-10-21 (SOURCE APPLICATION, NOT MORE ENDPOINT ARITHMETIC)
+The earlier pending-build and arithmetic-path descriptions above are historical.
+NativeQ/Labels/IntegralEvaluation/IntegralRoots/PacketRoots/ZeroNormalization,
+GlobalDegree, JointNativeValues/JointPacket and the actual point/path arithmetic
+section have since passed targeted checks. In particular the checked
+LocalTemperedPathSection.exists_original_arithmetic_section chooses an actual
+original tempered endpoint path; no supplied path/family premise remains.
+This does not construct the theta trivializations or identify their class.
+
+One strict original-object connection is now under check in
+LocalSourceBindingGraphPoints.lean: continuous maps from the original compact
+native GK into the discrete torsion-free graph quotient Multiplicative Z are
+trivial. The actual rational-point action transported along its genuine
+tempered endpoint path therefore lifts to the SAME PiY=ker(C.character),
+with the exact finite-etale decomposition retained. The separate
+LocalSourceBindingGraphArithmetic.lean consumer constructs a continuous
+arithmetic section on that SAME graph kernel from the checked generic section.
+These are drafts until their own target checks pass. Neither chooses a
+canonical C nor identifies an arbitrary H with the original double cover.
+
+The accepted earlier EtTh input can be used without rebuilding all prior IUT,
+but its DOMAIN must still be meaningful on the original objects. Source text
+EtTh:515-635 explicitly constructs Y_N with its infinite chain of special-fibre
+components and its line bundle L_N; EtTh:789-813 constructs R_N by the direct
+sum of powers of L_N and multiplication by s1. TempObj currently records a
+finite algebraic level, model and topological CoveringCode. No current API
+realizes that infinite covering as the original formal/analytic space carrying
+O, L_N, s1, tau_N, their root transition maps and their two semilinear actions.
+An arbitrary H-torsor supplied together with per-Gaussian Kummer evaluations
+would not discharge this domain/identification issue: it would merely hide
+hEval in a larger structure.
+
+A faithful earlier-source application would first identify the actual native
+graph cover/double-isogeny normalization with that source realization, then
+use the named global root-torsor/coherent-trivialization theorem (EtTh1.1-1.3)
+and its unrooted all-noncuspidal-point Kummer specialization (EtTh1.4(iii)).
+Only afterward may one apply the original ell-scaled cyclotome and pointed
+inversion/standard-type statements from IUTII1.12/2.8. This separates genuine
+earlier geometric input from the desired normalized all-N root evaluation.
+It retains the geometric log(Udd) term, the germ's U^-1 factor, and the
+single common zero normalization; none may be erased by DeltaTheta alone.
+
+EXISTING GEOMETRY MUST BE REUSED, NOT REDONE
+GENUINE_THETA_GEOMETRY_STATE.txt and verify_original_tate_chain.py already
+record the checked ActualOriginalTateChain.originalChain/rootChain terms on
+the actual selected integer ring, at literal q_X and the prescribed 2ell root.
+They use the isolated corrected inversion-chain vendor context. The ordinary
+swap-glued tateChain is not its replacement, and the two-chart quotient's
+q-squared period must not be silently identified with the source elliptic curve.
+ActualThetaRadicalFields already defines original K_N/J_N using ALL actual
+roots in the original p-adic closure, proves full native GK stability and
+K_N finiteness. Neither construction needs to be repeated. The remaining
+source theorem must connect these actual objects to the same native cover,
+its log/cusp marking, line bundles and root actions. No existing checked
+formal-chain term alone asserts that comparison.
+
+LOCAL GERMS AND THE CONSTANT ZERO NORMALIZATION — 2026-10-21 DRAFT
+LocalSourceBindingOddGerm.lean now records the literal doubled-coordinate
+pullback of the existing analytic theta germ:
+  C(U) * (1+X) * thetaGerm(-U^2).subst((1+X)^2-1).
+This retains the FULL geometric U(1+X) factor. Its value is raw odd theta,
+rather than the U^-1-corrected value of the undoubled source germ. The draft
+then applies the existing ordinary decomposition-group Kummer specialization
+at every N. Native instantiation uses the SAME localTate, doubleUnit(z,tau,j)
+and the already proved rawTheta_period/nonzero-theta-tau statements.
+
+The distinguished zero normalization is the CONSTANT unit rawTheta(tau),
+embedded by C. Dividing by the VARYING theta germ at the zero reference
+would change the geometric class; that is not the normalization implemented.
+One tau and its original field value are used across all labels. No
+independent labelwise normalization choices or unit-Kummer assumptions occur.
+
+These are DRAFTS until a dedicated target check succeeds. In particular the
+local theorem's field receiving K[[X]] is explicit; it is not identified
+with Genuine.QFieldX. The decomposition group maps into the Galois group
+of that germ field, in the mathematically correct direction. No unconstructed
+H->germ map, source-root action, or canonical eta evaluation is introduced.
+The missing global-to-local monodromy/class identification is still required
+before this theorem can instantiate HasNativeThetaEvaluationAt/JointNativeAt.
+
+The first GraphPoints target attempt audited the compactness theorem and
+first seven graph-lift declarations with only the three standard axioms,
+but FAILED the final etale comparison due to coercion unfolding. That final
+proof has been repaired statically using the unchanged transported action;
+the target and its separate GraphArithmetic consumer are awaiting recheck.
+
+CHECKED GRAPH LIFT — 2026-10-21
+LocalSourceBindingGraphPoints now PASSED its dedicated checker (41.21s),
+with all eight declaration audits using only propext, Classical.choice and
+Quot.sound. The exact original finite-etale decomposition comparison is
+included. It removes the graph-kernel containment premise for continuous
+native GK actions, and preserves the action on all actual original covers.
+It still does not choose the canonical graph character or identify its
+kernel with the genuine doubled theta cover. GraphArithmetic is the next
+consumer under check; OddGerm remains unverified after a first elaboration
+failure, with namespace/coefficient repairs now saved and frozen.
+
+CHECKED GRAPH ARITHMETIC SECTION — 2026-10-21
+LocalSourceBindingGraphArithmetic PASSED 28.1s, one declaration audit
+with only the three standard axioms. Its final theorem constructs a
+continuous section of the original constant restriction composed with the
+original finite-etale comparison on the SAME graph kernel, proving its
+surjectivity. It does not take an endpoint path, splitting, or graph lift
+as input. The original htwo, bad-place witness, root choice and label remain
+explicit. A graph character C is supplied; canonical C and H-double source
+identification are not claimed. The compiler lane has been handed back for
+source-assembly repairs; OddGerm remains in the deferred retry queue.

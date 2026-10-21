@@ -1,0 +1,73 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverOriginal.lean:45:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    ∃ f,
+      Continuous ⇑f ∧
+        Topology.IsOpenEmbedding ⇑f ∧
+          ∀ (sigma : _a.fst.canonicalTemperedPi1),
+            ((↑{ E := E, isElliptic := hE', level := ell', M := M', pm := false }.temperedPresentation.snd).comp
+                  ({ E := E, isElliptic := hE', level := ell', M := M',
+                            pm := false }.temperedPresentation.fst.temperedToEtale
+                    (canonicalValuationSubring k)))
+                (f sigma) =
+              (genuinePi1Cover { E_eq := ⋯, n := n, n_pos := hn, mul := hell, M_le := hM, pm_le := hpm })
+                (((↑_a.snd).comp (_a.fst.temperedToEtale (canonicalValuationSubring k))) sigma)
+Error: Application type mismatch: The argument
+  Orbicurve.tempToEtale._proof_1 { E := E, isElliptic := hE, level := ell, M := M, pm := false }
+has type
+  IsScalarTower k { E := E, isElliptic := hE, level := ell, M := M, pm := false }.temperedPresentation.fst.R
+    { E := E, isElliptic := hE, level := ell, M := M, pm := false }.temperedPresentation.fst.Ω
+but is expected to have type
+  IsScalarTower k _a.fst.R _a.fst.Ω
+in the application
+  @tempFibre k inst✝ (canonicalValuationSubring k) _a.fst.R _a.fst.commRing _a.fst.algebra _a.fst.A _a.fst.group
+    _a.fst.action _a.fst.Ω _a.fst.field _a.fst.algebraKΩ _a.fst.algebraRΩ ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case mk.mk
+k : Type u
+inst✝ : Field k
+hchar : CharZero k
+E : WeierstrassCurve k
+hE : E.IsElliptic
+ell : ℕ
+M : AddSubgroup E.toAffine.Point
+ell' n : ℕ
+hn : 0 < n
+hE' : E.IsElliptic
+M' : AddSubgroup E.toAffine.Point
+hell :
+  n * { E := E, isElliptic := hE', level := ell', M := M', pm := false }.level =
+    { E := E, isElliptic := hE, level := ell, M := M, pm := false }.level
+hpm :
+  { E := E, isElliptic := hE, level := ell, M := M, pm := false }.pm = true →
+    { E := E, isElliptic := hE', level := ell', M := M', pm := false }.pm = true
+hM :
+  ∀ P ∈ { E := E, isElliptic := hE, level := ell, M := M, pm := false }.M,
+    n • P ∈ Orbicurve.transportM ⋯ { E := E, isElliptic := hE', level := ell', M := M', pm := false }.M
+hmul : n * ell' = ell
+hsub : ∀ P ∈ M, n • P ∈ M'
+⊢ ∃ f,
+    Continuous ⇑f ∧
+      Topology.IsOpenEmbedding ⇑f ∧
+        ∀
+          (sigma :
+            { E := E, isElliptic := hE, level := ell, M := M,
+                    pm := false }.temperedPresentation.fst.canonicalTemperedPi1),
+          ((↑{ E := E, isElliptic := hE', level := ell', M := M', pm := false }.temperedPresentation.snd).comp
+                ({ E := E, isElliptic := hE', level := ell', M := M',
+                          pm := false }.temperedPresentation.fst.temperedToEtale
+                  (canonicalValuationSubring k)))
+              (f sigma) =
+            (genuinePi1Cover { E_eq := ⋯, n := n, n_pos := hn, mul := hell, M_le := hM, pm_le := hpm })
+              (((↑{ E := E, isElliptic := hE, level := ell, M := M, pm := false }.temperedPresentation.snd).comp
+                  ({ E := E, isElliptic := hE, level := ell, M := M,
+                            pm := false }.temperedPresentation.fst.temperedToEtale
+                    (canonicalValuationSubring k)))
+                sigma)
+'Iut.SourceFaithful.LocalTemperedNativeCoverOriginal.exists_originalCoverMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

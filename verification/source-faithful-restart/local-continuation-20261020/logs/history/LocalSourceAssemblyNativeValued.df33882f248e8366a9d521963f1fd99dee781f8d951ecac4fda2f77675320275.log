@@ -1,0 +1,22 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeValued.lean:124:6: error(lean.unknownIdentifier): Unknown identifier `nrm_eq_nrm_uniformizer_zpow`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeValued.lean:112:23: error: unsolved goals
+case neg
+p : ℕ
+hp : Fact (Nat.Prime p)
+K : Type u_1
+inst✝² : Field K
+inst✝¹ : Algebra ℚ_[p] K
+inst✝ : FiniteDimensional ℚ_[p] K
+x : K
+this✝ : Valued K (WithZero (Multiplicative ℤ)) := padicValued p K
+this : Valued.v.RankOne := padicRankOne p K
+hx : ¬x = 0
+⊢ ↑(nrmBase p K) ^ (-v p x) = (nrm p K) x
+'Iut.SourceFaithful.LocalSourceAssemblyNativeValued.norm_padicValued' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeValued.completeSpace_padicValued' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

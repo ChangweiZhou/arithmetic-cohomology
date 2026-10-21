@@ -1,0 +1,25 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogKernel.lean:40:5: error: Type mismatch
+  fun x => Continuous.mul continuous_const continuous_id
+has type
+  ∀ (x : ?m.76), Continuous[?m.93 x, ?m.93 x] ((fun x_1 => ?m.96 x) * id)
+but is expected to have type
+  Continuous[(instValued F).toTopologicalSpace, (instValued F).toTopologicalSpace] fun x => a✝ * x
+the following variables have been introduced by the implicit lambda feature
+  a✝ : ↥F
+you can disable implicit lambdas using `@` or writing a lambda expression with `{}` or `[]` binder annotations.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogKernel.lean:107:5: error: Type mismatch
+  fun x => Continuous.mul continuous_const continuous_id
+has type
+  ∀ (x : ?m.60), Continuous[?m.77 x, ?m.77 x] ((fun x_1 => ?m.80 x) * id)
+but is expected to have type
+  Continuous[(instValued F).toTopologicalSpace, (instValued F).toTopologicalSpace] fun x => a✝ * x
+the following variables have been introduced by the implicit lambda feature
+  a✝ : ↥F
+you can disable implicit lambdas using `@` or writing a lambda expression with `{}` or `[]` binder annotations.
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogKernel.logΩ_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogKernel.exists_logΩ_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

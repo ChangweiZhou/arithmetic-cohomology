@@ -1,0 +1,31 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyFrobenioidFunctor.lean:176:71: error: Application type mismatch: The argument
+  f.u
+has type
+  (bGal (PAdicGalois.GK (↑p) Kpre) (PAdicGalois.ord ↑p) ⋯ Γ).obj X.base
+but is expected to have type
+  ℕ
+in the application
+  map_nsmul (fixedFunctionMap p Kpre Ksucc c ground Γ X.base) f.u
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyFrobenioidFunctor.lean:176:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FunLike
+    ((bGal (PAdicGalois.GK (↑p) Kpre) (PAdicGalois.ord ↑p) ⋯ Γ).obj X.base →+
+      (bGal (PAdicGalois.GK (↑p) Ksucc) (PAdicGalois.ord ↑p) ⋯ Γ).obj ((baseFunctor p Kpre Ksucc c ground).obj X.base))
+    ℕ ?m.417
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'Iut.SourceFaithful.LocalSourceAssemblyFrobenioidFunctor.rationalMap_ord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyFrobenioidFunctor.rationalMap_galois' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyFrobenioidFunctor.transported_rep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyFrobenioidFunctor.fixedFunctionMap_natural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyFrobenioidFunctor.functor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,70 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoverImages.lean:94:30: error: Application type mismatch: The argument
+  map_add ?m.80 x y
+has type
+  ?m.80 (x + y) = ?m.80 x + ?m.80 y
+but is expected to have type
+  ↑⟨(targetAction h27 D w A L post hpost Ksucc ground (OrbitHom.rep f)) ↑(x + y), ⋯⟩ =
+    ↑(⟨(targetAction h27 D w A L post hpost Ksucc ground (OrbitHom.rep f)) ↑x, ⋯⟩ +
+        ⟨(targetAction h27 D w A L post hpost Ksucc ground (OrbitHom.rep f)) ↑y, ⋯⟩)
+in the application
+  Subtype.ext (map_add ?m.80 x y)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoverImages.lean:97:24: error: Function expected at
+  (imagePullback h27 D w A L post ?m.37) ?m.39
+but this term has type
+  ↥(imageAt h27 D w A L post ?m.35)
+
+Note: Expected a function because this term is being applied to the argument
+  ground
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoverImages.lean:97:61: error: Application type mismatch: The argument
+  Ksucc
+has type
+  IntermediateField ℚ_[↑(ActualNonarchPrimeStrip.prime D w)] (PadicAlgCl ↑(ActualNonarchPrimeStrip.prime D w))
+but is expected to have type
+  ↥(imageAt h27 D w A L post ?m.36)
+in the application
+  (imagePullback h27 D w A L post ?m.37) Ksucc
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoverImages.lean:106:4: error: Function expected at
+  (imagePullback h27 D w A L post ?m.34) ?m.36
+but this term has type
+  ↥(imageAt h27 D w A L post ?m.32)
+
+Note: Expected a function because this term is being applied to the argument
+  ground
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoverImages.lean:106:41: error: Application type mismatch: The argument
+  Ksucc
+has type
+  IntermediateField ℚ_[↑(ActualNonarchPrimeStrip.prime D w)] (PadicAlgCl ↑(ActualNonarchPrimeStrip.prime D w))
+but is expected to have type
+  ↥(imageAt h27 D w A L post ?m.33)
+in the application
+  (imagePullback h27 D w A L post ?m.34) Ksucc
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoverImages.lean:118:4: error: Function expected at
+  (imagePullback h27 D w A L post ?m.38) ?m.40
+but this term has type
+  ↥(imageAt h27 D w A L post ?m.36)
+
+Note: Expected a function because this term is being applied to the argument
+  ground
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoverImages.lean:119:6: error: Function expected at
+  (imagePullback h27 D w A L post ?m.45) ?m.47
+but this term has type
+  ↥(imageAt h27 D w A L post ?m.43)
+
+Note: Expected a function because this term is being applied to the argument
+  ground
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoverImages.lean:119:43: error: Application type mismatch: The argument
+  Ksucc
+has type
+  IntermediateField ℚ_[↑(ActualNonarchPrimeStrip.prime D w)] (PadicAlgCl ↑(ActualNonarchPrimeStrip.prime D w))
+but is expected to have type
+  ↥(imageAt h27 D w A L post ?m.44)
+in the application
+  (imagePullback h27 D w A L post ?m.45) Ksucc
+'Iut.SourceFaithful.LocalSourceAssemblyCoverImages.post_log_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyCoverImages.pullback_mem_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoverImages.lean:137:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.LocalSourceAssemblyCoverImages.imagePullback_injective`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoverImages.lean:138:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.LocalSourceAssemblyCoverImages.imagePullback_comp`

@@ -1,0 +1,35 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleAction.lean:70:11: error: failed to synthesize
+  Module.Free (K h27 D w) ↥F
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleAction.lean:84:4: error: Type mismatch: After simplification, term
+  hsigma
+ has type
+  ∀ (i : Fin (Module.finrank (K h27 D w) ↥F)),
+    @Eq (PadicAlgCl ↑(ActualNonarchPrimeStrip.prime D w)) ((galoisAction h27 D w sigma) ↑(b i)) ↑(b i)
+but is expected to have type
+  ∀ (i : Fin (Module.finrank (K h27 D w) ↥F)),
+    @Eq (LocalTemperedNativePoint.Closure h27 D w) (((LocalTemperedNativePoint.nativeAut h27 D w) sigma) ↑(b i)) ↑(b i)
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleAction.originalNativeEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleAction.nativeAut_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleAction.branchAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleAction.branchAction_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleAction.exists_doubledGraphAction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

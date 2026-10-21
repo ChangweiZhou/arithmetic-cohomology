@@ -1,0 +1,61 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAlgebraic.lean:30:4: error: Type mismatch: After simplification, term
+  u.property
+ has type
+  ↑u ∈ UnitsBar p
+but is expected to have type
+  ‖↑↑u‖ = 1
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAlgebraic.lean:33:4: error: Type mismatch: After simplification, term
+  u.property
+ has type
+  ↑u ∈ unitsΩ p (PadicAlgCl p)
+but is expected to have type
+  ‖↑↑u‖ = 1
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAlgebraic.lean:89:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  logΩ p (v ^ s.sign)
+in the target expression
+  ↑s.natAbs * (fun u => logΩ p u) (v ^ s.sign) = ↑s.natAbs * y
+
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+y : PadicAlgCl p
+s : ℤ
+hs : s ≠ 0
+u : ↥(unitsΩ p (PadicAlgCl p))
+hu : ↑s * y = logΩ p u
+hn : 0 < s.natAbs
+z : PadicAlgCl p
+hz : z ^ s.natAbs = ↑↑u
+hz0 : z ≠ 0
+hnorm : (nrm p (PadicAlgCl p)) z = 1
+v : ↥(unitsΩ p (PadicAlgCl p)) := ⋯
+hv : v ^ s.natAbs = u
+he : ↑s.natAbs * logΩ p v = ↑s * y
+hzlog : logΩ p (v ^ s.sign) = ↑s.sign * logΩ p v
+⊢ ↑s.natAbs * (fun u => logΩ p u) (v ^ s.sign) = ↑s.natAbs * y
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAlgebraic.lean:103:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun u => logΩ p u) u
+in the target expression
+  Multiplicative.ofAdd (logΩ p u) = y
+
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+y : Multiplicative (PadicAlgCl p)
+u : ↥(unitsΩ p (PadicAlgCl p))
+hu : (fun u => logΩ p u) u = Multiplicative.toAdd y
+⊢ Multiplicative.ofAdd (logΩ p u) = y
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogAlgebraic.unitEquiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogAlgebraic.logOmega_surjective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogAlgebraic.analyticLog' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogAlgebraic.analyticLog_galois' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

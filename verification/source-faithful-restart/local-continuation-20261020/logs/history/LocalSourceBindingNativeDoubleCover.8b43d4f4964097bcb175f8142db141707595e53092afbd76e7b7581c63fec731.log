@@ -1,0 +1,74 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoubleCover.lean:49:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSMul ℕ (OriginalPoint h27 D w) (OriginalPoint h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoubleCover.lean:61:4: error: Type mismatch: After simplification, term
+  halfPeriod_square h27 D htwo w hw hb z
+ has type
+  ((localTate h27 D w hw).t.q ^ n) ^ 2 = (localTate h27 D w hw).t.q
+but is expected to have type
+  ((localTate h27 D w hw).t.q ^ n) ^ 2 = (localTate h27 D w hw).t.q ^ 1
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoubleCover.lean:70:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddGroup (OriginalPoint h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoubleCover.lean:71:27: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddGroup (OriginalPoint h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoubleCover.lean:75:44: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSMul ℕ (OriginalPoint h27 D w) (OriginalPoint h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoubleCover.lean:76:25: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  a + b = ?m.53
+
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+w : Index h27 D
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+P : OriginalPoint h27 D w
+hP : P ∈ sorry
+a : ?m.49
+ha : a ∈ ?m.51
+b : ?m.49
+hb' : b ∈ ?m.52
+right✝ : a + b = ?m.53
+⊢ 2 • P ∈ (localCurve h27 D w).M
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoubleCover.lean:84:4: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoubleCover.lean:92:55: error: Application type mismatch: The argument
+  htwo
+has type
+  TwoTorsionRational D
+of sort `Prop` but is expected to have type
+  Index h27 D
+of sort `Type` in the application
+  doubledCurve h27 D htwo
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoubleCover.lean:97:15: error(lean.unknownIdentifier): Unknown identifier `doubledM_two_mem`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoubleCover.lean:102:42: error: Application type mismatch: The argument
+  htwo
+has type
+  TwoTorsionRational D
+of sort `Prop` but is expected to have type
+  Index h27 D
+of sort `Type` in the application
+  doubledCurve h27 D htwo
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoubleCover.lean:103:38: error: Application type mismatch: The argument
+  htwo
+has type
+  TwoTorsionRational D
+of sort `Prop` but is expected to have type
+  Index h27 D
+of sort `Type` in the application
+  doubledCover h27 D htwo
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoubleCover.lean:107:5: error: Function expected at
+  doubledEtaleMap
+but this term has type
+  ?m.29
+
+Note: Expected a function because this term is being applied to the argument
+  h27
+
+Hint: The identifier `doubledEtaleMap` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoubleCover.lean:108:54: error(lean.unknownIdentifier): Unknown identifier `htwo`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoubleCover.lean:114:3: error: maximum number of errors (12; from option `maxErrors`) reached, exiting

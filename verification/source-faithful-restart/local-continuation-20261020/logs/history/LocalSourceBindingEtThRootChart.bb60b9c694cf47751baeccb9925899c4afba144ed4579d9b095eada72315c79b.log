@@ -1,0 +1,74 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:42:3: error(lean.unknownIdentifier): Unknown identifier `canonicalValuationSubring`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:48:7: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:51:54: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Quiver (OriginalTempObj h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:55:58: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Quiver (OriginalTempObj h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:56:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NonAssocSemiring (BaseOpen Y f)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:63:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Quiver (?m.1 → OriginalTempObj h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:63:2: error: stuck at solving universe constraint
+  ?u.13 + 1 =?= max 1 ?u.9
+while trying to unify
+  ?m.1 → OriginalTempObj h27 D w : Sort (max 1 ?u.9)
+with
+  ?m.1 → OriginalTempObj h27 D w : Sort (max 1 ?u.9)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:73:40: error: Invalid argument name `h27` for function
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:75:7: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:76:7: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:79:4: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:81:19: error: typeclass instance problem is stuck
+  HPow ?m.12 ℕ ?m.16
+
+Note: Lean will not try to resolve this typeclass instance problem because the first type argument to `HPow` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:89:35: error: typeclass instance problem is stuck
+  Monoid ?m.7
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:95:4: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:95:14: warning: Variable name `hN` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:98:3: error: overloaded, errors 
+  98:5 Invalid field `root_isUnit`: The environment does not contain `RingHom.root_isUnit`, so it is not possible to project the field `root_isUnit` from an expression
+    Polynomial.C
+  of type `?m.10 →+* ?m.10[X]`
+  
+  98:5 Invalid field `root_isUnit`: The environment does not contain `RingHom.root_isUnit`, so it is not possible to project the field `root_isUnit` from an expression
+    PowerSeries.C
+  of type `?m.10 →+* ?m.10⟦X⟧`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:101:4: error: typeclass instance problem is stuck
+  Monoid ?m.9
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:108:4: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:108:20: warning: Variable name `hN` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:113:6: error: typeclass instance problem is stuck
+  Monoid ?m.10
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Monoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:118:4: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingEtThRootChart.lean:127:8: error: maximum number of errors (12; from option `maxErrors`) reached, exiting

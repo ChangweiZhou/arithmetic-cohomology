@@ -1,0 +1,74 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyWideGaloisModel.lean:43:17: error(lean.unknownIdentifier): Unknown identifier `hell`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyWideGaloisModel.lean:43:10: error: unsolved goals
+G : Type u
+inst✝⁴ : Group G
+inst✝³ : TopologicalSpace G
+inst✝² : IsTopologicalGroup G
+M : Type
+inst✝¹ : AddCommGroup M
+inst✝ : DistribMulAction G M
+ell : M →+ ℝ
+Γ : AddSubgroup ℝ
+A B : OrbitObj G
+f : A ⟶ B
+x : M
+hx : x ∈ fixedSub G ell Γ B
+⊢ ell (OrbitHom.rep f • x) ∈ Γ
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyWideGaloisModel.lean:50:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.LocalSourceAssemblyWideGaloisModel.fixed_smul_eq`:
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyWideGaloisModel.lean:58:9: error: Type mismatch
+  fixedSub G ell Γ
+has type
+  OrbitObj G → AddSubgroup M
+of sort `Type u` but is expected to have type
+  OrbitObj G → Type
+of sort `Type (max 1 u)`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyWideGaloisModel.lean:92:22: error: Function expected at
+  functions G
+but this term has type
+  GrpOn (OrbitObj G)
+
+Note: Expected a function because this term is being applied to the argument
+  ell
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyWideGaloisModel.lean:99:49: error: Function expected at
+  functions G
+but this term has type
+  GrpOn (OrbitObj G)
+
+Note: Expected a function because this term is being applied to the argument
+  ell
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyWideGaloisModel.lean:100:13: error: Application type mismatch: The argument
+  ell
+has type
+  M →+ ℝ
+but is expected to have type
+  AddSubgroup ℝ
+in the application
+  divisor G ell
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyWideGaloisModel.lean:103:45: error: Function expected at
+  functions G
+but this term has type
+  GrpOn (OrbitObj G)
+
+Note: Expected a function because this term is being applied to the argument
+  ell
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyWideGaloisModel.lean:104:17: error: Application type mismatch: The argument
+  ell
+has type
+  M →+ ℝ
+but is expected to have type
+  AddSubgroup ℝ
+in the application
+  divisor G ell
+'Iut.SourceFaithful.LocalSourceAssemblyWideGaloisModel.functions' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyWideGaloisModel.isFrobenioid' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

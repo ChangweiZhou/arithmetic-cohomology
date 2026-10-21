@@ -1,0 +1,32 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogUniqueness.lean:43:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F.val (↑↑v ^ N - 1)
+in the target expression
+  ‖↑↑v ^ N - 1‖ = ‖↑(↑↑v ^ N - 1)‖
+
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+L₁ L₂ : NativeLogarithm p
+u : ↥(UnitsBar p)
+F : IntermediateField ℚ_[p] (PadicAlgCl p) := ℚ_[p]⟮↑↑u⟯
+v : ↥(unitGroup p ↥F) := finUnit F ((unitEquiv p) u) ⋯
+N : ℕ := q p ↥F - 1
+hN : N ≠ 0
+hmap : F.val (↑↑v ^ N - 1) = ↑↑u ^ N - 1
+hnorm : ‖↑↑v ^ N - 1‖ = ‖↑(↑↑v ^ N - 1)‖
+⊢ L₁.log (Additive.ofMul ((quotientMap p) u)) = L₂.log (Additive.ofMul ((quotientMap p) u))
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogUniqueness.rawValue_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogUniqueness.log_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogUniqueness.nativeLogarithm_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogUniqueness.eq_constructed' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

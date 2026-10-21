@@ -1,0 +1,129 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalFiniteReconstructionGaloisSlim.lean:63:46: error: unknown tactic
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalFiniteReconstructionGaloisSlim.lean:63:42: error: unsolved goals
+G : Type u
+inst✝¹ : Group G
+inst✝ : TopologicalSpace G
+N : OpenNormalSubgroup G
+x n : G
+hn : n ∈ ↑N.toOpenSubgroup
+⊢ (n * x)⁻¹ * x = x⁻¹ * n⁻¹ * x
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalFiniteReconstructionGaloisSlim.lean:60:72: error: unsolved goals
+G : Type u
+inst✝¹ : Group G
+inst✝ : TopologicalSpace G
+N : OpenNormalSubgroup G
+x n : G
+hn : n ∈ ↑N.toOpenSubgroup
+this : (n * x)⁻¹ * x = x⁻¹ * n⁻¹ * x
+⊢ (n * x)⁻¹ * x ∈ ↑N.toOpenSubgroup
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalFiniteReconstructionGaloisSlim.lean:151:40: error: unknown tactic
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalFiniteReconstructionGaloisSlim.lean:151:36: error: unsolved goals
+G : Type u
+inst✝¹ : Group G
+inst✝ : TopologicalSpace G
+A : OrbitObj G
+η : Over.forget A ≅ Over.forget A
+N : OpenNormalSubgroup G
+hN : ↑N.toOpenSubgroup ≤ A.H
+x : G
+hx : x ∈ A.H
+g : G
+⊢ (g * x)⁻¹ * g = x⁻¹
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalFiniteReconstructionGaloisSlim.lean:147:10: error: unsolved goals
+case H
+G : Type u
+inst✝¹ : Group G
+inst✝ : TopologicalSpace G
+A : OrbitObj G
+η : Over.forget A ≅ Over.forget A
+N : OpenNormalSubgroup G
+hN : ↑N.toOpenSubgroup ≤ A.H
+x : G
+hx : x ∈ A.H
+g : G
+this : (g * x)⁻¹ * g = x⁻¹
+⊢ (g * x)⁻¹ * g ∈ A.H
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalFiniteReconstructionGaloisSlim.lean:143:44: error: unsolved goals
+G : Type u
+inst✝¹ : Group G
+inst✝ : TopologicalSpace G
+A : OrbitObj G
+η : Over.forget A ≅ Over.forget A
+N : OpenNormalSubgroup G
+hN : ↑N.toOpenSubgroup ≤ A.H
+x : G
+hx : x ∈ A.H
+f : A.overN N hN ⟶ A.overN N hN := Over.homMk (rmul N x) ⋯
+⊢ ↑(x * A.mN η N hN) = ↑(A.mN η N hN * x)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalFiniteReconstructionGaloisSlim.lean:205:0: warning: automatically included section variable(s) unused in theorem `Iut.Frobenioid.OrbitObj.common_comm`:
+  [T2Space G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalFiniteReconstructionGaloisSlim.lean:262:52: error: unknown tactic
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalFiniteReconstructionGaloisSlim.lean:262:48: error: unsolved goals
+G : Type u
+inst✝⁵ : Group G
+inst✝⁴ : TopologicalSpace G
+inst✝³ : IsTopologicalGroup G
+inst✝² : CompactSpace G
+inst✝¹ : TotallyDisconnectedSpace G
+inst✝ : T2Space G
+hG : IsSlimGroup G
+A : OrbitObj G
+η : Over.forget A ≅ Over.forget A
+T : Over A
+a : G
+ha : ↑a = T.hom.toFun ↑1
+N : OpenNormalSubgroup G
+hN : ↑N ⊆ ↑A.H ∩ ↑T.left.H
+hNH : ↑N.toOpenSubgroup ≤ A.H
+hNK : ↑N.toOpenSubgroup ≤ T.left.H
+n : G
+hn : n ∈ (ofONS N).H
+⊢ (n * a⁻¹)⁻¹ * a⁻¹ = a * n⁻¹ * a⁻¹
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalFiniteReconstructionGaloisSlim.lean:259:81: error: unsolved goals
+G : Type u
+inst✝⁵ : Group G
+inst✝⁴ : TopologicalSpace G
+inst✝³ : IsTopologicalGroup G
+inst✝² : CompactSpace G
+inst✝¹ : TotallyDisconnectedSpace G
+inst✝ : T2Space G
+hG : IsSlimGroup G
+A : OrbitObj G
+η : Over.forget A ≅ Over.forget A
+T : Over A
+a : G
+ha : ↑a = T.hom.toFun ↑1
+N : OpenNormalSubgroup G
+hN : ↑N ⊆ ↑A.H ∩ ↑T.left.H
+hNH : ↑N.toOpenSubgroup ≤ A.H
+hNK : ↑N.toOpenSubgroup ≤ T.left.H
+n : G
+hn : n ∈ (ofONS N).H
+this : (n * a⁻¹)⁻¹ * a⁻¹ = a * n⁻¹ * a⁻¹
+⊢ (n * a⁻¹)⁻¹ * a⁻¹ ∈ T.left.H
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalFiniteReconstructionGaloisSlim.lean:250:61: error: unsolved goals
+G : Type u
+inst✝⁵ : Group G
+inst✝⁴ : TopologicalSpace G
+inst✝³ : IsTopologicalGroup G
+inst✝² : CompactSpace G
+inst✝¹ : TotallyDisconnectedSpace G
+inst✝ : T2Space G
+hG : IsSlimGroup G
+A : OrbitObj G
+η : Over.forget A ≅ Over.forget A
+T : Over A
+a : G
+ha : ↑a = T.hom.toFun ↑1
+N : OpenNormalSubgroup G
+hN : ↑N ⊆ ↑A.H ∩ ↑T.left.H
+hNH : ↑N.toOpenSubgroup ≤ A.H
+hNK : ↑N.toOpenSubgroup ≤ T.left.H
+f₀ : ofONS N ⟶ T.left := pointHom (ofONS N) T.left ↑a⁻¹ ⋯
+⊢ η.hom.app T = 𝟙 ((Over.forget A).obj T)
+'Iut.Frobenioid.OrbitObj.isSlim' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Iut.Frobenioid.Model.thm34_galois_preservesBase' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

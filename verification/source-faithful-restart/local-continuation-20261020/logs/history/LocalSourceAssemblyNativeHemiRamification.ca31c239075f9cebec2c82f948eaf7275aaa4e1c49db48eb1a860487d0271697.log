@@ -1,0 +1,102 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiRamification.lean:34:0: error: cannot find synthesization order for instance @instCharZero_localSourceAssemblyNativeHemiRamification with type
+  ∀ {k K : Type u} [inst : Field k] [inst_1 : Field K] [Algebra k K] [CharZero k], CharZero K
+all remaining arguments have metavariables:
+  Field ?k
+  @Algebra ?k K Field.toSemifield.toCommSemiring Field.toSemifield.toDivisionSemiring.toSemiring
+  @CharZero ?k Field.toDivisionRing.toAddGroupWithOne.toAddMonoidWithOne
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiRamification.lean:36:44: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CharZero K
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiRamification.lean:48:40: error: unexpected token ':='; expected ')', ',' or ':'
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiRamification.lean:52:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  FiniteDimensional ↥(K₀ k (tE (globalEmbedding E))) ↥(↥(K₀ k (tE (globalEmbedding E))))⟮yE (globalEmbedding E)⟯
+but is expected to have type
+  FiniteDimensional ↥(K₀ k (Genuine.xG (E.map (algebraMap k K))))
+    ↥(↥(K₀ k (Genuine.xG (E.map (algebraMap k K)))))⟮Genuine.yG (E.map (algebraMap k K))⟯
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiRamification.lean:56:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  Algebra.IsSeparable ↥(K₀ k (tE (globalEmbedding E))) ↥(↥(K₀ k (tE (globalEmbedding E))))⟮yE (globalEmbedding E)⟯
+but is expected to have type
+  Algebra.IsSeparable ↥(K₀ k (Genuine.xG (E.map (algebraMap k K))))
+    ↥(↥(K₀ k (Genuine.xG (E.map (algebraMap k K)))))⟮Genuine.yG (E.map (algebraMap k K))⟯
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiRamification.lean:60:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  Normal ↥(K₀ k (tE (globalEmbedding E))) ↥(↥(K₀ k (tE (globalEmbedding E))))⟮yE (globalEmbedding E)⟯
+but is expected to have type
+  Normal ↥(K₀ k (Genuine.xG (E.map (algebraMap k K))))
+    ↥(↥(K₀ k (Genuine.xG (E.map (algebraMap k K)))))⟮Genuine.yG (E.map (algebraMap k K))⟯
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiRamification.lean:64:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @FiniteDimensional (↥(K₀ K ((Genuine.ιF (E.map (algebraMap k K))) (ellX (E.map (algebraMap k K))))))
+    (↥(↥(K₀ K
+            ((Genuine.ιF (E.map (algebraMap k K)))
+              (ellX (E.map (algebraMap k K))))))⟮(Genuine.ιF (E.map (algebraMap k K))) (ellY (E.map (algebraMap k K)))⟯)
+    (K₀ K (tE (Genuine.ιF (E.map (algebraMap k K))))).toField.toDivisionRing
+    (fnFieldE (Genuine.ιF (E.map (algebraMap k K)))).toField.toDivisionRing.toAddCommGroup
+    (instModuleSubtypeMem_1 (fnFieldE (Genuine.ιF (E.map (algebraMap k K)))))
+but is expected to have type
+  @FiniteDimensional (↥(K₀ K ((Genuine.ιF (E.map (algebraMap k K))) (Genuine.xF (E.map (algebraMap k K))))))
+    (↥(↥(K₀ K
+            ((Genuine.ιF (E.map (algebraMap k K)))
+              (Genuine.xF
+                (E.map
+                  (algebraMap k K))))))⟮(Genuine.ιF (E.map (algebraMap k K))) (Genuine.yF (E.map (algebraMap k K)))⟯)
+    (K₀ K (Genuine.xG (E.map (algebraMap k K)))).toField.toDivisionRing
+    (fnTY K (Genuine.xG (E.map (algebraMap k K)))
+            (Genuine.yG (E.map (algebraMap k K)))).toField.toDivisionRing.toAddCommGroup
+    (instModuleSubtypeMem_1 (fnTY K (Genuine.xG (E.map (algebraMap k K))) (Genuine.yG (E.map (algebraMap k K)))))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiRamification.lean:67:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CharZero K
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiRamification.lean:68:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Algebra.IsSeparable (↥(K₀ K ((Genuine.ιF (E.map (algebraMap k K))) (ellX (E.map (algebraMap k K))))))
+    (↥(↥(K₀ K
+            ((Genuine.ιF (E.map (algebraMap k K)))
+              (ellX (E.map (algebraMap k K))))))⟮(Genuine.ιF (E.map (algebraMap k K))) (ellY (E.map (algebraMap k K)))⟯)
+    (K₀ K (tE (Genuine.ιF (E.map (algebraMap k K))))).toField.toCommRing
+    (fnFieldE (Genuine.ιF (E.map (algebraMap k K)))).toField.toDivisionRing.toRing
+    (instAlgebraSubtypeMem_1 (fnFieldE (Genuine.ιF (E.map (algebraMap k K)))))
+but is expected to have type
+  @Algebra.IsSeparable (↥(K₀ K ((Genuine.ιF (E.map (algebraMap k K))) (Genuine.xF (E.map (algebraMap k K))))))
+    (↥(↥(K₀ K
+            ((Genuine.ιF (E.map (algebraMap k K)))
+              (Genuine.xF
+                (E.map
+                  (algebraMap k K))))))⟮(Genuine.ιF (E.map (algebraMap k K))) (Genuine.yF (E.map (algebraMap k K)))⟯)
+    (K₀ K (Genuine.xG (E.map (algebraMap k K)))).toField.toCommRing
+    (fnTY K (Genuine.xG (E.map (algebraMap k K))) (Genuine.yG (E.map (algebraMap k K)))).toField.toDivisionRing.toRing
+    (instAlgebraSubtypeMem_1 (fnTY K (Genuine.xG (E.map (algebraMap k K))) (Genuine.yG (E.map (algebraMap k K)))))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiRamification.lean:72:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Normal (↥(K₀ K ((Genuine.ιF (E.map (algebraMap k K))) (ellX (E.map (algebraMap k K))))))
+    (↥(↥(K₀ K
+            ((Genuine.ιF (E.map (algebraMap k K)))
+              (ellX (E.map (algebraMap k K))))))⟮(Genuine.ιF (E.map (algebraMap k K))) (ellY (E.map (algebraMap k K)))⟯)
+    (K₀ K (tE (Genuine.ιF (E.map (algebraMap k K))))).toField (fnFieldE (Genuine.ιF (E.map (algebraMap k K)))).toField
+    (instAlgebraSubtypeMem_1 (fnFieldE (Genuine.ιF (E.map (algebraMap k K)))))
+but is expected to have type
+  @Normal (↥(K₀ K ((Genuine.ιF (E.map (algebraMap k K))) (Genuine.xF (E.map (algebraMap k K))))))
+    (↥(↥(K₀ K
+            ((Genuine.ιF (E.map (algebraMap k K)))
+              (Genuine.xF
+                (E.map
+                  (algebraMap k K))))))⟮(Genuine.ιF (E.map (algebraMap k K))) (Genuine.yF (E.map (algebraMap k K)))⟯)
+    (K₀ K (Genuine.xG (E.map (algebraMap k K)))).toField
+    (fnTY K (Genuine.xG (E.map (algebraMap k K))) (Genuine.yG (E.map (algebraMap k K)))).toField
+    (instAlgebraSubtypeMem_1 (fnTY K (Genuine.xG (E.map (algebraMap k K))) (Genuine.yG (E.map (algebraMap k K)))))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiRamification.lean:85:45: error: unexpected token ':='; expected ')', ',' or ':'
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiRamification.lean:96:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CharZero K
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiRamification.lean:97:12: error: maximum number of errors (12; from option `maxErrors`) reached, exiting

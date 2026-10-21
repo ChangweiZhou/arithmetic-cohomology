@@ -1,0 +1,39 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverGenuine.lean:184:80: error: unsolved goals
+k : Type u
+inst✝² : Field k
+inst✝¹ : CharZero k
+E : WeierstrassCurve k
+inst✝ : E.IsElliptic
+n ell ell' : ℕ
+hn : 0 < n
+hell : n * ell' = ell
+M M' : AddSubgroup E.toAffine.Point
+hM : ∀ P ∈ M, n • P ∈ M'
+sigma : ↥(Hgp E ell M false)
+hH : Hgp E ell M false ≤ Hgp E ell' M' false
+hS : SgenC E ell M ⊆ SgenC E ell' M'
+hcov : Hgp E ell M false ≤ Hgp E ell' M' false ∧ SgenC E ell M ⊆ SgenC E ell' M'
+⊢ ↑⟨↑sigma, ⋯⟩ = (GaloisPi1.pi1Map ⋯ ⋯ ⋯ ⋯) ↑sigma
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverGenuine.lean:203:36: warning: This simp argument is unused:
+  GaloisPi1.pi1Map_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [pi1MapC, dif_pos hcov,̵ ̵G̵a̵l̵o̵i̵s̵P̵i̵1̵.̵p̵i̵1̵M̵a̵p̵_̵m̵k̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.LocalTemperedNativeCoverGenuine.equalityTransport_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverGenuine.native_comparison_inv_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverGenuine.nativeRing_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverGenuine.nativeRing_etale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverGenuine.nativeEtaleInclusion_comparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

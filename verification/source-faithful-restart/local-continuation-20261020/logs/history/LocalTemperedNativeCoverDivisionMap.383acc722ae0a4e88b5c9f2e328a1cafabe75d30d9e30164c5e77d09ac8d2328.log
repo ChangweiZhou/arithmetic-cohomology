@@ -1,0 +1,55 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDivisionMap.lean:29:8: warning: automatically included section variable(s) unused in theorem `_private.LocalTemperedNativeCoverDivisionMap.0.Iut.SourceFaithful.LocalTemperedNativeCoverDivisionMap.ptX_map`:
+  [CharZero k]
+  [E.IsElliptic]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero k] [E.IsElliptic] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDivisionMap.lean:36:8: warning: automatically included section variable(s) unused in theorem `_private.LocalTemperedNativeCoverDivisionMap.0.Iut.SourceFaithful.LocalTemperedNativeCoverDivisionMap.ptY_map`:
+  [CharZero k]
+  [E.IsElliptic]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero k] [E.IsElliptic] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDivisionMap.lean:52:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ptX ((Point.map ?f) ?P)
+in the target expression
+  ptX ((Point.map (AlgHom.restrictScalars k (QFieldX E ell).val)) (n • divisionPoint E ell)) ∈ QFieldX E ell
+
+k : Type u
+inst✝² : Field k
+inst✝¹ : CharZero k
+E : WeierstrassCurve k
+inst✝ : E.IsElliptic
+n ell ell' : ℕ
+hn : 0 < n
+hell : n * ell' = ell
+hell' : 0 < ell'
+hmap : (Point.map (AlgHom.restrictScalars k (QFieldX E ell).val)) (n • divisionPoint E ell) = Qpt E ell'
+⊢ ptX ((Point.map (AlgHom.restrictScalars k (QFieldX E ell).val)) (n • divisionPoint E ell)) ∈ QFieldX E ell
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDivisionMap.lean:55:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ptY ((Point.map ?f) ?P)
+in the target expression
+  ptY ((Point.map (AlgHom.restrictScalars k (QFieldX E ell).val)) (n • divisionPoint E ell)) ∈ QFieldX E ell
+
+k : Type u
+inst✝² : Field k
+inst✝¹ : CharZero k
+E : WeierstrassCurve k
+inst✝ : E.IsElliptic
+n ell ell' : ℕ
+hn : 0 < n
+hell : n * ell' = ell
+hell' : 0 < ell'
+hmap : (Point.map (AlgHom.restrictScalars k (QFieldX E ell).val)) (n • divisionPoint E ell) = Qpt E ell'
+hx : ptX (Qpt E ell') ∈ QFieldX E ell
+⊢ ptY ((Point.map (AlgHom.restrictScalars k (QFieldX E ell).val)) (n • divisionPoint E ell)) ∈ QFieldX E ell
+'Iut.SourceFaithful.LocalTemperedNativeCoverDivisionMap.divisionField_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDivisionMap.divisionRingMap_base' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

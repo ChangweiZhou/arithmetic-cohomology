@@ -1,0 +1,73 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiEmbedding.lean:35:2: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiEmbedding.lean:40:23: error(lean.unknownIdentifier): Unknown identifier `coordinateMap_injective`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiEmbedding.lean:45:2: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiEmbedding.lean:49:18: error(lean.unknownIdentifier): Unknown identifier `functionFieldMap_coordinate`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiEmbedding.lean:48:66: error: unsolved goals
+k K : Type u
+inst✝² : Field k
+inst✝¹ : Field K
+inst✝ : Algebra k K
+E : WeierstrassCurve k
+⊢ (functionFieldMap E)
+      ((algebraMap E.toAffine.CoordinateRing E.toAffine.FunctionField) ((Affine.CoordinateRing.mk E.toAffine) (C X))) =
+    Genuine.xF (E.map (algebraMap k K))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiEmbedding.lean:58:18: error(lean.unknownIdentifier): Unknown identifier `functionFieldMap_coordinate`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiEmbedding.lean:57:66: error: unsolved goals
+k K : Type u
+inst✝² : Field k
+inst✝¹ : Field K
+inst✝ : Algebra k K
+E : WeierstrassCurve k
+⊢ (functionFieldMap E)
+      ((algebraMap E.toAffine.CoordinateRing E.toAffine.FunctionField) ((Affine.CoordinateRing.mk E.toAffine) X)) =
+    Genuine.yF (E.map (algebraMap k K))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiEmbedding.lean:70:6: error(lean.unknownIdentifier): Unknown identifier `functionFieldMap_coordinate`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiEmbedding.lean:66:69: error: unsolved goals
+k K : Type u
+inst✝² : Field k
+inst✝¹ : Field K
+inst✝ : Algebra k K
+E : WeierstrassCurve k
+a : k
+⊢ (functionFieldMap E)
+      ((algebraMap E.toAffine.CoordinateRing E.toAffine.FunctionField)
+        ((Affine.CoordinateRing.mk E.toAffine) (C (C a)))) =
+    (algebraMap K (E.map (algebraMap k K)).toAffine.FunctionField) ((algebraMap k K) a)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiEmbedding.lean:90:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeHemiEmbedding.lean:94:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Iut.SourceFaithful.LocalSourceAssemblyNativeHemiEmbedding.functionFieldMap_constants' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeHemiEmbedding.functionFieldMap_x' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeHemiEmbedding.functionFieldMap_y' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeHemiEmbedding.globalEmbedding' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeHemiEmbedding.globalEmbedding_tE' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeHemiEmbedding.globalEmbedding_yE' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

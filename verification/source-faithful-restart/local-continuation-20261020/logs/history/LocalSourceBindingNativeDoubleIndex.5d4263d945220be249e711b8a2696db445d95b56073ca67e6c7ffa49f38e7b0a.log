@@ -1,0 +1,39 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoubleIndex.lean:32:35: error: Type mismatch: After simplification, term
+  hT
+ has type
+  (2 : ℕ) • T = 0
+but is expected to have type
+  (2 : ℤ) • T = 0
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoubleIndex.lean:120:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Nat.card ↥(localize (D.localData.sect.sectFin w) D.orb.XKu).M
+in the target expression
+  Nat.card ↥(localCurve h27 D w).M * 2 = Nat.card ↥(doubledM h27 D htwo w hw z)
+
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+hMul : Nat.card ↥(localCurve h27 D w).M * 2 = Nat.card ↥(doubledM h27 D htwo w hw z)
+⊢ Nat.card ↥(doubledM h27 D htwo w hw z) = 2 * InitialThetaData.ℓ D
+'Iut.SourceFaithful.LocalSourceBindingNativeDoubleIndex.mem_sup_two_torsion_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingNativeDoubleIndex.relIndex_sup_two_torsion' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingNativeDoubleIndex.halfPeriodPoint_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingNativeDoubleIndex.originalM_relIndex_doubledM' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingNativeDoubleIndex.card_doubledM' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,54 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreDescentClosedPoints.lean:48:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (AlgEquiv.symm ?e) (?e ?x)
+in the target expression
+  tensorRight.IsIntegralElem (e.symm.toRingEquiv.toRingHom (e z))
+
+R : Type u_1
+A : Type u_2
+B : Type u_3
+inst✝⁵ : CommRing R
+inst✝⁴ : CommRing A
+inst✝³ : CommRing B
+inst✝² : Algebra R A
+inst✝¹ : Algebra R B
+inst✝ : Algebra.IsIntegral R A
+e : A ⊗[R] B ≃ₐ[R] B ⊗[R] A := Algebra.TensorProduct.comm R A B
+hc : e.symm.toRingEquiv.toRingHom.comp (algebraMap B (B ⊗[R] A)) = tensorRight
+z : A ⊗[R] B
+hi : (algebraMap B (B ⊗[R] A)).IsIntegralElem (e z)
+h : tensorRight.IsIntegralElem (e.symm.toRingEquiv.toRingHom (e z))
+⊢ tensorRight.IsIntegralElem z
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreDescentClosedPoints.lean:60:50: error: Type mismatch
+  Algebra.IsIntegral.of_finite
+has type
+  ∀ (R : Type ?u.19) (B : Type ?u.18) [inst : CommRing R] [inst_1 : Ring B] [inst_2 : Algebra R B] [Module.Finite R B],
+    Algebra.IsIntegral R B
+but is expected to have type
+  Algebra.IsIntegral (WholeField D) D.F
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreDescentClosedPoints.lean:80:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  S.core.mult (Ideal.comap (S.baseChange.toRingEquiv.toRingHom.comp Algebra.TensorProduct.includeRight.toRingHom) q)
+in the target expression
+  S.core.mult (Ideal.comap (coordinate h27 D S).toRingHom q) ≠ 1
+
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+S : CoreDescent h27 D
+q : Ideal (nativeCore h27 D).A
+hq : q.IsMaximal
+hcrit : (nativeCore h27 D).mult q ≠ 1
+⊢ S.core.mult (Ideal.comap (coordinate h27 D S).toRingHom q) ≠ 1
+'Iut.SourceFaithful.LocalSourceAssemblyCoreDescentClosedPoints.tensorRight_isIntegral' depends on axioms: [propext,
+ sorryAx,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyCoreDescentClosedPoints.coordinate_isIntegral' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyCoreDescentClosedPoints.coordinate_closedPoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyCoreDescentClosedPoints.coordinate_strictCritical' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

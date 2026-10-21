@@ -1,0 +1,89 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:41:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.LocalTemperedNativeCoverComparison.fixedField_le`:
+  [Subsingleton D'.A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Subsingleton D'.A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:83:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.LocalTemperedNativeCoverComparison.inertiaSet_subset`:
+  [Subsingleton D'.A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Subsingleton D'.A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:104:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (D'.fibreSmul sigma ?X ?f) ?b
+in the target expression
+  (D'.fibreSmul sigma (EquivEtaleBC.bcEt mu X) (FiniteLevel.bcExt mu X.level f)) ((FiniteLevel.bcι mu X.level) b) =
+    (D.fibreSmul ((Subgroup.inclusion ⋯) sigma) X f) b
+
+k Ω : Type u
+inst✝³ : Field k
+inst✝² : Field Ω
+inst✝¹ : Algebra k Ω
+t : Ω
+D D' : GaloisData k t
+inst✝ : Subsingleton D'.A
+hHL : D'.HL ≤ D.HL
+sigma : ↥D'.H
+this✝¹ : Algebra D.R D'.R := inclusionAlgebra D D' hHL
+this✝ : IsScalarTower k D.R D'.R := inclusionTower D D' hHL
+this : IsScalarTower D.R D'.R Ω := inclusionAmbientTower D D' hHL
+mu : OrbMap D.R D.A D'.R D'.A := inclusionOrbMap D D' hHL
+hsigma : ↑sigma ∈ D'.HL
+X : EquivEtale D.R D.A
+f : (etaleFibre D.R D.A Ω).obj X
+b : X.B
+⊢ (D'.fibreSmul sigma (EquivEtaleBC.bcEt mu X) (FiniteLevel.bcExt mu X.level f)) ((FiniteLevel.bcι mu X.level) b) =
+    (D.fibreSmul ((Subgroup.inclusion ⋯) sigma) X f) b
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    f
+  has type
+    (etaleFibre D.R D.A Ω).obj X
+  but is expected to have type
+    X.level.B →ₐ[D.R] Ω
+  in the application
+    FiniteLevel.bcExt mu X.level f
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:116:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CharZero k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:119:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CharZero k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:120:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CharZero k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:120:13: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  q ∈ D.H
+
+case mk
+k Ω : Type u
+inst✝⁴ : Field k
+inst✝³ : Field Ω
+inst✝² : Algebra k Ω
+t : Ω
+D D' : GaloisData k t
+inst✝¹ : Subsingleton D'.A
+hHL : D'.HL ≤ D.HL
+inst✝ : IsGalois (↥(K₀ k t)) Ω
+gamma : etalePi1 D'.R D'.A Ω
+x✝ : ↑(GaloisPi1.pi1 D.H D.S ⋯).toProfinite.toTop
+q : Gal(Ω/↥(K₀ k t))
+property✝ : q ∈ D.H
+⊢ Quot.mk ⇑(QuotientGroup.leftRel (GaloisPi1.kernel D.H D.S)) ⟨q, property✝⟩ = (GaloisPi1.pi1Map ⋯ ⋯ ⋯ ⋯) sorry
+'Iut.SourceFaithful.LocalTemperedNativeCoverComparison.source_H_le_HL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverComparison.etaleInclusion_toEtalePi1' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverComparison.etaleInclusion_comparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,20 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverOriginal.lean:45:11: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    hM
+  has type
+    ∀ P ∈ M, @Membership.mem E.toAffine.Point (AddSubgroup E.toAffine.Point) SetLike.instMembership M' (n • P)
+  but is expected to have type
+    ∀ P ∈ { E := E, isElliptic := hE, level := ell, M := M, pm := false }.M,
+      @Membership.mem { E := E, isElliptic := hE, level := ell, M := M, pm := false }.E.toAffine.Point
+        (AddSubgroup { E := E, isElliptic := hE, level := ell, M := M, pm := false }.E.toAffine.Point)
+        SetLike.instMembership
+        (Orbicurve.transportM ⋯ { E := E, isElliptic := hE', level := ell', M := M', pm := false }.M) (n • P)
+  in the application
+    Orbicurve.Cover.mk ⋯ n hn hell hM
+'Iut.SourceFaithful.LocalTemperedNativeCoverOriginal.exists_originalCoverMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

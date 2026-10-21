@@ -1,0 +1,87 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:34:40: error: Application type mismatch: The argument
+  h
+has type
+  ↑s = 1
+but is expected to have type
+  ↑sigma = 1
+in the application
+  (QuotientGroup.eq_one_iff sigma).mp h
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:34:9: error: failed to synthesize
+  D'.HL.Normal
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:30:41: error: unsolved goals
+k Ω : Type u
+inst✝³ : Field k
+inst✝² : Field Ω
+inst✝¹ : Algebra k Ω
+t : Ω
+D' : GaloisData k t
+inst✝ : Subsingleton D'.A
+sigma : Gal(Ω/↥(K₀ k t))
+hsigma : sigma ∈ D'.H
+s : ↥D'.H := ⟨sigma, hsigma⟩
+h : ↑s = 1
+⊢ sigma ∈ D'.HL
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:40:40: error(lean.unknownIdentifier): Unknown identifier `hHL`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:44:20: error: Application type mismatch: The argument
+  fixedField_le D D' ?m.61
+has type
+  ?m.60 ∈ D'.L
+but is expected to have type
+  D.L ≤ D'.L
+in the application
+  CoordRing.algOfLE ⋯
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:42:0: warning: Definition `Iut.SourceFaithful.LocalTemperedNativeCoverComparison.inclusionAlgebra` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:47:12: error: Function expected at
+  inclusionAlgebra D D'
+but this term has type
+  Algebra D.R D'.R
+
+Note: Expected a function because this term is being applied to the argument
+  hHL
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:48:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra D.R D'.R
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:49:10: error: Function expected at
+  inclusionAlgebra D D'
+but this term has type
+  Algebra D.R D'.R
+
+Note: Expected a function because this term is being applied to the argument
+  hHL
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:48:32: error: unsolved goals
+k Ω : Type u
+inst✝³ : Field k
+inst✝² : Field Ω
+inst✝¹ : Algebra k Ω
+t : Ω
+D D' : GaloisData k t
+inst✝ : Subsingleton D'.A
+hHL : D'.HL ≤ D.HL
+⊢ sorry
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:58:12: error: Function expected at
+  inclusionAlgebra D D'
+but this term has type
+  Algebra D.R D'.R
+
+Note: Expected a function because this term is being applied to the argument
+  hHL
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:59:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SMul D.R D'.R
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:60:10: error: Function expected at
+  inclusionAlgebra D D'
+but this term has type
+  Algebra D.R D'.R
+
+Note: Expected a function because this term is being applied to the argument
+  hHL
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:59:32: error: maximum number of errors (12; from option `maxErrors`) reached, exiting

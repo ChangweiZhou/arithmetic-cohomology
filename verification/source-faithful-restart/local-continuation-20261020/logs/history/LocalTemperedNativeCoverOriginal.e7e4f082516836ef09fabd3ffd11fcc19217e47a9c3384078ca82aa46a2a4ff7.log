@@ -1,0 +1,37 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverOriginal.lean:43:10: error: Application type mismatch: The argument
+  LocalTemperedNativeCoverTempered.nativeTemperedInclusion E (canonicalValuationSubring k) hn hell hM
+has type
+  (orbifold E { E := E, isElliptic := hE, level := ell, M := M, pm := false }.level
+          { E := E, isElliptic := hE, level := ell, M := M, pm := false }.M false).temperedPi1
+      (canonicalValuationSubring k) →*
+    (orbifold E { E := E, isElliptic := hE', level := ell', M := M', pm := false }.level
+          (Orbicurve.transportM ⋯ { E := E, isElliptic := hE', level := ell', M := M', pm := false }.M)
+          false).temperedPi1
+      (canonicalValuationSubring k)
+but is expected to have type
+  { E := E, isElliptic := hE, level := ell, M := M, pm := false }.temperedPresentation.fst.canonicalTemperedPi1 →*
+    { E := E, isElliptic := hE', level := ell', M := M', pm := false }.temperedPresentation.fst.canonicalTemperedPi1
+in the application
+  Exists.intro (LocalTemperedNativeCoverTempered.nativeTemperedInclusion E (canonicalValuationSubring k) hn hell hM)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverOriginal.lean:51:45: error: Application type mismatch: The argument
+  sigma
+has type
+  { E := E, isElliptic := hE, level := ell, M := M, pm := false }.temperedPresentation.fst.canonicalTemperedPi1
+but is expected to have type
+  (orbifold E { E := E, isElliptic := hE, level := ell, M := M, pm := false }.level
+        { E := E, isElliptic := hE, level := ell, M := M, pm := false }.M false).temperedPi1
+    (canonicalValuationSubring k)
+in the application
+  LocalTemperedNativeCoverTempered.nativeTemperedInclusion_comparison E (canonicalValuationSubring k) hn hell hM sigma
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverOriginal.lean:42:4: warning: This simp argument is unused:
+  Orbicurve.temperedPresentation_of_charZero
+
+Hint: Omit it from the simp argument list.
+  simp only [Orbicurve.temperedPi1, Orbicurve.tempToEtale,̵
+  ̵ ̵ ̵ ̵ ̵O̵r̵b̵i̵c̵u̵r̵v̵e̵.̵t̵e̵m̵p̵e̵r̵e̵d̵P̵r̵e̵s̵e̵n̵t̵a̵t̵i̵o̵n̵_̵o̵f̵_̵c̵h̵a̵r̵Z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.LocalTemperedNativeCoverOriginal.exists_originalCoverMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

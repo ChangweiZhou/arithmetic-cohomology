@@ -1,0 +1,41 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverOriginal.lean:46:10: error: Application type mismatch: The argument
+  LocalTemperedNativeCoverTempered.nativeTemperedInclusion E (canonicalValuationSubring k) hn hmul hsub
+has type
+  (orbifold E ell M false).temperedPi1 (canonicalValuationSubring k) →*
+    (orbifold E ell' M' false).temperedPi1 (canonicalValuationSubring k)
+but is expected to have type
+  (if h : CharZero k then
+          ⟨orbifold E ell M false, ⟨((etaleEquiv E ell M false).trans (pi1EquivC E ell M false)).toMonoidHom, ⋯⟩⟩
+        else
+          ⟨{ E := E, isElliptic := hE, level := ell, M := M, pm := false }.affineOrbifold,
+            ⟨1, ⋯⟩⟩).fst.canonicalTemperedPi1 →*
+    (if h : CharZero k then
+          ⟨orbifold E ell' M' false, ⟨((etaleEquiv E ell' M' false).trans (pi1EquivC E ell' M' false)).toMonoidHom, ⋯⟩⟩
+        else
+          ⟨{ E := E, isElliptic := hE', level := ell', M := M', pm := false }.affineOrbifold,
+            ⟨1, ⋯⟩⟩).fst.canonicalTemperedPi1
+in the application
+  Exists.intro (LocalTemperedNativeCoverTempered.nativeTemperedInclusion E (canonicalValuationSubring k) hn hmul hsub)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverOriginal.lean:54:47: error: Application type mismatch: The argument
+  sigma
+has type
+  (if h : CharZero k then
+        ⟨orbifold E ell M false, ⟨((etaleEquiv E ell M false).trans (pi1EquivC E ell M false)).toMonoidHom, ⋯⟩⟩
+      else
+        ⟨{ E := E, isElliptic := hE, level := ell, M := M, pm := false }.affineOrbifold,
+          ⟨1, ⋯⟩⟩).fst.canonicalTemperedPi1
+but is expected to have type
+  (orbifold E ell M false).temperedPi1 (canonicalValuationSubring k)
+in the application
+  LocalTemperedNativeCoverTempered.nativeTemperedInclusion_comparison E (canonicalValuationSubring k) hn hmul hsub sigma
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverOriginal.lean:45:45: warning: This simp argument is unused:
+  dif_pos hchar
+
+Hint: Omit it from the simp argument list.
+  simp only [Orbicurve.temperedPresentation,̵ ̵d̵i̵f̵_̵p̵o̵s̵ ̵h̵c̵h̵a̵r̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.LocalTemperedNativeCoverOriginal.exists_originalCoverMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

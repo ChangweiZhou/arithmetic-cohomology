@@ -22,7 +22,8 @@ def sha(path):
 def record_files(here):
     return [here / name for name in (
         'checks.json', 'path-primitive-checks.json', 'level-length-checks.json',
-        'bridge-component-checks.json', 'aristotle-conjugacy-check.json')
+        'bridge-component-checks.json', 'aristotle-conjugacy-check.json',
+        'source-assembly-checks.json')
     ] + [here.parent / 'workers/shifts-she/LocalTemperedRationalPoint-check.json']
 
 

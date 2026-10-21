@@ -88,6 +88,17 @@ def historical_dependency_usable(record,source,output,key,is_target=False):
  try:log=record_log(ROOT,HERE,record)
  except (ValueError,KeyError):return False
  return log.is_file() and sha(log)==record.get('log_sha256') and not log_problems(log.read_text())
+def progress_event(state, phase):
+ worker=os.environ.get('IUT_MONITOR_WORKER')
+ if worker not in {'shifts-she','hull-quotient','volume-comparison'}:return
+ directory=SFR/'monitor/runtime';directory.mkdir(parents=True,exist_ok=True)
+ path=directory/(worker+'.json')
+ try:report=json.loads(path.read_text()) if path.exists() else {}
+ except (ValueError,OSError):report={}
+ report.update(updated_at=now(),state=state,phase=phase,runner_pid=os.getpid())
+ temp=path.with_suffix('.'+str(os.getpid())+'.tmp')
+ temp.write_text(json.dumps(report,indent=2)+'\n');temp.replace(path)
+
 @contextmanager
 def artifact_lock(output, blocking=True):
  # Never unlink lock files: all processes must flock the same inode.
@@ -105,7 +116,12 @@ def main():
  preflight(args)
  if len(args)!=1:raise RuntimeError('Dispatch exactly one target per checker process')
  with artifact_lock(RECORD,blocking=False):
-  run_target()
+  progress_event('checking','Starting targeted check')
+  try:run_target()
+  except BaseException:
+   progress_event('needs_input','Check stopped; inspect saved diagnostics')
+   raise
+  else:progress_event('waiting','Target passed; awaiting next proof/check transition')
 
 def run_target():
  keep_going='--keep-going' in sys.argv[1:]
@@ -143,6 +159,7 @@ def run_target():
     if (root/rel).exists():source=root/rel;output=out/orel;break
    else: raise RuntimeError('Unresolved import '+m)
   deps={i:sha(visit(i)) for i in imports(source)}
+  progress_event('checking','Waiting for ownership: '+m)
   with artifact_lock(output) as module_lock:
    # A waiting lane must re-read evidence after the owner finishes.
    if not worker and output.exists():
@@ -172,6 +189,7 @@ def run_target():
     archived=history/(m+'.'+sha(log)+'.log')
     if not archived.exists(): archived.write_bytes(log.read_bytes())
    cmd=[lean,'--root='+str(root),*options,str(source),'-o',str(output)]
+   progress_event('checking','Compiling '+m)
    print(('Worker ' if worker else 'Missing library ')+m,flush=True);started=time.monotonic()
    with log.open('w') as f:r=subprocess.run(cmd,cwd=ROOT,env=env,stdout=f,stderr=subprocess.STDOUT,pass_fds=(module_lock.fileno(),))
    text=log.read_text();rec={'module':m,'source':str(source.relative_to(ROOT)),'source_sha256':sha(source),'key':key,'command':cmd,'exit_code':r.returncode,'seconds':round(time.monotonic()-started,2),'log_sha256':sha(log),'finished_at':now()}

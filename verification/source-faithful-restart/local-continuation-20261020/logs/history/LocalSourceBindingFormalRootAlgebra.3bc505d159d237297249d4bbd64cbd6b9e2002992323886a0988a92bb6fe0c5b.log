@@ -1,0 +1,150 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingFormalRootAlgebra.lean:82:29: error: don't know how to synthesize placeholder for argument `h`
+context:
+A : Type u_1
+B : Type u_2
+inst✝² : CommRing A
+inst✝¹ : CommRing B
+N : ℕ
+s1 : Aˣ
+i : A →+* B
+P : RootPresentation N s1 i
+S : Type u_3
+inst✝ : CommRing S
+b : A →+* S
+r : S
+hr : r ^ N = b ↑s1
+a : A
+⊢ Polynomial.eval₂ b r (Polynomial.X ^ N - Polynomial.C ↑s1) = 0
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingFormalRootAlgebra.lean:80:67: error: unsolved goals
+A : Type u_1
+B : Type u_2
+inst✝² : CommRing A
+inst✝¹ : CommRing B
+N : ℕ
+s1 : Aˣ
+i : A →+* B
+P : RootPresentation N s1 i
+S : Type u_3
+inst✝ : CommRing S
+b : A →+* S
+r : S
+hr : r ^ N = b ↑s1
+a : A
+⊢ (P.lift b r hr) (P.equiv ((AdjoinRoot.of (Polynomial.X ^ N - Polynomial.C ↑s1)) a)) = b a
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingFormalRootAlgebra.lean:87:29: error: don't know how to synthesize placeholder for argument `h`
+context:
+A : Type u_1
+B : Type u_2
+inst✝² : CommRing A
+inst✝¹ : CommRing B
+N : ℕ
+s1 : Aˣ
+i : A →+* B
+P : RootPresentation N s1 i
+S : Type u_3
+inst✝ : CommRing S
+b : A →+* S
+r : S
+hr : r ^ N = b ↑s1
+⊢ Polynomial.eval₂ b r (Polynomial.X ^ N - Polynomial.C ↑s1) = 0
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingFormalRootAlgebra.lean:86:58: error: unsolved goals
+A : Type u_1
+B : Type u_2
+inst✝² : CommRing A
+inst✝¹ : CommRing B
+N : ℕ
+s1 : Aˣ
+i : A →+* B
+P : RootPresentation N s1 i
+S : Type u_3
+inst✝ : CommRing S
+b : A →+* S
+r : S
+hr : r ^ N = b ↑s1
+⊢ (P.lift b r hr) P.root = r
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingFormalRootAlgebra.lean:155:36: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+w : Index h27 D
+htwo : TwoTorsionRational D
+hw : w ∈ D.VBad
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+htau : tau ^ 2 = -1
+j : ℕ
+A : Type u_1
+inst✝ : CommRing A
+s1 t : Aˣ
+b : A →+* GeometricSeries h27 D w
+hbase : IsThetaBaseGerm h27 D w htwo hw hb z tau htau j t b
+he :
+  (Units.map ↑b) s1 / (Units.map ↑b) t ^ InitialThetaData.ℓ D =
+    (Units.map ↑(nativeGermEmbedding h27 D w)) (nativeRelativeOddGermUnit h27 D htwo w hw hb z tau htau j)
+hroot :
+  (Units.map ↑(nativeGermEmbedding h27 D w)) (nativeRootGerm h27 D htwo w hw hb z tau htau j) ^ InitialThetaData.ℓ D =
+    (Units.map ↑(nativeGermEmbedding h27 D w)) (nativeRelativeOddGermUnit h27 D htwo w hw hb z tau htau j)⁻¹
+⊢ (Units.map ↑b) t ^ ↑(InitialThetaData.ℓ D) * ((Units.map ↑b) s1 / (Units.map ↑b) t ^ ↑(InitialThetaData.ℓ D)) =
+    (Units.map ↑b) s1
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingFormalRootAlgebra.lean:189:60: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+w : Index h27 D
+htwo : TwoTorsionRational D
+hw : w ∈ D.VBad
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+htau : tau ^ 2 = -1
+j : ℕ
+A : Type u_1
+B : Type u_2
+inst✝¹ : CommRing A
+inst✝ : CommRing B
+s1 : Aˣ
+i : A →+* B
+P : RootPresentation (InitialThetaData.ℓ D) s1 i
+t : Aˣ
+b : A →+* GeometricSeries h27 D w
+hbase : IsThetaBaseGerm h27 D w htwo hw hb z tau htau j t b
+hr :
+  (Units.map ↑(markedBranch h27 D w htwo hw hb z tau htau j P t b hbase)) (P.rootUnit ⋯) =
+    tautologicalGerm h27 D w htwo hw hb z tau htau j t b
+ht : (Units.map ↑(markedBranch h27 D w htwo hw hb z tau htau j P t b hbase)) ((Units.map ↑i) t) = (Units.map ↑b) t
+⊢ ((Units.map ↑b) t *
+          (Units.map ↑(nativeGermEmbedding h27 D w)) (nativeRootGerm h27 D htwo w hw hb z tau htau j) ^ (-1) /
+        (Units.map ↑b) t) ^
+      (-1) =
+    (Units.map ↑(nativeGermEmbedding h27 D w)) (nativeRootGerm h27 D htwo w hw hb z tau htau j)
+'Iut.SourceFaithful.LocalSourceBindingFormalRootAlgebra.RootPresentation.root_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingFormalRootAlgebra.RootPresentation.root_isUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingFormalRootAlgebra.RootPresentation.normalizedRoot_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingFormalRootAlgebra.RootPresentation.lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingFormalRootAlgebra.RootPresentation.lift_unique' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingFormalRootAlgebra.tautologicalGerm_pow' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingFormalRootAlgebra.markedBranch' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingFormalRootAlgebra.markedBranch_signedRoot' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingFormalRootAlgebra.markedBranch_constants' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

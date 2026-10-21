@@ -1,0 +1,37 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoublePeriod.lean:90:83: error: unsolved goals
+case e_u
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+u : (K h27 D w)ˣ
+n : ℤ
+hn : u ^ InitialThetaData.ℓ D = doubledPeriod h27 D htwo w z ^ n
+v : (K h27 D w)ˣ := u / (↑z ^ InitialThetaData.ℓ D) ^ n
+hv : v ^ InitialThetaData.ℓ D = 1
+hm : (localTate h27 D w hw).ofUnit v ∈ (localCurve h27 D w).M
+⊢ u / ↑z ^ (↑(InitialThetaData.ℓ D) * n) * ↑z ^ (↑(InitialThetaData.ℓ D) * n) = u
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoublePeriod.lean:97:7: error: Function expected at
+  le_sup_left
+but this term has type
+  ?m.521 ≤ ?m.521 ⊔ ?m.522
+
+Note: Expected a function because this term is being applied to the argument
+  hm
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingNativeDoublePeriod.lean:98:7: error: Function expected at
+  le_sup_right
+but this term has type
+  ?m.527 ≤ ?m.526 ⊔ ?m.527
+
+Note: Expected a function because this term is being applied to the argument
+  (AddSubgroup.mem_zmultiples_iff.mpr ⟨n, rfl⟩)
+'Iut.SourceFaithful.LocalSourceBindingNativeDoublePeriod.doubledPeriod_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingNativeDoublePeriod.ofUnit_mem_doubledM_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

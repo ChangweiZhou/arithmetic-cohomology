@@ -1,0 +1,18 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/ActualConstructedArithmeticProjection.lean:22:9: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+w : Index h27 D
+htwo : TwoTorsionRational D
+hw : w ∈ D.VBad
+x✝ :
+  ∃ s,
+    Continuous ⇑s ∧
+      ((restriction h27 D w).comp (tempToEtale h27 D w)).comp s = MonoidHom.id (GK h27 D w) ∧
+        Function.Surjective ⇑((restriction h27 D w).comp (tempToEtale h27 D w))
+⊢ ArithmeticProjection h27 D w
+'Iut.SourceFaithful.ActualConstructedArithmeticProjection.projection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

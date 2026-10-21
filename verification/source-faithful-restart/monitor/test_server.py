@@ -22,6 +22,22 @@ class MonitorTests(unittest.TestCase):
         self.seed.write_text(json.dumps({"hull-quotient": {"state": "running", "summary": "Snapshot"}}))
         self.monitor = Monitor(self.workers, self.seed)
 
+    def test_live_owned_compiler_overrides_old_progress_without_freshening_report(self):
+        stamp=(datetime.now(timezone.utc)-timedelta(hours=1)).isoformat()
+        r=self.root/'runtime';r.mkdir();(r/'hull-quotient.json').write_text(json.dumps({'updated_at':stamp,'state':'checking','runner_pid':42,'phase':'Old'}))
+        compiler={'active':True,'module':'Live','jobs':[{'parent_pid':42,'module':'Live'}]}
+        data={'runtime_checked_at':stamp,'workers':[{'id':'hull-quotient'}]}
+        with patch.object(Monitor,'compiler_state',return_value=compiler),patch.object(Monitor,'current_evidence',return_value={'components':[]}):
+            w=self.monitor.current_snapshot(data)['workers'][0]
+        self.assertEqual(w['state'],'running');self.assertEqual(w['updated_at'],stamp)
+        self.assertEqual(w['phase'],'Checking Live')
+
+    def test_reported_check_without_process_is_unknown(self):
+        r=self.root/'runtime';r.mkdir();(r/'hull-quotient.json').write_text(json.dumps({'updated_at':datetime.now(timezone.utc).isoformat(),'state':'checking','runner_pid':42}))
+        data={'workers':[{'id':'hull-quotient'}]}
+        with patch.object(Monitor,'compiler_state',return_value={'active':False,'jobs':[]}),patch.object(Monitor,'current_evidence',return_value={'components':[]}):
+            self.assertEqual(self.monitor.current_snapshot(data)['workers'][0]['state'],'unknown')
+
     def test_current_stale_runtime_is_not_active(self):
         checked = (datetime.now(timezone.utc) - timedelta(minutes=11)).isoformat()
         data = {"runtime_checked_at": checked, "workers": [{"id":"hull-quotient", "runtime_state":"running"}]}

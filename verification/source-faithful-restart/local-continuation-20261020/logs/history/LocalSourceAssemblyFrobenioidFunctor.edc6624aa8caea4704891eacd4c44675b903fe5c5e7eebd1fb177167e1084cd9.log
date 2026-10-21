@@ -1,0 +1,142 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyFrobenioidFunctor.lean:80:57: error: Application type mismatch: The argument
+  x
+has type
+  (bGal (PAdicGalois.GK (↑p) Kpre) (PAdicGalois.ord ↑p) ⋯ Γ).obj A
+but is expected to have type
+  PAdicGalois.Mul ↑p
+in the application
+  AddEquiv.map_add (rationalMap p c) x
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyFrobenioidFunctor.lean:73:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (PAdicGalois.ord ↑?p) ((rationalMap ?p ?c) ?x)
+in the target expression
+  (rationalMap p c) ↑x ∈ (preSub (PAdicGalois.GK (↑p) Ksucc) (PAdicGalois.ord ↑p) ⋯ Γ).S
+
+p : Nat.Primes
+Kpre Ksucc : IntermediateField ℚ_[↑p] (PadicAlgCl ↑p)
+inst✝¹ : FiniteDimensional ℚ_[↑p] ↥Kpre
+inst✝ : FiniteDimensional ℚ_[↑p] ↥Ksucc
+c : Gal(PadicAlgCl ↑p/ℚ_[↑p])
+ground : ∀ (x : PadicAlgCl ↑p), x ∈ Kpre ↔ c x ∈ Ksucc
+Γ : AddSubgroup ℝ
+A : OrbitObj (PAdicGalois.GK (↑p) Kpre)
+x : (bGal (PAdicGalois.GK (↑p) Kpre) (PAdicGalois.ord ↑p) ⋯ Γ).obj A
+⊢ (rationalMap p c) ↑x ∈ (preSub (PAdicGalois.GK (↑p) Ksucc) (PAdicGalois.ord ↑p) ⋯ Γ).S
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    p
+  has type
+    Nat.Primes
+  but is expected to have type
+    { p // Nat.Prime p }
+  in the application
+    ↑p
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyFrobenioidFunctor.lean:78:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (LocalSourceAssemblyPostField.galoisMap ?p ?Kpre ?Ksucc ?c ?ground) ?sigma • (rationalMap ?p ?c) ?x
+in the target expression
+  (LocalSourceAssemblyPostField.galoisMap p Kpre Ksucc c ground).toMonoidHom sigma • (rationalMap p c) ↑x =
+    (rationalMap p c) ↑x
+
+p : Nat.Primes
+Kpre Ksucc : IntermediateField ℚ_[↑p] (PadicAlgCl ↑p)
+inst✝¹ : FiniteDimensional ℚ_[↑p] ↥Kpre
+inst✝ : FiniteDimensional ℚ_[↑p] ↥Ksucc
+c : Gal(PadicAlgCl ↑p/ℚ_[↑p])
+ground : ∀ (x : PadicAlgCl ↑p), x ∈ Kpre ↔ c x ∈ Ksucc
+Γ : AddSubgroup ℝ
+A : OrbitObj (PAdicGalois.GK (↑p) Kpre)
+x : (bGal (PAdicGalois.GK (↑p) Kpre) (PAdicGalois.ord ↑p) ⋯ Γ).obj A
+sigma : PAdicGalois.GK (↑p) Kpre
+hsigma : sigma ∈ ↑A.H
+⊢ (LocalSourceAssemblyPostField.galoisMap p Kpre Ksucc c ground).toMonoidHom sigma • (rationalMap p c) ↑x =
+    (rationalMap p c) ↑x
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    p
+  has type
+    Nat.Primes
+  but is expected to have type
+    { p // Nat.Prime p }
+  in the application
+    ↑p
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyFrobenioidFunctor.lean:111:4: error: failed to synthesize
+  (ActualOrbitTransport.object (LocalSourceAssemblyPostField.galoisMap p Kpre Ksucc c ground) A).H.Normal
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    p
+  has type
+    Nat.Primes
+  but is expected to have type
+    { p // Nat.Prime p }
+  in the application
+    ↑p
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyFrobenioidFunctor.lean:97:57: error: unsolved goals
+p : Nat.Primes
+Kpre Ksucc : IntermediateField ℚ_[↑p] (PadicAlgCl ↑p)
+inst✝¹ : FiniteDimensional ℚ_[↑p] ↥Kpre
+inst✝ : FiniteDimensional ℚ_[↑p] ↥Ksucc
+c : Gal(PadicAlgCl ↑p/ℚ_[↑p])
+ground : ∀ (x : PadicAlgCl ↑p), x ∈ Kpre ↔ c x ∈ Ksucc
+A B : OrbitObj (PAdicGalois.GK (↑p) Kpre)
+f : A ⟶ B
+h_one :
+  (ActualOrbitTransport.quotientEquiv (LocalSourceAssemblyPostField.galoisMap p Kpre Ksucc c ground) A).symm ↑1 = ↑1
+⊢ ↑((LocalSourceAssemblyPostField.galoisMap p Kpre Ksucc c ground) (OrbitHom.rep f)) =
+    ↑((LocalSourceAssemblyPostField.galoisMap p Kpre Ksucc c ground) (OrbitHom.rep f))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyFrobenioidFunctor.lean:130:6: error: failed to synthesize
+  FiniteDimensional ℚ_[↑p] ↥?Ksucc
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    p
+  has type
+    Nat.Primes
+  but is expected to have type
+    { p // Nat.Prime p }
+  in the application
+    ↑p
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyFrobenioidFunctor.lean:163:10: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyFrobenioidFunctor.lean:163:10: error: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyFrobenioidFunctor.lean:137:4: error: (deterministic) timeout at `«abstract nested proofs»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'Iut.SourceFaithful.LocalSourceAssemblyFrobenioidFunctor.rationalMap_ord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyFrobenioidFunctor.rationalMap_galois' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyFrobenioidFunctor.transported_rep' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyFrobenioidFunctor.fixedFunctionMap_natural' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyFrobenioidFunctor.lean:171:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.LocalSourceAssemblyFrobenioidFunctor.functor`

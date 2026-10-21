@@ -1,0 +1,26 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverPoint.lean:46:46: error: unexpected token '('; expected '}'
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverPoint.lean:46:9: error: Fields missing: `commutes'`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverPoint.lean:67:50: error: Type mismatch
+  rfl
+has type
+  ?m.63 = ?m.63
+but is expected to have type
+  (nativePointEvaluation E ell M P hP) a =
+    ↑(pointResidueOfPoint E ell P hP).fst.snd
+      ((Ideal.Quotient.mk (pointResidueOfPoint E ell P hP).fst.fst) ((nativeDivisionInclusion E ell M) a))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverPoint.lean:63:8: error: Not a definitional equality: the left-hand side
+  (nativePointEvaluation E ell M P hP) a
+is not definitionally equal to the right-hand side
+  ↑(pointResidueOfPoint E ell P hP).fst.snd
+    ((Ideal.Quotient.mk (pointResidueOfPoint E ell P hP).fst.fst) ((nativeDivisionInclusion E ell M) a))
+'Iut.SourceFaithful.LocalTemperedNativeCoverPoint.nativeDivisionInclusion_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverPoint.nativePointEvaluation_base' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverPoint.nativePointEvaluation_restricts' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

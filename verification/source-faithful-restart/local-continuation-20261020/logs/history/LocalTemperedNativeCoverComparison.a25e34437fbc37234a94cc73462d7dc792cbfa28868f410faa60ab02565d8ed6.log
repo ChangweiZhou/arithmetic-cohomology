@@ -1,0 +1,31 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:42:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.LocalTemperedNativeCoverComparison.fixedField_le`:
+  [Subsingleton D'.A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Subsingleton D'.A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:84:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.LocalTemperedNativeCoverComparison.inertiaSet_subset`:
+  [Subsingleton D'.A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Subsingleton D'.A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverComparison.lean:107:42: error: Application type mismatch: The argument
+  hsigma
+has type
+  ↑sigma ∈ D'.HL
+but is expected to have type
+  ↑?m.314 ∈ D'.HL
+in the application
+  hHL hsigma
+'Iut.SourceFaithful.LocalTemperedNativeCoverComparison.source_H_le_HL' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverComparison.etaleInclusion_toEtalePi1' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverComparison.etaleInclusion_comparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

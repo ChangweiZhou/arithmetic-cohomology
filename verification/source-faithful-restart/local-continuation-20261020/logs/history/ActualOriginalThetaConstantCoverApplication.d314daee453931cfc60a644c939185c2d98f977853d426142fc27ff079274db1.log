@@ -1,0 +1,11 @@
+Iut.SourceFaithful.ActualOriginalThetaConstantCoverApplication.arithmetic_section_square : ∀
+  (h27 : AffOrbicurve.CanLift27) (D : Iut.SourceFaithful.ThetaData h27)
+  (w : Iut.SourceFaithful.ActualHolomorphicPrimeStrip.Index h27 D) (htwo : Iut.TwoTorsionRational D) (hw : w ∈ D.VBad)
+  (z : ↑(Iut.SourceFaithful.ActualInitialThetaGaussianPilot.rootFiber D htwo ((Iut.InitialThetaData.V D).sectFin w)))
+  (j : ℕ) (S : Iut.SourceFaithful.ActualOriginalThetaResidueLocal.OriginalPointResidue h27 D w htwo hw z j)
+  (gamma : Iut.SourceFaithful.ActualOriginalThetaResiduePaths.GeometricPath h27 D w htwo hw z j S)
+  (A : Iut.SourceFaithful.ActualThetaKummerSourceTypes.ConstantRestrictionData h27 D w),
+  Iut.SourceFaithful.ActualOriginalThetaConstantCoverPath.IsNativeConstantPointed h27 D w htwo hw z j S gamma A →
+    (Iut.SourceFaithful.ActualThetaKummerSourceTypes.ConstantRestrictionData.etaleProjection h27 D w A).comp
+        (Iut.SourceFaithful.ActualOriginalThetaResiduePaths.etaleDecomposition h27 D w htwo hw z j S gamma) =
+      MonoidHom.id (Iut.SourceFaithful.ActualThetaKummerSourceTypes.GK h27 D w)

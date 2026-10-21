@@ -1,0 +1,30 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleAction.lean:70:11: error(lean.unknownIdentifier): Unknown constant `FiniteDimensional.finBasis`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverDoubleAction.lean:62:90: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+w : Index h27 D
+U : Set Gal(LocalTemperedNativePoint.Closure h27 D w/LocalTemperedNativePoint.Base h27 D w)
+hU : U ∈ nhds 1
+F : IntermediateField (K h27 D w) (LocalTemperedNativePoint.Closure h27 D w)
+hF : FiniteDimensional (K h27 D w) ↥F
+hFU : ↑F.fixingSubgroup ⊆ U
+this : FiniteDimensional (K h27 D w) ↥F := hF
+⊢ U ∈ Filter.map (⇑(LocalTemperedNativePoint.nativeAut h27 D w)) (nhds 1)
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleAction.originalNativeEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleAction.nativeAut_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleAction.branchAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleAction.branchAction_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativeCoverDoubleAction.exists_doubledGraphAction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

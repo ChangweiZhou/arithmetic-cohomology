@@ -1,0 +1,18 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogOmega.lean:39:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.LocalSourceAssemblyNativeLogOmega.norm_sub_one_lt_map`:
+  [CompleteSpace K]
+  [CharZero K]
+  [CompleteSpace K']
+  [CharZero K']
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace K] [CharZero K] [CompleteSpace K'] [CharZero K'] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogOmega.logΩ_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogOmega.logΩ_unitsΩMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogOmega.logΩHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

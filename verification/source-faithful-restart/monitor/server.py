@@ -124,28 +124,48 @@ class Monitor:
                 if path.is_file() and path.suffix in EXTENSIONS:
                     artifacts.append({"name": path.name, "modified_at": datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat(), "size": path.stat().st_size})
             artifacts.sort(key=lambda a: a["modified_at"], reverse=True)
-            runtime = item.get("runtime_state", "unknown")
-            state = "completed" if runtime == "completed" else "running" if runtime == "running" and age <= 600 else "unknown"
+            report = read_json(self.seed_path.parent / "runtime" / (key + ".json"))
+            stamp = (report or {}).get("updated_at", observed)
+            try: report_age = max(0, (datetime.now(timezone.utc) - datetime.fromisoformat(stamp)).total_seconds())
+            except (TypeError, ValueError): report_age = float("inf")
+            if report:
+                for field in ("phase", "summary", "remaining"):
+                    if field in report: item[field] = report[field]
+            runtime = (report or {}).get("state", item.get("runtime_state", "unknown"))
+            state = "completed" if runtime == "completed" else "needs_input" if runtime == "needs_input" else "queued" if runtime == "waiting" and report_age <= 600 else "running" if runtime in {"running", "working"} and report_age <= 600 else "unknown"
+            owned_jobs = [j for j in compiler.get("jobs", []) if report and report.get("runner_pid") and j.get("parent_pid") == report["runner_pid"]]
+            reason = "Worker-written progress report" if report else "Saved coordinator snapshot; no worker feed yet"
+            checked_at = stamp
+            if owned_jobs:
+                state = "running"; runtime = "checking"; checked_at = utcnow()
+                item["phase"] = "Checking " + " + ".join(j["module"] for j in owned_jobs)
+                reason = "Live compiler PID observed on this refresh; worker report age remains separate"
+            elif runtime == "checking":
+                state = "unknown"; reason = "Reported checker has no visible compiler; awaiting worker transition"
+            elif report_age > 600:
+                reason += "; report overdue, current agent execution unconfirmed"
             if key == "descent-ipl":
                 state = "running" if compiler["active"] else "unknown"
                 item["phase"] = ("Checking " + compiler["module"]) if compiler["active"] else "No visible Lean compiler; queue state needs review"
-                runtime = "running" if compiler["active"] else "unavailable"
+                runtime = "checking" if compiler["active"] else "unavailable"
+                checked_at = utcnow() if compiler["active"] else stamp
+                reason = "Compiler process observed on each refresh" if compiler["active"] else "No visible compiler; not a claim that agents stopped"
             entries = [r for r in evidence.get("components", []) if r["folder"] == item.get("folder", key)]
             count = sum(r["printed_axiom_audits"] for r in entries)
-            item.update(number=number, state=state, updated_at=observed, status_source="observed assignment outcome", status_read_error=False,
+            item.update(number=number, state=state, updated_at=stamp, status_source="worker progress feed" if report else "coordinator snapshot", status_read_error=False,
                         last_artifact_at=artifacts[0]["modified_at"] if artifacts else None, artifacts=artifacts,
                         audit={"declarations": count, "recorded_pass": bool(entries), "sources_match": True, "scope": "Current source/log matched local component audits; dependencies are not a fresh full-closure certificate."} if entries else None,
-                        runtime={"runtime_state": runtime, "checked_at": observed, "reason": "Compiler process observed now" if key == "descent-ipl" and compiler["active"] else "Saved collaboration observation" + ("; refresh overdue" if age > 600 else "")})
+                        runtime={"runtime_state": runtime, "checked_at": checked_at, "reason": reason})
             workers.append(item)
         return {"observed_at": utcnow(), "poll_seconds": 3, "stale_after_seconds": 600,
                 "proof_status": "unverified", "proof_note": "Stage 1 gates A–D remain open. Checked components and finished assignments do not establish Corollary 3.12 or ABC.",
                 "workers": workers, "gates": current.get("gates", []), "evidence": evidence, "compiler": compiler,
-                "health": {"enabled": False, "checked_at": observed, "overdue": age > 600, "mode": "explicit_runtime_snapshot"}}
+                "health": {"enabled": False, "checked_at": observed, "overdue": age > 600, "mode": "worker_progress_and_live_compilers"}}
 
     @staticmethod
     def compiler_state():
         try:
-            result = subprocess.run(["/bin/ps", "-axo", "pid,etime,command"], capture_output=True, text=True, timeout=2)
+            result = subprocess.run(["/bin/ps", "-axo", "pid,ppid,etime,command"], capture_output=True, text=True, timeout=2)
             if result.returncode:
                 return {"active": False, "visibility": "unavailable", "module": ""}
             jobs = []
@@ -153,8 +173,8 @@ class Monitor:
                 if "/bin/lean --root=" + str(REPO) not in line:
                     continue
                 module = re.search(r"/([^/\s]+)\.lean(?:\s|$)", line)
-                parts = line.strip().split(None, 2)
-                jobs.append({"pid": int(parts[0]), "elapsed": parts[1], "module": module.group(1) if module else "Lean target"})
+                parts = line.strip().split(None, 3)
+                jobs.append({"pid": int(parts[0]), "parent_pid": int(parts[1]), "elapsed": parts[2], "module": module.group(1) if module else "Lean target"})
             return {"active": bool(jobs), "active_count": len(jobs), "visibility": "observed", "module": " + ".join(j["module"] for j in jobs), "jobs": jobs}
         except (OSError, subprocess.TimeoutExpired, ValueError):
             return {"active": False, "visibility": "unavailable", "module": ""}

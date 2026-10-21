@@ -1,0 +1,103 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyHolomorphicModel.lean:33:0: warning: Definition `Iut.SourceFaithful.LocalSourceAssemblyHolomorphicModel.rationalAction` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyHolomorphicModel.lean:54:25: error: Application type mismatch: The argument
+  h27
+has type
+  AffOrbicurve.CanLift27.{u}
+but is expected to have type
+  AffOrbicurve.CanLift27.{0}
+in the application
+  PiX h27
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyHolomorphicModel.lean:60:18: error: Application type mismatch: The argument
+  h27
+has type
+  AffOrbicurve.CanLift27.{u}
+but is expected to have type
+  AffOrbicurve.CanLift27.{0}
+in the application
+  PiX h27
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyHolomorphicModel.lean:63:22: error: Function expected at
+  functions h27 D w
+but this term has type
+  GrpOn (ActualOriginalAllLogDiagramUnits.Base h27 D w)
+
+Note: Expected a function because this term is being applied to the argument
+  A
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyHolomorphicModel.lean:66:20: error: Application type mismatch: The argument
+  h27
+has type
+  AffOrbicurve.CanLift27.{u}
+but is expected to have type
+  AffOrbicurve.CanLift27.{0}
+in the application
+  PiX h27
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyHolomorphicModel.lean:71:20: error: Application type mismatch: The argument
+  A
+has type
+  ArithmeticProjection h27 D w
+of sort `Type u` but is expected to have type
+  AddSubgroup ℝ
+of sort `Type` in the application
+  divisor h27 D w A
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyHolomorphicModel.lean:94:4: error: Function expected at
+  fixedUnits
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  h27
+
+Hint: The identifier `fixedUnits` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyHolomorphicModel.lean:107:44: error: Function expected at
+  fixedUnits
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  h27
+
+Hint: The identifier `fixedUnits` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyHolomorphicModel.lean:110:22: error(lean.unknownIdentifier): Unknown identifier `Γ`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyHolomorphicModel.lean:118:38: error: Function expected at
+  fixedUnits
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  h27
+
+Hint: The identifier `fixedUnits` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyHolomorphicModel.lean:120:41: error: Application type mismatch: The argument
+  A
+has type
+  ArithmeticProjection h27 D w
+but is expected to have type
+  ActualOriginalAllLogDiagramUnits.Base h27 D w
+in the application
+  kernel_norm h27 D w A
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyHolomorphicModel.lean:126:24: error: Function expected at
+  rawToKernel
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  h27
+
+Hint: The identifier `rawToKernel` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyHolomorphicModel.lean:128:2: error: Tactic `apply` failed: could not unify the conclusion of `Equiv.injective Additive.toMul`
+  Eq.{?u.23 + 1} ?a₁ ?a₂
+with the goal
+  Eq.{u_2} x y
+
+Note: The full type of `Equiv.injective Additive.toMul` is
+  Function.Injective ⇑Additive.toMul
+
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+w : Index h27 D
+x✝ : Sort u_1
+rawToKernel : x✝
+B : ActualOriginalAllLogDiagramUnits.Base h27 D w
+x y : ?m.7 B
+h : sorry x = sorry y
+⊢ x = y
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyHolomorphicModel.lean:134:25: error: maximum number of errors (12; from option `maxErrors`) reached, exiting

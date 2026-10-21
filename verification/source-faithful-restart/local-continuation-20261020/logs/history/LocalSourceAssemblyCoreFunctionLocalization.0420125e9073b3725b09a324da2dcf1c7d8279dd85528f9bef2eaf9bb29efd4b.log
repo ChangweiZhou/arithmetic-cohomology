@@ -1,0 +1,46 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:72:33: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (originalLocalCore D w).E
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:96:43: error: elaboration function for `_private.LocalSourceAssemblyCoreFunctionLocalization.0.Iut.SourceFaithful.LocalSourceAssemblyCoreFunctionLocalization.termΩ` has not been implemented
+  Ω
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:102:39: error(lean.unknownIdentifier): Unknown identifier `D`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:102:41: error(lean.unknownIdentifier): Unknown identifier `S`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:102:43: error(lean.unknownIdentifier): Unknown identifier `w`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:107:46: error: elaboration function for `_private.LocalSourceAssemblyCoreFunctionLocalization.0.Iut.SourceFaithful.LocalSourceAssemblyCoreFunctionLocalization.termΩ` has not been implemented
+  Ω
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:119:20: error: elaboration function for `_private.LocalSourceAssemblyCoreFunctionLocalization.0.Iut.SourceFaithful.LocalSourceAssemblyCoreFunctionLocalization.termΩ` has not been implemented
+  Ω
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:120:52: error(lean.unknownIdentifier): Unknown identifier `S.core.A`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:120:82: error(lean.unknownIdentifier): Unknown identifier `S`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:119:45: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+a : WholeField D
+⊢ sorry = sorry
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:129:8: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:135:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:134:2: warning: 'rw [map_div₀, functionValue_coordinate, functionValue_coordinate]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:135:2: warning: 'exact
+  div_mem (realizeValue_mem (originalLocalCore D w) _) (realizeValue_mem (originalLocalCore D w) _)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:139:4: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:146:8: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:167:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.LocalSourceAssemblyCoreFunctionLocalization.functionValue_coordinate`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyCoreFunctionLocalization.lean:168:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.LocalSourceAssemblyCoreFunctionLocalization.functionValue_constants`
+'Iut.SourceFaithful.LocalSourceAssemblyCoreFunctionLocalization.functionValue_mem' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyCoreFunctionLocalization.functionLocalization' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyCoreFunctionLocalization.functionValue_fixed' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

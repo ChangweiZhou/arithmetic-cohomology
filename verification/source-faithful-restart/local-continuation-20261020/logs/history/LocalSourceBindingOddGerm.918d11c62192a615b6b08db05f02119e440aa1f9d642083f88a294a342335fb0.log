@@ -1,0 +1,154 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingOddGerm.lean:30:36: error: Ambiguous term
+  X
+Possible interpretations:
+  TateParameter.X : TateParameter ?m.3 → ?m.3ˣ → ?m.3
+  
+  PowerSeries.X : ?m.3⟦X⟧
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingOddGerm.lean:33:85: error: unsolved goals
+k : Type u_1
+inst✝ : NormedField k
+⊢ (1 + constantCoeff (sorry ())) ^ 2 - 1 = 0
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingOddGerm.lean:34:8: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingOddGerm.lean:44:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq k (constantCoeff (subst g f)) (constantCoeff (MvPowerSeries.C (constantCoeff f)))
+but is expected to have type
+  @Eq k (constantCoeff (subst g f)) (constantCoeff f)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingOddGerm.lean:49:19: error: Ambiguous term
+  X
+Possible interpretations:
+  TateParameter.X : TateParameter ?m.8 → ?m.8ˣ → ?m.8
+  
+  PowerSeries.X : ?m.8⟦X⟧
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingOddGerm.lean:49:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul k⟦X⟧ ℕ ?m.38
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingOddGerm.lean:53:8: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingOddGerm.lean:55:22: warning: This simp argument is unused:
+  map_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [oddGerm, m̵a̵p̵_̵m̵u̵l̵,̵ ̵constantCoeff_C, map_add, map_one, constantCoeff_X,
+  ̵  ̵ ̵ ̵add_zero, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingOddGerm.lean:55:31: warning: This simp argument is unused:
+  constantCoeff_C
+
+Hint: Omit it from the simp argument list.
+  simp only [oddGerm, map_mul, c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵_̵C̵,̵ ̵map_add, map_one, constantCoeff_X, add_zero, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingOddGerm.lean:55:48: warning: This simp argument is unused:
+  map_add
+
+Hint: Omit it from the simp argument list.
+  simp only [oddGerm, map_mul, constantCoeff_C, map_a̵d̵d̵,̵ ̵m̵a̵p̵_̵one, constantCoeff_X,
+  ̵  ̵ ̵ ̵add_zero, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingOddGerm.lean:55:57: warning: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  simp only [oddGerm, map_mul, constantCoeff_C, map_add, m̵a̵p̵_̵o̵n̵e̵,̵ ̵constantCoeff_X,
+  ̵  ̵ ̵ ̵add_zero, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingOddGerm.lean:55:66: warning: This simp argument is unused:
+  constantCoeff_X
+
+Hint: Omit it from the simp argument list.
+  simp only [oddGerm, map_mul, constantCoeff_C, map_add, map_one, c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵_̵X̵,̵add_zero, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingOddGerm.lean:56:4: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [oddGerm, map_mul, constantCoeff_C, map_add, map_one, constantCoeff_X,
+  ̵  ̵ ̵ ̵a̵d̵d̵_̵z̵e̵r̵o̵,̵ ̵mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingOddGerm.lean:56:14: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [oddGerm, map_mul, constantCoeff_C, map_add, map_one, constantCoeff_X,
+  ̵  ̵ ̵ ̵add_zero,̵ ̵m̵u̵l̵_̵o̵n̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingOddGerm.lean:57:2: warning: 'rw [constantCoeff_subst_point _ _ squareCoordinate_constant, constantCoeff_thetaGerm,
+  etaleTheta_def]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingOddGerm.lean:55:13: warning: declaration uses `sorry`
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.squareCoordinate' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.squareCoordinate_constant' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.constantCoeff_subst_point' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.oddGerm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.oddGerm_constant' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.oddGerm_isUnit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.oddGermUnit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.coe_oddGermUnit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.kummerValue_oddGerm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.relativeOddGermUnit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.kummerValue_relativeOddGerm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.decomposition_kummer_oddGerm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.decomposition_kummer_relativeOddGerm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.native_doubleTheta_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.nativeOddGermUnit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.nativeRelativeOddGermUnit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingOddGerm.nativeRelativeOddGerm_value' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

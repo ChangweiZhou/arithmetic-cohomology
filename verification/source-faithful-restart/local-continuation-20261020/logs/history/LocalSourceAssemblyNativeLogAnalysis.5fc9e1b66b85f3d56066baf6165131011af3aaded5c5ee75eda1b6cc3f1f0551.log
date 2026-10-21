@@ -1,0 +1,61 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:58:8: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  instPseudoEMetricSpaceSubtype
+inferred
+  PseudoMetricSpace.toPseudoEMetricSpace
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:65:61: error: unsolved goals
+p : ℕ
+hp : Fact (Nat.Prime p)
+u : ↥(UnitsBar p)
+hu : ‖↑↑u - 1‖ < 1
+F : IntermediateField ℚ_[p] (PadicAlgCl p) := ℚ_[p]⟮↑↑u⟯
+v : ↥(unitGroup p ↥F) := finUnit F ((unitEquiv p) u) ⋯
+hnorm : ‖↑↑v - 1‖ = ‖↑↑u - 1‖
+⊢ ↑(padicLog ↑↑v) = F.val (padicLog ↑↑v)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:96:32: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑?x‖
+in the target expression
+  ‖ℚ_[p]⟮↑↑u⟯.val (padicLog ↑↑(finUnit ℚ_[p]⟮↑↑u⟯ ((unitEquiv p) u) ⋯))‖ = ‖↑↑u - 1‖
+
+p : ℕ
+hp : Fact (Nat.Prime p)
+u : ↥(UnitsBar p)
+hu : ‖↑↑u - 1‖ ≤ ‖2 * ↑p‖
+F : IntermediateField ℚ_[p] (PadicAlgCl p) := ℚ_[p]⟮↑↑u⟯
+v : ↥(unitGroup p ↥F) := finUnit F ((unitEquiv p) u) ⋯
+hsub : ‖↑↑v - 1‖ = ‖↑↑u - 1‖
+hrad : ‖2 * ↑p‖ = ‖2 * ↑p‖
+ha : ‖↑↑v - 1‖ ≤ ‖2 * ↑p‖
+hu1 : ‖↑↑u - 1‖ < 1
+⊢ ‖ℚ_[p]⟮↑↑u⟯.val (padicLog ↑↑(finUnit ℚ_[p]⟮↑↑u⟯ ((unitEquiv p) u) ⋯))‖ = ‖↑↑u - 1‖
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    mem_adjoin_simple_self ℚ_[p] ↑↑u
+  has type
+    @Membership.mem (PadicAlgCl p) (IntermediateField ℚ_[p] (PadicAlgCl p)) SetLike.instMembership ℚ_[p]⟮↑↑u⟯ ↑↑u
+  but is expected to have type
+    @Membership.mem (PadicAlgCl p) (IntermediateField ℚ_[p] (PadicAlgCl p)) SetLike.instMembership ℚ_[p]⟮↑↑u⟯
+      ↑↑((unitEquiv p) u)
+  in the application
+    finUnit ℚ_[p]⟮↑↑u⟯ ((unitEquiv p) u) ⋯
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:138:13: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  instTopologicalSpaceSubtype
+inferred
+  (instValued F).toTopologicalSpace
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogAnalysis.rawLog_small_norm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogAnalysis.rawLogHom_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogAnalysis.analyticLog_series' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogAnalysis.nativeLogarithm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

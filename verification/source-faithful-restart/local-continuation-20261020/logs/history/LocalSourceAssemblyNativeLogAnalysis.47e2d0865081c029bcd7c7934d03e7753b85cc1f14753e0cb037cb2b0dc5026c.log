@@ -1,0 +1,55 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:35:72: error: unsolved goals
+p : ℕ
+hp : Fact (Nat.Prime p)
+F : IntermediateField ℚ_[p] (PadicAlgCl p)
+inst✝ : FiniteDimensional ℚ_[p] ↥F
+x : ↥F
+⊢ ‖F.val x‖ = ‖↑x‖
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:43:2: error: Type mismatch: After simplification, term
+  Eq.symm (finite_norm_eq p F (x - y))
+ has type
+  ‖↑(x - y)‖ = @norm (↥F) (finiteNormedField p F).toNorm (x - y)
+but is expected to have type
+  ‖F.val x - F.val y‖ = @norm (↥F) NonUnitalSeminormedRing.toSeminormedAddCommGroup.toNorm (x - y)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:48:18: error: expected line break or token
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:62:63: error: unsolved goals
+p : ℕ
+hp : Fact (Nat.Prime p)
+u : ↥(UnitsBar p)
+hu : ‖↑↑u - 1‖ ≤ ‖2 * ↑p‖
+F : Type := ℚ_[p]
+⊢ ‖logΩ p ((unitEquiv p) u)‖ = ‖↑↑u - 1‖
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:63:16: error: expected token
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:108:85: error: unsolved goals
+p : ℕ
+hp : Fact (Nat.Prime p)
+u : ↥(UnitsBar p)
+hu : ‖↑↑u - 1‖ < 1
+F : Type := ℚ_[p]
+⊢ HasSum (nativeLogTerm p u) ((analyticLog p) (Additive.ofMul ((quotientMap p) u)))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:109:16: error: expected token
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyNativeLogAnalysis.lean:129:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Continuous (↥(StageUnits p K E)) (Multiplicative (PadicAlgCl p)) instTopologicalSpaceSubtype
+    instTopologicalSpaceMultiplicative
+    (⇑((logΩHom p (PadicAlgCl p)).comp (unitEquiv p).toMonoidHom) ∘ ⇑(unitEmbedding p K E))
+but is expected to have type
+  @Continuous (↥(StageUnits p K E)) (PadicAlgCl p) instTopologicalSpaceSubtype (PadicAlgCl.valued p).toTopologicalSpace
+    fun u => logΩ p ((unitEquiv p) ((unitEmbedding p K E) u))
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogAnalysis.rawLog_small_norm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogAnalysis.rawLogHom_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogAnalysis.analyticLog_series' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceAssemblyNativeLogAnalysis.nativeLogarithm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

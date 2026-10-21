@@ -1,0 +1,22 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverOriginal.lean:46:10: error: Application type mismatch: The argument
+  LocalTemperedNativeCoverTempered.nativeTemperedInclusion E (canonicalValuationSubring k) hn hmul hsub
+has type
+  (orbifold E ell M false).temperedPi1 (canonicalValuationSubring k) →*
+    (orbifold E ell' M' false).temperedPi1 (canonicalValuationSubring k)
+but is expected to have type
+  { E := E, isElliptic := hE, level := ell, M := M, pm := false }.temperedPresentation.fst.canonicalTemperedPi1 →*
+    { E := E, isElliptic := hE', level := ell', M := M', pm := false }.temperedPresentation.fst.canonicalTemperedPi1
+in the application
+  Exists.intro (LocalTemperedNativeCoverTempered.nativeTemperedInclusion E (canonicalValuationSubring k) hn hmul hsub)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativeCoverOriginal.lean:54:47: error: Application type mismatch: The argument
+  sigma
+has type
+  { E := E, isElliptic := hE, level := ell, M := M, pm := false }.temperedPresentation.fst.canonicalTemperedPi1
+but is expected to have type
+  (orbifold E ell M false).temperedPi1 (canonicalValuationSubring k)
+in the application
+  LocalTemperedNativeCoverTempered.nativeTemperedInclusion_comparison E (canonicalValuationSubring k) hn hmul hsub sigma
+'Iut.SourceFaithful.LocalTemperedNativeCoverOriginal.exists_originalCoverMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

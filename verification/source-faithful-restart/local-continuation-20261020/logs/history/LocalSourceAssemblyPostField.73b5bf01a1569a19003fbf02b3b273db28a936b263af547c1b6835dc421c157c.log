@@ -1,0 +1,129 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyPostField.lean:59:4: error: Type mismatch
+  continuous_algebraMap
+has type
+  ∀ (R : Type ?u.47) (A : Type ?u.48) [inst : CommSemiring R] [inst_1 : Semiring A] [inst_2 : Algebra R A]
+    [inst_3 : TopologicalSpace R] [inst_4 : TopologicalSpace A] [ContinuousSMul R A], Continuous ⇑(algebraMap R A)
+but is expected to have type
+  Continuous ⇑(algebraMap ℚ_[↑p] (PadicAlgCl ↑p))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyPostField.lean:60:5: error: unsolved goals
+p : Nat.Primes
+L : NativeLogarithm ↑p
+post : LogField L ≃+* PadicAlgCl ↑p
+hbase : Continuous fun q => post ((algebraMap ℚ_[↑p] (LogField L)) q)
+x : ℚ_[↑p]
+hc : Continuous fun q => (closureRingMap p L post) ((algebraMap ℚ_[↑p] (PadicAlgCl ↑p)) q)
+q : ℚ
+⊢ ↑q = ?m.67 ↑q
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyPostField.lean:55:43: error: unsolved goals
+p : Nat.Primes
+L : NativeLogarithm ↑p
+post : LogField L ≃+* PadicAlgCl ↑p
+hbase : Continuous fun q => post ((algebraMap ℚ_[↑p] (LogField L)) q)
+x : ℚ_[↑p]
+hc : Continuous fun q => (closureRingMap p L post) ((algebraMap ℚ_[↑p] (PadicAlgCl ↑p)) q)
+⊢ (closureRingMap p L post) ((algebraMap ℚ_[↑p] (PadicAlgCl ↑p)) x) = (algebraMap ℚ_[↑p] (PadicAlgCl ↑p)) x
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyPostField.lean:89:53: error: Application type mismatch: The argument
+  continuous_algebraMap
+has type
+  ∀ (R : Type ?u.28) (A : Type ?u.29) [inst : CommSemiring R] [inst_1 : Semiring A] [inst_2 : Algebra R A]
+    [inst_3 : TopologicalSpace R] [inst_4 : TopologicalSpace A] [ContinuousSMul R A], Continuous ⇑(algebraMap R A)
+but is expected to have type
+  Continuous ?m.47
+in the application
+  Continuous.comp (closureRingMap_continuous p L post hpost) continuous_algebraMap
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyPostField.lean:90:4: error: Type mismatch
+  continuous_algebraMap
+has type
+  ∀ (R : Type ?u.36) (A : Type ?u.37) [inst : CommSemiring R] [inst_1 : Semiring A] [inst_2 : Algebra R A]
+    [inst_3 : TopologicalSpace R] [inst_4 : TopologicalSpace A] [ContinuousSMul R A], Continuous ⇑(algebraMap R A)
+but is expected to have type
+  Continuous ⇑(algebraMap ℚ_[↑p] (PadicAlgCl ↑p))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyPostField.lean:91:5: error: unsolved goals
+p : Nat.Primes
+L : NativeLogarithm ↑p
+post : LogField L ≃+* PadicAlgCl ↑p
+hpost : Continuous ⇑post
+x : ℚ_[↑p]
+q : ℚ
+⊢ (closureRingMap p L post) (?m.47 ↑q) = ?m.40 ↑q
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyPostField.lean:87:43: error: unsolved goals
+p : Nat.Primes
+L : NativeLogarithm ↑p
+post : LogField L ≃+* PadicAlgCl ↑p
+hpost : Continuous ⇑post
+x : ℚ_[↑p]
+⊢ (closureRingMap p L post) ((algebraMap ℚ_[↑p] (PadicAlgCl ↑p)) x) = (algebraMap ℚ_[↑p] (PadicAlgCl ↑p)) x
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyPostField.lean:93:38: warning: This simp argument is unused:
+  map_ratCast
+
+Hint: Omit it from the simp argument list.
+  simp only [Function.comp_apply,̵ ̵m̵a̵p̵_̵r̵a̵t̵C̵a̵s̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyPostField.lean:165:6: error: Type mismatch: After simplification, term
+  x.property
+ has type
+  ↑x ∈ ↑Ksucc
+but is expected to have type
+  ↑x ∈ Ksucc
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyPostField.lean:167:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑sigma • ↑⟨c.symm ↑x, hx⟩
+in the target expression
+  c (↑sigma (c.symm ↑x)) = ↑x
+
+p : Nat.Primes
+L : NativeLogarithm ↑p
+post : LogField L ≃+* PadicAlgCl ↑p
+hpost : Continuous ⇑post
+Kpre Ksucc : IntermediateField ℚ_[↑p] (PadicAlgCl ↑p)
+inst✝¹ : FiniteDimensional ℚ_[↑p] ↥Kpre
+inst✝ : FiniteDimensional ℚ_[↑p] ↥Ksucc
+c : Gal(PadicAlgCl ↑p/ℚ_[↑p])
+ground : ∀ (x : PadicAlgCl ↑p), x ∈ Kpre ↔ c x ∈ Ksucc
+sigma : ↥Kpre.fixingSubgroup
+x : ↑↑Ksucc
+hx : c.symm ↑x ∈ Kpre
+⊢ c (↑sigma (c.symm ↑x)) = ↑x
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    p
+  has type
+    Nat.Primes
+  but is expected to have type
+    { p // Nat.Prime p }
+  in the application
+    ↑p
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyPostField.lean:172:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑tau • ↑⟨c ↑x, hx⟩
+in the target expression
+  c.symm (↑tau (c ↑x)) = ↑x
+
+p : Nat.Primes
+L : NativeLogarithm ↑p
+post : LogField L ≃+* PadicAlgCl ↑p
+hpost : Continuous ⇑post
+Kpre Ksucc : IntermediateField ℚ_[↑p] (PadicAlgCl ↑p)
+inst✝¹ : FiniteDimensional ℚ_[↑p] ↥Kpre
+inst✝ : FiniteDimensional ℚ_[↑p] ↥Ksucc
+c : Gal(PadicAlgCl ↑p/ℚ_[↑p])
+ground : ∀ (x : PadicAlgCl ↑p), x ∈ Kpre ↔ c x ∈ Ksucc
+tau : ↥Ksucc.fixingSubgroup
+x : ↑↑Kpre
+hx : c ↑x ∈ Ksucc
+⊢ c.symm (↑tau (c ↑x)) = ↑x
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    p
+  has type
+    Nat.Primes
+  but is expected to have type
+    { p // Nat.Prime p }
+  in the application
+    ↑p
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyPostField.lean:160:4: error: unknown free variable `_fvar.166669`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyPostField.lean:190:5: error(lean.unknownIdentifier): Unknown identifier `fixedConjugation`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalSourceAssemblyPostField.lean:194:27: error: maximum number of errors (12; from option `maxErrors`) reached, exiting

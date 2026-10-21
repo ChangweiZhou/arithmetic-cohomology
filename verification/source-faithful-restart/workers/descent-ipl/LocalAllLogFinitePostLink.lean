@@ -1,6 +1,6 @@
 import LocalAllLogDefiningFieldEquivalence
 import ActualOriginalAllLogDiagramVerticesLogImages
-import Iut.Frobenioid.OrhdPsi
+import LocalFiniteReconstructionOrhd
 
 /-!
 # Native Galois reconstruction from the SAME original finite post-log-link
