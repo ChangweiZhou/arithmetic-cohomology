@@ -1,0 +1,7 @@
+ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportFirstCompComponent {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules) :
+  (Scheme.Modules.pullback (arithmeticComplexSupportFirst C σ E)).obj ((Scheme.Modules.pullback E.ι).obj N) ⟶
+    (Scheme.Modules.pullback (arithmeticComplexSupportFirst C σ E ≫ E.ι)).obj N
+'_private.FaltingsRROriginalQuotientFirstCompBoundaryCheck.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportFirstCompComponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

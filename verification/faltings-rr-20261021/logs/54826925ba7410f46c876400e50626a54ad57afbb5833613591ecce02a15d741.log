@@ -1,0 +1,8 @@
+ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportCoefficientFactor {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules) :
+  (Scheme.Modules.pullback (arithmeticComplexSupportFirst C σ E)).obj ((Scheme.Modules.pullback E.ι).obj N) ⟶
+    (Scheme.Modules.pullback (arithmeticComplexSupportInclusion C σ E)).obj
+      ((Scheme.Modules.pullback (complexFibreι C σ)).obj N)
+'_private.FaltingsRROriginalQuotientTypedCompositionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportCoefficientFactor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

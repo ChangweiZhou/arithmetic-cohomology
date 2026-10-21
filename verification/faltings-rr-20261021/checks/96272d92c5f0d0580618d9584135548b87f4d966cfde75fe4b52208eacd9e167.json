@@ -1,0 +1,49 @@
+{
+  "module": "FaltingsOriginalCompleteRectangleH1Readback",
+  "source_sha256": "96272d92c5f0d0580618d9584135548b87f4d966cfde75fe4b52208eacd9e167",
+  "publication_path": "verification/faltings-rr-20261021/isolated/96272d92c5f0/FaltingsOriginalCompleteRectangleH1Readback.lean",
+  "source_bytes": 8210,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "144cdbb6340d5c1e3487d5c54ff7b50feb7ed5598b9036db66f7e19916e45eb1",
+    "original_log_sha256": "80d49f6bffa1d1524ceb61ebcecc7bebc7ba155fa3caac629548b15182c4caed",
+    "portable_log": "verification/faltings-rr-20261021/logs/80d49f6bffa1d1524ceb61ebcecc7bebc7ba155fa3caac629548b15182c4caed.log",
+    "portable_log_sha256": "80d49f6bffa1d1524ceb61ebcecc7bebc7ba155fa3caac629548b15182c4caed",
+    "compiler_source_argument": "FaltingsOriginalCompleteRectangleH1Readback.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsOriginalCompleteRectangleH1Readback.0.ArithCoh.Faltings.RiemannRochConstruction.originalCechEqMp_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsOriginalCompleteRectangleH1Readback.0.ArithCoh.Faltings.RiemannRochConstruction.complexFibreCechH1_original_cycle_class",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "Literal original complete-owner Eq.mp H1 map readback on a receiving cycle; no replacement by the isolated prefix owner and no final delta assertion",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsRiemannRochBaseChange",
+  "imports": [
+    "FaltingsRiemannRochBaseChange",
+    "FaltingsRROriginalCechNaturality"
+  ],
+  "joint_final_RR_checked": false
+}

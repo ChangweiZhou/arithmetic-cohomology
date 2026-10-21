@@ -1,0 +1,12 @@
+ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexQuotientSectionsType {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (p : arithmeticComplexSupport C σ E ⟶ Spec { carrier := ℂ, commRing := Complex.commRing }) : Type
+ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexQuotientSectionsFunction {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (p : arithmeticComplexSupport C σ E ⟶ Spec { carrier := ℂ, commRing := Complex.commRing })
+  (e : arithmeticComplexQuotientSectionsType C σ E N p) :
+  HR (baseHom (complexFibreMap C σ)) (restrictQuot (arithmeticComplexSupportInclusion C σ E) (complexLine C σ N)) 0 →
+    ↑Γ((Scheme.Modules.pullback (arithmeticComplexSupportInclusion C σ E)).obj (complexLine C σ N), ⊤)
+'_private.FaltingsRROriginalQuotientTargetH0FunctionBoundaryCheck.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexQuotientSectionsFunction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

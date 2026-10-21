@@ -1,0 +1,62 @@
+{
+  "module": "FaltingsRROriginalQuotientRowMorphism",
+  "source_sha256": "25b725c2a1a1c5b07b578a174c46ffe658d4f3a988a163f0d746ea39799629f8",
+  "publication_path": "verification/faltings-rr-20261021/isolated/25b725c2a1a1/FaltingsRROriginalQuotientRowMorphism.lean",
+  "source_bytes": 6326,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "9b330537db65d7a7a8e218bd4892fbb47fed9b42b15cfa9dd2a1e9b41de26012",
+    "original_log_sha256": "4a323a25974b9527dc1974ea6aeb498a9cd149472ca2d2c4bb1f20cbe377fd29",
+    "portable_log": "verification/faltings-rr-20261021/logs/4a323a25974b9527dc1974ea6aeb498a9cd149472ca2d2c4bb1f20cbe377fd29.log",
+    "portable_log_sha256": "4a323a25974b9527dc1974ea6aeb498a9cd149472ca2d2c4bb1f20cbe377fd29",
+    "compiler_source_argument": "FaltingsRROriginalQuotientRowMorphism.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientSheafMap_unit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 5
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernelSheafMap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 8
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionSheafMorphism",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 11
+    }
+  ],
+  "own_source_endpoint_audit_count": 3,
+  "provenance_notes": [],
+  "scope": "complete isolated source unit, checked against accepted import owners",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: FaltingsRROriginalQuotientDefinitions",
+  "imports": [
+    "FaltingsRROriginalQuotientDefinitions",
+    "FaltingsRiemannRochBaseChange",
+    "RequestProject.DRR.Divisor.RelativeCartierCore",
+    "RequestProject.DRR.Divisor.SupportedQuotientH1",
+    "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+    "RequestProject.Archimedean.OriginalPullbackUnitNaturality"
+  ],
+  "joint_final_RR_checked": false
+}

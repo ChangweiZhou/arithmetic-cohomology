@@ -1,0 +1,8 @@
+import RequestProject.Faltings.Calculus.OriginalFinitePlaceResidueFields
+
+#check ArithCoh.Faltings.Calculus.originalFinitePrime_quotResidueEquiv
+#print axioms ArithCoh.Faltings.Calculus.originalFinitePrime_quotResidueEquiv
+#check ArithCoh.Faltings.Calculus.originalFinitePrime_schemeResidueEquiv
+#print axioms ArithCoh.Faltings.Calculus.originalFinitePrime_schemeResidueEquiv
+#check ArithCoh.Faltings.Calculus.originalFinitePrime_schemeResidueFinite
+#print axioms ArithCoh.Faltings.Calculus.originalFinitePrime_schemeResidueFinite

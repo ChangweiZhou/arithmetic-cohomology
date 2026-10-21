@@ -1,0 +1,40 @@
+{
+  "module": "FaltingsRRAddedEquationResolutionRowMap",
+  "source_sha256": "880abc479968cf4083cb0452e9b2ba8e6aa078e09713a7b5e3a53e9810a44833",
+  "publication_path": "verification/faltings-rr-20261021/isolated/880abc479968/FaltingsRRAddedEquationResolutionRowMap.lean",
+  "source_bytes": 1770,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "5ce250173b395aa89f8742a9ee64ff7f35d82c23b112d10ee24af5dd54101b0e",
+    "original_log_sha256": "7791cb3dbdfce4b149783ab5ad85667645c5a71d1e31b10d7092df7bc779be7f",
+    "portable_log": "verification/faltings-rr-20261021/logs/7791cb3dbdfce4b149783ab5ad85667645c5a71d1e31b10d7092df7bc779be7f.log",
+    "portable_log_sha256": "7791cb3dbdfce4b149783ab5ad85667645c5a71d1e31b10d7092df7bc779be7f",
+    "compiler_source_argument": "FaltingsRRAddedEquationResolutionRowMap.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RRExtraEquation.resolutionRowMap",
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "line": 2
+    }
+  ],
+  "own_source_endpoint_audit_count": 1,
+  "provenance_notes": [],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": "Actual appended-resolution row morphism, before its Ext class readback.",
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: FaltingsRRAddedEquationProjection",
+  "imports": [
+    "FaltingsRRAddedEquationProjection",
+    "Lean.Util.CollectAxioms"
+  ],
+  "joint_final_RR_checked": false
+}

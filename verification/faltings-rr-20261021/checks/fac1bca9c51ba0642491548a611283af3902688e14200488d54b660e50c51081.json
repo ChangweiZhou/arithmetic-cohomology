@@ -1,0 +1,57 @@
+{
+  "module": "FaltingsRRActualVerticalResidueAudit",
+  "source_sha256": "fac1bca9c51ba0642491548a611283af3902688e14200488d54b660e50c51081",
+  "publication_path": "FaltingsRRActualVerticalResidueAudit.lean",
+  "source_bytes": 344,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "7a18bb7caf731e1060081b040bba22351e7ae2689be9311653f8d65fdf6e5629",
+    "original_log_sha256": "fd5d6bf9e284b3aee4d3dd630249d1827d8de5ddcbd2af62a54b79e322f68010",
+    "portable_log": "verification/faltings-rr-20261021/logs/fd5d6bf9e284b3aee4d3dd630249d1827d8de5ddcbd2af62a54b79e322f68010.log",
+    "portable_log_sha256": "fd5d6bf9e284b3aee4d3dd630249d1827d8de5ddcbd2af62a54b79e322f68010",
+    "compiler_source_argument": "FaltingsRRActualVerticalResidueAudit.lean"
+  },
+  "audit_status": "printed_imported_declaration_audits_standard_only_no_own_endpoint_print",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_anyLine_Hq_finiteResidue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_anyLine_eulerDimension",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalFinitePrime_schemeResidueFinite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    }
+  ],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "original_module_path_source_compatible_no_joint_build",
+  "isolation_reason": null,
+  "imports": [
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentAnyLineResidue"
+  ],
+  "joint_final_RR_checked": false
+}

@@ -1,0 +1,12 @@
+FaltingsRROriginalQuotientComplexSectionsCheck.lean:34:8: warning: unused variable `Dσ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportComplexSections {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : LocallyRankOne N) :
+  let L := (Scheme.Modules.pullback E.ι).obj N;
+  let Lσ := (Scheme.Modules.pullback (arithmeticComplexSupportFirst C σ E)).obj L;
+  ℂ ⊗[𝓞 K] ↑Γ(L, ⊤) ≃ₗ[ℂ] ↑Γ(Lσ, ⊤)
+'_private.FaltingsRROriginalQuotientComplexSectionsCheck.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportComplexSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

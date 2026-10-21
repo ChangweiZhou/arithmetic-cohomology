@@ -1,0 +1,21 @@
+FaltingsOriginalImageNormDensity.lean:106:8: warning: automatically included section variable(s) unused in theorem `_private.FaltingsOriginalImageNormDensity.0.ArithCoh.Faltings.RiemannRochConstruction.originalPointFrame_ne_zero`:
+  [HasExt (Sheaf (Opens.grothendieckTopology ↥(Spec { carrier := ℂ, commRing := Complex.commRing })) AddCommGrpCat)]
+  [EnoughInjectives
+  (Sheaf (Opens.grothendieckTopology ↥(Spec { carrier := ℂ, commRing := Complex.commRing })) AddCommGrpCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [HasExt
+  (Sheaf (Opens.grothendieckTopology ↥(Spec { carrier := ℂ, commRing := Complex.commRing }))
+    AddCommGrpCat)] [EnoughInjectives
+  (Sheaf (Opens.grothendieckTopology ↥(Spec { carrier := ℂ, commRing := Complex.commRing }))
+    AddCommGrpCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ArithCoh.Faltings.RiemannRochConstruction.originalPointHaarTransition_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.originalPointHaarTransition_up_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.originalPointHaarTransition_log' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

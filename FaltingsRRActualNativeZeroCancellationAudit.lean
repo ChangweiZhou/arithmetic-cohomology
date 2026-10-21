@@ -1,0 +1,9 @@
+import RequestProject.TwistGeneration.NativeZeroIdealTensorCore
+import RequestProject.DRR.HorizontalIteration.TensorCancellation
+
+#print axioms ArithCoh.TwistGeneration.inverseLineToNativeZeroIdeal_inclusion
+#print axioms ArithCoh.TwistGeneration.inverseLineNativeZeroIdealIso
+#print axioms ArithCoh.TwistGeneration.nativeZeroIdeal_locallyRankOne
+#print axioms ArithCoh.TwistGeneration.lineNativeZeroIdealTensorIso
+#print axioms ArithCoh.DRR.HorizontalIteration.tensorCommLineIso
+#print axioms ArithCoh.DRR.HorizontalIteration.tensorAssocLineIso

@@ -1,0 +1,40 @@
+{
+  "module": "FaltingsRRAddedEquationCartierRowMap",
+  "source_sha256": "5470f538f407ae0e7ca354ac85bb12ab1043cce61ae1c34391399abe96fae42b",
+  "publication_path": "verification/faltings-rr-20261021/isolated/5470f538f407/FaltingsRRAddedEquationCartierRowMap.lean",
+  "source_bytes": 3381,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "a51155627084a72570cfce25560baec3889735895c71c3b11dd17bbfefac2944",
+    "original_log_sha256": "2afe8530939dda1772fc442546f38f36aa0fce5225c1a2ff23a9c2494a13ea64",
+    "portable_log": "verification/faltings-rr-20261021/logs/2afe8530939dda1772fc442546f38f36aa0fce5225c1a2ff23a9c2494a13ea64.log",
+    "portable_log_sha256": "2afe8530939dda1772fc442546f38f36aa0fce5225c1a2ff23a9c2494a13ea64",
+    "compiler_source_argument": "FaltingsRRAddedEquationCartierRowMap.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RRExtraEquation.cartierBoundaryRowMap",
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "line": 27
+    }
+  ],
+  "own_source_endpoint_audit_count": 1,
+  "provenance_notes": [],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": "Literal morphism of the original Cartier short exact row and the appended-equation resolution row.",
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: FaltingsRRAddedEquationProjection",
+  "imports": [
+    "FaltingsRRAddedEquationProjection",
+    "Lean.Util.CollectAxioms"
+  ],
+  "joint_final_RR_checked": false
+}

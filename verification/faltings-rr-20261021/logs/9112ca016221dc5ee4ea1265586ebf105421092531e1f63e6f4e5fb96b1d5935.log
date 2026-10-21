@@ -1,0 +1,17 @@
+RR tensor07: imported exact accepted adapter; before pure-tensor statement
+ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportComplexSections_tmul {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (z : ℂ) (x : ↑Γ((Scheme.Modules.pullback E.ι).obj N, ⊤)) :
+  (ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportComplexSections✝ C σ E N hN) (z ⊗ₜ[𝓞 K] x) =
+    (baseHom (arithmeticComplexSupportMap C σ E)) z •
+      have this :=
+        (ConcreteCategory.hom
+            (Scheme.Modules.Hom.app
+              ((Scheme.Modules.pullbackPushforwardAdjunction (arithmeticComplexSupportFirst C σ E)).unit.app
+                ((Scheme.Modules.pullback E.ι).obj N))
+              ⊤))
+          x;
+      this
+'_private.FaltingsRROriginalQuotientTensorNormalization07Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportComplexSections_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

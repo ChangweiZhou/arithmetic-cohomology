@@ -1,0 +1,6 @@
+import RequestProject.TwistGeneration.RegularIdealSubschemeFiniteCore
+import RequestProject.TwistGeneration.RegularSectionZeroSchemeCore
+
+#print axioms ArithCoh.TwistGeneration.affine_regular_quotient_isFiniteLength
+#print axioms ArithCoh.TwistGeneration.regularIdealSubscheme_toAffine_isFinite
+#print axioms ArithCoh.TwistGeneration.lineSection_exists_regular_nativeZeroScheme

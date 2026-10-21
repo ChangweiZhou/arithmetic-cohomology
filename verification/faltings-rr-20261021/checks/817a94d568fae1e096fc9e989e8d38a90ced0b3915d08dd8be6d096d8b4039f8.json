@@ -1,0 +1,68 @@
+{
+  "module": "FaltingsRRActualVerticalComplexUnit",
+  "source_sha256": "817a94d568fae1e096fc9e989e8d38a90ced0b3915d08dd8be6d096d8b4039f8",
+  "publication_path": "verification/faltings-rr-20261021/isolated/817a94d568fa/FaltingsRRActualVerticalComplexUnit.lean",
+  "source_bytes": 8807,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "e6311881201ce5f3cf70b97864c21384764684f325de6b8ee679c539d7a036a4",
+    "original_log_sha256": "929e8a628b65d72f843dc5c32aa81e65571d44f6759067ecf4c0ab2f85926dbf",
+    "portable_log": "verification/faltings-rr-20261021/logs/929e8a628b65d72f843dc5c32aa81e65571d44f6759067ecf4c0ab2f85926dbf.log",
+    "portable_log_sha256": "929e8a628b65d72f843dc5c32aa81e65571d44f6759067ecf4c0ab2f85926dbf",
+    "compiler_source_argument": "FaltingsRRActualVerticalComplexUnit.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsRRActualVerticalComplexUnit.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalComplexSupport_isEmpty",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsRRActualVerticalComplexUnit.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalIdealInclusion_restrict_isIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "_private.FaltingsRRActualVerticalComplexUnit.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalComplexUnitMap_isIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    },
+    {
+      "declaration": "_private.FaltingsRRActualVerticalComplexUnit.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalComplexUnitMap_mate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 10
+    }
+  ],
+  "own_source_endpoint_audit_count": 4,
+  "provenance_notes": [],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsRRActualSignedDivisorLines",
+  "imports": [
+    "FaltingsRRActualSignedDivisorLines",
+    "RequestProject.Archimedean.AlgebraicFibres",
+    "RequestProject.TwistGeneration.AffineLocalIsomorphismCore"
+  ],
+  "joint_final_RR_checked": false
+}

@@ -1,0 +1,57 @@
+{
+  "module": "FaltingsOriginalCoefficientComponentNaturality",
+  "source_sha256": "96694d883a81ad5919d4876b2b188537ebdc5ab0e03d8db87ca8a3660ec92956",
+  "publication_path": "FaltingsOriginalCoefficientComponentNaturality.lean",
+  "source_bytes": 1823,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "e0621a103849bf7c4a5afa9b670051696f55cbe9f1d02bd9f93f5bcbbdc29af0",
+    "original_log_sha256": "ddd232ee9cd373dae8422a0db0cdea35ab264e6d0e9f80a69095fdf019ddc897",
+    "portable_log": "verification/faltings-rr-20261021/logs/ddd232ee9cd373dae8422a0db0cdea35ab264e6d0e9f80a69095fdf019ddc897.log",
+    "portable_log_sha256": "ddd232ee9cd373dae8422a0db0cdea35ab264e6d0e9f80a69095fdf019ddc897",
+    "compiler_source_argument": "FaltingsOriginalCoefficientComponentNaturality.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsOriginalCoefficientComponentNaturality.0.ArithCoh.Faltings.RiemannRochConstruction.originalCoefficientRestrict_naturality",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "_private.FaltingsOriginalCoefficientComponentNaturality.0.ArithCoh.Faltings.RiemannRochConstruction.originalCoefficientPullbackComp_naturality",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    },
+    {
+      "declaration": "_private.FaltingsOriginalCoefficientComponentNaturality.0.ArithCoh.Faltings.RiemannRochConstruction.originalCoefficientPullbackCongr_naturality",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 10
+    }
+  ],
+  "own_source_endpoint_audit_count": 3,
+  "provenance_notes": [],
+  "scope": "Three separate literal naturality applications of the original restriction, pullback composition and pullback congruence transformations; no composite transformation or final coefficient square",
+  "limited_conclusion": null,
+  "composition_status": "original_module_path_source_compatible_no_joint_build",
+  "isolation_reason": null,
+  "imports": [
+    "FaltingsOriginalCoefficientHomRules"
+  ],
+  "joint_final_RR_checked": false
+}

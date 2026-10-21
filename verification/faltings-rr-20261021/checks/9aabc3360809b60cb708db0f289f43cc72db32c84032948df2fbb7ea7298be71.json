@@ -1,0 +1,45 @@
+{
+  "module": "FaltingsRROriginalQuotientComplexSectionsCheck",
+  "source_sha256": "9aabc3360809b60cb708db0f289f43cc72db32c84032948df2fbb7ea7298be71",
+  "publication_path": "verification/faltings-rr-20261021/isolated/9aabc3360809/FaltingsRROriginalQuotientComplexSectionsCheck.lean",
+  "source_bytes": 8053,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "3348af99b3e08693418b95e8dee48bd3cee4eb14c884218095b14f28699846de",
+    "original_log_sha256": "e9e5627f74f696df78749f6e1bce4aa2fa9b5ea552ce93af96070ca3672986a5",
+    "portable_log": "verification/faltings-rr-20261021/logs/e9e5627f74f696df78749f6e1bce4aa2fa9b5ea552ce93af96070ca3672986a5.log",
+    "portable_log_sha256": "e9e5627f74f696df78749f6e1bce4aa2fa9b5ea552ce93af96070ca3672986a5",
+    "compiler_source_argument": "FaltingsRROriginalQuotientComplexSectionsCheck.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsRROriginalQuotientComplexSectionsCheck.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportComplexSections",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 10
+    }
+  ],
+  "own_source_endpoint_audit_count": 1,
+  "provenance_notes": [],
+  "scope": "complete isolated source unit, checked against accepted import owners",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsRiemannRochBaseChange",
+  "imports": [
+    "FaltingsRROriginalQuotientDefinitions",
+    "FaltingsRiemannRochBaseChange",
+    "RequestProject.DRR.Divisor.RelativeCartierCore",
+    "RequestProject.DRR.Divisor.SupportedQuotientH1",
+    "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+    "RequestProject.Archimedean.OriginalPullbackUnitNaturality",
+    "RequestProject.TwistGeneration.KernelLinearSequencesCore"
+  ],
+  "joint_final_RR_checked": false
+}

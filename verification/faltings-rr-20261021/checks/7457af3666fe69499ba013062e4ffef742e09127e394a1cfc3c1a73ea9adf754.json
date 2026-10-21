@@ -1,0 +1,57 @@
+{
+  "module": "FaltingsRRActualNativeFiniteZeroDonorAudit",
+  "source_sha256": "7457af3666fe69499ba013062e4ffef742e09127e394a1cfc3c1a73ea9adf754",
+  "publication_path": "FaltingsRRActualNativeFiniteZeroDonorAudit.lean",
+  "source_bytes": 362,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "e92d58e011ce8f9870ae91a49d5320a3b82e75ecf1bbb27007711ec677ad3803",
+    "original_log_sha256": "80d9198b6f388908019667647bf634734d1c985271c986953ba7ffd1f18d9f78",
+    "portable_log": "verification/faltings-rr-20261021/logs/80d9198b6f388908019667647bf634734d1c985271c986953ba7ffd1f18d9f78.log",
+    "portable_log_sha256": "80d9198b6f388908019667647bf634734d1c985271c986953ba7ffd1f18d9f78",
+    "compiler_source_argument": "FaltingsRRActualNativeFiniteZeroDonorAudit.lean"
+  },
+  "audit_status": "printed_imported_declaration_audits_standard_only_no_own_endpoint_print",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_isIntegral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_twistedLine_locallyRankOne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_section_exists_finiteRegularZeroScheme",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    }
+  ],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "original_module_path_source_compatible_no_joint_build",
+  "isolation_reason": null,
+  "imports": [
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentFiniteZeroSchemes"
+  ],
+  "joint_final_RR_checked": false
+}

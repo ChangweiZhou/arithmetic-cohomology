@@ -1,0 +1,35 @@
+FaltingsRROriginalQuotientH0Construction07Check.lean:51:8: warning: unused variable `Dσ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+RR coefficient sections: statement elaborated
+RR coefficient sections: exact sheaf Iso argument accepted
+RR coefficient sections: exact evaluation Iso accepted
+FaltingsRROriginalQuotientH0Construction07Check.lean:177:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "RR coefficient sections: statement elaborated"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRROriginalQuotientH0Construction07Check.lean:193:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "RR coefficient sections: exact sheaf Iso argument accepted"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRROriginalQuotientH0Construction07Check.lean:201:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "RR coefficient sections: exact evaluation Iso accepted"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientH0 {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : LocallyRankOne N) :
+  ℂ ⊗[𝓞 K] HR (baseHom C.f) (restrictQuot E.ι N) 0 ≃ₗ[ℂ]
+    HR (baseHom (complexFibreMap C σ)) (restrictQuot (arithmeticComplexSupportInclusion C σ E) (complexLine C σ N)) 0
+'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientH0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

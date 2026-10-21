@@ -1,0 +1,58 @@
+{
+  "module": "FaltingsRRActualPositiveSectionDonorAudit",
+  "source_sha256": "b03fbe2da0e8408b66aff98b3370e7d41f5ad592035015c4a1f6169ff50f1f10",
+  "publication_path": "FaltingsRRActualPositiveSectionDonorAudit.lean",
+  "source_bytes": 338,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "e8f852c4e0df6b934890f0d70d41eb80d73bf2b0f5b526a0da9052704457e133",
+    "original_log_sha256": "e7b9cd8d56265b6d58087d5a1a8f031df4f6b057e32f29ca2e4e247d78fa8f31",
+    "portable_log": "verification/faltings-rr-20261021/logs/e7b9cd8d56265b6d58087d5a1a8f031df4f6b057e32f29ca2e4e247d78fa8f31.log",
+    "portable_log_sha256": "e7b9cd8d56265b6d58087d5a1a8f031df4f6b057e32f29ca2e4e247d78fa8f31",
+    "compiler_source_argument": "FaltingsRRActualPositiveSectionDonorAudit.lean"
+  },
+  "audit_status": "printed_imported_declaration_audits_standard_only_no_own_endpoint_print",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Geom.moduleChartTensorIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Geom.moduleChartUnitIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 2
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_common_nonzero_twisted_sections",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 3
+    }
+  ],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "original_module_path_source_compatible_no_joint_build",
+  "isolation_reason": null,
+  "imports": [
+    "RequestProject.TwistGeneration.ModuleChartTensorCore",
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveSections"
+  ],
+  "joint_final_RR_checked": false
+}

@@ -1,0 +1,14 @@
+FaltingsImageRowBaseChange.lean:96:8: warning: automatically included section variable(s) unused in theorem `ArithCoh.Faltings.RiemannRochConstruction.imageDensityRowSection_tmul`:
+  [FiniteDimensional ℂ A']
+  [FiniteDimensional ℂ B']
+  [FiniteDimensional ℂ C']
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℂ A'] [FiniteDimensional ℂ B'] [FiniteDimensional ℂ C'] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'ArithCoh.Faltings.RiemannRochConstruction.imageDensity_rowExterior_baseChange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.imageDensity_rowScalar_baseChange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

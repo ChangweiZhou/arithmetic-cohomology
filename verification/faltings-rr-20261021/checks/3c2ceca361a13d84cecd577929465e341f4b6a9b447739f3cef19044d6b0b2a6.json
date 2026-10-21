@@ -1,0 +1,50 @@
+{
+  "module": "FaltingsRRActualComplexFold",
+  "source_sha256": "3c2ceca361a13d84cecd577929465e341f4b6a9b447739f3cef19044d6b0b2a6",
+  "publication_path": "verification/faltings-rr-20261021/isolated/3c2ceca361a1/FaltingsRRActualComplexFold.lean",
+  "source_bytes": 3966,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "3dc98fdaef28a4d01dd4be4254c1776a441243457b268187559d0ec0a24358f8",
+    "original_log_sha256": "3e272415c0fe123ec79754989c7e519822a198f9e6b8f2287b7b0183095abece",
+    "portable_log": "verification/faltings-rr-20261021/logs/3e272415c0fe123ec79754989c7e519822a198f9e6b8f2287b7b0183095abece.log",
+    "portable_log_sha256": "3e272415c0fe123ec79754989c7e519822a198f9e6b8f2287b7b0183095abece",
+    "compiler_source_argument": "FaltingsRRActualComplexFold.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsRRActualComplexFold.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRFiniteSheafList_complexPullbackIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsRRActualComplexFold.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf_complexPullbackIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsRRActualSignedDivisorLines",
+  "imports": [
+    "FaltingsRRActualSignedDivisorLines",
+    "RequestProject.Archimedean.AlgebraicFibres",
+    "RequestProject.Archimedean.OriginalTensorPullbackNormalization"
+  ],
+  "joint_final_RR_checked": false
+}

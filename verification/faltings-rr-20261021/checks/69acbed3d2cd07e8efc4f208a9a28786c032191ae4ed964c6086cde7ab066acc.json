@@ -1,0 +1,45 @@
+{
+  "module": "FaltingsDirectFinalValueSpine",
+  "source_sha256": "69acbed3d2cd07e8efc4f208a9a28786c032191ae4ed964c6086cde7ab066acc",
+  "publication_path": "verification/faltings-rr-20261021/isolated/69acbed3d2cd/FaltingsDirectFinalValueSpine.lean",
+  "source_bytes": 3443,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "64a218807fc0a5b97be17aabda02cb04900ae68981543b6751c70d7564e8c9ad",
+    "original_log_sha256": "9b17662dc70b3f16e9226246ae44645fa2f3738db62bde575ba54ab59ee0a327",
+    "portable_log": "verification/faltings-rr-20261021/logs/9b17662dc70b3f16e9226246ae44645fa2f3738db62bde575ba54ab59ee0a327.log",
+    "portable_log_sha256": "9b17662dc70b3f16e9226246ae44645fa2f3738db62bde575ba54ab59ee0a327",
+    "compiler_source_argument": null
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsDirectFinalValueSpine.0.ArithCoh.Faltings.RiemannRochConstruction.originalDirectFinal_value_spine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    }
+  ],
+  "own_source_endpoint_audit_count": 1,
+  "provenance_notes": [
+    "Compiler command was not included in the original receipt; exact source hash and successful compiler exit are recorded.",
+    "Preserved runner hash verified: 0ed7a9f6c5de83daea4be8e2d2ecdd6940cc458e3b14bbdee18276e33c05a131; it invokes Lean on this whole source file."
+  ],
+  "scope": "Only exact original final HR-unit coercion transported under the three original outer maps, no full naturality replay",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsRiemannRochBaseChange",
+  "imports": [
+    "FaltingsDirectEquivLikeAlias",
+    "FaltingsRiemannRochBaseChange",
+    "RequestProject.ClosedImmersion.DerivedTransport",
+    "RequestProject.PNCohomology.CohomologyIsoCore"
+  ],
+  "joint_final_RR_checked": false
+}

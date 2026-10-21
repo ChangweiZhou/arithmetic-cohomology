@@ -1,0 +1,44 @@
+{
+  "module": "FaltingsRROriginalQuotientComplexUnitBoundaryCheck",
+  "source_sha256": "26525242c37c357a4f4683814e8b021322bbde3f3bd79dad02c7d4fca431c600",
+  "publication_path": "verification/faltings-rr-20261021/isolated/26525242c37c/FaltingsRROriginalQuotientComplexUnitBoundaryCheck.lean",
+  "source_bytes": 2496,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "0d74bffb0abb370e1c8d62cfaa3c3b950ec580068a6aa826d5b595a2b747d257",
+    "original_log_sha256": "b826316dc374e12639e350a667b36afca5c4e9f2a64be47f545b2804eb34915e",
+    "portable_log": "verification/faltings-rr-20261021/logs/b826316dc374e12639e350a667b36afca5c4e9f2a64be47f545b2804eb34915e.log",
+    "portable_log_sha256": "b826316dc374e12639e350a667b36afca5c4e9f2a64be47f545b2804eb34915e",
+    "compiler_source_argument": "FaltingsRROriginalQuotientComplexUnitBoundaryCheck.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsRROriginalQuotientComplexUnitBoundaryCheck.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplex_comp_unit_component",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 23
+    }
+  ],
+  "own_source_endpoint_audit_count": 1,
+  "provenance_notes": [],
+  "scope": "complete isolated source unit, checked against accepted import owners",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsRiemannRochBaseChange",
+  "imports": [
+    "FaltingsRROriginalQuotientDefinitions",
+    "FaltingsRiemannRochBaseChange",
+    "RequestProject.DRR.Divisor.RelativeCartierCore",
+    "RequestProject.DRR.Divisor.SupportedQuotientH1",
+    "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+    "RequestProject.Archimedean.OriginalPullbackUnitNaturality"
+  ],
+  "joint_final_RR_checked": false
+}
