@@ -1,0 +1,122 @@
+{
+  "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentNonzeroAffineIdeal",
+  "source_sha256": "f23fecabac41e5cd13ea8dcba7be793a015d93c0348f8df5f8a02491b0916fdb",
+  "publication_path": "verification/faltings-rr-20261021/isolated/f23fecabac41/RequestProject/Faltings/Calculus/OriginalVerticalComponentNonzeroAffineIdeal.lean",
+  "source_bytes": 2562,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      3,
+      "/- Private bounded import/prefix compatibility cut of exact revision 868295142f2171d99ca747acc42b32e15d655e9b. Existing declaration bodies are unchanged. SOURCE ONLY until a source-bound receipt records acceptance. -/"
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "dc5b502006483466edf2c3c71cb67cd95994b5b1c0d29c59a1148be52cc66c40",
+    "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable_log": "verification/faltings-rr-20261021/isolated/f23fecabac41/compiler.log",
+    "portable_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_source_argument": "RequestProject/Faltings/Calculus/OriginalVerticalComponentNonzeroAffineIdeal.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentLineFrameEquation"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/f23fecabac41/RequestProject/Faltings/Calculus/OriginalVerticalComponentNonzeroAffineIdeal.lean",
+  "historical_CHECK_sha256": "70734af35f004748377d1de6de4ab431520186ab93d581259f6d415f7eae6b5d",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/f23fecabac41/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 2.0577528760186397,
+    "receipt_sha256": "8c670e4a9975ce9e634adb02ac3c4be0df00b69293999ed7560f4a49c343f2ca",
+    "job_sha256": "c906dc67804e75113d42577b78aeb7c4a27bb7707d6d8f781715c3433856a60c",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/f23fecabac41/fresh-compiler.log",
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/Faltings/Calculus/OriginalVerticalComponentNonzeroAffineIdeal.lean"
+    ],
+    "cwd": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/source",
+    "environment_sha256": "e30431e1ee0f6945c743b7ef0b0d9b4a7955a1ba7cbb402151a41fabb047d525",
+    "context_provenance": {
+      "runner": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/run_one.py",
+      "runner_sha256": "eb25de6c9c23ed696bd7d79a2716721c2166d6055e2f6d3eab56dc4e0e58ca1e",
+      "environment_file": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/compile-environment.json",
+      "environment_file_sha256": "b66cd46217907dd6196b6a86b5cf190cd43810bbf210346e2c69ebf0e53a6c6d",
+      "binding_file": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/OVERLAY_BINDING.json",
+      "binding_sha256": "e3ec6567ebe469a74edb2d6d11956bcdc22cc64e07dbf0c496973c44b433ad25",
+      "explanation": "Exact original run_one environment input; no overlay builder or runner is invoked. Current direct owners verified below."
+    },
+    "direct_imports": [
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentLineFrameEquation",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentLineFrameEquation.olean",
+        "sha256": "86e82e7f83e918a8832107d1b7050a9367332e5ef1c0a4fe96b42ff247b65ed2",
+        "owner_evidence": {
+          "kind": "source_receipt_output",
+          "receipt_sha256": "5293cdc55cfd16be027da7ed4e19bdda6080aa489b83fee5ea3bd4926c8f8377"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentLineFrameEquation.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentLineFrameEquation.olean.private",
+            "sha256": "b9452556b89cb6b6629ce93683eadd32a5ad895044077995db15154d607fdbc1"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentLineFrameEquation.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentLineFrameEquation.olean.server",
+            "sha256": "047de55cb50c1bc8052a70bc43fdbf5c1251af566cc0459709b091b4d07b9586"
+          }
+        ],
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentLineFrameEquation.olean"
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "recorded_unchanged_accepted_dependency_prefix",
+    "declaration_counts": {
+      "theorem": 1
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

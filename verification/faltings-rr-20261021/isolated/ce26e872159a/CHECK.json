@@ -1,0 +1,178 @@
+{
+  "module": "FaltingsRRInverseIdealArrow",
+  "source_sha256": "ce26e872159a829889a70378e4fd00475cd83ab27155a57c4c1547fa388f556d",
+  "publication_path": "verification/faltings-rr-20261021/isolated/ce26e872159a/FaltingsRRInverseIdealArrow.lean",
+  "source_bytes": 10320,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      6,
+      "/-! Private endpoint fragment. SOURCE ONLY / UNCOMPILED."
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "55e939ef78504cf4f15be2c19457199cdd305d8f9df5ef0362ebe789701ed338",
+    "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable_log": "verification/faltings-rr-20261021/isolated/ce26e872159a/compiler.log",
+    "portable_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_source_argument": "FaltingsRRInverseIdealArrow.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": "Original local inverse-ideal contraction equals the arithmeticSerreTargetMap arrow on actual sections. Superseded duplicate prefix retained only as a separate checked owner.",
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: RequestProject.SerreLambda.ArithmeticSerreTargetNaturality",
+  "imports": [
+    "RequestProject.SerreLambda.ArithmeticSerreTargetNaturality",
+    "RequestProject.SerreLambda.SheafTensorSectionCore",
+    "RequestProject.DRR.Divisor.TwistTensorSectionNormalization",
+    "RequestProject.Reuse.AnthropicModuleFrames"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/ce26e872159a/FaltingsRRInverseIdealArrow.lean",
+  "historical_CHECK_sha256": "680cac43a22dbedca6e37d6014c545d60f5ae3bbac584429f5a0221a5ffd7af6",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/ce26e872159a/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 6.570406474987976,
+    "receipt_sha256": "e18f46b433daeb0cd4c39dd0f7d23d390f8c508f140794d20a66d2fd6ee8196b",
+    "job_sha256": "f7df4d76d629f997ddcef9d267f825656ed7efe20d6b0db70cf2b1bf3d68938a",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/ce26e872159a/fresh-compiler.log",
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "FaltingsRRInverseIdealArrow.lean"
+    ],
+    "cwd": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/source",
+    "environment_sha256": "e30431e1ee0f6945c743b7ef0b0d9b4a7955a1ba7cbb402151a41fabb047d525",
+    "context_provenance": {
+      "kind": "NEW_CURRENT_OWNER_CONTEXT",
+      "environment_file": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/compile-environment.json",
+      "environment_file_sha256": "b66cd46217907dd6196b6a86b5cf190cd43810bbf210346e2c69ebf0e53a6c6d",
+      "existing_original_runner": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/run_one.py",
+      "existing_original_runner_sha256": "eb25de6c9c23ed696bd7d79a2716721c2166d6055e2f6d3eab56dc4e0e58ca1e",
+      "historical_owner_hashes_recovered": false,
+      "basis": "Unchanged existing environment file. Current selected direct owners are freshly pinned below. Missing historical owner hashes are not filled by inference."
+    },
+    "direct_imports": [
+      {
+        "module": "RequestProject.SerreLambda.ArithmeticSerreTargetNaturality",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/ArithmeticSerreTargetNaturality.olean",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/ArithmeticSerreTargetNaturality.olean",
+        "sha256": "1d13423596b32e349ed651dba0e302e81042a3de125ff3d0428b3260d36b1b96",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/ArithmeticSerreTargetNaturality.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/ArithmeticSerreTargetNaturality.olean.private",
+            "sha256": "162ee6dfa611577322a12431a43c4c1fe5892b45590472e57a8cb7b0f7afc1da"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/ArithmeticSerreTargetNaturality.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/ArithmeticSerreTargetNaturality.olean.server",
+            "sha256": "881b20e9c20a2f4f756315225b07114a944792ad3c1b7c7a5747ba8ac64a0b84"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "RequestProject.SerreLambda.SheafTensorSectionCore",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/SheafTensorSectionCore.olean",
+        "resolved_owner": "<checked-workspace>/ambient-factor/build/RequestProject/SerreLambda/SheafTensorSectionCore.olean",
+        "sha256": "dc439964a58d66ec1953503f11fbb0d28d569ec469de3bf2350462fcae456395",
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/SheafTensorSectionCore.olean.private",
+            "resolved_owner": "<checked-workspace>/ambient-factor/build/RequestProject/SerreLambda/SheafTensorSectionCore.olean.private",
+            "sha256": "04d26f0ab3e41f49bf248a29129a6b89ea3f1e2b066bdf35848665bc8ab6e9b2"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/SerreLambda/SheafTensorSectionCore.olean.server",
+            "resolved_owner": "<checked-workspace>/ambient-factor/build/RequestProject/SerreLambda/SheafTensorSectionCore.olean.server",
+            "sha256": "4d62c0fb012c3595bfe8bf79f147216985b9bee43c8563b4a6579b19bb57bc36"
+          }
+        ],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": true,
+          "prior_missing_hash_classification": "no_preserved_accepted_owner_hash"
+        }
+      },
+      {
+        "module": "RequestProject.DRR.Divisor.TwistTensorSectionNormalization",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/TwistTensorSectionNormalization.olean",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/TwistTensorSectionNormalization.olean",
+        "sha256": "3f6de848be96ce2ad6fd69c3db1936decee3bcdd26b68ce3b2b7ecbfa9642473",
+        "companions": [],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": false,
+          "prior_missing_hash_classification": null
+        }
+      },
+      {
+        "module": "RequestProject.Reuse.AnthropicModuleFrames",
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Reuse/AnthropicModuleFrames.olean",
+        "resolved_owner": "<shared-workspace>/vasiu-resume-20261017T2348/compat-imports/.lake/build/lib/lean/RequestProject/Reuse/AnthropicModuleFrames.olean",
+        "sha256": "55a65202b21166145f450b8aef940c04140f3cd2c462da26a62ce4f23e7afe2e",
+        "companions": [],
+        "owner_evidence": {
+          "kind": "CURRENT_EXISTING_OWNER_PIN_ONLY",
+          "historical_success_in_this_exact_context_claimed": false,
+          "historical_hash_missing": true,
+          "prior_missing_hash_classification": "no_preserved_accepted_owner_hash"
+        }
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "proved_application_or_application_cut_not_certified_as_unchanged_donor",
+    "declaration_counts": {
+      "theorem": 5,
+      "def": 4
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

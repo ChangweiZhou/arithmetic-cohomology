@@ -1,0 +1,171 @@
+{
+  "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentActualCycleDegree",
+  "source_sha256": "b86c234a831ea581427e4baeca2351c17f11b8cc10974ac58172a01f39ff601d",
+  "publication_path": "verification/faltings-rr-20261021/isolated/b86c234a831e/RequestProject/Faltings/Calculus/OriginalVerticalComponentActualCycleDegree.lean",
+  "source_bytes": 5781,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      3,
+      "/- Private source-only exact degree-application cut. Not compiled. -/"
+    ],
+    [
+      39,
+      "SOURCE ONLY: no Lean/Lake/kernel/CI receipt."
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "288f08af1562c9e25f3b7f8cd46f3bd0e9cbee362be5781304c227077f271070",
+    "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable_log": "verification/faltings-rr-20261021/isolated/b86c234a831e/compiler.log",
+    "portable_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_source_argument": "RequestProject/Faltings/Calculus/OriginalVerticalComponentActualCycleDegree.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentActualAffineCycle",
+    "RequestProject.Faltings.Calculus.OriginalFiniteFieldSemilocalLineDegree",
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentResidueFactorization"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/b86c234a831e/RequestProject/Faltings/Calculus/OriginalVerticalComponentActualCycleDegree.lean",
+  "historical_CHECK_sha256": "1e9bdda6d4bd7d453e92e9c60ba1a2af86c332785b576153760f9c8678fc5431",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/b86c234a831e/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 3.246586982975714,
+    "receipt_sha256": "a997390ba4fe753c9825327c0e1f416dd39e2df778af4b1ee20f2a30614732a1",
+    "job_sha256": "3f3e9e480740cb66c7078429d7d8f97cbd0963ee5cebf5bfcad501d4a9c34be0",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/b86c234a831e/fresh-compiler.log",
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/Faltings/Calculus/OriginalVerticalComponentActualCycleDegree.lean"
+    ],
+    "cwd": "<temporary-check>/faltings-actual-degree-cut-20261021/source-cycle03",
+    "environment_sha256": "b45c19c71ffa5ac8b102e6acfc9a733d3aaeac4aece17cabbdd797821d310d8f",
+    "context_provenance": {
+      "original_manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/cycle-degree-fourth-manifest.json",
+      "original_manifest_sha256": "889bb8d549ef1080692fa83ac822c89e40720698c8725ec27f5e409905439cc6",
+      "original_runner": "<checked-workspace>/rr-actual-construction01/signed-decomposition/check_degree_residue_cut.py",
+      "original_runner_sha256": "7c7af0668652e1d26ab93c6e7d259c5c1738da224749e97cc9a47b4b5bd1cf49",
+      "explanation": "Exact source appears in preserved prior manifest; original runner sets LEAN_PATH to complete_view. This uses the existing view without merge or artifact writes."
+    },
+    "direct_imports": [
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentActualAffineCycle",
+        "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentActualAffineCycle.olean",
+        "sha256": "8ecdfff77bcae6c7abfd6e487b809168b41ea27f6c987e499695813a00219aee",
+        "owner_evidence": {
+          "kind": "source_receipt_output",
+          "receipt_sha256": "12478a0cecc8df1bb41ce5a2cfd69f0071fd1226793222de501886cd63566167"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentActualAffineCycle.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentActualAffineCycle.olean.private",
+            "sha256": "97dc52a138dcc5f7e587ff91291f29de981f4ecba2a5d99968624b245707cf69"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentActualAffineCycle.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentActualAffineCycle.olean.server",
+            "sha256": "cc431d49c1240a32b52afe44cb755327e24743985405237534a5d4685cdd151f"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentActualAffineCycle.olean"
+      },
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalFiniteFieldSemilocalLineDegree",
+        "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFiniteFieldSemilocalLineDegree.olean",
+        "sha256": "1cdb80c90472eba895ba1e115c33a43aeb7089f0c4e056a1ef13d7b78c3043ee",
+        "owner_evidence": {
+          "kind": "source_receipt_output",
+          "receipt_sha256": "bb468b2990d8bc6b0e59d71b1b8c2dda1adca2153d7dac8579e244d5bc722d2d"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFiniteFieldSemilocalLineDegree.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFiniteFieldSemilocalLineDegree.olean.private",
+            "sha256": "40a42b57b184fa91d289f79a84bf0a8b5807a408ec16b524a267bac4136977a9"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFiniteFieldSemilocalLineDegree.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFiniteFieldSemilocalLineDegree.olean.server",
+            "sha256": "ad4836c6cbd6921605ef56623234760a88dfec4fe8ac43e9372bf4f5262ec083"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFiniteFieldSemilocalLineDegree.olean"
+      },
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentResidueFactorization",
+        "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentResidueFactorization.olean",
+        "sha256": "2469a3299a5efa378f828cddf9c933a2be07ed46e0a152978a39e7824240c225",
+        "owner_evidence": {
+          "kind": "source_receipt_output",
+          "receipt_sha256": "a25cf82981260b03402058bf5269595345fd3f1351cc5542065e5a155db7a872"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentResidueFactorization.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentResidueFactorization.olean.private",
+            "sha256": "bf2341e76c2371a9ac0cb46ace3b3b43cfa649331ddac13d4c6be7fb92913378"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentResidueFactorization.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentResidueFactorization.olean.server",
+            "sha256": "68b6e7776ca9060600f139f5d3cca7683da18a79331232aa53b06a99286506b1"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentResidueFactorization.olean"
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "proved_application_or_application_cut_not_certified_as_unchanged_donor",
+    "declaration_counts": {
+      "def": 1,
+      "theorem": 1
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}
