@@ -1,23 +1,60 @@
-Local critical-path continuation — checked tempered infrastructure, 2026-10-20.
+CURRENT COMPONENT EVIDENCE — 2026-10-21
 
-LocalTemperedRationalPoint: full continuous Gal(Omega/K) action on the actual
-rational-point TempObj fibre over a complete DVR. Valuation preservation is
-proved by unique extension; the original tempered-to-etale square is proved.
-Five named axiom audits: propext, Classical.choice, Quot.sound only.
+This reconciliation checks saved records against current source and log SHA-256;
+it does not run Lean or certify the whole current import closure. The following
+seven tempered result modules and one companion audit have matching successful
+records. Their printed audits contain only propext, Classical.choice, Quot.sound:
 
-LocalTemperedCoverPath: actual CoveringCode endpoint fibre equivalence,
-homotopy invariance and naturality for every original cover morphism along
-one specified continuous model path. Eleven audits, standard axioms only.
+  LocalTemperedRationalPoint          5 named audits
+  LocalTemperedCoverPath              0 (companion audit below)
+  LocalTemperedCoverPathAudit        11
+  LocalTemperedLevelLength            8
+  LocalTemperedLevelRigidity         10
+  LocalTemperedOrbifoldTransport      6
+  LocalTemperedDistinctValuations     1
+  LocalTemperedLevelPositivity        3
+  Tempered subtotal                 44
 
-LocalTemperedLevelLength: cross-endpoint refinement monotonicity and finite
-length/height-corrected sets on actual W-model levels, using proved pinned
-harmonic and two-component geometry. Eight audits, standard axioms only.
+Additional current matching local components:
+  ValuationConjugacy                  3 (ordinary valuation theory)
+  LocalAllLogCompletionResidue        5
+  LocalAllLogCompletionNorm          12
+  Total: 11 components, 64 named prints. session.json's older count of 13 for
+  CompletionNorm is superseded by the matching log's actual count of 12.
 
-These 24 declarations do not construct coherent endpoint transport across
-all levels, prove DecompositionLift, supply the full native ArithmeticProjection,
-or close Gate A or Stage 1. Source-specific adapters and all-log/q-binding
-drafts remain pending separate checks in this ongoing continuation.
+The distinct-valuations and positivity source headers predate their successful
+checks. Their exact source bytes are preserved; those stale draft labels do not
+invalidate the subsequently matching saved checks.
 
-Evidence: workers/shifts-she/LocalTemperedRationalPoint-check.json;
-path-primitive-checks.json and level-length-checks.json in this directory.
-No full/default Lake build was run. Dependency pins were not changed.
+FOUR CHANGED CURRENT SOURCES WITHOUT A PASSING CURRENT CHECK
+LocalTemperedCompatibleExtension, LocalAllLogCompletionIntegers,
+LocalTemperedLevelArcBound, and LocalTemperedLevelSurjectivity have saved failed
+checks for earlier source hashes. Their current hashes differ: current versions
+are UNVERIFIED, not proved failures and not accepted results.
+
+Other unrecorded tempered drafts: LocalTemperedAnchorInvariance, EndpointClass,
+EndpointCompactness, EndpointDomination, LevelG1, LevelNonempty, NativePoint,
+PathSection, PointComparison, and PointSection (all with LocalTempered prefix).
+The local_work inventory in verification/aristotle-sync-20261021/merge-validation.json
+also identifies the unchecked completion/source-binding drafts. No cleanup
+change promotes any of these drafts.
+
+MATHEMATICAL LIMITS
+RationalPoint uses an algebraic extension of a complete DVR base, not the generic
+function-field closure. CoverPath transports along a supplied path on one model.
+LevelLength provides bounded finite sets, not tower-wide nonemptiness.
+LevelRigidity gives representative independence, not compatible-family existence.
+OrbifoldTransport requires a supplied scheme path. DistinctValuations proves
+nonuniqueness, not failure of CompositumStable for the pinned valuation.
+LevelPositivity gives a nontrivial special fibre, not coherent endpoint paths.
+
+ValuationConjugacy and the separately supplied DecompositionValuation theorem
+show DecompositionLift iff CompositumStable, with either sufficient for one
+arithmetic-projection construction. They do not show either condition necessary
+for surjectivity or impossible. Coherent actual-fibre transport, the native
+comparison, and the remaining joint source witness are open. Stage 1,
+Corollary 3.12, and unconditional ABC remain incomplete.
+
+Record sources: path-primitive-checks.json, level-length-checks.json,
+bridge-component-checks.json, aristotle-conjugacy-check.json, and
+../workers/shifts-she/LocalTemperedRationalPoint-check.json.

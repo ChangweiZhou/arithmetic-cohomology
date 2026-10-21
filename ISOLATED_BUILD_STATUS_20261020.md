@@ -1,5 +1,9 @@
 # Isolated build status — 2026-10-20
 
+Historical session report, retained for provenance. Its statements about unbuilt
+packages and session scope are not a current combined-tree build inventory. See
+ARISTOTLE_SUMMARY.md for the latest reconciled status.
+
 Per the request, no full build was run. Only isolated builds of small, self-contained slices.
 
 ## Built (no errors, no warnings)
