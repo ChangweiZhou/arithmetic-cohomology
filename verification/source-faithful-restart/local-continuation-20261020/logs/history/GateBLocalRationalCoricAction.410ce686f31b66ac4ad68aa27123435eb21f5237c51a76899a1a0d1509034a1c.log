@@ -1,0 +1,41 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBLocalRationalCoricAction.lean:50:62: error(lean.unknownIdentifier): Unknown identifier `c`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBLocalRationalCoricAction.lean:53:59: error(lean.unknownIdentifier): Unknown identifier `c`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBLocalRationalCoricAction.lean:59:73: error(lean.unknownIdentifier): Unknown identifier `c`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBLocalRationalCoricAction.lean:66:71: error: Application type mismatch: The argument
+  c
+has type
+  CoarseCoordinate h27 D S
+but is expected to have type
+  FinitePlace (WholeField D)
+in the application
+  completedCoreValue_fixed h27 D S c
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBLocalRationalCoricAction.lean:63:62: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBLocalRationalCoricAction.lean:74:8: error(lean.unknownIdentifier): Unknown identifier `localKappa_fixed`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBLocalRationalCoricAction.lean:100:77: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+S : CoreDescent h27 D
+c : CoarseCoordinate h27 D S
+w : FinitePlace (WholeField D)
+x y z : CoricRoots h27 D S c
+h : coricProduct h27 D S c x y z
+⊢ (sourceClosureValue h27 D S w) ↑z = ↑(coricLocalization h27 D S c w z)
+'Iut.SourceFaithful.GateBLocalRationalCoricAction.completedCoreValue_fixed' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBLocalRationalCoricAction.localInfinity_galois' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBLocalRationalCoricAction.coricLocalization_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBLocalRationalCoricAction.coricLocalization_product' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

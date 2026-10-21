@@ -81,3 +81,31 @@ actual Laurent sections (including forward/backward original maps), then
 glue the literal local divisor equations. Generic coordinate-map draft
 GateAFormalDivisorChartMaps remains unverified after kernel timeout; no
 consumer may treat it as an accepted input.
+
+A2 SECTION-COMPARISON CHECKPOINT (post-push 0524348e)
+Accepted exact-source certificates now include original completed-localization
+x/y coordinates; original formal global-section map; inverse-section restriction,
+pullback and composition; full original forward polynomial map; genuine inversion
+backward polynomial map; original adjacent inversion glue equation; actual empty
+nonadjacent node intersections. No budget increase or replacement source is used.
+The original forward SECTION consumer is still unaccepted pending generic
+composition/coordinate factoring; backward SECTION consumer is being checked.
+The global vertical divisor section has a .lean.draft construction and all-pair
+case proof reducing to original adjacent section compatibility; no global tau
+section is claimed before that missing proof and whole-module acceptance.
+
+EXACT SECTION ROLES
+EtTh s1 is the cusp-zero section used in RN's graded algebra; tau_N is the
+separate vertical DN divisor section on doubled L_N. The constructed quadratic
+line/section is on the latter side. Never substitute its local equations for s1.
+Vertical parameter factors may have empty invertibility opens in FORMAL Spf;
+analytic generic-fiber/source identification is a separate required boundary.
+
+FORWARD SECTION ACCEPTANCE
+GateAFormalForwardSection.forward_restriction and its exact original-source
+specialization GateAOriginalForwardSection.original_forward_restriction now
+pass (4.6s generic; 27.37s actual; std3). The latter explicitly supplies the
+already constructed original rootChart_open proof. Its proposition is the
+literal forward Laurent section on the SAME original composite image, equal
+to restriction of the original node polynomial section. No global tau or
+canonical all-N L_N/source identification is inferred from this one-sided edge.

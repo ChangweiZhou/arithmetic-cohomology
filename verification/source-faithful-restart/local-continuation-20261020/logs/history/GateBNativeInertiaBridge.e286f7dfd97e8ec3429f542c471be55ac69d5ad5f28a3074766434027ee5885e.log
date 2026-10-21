@@ -1,0 +1,53 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNativeInertiaBridge.lean:30:11: error: typeclass instance problem is stuck
+  Membership (Genuine.Gal X.E) ?m.73
+
+Note: Lean will not try to resolve this typeclass instance problem because the second type argument to `Membership` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNativeInertiaBridge.lean:36:54: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression
+  mem_fixedField_iff ?m.119
+of type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNativeInertiaBridge.lean:26:51: error: unsolved goals
+k : Type u
+inst✝¹ : Field k
+inst✝ : CharZero k
+X : Orbicurve k
+σ : ↥(Genuine.Hgp X.E X.level X.M X.pm)
+a : (Genuine.realize X.E X.level X.M X.pm).A
+τ : Gal(Genuine.Ω X.E/↥(K₀ k (Genuine.xG X.E))) := (Genuine.galEquiv X.E) ↑σ
+ht : τ ∈ Genuine.fullSub X.E X.level X.M X.pm
+hx : (realizeValue X) a ∈ fixedField (Genuine.fullSub X.E X.level X.M X.pm)
+⊢ ↑σ ((realizeValue X) a) = (realizeValue X) a
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBNativeInertiaBridge.lean:89:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑↑b
+in the target expression
+  (coordRingVal z) b ∈ W
+
+k : Type u
+inst✝² : Field k
+inst✝¹ : CharZero k
+X : Orbicurve k
+z : Genuine.Ω X.E
+ht : Transcendental k z
+L : IntermediateField (↥(K₀ k z)) (Genuine.Ω X.E)
+inst✝ : FiniteDimensional ↥(K₀ k z) ↥L
+ψ : (Genuine.realize X.E X.level X.M X.pm).A ≃ₐ[k] ↥(coordRing k z L)
+hψ : ∀ (a : (Genuine.realize X.E X.level X.M X.pm).A), ↑↑(ψ a) = (realizeValue X) a
+W : ValuationSubring (Genuine.Ω X.E)
+hW : IsCentered k (Genuine.xG X.E) W
+b : ↥(coordRing k z L) := (ringMap z ⋯) ((coordRingBotEquiv ht) Polynomial.X)
+hb : (coordRingVal z) b = z
+hv : ↑↑b = (realizeValue X) (ψ.symm b)
+⊢ (coordRingVal z) b ∈ W
+'Iut.SourceFaithful.GateBNativeInertiaBridge.realizeValue_fixed' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBNativeInertiaBridge.marked_field_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBNativeInertiaBridge.marked_parameter_mem_valuation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

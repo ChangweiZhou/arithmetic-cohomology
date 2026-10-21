@@ -1,0 +1,27 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBOriginalInertia.lean:93:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Genuine.SgenC ?E ?ℓ ?M
+in the target expression
+  σ ∈ Gens
+
+h27 : CanLift27
+D : ThetaData h27
+S : CoreDescent h27 D
+w : FinitePlace (WholeField D)
+H : Subgroup (Genuine.Gal (localCurve h27 D w).E) :=
+  Genuine.Hgp (localCurve h27 D w).E (localCurve h27 D w).level (localCurve h27 D w).M (localCurve h27 D w).pm
+Gens : Set (Genuine.Gal (localCurve h27 D w).E) :=
+  Genuine.SgenC (localCurve h27 D w).E (localCurve h27 D w).level (localCurve h27 D w).M
+this : CompactSpace ↥H :=
+  GaloisPi1.compactSpace_of_isClosed H
+    (Genuine.isClosed_Hgp (localCurve h27 D w).E (localCurve h27 D w).level (localCurve h27 D w).M
+      (localCurve h27 D w).pm)
+σ : Genuine.Gal (localCurve h27 D w).E
+hσ : σ ∈ Gens
+⊢ σ ∈ ↑H
+'Iut.SourceFaithful.GateBOriginalInertia.inertiaGenerator_fixes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBOriginalInertia.original_coreLocalization' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

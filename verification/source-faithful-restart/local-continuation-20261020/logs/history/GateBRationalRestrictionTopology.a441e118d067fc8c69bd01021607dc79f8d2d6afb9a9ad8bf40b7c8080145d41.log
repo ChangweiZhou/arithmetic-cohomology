@@ -1,0 +1,40 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBRationalRestrictionTopology.lean:40:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?σ ∈ IntermediateField.fixingSubgroup ?K
+in the target expression
+  r σ ∈ ↑L.fixingSubgroup
+
+case refine_2
+F : Type u
+G : Type v
+K : Type w
+Ω : Type z
+inst✝⁶ : Field F
+inst✝⁵ : Field G
+inst✝⁴ : Field K
+inst✝³ : Field Ω
+inst✝² : Algebra F G
+inst✝¹ : Algebra K Ω
+inst✝ : Algebra.IsAlgebraic K Ω
+i : G →+* Ω
+r : Gal(Ω/K) →* Gal(G/F)
+hv : ∀ (σ : Gal(Ω/K)) (x : G), i ((r σ) x) = σ (i x)
+this✝ : Algebra.IsIntegral K Ω := ⋯
+N : Set Gal(G/F)
+L : IntermediateField F G
+hL : FiniteDimensional F ↥L
+hN : ↑L.fixingSubgroup ⊆ N
+this : FiniteDimensional F ↥L := hL
+b : Module.Basis (Fin (Module.finrank F ↥L)) F ↥L := ⋯
+U : Set Gal(Ω/K) := ⋯
+hU : IsOpen U
+σ : Gal(Ω/K)
+hσ : σ ∈ U
+⊢ r σ ∈ ↑L.fixingSubgroup
+'Iut.SourceFaithful.GateBRationalRestrictionTopology.rationalRestriction_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBRationalRestrictionTopology.kappaSolLocalization_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

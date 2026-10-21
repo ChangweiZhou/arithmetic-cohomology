@@ -43,53 +43,74 @@ B4 Apply that strip at actual lattice vertices, retaining common original
 horizontal family and genuine partial vertical domains. Derive U2/U3/U4.
 Only this full application closes Gate B.
 
-Checked B1 implementation boundary
-- LocalGateBCoreRestriction constructs full native prequotient core action
-  on every actual cover/fiber coordinate, and proves continuity, using the
-  constructed sourceFunctionValue/sourceClosureValue rather than old T/J inputs.
-- GateBCoreLocalization proves exact quotient-descent criterion:
-  HasCoreLocalization iff original local inertia fixes EVERY actual global
-  core-cover fiber value. The group/topological descent is constructed;
-  the geometric inertia statement is NOT an accepted hypothesis or proof.
-- GateBGlobalNormalization applies existing AffOrbicurve.exists_integral_param
-  to literal S.core.A. No duplicate normalization foundation is retained.
-  Native local xG is NOT presumed to descend to an Fmod coordinate.
-- GateBLocalNormalization constructs the completion-tensor/core-base-change/
-  generic-closure embedding, computes it as sourceFunctionValue on EVERY core
-  coordinate, and proves global normalization parameter transcendental over
-  the actual completion in the SAME original source closure.
-- GateBMarkedNormalization adapts the existing normality proof to a GIVEN
-  actual embedding, preserving every value rather than an isomorphism class.
-- GateBOriginalCoreNormalization applies this to literal global S.core.A.
-- GateBOriginalCoverNormalization applies it to EVERY actual Cover and EVERY
-  original Fiber point: injective coordinate map, compatible finite normalized
-  extension, exact original base map and all original coordinate values.
-All named accepted audits in these modules use only propext, Classical.choice
-and Quot.sound. These are geometric adapters; they do not close Gate B1.
+B1 CLOSED — checked original ordinary core localization
+GateBOriginalInertia.original_coreLocalization now CONSTRUCTS
+  HasCoreLocalization h27 D S w
+from only the original h27 / ThetaData D / CoreDescent S and actual place w.
+This is a continuous PiEtale(ORIGINAL underlined local curve) -> actual
+CorePi1(descended global core), agreeing on EVERY prequotient element with the
+constructed original rational restriction/core action. No inertia-fixedness,
+independent cover, source-field equality, arbitrary local base-change witness,
+or separately supplied commuting Galois square remains an input.
+Both named final audits (inertiaGenerator_fixes, original_coreLocalization)
+passed with ONLY propext, Classical.choice and Quot.sound.
 
-Next exact B1 geometric application
-The exact completed-tensor field/compositum equality is checked in
-GateBCompletedCoreCompositum; GateBJointCoreNormalization now constructs BOTH
-marked global/completed normalizations on the SAME source parameter, preserving
-all values, and DERIVES the completed field equals that constants compositum.
-Both joint-normalization audits passed with std3 only. GateBCoreMultiplicityTransport now
-constructs the FULL actual multiplicity split: generic contraction -> local
-stabilizer 1; nongeneric -> SAME closed global point and EXACT stabilizer.
-GateBNormalizedCoreMultiplicity now DERIVES both branches on the marked
-normalized core ring maps (normalized_stabilizers), std3 only.
-GateBNormalizedCoverEtale transports the ORIGINAL cover etale equation through
-the SAME marked normalized coordinate square, std3 only.
-GateBCompletedCoverEtale applies existing AffOrbicurve.etale_bc (Lefschetz.lean)
-to construct the completed cover multiplicity (generic contraction -> 1) and FULL
-ramification/stabilizer equation, std3 only. GateBOriginalCompletedCoverEtale
-constructs this for EVERY ORIGINAL Cover X and Fiber point t, preserving EVERY
-marked value and base square; no independently matched cover is input.
-The actual original local-source pullback and inertia fixedness remain next.
-Use original local-curve-to-hemi-core cover and existing pullback_ofSubfield
-to obtain genuine ordinary finite-etale local covers. Their values are fixed
-by original local inertia; feed this into the checked quotient criterion.
-A mere ring base change, existential unmarked normalization or independently
-chosen localization/fiber square does not supply this application.
+Exact checked geometric chain
+- LocalGateBCoreRestriction constructs full native prequotient core action on
+  EVERY actual Cover/Fiber/coordinate and its continuity from the SAME source
+  function/closure values; GateBCoreLocalization constructs quotient descent.
+- Actual original global/completed marked normalizations share one source
+  parameter and field/compositum identity (GateBJointCoreNormalization).
+- Generic contraction gives stabilizer ONE; nongeneric contraction retains
+  the SAME exact global stabilizer (GateBCoreMultiplicityTransport and
+  GateBNormalizedCoreMultiplicity). No use of unconstrained mult(bottom).
+- Original cover etale equations are transported through SAME marked rings
+  and preserved by existing etale_bc on literal constants composita
+  (GateBNormalizedCoverEtale, GateBCompletedCoverEtale,
+   GateBOriginalCompletedCoverEtale).
+- The ORIGINAL local source cover is realized by its actual isogeny, levels,
+  subgroups and flags. Its coordinate square is proved in the SAME closure;
+  its marked normalization and normality over the completed parameter are
+  constructed (GateBOriginalLocalCover/Values/Normalization/NormalClosure).
+  Its scheme flag/stabilizers are DERIVED from its existing cover to X_K
+  (GateBOriginalLocalScheme).
+- EVERY original X,t has the literal marked compositum pullback with both
+  coordinate markings and all values retained; all pullback stabilizers are
+  derived ONE (GateBOriginalMarkedPullback, GateBMarkedSchemePullback).
+- Ordinary inertia fixes that scheme pullback; ORIGINAL native Hgp and all
+  native valuation centers are related to the SAME marked source and parameter
+  by proved statements (GateBSchemeInertia, GateBNativeInertiaBridge,
+  GateBNativeMarkedInertia). Continuous closed-kernel descent then gives B1
+  (GateBQuotientKernel, GateBOriginalInertia).
+All accepted evidence is recorded by exact source/dependency hashes and logs
+in local-continuation-20261020/source-assembly-checks.json. Passing builds are
+not blanket rerun. This closes B1 ONLY, not the entire Gate B.
+
+B2 CHECKED — original rational/coric localization diagram
+GateBOriginalCoricDiagram.original_coric_diagram now assembles the actual
+continuous full native rational Galois -> global kappa-sol arrow, its action
+square into the INDEPENDENT local coric pseudo-monoid, original source partial
+products, every positive root choice/divisibility and ALL native torsion roots.
+The local predicate uses arbitrary local coefficients, actual number-field
+support, the cusp, and EVERY actual strict critical point; it is NOT defined as
+the global image. Every localized value uses the SAME sourceClosureValue.
+GateBFullKappaSolLocalization also retains all solvable constants and all
+kappa-solvable function values, with the exact roots/solvable-constants kernel.
+GateBRationalRestrictionTopology proves continuity by finite target bases and
+native algebraic stabilizers, not by treating the local completion as algebraic
+over the global field. GateBLocalCoricRoots proves nonzero values, all-root
+saturation, divisibility, torsion containment and partial-product equivariance.
+All final named audits passed with ONLY propext, Classical.choice, Quot.sound.
+This is relative to ONE exact earlier same-core c input documented below. It
+makes no ordinary-inertia factorization of arbitrary ramified coric radicals,
+no identification of global corics with ALL local corics, and no factorization
+of the entire local action through the global kappa-sol quotient.
+
+Next exact gate work
+B3: construct the full original source strip and representative-level transfer,
+retaining cover-category/Galois transport BEFORE residual native Ism data.
+Existing UnitStripIso is only one full component; it is NOT the whole Lambda.
+B4 remains the actual all-log lattice application and partial vertical diagram.
 
 Keep ordinary and rational quotients distinct
 CorePi1 is the actual finite-etale/root-stack cover group. Rational/kappa-sol
@@ -103,3 +124,12 @@ Prove the correct representative-level source -> modeled-region transfer
 before applying nativeGlobal/hull bounds. Do not define the full family as the
 bounded native profile. Missing source typing/application is not itself an
 established mathematical gap or a counterexample to IUT.
+
+B2 upstream geometry policy (root coordination, 2026-10-21):
+c : CoarseCoordinate h27 D S is the exact earlier IUT I Remark 3.1.7 coarse-line
+coordinate result on the SAME original descended core S, retained as ONE joint
+source choice. It is an allowed earlier geometric input, not a Gate B output.
+No claim is made that arbitrary CoreDescent records universally possess such a
+coordinate, and B1 finite normalization is not used as a replacement for it.
+Local coric preservation, Galois equivariance and source partial-product
+compatibility must still be DERIVED, not added to this input.

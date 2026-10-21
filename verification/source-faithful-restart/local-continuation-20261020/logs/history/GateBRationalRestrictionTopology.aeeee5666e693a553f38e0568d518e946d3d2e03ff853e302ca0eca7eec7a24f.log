@@ -1,0 +1,35 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBRationalRestrictionTopology.lean:30:11: error(lean.unknownIdentifier): Unknown constant `FiniteDimensional.finBasis`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBRationalRestrictionTopology.lean:22:56: error: unsolved goals
+F : Type u
+G : Type v
+K : Type w
+Ω : Type z
+inst✝⁶ : Field F
+inst✝⁵ : Field G
+inst✝⁴ : Field K
+inst✝³ : Field Ω
+inst✝² : Algebra F G
+inst✝¹ : Algebra K Ω
+inst✝ : Algebra.IsAlgebraic K Ω
+i : G →+* Ω
+r : Gal(Ω/K) →* Gal(G/F)
+hv : ∀ (σ : Gal(Ω/K)) (x : G), i ((r σ) x) = σ (i x)
+this✝ : Algebra.IsIntegral K Ω := Algebra.IsAlgebraic.isIntegral
+N : Set Gal(G/F)
+L : IntermediateField F G
+hL : FiniteDimensional F ↥L
+hN : ↑L.fixingSubgroup ⊆ N
+this : FiniteDimensional F ↥L := hL
+⊢ ⇑r ⁻¹' N ∈ 𝓝 1
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBRationalRestrictionTopology.lean:58:56: error(lean.invalidField): Invalid field `toRingHom`: The environment does not contain `RingHom.toRingHom`, so it is not possible to project the field `toRingHom` from an expression
+  sourceClosureValue h27 D S w
+of type
+  Closure h27 D S →+* FunctionClosure h27 D w
+'Iut.SourceFaithful.GateBRationalRestrictionTopology.rationalRestriction_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBRationalRestrictionTopology.kappaSolLocalization_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

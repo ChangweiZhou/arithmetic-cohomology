@@ -1,0 +1,26 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBOriginalKappaSolLocalization.lean:75:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑?x = 1
+in the target expression
+  (kappaQuotient h27 D S c) (rationalRestriction h27 D S w σ) = 1 ↔
+    (∀ (x : CoricRoots h27 D S c), ↑σ ((sourceClosureValue h27 D S w) ↑x) = (sourceClosureValue h27 D S w) ↑x) ∧
+      ∀ (a : ↥(solvableConstants h27 D S)), ↑σ ((sourceClosureValue h27 D S w) ↑a) = (sourceClosureValue h27 D S w) ↑a
+
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+S : CoreDescent h27 D
+c : CoarseCoordinate h27 D S
+w : FinitePlace (WholeField D)
+σ : ↥(CurveGalois h27 D w)
+⊢ (kappaQuotient h27 D S c) (rationalRestriction h27 D S w σ) = 1 ↔
+    (∀ (x : CoricRoots h27 D S c), ↑σ ((sourceClosureValue h27 D S w) ↑x) = (sourceClosureValue h27 D S w) ↑x) ∧
+      ∀ (a : ↥(solvableConstants h27 D S)), ↑σ ((sourceClosureValue h27 D S w) ↑a) = (sourceClosureValue h27 D S w) ↑a
+'Iut.SourceFaithful.GateBOriginalKappaSolLocalization.coric_action_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBOriginalKappaSolLocalization.kappa_function_action_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBOriginalKappaSolLocalization.nativeKappaSol_kernel_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -13,7 +13,7 @@ COMMON=SFR/'local-continuation-20261020';sys.path.insert(0,str(COMMON))
 import check as c
 VENDOR=HERE/'vendor/inversion-chain';OUT=HERE/'.gate-a-formal-build'
 RECORD=HERE/'gate-a-formal-checks.json'
-OWN={'GateANodePolynomialForward','GateAOpenSectionPullback','GateAFormalChartSections','GateAOriginalNodeRestriction','GateACompletionTransport','GateAFormalDivisorChartMaps','GateAFormalOverlapAdic','GateAFormalTripleIntersection','GateATripleStatementProbe','GateAFormalChartImageRelations','GateAChartImageProbe','GateAImportProbe','GateAFormalOverlapGeometry','GateAOpenImage','ActualOriginalTateChain','ActualQuadraticThetaDivisor','LocalSourceBindingFormalThetaDomain',
+OWN={'GateAOriginalOverlapRestriction','GateAEqualOpenSectionMaps','GateADirectOverlapRestriction','GateAFormalForwardSection','GateAFormalBackwardSections','GateAFormalSectionCoordinates','GateAOriginalNeighborMap','GateAOriginalForwardSection','GateACompositeSectionRestriction','GateAOpenImmersionComposition','GateANonadjacentNodes','GateANodePolynomialBackward','GateAOriginalPolynomialForward','GateANodePolynomialForward','GateAOpenSectionPullback','GateAFormalChartSections','GateAOriginalNodeRestriction','GateACompletionTransport','GateAFormalDivisorChartMaps','GateAFormalOverlapAdic','GateAFormalTripleIntersection','GateATripleStatementProbe','GateAFormalChartImageRelations','GateAChartImageProbe','GateAImportProbe','GateAFormalOverlapGeometry','GateAOpenImage','ActualOriginalTateChain','ActualQuadraticThetaDivisor','LocalSourceBindingFormalThetaDomain',
  'LocalSourceBindingFormalOverlapUnits','GateAThetaLine'}
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():

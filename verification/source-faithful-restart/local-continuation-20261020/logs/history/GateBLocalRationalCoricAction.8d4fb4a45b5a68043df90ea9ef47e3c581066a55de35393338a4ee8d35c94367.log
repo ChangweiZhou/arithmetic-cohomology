@@ -1,0 +1,27 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBLocalRationalCoricAction.lean:47:45: error: unexpected token 'include'; expected 'lemma'
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBLocalRationalCoricAction.lean:56:4: error: Type mismatch
+  sourceFunctionValue_fixed_all h27 D S w σ ?m.123
+has type
+  σ ((sourceFunctionValue h27 D S w) ?m.123) = (sourceFunctionValue h27 D S w) ?m.123
+but is expected to have type
+  σ ((sourceFunctionValue h27 D S w) ((algebraMap S.core.A (CoreFunctions h27 D S)) ((AlgEquiv.symm c) X))) = φ X
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/GateBLocalRationalCoricAction.lean:61:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  τ (φ ((chart h27 D S c w) a)) = φ ((chart h27 D S c w) a)
+but is expected to have type
+  σ ((completedCoreValue h27 D S w) a) = (completedCoreValue h27 D S w) a
+'Iut.SourceFaithful.GateBLocalRationalCoricAction.completedCoreValue_fixed' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBLocalRationalCoricAction.localInfinity_galois' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBLocalRationalCoricAction.coricLocalization_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateBLocalRationalCoricAction.coricLocalization_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
