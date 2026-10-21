@@ -1,0 +1,76 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedLevelRigidity.lean:93:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.LocalTemperedLevelRigidity.actualArrow_source`:
+  [Subsingleton A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Subsingleton A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedLevelRigidity.lean:106:2: error: Tactic `apply` failed: could not unify the conclusion of `cross_rigidity V₀ hV₀ V₁ hV₁ (Pres.nonempty p.mem).some
+  (actualArrow V₀ hV₀ f) m p.g`
+  Φ₁.map (actualArrow V₀ hV₀ f) = Φ₁.map m
+with the goal
+  endpointMap V₀ hV₀ V₁ hV₁ f = ⇑(ConcreteCategory.hom (Φ₁.map m))
+
+Note: The full type of `cross_rigidity V₀ hV₀ V₁ hV₁ (Pres.nonempty p.mem).some (actualArrow V₀ hV₀ f) m p.g` is
+  (ConcreteCategory.hom (Φ₀.map (actualArrow V₀ hV₀ f))) p.g = (ConcreteCategory.hom (Φ₀.map m)) p.g →
+    Φ₁.map (actualArrow V₀ hV₀ f) = Φ₁.map m
+
+K : Type u
+inst✝¹³ : Field K
+O : ValuationSubring K
+R : Type u
+inst✝¹² : CommRing R
+inst✝¹¹ : Algebra K R
+A : Type u
+inst✝¹⁰ : Group A
+inst✝⁹ : MulSemiringAction A R
+inst✝⁸ : Subsingleton A
+Ω₀ Ω₁ : Type u
+inst✝⁷ : Field Ω₀
+inst✝⁶ : Field Ω₁
+inst✝⁵ : Algebra K Ω₀
+inst✝⁴ : Algebra R Ω₀
+inst✝³ : IsScalarTower K R Ω₀
+inst✝² : Algebra K Ω₁
+inst✝¹ : Algebra R Ω₁
+inst✝ : IsScalarTower K R Ω₁
+V₀ : ValuationSubring Ω₀
+hV₀ : V₀.comap (algebraMap K Ω₀) = O
+V₁ : ValuationSubring Ω₁
+hV₁ : V₁.comap (algebraMap K Ω₁) = O
+x : R
+p q : PtGal Φ₀ W₀
+f : p ⟶ q
+m : p.G ⟶ q.G
+hm : ⇑(ConcreteCategory.hom (Φ₀.map m)) = ↑f
+⊢ endpointMap V₀ hV₀ V₁ hV₁ f = ⇑(ConcreteCategory.hom (Φ₁.map m))
+'Iut.SourceFaithful.LocalTemperedLevelRigidity.universal_cross_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelRigidity.cross_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelRigidity.actualArrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelRigidity.actualArrow_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelRigidity.endpointMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelRigidity.endpointMap_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelRigidity.endpointMap_id' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelRigidity.endpointMap_comp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelRigidity.endpointFunctor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelRigidity.endpointFunctor_map_ptHom' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

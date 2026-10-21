@@ -1,0 +1,207 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:48:19: error: typeclass instance problem is stuck
+  IsScalarTower K ?m.115 Ω₁
+
+Note: Lean will not try to resolve this typeclass instance problem because the second, fourth, and fifth type arguments to `IsScalarTower` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:54:12: error(lean.unknownIdentifier): Unknown identifier `hgamma`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:53:68: error: unsolved goals
+K : Type u
+inst✝⁹ : Field K
+O : ValuationSubring K
+R : Type u
+inst✝⁸ : CommRing R
+inst✝⁷ : Algebra K R
+A : Type u
+inst✝⁶ : Group A
+inst✝⁵ : MulSemiringAction A R
+inst✝⁴ : Subsingleton A
+Ω₀ : Type u
+inst✝³ : Field Ω₀
+inst✝² : Algebra K Ω₀
+inst✝¹ : Algebra R Ω₀
+inst✝ : IsScalarTower K R Ω₀
+V₀ : ValuationSubring Ω₀
+hV₀ : V₀.comap (algebraMap K Ω₀) = O
+x : R
+p q : PtGal Φ₀ W₀
+m : p.G ⟶ q.G
+hm : (ConcreteCategory.hom (Φ₀.map m)) p.g = q.g
+⊢ sorry
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:59:4: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:68:33: error(lean.unknownIdentifier): Unknown identifier `hdom`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:67:52: error: unsolved goals
+K : Type u
+inst✝¹³ : Field K
+O : ValuationSubring K
+R : Type u
+inst✝¹² : CommRing R
+inst✝¹¹ : Algebra K R
+A : Type u
+inst✝¹⁰ : Group A
+inst✝⁹ : MulSemiringAction A R
+inst✝⁸ : Subsingleton A
+Ω₀ Ω₁ : Type u
+inst✝⁷ : Field Ω₀
+inst✝⁶ : Field Ω₁
+inst✝⁵ : Algebra K Ω₀
+inst✝⁴ : Algebra R Ω₀
+inst✝³ : IsScalarTower K R Ω₀
+inst✝² : Algebra K Ω₁
+inst✝¹ : Algebra R Ω₁
+inst✝ : IsScalarTower K R Ω₁
+V₀ : ValuationSubring Ω₀
+hV₀ : V₀.comap (algebraMap K Ω₀) = O
+V₁ : ValuationSubring Ω₁
+hV₁ : V₁.comap (algebraMap K Ω₁) = O
+x : R
+X : TempObj O R A
+p q : PtGal Φ₀ W₀
+f : p.G ⟶ X
+f' : q.G ⟶ X
+h : (ConcreteCategory.hom (Φ₀.map f)) p.g = (ConcreteCategory.hom (Φ₀.map f')) q.g
+r : PtGal Φ₀ (galClassW O R A ?m.411 (Level.IsW ?m.414))
+b : r.G ⟶ p.G
+b' : r.G ⟶ q.G
+hb : (ConcreteCategory.hom (Φ₀.map b)) r.g = p.g
+hb' : (ConcreteCategory.hom (Φ₀.map b')) r.g = q.g
+⊢ (ConcreteCategory.hom (Φ₁.map f)) sorry = (ConcreteCategory.hom (Φ₁.map f')) sorry
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:82:27: error(lean.unknownIdentifier): Unknown identifier `hdom`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:82:32: error(lean.unknownIdentifier): Unknown identifier `gamma`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:82:38: error(lean.unknownIdentifier): Unknown identifier `hgamma`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:89:30: error(lean.unknownIdentifier): Unknown identifier `hdom`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:89:35: error(lean.unknownIdentifier): Unknown identifier `gamma`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:89:41: error(lean.unknownIdentifier): Unknown identifier `hgamma`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:88:58: error: unsolved goals
+K : Type u
+inst✝¹³ : Field K
+O : ValuationSubring K
+R : Type u
+inst✝¹² : CommRing R
+inst✝¹¹ : Algebra K R
+A : Type u
+inst✝¹⁰ : Group A
+inst✝⁹ : MulSemiringAction A R
+inst✝⁸ : Subsingleton A
+Ω₀ Ω₁ : Type u
+inst✝⁷ : Field Ω₀
+inst✝⁶ : Field Ω₁
+inst✝⁵ : Algebra K Ω₀
+inst✝⁴ : Algebra R Ω₀
+inst✝³ : IsScalarTower K R Ω₀
+inst✝² : Algebra K Ω₁
+inst✝¹ : Algebra R Ω₁
+inst✝ : IsScalarTower K R Ω₁
+V₀ : ValuationSubring Ω₀
+hV₀ : V₀.comap (algebraMap K Ω₀) = O
+V₁ : ValuationSubring Ω₁
+hV₁ : V₁.comap (algebraMap K Ω₁) = O
+X Y : TempObj O R A
+m : X ⟶ Y
+z : Φ₀.obj X
+⊢ sorry = (ConcreteCategory.hom (Φ₁.map m)) sorry
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:95:4: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:99:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:98:4: warning: 'ext z' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:99:4: warning: 'exact extend_naturality V₀ hV₀ V₁ hV₁ hdom gamma hgamma m z' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:103:5: error: Function expected at
+  transformation V₀ hV₀ V₁ hV₁
+but this term has type
+  tempFibre O ?m.148 ?m.151 V₀ hV₀ ⟶ tempFibre O ?m.148 ?m.151 V₁ hV₁
+
+Note: Expected a function because this term is being applied to the argument
+  hdom
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:105:20: error(lean.unknownIdentifier): Unknown identifier `V₁`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:105:23: error(lean.unknownIdentifier): Unknown identifier `hV₁`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:105:27: error(lean.unknownIdentifier): Unknown identifier `hdom`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:103:78: error: unsolved goals
+K : Type u
+inst✝⁹ : Field K
+O : ValuationSubring K
+R : Type u
+inst✝⁸ : CommRing R
+inst✝⁷ : Algebra K R
+A : Type u
+inst✝⁶ : Group A
+inst✝⁵ : MulSemiringAction A R
+inst✝⁴ : Subsingleton A
+Ω₀ : Type u
+inst✝³ : Field Ω₀
+inst✝² : Algebra K Ω₀
+inst✝¹ : Algebra R Ω₀
+inst✝ : IsScalarTower K R Ω₀
+V₀ : ValuationSubring Ω₀
+hV₀ : V₀.comap (algebraMap K Ω₀) = O
+x : R
+gamma : PtGal sorry sorry → sorry
+p : PtGal Φ₀ W₀
+⊢ sorry = gamma sorry
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:114:33: error(lean.unknownIdentifier): Unknown identifier `hdom`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:115:16: error(lean.unknownIdentifier): Unknown identifier `V₀`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:115:19: error(lean.unknownIdentifier): Unknown identifier `hV₀`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:115:23: error(lean.unknownIdentifier): Unknown identifier `V₁`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:115:26: error(lean.unknownIdentifier): Unknown identifier `hV₁`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:115:30: error(lean.unknownIdentifier): Unknown identifier `hdom`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:115:35: error(lean.unknownIdentifier): Unknown identifier `gamma`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:115:41: error(lean.unknownIdentifier): Unknown identifier `hgamma`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:112:62: error: unsolved goals
+K : Type u
+inst✝⁵ : Field K
+O : ValuationSubring K
+R : Type u
+inst✝⁴ : CommRing R
+inst✝³ : Algebra K R
+A : Type u
+inst✝² : Group A
+inst✝¹ : MulSemiringAction A R
+inst✝ : Subsingleton A
+X : TempObj O R A
+z z' : ?m.140 X
+hz : sorry z = sorry z'
+r : PtGal ?m.151 ?m.152
+f f' : r.G ⟶ X
+hf : (ConcreteCategory.hom (CategoryTheory.Functor.map ?m.151 f)) r.g = sorry
+hf' : (ConcreteCategory.hom (CategoryTheory.Functor.map ?m.151 f')) r.g = sorry
+⊢ z = z'
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:132:15: error: typeclass instance problem is stuck
+  IsScalarTower K ?m.145 Ω₁
+
+Note: Lean will not try to resolve this typeclass instance problem because the second, fourth, and fifth type arguments to `IsScalarTower` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.CompatibleEndpointFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:145:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.LocalTemperedCompatibleExtension.compatible_actual`
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.extend' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.map_eq_map' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.extend_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.extend_naturality' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.transformation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:151:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.LocalTemperedCompatibleExtension.transformation_point`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:152:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.LocalTemperedCompatibleExtension.extend_injective`
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.TargetDominating' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:154:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.LocalTemperedCompatibleExtension.extend_surjective_of_target_domination`

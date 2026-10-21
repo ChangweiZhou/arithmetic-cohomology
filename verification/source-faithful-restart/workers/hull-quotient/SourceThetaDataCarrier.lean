@@ -1,5 +1,4 @@
 import Iut.Cor312.ThetaData.Basic
-import Iut.Anabelian.CanLift
 
 /-!
 # The theta data indexed by the carried `[CanLift]` Proposition 2.7 witness

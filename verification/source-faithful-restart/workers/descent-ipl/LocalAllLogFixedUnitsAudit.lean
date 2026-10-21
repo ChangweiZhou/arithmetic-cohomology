@@ -1,0 +1,21 @@
+import LocalAllLogFixedUnits
+
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.physicalEquiv
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.physicalEquiv_norm
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.physicalEquiv_equivariant
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.unitEquiv
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.unitEquiv_equivariant
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.unitEquiv_continuous
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.unitEquiv_inverse_continuous
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.fixedUnitEquiv
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.fixedUnitEquiv_continuous
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.fixedUnitEquiv_inverse_continuous
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.fixedMuEquiv
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.fixedMuEquiv_continuous
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.fixedMuEquiv_inverse_continuous
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.fixedPullback
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.fixedMuPullback
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.mapped_conjugation
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.fixedPullback_square
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.fixedMuPullback_square
+#print axioms Iut.SourceFaithful.LocalAllLogFixedUnits.orbitPullback_square

@@ -1,0 +1,16 @@
+import ActualOriginalThetaConstructedMarkedPath
+import ActualOriginalThetaDecompositionValuation
+
+/-! Axiom audit for the 2026-10-21 Gate A pass (no new declarations). -/
+
+#print axioms Iut.SourceFaithful.ActualOriginalThetaConstructedMarkedPath.exists_constructed_marked_path
+#print axioms Iut.SourceFaithful.ActualOriginalThetaConstructedMarkedPath.restriction_surjective_of_bad
+#print axioms Iut.SourceFaithful.ActualOriginalThetaTemperedDecomposition.arithmetic_surjective_of_decompositionLift
+#print axioms Iut.SourceFaithful.ActualOriginalThetaTemperedDecomposition.arithmeticProjection_of_decompositionLift
+#print axioms Iut.SourceFaithful.ValuationConjugacy.isIntegral_aeval_divX_iterate
+#print axioms Iut.SourceFaithful.ValuationConjugacy.le_of_center
+#print axioms Iut.SourceFaithful.ValuationConjugacy.exists_algEquiv_mem_iff
+#print axioms Iut.SourceFaithful.ValuationConjugacy.exists_fixing_comp_mem_iff
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDecompositionValuation.decompositionLift_iff
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDecompositionValuation.arithmetic_surjective_of_compositumStable
+#print axioms Iut.SourceFaithful.ActualOriginalThetaDecompositionValuation.arithmeticProjection_of_compositumStable

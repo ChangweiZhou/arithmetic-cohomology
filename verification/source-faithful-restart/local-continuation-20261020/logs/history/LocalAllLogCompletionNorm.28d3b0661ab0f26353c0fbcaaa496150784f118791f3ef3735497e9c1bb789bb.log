@@ -1,0 +1,202 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:30:27: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:33:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:33:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:41:19: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:47:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:47:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:48:26: error(lean.unknownIdentifier): Unknown identifier `norm_le_norm_iff`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:47:74: error: unsolved goals
+p : ℕ
+hp : Fact (Nat.Prime p)
+k : Type u_1
+inst✝⁴ : Field k
+inst✝³ : Valued k (WithZero (Multiplicative ℤ))
+inst✝² : Valued.v.RankOne
+inst✝¹ : Algebra ℚ_[p] k
+inst✝ : FiniteDimensional ℚ_[p] k
+hball : ∀ (x : k), sorry ≤ 1 ↔ (nrm p k) x ≤ 1
+x y : k
+⊢ ¬sorry ≤ sorry ↔ ¬(nrm p k) y ≤ (nrm p k) x
+
+p : ℕ
+hp : Fact (Nat.Prime p)
+k : Type u_1
+inst✝⁴ : Field k
+inst✝³ : Valued k (WithZero (Multiplicative ℤ))
+inst✝² : Valued.v.RankOne
+inst✝¹ : Algebra ℚ_[p] k
+inst✝ : FiniteDimensional ℚ_[p] k
+hball : ∀ (x : k), sorry ≤ 1 ↔ (nrm p k) x ≤ 1
+⊢ (x y : k) → LinearOrder (?m.62 x y)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:50:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:51:10: error(lean.unknownIdentifier): Unknown identifier `norm_lt_norm_iff`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:50:62: error: unsolved goals
+p : ℕ
+hp : Fact (Nat.Prime p)
+k : Type u_1
+inst✝⁴ : Field k
+inst✝³ : Valued k (WithZero (Multiplicative ℤ))
+inst✝² : Valued.v.RankOne
+inst✝¹ : Algebra ℚ_[p] k
+inst✝ : FiniteDimensional ℚ_[p] k
+hball : ∀ (x : k), sorry ≤ 1 ↔ (nrm p k) x ≤ 1
+x : k
+⊢ sorry < 1 ↔ (nrm p k) x < 1
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:63:60: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:64:28: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:66:39: error: Application type mismatch: The argument
+  hc
+has type
+  @Continuous ℚ_[p] k PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (@UniformSpace.toTopologicalSpace k inst✝³.toUniformSpace) ⇑(algebraMap ℚ_[p] k)
+but is expected to have type
+  @Continuous ?m.105 ?m.89 ?m.106 (@UniformSpace.toTopologicalSpace ?m.89 PseudoMetricSpace.toUniformSpace) ?m.94
+in the application
+  Continuous.comp continuous_norm hc
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:80:65: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:93:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:94:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:80:76: error: unsolved goals
+p : ℕ
+hp : Fact (Nat.Prime p)
+k : Type u_1
+inst✝⁴ : Field k
+inst✝³ : Valued k (WithZero (Multiplicative ℤ))
+inst✝² : Valued.v.RankOne
+inst✝¹ : Algebra ℚ_[p] k
+inst✝ : FiniteDimensional ℚ_[p] k
+hc : Continuous ⇑(algebraMap ℚ_[p] k)
+x : k
+f : Polynomial ℚ_[p] := minpoly ℚ_[p] x
+hx : ∀ (n : ℕ), ‖f.coeff n‖ ≤ 1
+hf : f.Monic
+hroot : (Polynomial.aeval x) f = 0
+hx1 : 1 < sorry
+hdeg : 0 < f.natDegree
+key : x ^ f.natDegree = -∑ i ∈ Finset.range f.natDegree, (algebraMap ℚ_[p] k) (f.coeff i) * x ^ i
+⊢ False
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:108:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:113:42: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:114:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SeminormedAddGroup k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:114:51: error: Application type mismatch: The argument
+  ht
+has type
+  Filter.Tendsto (⇑(algebraMap ℚ_[p] k) ∘ fun n => ↑p ^ n) Filter.atTop
+    (@nhds k (@UniformSpace.toTopologicalSpace k inst✝³.toUniformSpace) 0)
+but is expected to have type
+  Filter.Tendsto ?m.135 ?m.137 (@nhds k (@UniformSpace.toTopologicalSpace k PseudoMetricSpace.toUniformSpace) 0)
+in the application
+  Filter.Tendsto.comp (Continuous.tendsto continuous_norm 0) ht
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:119:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:124:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:139:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm k
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:141:25: error: Application type mismatch: The argument
+  Nat.cast_ne_zero.mpr (Nat.Prime.ne_zero Fact.out)
+has type
+  ↑p ≠ @OfNat.ofNat ?m.308 0 (@Zero.toOfNat0 ?m.308 AddMonoidWithOne.toAddMonoid.toAddZeroClass.toZero)
+but is expected to have type
+  ?m.305 ≠ @OfNat.ofNat ?m.303 0 (@Zero.toOfNat0 ?m.303 SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.toZero)
+in the application
+  norm_pos_iff.mpr (Nat.cast_ne_zero.mpr (Nat.Prime.ne_zero Fact.out))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:155:8: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:161:2: warning: 'exact hball_of_continuous (continuous_padicEmb hw)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:193:26: error(lean.unknownIdentifier): Unknown identifier `ResidueField.mapEquiv`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:199:6: error(lean.unknownIdentifier): Unknown identifier `q_eq_pow_f`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:198:50: error: unsolved goals
+p : ℕ
+hp : Fact (Nat.Prime p)
+K : Type u_1
+inst✝² : Field K
+inst✝¹ : Algebra ℚ_[p] K
+inst✝ : FiniteDimensional ℚ_[p] K
+⊢ q p K = p ^ f p ℚ_[p] K
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:204:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.LocalAllLogCompletionNorm.norm_le_norm_iff`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionNorm.lean:205:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.LocalAllLogCompletionNorm.norm_lt_norm_iff`
+'Iut.SourceFaithful.LocalAllLogCompletionNorm.norm_lt_one_iff'' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalAllLogCompletionNorm.norm_algebraMap_le_one' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalAllLogCompletionNorm.norm_le_one_of_nrm_le_one' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalAllLogCompletionNorm.norm_p_lt_one_of_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalAllLogCompletionNorm.hball_of_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalAllLogCompletionNorm.hball_completionAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalAllLogCompletionNorm.nrm_Qp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.LocalAllLogCompletionNorm.v_p_Qp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.LocalAllLogCompletionNorm.v_natCast_p_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.LocalAllLogCompletionNorm.q_Qp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.LocalAllLogCompletionNorm.q_eq_p_pow_f' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

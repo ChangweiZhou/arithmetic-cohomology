@@ -6,6 +6,7 @@ Authors: LANA Project
 import Iut.Cor312.ThetaData.AndreLocal
 import Iut.Cor312.ThetaData.BadPlaceNorm
 import Iut.Cor312.ThetaData.Basic
+import TemperedFundamentalGroups.Andre.TateRestrictIUT
 
 /-!
 # Theorem B for the Tate curves of the Θ-data

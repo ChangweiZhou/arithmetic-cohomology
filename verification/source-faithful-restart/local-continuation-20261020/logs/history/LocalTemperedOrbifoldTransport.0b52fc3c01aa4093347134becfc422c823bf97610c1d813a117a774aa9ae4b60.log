@@ -1,0 +1,34 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedOrbifoldTransport.lean:46:38: error(lean.unknownIdentifier): Unknown identifier `whiskerLeft`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedOrbifoldTransport.lean:55:81: error: Type mismatch
+  rfl
+has type
+  ?m.213 = ?m.213
+but is expected to have type
+  (ConcreteCategory.hom ((transportTransformation V₀ hV₀ V₁ hV₁ eta).app X)) z =
+    (bcFibreEquiv (OrbGal.μ₁ A A₁) V₁ hV₁ X)
+      ((ConcreteCategory.hom (eta.app (baseChange (OrbGal.μ₁ A A₁) X)))
+        ((bcFibreEquiv (OrbGal.μ₁ A A₁) V₀ hV₀ X).symm z))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedOrbifoldTransport.lean:51:8: error: Not a definitional equality: the left-hand side
+  (ConcreteCategory.hom ((transportTransformation V₀ hV₀ V₁ hV₁ eta).app X)) z
+is not definitionally equal to the right-hand side
+  (bcFibreEquiv (OrbGal.μ₁ A A₁) V₁ hV₁ X)
+    ((ConcreteCategory.hom (eta.app (baseChange (OrbGal.μ₁ A A₁) X))) ((bcFibreEquiv (OrbGal.μ₁ A A₁) V₀ hV₀ X).symm z))
+'Iut.SourceFaithful.LocalTemperedOrbifoldTransport.transportTransformation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedOrbifoldTransport.transportTransformation_app' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedOrbifoldTransport.transportTransformation_injective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedOrbifoldTransport.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.LocalTemperedOrbifoldTransport.transport_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedOrbifoldTransport.transport_inv_app' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,133 @@
+CROSS-ENDPOINT COMPATIBLE-FAMILY EXTENSION — 2026-10-20
+Status: drafted, serialized Lean check pending root queue.
+
+Source file: LocalTemperedCompatibleExtension.lean
+Objects: original TempObj O R A; source PtGal of galClassW on endpoint0;
+target transition maps are the existing LocalTemperedLevelRigidity.endpointFunctor.
+
+Derived from a supplied ACTUAL compatible family and source IsDominating:
+- independence of original chooseHom/choosePt domination choices;
+- a natural transformation of the two complete original tempFibre functors;
+- exact supplied values at source-pointed W objects;
+- injectivity on every source fibre, by reverse cross-rigidity on the same Pres.
+
+A compatible family is NOT constructed by these results. There is no assumed
+endpoint NatIso and no inference of finite/nonempty path-choice systems.
+
+The separate surjectivity theorem needs two concrete geometric facts:
+1. automorphisms of each source W object act transitively on its TARGET fibre;
+2. each target point is dominated by an original W object that ALSO has an
+   actual source point (TargetDominating).
+The second condition is weaker than assuming a path but is not a consequence
+of source domination alone. Neither extra fact is supplied in this file.
+No equality of the endpoint-dependent Galois classes is silently presumed.
+
+No source compiler or LSP was run by this worker; root owns the compiler slot.
+
+SCHEME-CASE RESTRICTION
+The file inherits [Subsingleton A] from LocalTemperedLevelRigidity, matching
+the original Pres/universal-object rigidity API. It is not yet an orbifold
+atlas descent to the nativeAffine presentation's possibly nontrivial group A.
+This additional source-application obligation is not discharged here.
+
+ATLAS-DESCENT REFINEMENT — 2026-10-20
+The pinned dependency already proves TempObj.bcFunctor and TempObj.bcFibreIso
+(Tempered/BaseChange.lean253-285). With OrbGal.mu_1 (written μ₁ in Lean),
+these pull the ORIGINAL orbifold category back to the scheme category over
+THE SAME R, retaining each endpoint field/algebra map/valuation. Restriction
+of a constructed scheme natural transformation/path along this functor then
+returns a transformation/path of the original orbifold fibres. Naturality on
+all native orbifold arrows is built into these existing APIs; it requires no
+extra freely assumed A-equivariance.
+
+NEW draft LocalTemperedOrbifoldTransport.lean packages that exact composition,
+including component and inverse-component formulas and preservation of fibre
+injectivity. Its input scheme path is explicit; no path existence is claimed.
+Thus nontrivial native A is NOT a separate descent geometry obstacle once the
+actual scheme path is constructed. Compatible-family existence, source/target
+W-object cofinality, and the remaining surjectivity facts are still open.
+Fresh Lean verification is pending root's serialized compiler queue.
+
+ENDPOINT CLASS AND TARGET DOMINATION REDUCTION — 2026-10-20
+New frozen drafts: LocalTemperedEndpointClass.lean (8 scoped audits) and
+LocalTemperedEndpointDomination.lean (2 scoped audits); no compiler run here.
+
+Pres itself does not imply Galois-class membership at another endpoint.
+The definition galClassW additionally contains Nonempty(B ->_R Omega) and
+unique transitivity of the SAME Aut_R(B) on those algebraic points
+(Andre/GaloisDomW.lean77-89). These two fields DO transport along the
+already constructed ordinary finite-etale path on connected Spec R
+(ActualOriginalThetaAffineSchemePath.nonempty_typeFiberIso). Its naturality
+on actual B-automorphisms proves unique transitivity at the second endpoint.
+All original levels, W-model predicates and universal-cover objects remain.
+This derives galClassW(Omega0,P) = galClassW(Omega1,P) and therefore target
+IsGaloisClass on the source class. No tempered path is inferred from beta.
+
+Each member's original algebraic point lifts through its actual connected
+universal covering (IsCoveringMap.surjective_of_connectedSpace), constructing
+a source fibre point. Thus independent target IsDominating gives precisely
+the source-pointed TargetDominating witnesses required by the extension.
+
+The independent target theorem is the existing
+Andre/GaloisDomW.isDominating_galClassW (line500):
+- characteristic-zero K; O a complete DVR with perfect residue field;
+- R the SAME smooth integral K-curve, ringKrullDim R=1;
+- A subsingleton (scheme category before the proved orbifold restriction);
+- the original target R/K scalar tower and V1.comap=O;
+- a prime p lying in the maximal ideal of O;
+- x=(exists_finite_aeval hR).choose, the SAME canonical x-line.
+The target need only be separably closed: characteristic zero makes it
+perfect and therefore algebraically closed. Its R-map need not be injective.
+StrongComponentAS is constructed by the existing
+Statement.strongComponentAS_of Statement.zariskiConnected, exactly as in
+Andre/StageLimit.galoisLimitData_galW; it is not an added premise.
+
+Native-source hypothesis matching uses existing results:
+Pi1.Orbifold.GaloisData.smooth_R / ringKrullDim_R on Genuine.galoisData,
+transported along temperedPresentation_of_charZero (the same application is
+already in Iut/Anabelian/TemperedAndre.genuineAndreEquiv);
+Iut.Anabelian.AdicCompletion's canonical DVR/completeness/perfect-residue
+instances and exists_prime_canonical; the actual endpoint valuations supplied
+by nativeAffine.V and LocalTemperedNativePoint.pointValuation_comap; and
+the original algebraically closed generic/rational fields.
+
+These drafts remove the two extra surjectivity premises once the SAME
+standard curve hypotheses are instantiated. They do NOT construct the
+compatible two-endpoint family. Connected Spec R plus separably closed
+endpoints alone is not falsely claimed to imply W10 curve domination.
+
+FINITE CONSISTENCY VERSUS COMPACTNESS — 2026-10-20
+New frozen draft LocalTemperedEndpointCompactness.lean (4 scoped audits).
+Source domination/rigidity give the ORIGINAL PtGal its cofiltered structure.
+Any finite diagram has a cone (IsCofiltered.cone_nonempty). Its actual target
+fibre is nonempty by endpoint class transfer and universal-cover surjectivity.
+Mapping ONE point of that tip through the actual cone arrows gives compatible
+choices throughout the finite diagram. Target Galois transitivity and target
+domination are unnecessary for this raw finite consistency result.
+
+The actual target fibres can be infinite, so this finite consistency does
+not imply a global family. The draft packages the exact missing compactness
+inputs as S_p subsets of the SAME actual target fibres, satisfying:
+  (1) S_p finite for every original pointed W object;
+  (2) S_p nonempty for every such object;
+  (3) endpointFunctor.map f '' S_p is contained in S_q for every original
+      pointed morphism f:p->q.
+The existing nonempty_sections_of_finite_cofiltered_system then supplies
+the compatible endpoint family; no topology or category is replaced.
+
+For the height-corrected tree candidates, the required geometric witness is
+a SINGLE finite bound L on a cofinal fixed-anchor tower, together with actual
+anchor model maps and a retained component giving finite_crossHCW. Previously
+proved crossHCW_map supplies stability when those anchor maps compose.
+Arbitrary pointwise finite lengths, separate per-level bounds L_p, or a bound
+depending on the chosen finite diagram do not supply this uniform witness.
+Nonemptiness of the corrected sets remains the substantive geometry issue.
+
+An anchored restriction may use Over p0 in the SAME original PtGal:
+Mathlib/CategoryTheory/Filtered/Final.lean proves IsCofiltered.over and
+Over.initial_forget. This is cofinal restriction, not a replacement endpoint.
+One must still respect that a PtHom triangle is a source-fibre-map equality:
+using crossHCW_map needs actual anchor-arrow equality or proof of invariance
+of the retained-component predicate under target conjugation. Choosing p0
+as a literal universalObj with trivial H is a possible way to remove that
+conjugation, but this last promotion is not claimed proved in our draft.

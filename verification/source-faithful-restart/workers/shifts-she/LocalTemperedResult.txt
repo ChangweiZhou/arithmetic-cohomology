@@ -45,6 +45,20 @@ with nonempty target sets across the whole tower is supplied. In particular,
 the raw lengths are NOT asserted uniformly bounded under refinement: the
 pinned Andre/TheoremBW.lean source explicitly warns against that strategy.
 
+SOURCE DRAFT BOUNDARY: LocalTemperedLevelRigidity.lean and
+LocalTemperedCompatibleExtension.lean use the actual SCHEME-CASE W-model
+objects and retain the hypothesis [Subsingleton A]. The latter file belongs
+to the source-binding worker. Their second-endpoint functor/extension
+infrastructure is not itself a transport on the original nativeAffine quotient,
+whose acting group A need not be trivial. The source-binding worker's new
+LocalTemperedOrbifoldTransport.lean DRAFT uses the EXISTING actual
+bcFunctor/bcFibreIso for the trivial-group atlas to transport a supplied scheme
+NatTrans/NatIso to the full original orbifold, with unchanged native A. This
+removes the need for independent orbifold-descent geometry ONCE a scheme path
+exists; it does not construct that path. The coherent/nonempty endpoint family,
+target transitivity/cofinality, and scheme surjectivity remain genuine missing
+inputs. The drafts do not yet instantiate the original generic PiX.
+
 BOUNDARY AND NEXT LEMMA
 The rational endpoint and the pinned generic endpoint have different fibre
 functors on the SAME actual TempObj category. This result does not identify
@@ -86,3 +100,44 @@ would simply assume the desired result and is not being done.
 DecompositionLift remains unproved; it is not declared false or equivalent
 to all possible methods of proving tempered arithmetic surjectivity.
 Stage 1, Corollary 3.12, and ABC remain incomplete.
+
+ADDITIONAL SOURCE DRAFTS (not claimed compiler-checked by this worker)
+LocalTemperedLevelArcBound.lean derives a genuine finite uniform arc bound on
+ONE fixed actual W-model, between arbitrary source/target component labels.
+It aligns the chosen target lift by an actual deck automorphism with identity
+model map. It does not supply uniform nonempty corrected target sets across
+all refinements.
+
+LocalTemperedLevelSurjectivity.lean derives injectivity of the original finite
+flat domain level map, then dominance and proper surjectivity of the actual
+model morphism, hence surjectivity on its original special fibres. It further
+derives a noncontracted component if the target special fibre is nontrivial.
+The last positivity premise is explicit and is NOT claimed discharged for
+every W-presentation; the all-log worker is investigating the W-model
+normalization/semistability positivity input. This is a reduction of G1 to
+that genuine geometric fact, not a final assumed G1 or tempered path.
+
+NEW G1/POSITIVITY/NONEMPTY DRAFT CHAIN (2026-10-20; pending compiler)
+LocalTemperedDistinctValuations.lean (all-log worker) constructs two distinct
+valuation rings on the actual W-function field from the genuine transcendental
+x-line and the original DVR uniformizer. LocalTemperedLevelPositivity.lean
+uses proper centres on the ORIGINAL special fibre and the existing checked
+WData.centreDetermines to rule out a singleton special fibre.
+LocalTemperedLevelG1.lean combines this positivity with actual model/special
+fibre surjectivity to derive retained component/tree existence and NoPt, with
+no final G1 or positivity premise. All of these are source drafts here.
+
+LocalTemperedLevelNonempty.lean is a source draft deriving ONE finite anchor
+bound B valid across refinements. It chooses nearest retained vertices for
+the two actual endpoints, lifts a bounded fixed-anchor arc, then uses the
+existing actual finite-level Galois/I4 theorem to move the TARGET fibre point
+by a genuine automorphism. Its proof derives retained-set preservation from
+the exact arrow square and the identity model map of the anchor deck
+automorphism. The resulting target vertex has corrected cost <= B. It uses
+an actual initial target fibre element and actual finite-etale transitivity;
+it assumes no tempered path or compatible family, and prescribes no target
+anchor point. K2 is intended to select a compatible anchor afterward.
+
+These new source drafts are not a completed tempered path until checked and
+assembled with finite-set stability, compactness, extension and bijectivity.
+No successful compiler result for these files is asserted in this note.

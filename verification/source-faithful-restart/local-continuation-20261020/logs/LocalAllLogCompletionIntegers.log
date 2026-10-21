@@ -1,0 +1,39 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogCompletionIntegers.lean:34:8: error: Tactic `apply` failed: could not unify the conclusion of `Valued.toNormedField.norm_le_one_iff.mp`
+  Valued.v ?m.137 ≤ 1
+with the goal
+  x.val ∈ HeightOneSpectrum.adicCompletionIntegers F w.maximalIdeal
+
+Note: The full type of `Valued.toNormedField.norm_le_one_iff.mp` is
+  ‖?m.137‖ ≤ 1 → Valued.v ?m.137 ≤ 1
+
+F : Type u_1
+inst✝² : Field F
+inst✝¹ : NumberField F
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+w : FinitePlace F
+hw : residueChar w = p
+this✝ : Algebra ℚ_[p] Kw := padicAlgebra hw
+this : Module.Finite ℚ_[p] Kw := finite_padicAlgebra hw
+x : PadicField.Integers p Kw
+⊢ x.val ∈ HeightOneSpectrum.adicCompletionIntegers F w.maximalIdeal
+'Iut.SourceFaithful.LocalAllLogCompletionIntegers.integerEquiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalAllLogCompletionIntegers.integerEquiv_value' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalAllLogCompletionIntegers.spectralResidueEquiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalAllLogCompletionIntegers.globalSpectralResidueEquiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalAllLogCompletionIntegers.globalSpectralResidueEquiv_mk' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

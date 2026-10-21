@@ -1,0 +1,53 @@
+EXACT FINITE-COMPLETION DEGREE — API INVESTIGATION, 2026-10-20
+
+Exact target ActualSourceCommonNormalization.Conditional.FiniteCompletionDegreeFormula:
+  letI := Iut.LocalConstruct.padicAlgebra w.property
+  Module.finrank Qp (Iut.completionAt (ModField D) w.val)
+    = Iut.ramIdx (ModField D) w.val * Iut.inertDeg (ModField D) w.val.
+Sources below are DRAFTS, pending the root's serialized compiler check.
+No successful kernel check or completed target is claimed yet. No degree
+premise or replacement completion/scalar action is used in the drafts.
+
+AVAILABLE EXACT APIs
+- Iut/Concrete/LocalConstruct/Packet.lean: padicEmb, padicEmb_ratCast,
+  continuous_padicEmb, padicAlgebra, finite_padicAlgebra on the exact source action.
+- LocalClassFieldTheory/PadicField/Ramification.lean: PadicField.e_mul_f
+  already proves LOCAL e*f = this actual Qp finrank once that action/finiteness
+  is installed. This uses its own canonical spectral-norm integer rings.
+- Mathlib/NumberTheory/RamificationInertia/Basic.lean:
+  Ideal.ramificationIdx_mul_inertiaDeg_of_isLocalRing is a generic local-DVR
+  formula. It does not identify completion invariants with the original
+  GLOBAL ramIdx/inertDeg definitions.
+- Iut/Anabelian/AdicCompletion.lean: original adic completion integers, actual
+  valued_algebraMap, complete DVR, canonical valuation equality, finite residue.
+
+NEW DRAFT LocalAllLogCompletionResidue.lean (compilation pending)
+Original global residue 𝓞F/v -> residue of actual v.adicCompletionIntegers F,
+using the actual integer embedding and canonical reduction. Density and the
+original prime-complement integer ratio prove surjectivity. The induced
+RingEquiv keeps that exact map and gives equal residue cardinalities.
+No substitute completion/scalars, new residue field, or source theorem assumed.
+
+ADDITIONAL DRAFT BRIDGES (NOT YET KERNEL CHECKED)
+1. LocalAllLogCompletionIntegers.lean: identity on original field values
+   identifies LCF integers with original completion integers using the
+   already derived hball_completionAt; induces exact residue map/equivalence.
+2. LocalAllLogCompletionInertia.lean: exact residue cardinality equals global
+   absNorm. Local q=p^f and original absNorm=p^inertDeg, plus prime-power
+   injectivity, derive actual f=inertDeg without any scalar-compatibility
+   assumption. The actual residue mapping square remains available separately.
+3. LocalAllLogCompletionRamification.lean: derive that any LCF uniformizer is
+   a norm-uniformizer of the SAME original completion from hball_completionAt.
+   Existing Iut.valued_eq_of_isUniformizer normalizes it to exp(-1). LCF's
+   power-times-unit decomposition then gives Valued.v x=exp(-LCF.v x) on every
+   nonzero original field value. Existing LocalConstruct.valued_residueChar
+   already proves the global value at p; compare it with v_natCast_p_eq to
+   derive actual e=ramIdx. Combine e/f and PadicField.e_mul_f for exact degree.
+4. LocalAllLogCompletionNormalization.lean: specializes the generic derived
+   formula to the EXACT FiniteCompletionDegreeFormula D, and supplies the
+   existing common-degree normalization consumers without an extra premise.
+
+These are standard local-number-field arguments. The remaining work on this
+component is to kernel-check the drafts and repair any elaboration issues.
+No full original all-log/Lambda witness, Gate E conclusion, or Corollary 3.12
+is constructed by these ordinary completion calculations.

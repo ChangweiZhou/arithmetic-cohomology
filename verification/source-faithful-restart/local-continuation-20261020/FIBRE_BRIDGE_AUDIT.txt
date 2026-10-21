@@ -1,0 +1,35 @@
+Tempered endpoint bridge — source audit, 2026-10-20
+
+The rational endpoint action is checked in LocalTemperedRationalPoint. Its
+unique-extension argument uses an algebraic extension of the complete base.
+The original pinned generic field is instead the algebraic closure of the
+curve's function field.
+
+Pinned Setup/Orbifold.lean, definitions V and V_comap, choose an arbitrary
+valuation-ring extension with ValuationSubring.exists_comap_eq. The proved
+property is its restriction to the base valuation ring. The inspected API
+supplies no rank-one real norm or complete analytic geometric-point structure
+for this chosen generic valuation. Setup/DVRNorm and CompletionAlgClosed do
+not directly supply that structure on the actual generic field.
+
+Two source-faithful routes remain to investigate:
+1. Construct coherent endpoint transport directly on the actual model-cover
+   fibre functors. Checked fixed-model path naturality and height-corrected
+   refinement stability are ingredients; compatible nonempty choices across
+   the entire tower remain open.
+2. Prove a faithful comparison with complete analytic geometric fibres and
+   the original finite-etale restriction/constants, then use analytic
+   basepoint independence. A rank-one embedding is one sufficient approach,
+   not asserted necessary, and is not assumed for the chosen valuation.
+
+Primary reference: de Jong, Etale fundamental groups of non-archimedean
+analytic spaces, Compositio97(1995), Theorem2.9 and its proof pp97-98:
+https://www.numdam.org/item/CM_1995__97_1-2_89_0.pdf
+The proof constructs compatible nonempty compact path sets and takes their
+inverse limit. Proposition2.12 addresses the arithmetic projection under
+geometric connectedness. Neither statement is automatically an instance
+for the current model fibre functors; the exact comparison remains to prove.
+
+This is an explicit missing formal bridge. No failure of the original
+mathematical theorem or impossibility of endpoint transport is established.
+Stage1 and Corollary3.12 remain incomplete.

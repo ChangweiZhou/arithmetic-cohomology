@@ -1,0 +1,104 @@
+STAGE 1 STATUS — 2026-10-21 (Gate A tempered part; Gates B–D not advanced)
+
+Stage 1 is NOT complete. Corollary 3.12 and ABC remain unproved. Gate E (E1/E2) and the
+literal-to-ABC transfer F were not touched and are not claimed.
+
+1. ENVIRONMENT (this workspace)
+  Toolchain leanprover/lean4:v4.32.0, Mathlib 81a5d257c8e410db227a6665ed08f64fea08e997,
+  lake-manifest.json sha256 1cdcbee5…a88a0d (all package pins unchanged).
+  Only Mathlib had build products at the start. One lake process built the library/package
+  modules needed by the Gate A closure:
+    lake build Iut.Anabelian.CanLift Iut.Anabelian.Genuine.Homs Iut.Anabelian.GenuineEtale
+      Iut.Anabelian.TateTorsion Iut.Concrete.LocalConstruct.{Arithmetic,Hull,Integral,LogShell,
+      Packet,ThetaAdmissible} Iut.Concrete.ThetaLocalConstruct.{Data,EmbedCompletion}
+      Iut.Cor312.ThetaData.{Basic,PlaceUnder,TateFamilyGalois} Iut.Torsion.Count
+      Iut.Tower.IntegralTorsion EllipticCurves.FunctionField.CoordinateRingNormalGeneral
+      EllipticCurves.Torsion.NsmulLadder Pi1.FundamentalGroup.Point Pi1.Orbifold.EtaleOfAlgebra
+      Pi1.Orbifold.GaloisAction TateCurvesTheta.Theta.Inversion
+  -> "Build completed successfully (9779 jobs)", no errors (lake-deps-build.log).
+  Then ONE sequential worker compile (one lean process at a time):
+    python3 verification/source-faithful-restart/build_worker_closure.py \
+      ActualOriginalThetaConstructedMarkedPath ActualOriginalThetaDecompositionValuation
+  -> "OK: 114 worker modules in closure", exit=0 (worker-closure-build.log).
+  Note: a first invocation of the same command was stopped by a shell timeout after 58
+  modules had compiled (no failure); the logged rerun compiled the remaining 56 incrementally.
+  The per-module output of those first 58 modules is therefore not in the saved log; their
+  build products were produced in this workspace by the same command.
+
+2. NEW CHECKED RESULTS (no sorry/admit/axiom; standard axioms only)
+  workers/shifts-she/ValuationConjugacy.lean   sha256 fa82d7a2…defe9d  (Mathlib only)
+    isIntegral_aeval_divX_iterate : Newton elements of a non-monic relation are integral.
+    le_of_center : for L/E algebraic, two valuation subrings with the same restriction W to E
+      and the same non-units among elements integral over W satisfy V ≤ V'.
+    exists_algEquiv_mem_iff : in a (possibly infinite) Galois extension Ω/E, valuation
+      subrings with the same restriction to E are conjugate under Gal(Ω/E)
+      (via Mathlib's profinite transitivity on primes of the integral closure).
+    exists_fixing_comp_mem_iff : if s₀ preserves V on an intermediate field E with Ω/E Galois,
+      some τ fixing E pointwise makes s₀∘τ preserve V on all of Ω.
+  workers/shifts-she/ActualOriginalThetaDecompositionValuation.lean sha256 969a1cad…dd93d8
+    curveField = fixedField(Hgp false) (= L_X); constantCompositum = L_X · nativeConstants(K̄).
+    decompositionLift_iff :
+      DecompositionLift h27 D w ↔ CompositumStable h27 D w
+      where CompositumStable: every g ∈ G_K is galRestriction of some s ∈ Hgp false preserving
+      the pinned valuation ring on the elements of L_X · c(K̄).
+    arithmetic_surjective_of_compositumStable, arithmeticProjection_of_compositumStable:
+      tempered arithmetic surjectivity and the FULL ArithmeticProjection (constructed
+      constants + constructed restriction) from CompositumStable.
+  Axiom audit: stage1-20261020b/Stage1bAudit.lean, command and output in Stage1bAudit.log,
+  exit=0; all eleven audited declarations (including exists_constructed_marked_path,
+  restriction_surjective_of_bad, arithmeticProjection_of_decompositionLift) depend only on
+  propext, Classical.choice, Quot.sound.
+  Static closure audit: stage1-20261020b/closure_audit.py -> closure-audit.json: 216 source
+  files (114 worker + 102 Iut), sha256 of each, zero sorry/admit/axiom/implemented_by outside
+  comments; external packages Mathlib, EllipticCurves, OrbicurveCores, PadicLogVolume, Pi1,
+  TateCurvesTheta, TemperedFundamentalGroups.
+
+3. THE PRECISE REMAINING GATE A OBLIGATION (unresolved)
+  Statement (Lean, both equivalent by decompositionLift_iff):
+    Iut.SourceFaithful.ActualOriginalThetaTemperedDecomposition.DecompositionLift h27 D w
+    Iut.SourceFaithful.ActualOriginalThetaDecompositionValuation.CompositumStable h27 D w
+  Files: workers/shifts-she/ActualOriginalThetaTemperedDecomposition.lean,
+         workers/shifts-she/ActualOriginalThetaDecompositionValuation.lean.
+  Content: the pinned valuation ring V = (Genuine.orbifold …).V (canonicalValuationSubring k)
+  is defined in the pinned dependency tempered-fundamental-groups
+  (TemperedFundamentalGroups/Setup/Orbifold.lean) as Classical.choose of
+  ValuationSubring.exists_comap_eq; its only specification is V ∩ k = O_k. CompositumStable
+  asks that V ∩ (L_X · K̄) be stable under every element of G_K (lifted over L_X). That
+  specification does not decide this (informal valuation theory, not formalized here: for a
+  valuation of L_X centred at a non-rational closed point the restriction has several
+  conjugate extensions to L_X · K̄). So neither DecompositionLift nor CompositumStable can be
+  proved for the pinned V from its specification.
+  What would close it: a change-of-basepoint isomorphism for the tempered fibre functor of the
+  pinned dependency, i.e. for valuation subrings V, V' of Ω extending O_k (equivalently with the
+  same restriction to K̄), a natural isomorphism of the tempered fibre functors attached to V and
+  V' whose image in the étale group lies in the geometric part. With it, tempered surjectivity
+  follows from the already proved étale section (restriction_surjective_of_bad) by transporting
+  s₀ ∈ Gal(Ω/L_X) from sV to V. This is new upstream infrastructure (André's basepoint
+  independence); it is not in the pinned sources and was not attempted here.
+  Blocks: a genuine ArithmeticProjection h27 D w (every downstream consumer taking A), the
+  tempered basepoint transport / tempered lift of the marked path, and the native tempered
+  comparison square. The étale part (constant embedding, restriction, inertia descent,
+  continuity, connectedness, marked path, IsNativeConstantPointed, étale surjectivity) is
+  checked as recorded in GATE_A_CONSTRUCTED_PATH_2026-10-20.{txt,json}, recompiled here.
+
+4. OTHER STAGE 1 ITEMS — NOT ADVANCED IN THIS PASS
+  Gate A: doubled-cover H/Tate mark, canonical graph/eta, standard cyclotomic identification,
+    common zero normalization, all-N/all-label native evaluation as ONE joint source witness
+    (see coordinator-handoff-20261020/CANONICAL_GATE_A_SOURCE_CORRESPONDENCE.txt items 5–12);
+    André analytic identification remains an explicit obligation.
+  Gate B: full preceding vertical prime strip / Psi / localization binding, enhanced horizontal
+    Lambda poly-link, all-integer log/Ind3 diagram (ActualOriginalAllLogDiagramVertices
+    RemainingChecklist.txt items 1–4).
+  Gates C–D: same-object identification of the existing all-place hull/determinant/global
+    collection and q endpoint with the full source-marked family.
+  No replacement models, no circular hypotheses and no new accepted inputs were introduced.
+
+5. FILE HASHES (sha256, final)
+  ValuationConjugacy.lean                          fa82d7a2fb11514e67469b931ee5d81a1945a23a807408a59bc8cd2e4edefe9d
+  ActualOriginalThetaDecompositionValuation.lean   969a1cad585615db4ed62167306c5c1e27da59bdccacb3db9d3b1b07a0dd93d8
+    (docstring-only edit after the logged closure run; that module alone was recompiled,
+     exit 0, output appended to worker-closure-build.log)
+  ActualOriginalThetaTemperedDecomposition.lean    e158af22d434e9752b11d841e4e25238535192b6e03b857955c7f6bd120a6fad
+  ActualOriginalThetaConstructedMarkedPath.lean    15c03efa6aed20deddf75b6c375363feaafd9afd7a1657c4476401989f976237
+  Stage1bAudit.lean                                21cbf47041b0efcfa61b48415d9fed24a11e940a390f929069072c996ce7b25a
+  Per-file hashes of all 216 closure sources: closure-audit.json.

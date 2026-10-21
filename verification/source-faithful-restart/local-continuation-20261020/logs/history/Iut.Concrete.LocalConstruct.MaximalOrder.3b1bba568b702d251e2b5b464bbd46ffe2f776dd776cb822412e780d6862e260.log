@@ -1,0 +1,14 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Concrete/LocalConstruct/MaximalOrder.lean:114:4: error: 'change' tactic failed, pattern
+  DFunLike.coe.{u + 1, u + 1, u + 1} (Ideal.Quotient.mk I)
+      ((algebraMap ℤ_[↑p] (Tensor K (RationalPlace.finite p) c)) r) =
+    (Ideal.Quotient.mk I) ((algebraMap ℚ_[↑p] (Tensor K (RationalPlace.finite p) c)) ↑r)
+is not definitionally equal to target
+  DFunLike.coe.{max 1 (?u.24 + 1), 1, ?u.24 + 1} (algebraMap ℤ_[↑p] ?m.22) r =
+    (algebraMap ?m.21 ?m.22) ((algebraMap ℤ_[↑p] ?m.21) r)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/Concrete/LocalConstruct/MaximalOrder.lean:113:2: error: Type mismatch
+  IsScalarTower.of_algebraMap_eq fun r => ?m.30
+has type
+  @IsScalarTower ℤ_[↑p] ?m.21 ?m.22 Algebra.toSMul Algebra.toSMul Algebra.toSMul
+but is expected to have type
+  @IsScalarTower ℤ_[↑p] ℚ_[↑p] (Tensor K (RationalPlace.finite p) c ⧸ I) PadicInt.algebra.toSMul
+    (Submodule.Quotient.instSMul' I) (Ideal.instAlgebraQuotient ℤ_[↑p] I).toSMul

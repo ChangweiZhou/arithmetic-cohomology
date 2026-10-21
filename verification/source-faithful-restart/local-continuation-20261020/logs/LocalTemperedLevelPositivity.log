@@ -1,0 +1,15 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedLevelPositivity.lean:27:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.LocalTemperedLevelPositivity.exists_special_centre`:
+  [IsDiscreteValuationRing ↥O]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDiscreteValuationRing ↥O] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Iut.SourceFaithful.LocalTemperedLevelPositivity.exists_special_centre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelPositivity.valuation_extensions_unique_of_special_subsingleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelPositivity.specialFibre_nontrivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

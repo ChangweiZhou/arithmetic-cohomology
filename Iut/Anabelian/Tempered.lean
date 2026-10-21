@@ -6,7 +6,7 @@ Authors: LANA Project
 import Iut.Anabelian.Model
 import Iut.Anabelian.Genuine.Orbifold
 import Iut.Anabelian.Genuine.Theory
-import TemperedFundamentalGroups
+import TemperedFundamentalGroups.Orbicurve.Orbifold
 
 /-!
 # Tempered fundamental groups of the model orbicurves (taxis #7)

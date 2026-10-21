@@ -1,0 +1,27 @@
+import LocalAllLogGroundDegree
+
+#print axioms Iut.SourceFaithful.LocalAllLogNormedInterpretation.interpretation_norm
+#print axioms Iut.SourceFaithful.LocalAllLogNormedInterpretation.interpretation_isometry
+#print axioms Iut.SourceFaithful.LocalAllLogNormedInterpretation.interpretation_inverse_norm
+#print axioms Iut.SourceFaithful.LocalAllLogNormedInterpretation.interpretationHomeomorph
+#print axioms Iut.SourceFaithful.LocalAllLogNormedInterpretation.interpretation_ord
+#print axioms Iut.SourceFaithful.LocalAllLogNormedInterpretation.interpretation_root_ord
+#print axioms Iut.SourceFaithful.LocalAllLogNormedInterpretation.interpretation_root_unit_iff
+#print axioms Iut.SourceFaithful.LocalAllLogNormedInterpretation.interpretation_unit_iff
+#print axioms Iut.SourceFaithful.LocalAllLogNormedInterpretation.interpretation_integral_iff
+#print axioms Iut.SourceFaithful.LocalAllLogNormedInterpretation.finiteInterpretation_norm
+#print axioms Iut.SourceFaithful.LocalAllLogNormedInterpretation.finiteWholeValue_norm
+#print axioms Iut.SourceFaithful.LocalAllLogNormedInterpretation.finiteWholeValue_unit_iff
+#print axioms Iut.SourceFaithful.LocalAllLogGroundField.mem_ground_iff_fixed
+#print axioms Iut.SourceFaithful.LocalAllLogGroundField.interpretation_mem_ground
+#print axioms Iut.SourceFaithful.LocalAllLogGroundField.interpretation_mem_ground_iff
+#print axioms Iut.SourceFaithful.LocalAllLogGroundField.groundLogEquiv
+#print axioms Iut.SourceFaithful.LocalAllLogGroundField.groundLogEquiv_value
+#print axioms Iut.SourceFaithful.LocalAllLogGroundField.groundLogEquiv_norm
+#print axioms Iut.SourceFaithful.LocalAllLogGroundField.groundLogEquiv_isometry
+
+#print axioms Iut.SourceFaithful.LocalAllLogGroundDegree.groundFieldEquiv
+#print axioms Iut.SourceFaithful.LocalAllLogGroundDegree.groundFieldEquiv_value
+#print axioms Iut.SourceFaithful.LocalAllLogGroundDegree.groundFieldEquiv_norm
+#print axioms Iut.SourceFaithful.LocalAllLogGroundDegree.groundFieldEquiv_isometry
+#print axioms Iut.SourceFaithful.LocalAllLogGroundDegree.localDegree_eq
