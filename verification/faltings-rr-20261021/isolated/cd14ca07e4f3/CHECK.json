@@ -1,0 +1,75 @@
+{
+  "module": "FaltingsRRVerticalOriginalMixedImage",
+  "source_path": "verification/faltings-rr-20261021/isolated/cd14ca07e4f3/FaltingsRRVerticalOriginalMixedImage.lean",
+  "source_sha256": "cd14ca07e4f3e8986323ad290d464e537dc6027c587d199dfd941dc1cf2e80a3",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "0c7aad7a9e1f736e96ebfc1dcfdf1eabdfef5f963d9ffa8fd8a0d2953cd0d138",
+  "compiler_log_sha256": "d227f997bc4024bda298e3e043ebf5b49c51720f905fe693c3ada0e958d6bf40",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "_private.FaltingsRRVerticalOriginalMixedImage.0.ArithCoh.Faltings.RiemannRochConstruction.verticalOriginalMixedMap_integral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsRRVerticalOriginalMixedImage.0.ArithCoh.Faltings.RiemannRochConstruction.verticalOriginalMixedMap_lattice_image",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      4,
+      "/-! SOURCE ONLY. Exact next original-carrier vertical chi application."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "FaltingsRRVerticalCoherentCovolumes",
+    "RequestProject.FiniteHermitian.DeterminantMap"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 18.600823937973473,
+    "receipt_sha256": "db7087ede918d5bd541bfc9771d7683dc6aecbaf71a1fb4d79e6e7f46083ea24",
+    "job_sha256": "549d78309afad262762abe1e3fed69940b04625e29dd8c941defdcd63047a64c",
+    "compiler_log_sha256": "d227f997bc4024bda298e3e043ebf5b49c51720f905fe693c3ada0e958d6bf40",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "FaltingsRRVerticalCoherentCovolumes",
+        "sha256": "9e75160ed709a4d2d37af95729d06e2a397c3e130570bd328b3bf722f52c6550",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.FiniteHermitian.DeterminantMap",
+        "sha256": "c1943963d910129be9aa81e33292c7b16d319e2b70248b0cf83e3876fca00c14",
+        "companions": [
+          {
+            "sha256": "03cc426753b8309cea5c778e37fddedc77fddef8984604b4ed355a2d0ce7db3c"
+          },
+          {
+            "sha256": "943dd3a50865ea12243f7f40f59c5111ea2f39552aad0495512024a4f1797104"
+          }
+        ]
+      }
+    ]
+  }
+}

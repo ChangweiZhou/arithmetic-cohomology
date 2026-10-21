@@ -1,0 +1,72 @@
+{
+  "module": "FaltingsRRVerticalNativeFixedIdealInclusion",
+  "source_path": "verification/faltings-rr-20261021/isolated/9e4b8e833018/FaltingsRRVerticalNativeFixedIdealInclusion.lean",
+  "source_sha256": "9e4b8e83301894cfa8b64c743b6d3ae703ae6c3cf8e64798e768e68ea1c9dcfd",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "c20d00d76f1bd487535d06c17ba044330b92fdd1a9330965cf7fc25d82b21e9b",
+  "compiler_log_sha256": "445758477c21c5f601e4ac810d087bc49bab842526749fc809c20c36c2945ee7",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedIdealIso_inclusion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 3
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      11,
+      "The earlier whole-source candidate is preserved separately; its large proof"
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "FaltingsRRVerticalNativeFixedIdeal",
+    "FaltingsRRVerticalIdealInclusionReceiver",
+    "Lean.Util.CollectAxioms"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 6.279272507992573,
+    "receipt_sha256": "fb1fa97d44fc9b55d36387efcb2207a5a8efc011744d6538a0cc7a77a1dc572e",
+    "job_sha256": "b414beb2d1d944987ec7ed58fa963f5b6089ce6fb9750515631f3d6fc374788c",
+    "compiler_log_sha256": "445758477c21c5f601e4ac810d087bc49bab842526749fc809c20c36c2945ee7",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "FaltingsRRVerticalNativeFixedIdeal",
+        "sha256": "4f911be537488ad994833e681a68ebcfd42ce931f252db281d2b8cee4d90bf4e",
+        "companions": []
+      },
+      {
+        "module": "FaltingsRRVerticalIdealInclusionReceiver",
+        "sha256": "d08f413fa2dc2dbb0287b8fc0da2177a7863d71ad4047ca332eda2cd43870db3",
+        "companions": []
+      },
+      {
+        "module": "Lean.Util.CollectAxioms",
+        "sha256": "374c4c841b1aa75cd12438d762ef80d4453b4980c4dc641ef2fbd89a36a3c145",
+        "companions": [
+          {
+            "sha256": "677b218b306627397d02c95e8fe2bdba5bb275884af381fb5ba404fe857d5f32"
+          },
+          {
+            "sha256": "fe46740329d16ca15de50ef93e9cbdf546d04aa892da5cec607c3492288f3661"
+          }
+        ]
+      }
+    ]
+  }
+}

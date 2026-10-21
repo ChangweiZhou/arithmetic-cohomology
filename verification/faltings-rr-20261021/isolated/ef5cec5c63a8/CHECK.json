@@ -1,0 +1,220 @@
+{
+  "module": "FaltingsRRVerticalFiniteIndex",
+  "source_path": "verification/faltings-rr-20261021/isolated/ef5cec5c63a8/FaltingsRRVerticalFiniteIndex.lean",
+  "source_sha256": "ef5cec5c63a82d61b25744643acdf303dde79d3ef862519ed5debe6ae992719e",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "9fc91143503fc3ae27023662f1bac55e33c31e252525911cf3c34db74d2c33f0",
+  "compiler_log_sha256": "612e8caef934c9a221670a0256bb48d9b7e55de89ae210084fd9cc8f233a467a",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "_private.FaltingsRRVerticalFiniteIndex.0.ArithCoh.Faltings.RiemannRochConstruction.vertical_finite_index_identity",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsRRVerticalFiniteIndex.0.ArithCoh.Faltings.RiemannRochConstruction.vertical_Q_finite",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "_private.FaltingsRRVerticalFiniteIndex.0.ArithCoh.Faltings.RiemannRochConstruction.vertical_embedded_finite_index_identity",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 7
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      15,
+      "/-! Private direct vertical RR application, SOURCE ONLY / UNCOMPILED."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "FaltingsRRVerticalLiteralRowFirstApplication",
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentAnyLineResidue",
+    "RequestProject.ClosedImmersion.DerivedTransport",
+    "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+    "RequestProject.SerreLambda.ArithmeticAmplitude",
+    "RequestProject.DRR.Divisor.SheafLinearH0ExactCore",
+    "RequestProject.TwistGeneration.KernelLinearSequencesCore",
+    "Mathlib.LinearAlgebra.Quotient.Card",
+    "Mathlib.LinearAlgebra.Isomorphisms",
+    "Mathlib.Algebra.Module.Torsion.Basic",
+    "Mathlib.GroupTheory.Index",
+    "Mathlib.GroupTheory.OrderOfElement",
+    "Lean.Util.CollectAxioms"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 81.2036875479971,
+    "receipt_sha256": "1285c40a9f8c0113a4b2c8370ab0d5dc310732323e6861c4ffcfeea53a2b422f",
+    "job_sha256": "52a3876756eb5701ed62ccd778031f724f9603ef721bbbbb8e223532c54cbef1",
+    "compiler_log_sha256": "612e8caef934c9a221670a0256bb48d9b7e55de89ae210084fd9cc8f233a467a",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "FaltingsRRVerticalLiteralRowFirstApplication",
+        "sha256": "f3af74702f596f3195b25fabc85588336b3bdd5b7348f2ddcfd75696085a04fe",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentAnyLineResidue",
+        "sha256": "f85292e5301b9e26dedf3d7bbf2c041e1f1ceb5e6aa837680a71e34f636776db",
+        "companions": [
+          {
+            "sha256": "564baf2497f1ce5f08f586227a9dfcbb9738bf20da5833d74ee36fd98dc4b9fa"
+          },
+          {
+            "sha256": "aafa8e386b9e2af4438c4c473631c9e809ce6299bbf7f7e219a0d0a414fb12fe"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.ClosedImmersion.DerivedTransport",
+        "sha256": "f4464b39a43d98dd7675ee1cebf18f54df6f38fe08f3cecc8d1afafa77d687bb",
+        "companions": [
+          {
+            "sha256": "6d9c886c8f5770307c56ebd82420beda3e281c36f70ab8afebc3026164c27faf"
+          },
+          {
+            "sha256": "2b7577c9a8d5ce3d449828a5706eaec0877cb3b758f8ed7c59795fbaf4dbe7cf"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+        "sha256": "5428f95b481b16d2c61caefd185737a187c7fa7e928e7b6e67cdd89c772393f8",
+        "companions": [
+          {
+            "sha256": "cfdb9def0cd712ba2c2cb1c7d875c5df092b82e980c4f2bdb51ea6e95b9ecd61"
+          },
+          {
+            "sha256": "0362325dad24df96de92df0ad497d2014d6dae95655d3e0c7b6f0b15bd644686"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.SerreLambda.ArithmeticAmplitude",
+        "sha256": "3ca53fbca531833d86e2f1af17b91418859602802446928c44cf35accfde8b34",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.DRR.Divisor.SheafLinearH0ExactCore",
+        "sha256": "67f8a2675aea8fd4127b59cfff0708c44c6f1ea28f83ea01190b5519e98ebc5c",
+        "companions": [
+          {
+            "sha256": "2b82d7b5fd18077283a7d90026231f266df959629bb28225f23953b4427338b8"
+          },
+          {
+            "sha256": "0c3abd49ee2615a8664df089deb212293e5343ecaf311e97a8c01e36ac188889"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.TwistGeneration.KernelLinearSequencesCore",
+        "sha256": "feb082253efe24428fab373a130085445ec8e5e234094633ead1b82ba6b4de1f",
+        "companions": [
+          {
+            "sha256": "8a9fbbb64f761c38ac73fdf6cd5146686c27d7d01b33b69f0eaed667eb9afbcf"
+          },
+          {
+            "sha256": "9cab42bf02f39f9b8addf0de75836e3f134d442fe14d63b08c5ced9288fac571"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.LinearAlgebra.Quotient.Card",
+        "sha256": "a3ed7610e9eb41f2c38b14f5a3e1c38c25bc1458da4965d1a242fc155c7a91e5",
+        "companions": [
+          {
+            "sha256": "f038bce43b0068396e950a28b4b4c767c56e75796eccf35bae0d1c7c7c82cf1a"
+          },
+          {
+            "sha256": "febfab70653142630c2b926255e1a8e59211c6240806004473efe116de6f96f6"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.LinearAlgebra.Isomorphisms",
+        "sha256": "3f158df1d6fb48e49e14abcca7f60362e3c1ca7defcf4c194408fba0715be2fe",
+        "companions": [
+          {
+            "sha256": "422b87db881c5ed2b335cdc6a15e3257ae0635bc538c0766e82e45bed0836b42"
+          },
+          {
+            "sha256": "370e77d69de17d9ef346b087ddea9adc7bf46eba6756052f0c4e0692e9c6be60"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.Algebra.Module.Torsion.Basic",
+        "sha256": "04eadca348aa402a2d24ec6b1c1baf6216c175c3e8d102806d555df516358756",
+        "companions": [
+          {
+            "sha256": "7a765af7bc5593b088d02b57751c061caf385233bc3dcd7fd282911ca7522da4"
+          },
+          {
+            "sha256": "78a514fed78c0714f941a29554b8e472bfb4b75460421f10103d34d8a84ecaaa"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.GroupTheory.Index",
+        "sha256": "3741ea64e969d22e82c6af3b2d33893bbfb58bef5b5d1612737aaba6e6588c48",
+        "companions": [
+          {
+            "sha256": "1975587b8855ce83da07bdeb6134a263b601bb2a0f83db464c03eebcc8bf0135"
+          },
+          {
+            "sha256": "e3f6b9db192ddba9992546df4f0353fc1732ac7c37c38cb4a530f351d22b9c27"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.GroupTheory.OrderOfElement",
+        "sha256": "5a83b8d5d8a2d46ad9807b722da8182a69d890e1a8b0c6dcb5b22f61ff955797",
+        "companions": [
+          {
+            "sha256": "650226c02861600e52d3a8043b08ad5279c30512096930a62393b25de97f86e9"
+          },
+          {
+            "sha256": "fe82577d14e34ce7d995879bf8783733998cf210b34660c4a081895a8401698e"
+          }
+        ]
+      },
+      {
+        "module": "Lean.Util.CollectAxioms",
+        "sha256": "374c4c841b1aa75cd12438d762ef80d4453b4980c4dc641ef2fbd89a36a3c145",
+        "companions": [
+          {
+            "sha256": "677b218b306627397d02c95e8fe2bdba5bb275884af381fb5ba404fe857d5f32"
+          },
+          {
+            "sha256": "fe46740329d16ca15de50ef93e9cbdf546d04aa892da5cec607c3492288f3661"
+          }
+        ]
+      }
+    ]
+  }
+}

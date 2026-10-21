@@ -1,0 +1,75 @@
+{
+  "module": "RequestProject.Faltings.OriginalH1FreeGenericCoordinates",
+  "source_path": "verification/faltings-rr-20261021/isolated/2ac0425dff99/RequestProject/Faltings/OriginalH1FreeGenericCoordinates.lean",
+  "source_sha256": "2ac0425dff99e1df11de9097e7d26ac962ec3f5a468c19621b2c5f055b5eb2d8",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "8a6ae2fcdefacdd325bcf0650b67393d86ce580a90a6faafde2a9d896fa5afd0",
+  "compiler_log_sha256": "4f27b57caca78ab3d265824d5fc99851516f5dc2b905eb1c83a63cda087ed55d",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalH1FreeGenericEquiv_tmul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalH1FreeGenericBasis_repr_projection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      4,
+      "/-! SOURCE-ONLY actual H1/torsion coordinates. The generic equivalence is the"
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "checked complete source unit",
+  "imports": [
+    "RequestProject.Faltings.OriginalPointNormHaarCoordinates",
+    "Mathlib.LinearAlgebra.TensorProduct.RightExactness"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 23.65117544797249,
+    "receipt_sha256": "e0f81a94ea066639c6dd5f007c37bbc8990b02d5732de645b58d8842108cf289",
+    "job_sha256": "390a20f3514d6d5ba242946c027a9db2e3580ca034e73d3e9d8a0b4c45b5aa18",
+    "compiler_log_sha256": "4f27b57caca78ab3d265824d5fc99851516f5dc2b905eb1c83a63cda087ed55d",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "RequestProject.Faltings.OriginalPointNormHaarCoordinates",
+        "sha256": "507eaaa16dd59080713493f69fa2268f9d537b53f04f68c987a074fe505d634f",
+        "companions": []
+      },
+      {
+        "module": "Mathlib.LinearAlgebra.TensorProduct.RightExactness",
+        "sha256": "39675593b6bc7599fff53e9a9445dbab40d2dce38ac9604f616967a71f076d64",
+        "companions": [
+          {
+            "sha256": "04c3e0d459db6439ec0c0d3fde1d7b772534c113dceed7d00656c12d7d3ef922"
+          },
+          {
+            "sha256": "55c8b4742b30241a34e19d4fcfb0c0f2716481e15e1ba7208b0661f28771f46a"
+          }
+        ]
+      }
+    ]
+  }
+}

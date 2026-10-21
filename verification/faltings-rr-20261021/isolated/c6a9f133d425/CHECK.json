@@ -1,0 +1,107 @@
+{
+  "module": "FaltingsRRVerticalLiteralRowWithAmplitude",
+  "source_path": "verification/faltings-rr-20261021/isolated/c6a9f133d425/FaltingsRRVerticalLiteralRowWithAmplitude.lean",
+  "source_sha256": "c6a9f133d425c334560deabb8e9d50a0d3995523789671bd26b8391f9d8f6650",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "476a12aec1a21c6b177718168bca186667e41d796346099893d39e04c5f75db2",
+  "compiler_log_sha256": "afb08bdbd51f55e94e4c5f6262bf8dbfa4e303c65c7889eb36e58d70ce46aef4",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "_private.FaltingsRRVerticalLiteralRowWithAmplitude.0.ArithCoh.Faltings.RiemannRochConstruction.literalVerticalSixTermFirstApplication",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsRRVerticalLiteralRowWithAmplitude.0.ArithCoh.Faltings.RiemannRochConstruction.vertical_g1_surjective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 4
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      7,
+      "/-! Private direct vertical RR application, SOURCE ONLY / UNCOMPILED."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "FaltingsRRVerticalLiteralRowFirstApplication",
+    "RequestProject.SerreLambda.ArithmeticAmplitude",
+    "RequestProject.DRR.Divisor.SheafLinearH0ExactCore",
+    "RequestProject.TwistGeneration.KernelLinearSequencesCore",
+    "Lean.Util.CollectAxioms"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 29.320727931975853,
+    "receipt_sha256": "5c003bd2479ae9b961440d6dabe0352669761dad8ca00eacbe285f2495eb5cee",
+    "job_sha256": "8b4039db5422ff38a2b2db4187b78ae89f815a37f84e6df6ced1e842d811b777",
+    "compiler_log_sha256": "afb08bdbd51f55e94e4c5f6262bf8dbfa4e303c65c7889eb36e58d70ce46aef4",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "FaltingsRRVerticalLiteralRowFirstApplication",
+        "sha256": "f3af74702f596f3195b25fabc85588336b3bdd5b7348f2ddcfd75696085a04fe",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.SerreLambda.ArithmeticAmplitude",
+        "sha256": "3ca53fbca531833d86e2f1af17b91418859602802446928c44cf35accfde8b34",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.DRR.Divisor.SheafLinearH0ExactCore",
+        "sha256": "67f8a2675aea8fd4127b59cfff0708c44c6f1ea28f83ea01190b5519e98ebc5c",
+        "companions": [
+          {
+            "sha256": "2b82d7b5fd18077283a7d90026231f266df959629bb28225f23953b4427338b8"
+          },
+          {
+            "sha256": "0c3abd49ee2615a8664df089deb212293e5343ecaf311e97a8c01e36ac188889"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.TwistGeneration.KernelLinearSequencesCore",
+        "sha256": "feb082253efe24428fab373a130085445ec8e5e234094633ead1b82ba6b4de1f",
+        "companions": [
+          {
+            "sha256": "8a9fbbb64f761c38ac73fdf6cd5146686c27d7d01b33b69f0eaed667eb9afbcf"
+          },
+          {
+            "sha256": "9cab42bf02f39f9b8addf0de75836e3f134d442fe14d63b08c5ced9288fac571"
+          }
+        ]
+      },
+      {
+        "module": "Lean.Util.CollectAxioms",
+        "sha256": "374c4c841b1aa75cd12438d762ef80d4453b4980c4dc641ef2fbd89a36a3c145",
+        "companions": [
+          {
+            "sha256": "677b218b306627397d02c95e8fe2bdba5bb275884af381fb5ba404fe857d5f32"
+          },
+          {
+            "sha256": "fe46740329d16ca15de50ef93e9cbdf546d04aa892da5cec607c3492288f3661"
+          }
+        ]
+      }
+    ]
+  }
+}
