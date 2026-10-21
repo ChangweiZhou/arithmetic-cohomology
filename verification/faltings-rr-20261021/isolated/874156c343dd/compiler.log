@@ -1,0 +1,23 @@
+FaltingsOriginalDeterminantScalarActionCheck.lean:110:8: warning: automatically included section variable(s) unused in theorem `_private.FaltingsOriginalDeterminantScalarActionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalScalarHom_forget`:
+  [HasExt (Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [HasExt (Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ArithCoh.Faltings.RiemannRochConstruction.originalScalarIso_determinant_apply {X : Scheme}
+  [HasExt (Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat)] (φ : ℂ →+* ↑Γ(X, ⊤)) (N : X.Modules) (c : ℂˣ)
+  (x : cohomologyLine φ N) :
+  (determinantEquiv φ (originalScalarIso φ N c)) x =
+    (↑c ^ Module.finrank ℂ (HR φ N 0) / ↑c ^ Module.finrank ℂ (HR φ N 1)) • x
+ArithCoh.Faltings.RiemannRochConstruction.originalScalarIso_determinant_norm {X : Scheme}
+  [HasExt (Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat)] (φ : ℂ →+* ↑Γ(X, ⊤)) (N : X.Modules)
+  (ν : cohomologyLine φ N → ℝ) (hν : ∀ (z : ℂ) (x : cohomologyLine φ N), ν (z • x) = ‖z‖ * ν x) (c : ℂˣ)
+  (x : cohomologyLine φ N) :
+  ν ((determinantEquiv φ (originalScalarIso φ N c)) x) =
+    ‖↑c‖ ^ Module.finrank ℂ (HR φ N 0) / ‖↑c‖ ^ Module.finrank ℂ (HR φ N 1) * ν x
+'_private.FaltingsOriginalDeterminantScalarActionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalScalarIso_determinant_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalDeterminantScalarActionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalScalarIso_determinant_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

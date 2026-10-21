@@ -1,0 +1,82 @@
+{
+  "module": "FaltingsPrimeHorizontalOrderedKernel",
+  "source_path": "verification/faltings-rr-20261021/isolated/e9a2cecbafc8/FaltingsPrimeHorizontalOrderedKernel.lean",
+  "source_sha256": "e9a2cecbafc8977b25d75cb16de7f8bbfceda5716b8f586ed0298707ea516d3d",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "00e5d3dab4aa048f96c77a04c9cd9b66530812b0d773bbc13260b580d02ff153",
+  "compiler_log_sha256": "66b8a33ecbba9f718acc6cfc11b263ba6880d76518b37c1a773bbb70817ab313",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOrderedKernelMap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOrderedKernelMap_inclusion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOrderedQuotientMap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOrderedQuotientMap_projection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 10
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOrderedKernelMap_mono",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 13
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOrderedQuotientMap_epi",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 16
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      6,
+      "/-! SOURCE-ONLY. The actual prime-support ordered inclusion factors through the"
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Literal actual-prime ordered kernel lift and quotient map with exact original inclusion/projection, mono/epi. Not quotient isomorphism or metric identification. No dependency build",
+  "imports": [
+    "FaltingsPrimeHorizontalSupportAttachment",
+    "RequestProject.Archimedean.OrderedFamily.IteratedSectionQuotient",
+    "Mathlib.CategoryTheory.Adjunction.Additive",
+    "Mathlib.Data.List.OfFn"
+  ]
+}

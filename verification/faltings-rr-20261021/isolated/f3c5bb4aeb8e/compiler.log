@@ -1,0 +1,7 @@
+ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticUnitComplexH0_finrank {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (hGI : GeometricallyIrreducible (genericFibreMap C)) :
+  Module.finrank ℂ (HR (baseHom (complexFibreMap C σ)) (complexLine C σ (SheafOfModules.unit C.X.ringCatSheaf)) 0) = 1
+'ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticUnitComplexH0_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

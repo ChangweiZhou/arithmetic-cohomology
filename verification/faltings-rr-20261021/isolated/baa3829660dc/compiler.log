@@ -1,0 +1,43 @@
+ArithCoh.Faltings.RiemannRochConstruction.originalPointUpNorm_exp_rescale {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [HasExt (Sheaf (Opens.grothendieckTopology ↥(complexFibre C σ)) AddCommGrpCat)]
+  [HasExt (Sheaf (Opens.grothendieckTopology ↥(Spec { carrier := ℂ, commRing := Complex.commRing })) AddCommGrpCat)]
+  [EnoughInjectives
+      (Sheaf (Opens.grothendieckTopology ↥(Spec { carrier := ℂ, commRing := Complex.commRing })) AddCommGrpCat)]
+  (p : ComplexRationalPoint C σ) (N : (complexFibre C σ).Modules) (hN : LocallyRankOne N)
+  [FiniteDimensional ℂ (pointH C σ N 0)] [FiniteDimensional ℂ (pointH C σ N 1)]
+  (ν : pointLambda C σ (twistDown (↑p) N) → ℝ) (κ : ↑(GeometricComplexPointFibre N ↑p) → ℝ) (t r : ℝ) :
+  (pointUpNorm C σ p N hN (fun a => Real.exp (-t * r) * ν a) fun v => Real.exp (-t) * κ v) = fun b =>
+    Real.exp (-t * (r + 1)) * pointUpNorm C σ p N hN ν κ b
+ArithCoh.Faltings.RiemannRochConstruction.originalPointDownNorm_exp_rescale {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [HasExt (Sheaf (Opens.grothendieckTopology ↥(complexFibre C σ)) AddCommGrpCat)]
+  [HasExt (Sheaf (Opens.grothendieckTopology ↥(Spec { carrier := ℂ, commRing := Complex.commRing })) AddCommGrpCat)]
+  [EnoughInjectives
+      (Sheaf (Opens.grothendieckTopology ↥(Spec { carrier := ℂ, commRing := Complex.commRing })) AddCommGrpCat)]
+  (p : ComplexRationalPoint C σ) (N : (complexFibre C σ).Modules) (hN : LocallyRankOne N)
+  [FiniteDimensional ℂ (pointH C σ N 0)] [FiniteDimensional ℂ (pointH C σ N 1)] (ν : pointLambda C σ N → ℝ)
+  (κ : ↑(GeometricComplexPointFibre N ↑p) → ℝ) (t r : ℝ) :
+  (pointDownNorm C σ p N hN (fun b => Real.exp (-t * r) * ν b) fun v => Real.exp (-t) * κ v) = fun a =>
+    Real.exp (-t * (r - 1)) * pointDownNorm C σ p N hN ν κ a
+'ArithCoh.Faltings.RiemannRochConstruction.originalPointUpNorm_exp_rescale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.originalPointDownNorm_exp_rescale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.originalPointUpDownNorm_exp_cancel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.originalPointDownUpNorm_exp_cancel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalPointNormHaarScaling02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi_exp_rescale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalPointNormHaarScaling02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi_exp_rescale_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsOriginalPointNormHaarScaling02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalConstructedUpHaarChi_exp_rescale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
