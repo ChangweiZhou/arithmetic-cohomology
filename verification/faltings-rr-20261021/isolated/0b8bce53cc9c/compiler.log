@@ -1,0 +1,41 @@
+FaltingsRRCanonicalOriginalCechApplication.lean:30:5: warning: unused variable `hI`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'_private.FaltingsRRCanonicalOriginalCechApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalScalarSection_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsRRCanonicalOriginalCechApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalDualSection_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsRRCanonicalOriginalCechApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalScalarLifts_over' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsRRCanonicalOriginalCechApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalDualLifts_over' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsRRCanonicalOriginalCechApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalDualConnectingRepresentative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsRRCanonicalOriginalCechApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalProduct_q_H0Sections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsRRCanonicalOriginalCechApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalDualConnectingActualLifts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalDualConnectingActualLifts {K₀ : Type} [Field K₀]
+  [NumberField K₀] (C₀ : LCIProjectiveFlatRelativeCurve K₀) {D : Scheme} (i : D ⟶ C₀.X) [IsClosedImmersion i]
+  (hI : LocallyRankOne (immersionIdealSheaf i)) (hO : LocallyRankOne (SheafOfModules.unit C₀.X.ringCatSheaf))
+  (a :
+    ↑Γ(D,
+        i ⁻¹ᵁ (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens C₀.toProjectiveFlatRelativeCurve).O ∅))
+  (w :
+    ↑Γ(ArithCoh.DRR.Divisor.restrictQuot i (arithmeticSerreTarget C₀ (immersionIdealSheaf i) hI),
+        (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens C₀.toProjectiveFlatRelativeCurve).O ∅)) :
+  let O := ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens C₀.toProjectiveFlatRelativeCurve;
+  have hS := ⋯;
+  ArithCoh.ExtRes.extMap (ArithCoh.CechRes.K O) (ArithCoh.CechRes.dK O) ⋯ ⋯ 0
+      (ArithCoh.Faltings.RiemannRochConstruction.canonicalProduct_c C₀ i hI hO O a w
+        (ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalScalarLifts C₀ i hI a)
+        (ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalDualLifts C₀ i hI hO w) ⋯ ⋯)
+      ⋯ =
+    (Abelian.Ext.mk₀ (ArithCoh.Faltings.RiemannRochConstruction.canonicalProduct_q C₀ i hI O a w)).comp hS.extClass ⋯

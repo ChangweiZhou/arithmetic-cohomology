@@ -1,0 +1,19 @@
+'ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalProduct_connecting_H0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalProduct_connecting_H0 {K₀ : Type} [Field K₀]
+  [NumberField K₀] (C₀ : LCIProjectiveFlatRelativeCurve K₀) {D : Scheme} (i : D ⟶ C₀.X) [IsClosedImmersion i]
+  (hI : LocallyRankOne (immersionIdealSheaf i)) (hO : LocallyRankOne (SheafOfModules.unit C₀.X.ringCatSheaf))
+  (a : ↑Γ(D, i ⁻¹ᵁ (arithmeticStandardOpens C₀.toProjectiveFlatRelativeCurve).O ∅))
+  (w :
+    ↑Γ(DRR.Divisor.restrictQuot i (arithmeticSerreTarget C₀ (immersionIdealSheaf i) hI),
+        (arithmeticStandardOpens C₀.toProjectiveFlatRelativeCurve).O ∅)) :
+  let O := arithmeticStandardOpens C₀.toProjectiveFlatRelativeCurve;
+  let Q := DRR.Divisor.restrictQuot i (arithmeticSerreTarget C₀ (immersionIdealSheaf i) hI);
+  have hS := ⋯;
+  let b := ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalScalarLifts✝ C₀ i hI a;
+  let v := ArithCoh.Faltings.RiemannRochConstruction.arithmeticCanonicalDualLifts✝ C₀ i hI hO w;
+  have hb := ⋯;
+  have hv := ⋯;
+  CechRes.cechClassHom O ⋯ 0 (canonicalProduct_c C₀ i hI hO O a w b v hb hv) ⋯ =
+    Abelian.Ext.comp ((H0AddEquiv (modAb Q) (O.O ∅)).symm (canonicalSupportedProduct C₀ i hI (O.O ∅) a w)) hS.extClass ⋯

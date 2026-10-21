@@ -1,0 +1,86 @@
+{
+  "module": "RequestProject.Faltings.OriginalInsertionTorsionCancellation",
+  "source_path": "verification/faltings-rr-20261021/isolated/f48f394e35e5/RequestProject/Faltings/OriginalInsertionTorsionCancellation.lean",
+  "source_sha256": "f48f394e35e5843062023d2b9d2c981f6573e037cc763305387c7f488fa94cf1",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "5d9ebdfa3077980350484db8dd599556365803a8e416fd0d7f27ce8def0fcf1f",
+  "compiler_log_sha256": "0ca498288dcc7d8b19b7444e8f5f0ee700ab9ea65d62736db6052abb74735470",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalInsertion_boundary_indices_cancel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      6,
+      "/-! SOURCE-ONLY actual finite-index cancellation. These are the original"
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "checked complete source unit",
+  "imports": [
+    "RequestProject.Faltings.OriginalInsertionTorsionOrders",
+    "RequestProject.Faltings.OriginalInsertionTorsionCokernel",
+    "RequestProject.Faltings.ActualArithmeticChiBoundaryIndex",
+    "Mathlib.LinearAlgebra.Quotient.Card"
+  ],
+  "fresh_context_scope": "Recorded original isolated import context reused; no joint library build",
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 9.999090796976816,
+    "receipt_sha256": "1fdb90fc73e24e4fd9d418ea7678d5f09a0b290c1c8fc03c4f3b3d17c835ee4f",
+    "job_sha256": "777d54358a5f55f11b11c1fcc2b202c5e572054de9f95d8f08666fcbb9ce3a18",
+    "compiler_log_sha256": "0ca498288dcc7d8b19b7444e8f5f0ee700ab9ea65d62736db6052abb74735470",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "RequestProject.Faltings.OriginalInsertionTorsionOrders",
+        "sha256": "e4dbe31081fc1c0b396e0371fdc52404bb17a3fb37e66033afa9961f5e7626ba",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.Faltings.OriginalInsertionTorsionCokernel",
+        "sha256": "3cb8502aef06a5ec9d631497ff243e9174721d2037bd58c616264e73809aded0",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.Faltings.ActualArithmeticChiBoundaryIndex",
+        "sha256": "39be7fb6437793b7529a7ac5f98a06387abbabfe1561be82afbdac47f1b3c1f6",
+        "companions": [
+          {
+            "sha256": "0982faeb7fbd6afdf47e611713aa8c569e32d95050a4b3be7180fee86388dd1d"
+          },
+          {
+            "sha256": "a282d7eca310ca16d57a5c2edad99ab52aaecd523e45ad0be7c4df66f39ccc95"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.LinearAlgebra.Quotient.Card",
+        "sha256": "a3ed7610e9eb41f2c38b14f5a3e1c38c25bc1458da4965d1a242fc155c7a91e5",
+        "companions": [
+          {
+            "sha256": "f038bce43b0068396e950a28b4b4c767c56e75796eccf35bae0d1c7c7c82cf1a"
+          },
+          {
+            "sha256": "febfab70653142630c2b926255e1a8e59211c6240806004473efe116de6f96f6"
+          }
+        ]
+      }
+    ]
+  }
+}
