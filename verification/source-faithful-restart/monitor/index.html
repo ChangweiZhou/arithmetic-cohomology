@@ -11,9 +11,9 @@
 <main>
   <header>
     <div class="eyebrow">MOCHIZUKI PROJECT <span> / </span> WORKSPACE MONITOR</div>
-    <div class="heading"><h1>Four workers.<br>One critical path.</h1><div class="connection"><span id="connection" class="badge neutral">Connecting</span><p id="connection-time">Reading local worker files…</p></div></div>
+    <div class="heading"><h1>Three proof workers.<br>Two verification lanes.</h1><div class="connection"><span id="connection" class="badge neutral">Connecting</span><p id="connection-time">Reading local worker files…</p></div></div>
     <p class="intro">Follow the reconstruction toward Corollary 3.12. Worker activity, checked results and arithmetic proof obligations are tracked separately.</p>
-    <p id="worker-health" class="muted">Checking automatic worker recovery…</p>
+    <p id="worker-health" class="muted">Reading actual runtime observations…</p>
   </header>
 
   <section class="proof-banner" aria-label="Overall proof status">
@@ -21,9 +21,14 @@
   </section>
 
   <section class="overview" aria-label="Worker overview">
-    <div><span id="running-count" class="number">—</span><span>active reports</span></div>
-    <div><span id="completed-count" class="number">—</span><span>assigned tasks finished</span></div>
-    <div><span id="audit-count" class="number">—</span><span>declarations in recorded worker audits</span></div>
+    <div><span id="running-count" class="number">—</span><span>active Lean checks</span></div>
+    <div><span id="completed-count" class="number">—</span><span>draft batches ready</span></div>
+    <div><span id="audit-count" class="number">—</span><span>current local named audit entries</span></div>
+  </section>
+
+  <section class="current-evidence" aria-labelledby="checked-heading">
+    <div class="section-heading"><h2 id="checked-heading">Checked components</h2><span class="muted">Current source and log hashes</span></div>
+    <div id="checked-components" class="checked-list"></div><p id="evidence-scope" class="muted"></p>
   </section>
 
   <section aria-labelledby="path-heading">
@@ -45,7 +50,7 @@
 
   <section aria-labelledby="workers-heading">
     <div class="section-heading"><h2 id="workers-heading">Worker desk</h2><div class="controls"><span id="refresh-label" class="muted">Refreshes every 2 seconds</span><button id="pause" type="button" aria-pressed="false">Pause</button><button id="refresh" type="button">Refresh now</button></div></div>
-    <p class="muted guidance">“Assigned task finished” means that worker finished its stated component. The proof can still have open obligations below. A reassigned worker returns to Running. Reports older than 10 minutes are marked stale.</p>
+    <p class="muted guidance">“Draft batch ready” means that worker finished its current implementation batch; it may still be unverified. The proof can still have open obligations below. A reassigned worker returns to Running. Runtime observations older than 10 minutes are marked stale. Page refresh reads files; it does not run or restart agents.</p>
     <div id="workers" class="workers"><p>Loading worker reports…</p></div>
   </section>
   <footer><span>Local files · read-only · no external services</span><span id="last-read">No successful read yet</span></footer>

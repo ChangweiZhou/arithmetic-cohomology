@@ -1,0 +1,55 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogArchPostLink.lean:60:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (complexFieldMap κ κ' post hpost).toRingHom
+in the target expression
+  ↑(complexFieldMap κ κ' post hpost) ↑r = ↑r
+
+case inl
+K : Type u_1
+K' : Type u_2
+inst✝³ : _root_.Field K
+inst✝² : TopologicalSpace K
+inst✝¹ : _root_.Field K'
+inst✝ : TopologicalSpace K'
+κ : CAFIso K
+κ' : CAFIso K'
+post : K ≃ₜ K'
+hpost : IsIso (cafStr κ) (cafStr κ') post
+r : ℝ
+h : (complexFieldMap κ κ' post hpost).toRingHom = RingHom.id ℂ
+⊢ ↑(complexFieldMap κ κ' post hpost) ↑r = ↑r
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogArchPostLink.lean:61:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (complexFieldMap κ κ' post hpost).toRingHom
+in the target expression
+  ↑(complexFieldMap κ κ' post hpost) ↑r = ↑r
+
+case inr
+K : Type u_1
+K' : Type u_2
+inst✝³ : _root_.Field K
+inst✝² : TopologicalSpace K
+inst✝¹ : _root_.Field K'
+inst✝ : TopologicalSpace K'
+κ : CAFIso K
+κ' : CAFIso K'
+post : K ≃ₜ K'
+hpost : IsIso (cafStr κ) (cafStr κ') post
+r : ℝ
+h : (complexFieldMap κ κ' post hpost).toRingHom = starRingEnd ℂ
+⊢ ↑(complexFieldMap κ κ' post hpost) ↑r = ↑r
+'Iut.SourceFaithful.LocalAllLogArchPostLink.complexFieldMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.LocalAllLogArchPostLink.complexFieldAlgMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalAllLogArchPostLink.nativeFieldMap_conjugation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalAllLogArchPostLink.nativeCAF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.LocalAllLogArchPostLink.archInterpretation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalAllLogArchPostLink.archInterpretation_norm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

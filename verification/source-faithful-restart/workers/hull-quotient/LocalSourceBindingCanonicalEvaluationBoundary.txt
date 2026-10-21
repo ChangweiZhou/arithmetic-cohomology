@@ -1,0 +1,117 @@
+CANONICAL SAME-SOURCE THETA EVALUATION — CONSTRUCTION REVIEW
+2026-10-20. Static review and one bounded draft; no compiler was run.
+
+CONCRETE CONSTRUCTION DRAFTED
+LocalSourceBindingZeroNormalization.lean constructs the zero normalization
+on the ORIGINAL H, coefficient mu_N, arithmetic action, and SAME genuine
+S0/gamma0/P0. For c on H, with r(g)=P0(arithmetic(g)), it defines
+
+  c0(g)=c(g)/c(r(g)).
+
+The cocycle law follows because arithmetic(r(g))=arithmetic(g), derived
+from P0's actual etale and arithmetic squares. It proves, without hEval:
+- c0(P0(sigma))=1;
+- c0 equals c on the WHOLE ker(H->GK);
+- one all-positive-N compatible E gives one compatible normalized E0;
+- signedEvaluation_j(E0) is literally signedEvaluation_j(E)/signedEvaluation_0(E);
+- equal whole geometric restrictions give equal normalized representatives.
+
+This is not a construction of the canonical EtTh class. For arbitrary E,
+the removed arithmetic cocycle is not known to be the Kummer class of an
+allowed original O_K-unit. That assertion needs the canonical zero-point
+evaluation; rawTheta(tau) has already been proved to have norm one, but the
+identity of that value with E's zero restriction is still missing. No new
+arithmetic class or field is introduced as a replacement for the source.
+The frozen draft has nine named axiom-audit commands, not a passing build.
+
+WHAT THE EXISTING REAL GERMS PROVE
+Iut/EtaleTheta/KummerClass.lean:173-184 proves
+  decomposition_kummer_etaleThetaGerm.
+It is EtTh1.4(iii) for the completed local coordinate ring K[[X]], a field F
+receiving that ring, an algebraic closure Omega/F, and a valuation A dominating
+the point X=0. Its actual source class is Kummer(thetaGerm(-U^2)); its actual
+residue value is U^-1*etaleTheta(U). It is NOT the raw odd theta class alone:
+the factor U^-1 is explicitly retained by thetaUnit_neg_sq (line149).
+
+TateCurvesTheta/Kummer/ThetaGermClosed.lean:204-226 additionally discharges
+the residue algebraic-closure/Kummer-root hypotheses when F=Frac(K[[X]])
+and Omega is algebraic and algebraically closed over F. That theorem cannot
+be applied by relabeling the ORIGINAL genuine function field as Frac(K[[X]]).
+Those are different fields; the original normalized curve field remains
+Genuine.QFieldX, with its actual generic-point closure. A source completion
+or restriction map, with the actual class and point compatibilities, is needed.
+
+The direction of any eventual germ monodromy comparison also matters:
+restriction of covers from the source to a germ induces a homomorphism from
+the germ Galois/decomposition group INTO the actual source H. It does not
+give an arbitrary H->G_germ map. To use the existing germ theorem one must
+identify the pullback of E along that genuine local monodromy map with the
+same theta germ (and retain the U factor), and identify its residue action
+with the actual P_j. Neither identification is defined/proved in current code.
+
+WHY GLOBAL SOURCE ETA IS NOT SUPPLIED BY THE MODEL/GLOBAL DIVISOR
+Iut/EtaleTheta/ThetaClass.lean defines eta on the discrete MODEL
+Multiplicative(M x M), not on the original H. The geometric central reduction
+and its divisor do not identify the missing geometric log(Udd) summand.
+ActualEtThJointSourceInterface.JointRootStructuralInput preserves actual
+domains, all-N compatibility, ell-DeltaTheta rigidification and the ell-root
+relation, but explicitly does not construct the source cover/class/branch.
+In particular its freely supplied base cocycle is not the actual theta germ.
+
+The source construction is printed before the evaluation theorem:
+- references/EtTh.txt:789-813 builds the actual root torsor R_N from the
+  graded algebra sum_(j=0)^(N-1) L_N^(-j), with multiplication by s1.
+- lines888-956 identify the original Cartier divisor D_N and theta
+  trivialization tau_N on the actual doubled formal covering, retaining
+  the original labeled component j and the value j^2 log(q)/(2N).
+- Lemma1.2, lines966-975, makes the SAME tau_N coherent under all root
+  transitions and compares the two actual actions by true roots of unity.
+- Proposition1.3, lines982-1097, defines eta as the difference of those
+  actual actions, preserving the half-denominator and doubled-cover domain.
+- Proposition1.4(iii), lines1155-1169, then identifies the restriction of
+  THAT class with the classical function value at THAT geometric point.
+
+The exact missing noncircular construction is therefore an application of
+this coherent root-torsor/trivialization theorem to the ORIGINAL native Tate
+cover, with its genuine graph/double-cover embedding and standard cyclotome,
+followed by its actual marked-point/germ restriction. It is not an endpoint
+q equality or hEval renamed as an existence field. The current tempered
+covering category has no implemented theta trivializations on its infinite
+covering object; the actual source-to-germ comparison is also absent.
+
+Iut/EtaleTheta/README.md:310-319 records the same boundary (scope S2'). Its
+statement about general point decomposition availability predates recent
+point/path work; that recent work does supply original finite-etale points
+and paths, but does not add the theta root torsor or identify its H-lift.
+
+ACTUAL DOUBLE-COVER ADAPTER CANNOT BE USED WITHOUT ITS HYPOTHESES
+Iut/EtaleTheta/TemperedDouble.lean:35-44 and the underlying
+TemperedFundamentalGroups/Andre/TateObjectDouble.lean construct the real
+double covering only from DoubleData, requiring trivial A and IsUnit(x-e).
+That c_unit condition is not a consequence of merely having a two-isogeny.
+The source curve does not remove all two-torsion points. No declaration
+identifies that construction with the arbitrary actual H under consideration,
+nor with the original Udd_j=tau*z^(ell*j) branch. An incorrect quadratic
+R[t]/(t^2-(x-e)) presentation cannot substitute for the isogeny's actual
+normalization at its two-torsion points.
+
+WHAT WOULD FINISH THE LINK (NO NEW DESIRED COMPARISON ASSUMPTION)
+1. Apply the named earlier source construction to produce its original
+   graph/double cover and coherent tau_N/action-difference eta on those
+   literal objects. Preserve the standard ell-scaled cyclotomic marking.
+2. Bind the actual native rational points P_j and Udd_j branch to that cover,
+   using the existing S_j/gamma_j and genuine H-lifts when constructed.
+3. Apply EtTh1.4(iii) to that same class and points. The raw local germ route
+   must keep the U^-1 correction; it is not already the odd theta class.
+4. Identify the zero restriction with rawTheta(tau), now a proved native
+   unit, so the constructed zero normalization is within the allowed source
+   ambiguity. Use IUTII1.12/2.8 standard type and the existing exact analytic
+   equation to obtain the reciprocal ell-root fiber, with both signs.
+5. Carry one eta and shared zero normalization across all Gaussian labels.
+   Cor3.5(i)'s common inner ambiguity does not synchronize the independent
+   mu_(2ell) branch values of Rmk2.5.1(iii).
+
+Until these actual source applications are typed, neither current structural
+T nor the new zero-normalization construction inhabits HasNativeThetaEvaluationAt.
+No full hEval/J witness, horizontal all-log identification, SHE, E1/E2,
+Corollary3.12, or ABC result is claimed.

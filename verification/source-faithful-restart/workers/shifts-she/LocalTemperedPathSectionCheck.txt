@@ -1,0 +1,30 @@
+Targeted normal-CLI check, 2026-10-20/21 local continuation
+
+LocalTemperedPointSection passed in 26.49 seconds, with 5 named axiom
+reports using only propext, Classical.choice and Quot.sound.
+LocalTemperedPathSection passed in 14.96 seconds, with 8 named reports
+using only those standard axioms. Source, output and log hashes matched
+their latest passing records when this note was written.
+
+Evidence: local-continuation-20261020/path-primitive-checks.json and logs
+LocalTemperedPointSection.log / LocalTemperedPathSection.log.
+
+The final checked theorem is
+Iut.SourceFaithful.LocalTemperedPathSection.exists_original_arithmetic_section.
+For the original h27, D, w and the supplied original htwo, hw, z, j data,
+it constructs s : GK h27 D w ->* PiX h27 D w with Continuous s, and
+
+  ((restriction h27 D w).comp (tempToEtale h27 D w)).comp s = MonoidHom.id _,
+
+and proves surjectivity of that exact independently defined composite.
+There is no endpoint-path or compatible-family premise in this final
+theorem: it chooses the checked originalPointPath_nonempty witness.
+The intermediate theorem for an arbitrary unmarked path keeps the actual
+inner constant conjugation and corrects it before constructing the section.
+
+All original cover objects, comparison/restriction maps, base fields and
+canonical valuations are retained. ArithmeticProjection, valuation
+invariance and continuity are not assumed as new inputs. No analytic
+identification with Andre's group, whole source Lambda/log-Kummer assembly,
+Corollary 3.12 or abc conclusion is claimed by this component pass.
+No full/default Lake build was run.

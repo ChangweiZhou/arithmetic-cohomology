@@ -1,0 +1,64 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:61:0: warning: Definition `Iut.SourceFaithful.LocalTemperedNativePoint.pointBaseAlgebra` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:63:0: warning: Definition `Iut.SourceFaithful.LocalTemperedNativePoint.pointClosureAlgebra` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:65:0: warning: Definition `Iut.SourceFaithful.LocalTemperedNativePoint.basePointClosureTower` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:65:0: warning: Definition `basePointClosureTower` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:70:0: warning: Definition `Iut.SourceFaithful.LocalTemperedNativePoint.pointBaseClosureTower` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:70:0: warning: Definition `pointBaseClosureTower` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:145:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsTopologicalGroup (GK h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:146:2: error: No goals to be solved
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:210:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsDomain
+    ⟨Genuine.orbifold (localCurve h27 D w).E (localCurve h27 D w).level (localCurve h27 D w).M (localCurve h27 D w).pm,
+          ⟨((Genuine.etaleEquiv (localCurve h27 D w).E (localCurve h27 D w).level (localCurve h27 D w).M
+                    (localCurve h27 D w).pm).trans
+                (Genuine.pi1EquivC (localCurve h27 D w).E (localCurve h27 D w).level (localCurve h27 D w).M
+                  (localCurve h27 D w).pm)).toMonoidHom,
+            ⋯⟩⟩.fst.R
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:214:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra.Smooth (Base h27 D w)
+    ⟨Genuine.orbifold (localCurve h27 D w).E (localCurve h27 D w).level (localCurve h27 D w).M (localCurve h27 D w).pm,
+          ⟨((Genuine.etaleEquiv (localCurve h27 D w).E (localCurve h27 D w).level (localCurve h27 D w).M
+                    (localCurve h27 D w).pm).trans
+                (Genuine.pi1EquivC (localCurve h27 D w).E (localCurve h27 D w).level (localCurve h27 D w).M
+                  (localCurve h27 D w).pm)).toMonoidHom,
+            ⋯⟩⟩.fst.R
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:218:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsSepClosed
+    ⟨Genuine.orbifold (localCurve h27 D w).E (localCurve h27 D w).level (localCurve h27 D w).M (localCurve h27 D w).pm,
+          ⟨((Genuine.etaleEquiv (localCurve h27 D w).E (localCurve h27 D w).level (localCurve h27 D w).M
+                    (localCurve h27 D w).pm).trans
+                (Genuine.pi1EquivC (localCurve h27 D w).E (localCurve h27 D w).level (localCurve h27 D w).M
+                  (localCurve h27 D w).pm)).toMonoidHom,
+            ⋯⟩⟩.fst.Ω
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'Iut.SourceFaithful.LocalTemperedNativePoint.pointValuation_native_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativePoint.pointAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativePoint.pointComparison_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativePoint.originalPointAction_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativePoint.pointPath_nonempty' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedNativePoint.originalPointPath_nonempty' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,25 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingPacketRoots.lean:36:19: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Module
+    (↥(ActualSelectedFactorStructure.SelectedIntegers p (places D p i (tuple D p i w tail))
+        (ActualInitialThetaGaussianHull.zeroLabel D i)))
+    (Block D p i w tail)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingPacketRoots.lean:41:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ↑(packetUnit D p htwo i r (tuple D p i (s (ActualInitialThetaGaussianHull.zeroLabel D i)) fun a => s a.succ)) •
+      integral p (places D p i (tuple D p i (s (ActualInitialThetaGaussianHull.zeroLabel D i)) fun a => s a.succ)) =
+    ↑(packetUnit D p htwo i r' (tuple D p i (s (ActualInitialThetaGaussianHull.zeroLabel D i)) fun a => s a.succ)) •
+      integral p (places D p i (tuple D p i (s (ActualInitialThetaGaussianHull.zeroLabel D i)) fun a => s a.succ))
+but is expected to have type
+  ↑(packetUnit D p htwo i r s) • integral p (places D p i s) =
+    ↑(packetUnit D p htwo i r' s) • integral p (places D p i s)
+'Iut.SourceFaithful.LocalSourceBindingPacketRoots.packetComponent_root_independent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingPacketRoots.qStructurePacket_root_independent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

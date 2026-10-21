@@ -15,12 +15,15 @@ No commutation of additive Ind2 with field-unit multiplication is used.
 Canonical eta evaluation and whole all-log/Ind3 provenance remain separate.
 -/
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxHeartbeats 100000
+set_option maxHeartbeats 800000
 universe u
 namespace Iut.SourceFaithful.ActualInitialThetaNativeValueProfile
 open NumberField Iut.LocalConstruct Iut.Anabelian
 open ActualInitialThetaGaussianPilot ActualInitialThetaSourcePacket
 open ActualSourceInd2TensorAction
-variable (D : Iut.SourceFaithful.ThetaData h27) (p : Nat.Primes)
+variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes)
 variable (htwo : Iut.TwoTorsionRational D)
 
 /-- Every actual native branch choice, independently by original label and place. -/
@@ -88,7 +91,6 @@ theorem profileSection_trivial (r : RootChoices D p htwo) (i : GaussianLabel D) 
   dsimp [profileSection,profileCoefficient,trivialBranches,packetValue,
     gaussianSection,gaussianValue]
   simp only [one_mul]
-  rfl
 
 /-- The exact full-branch region before/after the EXISTING actual additive Ind2 operation. -/
 def profileInd2Images (L : ActualTautologicalLogFrobenioid.NativeLogarithm p)

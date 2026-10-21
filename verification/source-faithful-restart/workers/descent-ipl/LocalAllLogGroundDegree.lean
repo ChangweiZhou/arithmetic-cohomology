@@ -26,26 +26,26 @@ variable (h27 : AffOrbicurve.CanLift27.{u}) (S : Vertex h27) (j : Stages h27 S)
   (p : Nat.Primes) (a : Labels S.initial j)
   (w : ActualSourceDeterminantWeights.BaseFiber (F := Field h27 S) p)
 
-local notation "L" => (C.predecessor a).nativeLog p
 local notation "Ksrc" => SuccessorGround h27 S p w
 local notation "Kpre" => PredecessorGround h27 S j C p a w
 
 /-- Actual selected local field equivalence; neither endpoint is a new copy. -/
 def groundFieldEquiv : Ksrc ≃ₐ[ℚ_[p]] Kpre :=
-  (groundLogEquiv h27 S j C I p a w).trans (localLogAlgEquiv p L Kpre)
+  (groundLogEquiv h27 S j C I p a w).trans (localLogAlgEquiv p ((C.predecessor a).nativeLog p) Kpre)
 
 @[simp] theorem groundFieldEquiv_value (x : Ksrc) :
     ((groundFieldEquiv h27 S j C I p a w x : Kpre) : PadicAlgCl p) =
-      logFieldEquiv L (I.finiteInterpretation p a w (x : PadicAlgCl p)) := rfl
+      logFieldEquiv ((C.predecessor a).nativeLog p) (I.finiteInterpretation p a w (x : PadicAlgCl p)) := rfl
 
 /-- The actual spectral norms are retained by the derived ground-field map. -/
 theorem groundFieldEquiv_norm (x : Ksrc) :
     ‖groundFieldEquiv h27 S j C I p a w x‖ = ‖x‖ :=
-  interpretation_norm p L (I.finiteInterpretation p a w) x
+  interpretation_norm p ((C.predecessor a).nativeLog p) (I.finiteInterpretation p a w) x
 
 theorem groundFieldEquiv_isometry : Isometry (groundFieldEquiv h27 S j C I p a w) :=
   AddMonoidHomClass.isometry_of_norm _ (groundFieldEquiv_norm h27 S j C I p a w)
 
+include I in
 /-- Equality of the original local Qp degrees is DERIVED from the genuine
 Galois/field-output compatibility, rather than asserted in the source signature. -/
 theorem localDegree_eq :

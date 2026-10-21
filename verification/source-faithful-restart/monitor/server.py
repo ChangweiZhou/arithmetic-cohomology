@@ -5,12 +5,16 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import importlib.util
+import re
+import subprocess
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
 WORKERS = (
     ("hull-quotient", "Original Θ-output family and determinants", "critical_hull_quotient"),
     ("shifts-she", "Original q marking through log shifts", "critical_shifts_she"),
@@ -95,6 +99,96 @@ class Monitor:
         self.health_path = health_path or self.seed_path.parent / "worker-health.json"
 
     def snapshot(self):
+        current_path = self.seed_path.parent / "current-progress.json"
+        current = read_json(current_path)
+        if current and self.root.resolve() == (HERE.parent / "workers").resolve():
+            return self.current_snapshot(current)
+        return self.legacy_snapshot()
+
+    def current_snapshot(self, current):
+        # Runtime snapshots are observations, not a process-monitoring service.
+        observed = current.get("runtime_checked_at")
+        try:
+            age = max(0, (datetime.now(timezone.utc) - datetime.fromisoformat(observed)).total_seconds())
+        except (TypeError, ValueError):
+            age = float("inf")
+        compiler = self.compiler_state()
+        evidence = self.current_evidence()
+        workers = []
+        for number, item in enumerate(current.get("workers", []), 1):
+            item = dict(item)
+            key = item["id"]
+            folder = self.root / item.get("folder", key)
+            artifacts = []
+            for path in folder.glob("Local*"):
+                if path.is_file() and path.suffix in EXTENSIONS:
+                    artifacts.append({"name": path.name, "modified_at": datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat(), "size": path.stat().st_size})
+            artifacts.sort(key=lambda a: a["modified_at"], reverse=True)
+            runtime = item.get("runtime_state", "unknown")
+            state = "completed" if runtime == "completed" else "running" if runtime == "running" and age <= 600 else "unknown"
+            if key == "descent-ipl":
+                state = "running" if compiler["active"] else "unknown"
+                item["phase"] = ("Checking " + compiler["module"]) if compiler["active"] else "No visible Lean compiler; queue state needs review"
+                runtime = "running" if compiler["active"] else "unavailable"
+            entries = [r for r in evidence.get("components", []) if r["folder"] == item.get("folder", key)]
+            count = sum(r["printed_axiom_audits"] for r in entries)
+            item.update(number=number, state=state, updated_at=observed, status_source="observed assignment outcome", status_read_error=False,
+                        last_artifact_at=artifacts[0]["modified_at"] if artifacts else None, artifacts=artifacts,
+                        audit={"declarations": count, "recorded_pass": bool(entries), "sources_match": True, "scope": "Current source/log matched local component audits; dependencies are not a fresh full-closure certificate."} if entries else None,
+                        runtime={"runtime_state": runtime, "checked_at": observed, "reason": "Compiler process observed now" if key == "descent-ipl" and compiler["active"] else "Saved collaboration observation" + ("; refresh overdue" if age > 600 else "")})
+            workers.append(item)
+        return {"observed_at": utcnow(), "poll_seconds": 3, "stale_after_seconds": 600,
+                "proof_status": "unverified", "proof_note": "Stage 1 gates A–D remain open. Checked components and finished assignments do not establish Corollary 3.12 or ABC.",
+                "workers": workers, "gates": current.get("gates", []), "evidence": evidence, "compiler": compiler,
+                "health": {"enabled": False, "checked_at": observed, "overdue": age > 600, "mode": "explicit_runtime_snapshot"}}
+
+    @staticmethod
+    def compiler_state():
+        try:
+            result = subprocess.run(["/bin/ps", "-axo", "pid,etime,command"], capture_output=True, text=True, timeout=2)
+            if result.returncode:
+                return {"active": False, "visibility": "unavailable", "module": ""}
+            jobs = []
+            for line in result.stdout.splitlines():
+                if "/bin/lean --root=" + str(REPO) not in line:
+                    continue
+                module = re.search(r"/([^/\s]+)\.lean(?:\s|$)", line)
+                parts = line.strip().split(None, 2)
+                jobs.append({"pid": int(parts[0]), "elapsed": parts[1], "module": module.group(1) if module else "Lean target"})
+            return {"active": bool(jobs), "active_count": len(jobs), "visibility": "observed", "module": " + ".join(j["module"] for j in jobs), "jobs": jobs}
+        except (OSError, subprocess.TimeoutExpired, ValueError):
+            return {"active": False, "visibility": "unavailable", "module": ""}
+
+    @staticmethod
+    def current_evidence():
+        here = HERE.parent / "local-continuation-20261020"
+        try:
+            spec = importlib.util.spec_from_file_location("iut_monitor_audit", here / "audit.py")
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            result = module.inspect()
+            records = []
+            for path in module.record_files(here):
+                value = read_json(path)
+                if value:
+                    records.extend(value.get("checks", [value]))
+            latest = module.latest_records(records)
+            components = []
+            for row in result["components"]:
+                name = row["module"]
+                if not name.startswith("Local"):
+                    continue
+                record = latest[name]
+                folder = Path(record["source"]).parent.name
+                if folder not in {"shifts-she", "hull-quotient", "descent-ipl"}:
+                    continue
+                components.append(dict(row, folder=folder, finished_at=record.get("finished_at", record.get("completed_at"))))
+            return {"components": components, "printed_axiom_audits": sum(r["printed_axiom_audits"] for r in components),
+                    "problems": result["problems"], "scope": "Saved current-source/log matched local checks only; no complete gate or dependency-closure certificate."}
+        except (OSError, ValueError, KeyError, TypeError, ImportError) as error:
+            return {"components": [], "printed_axiom_audits": 0, "problems": [str(error)], "scope": "Evidence unavailable"}
+
+    def legacy_snapshot(self):
         seeds = read_json(self.seed_path) or {}
         health = read_json(self.health_path) or {}
         health_enabled = health.get("enabled") is True

@@ -1,0 +1,34 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingGlobalDegree.lean:78:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (globalObject ?D ?logs ?htwo ?i ?R).α.1 ?w
+in the target expression
+  ↑w.mult * (globalObject D logs htwo i R).α.2 w =
+    ↑w.mult * (Real.log ‖↑(archProcessionCoefficient D i w)‖ / ActualArchGlobalLocalization.archScale w)
+
+case e_a
+D : InitialThetaData
+logs : (p : Nat.Primes) → NativeLogarithm ↑p
+htwo : TwoTorsionRational D
+i : GaussianLabel D
+R : ActualInitialThetaInd1Procession.NativeReconstruction D logs
+w : InfinitePlace (ModField D)
+hw : w ∈ Finset.univ
+⊢ ↑w.mult * (globalObject D logs htwo i R).α.2 w =
+    ↑w.mult * (Real.log ‖↑(archProcessionCoefficient D i w)‖ / ActualArchGlobalLocalization.archScale w)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingGlobalDegree.lean:79:2: error: No goals to be solved
+'Iut.SourceFaithful.LocalSourceBindingGlobalDegree.actualExceptionPlaces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGlobalDegree.global_finite_zero_of_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGlobalDegree.global_finite_support_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGlobalDegree.global_degree_formula' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGlobalDegree.global_degreeNorm_formula' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

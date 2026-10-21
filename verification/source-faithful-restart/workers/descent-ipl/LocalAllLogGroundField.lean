@@ -40,7 +40,6 @@ variable (h27 : AffOrbicurve.CanLift27.{u}) (S : Vertex h27) (j : Stages h27 S)
   (p : Nat.Primes) (a : Labels S.initial j)
   (w : ActualSourceDeterminantWeights.BaseFiber (F := Field h27 S) p)
 
-local notation "L" => (C.predecessor a).nativeLog p
 local notation "Ksrc" => SuccessorGround h27 S p w
 local notation "Kpre" => PredecessorGround h27 S j C p a w
 local notation "e" => I.finiteInterpretation p a w
@@ -48,59 +47,59 @@ local notation "phi" => I.finiteGalois p a w
 
 /-- No ground-field preservation field is added to FieldInterpretation. -/
 theorem interpretation_mem_ground (x : PadicAlgCl p) (hx : x ∈ Ksrc) :
-    e x ∈ localLogField p L Kpre := by
-  change logFieldEquiv L (e x) ∈ Kpre
+    e x ∈ localLogField p ((C.predecessor a).nativeLog p) Kpre := by
+  change logFieldEquiv ((C.predecessor a).nativeLog p) (e x) ∈ Kpre
   apply (mem_ground_iff_fixed p Kpre _).mpr
   intro tau
-  obtain ⟨sigma,hsigma⟩ := phi.surjective tau
+  obtain ⟨sigma,hsigma⟩ := (phi).surjective tau
   have hfix : sigma x = x := sigma.commutes ⟨x,hx⟩
   have h := I.finite_equivariant p a w sigma x
   rw [hfix,hsigma] at h
-  change e x = (logFieldEquiv L).symm (tau (logFieldEquiv L (e x))) at h
-  have he := congrArg (logFieldEquiv L) h
-  rw [(logFieldEquiv L).apply_symm_apply] at he
+  change e x = (logFieldEquiv ((C.predecessor a).nativeLog p)).symm (tau (logFieldEquiv ((C.predecessor a).nativeLog p) (e x))) at h
+  have he := congrArg (logFieldEquiv ((C.predecessor a).nativeLog p)) h
+  rw [(logFieldEquiv ((C.predecessor a).nativeLog p)).apply_symm_apply] at he
   exact he.symm
 
 /-- Reflection is forced as well, because the actual Galois map is an equivalence. -/
 theorem interpretation_mem_ground_iff (x : PadicAlgCl p) :
-    e x ∈ localLogField p L Kpre ↔ x ∈ Ksrc := by
+    e x ∈ localLogField p ((C.predecessor a).nativeLog p) Kpre ↔ x ∈ Ksrc := by
   constructor
   · intro hx
-    change logFieldEquiv L (e x) ∈ Kpre at hx
+    change logFieldEquiv ((C.predecessor a).nativeLog p) (e x) ∈ Kpre at hx
     apply (mem_ground_iff_fixed p Ksrc x).mpr
     intro sigma
-    apply e.injective
+    apply (e).injective
     rw [I.finite_equivariant p a w sigma x]
-    apply (logFieldEquiv L).injective
-    change logFieldEquiv L ((logFieldEquiv L).symm
-      (phi sigma (logFieldEquiv L (e x)))) = logFieldEquiv L (e x)
-    rw [(logFieldEquiv L).apply_symm_apply]
-    exact (phi sigma).commutes ⟨logFieldEquiv L (e x),hx⟩
+    apply (logFieldEquiv ((C.predecessor a).nativeLog p)).injective
+    change logFieldEquiv ((C.predecessor a).nativeLog p) ((logFieldEquiv ((C.predecessor a).nativeLog p)).symm
+      (phi sigma (logFieldEquiv ((C.predecessor a).nativeLog p) (e x)))) = logFieldEquiv ((C.predecessor a).nativeLog p) (e x)
+    rw [(logFieldEquiv ((C.predecessor a).nativeLog p)).apply_symm_apply]
+    exact (phi sigma).commutes ⟨logFieldEquiv ((C.predecessor a).nativeLog p) (e x),hx⟩
   · exact interpretation_mem_ground h27 S j C I p a w x
 
 /-- The actual finite-ground-field equivalence, restricted from the same
 ambient field interpretation, with its original Qp scalars. -/
-def groundLogEquiv : Ksrc ≃ₐ[ℚ_[p]] localLogField p L Kpre where
+def groundLogEquiv : Ksrc ≃ₐ[ℚ_[p]] localLogField p ((C.predecessor a).nativeLog p) Kpre where
   toFun x := ⟨e x,interpretation_mem_ground h27 S j C I p a w x x.property⟩
-  invFun y := ⟨e.symm y,by
-    apply (interpretation_mem_ground_iff h27 S j C I p a w (e.symm y)).mp
-    simpa only [e.apply_symm_apply] using y.property⟩
-  left_inv x := Subtype.ext (e.symm_apply_apply x)
-  right_inv y := Subtype.ext (e.apply_symm_apply y)
-  map_mul' x y := Subtype.ext (e.map_mul x y)
-  map_add' x y := Subtype.ext (e.map_add x y)
+  invFun y := ⟨(e).symm y,by
+    apply (interpretation_mem_ground_iff h27 S j C I p a w ((e).symm y)).mp
+    simpa only [(e).apply_symm_apply] using y.property⟩
+  left_inv x := Subtype.ext ((e).symm_apply_apply x)
+  right_inv y := Subtype.ext ((e).apply_symm_apply y)
+  map_mul' x y := Subtype.ext ((e).map_mul x y)
+  map_add' x y := Subtype.ext ((e).map_add x y)
   commutes' q := by
     apply Subtype.ext
-    exact e.commutes q
+    exact (e).commutes q
 
 @[simp] theorem groundLogEquiv_value (x : Ksrc) :
-    ((groundLogEquiv h27 S j C I p a w x : localLogField p L Kpre) : LogField L) =
+    ((groundLogEquiv h27 S j C I p a w x : localLogField p ((C.predecessor a).nativeLog p) Kpre) : LogField ((C.predecessor a).nativeLog p)) =
       e (x : PadicAlgCl p) := rfl
 
 /-- The derived ground-field restriction retains the true spectral norm. -/
 theorem groundLogEquiv_norm (x : Ksrc) :
     ‖groundLogEquiv h27 S j C I p a w x‖ = ‖x‖ :=
-  interpretation_norm p L e x
+  interpretation_norm p ((C.predecessor a).nativeLog p) e x
 
 /-- Thus the derived restriction is an actual topological field equivalence,
 not merely a cardinality or abstract group correspondence. -/

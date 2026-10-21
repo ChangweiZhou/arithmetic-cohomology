@@ -209,6 +209,7 @@ def correctedSection : GK h27 D w →* PiX h27 D w :=
     ((originalPointAction h27 D w htwo hw z j).comp
       (inverseConjugation h27 D w (constantDefect h27 D w htwo hw z j eta gamma₀)))
 
+include eta in
 /-- Any actual unmarked tempered endpoint path suffices for a continuous
 section and surjectivity of the original arithmetic projection. No existence
 of that path, ArithmeticProjection, or analytic equivalence is asserted here. -/
@@ -236,6 +237,19 @@ theorem exists_original_arithmetic_section_of_path :
   · intro sigma
     exact ⟨s sigma, congrArg (fun f : GK h27 D w →* GK h27 D w => f sigma) hs⟩
 
+include htwo hw z j in
+/-- The ORIGINAL constructed residue supplies the tempered endpoint path, so
+the resulting continuous arithmetic section and surjectivity have no path
+or compatible-family premise. The original comparison and restriction maps
+remain exactly those used by the preceding theorem. -/
+theorem exists_original_arithmetic_section :
+    ∃ s : GK h27 D w →* PiX h27 D w,
+      Continuous s ∧
+      ((restriction h27 D w).comp (tempToEtale h27 D w)).comp s = MonoidHom.id _ ∧
+      Function.Surjective ((restriction h27 D w).comp (tempToEtale h27 D w)) := by
+  obtain ⟨originalEta⟩ := originalPointPath_nonempty h27 D w htwo hw z j
+  exact exists_original_arithmetic_section_of_path h27 D w htwo hw z j originalEta
+
 end Original
 end Iut.SourceFaithful.LocalTemperedPathSection
 
@@ -246,3 +260,4 @@ end Iut.SourceFaithful.LocalTemperedPathSection
 #print axioms Iut.SourceFaithful.LocalTemperedPathSection.transported_action_arithmetic
 #print axioms Iut.SourceFaithful.LocalTemperedPathSection.correctedSection
 #print axioms Iut.SourceFaithful.LocalTemperedPathSection.exists_original_arithmetic_section_of_path
+#print axioms Iut.SourceFaithful.LocalTemperedPathSection.exists_original_arithmetic_section

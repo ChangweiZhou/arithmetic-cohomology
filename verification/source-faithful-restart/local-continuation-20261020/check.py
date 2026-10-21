@@ -3,11 +3,18 @@
 Existing external artifacts are reused, not certified afresh. Worker cache records bind
 source, direct-import artifact, toolchain, manifest, and option hashes. Logs must
 match and pass before cache reuse. Legacy records remain evidence, not reusable
-cache certificates. No full/default Lake build is invoked.
+cache certificates. --historical-deps explicitly permits hash-matched historical
+worker artifacts as dependencies only; it does not recertify their build context.
+Each invocation dispatches exactly one target. POSIX flock locks serialize shared
+artifact writers across lanes; evidence is reloaded after acquiring ownership.
+The compiler inherits its artifact lock so a killed driver cannot release it
+while Lean is still writing. Separate record files permit independent lanes;
+a record-file lock rejects two concurrent owners. No full/default Lake build is invoked.
 """
 from pathlib import Path
 from datetime import datetime, timezone
-import hashlib, json, os, re, shutil, subprocess, sys, time
+import hashlib, json, os, re, shutil, subprocess, sys, time, fcntl
+from contextlib import contextmanager
 from audit import record_files, latest_records, log_problems, record_log
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
@@ -73,9 +80,37 @@ def cache_usable(record,source,output,key):
  try:log=record_log(ROOT,HERE,record)
  except (ValueError,KeyError):return False
  return log.is_file() and sha(log)==record.get('log_sha256') and not log_problems(log.read_text())
+def historical_dependency_usable(record,source,output,key,is_target=False):
+ # Historical evidence is permitted only as a dependency, never as a new cache certificate.
+ if is_target or not record or record.get('context') or record.get('key')!=key:return False
+ if record.get('exit_code')!=0 or record.get('accepted') is False:return False
+ if record.get('source_sha256')!=sha(source) or not output.is_file() or record.get('olean_sha256')!=sha(output):return False
+ try:log=record_log(ROOT,HERE,record)
+ except (ValueError,KeyError):return False
+ return log.is_file() and sha(log)==record.get('log_sha256') and not log_problems(log.read_text())
+@contextmanager
+def artifact_lock(output, blocking=True):
+ # Never unlink lock files: all processes must flock the same inode.
+ directory=SFR/'.check-locks';directory.mkdir(parents=True,exist_ok=True)
+ name=hashlib.sha256(str(Path(output).resolve()).encode()).hexdigest()+'.lock'
+ with (directory/name).open('a+') as handle:
+  try:fcntl.flock(handle,fcntl.LOCK_EX | (0 if blocking else fcntl.LOCK_NB))
+  except BlockingIOError:raise RuntimeError('Another checker owns record '+str(output))
+  try:yield handle
+  finally:fcntl.flock(handle,fcntl.LOCK_UN)
+
 def main():
+ # A runner cannot advance silently into another lane's next target.
+ args=[m for m in sys.argv[1:] if m not in {'--keep-going','--historical-deps'}]
+ preflight(args)
+ if len(args)!=1:raise RuntimeError('Dispatch exactly one target per checker process')
+ with artifact_lock(RECORD,blocking=False):
+  run_target()
+
+def run_target():
  keep_going='--keep-going' in sys.argv[1:]
- targets=[m for m in sys.argv[1:] if m!='--keep-going']
+ historical_dependencies='--historical-deps' in sys.argv[1:]
+ targets=[m for m in sys.argv[1:] if m not in {'--keep-going','--historical-deps'}]
  preflight(targets)
  lean=subprocess.check_output(['lake','env','which','lean'],cwd=ROOT,text=True).strip()
  paths=subprocess.check_output(['lake','env','printenv','LEAN_PATH'],cwd=ROOT,text=True).strip().split(':')
@@ -101,43 +136,54 @@ def main():
    root=source.parents[len(rel.parts)-1];output=OUT/orel
   else:
    for root,out in roots:
-    if (out/orel).exists():
-     seen[m]=out/orel;active.pop();return seen[m]
+    with artifact_lock(out/orel):
+     if (out/orel).exists():
+      seen[m]=out/orel;active.pop();return seen[m]
    for root,out in roots:
     if (root/rel).exists():source=root/rel;output=out/orel;break
    else: raise RuntimeError('Unresolved import '+m)
   deps={i:sha(visit(i)) for i in imports(source)}
-  library_options=[] if worker else ['-Dpp.unicode.fun=true','-DrelaxedAutoImplicit=false','-Dweak.linter.mathlibStandardSet=true','-DmaxSynthPendingDepth=3']
-  options=[*library_options,'-DElab.async=false','-Dwarn.sorry=true']
-  key=hashlib.sha256(json.dumps({'source':sha(source),'dependencies':deps,'context':context,'options':options},sort_keys=True).encode()).hexdigest()
-  records=list(state['checks'])
-  for rp in record_files(HERE):
-   if rp!=RECORD and rp.exists():
-    payload=json.loads(rp.read_text());records.extend(payload.get('checks',[payload]))
-  previous=latest_records([c for c in records if c['module']==m]).get(m)
-  if cache_usable(previous,source,output,key):
-   print('Reuse checked '+m,flush=True);seen[m]=output;active.pop();return output
-  if shutil.disk_usage(ROOT).free<=5*1024**3:
-   raise RuntimeError('Build would violate the 5 GiB free-disk safety floor')
-  output.parent.mkdir(parents=True,exist_ok=True);(HERE/'logs').mkdir(exist_ok=True)
-  log=HERE/'logs'/(m+'.log')
-  if log.exists():
-   history=HERE/'logs/history';history.mkdir(exist_ok=True)
-   archived=history/(m+'.'+sha(log)+'.log')
-   if not archived.exists(): archived.write_bytes(log.read_bytes())
-  cmd=[lean,'--root='+str(root),*options,str(source),'-o',str(output)]
-  print(('Worker ' if worker else 'Missing library ')+m,flush=True);started=time.monotonic()
-  with log.open('w') as f:r=subprocess.run(cmd,cwd=ROOT,env=env,stdout=f,stderr=subprocess.STDOUT)
-  text=log.read_text();rec={'module':m,'source':str(source.relative_to(ROOT)),'source_sha256':sha(source),'key':key,'command':cmd,'exit_code':r.returncode,'seconds':round(time.monotonic()-started,2),'log_sha256':sha(log),'finished_at':now()}
-  rec['accepted']=r.returncode==0 and output.is_file() and not log_problems(text)
-  rec['log_path']=str(log.relative_to(ROOT));rec['context']=context;rec['options']=options
-  if rec['accepted']:rec['olean_sha256']=sha(output)
-  state['checks'].append(rec);save()
-  if not rec['accepted']:
-   failed_modules.add(m)
-   output.unlink(missing_ok=True);print(text[-9000:],flush=True);raise RuntimeError('Failed '+m)
-  print('Passed '+m+' '+str(rec['seconds'])+'s',flush=True)
-  seen[m]=output;active.pop();return output
+  with artifact_lock(output) as module_lock:
+   # A waiting lane must re-read evidence after the owner finishes.
+   if not worker and output.exists():
+    seen[m]=output;active.pop();return output
+   state.update(json.loads(RECORD.read_text()) if RECORD.exists() else {})
+   library_options=[] if worker else ['-Dpp.unicode.fun=true','-DrelaxedAutoImplicit=false','-Dweak.linter.mathlibStandardSet=true','-DmaxSynthPendingDepth=3']
+   options=[*library_options,'-DElab.async=false','-Dwarn.sorry=true','-DmaxErrors=12']
+   key=hashlib.sha256(json.dumps({'source':sha(source),'dependencies':deps,'context':context,'options':options},sort_keys=True).encode()).hexdigest()
+   records=list(state['checks'])
+   for rp in record_files(HERE):
+    if rp!=RECORD and rp.exists():
+     payload=json.loads(rp.read_text());records.extend(payload.get('checks',[payload]))
+   previous=latest_records([c for c in records if c['module']==m]).get(m)
+   if cache_usable(previous,source,output,key):
+    print('Reuse checked '+m,flush=True);seen[m]=output;active.pop();return output
+   legacy_key=hashlib.sha256(json.dumps({'source':sha(source),'dependencies':deps},sort_keys=True).encode()).hexdigest()
+   if historical_dependencies and worker and historical_dependency_usable(previous,source,output,legacy_key,m in targets):
+    print('Reuse historical dependency '+m+' (context not recertified)',flush=True)
+    state.setdefault('historical_dependency_reuse',[]).append({'module':m,'source_sha256':sha(source),'olean_sha256':sha(output),'historical_key':legacy_key,'historical_finished_at':previous.get('finished_at',previous.get('completed_at')),'observed_at':now(),'scope':'Existing dependency artifact only; build context not recertified'})
+    save();seen[m]=output;active.pop();return output
+   if shutil.disk_usage(ROOT).free<=5*1024**3:
+    raise RuntimeError('Build would violate the 5 GiB free-disk safety floor')
+   output.parent.mkdir(parents=True,exist_ok=True);(HERE/'logs').mkdir(exist_ok=True)
+   log=HERE/'logs'/(m+'.log')
+   if log.exists():
+    history=HERE/'logs/history';history.mkdir(exist_ok=True)
+    archived=history/(m+'.'+sha(log)+'.log')
+    if not archived.exists(): archived.write_bytes(log.read_bytes())
+   cmd=[lean,'--root='+str(root),*options,str(source),'-o',str(output)]
+   print(('Worker ' if worker else 'Missing library ')+m,flush=True);started=time.monotonic()
+   with log.open('w') as f:r=subprocess.run(cmd,cwd=ROOT,env=env,stdout=f,stderr=subprocess.STDOUT,pass_fds=(module_lock.fileno(),))
+   text=log.read_text();rec={'module':m,'source':str(source.relative_to(ROOT)),'source_sha256':sha(source),'key':key,'command':cmd,'exit_code':r.returncode,'seconds':round(time.monotonic()-started,2),'log_sha256':sha(log),'finished_at':now()}
+   rec['accepted']=r.returncode==0 and output.is_file() and not log_problems(text)
+   rec['log_path']=str(log.relative_to(ROOT));rec['context']=context;rec['options']=options
+   if rec['accepted']:rec['olean_sha256']=sha(output)
+   state['checks'].append(rec);save()
+   if not rec['accepted']:
+    failed_modules.add(m)
+    output.unlink(missing_ok=True);print(text[-9000:],flush=True);raise RuntimeError('Failed '+m)
+   print('Passed '+m+' '+str(rec['seconds'])+'s',flush=True)
+   seen[m]=output;active.pop();return output
  errors={};passed=[]
  for m in targets:
   try:visit(m);passed.append(m)

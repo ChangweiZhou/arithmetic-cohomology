@@ -22,15 +22,15 @@ open scoped Pointwise
 
 variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes) (L : NativeLogarithm p)
 variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
-variable (QI : Iut.QPilotInputs D) (hp : (p : ℕ) ∉ exceptionalChars D QI)
+variable (hp : (p : ℕ) ∉ exceptionalChars D)
 variable (t : SourceTuple D p i)
 include hp
 
 theorem sourceCompletionShell_eq (a : Label D i) :
     sourceCompletionShell p L (places D p i t a) = Metric.closedBall 0 1 := by
   apply ActualNativeUnramifiedLogShell.sourceCompletionShell_eq_integers p L
-  · exact p.property.odd_of_ne_two (odd_prime D p QI hp)
-  · exact tuple_ramIdx_one D i p QI hp t a
+  · exact p.property.odd_of_ne_two (odd_prime D p hp)
+  · exact tuple_ramIdx_one D i p hp t a
 
 /-- The native tensor shell equals the ACTUAL tensor order at these places. -/
 theorem sourceTensorShell_eq_order :
@@ -44,7 +44,7 @@ theorem sourceTensorShell_eq_order :
     choose b hb he using fun j => (a j).property
     refine ⟨fun j => ⟨b j, ?_⟩, ?_⟩
     · have hbj := hb j
-      rw [sourceCompletionShell_eq D p L i QI hp t j] at hbj
+      rw [sourceCompletionShell_eq D p L i hp t j] at hbj
       simpa only [Metric.mem_closedBall, dist_zero_right] using hbj
     · unfold tprodIntegral
       apply congrArg (PiTensorProduct.tprod ℚ_[p])
@@ -53,7 +53,7 @@ theorem sourceTensorShell_eq_order :
   · rintro ⟨a, rfl⟩
     refine ⟨fun j => ⟨factorMk p (places D p i t j) (a j).val, ?_⟩, rfl⟩
     refine ⟨(a j).val, ?_, rfl⟩
-    rw [sourceCompletionShell_eq D p L i QI hp t j]
+    rw [sourceCompletionShell_eq D p L i hp t j]
     simpa only [Metric.mem_closedBall, dist_zero_right] using (a j).property
 
 /-- Keep the entire original root orbit; every member has native norm1. -/
@@ -61,7 +61,7 @@ theorem root_norm_one {a : Label D i}
     {z : (completionAt D.Kt (D.V.sectFin (t a).val))ˣ}
     (hz : z ∈ rootFiber D htwo _) : ‖(z : completionAt D.Kt (D.V.sectFin (t a).val))‖ = 1 := by
   have h := congrArg (fun z : (completionAt D.Kt (D.V.sectFin (t a).val))ˣ =>
-    ‖(z : completionAt D.Kt (D.V.sectFin (t a).val))‖) (tuple_root_torsion D htwo i p QI hp t a hz)
+    ‖(z : completionAt D.Kt (D.V.sectFin (t a).val))‖) (tuple_root_torsion D htwo i p hp t a hz)
   simp only [Units.val_pow_eq_pow_val, norm_pow, Units.val_one, norm_one] at h
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) (by have := D.prime.ℓ_prime.ne_zero; change 2 * D.ℓ ≠ 0; exact Nat.mul_ne_zero (by decide) this)).mp h
 
@@ -72,12 +72,12 @@ theorem nativeGaussianRegion_subset_order :
   obtain ⟨a, ⟨z, hz, rfl⟩, y, hy, rfl⟩ := Set.mem_iUnion₂.mp hx
   have hy' : y ∈ order p (places D p i t) := by
     change y ∈ orderSubmodule p (places D p i t)
-    rw [← sourceTensorShell_eq_order D p L i QI hp t]
+    rw [← sourceTensorShell_eq_order D p L i hp t]
     exact hy
   apply mul_mem_order p (places D p i t) _ hy'
   apply incl_mem_order p (places D p i t) (distinguished D i)
     (D.V.sectFin (t (distinguished D i)).val) rfl
-  rw [norm_pow, root_norm_one D p htwo i QI hp t hz, one_pow]
+  rw [norm_pow, root_norm_one D p htwo i hp t hz, one_pow]
 
 /-- ALL source Ind2 maps preserve the actual integral order here. -/
 theorem region_subset_integral :
@@ -86,11 +86,11 @@ theorem region_subset_integral :
   obtain ⟨e, y, hy, rfl⟩ := Set.mem_iUnion.mp hx
   apply order_subset_integral p (places D p i t)
   change tensorAction p L (places D p i t) e y ∈ orderSubmodule p _
-  rw [← sourceTensorShell_eq_order D p L i QI hp t]
+  rw [← sourceTensorShell_eq_order D p L i hp t]
   apply tensorAction_shell p L (places D p i t) e
   refine ⟨y, ?_, rfl⟩
-  rw [sourceTensorShell_eq_order D p L i QI hp t]
-  exact nativeGaussianRegion_subset_order D p L htwo i QI hp t hy
+  rw [sourceTensorShell_eq_order D p L i hp t]
+  exact nativeGaussianRegion_subset_order D p L htwo i hp t hy
 
 omit hp in
 /-- Identity source Ind2 is the identity on every ORIGINAL completion. -/
@@ -131,10 +131,10 @@ theorem one_mem_region :
       ActualInitialThetaGaussianHull.region D p L htwo i t := by
   have hone : (1 : Tensor D.Kt (.finite p) (places D p i t)) ∈
       sourceTensorShell p L (places D p i t) := by
-    rw [sourceTensorShell_eq_order D p L i QI hp t]
+    rw [sourceTensorShell_eq_order D p L i hp t]
     exact one_mem_order p _
   have hq : qrootUnit D htwo (finPart D.Kt (places D p i t (distinguished D i))) = 1 :=
-    tuple_qroot_one D htwo i p QI hp t (distinguished D i)
+    tuple_qroot_one D htwo i p hp t (distinguished D i)
   have hg : (1 : Tensor D.Kt (.finite p) (places D p i t)) ∈
       gaussianRootOrbit D htwo p i (places D p i t) := by
     refine ⟨qrootUnit D htwo _, qroot_mem_rootFiber D htwo _, ?_⟩
@@ -155,10 +155,10 @@ theorem hull_eq_integral :
         integral p (places D p i t) := by
   apply Set.Subset.antisymm
   · have h := ActualInitialThetaGaussianHull.hull_least D p L htwo i t 1
-      (by simpa only [Units.val_one, one_smul] using region_subset_integral D p L htwo i QI hp t)
+      (by simpa only [Units.val_one, one_smul] using region_subset_integral D p L htwo i hp t)
     simpa only [Units.val_one, one_smul] using h
   · have hone := ActualInitialThetaGaussianHull.region_subset_hull D p L htwo i t
-      (one_mem_region D p L htwo i QI hp t)
+      (one_mem_region D p L htwo i hp t)
     obtain ⟨y, hy, he⟩ := hone
     intro x hx
     refine ⟨y * x, mul_mem_integral p _ hy hx, ?_⟩

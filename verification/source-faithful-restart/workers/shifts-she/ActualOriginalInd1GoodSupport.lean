@@ -198,8 +198,8 @@ local instance tupleOver (t : SourceTuple D p i) (a : Label D i) :
 
 open ActualInitialThetaWeightedSupport ActualInitialThetaWeightedGoodHull
 open ActualSourceInd2Family
-variable (htwo : Iut.TwoTorsionRational D) (QI : Iut.QPilotInputs D)
-variable (hp : (p : ℕ) ∉ exceptionalChars D QI)
+variable (htwo : Iut.TwoTorsionRational D) 
+variable (hp : (p : ℕ) ∉ exceptionalChars D)
 include hp
 
 /-- Every original chosen Gaussian factor is1 at this genuine good prime. -/
@@ -207,7 +207,7 @@ theorem chosen_gaussianSection_one : gaussianSection D p i htwo (chosenRoots D p
   funext t
   change gaussianValue D p i (places D p i t)
     (qrootUnit D htwo (D.V.sectFin (t (distinguished D i)).val)) = 1
-  rw [tuple_qroot_one D htwo i p QI hp t (distinguished D i)]
+  rw [tuple_qroot_one D htwo i p hp t (distinguished D i)]
   simp only [gaussianValue,Units.val_one,one_pow,map_one]
 
 /-- Good-prime equality of the SAME correlated whole original root/Ind2
@@ -221,13 +221,13 @@ theorem correlated_region_eq_shell :
     rw [← he]
     apply ActualSourceInd2TensorAction.tensorAction_shell p L (places D p i t) e
     refine ⟨y,?_,rfl⟩
-    have hy' := nativeGaussianRegion_subset_order D p L htwo i QI hp t hy
+    have hy' := nativeGaussianRegion_subset_order D p L htwo i hp t hy
     change y ∈ orderSubmodule p (places D p i t) at hy'
-    rw [← sourceTensorShell_eq_order D p L i QI hp t] at hy'
+    rw [← sourceTensorShell_eq_order D p L i hp t] at hy'
     exact hy'
   · intro x hx
     refine ⟨chosenRoots D p htwo,fun _ _ => 1,x,hx,?_⟩
-    rw [chosen_gaussianSection_one D p i htwo QI hp,one_mul]
+    rw [chosen_gaussianSection_one D p i htwo hp,one_mul]
     funext t
     exact (tensorAction_identity D p L i t (x t)).symm
 
@@ -240,7 +240,7 @@ theorem ind1_region_eq_shell (logs : ∀ p : Nat.Primes, NativeLogarithm p)
   change (⋃ E : ActualInitialThetaWeightedInd1.Choices D logs,
     ActualInitialThetaInd1Binding.action D logs E p i ''
       ActualInitialThetaWeightedCorrelated.region D p (logs p) htwo i) = _
-  rw [correlated_region_eq_shell D p (logs p) i htwo QI hp]
+  rw [correlated_region_eq_shell D p (logs p) i htwo hp]
   apply Set.Subset.antisymm
   · intro x hx
     obtain ⟨E,hx⟩ := Set.mem_iUnion.mp hx
@@ -261,7 +261,7 @@ theorem component_eq_sourceShell (logs : ∀ p : Nat.Primes, NativeLogarithm p)
         (ActualSourceDeterminantWeights.packetPlaces p (chosen D p i) t) :
           Set (Tensor D.Kt (.finite p)
             (ActualSourceDeterminantWeights.packetPlaces p (chosen D p i) t))) := by
-  rw [ActualInitialThetaWeightedInd1.componentRegion,ind1_region_eq_shell D p i htwo QI hp logs R]
+  rw [ActualInitialThetaWeightedInd1.componentRegion,ind1_region_eq_shell D p i htwo hp logs R]
   apply Set.Subset.antisymm
   · rintro x ⟨y,hy,rfl⟩
     exact hy t
@@ -274,8 +274,8 @@ theorem component_subset_integral (logs : ∀ p : Nat.Primes, NativeLogarithm p)
     (R : ActualInitialThetaInd1Procession.NativeReconstruction D logs) (t : SourceTuple D p i) :
     ActualInitialThetaWeightedInd1.componentRegion D logs p htwo i t ⊆
       integral p (ActualSourceDeterminantWeights.packetPlaces p (chosen D p i) t) := by
-  rw [component_eq_sourceShell D p i htwo QI hp logs R t]
-  have he := sourceTensorShell_eq_order D p (logs p) i QI hp t
+  rw [component_eq_sourceShell D p i htwo hp logs R t]
+  have he := sourceTensorShell_eq_order D p (logs p) i hp t
   simp only [places] at he
   rw [he]
   exact order_subset_integral p _
@@ -285,8 +285,8 @@ theorem one_mem_component (logs : ∀ p : Nat.Primes, NativeLogarithm p)
     (1 : Tensor D.Kt (.finite p)
       (ActualSourceDeterminantWeights.packetPlaces p (chosen D p i) t)) ∈
       ActualInitialThetaWeightedInd1.componentRegion D logs p htwo i t := by
-  rw [component_eq_sourceShell D p i htwo QI hp logs R t]
-  have he := sourceTensorShell_eq_order D p (logs p) i QI hp t
+  rw [component_eq_sourceShell D p i htwo hp logs R t]
+  have he := sourceTensorShell_eq_order D p (logs p) i hp t
   simp only [places] at he
   rw [he]
   exact one_mem_order p _
@@ -301,10 +301,10 @@ theorem hull_eq_integral (logs : ∀ p : Nat.Primes, NativeLogarithm p)
   apply Set.Subset.antisymm
   · have h := ActualInitialThetaWeightedInd1.hull_least D logs p htwo i R t 1
       (by simpa only [Units.val_one,one_smul] using
-        component_subset_integral D p i htwo QI hp logs R t)
+        component_subset_integral D p i htwo hp logs R t)
     simpa only [Units.val_one,one_smul] using h
   · have hone := ActualInitialThetaWeightedInd1.component_subset_hull D logs p htwo i R t
-      (one_mem_component D p i htwo QI hp logs R t)
+      (one_mem_component D p i htwo hp logs R t)
     obtain ⟨y,hy,he⟩ := hone
     intro x hx
     refine ⟨y * x,mul_mem_integral p _ hy hx,?_⟩
@@ -318,7 +318,7 @@ open ActualInitialThetaWeightedSupport ActualInitialThetaWeightedDeterminant
 variable (logs : ∀ p : Nat.Primes, NativeLogarithm p)
 variable (htwo : Iut.TwoTorsionRational D)
 variable (R : ActualInitialThetaInd1Procession.NativeReconstruction D logs)
-variable (QI : Iut.QPilotInputs D) (hp : (p : ℕ) ∉ exceptionalChars D QI)
+variable (hp : (p : ℕ) ∉ exceptionalChars D)
 
 local instance nativePrime (w : ModFiber D p) :
     Fact (residueChar (D.V.sectFin w.val) = p) :=
@@ -333,7 +333,7 @@ theorem block_norm (w : ModFiber D p) (tail : Tail D p i) :
       (ActualInitialThetaWeightedInd1Determinant.blockHull D logs htwo i R p w tail) :
         PadicAlgCl p)‖ = 1 :=
   ActualInitialThetaWeightedCofinite.coefficient_norm_one p _ _ _
-    (GoodPrime.hull_eq_integral D p i htwo QI hp logs R _)
+    (GoodPrime.hull_eq_integral D p i htwo hp logs R _)
 
 include hp in
 theorem weighted_norm (w : ModFiber D p) :
@@ -346,7 +346,7 @@ theorem weighted_norm (w : ModFiber D p) :
   simp only [Units.coe_prod,Units.val_pow_eq_pow_val,map_prod,map_pow,norm_prod,norm_pow]
   apply Finset.prod_eq_one
   intro tail _
-  have h := block_norm D p i logs htwo R QI hp w tail
+  have h := block_norm D p i logs htwo R hp w tail
   change ‖completionEmbedding p (D.V.sectFin w.val)
     (ActualInitialThetaWeightedInd1Determinant.blockCoefficient D logs htwo i R p w tail :
       NativeField D p w)‖ = 1 at h
@@ -359,7 +359,7 @@ theorem weighted_divisor_zero (w : ModFiber D p) :
   change -(-Real.logb (p : ℝ)
     ‖(ActualInitialThetaWeightedInd1Determinant.ambientCoefficient D logs htwo i R p w :
       PadicAlgCl p)‖) = 0
-  rw [weighted_norm D p i logs htwo R QI hp w,Real.logb_one,neg_zero,neg_zero]
+  rw [weighted_norm D p i logs htwo R hp w,Real.logb_one,neg_zero,neg_zero]
 end Weighted
 
 /-- Every ORIGINAL full-Ind1 finite object has zero divisor away from the
@@ -367,26 +367,26 @@ proved original bad/ramified/2 set; there is no support premise. -/
 theorem allFinite_divisor_zero
     (D : Iut.InitialThetaData.{u}) (logs : ∀ p : Nat.Primes, NativeLogarithm p)
     (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
-    (R : ActualInitialThetaInd1Procession.NativeReconstruction D logs) (QI : Iut.QPilotInputs D)
+    (R : ActualInitialThetaInd1Procession.NativeReconstruction D logs) 
     (w : FinitePlace (ModField D))
-    (hw : residueChar w ∉ ActualInitialThetaWeightedSupport.exceptionalChars D QI) :
+    (hw : residueChar w ∉ ActualInitialThetaWeightedSupport.exceptionalChars D) :
     (ActualInitialThetaWeightedInd1Determinant.allFiniteObject D logs htwo i R w).α = 0 :=
-  weighted_divisor_zero D (ActualNonarchGlobalCollection.placePrime w) i logs htwo R QI hw ⟨w,rfl⟩
+  weighted_divisor_zero D (ActualNonarchGlobalCollection.placePrime w) i logs htwo R hw ⟨w,rfl⟩
 
 /-- Finite support DERIVED for the SAME original full categorical Ind1
 weighted determinant family, at every original finite place. -/
 theorem allFinite_support
     (D : Iut.InitialThetaData.{u}) (logs : ∀ p : Nat.Primes, NativeLogarithm p)
     (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
-    (R : ActualInitialThetaInd1Procession.NativeReconstruction D logs) (QI : Iut.QPilotInputs D) :
+    (R : ActualInitialThetaInd1Procession.NativeReconstruction D logs)  :
     {w : FinitePlace (ModField D) |
       ((ActualInitialThetaWeightedInd1Determinant.allFiniteObject D logs htwo i R w).α : ℝ) ≠
         0}.Finite := by
-  apply (ActualInitialThetaWeightedSupport.exceptionalPlaces_finite D QI).subset
+  apply (ActualInitialThetaWeightedSupport.exceptionalPlaces_finite D).subset
   intro w hw
   by_contra hgood
   apply hw
-  rw [allFinite_divisor_zero D logs htwo i R QI w hgood]
+  rw [allFinite_divisor_zero D logs htwo i R w hgood]
   rfl
 
 end Iut.SourceFaithful.ActualOriginalInd1GoodSupport

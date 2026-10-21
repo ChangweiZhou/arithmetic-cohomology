@@ -60,13 +60,17 @@ theorem finite_sections_nonempty (hdom : IsDominating Φ₀ W₀)
   refine ⟨fun j => (F).map (c.π.app j) t, ?_⟩
   intro j j' f
   change (F).map (D.map f) ((F).map (c.π.app j) t) = (F).map (c.π.app j') t
-  rw [← Functor.map_comp_apply,c.w f]
+  exact (Functor.map_comp_apply F (c.π.app j) (D.map f) t).symm.trans
+    (congrArg (fun m : c.pt ⟶ D.obj j' => (F).map m t) (c.w f))
 
 end FiniteConsistency
 
 section FiniteSubsets
-variable (S : ∀ p : PtGal Φ₀ W₀, Set ((Φ₁).obj p.G))
-  (hS : ∀ {p q : PtGal Φ₀ W₀} (f : p ⟶ q), (F).map f '' S p ⊆ S q)
+variable (S : ∀ p : PtGal (tempFibre O R A V₀ hV₀)
+    (galClassW O R A Ω₀ (Level.IsW x)), Set ((tempFibre O R A V₁ hV₁).obj p.G))
+  (hS : ∀ {p q : PtGal (tempFibre O R A V₀ hV₀)
+    (galClassW O R A Ω₀ (Level.IsW x))} (f : p ⟶ q),
+      (endpointFunctor V₀ hV₀ V₁ hV₁ (x := x)).map f '' S p ⊆ S q)
 
 /-- The actual finite-subset system, still on the ORIGINAL source PtGal. -/
 def endpointSubsetSystem : PtGal Φ₀ W₀ ⥤ Type u where
@@ -79,6 +83,7 @@ def endpointSubsetSystem : PtGal Φ₀ W₀ ⥤ Type u where
     ext t
     exact Functor.map_comp_apply F f g t.1
 
+include hS in
 /-- Finite nonempty refinement-stable subsets of the actual target fibres
 suffice for a global endpoint family. These geometric subset conditions are
 not derived from finite consistency or arbitrary pointwise finite distances. -/

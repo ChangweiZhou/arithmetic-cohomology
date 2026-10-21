@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timedelta, timezone
 
 from server import Monitor, audit_summary
@@ -20,6 +21,29 @@ class MonitorTests(unittest.TestCase):
         self.seed = self.root / "seed.json"
         self.seed.write_text(json.dumps({"hull-quotient": {"state": "running", "summary": "Snapshot"}}))
         self.monitor = Monitor(self.workers, self.seed)
+
+    def test_current_stale_runtime_is_not_active(self):
+        checked = (datetime.now(timezone.utc) - timedelta(minutes=11)).isoformat()
+        data = {"runtime_checked_at": checked, "workers": [{"id":"hull-quotient", "runtime_state":"running"}]}
+        with patch.object(Monitor, 'compiler_state', return_value={"active":False}), patch.object(Monitor, 'current_evidence', return_value={"components":[]}):
+            result = self.monitor.current_snapshot(data)
+        self.assertEqual(result['workers'][0]['state'], 'unknown')
+        self.assertEqual(result['proof_status'], 'unverified')
+
+    def test_current_completed_draft_does_not_become_active(self):
+        data = {"runtime_checked_at":datetime.now(timezone.utc).isoformat(), "workers":[{"id":"hull-quotient", "runtime_state":"completed"}]}
+        with patch.object(Monitor, 'compiler_state', return_value={"active":True,"module":"Elsewhere"}), patch.object(Monitor, 'current_evidence', return_value={"components":[]}):
+            result = self.monitor.current_snapshot(data)
+        self.assertEqual(result['workers'][0]['state'], 'completed')
+
+    def test_current_verifier_uses_actual_compiler_visibility(self):
+        data = {"runtime_checked_at":datetime.now(timezone.utc).isoformat(), "workers":[{"id":"descent-ipl", "runtime_state":"running"}]}
+        with patch.object(Monitor, 'compiler_state', return_value={"active":False,"visibility":"unavailable"}), patch.object(Monitor, 'current_evidence', return_value={"components":[]}):
+            self.assertEqual(self.monitor.current_snapshot(data)['workers'][0]['state'], 'unknown')
+        with patch.object(Monitor, 'compiler_state', return_value={"active":True,"module":"LocalActual"}), patch.object(Monitor, 'current_evidence', return_value={"components":[]}):
+            result = self.monitor.current_snapshot(data)
+            self.assertEqual(result['workers'][0]['state'], 'running')
+            self.assertIn('LocalActual', result['workers'][0]['phase'])
 
     def test_reports_are_live_and_completion_does_not_prove_corollary(self):
         self.assertEqual(self.monitor.snapshot()["workers"][0]["state"], "running")

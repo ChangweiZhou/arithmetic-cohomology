@@ -35,6 +35,13 @@ variable (D : Iut.SourceFaithful.ThetaData h27) (w : Index h27 D)
 actual fibre-automorphism topologies. -/
 theorem pointComparison_continuous (e : RationalEvaluationPoint h27 D w) :
     Continuous (pointComparison h27 D w e) := by
+  letI : Algebra (Base h27 D w) (Closure h27 D w) :=
+    (ActualLocalFieldRealization.completionEmbedding
+      (ActualNonarchPrimeStrip.prime D w) (D.V.sectFin w)).toAlgebra
+  letI := pointBaseAlgebra h27 D w e
+  letI := pointClosureAlgebra h27 D w e
+  letI := basePointClosureTower h27 D w e
+  letI := pointBaseClosureTower h27 D w e
   unfold pointComparison
   apply TemperedFundamentalGroups.continuous_temperedToEtale
 

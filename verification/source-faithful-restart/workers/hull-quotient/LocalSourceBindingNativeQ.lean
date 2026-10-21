@@ -78,6 +78,7 @@ variable (P0 : NativeCoverPointLift h27 D w.val A C H htwo hw z 0 S0 gamma0)
 variable (E : CompatibleCoverEtaSystem h27 D w.val A C H)
 variable (tau : (K h27 D w.val)ˣ) (htau : tau ^ 2 = -1)
 
+include hb in
 /-- The exact earlier source evaluation determines the SAME fixed original
 q mark at EVERY orbit, together with its common-M determinant coordinates.
 The all-N Kummer statement retains its actual root q; distinct representatives

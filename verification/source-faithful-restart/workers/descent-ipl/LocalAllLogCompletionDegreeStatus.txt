@@ -51,3 +51,14 @@ These are standard local-number-field arguments. The remaining work on this
 component is to kernel-check the drafts and repair any elaboration issues.
 No full original all-log/Lambda witness, Gate E conclusion, or Corollary 3.12
 is constructed by these ordinary completion calculations.
+
+FRESH CHECK UPDATE — 2026-10-21
+CompletionIntegers (5 audits), CompletionInertia (3 audits) and
+CompletionRamification (5 audits) now pass on current sources. In particular,
+completion_degree_eq_localDeg is proved for the ORIGINAL completionAt and
+padicAlgebra scalar action; no degree/ramification compatibility premise is
+added. All named audits use only propext, Classical.choice and Quot.sound.
+Record: local-continuation-20261020/bridge-component-checks.json.
+The finiteCompletionDegreeFormula D wrapper and q-endpoint consumers remain
+pending their own compiler checks. This does not construct the full original
+FieldInterpretation or all-log/Lambda witness and does not close Gate B.

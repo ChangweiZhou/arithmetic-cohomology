@@ -1,0 +1,137 @@
+FIELD-INTERPRETATION SOURCE AUDIT — 2026-10-20
+
+Read-only audit of Lean/source text; no compiler run and no new source premise.
+
+Result
+
+There is no existing Lean theorem constructing the current FieldInterpretation
+from one chosen ORIGINAL prime-strip post-isomorphism. A repository-wide .lean
+search finds its structure declaration and parameterized consumers only. In
+particular, a proved consequence of a parameter I is not an inhabitant of I.
+This is an implementation/source-application boundary, not a claimed gap or
+counterexample to the source theorem.
+
+The exact current target is
+
+  ActualOriginalAllLogDiagramVerticesLogImages.FieldInterpretation h27 S j C
+
+where C is the SAME PredecessorCapsule. Its finite fields are:
+
+  e[p,a,w] : PadicAlgCl p ~=_[Qp] FiniteLogFactor h27 S j C p a
+  phi[p,a,w] : GK p (SuccessorGround h27 S p w)
+                 ~=_top,* GK p (PredecessorGround h27 S j C p a w)
+  e (sigma x) = logarithmicGalois L (phi sigma) (e x)
+
+with L = (C.predecessor a).nativeLog p. The record also needs the analogous
+REAL-algebra isomorphism between the original selected arch completions at
+every a,w. There is no source-region, q-value, SHE, bound, or approximation field.
+
+Source orientation and allowed earlier content
+
+1. references/iut3.txt 1396–1410, Definition1.1(i), printed24–25:
+   the nonlinear tautological unit/log correspondence is POST-composed with
+   log(Fpre) -> Fsucc, a chosen [poly-]isomorphism of Frobenioids. The desired e
+   is the INVERSE reconstructed field map of this chosen post-isomorphism.
+   It is not the raw logarithm on predecessor units.
+
+2. references/AbsTopIII.txt 3620–3643, Definition3.1(iv), printed68–69:
+   the analytic field structure on the unit perfection is functorial in the
+   field-bearing MLF-Galois pair, including the SAME Pi action. This is the
+   appropriate source for extracting a field map from a field-bearing actual
+   post-isomorphism once its representation on the current objects is supplied.
+
+3. references/AbsTopIII.txt 3874–3890 and3919–3934, Proposition3.2(iii),(v),
+   printed71–72: reconstruction of addition from the weakened monoid/Kummer
+   pair is stated on the strictly-Belyi subcategory. This hypothesis must be
+   checked on the original pair if this reconstruction route is used. It must
+   not be demanded as an additional premise when an actual TF field-bearing
+   map is already the given source object of Definition3.1(iv).
+
+4. references/iut3.txt 5825–5834 and5851–5858, Proposition3.3, printed99–100:
+   chosen log-links for the actual capsule are an INPUT. The injection of
+   the global tensor packet is then obtained by composing the SAME given
+   links with the IUTII4.8(iii) localization functors. It does not state that
+   an arbitrary PredecessorCapsule admits such a link.
+
+Closest existing Lean APIs, and their exact limitations
+
+- Iut/Frobenioid/PAdicRecon.lean44,
+  Iut.Frobenioid.PAdicGalois.exists_continuousMulEquiv:
+
+    (F : GFrob p E Gamma ==> GFrob p E' Gamma) [F.IsEquivalence] ->
+      exists G [G.IsEquivalence] (alpha : GK p E ~=_top,* GK p E'),
+        Nonempty (F ; P_E' ; Elem.proj ~= P_E ; Elem.proj ; G) /\
+        forall N, (G.obj (OrbitObj.ofONS N)).H = N.map alpha.
+
+  This really extracts a common-choice base/Galois map from one actual
+  Frobenioid equivalence. It supplies no additive or Qp-field map compatible
+  with alpha. Moreover the original log(Fpre) Frobenioid must first be
+  represented as that SAME GFrob object; this identification is not in C.
+
+- Iut/Frobenioid/KummerTransportGalois.lean185,
+  PAdicGalois.thm24_kummer_galois: provides the actual Galois-side Kummer
+  transport for GFrob equivalences. Its rho is a rational-function MONOID
+  homomorphism into closure units, not the reconstructed additive field e.
+
+- Iut/Reconstruction/Local/LogShellGalois.lean492,
+  Iut.Reconstruction.logEquivMu_kTildeMap (tau : Omega ->_[Qp] Omega') z:
+
+    logEquivMu p Omega' (kTildeMap tau z) = tau (logEquivMu p Omega z).
+
+  This is useful genuine naturality after tau exists. It ASSUMES the field
+  embedding tau and cannot manufacture it from a group-only comparison.
+  Likewise monoLogEquiv and ismLogEquiv are additive/module comparisons;
+  no theorem there makes arbitrary such maps unital multiplicative field maps.
+
+- ActualTautologicalLogFrobenioid.logFieldEquiv / closureLogEquiv:
+  the native SAME-vertex analytic identification. These supply the logarithmic
+  field endpoint, not provenance for the chosen predecessor-to-successor map.
+
+- Iut/LogLink/Local.lean150 LocalLogLink uses a bicontinuous automorphism
+  k ~=+* k of copies. Lattice.lean52 LogLinkHT carries the labels.Iso;
+  Lattice.lean150 LogThetaLattice.ofData makes the whole family constant.
+  The README and HodgeTheater/PrimeStrip.lean38–55 explicitly omit original
+  cover actions, arch orbispaces, and joint local/global reconstruction.
+  These are not an extraction theorem for the actual current capsule.
+
+Smallest missing bridge, with the required SAME-choice equation
+
+Represent ONE original post-poly-isomorphism of the source F-prime-strips,
+including its actual prime/place permutations C.finitePlace/C.archPlace and
+the genuine source Pi -> GK quotient. Extract on each finite component:
+
+  r[p,a,w] : FiniteLogFactor h27 S j C p a ~=_[Qp] PadicAlgCl p
+  g[p,a,w] : GK p (PredecessorGround h27 S j C p a w)
+                 ~=_top,* GK p (SuccessorGround h27 S p w)
+  r (logarithmicGalois L sigma y) = g sigma (r y).
+
+Here r and g must both be the functorial outputs of THAT post-isomorphism,
+not independent existential choices. The existing finite fields of I are
+then e := r.symm and phi := g.symm; the compatibility follows by applying
+r.injective and these inverse identities. The archInterpretation is the
+inverse of that same source post-map's actual arch field interpretation.
+Continuity/unitality of a genuine topological field map makes Qp-linearity
+an ordinary scalar-extension consequence, not a new field-output assumption.
+
+No current full-prime-strip type contains this original chosen post-map or
+its joint reconstruction identification, so defining another record with
+these r/g/equation fields would only restate the boundary. No such record or
+weaker substitute has been introduced in this audit. The exact earlier
+Def1.1/AbsTopIII source content may be accepted per project policy once it is
+faithfully typed and applied to the SAME original source objects; this does
+not require re-proving every preceding IUT theorem.
+
+Do not try to prove forall C, Nonempty (FieldInterpretation ... C): C currently
+contains arbitrary vertices and prime/place correspondences only. The existing
+LocalAllLogGroundDegree draft shows that I would force actual Qp ground-field
+isomorphisms and equal local degrees; none of those matching facts is supplied
+by a bare arbitrary C. This diagnostic does not challenge a genuine source-
+linked capsule, whose matching is precisely what the missing post-map provides.
+
+Boundary beyond this field extraction
+
+An extracted I would enable the saved norm/ground-field/unit consequences,
+but would not by itself construct the full original Lambda, strict ind-topology,
+all integer source levels, noninvertible Ind3 inclusions/surjections, or GateE.
+IUTIII1.2(iv)'s raw log/Kummer noncompatibility must remain; a field-output
+equivariant square cannot replace that nonlinear source diagram.

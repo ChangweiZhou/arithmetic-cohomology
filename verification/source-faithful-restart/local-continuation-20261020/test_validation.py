@@ -134,6 +134,63 @@ class ValidationTests(TestCase):
         self.assertEqual(result['completed_components'], 1)
         self.assertEqual(result['printed_axiom_audits'], 1)
 
+    def test_historical_dependency_is_not_a_target_cache(self):
+        self.assertTrue(check.historical_dependency_usable(self.record, self.source, self.output, 'context-key'))
+        self.assertFalse(check.historical_dependency_usable(self.record, self.source, self.output, 'context-key', True))
+        legacy = dict(self.record); legacy.pop('accepted')
+        self.assertTrue(check.historical_dependency_usable(legacy, self.source, self.output, 'context-key'))
+        self.assertFalse(check.cache_usable(legacy, self.source, self.output, 'context-key'))
+
+    def test_historical_dependency_requires_same_dependency_key(self):
+        self.assertFalse(check.historical_dependency_usable(self.record, self.source, self.output, 'changed-dependency-key'))
+
+    def test_historical_dependency_rejects_failed_or_contextual_record(self):
+        for delta in ({'exit_code': 1}, {'accepted': False}, {'context': {'schema': 2}}):
+            self.assertFalse(check.historical_dependency_usable(dict(self.record, **delta), self.source, self.output, 'context-key'))
+
+    def test_historical_dependency_rejects_changed_artifact(self):
+        self.output.write_text('changed artifact')
+        self.assertFalse(check.historical_dependency_usable(self.record, self.source, self.output, 'context-key'))
+
+    def test_historical_dependency_rejects_unsafe_log(self):
+        self.log.write_text("'good' depends on axioms: [sorryAx]\n")
+        self.record['log_sha256'] = audit.sha(self.log)
+        self.assertFalse(check.historical_dependency_usable(self.record, self.source, self.output, 'context-key'))
+
+    def test_historical_dependency_mode_compiles_target_without_recertifying_dependency(self):
+        import hashlib
+        self.source.write_text('import LocalDep\ntheorem good : True := by trivial\n')
+        dep = self.work / 'LocalDep.lean'; dep.write_text('theorem dep : True := by trivial\n')
+        depout = self.out / 'LocalDep.olean'; depout.write_text('historical dependency artifact')
+        deplog = self.log.parent / 'LocalDep.log'; deplog.write_text("'dep' depends on axioms: [propext]\n")
+        record = dict(self.record, module='LocalDep', source=str(dep.relative_to(self.root)),
+                      source_sha256=audit.sha(dep), olean_sha256=audit.sha(depout), log_sha256=audit.sha(deplog))
+        record.pop('accepted')
+        record['key'] = hashlib.sha256(json.dumps({'source':audit.sha(dep),'dependencies':{}},sort_keys=True).encode()).hexdigest()
+        self.save([record])
+        (self.root / 'lean-toolchain').write_text('test toolchain')
+        (self.root / 'lake-manifest.json').write_text('{}')
+        lean = self.root / 'lean'; lean.write_text('mock executable')
+        compiled = []
+        def run(cmd, **kwargs):
+            compiled.append(Path(cmd[-3]).stem)
+            Path(cmd[-1]).write_text('fresh mock target output')
+            kwargs['stdout'].write("'good' depends on axioms: [propext]\n")
+            return SimpleNamespace(returncode=0)
+        with patch.object(check.sys, 'argv', ['check.py', '--historical-deps', 'LocalGood']), \
+                patch.object(check.subprocess, 'check_output', side_effect=[str(lean), str(self.root / 'lib')]), \
+                patch.object(check.subprocess, 'run', side_effect=run), \
+                patch.object(check.shutil, 'disk_usage', return_value=SimpleNamespace(free=10*1024**3)), \
+                contextlib.redirect_stdout(io.StringIO()):
+            check.main()
+        self.assertEqual(compiled, ['LocalGood'])
+        saved = json.loads((self.here / 'checks.json').read_text())
+        self.assertEqual(len(saved['checks']), 2)
+        self.assertNotIn('context', saved['checks'][0])
+        self.assertNotIn('accepted', saved['checks'][0])
+        self.assertTrue(saved['checks'][1]['accepted'])
+        self.assertEqual(saved['historical_dependency_reuse'][0]['module'], 'LocalDep')
+
     def test_zero_exit_with_sorry_not_recorded_as_accepted(self):
         self.output.unlink()
         (self.root / 'lean-toolchain').write_text('test toolchain')
@@ -153,6 +210,53 @@ class ValidationTests(TestCase):
         self.assertFalse(recorded['accepted'])
         self.assertNotIn('olean_sha256', recorded)
         self.assertFalse(self.output.exists())
+
+    def test_multiple_targets_rejected_before_lake(self):
+        with patch.object(check.sys, 'argv', ['check.py','LocalGood','LocalGood']), patch.object(check.subprocess, 'check_output') as proc:
+            with self.assertRaisesRegex(RuntimeError, 'exactly one'):check.main()
+            proc.assert_not_called()
+
+    def test_lock_released_on_exception_and_distinct_outputs_independent(self):
+        with self.assertRaisesRegex(ValueError,'fixture'):
+            with check.artifact_lock(self.output):raise ValueError('fixture')
+        with check.artifact_lock(self.output,blocking=False):
+            with check.artifact_lock(self.out/'Other.olean',blocking=False):pass
+            with self.assertRaisesRegex(RuntimeError,'Another checker'):
+                with check.artifact_lock(self.output,blocking=False):pass
+
+    def test_two_processes_compile_shared_module_once(self):
+        import multiprocessing, time
+        ctx=multiprocessing.get_context('fork')
+        self.output.unlink()
+        (self.root/'lean-toolchain').write_text('fixture')
+        (self.root/'lake-manifest.json').write_text('{}')
+        lean=self.root/'lean';lean.write_text('mock')
+        marker=self.root/'compiles';start=ctx.Event()
+        def child(record):
+            check.RECORD=self.here/record
+            def run(cmd,**kwargs):
+                with marker.open('a') as f:f.write('compile\n')
+                time.sleep(.2)
+                Path(cmd[-1]).write_text('shared mock artifact')
+                kwargs['stdout'].write("'good' depends on axioms: [propext]\n")
+                return SimpleNamespace(returncode=0)
+            with patch.object(check.sys,'argv',['check.py','LocalGood']), \
+                 patch.object(check.subprocess,'check_output',side_effect=[str(lean),str(self.root/'lib')]), \
+                 patch.object(check.subprocess,'run',side_effect=run), \
+                 patch.object(check.shutil,'disk_usage',return_value=SimpleNamespace(free=10*1024**3)), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                start.wait(5);check.main()
+        ps=[ctx.Process(target=child,args=(r,)) for r in ['checks.json','path-primitive-checks.json']]
+        for p in ps:p.start()
+        start.set()
+        try:
+            for p in ps:p.join(8)
+            self.assertEqual([p.exitcode for p in ps],[0,0])
+            self.assertEqual(marker.read_text().splitlines(),['compile'])
+            self.assertTrue(self.output.exists())
+        finally:
+            for p in ps:
+                if p.is_alive():p.terminate();p.join()
 
 
 if __name__ == '__main__':

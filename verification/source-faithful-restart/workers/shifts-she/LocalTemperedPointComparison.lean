@@ -35,6 +35,7 @@ theorem pointComparison_evaluationAction (sigma : GK h27 D w) :
     pointComparison h27 D w (nativeEvaluation h27 D w htwo hw z j S)
       (pointAction h27 D w (nativeEvaluation h27 D w htwo hw z j S) sigma) =
         evaluationAction h27 D w htwo hw z j S sigma := by
+  letI := pointClosureAlgebra h27 D w (nativeEvaluation h27 D w htwo hw z j S)
   rw [pointComparison_action]
   apply FibreAut.ext
   intro X t

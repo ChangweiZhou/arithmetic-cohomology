@@ -1,0 +1,30 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogGroundField.lean:43:22: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (C.predecessor a).nativeLog
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogGroundField.lean:51:26: error: elaboration function for `_private.LocalAllLogGroundField.0.Iut.SourceFaithful.LocalAllLogGroundField.termL` has not been implemented
+  L
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogGroundField.lean:52:23: error: elaboration function for `_private.LocalAllLogGroundField.0.Iut.SourceFaithful.LocalAllLogGroundField.termL` has not been implemented
+  L
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogGroundField.lean:66:26: error: elaboration function for `_private.LocalAllLogGroundField.0.Iut.SourceFaithful.LocalAllLogGroundField.termL` has not been implemented
+  L
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogGroundField.lean:69:25: error: elaboration function for `_private.LocalAllLogGroundField.0.Iut.SourceFaithful.LocalAllLogGroundField.termL` has not been implemented
+  L
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogGroundField.lean:79:10: error(lean.unknownIdentifier): Unknown identifier `interpretation_mem_ground`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogGroundField.lean:83:52: error: elaboration function for `_private.LocalAllLogGroundField.0.Iut.SourceFaithful.LocalAllLogGroundField.termL` has not been implemented
+  L
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogGroundField.lean:97:78: error: elaboration function for `_private.LocalAllLogGroundField.0.Iut.SourceFaithful.LocalAllLogGroundField.termL` has not been implemented
+  L
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogGroundField.lean:97:59: error: elaboration function for `_private.LocalAllLogGroundField.0.Iut.SourceFaithful.LocalAllLogGroundField.termL` has not been implemented
+  L
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogGroundField.lean:102:4: error: typeclass instance problem is stuck
+  Norm ?m.5
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Norm` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogGroundField.lean:108:4: error: typeclass instance problem is stuck
+  PseudoEMetricSpace ?m.5
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `PseudoEMetricSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.

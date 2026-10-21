@@ -1,0 +1,46 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingPacketRoots.lean:37:4: error: Application type mismatch: The argument
+  qTensorLattice_root_independent D p htwo w i tail (r w) (r' w)
+has type
+  qTensorLattice D p htwo i w tail (r w) = qTensorLattice D p htwo i w tail (r' w)
+but is expected to have type
+  ?m.38 = ?m.39
+in the application
+  congrArg (fun M => M) (qTensorLattice_root_independent D p htwo w i tail (r w) (r' w))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingPacketRoots.lean:52:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(packetUnit D p htwo i r s) • integral p (places D p i s)
+in the target expression
+  y s ∈ packetUnit D p htwo i r s • integral p (places D p i s) ↔
+    y s ∈ packetUnit D p htwo i r' s • integral p (places D p i s)
+
+D : InitialThetaData
+p : Nat.Primes
+htwo : TwoTorsionRational D
+i : GaussianLabel D
+r r' : RootChoices D p htwo
+y : Packet D p i
+s : SourceTuple D p i
+⊢ y s ∈ packetUnit D p htwo i r s • integral p (places D p i s) ↔
+    y s ∈ packetUnit D p htwo i r' s • integral p (places D p i s)
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Set.instMembership
+  has type
+    Membership (Tensor D.Kt (RationalPlace.finite p) (places D p i s))
+      (Set (Tensor D.Kt (RationalPlace.finite p) (places D p i s)))
+  but is expected to have type
+    Membership (Tensor D.Kt (RationalPlace.finite p) (ActualSourceDeterminantWeights.packetPlaces p (chosen D p i) s))
+      (Set (Tensor D.Kt (RationalPlace.finite p) (places D p i s)))
+  in the application
+    @Membership.mem
+      (Tensor D.Kt (RationalPlace.finite p) (ActualSourceDeterminantWeights.packetPlaces p (chosen D p i) s))
+      (Set (Tensor D.Kt (RationalPlace.finite p) (places D p i s))) Set.instMembership
+'Iut.SourceFaithful.LocalSourceBindingPacketRoots.packetComponent_root_independent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingPacketRoots.qStructurePacket_root_independent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

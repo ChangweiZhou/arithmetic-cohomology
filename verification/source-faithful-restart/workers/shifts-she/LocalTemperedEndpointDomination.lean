@@ -50,10 +50,10 @@ theorem target_isDominating (p : ℕ) (hp : p.Prime)
 of original W10 target domination and the constructed endpoint class transfer. -/
 theorem targetDominating (p : ℕ) (hp : p.Prime)
     (hpm : (p : O) ∈ IsLocalRing.maximalIdeal O) (hR : ringKrullDim R = 1) :
-    LocalTemperedCompatibleExtension.TargetDominating V₀ hV₀ V₁ hV₁
+    LocalTemperedCompatibleExtension.TargetDominating (A := A) V₀ hV₀ V₁ hV₁
       (x := (exists_finite_aeval (K := K) hR).choose) := by
-  exact LocalTemperedEndpointClass.targetDominating_of_isDominating V₀ hV₀ V₁ hV₁
-    (target_isDominating V₁ hV₁ p hp hpm hR)
+  exact LocalTemperedEndpointClass.targetDominating_of_isDominating (A := A)
+    V₀ hV₀ V₁ hV₁ (target_isDominating (A := A) V₁ hV₁ p hp hpm hR)
 
 end Iut.SourceFaithful.LocalTemperedEndpointDomination
 

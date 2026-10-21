@@ -1,0 +1,72 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingGlobalDegree.lean:67:73: error: Function expected at
+  primeNorm
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  w
+
+Hint: The identifier `primeNorm` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingGlobalDegree.lean:76:2: error: unsolved goals
+case e_a
+D : InitialThetaData
+logs : (p : Nat.Primes) → NativeLogarithm ↑p
+htwo : TwoTorsionRational D
+i : GaussianLabel D
+R : ActualInitialThetaInd1Procession.NativeReconstruction D logs
+x✝ : Sort u_1
+primeNorm : x✝
+w : FinitePlace (ModField D)
+hw : w ∈ actualExceptionPlaces D
+⊢ ↑(divisor D logs htwo i R (ActualNonarchGlobalCollection.placePrime w) ⟨w, ⋯⟩) /
+        ActualNonarchGlobalCollection.scale D.V.sectFin w *
+      Real.log (Arakelov.primeNorm w) =
+    ↑(divisor D logs htwo i R (ActualNonarchGlobalCollection.placePrime w) ⟨w, ⋯⟩) /
+        ActualNonarchGlobalCollection.scale D.V.sectFin w *
+      Real.log sorry
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingGlobalDegree.lean:89:73: error: Function expected at
+  primeNorm
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  w
+
+Hint: The identifier `primeNorm` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingGlobalDegree.lean:92:88: error: unsolved goals
+case x
+D : InitialThetaData
+logs : (p : Nat.Primes) → NativeLogarithm ↑p
+htwo : TwoTorsionRational D
+i : GaussianLabel D
+R : ActualInitialThetaInd1Procession.NativeReconstruction D logs
+x✝ : Sort u_1
+primeNorm : x✝
+⊢ Sort ?u.68
+
+case primeNorm
+D : InitialThetaData
+logs : (p : Nat.Primes) → NativeLogarithm ↑p
+htwo : TwoTorsionRational D
+i : GaussianLabel D
+R : ActualInitialThetaInd1Procession.NativeReconstruction D logs
+x✝ : Sort u_1
+primeNorm : x✝
+⊢ ?x✝
+'Iut.SourceFaithful.LocalSourceBindingGlobalDegree.actualExceptionPlaces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGlobalDegree.global_finite_zero_of_good' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGlobalDegree.global_finite_support_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGlobalDegree.global_degree_formula' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingGlobalDegree.global_degreeNorm_formula' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

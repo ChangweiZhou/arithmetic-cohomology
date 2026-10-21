@@ -1,0 +1,30 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogDefiningFieldEquivalence.lean:86:28: error: Tactic `rfl` failed: The left-hand side
+  { deg := (𝟙 X).deg, base := (𝟙 X).base, div := (𝟙 X).div, div_mem := ⋯,
+      u := (inverseFixedFunctionMap p L K Γ { base := X.base, α := X.α }.base) (𝟙 X).u, rel := ⋯ }.u
+is not definitionally equal to the right-hand side
+  (𝟙 { base := X.base, α := X.α }).u
+
+case h₄
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+L : NativeLogarithm p
+K : IntermediateField ℚ_[p] (PadicAlgCl p)
+Γ : AddSubgroup ℝ
+X : LogFrobenioid L K Γ
+⊢ { deg := (𝟙 X).deg, base := (𝟙 X).base, div := (𝟙 X).div, div_mem := ⋯,
+        u := (inverseFixedFunctionMap p L K Γ { base := X.base, α := X.α }.base) (𝟙 X).u, rel := ⋯ }.u =
+    (𝟙 { base := X.base, α := X.α }).u
+'Iut.SourceFaithful.LocalAllLogDefiningFieldEquivalence.inverseFixedFunctionMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalAllLogDefiningFieldEquivalence.inverseFixedFunctionMap_natural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalAllLogDefiningFieldEquivalence.inverseDefiningFieldFunctor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalAllLogDefiningFieldEquivalence.definingFieldEquivalence' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,50 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedLevelSurjectivity.lean:46:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  RingHom.ker m.φ.f
+in the target expression
+  RingHom.ker m.φ.f.toRingHom ≤ nilradical Q.U.Lv.L.B
+
+K : Type u
+inst✝⁴ : Field K
+O : ValuationSubring K
+R : Type u
+inst✝³ : CommRing R
+inst✝² : Algebra K R
+A : Type u
+inst✝¹ : Group A
+inst✝ : MulSemiringAction A R
+x : R
+X Y : TempObj O R A
+P : Pres x X
+Q : Pres x Y
+m : P.U ⟶ Q.U
+this✝² : IsSchemeTheoreticallyDominant Q.U.Lv.j
+this✝¹ : QuasiCompact (Q.U.Lv.j ≫ Q.U.Lv.c.toSpec)
+this✝ : QuasiCompact Q.U.Lv.j
+this : IsDominant Q.U.Lv.j
+⊢ RingHom.ker m.φ.f.toRingHom ≤ nilradical Q.U.Lv.L.B
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedLevelSurjectivity.lean:50:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsDominant (Spec.map (CommRingCat.ofHom ↑m.φ.f) ≫ Q.U.Lv.j)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.levelMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.modelMap_dominant' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.modelMap_surjective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.specialFibreMap_surjective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.noPointComponents_of_nontrivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.exists_noncontracted_component' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

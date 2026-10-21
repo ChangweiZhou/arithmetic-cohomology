@@ -23,7 +23,7 @@ open scoped Pointwise
 variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes)
 variable (logs : ∀ p : Nat.Primes, NativeLogarithm p)
 variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
-variable (QI : Iut.QPilotInputs D) (hp : (p : ℕ) ∉ exceptionalChars D QI)
+variable (hp : (p : ℕ) ∉ exceptionalChars D)
 include hp
 local instance tupleOver (t : SourceTuple D p i) (a : Label D i) :
     Fact (IsOver D.Kt p (ActualSourceDeterminantWeights.packetPlaces p (chosen D p i) t a)) :=
@@ -33,7 +33,7 @@ local instance tupleOver (t : SourceTuple D p i) (a : Label D i) :
 theorem chosen_profileSection_one :
     profileSection D p htwo (chosenRoots D p htwo) (trivialBranches D p) i = 1 := by
   rw [profileSection_trivial]
-  exact ActualOriginalInd1GoodSupport.GoodPrime.chosen_gaussianSection_one D p i htwo QI hp
+  exact ActualOriginalInd1GoodSupport.GoodPrime.chosen_gaussianSection_one D p i htwo hp
 
 /-- The COMPLETE correlated native profile equals the literal shell at genuine good primes.
 The upper direction covers all independent original label/place branches. -/
@@ -42,11 +42,11 @@ theorem correlated_region_eq_shell :
       shell D p (logs p) i := by
   apply Set.Subset.antisymm
   · intro x hx t
-    exact ActualOriginalNativeProfileSupportLocal.region_subset_shell D p (logs p) htwo i QI hp t
+    exact ActualOriginalNativeProfileSupportLocal.region_subset_shell D p (logs p) htwo i hp t
       (ActualInitialThetaNativeProfileInd1.correlated_component_mem D logs p htwo i hx t)
   · intro x hx
     refine ⟨chosenRoots D p htwo,trivialBranches D p,fun _ _ => 1,x,hx,?_⟩
-    rw [chosen_profileSection_one D p htwo i QI hp,one_mul]
+    rw [chosen_profileSection_one D p htwo i hp,one_mul]
     funext t
     exact (tensorAction_identity D p (logs p) i t (x t)).symm
 
@@ -58,7 +58,7 @@ theorem ind1_region_eq_shell
   change (⋃ E : ActualInitialThetaNativeProfileInd1.Choices D logs,
     ActualInitialThetaInd1Binding.action D logs E p i ''
       ActualInitialThetaNativeProfileInd1.correlatedRegion D logs p htwo i) = _
-  rw [correlated_region_eq_shell D p logs htwo i QI hp]
+  rw [correlated_region_eq_shell D p logs htwo i hp]
   apply Set.Subset.antisymm
   · intro x hx
     obtain ⟨E,hx⟩ := Set.mem_iUnion.mp hx
@@ -80,7 +80,7 @@ theorem component_eq_sourceShell
         Set (Tensor D.Kt (.finite p)
           (ActualSourceDeterminantWeights.packetPlaces p (chosen D p i) t))) := by
   rw [ActualInitialThetaNativeProfileInd1.componentRegion,
-    ind1_region_eq_shell D p logs htwo i QI hp R]
+    ind1_region_eq_shell D p logs htwo i hp R]
   apply Set.Subset.antisymm
   · rintro x ⟨y,hy,rfl⟩
     exact hy t
@@ -94,8 +94,8 @@ theorem component_subset_integral
     (R : ActualInitialThetaInd1Procession.NativeReconstruction D logs) (t : SourceTuple D p i) :
     ActualInitialThetaNativeProfileInd1.componentRegion D logs p htwo i t ⊆
       integral p (ActualSourceDeterminantWeights.packetPlaces p (chosen D p i) t) := by
-  rw [component_eq_sourceShell D p logs htwo i QI hp R t]
-  have he := sourceTensorShell_eq_order D p (logs p) i QI hp t
+  rw [component_eq_sourceShell D p logs htwo i hp R t]
+  have he := sourceTensorShell_eq_order D p (logs p) i hp t
   simp only [places] at he
   rw [he]
   exact order_subset_integral p _
@@ -106,8 +106,8 @@ theorem one_mem_component
     (1 : Tensor D.Kt (.finite p)
       (ActualSourceDeterminantWeights.packetPlaces p (chosen D p i) t)) ∈
       ActualInitialThetaNativeProfileInd1.componentRegion D logs p htwo i t := by
-  rw [component_eq_sourceShell D p logs htwo i QI hp R t]
-  have he := sourceTensorShell_eq_order D p (logs p) i QI hp t
+  rw [component_eq_sourceShell D p logs htwo i hp R t]
+  have he := sourceTensorShell_eq_order D p (logs p) i hp t
   simp only [places] at he
   rw [he]
   exact one_mem_order p _
@@ -121,10 +121,10 @@ theorem hull_eq_integral
   apply Set.Subset.antisymm
   · have h := ActualInitialThetaNativeProfileInd1.hull_least D logs p htwo i R t 1
       (by simpa only [Units.val_one,one_smul] using
-        component_subset_integral D p logs htwo i QI hp R t)
+        component_subset_integral D p logs htwo i hp R t)
     simpa only [Units.val_one,one_smul] using h
   · have hone := ActualInitialThetaNativeProfileInd1.component_subset_hull D logs p htwo i R t
-      (one_mem_component D p logs htwo i QI hp R t)
+      (one_mem_component D p logs htwo i hp R t)
     obtain ⟨y,hy,he⟩ := hone
     intro x hx
     refine ⟨y*x,mul_mem_integral p _ hy hx,?_⟩

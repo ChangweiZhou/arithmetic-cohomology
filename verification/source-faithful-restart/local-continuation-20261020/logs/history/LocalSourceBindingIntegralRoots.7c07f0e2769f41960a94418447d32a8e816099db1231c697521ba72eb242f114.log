@@ -1,0 +1,58 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingIntegralRoots.lean:54:47: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑a⁻¹ ^ n
+in the target expression
+  IsIntegral ℤ_[↑p] ((↑a)⁻¹ ^ n)
+
+D : InitialThetaData
+p : Nat.Primes
+htwo : TwoTorsionRational D
+w : ModFiber D p
+a : Fˣ
+n : ℕ
+hn : 0 < n
+hpow : a ^ n = 1
+ha : ↑a ^ n = 1
+hai : ↑a⁻¹ ^ n = 1
+⊢ IsIntegral ℤ_[↑p] ((↑a)⁻¹ ^ n)
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    p
+  has type
+    Nat.Primes
+  but is expected to have type
+    { p // Nat.Prime p }
+  in the application
+    ↑p
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/LocalSourceBindingIntegralRoots.lean:126:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fact (residueChar ↑w = ↑p)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'Iut.SourceFaithful.LocalSourceBindingIntegralRoots.torsionIntegralUnit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingIntegralRoots.torsionIntegralUnit_value' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingIntegralRoots.spanSingleton_eq_of_torsion_ratio' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingIntegralRoots.original_root_ratio_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingIntegralRoots.qLine_root_independent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingIntegralRoots.qTensorLattice_root_independent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalSourceBindingIntegralRoots.determinantIdeal_root_labels' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

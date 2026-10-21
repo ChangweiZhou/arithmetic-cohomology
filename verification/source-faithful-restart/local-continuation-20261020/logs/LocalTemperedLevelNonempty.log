@@ -1,0 +1,22 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedLevelNonempty.lean:84:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.LocalTemperedLevelNonempty.uniform_corrected_nonempty`:
+  [_root_.IsReduced R]
+  [Subsingleton A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [_root_.IsReduced R] [Subsingleton A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedLevelNonempty.lean:90:30: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Iut.SourceFaithful.LocalTemperedLevelNonempty.retained_preserved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelNonempty.inverse_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelNonempty.inverse_model_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelNonempty.uniform_corrected_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

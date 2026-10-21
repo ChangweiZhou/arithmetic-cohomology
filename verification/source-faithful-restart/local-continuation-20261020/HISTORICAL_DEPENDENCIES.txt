@@ -1,0 +1,23 @@
+Explicit historical dependency reuse — 2026-10-21
+
+The strict default checker/cache policy from d0578866 is preserved. A legacy
+record is not adopted into a new context-bound cache certificate.
+
+Opt-in --historical-deps may reuse an existing worker artifact ONLY as a
+dependency of a requested target, after recursively matching the current
+source/direct-dependency key, artifact hash, clean log hash and successful
+latest recorded exit. Failed latest records and missing keys are rejected.
+Records already carrying a context must satisfy the normal strict cache rule.
+The historical dependency is recorded separately, with its original completion
+time and an explicit statement that its build context was not recertified.
+
+Requested targets cannot use this historical shortcut. They compile afresh
+unless their normal strict context-bound cache certificate matches. Their new
+records retain compiler/toolchain/manifest/options and direct-artifact hashes.
+Existing external library artifacts remain outside fresh checking scope, as
+before. This is not a whole-closure replay or a fresh dependency certificate.
+
+Validation: 26 temporary-fixture/mocked-process tests pass, including a run
+that reuses exactly one historical dependency, compiles only the requested
+target, and leaves the dependency record without a new accepted/context field.
+No mock result is mathematical proof evidence.

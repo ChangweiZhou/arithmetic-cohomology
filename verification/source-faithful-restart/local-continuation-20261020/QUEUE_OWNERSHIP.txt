@@ -1,0 +1,26 @@
+Verification dispatch and ownership
+
+Run exactly one module per check.py invocation. Multiple targets are rejected
+before Lake or Lean starts. --historical-deps remains opt-in; passing evidence
+and no-sorry/axiom checks are unchanged.
+
+At most two lanes may dispatch. Each uses its own record file. Finish current
+untouched targets first; failed/repaired targets and their blocked consumers go
+to a separate deferred queue. Dispatch the next target only after the previous
+process exits and the coordinator confirms queue priority.
+
+All updated runners share POSIX flock locks in .check-locks, keyed by absolute
+artifact path. Dependency traversal finishes before locking its consumer.
+Waiters re-read disk records/cache after acquiring ownership. External existing
+artifacts are also inspected under the same lock. Compiler processes inherit
+that lock; killing only a driver cannot expose an active writer. OS process
+exit releases locks; lock files themselves must never be deleted while running.
+A separate nonblocking record-file lock rejects duplicate record writers.
+
+The already-running pre-upgrade runner does not own these locks. Let it finish
+before starting an updated runner that could share any of its dependencies.
+No lock scheme can coordinate an older runner that does not participate.
+
+Regression tests use mocked Lean, including two real competing processes: only
+one compile occurs and the waiter reuses the accepted artifact. No passing
+mathematical modules are rerun for these tooling tests.

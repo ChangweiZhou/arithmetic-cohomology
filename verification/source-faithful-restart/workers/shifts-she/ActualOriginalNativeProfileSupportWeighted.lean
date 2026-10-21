@@ -90,7 +90,7 @@ def allFiniteObject (w : FinitePlace (ModField D)) :
 @[simp] theorem allFiniteObject_base (w : FinitePlace (ModField D)) :
     (allFiniteObject D logs htwo i R w).base = OrbitObj.top := rfl
 
-variable (QI : Iut.QPilotInputs D) (hp : (p : ℕ) ∉ exceptionalChars D QI)
+variable (hp : (p : ℕ) ∉ exceptionalChars D)
 include hp
 
 /-- Actual determinant norm1 follows from the NEW full-profile/Ind1 hull normalization. -/
@@ -99,7 +99,7 @@ theorem block_norm (w : ModFiber D p) (tail : Tail D p i) :
       (places D p i (tuple D p i w tail)) (ActualInitialThetaGaussianHull.zeroLabel D i)
       (blockHull D logs htwo i R p w tail) : PadicAlgCl p)‖ = 1 :=
   ActualInitialThetaWeightedCofinite.coefficient_norm_one p _ _ _
-    (ActualOriginalNativeProfileSupportFull.hull_eq_integral D p logs htwo i QI hp R _)
+    (ActualOriginalNativeProfileSupportFull.hull_eq_integral D p logs htwo i hp R _)
 
 /-- The SAME original weighted native coefficient has norm1 outside genuine exceptions. -/
 theorem weighted_norm (w : ModFiber D p) :
@@ -110,7 +110,7 @@ theorem weighted_norm (w : ModFiber D p) :
   simp only [Units.coe_prod,Units.val_pow_eq_pow_val,map_prod,map_pow,norm_prod,norm_pow]
   apply Finset.prod_eq_one
   intro tail _
-  have h := block_norm D logs htwo i R p QI hp w tail
+  have h := block_norm D logs htwo i R p hp w tail
   change ‖completionEmbedding p (D.V.sectFin w.val)
     (blockCoefficient D logs htwo i R p w tail : NativeField D p w)‖ = 1 at h
   rw [h,one_pow]
@@ -121,27 +121,26 @@ theorem weighted_divisor_zero (w : ModFiber D p) :
   apply Subtype.ext
   change -(-Real.logb (p : ℝ)
     ‖(ambientCoefficient D logs htwo i R p w : PadicAlgCl p)‖) = 0
-  rw [weighted_norm D logs htwo i R p QI hp w,Real.logb_one,neg_zero,neg_zero]
+  rw [weighted_norm D logs htwo i R p hp w,Real.logb_one,neg_zero,neg_zero]
 
 omit hp in
 /-- The enlarged actual finite object is zero away from the proved original exception set. -/
 theorem allFinite_divisor_zero (w : FinitePlace (ModField D))
-    (hw : residueChar w ∉ exceptionalChars D QI) :
+    (hw : residueChar w ∉ exceptionalChars D) :
     (allFiniteObject D logs htwo i R w).α = 0 :=
-  weighted_divisor_zero D logs htwo i R (ActualNonarchGlobalCollection.placePrime w) QI hw ⟨w,rfl⟩
+  weighted_divisor_zero D logs htwo i R (ActualNonarchGlobalCollection.placePrime w) hw ⟨w,rfl⟩
 
 omit hp in
-include QI in
 /-- Actual finite support for the full native-profile/Ind1 weighted determinant family.
 There is NO support, E1/E2 or final comparison premise. -/
 theorem allFinite_support :
     {w : FinitePlace (ModField D) |
       ((allFiniteObject D logs htwo i R w).α : ℝ) ≠ 0}.Finite := by
-  apply (exceptionalPlaces_finite D QI).subset
+  apply (exceptionalPlaces_finite D).subset
   intro w hw
   by_contra hgood
   apply hw
-  rw [allFinite_divisor_zero D logs htwo i R QI w hgood]
+  rw [allFinite_divisor_zero D logs htwo i R w hgood]
   rfl
 
 end Iut.SourceFaithful.ActualOriginalNativeProfileSupportWeighted

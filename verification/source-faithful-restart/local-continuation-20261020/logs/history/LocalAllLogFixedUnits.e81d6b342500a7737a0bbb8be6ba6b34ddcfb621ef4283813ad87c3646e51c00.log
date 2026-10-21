@@ -1,0 +1,49 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:30:22: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (C.predecessor a).nativeLog
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:38:2: error(lean.unknownIdentifier): Unknown identifier `«e».trans`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:42:49: error: Application type mismatch: The argument
+  h27
+has type
+  AffOrbicurve.CanLift27
+of sort `Prop` but is expected to have type
+  Nat.Primes
+of sort `Type` in the application
+  physicalEquiv h27
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:43:24: error: elaboration function for `_private.LocalAllLogFixedUnits.0.Iut.SourceFaithful.LocalAllLogFixedUnits.termL` has not been implemented
+  L
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:46:4: error: Application type mismatch: The argument
+  h27
+has type
+  AffOrbicurve.CanLift27
+of sort `Prop` but is expected to have type
+  Nat.Primes
+of sort `Type` in the application
+  physicalEquiv h27
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:46:29: error: Application type mismatch: The argument
+  h27
+has type
+  AffOrbicurve.CanLift27
+of sort `Prop` but is expected to have type
+  Nat.Primes
+of sort `Type` in the application
+  physicalEquiv h27
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:47:37: error: elaboration function for `_private.LocalAllLogFixedUnits.0.Iut.SourceFaithful.LocalAllLogFixedUnits.termL` has not been implemented
+  L
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:46:37: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+S : Vertex h27
+j : Stages h27 S
+C : PredecessorCapsule h27 S j
+I : FieldInterpretation h27 S j C
+p : Nat.Primes
+a : Labels S.initial j
+w : ActualSourceDeterminantWeights.BaseFiber p
+sigma : GK ↑p Ksrc
+x : PadicAlgCl ↑p
+⊢ sorry = ((I.finiteGalois p a w) sigma) sorry
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:54:29: error(lean.unknownIdentifier): Unknown identifier `«f».toMulEquiv`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:57:31: error(lean.unknownIdentifier): Unknown identifier `«f».toMulEquiv`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:62:45: error(lean.unknownIdentifier): Unknown identifier `«f».toMulEquiv`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:63:46: error(lean.unknownIdentifier): Unknown identifier `«f».toMulEquiv`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:64:47: error: maximum number of errors (12; from option `maxErrors`) reached, exiting

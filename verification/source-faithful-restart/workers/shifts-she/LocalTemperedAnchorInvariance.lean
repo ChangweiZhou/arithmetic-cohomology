@@ -16,6 +16,7 @@ universe u
 open CategoryTheory AlgebraicGeometry Pi1.Orbifold
 open TemperedFundamentalGroups TemperedFundamentalGroups.TempObj
 open TemperedFundamentalGroups.GaloisObject TemperedFundamentalGroups.GaloisLimit
+open scoped ENNReal
 
 namespace Iut.SourceFaithful.LocalTemperedAnchorInvariance
 open LocalTemperedLevelRigidity LocalTemperedLevelLength
@@ -64,10 +65,14 @@ theorem modelMaps_differ_by_target_action {X Y : TempObj O R A} (P : Pres x X)
     fibreMap V₀ hV₀ (P.iso.inv ≫ f') ((Φ₀).map P.iso.hom g) := by
     simp only [← tempFibre_map_apply,← Functor.map_comp_apply,Iso.hom_inv_id_assoc]
     exact h
-  obtain ⟨q,-,-,rfl⟩ := exists_rep V₀ hV₀ ((Φ₀).map P.iso.hom g)
+  obtain ⟨q,-,-,hq⟩ := exists_rep V₀ hV₀ ((Φ₀).map P.iso.hom g)
+  rw [hq] at hU
   obtain ⟨k,hk⟩ := Quotient.exact hU
   have hF : P.iso.inv ≫ f = (P.iso.inv ≫ f') ≫ conjHom Y k :=
-    hom_eq_of_preMap_eq V₀ hV₀ P.idem _ _ q (by rw [preMap_comp];exact hk.symm)
+    hom_eq_of_preMap_eq V₀ hV₀ P.idem _ _ q (by
+      change preMap V₀ hV₀ (P.iso.inv ≫ f) q =
+        k • preMap V₀ hV₀ (P.iso.inv ≫ f') q
+      exact hk.symm)
   refine ⟨k,?_⟩
   have hpsi := congrArg (fun a : P.U ⟶ Y => a.ψ) hF
   funext z

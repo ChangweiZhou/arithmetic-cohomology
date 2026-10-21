@@ -1,0 +1,51 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedAnchorInvariance.lean:67:16: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  (ConcreteCategory.hom (Φ₀.map P.iso.hom)) g = ⟦q⟧
+
+K : Type u
+inst✝⁹ : Field K
+O : ValuationSubring K
+R : Type u
+inst✝⁸ : CommRing R
+inst✝⁷ : Algebra K R
+A : Type u
+inst✝⁶ : Group A
+inst✝⁵ : MulSemiringAction A R
+inst✝⁴ : Subsingleton A
+Ω₀ : Type u
+inst✝³ : Field Ω₀
+inst✝² : Algebra K Ω₀
+inst✝¹ : Algebra R Ω₀
+inst✝ : IsScalarTower K R Ω₀
+V₀ : ValuationSubring Ω₀
+hV₀ : V₀.comap (algebraMap K Ω₀) = O
+x : R
+X Y : TempObj O R A
+P : Pres x X
+f f' : X ⟶ Y
+g : Φ₀.obj X
+h : (ConcreteCategory.hom (Φ₀.map f)) g = (ConcreteCategory.hom (Φ₀.map f')) g
+hU :
+  fibreMap V₀ hV₀ (P.iso.inv ≫ f) ((ConcreteCategory.hom (Φ₀.map P.iso.hom)) g) =
+    fibreMap V₀ hV₀ (P.iso.inv ≫ f') ((ConcreteCategory.hom (Φ₀.map P.iso.hom)) g)
+q : PreFibre Ω₀ V₀ hV₀ (obj P.Lv ⋯ ⋯)
+w✝ : universalCovering P.Lv.Z ⋯ P.z₀
+left✝ : (↑q).2 = (Θ P.Lv ⋯ ⋯) ⟨1, w✝⟩
+right✝ : (ConcreteCategory.hom (Φ₀.map P.iso.hom)) g = ⟦q⟧
+⊢ ∃ k, P.tateMapG f = ⇑(Y.Lv.ρs ↑k) ∘ P.tateMapG f'
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedAnchorInvariance.lean:99:58: error: expected token
+'Iut.SourceFaithful.LocalTemperedAnchorInvariance.contr_homeomorph_postcomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedAnchorInvariance.modelMaps_differ_by_target_action' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedAnchorInvariance.tateNuG_eq_of_source_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedAnchorInvariance.lean:121:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.LocalTemperedAnchorInvariance.crossHCW_iff_of_source_eq`
+'Iut.SourceFaithful.LocalTemperedAnchorInvariance.anchored_tateNuG_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

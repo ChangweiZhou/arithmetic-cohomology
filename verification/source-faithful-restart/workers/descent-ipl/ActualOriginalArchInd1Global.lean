@@ -33,7 +33,6 @@ variable (logs : ∀ p : Nat.Primes, NativeLogarithm p)
 variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
 variable (R : ActualInitialThetaInd1Procession.NativeReconstruction D logs)
 variable (RA : ActualOriginalArchInd1.NativeReconstruction)
-variable (QI : Iut.QPilotInputs D)
 
 /-- Finite projection of the SAME full all-place procession family. -/
 def finiteRegion (p : Nat.Primes) : Set (ActualInitialThetaSourcePacket.Packet D p i) :=
@@ -122,21 +121,21 @@ def collection (_RA : ActualOriginalArchInd1.NativeReconstruction) :=
   ActualArchGlobalLocalization.determinantCollection D.V.sectFin
     (allFiniteObject D logs htwo i R) (allFiniteObject_base D logs htwo i R)
     (ArchLine D i) (archAction D i)
-    (ActualInitialThetaWeightedInd1Global.finite_support D logs htwo i R QI)
+    (ActualInitialThetaWeightedInd1Global.finite_support D logs htwo i R)
 
-def globalObject : GlobalRealified (ModField D) := (collection D logs htwo i R QI RA).globalObj
+def globalObject : GlobalRealified (ModField D) := (collection D logs htwo i R RA).globalObj
 
 /-- The source-prescribed NONZERO arch metrics survive the full actual Ind1 family. -/
 theorem global_arch_pos (w : InfinitePlace (ModField D)) :
-    0 < (globalObject D logs htwo i R RA QI).α.2 w :=
-  ActualInitialThetaWeightedInd1Global.global_arch_pos D logs htwo i R QI w
+    0 < (globalObject D logs htwo i R RA).α.2 w :=
+  ActualInitialThetaWeightedInd1Global.global_arch_pos D logs htwo i R w
 
 /-- Every arch component uses the actual source weighted EXTERIOR determinant,
 with the actual complex/real completion normalization retained. -/
 theorem global_arch_coordinate (w : InfinitePlace (ModField D)) :
-    (globalObject D logs htwo i R RA QI).α.2 w =
+    (globalObject D logs htwo i R RA).α.2 w =
       Real.log ‖(ActualSourceCommonRootNormalization.archProcessionCoefficient D i w : ℂ)‖ /
         ActualArchGlobalLocalization.archScale w :=
-  ActualInitialThetaWeightedInd1Global.global_arch_coordinate D logs htwo i R QI w
+  ActualInitialThetaWeightedInd1Global.global_arch_coordinate D logs htwo i R w
 
 end Iut.SourceFaithful.ActualOriginalArchInd1Global

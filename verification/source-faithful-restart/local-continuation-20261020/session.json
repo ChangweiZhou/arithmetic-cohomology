@@ -3,32 +3,32 @@
   "base_commit": "6c16c420bee948dce1c5bec2d2011c6c8501bb7e",
   "scope": "Continue source-faithful Cor3.12 critical path locally, independent of Aristotle; exact earlier inputs allowed.",
   "workers": {
-    "resume_tempered": "Actual rational-point tempered action and canonical-valuation invariance",
-    "resume_all_log": "Derived norm/valuation/unit-domain compatibility for the actual predecessor field interpretation",
-    "resume_source_binding": "Native theta evaluation to fixed q-root quotient/divisor/arithmetic endpoint"
+    "resume_tempered": "Construct compatible original endpoint family and tempered path; saved finite-ball/K2 chain, then actual source/orbifold glue",
+    "resume_source_binding": "Construct canonical same-source theta/eta/doubled-cover/evaluation linkage; no new conditional endpoint arithmetic",
+    "resume_all_log": "Construct same chosen post-log prime-strip reconstruction and whole all-log/horizontal-Lambda assembly"
   },
   "restrictions": [
     "No sorry/admit/custom axioms",
     "No replacement source objects",
     "No assumed SHE/E1/E2/fixed-q containment",
-    "One Lean compiler at a time",
+    "At most two independent Lean compilers; disjoint worker targets, separate record files, memory-pressure checks",
     "No full default build"
   ],
   "stage1_complete": false,
-  "compiler_slot": "released",
+  "compiler_slot": "up to two independent Lean lanes; no shared worker outputs or record writers",
   "shared_queue": {
-    "pid": 56607,
-    "exec_session": 84044,
-    "state": "stopped by user pause; no live compiler",
+    "exec_session": 2952,
+    "state": "running; narrowed current imports; explicit historical worker dependencies",
     "targets": [
-      "LocalAllLogNormedInterpretation",
-      "LocalSourceBindingNativeQ"
+      "LocalTemperedCompatibleExtension",
+      "LocalAllLogCompletionNormalization",
+      "LocalTemperedLevelG1",
+      "LocalSourceBindingIntegralRoots"
     ],
-    "library_options": "Root lakefile.toml options, with warn.sorry=true and Elab.async=false",
-    "note": "Scope restricted to missing dependencies and selected workers. Wall times of earlier Basic/Ordp checks include deliberate queue yields.",
-    "yield_reason": "Prioritize exact completion-residue and actual cross-endpoint functor checks, without concurrent Lean processes."
+    "log": "/private/tmp/iut-focused-resume-3.log",
+    "previous_queue": "Scheduler retired after its active Lean child exited. Last Container dependency has no final scheduler exit certificate and is outside fresh worker scope."
   },
-  "updated_at": "2026-10-21T00:37:36.616743+00:00",
+  "updated_at": "2026-10-21T02:06:08.027249+00:00",
   "checked_new_modules": {
     "LocalTemperedRationalPoint": {
       "audit_declarations": 5,
@@ -61,6 +61,37 @@
       "audit_declarations": 6,
       "record": "local-continuation-20261020/bridge-component-checks.json",
       "scope": "Conditional descent of supplied actual scheme transport to original orbifold; no path existence"
+    },
+    "LocalAllLogCompletionIntegers": {
+      "record": "local-continuation-20261020/bridge-component-checks.json",
+      "scope": "Actual completion integer ring; fresh compiler exit 0"
+    },
+    "LocalTemperedCompatibleExtension": {
+      "record": "local-continuation-20261020/bridge-component-checks.json",
+      "audit_declarations": 11,
+      "scope": "Fresh targeted Lean check; supplied compatible endpoint family extends naturally/injectively; surjectivity retains explicit target domination and target Galois class. No family existence claimed."
+    },
+    "LocalAllLogCompletionInertia": {
+      "record": "local-continuation-20261020/bridge-component-checks.json",
+      "audit_declarations": 3,
+      "scope": "Original completion residue/inertia and degree=e_local*f_global"
+    },
+    "LocalAllLogCompletionRamification": {
+      "record": "local-continuation-20261020/bridge-component-checks.json",
+      "audit_declarations": 5,
+      "scope": "Original Qp scalar action; valued compatibility, local/global ramification equality and completion_degree_eq_localDeg"
+    },
+    "LocalAllLogCompletionNormalization": {
+      "record": "local-continuation-20261020/bridge-component-checks.json",
+      "scope": "Fresh targeted compiler exit0; named printed audits restricted to standard axioms. Exact audit count in log."
+    },
+    "LocalTemperedLevelG1": {
+      "record": "local-continuation-20261020/bridge-component-checks.json",
+      "scope": "Fresh targeted compiler exit0; named printed audits restricted to standard axioms. Exact audit count in log."
+    },
+    "LocalTemperedLevelArcBound": {
+      "record": "local-continuation-20261020/path-primitive-checks.json",
+      "scope": "Fresh targeted compiler exit0; named printed audits restricted to standard axioms. Exact audit count in log."
     }
   },
   "focused_targets": [
@@ -69,16 +100,55 @@
     "LocalTemperedOrbifoldTransport",
     "LocalAllLogCompletionRamification"
   ],
-  "focused_exec_session": null,
+  "focused_exec_session": 2952,
   "import_narrowing": "Completion helper preserves exact Lana proof bodies and original definitions, excluding unrelated cohomology closure. Prior focused wrapper replaced only after its last Lean child exited; successful external artifacts retained/reused.",
   "runtime_observation": {
-    "at": "2026-10-21T00:24:59.727840+00:00",
-    "root": "running: serialized Lean verification",
-    "resume_tempered": "running: retained-component/G1 proof investigation",
-    "resume_all_log": "completed current draft/review; compiler checks pending",
-    "resume_source_binding": "completed current drafts/repairs; compiler checks pending",
-    "source": "collaboration.list_agents; no idle agent described as active"
+    "at": "2026-10-21T01:24:22.113625+00:00",
+    "root": "running: serial compiler queue2952",
+    "resume_tempered": "followup accepted: working on endpoint-family construction",
+    "resume_source_binding": "followup accepted: working on canonical evaluation linkage",
+    "resume_all_log": "followup accepted: working on original-link reconstruction",
+    "source": "collaboration.followup_task accepted; results not yet checked"
   },
-  "state": "paused_by_user_for_aristotle_merge",
-  "pause_scope": "Preserve current checked components and unverified drafts; do not resume proof work during sync."
+  "state": "running",
+  "pause_scope": null,
+  "github_sync": {
+    "commit": "d057886660a9bbded544b21babd20645ae4ae367",
+    "scope": "validation/reporting cleanup only; no Lean sources changed",
+    "mode": "fast-forward; all local proof changes retained",
+    "validation_tests": 20,
+    "result": "pass",
+    "local_checker_delta": "maxErrors=12, included in new option/context fingerprint"
+  },
+  "validation_tests": 26,
+  "parallel_trial": {
+    "state": "bounded two-lane mode enabled for disjoint worker closures",
+    "primary_exec_session": 2952,
+    "secondary_exec_session": 1841,
+    "secondary_target": "LocalTemperedAnchorInvariance",
+    "secondary_record": "path-primitive-checks.json",
+    "worker_dependency_intersection": [],
+    "initial_swap_MiB": 6971.62,
+    "during_swap_MiB": 6923.62,
+    "memory_available_percent_before": 37,
+    "memory_available_percent_during": 36,
+    "prior_trial_result": "LocalTemperedLevelSurjectivity passed54.35s; standard axioms only",
+    "anchor_trial_seconds": 53.19,
+    "anchor_trial_result": "Source errors only, no memory termination; repair saved",
+    "swap_after_MiB": 6923.62,
+    "primary_module_during_trial": "ActualNonarchGlobalCollection",
+    "primary_module_seconds": 60.12,
+    "observed_memory_available_percent_during": 36
+  },
+  "secondary_lane": {
+    "target": "LocalTemperedLevelNonempty",
+    "record": "path-primitive-checks.json",
+    "log": "/private/tmp/iut-parallel-nonempty.log",
+    "state": "running; independent of current primary IntegralRoots target"
+  },
+  "known_current_failure": {
+    "module": "LocalTemperedAnchorInvariance",
+    "status": "Assigned same agent for repair; latest failure matches current source",
+    "error": "line72 preMap_comp model/instance coercion elaboration"
+  }
 }

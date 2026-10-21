@@ -21,7 +21,7 @@ open ActualInitialThetaWeightedGoodHull ActualSourceInd2TensorAction
 open scoped Pointwise
 variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes) (L : NativeLogarithm p)
 variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
-variable (QI : Iut.QPilotInputs D) (hp : (p : ℕ) ∉ exceptionalChars D QI)
+variable (hp : (p : ℕ) ∉ exceptionalChars D)
 variable (t : SourceTuple D p i)
 
 /-- EVERY original native 2ell branch has norm1; no branch is discarded. -/
@@ -44,7 +44,7 @@ theorem coefficient_norm_one
       (ActualInitialThetaNativeProfileHull.CoefficientField D p i t)ˣ) :
       ActualInitialThetaNativeProfileHull.CoefficientField D p i t)‖ = 1 := by
   rw [Units.val_mul,Units.val_pow_eq_pow_val,norm_mul,norm_pow,
-    branch_norm_one D p i t b,root_norm_one D p htwo i QI hp t z.property,one_pow,mul_one]
+    branch_norm_one D p i t b,root_norm_one D p htwo i hp t z.property,one_pow,mul_one]
 
 include hp in
 /-- The FULL original coefficient is in the actual tensor order. -/
@@ -55,7 +55,7 @@ theorem coefficient_mem_order
       order p (places D p i t) := by
   apply incl_mem_order p (places D p i t) (distinguished D i)
     (D.V.sectFin (t (distinguished D i)).val) rfl
-  exact (coefficient_norm_one D p htwo i QI hp t z b).le
+  exact (coefficient_norm_one D p htwo i hp t z b).le
 
 include hp in
 /-- Multiplication by EVERY original branch occurs in the tensor order BEFORE Ind2. -/
@@ -66,10 +66,10 @@ theorem nativeRegion_subset_order :
   obtain ⟨a,⟨⟨z,b⟩,rfl⟩,y,hy,rfl⟩ := Set.mem_iUnion₂.mp hx
   have hy' : y ∈ order p (places D p i t) := by
     change y ∈ orderSubmodule p (places D p i t)
-    rw [← sourceTensorShell_eq_order D p L i QI hp t]
+    rw [← sourceTensorShell_eq_order D p L i hp t]
     exact hy
   exact mul_mem_order p (places D p i t)
-    (coefficient_mem_order D p htwo i QI hp t z b) hy'
+    (coefficient_mem_order D p htwo i hp t z b) hy'
 
 include hp in
 /-- ALL additive Ind2 maps preserve the literal shell AFTER full native multiplication. -/
@@ -80,8 +80,8 @@ theorem region_subset_shell :
   obtain ⟨e,y,hy,rfl⟩ := Set.mem_iUnion.mp hx
   apply tensorAction_shell p L (places D p i t) e
   refine ⟨y,?_,rfl⟩
-  rw [sourceTensorShell_eq_order D p L i QI hp t]
-  exact nativeRegion_subset_order D p L htwo i QI hp t hy
+  rw [sourceTensorShell_eq_order D p L i hp t]
+  exact nativeRegion_subset_order D p L htwo i hp t hy
 
 include hp in
 /-- The original chosen qroot and trivial retained branch give the actual coefficient1. -/
@@ -90,7 +90,7 @@ theorem chosen_coefficient_one :
       ⟨qrootUnit D htwo _,qroot_mem_rootFiber D htwo _⟩ 1 = 1 := by
   have hq : qrootUnit D htwo
       (finPart D.Kt (places D p i t (distinguished D i))) = 1 :=
-    tuple_qroot_one D htwo i p QI hp t (distinguished D i)
+    tuple_qroot_one D htwo i p hp t (distinguished D i)
   unfold ActualInitialThetaNativeProfileHull.coefficientUnit
   simp only [hq, Subtype.coe_mk, OneMemClass.coe_one, one_pow, one_mul, map_one]
 
@@ -101,12 +101,12 @@ theorem one_mem_region :
       ActualInitialThetaNativeProfileHull.region D p L htwo i t := by
   have hone : (1 : Tensor D.Kt (.finite p) (places D p i t)) ∈
       sourceTensorShell p L (places D p i t) := by
-    rw [sourceTensorShell_eq_order D p L i QI hp t]
+    rw [sourceTensorShell_eq_order D p L i hp t]
     exact one_mem_order p _
   have hc : (1 : Tensor D.Kt (.finite p) (places D p i t)) ∈
       ActualInitialThetaNativeProfileHull.coefficientOrbit D p htwo i t := by
     refine ⟨(⟨qrootUnit D htwo _,qroot_mem_rootFiber D htwo _⟩,1),?_⟩
-    exact congrArg Units.val (chosen_coefficient_one D p htwo i QI hp t)
+    exact congrArg Units.val (chosen_coefficient_one D p htwo i hp t)
   change 1 ∈ ActualGaussianInd2Hull.ind2Images p L (places D p i t) _
   refine Set.mem_iUnion.mpr ⟨fun _ => 1,1,?_,tensorAction_identity D p L i t 1⟩
   exact Set.mem_iUnion₂.mpr ⟨1,hc,1,hone,one_smul _ _⟩
@@ -119,15 +119,15 @@ theorem local_hull_eq_integral :
   have hbound : ActualInitialThetaNativeProfileHull.region D p L htwo i t ⊆
       integral p (places D p i t) := by
     intro x hx
-    have hs := region_subset_shell D p L htwo i QI hp t hx
-    rw [sourceTensorShell_eq_order D p L i QI hp t] at hs
+    have hs := region_subset_shell D p L htwo i hp t hx
+    rw [sourceTensorShell_eq_order D p L i hp t] at hs
     exact order_subset_integral p _ hs
   apply Set.Subset.antisymm
   · have h := ActualInitialThetaNativeProfileHull.hull_least D p L htwo i t 1
       (by simpa only [Units.val_one,one_smul] using hbound)
     simpa only [Units.val_one,one_smul] using h
   · have hone := ActualInitialThetaNativeProfileHull.region_subset_hull D p L htwo i t
-      (one_mem_region D p L htwo i QI hp t)
+      (one_mem_region D p L htwo i hp t)
     obtain ⟨y,hy,he⟩ := hone
     intro x hx
     refine ⟨y*x,mul_mem_integral p _ hy hx,?_⟩

@@ -368,7 +368,6 @@ end CommonNative
 
 section GlobalApplication
 open ActualInitialThetaWeightedInd1Common (ArchLine archAction)
-variable (QI : Iut.QPilotInputs D)
 local instance (w : InfinitePlace (ModField D)) : Module.Finite ℂ (ArchLine D i w) :=
   ActualInitialThetaWeightedInd1Common.arch_finite D i w
 local instance (w : InfinitePlace (ModField D)) : NormedAddCommGroup (ArchLine D i w) :=
@@ -384,12 +383,11 @@ def allFiniteObject (w : FinitePlace (ModField D)) :
 @[simp] theorem allFiniteObject_base (w : FinitePlace (ModField D)) :
     (allFiniteObject D logs htwo i R w).base = OrbitObj.top := rfl
 
-include QI in
 /-- Cofinite support is DERIVED for THESE NEW common-power objects. -/
 theorem finite_support :
     (Function.support (ActualNonarchGlobalCollection.divisorCoordinate D.V.sectFin
       (allFiniteObject D logs htwo i R))).Finite := by
-  apply (ActualOriginalNativeProfileSupportWeighted.allFinite_support D logs htwo i R QI).subset
+  apply (ActualOriginalNativeProfileSupportWeighted.allFinite_support D logs htwo i R).subset
   intro w hw
   by_contra hn
   have hz : ((ActualOriginalNativeProfileSupportWeighted.allFiniteObject D logs htwo i R w).α : ℝ) = 0 :=
@@ -405,36 +403,36 @@ common-power tensors of the arch hull exterior lines justified above. -/
 def collection :=
   ActualArchGlobalLocalization.determinantCollection D.V.sectFin
     (allFiniteObject D logs htwo i R) (allFiniteObject_base D logs htwo i R)
-    (ArchLine D i) (archAction D i) (finite_support D logs htwo i R QI)
+    (ArchLine D i) (archAction D i) (finite_support D logs htwo i R)
 
-def globalObject : GlobalRealified (ModField D) := (collection D logs htwo i R QI).globalObj
+def globalObject : GlobalRealified (ModField D) := (collection D logs htwo i R).globalObj
 
 /-- EVERY actual finite/arch local-object decoration retains its localization
 isomorphism to the SAME global object, with the original native rho functors. -/
 def localizationIso (v : ActualArchGlobalLocalization.AllPlaces (F := ModField D)) :
     (ActualArchGlobalLocalization.realification D.V.sectFin v).obj
-        ((collection D logs htwo i R QI).localObj v).obj ≅
+        ((collection D logs htwo i R).localObj v).obj ≅
       (ActualArchGlobalLocalization.localization D.V.sectFin v).obj
-        (globalObject D logs htwo i R QI) :=
-  (collection D logs htwo i R QI).localization v
+        (globalObject D logs htwo i R) :=
+  (collection D logs htwo i R).localization v
 
 theorem global_finite_coordinate (w : FinitePlace (ModField D)) :
-    (globalObject D logs htwo i R QI).α.1 w =
+    (globalObject D logs htwo i R).α.1 w =
       (divisor D logs htwo i R (ActualNonarchGlobalCollection.placePrime w) ⟨w, rfl⟩ : ℝ) /
         ActualNonarchGlobalCollection.scale D.V.sectFin w := rfl
 
 /-- Correct native rho at infinity, with its actual real/complex degree. -/
 theorem global_arch_coordinate (w : InfinitePlace (ModField D)) :
-    (globalObject D logs htwo i R QI).α.2 w =
+    (globalObject D logs htwo i R).α.2 w =
       Real.log ‖(archProcessionCoefficient D i w : ℂ)‖ / ActualArchGlobalLocalization.archScale w := by
   have h := ActualArchGlobalLocalization.determinantCollection_arch_coordinate D.V.sectFin
     (allFiniteObject D logs htwo i R) (allFiniteObject_base D logs htwo i R)
-    (ArchLine D i) (archAction D i) (finite_support D logs htwo i R QI) w
+    (ArchLine D i) (archAction D i) (finite_support D logs htwo i R) w
   rw [ActualInitialThetaWeightedInd1Common.arch_determinant] at h
   exact h
 
 theorem global_arch_pos (w : InfinitePlace (ModField D)) :
-    0 < (globalObject D logs htwo i R QI).α.2 w := by
+    0 < (globalObject D logs htwo i R).α.2 w := by
   rw [global_arch_coordinate]
   exact div_pos (Real.log_pos
     (ActualInitialThetaWeightedInd1Common.arch_coefficient_norm_gt_one D i w))

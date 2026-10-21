@@ -1,0 +1,53 @@
+Targeted normal-CLI verification status, 2026-10-20 local session
+
+Checked source, artifact and log hashes were current when this note was written.
+Evidence: local-continuation-20261020/path-primitive-checks.json and
+local-continuation-20261020/bridge-component-checks.json, with their named logs.
+No full/default Lake build is claimed.
+
+PASSED:
+- LocalAllLogNormedInterpretation: actual field-output norm/isometry,
+  valuation and raw unit/integral domain compatibility.
+- LocalAllLogGroundField and LocalAllLogGroundDegree: actual ground-field
+  restriction via full Galois fixed fields, the original Qp algebra
+  equivalence/isometry, and equality of the original local degrees.
+  These conclusions retain the supplied exact FieldInterpretation I.
+- LocalAllLogAudit: 24 named declarations, only propext, Classical.choice
+  and Quot.sound in their axiom reports.
+- LocalAllLogFixedUnits and LocalAllLogFixedUnitsAudit: actual fixed-unit
+  and own-torsion quotient equivalences, full Galois equivariance,
+  continuity, conjugation and pullback squares. 19 named declarations
+  have only those same three standard axioms.
+- LocalAllLogDefiningFieldEquivalence: inverse of the defining field
+  functor on the same actual covers, divisors and rational functions;
+  4 named declarations with only the three standard axioms.
+- LocalAllLogArchPostLink: the same supplied AutHol post-arrow reconstructs
+  the actual archimedean field map, including its conjugation formula
+  and norm compatibility; 6 declarations with only the standard axioms.
+- LocalAllLogCompletionQEndpoint: passed in the other lane, 2 standard-axiom
+  reports. The original finite-completion degree formula is derived,
+  rather than supplied as a redundant hdegree premise.
+
+The first four audit groups above comprise 53 distinct named declarations;
+the completion endpoint is separate. Passing proof files were reused as
+dependencies, not recompiled for these audit targets.
+
+DEFERRED AND UNVERIFIED:
+LocalAllLogFinitePostLink has not passed and is not used by the passed
+modules above. Its direct production OrhdPsi import mixes the worker's
+Actual* construction ports with production modules that declare the same
+constant names. The missing production closure also expands into unrelated
+MainTheorem/Tripod/ABC modules. That broad check was stopped at the driver;
+its live library compiler was allowed to finish. No finite-post-link
+theorem or target completion is claimed.
+
+Remaining source boundary:
+The checked field/unit consequences do not construct FieldInterpretation
+for an arbitrary predecessor capsule. The exact chosen field-bearing
+MLF-Galois post-link must still provide a JOINT finite field map and full
+Galois equivariance from that SAME source arrow. The native Frobenioid
+base/Galois reconstruction theorem needs a compatible narrow proof port
+before the finite post-link draft can be checked. Its source-arrow
+inhabitation is not asserted. Neither the whole horizontal Lambda/log-
+Kummer source assembly, all-integer localization compatibility, Ind3,
+Gate E, Corollary 3.12 nor abc is proved by these component passes.

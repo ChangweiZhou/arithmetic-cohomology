@@ -28,10 +28,9 @@ variable {R : Type u} [CommRing R]
   {Ω₀ Ω₁ : Type u} [Field Ω₀] [Field Ω₁]
   [Algebra R Ω₀] [Algebra R Ω₁]
 
-local notation "F₀" => CommAlgCat.FiniteEtale.fiber.{u} R Ω₀ ⋙ FintypeCat.incl
-local notation "F₁" => CommAlgCat.FiniteEtale.fiber.{u} R Ω₁ ⋙ FintypeCat.incl
-
-variable (beta : F₀ ≅ F₁)
+variable (beta :
+  (CommAlgCat.FiniteEtale.fiber.{u} R Ω₀ ⋙ FintypeCat.incl) ≅
+    (CommAlgCat.FiniteEtale.fiber.{u} R Ω₁ ⋙ FintypeCat.incl))
 variable (B : Type u) [CommRing B] [Algebra R B]
   [Algebra.Etale R B] [Module.Finite R B]
 
@@ -47,6 +46,7 @@ theorem levelPointEquiv_comp (t : B →ₐ[R] Ω₀) (sigma : B ≃ₐ[R] B) :
     (beta.hom.naturality (CommAlgCat.FiniteEtale.ofHom (sigma : B →ₐ[R] B)).op)
   exact h
 
+include beta in
 /-- The finite-level unique transitivity in galClassW is endpoint independent. -/
 theorem level_unique_transitivity
     (hgal : ∀ t t' : B →ₐ[R] Ω₀, ∃! sigma : B ≃ₐ[R] B,
@@ -60,8 +60,8 @@ theorem level_unique_transitivity
       e ((e.symm t).comp (tau : B →ₐ[R] B)) = t.comp (tau : B →ₐ[R] B) := by
     rw [levelPointEquiv_comp,Equiv.apply_symm_apply]
   refine ⟨sigma,?_,fun tau htau => hunique tau (e.injective ?_)⟩
-  · rw [← hcomp sigma,hsigma,Equiv.apply_symm_apply]
-  · rw [hcomp tau,htau,Equiv.apply_symm_apply]
+  · exact (hcomp sigma).symm.trans ((congrArg e hsigma).trans (e.apply_symm_apply t'))
+  · exact (hcomp tau).trans (htau.trans (e.apply_symm_apply t').symm)
 
 end AlgebraicPoints
 
@@ -72,12 +72,11 @@ variable {K : Type u} [Field K] {O : ValuationSubring K}
   {Ω₀ Ω₁ : Type u} [Field Ω₀] [Field Ω₁]
   [Algebra R Ω₀] [Algebra R Ω₁]
 
-local notation "F₀" => CommAlgCat.FiniteEtale.fiber.{u} R Ω₀ ⋙ FintypeCat.incl
-local notation "F₁" => CommAlgCat.FiniteEtale.fiber.{u} R Ω₁ ⋙ FintypeCat.incl
-
 /-- Transfer exactly the two finite-level endpoint fields; preserve the
 original level, model, W-predicate and universal-cover isomorphism. -/
-theorem galClassW_transfer (beta : F₀ ≅ F₁) (P : Level O R A → Prop)
+theorem galClassW_transfer (beta :
+    (CommAlgCat.FiniteEtale.fiber.{u} R Ω₀ ⋙ FintypeCat.incl) ≅
+      (CommAlgCat.FiniteEtale.fiber.{u} R Ω₁ ⋙ FintypeCat.incl)) (P : Level O R A → Prop)
     {X : TempObj O R A} (hX : galClassW O R A Ω₀ P X) :
     galClassW O R A Ω₁ P X := by
   obtain ⟨Lv,hsub,hnoeth,ht0,hqs,hconn,hdim,z₀,hP,⟨t⟩,hgal,
@@ -144,7 +143,8 @@ TargetDominating witness; source pointing is constructed by covering
 surjectivity. No compatible family or tempered path is used. -/
 theorem targetDominating_of_isDominating {x : R}
     (hdom₁ : IsDominating Φ₁ (galClassW O R A Ω₁ (Level.IsW x))) :
-    LocalTemperedCompatibleExtension.TargetDominating V₀ hV₀ V₁ hV₁ (x := x) := by
+    LocalTemperedCompatibleExtension.TargetDominating (A := A) V₀ hV₀ V₁ hV₁
+      (x := x) := by
   intro X z
   obtain ⟨q,f,hf⟩ := dom₁ hdom₁ X z
   have hmem : galClassW O R A Ω₀ (Level.IsW x) q.G := by

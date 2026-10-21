@@ -29,7 +29,6 @@ variable (D : Iut.InitialThetaData.{u})
 variable (logs : ∀ p : Nat.Primes, NativeLogarithm p)
 variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
 variable (R : ActualInitialThetaInd1Procession.NativeReconstruction D logs)
-variable (QI : Iut.QPilotInputs D)
 
 local instance (w : InfinitePlace (ModField D)) : Module.Finite ℂ (ArchLine D i w) :=
   arch_finite D i w
@@ -38,13 +37,12 @@ local instance (w : InfinitePlace (ModField D)) : NormedAddCommGroup (ArchLine D
 local instance (w : InfinitePlace (ModField D)) : NormedSpace ℂ (ArchLine D i w) :=
   arch_normedSpace D i w
 
-include QI in
 /-- Support of the actual common-power family, DERIVED from actual original
 good-prime arithmetic; no arbitrary bounded-region/support input. -/
 theorem finite_support :
     (Function.support (ActualNonarchGlobalCollection.divisorCoordinate D.V.sectFin
       (allFiniteObject D logs htwo i R))).Finite := by
-  apply (ActualOriginalInd1GoodSupport.allFinite_support D logs htwo i R QI).subset
+  apply (ActualOriginalInd1GoodSupport.allFinite_support D logs htwo i R).subset
   intro w hw
   by_contra hn
   have hz : ((ActualInitialThetaWeightedInd1Determinant.allFiniteObject
@@ -79,29 +77,29 @@ theorem nativeFiniteSection_divisor (w : FinitePlace (ModField D))
 def collection :=
   ActualArchGlobalLocalization.determinantCollection D.V.sectFin
     (allFiniteObject D logs htwo i R) (allFiniteObject_base D logs htwo i R)
-    (ArchLine D i) (archAction D i) (finite_support D logs htwo i R QI)
+    (ArchLine D i) (archAction D i) (finite_support D logs htwo i R)
 
 /-- ONE actual arithmetic global object retaining all localization isomorphisms. -/
-def globalObject : GlobalRealified (ModField D) := (collection D logs htwo i R QI).globalObj
+def globalObject : GlobalRealified (ModField D) := (collection D logs htwo i R).globalObj
 
 theorem global_finite_coordinate (w : FinitePlace (ModField D)) :
-    (globalObject D logs htwo i R QI).α.1 w =
+    (globalObject D logs htwo i R).α.1 w =
       (divisor D logs htwo i R (ActualNonarchGlobalCollection.placePrime w) ⟨w, rfl⟩ : ℝ) /
         ActualNonarchGlobalCollection.scale D.V.sectFin w := rfl
 
 /-- The genuine common-power exterior determinant metric at EVERY infinite place. -/
 theorem global_arch_coordinate (w : InfinitePlace (ModField D)) :
-    (globalObject D logs htwo i R QI).α.2 w =
+    (globalObject D logs htwo i R).α.2 w =
       Real.log ‖(ActualSourceCommonRootNormalization.archProcessionCoefficient D i w : ℂ)‖ /
         ActualArchGlobalLocalization.archScale w := by
   have h := ActualArchGlobalLocalization.determinantCollection_arch_coordinate D.V.sectFin
     (allFiniteObject D logs htwo i R) (allFiniteObject_base D logs htwo i R)
-    (ArchLine D i) (archAction D i) (finite_support D logs htwo i R QI) w
+    (ArchLine D i) (archAction D i) (finite_support D logs htwo i R) w
   rw [arch_determinant] at h
   exact h
 
 theorem global_arch_pos (w : InfinitePlace (ModField D)) :
-    0 < (globalObject D logs htwo i R QI).α.2 w := by
+    0 < (globalObject D logs htwo i R).α.2 w := by
   rw [global_arch_coordinate]
   exact div_pos (Real.log_pos (arch_coefficient_norm_gt_one D i w))
     (ActualArchGlobalLocalization.archScale_pos w)

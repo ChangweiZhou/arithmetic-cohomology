@@ -27,7 +27,7 @@ open ActualInitialThetaSourcePacket ActualInitialThetaWeightedSupport
 open ActualInitialThetaWeightedCofinite ActualInitialThetaWeightedArchLines
 
 variable (D : Iut.InitialThetaData.{u}) (logs : ∀ p : Nat.Primes, NativeLogarithm p)
-variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D) (QI : Iut.QPilotInputs D)
+variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D) 
 
 local instance (w : InfinitePlace (ModField D)) : Module.Finite ℂ (WeightedLine D i w) :=
   weighted_finite D i w
@@ -60,14 +60,14 @@ theorem nativeFiniteSection_divisor (w : FinitePlace (ModField D))
 def collection :=
   ActualArchGlobalLocalization.determinantCollection D.V.sectFin
     (allFiniteObject D logs htwo i) (allFiniteObject_base D logs htwo i)
-    (WeightedLine D i) (weightedAction D i) (allFinite_support D htwo i QI logs)
+    (WeightedLine D i) (weightedAction D i) (allFinite_support D htwo i logs)
 
 /-- The single actual global realified arithmetic object obtained from these original inputs. -/
-def globalObject : GlobalRealified (ModField D) := (collection D logs htwo i QI).globalObj
+def globalObject : GlobalRealified (ModField D) := (collection D logs htwo i).globalObj
 
 /-- The exact original native finite coefficient, with the proved native rho scale. -/
 theorem global_finite_coordinate (w : FinitePlace (ModField D)) :
-    (globalObject D logs htwo i QI).α.1 w =
+    (globalObject D logs htwo i).α.1 w =
       (ActualInitialThetaWeightedDeterminant.divisor D
         (ActualNonarchGlobalCollection.placePrime w)
         (logs (ActualNonarchGlobalCollection.placePrime w)) htwo i ⟨w, rfl⟩ : ℝ) /
@@ -75,16 +75,16 @@ theorem global_finite_coordinate (w : FinitePlace (ModField D)) :
 
 /-- Every prescribed arch determinant metric survives in the SAME global object. -/
 theorem global_arch_coordinate (w : InfinitePlace (ModField D)) :
-    (globalObject D logs htwo i QI).α.2 w =
+    (globalObject D logs htwo i).α.2 w =
       Real.log ‖LinearMap.det (weightedAction D i w).toLinearMap‖ /
         ActualArchGlobalLocalization.archScale w :=
   ActualArchGlobalLocalization.determinantCollection_arch_coordinate D.V.sectFin
     (allFiniteObject D logs htwo i) (allFiniteObject_base D logs htwo i)
-    (WeightedLine D i) (weightedAction D i) (allFinite_support D htwo i QI logs) w
+    (WeightedLine D i) (weightedAction D i) (allFinite_support D htwo i logs) w
 
 /-- The prescribed, derived source arch data remain strictly positive globally. -/
 theorem global_arch_pos (w : InfinitePlace (ModField D)) :
-    0 < (globalObject D logs htwo i QI).α.2 w := by
+    0 < (globalObject D logs htwo i).α.2 w := by
   rw [global_arch_coordinate, weighted_determinant]
   exact div_pos (Real.log_pos (coefficient_norm_gt_one D i w))
     (ActualArchGlobalLocalization.archScale_pos w)

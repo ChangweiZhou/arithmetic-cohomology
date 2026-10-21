@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 let latest = null, paused = false, fetching = false, lastRead = null, failed = false;
 let signature = "";
-const states = {running:"Running", completed:"Assigned task finished", queued:"Queued", needs_input:"Needs input", unknown:"Unknown"};
+const states = {running:"Running", completed:"Draft batch ready", queued:"Queued", needs_input:"Needs input", unknown:"Unknown"};
 function reportLagsAssignment(worker) {
   const r = worker.runtime || {};
   return worker.state !== "running" && r.runtime_state === "running" &&
@@ -26,7 +26,7 @@ function node(tag, text, className) {
   return n;
 }
 function render(data) {
-  const next = JSON.stringify(data.workers);
+  const next = JSON.stringify([data.workers, data.gates, data.evidence]);
   if (next === signature) { tick(); return; }
   signature = next;
   const opened = new Set([...document.querySelectorAll("article.worker details[open]")].map(n => n.closest("article").dataset.id));
@@ -58,7 +58,7 @@ function render(data) {
     const audit = card.querySelector(".audit");
     if (worker.audit) {
       const a = worker.audit;
-      audit.append(node("strong", a.declarations + " declarations"));
+      audit.append(node("strong", a.declarations + " named audit entries"));
       audit.append(document.createTextNode(" · " + (a.recorded_pass ? "audit pass recorded" : "audit result needs review")));
       audit.append(node("div", a.sources_match === true ? "Current source hashes match the audit record." : a.sources_match === false ? "Sources changed since this audit; recheck required." : "Source binding has not been automatically confirmed."));
       if (a.sources_match === false) audit.classList.add("error");
@@ -73,17 +73,32 @@ function render(data) {
     for (const file of worker.artifacts) {
       const li = document.createElement("li");
       const a = node("a", file.name);
-      a.href = "/artifact/" + encodeURIComponent(worker.id) + "/" + encodeURIComponent(file.name);
+      a.href = "/artifact/" + encodeURIComponent(worker.artifact_id || worker.id) + "/" + encodeURIComponent(file.name);
       a.target = "_blank"; a.rel = "noopener";
       li.append(a, node("small", age(file.modified_at)));
       files.append(li);
     }
     $("workers").append(card);
   }
-  $("running-count").textContent = data.workers.filter(w => displayedState(w) === "running").length;
+  $("running-count").textContent = data.compiler && Number.isInteger(data.compiler.active_count) ? data.compiler.active_count : data.workers.filter(w => displayedState(w) === "running").length;
   $("completed-count").textContent = data.workers.filter(w => displayedState(w) === "completed").length + "/4";
-  $("audit-count").textContent = data.workers.reduce((sum,w) => sum + (w.audit ? w.audit.declarations : 0), 0);
+  $("audit-count").textContent = data.evidence ? data.evidence.printed_axiom_audits : data.workers.reduce((sum,w) => sum + (w.audit ? w.audit.declarations : 0), 0);
   $("proof-note").textContent = data.proof_note;
+  if (data.gates) {
+    $("path").replaceChildren(...data.gates.map(g => {
+      const li = node("li", ""); li.dataset.state = "open";
+      li.append(node("span", "GATE " + g.id + " · " + g.state), node("strong", g.title), node("small", g.detail));
+      return li;
+    }));
+  }
+  if (data.evidence) {
+    $("checked-components").replaceChildren(...data.evidence.components.map(c => {
+      const n = node("div", "", "checked-item");
+      n.append(node("strong", c.module), node("span", c.printed_axiom_audits + " named audit entries · " + age(c.finished_at)));
+      return n;
+    }));
+    $("evidence-scope").textContent = data.evidence.scope + " Other recorded failures or stale checks remain; this is not a whole-project pass.";
+  }
   tick();
 }
 function tick() {
@@ -92,11 +107,17 @@ function tick() {
     const overdue = health.enabled && (!health.checked_at ||
       !Number.isFinite(Date.parse(health.checked_at)) ||
       Date.now() - Date.parse(health.checked_at) > 360000);
+    if (health.mode === "explicit_runtime_snapshot") {
+      $("worker-health").textContent = "Collaboration runtime observed " + age(health.checked_at) +
+        ". Compiler process is checked on each page refresh. Agent observations are snapshots, not an automatic recovery service.";
+      $("worker-health").classList.toggle("old", !health.checked_at || Date.now() - Date.parse(health.checked_at) > 600000);
+    } else {
     $("worker-health").textContent = !health.enabled ? "Automatic worker recovery is not enabled."
       : overdue ? "Worker health check overdue · live runtime is unconfirmed"
       : "Automatic health checks every 2 minutes · checked " + age(health.checked_at) +
         " · at most 2 retries per failure";
     $("worker-health").classList.toggle("old", overdue);
+    }
     for (const worker of latest.workers) {
       const card = document.querySelector('[data-id="' + worker.id + '"]');
       if (!card) continue;

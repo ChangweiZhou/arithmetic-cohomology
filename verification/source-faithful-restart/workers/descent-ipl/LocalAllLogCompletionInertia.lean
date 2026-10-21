@@ -54,7 +54,8 @@ theorem completion_degree_eq_local_e_mul_global_f :
     Module.finrank ℚ_[p] Kw = PadicField.e p ℚ_[p] Kw * Iut.inertDeg F w := by
   letI := padicAlgebra hw
   letI := finite_padicAlgebra hw
-  rw [←PadicField.e_mul_f,completion_inertia_eq w hw]
+  rw [← PadicField.e_mul_f (p := p) (K := ℚ_[p]) (L := Kw),
+    completion_inertia_eq w hw]
 
 end Iut.SourceFaithful.LocalAllLogCompletionInertia
 

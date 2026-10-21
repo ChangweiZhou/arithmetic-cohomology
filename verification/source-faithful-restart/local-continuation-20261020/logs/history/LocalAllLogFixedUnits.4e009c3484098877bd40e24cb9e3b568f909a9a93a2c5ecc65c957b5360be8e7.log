@@ -1,0 +1,100 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:49:2: error: Type mismatch: After simplification, term
+  he
+ has type
+  @Eq (PadicAlgCl ↑p) ((logFieldEquiv ((C.predecessor a).nativeLog p)) ((I.finiteInterpretation p a w) (sigma x)))
+    (((I.finiteGalois p a w) sigma)
+      ((logFieldEquiv ((C.predecessor a).nativeLog p)) ((I.finiteInterpretation p a w) x)))
+but is expected to have type
+  @Eq (PadicAlgCl ↑p) (f (sigma x)) (((I.finiteGalois p a w) sigma) (f x))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:95:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (FieldInterpretation.finiteGalois ?I ?p ?a ?w) ?sigma • (unitEquiv ?h27 ?S ?j ?C ?I ?p ?a ?w) ?x
+in the target expression
+  (I.finiteGalois p a w).toMonoidHom sigma • U ↑x = U ↑x
+
+h27 : AffOrbicurve.CanLift27
+S : Vertex h27
+j : Stages h27 S
+C : PredecessorCapsule h27 S j
+I : FieldInterpretation h27 S j C
+p : Nat.Primes
+a : Labels S.initial j
+w : ActualSourceDeterminantWeights.BaseFiber p
+H : Subgroup (GK ↑p Ksrc)
+x : ↥(invariantUnits Ksrc H)
+sigma : GK ↑p Ksrc
+hsigma : sigma ∈ ↑H
+⊢ (I.finiteGalois p a w).toMonoidHom sigma • U ↑x = U ↑x
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    p
+  has type
+    Nat.Primes
+  but is expected to have type
+    { p // Nat.Prime p }
+  in the application
+    ↑p
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:99:51: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  U (U.symm ?y)
+in the target expression
+  (I.finiteGalois p a w) sigma • ↑y = ↑y
+
+h27 : AffOrbicurve.CanLift27
+S : Vertex h27
+j : Stages h27 S
+C : PredecessorCapsule h27 S j
+I : FieldInterpretation h27 S j C
+p : Nat.Primes
+a : Labels S.initial j
+w : ActualSourceDeterminantWeights.BaseFiber p
+H : Subgroup (GK ↑p Ksrc)
+y : ↥(invariantUnits Kpre (Subgroup.map (I.finiteGalois p a w).toMonoidHom H))
+sigma : GK ↑p Ksrc
+hsigma : sigma ∈ H
+⊢ (I.finiteGalois p a w) sigma • ↑y = ↑y
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    p
+  has type
+    Nat.Primes
+  but is expected to have type
+    { p // Nat.Prime p }
+  in the application
+    ↑p
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:105:8: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:109:8: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:161:61: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+S : Vertex h27
+j : Stages h27 S
+C : PredecessorCapsule h27 S j
+I : FieldInterpretation h27 S j C
+p : Nat.Primes
+a : Labels S.initial j
+w : ActualSourceDeterminantWeights.BaseFiber p
+H J : Subgroup (GK ↑p Ksrc)
+g : GK ↑p Ksrc
+hg : ∀ sigma ∈ H, g⁻¹ * (sigma * g) ∈ J
+sigma : GK ↑p Ksrc
+hsigma : sigma ∈ ↑H
+⊢ ((I.finiteGalois p a w).toMonoidHom g)⁻¹ *
+      ((I.finiteGalois p a w).toMonoidHom sigma * (I.finiteGalois p a w).toMonoidHom g) =
+    ((I.finiteGalois p a w) g)⁻¹ * ((I.finiteGalois p a w).toMonoidHom sigma * (I.finiteGalois p a w) g)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:202:51: warning: Variable name `sigma` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:206:15: warning: Variable name `sigma` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/descent-ipl/LocalAllLogFixedUnits.lean:209:9: warning: Variable name `sigma` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

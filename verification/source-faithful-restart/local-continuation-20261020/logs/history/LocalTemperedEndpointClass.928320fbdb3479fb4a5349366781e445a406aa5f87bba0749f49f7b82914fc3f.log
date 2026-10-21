@@ -1,0 +1,69 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedEndpointClass.lean:63:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  t.comp ↑sigma
+in the target expression
+  (fun sigma => t.comp ↑sigma = t') sigma
+
+case refine_1
+R : Type u
+inst✝⁸ : CommRing R
+Ω₀ Ω₁ : Type u
+inst✝⁷ : Field Ω₀
+inst✝⁶ : Field Ω₁
+inst✝⁵ : Algebra R Ω₀
+inst✝⁴ : Algebra R Ω₁
+beta : CommAlgCat.FiniteEtale.fiber R Ω₀ ⋙ FintypeCat.incl ≅ CommAlgCat.FiniteEtale.fiber R Ω₁ ⋙ FintypeCat.incl
+B : Type u
+inst✝³ : CommRing B
+inst✝² : Algebra R B
+inst✝¹ : Algebra.Etale R B
+inst✝ : Module.Finite R B
+hgal : ∀ (t t' : B →ₐ[R] Ω₀), ∃! sigma, t.comp ↑sigma = t'
+t t' : B →ₐ[R] Ω₁
+e : (B →ₐ[R] Ω₀) ≃ (B →ₐ[R] Ω₁) := levelPointEquiv beta B
+sigma : B ≃ₐ[R] B
+hsigma : (e.symm t).comp ↑sigma = e.symm t'
+hunique : ∀ (y : B ≃ₐ[R] B), (fun sigma => (e.symm t).comp ↑sigma = e.symm t') y → y = sigma
+hcomp : ∀ (tau : B ≃ₐ[R] B), e ((e.symm t).comp ↑tau) = t.comp ↑tau
+⊢ (fun sigma => t.comp ↑sigma = t') sigma
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedEndpointClass.lean:135:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.LocalTemperedEndpointClass.target_isGaloisClass`:
+  [Algebra K Ω₀]
+  [IsScalarTower K R Ω₀]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra K Ω₀] [IsScalarTower K R Ω₀] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedEndpointClass.lean:144:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.LocalTemperedEndpointClass.targetDominating_of_isDominating`:
+  [Subsingleton A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Subsingleton A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Iut.SourceFaithful.LocalTemperedEndpointClass.levelPointEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedEndpointClass.levelPointEquiv_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedEndpointClass.level_unique_transitivity' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedEndpointClass.galClassW_transfer' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedEndpointClass.galClassW_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedEndpointClass.galClassW_fibre_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedEndpointClass.target_isGaloisClass' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedEndpointClass.targetDominating_of_isDominating' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

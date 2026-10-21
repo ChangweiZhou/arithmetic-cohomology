@@ -1,0 +1,45 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedLevelSurjectivity.lean:42:72: error: unsolved goals
+case hX
+K : Type u
+inst✝⁴ : Field K
+O : ValuationSubring K
+R : Type u
+inst✝³ : CommRing R
+inst✝² : Algebra K R
+A : Type u
+inst✝¹ : Group A
+inst✝ : MulSemiringAction A R
+x : R
+X Y : TempObj O R A
+P : Pres x X
+Q : Pres x Y
+m : P.U ⟶ Q.U
+this✝² : IsSchemeTheoreticallyDominant Q.U.Lv.j
+this✝¹ : QuasiCompact (Q.U.Lv.j ≫ Q.U.Lv.c.toSpec)
+this✝ : QuasiCompact Q.U.Lv.j
+this : IsDominant Q.U.Lv.j
+b : Fin Q.U.Lv.L.n
+⊢ ((↑m.φ.f).comp (Ideal.Quotient.mk Q.U.Lv.L.I)) (MvPolynomial.X b) =
+    (m.φ.f.comp (Ideal.Quotient.mk Q.U.Lv.L.I)) (MvPolynomial.X b)
+'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.levelMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.modelMap_dominant' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.modelMap_surjective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.specialFibreMap_surjective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.noPointComponents_of_nontrivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.exists_noncontracted_component' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,43 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedAnchoredCompactness.lean:46:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.LocalTemperedAnchoredCompactness.exists_galois_presentation`:
+  [Subsingleton A]
+  [Algebra K Ω₀]
+  [IsScalarTower K R Ω₀]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Subsingleton A] [Algebra K Ω₀] [IsScalarTower K R Ω₀] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedAnchoredCompactness.lean:68:36: error(lean.unknownIdentifier): Unknown constant `TemperedFundamentalGroups.TempObj.schemeIso`
+'Iut.SourceFaithful.LocalTemperedAnchoredCompactness.exists_galois_presentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedAnchoredCompactness.presentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedAnchoredCompactness.presentation_galois' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedAnchoredCompactness.retained_post_iso' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedAnchoredCompactness.anchoredBall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedAnchoredCompactness.anchoredBall_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedAnchoredCompactness.anchoredBall_finite' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedAnchoredCompactness.exists_uniform_nonempty_balls' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedAnchoredCompactness.anchoredSubsetSystem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedAnchoredCompactness.exists_compatible_endpoint_family' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

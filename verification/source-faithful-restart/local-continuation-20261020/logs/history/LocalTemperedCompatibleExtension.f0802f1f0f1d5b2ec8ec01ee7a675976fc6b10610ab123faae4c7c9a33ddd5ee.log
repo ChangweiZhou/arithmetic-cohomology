@@ -1,0 +1,73 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:100:4: error: This extensionality tactic only applies to equalities, not
+  ∀ ⦃Y : TempObj O R A⦄ (f : m ⟶ Y),
+    (tempFibre O R A V₀ hV₀).map f ≫ ↾extend V₀ hV₀ V₁ hV₁ hdom gamma Y =
+      ↾extend V₀ hV₀ V₁ hV₁ hdom gamma m ≫ (tempFibre O R A V₁ hV₁).map f
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:105:5: error: Function expected at
+  transformation V₀ hV₀ V₁ hV₁ hdom gamma
+but this term has type
+  tempFibre O R A V₀ hV₀ ⟶ tempFibre O R A V₁ hV₁
+
+Note: Expected a function because this term is being applied to the argument
+  hgamma
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:107:27: error(lean.unknownIdentifier): Unknown identifier `hdom`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedCompatibleExtension.lean:105:78: error: unsolved goals
+K : Type u
+inst✝¹³ : Field K
+O : ValuationSubring K
+R : Type u
+inst✝¹² : CommRing R
+inst✝¹¹ : Algebra K R
+A : Type u
+inst✝¹⁰ : Group A
+inst✝⁹ : MulSemiringAction A R
+inst✝⁸ : Subsingleton A
+Ω₀ Ω₁ : Type u
+inst✝⁷ : Field Ω₀
+inst✝⁶ : Field Ω₁
+inst✝⁵ : Algebra K Ω₀
+inst✝⁴ : Algebra R Ω₀
+inst✝³ : IsScalarTower K R Ω₀
+inst✝² : Algebra K Ω₁
+inst✝¹ : Algebra R Ω₁
+inst✝ : IsScalarTower K R Ω₁
+V₀ : ValuationSubring Ω₀
+hV₀ : V₀.comap (algebraMap K Ω₀) = O
+V₁ : ValuationSubring Ω₁
+hV₁ : V₁.comap (algebraMap K Ω₁) = O
+x : R
+gamma : (p : PtGal (tempFibre O R A V₀ hV₀) (galClassW O R A Ω₀ (Level.IsW x))) → (tempFibre O R A V₁ hV₁).obj p.G
+p : PtGal (tempFibre O R A V₀ hV₀) (galClassW O R A Ω₀ (Level.IsW x))
+⊢ sorry = gamma p
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.CompatibleEndpointFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.compatible_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.map_eq_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.extend_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.extend_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.transformation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.transformation_point' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.extend_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.TargetDominating' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedCompatibleExtension.extend_surjective_of_target_domination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

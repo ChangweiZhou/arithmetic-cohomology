@@ -1,0 +1,64 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedAnchorInvariance.lean:72:52: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  preMap ?V ?hV (?m ≫ ?n) ?q
+in the target expression
+  preMap V₀ hV₀ (P.iso.inv ≫ f) q = preMap V₀ hV₀ ((P.iso.inv ≫ f') ≫ conjHom Y k) q
+
+K : Type u
+inst✝⁹ : Field K
+O : ValuationSubring K
+R : Type u
+inst✝⁸ : CommRing R
+inst✝⁷ : Algebra K R
+A : Type u
+inst✝⁶ : Group A
+inst✝⁵ : MulSemiringAction A R
+inst✝⁴ : Subsingleton A
+Ω₀ : Type u
+inst✝³ : Field Ω₀
+inst✝² : Algebra K Ω₀
+inst✝¹ : Algebra R Ω₀
+inst✝ : IsScalarTower K R Ω₀
+V₀ : ValuationSubring Ω₀
+hV₀ : V₀.comap (algebraMap K Ω₀) = O
+x : R
+X Y : TempObj O R A
+P : Pres x X
+f f' : X ⟶ Y
+g : Φ₀.obj X
+h : (ConcreteCategory.hom (Φ₀.map f)) g = (ConcreteCategory.hom (Φ₀.map f')) g
+q : PreFibre Ω₀ V₀ hV₀ (obj P.Lv ⋯ ⋯)
+hU : fibreMap V₀ hV₀ (P.iso.inv ≫ f) ⟦q⟧ = fibreMap V₀ hV₀ (P.iso.inv ≫ f') ⟦q⟧
+hq : (ConcreteCategory.hom (Φ₀.map P.iso.hom)) g = ⟦q⟧
+k : ↥Y.Lv.L.H0
+hk : (fun m => m • preMap V₀ hV₀ (P.iso.inv ≫ f') q) k = preMap V₀ hV₀ (P.iso.inv ≫ f) q
+⊢ preMap V₀ hV₀ (P.iso.inv ≫ f) q = preMap V₀ hV₀ ((P.iso.inv ≫ f') ≫ conjHom Y k) q
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    P.iso.inv ≫ f
+  has type
+    @Quiver.Hom (TempObj O R A) instCategory.toQuiver (universalObj P.Lv ⋯ P.z₀) Y
+  but is expected to have type
+    @Quiver.Hom (TempObj O R A) catToReflQuiver.toQuiver (obj P.Lv ⋯ ⋯) Y
+  in the application
+    preMap V₀ hV₀ (P.iso.inv ≫ f)
+'Iut.SourceFaithful.LocalTemperedAnchorInvariance.contr_homeomorph_postcomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedAnchorInvariance.modelMaps_differ_by_target_action' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedAnchorInvariance.tateNuG_eq_of_source_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedAnchorInvariance.crossHCW_iff_of_source_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.LocalTemperedAnchorInvariance.anchored_tateNuG_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

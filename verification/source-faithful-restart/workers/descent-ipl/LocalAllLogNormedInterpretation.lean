@@ -14,7 +14,7 @@ separate obligations. No all-integer diagram or source-link witness is asserted.
 noncomputable section
 universe u
 namespace Iut.SourceFaithful.LocalAllLogNormedInterpretation
-open NumberField Iut.LocalConstruct
+open NumberField Iut.LocalConstruct Iut.Frobenioid
 open ActualGaloisUnits ActualTautologicalLogFrobenioid
 open ActualOriginalAllLogDiagramVerticesNative
 open ActualOriginalAllLogDiagramVerticesPackets
@@ -98,6 +98,11 @@ end Native
 section Source
 variable (h27 : AffOrbicurve.CanLift27.{u}) (S : Vertex h27) (j : Stages h27 S)
   (C : PredecessorCapsule h27 S j) (I : FieldInterpretation h27 S j C)
+
+local instance successorPrime (p : Nat.Primes)
+    (w : ActualSourceDeterminantWeights.BaseFiber (F := Field h27 S) p) :
+    Fact (residueChar (S.initial.V.sectFin w.val) = p) :=
+  ⟨(Iut.residueChar_eq_of_liesOver (S.initial.V.sectFin_liesOver w.val)).trans w.property⟩
 
 /-- Norm preservation for EVERY actual label, rational prime and selected place. -/
 theorem finiteInterpretation_norm (p : Nat.Primes) (a : Labels S.initial j)

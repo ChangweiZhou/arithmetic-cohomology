@@ -1,0 +1,65 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:61:0: error: This instance has 1 argument that cannot be inferred using typeclass synthesis. Specifically
+
+  argument 4: `(e : RationalEvaluationPoint h27 D w)`
+
+These arguments are not instance-implicit and appear neither in another instance-implicit argument nor the return type, so they cannot be inferred using typeclass synthesis.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:63:0: error: This instance has 1 argument that cannot be inferred using typeclass synthesis. Specifically
+
+  argument 4: `(e : RationalEvaluationPoint h27 D w)`
+
+These arguments are not instance-implicit and appear neither in another instance-implicit argument nor the return type, so they cannot be inferred using typeclass synthesis.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:66:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SMul (Coordinate h27 D w) (Closure h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:67:42: error: Type mismatch
+  Eq.symm (evaluationEmbedding_base h27 D w e x)
+has type
+  (ActualLocalFieldRealization.completionEmbedding (ActualNonarchPrimeStrip.prime D w)
+        ((InitialThetaData.V D).sectFin w))
+      x =
+    (evaluationEmbedding h27 D w e)
+      ((algebraMap (localCompletion ((InitialThetaData.V D).sectFin w)) (nativeAffine h27 D w).R) x)
+but is expected to have type
+  (algebraMap (completionAt (InitialThetaData.Kt D) ((InitialThetaData.V D).sectFin w)) ?m.6) x =
+    (algebraMap ?m.5 ?m.6)
+      ((algebraMap (completionAt (InitialThetaData.Kt D) ((InitialThetaData.V D).sectFin w)) ?m.5) x)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:69:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SMul (Coordinate h27 D w) (Base h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:84:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra (Coordinate h27 D w) (Closure h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:94:42: error: Function expected at
+  pointFibre h27 D w
+but this term has type
+  TempObj (BaseValuation h27 D w) (Coordinate h27 D w) (Acting h27 D w) ⥤ Type
+
+Note: Expected a function because this term is being applied to the argument
+  e
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:95:3: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra (Coordinate h27 D w) (Base h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:100:32: error: Function expected at
+  pointFibre h27 D w
+but this term has type
+  TempObj (BaseValuation h27 D w) (Coordinate h27 D w) (Acting h27 D w) ⥤ Type
+
+Note: Expected a function because this term is being applied to the argument
+  e
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:101:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra (Coordinate h27 D w) (Closure h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:102:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra (Coordinate h27 D w) (Closure h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:109:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra (Coordinate h27 D w) (Base h27 D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedNativePoint.lean:108:6: error: maximum number of errors (12; from option `maxErrors`) reached, exiting

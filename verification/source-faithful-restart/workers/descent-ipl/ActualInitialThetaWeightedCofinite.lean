@@ -81,7 +81,7 @@ end Arithmetic
 
 variable (D : Iut.InitialThetaData.{u}) (p : Nat.Primes) (L : NativeLogarithm p)
 variable (htwo : Iut.TwoTorsionRational D) (i : GaussianLabel D)
-variable (QI : Iut.QPilotInputs D) (hp : (p : ℕ) ∉ exceptionalChars D QI)
+variable (hp : (p : ℕ) ∉ exceptionalChars D)
 
 local instance nativePrime (w : ModFiber D p) :
     Fact (residueChar (D.V.sectFin w.val) = p) :=
@@ -94,7 +94,7 @@ theorem originalBlock_norm (w : ModFiber D p) (tail : Tail D p i) :
       (places D p i (tuple D p i w tail)) (ActualInitialThetaGaussianHull.zeroLabel D i)
       (blockHull D p L htwo i w tail) : PadicAlgCl p)‖ = 1 :=
   coefficient_norm_one p _ _ _
-    (ActualInitialThetaWeightedGoodHull.hull_eq_integral D p L htwo i QI hp _)
+    (ActualInitialThetaWeightedGoodHull.hull_eq_integral D p L htwo i hp _)
 
 include hp in
 /-- The SAME native weighted product, before mu, is a unit off the genuine exception set. -/
@@ -105,7 +105,7 @@ theorem originalWeighted_norm (w : ModFiber D p) :
   simp only [Units.coe_prod, Units.val_pow_eq_pow_val, map_prod, map_pow, norm_prod, norm_pow]
   apply Finset.prod_eq_one
   intro tail _
-  have h := originalBlock_norm D p L htwo i QI hp w tail
+  have h := originalBlock_norm D p L htwo i hp w tail
   change ‖completionEmbedding p (D.V.sectFin w.val)
     (blockCoefficient D p L htwo i w tail : NativeField D p w)‖ = 1 at h
   rw [h, one_pow]
@@ -116,28 +116,27 @@ theorem originalWeighted_divisor_zero (w : ModFiber D p) :
     divisor D p L htwo i w = 0 := by
   apply Subtype.ext
   change -(-Real.logb (p : ℝ) ‖(ambientCoefficient D p L htwo i w : PadicAlgCl p)‖) = 0
-  rw [originalWeighted_norm D p L htwo i QI hp w, Real.logb_one, neg_zero, neg_zero]
+  rw [originalWeighted_norm D p L htwo i hp w, Real.logb_one, neg_zero, neg_zero]
 
 variable (logs : ∀ p : Nat.Primes, NativeLogarithm p)
 
 /-- The ORIGINAL all-prime local family has zero divisor off the proved finite set. -/
 theorem allFinite_divisor_zero (w : FinitePlace (ModField D))
-    (hw : residueChar w ∉ exceptionalChars D QI) :
+    (hw : residueChar w ∉ exceptionalChars D) :
     (allFiniteObject D logs htwo i w).α = 0 :=
   originalWeighted_divisor_zero D (ActualNonarchGlobalCollection.placePrime w)
-    (logs (ActualNonarchGlobalCollection.placePrime w)) htwo i QI hw ⟨w, rfl⟩
+    (logs (ActualNonarchGlobalCollection.placePrime w)) htwo i hw ⟨w, rfl⟩
 
-include QI in
 /-- Actual finite support, DERIVED for the original all-prime weighted family. -/
 theorem allFinite_support :
     (Function.support (ActualNonarchGlobalCollection.divisorCoordinate D.V.sectFin
       (allFiniteObject D logs htwo i))).Finite := by
-  apply (exceptionalPlaces_finite D QI).subset
+  apply (exceptionalPlaces_finite D).subset
   intro w hw
   by_contra hgood
   apply hw
   change ((allFiniteObject D logs htwo i w).α : ℝ) = 0
-  rw [allFinite_divisor_zero D htwo i QI logs w hgood]
+  rw [allFinite_divisor_zero D htwo i logs w hgood]
   rfl
 
 end Iut.SourceFaithful.ActualInitialThetaWeightedCofinite

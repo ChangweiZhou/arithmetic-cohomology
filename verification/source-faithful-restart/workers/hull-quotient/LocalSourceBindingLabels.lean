@@ -59,6 +59,7 @@ variable (P0 : NativeCoverPointLift h27 D w.val A C H htwo hw z 0 S0 gamma0)
 variable (E : CompatibleCoverEtaSystem h27 D w.val A C H)
 variable (tau : (K h27 D w.val)ˣ) (htau : tau ^ 2 = -1)
 
+include hb in
 /-- The exact earlier source evaluation gives one all-N original Kummer
 value and the fixed q endpoint in EVERY original procession capsule.
 The representative q stays in the Kummer statement; only the appropriate

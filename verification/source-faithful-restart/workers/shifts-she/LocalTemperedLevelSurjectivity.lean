@@ -39,14 +39,18 @@ theorem modelMap_dominant (m : P.U ⟶ Q.U) : IsDominant m.ψ := by
     infer_instance
   haveI : QuasiCompact Q.U.Lv.j := QuasiCompact.of_comp Q.U.Lv.j Q.U.Lv.c.toSpec
   haveI : IsDominant Q.U.Lv.j := inferInstance
+  have hring : (m.φ.f : Q.U.Lv.L.B →+* P.U.Lv.L.B) = m.φ.f.toRingHom := by
+    exact RingHom.ext (fun _ => rfl)
+  have hker : RingHom.ker m.φ.f.toRingHom = ⊥ :=
+    (RingHom.injective_iff_ker_eq_bot m.φ.f.toRingHom).1
+      (fun _ _ h => levelMap_injective P Q m h)
   haveI : IsDominant (Spec.map (CommRingCat.ofHom m.φ.f.toRingHom)) := by
     rw [isDominant_iff]
     change DenseRange (PrimeSpectrum.comap m.φ.f.toRingHom)
-    rw [PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical,
-      (RingHom.injective_iff_ker_eq_bot _).1 (levelMap_injective P Q m)]
+    rw [PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical, hker]
     exact bot_le
   haveI : IsDominant (P.U.Lv.j ≫ m.ψ) := by
-    rw [m.j_ψ]
+    rw [m.j_ψ, hring]
     infer_instance
   exact IsDominant.of_comp P.U.Lv.j m.ψ
 

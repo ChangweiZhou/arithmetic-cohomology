@@ -1,145 +1,18 @@
-/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedLevelSurjectivity.lean:31:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
-  IsDomain Q.U.Lv.L.B
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedLevelSurjectivity.lean:41:50: error: Type mismatch
-  m.φ.f
-has type
-  Q.U.Lv.L.B →ₐ[R] P.U.Lv.L.B
-but is expected to have type
-  Q.Lv.L.B →+* P.Lv.L.B
-/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedLevelSurjectivity.lean:43:43: error: Type mismatch
-  m.φ.f
-has type
-  Q.U.Lv.L.B →ₐ[R] P.U.Lv.L.B
-but is expected to have type
-  Q.Lv.L.B →+* P.Lv.L.B
-/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedLevelSurjectivity.lean:48:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
-  P.U.Lv.j ≫ m.ψ
-in the target expression
-  IsDominant (P.Lv.j ≫ m.ψ)
-
-K : Type u
-inst✝⁴ : Field K
-O : ValuationSubring K
-R : Type u
-inst✝³ : CommRing R
-inst✝² : Algebra K R
-A : Type u
-inst✝¹ : Group A
-inst✝ : MulSemiringAction A R
-x : R
-X Y : TempObj O R A
-P : Pres x X
-Q : Pres x Y
-m : P.U ⟶ Q.U
-this✝² : QuasiCompact (Q.Lv.j ≫ Q.Lv.c.toSpec)
-this✝¹ : QuasiCompact Q.Lv.j
-this✝ : IsDominant Q.Lv.j
-this : IsDominant (Spec.map (CommRingCat.ofHom sorry))
-⊢ IsDominant (P.Lv.j ≫ m.ψ)
-
-Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
-Full error:
-  Application type mismatch: The argument
-    m.ψ
-  has type
-    @Quiver.Hom Scheme catToReflQuiver.toQuiver P.U.Lv.c.scheme Q.U.Lv.c.scheme
-  but is expected to have type
-    @Quiver.Hom Scheme Scheme.instCategory.toQuiver P.Lv.c.scheme Q.U.Lv.c.scheme
-  in the application
-    P.Lv.j ≫ m.ψ
-/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedLevelSurjectivity.lean:56:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
-  m.ψ ≫ Q.U.Lv.c.toSpec
-in the target expression
-  UniversallyClosed (m.ψ ≫ Q.Lv.c.toSpec)
-
-K : Type u
-inst✝⁴ : Field K
-O : ValuationSubring K
-R : Type u
-inst✝³ : CommRing R
-inst✝² : Algebra K R
-A : Type u
-inst✝¹ : Group A
-inst✝ : MulSemiringAction A R
-x : R
-X Y : TempObj O R A
-P : Pres x X
-Q : Pres x Y
-m : P.U ⟶ Q.U
-this : IsDominant m.ψ
-⊢ UniversallyClosed (m.ψ ≫ Q.Lv.c.toSpec)
-
-Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
-Full error:
-  Application type mismatch: The argument
-    Q.Lv.c.toSpec
-  has type
-    @Quiver.Hom Scheme Scheme.instCategory.toQuiver Q.Lv.c.scheme (Spec (CommRingCat.of ↥O))
-  but is expected to have type
-    @Quiver.Hom Scheme Scheme.instCategory.toQuiver Q.U.Lv.c.scheme (Spec (CommRingCat.of ↥O))
-  in the application
-    m.ψ ≫ Q.Lv.c.toSpec
-/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedLevelSurjectivity.lean:59:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
-  IsSeparated Q.Lv.c.toSpec
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/shifts-she/LocalTemperedLevelSurjectivity.lean:69:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
-  ?g (?f ?x)
-in the target expression
-  P.Lv.c.toSpec u = Q.Lv.c.toSpec (m.ψ u)
-
-K : Type u
-inst✝⁵ : Field K
-O : ValuationSubring K
-R : Type u
-inst✝⁴ : CommRing R
-inst✝³ : Algebra K R
-A : Type u
-inst✝² : Group A
-inst✝¹ : MulSemiringAction A R
-x : R
-X Y : TempObj O R A
-P : Pres x X
-Q : Pres x Y
-inst✝ : IsLocalRing ↥O
-m : P.U ⟶ Q.U
-z : Q.Lv.Z
-u : ↥P.U.Lv.c.scheme
-hu : m.ψ u = ↑z
-⊢ P.Lv.c.toSpec u = Q.Lv.c.toSpec (m.ψ u)
-
-Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
-Full error:
-  Application type mismatch: The argument
-    u
-  has type
-    ↥P.U.Lv.c.scheme
-  but is expected to have type
-    ↥P.Lv.c.scheme
-  in the application
-    P.Lv.c.toSpec u
 'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.levelMap_injective' depends on axioms: [propext,
- sorryAx,
  Classical.choice,
  Quot.sound]
 'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.modelMap_dominant' depends on axioms: [propext,
- sorryAx,
  Classical.choice,
  Quot.sound]
 'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.modelMap_surjective' depends on axioms: [propext,
- sorryAx,
  Classical.choice,
  Quot.sound]
 'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.specialFibreMap_surjective' depends on axioms: [propext,
- sorryAx,
  Classical.choice,
  Quot.sound]
 'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.noPointComponents_of_nontrivial' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Iut.SourceFaithful.LocalTemperedLevelSurjectivity.exists_noncontracted_component' depends on axioms: [propext,
- sorryAx,
  Classical.choice,
  Quot.sound]
