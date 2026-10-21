@@ -1,0 +1,73 @@
+{
+  "module": "FaltingsRRAddedEquationCartierRow",
+  "source_path": "verification/faltings-rr-20261021/isolated/249edfe0b09a/FaltingsRRAddedEquationCartierRow.lean",
+  "source_sha256": "249edfe0b09a87c08b932f2ba29416765d8d384cb0427038a36adefae9a43725",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "2355819d1f54262fcfbef76671d1317a613d0999fb22c4c2beb8b4c258011c3d",
+  "compiler_log_sha256": "4259ae42c7a9320589e0db888412b9e581bda7c7686f91810cec65b0a9d35432",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RRExtraEquation.cartierRow_shortExact",
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "line": 1
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      4,
+      "/-! Source-only bisection of the saved one-step candidate. These are its"
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "RequestProject.SerreLambda.RegularSequenceDimension",
+    "Lean.Util.CollectAxioms"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 3.332899669010658,
+    "receipt_sha256": "400138dd0a62e31854369ad456d2b2e3d322f352c376918432d579bbed589a24",
+    "job_sha256": "0d527589487d63edef22b042536ebf1c93318edf0d2d949ea3673d59522fa227",
+    "compiler_log_sha256": "4259ae42c7a9320589e0db888412b9e581bda7c7686f91810cec65b0a9d35432",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "RequestProject.SerreLambda.RegularSequenceDimension",
+        "sha256": "fa1f4dc11aac519c7e019cf38fd94088e549dbf9db537fc17a268beb9e9e056d",
+        "companions": [
+          {
+            "sha256": "85363e1ca4050c0a2c0061dffe685912d4f06f82489f65f52bdf9ce79a6b6b3f"
+          },
+          {
+            "sha256": "2c6faff10a19b61e3adb83dc7a6c98ed42e48d0b66d69a70c5407f239328f842"
+          }
+        ]
+      },
+      {
+        "module": "Lean.Util.CollectAxioms",
+        "sha256": "374c4c841b1aa75cd12438d762ef80d4453b4980c4dc641ef2fbd89a36a3c145",
+        "companions": [
+          {
+            "sha256": "677b218b306627397d02c95e8fe2bdba5bb275884af381fb5ba404fe857d5f32"
+          },
+          {
+            "sha256": "fe46740329d16ca15de50ef93e9cbdf546d04aa892da5cec607c3492288f3661"
+          }
+        ]
+      }
+    ]
+  }
+}

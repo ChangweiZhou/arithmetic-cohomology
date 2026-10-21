@@ -1,0 +1,91 @@
+{
+  "module": "FaltingsRRVerticalActualMixedIndices",
+  "source_path": "verification/faltings-rr-20261021/isolated/1a131f0d842c/FaltingsRRVerticalActualMixedIndices.lean",
+  "source_sha256": "1a131f0d842c7b2d672d465df07a47ee69172011ae3ff1f83e5dccaa7c8c7c62",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "5fb7c072ec4d4c6ba4319df98cdf8769e004ba7aa81e249ac7a6e289d3c3f735",
+  "compiler_log_sha256": "ecde6691f2728576749eda9bde2f64e7f135d1dbd2c63086933e9d05199cb07a",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalActualMixedFiniteIndexIdentity",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 1
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      7,
+      "/-! Source-only actual mixed-coordinate specialization of the checked"
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "FaltingsRRVerticalFiniteIndex",
+    "FaltingsRRActualH0TorsionDirect",
+    "RequestProject.Faltings.OriginalPointNormHaarDiscrete",
+    "Mathlib.LinearAlgebra.Quotient.Basic",
+    "Lean.Util.CollectAxioms"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 25.897287362022325,
+    "receipt_sha256": "2f952366df0c098d5b94881cbf3167419bb2f690800c1b992f4d0e69bd8ead85",
+    "job_sha256": "fe36f5967f0cc6bb4fe2c39f953e9f928df628e09c620b4c6d9df183b84b4df1",
+    "compiler_log_sha256": "ecde6691f2728576749eda9bde2f64e7f135d1dbd2c63086933e9d05199cb07a",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "FaltingsRRVerticalFiniteIndex",
+        "sha256": "b05130a104f66f350001a5c51170fbe522f6e97b21068045129e7726dae3ce63",
+        "companions": []
+      },
+      {
+        "module": "FaltingsRRActualH0TorsionDirect",
+        "sha256": "0059d2d6a3303e96edde77832d7eb210daf1b0475d754b85f6b005b03e60ac8e",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.Faltings.OriginalPointNormHaarDiscrete",
+        "sha256": "c7515f60e8777060dc09932c25f22c8409974505eb22bdb75b0a6050284ae464",
+        "companions": []
+      },
+      {
+        "module": "Mathlib.LinearAlgebra.Quotient.Basic",
+        "sha256": "d5267519449b25bb4d46d6eae3884d7e001c73a9dfc8519b0c3b925dddbd8d55",
+        "companions": [
+          {
+            "sha256": "5da9b3d337fca091fd23d885b30711c9e87cddf23bc95721f71a3c4e0dc50cb3"
+          },
+          {
+            "sha256": "7236e1b569eba818b1d20d01e4d02b5a443dd2782eb35b9862b7c15ea3fe6a63"
+          }
+        ]
+      },
+      {
+        "module": "Lean.Util.CollectAxioms",
+        "sha256": "374c4c841b1aa75cd12438d762ef80d4453b4980c4dc641ef2fbd89a36a3c145",
+        "companions": [
+          {
+            "sha256": "677b218b306627397d02c95e8fe2bdba5bb275884af381fb5ba404fe857d5f32"
+          },
+          {
+            "sha256": "fe46740329d16ca15de50ef93e9cbdf546d04aa892da5cec607c3492288f3661"
+          }
+        ]
+      }
+    ]
+  }
+}

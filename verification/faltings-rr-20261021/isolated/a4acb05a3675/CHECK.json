@@ -1,0 +1,101 @@
+{
+  "module": "FaltingsRRCanonicalDualInsertionRow",
+  "source_path": "verification/faltings-rr-20261021/isolated/a4acb05a3675/FaltingsRRCanonicalDualInsertionRow.lean",
+  "source_sha256": "a4acb05a367581c7ef75113e7ffe4b0bec2145a17194363da03ffa106f30f25b",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "3af4493666370a2945d846d4c7606cfb6ffb2345fe7218815bc343ec04d2658a",
+  "compiler_log_sha256": "83e7784ffae52f8e8e5c9ca5306824a07d14c840104efbdb7d93ce5b89608fbd",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.canonicalDualInsertionRow_shortExact",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.canonicalSupportedProduct_lift",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 2
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      6,
+      "/- Private actual Cartier-row application, SOURCE ONLY / UNCOMPILED."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "FaltingsRRInverseIdealIso",
+    "RequestProject.DRR.Divisor.ClosedUnitEpi",
+    "RequestProject.Curves.ModuleAbSheaf",
+    "Lean.Util.CollectAxioms"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 8.643472070980351,
+    "receipt_sha256": "c3aa147a1457c57836c34569b6215bfae9e85e3315b358a5cebd712f378f9e53",
+    "job_sha256": "97bd4d04ea94016aa9f6bce60fd3dcdbd8e008ecd0dcb76c22092ec1ba51ce15",
+    "compiler_log_sha256": "83e7784ffae52f8e8e5c9ca5306824a07d14c840104efbdb7d93ce5b89608fbd",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "FaltingsRRInverseIdealIso",
+        "sha256": "c514a9c4f25c8851a72bdf6be33c7df45005b0bb92d2c6e0d6e195b4fa74b64d",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.DRR.Divisor.ClosedUnitEpi",
+        "sha256": "949db038b7958133274fb197c6d389fa716dfa0b4957a35af9c8999af271dc03",
+        "companions": [
+          {
+            "sha256": "f2495fedd35fad58d44d84ae8b2f875c71991f65bf7a77834948ff90192a1ad5"
+          },
+          {
+            "sha256": "78b7f5776fd6c0c549a8c9b77b4ca2c438ecb4231154e6f625dce335ce01a97e"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.Curves.ModuleAbSheaf",
+        "sha256": "145a89042b5e2f374a59f2631828733c3521078f53288e97a2a30806f8584f1e",
+        "companions": [
+          {
+            "sha256": "adc33998c6ab51d8cabef6a2d0f5ea3d2414b249712662fff74057e330044a74"
+          },
+          {
+            "sha256": "17540673209ff9eef1f7335269cc3cdce82944b0a04458ec2c5da809ca2a5c92"
+          }
+        ]
+      },
+      {
+        "module": "Lean.Util.CollectAxioms",
+        "sha256": "374c4c841b1aa75cd12438d762ef80d4453b4980c4dc641ef2fbd89a36a3c145",
+        "companions": [
+          {
+            "sha256": "677b218b306627397d02c95e8fe2bdba5bb275884af381fb5ba404fe857d5f32"
+          },
+          {
+            "sha256": "fe46740329d16ca15de50ef93e9cbdf546d04aa892da5cec607c3492288f3661"
+          }
+        ]
+      }
+    ]
+  }
+}

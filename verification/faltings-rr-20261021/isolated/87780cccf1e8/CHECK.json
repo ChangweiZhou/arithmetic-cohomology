@@ -1,0 +1,105 @@
+{
+  "module": "FaltingsRRActualPrimeClosureCheck",
+  "source_path": "verification/faltings-rr-20261021/isolated/87780cccf1e8/FaltingsRRActualPrimeClosureCheck.lean",
+  "source_sha256": "87780cccf1e8d2df2c721dab0aad0c7cbe15b9d45ce5e7bdaf75a9dda5bb060f",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "eddaabf5182ae47bf8537044c8cea8e5f141608a1caadf16a3ff1b265db7fafa",
+  "compiler_log_sha256": "7f77c6eca78889dd5664e10f2cba83382d90e7e1f975f5cc2e58dbef2fd7202b",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "_private.FaltingsRRActualPrimeClosureCheck.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion_isClosedImmersion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsRRActualPrimeClosureCheck.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeClosureToBase_isProper",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "_private.FaltingsRRActualPrimeClosureCheck.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion_kernel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    },
+    {
+      "declaration": "_private.FaltingsRRActualPrimeClosureCheck.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion_range",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 10
+    },
+    {
+      "declaration": "_private.FaltingsRRActualPrimeClosureCheck.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace_image",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 13
+    },
+    {
+      "declaration": "_private.FaltingsRRActualPrimeClosureCheck.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeClosureIdeal_eq_verticalKernel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 16
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      3,
+      "/-! PRIVATE actual-prime closure/kernel binding check. SOURCE ONLY / UNCOMPILED."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "imports": [
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentGeometry"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 11.053427646984346,
+    "receipt_sha256": "061794baf1df2224640d176f6db9f98fc362472db9f1fbf70f3ad45d2aaeef1c",
+    "job_sha256": "527ef1f4b0fd881e44793e9b20aaa174bf62b962352bfa451a7ac9942a6ebf86",
+    "compiler_log_sha256": "7f77c6eca78889dd5664e10f2cba83382d90e7e1f975f5cc2e58dbef2fd7202b",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentGeometry",
+        "sha256": "cc11b651e81589fcbc69a681acd7f6aebc1ca7b293489277293ce72162066456",
+        "companions": [
+          {
+            "sha256": "541d791692aedba06d1ab713dd7fd0b65ece57d1db4f7997f2f1fb9417768722"
+          },
+          {
+            "sha256": "5b3139e29d74316e8cf1fc3a5307c7b3c93df5795962993c0970f0618903e5c4"
+          }
+        ]
+      }
+    ]
+  }
+}
