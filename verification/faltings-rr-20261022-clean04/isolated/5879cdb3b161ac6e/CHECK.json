@@ -1,0 +1,179 @@
+{
+  "schema": "faltings-comment-only-successor-with-exact-original-evidence-v1",
+  "module": "RequestProject.SerreLambda.IntegralDualDeterminant",
+  "primary_source_path": "verification/faltings-rr-20261022-clean04/isolated/5879cdb3b161ac6e/RequestProject/SerreLambda/IntegralDualDeterminant.lean",
+  "primary_source_sha256": "5879cdb3b161ac6e5fe429cfb251d67cd85c9107cd0dfd4d685dc3b2175c8a2a",
+  "primary_source_bytes": 21137,
+  "source_bytes_unchanged": true,
+  "historical_comments_preserved": true,
+  "historical_comments_rule": "Only obsolete compilation/status phrases were deleted with explicit user authorization. All mathematical-scope comments remain. Compiled original bytes are retained locally and reconstructible from the published successor plus the reverse exact diff when changed.",
+  "acceptance_scope": "current_checked_source_owner",
+  "work_kind": "module_boundary_or_import_compatibility_dependency",
+  "baseline_source_exactly_identical": false,
+  "acceptance_is_not_inferred_from_filename": true,
+  "receipt_role_rule": "The included receipts are terminal executions, not pre-execution plans. Referenced job/selection/repair manifests are provenance inputs, not success receipts. No pre-execution status is used as acceptance.",
+  "validation": "The terminal receipts certify the exact compiled-original SHA, not a changed published SHA. Where comment cleanup applies, the successor has not been compiled; exact non-comment lexical equivalence and a reversible comment-only diff are verified. Mathematical scope is unchanged.",
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_source_execution_receipt",
+      "receipt_id": "library140_dualdeterminant_integraldualdeterminant",
+      "receipt_source_role": "primary_source",
+      "receipt_source_sha256": "5879cdb3b161ac6e5fe429cfb251d67cd85c9107cd0dfd4d685dc3b2175c8a2a",
+      "exit_code": 0,
+      "finished_utc": "2026-10-22T15:18:11.779800+00:00",
+      "elapsed_seconds": 23.802,
+      "receipt_path": "verification/faltings-rr-20261022-clean04/isolated/5879cdb3b161ac6e/evidence/00-terminal-receipt.portable.json",
+      "raw_receipt_sha256": "ce0e1bbf38f16fffada9b5887e8c3687fa4199e9356103544e47c15c6ae2a208",
+      "published_portable_receipt_sha256": "cedb90601c2aeb2ec0b651b19aeaee5c03a15eb016922243dc2bcd74ab535708",
+      "compiler_log_path": "verification/faltings-rr-20261022-clean04/isolated/5879cdb3b161ac6e/evidence/00-compiler.portable.log",
+      "raw_compiler_log_sha256": "81e7d71c8faedf405cf6766fffca8f6fffd321bd353ac18a5bead21ec29a5703",
+      "published_portable_compiler_log_sha256": "81e7d71c8faedf405cf6766fffca8f6fffd321bd353ac18a5bead21ec29a5703",
+      "portability_transform": "Public receipt/log/spec copies retain their historical internal-path-prefix normalization. The compiled original source was not transformed by that evidence-portability step. Any later published comment-only cleanup is described separately in comment_only_cleanup; changed successor bytes are not recompiled.",
+      "artifacts_recorded_not_uploaded": [
+        {
+          "sha256": "03aacd180d07e005314e286baec41044a822f04ac5461c95d7e70f4eeb6f10b2",
+          "bytes": 804096,
+          "current_artifact_matches": false
+        },
+        {
+          "sha256": "e40d37e53ac5227c66cf7a883ae4f0feb6565e41903f98d48542884e1164192c",
+          "bytes": 19056,
+          "current_artifact_matches": false
+        },
+        {
+          "sha256": "3caf6e8f8bd5bf16c3b2c27977739bea1d609960b6c49f63511fcaa720aec0db",
+          "bytes": 680720,
+          "current_artifact_matches": false
+        }
+      ],
+      "import_artifact_bindings": [
+        {
+          "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport",
+          "sha256": "bf790f2f84bc79ca5bb69aa543685b17c0eeb98d13be4d66cc31df7735a3dcf6"
+        },
+        {
+          "module": "RequestProject.DRR.ReversedDual",
+          "sha256": "c515c1154156ee89dae3b040115935e85dcdb90da0b3be2ab4cf8f76017b5084"
+        },
+        {
+          "module": "RequestProject.DRR.SteinitzDual",
+          "sha256": "9cf1bee4738523ed41881da9fcee40fdc42c9896a7543a9539de6152b17f63cb"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Dual.Lemmas",
+          "sha256": "09c7ac24bce880258cb501a0180fb83bbadc7aa0d495cbaa0f02b07a628ecbb5"
+        }
+      ],
+      "compiled_original_source_sha256": "5879cdb3b161ac6e5fe429cfb251d67cd85c9107cd0dfd4d685dc3b2175c8a2a",
+      "compiled_original_source_matches_receipt": true,
+      "published_successor_source_path": "verification/faltings-rr-20261022-clean04/isolated/5879cdb3b161ac6e/RequestProject/SerreLambda/IntegralDualDeterminant.lean",
+      "published_successor_source_sha256": "5879cdb3b161ac6e5fe429cfb251d67cd85c9107cd0dfd4d685dc3b2175c8a2a",
+      "published_successor_source_matches_receipt": true,
+      "receipt_scope_rule": "Exit-zero acceptance belongs to compiled_original_source_sha256. A comment-cleaned successor is not falsely presented as that exact compiled hash."
+    },
+    {
+      "evidence_role": "terminal_whole_source_execution_receipt",
+      "receipt_id": "library160_transport_rebuild_integraldualdeterminant",
+      "receipt_source_role": "primary_source",
+      "receipt_source_sha256": "5879cdb3b161ac6e5fe429cfb251d67cd85c9107cd0dfd4d685dc3b2175c8a2a",
+      "exit_code": 0,
+      "finished_utc": "2026-10-22T15:47:29.210220+00:00",
+      "elapsed_seconds": 25.687,
+      "receipt_path": "verification/faltings-rr-20261022-clean04/isolated/5879cdb3b161ac6e/evidence/01-terminal-receipt.portable.json",
+      "raw_receipt_sha256": "920dc067de24cd7bed075512083dca18ee54243ddae5ae5efd7858b585acd979",
+      "published_portable_receipt_sha256": "5ef684526a051958610a6ca5b70864a66afa374787621b24ca1feeafbed9316a",
+      "compiler_log_path": "verification/faltings-rr-20261022-clean04/isolated/5879cdb3b161ac6e/evidence/01-compiler.portable.log",
+      "raw_compiler_log_sha256": "81e7d71c8faedf405cf6766fffca8f6fffd321bd353ac18a5bead21ec29a5703",
+      "published_portable_compiler_log_sha256": "81e7d71c8faedf405cf6766fffca8f6fffd321bd353ac18a5bead21ec29a5703",
+      "portability_transform": "Public receipt/log/spec copies retain their historical internal-path-prefix normalization. The compiled original source was not transformed by that evidence-portability step. Any later published comment-only cleanup is described separately in comment_only_cleanup; changed successor bytes are not recompiled.",
+      "artifacts_recorded_not_uploaded": [
+        {
+          "sha256": "a101d78c9b9f58df00745bbda164511994554d485f17d0cc86dc1cfc538b2452",
+          "bytes": 804096,
+          "current_artifact_matches": true
+        },
+        {
+          "sha256": "a2def9f887c49cdb304f8105b466764085c24869ce5bb0a484638f3ca3581013",
+          "bytes": 19056,
+          "current_artifact_matches": true
+        },
+        {
+          "sha256": "c01d0f40c8595367a2ccfdb628447611d3de9d9b27b4c871159e5fbea1eb779c",
+          "bytes": 680784,
+          "current_artifact_matches": true
+        }
+      ],
+      "import_artifact_bindings": [
+        {
+          "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport",
+          "sha256": "cf75d6dbcb4ed3787c9b2b2da9e280fbd662e8b3016cc8929878a03215f65400"
+        },
+        {
+          "module": "RequestProject.DRR.ReversedDual",
+          "sha256": "c515c1154156ee89dae3b040115935e85dcdb90da0b3be2ab4cf8f76017b5084"
+        },
+        {
+          "module": "RequestProject.DRR.SteinitzDual",
+          "sha256": "9cf1bee4738523ed41881da9fcee40fdc42c9896a7543a9539de6152b17f63cb"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Dual.Lemmas",
+          "sha256": "09c7ac24bce880258cb501a0180fb83bbadc7aa0d495cbaa0f02b07a628ecbb5"
+        }
+      ],
+      "compiled_original_source_sha256": "5879cdb3b161ac6e5fe429cfb251d67cd85c9107cd0dfd4d685dc3b2175c8a2a",
+      "compiled_original_source_matches_receipt": true,
+      "published_successor_source_path": "verification/faltings-rr-20261022-clean04/isolated/5879cdb3b161ac6e/RequestProject/SerreLambda/IntegralDualDeterminant.lean",
+      "published_successor_source_sha256": "5879cdb3b161ac6e5fe429cfb251d67cd85c9107cd0dfd4d685dc3b2175c8a2a",
+      "published_successor_source_matches_receipt": true,
+      "receipt_scope_rule": "Exit-zero acceptance belongs to compiled_original_source_sha256. A comment-cleaned successor is not falsely presented as that exact compiled hash."
+    }
+  ],
+  "separate_named_audit_sources": [],
+  "named_audit_scope": "Whole-source exit-zero only; no separate named-axiom audit claimed.",
+  "embedded_named_audit_output": [],
+  "scope_reason": "Unchanged previously accepted dependent rebuilt against byte-identical common algebra declaration owner; old artifact set preserved.",
+  "source_selection_snapshot_sha256": "c53631e675976502f9c70f4e1bacfef53eb0a0c7100615eb0e7ee7ee2f970d20",
+  "not_claimed": [
+    "joint build of all isolated snapshots",
+    "full horizontal geometric increment",
+    "full vertical geometric increment",
+    "full infinite-place geometric increment",
+    "actualFaltingsRiemannRoch kernel acceptance",
+    "all new source snapshots constitute new mathematics"
+  ],
+  "overall_target_field_rule": "A receipt target naming actualFaltingsRiemannRoch denotes the intended overall project target, not successful execution of that endpoint.",
+  "compiled_original_source_sha256": "5879cdb3b161ac6e5fe429cfb251d67cd85c9107cd0dfd4d685dc3b2175c8a2a",
+  "mathematical_scope_comments_preserved": true,
+  "published_source_compilation_status": "EXACT_COMPILED_SOURCE_BYTES_UNCHANGED",
+  "comment_only_cleanup": {
+    "compiled_original_source_sha256": "5879cdb3b161ac6e5fe429cfb251d67cd85c9107cd0dfd4d685dc3b2175c8a2a",
+    "published_source_sha256": "5879cdb3b161ac6e5fe429cfb251d67cd85c9107cd0dfd4d685dc3b2175c8a2a",
+    "compiled_original_source_bytes": 21137,
+    "published_source_bytes": 21137,
+    "comment_status_cleanup_applied": false,
+    "published_source_was_itself_compiled": true,
+    "proof_code_or_theorem_tokens_changed": false,
+    "obsolete_status_comment_passages_removed": 0,
+    "diff_path": null,
+    "diff_sha256": null,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "method": "Lean-aware nested block/line comment partition with strings, character literals, raw strings and quoted identifiers protected. The full non-comment segment list and comment-replaced code byte stream are identical; therefore every non-comment Lean token and its whitespace context is identical. This is a lexical certificate, not a compiler run.",
+      "compiled_original_code_stream_sha256": "09bcc18a146e0294ce249b5d80e5e93c9a83cb66ca0d56f713b5d6cbaad4b42a",
+      "published_code_stream_sha256": "09bcc18a146e0294ce249b5d80e5e93c9a83cb66ca0d56f713b5d6cbaad4b42a",
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "comment_count_before": 31,
+      "comment_count_after": 31
+    },
+    "removed_statuses_only": true,
+    "mathematical_scope_comments_preserved": true,
+    "changes": [],
+    "compiled_original_preserved_locally": true,
+    "exact_compiled_original_reconstructible_by_reversing_diff": false
+  },
+  "original_frozen_check_sha256": "6ed65a36f3e039cc2c2ac2dfe666d5c4ed9c7481376ebc9a2b91545061556ed2",
+  "no_new_compiler_run_performed": true
+}

@@ -1,0 +1,71 @@
+{
+  "module": "RequestProject.ClosedImmersion.ProjectivePushforward",
+  "source": "<temporary-check>/faltings-projective-arithmetic-owner-compat02-uncompiled-20261022/source/RequestProject/ClosedImmersion/ProjectivePushforward.lean",
+  "source_root": "<temporary-check>/faltings-projective-arithmetic-owner-compat02-uncompiled-20261022/source",
+  "source_sha256": "268086716f9c9aea9ceebefac25fd7e44e1986197d876d5eae1d934bdb99fc7f",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectivePushforward.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ClosedImmersion.GlobalCoherence",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/GlobalCoherence.olean",
+      "sha256": "b8a9c8eacd4374eb41dc1ee842b1bf932c04bf072725cf333d09fc6f81418424"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ProjectiveChartModules",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectiveChartModules.olean",
+      "sha256": "9799578133d4d8166ba0b8f736d2e3d53d559d3e920dc1b847fbb28eace38706"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.DerivedTransport",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/DerivedTransport.olean",
+      "sha256": "f4464b39a43d98dd7675ee1cebf18f54df6f38fe08f3cecc8d1afafa77d687bb"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.FiniteLineBundleAtlas",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/FiniteLineBundleAtlas.olean",
+      "sha256": "9930bb029b4903a080bcb038cc4c361e4a89dc70d19ee321045aad07615154dc"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ProjectiveLinePushforwardCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectiveLinePushforwardCore.olean",
+      "sha256": "3d5cf65c8469d34a79f88da8704293a40d767279abf3690130819408478b87cc"
+    },
+    {
+      "module": "FaltingsOriginalArithmeticPushforwardCut",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalArithmeticPushforwardCut.olean",
+      "sha256": "9d9b6708bc378b1204e874cdb4331ea1ec7ef894b55d01162380ad387ad3cd98"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Reuse accepted FaltingsOriginalArithmeticPushforwardCut for5byte-identical shared declarations; both unique quasicoherence bodies retained; import-mode-only legacy boundary documented.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectivePushforward.olean",
+    "RequestProject/ClosedImmersion/ProjectivePushforward.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T13:42:53.622463+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 4.197,
+  "finished_utc": "2026-10-22T13:42:57.819858+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectivePushforward.olean",
+      "sha256": "1b729a256222e76f408aca322a2d685e20c85ea3bf4bf26c50e4bb371722d448",
+      "bytes": 127704
+    }
+  ]
+}

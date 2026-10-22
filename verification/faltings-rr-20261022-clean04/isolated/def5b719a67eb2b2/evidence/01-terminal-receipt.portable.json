@@ -1,0 +1,152 @@
+{
+  "command": [
+    "/usr/bin/timeout",
+    "--foreground",
+    "--signal=TERM",
+    "--kill-after=1s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=2",
+    "FaltingsOriginalReceivingRectangleClass.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 24.979,
+  "source_sha256": "def5b719a67eb2b2de4269726221686ff952fd2ed3e9326af949de82ce07f55a",
+  "owners": [
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "resolved": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRiemannRochBaseChange.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRiemannRochBaseChange.olean",
+          "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsOriginalTensorCechNaturality",
+      "resolved": "<temporary-check>/faltings-original-connecting-20261021/FaltingsOriginalTensorCechNaturality.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-original-connecting-20261021/FaltingsOriginalTensorCechNaturality.olean",
+          "sha256": "cf3ed5ff34b4d197adc875e4a425cd3a65835d2fb64a8c93cd905e273a389e3a"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsOriginalImageGeneratorCongruence",
+      "resolved": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsOriginalImageGeneratorCongruence.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsOriginalImageGeneratorCongruence.olean",
+          "sha256": "fc990e3a775b112d952651b749c706917e2de2f64f1f6b09111e126f1837ffe8"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsOriginalPositiveTensorLifts",
+      "resolved": "<temporary-check>/faltings-positive-naturality-cache08-20261021/build/FaltingsOriginalPositiveTensorLifts.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-positive-naturality-cache08-20261021/build/FaltingsOriginalPositiveTensorLifts.olean",
+          "sha256": "eda5b25c79d99cb96fa727cc88f46cfdff724bce4b18030567ea26d6f5094dd7"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsOriginalConnectingDirectRow",
+      "resolved": "<temporary-check>/faltings-original-direct-row-cache03-20261021/build/FaltingsOriginalConnectingDirectRow.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-original-direct-row-cache03-20261021/build/FaltingsOriginalConnectingDirectRow.olean",
+          "sha256": "b4d8fcc7636dc7ac0bc4c3e8006376f549683c080a8f0d32dcf5065116acc4b5"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsRROriginalQuotientRowMorphism",
+      "resolved": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRROriginalQuotientRowMorphism.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRROriginalQuotientRowMorphism.olean",
+          "sha256": "a00dc1e87edbdd057236b4936a4eaac1a36129b5635b55213ccb95552d86550d"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsOriginalCoefficientHomNaturality",
+      "resolved": "<temporary-check>/faltings-original-coefficient-square-20261021/build/FaltingsOriginalCoefficientHomNaturality.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-original-coefficient-square-20261021/build/FaltingsOriginalCoefficientHomNaturality.olean",
+          "sha256": "562546a1082753495d6fd6c48ddeeae652e346daa8450592f30f11dd40bd90b5"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.DerivedTransport",
+      "resolved": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/ClosedImmersion/DerivedTransport.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/ClosedImmersion/DerivedTransport.olean",
+          "sha256": "f4464b39a43d98dd7675ee1cebf18f54df6f38fe08f3cecc8d1afafa77d687bb"
+        },
+        {
+          "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/ClosedImmersion/DerivedTransport.olean.private",
+          "sha256": "6d9c886c8f5770307c56ebd82420beda3e281c36f70ab8afebc3026164c27faf"
+        },
+        {
+          "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/ClosedImmersion/DerivedTransport.olean.server",
+          "sha256": "2b7577c9a8d5ce3d449828a5706eaec0877cb3b758f8ed7c59795fbaf4dbe7cf"
+        }
+      ]
+    }
+  ],
+  "scope": "Actual original rectangle connecting class, all three receiving equations and closedness supplied by the exact accepted producers, in particular augmented24. Uses same original q,b,c,hc,hcb,hbq and actual original row. No assumed augmented equation, no replacement Cech/cohomology map and no final delta assertion.",
+  "artifact": null,
+  "log": "<temporary-check>/faltings-original-receiving-rectangle-consumer13-20261022/run-1792633940628870430/compiler.log",
+  "has_sorryAx": false,
+  "named_audit_printed": true,
+  "checked_receiving_caches": [
+    {
+      "module": "FaltingsOriginalReceivingAugmented",
+      "receipt": "<temporary-check>/faltings-original-receiving-augmented-cache24-20261022/cache-receipt.json",
+      "receipt_sha256": "b1250f4a5fff9ebd5108e9209b5585ee88b839f47892a37b509d8898e789a2a8",
+      "source_sha256": "96bc0ed2ad9bfa71bcaf20bc8aa1e1ba065e4203ff1efcbb0c7a78ba98c2ae09",
+      "artifacts": [
+        {
+          "path": "<temporary-check>/faltings-original-receiving-augmented-cache24-20261022/build/FaltingsOriginalReceivingAugmented.olean",
+          "sha256": "e4302b27d6205948e3ff9f1b8d72e8bdab3e24dc5c9bea18f17cb1fbe6d430b7"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsOriginalRectangleConnectingApplication",
+      "receipt": "<temporary-check>/faltings-original-rectangle-connecting-cache01-20261021/cache-receipt.json",
+      "receipt_sha256": "1b1060e5a671bcb392ec68ad081eadddd70db8d711c580de1d0a884cd3617930",
+      "source_sha256": "5e6da74eb96bdbb827bf340446008accef6228983f84bcebe347fc819178c406",
+      "artifacts": [
+        {
+          "path": "<temporary-check>/faltings-original-rectangle-connecting-cache01-20261021/build/FaltingsOriginalRectangleConnectingApplication.olean",
+          "sha256": "ef2e89d842d1677347531a414c667a7f4de7635ce856c8dbe71a53f2369dba2c"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsOriginalReceivingPositiveLifts",
+      "receipt": "<temporary-check>/faltings-original-receiving-positive-cache06-20261021/cache-receipt.json",
+      "receipt_sha256": "82492dc0a90be73f2c4df713434e7b6219d24876f0baca673ca4dc93d191e775",
+      "source_sha256": "940d481e200e650ad26e7a39a34899c2396cdae989b6e50e090f8ece66ca4dcd",
+      "artifacts": [
+        {
+          "path": "<temporary-check>/faltings-original-receiving-positive-cache06-20261021/build/FaltingsOriginalReceivingPositiveLifts.olean",
+          "sha256": "ec56de257b9352d746e0ebefa0f9c278f0dec4acc5b59afba3409c67af08ba3f"
+        }
+      ]
+    }
+  ]
+}

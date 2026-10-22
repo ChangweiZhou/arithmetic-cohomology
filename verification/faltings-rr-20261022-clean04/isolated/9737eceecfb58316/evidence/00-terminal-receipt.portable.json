@@ -1,0 +1,73 @@
+{
+  "module": "RequestProject.ClosedImmersion.ProjectiveChartModules",
+  "source": "<temporary-check>/faltings-projective-owner-cut-compat01-uncompiled-20261022/source/RequestProject/ClosedImmersion/ProjectiveChartModules.lean",
+  "source_root": "<temporary-check>/faltings-projective-owner-cut-compat01-uncompiled-20261022/source",
+  "source_sha256": "9737eceecfb58316e52badc5252c911355db9d494024b1bb7431f76075a207d5",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectiveChartModules.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ClosedImmersion.ChartModules",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ChartModules.olean",
+      "sha256": "9f88ff6a7bea29de20721e48a055b30d28026699530260f0aabb73397d081063"
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Round4E/ProjectiveCurve.olean",
+      "sha256": "4141dfb126becbbcc90e06b31f43d795c14251c244bee6aac5ab721c3d2b2617"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.Noetherian",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/Noetherian.olean",
+      "sha256": "656625db2f9608250ec5d7e896aeb10df779aef09f2bf7f16c3b341d5bf370b0"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ProjectiveLinePushforwardCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectiveLinePushforwardCore.olean",
+      "sha256": "3d5cf65c8469d34a79f88da8704293a40d767279abf3690130819408478b87cc"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary existing-owner compatibility cut. Exact shared declarations reused from accepted Core owners; unique bodies retained. GlobalCoherence explicit universe-annotation difference recorded, not claimed byte-identical.",
+  "owner_manifest": "<temporary-check>/faltings-projective-owner-cut-compat01-uncompiled-20261022/EXACT_OWNER_CUT_MANIFEST.json",
+  "owner_manifest_sha256": "ff295183630b53e8889699c09c3cf34a4ea306f7c931ac4e31c9743c3204eece",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectiveChartModules.olean",
+    "RequestProject/ClosedImmersion/ProjectiveChartModules.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T13:33:59.111099+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 2.479,
+  "finished_utc": "2026-10-22T13:34:01.590104+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectiveChartModules.olean.private",
+      "sha256": "db65ada3cfd9b84f760ecf245b353356bce437b5a893fbe218ff49b0c86d59ca",
+      "bytes": 8216
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectiveChartModules.olean.server",
+      "sha256": "8e2809cc9cb8a77b5eee68dcc169e80e880ecff7fe25fe0604adcf95f9d07957",
+      "bytes": 3840
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectiveChartModules.olean",
+      "sha256": "9799578133d4d8166ba0b8f736d2e3d53d559d3e920dc1b847fbb28eace38706",
+      "bytes": 61112
+    }
+  ]
+}

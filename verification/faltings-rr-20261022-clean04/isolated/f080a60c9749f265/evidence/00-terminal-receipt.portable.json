@@ -1,0 +1,71 @@
+{
+  "module": "RequestProject.PNSerreDuality.SheafCechComplex",
+  "source": "<temporary-check>/faltings-whole-infinity-import-plan12-20261022/source/RequestProject/PNSerreDuality/SheafCechComplex.lean",
+  "source_sha256": "f080a60c9749f2656369c3352cf410ef876983fc75f0ffb2b4d0c9ccf243c5c9",
+  "source_root": "<temporary-check>/faltings-whole-infinity-import-plan12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SheafCechComplex.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.SystemComplexMap",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SystemComplexMap.olean",
+      "sha256": "e36371fde445ae5e141e137eba82a820a591112cf02dbcc92761568afc15cf8c"
+    },
+    {
+      "module": "RequestProject.PNCohomology.SheafCech",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/SheafCech.olean",
+      "sha256": "0d634aa1c43dc06bafe6bde033afe125fea83835d466c919e1dc6458665c5d01"
+    },
+    {
+      "module": "RequestProject.BaseLinear.SheafAction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/SheafAction.olean",
+      "sha256": "f3b55e128b34fc3646ca88cb27bd755b899fbd5f93c695c1866a54de5d7926fe"
+    },
+    {
+      "module": "Mathlib.Algebra.Homology.Embedding.CochainComplex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/Embedding/CochainComplex.olean",
+      "sha256": "f2b7ee13d77006db12fc743bd9968ad228047996199c3d0eab527337f8a48cdc"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Unchanged required original Cech owner in the frozen final theorem closure.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SheafCechComplex.olean",
+    "RequestProject/PNSerreDuality/SheafCechComplex.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:03:40.456885+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 2.078,
+  "finished_utc": "2026-10-22T11:03:42.535432+00:00",
+  "log_sha256": "562f8a9bd5549056317337c331093ff0d60da6ec4bead37ef2d1ef6215df7d43",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SheafCechComplex.olean.private",
+      "sha256": "975c2db39d286a9250949b943030fa72f3f1df7aab44ec170539176a2f04891f",
+      "bytes": 30848
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SheafCechComplex.olean.server",
+      "sha256": "957cbe43eb2b7b73c9864efb28f9b885ce674657f558187865a2f26b2da77d50",
+      "bytes": 4896
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SheafCechComplex.olean",
+      "sha256": "02a3b86e685e3ced3fc0a5dbd1902b25673cffa72bd0c1bf19f2368504ce8e7a",
+      "bytes": 173824
+    }
+  ]
+}

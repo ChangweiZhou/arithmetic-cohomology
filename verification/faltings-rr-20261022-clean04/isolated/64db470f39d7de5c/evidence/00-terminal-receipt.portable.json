@@ -1,0 +1,68 @@
+{
+  "module": "RequestProject.SerreLambda.CommonCechFiniteModel",
+  "source": "<temporary-check>/faltings-commoncech-projectivepushforward-import01-uncompiled-20261022/source/RequestProject/SerreLambda/CommonCechFiniteModel.lean",
+  "source_root": "<temporary-check>/faltings-commoncech-projectivepushforward-import01-uncompiled-20261022/source",
+  "source_sha256": "64db470f39d7de5c7673129f051cd138081d3ca5fbab58528f370a8d67da6b7f",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonCechFiniteModel.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticAmplitude",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticAmplitude.olean",
+      "sha256": "3ca53fbca531833d86e2f1af17b91418859602802446928c44cf35accfde8b34"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ProjectivePushforward",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectivePushforward.olean",
+      "sha256": "1b729a256222e76f408aca322a2d685e20c85ea3bf4bf26c50e4bb371722d448"
+    },
+    {
+      "module": "RequestProject.SerreLambda.TwoTermCochainMaps",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwoTermCochainMaps.olean",
+      "sha256": "f13b215830e9e6dc113e23eac4db408de51230e88c3700083225acf55f991b2b"
+    },
+    {
+      "module": "RequestProject.BaseLinear.OKModel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/OKModel.olean",
+      "sha256": "c76555f504094fc655e393a1ef4c725ccb85483065b14d543b04673d6e179285"
+    },
+    {
+      "module": "Mathlib.Algebra.Homology.Embedding.ExtendHomology",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/Embedding/ExtendHomology.olean",
+      "sha256": "06b519388692ec8e348fd3dd4e968deb4fc2f0cafb41d81133cbbc8c41e04826"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Same unchanged CommonCech body and import-only ProjectivePushforward application after accepted duplicate-owner compatibility cut; all original geometry reused.",
+  "owner_compatibility_manifest": "<temporary-check>/faltings-projective-owner-cut-compat01-uncompiled-20261022/EXACT_OWNER_CUT_MANIFEST.json",
+  "arithmetic_owner_compatibility": "<temporary-check>/faltings-projective-arithmetic-owner-compat02-uncompiled-20261022",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonCechFiniteModel.olean",
+    "RequestProject/SerreLambda/CommonCechFiniteModel.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T13:43:09.572530+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 22.796,
+  "finished_utc": "2026-10-22T13:43:32.368207+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonCechFiniteModel.olean",
+      "sha256": "51fed8203b94728f096b15bbbb5550c448c796160b9246aa79402ddfac6cc771",
+      "bytes": 380168
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "module": "FaltingsRRActualCompatibleExtensionContraction",
+  "source": "<temporary-check>/faltings-compatible-contraction-swap01-20261022/source/FaltingsRRActualCompatibleExtensionContraction.lean",
+  "source_sha256": "8df41493db0d5ea80c4b22b77c3f0c50e2ad13355800f3f3e3c3676ae0a231f0",
+  "source_root": "<temporary-check>/faltings-compatible-contraction-swap01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionContraction.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleExtensionRows",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionRows.olean",
+      "sha256": "2488f18c9c7e3ad8e4a70ea7cfe4846952df8eb058b04515e249a2f16371ad9f"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRHorizontalCanonicalRestrictionIntersection -> FaltingsRRHorizontalAdjunctionProductFormula -> FaltingsRRActualCanonicalResidueDeterminant -> FaltingsRRActualAdjunctionComplexScalar -> FaltingsRRActualAdjunctionOriginalRows -> FaltingsRRActualCompatiblePointContraction -> FaltingsRRActualCompatibleExtensionCohomology -> FaltingsRRActualCompatibleExtensionFrameScalars -> FaltingsRRActualCompatibleExtensionOrders -> FaltingsRRActualCompatibleExtensionContraction",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "7259d7bd12e2201a01e501d2f1d33061212e0920b7b7a16453fbba20fa30fa4d",
+  "repair_manifest": "<temporary-check>/faltings-compatible-contraction-swap01-20261022/provenance.json",
+  "predecessor_source_sha256": "503202324e0191260271d9f719573098111391e7ad9c0e004e77ad8b5ae26201",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionContraction.olean",
+    "FaltingsRRActualCompatibleExtensionContraction.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T12:24:05.515631+00:00",
+  "environment_sha256": "1e9d107e2fe795e0d03c2e87fa773568211b59b635c51da5e5ffc1d4150a8d4b",
+  "exit_code": 0,
+  "elapsed_seconds": 9.772,
+  "finished_utc": "2026-10-22T12:24:15.287699+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionContraction.olean",
+      "sha256": "fac8f7484f96856ed033b435ebb0d5c63dc13a12f1bd2435d56a983dd4d48a1a",
+      "bytes": 526704
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+FaltingsRRActualIntersection.lean:56:8: warning: automatically included section variable(s) unused in theorem `_private.FaltingsRRActualIntersection.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRMeetingRange_symm`:
+  [AlgebraicGeometry.IsIntegral C.X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AlgebraicGeometry.IsIntegral C.X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FaltingsRRActualIntersection.lean:133:27: warning: unused name: hp'
+FaltingsRRActualIntersection.lean:161:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+FaltingsRRActualIntersection.lean:161:2: warning: 'all_goals contradiction' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

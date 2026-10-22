@@ -1,0 +1,68 @@
+{
+  "module": "RequestProject.ClosedImmersion.LineBundleCoherence",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/source/RequestProject/ClosedImmersion/LineBundleCoherence.lean",
+  "source_sha256": "660512dcad6907f3409459c63eefd71b1a0aa7aa5e79104bda0c98de7308bcac",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/LineBundleCoherence.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ClosedImmersion.FinitePresentation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/FinitePresentation.olean",
+      "sha256": "30f40ca890c2da76eb0975e043cc45c91e8f00045fe73ebb207d187b16c3595b"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.OpenRestriction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/OpenRestriction.olean",
+      "sha256": "3fdbbda3832eeddb1051ae434e7132dde94d76bb60a62e342815e869bedc7e95"
+    },
+    {
+      "module": "RequestProject.Curves.FiniteAffineCover",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Curves/FiniteAffineCover.olean",
+      "sha256": "eebf8a60fffd66593be81b4d3bf694a17f4b713810d258bc31ee4ba1bab839ef"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRHorizontalCanonicalRestrictionIntersection -> FaltingsRRHorizontalFixedWordRestrictionDegree -> FaltingsRRHorizontalPrimeRestrictionDegree -> FaltingsRRHorizontalSectionGreen -> FaltingsRRHorizontalSectionDeterminant -> FaltingsRRHorizontalSectionCokernel -> RequestProject.DRR.Divisor.NormLineTensor -> RequestProject.ClosedImmersion.ProjectivePushforward -> RequestProject.ClosedImmersion.FiniteLineBundleAtlas -> RequestProject.ClosedImmersion.LineBundleCoherence",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "7259d7bd12e2201a01e501d2f1d33061212e0920b7b7a16453fbba20fa30fa4d",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/LineBundleCoherence.olean",
+    "RequestProject/ClosedImmersion/LineBundleCoherence.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T13:11:59.764712+00:00",
+  "environment_sha256": "1e9d107e2fe795e0d03c2e87fa773568211b59b635c51da5e5ffc1d4150a8d4b",
+  "exit_code": 0,
+  "elapsed_seconds": 7.251,
+  "finished_utc": "2026-10-22T13:12:07.015750+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/LineBundleCoherence.olean.private",
+      "sha256": "0c0798335c3c6d31e220864b73f57bcfc98d7fe87206c125927ac79206c84e36",
+      "bytes": 181216
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/LineBundleCoherence.olean.server",
+      "sha256": "d5dd3e6144e51d300bf0a7e9b892f5ae8d9b5411097f1dc28a89a2898592fb4d",
+      "bytes": 7040
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/LineBundleCoherence.olean",
+      "sha256": "69a93bed0964d3b179c02f2075006fe2860032bc24671e47391f3e3cdaa05c77",
+      "bytes": 255160
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "module": "RequestProject.Faltings.Calculus.FiniteCartierIntersection",
+  "source": "<temporary-check>/faltings-cartier-shared-owner01-uncompiled-20261022/source/RequestProject/Faltings/Calculus/FiniteCartierIntersection.lean",
+  "source_sha256": "a0cb32550865b8962780fb68769b6965f07288a9af4333e525a25ba35ac83028",
+  "source_root": "<temporary-check>/faltings-cartier-shared-owner01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/FiniteCartierIntersection.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualIntersectionDonorPrefix",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualIntersectionDonorPrefix.olean",
+      "sha256": "3f0608a24c0fbac87da4a1b957816a305a57a174c38f6e4c873ded1375d28771"
+    },
+    {
+      "module": "RequestProject.Mumford.SurfaceCartierIntersection",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Mumford/SurfaceCartierIntersection.olean",
+      "sha256": "3b849c4bfa91923e47e2bc81a9be9e93e4e603d6b096b7572d3a854b644de37a"
+    },
+    {
+      "module": "Mathlib.RingTheory.Length",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Length.olean",
+      "sha256": "c636145b16d789de4ab154d450fc0eecc0b6c7abc42a9b9e4e8a2e8e1f4392df"
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Span",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Ideal/Span.olean",
+      "sha256": "415fca47413c176e8ff0f52830aafa1e49b2e442776dfa88f443c616fcc09836"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Reuse exact three common finite Cartier definitions from accepted donor, all21 remaining original bodies unchanged.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/FiniteCartierIntersection.olean",
+    "RequestProject/Faltings/Calculus/FiniteCartierIntersection.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:58:11.640336+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 3.419,
+  "finished_utc": "2026-10-22T15:58:15.060079+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/FiniteCartierIntersection.olean.private",
+      "sha256": "3ba698cb52fa1f41247d82ac77356c8249fdee315f21dee3eee78a0261aa9447",
+      "bytes": 62280
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/FiniteCartierIntersection.olean.server",
+      "sha256": "6d4171935181c2b64f357565afa62311573b6200d65e901a5c3b732e14d824c0",
+      "bytes": 12296
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/FiniteCartierIntersection.olean",
+      "sha256": "475d1a1429276421458d5dea1ef31ab99fb97b3448c324791a5c4878d3bed4b2",
+      "bytes": 118344
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "module": "RequestProject.PNSerreDuality.S3BDualColumnSign",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/source/RequestProject/PNSerreDuality/S3BDualColumnSign.lean",
+  "source_sha256": "26cc8ef5f9fb70225b8557d0a2676eb292ad68350c03403d92e77f9109f89fd8",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BDualColumnSign.olean",
+  "imports": [
+    {
+      "module": "Mathlib.Algebra.Ring.NegOnePow",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Ring/NegOnePow.olean",
+      "sha256": "db1a19b5708fcae8aba4efc7688b3386c8c07d8ff61ea83a7eb738f5bbb22c10"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Choose.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Data/Nat/Choose/Basic.olean",
+      "sha256": "82c028e330b45fc7a52e896566f3ecfe4a666aa76e2594982843b10a97ecf65b"
+    },
+    {
+      "module": "Mathlib.Tactic.Ring",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Ring.olean",
+      "sha256": "cd036a8987e01698b5d2e3ef07f2e59a61202e395395e5b73103819eaf537ece"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Unchanged necessary accepted Serre/finite-model dependency in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> RequestProject.SerreLambda.S3BSerreTwoTermComparison -> RequestProject.SerreLambda.S3BSerreFiniteModel -> RequestProject.SerreLambda.S3BSerreDualTotalComparison -> RequestProject.SerreLambda.S3BSerreLaurentColumns -> RequestProject.PNSerreDuality.S3BDualColumnSign",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BDualColumnSign.olean",
+    "RequestProject/PNSerreDuality/S3BDualColumnSign.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:22:30.275252+00:00",
+  "environment_sha256": "ef4c885b2fff82b3bfc3a17a05a3b0624a36677745daa0431f77d39f13ecf954",
+  "exit_code": 0,
+  "elapsed_seconds": 1.497,
+  "finished_utc": "2026-10-22T11:22:31.772146+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BDualColumnSign.olean.private",
+      "sha256": "e9fbaeafa7ffba1d913348268d96fab1fa622cdb154279f2e38cec99e478302c",
+      "bytes": 76952
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BDualColumnSign.olean.server",
+      "sha256": "336597cb66876c38189baf099a77f0527784fd7a66332c23dd22fdfa4e5a504d",
+      "bytes": 5424
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BDualColumnSign.olean",
+      "sha256": "362c337d39f3a569cb0d14ca26965673966f063d0563604ec5f5c9d92b24c8a2",
+      "bytes": 57608
+    }
+  ]
+}

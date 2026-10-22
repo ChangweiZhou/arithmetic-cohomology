@@ -1,0 +1,63 @@
+{
+  "module": "RequestProject.ClosedImmersion.FiniteLineBundleAtlas",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/source/RequestProject/ClosedImmersion/FiniteLineBundleAtlas.lean",
+  "source_sha256": "267b557ad390360bccf667960c777e1787d4d1b32062ec00c26223f64fb8ce56",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/FiniteLineBundleAtlas.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ClosedImmersion.LineBundleCoherence",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/LineBundleCoherence.olean",
+      "sha256": "69a93bed0964d3b179c02f2075006fe2860032bc24671e47391f3e3cdaa05c77"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineLocalization",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/AffineLocalization.olean",
+      "sha256": "a838bfc55dad0883cc74b8bbd993bb713ed7ffd5db89b309e5e43d86fe3978b7"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRHorizontalCanonicalRestrictionIntersection -> FaltingsRRHorizontalFixedWordRestrictionDegree -> FaltingsRRHorizontalPrimeRestrictionDegree -> FaltingsRRHorizontalSectionGreen -> FaltingsRRHorizontalSectionDeterminant -> FaltingsRRHorizontalSectionCokernel -> RequestProject.DRR.Divisor.NormLineTensor -> RequestProject.ClosedImmersion.ProjectivePushforward -> RequestProject.ClosedImmersion.FiniteLineBundleAtlas",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "7259d7bd12e2201a01e501d2f1d33061212e0920b7b7a16453fbba20fa30fa4d",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/FiniteLineBundleAtlas.olean",
+    "RequestProject/ClosedImmersion/FiniteLineBundleAtlas.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T13:12:07.078645+00:00",
+  "environment_sha256": "1e9d107e2fe795e0d03c2e87fa773568211b59b635c51da5e5ffc1d4150a8d4b",
+  "exit_code": 0,
+  "elapsed_seconds": 2.338,
+  "finished_utc": "2026-10-22T13:12:09.417292+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/FiniteLineBundleAtlas.olean.private",
+      "sha256": "c2406f6dc11d4208dcafbe1170e6b5880b0ae78020e3ddb1a221563beded6208",
+      "bytes": 49240
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/FiniteLineBundleAtlas.olean.server",
+      "sha256": "9705f329b322f150776986bed613278ad5f711f35159d2039782616e8491ead8",
+      "bytes": 3240
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/FiniteLineBundleAtlas.olean",
+      "sha256": "f7c43baea4c0580132f26cf33c7466044896b71c778075949968bc8265a487c0",
+      "bytes": 46632
+    }
+  ]
+}

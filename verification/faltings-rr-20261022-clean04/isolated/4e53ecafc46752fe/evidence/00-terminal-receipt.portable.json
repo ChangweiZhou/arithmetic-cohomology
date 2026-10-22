@@ -1,0 +1,63 @@
+{
+  "module": "RequestProject.Arith.TwoTermCone",
+  "source": "<temporary-check>/faltings-twotermcone-importonly01-uncompiled-20261022/source/RequestProject/Arith/TwoTermCone.lean",
+  "source_sha256": "4e53ecafc46752fea5752759055c2aa5b3b21805450ad4c9bb97973ace1cdbd9",
+  "source_root": "<temporary-check>/faltings-twotermcone-importonly01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/TwoTermCone.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Arith.RealChar",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/RealChar.olean",
+      "sha256": "cda30b31df25f4e874aae70d594860659bde4b8a68e52f6d084a618a993888b1"
+    },
+    {
+      "module": "Mathlib.RingTheory.Flat.TorsionFree",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Flat/TorsionFree.olean",
+      "sha256": "0d83d199318e243b4e10307cba0b0392f8e8283a2881ee6947ba2c96be51d3d7"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Only restore omitted Mathlib torsion/flatness import in existing unchanged cone declaration bodies. Actual RR determinant transport dependency.",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/TwoTermCone.olean",
+    "RequestProject/Arith/TwoTermCone.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T14:38:59.239520+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 17.088,
+  "finished_utc": "2026-10-22T14:39:16.327345+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/TwoTermCone.olean.private",
+      "sha256": "f6a930667d58320f6b2f1c9a52d4d76b689e0dcfa0c582a666c1658c77c95e0c",
+      "bytes": 1096504
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/TwoTermCone.olean.server",
+      "sha256": "f2e565556c2943b939d0cad8740cc7e4d0954c144c20366f9ef5a80c8d080b66",
+      "bytes": 17000
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/TwoTermCone.olean",
+      "sha256": "49a078bbff006f1a3c3a0485c94d6b054c5d53d693658f4c465bda6cbc7fe673",
+      "bytes": 317768
+    }
+  ]
+}

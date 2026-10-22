@@ -1,0 +1,17 @@
+--- compiled-original/FaltingsRRActualRestrictionNormLineReadback.lean
++++ comment-cleaned/FaltingsRRActualRestrictionNormLineReadback.lean
+@@ -1,12 +1,12 @@
+ import FaltingsRRActualSignedDivisorLines
+ import RequestProject.Faltings.OriginalSupportedNormLineHaarFinite
+ 
+-/-! SOURCE-ONLY literal finite restriction readback. This file only applies
++/-! literal finite restriction readback. This file only applies
+ the existing numerator/unit-denominator producer to the already constructed
+ same arithmetic divisor and horizontal closure. It does not construct a
+ metric, change a pairing, or assert the final restriction/intersection rule.
+ The self case is the same theorem with D = finitePrime ... p.
+-No compiler has been run for this consumer. -/
++-/
+ noncomputable section
+ set_option autoImplicit false
+ open AlgebraicGeometry CategoryTheory NumberField Module MeasureTheory

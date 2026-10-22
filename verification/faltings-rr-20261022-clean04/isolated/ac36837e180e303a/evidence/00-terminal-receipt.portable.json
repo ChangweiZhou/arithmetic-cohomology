@@ -1,0 +1,63 @@
+{
+  "module": "RequestProject.DRR.ComplexComparison.BaseChange",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/DRR/ComplexComparison/BaseChange.lean",
+  "source_sha256": "ac36837e180e303a7cca727fbf6618c4ce57c5d77dda241f10cc54c00ce88554",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/BaseChange.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.IntegralDeterminantComposition",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDeterminantComposition.olean",
+      "sha256": "d09e01261af1bc488a212340e0f17363e22cacada55c44c7eebbf780d2f8d907"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean",
+      "sha256": "db46c6ddf5e39cafb6c09c224c08bd8ad9734f2d902beb461df8f8298d57aee2"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRHorizontalCanonicalRestrictionIntersection -> FaltingsRRHorizontalAdjunctionProductFormula -> FaltingsRRActualCanonicalResidueDeterminant -> FaltingsRRActualAdjunctionComplexScalar -> FaltingsRRActualAdjunctionUnitPoint -> FaltingsRRActualArithmeticQuotientPoint -> FaltingsRRActualCompatibleQuotientCoordinate -> RequestProject.DRR.InsertionMaps.BaseChange -> RequestProject.DRR.ComplexComparison.BaseChange",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/BaseChange.olean",
+    "RequestProject/DRR/ComplexComparison/BaseChange.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:33:48.574100+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 8.893,
+  "finished_utc": "2026-10-22T15:33:57.467726+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/BaseChange.olean.private",
+      "sha256": "0af3e8025ba18848fbf19b71ecae0df1ac5d0eadbd565ebe940c131451b04e7e",
+      "bytes": 265248
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/BaseChange.olean.server",
+      "sha256": "d247bac259a4dd8f4d3ba3085a5d63a156cb9adf4a61a14724fd4ecbdf7b5b52",
+      "bytes": 6824
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/BaseChange.olean",
+      "sha256": "fd0ae6267ad8588875a093ea0cc65e8c21b9d7cda934fd92db66150411f59f43",
+      "bytes": 287776
+    }
+  ]
+}

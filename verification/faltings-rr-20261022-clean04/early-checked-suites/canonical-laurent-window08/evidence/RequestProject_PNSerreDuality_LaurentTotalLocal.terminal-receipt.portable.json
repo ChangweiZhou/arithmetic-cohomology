@@ -1,0 +1,53 @@
+{
+  "module": "RequestProject.PNSerreDuality.LaurentTotalLocal",
+  "source": "<temporary-check>/faltings-canonical-laurent-window08-20261022/source/RequestProject/PNSerreDuality/LaurentTotalLocal.lean",
+  "source_sha256": "4efa6514570cf44912d1fcfe2a243a5b076ec45011bc146ccb6272110a5941a4",
+  "manifest_sha256": "5955b573ddf870b3327824e9647ad10d2c4a03ae8bdd5017dd18c099fda67027",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "177",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "-o",
+    "<temporary-check>/faltings-canonical-laurent-window08-20261022/build/RequestProject/PNSerreDuality/LaurentTotalLocal.olean",
+    "RequestProject/PNSerreDuality/LaurentTotalLocal.lean"
+  ],
+  "exit_code": 0,
+  "accepted": true,
+  "elapsed_seconds": 5.468,
+  "memory_available_before_bytes": 8044924928,
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-canonical-laurent-window08-20261022/build/RequestProject/PNSerreDuality/LaurentTotalLocal.ir",
+      "bytes": 968,
+      "sha256": "daf483e766672327dfb0f2dfcbdc022a8fe010d6a68574dcfe59a6ab794c6bba"
+    },
+    {
+      "path": "<temporary-check>/faltings-canonical-laurent-window08-20261022/build/RequestProject/PNSerreDuality/LaurentTotalLocal.olean",
+      "bytes": 147512,
+      "sha256": "e8fbb9f69285d170ea0318d58061268a2726f2e23fcc44769d6ac7f5234ed2b0"
+    },
+    {
+      "path": "<temporary-check>/faltings-canonical-laurent-window08-20261022/build/RequestProject/PNSerreDuality/LaurentTotalLocal.olean.private",
+      "bytes": 505096,
+      "sha256": "065b9ae8805f85a464bda31f70274e625f94e67d3d8827b3ed4a7dfb642ba0bc"
+    },
+    {
+      "path": "<temporary-check>/faltings-canonical-laurent-window08-20261022/build/RequestProject/PNSerreDuality/LaurentTotalLocal.olean.server",
+      "bytes": 6496,
+      "sha256": "5c429315750c1fc987235fcd5c53349bc44a803b1469022141e88ee689f14268"
+    }
+  ],
+  "log": "<temporary-check>/faltings-canonical-laurent-window08-20261022/logs/window01/0_RequestProject_PNSerreDuality_LaurentTotalLocal.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "temporary_bytes_before": 1011712,
+  "temporary_bytes_after": 1683456,
+  "stopped_for_cap": false,
+  "finished_utc": "2026-10-22T00:56:30.265866+00:00"
+}

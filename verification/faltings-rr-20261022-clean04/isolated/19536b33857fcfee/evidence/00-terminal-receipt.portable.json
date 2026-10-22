@@ -1,0 +1,63 @@
+{
+  "module": "RequestProject.Faltings.RRVariation",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Faltings/RRVariation.lean",
+  "source_sha256": "19536b33857fcfee9947319805951dd6943e5dd4a9b8d64a5a7b003059c88a4e",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/RRVariation.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.SharedGraph",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/SharedGraph.olean",
+      "sha256": "ee3cc39888b46653c7af54d9895d5454fc735176b3b5e762be452a0938430b60"
+    },
+    {
+      "module": "Mathlib.Tactic.Abel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Abel.olean",
+      "sha256": "0b336b71356f528ec19cb36e9167a73df8e5a1f214891d45a79316bfb1b721d7"
+    },
+    {
+      "module": "Mathlib.Tactic.Linarith",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Linarith.olean",
+      "sha256": "a2a3d8d40cd9cf77f8f5fc2a61879c91569862d267ac7916fd837517c93bebb6"
+    },
+    {
+      "module": "Mathlib.Tactic.Ring",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Ring.olean",
+      "sha256": "cd036a8987e01698b5d2e3ef07f2e59a61202e395395e5b73103819eaf537ece"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> RequestProject.Faltings.RRVariation",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/RRVariation.olean",
+    "RequestProject/Faltings/RRVariation.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T16:15:37.368140+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.844,
+  "finished_utc": "2026-10-22T16:15:40.212137+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/RRVariation.olean",
+      "sha256": "1fd74f6a1c2a3e6de292f286bc6bd0c3a66a65e2eab6fa592ac2d3ec4a98aa7c",
+      "bytes": 291704
+    }
+  ]
+}

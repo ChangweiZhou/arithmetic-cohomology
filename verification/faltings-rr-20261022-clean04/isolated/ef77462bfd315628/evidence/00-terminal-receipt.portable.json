@@ -1,0 +1,58 @@
+{
+  "module": "RequestProject.ClosedImmersion.ChartCompatibility",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/source/RequestProject/ClosedImmersion/ChartCompatibility.lean",
+  "source_sha256": "ef77462bfd31562842eb467be54d1ddc5a414b77328c4d27083d10e7d4f98662",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ChartCompatibility.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ClosedImmersion.OpenRestriction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/OpenRestriction.olean",
+      "sha256": "3fdbbda3832eeddb1051ae434e7132dde94d76bb60a62e342815e869bedc7e95"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRHorizontalCanonicalRestrictionIntersection -> FaltingsRRHorizontalFixedWordRestrictionDegree -> FaltingsRRHorizontalPrimeRestrictionDegree -> FaltingsRRHorizontalSectionGreen -> FaltingsRRHorizontalSectionDeterminant -> FaltingsRRHorizontalSectionCokernel -> RequestProject.DRR.Divisor.NormLineTensor -> RequestProject.ClosedImmersion.ProjectivePushforward -> RequestProject.ClosedImmersion.GlobalCoherence -> RequestProject.ClosedImmersion.ChartCompatibility",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "7259d7bd12e2201a01e501d2f1d33061212e0920b7b7a16453fbba20fa30fa4d",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ChartCompatibility.olean",
+    "RequestProject/ClosedImmersion/ChartCompatibility.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T13:11:57.094646+00:00",
+  "environment_sha256": "1e9d107e2fe795e0d03c2e87fa773568211b59b635c51da5e5ffc1d4150a8d4b",
+  "exit_code": 0,
+  "elapsed_seconds": 2.625,
+  "finished_utc": "2026-10-22T13:11:59.719721+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ChartCompatibility.olean.private",
+      "sha256": "c40c9b5d3c26f8224d27f25f49fa45e8c5e905d0a667f7e913f588ac63bb4309",
+      "bytes": 9904
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ChartCompatibility.olean.server",
+      "sha256": "efe4c5fa72fc64baf9d8f36c1649bf8786e32636cbe8e718ba36c481dbbaf290",
+      "bytes": 3832
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ChartCompatibility.olean",
+      "sha256": "fb4b431799124bfdfb513a024ee58d3a3a1ca65672a86af52a332a1a17573cc6",
+      "bytes": 71176
+    }
+  ]
+}

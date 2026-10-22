@@ -1,0 +1,68 @@
+{
+  "module": "RequestProject.PNSerreDuality.CechCohomology",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/source/RequestProject/PNSerreDuality/CechCohomology.lean",
+  "source_sha256": "8b3cf50dceaa338f0f7d7b83ffc3637e721bdf5ef29ea99db99cf36b025b491a",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CechCohomology.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.SheafCechComplex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SheafCechComplex.olean",
+      "sha256": "02a3b86e685e3ced3fc0a5dbd1902b25673cffa72bd0c1bf19f2368504ce8e7a"
+    },
+    {
+      "module": "RequestProject.PNCohomology.CechResolution",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CechResolution.olean",
+      "sha256": "6401e398db29936e6811a2be115362ba2aed921855f8dbaa4e74ab27ce403cee"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Isomorphisms",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/Isomorphisms.olean",
+      "sha256": "3f158df1d6fb48e49e14abcca7f60362e3c1ca7defcf4c194408fba0715be2fe"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> RequestProject.SerreLambda.S3BSerreTwoTermComparison -> RequestProject.SerreLambda.TwoTermCochainExtraction -> RequestProject.SerreLambda.TwoTermCochainMaps -> RequestProject.SerreLambda.FullCechTruncation -> RequestProject.SerreLambda.FullCechCohomology -> RequestProject.PNSerreDuality.CechCohomology",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "35e26192b5046d8589d05ece04d370743cf39d1278d5201606b9dbbf0b1d518b",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CechCohomology.olean",
+    "RequestProject/PNSerreDuality/CechCohomology.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:32:35.573761+00:00",
+  "environment_sha256": "ef4c885b2fff82b3bfc3a17a05a3b0624a36677745daa0431f77d39f13ecf954",
+  "exit_code": 0,
+  "elapsed_seconds": 11.499,
+  "finished_utc": "2026-10-22T11:32:47.072937+00:00",
+  "log_sha256": "5f93b9a9b35e6a89c95bf8262314cfc65f28f39a7cd7c03a3e13abc6b5e6a8c2",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CechCohomology.olean.private",
+      "sha256": "d06080a26ca1d80b4fc1dc527c359cd3153fe603a6c20082c36d89a8aea8f521",
+      "bytes": 148320
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CechCohomology.olean.server",
+      "sha256": "824a29a629fba97875a885141ac35c70771a6fdc45f2fba803234934454150cc",
+      "bytes": 6232
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CechCohomology.olean",
+      "sha256": "e0f762c7f1f78dee534a5a4f3da20e34dccb2977b3e89c1bce4575d1fe25b770",
+      "bytes": 329736
+    }
+  ]
+}

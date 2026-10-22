@@ -1,0 +1,63 @@
+{
+  "module": "RequestProject.PNCohomology.LESFiniteness",
+  "source": "<temporary-check>/faltings-lesfiniteness-compatibility01-20261022/source/RequestProject/PNCohomology/LESFiniteness.lean",
+  "source_sha256": "9740d61f7a3d2dfc7f88039935b111d420ae5b97c2be7f13d76e1830291c14e8",
+  "source_root": "<temporary-check>/faltings-lesfiniteness-compatibility01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/LESFiniteness.olean",
+  "imports": [
+    {
+      "module": "RequestProject.BaseLinear.SheafAction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/SheafAction.olean",
+      "sha256": "f3b55e128b34fc3646ca88cb27bd755b899fbd5f93c695c1866a54de5d7926fe"
+    },
+    {
+      "module": "RequestProject.PNCohomology.LESFinitenessCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/LESFinitenessCore.olean",
+      "sha256": "07ec17f40527299655d1dc724b41b7ec457315ea152b3401d1012bf6c72f38b8"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Unchanged necessary accepted Serre/finite-model dependency in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> RequestProject.SerreLambda.S3BSerreTwoTermComparison -> RequestProject.SerreLambda.S3BSerreFiniteModel -> RequestProject.SerreLambda.S3BSerreDualTotalComparison -> RequestProject.SerreLambda.S3BSerreLaurentColumns -> RequestProject.PNSerreDuality.TwistSumCechLaurentEquiv -> RequestProject.PNCohomology.TwistResolution -> RequestProject.PNCohomology.LESFiniteness",
+  "predecessor_source_sha256": "960bdfc2911eae709885d064d622a5725d094d9aca0f3f0696439f59dace7fbc",
+  "compatibility_provenance": "<temporary-check>/faltings-lesfiniteness-compatibility01-20261022/PROVENANCE.json",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/LESFiniteness.olean",
+    "RequestProject/PNCohomology/LESFiniteness.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:29:44.513840+00:00",
+  "environment_sha256": "ef4c885b2fff82b3bfc3a17a05a3b0624a36677745daa0431f77d39f13ecf954",
+  "exit_code": 0,
+  "elapsed_seconds": 13.683,
+  "finished_utc": "2026-10-22T11:29:58.197290+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/LESFiniteness.olean.private",
+      "sha256": "55ccd977fecf1059c5d5466592d0ee5d31be6310efe859bdcfa15ac5ccd348a9",
+      "bytes": 193232
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/LESFiniteness.olean.server",
+      "sha256": "132e36832671d15699b7e697ea991d25e8229e41aa267071476920f048599dc4",
+      "bytes": 5904
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/LESFiniteness.olean",
+      "sha256": "080f0d6b15471d863b52734dfe106e9631f84711edda16b7cba3747d8bfc64d5",
+      "bytes": 197184
+    }
+  ]
+}

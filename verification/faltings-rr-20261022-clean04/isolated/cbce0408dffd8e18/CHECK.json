@@ -1,0 +1,153 @@
+{
+  "schema": "faltings-comment-only-successor-with-exact-original-evidence-v1",
+  "module": "RequestProject.Parshin.Multipoint",
+  "primary_source_path": "verification/faltings-rr-20261022-clean04/isolated/cbce0408dffd8e18/RequestProject/Parshin/Multipoint.lean",
+  "primary_source_sha256": "cbce0408dffd8e18279027fcd86a5262e60dfe057f40c83d887d6376595d8b59",
+  "primary_source_bytes": 6637,
+  "source_bytes_unchanged": true,
+  "historical_comments_preserved": true,
+  "historical_comments_rule": "Only obsolete compilation/status phrases were deleted with explicit user authorization. All mathematical-scope comments remain. Compiled original bytes are retained locally and reconstructible from the published successor plus the reverse exact diff when changed.",
+  "acceptance_scope": "current_checked_source_owner",
+  "work_kind": "unchanged_original_dependency_source",
+  "baseline_source_exactly_identical": true,
+  "acceptance_is_not_inferred_from_filename": true,
+  "receipt_role_rule": "The included receipts are terminal executions, not pre-execution plans. Referenced job/selection/repair manifests are provenance inputs, not success receipts. No pre-execution status is used as acceptance.",
+  "validation": "The terminal receipts certify the exact compiled-original SHA, not a changed published SHA. Where comment cleanup applies, the successor has not been compiled; exact non-comment lexical equivalence and a reversible comment-only diff are verified. Mathematical scope is unchanged.",
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_source_execution_receipt",
+      "receipt_id": "required122_multipoint",
+      "receipt_source_role": "primary_source",
+      "receipt_source_sha256": "cbce0408dffd8e18279027fcd86a5262e60dfe057f40c83d887d6376595d8b59",
+      "exit_code": 0,
+      "finished_utc": "2026-10-22T14:58:50.288852+00:00",
+      "elapsed_seconds": 3.788,
+      "receipt_path": "verification/faltings-rr-20261022-clean04/isolated/cbce0408dffd8e18/evidence/00-terminal-receipt.portable.json",
+      "raw_receipt_sha256": "5e2b760618c06cbd148440be7d0102dd7ef7acd7ab59337f6d7e0e94f0386577",
+      "published_portable_receipt_sha256": "cdcd2ad5461ea8e4ad7f9d2e8503985763d6caf38face030392f621d6d975999",
+      "compiler_log_path": "verification/faltings-rr-20261022-clean04/isolated/cbce0408dffd8e18/evidence/00-compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Public receipt/log/spec copies retain their historical internal-path-prefix normalization. The compiled original source was not transformed by that evidence-portability step. Any later published comment-only cleanup is described separately in comment_only_cleanup; changed successor bytes are not recompiled.",
+      "artifacts_recorded_not_uploaded": [
+        {
+          "sha256": "a7c3bd1ca3db3003532b82e9c315375da8a4056a6340164fde167a1c71a27215",
+          "bytes": 542696,
+          "current_artifact_matches": true
+        },
+        {
+          "sha256": "4ea368cbc4d7be92a33e0466532c3d1e4c10624c60f7df05261d3dd28bb94d0d",
+          "bytes": 8928,
+          "current_artifact_matches": true
+        },
+        {
+          "sha256": "9289876e81481c8bcf3d78f393f7fc291120f6edbe6ee0278c22d31d69d6f52c",
+          "bytes": 85680,
+          "current_artifact_matches": true
+        }
+      ],
+      "import_artifact_bindings": [
+        {
+          "module": "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+          "sha256": "e459fad64f7b093f50555c18c903d00d01932d621ad92f2dcf70d4be05e18da6"
+        },
+        {
+          "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+          "sha256": "facaba61dec62c8a8f57fd840a2812b61d3d1b24c15498ac4f06877cb5fcd62b"
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+          "sha256": "0cb564cb1bd2c1a2125aa0160f58c3e77cfc29aa33202f0cf70c46c56ce26b73"
+        },
+        {
+          "module": "Mathlib.Tactic.Linarith",
+          "sha256": "a2a3d8d40cd9cf77f8f5fc2a61879c91569862d267ac7916fd837517c93bebb6"
+        },
+        {
+          "module": "Mathlib.Tactic.FieldSimp",
+          "sha256": "a2e43c32b0c692da0a57bcad1b31d6a9178c653f9b1bca050fe7d7724c8fda29"
+        },
+        {
+          "module": "Mathlib.Tactic.Ring",
+          "sha256": "cd036a8987e01698b5d2e3ef07f2e59a61202e395395e5b73103819eaf537ece"
+        },
+        {
+          "module": "Mathlib.Tactic.NormNum",
+          "sha256": "7ff7921f6ce86b04c370d6db897372ffa08b85fb83641526caa2bc08f719bf0a"
+        },
+        {
+          "module": "Mathlib.Data.Fintype.BigOperators",
+          "sha256": "3c2397aa185ef0ed1ecab02378f82dfa143e748545aff4724139a0936439b6b4"
+        },
+        {
+          "module": "Lean.Elab.Tactic.Omega",
+          "sha256": "43395343a4285781fdc7e838ed07ca3f02d2d96da43c320d5d7acf05951b7a28"
+        }
+      ],
+      "compiled_original_source_sha256": "cbce0408dffd8e18279027fcd86a5262e60dfe057f40c83d887d6376595d8b59",
+      "compiled_original_source_matches_receipt": true,
+      "published_successor_source_path": "verification/faltings-rr-20261022-clean04/isolated/cbce0408dffd8e18/RequestProject/Parshin/Multipoint.lean",
+      "published_successor_source_sha256": "cbce0408dffd8e18279027fcd86a5262e60dfe057f40c83d887d6376595d8b59",
+      "published_successor_source_matches_receipt": true,
+      "receipt_scope_rule": "Exit-zero acceptance belongs to compiled_original_source_sha256. A comment-cleaned successor is not falsely presented as that exact compiled hash."
+    }
+  ],
+  "separate_named_audit_sources": [],
+  "named_audit_scope": "Whole-source exit-zero only; no separate named-axiom audit claimed.",
+  "embedded_named_audit_output": [],
+  "scope_reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> RequestProject.Faltings.RRVariation -> RequestProject.Faltings.SharedGraph -> RequestProject.Parshin.Envelope.GraphEnergy -> RequestProject.Parshin.Skeleton -> RequestProject.Parshin.Multipoint",
+  "source_selection_snapshot_sha256": "c53631e675976502f9c70f4e1bacfef53eb0a0c7100615eb0e7ee7ee2f970d20",
+  "not_claimed": [
+    "joint build of all isolated snapshots",
+    "full horizontal geometric increment",
+    "full vertical geometric increment",
+    "full infinite-place geometric increment",
+    "actualFaltingsRiemannRoch kernel acceptance",
+    "all new source snapshots constitute new mathematics"
+  ],
+  "overall_target_field_rule": "A receipt target naming actualFaltingsRiemannRoch denotes the intended overall project target, not successful execution of that endpoint.",
+  "source_owner_provenance": {
+    "remote_revision": "46edd4e1cc090e499490ccea58a2140fd0f19860",
+    "remote_path": "RequestProject/Parshin/Multipoint.lean",
+    "remote_git_blob_sha1": "37b2b20d23dfbf6dcd95beb033e26f41c0348bdc",
+    "local_git_blob_sha1": "37b2b20d23dfbf6dcd95beb033e26f41c0348bdc",
+    "kind": "EXACT_REMOTE_BLOB",
+    "candidate_source": "EXACT_FETCH_MANIFEST"
+  },
+  "source_owner_selection_manifest_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "source_owner_selection_role": "Pre-execution source selection/provenance only, not acceptance. Acceptance comes only from terminal receipt(s) above.",
+  "baseline_identity_evidence": "Exact source bytes reproduce recorded Git blob at base commit46edd4e; new evidence is the whole-source check, not new mathematics.",
+  "compiled_original_source_sha256": "cbce0408dffd8e18279027fcd86a5262e60dfe057f40c83d887d6376595d8b59",
+  "mathematical_scope_comments_preserved": true,
+  "published_source_compilation_status": "EXACT_COMPILED_SOURCE_BYTES_UNCHANGED",
+  "comment_only_cleanup": {
+    "compiled_original_source_sha256": "cbce0408dffd8e18279027fcd86a5262e60dfe057f40c83d887d6376595d8b59",
+    "published_source_sha256": "cbce0408dffd8e18279027fcd86a5262e60dfe057f40c83d887d6376595d8b59",
+    "compiled_original_source_bytes": 6637,
+    "published_source_bytes": 6637,
+    "comment_status_cleanup_applied": false,
+    "published_source_was_itself_compiled": true,
+    "proof_code_or_theorem_tokens_changed": false,
+    "obsolete_status_comment_passages_removed": 0,
+    "diff_path": null,
+    "diff_sha256": null,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "method": "Lean-aware nested block/line comment partition with strings, character literals, raw strings and quoted identifiers protected. The full non-comment segment list and comment-replaced code byte stream are identical; therefore every non-comment Lean token and its whitespace context is identical. This is a lexical certificate, not a compiler run.",
+      "compiled_original_code_stream_sha256": "04b4aef1f962f7c5b37827259c8c92c851ef66f1ea35a617a629e78c283e9eeb",
+      "published_code_stream_sha256": "04b4aef1f962f7c5b37827259c8c92c851ef66f1ea35a617a629e78c283e9eeb",
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "comment_count_before": 13,
+      "comment_count_after": 13
+    },
+    "removed_statuses_only": true,
+    "mathematical_scope_comments_preserved": true,
+    "changes": [],
+    "compiled_original_preserved_locally": true,
+    "exact_compiled_original_reconstructible_by_reversing_diff": false
+  },
+  "original_frozen_check_sha256": "6ffbbe61c7718b5a540cff281812cf328e859b15b5ad0af1910c9121fee45fa5",
+  "no_new_compiler_run_performed": true
+}

@@ -1,0 +1,54 @@
+{
+  "module": "FaltingsRRActualCompatiblePointContraction",
+  "source": "<temporary-check>/faltings-compatible-point-contraction-repair01-20261022/source/FaltingsRRActualCompatiblePointContraction.lean",
+  "source_sha256": "5d57dd95b6b958d6b6b8ab8db5717e17da0c0df0e0c853a6372a1d22014acae2",
+  "source_root": "<temporary-check>/faltings-compatible-point-contraction-repair01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatiblePointContraction.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleExtensionCohomology",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionCohomology.olean",
+      "sha256": "6a26dd8035f51e2722a789f1c7d4a4b83cb8b4eaf21dcaa59324b78c4e5db630"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorFiveTermNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/ComplexPointInsertion/ExteriorFiveTermNaturality.olean",
+      "sha256": "3f08d0e0f817fa163a1bbd81d959adfeafb550c60c85886569384ab7fa5f8bbb"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Original point contraction transport: existing dualMap_apply and topCoordinate_topDetVector evaluate actual coordinate; no data/map change.",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "7259d7bd12e2201a01e501d2f1d33061212e0920b7b7a16453fbba20fa30fa4d",
+  "predecessor_source_sha256": "737018ead9a83f47849528209c4ca4ce6c16b1aa2217a9265d151556d32f4f37",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatiblePointContraction.olean",
+    "FaltingsRRActualCompatiblePointContraction.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T14:06:10.472527+00:00",
+  "environment_sha256": "1e9d107e2fe795e0d03c2e87fa773568211b59b635c51da5e5ffc1d4150a8d4b",
+  "exit_code": 0,
+  "elapsed_seconds": 5.218,
+  "finished_utc": "2026-10-22T14:06:15.690572+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatiblePointContraction.olean",
+      "sha256": "150cc5a987f61dd79d1dea768d801f61f741ff395cbbacadb64a589631e02c3c",
+      "bytes": 387360
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "module": "RequestProject.DRR.SteinitzDual",
+  "source": "<temporary-check>/faltings-integraldualdeterminant-owner-import02-uncompiled-20261022/source/RequestProject/DRR/SteinitzDual.lean",
+  "source_root": "<temporary-check>/faltings-integraldualdeterminant-owner-import02-uncompiled-20261022/source",
+  "source_sha256": "ef253e0c9067ef7b913c4ad970a77a5a842cab74c31f85b3e248cf3c9022b56c",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/SteinitzDual.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Duality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Duality.olean",
+      "sha256": "ffd9f2d321a78ba8641901dca47155ee4b1909f382bfbd34a448e9c846ad9797"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Exact existing original dual determinant owner closure restored from immutable selected source; accepted Chart reused, no new duality or determinant proof.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/SteinitzDual.olean",
+    "RequestProject/DRR/SteinitzDual.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:17:45.311030+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.622,
+  "finished_utc": "2026-10-22T15:17:47.933583+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/SteinitzDual.olean.private",
+      "sha256": "f2654f5f00d66029c5a27724a57d1fe277afa4f800e77a550a7eb740e8a9ca9a",
+      "bytes": 170840
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/SteinitzDual.olean.server",
+      "sha256": "77038a59806a86752996bf651e7a69009eb94ecee465e335414468454c9b7788",
+      "bytes": 3504
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/SteinitzDual.olean",
+      "sha256": "9cf1bee4738523ed41881da9fcee40fdc42c9896a7543a9539de6152b17f63cb",
+      "bytes": 117400
+    }
+  ]
+}

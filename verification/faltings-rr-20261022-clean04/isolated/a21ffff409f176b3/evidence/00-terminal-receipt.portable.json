@@ -1,0 +1,55 @@
+{
+  "module": "FaltingsRRActualVerticalSelfRestrictionDegree",
+  "source": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-repairs/vertical-self-import01/FaltingsRRActualVerticalSelfRestrictionDegree.lean",
+  "source_sha256": "a21ffff409f176b38cb6409b408706ae31e111b8e48442a8c5bad7a41028a2f4",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-repairs/vertical-self-import01",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualVerticalSelfRestrictionDegree.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualNativeDivisorDegree",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualNativeDivisorDegree.olean",
+      "sha256": "800153f43475ead0abd517039a2c9cdacea3b16ccd9fa493e29a834068e8ac6f"
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Norm.AbsNorm",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Ideal/Norm/AbsNorm.olean",
+      "sha256": "eaf8ecf476f3939881b400bbcf8590f10791ea81d08966bf5699f08cdb8aede8"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> FaltingsRRActualIntersection -> FaltingsRRActualVerticalSelfRestrictionDegree",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "3b0c8203ae461c3a01bdb987bf5cae169089e97b7f80a07bcaa56c84a567142c",
+  "predecessor_source_sha256": "3a3f16ba130936c2811b5ed5059255d2a796ef471a7b1ebeca3f6700daac4693",
+  "compatibility": "Only adds exact defining AbsNorm import; every declaration byte unchanged",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualVerticalSelfRestrictionDegree.olean",
+    "FaltingsRRActualVerticalSelfRestrictionDegree.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:50:13.797838+00:00",
+  "environment_sha256": "4df654f4c42b1663a55cf639ae033bcac9e92a9af6e0dd7acf1402cf1391791e",
+  "exit_code": 0,
+  "elapsed_seconds": 3.208,
+  "finished_utc": "2026-10-22T11:50:17.005619+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualVerticalSelfRestrictionDegree.olean",
+      "sha256": "3a4bd1c44240a7147929d05a16275a39b2920c8dafbbedf0d851404323fcd842",
+      "bytes": 143392
+    }
+  ]
+}

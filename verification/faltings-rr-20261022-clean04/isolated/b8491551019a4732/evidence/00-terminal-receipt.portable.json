@@ -1,0 +1,62 @@
+{
+  "module": "RequestProject.SerreLambda.FullCechCohomology",
+  "source": "<temporary-check>/faltings-cech-map-chain-owner-compat01-uncompiled-20261022/source/RequestProject/SerreLambda/FullCechCohomology.lean",
+  "source_sha256": "b8491551019a47320befab5ee83c51579a6945a4a0c80f3e176bc2a9238ddd84",
+  "source_root": "<temporary-check>/faltings-cech-map-chain-owner-compat01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FullCechCohomology.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.CechCohomology",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CechCohomology.olean",
+      "sha256": "b903dbd2fe9508aa8b0f67b7f01831e22f044b0b9910ed54ac2aeb163dbd44f7"
+    },
+    {
+      "module": "FaltingsRRFullCechCohomologyCompatibility",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRFullCechCohomologyCompatibility.olean",
+      "sha256": "67f609a95d98168a2462879022f8a107352832d0cb8311d3e04be7d7f0cf4080"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Fixed final-theorem CommonCech owner cut, byte-identical declaration ownership only",
+  "repair_manifest": "<temporary-check>/faltings-cech-map-chain-owner-compat01-uncompiled-20261022/IMMEDIATE_OWNER_CUT_MANIFEST.json",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FullCechCohomology.olean",
+    "RequestProject/SerreLambda/FullCechCohomology.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T12:36:22.065540+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 2.313,
+  "finished_utc": "2026-10-22T12:36:24.379168+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FullCechCohomology.olean.private",
+      "sha256": "59e343c3b89046d80e3ecce84e09db38d6979349b70d70835cab884fa363bb02",
+      "bytes": 96
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FullCechCohomology.olean.server",
+      "sha256": "91916890c8eab9f832a99e8f4d478d0f0111a99ef194fbf8abddbb2018411a2b",
+      "bytes": 2824
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FullCechCohomology.olean",
+      "sha256": "323d894cb1edc5c330a5cf68e08befe4ce17788ec490e2c6f8a81cbfa166367a",
+      "bytes": 39080
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "module": "FaltingsOriginalImageFieldRows",
+  "source": "<temporary-check>/faltings-original-image-field-rows-factor01-20261022/source/FaltingsOriginalImageFieldRows.lean",
+  "source_root": "<temporary-check>/faltings-original-image-field-rows-factor01-20261022/source",
+  "source_sha256": "fb7b770c1df29245c35cca8f8d3c575d35dbe4c5da3fe876b946044922a489e9",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalImageFieldRows.olean",
+  "imports": [
+    {
+      "module": "FaltingsOriginalImageGenericRows",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalImageGenericRows.olean",
+      "sha256": "740512bebe1c762411e5f2e71d687b21f12f4baef486c3427ded678f72bccf63"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalInsertionLastIntegralSplit",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/OriginalInsertionLastIntegralSplit.olean",
+      "sha256": "7c06515ed2d9312b33a83cc933176a9eb936126be2732686cedea66f98c613d7"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Exact source-complete original determinant image field rows, required by same final horizontal comparison: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRActualHorizontalIntegerHead -> FaltingsRRActualHorizontalFullInsertion -> FaltingsRRActualUnitInsertionAbsolute -> FaltingsRROriginalOrderedRetainedGenerator -> FaltingsRRActualOriginalImageGenerator -> FaltingsRRActualOriginalLastImageFrame -> FaltingsRRActualOriginalComplexImageFrames -> FaltingsRRActualOriginalFirstRowScalar -> FaltingsOriginalImageFieldRows",
+  "predecessor_source_sha256": "2e61284587e347fc071fdebe4cd0267e15c41d8bccadd999efdf27ff447b658e",
+  "repair_manifest": "<temporary-check>/faltings-original-image-field-rows-factor01-20261022/provenance.json",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalImageFieldRows.olean",
+    "FaltingsOriginalImageFieldRows.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:45:02.384421+00:00",
+  "environment_sha256": "4df654f4c42b1663a55cf639ae033bcac9e92a9af6e0dd7acf1402cf1391791e",
+  "exit_code": 0,
+  "elapsed_seconds": 35.839,
+  "finished_utc": "2026-10-22T11:45:38.223704+00:00",
+  "log_sha256": "492770a818aeccca84c3c68b05b635152b5b42bb2ce720269d20837065f3b319",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalImageFieldRows.olean",
+      "sha256": "b134ffcf4c381f902a091d4fe5e7de95c57baad7f721901e2e7dd1c9f726cdef",
+      "bytes": 471472
+    }
+  ]
+}

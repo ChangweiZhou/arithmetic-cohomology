@@ -1,0 +1,34 @@
+FaltingsOriginalProjectionSquareContinuation.lean:450:23: warning: This simp argument is unused:
+  LinearMap.comp_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵ ̵m̵a̵p̵_̵z̵e̵r̵o̵]̵[̲m̲a̲p̲_̲z̲e̲r̲o̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FaltingsOriginalProjectionSquareContinuation.lean:451:32: warning: This simp argument is unused:
+  LinearMap.comp_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵ ̵m̵a̵p̵_̵a̵d̵d̵,̵[̲m̲a̲p̲_̲a̲d̲d̲,̲ hx, hy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FaltingsOriginalProjectionSquareContinuation.lean:453:37: warning: This simp argument is unused:
+  LinearMap.baseChange_tmul
+
+Hint: Omit it from the simp argument list.
+  simp only [LinearMap.comp_apply,̵ ̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵b̵a̵s̵e̵C̵h̵a̵n̵g̵e̵_̵t̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalProjectionSquare_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalProjectionSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@arithmeticOriginalProjectionSquare : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : LocallyRankOne N),
+  PointPair.seqG (baseHom (complexFibreMap C σ))
+        (insertionSequence (arithmeticComplexSupportInclusion C σ E) (complexLine C σ N)) 0 ∘ₗ
+      ↑(«arithmeticPointH0» C σ N hN) =
+    ↑(arithmeticOriginalQuotientH0 C σ E N hN) ∘ₗ LinearMap.baseChange ℂ (originalImageRestriction C E N)

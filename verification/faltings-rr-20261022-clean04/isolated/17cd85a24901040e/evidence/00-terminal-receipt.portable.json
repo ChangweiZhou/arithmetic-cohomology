@@ -1,0 +1,68 @@
+{
+  "module": "RequestProject.Faltings.Calculus.AffineClosedPullbackKernel",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Faltings/Calculus/AffineClosedPullbackKernel.lean",
+  "source_sha256": "17cd85a24901040ed36593397512f86681f9bb6accf11f85a38c1a77c4433035",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/AffineClosedPullbackKernel.olean",
+  "imports": [
+    {
+      "module": "Mathlib.AlgebraicGeometry.Morphisms.Flat",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/Morphisms/Flat.olean",
+      "sha256": "0cfdb47eb7b17ac3a5a9ffd34f9d22c0917b00c5feaa503df8e28fbc7e364c19"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/Morphisms/ClosedImmersion.olean",
+      "sha256": "0a7076851f300a4d0cc9b3288c38b295cb42fa85924b89c95faeb55346c86077"
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Quotient.Operations",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Ideal/Quotient/Operations.olean",
+      "sha256": "ec57902d4edbd8322c9adc3d405c4d674d8ef6d65b45fe1bdca925b46c1cf8b8"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRVerticalQuadraticHead -> FaltingsRRVerticalRestrictionIntersection -> FaltingsRRVerticalPrimeSectionCycle -> FaltingsRRActualPositiveSectionZeroIdeal -> RequestProject.Faltings.Calculus.IdealSheafAffinePullbackKernel -> RequestProject.Faltings.Calculus.AffineClosedPullbackKernel",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/AffineClosedPullbackKernel.olean",
+    "RequestProject/Faltings/Calculus/AffineClosedPullbackKernel.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T14:58:50.351857+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.793,
+  "finished_utc": "2026-10-22T14:58:53.145181+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/AffineClosedPullbackKernel.olean.private",
+      "sha256": "ca7930acd243f04f8fdeec21a0f003f67bfde20ce9bab16ed28890464a865885",
+      "bytes": 123240
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/AffineClosedPullbackKernel.olean.server",
+      "sha256": "20bc180ffcc1886bf1800f2046d05c218b2dc2c7154d66b1cbd1df9641573079",
+      "bytes": 3896
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/AffineClosedPullbackKernel.olean",
+      "sha256": "b053bcaffaf4a526425dbbc34fb0b22adbf0878205c8eea22610938916facb5c",
+      "bytes": 72600
+    }
+  ]
+}

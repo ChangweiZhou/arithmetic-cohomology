@@ -1,0 +1,98 @@
+{
+  "module": "RequestProject.Parshin.Multipoint",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Parshin/Multipoint.lean",
+  "source_sha256": "cbce0408dffd8e18279027fcd86a5262e60dfe057f40c83d887d6376595d8b59",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Parshin/Multipoint.olean",
+  "imports": [
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Analysis/SpecialFunctions/Log/Basic.olean",
+      "sha256": "e459fad64f7b093f50555c18c903d00d01932d621ad92f2dcf70d4be05e18da6"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.olean",
+      "sha256": "facaba61dec62c8a8f57fd840a2812b61d3d1b24c15498ac4f06877cb5fcd62b"
+    },
+    {
+      "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.olean",
+      "sha256": "0cb564cb1bd2c1a2125aa0160f58c3e77cfc29aa33202f0cf70c46c56ce26b73"
+    },
+    {
+      "module": "Mathlib.Tactic.Linarith",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Linarith.olean",
+      "sha256": "a2a3d8d40cd9cf77f8f5fc2a61879c91569862d267ac7916fd837517c93bebb6"
+    },
+    {
+      "module": "Mathlib.Tactic.FieldSimp",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/FieldSimp.olean",
+      "sha256": "a2e43c32b0c692da0a57bcad1b31d6a9178c653f9b1bca050fe7d7724c8fda29"
+    },
+    {
+      "module": "Mathlib.Tactic.Ring",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Ring.olean",
+      "sha256": "cd036a8987e01698b5d2e3ef07f2e59a61202e395395e5b73103819eaf537ece"
+    },
+    {
+      "module": "Mathlib.Tactic.NormNum",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/NormNum.olean",
+      "sha256": "7ff7921f6ce86b04c370d6db897372ffa08b85fb83641526caa2bc08f719bf0a"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.BigOperators",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Data/Fintype/BigOperators.olean",
+      "sha256": "3c2397aa185ef0ed1ecab02378f82dfa143e748545aff4724139a0936439b6b4"
+    },
+    {
+      "module": "Lean.Elab.Tactic.Omega",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Lean/Elab/Tactic/Omega.olean",
+      "sha256": "43395343a4285781fdc7e838ed07ca3f02d2d96da43c320d5d7acf05951b7a28"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> RequestProject.Faltings.RRVariation -> RequestProject.Faltings.SharedGraph -> RequestProject.Parshin.Envelope.GraphEnergy -> RequestProject.Parshin.Skeleton -> RequestProject.Parshin.Multipoint",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Parshin/Multipoint.olean",
+    "RequestProject/Parshin/Multipoint.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T14:58:46.500433+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 3.788,
+  "finished_utc": "2026-10-22T14:58:50.288852+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Parshin/Multipoint.olean.private",
+      "sha256": "a7c3bd1ca3db3003532b82e9c315375da8a4056a6340164fde167a1c71a27215",
+      "bytes": 542696
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Parshin/Multipoint.olean.server",
+      "sha256": "4ea368cbc4d7be92a33e0466532c3d1e4c10624c60f7df05261d3dd28bb94d0d",
+      "bytes": 8928
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Parshin/Multipoint.olean",
+      "sha256": "9289876e81481c8bcf3d78f393f7fc291120f6edbe6ee0278c22d31d69d6f52c",
+      "bytes": 85680
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "module": "RequestProject.Faltings.Calculus.ArakelovLocalKernelReverse",
+  "source": "<temporary-check>/faltings-local-kernel-numberfield-scope02-20261022/source/RequestProject/Faltings/Calculus/ArakelovLocalKernelReverse.lean",
+  "source_sha256": "eeec7ec366fdca679eedb713ec6d1e2b8185d0bde7475d18f49a503337ab2589",
+  "source_root": "<temporary-check>/faltings-local-kernel-numberfield-scope02-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovLocalKernelReverse.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.Calculus.ArakelovPairingReverse",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovPairingReverse.olean",
+      "sha256": "9b9791134ae15945d7ef982c0ff31d5ab3a86c9746cc82c00bccfa4dca75cd03"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.FiniteCartierIntersection",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/FiniteCartierIntersection.olean",
+      "sha256": "475d1a1429276421458d5dea1ef31ab99fb97b3448c324791a5c4878d3bed4b2"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Original local kernel consumer, existing notation scope plus explicit Ne.symm application only.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovLocalKernelReverse.olean",
+    "RequestProject/Faltings/Calculus/ArakelovLocalKernelReverse.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T16:14:18.006824+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 3.269,
+  "finished_utc": "2026-10-22T16:14:21.275816+00:00",
+  "log_sha256": "d436ec6b2bd48d94795faff5a6ae2e5f8671362d2fada180d8d628cbecb0cb8b",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovLocalKernelReverse.olean",
+      "sha256": "cc007e54bcb46babdab862b7138b6a4e40bb540c4842f30935e78f20652c5784",
+      "bytes": 106912
+    }
+  ]
+}

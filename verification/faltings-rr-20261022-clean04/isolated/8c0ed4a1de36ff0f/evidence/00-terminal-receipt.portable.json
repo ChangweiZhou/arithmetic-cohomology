@@ -1,0 +1,61 @@
+{
+  "module": "RequestProject.SerreLambda.S3BSerreTruncationEvaluation",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/source/RequestProject/SerreLambda/S3BSerreTruncationEvaluation.lean",
+  "source_sha256": "8c0ed4a1de36ff0f8a52926f57edfd3e045ad531ca8afa5f8d168ccf51a6078c",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTruncationEvaluation.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreTruncationCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTruncationCore.olean",
+      "sha256": "7ac2d3f8ac09de76b1436a6a5c41875ab8fae6476f497d6487e5807d85d95094"
+    },
+    {
+      "module": "Mathlib.Algebra.Homology.Embedding.ExtendHomology",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/Embedding/ExtendHomology.olean",
+      "sha256": "06b519388692ec8e348fd3dd4e968deb4fc2f0cafb41d81133cbbc8c41e04826"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Unchanged necessary accepted Serre/finite-model dependency in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> RequestProject.SerreLambda.S3BSerreTwoTermComparison -> RequestProject.SerreLambda.S3BSerreFiniteModel -> RequestProject.SerreLambda.S3BSerreCechQuasiIso -> RequestProject.SerreLambda.S3BSerreTruncationAffine -> RequestProject.SerreLambda.S3BSerreTruncationEvaluation",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTruncationEvaluation.olean",
+    "RequestProject/SerreLambda/S3BSerreTruncationEvaluation.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:22:36.172782+00:00",
+  "environment_sha256": "ef4c885b2fff82b3bfc3a17a05a3b0624a36677745daa0431f77d39f13ecf954",
+  "exit_code": 0,
+  "elapsed_seconds": 2.578,
+  "finished_utc": "2026-10-22T11:22:38.750925+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTruncationEvaluation.olean.private",
+      "sha256": "7c8fe97eb6dc760b54a98848d1a4f994ac1cf48efab81f6d79319d64ac14afc0",
+      "bytes": 206808
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTruncationEvaluation.olean.server",
+      "sha256": "dbd0a266da8d4a9d441e5fa0e22e04e4ffbc860e4746ee6af80c0f31eaede729",
+      "bytes": 10328
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTruncationEvaluation.olean",
+      "sha256": "ba0d077327f8daf726bef81d174b54d3d1384dd0ba788b2ac01b5f67c1ada12d",
+      "bytes": 204960
+    }
+  ]
+}

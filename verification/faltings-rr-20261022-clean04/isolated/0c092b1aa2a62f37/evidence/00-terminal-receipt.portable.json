@@ -1,0 +1,77 @@
+{
+  "module": "RequestProject.BaseLinear.SheafAction",
+  "source": "<temporary-check>/faltings-cech-map-chain-owner-compat01-uncompiled-20261022/source/RequestProject/BaseLinear/SheafAction.lean",
+  "source_sha256": "0c092b1aa2a62f3764cc57c436a7bc101f47299352858412c3db5cf823238bff",
+  "source_root": "<temporary-check>/faltings-cech-map-chain-owner-compat01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/SheafAction.olean",
+  "imports": [
+    {
+      "module": "RequestProject.BaseLinear.CechNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/CechNaturality.olean",
+      "sha256": "f0f56b8c88cf2dd637406370831bbe42bc1704e71f9fc63a8a6d5d99ec55e5b8"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.SheafActionSectionsCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SheafCohomology/SheafActionSectionsCore.olean",
+      "sha256": "db37ebb5bf51a09d96199e0655d16a3840d446d897ae92051ffc01e418628f3e"
+    },
+    {
+      "module": "RequestProject.BaseLinear.SectionModuleCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/SectionModuleCore.olean",
+      "sha256": "8cdddc164c8079e8acc270c178453dd120b6c5a790b071db9975c4e81ec80ddc"
+    },
+    {
+      "module": "FaltingsRRSectionRestrictionCompatibility",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRSectionRestrictionCompatibility.olean",
+      "sha256": "9d4f0044a0649be89433a70b5e17e8968ff0ae3db41a3acf31efda97dbb4d46b"
+    },
+    {
+      "module": "RequestProject.Arith.TwoTermQuasiIsoCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/TwoTermQuasiIsoCore.olean",
+      "sha256": "44ee3e02c76a98e8c9f7d2fcf23c22fd684904b85e17d05f5470c05a7abba27a"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Fixed final-theorem CommonCech owner cut, byte-identical declaration ownership only",
+  "repair_manifest": "<temporary-check>/faltings-cech-map-chain-owner-compat01-uncompiled-20261022/IMMEDIATE_OWNER_CUT_MANIFEST.json",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/SheafAction.olean",
+    "RequestProject/BaseLinear/SheafAction.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T12:35:51.930733+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 24.798,
+  "finished_utc": "2026-10-22T12:36:16.728686+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/SheafAction.olean.private",
+      "sha256": "8c86985afd2d0380edd422b6f871d120516c5a70a88ca3907f70d2165f532533",
+      "bytes": 407712
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/SheafAction.olean.server",
+      "sha256": "f4499a194a36e2f32cdff551d13725e27964a86b58e5c04d921b97ed67913895",
+      "bytes": 13536
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/SheafAction.olean",
+      "sha256": "d7f3cf48744d17aa4496e052dfd445cdb96eca252d56e0d261d8fbc115226d44",
+      "bytes": 842016
+    }
+  ]
+}

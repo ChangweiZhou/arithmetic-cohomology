@@ -1,0 +1,292 @@
+{
+  "schema": "faltings-complete-checked-source-suite-v1",
+  "suite": "canonical-laurent-import07",
+  "primary_sources": [
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentDuality",
+      "source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/source/RequestProject/PNSerreDuality/LaurentDuality.lean",
+      "source_sha256": "64bc5986514bd5b7e8b8e19d355acb0ca6c9e5b6889727b7b3669047a086f891",
+      "source_role": "primary_source",
+      "bytes": 9571,
+      "compiled_original_source_sha256": "64bc5986514bd5b7e8b8e19d355acb0ca6c9e5b6889727b7b3669047a086f891"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentRetraction",
+      "source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/source/RequestProject/PNSerreDuality/LaurentRetraction.lean",
+      "source_sha256": "46006bb508342c9848b9a5f0c63e22ddbe97f85276a673fb1b4b5d7b51b901a1",
+      "source_role": "primary_source",
+      "bytes": 26359,
+      "compiled_original_source_sha256": "46006bb508342c9848b9a5f0c63e22ddbe97f85276a673fb1b4b5d7b51b901a1"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentSlot",
+      "source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/source/RequestProject/PNSerreDuality/LaurentSlot.lean",
+      "source_sha256": "a9deac6df3878929508e22b755ac838b30a1f777c79216f85b21eea2cb5e4f73",
+      "source_role": "primary_source",
+      "bytes": 9080,
+      "compiled_original_source_sha256": "a9deac6df3878929508e22b755ac838b30a1f777c79216f85b21eea2cb5e4f73"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentTotal",
+      "source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/source/RequestProject/PNSerreDuality/LaurentTotal.lean",
+      "source_sha256": "f38207184ca5721a9d53cfffeba5349343e745bcadd80581c04b6dc83c20a162",
+      "source_role": "primary_source",
+      "bytes": 22715,
+      "compiled_original_source_sha256": "f38207184ca5721a9d53cfffeba5349343e745bcadd80581c04b6dc83c20a162"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.MatrixPerfectness",
+      "source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/source/RequestProject/PNSerreDuality/MatrixPerfectness.lean",
+      "source_sha256": "93f21879a4ef8df049014cd89804bfea768357e1e7a5cbf643dd49960ebe74b7",
+      "source_role": "primary_source",
+      "bytes": 1072,
+      "compiled_original_source_sha256": "93f21879a4ef8df049014cd89804bfea768357e1e7a5cbf643dd49960ebe74b7"
+    }
+  ],
+  "separate_named_audit_sources": [
+    {
+      "module": "CanonicalRankLaurentReplayAudit",
+      "source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/audits/CanonicalRankLaurentReplayAudit.lean",
+      "source_sha256": "6c82c26d52dd1b90c08f2f19b061948419a08c5bbe6ef6eba2f39b43f0b3f5b8",
+      "source_role": "separate_named_audit_source",
+      "bytes": 808,
+      "compiled_original_source_sha256": "6c82c26d52dd1b90c08f2f19b061948419a08c5bbe6ef6eba2f39b43f0b3f5b8"
+    }
+  ],
+  "atomicity": "All primary source files and the separate named audit source/log/receipt are uploaded together as one complete suite; the audit hash is never confused with a primary-source hash.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_source_execution_receipt",
+      "compiled_source_role": "separate_named_audit_source",
+      "compiled_source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/audits/CanonicalRankLaurentReplayAudit.lean",
+      "receipt_source_sha256": "6c82c26d52dd1b90c08f2f19b061948419a08c5bbe6ef6eba2f39b43f0b3f5b8",
+      "source_matches_receipt": true,
+      "exit_code": 0,
+      "finished_utc": "2026-10-22T00:53:09.860234+00:00",
+      "receipt_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/evidence/CanonicalRankLaurentReplayAudit.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "f0f1387e07631632e3d2e2fdca3937e2b64c53f6bca8bfdef7adcd1d9b76f1dd",
+      "published_portable_receipt_sha256": "c6c84681a50335989a8d2b8dee62f676a5991c8622ebac6741394410c35ec498",
+      "compiler_log_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/evidence/CanonicalRankLaurentReplayAudit.compiler.portable.log",
+      "raw_compiler_log_sha256": "23fd68f6d74635f7ab6cecf3b6d5ca3393ffd303795b935c22df2e6105b91a5c",
+      "published_portable_compiler_log_sha256": "23fd68f6d74635f7ab6cecf3b6d5ca3393ffd303795b935c22df2e6105b91a5c",
+      "portability_transform": "Public receipt/log/spec copies retain their historical internal-path-prefix normalization. The compiled original source was not transformed by that evidence-portability step. Any later published comment-only cleanup is described separately in comment_only_cleanup; changed successor bytes are not recompiled.",
+      "pre_execution_manifest_sha256": "ad0800bbbef1ff156d06f505f654cf69f40aaa2537ce6e79ee2779280d8d77cf",
+      "pre_execution_manifest_role": "Frozen job input only, not acceptance evidence.",
+      "current_artifacts_match_recorded_hashes": null,
+      "artifacts_recorded_not_uploaded": [],
+      "named_audit_output": [
+        "CANONICAL_RANK_LAURENT_AUDIT ArithCoh.PNSerre.GradedCx.complex: [propext, Quot.sound]",
+        "CANONICAL_RANK_LAURENT_AUDIT ArithCoh.PNSerre.laurentRetraction: [propext, Classical.choice, Quot.sound]",
+        "CANONICAL_RANK_LAURENT_AUDIT ArithCoh.PNSerre.laurentTraceMap_quasiIso: [propext, Classical.choice, Quot.sound]",
+        "CANONICAL_RANK_LAURENT_AUDIT ArithCoh.PNSerre.slotTraceMap_quasiIso: [propext, Classical.choice, Quot.sound]",
+        "CANONICAL_RANK_LAURENT_AUDIT ArithCoh.PNSerre.totG: [propext, Quot.sound, Classical.choice]",
+        "CANONICAL_RANK_LAURENT_AUDIT ArithCoh.PNSerre.totTraceMap: [propext, Quot.sound, Classical.choice]",
+        "CANONICAL_RANK_LAURENT_SIX_AUDITS_ACCEPTED"
+      ]
+    },
+    {
+      "evidence_role": "terminal_whole_source_execution_receipt",
+      "compiled_source_role": "primary_source",
+      "compiled_source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/source/RequestProject/PNSerreDuality/LaurentDuality.lean",
+      "receipt_source_sha256": "64bc5986514bd5b7e8b8e19d355acb0ca6c9e5b6889727b7b3669047a086f891",
+      "source_matches_receipt": true,
+      "exit_code": 0,
+      "finished_utc": "2026-10-22T00:52:49.632549+00:00",
+      "receipt_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/evidence/RequestProject_PNSerreDuality_LaurentDuality.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "5973a7f5ebdd17cda678a08017fff518362a660de8ce00b7dd82617fee36f8e1",
+      "published_portable_receipt_sha256": "fd2d4d29fb67c585f128fd798eb1d5b015f7321e5d30642b97980a483ff7c321",
+      "compiler_log_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/evidence/RequestProject_PNSerreDuality_LaurentDuality.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Public receipt/log/spec copies retain their historical internal-path-prefix normalization. The compiled original source was not transformed by that evidence-portability step. Any later published comment-only cleanup is described separately in comment_only_cleanup; changed successor bytes are not recompiled.",
+      "pre_execution_manifest_sha256": "ad0800bbbef1ff156d06f505f654cf69f40aaa2537ce6e79ee2779280d8d77cf",
+      "pre_execution_manifest_role": "Frozen job input only, not acceptance evidence.",
+      "current_artifacts_match_recorded_hashes": true,
+      "artifacts_recorded_not_uploaded": [
+        {
+          "sha256": "2a0471e8fbf3d44b3f4b66a32153cd9247acfbaf9f6a9b06dac0a84a0b131b67",
+          "bytes": 1840
+        },
+        {
+          "sha256": "b79ee0f09049d043b9d6da444f23951ce779216e3eb6f60fce23f751633922d6",
+          "bytes": 160920
+        },
+        {
+          "sha256": "21293d0c8fb1d6c3810bd3a87b77c1a172a15846cd4b3bc335335861cc9b1a98",
+          "bytes": 460024
+        },
+        {
+          "sha256": "c0f5659ad4b23e41eda8b1ffb1e8d9a2e6f42f69202764e3819a9d443a7691c5",
+          "bytes": 10168
+        }
+      ],
+      "named_audit_output": []
+    },
+    {
+      "evidence_role": "terminal_whole_source_execution_receipt",
+      "compiled_source_role": "primary_source",
+      "compiled_source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/source/RequestProject/PNSerreDuality/LaurentRetraction.lean",
+      "receipt_source_sha256": "46006bb508342c9848b9a5f0c63e22ddbe97f85276a673fb1b4b5d7b51b901a1",
+      "source_matches_receipt": true,
+      "exit_code": 0,
+      "finished_utc": "2026-10-22T00:52:41.036183+00:00",
+      "receipt_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/evidence/RequestProject_PNSerreDuality_LaurentRetraction.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "e6af6474a5994b69fec7a94e0cb7599f216473d7cf9755297eb3aaa8927499d7",
+      "published_portable_receipt_sha256": "25358dcd609bd1eb6338ac5b47f226654eab7ed4a8d940e8a25eedac82c0924d",
+      "compiler_log_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/evidence/RequestProject_PNSerreDuality_LaurentRetraction.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Public receipt/log/spec copies retain their historical internal-path-prefix normalization. The compiled original source was not transformed by that evidence-portability step. Any later published comment-only cleanup is described separately in comment_only_cleanup; changed successor bytes are not recompiled.",
+      "pre_execution_manifest_sha256": "ad0800bbbef1ff156d06f505f654cf69f40aaa2537ce6e79ee2779280d8d77cf",
+      "pre_execution_manifest_role": "Frozen job input only, not acceptance evidence.",
+      "current_artifacts_match_recorded_hashes": true,
+      "artifacts_recorded_not_uploaded": [
+        {
+          "sha256": "d2b4466e99aaba38695b987702f332e30852de9d34f4aa064a91fc89797881b7",
+          "bytes": 43176
+        },
+        {
+          "sha256": "a9f151646081e5e86220f5b0b2fbdc80189a7ccffa526601a33bb2c7486b49b6",
+          "bytes": 290472
+        },
+        {
+          "sha256": "fd746b514f08a2dde3484b4e38c8d82d996f6ac7d06e38ae93b4ada9423bc4e8",
+          "bytes": 1078480
+        },
+        {
+          "sha256": "20489dbfbe6ff124da2a1de70d8cd89ff527bc94d4cb4f7d0299df77622bd3a6",
+          "bytes": 23592
+        }
+      ],
+      "named_audit_output": []
+    },
+    {
+      "evidence_role": "terminal_whole_source_execution_receipt",
+      "compiled_source_role": "primary_source",
+      "compiled_source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/source/RequestProject/PNSerreDuality/LaurentSlot.lean",
+      "receipt_source_sha256": "a9deac6df3878929508e22b755ac838b30a1f777c79216f85b21eea2cb5e4f73",
+      "source_matches_receipt": true,
+      "exit_code": 0,
+      "finished_utc": "2026-10-22T00:52:56.442161+00:00",
+      "receipt_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/evidence/RequestProject_PNSerreDuality_LaurentSlot.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "287b251ae6e691dc70cffde82dcce7ed91254137e57877e808d2927c8991b22f",
+      "published_portable_receipt_sha256": "c2ceba5f7b3f641874e9b74322ab012b32f177adbf8571d6da06758f753c70b5",
+      "compiler_log_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/evidence/RequestProject_PNSerreDuality_LaurentSlot.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Public receipt/log/spec copies retain their historical internal-path-prefix normalization. The compiled original source was not transformed by that evidence-portability step. Any later published comment-only cleanup is described separately in comment_only_cleanup; changed successor bytes are not recompiled.",
+      "pre_execution_manifest_sha256": "ad0800bbbef1ff156d06f505f654cf69f40aaa2537ce6e79ee2779280d8d77cf",
+      "pre_execution_manifest_role": "Frozen job input only, not acceptance evidence.",
+      "current_artifacts_match_recorded_hashes": true,
+      "artifacts_recorded_not_uploaded": [
+        {
+          "sha256": "b5cccf5586d02d16bca372ab236baba6ae7e0385107a8dc3fe4e5eee5497f710",
+          "bytes": 3928
+        },
+        {
+          "sha256": "5c5eeddb11cbdd06d815ba2d98c8b6d5c3a47b80780eb4173d42ffc3d71ac8d2",
+          "bytes": 179008
+        },
+        {
+          "sha256": "3ef906dd0d9fb0aa8e0d49e2522a1b7e80e61339b0830e3e5f90c50060fe45c8",
+          "bytes": 345432
+        },
+        {
+          "sha256": "973e77d515ca9d690fd48c497239eb2f6bf1dcb5ae84c0b93d69c86cf3f57309",
+          "bytes": 7600
+        }
+      ],
+      "named_audit_output": []
+    },
+    {
+      "evidence_role": "terminal_whole_source_execution_receipt",
+      "compiled_source_role": "primary_source",
+      "compiled_source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/source/RequestProject/PNSerreDuality/LaurentTotal.lean",
+      "receipt_source_sha256": "f38207184ca5721a9d53cfffeba5349343e745bcadd80581c04b6dc83c20a162",
+      "source_matches_receipt": true,
+      "exit_code": 0,
+      "finished_utc": "2026-10-22T00:53:05.056474+00:00",
+      "receipt_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/evidence/RequestProject_PNSerreDuality_LaurentTotal.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "10e957df6f38cc5102dd0b87727b81fa9d2d64a7ec77f01d470d5ce1d1a1afa8",
+      "published_portable_receipt_sha256": "22ce0d0c382877b86cf733f2c5dca630b726e5a099f09ecac8465403f0c3957a",
+      "compiler_log_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/evidence/RequestProject_PNSerreDuality_LaurentTotal.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Public receipt/log/spec copies retain their historical internal-path-prefix normalization. The compiled original source was not transformed by that evidence-portability step. Any later published comment-only cleanup is described separately in comment_only_cleanup; changed successor bytes are not recompiled.",
+      "pre_execution_manifest_sha256": "ad0800bbbef1ff156d06f505f654cf69f40aaa2537ce6e79ee2779280d8d77cf",
+      "pre_execution_manifest_role": "Frozen job input only, not acceptance evidence.",
+      "current_artifacts_match_recorded_hashes": true,
+      "artifacts_recorded_not_uploaded": [
+        {
+          "sha256": "556ff9cd0e454e7af741e9b1691bd6e04db66682c549b60c4d1abc07584a7c96",
+          "bytes": 9584
+        },
+        {
+          "sha256": "2b728b8893a57e19ca635e4979404337b6ee2626f0b5c353ddcabce0a75cdb0c",
+          "bytes": 378552
+        },
+        {
+          "sha256": "2a13fb23df3bcab9be3233d146e74d9ab9bb18cee0095f73e38b9a674661c6ce",
+          "bytes": 890552
+        },
+        {
+          "sha256": "5b8c05fcbc1c548dedf3ed9fe8a15058bab127e0436c771d8411c445259ce93d",
+          "bytes": 18448
+        }
+      ],
+      "named_audit_output": []
+    },
+    {
+      "evidence_role": "terminal_whole_source_execution_receipt",
+      "compiled_source_role": "primary_source",
+      "compiled_source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/source/RequestProject/PNSerreDuality/MatrixPerfectness.lean",
+      "receipt_source_sha256": "93f21879a4ef8df049014cd89804bfea768357e1e7a5cbf643dd49960ebe74b7",
+      "source_matches_receipt": true,
+      "exit_code": 0,
+      "finished_utc": "2026-10-22T00:52:42.624191+00:00",
+      "receipt_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/evidence/RequestProject_PNSerreDuality_MatrixPerfectness.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "427ffd0f8bdb9ea4aad6867b55bb18cb0cb1b3159b9aea3b24b9d8d6ddd74f62",
+      "published_portable_receipt_sha256": "c570c030759f342b31d3841d538636d979c18be73e659fd573abebd555f34aa8",
+      "compiler_log_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-laurent-import07/evidence/RequestProject_PNSerreDuality_MatrixPerfectness.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Public receipt/log/spec copies retain their historical internal-path-prefix normalization. The compiled original source was not transformed by that evidence-portability step. Any later published comment-only cleanup is described separately in comment_only_cleanup; changed successor bytes are not recompiled.",
+      "pre_execution_manifest_sha256": "ad0800bbbef1ff156d06f505f654cf69f40aaa2537ce6e79ee2779280d8d77cf",
+      "pre_execution_manifest_role": "Frozen job input only, not acceptance evidence.",
+      "current_artifacts_match_recorded_hashes": true,
+      "artifacts_recorded_not_uploaded": [
+        {
+          "sha256": "2d81e81c53101179338ff5c4145d96060845d1b418121462eeda386228b3ab15",
+          "bytes": 1024
+        },
+        {
+          "sha256": "d057d2239fae7b84c911013b72faba732069d6e6ceed2fce03353d92b55fdbf2",
+          "bytes": 83288
+        },
+        {
+          "sha256": "393a22cfa6d29f3db526cb50ed7e24470bbac64fdfb526200cf39cbba029b263",
+          "bytes": 48912
+        },
+        {
+          "sha256": "06c3c4ca84792c7607080439c63452504667d70aa10bec131603ebdd61c436da",
+          "bytes": 3280
+        }
+      ],
+      "named_audit_output": []
+    }
+  ],
+  "source_bytes_unchanged": true,
+  "historical_comments_preserved": true,
+  "historical_comments_rule": "Stale source-only or pending comments are preserved verbatim. Exact later terminal receipts establish only the complete-source acceptance explicitly identified here.",
+  "audit_scope": "Only the six declarations explicitly named in each audit source and compiler log. An audit of imported declarations is not a blanket audit of every primary source in this suite.",
+  "work_kind": "Finished original dependency and module-boundary compatibility checks; not claimed as new mathematical theorems.",
+  "acceptance_scope": "Individually whole-source checked snapshots in their recorded views; not a joint build with later source owners.",
+  "not_claimed": [
+    "joint current library build",
+    "full geometric increments",
+    "actualFaltingsRiemannRoch kernel acceptance"
+  ],
+  "comment_cleanup": "No obsolete-status comment matched this suite; every source remains exact compiled bytes.",
+  "original_frozen_check_sha256": "26a26dfbd71a059d603a4aed67a9ad64cd747ae617c374b446f95c4fda1636ab",
+  "no_new_compiler_run_performed": true
+}

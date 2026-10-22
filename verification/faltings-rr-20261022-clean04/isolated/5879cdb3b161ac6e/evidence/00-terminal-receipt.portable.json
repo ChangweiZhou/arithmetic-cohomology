@@ -1,0 +1,71 @@
+{
+  "module": "RequestProject.SerreLambda.IntegralDualDeterminant",
+  "source": "<temporary-check>/faltings-integraldualdeterminant-owner-import02-uncompiled-20261022/source/RequestProject/SerreLambda/IntegralDualDeterminant.lean",
+  "source_root": "<temporary-check>/faltings-integraldualdeterminant-owner-import02-uncompiled-20261022/source",
+  "source_sha256": "5879cdb3b161ac6e5fe429cfb251d67cd85c9107cd0dfd4d685dc3b2175c8a2a",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualDeterminant.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.olean",
+      "sha256": "bf790f2f84bc79ca5bb69aa543685b17c0eeb98d13be4d66cc31df7735a3dcf6"
+    },
+    {
+      "module": "RequestProject.DRR.ReversedDual",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ReversedDual.olean",
+      "sha256": "c515c1154156ee89dae3b040115935e85dcdb90da0b3be2ab4cf8f76017b5084"
+    },
+    {
+      "module": "RequestProject.DRR.SteinitzDual",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/SteinitzDual.olean",
+      "sha256": "9cf1bee4738523ed41881da9fcee40fdc42c9896a7543a9539de6152b17f63cb"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dual.Lemmas",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/Dual/Lemmas.olean",
+      "sha256": "09c7ac24bce880258cb501a0180fb83bbadc7aa0d495cbaa0f02b07a628ecbb5"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Exact existing original dual determinant owner closure restored from immutable selected source; accepted Chart reused, no new duality or determinant proof.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualDeterminant.olean",
+    "RequestProject/SerreLambda/IntegralDualDeterminant.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:17:47.977186+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 23.802,
+  "finished_utc": "2026-10-22T15:18:11.779800+00:00",
+  "log_sha256": "81e7d71c8faedf405cf6766fffca8f6fffd321bd353ac18a5bead21ec29a5703",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualDeterminant.olean.private",
+      "sha256": "03aacd180d07e005314e286baec41044a822f04ac5461c95d7e70f4eeb6f10b2",
+      "bytes": 804096
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualDeterminant.olean.server",
+      "sha256": "e40d37e53ac5227c66cf7a883ae4f0feb6565e41903f98d48542884e1164192c",
+      "bytes": 19056
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualDeterminant.olean",
+      "sha256": "3caf6e8f8bd5bf16c3b2c27977739bea1d609960b6c49f63511fcaa720aec0db",
+      "bytes": 680720
+    }
+  ]
+}

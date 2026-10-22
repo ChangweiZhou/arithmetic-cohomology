@@ -1,0 +1,61 @@
+{
+  "module": "RequestProject.Arith.ConeDuality",
+  "source": "<temporary-check>/faltings-coneduality-importonly01-uncompiled-20261022/source/RequestProject/Arith/ConeDuality.lean",
+  "source_sha256": "76949f65cabcedf2608c99de9a0ad84461bdb19bf4e53609c0ded24febd89589",
+  "source_root": "<temporary-check>/faltings-coneduality-importonly01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/ConeDuality.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Arith.ReversedDual",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/ReversedDual.olean",
+      "sha256": "ed2dabb5e943d254610c0cc935a256758df96a5a31c4962f81e4556826b31f42"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.FreeModule.PID",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/FreeModule/PID.olean",
+      "sha256": "97d7f42f41ae78c0a61165849e9cec44d9c67d3f17fb2a86fa57b50e3c92d0e6"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One restored existing Mathlib PID import only; original declaration bodies unchanged. Required DRR scalar extension determinant comparison.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/ConeDuality.olean",
+    "RequestProject/Arith/ConeDuality.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:00:52.722392+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 19.2,
+  "finished_utc": "2026-10-22T15:01:11.922137+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/ConeDuality.olean.private",
+      "sha256": "295ac75eb31963037e5ec07ef300eff5d14e590fcb18318f155417cd1547a1ab",
+      "bytes": 880728
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/ConeDuality.olean.server",
+      "sha256": "9daa698830752ab09f77d27cb30f60dd59e8408d3199ade30d29f4da798a33ac",
+      "bytes": 15336
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/ConeDuality.olean",
+      "sha256": "065e786fb27f193f0c16f44a7756be39e84b4aae863d79546725503645f55cb3",
+      "bytes": 324464
+    }
+  ]
+}

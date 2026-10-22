@@ -1,0 +1,68 @@
+{
+  "module": "RequestProject.Faltings.Calculus.ArakelovInfiniteFibreExtension",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Faltings/Calculus/ArakelovInfiniteFibreExtension.lean",
+  "source_sha256": "656ffde60e3dd8170cbb03234196d66ba82a4cbcc7ce056dff72e013d66a5459",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovInfiniteFibreExtension.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.Calculus.FormalArakelovDivisor",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/FormalArakelovDivisor.olean",
+      "sha256": "2b9e78ea32b1fe45926f6e17b0b5f2c38de580f15bde12360a512534b8219660"
+    },
+    {
+      "module": "RequestProject.Faltings.RRVariation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/RRVariation.olean",
+      "sha256": "1fd74f6a1c2a3e6de292f286bc6bd0c3a66a65e2eab6fa592ac2d3ec4a98aa7c"
+    },
+    {
+      "module": "Mathlib.NumberTheory.NumberField.ProductFormula",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/NumberTheory/NumberField/ProductFormula.olean",
+      "sha256": "c9034525059c54578abe057ea7b06c838c7367ec58ee25e9a4fc94bb740c4218"
+    },
+    {
+      "module": "Mathlib.Tactic.Ring",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Ring.olean",
+      "sha256": "cd036a8987e01698b5d2e3ef07f2e59a61202e395395e5b73103819eaf537ece"
+    },
+    {
+      "module": "Mathlib.Tactic.SimpRw",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/SimpRw.olean",
+      "sha256": "05d45a53d85dba83501cb961e6882669eb7c8f638ae124364586d9d4f7ebebba"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> RequestProject.Faltings.Calculus.ArakelovFiniteKernelInfinityGluing -> RequestProject.Faltings.Calculus.ArakelovInfiniteFibreExtension",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovInfiniteFibreExtension.olean",
+    "RequestProject/Faltings/Calculus/ArakelovInfiniteFibreExtension.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T16:15:40.259990+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 3.065,
+  "finished_utc": "2026-10-22T16:15:43.325139+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovInfiniteFibreExtension.olean",
+      "sha256": "fab653b222f5be59876a6ba95263293f02f9d7a405ff29a65a7cc0cc8ec85ea4",
+      "bytes": 171296
+    }
+  ]
+}

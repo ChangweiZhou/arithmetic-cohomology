@@ -1,0 +1,61 @@
+{
+  "module": "RequestProject.Curves.PerfectModel",
+  "source": "<temporary-check>/faltings-projective-comparison-owner01-20261022/source/RequestProject/Curves/PerfectModel.lean",
+  "source_sha256": "4057959fc5f13b237257950a4f0d3713fa43c6676d8255602e40b41dae7244e6",
+  "source_root": "<temporary-check>/faltings-projective-comparison-owner01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Curves/PerfectModel.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Arith.ProjectiveRangeLiftingCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/ProjectiveRangeLiftingCore.olean",
+      "sha256": "46a2a4877ed0073295e8a3200973fd00425c5f80edc42c442577b23173f979df"
+    },
+    {
+      "module": "RequestProject.Arith.CompactConeQuasiIso",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/CompactConeQuasiIso.olean",
+      "sha256": "872996950d7a03a0653c2b3ee0acbb3f8202e5c239de61f0580ae19907b3f4ce"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Original model comparison proof bodies unchanged, using existing accepted range-lifting owner rather than duplicate declarations. Required actual integral determinant comparison.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Curves/PerfectModel.olean",
+    "RequestProject/Curves/PerfectModel.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:20:21.964195+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 5.919,
+  "finished_utc": "2026-10-22T15:20:27.883620+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Curves/PerfectModel.olean.private",
+      "sha256": "094776a9817d76f2130d8fe73acab3c2d677ae42b24ab3c4feae992c1e62380d",
+      "bytes": 698344
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Curves/PerfectModel.olean.server",
+      "sha256": "d3ed145b6e616d5e39868b89ddba4c764d628f26980b38153df5b81b85ff1ed6",
+      "bytes": 6448
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Curves/PerfectModel.olean",
+      "sha256": "97951acabe98d7fd05d1ae489274a18923419941f8afc670e14fc293474270ca",
+      "bytes": 157488
+    }
+  ]
+}

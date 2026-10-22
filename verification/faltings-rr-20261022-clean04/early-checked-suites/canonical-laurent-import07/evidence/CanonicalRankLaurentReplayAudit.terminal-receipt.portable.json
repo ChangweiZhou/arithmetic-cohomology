@@ -1,0 +1,30 @@
+{
+  "module": "CanonicalRankLaurentReplayAudit",
+  "source": "<temporary-check>/faltings-canonical-laurent-import07-20261022/source/CanonicalRankLaurentReplayAudit.lean",
+  "source_sha256": "6c82c26d52dd1b90c08f2f19b061948419a08c5bbe6ef6eba2f39b43f0b3f5b8",
+  "manifest_sha256": "ad0800bbbef1ff156d06f505f654cf69f40aaa2537ce6e79ee2779280d8d77cf",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "145",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "CanonicalRankLaurentReplayAudit.lean"
+  ],
+  "exit_code": 0,
+  "accepted": true,
+  "elapsed_seconds": 4.642,
+  "memory_available_before_bytes": 8063705088,
+  "outputs": [],
+  "log": "<temporary-check>/faltings-canonical-laurent-import07-20261022/logs/laurent03/5_CanonicalRankLaurentReplayAudit.log",
+  "log_sha256": "23fd68f6d74635f7ab6cecf3b6d5ca3393ffd303795b935c22df2e6105b91a5c",
+  "temporary_bytes_before": 5120000,
+  "temporary_bytes_after": 5124096,
+  "stopped_for_cap": false,
+  "finished_utc": "2026-10-22T00:53:09.860234+00:00"
+}

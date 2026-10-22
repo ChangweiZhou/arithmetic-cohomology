@@ -1,0 +1,68 @@
+{
+  "module": "FaltingsRRActualFiniteSignedPointGreenNorm",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/source/FaltingsRRActualFiniteSignedPointGreenNorm.lean",
+  "source_sha256": "0a30db642d2c59aa5fc56493a00b2b9bd36657721f8a597007f441333bdef917",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFiniteSignedPointGreenNorm.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualHorizontalSelectedSupportCoordinate",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualHorizontalSelectedSupportCoordinate.olean",
+      "sha256": "596cf34136aa8f7c099f80c927232967e683b2eed20e061903623d6d0552d8b8"
+    },
+    {
+      "module": "FaltingsRRActualHorizontalSelectedAwayCoordinate",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualHorizontalSelectedAwayCoordinate.olean",
+      "sha256": "8d7bc105545774e4c7064e3349f41982443e9244aa37373440187de8fa23eb9d"
+    },
+    {
+      "module": "FaltingsRRActualSignedFibreTensorMaps",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualSignedFibreTensorMaps.olean",
+      "sha256": "124c5458b3b35f2733fc1a46c9ae6a3ba37e10539ddcaa9a6196495c3d9331e4"
+    },
+    {
+      "module": "FaltingsRRActualVerticalSignedFactors",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualVerticalSignedFactors.olean",
+      "sha256": "835b938a108f2c3c354b773977e0a1593d6884a42bba88bb423c67f6a2be73a9"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ActualDoubleDownNorm",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/ComplexPointInsertion/ActualDoubleDownNorm.olean",
+      "sha256": "9b2edfeac47bfbaebacc6d8bb1403f4484918fe109d53c25e8df0b835d779e81"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualCanonicalPresentation -> FaltingsRRActualFiniteSignedPointGreenNorm",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "7259d7bd12e2201a01e501d2f1d33061212e0920b7b7a16453fbba20fa30fa4d",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFiniteSignedPointGreenNorm.olean",
+    "FaltingsRRActualFiniteSignedPointGreenNorm.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T13:24:17.123171+00:00",
+  "environment_sha256": "1e9d107e2fe795e0d03c2e87fa773568211b59b635c51da5e5ffc1d4150a8d4b",
+  "exit_code": 0,
+  "elapsed_seconds": 99.241,
+  "finished_utc": "2026-10-22T13:25:56.364324+00:00",
+  "log_sha256": "678a281b6f1212162cbd61b1286b029cde2247d11918051f0711eb71f2cca71a",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFiniteSignedPointGreenNorm.olean",
+      "sha256": "167719c1d7ccf290b832a4d6fb8113666e878b3a0b86cf64f42911b0bf75de77",
+      "bytes": 1055640
+    }
+  ]
+}
