@@ -1,0 +1,7 @@
+import OriginalPointEquationAugmentation
+
+#check ArithCoh.Faltings.RRPointChartApplication.primeHorizontalOriginalPoint_chartIdeal
+#check ArithCoh.Faltings.RRPointChartApplication.primeHorizontalOriginalPoint_equationAugmentation
+#print axioms ArithCoh.Faltings.RRPointChartApplication.actualPointChartIdeal
+#print axioms ArithCoh.Faltings.RRPointChartApplication.primeHorizontalOriginalPoint_chartIdeal
+#print axioms ArithCoh.Faltings.RRPointChartApplication.primeHorizontalOriginalPoint_equationAugmentation

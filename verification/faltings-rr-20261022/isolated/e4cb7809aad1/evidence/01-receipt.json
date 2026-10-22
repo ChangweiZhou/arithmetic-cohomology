@@ -1,0 +1,30 @@
+{
+  "module": "CanonicalRankAlgebraReplayAudit",
+  "source": "<temporary-check>/faltings-canonical-native-euler-replay01-20261021/source/CanonicalRankAlgebraReplayAudit.lean",
+  "source_sha256": "09bb06f288a78e7f5d26097c82e622a10f004826e81b1db46074702f698aa3f6",
+  "manifest_sha256": "a3d3b9b1efa86ce8f6e61392276580d29db904b8f9a9f1a2b7d0f14066005ab3",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "171",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "CanonicalRankAlgebraReplayAudit.lean"
+  ],
+  "exit_code": 0,
+  "accepted": true,
+  "elapsed_seconds": 4.154,
+  "memory_available_before_bytes": 8280776704,
+  "outputs": [],
+  "log": "<temporary-check>/faltings-canonical-native-euler-replay01-20261021/logs/algebra01/2_CanonicalRankAlgebraReplayAudit.log",
+  "log_sha256": "310378fd712f148df440d28043396f542b26a3f7bd98c4916437fa696998abc4",
+  "temporary_bytes_before": 2015232,
+  "temporary_bytes_after": 2035712,
+  "stopped_for_cap": false,
+  "finished_utc": "2026-10-22T00:05:04.303649+00:00"
+}

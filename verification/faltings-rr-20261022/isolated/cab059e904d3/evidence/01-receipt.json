@@ -1,0 +1,46 @@
+{
+  "phase": "audit",
+  "source": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/source-rank05/FaltingsOriginalSupportedQuotientRankAudit.lean",
+  "source_sha256": "e7692ec1c7baa1eb987757effeb2a9887ca4a9ca0a8608b0c65c151555bed1f2",
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "FaltingsOriginalSupportedQuotientRankAudit.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 11.536,
+  "log": "<temporary-check>/faltings-rr-native-quotient-rank02-20261021/logs/rank05/audit.log",
+  "log_sha256": "8cf723f4c4318c0dadfda986ac414c83763d8fac043cf1bff4d4d80f67b5735a",
+  "artifact": null,
+  "artifact_sha256": null,
+  "finished_utc": "2026-10-21T23:27:37.271660+00:00",
+  "job": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/NATIVE_QUOTIENT_RANK_FROZEN_JOB05.json",
+  "job_sha256": "9470bd4f06258c06c85ad4a2d27c55c169a823db32ecf66ef1b4752e4a3ba36b",
+  "no_dependency_rebuild": true,
+  "named_audit_accepted": true,
+  "named_axioms": {
+    "ArithCoh.DRR.Divisor.exists_ideal_of_invertible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Faltings.RiemannRochConstruction.originalSupportedQuotientRank_eq_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Faltings.RiemannRochConstruction.originalInsertionEulerRank_unitDegree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "phase": "seed",
+  "source": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/source-seed03/FaltingsOriginalNativeUnitRankSeed.lean",
+  "source_sha256": "4efc699e50bb57bb7b643d9e55398775b6a210b6d17037c680eb3678098eeeed",
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "-o",
+    "<temporary-check>/faltings-rr-native-signed-euler01-20261021/build/FaltingsOriginalNativeUnitRankSeed.olean",
+    "FaltingsOriginalNativeUnitRankSeed.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 20.68,
+  "log": "<temporary-check>/faltings-rr-native-signed-euler01-20261021/logs/signed02/seed.log",
+  "log_sha256": "550e4cdffe457207e8b42b24b2fc32d6882b4a69f45982a0425449ba5c669de3",
+  "artifact": "<temporary-check>/faltings-rr-native-signed-euler01-20261021/build/FaltingsOriginalNativeUnitRankSeed.olean",
+  "artifact_sha256": "8038a1ba0ef3bce8052b4631c0f3c5b34a40ecbf8011fc4f298532f9976baeac",
+  "job": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/NATIVE_SIGNED_EULER_FROZEN_JOB02.json",
+  "job_sha256": "601b7c0221719414f8a6f16961d40ff3f7f5142747baaafc766d22487438489a",
+  "no_dependency_rebuild": true,
+  "named_audit_accepted": false,
+  "finished_utc": "2026-10-21T23:32:51.882837+00:00"
+}

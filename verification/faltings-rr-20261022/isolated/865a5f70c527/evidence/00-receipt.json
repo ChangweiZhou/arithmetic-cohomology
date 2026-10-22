@@ -1,0 +1,31 @@
+{
+  "phase": "prefix",
+  "source": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/source/FaltingsOriginalNormInvertibleIdealCut.lean",
+  "source_sha256": "865a5f70c5274c7edeada08988ceb16b78cc6315353c88237ab2cdc82a1280c1",
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "-o",
+    "<temporary-check>/faltings-rr-native-quotient-rank02-20261021/build/FaltingsOriginalNormInvertibleIdealCut.olean",
+    "FaltingsOriginalNormInvertibleIdealCut.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 2.725,
+  "log": "<temporary-check>/faltings-rr-native-quotient-rank02-20261021/logs/rank02/prefix.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "artifact": "<temporary-check>/faltings-rr-native-quotient-rank02-20261021/build/FaltingsOriginalNormInvertibleIdealCut.olean",
+  "artifact_sha256": "58e686bf75e5cd8dc3721fb7aa986e703d23fd4928811ed143ebe683b8983d3a",
+  "finished_utc": "2026-10-21T23:12:38.168007+00:00",
+  "job": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/NATIVE_QUOTIENT_RANK_FROZEN_JOB02.json",
+  "job_sha256": "cd165213346ee4c3a1b5ab68e9d912f84c803746d0c8026870ac8de50d647f31",
+  "no_dependency_rebuild": true,
+  "named_audit_accepted": false
+}

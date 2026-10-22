@@ -1,0 +1,29 @@
+{
+  "phase": "audit",
+  "source": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/source-native-endpoint01/FaltingsActualNativeEulerAudit.lean",
+  "source_sha256": "1dbbcaf4f99764afb2b35ed6eb01ad58a0501acb6925b587be708f51540df2a3",
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "FaltingsActualNativeEulerAudit.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 39.265,
+  "log": "<temporary-check>/faltings-rr-native-signed-euler01-20261021/logs/endpoint02/audit.log",
+  "log_sha256": "0d26c7f62973aaea3f0b3edcb14eeb71a3557a99b34dcf55abb2e0e7c943ab82",
+  "artifact": null,
+  "artifact_sha256": null,
+  "job": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/NATIVE_SIGNED_EULER_FROZEN_JOB06.json",
+  "job_sha256": "2575104642216852f23549524fe26a77bf65caac18940b2c2e87a335695e8d4a",
+  "no_dependency_rebuild": true,
+  "named_audit_accepted": true,
+  "finished_utc": "2026-10-21T23:51:11.147641+00:00"
+}

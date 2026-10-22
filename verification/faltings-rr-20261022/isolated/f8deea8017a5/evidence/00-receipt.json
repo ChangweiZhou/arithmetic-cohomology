@@ -1,0 +1,104 @@
+{
+  "command": [
+    "/usr/bin/timeout",
+    "--foreground",
+    "--signal=TERM",
+    "--kill-after=1s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=2",
+    "FaltingsOriginalReceivingQuotientSectionApplication.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 13.182,
+  "source_sha256": "f8deea8017a5ffe50257df858f522f73b313a4bfef4ab88e4d454778b1a0fb07",
+  "owners": [
+    {
+      "module": "FaltingsRROriginalQuotientH0TmulOriginal07Check",
+      "resolved": "<temporary-check>/faltings-qh0-tmul-original06-20261021/build/FaltingsRROriginalQuotientH0TmulOriginal07Check.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-qh0-tmul-original06-20261021/build/FaltingsRROriginalQuotientH0TmulOriginal07Check.olean",
+          "sha256": "b67b6ccc2ba26551ba873ff24b5b9b43a468b8e99ab4f8b8aa99f855d1d3ed69"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsRROriginalQuotientCoefficientUnitComposite02Check",
+      "resolved": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRROriginalQuotientCoefficientUnitComposite02Check.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRROriginalQuotientCoefficientUnitComposite02Check.olean",
+          "sha256": "a6034e29dcfeacabbd88a8c565de004284d3479a5da3cb0740cfa81368746360"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "resolved": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRiemannRochBaseChange.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRiemannRochBaseChange.olean",
+          "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsRROriginalQuotientDefinitions",
+      "resolved": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRROriginalQuotientDefinitions.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRROriginalQuotientDefinitions.olean",
+          "sha256": "4b1e2b57a83e42ae75e7346a831ebf553b8311a8ecb9c46c35b6a1abf7d6cdfc"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsOriginalCoefficientHomNaturality",
+      "resolved": "<temporary-check>/faltings-original-coefficient-square-20261021/build/FaltingsOriginalCoefficientHomNaturality.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-original-coefficient-square-20261021/build/FaltingsOriginalCoefficientHomNaturality.olean",
+          "sha256": "562546a1082753495d6fd6c48ddeeae652e346daa8450592f30f11dd40bd90b5"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsRROriginalQuotientRowMorphism",
+      "resolved": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRROriginalQuotientRowMorphism.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRROriginalQuotientRowMorphism.olean",
+          "sha256": "a00dc1e87edbdd057236b4936a4eaac1a36129b5635b55213ccb95552d86550d"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalPullbackUnitNaturality",
+      "resolved": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Archimedean/OriginalPullbackUnitNaturality.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Archimedean/OriginalPullbackUnitNaturality.olean",
+          "sha256": "a2116ccb6d541f38debf9a0cf4e6ebd9eeb388ddcbaa9d1be3010d60a981c7f6"
+        }
+      ]
+    }
+  ],
+  "scope": "Actual original receiving quotient section and QH0 pure-tensor endpoint, consuming unchanged accepted unit13 producer",
+  "artifact": null,
+  "log": "<temporary-check>/faltings-original-receiving-quotient-application19-20261021/run-1792628143920345825/compiler.log",
+  "has_sorryAx": false,
+  "named_audit_printed": true,
+  "required_cache_receipt": "<temporary-check>/faltings-original-direct-row-cache03-20261021/cache-receipt.json",
+  "required_cache_receipt_sha256": "45dcadd7ba73f82d0a8a0fc937eb601961b1aabf6ab1ac66980052de12ec4e47",
+  "required_cache_artifacts": [
+    {
+      "path": "<temporary-check>/faltings-original-direct-row-cache03-20261021/build/FaltingsOriginalConnectingDirectRow.olean",
+      "sha256": "b4d8fcc7636dc7ac0bc4c3e8006376f549683c080a8f0d32dcf5065116acc4b5"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "job_sha256": "f3e6771b181310c0852fc88ba74312012687ec0c38daffd67d2a8efdf214de5c",
+  "source_sha256": "41bdd432c0f899657a884004d4d89e3b3c2aa31b6d21421910b8b42f1d09995c",
+  "argv": [
+    "/usr/bin/timeout",
+    "--foreground",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-qh0-tmul-original06-20261021/build/FaltingsRROriginalQuotientH0TmulOriginal07Check.olean",
+    "FaltingsRROriginalQuotientH0TmulOriginal07Check.lean"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 31.325217703997623,
+  "peak_rss_kib": 3853536,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "log_bytes": 0,
+  "output_cap_hit": false,
+  "import_locks_verified": true,
+  "target_accepted": true,
+  "named_axiom_audit": false,
+  "artifact": "<temporary-check>/faltings-qh0-tmul-original06-20261021/build/FaltingsRROriginalQuotientH0TmulOriginal07Check.olean",
+  "artifact_sha256": "b67b6ccc2ba26551ba873ff24b5b9b43a468b8e99ab4f8b8aa99f855d1d3ed69",
+  "artifact_emitted": true,
+  "compiler_lane": "serial-owner-only"
+}

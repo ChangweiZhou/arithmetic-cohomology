@@ -1,0 +1,47 @@
+{
+  "phase": "01-global-original-unit",
+  "plan": "<temporary-check>/faltings-original-point-unit-augmentation02-20261021/CENTRAL_PLAN.json",
+  "plan_sha256": "e4ed043b972507c2efb2aeb529d43250a4e890f1f50011f7bfdb7a323c3e4685",
+  "source": "<temporary-check>/faltings-original-point-unit-augmentation02-20261021/source/OriginalPointUnitAugmentation.lean",
+  "source_sha256": "122c3ccd8278a2abd4a320d4dd5a7c1bb741cf3a72e693e7287737aa7c282c29",
+  "argv": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180s",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "-o",
+    "<temporary-check>/faltings-original-point-unit-augmentation02-20261021/build/OriginalPointUnitAugmentation.olean",
+    "OriginalPointUnitAugmentation.lean"
+  ],
+  "cwd": "<temporary-check>/faltings-original-point-unit-augmentation02-20261021/source",
+  "exit_code": 0,
+  "started_utc": "2026-10-21T23:39:28.347763+00:00",
+  "ended_utc": "2026-10-21T23:39:36.463821+00:00",
+  "elapsed_seconds": 8.116,
+  "log": "<temporary-check>/faltings-original-point-unit-augmentation02-20261021/runs/01-global-original-unit/compiler.log",
+  "log_sha256": "2624a3ade7d3e2902d452b6d83c2e5e4aaf0e59ba56999ab4cae284c786f7f2f",
+  "artifacts": [
+    {
+      "path": "<temporary-check>/faltings-original-point-unit-augmentation02-20261021/build/OriginalPointUnitAugmentation.olean",
+      "sha256": "8668c9b280b60d44c54ef1b449a846f0bb4282ab340cf007aae933adcfc216a9",
+      "bytes": 654480
+    }
+  ],
+  "named_axiom_audits": {
+    "ArithCoh.Faltings.RRPointChartApplication.primeHorizontalOriginalPoint_unitAugmentation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "accepted": true,
+  "error": null,
+  "prior_receipts": [],
+  "scope": "Actual SAME original global adjunction unit normalized to equationAugmentation using existing unit_app_unit_comp and accepted point quotient. No new coefficient/sheafification carrier. No higher resolution, rho identity, or residue trace scalar claim."
+}

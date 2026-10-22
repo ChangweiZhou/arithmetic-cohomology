@@ -1,0 +1,52 @@
+{
+  "phase": "01-indexed-original-point-cache",
+  "plan": "<temporary-check>/faltings-original-point-augmentation02-20261021/CENTRAL_PLAN.json",
+  "plan_sha256": "217463bb6b75a537dea41e8006a63dca35b778efe405c92e894cc7ba2163257b",
+  "source": "<temporary-check>/faltings-original-point-augmentation02-20261021/source/OriginalPointChartIdealIndexed.lean",
+  "source_sha256": "7b1ef3c7c5544c52a6804970c447e634c27e30534196df04ec45af80d540a42a",
+  "argv": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180s",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "-o",
+    "<temporary-check>/faltings-original-point-augmentation02-20261021/build/OriginalPointChartIdealIndexed.olean",
+    "OriginalPointChartIdealIndexed.lean"
+  ],
+  "cwd": "<temporary-check>/faltings-original-point-augmentation02-20261021/source",
+  "exit_code": 0,
+  "started_utc": "2026-10-21T23:23:30.492218+00:00",
+  "ended_utc": "2026-10-21T23:23:42.854488+00:00",
+  "elapsed_seconds": 12.362,
+  "log": "<temporary-check>/faltings-original-point-augmentation02-20261021/runs/01-indexed-original-point-cache/compiler.log",
+  "log_sha256": "83d9064ed9df3502cd5a573d60e630ad202310541030d9a85f9f68b01a5b9eb8",
+  "artifacts": [
+    {
+      "path": "<temporary-check>/faltings-original-point-augmentation02-20261021/build/OriginalPointChartIdealIndexed.olean",
+      "sha256": "94918803f879f8fc5459402b910c6a1ece38f39c3c5a92aea4f5a541d373d64f",
+      "bytes": 790776
+    }
+  ],
+  "named_axiom_audits": {
+    "ArithCoh.Faltings.RRPointChartApplication.actualPointChartIdeal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Faltings.RRPointChartApplication.primeHorizontalOriginalPoint_chartIdeal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "accepted": true,
+  "error": null,
+  "prior_receipts": [],
+  "scope": "Actual indexed SAME-point chart with explicit sigma.toAlgebra binder/proof; unchanged actual quotient augmentation construction with identical binder repair; imported named audits only. No S6 rebuild, higher point-Koszul comparison, Laurent class attachment, rho identity, or residue trace scalar claimed."
+}

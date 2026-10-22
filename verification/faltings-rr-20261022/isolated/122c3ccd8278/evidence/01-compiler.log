@@ -1,0 +1,45 @@
+ArithCoh.Faltings.RRPointChartApplication.primeHorizontalOriginalPoint_unitAugmentation {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (k :
+    ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalPointIndex K
+      (ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalGenericField C E)) :
+  have p := ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOriginalPoint C E σ k;
+  have j := CategoryTheory.CategoryStruct.comp (↑p) (ArithCoh.Archimedean.complexFibreProjectiveEmbedding C σ);
+  let O := SheafOfModules.unit (ArithCoh.Archimedean.complexProjectiveAmbient C σ).ringCatSheaf;
+  have ε :=
+    CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction j).unit.app O)
+      ((AlgebraicGeometry.Scheme.Modules.pushforward j).map (ArithCoh.RelativeCanonical.pullbackUnitIso j).hom);
+  ∃ i q,
+    CategoryTheory.CategoryStruct.comp (↑q) (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ i).ι = j ∧
+      let B :=
+        (ArithCoh.Archimedean.complexProjectiveAmbient C σ).presheaf.obj
+          (Opposite.op (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ i));
+      have e := ArithCoh.Archimedean.complexProjectiveAmbientPolynomialAlgEquiv C σ i;
+      have φ :=
+        (ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint
+            (CategoryTheory.Limits.pullback.snd
+              (ArithCoh.Projective.structureMap (NumberField.RingOfIntegers K) C.dimension)
+              (ArithCoh.Archimedean.complexArithmeticBaseMap K σ))
+            ⋯ q).toAlgHom;
+      have a := fun r => φ (e (MvPolynomial.X r));
+      have F := fun r => e (MvPolynomial.X r - MvPolynomial.C (a r));
+      ∃ β,
+        (∀ (b : ↑B),
+            β
+                ((CategoryTheory.ConcreteCategory.hom
+                    (AlgebraicGeometry.Scheme.Modules.Hom.app ε
+                      (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ i)))
+                  b) =
+              (Ideal.Quotient.mk (Ideal.span (Set.range F))) b) ∧
+          β 1 = 1 ∧
+            ∀ (z : ArithCoh.SerreLambda.EquationTerm (↑B) C.dimension 0),
+              β
+                  ((CategoryTheory.ConcreteCategory.hom
+                      (AlgebraicGeometry.Scheme.Modules.Hom.app ε
+                        (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ i)))
+                    ((ArithCoh.SerreLambda.equationZeroEquiv (↑B) C.dimension) z)) =
+                (ArithCoh.SerreLambda.equationAugmentation F) z
+'ArithCoh.Faltings.RRPointChartApplication.primeHorizontalOriginalPoint_unitAugmentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

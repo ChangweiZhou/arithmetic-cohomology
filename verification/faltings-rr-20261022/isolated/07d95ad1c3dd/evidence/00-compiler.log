@@ -1,0 +1,35 @@
+ORIGINAL_SUPPORT_QUOTIENT: same arithmetic quotient outer square
+ORIGINAL_SUPPORT_QUOTIENT: canonical lift and original ideal inclusion
+FaltingsRRActualHorizontalSupportQuotient.lean:54:8: warning: automatically included section variable(s) unused in theorem `_private.FaltingsRRActualHorizontalSupportQuotient.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalAffine_tensorQuotientSquare`:
+  [AlgebraicGeometry.IsIntegral C.X]
+  hU
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AlgebraicGeometry.IsIntegral C.X] hU in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FaltingsRRActualHorizontalSupportQuotient.lean:141:61: warning: This simp argument is unused:
+  Category.assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [Iso.symm_hom, Iso.refl_hom, Category.comp_id, C̵a̵t̵e̵g̵o̵r̵y̵.̵a̵s̵s̵o̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵Iso.inv_hom_id_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'_private.FaltingsRRActualHorizontalSupportQuotient.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalAffine_tensorQuotientSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsRRActualHorizontalSupportQuotient.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalAffine_originalQuotientChartOuterSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsRRActualHorizontalSupportQuotient.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalAffine_originalSupportSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsRRActualHorizontalSupportQuotient.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalAffine_originalSupportCartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsRRActualHorizontalSupportQuotient.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalAffine_originalSupportKernelIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.FaltingsRRActualHorizontalSupportQuotient.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalAffine_originalSupportKernelIso_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,29 @@
+{
+  "job_sha256": "51c6d5d002c4ac60f2b39187e5bd68a8a0409822358905c2cae677c8ef02501f",
+  "source_sha256": "26c574e8634fb7262bc4f2605f1f43ec418ddee4f5a32fe6b98bfda49a6f868d",
+  "argv": [
+    "/usr/bin/timeout",
+    "--foreground",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "FaltingsRRActualHorizontalTensorChart.lean"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 12.594051205029245,
+  "peak_rss_kib": 4291636,
+  "log_sha256": "fd64fa43ab45d0c66c078ada4715aa2ca6dd600fe69dec666989577aa6771ae5",
+  "log_bytes": 3405,
+  "output_cap_hit": false,
+  "import_locks_verified": true,
+  "target_accepted": true,
+  "named_axiom_audit": true,
+  "artifact": null,
+  "artifact_sha256": null,
+  "artifact_emitted": false,
+  "compiler_lane": "serial-owner-only"
+}

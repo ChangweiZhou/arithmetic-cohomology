@@ -1,0 +1,31 @@
+{
+  "phase": "infinity",
+  "source": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/source-native-infinity01/FaltingsActualNativeInfinityHaar.lean",
+  "source_sha256": "46e7b5d8f8024a0bb97f23c248ce50acd7c850013c9a4ced678433e07eb03d98",
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "-o",
+    "<temporary-check>/faltings-rr-native-signed-euler01-20261021/build/FaltingsActualNativeInfinityHaar.olean",
+    "FaltingsActualNativeInfinityHaar.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 16.348,
+  "log": "<temporary-check>/faltings-rr-native-signed-euler01-20261021/logs/infinity01/infinity.log",
+  "log_sha256": "e5d9dbc1afd6a06f18bef30d8eb84a3cac182c8d88d17bb24fc0e318eb24991b",
+  "artifact": "<temporary-check>/faltings-rr-native-signed-euler01-20261021/build/FaltingsActualNativeInfinityHaar.olean",
+  "artifact_sha256": "4c72d31a87ed666fde57fef4f1d38ad3852db4df413761afaa34d314bd325d1d",
+  "job": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/NATIVE_INFINITY_HAAR_FROZEN_JOB01.json",
+  "job_sha256": "5bb2afc0839ec4c7144aea5ca583422f1e82230f34ce04132ed5eb725c11c5e9",
+  "no_dependency_rebuild": true,
+  "named_audit_accepted": false,
+  "finished_utc": "2026-10-21T23:55:12.926666+00:00"
+}
