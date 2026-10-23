@@ -1,0 +1,140 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRActualArithmeticQuotientPoint",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta11/isolated/b8eb896db665312d/FaltingsRRActualArithmeticQuotientPoint.lean",
+  "primary_source_sha256": "21285c530ea3985848aa4b63fd1d3c6840466c1f17622a0650b2bf5bd5f32a52",
+  "compiled_original_source_sha256": "b8eb896db665312d62400c40b66d192b1ce83bb90dd1279387e2562d6c335a48",
+  "source_bytes": 7857,
+  "compiled_original_source_bytes": 7883,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "747 reports only maxRecDepth at the basis theorem change exposing the original tensor. Replace only that change by explicit simp-only reductions of complexTermBasis, curveInsertionQuotientData, IntegralDeterminantData.pullback and the two installed Basis application equations. Keep the same original pullback equality and final simpa, all maps and statements unchanged.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual749_horizontal_arithmetic_quotient_point_basis",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T21:20:45.771744+00:00",
+      "finished_utc": "2026-10-23T21:23:08.140524+00:00",
+      "elapsed_seconds": 142.369,
+      "verified_source_path": "verification/faltings-rr-20261023-delta11/isolated/b8eb896db665312d/FaltingsRRActualArithmeticQuotientPoint.lean",
+      "verified_source_sha256": "b8eb896db665312d62400c40b66d192b1ce83bb90dd1279387e2562d6c335a48",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "21285c530ea3985848aa4b63fd1d3c6840466c1f17622a0650b2bf5bd5f32a52",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta11/isolated/b8eb896db665312d/evidence/00-actual749_horizontal_arithmetic_quotient_point_basis.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "789cdbb697a5e73cc61fb2d67df370fec5d1d7fae555a3926aaa0ab70c2b79d5",
+      "portable_receipt_sha256": "e6ce0ff5c7c723d0b1b7047f22fcb922023352bcb62322957a204c7613bd2163",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta11/isolated/b8eb896db665312d/evidence/00-actual749_horizontal_arithmetic_quotient_point_basis.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "073eafb05b0b9074d3f8809923ce6c24e6e441c2ba38c4baa3b6ebdc7b463932",
+          "bytes": 976168
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRActualCompatibleArithmeticRow",
+          "artifact_sha256": "b687fc6745b11c5c610693ae568024d23d06cffe996b314fec18f44e58019a30",
+          "source_sha256": "e1819d504bcc3753ef19d1764517fcf31b607769f0ee21f78a2c7557195b694d",
+          "receipt_id": "actual741_horizontal_arithmetic_row_remaining",
+          "binding": null
+        },
+        {
+          "module": "FaltingsRRActualCompatibleQuotientCoordinate",
+          "artifact_sha256": "25b1284282fb1701704428b05af66d4146407ee05a88c2dfb460b0c29ced3038",
+          "source_sha256": "60a22b6018d524fb5380333b8a69815718b1b467c4938a37ac94a76114ddd7bd",
+          "receipt_id": "actual102_quotient_coordinate_namespace",
+          "binding": null
+        },
+        {
+          "module": "FaltingsOriginalRestrictionCanonicalPointFrames",
+          "artifact_sha256": "78636746ae6d44338fa24b4c6440d90e6c1242f7f1c2cd1b62e198edfa29764f",
+          "source_sha256": "e8cc0071d709709a1c8bbd9d496051eec574081082e494f2b6fcd3e9493b39ae",
+          "receipt_id": "required148_faltingsoriginalrestrictioncanonicalpointframes",
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance.",
+      "recorded_output_artifact_bytes_hash_verified_locally": true,
+      "transitive_source_provenance_exceptions": []
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta11/isolated/b8eb896db665312d/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "2338dca5b6cb7fe062cb528a89aa95f654fc7d9e324a7e33b0858aef25797e29",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [
+    "55af62e805ac5a411ad96338a80eca7975e756f257bf080314f45a007f97b0fd"
+  ],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta11/isolated/b8eb896db665312d/FaltingsRRActualArithmeticQuotientPoint.lean",
+    "compiled_original_source_sha256": "b8eb896db665312d62400c40b66d192b1ce83bb90dd1279387e2562d6c335a48",
+    "published_source_sha256": "21285c530ea3985848aa4b63fd1d3c6840466c1f17622a0650b2bf5bd5f32a52",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta11/isolated/b8eb896db665312d/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "5736168fffc0fcaadc77afbca9278adf4363e057b128d88722ec6afc910f0207",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "81361396765eb29b05bddb4d104ab144345d88fa4f0454b9457b3307c2539a24",
+      "published_code_stream_sha256": "81361396765eb29b05bddb4d104ab144345d88fa4f0454b9457b3307c2539a24",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 5,
+        "before_comment_sha256": "94bd26da3e1c4cc08832f7a38369a5e4c8cebdec76b0e962b6a498688d6420fd",
+        "after_comment_sha256": "09bffa92458c9c116cd7622b2cc9f5db2cd95590702c9d06ab8a1511cb264214",
+        "before_comment": "/-! SOURCE ONLY / UNCOMPILED. The actual quotient in arithmeticInsertion,\nits original canonical divisor frame, and its original complex quotient H0.\nNo comparison is chosen to force the insertion square. -/",
+        "after_comment": "/-! The actual quotient in arithmeticInsertion,\nits original canonical divisor frame, and its original complex quotient H0.\nNo comparison is chosen to force the insertion square. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ],
+  "recorded_artifact_bytes_hash_verified_locally": true,
+  "output_artifact_hash_verification": {
+    "receipt_id": "actual749_horizontal_arithmetic_quotient_point_basis",
+    "source_sha256": "b8eb896db665312d62400c40b66d192b1ce83bb90dd1279387e2562d6c335a48",
+    "outputs": [
+      {
+        "sha256": "073eafb05b0b9074d3f8809923ce6c24e6e441c2ba38c4baa3b6ebdc7b463932",
+        "bytes": 976168,
+        "artifact_bytes_hash_verified": true,
+        "uploaded": false
+      }
+    ],
+    "selected_artifact_sha256": "073eafb05b0b9074d3f8809923ce6c24e6e441c2ba38c4baa3b6ebdc7b463932"
+  },
+  "transitive_source_provenance_exceptions": [],
+  "required_separate_audit_complete": true,
+  "provenance_exception_metadata_scope": "The exception array reproduces only exceptions explicitly recorded in this terminal receipt. An empty array is not proof that the transitive import graph is exception-free; previously published historical exceptions remain in force."
+}
