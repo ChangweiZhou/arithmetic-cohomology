@@ -1,0 +1,158 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRActualSmartTruncationConnecting",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/FaltingsRRActualSmartTruncationConnecting.lean",
+  "primary_source_sha256": "6e19f5e909f1ba3d65ab4db0f254d5884ea8e0c635b0a0c6ccdfe1a8f6fe730e",
+  "compiled_original_source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda",
+  "source_bytes": 12149,
+  "compiled_original_source_bytes": 12175,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Only final 709 conversion: reuse originalArithmeticCurveH0_sections local subst-pS/rfl normalization for the original over-base equivalence, in degrees zero/one; expose the original commonCechTruncationH0 composition. Same maps and Ext classes, no delta theorem or new premise.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual711_horizontal_smart_connecting_overbase",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T19:30:24.270248+00:00",
+      "finished_utc": "2026-10-23T19:31:31.275970+00:00",
+      "elapsed_seconds": 67.006,
+      "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/FaltingsRRActualSmartTruncationConnecting.lean",
+      "verified_source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "6e19f5e909f1ba3d65ab4db0f254d5884ea8e0c635b0a0c6ccdfe1a8f6fe730e",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/evidence/00-actual711_horizontal_smart_connecting_overbase.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "9496d4a42b11fa3737dd75a909c81ac37ea3cc993f217936ba20e8b5bacfca29",
+      "portable_receipt_sha256": "789dc1c778c2eccfabf2c729f5b194b0b6bd657347f63f5efc76ea59f2fc0176",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/evidence/00-actual711_horizontal_smart_connecting_overbase.compiler.portable.log",
+      "raw_compiler_log_sha256": "9f369adb05f6e5a06327c0dc4de910b74abb3d0ca304d39a617ac51c6d72c00b",
+      "portable_compiler_log_sha256": "9f369adb05f6e5a06327c0dc4de910b74abb3d0ca304d39a617ac51c6d72c00b",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "6bab8e2af648bb8c1734cf6e9d56afccddd4cb4ce966775aa5d204b13f4c831f",
+          "bytes": 1289168
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRActualAmbientConnecting",
+          "artifact_sha256": "a3378795a8abbc53e5c74444b400d8f020719dd8f1ea24b22645873b45f0f722",
+          "source_sha256": "af157b536e01e663833177fe89b22858d48397bd18b7af821b20ffa222c1bed2",
+          "receipt_id": "actual689_horizontal_ambient_connecting_comment",
+          "binding": null
+        },
+        {
+          "module": "RequestProject.DRR.Divisor.CurveInsertionH0Naturality",
+          "artifact_sha256": "4710d4b726b22ba4e13a555903dc55d1a10059cfdbcc5df844b42c3a35b88bb2",
+          "source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+          "receipt_id": "actual701_horizontal_insertion_h0_naturality_maps",
+          "binding": null
+        },
+        {
+          "module": "FaltingsRROriginalCommonCechH1Naturality",
+          "artifact_sha256": "cbc45e28bed6648e1a138158abe3dfb64de5905a69e4aa10b4c06229f6b608c9",
+          "source_sha256": "8286ff1e9ab8de716c686904f825f6c804e5720bd145674143c85215c31846b5",
+          "receipt_id": "actual284_common_cech_h1_explicit",
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting_ambient",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting_ambient' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance.",
+      "recorded_output_artifact_bytes_hash_verified_locally": true,
+      "transitive_source_provenance_exceptions": []
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "eb09c47a3b15e935d39dfe033b930033e8e022710b5fe92802d3711a0e338b39",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [
+    "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6"
+  ],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/FaltingsRRActualSmartTruncationConnecting.lean",
+    "compiled_original_source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda",
+    "published_source_sha256": "6e19f5e909f1ba3d65ab4db0f254d5884ea8e0c635b0a0c6ccdfe1a8f6fe730e",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "5d3fa8da1d91dd591b6184d78c0127ba220ab2398272397efe8494972ee13f25",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "c53363683c07f9be0d5a064deb710bef26c96a084baca10c5b8d4153f569678e",
+      "published_code_stream_sha256": "c53363683c07f9be0d5a064deb710bef26c96a084baca10c5b8d4153f569678e",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 5,
+        "before_comment_sha256": "70aa4ee10290a98a12acb077fcf64349bc561e1dc28621847625de6632865ea9",
+        "after_comment_sha256": "3d48c8dcdce4958eb1e63f8263466d98a5201077417ceefa16a5dc5393cd111a",
+        "before_comment": "/-! SOURCE ONLY / UNCOMPILED. Apply the existing ExtRes representative\ncalculation to the ACTUAL smart-truncation snake lift. The representative\nbody is unchanged from the accepted arithmetic producer, with only its cover\nparameter specialized to the original PN cover. -/",
+        "after_comment": "/-! Apply the existing ExtRes representative\ncalculation to the ACTUAL smart-truncation snake lift. The representative\nbody is unchanged from the accepted arithmetic producer, with only its cover\nparameter specialized to the original PN cover. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ],
+  "recorded_artifact_bytes_hash_verified_locally": true,
+  "output_artifact_hash_verification": {
+    "receipt_id": "actual711_horizontal_smart_connecting_overbase",
+    "source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda",
+    "outputs": [
+      {
+        "sha256": "6bab8e2af648bb8c1734cf6e9d56afccddd4cb4ce966775aa5d204b13f4c831f",
+        "bytes": 1289168,
+        "artifact_bytes_hash_verified": true,
+        "uploaded": false
+      }
+    ],
+    "selected_artifact_sha256": "6bab8e2af648bb8c1734cf6e9d56afccddd4cb4ce966775aa5d204b13f4c831f"
+  },
+  "transitive_source_provenance_exceptions": [],
+  "required_separate_audit_complete": true
+}

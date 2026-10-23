@@ -1,0 +1,94 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/e7966ccf7df4668e/audits/c54db6a4a0eb49ff/FaltingsRRHorizontalNormLineProjectiveGeometricCoreAudit.lean",
+  "verified_source_sha256": "c54db6a4a0eb49ffe4f4ad6607083d23cafd9be3eec4e1df6cf35449ff76726f",
+  "published_source_sha256": "c54db6a4a0eb49ffe4f4ad6607083d23cafd9be3eec4e1df6cf35449ff76726f",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual675_horizontal_quotient_projectivity_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "c54db6a4a0eb49ffe4f4ad6607083d23cafd9be3eec4e1df6cf35449ff76726f",
+      "compiled_log_sha256": "5d09f4713acc8f22bf4ff550662e466597ba8bb5268d3f4cc69c0594a0998434",
+      "declaration": "ArithCoh.DRR.Divisor.baseSec_mul_eq_zero",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.baseSec_mul_eq_zero: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual675_horizontal_quotient_projectivity_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "c54db6a4a0eb49ffe4f4ad6607083d23cafd9be3eec4e1df6cf35449ff76726f",
+      "compiled_log_sha256": "5d09f4713acc8f22bf4ff550662e466597ba8bb5268d3f4cc69c0594a0998434",
+      "declaration": "ArithCoh.DRR.Divisor.sections_eq_zero_of_smul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.sections_eq_zero_of_smul: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual675_horizontal_quotient_projectivity_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "c54db6a4a0eb49ffe4f4ad6607083d23cafd9be3eec4e1df6cf35449ff76726f",
+      "compiled_log_sha256": "5d09f4713acc8f22bf4ff550662e466597ba8bb5268d3f4cc69c0594a0998434",
+      "declaration": "ArithCoh.DRR.Divisor.H0_isTorsionFree",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.H0_isTorsionFree: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual675_horizontal_quotient_projectivity_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "c54db6a4a0eb49ffe4f4ad6607083d23cafd9be3eec4e1df6cf35449ff76726f",
+      "compiled_log_sha256": "5d09f4713acc8f22bf4ff550662e466597ba8bb5268d3f4cc69c0594a0998434",
+      "declaration": "ArithCoh.DRR.Divisor.H0_projective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.H0_projective: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "e7966ccf7df4668e9d78a31638290434612fc62f043a9b76fb802379c245f25a",
+    "primary_module": "RequestProject.DRR.Divisor.NormLineProjectiveGeometricCore",
+    "imported_primary_artifact_sha256": "590e39c3e668b0907839e07b963621898dbd16139afb9c442e555b1c54ce862f"
+  },
+  "separate_audits_attached_to_this_primary": [],
+  "required_target_audit_verification": {
+    "required_declarations": [
+      "ArithCoh.DRR.Divisor.baseSec_mul_eq_zero",
+      "ArithCoh.DRR.Divisor.sections_eq_zero_of_smul",
+      "ArithCoh.DRR.Divisor.H0_isTorsionFree",
+      "ArithCoh.DRR.Divisor.H0_projective"
+    ],
+    "all_required_named_axiom_results_present": true,
+    "ordinary_kernel_checking_guard_present": true,
+    "synchronous_elaboration_required": true,
+    "full_type_command_present": true,
+    "explicit_and_universe_printing_enabled": false,
+    "fatal_transitive_standard_only_guard_present": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_named_result_count": 4,
+    "claim_limit": "The exact audit source and terminal log are included. Named-target full-type commands and fatal transitive standard-only guards were present in the accepted audit execution. This is not a blanket audit claim for every declaration."
+  }
+}

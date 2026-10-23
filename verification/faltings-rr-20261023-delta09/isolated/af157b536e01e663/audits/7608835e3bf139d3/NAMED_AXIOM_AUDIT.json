@@ -1,0 +1,49 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/af157b536e01e663/audits/7608835e3bf139d3/FaltingsRRHorizontalAmbientConnectingAudit.lean",
+  "verified_source_sha256": "7608835e3bf139d38ec3090dacdd24480769268986d12e07191600581507fdd6",
+  "published_source_sha256": "7608835e3bf139d38ec3090dacdd24480769268986d12e07191600581507fdd6",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual690_horizontal_ambient_connecting_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "7608835e3bf139d38ec3090dacdd24480769268986d12e07191600581507fdd6",
+      "compiled_log_sha256": "28fdce271c76f18cea155ace1771d4fb1d0ed76bb8b5e83091d2d85a96e0792b",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalAmbientCohomology_connecting",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalAmbientCohomology_connecting: [propext,\n Quot.sound,\n Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "af157b536e01e663833177fe89b22858d48397bd18b7af821b20ffa222c1bed2",
+    "primary_module": "FaltingsRRActualAmbientConnecting",
+    "imported_primary_artifact_sha256": "a3378795a8abbc53e5c74444b400d8f020719dd8f1ea24b22645873b45f0f722"
+  },
+  "separate_audits_attached_to_this_primary": [],
+  "required_target_audit_verification": {
+    "required_declarations": [
+      "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalAmbientCohomology_connecting"
+    ],
+    "all_required_named_axiom_results_present": true,
+    "ordinary_kernel_checking_guard_present": true,
+    "synchronous_elaboration_required": true,
+    "full_type_command_present": true,
+    "explicit_and_universe_printing_enabled": false,
+    "fatal_transitive_standard_only_guard_present": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_named_result_count": 1,
+    "claim_limit": "The exact audit source and terminal log are included. Named-target full-type commands and fatal transitive standard-only guards were present in the accepted audit execution. This is not a blanket audit claim for every declaration."
+  }
+}

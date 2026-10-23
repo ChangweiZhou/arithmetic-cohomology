@@ -1,0 +1,92 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRActualCompatibleDoubleBaseChange",
+  "source": "<temporary-check>/faltings-horizontal-double-direct-attachment10-uncompiled-20261023/source/FaltingsRRActualCompatibleDoubleBaseChange.lean",
+  "source_sha256": "9c2140eebac0ba3896401d783f0e39616a25354e16e57adf96e1ab3e90ca5ac2",
+  "source_root": "<temporary-check>/faltings-horizontal-double-direct-attachment10-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-horizontal-double-direct-attachment10-uncompiled-20261023/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleDoubleBaseChange.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualFiniteCohomologyBaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFiniteCohomologyBaseChange.olean",
+      "sha256": "200e83437dc967003ea968d1ca9ad715ee1df72fe1a60747dfae22a9b9c58bd4",
+      "source": "<temporary-check>/faltings-finite-cohomology-basechange-exact-api01-20261022/source/FaltingsRRActualFiniteCohomologyBaseChange.lean",
+      "source_sha256": "06dfd2ef0878b55bef32bc6455037943c85ddd5d928080bcf0551b3497f286de",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual169_finite_cohomology_exact_api/receipt.json",
+      "receipt_sha256": "273d392ed443d6649fc2117b8a3f4f28f1b056120326a68989d8d766b815bb7c"
+    },
+    {
+      "module": "FaltingsRRActualIntegralConeExterior",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualIntegralConeExterior.olean",
+      "sha256": "c4ac133ceb85acc7f49154570a1fe8a12fc3811ed48e6460e153c5f3fe29105e",
+      "source": "<temporary-check>/faltings-integral-cone-exterior-same-basis04-20261022/source/FaltingsRRActualIntegralConeExterior.lean",
+      "source_sha256": "cd0ce4bde8eb3e56cdbd5e06522d1766cff648ef384a90c00077c66d4fa77842",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual192_integral_same_basis/receipt.json",
+      "receipt_sha256": "98435a34285cd70a61d32c0cc5de2c0a7fac479800f74e659302a62ec26d47de"
+    }
+  ],
+  "predecessor": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRActualCompatibleDoubleBaseChange.lean",
+  "predecessor_sha256": "b1c5f1d79b382fc75b3d093b0d515a3f61d52db391c9e747c510365d1b3703ff",
+  "reason": "Measured638/643: existing inverse cancellation and H1 tensor equalities are lifted through the original two outer maps directly, not matched by whole-target simp across generated proof/complexTerm aliases. H0 naturality likewise directly composes the same two accepted naturality equalities and original tensor readbacks. Original definitions, statements and H1 naturality body unchanged. No new generic law, carrier or assumption. Six inline actual type/fatal audits.",
+  "all_direct_imports_accepted": true,
+  "pending_direct_dependencies": [],
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "predecessor_job": "<temporary-check>/faltings-horizontal-double-coercions04-uncompiled-20261023/JOB.json",
+  "predecessor_job_sha256": "9cab47824e8f729c52499a8761e0956fa01a15969d7f09b0ddde6925916ec507",
+  "source_bytes_unchanged": false,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_HORIZONTAL_ORIGINAL_ARITHMETIC_INSERTION",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticInsertion_point",
+  "endpoint_dependency_route": [
+    "FaltingsRRActualCompatibleDoubleBaseChange",
+    "FaltingsRRActualCompatibleDoubleReadbacks",
+    "FaltingsRRActualCompatiblePointRow",
+    "FaltingsRROriginalArithmeticInsertionPoint03"
+  ],
+  "required_audits": [
+    "originalDoubleFiniteH0",
+    "originalDoubleFiniteH1",
+    "originalDoubleFiniteH0_tmul",
+    "originalDoubleFiniteH1_mk_tmul",
+    "originalDoubleFiniteH0_naturality",
+    "originalDoubleFiniteH1_naturality"
+  ],
+  "audit_scope": "Six inline full-type/fatal standard-only gates plus original axiom prints.",
+  "predecessor_source": "<temporary-check>/faltings-horizontal-double-coercions04-uncompiled-20261023/source/FaltingsRRActualCompatibleDoubleBaseChange.lean",
+  "predecessor_source_sha256": "2dbe18479235f7a24ee0c4e96658e2ab60eca63970bdfa428696218183d7cc45",
+  "direct_source_imports_verified": [
+    "FaltingsRRActualFiniteCohomologyBaseChange",
+    "FaltingsRRActualIntegralConeExterior"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleDoubleBaseChange.olean",
+    "FaltingsRRActualCompatibleDoubleBaseChange.lean"
+  ],
+  "started_utc": "2026-10-23T17:55:09.215236+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3532704,
+  "elapsed_seconds": 31.599,
+  "finished_utc": "2026-10-23T17:55:40.813987+00:00",
+  "log_sha256": "e7de239fa19beb959db072337c7daa30b9feee42479d0e7328aab06cff45b7b8",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleDoubleBaseChange.olean",
+      "sha256": "63fd7d0b234d654bc11105609283aca964d38da03f201694047ee1b13c6832ce",
+      "bytes": 1378128
+    }
+  ]
+}

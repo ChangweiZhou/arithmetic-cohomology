@@ -1,0 +1,140 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRHorizontalSmartTruncationConnectingAudit",
+  "source_role": "audit",
+  "primary_source_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/audits/0af7fe73f57767c1/FaltingsRRHorizontalSmartTruncationConnectingAudit.lean",
+  "primary_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+  "compiled_original_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+  "source_bytes": 816,
+  "compiled_original_source_bytes": 816,
+  "source_bytes_unchanged": true,
+  "published_source_was_itself_compiled": true,
+  "published_source_compilation_status": "EXACT_COMPILED_SOURCE_BYTES_UNCHANGED",
+  "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+  "work_kind": "separate_named_axiom_audit",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "audit",
+      "receipt_id": "actual712_horizontal_smart_connecting_audit",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T19:35:34.902320+00:00",
+      "finished_utc": "2026-10-23T19:35:54.935624+00:00",
+      "elapsed_seconds": 20.033,
+      "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/audits/0af7fe73f57767c1/FaltingsRRHorizontalSmartTruncationConnectingAudit.lean",
+      "verified_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/audits/0af7fe73f57767c1/evidence/00-actual712_horizontal_smart_connecting_audit.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "d0e71d8362ac887c21a7add9d1595539b184d5aef8d64329dbeedcdfba2a2785",
+      "portable_receipt_sha256": "56c133ec431f72853ed8ff29eb6ffce1412dff45288d6f3a15b969de8ff1b241",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/audits/0af7fe73f57767c1/evidence/00-actual712_horizontal_smart_connecting_audit.compiler.portable.log",
+      "raw_compiler_log_sha256": "b75a8cb8de9d364dd4f84cce264eba615429d098e5b09c32a315451aae4a72a2",
+      "portable_compiler_log_sha256": "b75a8cb8de9d364dd4f84cce264eba615429d098e5b09c32a315451aae4a72a2",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "551ff52bebcc32466c142abf56436b50f8279af0eed60e929ad6d3704f5b00ad",
+          "bytes": 39720
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRActualSmartTruncationConnecting",
+          "artifact_sha256": "6bab8e2af648bb8c1734cf6e9d56afccddd4cb4ce966775aa5d204b13f4c831f",
+          "source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda",
+          "receipt_id": "actual711_horizontal_smart_connecting_overbase",
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting_ambient",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting_ambient: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance.",
+      "recorded_output_artifact_bytes_hash_verified_locally": true,
+      "transitive_source_provenance_exceptions": []
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/audits/0af7fe73f57767c1/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "4e0b2758e28fdb5c23faff0ca8c72383415afd9b090fed7ad6b3f1d4dae45dd0",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda",
+    "primary_module": "FaltingsRRActualSmartTruncationConnecting",
+    "imported_primary_artifact_sha256": "6bab8e2af648bb8c1734cf6e9d56afccddd4cb4ce966775aa5d204b13f4c831f"
+  },
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/audits/0af7fe73f57767c1/FaltingsRRHorizontalSmartTruncationConnectingAudit.lean",
+    "compiled_original_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+    "published_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+    "comment_status_cleanup_applied": false,
+    "published_source_was_itself_compiled": true,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": false,
+    "comment_only_diff_path": null,
+    "comment_only_diff_sha256": null,
+    "obsolete_status_passages_removed": 0,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+      "published_code_stream_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": []
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ],
+  "recorded_artifact_bytes_hash_verified_locally": true,
+  "output_artifact_hash_verification": {
+    "receipt_id": "actual712_horizontal_smart_connecting_audit",
+    "source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+    "outputs": [
+      {
+        "sha256": "551ff52bebcc32466c142abf56436b50f8279af0eed60e929ad6d3704f5b00ad",
+        "bytes": 39720,
+        "artifact_bytes_hash_verified": true,
+        "uploaded": false
+      }
+    ],
+    "selected_artifact_sha256": "551ff52bebcc32466c142abf56436b50f8279af0eed60e929ad6d3704f5b00ad"
+  },
+  "transitive_source_provenance_exceptions": [],
+  "required_separate_audit_complete": true
+}

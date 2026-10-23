@@ -1,0 +1,100 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.DRR.Divisor.CurveInsertionGeometricSupport",
+  "source": "<temporary-check>/faltings-horizontal-curve-geometric-support08-uncompiled-20261023/source/RequestProject/DRR/Divisor/CurveInsertionGeometricSupport.lean",
+  "source_sha256": "9e266bf7b87dc7afc482d0655cfc70732bd01c02919cd51b4b8c93f4c6597f1c",
+  "source_root": "<temporary-check>/faltings-horizontal-curve-geometric-support08-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionGeometricSupport.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionGeometricCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/InsertionGeometricCore.olean",
+      "sha256": "65e452f6fbcbc0432d9a358f403ee93a8f1aa9d8e72545c3f481b096e9986c98",
+      "source": "<temporary-check>/faltings-horizontal-geometric-insertion-plain05-uncompiled-20261023/source/RequestProject/DRR/Divisor/InsertionGeometricCore.lean",
+      "source_sha256": "3b7c21834302c7fc80eaa3a27361a0c120b7170459f7b9b5a68a1c6ef84a0bca",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual670_horizontal_insertion_geometric_plain/receipt.json",
+      "receipt_sha256": "770d4a953ff0b370ef36ab4eeff52c5295cf71dca7aa1f68bd9ae652120a0a6e"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.NormLineProjectiveGeometricCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/NormLineProjectiveGeometricCore.olean",
+      "sha256": "590e39c3e668b0907839e07b963621898dbd16139afb9c442e555b1c54ce862f",
+      "source": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/source/RequestProject/DRR/Divisor/NormLineProjectiveGeometricCore.lean",
+      "source_sha256": "e7966ccf7df4668e9d78a31638290434612fc62f043a9b76fb802379c245f25a",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual674_horizontal_quotient_projectivity_geometry/receipt.json",
+      "receipt_sha256": "cec0735cee593530592c6b07cf599ec231d3adaea00210d58635b251b2003db1"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.TwistTensorCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/TwistTensorCore.olean",
+      "sha256": "dd4a387a5ef283b11280393e531d1a87887bed9bf5761d483298aa61ea227207",
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.TensorLocalFramesCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/TensorLocalFramesCore.olean",
+      "sha256": "2297ffb36862a97896f610a49b6f89430f8f9bf6f595cf3b6604d0951f844977",
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.ArithmeticCurve",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveFiniteness/ArithmeticCurve.olean",
+      "sha256": "0a48f9e9b79900e21c9be832e1288249649a8b2d862ab00135df8b48a85066e0",
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    }
+  ],
+  "all_direct_imports_accepted": true,
+  "pending_direct_dependencies": [],
+  "required_audits": [
+    "ArithCoh.DRR.Divisor.curve_HR_finite",
+    "ArithCoh.DRR.Divisor.curve_restrict_H0_finite",
+    "ArithCoh.DRR.Divisor.curveAcyclicQuotient_projective"
+  ],
+  "audit_source": "<temporary-check>/faltings-horizontal-curve-geometric-support08-uncompiled-20261023/source/FaltingsRRHorizontalCurveInsertionGeometricSupportAudit.lean",
+  "required_audit_source": "<temporary-check>/faltings-horizontal-curve-geometric-support08-uncompiled-20261023/source/FaltingsRRHorizontalCurveInsertionGeometricSupportAudit.lean",
+  "audit_source_sha256": "b8304a52b0d25ef6c5098ee681a0ce3d94be60a632cad93d5cc1bfaf5ba5bb9b",
+  "source_local_resource_overrides": [],
+  "predecessor_job": "<temporary-check>/faltings-horizontal-curve-geometric-support07-uncompiled-20261023/01-CurveInsertionGeometricSupport.JOB.json",
+  "predecessor_job_sha256": "5abc663dbda871e519010c6dd07972389becf04374d7ce58a646267f933a87f6",
+  "revision": "Remove only duplicate locallyRankOne_twistDown. Reuse accepted TwistLocalFramesCore. Three original curve declarations remain byte-identical.",
+  "direct_source_imports_verified": [
+    "RequestProject.DRR.Divisor.InsertionGeometricCore",
+    "RequestProject.DRR.Divisor.NormLineProjectiveGeometricCore",
+    "RequestProject.DRR.Divisor.TwistTensorCore",
+    "RequestProject.RelativeCanonical.TensorLocalFramesCore",
+    "RequestProject.ProjectiveFiniteness.ArithmeticCurve"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionGeometricSupport.olean",
+    "RequestProject/DRR/Divisor/CurveInsertionGeometricSupport.lean"
+  ],
+  "started_utc": "2026-10-23T18:44:58.950947+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3720424,
+  "elapsed_seconds": 3.946,
+  "finished_utc": "2026-10-23T18:45:02.897334+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionGeometricSupport.olean",
+      "sha256": "eb160cceedaf6c1a2fdde2edbab53d22a51ba25f185e9f1b8d49b93030b30501",
+      "bytes": 68784
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRActualFinitePointCohomologyAudit",
+  "source": "<temporary-check>/faltings-horizontal-finite-point-audit-split08-uncompiled-20261023/source/FaltingsRRActualFinitePointCohomologyAudit.lean",
+  "source_sha256": "c8a0679276d6eec3eae2b23c9b914c19fab2d57ce3d048a659b0c65b36d6ca0b",
+  "source_root": "<temporary-check>/faltings-horizontal-finite-point-audit-split08-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-horizontal-finite-point-audit-split08-uncompiled-20261023/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFinitePointCohomologyAudit.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualFinitePointCohomology",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFinitePointCohomology.olean",
+      "sha256": "ca0b3524e61aba8a246853675ff3a3ca3cc191bf9b0e51d0c22b8893a2069ec7",
+      "source": "<temporary-check>/faltings-horizontal-finite-point-audit-split08-uncompiled-20261023/source/FaltingsRRActualFinitePointCohomology.lean",
+      "source_sha256": "82d1d365d5138cd8698be5b4fb21c5a60c4c57b76305dad75144a7a02bbf56b3",
+      "job": "<temporary-check>/faltings-horizontal-finite-point-audit-split08-uncompiled-20261023/01-PRIMARY_JOB.json",
+      "job_sha256": "33a6b654e1b0528a75b010666019961712ee3013a515b853f889b4e3159ca08e",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual657_horizontal_finite_point_primary/receipt.json",
+      "binding_receipt_sha256": "ecad10d161aa9480fec05b37f6e042912bea8389015c0d6c4a881781858bb4bb",
+      "binding_source_sha256": "82d1d365d5138cd8698be5b4fb21c5a60c4c57b76305dad75144a7a02bbf56b3"
+    }
+  ],
+  "pending_direct_dependencies": [
+    {
+      "module": "FaltingsRRActualFinitePointCohomology",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFinitePointCohomology.olean",
+      "sha256": null,
+      "source": "<temporary-check>/faltings-horizontal-finite-point-audit-split08-uncompiled-20261023/source/FaltingsRRActualFinitePointCohomology.lean",
+      "source_sha256": "82d1d365d5138cd8698be5b4fb21c5a60c4c57b76305dad75144a7a02bbf56b3",
+      "job": "<temporary-check>/faltings-horizontal-finite-point-audit-split08-uncompiled-20261023/01-PRIMARY_JOB.json",
+      "job_sha256": "33a6b654e1b0528a75b010666019961712ee3013a515b853f889b4e3159ca08e"
+    }
+  ],
+  "all_direct_imports_accepted": false,
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0_tmul",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1_mk_tmul"
+  ],
+  "execution_gate": "AFTER_EXACT_SPLIT08_PRIMARY_ACCEPTANCE_AND_HASH_REBIND",
+  "transitive_source_provenance_exceptions": [
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRiemannRochBaseChange.olean",
+      "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e",
+      "source": null,
+      "source_sha256": "2f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a",
+      "receipt": "<checked-workspace>/rr-actual-construction01/logs/basechange14/receipt.json",
+      "receipt_sha256": "44ec816338eb446e453c257537b09735a5ec1b0f82eab5b73b0dfe7d99e3af31",
+      "source_provenance_exception": "Historical artifact is bound to source SHA 2f12c7f5..., but matching source snapshot was not recovered by existing searches. Do not pair it with current root or isolated prefix sources. No new search was attempted.",
+      "status": "EXISTING_ACCEPTED_OPAQUE_ARTIFACT_HISTORICAL_SOURCE_UNAVAILABLE"
+    }
+  ],
+  "direct_source_imports_verified": [
+    "FaltingsRRActualFinitePointCohomology"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFinitePointCohomologyAudit.olean",
+    "FaltingsRRActualFinitePointCohomologyAudit.lean"
+  ],
+  "started_utc": "2026-10-23T18:14:22.820357+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 4010304,
+  "elapsed_seconds": 17.933,
+  "finished_utc": "2026-10-23T18:14:40.753219+00:00",
+  "log_sha256": "15279a27922231059d27f9ec698c34319551737ab2a735e1cae22c0a09a84ddd",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFinitePointCohomologyAudit.olean",
+      "sha256": "25b0e6cfbfbdc6c88678e4b89951a14b4a489fb38ea03bcaba67b02ffa0a4f95",
+      "bytes": 40224
+    }
+  ]
+}

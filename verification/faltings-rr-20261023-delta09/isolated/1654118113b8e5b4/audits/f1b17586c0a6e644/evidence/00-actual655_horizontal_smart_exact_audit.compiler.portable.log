@@ -1,0 +1,185 @@
+@ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleInjection : {R : Type u_1} →
+  [inst : CommRing R] →
+    {A1 A2 B1 B2 C1 C2 : Type u_1} →
+      [inst_1 : AddCommGroup A1] →
+        [inst_2 : Module R A1] →
+          [inst_3 : AddCommGroup A2] →
+            [inst_4 : Module R A2] →
+              [inst_5 : AddCommGroup B1] →
+                [inst_6 : Module R B1] →
+                  [inst_7 : AddCommGroup B2] →
+                    [inst_8 : Module R B2] →
+                      [inst_9 : AddCommGroup C1] →
+                        [inst_10 : Module R C1] →
+                          [inst_11 : AddCommGroup C2] →
+                            [inst_12 : Module R C2] →
+                              {dA : A1 →ₗ[R] A2} →
+                                {dB : B1 →ₗ[R] B2} →
+                                  {dC : C1 →ₗ[R] C2} →
+                                    ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC →
+                                      ↥(ArithCoh.TwoTermH0 dA) →ₗ[R] ↥(ArithCoh.TwoTermH0 dB)
+@ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleProjection : {R : Type u_1} →
+  [inst : CommRing R] →
+    {A1 A2 B1 B2 C1 C2 : Type u_1} →
+      [inst_1 : AddCommGroup A1] →
+        [inst_2 : Module R A1] →
+          [inst_3 : AddCommGroup A2] →
+            [inst_4 : Module R A2] →
+              [inst_5 : AddCommGroup B1] →
+                [inst_6 : Module R B1] →
+                  [inst_7 : AddCommGroup B2] →
+                    [inst_8 : Module R B2] →
+                      [inst_9 : AddCommGroup C1] →
+                        [inst_10 : Module R C1] →
+                          [inst_11 : AddCommGroup C2] →
+                            [inst_12 : Module R C2] →
+                              {dA : A1 →ₗ[R] A2} →
+                                {dB : B1 →ₗ[R] B2} →
+                                  {dC : C1 →ₗ[R] C2} →
+                                    ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC →
+                                      ↥(ArithCoh.TwoTermH0 dB) →ₗ[R] ↥(ArithCoh.TwoTermH0 dC)
+@ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleInjection_injective : ∀ {R : Type u_1} [inst : CommRing R]
+  {A1 A2 B1 B2 C1 C2 : Type u_1} [inst_1 : AddCommGroup A1] [inst_2 : Module R A1] [inst_3 : AddCommGroup A2]
+  [inst_4 : Module R A2] [inst_5 : AddCommGroup B1] [inst_6 : Module R B1] [inst_7 : AddCommGroup B2]
+  [inst_8 : Module R B2] [inst_9 : AddCommGroup C1] [inst_10 : Module R C1] [inst_11 : AddCommGroup C2]
+  [inst_12 : Module R C2] {dA : A1 →ₗ[R] A2} {dB : B1 →ₗ[R] B2} {dC : C1 →ₗ[R] C2}
+  (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC),
+  Function.Injective ⇑(ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleInjection E)
+@ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleRow_exact : ∀ {R : Type u_1} [inst : CommRing R]
+  {A1 A2 B1 B2 C1 C2 : Type u_1} [inst_1 : AddCommGroup A1] [inst_2 : Module R A1] [inst_3 : AddCommGroup A2]
+  [inst_4 : Module R A2] [inst_5 : AddCommGroup B1] [inst_6 : Module R B1] [inst_7 : AddCommGroup B2]
+  [inst_8 : Module R B2] [inst_9 : AddCommGroup C1] [inst_10 : Module R C1] [inst_11 : AddCommGroup C2]
+  [inst_12 : Module R C2] {dA : A1 →ₗ[R] A2} {dB : B1 →ₗ[R] B2} {dC : C1 →ₗ[R] C2}
+  (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC),
+  Function.Exact ⇑(ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleInjection E)
+    ⇑(ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleProjection E)
+@ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleProjection_surjective : ∀ {R : Type u_1} [inst : CommRing R]
+  {A1 A2 A3 B1 B2 B3 C1 C2 : Type u_1} [inst_1 : AddCommGroup A1] [inst_2 : Module R A1] [inst_3 : AddCommGroup A2]
+  [inst_4 : Module R A2] [inst_5 : AddCommGroup A3] [inst_6 : Module R A3] [inst_7 : AddCommGroup B1]
+  [inst_8 : Module R B1] [inst_9 : AddCommGroup B2] [inst_10 : Module R B2] [inst_11 : AddCommGroup B3]
+  [inst_12 : Module R B3] [inst_13 : AddCommGroup C1] [inst_14 : Module R C1] [inst_15 : AddCommGroup C2]
+  [inst_16 : Module R C2] {dA : A1 →ₗ[R] A2} {dB : B1 →ₗ[R] B2} {dC : C1 →ₗ[R] C2}
+  (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC) (eA : A2 →ₗ[R] A3) (eB : B2 →ₗ[R] B3) (i3 : A3 →ₗ[R] B3),
+  Function.Injective ⇑i3 →
+    i3 ∘ₗ eA = eB ∘ₗ E.row1.i →
+      eB ∘ₗ dB = 0 →
+        (∀ (a2 : A2), eA a2 = 0 → a2 ∈ dA.range) →
+          Function.Surjective ⇑(ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleProjection E)
+@ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleRow : {R : Type u_1} →
+  [inst : CommRing R] →
+    {A1 A2 A3 B1 B2 B3 C1 C2 : Type u_1} →
+      [inst_1 : AddCommGroup A1] →
+        [inst_2 : Module R A1] →
+          [inst_3 : AddCommGroup A2] →
+            [inst_4 : Module R A2] →
+              [inst_5 : AddCommGroup A3] →
+                [inst_6 : Module R A3] →
+                  [inst_7 : AddCommGroup B1] →
+                    [inst_8 : Module R B1] →
+                      [inst_9 : AddCommGroup B2] →
+                        [inst_10 : Module R B2] →
+                          [inst_11 : AddCommGroup B3] →
+                            [inst_12 : Module R B3] →
+                              [inst_13 : AddCommGroup C1] →
+                                [inst_14 : Module R C1] →
+                                  [inst_15 : AddCommGroup C2] →
+                                    [inst_16 : Module R C2] →
+                                      {dA : A1 →ₗ[R] A2} →
+                                        {dB : B1 →ₗ[R] B2} →
+                                          {dC : C1 →ₗ[R] C2} →
+                                            (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC) →
+                                              (eA : A2 →ₗ[R] A3) →
+                                                (eB : B2 →ₗ[R] B3) →
+                                                  (i3 : A3 →ₗ[R] B3) →
+                                                    Function.Injective ⇑i3 →
+                                                      i3 ∘ₗ eA = eB ∘ₗ E.row1.i →
+                                                        eB ∘ₗ dB = 0 →
+                                                          (∀ (a2 : A2), eA a2 = 0 → a2 ∈ dA.range) →
+                                                            ArithCoh.DRR.InsertionMaps.ExactRow R
+                                                              ↥(ArithCoh.TwoTermH0 dA) ↥(ArithCoh.TwoTermH0 dB)
+                                                              ↥(ArithCoh.TwoTermH0 dC)
+@ArithCoh.DRR.InsertionMaps.SmartTruncation.differential : {R : Type u_1} →
+  [inst : CommRing R] →
+    {A1 A2 : Type u_1} →
+      [inst_1 : AddCommGroup A1] →
+        [inst_2 : Module R A1] →
+          [inst_3 : AddCommGroup A2] →
+            [inst_4 : Module R A2] →
+              {dA : A1 →ₗ[R] A2} →
+                {A0 : Type u_1} →
+                  [inst_5 : AddCommGroup A0] →
+                    [inst_6 : Module R A0] → (d0 : A0 →ₗ[R] A1) → dA ∘ₗ d0 = 0 → A0 →ₗ[R] ↥(ArithCoh.TwoTermH0 dA)
+@ArithCoh.DRR.InsertionMaps.SmartTruncation.exactTwoTerm : {R : Type u_1} →
+  [inst : CommRing R] →
+    {A1 A2 A3 B1 B2 B3 C1 C2 : Type u_1} →
+      [inst_1 : AddCommGroup A1] →
+        [inst_2 : Module R A1] →
+          [inst_3 : AddCommGroup A2] →
+            [inst_4 : Module R A2] →
+              [inst_5 : AddCommGroup A3] →
+                [inst_6 : Module R A3] →
+                  [inst_7 : AddCommGroup B1] →
+                    [inst_8 : Module R B1] →
+                      [inst_9 : AddCommGroup B2] →
+                        [inst_10 : Module R B2] →
+                          [inst_11 : AddCommGroup B3] →
+                            [inst_12 : Module R B3] →
+                              [inst_13 : AddCommGroup C1] →
+                                [inst_14 : Module R C1] →
+                                  [inst_15 : AddCommGroup C2] →
+                                    [inst_16 : Module R C2] →
+                                      {dA : A1 →ₗ[R] A2} →
+                                        {dB : B1 →ₗ[R] B2} →
+                                          {dC : C1 →ₗ[R] C2} →
+                                            (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC) →
+                                              (eA : A2 →ₗ[R] A3) →
+                                                (eB : B2 →ₗ[R] B3) →
+                                                  (i3 : A3 →ₗ[R] B3) →
+                                                    Function.Injective ⇑i3 →
+                                                      i3 ∘ₗ eA = eB ∘ₗ E.row1.i →
+                                                        eB ∘ₗ dB = 0 →
+                                                          (∀ (a2 : A2), eA a2 = 0 → a2 ∈ dA.range) →
+                                                            {A0 B0 C0 : Type u_1} →
+                                                              [inst_17 : AddCommGroup A0] →
+                                                                [inst_18 : Module R A0] →
+                                                                  [inst_19 : AddCommGroup B0] →
+                                                                    [inst_20 : Module R B0] →
+                                                                      [inst_21 : AddCommGroup C0] →
+                                                                        [inst_22 : Module R C0] →
+                                                                          (D0 :
+                                                                              ArithCoh.DRR.InsertionMaps.ExactRow R A0
+                                                                                B0 C0) →
+                                                                            (dA0 : A0 →ₗ[R] A1) →
+                                                                              (dB0 : B0 →ₗ[R] B1) →
+                                                                                (dC0 : C0 →ₗ[R] C1) →
+                                                                                  (hdA0 : dA ∘ₗ dA0 = 0) →
+                                                                                    (hdB0 : dB ∘ₗ dB0 = 0) →
+                                                                                      (hdC0 : dC ∘ₗ dC0 = 0) →
+                                                                                        E.row0.i ∘ₗ dA0 = dB0 ∘ₗ D0.i →
+                                                                                          E.row0.q ∘ₗ dB0 =
+                                                                                              dC0 ∘ₗ D0.q →
+                                                                                            ArithCoh.DRR.InsertionMaps.ExactTwoTerm
+                                                                                              (ArithCoh.DRR.InsertionMaps.SmartTruncation.differential
+                                                                                                dA0 hdA0)
+                                                                                              (ArithCoh.DRR.InsertionMaps.SmartTruncation.differential
+                                                                                                dB0 hdB0)
+                                                                                              (ArithCoh.DRR.InsertionMaps.SmartTruncation.differential
+                                                                                                dC0 hdC0)
+'ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleInjection' depends on axioms: [propext, Quot.sound]
+'ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleProjection' depends on axioms: [propext, Quot.sound]
+'ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleInjection_injective' depends on axioms: [propext, Quot.sound]
+'ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleRow_exact' depends on axioms: [propext, Quot.sound]
+'ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleProjection_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.DRR.InsertionMaps.SmartTruncation.differential' depends on axioms: [propext, Quot.sound]
+'ArithCoh.DRR.InsertionMaps.SmartTruncation.exactTwoTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleInjection: [propext, Quot.sound]
+ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleProjection: [propext, Quot.sound]
+ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleInjection_injective: [propext, Quot.sound]
+ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleRow_exact: [propext, Quot.sound]
+ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleProjection_surjective: [propext, Quot.sound, Classical.choice]
+ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleRow: [propext, Quot.sound, Classical.choice]
+ArithCoh.DRR.InsertionMaps.SmartTruncation.differential: [propext, Quot.sound]
+ArithCoh.DRR.InsertionMaps.SmartTruncation.exactTwoTerm: [propext, Quot.sound, Classical.choice]

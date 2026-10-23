@@ -1,0 +1,79 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/d49958487671d0d4/audits/fb24e4864d0adbff/FaltingsRRHorizontalDeterminantDataPullbackAudit.lean",
+  "verified_source_sha256": "fb24e4864d0adbff17d244697c1dce916861f30661197593e4d823256e7eac00",
+  "published_source_sha256": "fb24e4864d0adbff17d244697c1dce916861f30661197593e4d823256e7eac00",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual696_horizontal_determinant_data_pullback_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "fb24e4864d0adbff17d244697c1dce916861f30661197593e4d823256e7eac00",
+      "compiled_log_sha256": "f0ffa2ea1cc8c5f84d448789a4668af0a6dad272fc30cb9684fadba3113ce320",
+      "declaration": "ArithCoh.SerreLambda.IntegralDeterminantData.pullback",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.SerreLambda.IntegralDeterminantData.pullback: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual696_horizontal_determinant_data_pullback_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "fb24e4864d0adbff17d244697c1dce916861f30661197593e4d823256e7eac00",
+      "compiled_log_sha256": "f0ffa2ea1cc8c5f84d448789a4668af0a6dad272fc30cb9684fadba3113ce320",
+      "declaration": "ArithCoh.SerreLambda.IntegralDeterminantData.pullback_lattice",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.SerreLambda.IntegralDeterminantData.pullback_lattice: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual696_horizontal_determinant_data_pullback_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "fb24e4864d0adbff17d244697c1dce916861f30661197593e4d823256e7eac00",
+      "compiled_log_sha256": "f0ffa2ea1cc8c5f84d448789a4668af0a6dad272fc30cb9684fadba3113ce320",
+      "declaration": "ArithCoh.SerreLambda.IntegralDeterminantData.pullback_rank",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.SerreLambda.IntegralDeterminantData.pullback_rank: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "d49958487671d0d44819f2eb8d7b345dfe5faf7d6b7279acf4a754cfab9b46f1",
+    "primary_module": "RequestProject.DRR.InsertionMaps.DeterminantDataPullback",
+    "imported_primary_artifact_sha256": "2a9423e97160dc0532ba38cffd57f2e9e60cc9d28cff50bed66ed0556a070455"
+  },
+  "separate_audits_attached_to_this_primary": [],
+  "required_target_audit_verification": {
+    "required_declarations": [
+      "ArithCoh.SerreLambda.IntegralDeterminantData.pullback",
+      "ArithCoh.SerreLambda.IntegralDeterminantData.pullback_lattice",
+      "ArithCoh.SerreLambda.IntegralDeterminantData.pullback_rank"
+    ],
+    "all_required_named_axiom_results_present": true,
+    "ordinary_kernel_checking_guard_present": true,
+    "synchronous_elaboration_required": true,
+    "full_type_command_present": true,
+    "explicit_and_universe_printing_enabled": false,
+    "fatal_transitive_standard_only_guard_present": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_named_result_count": 3,
+    "claim_limit": "The exact audit source and terminal log are included. Named-target full-type commands and fatal transitive standard-only guards were present in the accepted audit execution. This is not a blanket audit claim for every declaration."
+  }
+}

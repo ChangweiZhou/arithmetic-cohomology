@@ -1,0 +1,75 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRHorizontalSmartTruncationConnectingAudit",
+  "source": "<temporary-check>/faltings-horizontal-connecting-current01-metadata-only-20261023/source/FaltingsRRHorizontalSmartTruncationConnectingAudit.lean",
+  "source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+  "source_root": "<temporary-check>/faltings-horizontal-connecting-current01-metadata-only-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalSmartTruncationConnectingAudit.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualSmartTruncationConnecting",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualSmartTruncationConnecting.olean",
+      "sha256": "6bab8e2af648bb8c1734cf6e9d56afccddd4cb4ce966775aa5d204b13f4c831f",
+      "source": "<temporary-check>/faltings-horizontal-smart-connecting-overbase06-uncompiled-20261023/source/FaltingsRRActualSmartTruncationConnecting.lean",
+      "source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda",
+      "job": "<temporary-check>/faltings-horizontal-smart-connecting-overbase06-uncompiled-20261023/01-PRIMARY_JOB.json",
+      "job_sha256": "e4451cc7788f4738c7f97a9037b367f0f432d3c7d4d8ded6296e4e184522000d",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual711_horizontal_smart_connecting_overbase/receipt.json",
+      "binding_receipt_sha256": "9496d4a42b11fa3737dd75a909c81ac37ea3cc993f217936ba20e8b5bacfca29",
+      "binding_source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda"
+    }
+  ],
+  "pending_direct_dependencies": [
+    {
+      "module": "FaltingsRRActualSmartTruncationConnecting",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualSmartTruncationConnecting.olean",
+      "sha256": null,
+      "source": "<temporary-check>/faltings-horizontal-smart-connecting-overbase06-uncompiled-20261023/source/FaltingsRRActualSmartTruncationConnecting.lean",
+      "source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda",
+      "job": "<temporary-check>/faltings-horizontal-smart-connecting-overbase06-uncompiled-20261023/01-PRIMARY_JOB.json",
+      "job_sha256": "e4451cc7788f4738c7f97a9037b367f0f432d3c7d4d8ded6296e4e184522000d"
+    }
+  ],
+  "all_direct_imports_accepted": false,
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting_ambient",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting"
+  ],
+  "execution_gate": "AFTER_EXACT_PRIMARY_ACCEPTANCE_AND_HASH_REBIND",
+  "direct_source_imports_verified": [
+    "FaltingsRRActualSmartTruncationConnecting"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalSmartTruncationConnectingAudit.olean",
+    "FaltingsRRHorizontalSmartTruncationConnectingAudit.lean"
+  ],
+  "started_utc": "2026-10-23T19:35:34.902320+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3410048,
+  "elapsed_seconds": 20.033,
+  "finished_utc": "2026-10-23T19:35:54.935624+00:00",
+  "log_sha256": "b75a8cb8de9d364dd4f84cce264eba615429d098e5b09c32a315451aae4a72a2",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalSmartTruncationConnectingAudit.olean",
+      "sha256": "551ff52bebcc32466c142abf56436b50f8279af0eed60e929ad6d3704f5b00ad",
+      "bytes": 39720
+    }
+  ]
+}

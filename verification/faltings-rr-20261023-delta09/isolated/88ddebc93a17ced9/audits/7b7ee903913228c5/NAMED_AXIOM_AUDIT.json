@@ -1,0 +1,79 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/audits/7b7ee903913228c5/FaltingsRRHorizontalRetainedTransportCoreAudit.lean",
+  "verified_source_sha256": "7b7ee903913228c53d5c194016c77304776935f970fad751c8f701dd98a804f0",
+  "published_source_sha256": "f1725f5ab34a823a9737bc331cb870e2a0c70e32e3b4c6d968cfbdcf32c90eee",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual720_horizontal_retained_transport_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "7b7ee903913228c53d5c194016c77304776935f970fad751c8f701dd98a804f0",
+      "compiled_log_sha256": "4a3bb0c2e2352d5e04d369703c75d7cc021dc2a973d1db1d0611ae1809a8cbc6",
+      "declaration": "_private.FaltingsRROriginalRetainedTransportCore.0.ArithCoh.Faltings.RiemannRochConstruction.retainedTopTransport_trans",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "_private.FaltingsRROriginalRetainedTransportCore.0.ArithCoh.Faltings.RiemannRochConstruction.retainedTopTransport_trans: [propext,\n Quot.sound,\n Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual720_horizontal_retained_transport_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "7b7ee903913228c53d5c194016c77304776935f970fad751c8f701dd98a804f0",
+      "compiled_log_sha256": "4a3bb0c2e2352d5e04d369703c75d7cc021dc2a973d1db1d0611ae1809a8cbc6",
+      "declaration": "_private.FaltingsRROriginalRetainedTransportCore.0.ArithCoh.Faltings.RiemannRochConstruction.retainedCohomologyTransport_trans",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "_private.FaltingsRROriginalRetainedTransportCore.0.ArithCoh.Faltings.RiemannRochConstruction.retainedCohomologyTransport_trans: [propext,\n Quot.sound,\n Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual720_horizontal_retained_transport_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "7b7ee903913228c53d5c194016c77304776935f970fad751c8f701dd98a804f0",
+      "compiled_log_sha256": "4a3bb0c2e2352d5e04d369703c75d7cc021dc2a973d1db1d0611ae1809a8cbc6",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernelPointLambdaEquiv",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernelPointLambdaEquiv: [propext,\n Quot.sound,\n Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "88ddebc93a17ced90bfd0897484210ebd09d879e39b8f29f493221b7af1c874c",
+    "primary_module": "FaltingsRROriginalRetainedTransportCore",
+    "imported_primary_artifact_sha256": "520291efc04bab06dd0549dbff5b955206286be55fb160fca1c80c2b678bbc43"
+  },
+  "separate_audits_attached_to_this_primary": [],
+  "required_target_audit_verification": {
+    "required_declarations": [
+      "_private.FaltingsRROriginalRetainedTransportCore.0.ArithCoh.Faltings.RiemannRochConstruction.retainedTopTransport_trans",
+      "_private.FaltingsRROriginalRetainedTransportCore.0.ArithCoh.Faltings.RiemannRochConstruction.retainedCohomologyTransport_trans",
+      "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernelPointLambdaEquiv"
+    ],
+    "all_required_named_axiom_results_present": true,
+    "ordinary_kernel_checking_guard_present": true,
+    "synchronous_elaboration_required": true,
+    "full_type_command_present": true,
+    "explicit_and_universe_printing_enabled": true,
+    "fatal_transitive_standard_only_guard_present": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_named_result_count": 3,
+    "claim_limit": "The exact audit source and terminal log are included. Named-target full-type commands and fatal transitive standard-only guards were present in the accepted audit execution. This is not a blanket audit claim for every declaration."
+  }
+}

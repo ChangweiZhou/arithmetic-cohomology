@@ -1,0 +1,71 @@
+PRODUCT_CONTRACTION before originalProductContraction_range
+PRODUCT_CONTRACTION before originalProductContractionBoundary
+PRODUCT_CONTRACTION before originalCompatibleProduct_contraction_inverse
+PRODUCT_CONTRACTION before originalCompatibleProduct_contraction
+PRODUCT_CONTRACTION declarations complete
+FaltingsRROriginalProductContraction.lean:50:11: warning: unused variable `x`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FaltingsRROriginalProductContraction.lean:51:12: warning: unused variable `x`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction_inverse : ∀
+  {R K : Type} [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : Algebra K ℂ]
+  [inst_4 : Algebra R ℂ] [inst_5 : IsScalarTower R K ℂ] [inst_6 : FaithfulSMul R K] {A0 A1 B0 B1 C0 C1 : Type}
+  [inst_7 : AddCommGroup A0] [inst_8 : _root_.Module R A0] [inst_9 : AddCommGroup A1] [inst_10 : _root_.Module R A1]
+  [inst_11 : AddCommGroup B0] [inst_12 : _root_.Module R B0] [inst_13 : AddCommGroup B1] [inst_14 : _root_.Module R B1]
+  [inst_15 : AddCommGroup C0] [inst_16 : _root_.Module R C0] [inst_17 : AddCommGroup C1] [inst_18 : _root_.Module R C1]
+  {dA : A0 →ₗ[R] A1} {dB : B0 →ₗ[R] B1} {dC : C0 →ₗ[R] C1} (E : ExactTwoTerm dA dB dC) (M : FiniteProjectiveModel R dA)
+  [inst_19 : Module.Projective R ↥(TwoTermH0 dC)] [inst_20 : InnerProductSpace.Core ℂ (complexTerm M.P0)]
+  [inst_21 : InnerProductSpace.Core ℂ (complexTerm M.P1)]
+  [inst_22 : InnerProductSpace.Core ℂ (complexTerm ↥(TwoTermH0 dC))]
+  [inst_23 : InnerProductSpace.Core ℂ (complexTerm (M.P0 × ↥(TwoTermH0 dC)))]
+  [inst_24 : FiniteDimensional ℂ (complexTerm M.P0)] [inst_25 : FiniteDimensional ℂ (complexTerm M.P1)]
+  [inst_26 : FiniteDimensional ℂ (complexTerm ↥(TwoTermH0 dC))]
+  [inst_27 : FiniteDimensional ℂ (complexTerm (M.P0 × ↥(TwoTermH0 dC)))],
+  cohomologyExteriorTransport Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalComplexProduct.symm
+        (LinearEquiv.refl ℂ (complexTerm M.P1)) ≪≫ₗ
+      Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cohomologyContraction
+        (complexDifferential (ExtensionModel.differential E M)) =
+    Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cohomologyContraction
+        (Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleDifferential (complexDifferential M.d)
+          (complexDifferential (ExtensionModel.finiteExtension E M))) ≪≫ₗ
+      cohomologyExteriorTransport
+        (Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductH0 E M)
+        (Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductH1 E M)
+ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction_inverse: [propext,
+ Quot.sound,
+ Classical.choice]
+@Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction : ∀ {R K : Type}
+  [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : Algebra K ℂ] [inst_4 : Algebra R ℂ]
+  [inst_5 : IsScalarTower R K ℂ] [inst_6 : FaithfulSMul R K] {A0 A1 B0 B1 C0 C1 : Type} [inst_7 : AddCommGroup A0]
+  [inst_8 : _root_.Module R A0] [inst_9 : AddCommGroup A1] [inst_10 : _root_.Module R A1] [inst_11 : AddCommGroup B0]
+  [inst_12 : _root_.Module R B0] [inst_13 : AddCommGroup B1] [inst_14 : _root_.Module R B1] [inst_15 : AddCommGroup C0]
+  [inst_16 : _root_.Module R C0] [inst_17 : AddCommGroup C1] [inst_18 : _root_.Module R C1] {dA : A0 →ₗ[R] A1}
+  {dB : B0 →ₗ[R] B1} {dC : C0 →ₗ[R] C1} (E : ExactTwoTerm dA dB dC) (M : FiniteProjectiveModel R dA)
+  [inst_19 : Module.Projective R ↥(TwoTermH0 dC)] [inst_20 : InnerProductSpace.Core ℂ (complexTerm M.P0)]
+  [inst_21 : InnerProductSpace.Core ℂ (complexTerm M.P1)]
+  [inst_22 : InnerProductSpace.Core ℂ (complexTerm ↥(TwoTermH0 dC))]
+  [inst_23 : InnerProductSpace.Core ℂ (complexTerm (M.P0 × ↥(TwoTermH0 dC)))]
+  [inst_24 : FiniteDimensional ℂ (complexTerm M.P0)] [inst_25 : FiniteDimensional ℂ (complexTerm M.P1)]
+  [inst_26 : FiniteDimensional ℂ (complexTerm ↥(TwoTermH0 dC))]
+  [inst_27 : FiniteDimensional ℂ (complexTerm (M.P0 × ↥(TwoTermH0 dC)))],
+  cohomologyExteriorTransport Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalComplexProduct
+        (LinearEquiv.refl ℂ (complexTerm M.P1)) ≪≫ₗ
+      (Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cohomologyContraction
+          (Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleDifferential (complexDifferential M.d)
+            (complexDifferential (ExtensionModel.finiteExtension E M))) ≪≫ₗ
+        cohomologyExteriorTransport
+          (Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductH0 E M)
+          (Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductH1 E M)) =
+    Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cohomologyContraction
+      (complexDifferential (ExtensionModel.differential E M))
+ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction: [propext,
+ Quot.sound,
+ Classical.choice]

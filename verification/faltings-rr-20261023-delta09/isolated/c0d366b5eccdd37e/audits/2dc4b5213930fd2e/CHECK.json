@@ -1,0 +1,260 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRHorizontalProjectiveCechExactAudit",
+  "source_role": "audit",
+  "primary_source_path": "verification/faltings-rr-20261023-delta09/isolated/c0d366b5eccdd37e/audits/2dc4b5213930fd2e/FaltingsRRHorizontalProjectiveCechExactAudit.lean",
+  "primary_source_sha256": "2dc4b5213930fd2eb68ce20d752d89504b81fc452b4e18fd4497dbf733608163",
+  "compiled_original_source_sha256": "2dc4b5213930fd2eb68ce20d752d89504b81fc452b4e18fd4497dbf733608163",
+  "source_bytes": 1613,
+  "compiled_original_source_bytes": 1613,
+  "source_bytes_unchanged": true,
+  "published_source_was_itself_compiled": true,
+  "published_source_compilation_status": "EXACT_COMPILED_SOURCE_BYTES_UNCHANGED",
+  "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+  "work_kind": "separate_named_axiom_audit",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "audit",
+      "receipt_id": "actual664_horizontal_projective_cech_exact_audit",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T18:21:45.615285+00:00",
+      "finished_utc": "2026-10-23T18:22:04.731321+00:00",
+      "elapsed_seconds": 19.116,
+      "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/c0d366b5eccdd37e/audits/2dc4b5213930fd2e/FaltingsRRHorizontalProjectiveCechExactAudit.lean",
+      "verified_source_sha256": "2dc4b5213930fd2eb68ce20d752d89504b81fc452b4e18fd4497dbf733608163",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "2dc4b5213930fd2eb68ce20d752d89504b81fc452b4e18fd4497dbf733608163",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta09/isolated/c0d366b5eccdd37e/audits/2dc4b5213930fd2e/evidence/00-actual664_horizontal_projective_cech_exact_audit.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "22ad2bedb9a2be722a1fe06dfe4b5e9be584c2cffeb46e0eb5f39d39aa17e606",
+      "portable_receipt_sha256": "bbbf55d50b946b61b4d04ba0ade8142b96fd425fbaeb2be6f8e2440e6ce47522",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta09/isolated/c0d366b5eccdd37e/audits/2dc4b5213930fd2e/evidence/00-actual664_horizontal_projective_cech_exact_audit.compiler.portable.log",
+      "raw_compiler_log_sha256": "0aa6099c4ae8e6a3b93b9db5ba513354510c36a76c4ffab42231427248ea46f9",
+      "portable_compiler_log_sha256": "0aa6099c4ae8e6a3b93b9db5ba513354510c36a76c4ffab42231427248ea46f9",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "549bcc8eb9f800ee12c1a3db3048b912d027ff2ad6d7c4c19c1f86717622eb9f",
+          "bytes": 39928
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "RequestProject.DRR.InsertionMaps.ProjectiveCechExact",
+          "artifact_sha256": "9a4ca9292b5c2a8339a54872d3146ea0834dc38889f043c69728df9783bb8db4",
+          "source_sha256": "c0d366b5eccdd37e37ac30557542521ac3d97e98915eb4907bfa03c2cd498318",
+          "receipt_id": "actual663_horizontal_projective_cech_exact",
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.abelianSequence_shortExact",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.abelianSequence_shortExact: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_injective",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_injective: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.sections_surjective",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.sections_surjective: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_surjective",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_surjective: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_exact",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_exact: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochainRow",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochainRow: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential_comp",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential_comp: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.consecutiveRows",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.consecutiveRows: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.kernel_H2_boundary",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.kernel_H2_boundary: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartDifferential",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartDifferential: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact_row0_i",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact_row0_i: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact_row0_q",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact_row0_q: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance.",
+      "recorded_output_artifact_bytes_hash_verified_locally": true,
+      "transitive_source_provenance_exceptions": []
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/c0d366b5eccdd37e/audits/2dc4b5213930fd2e/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "dcf007123dd22e6fd7ccd312859473ac868157cb9fc240f5e50ac47b591262d9",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "c0d366b5eccdd37e37ac30557542521ac3d97e98915eb4907bfa03c2cd498318",
+    "primary_module": "RequestProject.DRR.InsertionMaps.ProjectiveCechExact",
+    "imported_primary_artifact_sha256": "9a4ca9292b5c2a8339a54872d3146ea0834dc38889f043c69728df9783bb8db4"
+  },
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta09/isolated/c0d366b5eccdd37e/audits/2dc4b5213930fd2e/FaltingsRRHorizontalProjectiveCechExactAudit.lean",
+    "compiled_original_source_sha256": "2dc4b5213930fd2eb68ce20d752d89504b81fc452b4e18fd4497dbf733608163",
+    "published_source_sha256": "2dc4b5213930fd2eb68ce20d752d89504b81fc452b4e18fd4497dbf733608163",
+    "comment_status_cleanup_applied": false,
+    "published_source_was_itself_compiled": true,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": false,
+    "comment_only_diff_path": null,
+    "comment_only_diff_sha256": null,
+    "obsolete_status_passages_removed": 0,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "2dc4b5213930fd2eb68ce20d752d89504b81fc452b4e18fd4497dbf733608163",
+      "published_code_stream_sha256": "2dc4b5213930fd2eb68ce20d752d89504b81fc452b4e18fd4497dbf733608163",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": []
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ],
+  "recorded_artifact_bytes_hash_verified_locally": true,
+  "output_artifact_hash_verification": {
+    "receipt_id": "actual664_horizontal_projective_cech_exact_audit",
+    "source_sha256": "2dc4b5213930fd2eb68ce20d752d89504b81fc452b4e18fd4497dbf733608163",
+    "outputs": [
+      {
+        "sha256": "549bcc8eb9f800ee12c1a3db3048b912d027ff2ad6d7c4c19c1f86717622eb9f",
+        "bytes": 39928,
+        "artifact_bytes_hash_verified": true,
+        "uploaded": false
+      }
+    ],
+    "selected_artifact_sha256": "549bcc8eb9f800ee12c1a3db3048b912d027ff2ad6d7c4c19c1f86717622eb9f"
+  },
+  "transitive_source_provenance_exceptions": [],
+  "required_separate_audit_complete": true
+}

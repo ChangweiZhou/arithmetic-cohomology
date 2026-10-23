@@ -1,0 +1,24 @@
+@ArithCoh.DRR.Divisor.acyclicDeterminantData : {R : Type} →
+  [inst : CommRing R] →
+    [IsDomain R] →
+      [IsDedekindDomain R] →
+        (K : Type) →
+          [inst_3 : Field K] →
+            [inst_4 : Algebra R K] →
+              [IsFractionRing R K] →
+                (M : Type) →
+                  [inst_6 : AddCommGroup M] →
+                    [inst_7 : _root_.Module R M] →
+                      [Module.Finite R M] → ArithCoh.SerreLambda.IntegralDeterminantData R K M
+ArithCoh.DRR.Divisor.acyclicDeterminantData: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curveAcyclicQuotientData : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            ArithCoh.RelativeCanonical.LocallyRankOne N →
+              ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K
+                (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι C.f))
+                  ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj N) 0)
+ArithCoh.DRR.Divisor.curveAcyclicQuotientData: [propext, Quot.sound, Classical.choice]

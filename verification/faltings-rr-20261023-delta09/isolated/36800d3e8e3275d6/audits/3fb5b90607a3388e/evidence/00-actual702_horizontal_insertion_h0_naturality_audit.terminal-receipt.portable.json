@@ -1,0 +1,75 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRHorizontalCurveInsertionH0NaturalityAudit",
+  "source": "<temporary-check>/faltings-horizontal-connecting-current01-metadata-only-20261023/source/FaltingsRRHorizontalCurveInsertionH0NaturalityAudit.lean",
+  "source_sha256": "3fb5b90607a3388eaaea9e3e2879b42ad30bee773edb09459cbd483279373553",
+  "source_root": "<temporary-check>/faltings-horizontal-connecting-current01-metadata-only-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalCurveInsertionH0NaturalityAudit.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionH0Naturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionH0Naturality.olean",
+      "sha256": "4710d4b726b22ba4e13a555903dc55d1a10059cfdbcc5df844b42c3a35b88bb2",
+      "source": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/source/RequestProject/DRR/Divisor/CurveInsertionH0Naturality.lean",
+      "source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+      "job": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/03-H0Naturality.JOB.json",
+      "job_sha256": "ee363b13b8be20620990f5b93f654c1e5270a4175c4f683e781336690a98a9c6",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual701_horizontal_insertion_h0_naturality_maps/receipt.json",
+      "binding_receipt_sha256": "968bd7ff788d3b45641a2dfc6c33c1b935e0132cd57c70a065901062ccc398fc",
+      "binding_source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7"
+    }
+  ],
+  "pending_direct_dependencies": [
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionH0Naturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionH0Naturality.olean",
+      "sha256": null,
+      "source": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/source/RequestProject/DRR/Divisor/CurveInsertionH0Naturality.lean",
+      "source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+      "job": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/03-H0Naturality.JOB.json",
+      "job_sha256": "ee363b13b8be20620990f5b93f654c1e5270a4175c4f683e781336690a98a9c6"
+    }
+  ],
+  "all_direct_imports_accepted": false,
+  "required_audits": [
+    "ArithCoh.DRR.Divisor.curveInsertionH0_injection",
+    "ArithCoh.DRR.Divisor.curveInsertionH0_projection"
+  ],
+  "execution_gate": "AFTER_EXACT_PRIMARY_ACCEPTANCE_AND_HASH_REBIND",
+  "direct_source_imports_verified": [
+    "RequestProject.DRR.Divisor.CurveInsertionH0Naturality"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalCurveInsertionH0NaturalityAudit.olean",
+    "FaltingsRRHorizontalCurveInsertionH0NaturalityAudit.lean"
+  ],
+  "started_utc": "2026-10-23T19:12:36.986774+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 4054780,
+  "elapsed_seconds": 9.039,
+  "finished_utc": "2026-10-23T19:12:46.026329+00:00",
+  "log_sha256": "b9752cedffb8b6e172729e2533e5bb2f026129c1465c337060026fe5e9ca02a1",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalCurveInsertionH0NaturalityAudit.olean",
+      "sha256": "f028b3782ae5612c1b78b1f9ea9946f4a31e1724d169ffd3b286adae53beff26",
+      "bytes": 39928
+    }
+  ]
+}

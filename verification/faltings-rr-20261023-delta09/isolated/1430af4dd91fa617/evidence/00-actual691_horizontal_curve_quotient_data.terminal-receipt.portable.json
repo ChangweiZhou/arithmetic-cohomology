@@ -1,0 +1,75 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.DRR.Divisor.CurveInsertionQuotientData",
+  "source": "<temporary-check>/faltings-horizontal-curve-quotient-data01-uncompiled-20261023/source/RequestProject/DRR/Divisor/CurveInsertionQuotientData.lean",
+  "source_sha256": "1430af4dd91fa6173c0dc7e0b9e2df859f19add137fe0608b08acd332cff29ea",
+  "source_root": "<temporary-check>/faltings-horizontal-curve-quotient-data01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionQuotientData.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionGeometricSupport",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionGeometricSupport.olean",
+      "sha256": "eb160cceedaf6c1a2fdde2edbab53d22a51ba25f185e9f1b8d49b93030b30501",
+      "source": "<temporary-check>/faltings-horizontal-curve-geometric-support08-uncompiled-20261023/source/RequestProject/DRR/Divisor/CurveInsertionGeometricSupport.lean",
+      "source_sha256": "9e266bf7b87dc7afc482d0655cfc70732bd01c02919cd51b4b8c93f4c6597f1c",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual677_horizontal_curve_support_existing_rank/receipt.json",
+      "receipt_sha256": "4d31971a62120845882d038f1a9df56b9b31ad2b1ad63e107872a56ad35239c4"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExactRow",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExactRow.olean",
+      "sha256": "fe6ca535dab95bfbd6ca0612e867dcbaffe427ca298617d4f43dd1f82b58a56b",
+      "source": "<temporary-check>/faltings-exactrow-oneowner01-20261022/source/RequestProject/DRR/InsertionMaps/ExactRow.lean",
+      "source_sha256": "6ec1e73a153b4efc8fea6483e1aee897a6825ebf72efd76d3792d81797c5bca8",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library163_exactrow_oneowner/receipt.json",
+      "receipt_sha256": "8a8e49dbb028205f9c60dd04d5eca5d38610fab1b43097fef045d823599503c6"
+    }
+  ],
+  "all_direct_imports_accepted": true,
+  "pending_direct_dependencies": [],
+  "required_audits": [
+    "ArithCoh.DRR.Divisor.acyclicDeterminantData",
+    "ArithCoh.DRR.Divisor.curveAcyclicQuotientData"
+  ],
+  "audit_source": "<temporary-check>/faltings-horizontal-curve-quotient-data01-uncompiled-20261023/source/FaltingsRRHorizontalCurveInsertionQuotientDataAudit.lean",
+  "required_audit_source": "<temporary-check>/faltings-horizontal-curve-quotient-data01-uncompiled-20261023/source/FaltingsRRHorizontalCurveInsertionQuotientDataAudit.lean",
+  "audit_source_sha256": "22e52fd3a13ad3bc36cddc93a162bb1aeaa7fe4b596bdf8ad14db01810306a34",
+  "source_local_resource_overrides": [],
+  "direct_source_imports_verified": [
+    "RequestProject.DRR.Divisor.CurveInsertionGeometricSupport",
+    "RequestProject.DRR.InsertionMaps.ExactRow"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionQuotientData.olean",
+    "RequestProject/DRR/Divisor/CurveInsertionQuotientData.lean"
+  ],
+  "started_utc": "2026-10-23T18:56:11.514808+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3897216,
+  "elapsed_seconds": 3.077,
+  "finished_utc": "2026-10-23T18:56:14.592288+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionQuotientData.olean",
+      "sha256": "bad89806f04924e6da3e4d6aa1cea02b603e68bb5c7b2338af79cbd02886a360",
+      "bytes": 101360
+    }
+  ]
+}

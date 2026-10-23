@@ -1,0 +1,187 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "RequestProject.DRR.Divisor.InsertionGeometricCore",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/RequestProject/DRR/Divisor/InsertionGeometricCore.lean",
+  "primary_source_sha256": "3b7c21834302c7fc80eaa3a27361a0c120b7170459f7b9b5a68a1c6ef84a0bca",
+  "compiled_original_source_sha256": "3b7c21834302c7fc80eaa3a27361a0c120b7170459f7b9b5a68a1c6ef84a0bca",
+  "source_bytes": 8335,
+  "compiled_original_source_bytes": 8335,
+  "source_bytes_unchanged": true,
+  "published_source_was_itself_compiled": true,
+  "published_source_compilation_status": "EXACT_COMPILED_SOURCE_BYTES_UNCHANGED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Only669 frontend wrapper correction: plain source can import the existing non-module FibreCohomologyVanishing. Remove module/public-import/expose-public-section wrapper only; all exact geometric declaration slices unchanged.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual670_horizontal_insertion_geometric_plain",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T18:32:48.062745+00:00",
+      "finished_utc": "2026-10-23T18:33:00.692772+00:00",
+      "elapsed_seconds": 12.63,
+      "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/RequestProject/DRR/Divisor/InsertionGeometricCore.lean",
+      "verified_source_sha256": "3b7c21834302c7fc80eaa3a27361a0c120b7170459f7b9b5a68a1c6ef84a0bca",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "3b7c21834302c7fc80eaa3a27361a0c120b7170459f7b9b5a68a1c6ef84a0bca",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/evidence/00-actual670_horizontal_insertion_geometric_plain.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "770d4a953ff0b370ef36ab4eeff52c5295cf71dca7aa1f68bd9ae652120a0a6e",
+      "portable_receipt_sha256": "d3759476ea3d902b8b483a7466904331cc51082003fee1465243a2e7325dc7fa",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/evidence/00-actual670_horizontal_insertion_geometric_plain.compiler.portable.log",
+      "raw_compiler_log_sha256": "2db5bdf9f3f528677dc4297c683015cf7cd9fa037f73c1d593ab38fff13bb321",
+      "portable_compiler_log_sha256": "2db5bdf9f3f528677dc4297c683015cf7cd9fa037f73c1d593ab38fff13bb321",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "65e452f6fbcbc0432d9a358f403ee93a8f1aa9d8e72545c3f481b096e9986c98",
+          "bytes": 220464
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "RequestProject.DRR.Divisor.RelativeCartierCore",
+          "artifact_sha256": "ee40f16b437f1980e1306f4ace6a58461719b61af5cfc9bf6fee62a2c6197cc5",
+          "source_sha256": "f9d18eb0541da9593d1c5302dc49503b7af2152b978341d685a2aed022cd62d9",
+          "receipt_id": "cartier02",
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "RequestProject.DRR.Divisor.InsertionKernel",
+          "artifact_sha256": "57e0f79ff1949fcfd128ea74d3f9772037649078e4ad1a14e81d554727261c46",
+          "source_sha256": "0be927960a245a0b174fbaad9f5f8bce4bb39356d9109686f3d16e0e28a21ccb",
+          "receipt_id": "provenance",
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "RequestProject.DRR.Divisor.ClosedUnitEpi",
+          "artifact_sha256": "949db038b7958133274fb197c6d389fa716dfa0b4957a35af9c8999af271dc03",
+          "source_sha256": "eb069a84d39187f3122892492ddf500563ba2f465665f567966bb4ec043a1a95",
+          "receipt_id": "provenance",
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "RequestProject.PNCohomology.LESFiniteness",
+          "artifact_sha256": "080f0d6b15471d863b52734dfe106e9631f84711edda16b7cba3747d8bfc64d5",
+          "source_sha256": "9740d61f7a3d2dfc7f88039935b111d420ae5b97c2be7f13d76e1830291c14e8",
+          "receipt_id": "library18_lesfiniteness_compatibility",
+          "binding": null
+        },
+        {
+          "module": "RequestProject.TwistGeneration.KernelLinearSequences",
+          "artifact_sha256": "c7b4805cd9b1548632e16404b02276db56222dc72a894c52c09d22ec19e356ff",
+          "source_sha256": "f9f47fe12d293ebb296b3ce9b133313afb8226c76f247c8bb3851ce8dbaf4f49",
+          "receipt_id": "library537_vertical_kernel_owner076",
+          "binding": null
+        },
+        {
+          "module": "RequestProject.ClosedImmersion.DerivedTransport",
+          "artifact_sha256": "f4464b39a43d98dd7675ee1cebf18f54df6f38fe08f3cecc8d1afafa77d687bb",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "RequestProject.ProjectiveFiniteness.AffineQuasicoherent",
+          "artifact_sha256": "853a7bea83df097d5cd6799d7eaaf7a11c0998b7f148d3249428c62e2c4ff346",
+          "source_sha256": "44458030c3dffef5087c04d60da574ff6b3054a4fedf9d5b5cf3942abd4dfaeb",
+          "receipt_id": "library288_s3b_three_owner_01",
+          "binding": null
+        },
+        {
+          "module": "Mathlib.AlgebraicGeometry.Morphisms.Finite",
+          "artifact_sha256": "b608dd2a78f49cd19089f8478f07add3f1ecd3bf10abf6ba95aed17dec019e5b",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "Mathlib.AlgebraicGeometry.Morphisms.Flat",
+          "artifact_sha256": "0cfdb47eb7b17ac3a5a9ffd34f9d22c0917b00c5feaa503df8e28fbc7e364c19",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "RequestProject.SerreLambda.FibreCohomologyVanishing",
+          "artifact_sha256": "76da55805a69f37dc4d308d5111df7cf3896313e4bb223f8db929401ed6bbb8a",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "Mathlib.RingTheory.DedekindDomain.Basic",
+          "artifact_sha256": "dc590d9f2c65941e9624bf16dfcab934e287882c11228e4f902446e7057f468d",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        }
+      ],
+      "named_axiom_results": [],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance.",
+      "recorded_output_artifact_bytes_hash_verified_locally": true,
+      "transitive_source_provenance_exceptions": []
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "bd696713ef6bb00a81197d8e1432101a7b3d2ae83b05869b004d75b737ebef68",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [
+    "eb2f5ec4068c820ff2410bb4783936d45b055d411e27d8ca007e7fbb9154e6bb"
+  ],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta09/isolated/3b7c21834302c7fc/RequestProject/DRR/Divisor/InsertionGeometricCore.lean",
+    "compiled_original_source_sha256": "3b7c21834302c7fc80eaa3a27361a0c120b7170459f7b9b5a68a1c6ef84a0bca",
+    "published_source_sha256": "3b7c21834302c7fc80eaa3a27361a0c120b7170459f7b9b5a68a1c6ef84a0bca",
+    "comment_status_cleanup_applied": false,
+    "published_source_was_itself_compiled": true,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": false,
+    "comment_only_diff_path": null,
+    "comment_only_diff_sha256": null,
+    "obsolete_status_passages_removed": 0,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "33bbd8f8696632addf281e87b5c2c07b5cc67c758da92595e085b62731c68458",
+      "published_code_stream_sha256": "33bbd8f8696632addf281e87b5c2c07b5cc67c758da92595e085b62731c68458",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": []
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ],
+  "recorded_artifact_bytes_hash_verified_locally": true,
+  "output_artifact_hash_verification": {
+    "receipt_id": "actual670_horizontal_insertion_geometric_plain",
+    "source_sha256": "3b7c21834302c7fc80eaa3a27361a0c120b7170459f7b9b5a68a1c6ef84a0bca",
+    "outputs": [
+      {
+        "sha256": "65e452f6fbcbc0432d9a358f403ee93a8f1aa9d8e72545c3f481b096e9986c98",
+        "bytes": 220464,
+        "artifact_bytes_hash_verified": true,
+        "uploaded": false
+      }
+    ],
+    "selected_artifact_sha256": "65e452f6fbcbc0432d9a358f403ee93a8f1aa9d8e72545c3f481b096e9986c98"
+  },
+  "transitive_source_provenance_exceptions": [],
+  "required_separate_audit_complete": true
+}

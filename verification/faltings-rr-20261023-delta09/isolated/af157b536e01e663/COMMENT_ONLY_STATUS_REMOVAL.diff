@@ -1,0 +1,26 @@
+--- compiled-original/FaltingsRRActualAmbientConnecting.lean
++++ comment-cleaned/FaltingsRRActualAmbientConnecting.lean
+@@ -1,4 +1,4 @@
+-/- SOURCE ONLY / UNCOMPILED. Exact accepted iso-connecting06 proof bodies
++/- Exact accepted iso-connecting06 proof bodies
+ specialized to the original closed embedding C.embedding. The donor uses
+ only closed-immersion exactness, not invertibility. No derived argument is
+ changed; both original short exact sequence and Ext classes are retained. -/
+@@ -43,7 +43,7 @@
+ 
+ local instance : IsClosedImmersion C.embedding := C.closed
+ 
+-/- SOURCE-ONLY downstream insertion fragment, not checked and not a completed δ
++/- downstream insertion fragment, not a completed δ
+ square. Place after the actual quotient/support map owner is imported, inside
+ ArithCoh.Faltings.RiemannRochConstruction with the same C σ variables.
+ This normalizes ONLY the original support insertion extension under the actual
+@@ -155,7 +155,7 @@
+   exact hc₂
+ 
+ /- The following source candidates perform the degree-zero/degree-one product
+-calculation and then the fixed free-Yoneda precomposition. None is checked yet. -/
++calculation and then the fixed free-Yoneda precomposition. -/
+ 
+ /-- The actual degree-zero/degree-one Ext product for the iso adjunction and
+ this original support extension. The mapped class is fixed by the preceding

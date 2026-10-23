@@ -1,0 +1,110 @@
+@ArithCoh.DRR.InsertionMaps.ProjectiveCech.abelianSequence_shortExact : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  (S : CategoryTheory.ShortComplex (ArithCoh.Projective.space R N).Modules),
+  S.ShortExact → (S.map (ArithCoh.TwistGeneration.moduleSheafToAb (ArithCoh.Projective.space R N))).ShortExact
+ArithCoh.DRR.InsertionMaps.ProjectiveCech.abelianSequence_shortExact: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_injective : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  (S : CategoryTheory.ShortComplex (ArithCoh.Projective.space R N).Modules),
+  S.ShortExact → ∀ (q : ℕ), Function.Injective ⇑(ArithCoh.PNSerre.moduleCechLinearMap S.f q)
+ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_injective: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.InsertionMaps.ProjectiveCech.sections_surjective : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  (S : CategoryTheory.ShortComplex (ArithCoh.Projective.space R N).Modules),
+  S.ShortExact →
+    ∀ [SheafOfModules.IsQuasicoherent S.X₁] {I : Finset (Fin (N + 1))},
+      I.Nonempty →
+        Function.Surjective
+          ⇑(CategoryTheory.ConcreteCategory.hom
+              (AlgebraicGeometry.Scheme.Modules.Hom.app S.g (ArithCoh.PNCoh.stdInter R N I)))
+ArithCoh.DRR.InsertionMaps.ProjectiveCech.sections_surjective: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_surjective : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  (S : CategoryTheory.ShortComplex (ArithCoh.Projective.space R N).Modules),
+  S.ShortExact →
+    ∀ [SheafOfModules.IsQuasicoherent S.X₁] (q : ℕ), Function.Surjective ⇑(ArithCoh.PNSerre.moduleCechLinearMap S.g q)
+ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_surjective: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_exact : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  (S : CategoryTheory.ShortComplex (ArithCoh.Projective.space R N).Modules),
+  S.ShortExact →
+    ∀ [SheafOfModules.IsQuasicoherent S.X₁] (q : ℕ),
+      Function.Exact ⇑(ArithCoh.PNSerre.moduleCechLinearMap S.f q) ⇑(ArithCoh.PNSerre.moduleCechLinearMap S.g q)
+ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_exact: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochainRow : {R : Type} →
+  [inst : CommRing R] →
+    {N : ℕ} →
+      (S : CategoryTheory.ShortComplex (ArithCoh.Projective.space R N).Modules) →
+        S.ShortExact →
+          [SheafOfModules.IsQuasicoherent S.X₁] →
+            (q : ℕ) →
+              ArithCoh.DRR.InsertionMaps.ExactRow R ↥(ArithCoh.PNSerre.actualModuleCochains S.X₁ q)
+                ↥(ArithCoh.PNSerre.actualModuleCochains S.X₂ q) ↥(ArithCoh.PNSerre.actualModuleCochains S.X₃ q)
+ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochainRow: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential : {R : Type} →
+  [inst : CommRing R] →
+    {N : ℕ} →
+      (F : (ArithCoh.Projective.space R N).Modules) →
+        (q : ℕ) →
+          ↥(ArithCoh.PNSerre.concentratedCochains
+                (ArithCoh.PNSerre.baseCechSystem (ArithCoh.Curves.baseAction (ArithCoh.PNCoh.pnBase R N) F)
+                  (ArithCoh.PNCoh.pnSys R N))
+                (q + 1)) →ₗ[R]
+            ↥(ArithCoh.PNSerre.concentratedCochains
+                (ArithCoh.PNSerre.baseCechSystem (ArithCoh.Curves.baseAction (ArithCoh.PNCoh.pnBase R N) F)
+                  (ArithCoh.PNCoh.pnSys R N))
+                (q + 1 + 1))
+ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential_comp : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  (F : (ArithCoh.Projective.space R N).Modules) (q : ℕ),
+  ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential F (q + 1) ∘ₗ
+      ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential F q =
+    0
+ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential_comp: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.InsertionMaps.ProjectiveCech.consecutiveRows : {R : Type} →
+  [inst : CommRing R] →
+    {N : ℕ} →
+      (S : CategoryTheory.ShortComplex (ArithCoh.Projective.space R N).Modules) →
+        S.ShortExact →
+          [SheafOfModules.IsQuasicoherent S.X₁] →
+            (q : ℕ) →
+              ArithCoh.DRR.InsertionMaps.ExactTwoTerm (ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential S.X₁ q)
+                (ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential S.X₂ q)
+                (ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential S.X₃ q)
+ArithCoh.DRR.InsertionMaps.ProjectiveCech.consecutiveRows: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.InsertionMaps.ProjectiveCech.kernel_H2_boundary : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  (S : CategoryTheory.ShortComplex (ArithCoh.Projective.space R N).Modules) [SheafOfModules.IsQuasicoherent S.X₁]
+  [Subsingleton (ArithCoh.Curves.HR (ArithCoh.PNCoh.pnBase R N) S.X₁ 2)]
+  (a2 : ↥(ArithCoh.PNSerre.actualModuleCochains S.X₁ 2)),
+  (ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential S.X₁ 2) a2 = 0 →
+    a2 ∈ (ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential S.X₁ 1).range
+ArithCoh.DRR.InsertionMaps.ProjectiveCech.kernel_H2_boundary: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartDifferential : {R : Type} →
+  [inst : CommRing R] →
+    {N : ℕ} →
+      (F : (ArithCoh.Projective.space R N).Modules) →
+        ↥(ArithCoh.PNSerre.concentratedCochains
+              (ArithCoh.PNSerre.baseCechSystem (ArithCoh.Curves.baseAction (ArithCoh.PNCoh.pnBase R N) F)
+                (ArithCoh.PNCoh.pnSys R N))
+              1) →ₗ[R]
+          ↥(ArithCoh.PNSerre.baseCechCycles (ArithCoh.Curves.baseAction (ArithCoh.PNCoh.pnBase R N) F)
+              (ArithCoh.PNCoh.pnSys R N) (1 + 1))
+ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartDifferential: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact : {R : Type} →
+  [inst : CommRing R] →
+    {N : ℕ} →
+      (S : CategoryTheory.ShortComplex (ArithCoh.Projective.space R N).Modules) →
+        S.ShortExact →
+          [SheafOfModules.IsQuasicoherent S.X₁] →
+            [Subsingleton (ArithCoh.Curves.HR (ArithCoh.PNCoh.pnBase R N) S.X₁ 2)] →
+              ArithCoh.DRR.InsertionMaps.ExactTwoTerm (ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartDifferential S.X₁)
+                (ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartDifferential S.X₂)
+                (ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartDifferential S.X₃)
+ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact_row0_i : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  (S : CategoryTheory.ShortComplex (ArithCoh.Projective.space R N).Modules) (hS : S.ShortExact)
+  [inst_1 : SheafOfModules.IsQuasicoherent S.X₁]
+  [inst_2 : Subsingleton (ArithCoh.Curves.HR (ArithCoh.PNCoh.pnBase R N) S.X₁ 2)],
+  (ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact S hS).row0.i = ArithCoh.PNSerre.moduleCechLinearMap S.f 0
+ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact_row0_i: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact_row0_q : ∀ {R : Type} [inst : CommRing R] {N : ℕ}
+  (S : CategoryTheory.ShortComplex (ArithCoh.Projective.space R N).Modules) (hS : S.ShortExact)
+  [inst_1 : SheafOfModules.IsQuasicoherent S.X₁]
+  [inst_2 : Subsingleton (ArithCoh.Curves.HR (ArithCoh.PNCoh.pnBase R N) S.X₁ 2)],
+  (ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact S hS).row0.q = ArithCoh.PNSerre.moduleCechLinearMap S.g 0
+ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact_row0_q: [propext, Quot.sound, Classical.choice]

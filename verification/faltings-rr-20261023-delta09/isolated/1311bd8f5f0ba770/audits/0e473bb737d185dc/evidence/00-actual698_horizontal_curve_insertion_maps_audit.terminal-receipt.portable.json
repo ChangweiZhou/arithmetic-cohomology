@@ -1,0 +1,78 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRHorizontalCurveInsertionMapsAudit",
+  "source": "<temporary-check>/faltings-horizontal-curve-quotient-data01-uncompiled-20261023/source/FaltingsRRHorizontalCurveInsertionMapsAudit.lean",
+  "source_sha256": "0e473bb737d185dc7e0573c5aeb4b805b7d53b5f1f633aa4b9d8c341fc4a6126",
+  "source_root": "<temporary-check>/faltings-horizontal-curve-quotient-data01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalCurveInsertionMapsAudit.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionMaps",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionMaps.olean",
+      "sha256": "1fdac4c1473664eb38873cf99e8f269ee3622242f94ceee5870868b18bdb8164",
+      "source": "<temporary-check>/faltings-horizontal-curve-quotient-data01-uncompiled-20261023/source/RequestProject/DRR/Divisor/CurveInsertionMaps.lean",
+      "source_sha256": "1311bd8f5f0ba77001d7562f2f4f577ad58e7fca0b219138c8485bc7ab9d94df",
+      "job": "<temporary-check>/faltings-horizontal-curve-quotient-data01-uncompiled-20261023/03-CurveInsertionMaps.JOB.json",
+      "job_sha256": "0efca68a4343d7138a78f70694dca6a309a87de7de599b49c05473c3155cd035",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual697_horizontal_curve_insertion_maps/receipt.json",
+      "binding_receipt_sha256": "068ad2fb82bd967db50c65b7fa4692cb43150e5f46e5dbf1d7ed90d910a46475",
+      "binding_source_sha256": "1311bd8f5f0ba77001d7562f2f4f577ad58e7fca0b219138c8485bc7ab9d94df"
+    }
+  ],
+  "pending_direct_dependencies": [
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionMaps",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionMaps.olean",
+      "sha256": null,
+      "source": "<temporary-check>/faltings-horizontal-curve-quotient-data01-uncompiled-20261023/source/RequestProject/DRR/Divisor/CurveInsertionMaps.lean",
+      "source_sha256": "1311bd8f5f0ba77001d7562f2f4f577ad58e7fca0b219138c8485bc7ab9d94df",
+      "job": "<temporary-check>/faltings-horizontal-curve-quotient-data01-uncompiled-20261023/03-CurveInsertionMaps.JOB.json",
+      "job_sha256": "0efca68a4343d7138a78f70694dca6a309a87de7de599b49c05473c3155cd035"
+    }
+  ],
+  "all_direct_imports_accepted": false,
+  "required_audits": [
+    "ArithCoh.DRR.Divisor.curveInsertionQuotientData",
+    "ArithCoh.DRR.Divisor.curveInsertionQuotientData_lattice",
+    "ArithCoh.DRR.Divisor.curveInsertionToModel",
+    "ArithCoh.DRR.Divisor.curveInsertionToModel_targetChange",
+    "ArithCoh.DRR.Divisor.arithmeticInsertion"
+  ],
+  "execution_gate": "AFTER_EXACT_PRIMARY_ACCEPTANCE_AND_HASH_REBIND",
+  "direct_source_imports_verified": [
+    "RequestProject.DRR.Divisor.CurveInsertionMaps"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalCurveInsertionMapsAudit.olean",
+    "FaltingsRRHorizontalCurveInsertionMapsAudit.lean"
+  ],
+  "started_utc": "2026-10-23T19:03:41.727507+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 4072056,
+  "elapsed_seconds": 20.288,
+  "finished_utc": "2026-10-23T19:04:02.016096+00:00",
+  "log_sha256": "8c972f1bd0e804e82e92da25a774d9cf369cec091fb41c9274818c10e45754ce",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalCurveInsertionMapsAudit.olean",
+      "sha256": "70719920142c980eead29f13a05a3d696534d9c9ea84f094491da27ae9c95176",
+      "bytes": 39920
+    }
+  ]
+}
