@@ -1,8 +1,15 @@
-CURRENT LOCAL QUALIFICATION OF GATE_A_OBLIGATIONS_STATUS_20261023d.md
-The historical status reports successful remote constructions, but its export omits
-GateAGraphCharacter.lean and GateADoubleCover.lean. The dependent imported modules cannot yet be
-independently compiled locally. They are preserved as source checkpoints, with no stubs added.
-See verification/aristotle-gate-a-sync-20261023-eta/integration-checks.json for unresolved imports.
-GateAEtaObjects converts supplied tower objects into E; it does not construct the actual source
-tower. GateAJointAssembly assumes E and hJoint. Gate A remains open. The migrated Aristotle task
-is already assigned to recover missing source and finish these original-source obligations.
+RESOLVED SOURCE EXPORT GAP — reconstruction checkpoint
+The missing GateAGraphCharacter.lean and GateADoubleCover.lean are now included in the primary
+worker source tree. They were reconstructed by Aristotle in task
+05291918-8008-4e3f-99bd-6ce79ee1a919, not recovered byte-for-byte from the old originals.
+Aristotle reports the reconstructed modules and their dependent point/assembly chain compiled
+with standard axioms only. This is not a new independent local Lean certificate. Local source
+import resolution is checked; no default or full dependent build was rerun.
+
+The normalized graph character has the same kernel as a nontrivial deck character with image
+nZ; primitive component-lattice/orientation identification is still qualified. Do not assume
+n=1 or cancel a period factor without a proved source comparison.
+
+GateAEtaObjects still requires the ACTUAL source theta-root objects and action identification;
+GateAJointAssembly still assumes E and hJoint. Gate A remains OPEN.
+See GATE_A_OBLIGATIONS_STATUS_20261023e.md and the current active-project record for continuation.

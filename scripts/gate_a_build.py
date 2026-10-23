@@ -80,7 +80,14 @@ def main():
         jobs = int(args[1]); args = args[2:]
     if not args or not 1 <= jobs <= 2:
         raise SystemExit('Provide targets and use 1 or 2 build jobs')
-    lean = subprocess.check_output(['lake', 'env', 'which', 'lean'], cwd=ROOT, text=True).strip()
+    # `lake env` would try to re-clone source-only restored packages (they are not git checkouts),
+    # so the pinned toolchain's `lean` is resolved through elan instead.
+    lean = os.environ.get('GATE_A_LEAN') or subprocess.check_output(['elan', 'which', 'lean'], cwd=ROOT, text=True).strip()
+    pinned = (ROOT / 'lean-toolchain').read_text().strip()
+    version = subprocess.check_output([lean, '--version'], cwd=ROOT, text=True).strip()
+    expected = pinned.rsplit(':v', 1)[-1]
+    if ':v' not in pinned or not re.search(r'\bversion\s+' + re.escape(expected) + r'(?=[, )]|$)', version):
+        raise SystemExit('Compiler does not match pinned toolchain: ' + pinned + '; got ' + version)
     env = dict(os.environ, LEAN_PATH=':'.join(map(str, [OUT] + PREBUILT)))
     deps, info = {}, {}
     stack = list(args)

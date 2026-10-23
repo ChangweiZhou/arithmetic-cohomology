@@ -1,15 +1,19 @@
 {
-  "project_id": "40f36b25-0ac7-438a-898e-bf94a64a7cf8",
-  "previous_project_id": "0bbbb861-29d6-44c4-9e44-475a30eb8618",
-  "reason": "Old project disabled by Aristotle sandbox security update (HTTP 409).",
-  "assignment": "Continue the existing Gate A task; recover two unpublished modules then construct source-marked E and hJoint.",
-  "handoff": "verification/aristotle-gate-a-sync-20261023-eta/migration-inventory.json",
+  "project_id": "12dbbc08-5329-45e2-b185-6fa4c05f23fc",
+  "previous_project_id": "40f36b25-0ac7-438a-898e-bf94a64a7cf8",
+  "reason": "Continuation endpoint returned HTTP409 requiring a fresh project; reconstructed sources carried forward.",
+  "assignment": "Construct actual source-marked theta-root objects, pair of actions, E, hJoint and closing Gate A application.",
+  "handoff": "verification/aristotle-gate-a-sync-20261023-reconstructed/migration-inventory.json",
   "toolchain": "leanprover/lean4:v4.32.0; preserve pinned version despite service recommendation v4.28.0",
-  "missing_export_modules": [
+  "missing_export_modules": [],
+  "local_merged_commit": "67cdc1d4",
+  "task_id": "9512ace8-9d6b-4344-8a46-52f414eacc45",
+  "last_observed_status": "QUEUED",
+  "recovered_modules": [
     "GateAGraphCharacter",
     "GateADoubleCover"
   ],
-  "local_merged_commit": "49b8c6062d07e73d13754069c3aea3bd5f6a3e9d",
-  "task_id": "05291918-8008-4e3f-99bd-6ce79ee1a919",
-  "last_observed_status": "QUEUED"
+  "recovered_sources_merged_locally": true,
+  "reconstructed_source_task": "05291918-8008-4e3f-99bd-6ce79ee1a919",
+  "integration_record": "verification/aristotle-gate-a-sync-20261023-reconstructed/MERGE_RESULT.txt"
 }

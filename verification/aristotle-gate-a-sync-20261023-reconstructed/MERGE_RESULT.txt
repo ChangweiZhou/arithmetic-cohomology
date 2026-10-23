@@ -1,0 +1,26 @@
+RECONSTRUCTED SOURCE INTEGRATION
+Integrated GateAGraphCharacter.lean and GateADoubleCover.lean from completed Aristotle task
+05291918-8008-4e3f-99bd-6ce79ee1a919 in migrated project 40f36b25-0ac7-438a-898e-bf94a64a7cf8.
+They are reconstructed implementations, not byte-identical originals. Their hashes and the
+historical 20261023e status are included. Existing dependent Lean files are unchanged.
+
+The previously missing source imports are now available: a source walk through the project and
+vendor dependency closure of both modules and GateAJointAssembly resolves 435 module names
+with no missing source import. This is NOT a full independent Lean build or proof audit.
+Aristotle reports successful targeted checks of the reconstructed modules and dependent
+assembly, with propext/Classical.choice/Quot.sound only. No full default build was rerun locally.
+
+Adopted the helper change that resolves lean via elan without running Lake dependency
+resolution, preserving the local cache/hash/failure/sorry safeguards. Added a guard checking
+that GATE_A_LEAN/elan's compiler matches the pinned lean-toolchain. Python syntax passes; a
+mismatched compiler was tested and rejected before any Lean build. Root lakefile and package
+configuration remain unchanged; worker commands already require warn.sorry=true.
+
+ARISTOTLE_EXPORT_GAP_20261023.txt now records that source recovery is resolved. The normalized
+graph character still has the reported component-lattice/orientation caveat: same kernel after
+normalizing image nZ does not alone justify replacing the source period or assuming n=1.
+Gate A remains OPEN. The actual source-marked theta-root object tower, the pair of actions,
+E and hJoint remain unconstructed; jointNativeAt_of is still conditional.
+
+Continuation is queued in active project 12dbbc08-5329-45e2-b185-6fa4c05f23fc, task
+9512ace8-9d6b-4344-8a46-52f414eacc45. Its unfinished work is not included in this source snapshot.
