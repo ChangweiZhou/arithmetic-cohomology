@@ -1,0 +1,70 @@
+BEGIN FaltingsRRVerticalNativeCanonicalTraceMaps.nativeCanonicalSourceModelMap
+BEGIN FaltingsRRVerticalNativeCanonicalTraceMaps.nativeCanonicalTargetModelMap
+BEGIN FaltingsRRVerticalNativeCanonicalTraceMaps.nativeCanonicalIdealTrace
+BEGIN FaltingsRRVerticalNativeCanonicalTraceMaps.nativeCanonicalUnitTrace
+BODY COMPLETE FaltingsRRVerticalNativeCanonicalTraceMaps
+AUDIT COMPLETE FaltingsRRVerticalNativeCanonicalTraceMaps
+@Faltings.RiemannRochConstruction.nativeCanonicalSourceModelMap : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : LCIProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) →
+                (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) →
+                  (hx : C.f ↑x = originalFiniteBasePrime v) →
+                    TwoTermHom (Faltings.RiemannRochConstruction.nativeCanonicalIdealModel C hregular hdim x v hx).d
+                      (Faltings.RiemannRochConstruction.nativeCanonicalUnitModel C).d
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalSourceModelMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.nativeCanonicalTargetModelMap : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : LCIProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) →
+                (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) →
+                  (hx : C.f ↑x = originalFiniteBasePrime v) →
+                    TwoTermHom (Faltings.RiemannRochConstruction.nativeCanonicalSerreUnitModel C).d
+                      (Faltings.RiemannRochConstruction.nativeCanonicalSerreIdealModel C hregular hdim x v hx).d
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalTargetModelMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.nativeCanonicalIdealTrace : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : LCIProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) →
+                (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) →
+                  (hx : C.f ↑x = originalFiniteBasePrime v) →
+                    TwoTermHom
+                      (Faltings.RiemannRochConstruction.nativeCanonicalSerreIdealModel C hregular hdim x v hx).d
+                      (DRR.dualD (Faltings.RiemannRochConstruction.nativeCanonicalIdealModel C hregular hdim x v hx).d)
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalIdealTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.nativeCanonicalUnitTrace : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : LCIProjectiveFlatRelativeCurve K) →
+        TwoTermHom (Faltings.RiemannRochConstruction.nativeCanonicalSerreUnitModel C).d
+          (DRR.dualD (Faltings.RiemannRochConstruction.nativeCanonicalUnitModel C).d)
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalUnitTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

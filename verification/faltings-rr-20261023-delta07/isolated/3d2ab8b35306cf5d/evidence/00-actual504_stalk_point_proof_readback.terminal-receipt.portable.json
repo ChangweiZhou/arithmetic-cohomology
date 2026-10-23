@@ -1,0 +1,85 @@
+{
+  "order": 105,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRStalkPointProofReadback",
+  "source": "<temporary-check>/faltings-vertical-quotient-proof-readback101-uncompiled-20261023/source/FaltingsRRStalkPointProofReadback.lean",
+  "source_sha256": "3d2ab8b35306cf5ddb82305da12fb8f44b6de61aff85bc1365bc92fb372cbeff",
+  "source_root": "<temporary-check>/faltings-vertical-quotient-proof-readback101-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-quotient-proof-readback101-uncompiled-20261023/FaltingsRRStalkPointProofReadback.environment.json",
+  "environment_sha256": "f361f45e103da6d221aeb6c7e616f1378e67ae070a7cab9c96cd148b889544ec",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRStalkPointProofReadback.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRStalkLiteralMotiveTransport",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRStalkLiteralMotiveTransport.olean",
+      "sha256": "70230b0555d143f86adfeffe9effb3396f826f42365f90f1df438eacf4080a99",
+      "source": "<temporary-check>/faltings-vertical-stalk-literal-motive59-uncompiled-20261023/source/FaltingsRRStalkLiteralMotiveTransport.lean",
+      "source_sha256": "80444825fd41be060f4e76126f8a8a4e4b55d6fcdfde09965578e0ae306ae768",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual393_stalk_literal_motive_transport/receipt.json",
+      "accepted_receipt_sha256": "8dd08472e8e19eb786a8b2833cb35effb4a7c45657e3059fb841cc685ca36be1"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_ALL_DIRECT_HASHES_VERIFIED",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact500 evidence: only cached490 versus its original point-proof body differs in the final ideal Eq.rec. Abstract literal-Scheme proof irrelevance before original395 and499 applications. No new geometry or endpoint assumption.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRROriginalPrimeMeetingStalk.lean",
+    "sha256": "42c2fa5e7237a3f7b7aca825aaab26b437643a09b470268aa2f681ac261e5b2a",
+    "bytes": 4899
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "originalSchemeStalkPointProof_readback"
+  ],
+  "suborder": 1,
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8,
+    "max_heartbeats": 1000000
+  },
+  "fatal_axiom_gate": true,
+  "inferred_result_type_requires_review": true,
+  "direct_import_coverage_verified": [
+    "FaltingsRRStalkLiteralMotiveTransport"
+  ],
+  "body_bytes_unchanged": false,
+  "split_body_arguments_unchanged": true,
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual502_original_quotient_final_ideal/receipt.json",
+  "direct_source_imports_verified": [
+    "FaltingsRRStalkLiteralMotiveTransport"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRStalkPointProofReadback.olean",
+    "FaltingsRRStalkPointProofReadback.lean"
+  ],
+  "started_utc": "2026-10-23T10:41:59.273137+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3707740,
+  "elapsed_seconds": 11.162,
+  "finished_utc": "2026-10-23T10:42:10.435314+00:00",
+  "log_sha256": "e5b16c299bb21582016d5d583f7f292d811dd608f93bbdd8aa168e1876fa6064",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRStalkPointProofReadback.olean",
+      "sha256": "2f38b35809362aa19e2a4095a0ef7eb68fcb20dbf423c1507ea3d79218717006",
+      "bytes": 76112
+    }
+  ]
+}

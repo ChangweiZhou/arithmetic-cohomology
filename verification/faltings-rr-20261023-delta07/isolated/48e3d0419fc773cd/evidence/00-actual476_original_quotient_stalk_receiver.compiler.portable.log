@@ -1,0 +1,40 @@
+BEGIN COMPLETE ABSTRACT ORIGINAL SURFACE QUOTIENT
+ABSTRACT QUOTIENT ORIGINAL MAP AND POINT IDENTITIES ELIMINATED
+ABSTRACT QUOTIENT ACCEPTED363 AND ORIGINAL SECOND IDEAL READBACK COMPOSED
+COMPLETE ABSTRACT ORIGINAL SURFACE QUOTIENT DECLARATION RETURNED
+FaltingsRROriginalPullbackSurfaceQuotient.lean:44:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "ABSTRACT QUOTIENT ORIGINAL MAP AND POINT IDENTITIES ELIMINATED"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRROriginalPullbackSurfaceQuotient.lean:56:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "ABSTRACT QUOTIENT ACCEPTED363 AND ORIGINAL SECOND IDEAL READBACK COMPOSED"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@ArithCoh.Faltings.RiemannRochConstruction.originalClosedImmersionPullback_surfaceQuotientEquivStalk : {X P Q :
+    Scheme} →
+  (ip : P ⟶ X) →
+    (iq : Q ⟶ X) →
+      [IsClosedImmersion ip] →
+        [IsClosedImmersion iq] →
+          (h : HasPullback ip iq) →
+            (f : pullback ip iq ⟶ P) →
+              f = pullback.fst ip iq →
+                (i : pullback ip iq ⟶ X) →
+                  i = f ≫ ip →
+                    (z : ↥(pullback ip iq)) →
+                      (zq : ↥Q) →
+                        zq = (pullback.snd ip iq) z →
+                          (I J : Ideal ↑(X.presheaf.stalk (i z))) →
+                            I ≍ RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.stalkMap ip (f z))) →
+                              (e : iq zq = i z) →
+                                J = e ▸ RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.stalkMap iq zq)) →
+                                  ↑(X.presheaf.stalk (i z)) ⧸ I ⊔ J ≃+* ↑((pullback ip iq).presheaf.stalk z)
+'ArithCoh.Faltings.RiemannRochConstruction.originalClosedImmersionPullback_surfaceQuotientEquivStalk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

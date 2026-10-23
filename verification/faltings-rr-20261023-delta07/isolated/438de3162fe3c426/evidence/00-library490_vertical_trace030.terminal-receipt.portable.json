@@ -1,0 +1,75 @@
+{
+  "order": 30,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.S3BSerreSourceScalar",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/S3BSerreSourceScalar.lean",
+  "source_sha256": "438de3162fe3c426093b9571d472fc3a3ea08ece637ea2d9f8cd43fdc5efbbea",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreSourceScalar.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreSourceNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreSourceNaturality.olean",
+      "sha256": "86db87ccc73755af75c825b9f2ab5cda422aa0213cb35d3ceaeda3b3038729da",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 29,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library489_vertical_trace029/receipt.json",
+      "binding_receipt_sha256": "cb92e5e28ad44d5e8e2ce2ef6bc6fbf9360ac5f418baaaf341e5cfb04376d5a4",
+      "binding_source_sha256": "072c6f48636ead0309813415f0e7b7b93328c39e72fee638c556b94452c66660"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "RequestProject.SerreLambda.S3BSerreSourceNaturality"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/S3BSerreSourceScalar.lean",
+    "sha256": "438de3162fe3c426093b9571d472fc3a3ea08ece637ea2d9f8cd43fdc5efbbea",
+    "bytes": 4763
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreSourceScalar.olean",
+    "RequestProject/SerreLambda/S3BSerreSourceScalar.lean"
+  ],
+  "started_utc": "2026-10-23T02:45:53.238370+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 10.496,
+  "finished_utc": "2026-10-23T02:46:03.734513+00:00",
+  "log_sha256": "2b8c97146b5c389611a9044084ab480faac0cd118444ec5c59c9f097d48e38ca",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreSourceScalar.olean.private",
+      "sha256": "09d2da9174f7b31afe4b930d8fb1da7bb67dbfc28aaae39083a183f24d5aedf8",
+      "bytes": 159848
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreSourceScalar.olean.server",
+      "sha256": "2ed52c33fa4f6dcb45d0f60d02ff47410a765016fc028da0a6263faec968f878",
+      "bytes": 3712
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreSourceScalar.olean",
+      "sha256": "ecb42d60aea19b59a100c633a7817b27f9bf2308b4c1d4009279c3f3b653ca25",
+      "bytes": 155408
+    }
+  ]
+}

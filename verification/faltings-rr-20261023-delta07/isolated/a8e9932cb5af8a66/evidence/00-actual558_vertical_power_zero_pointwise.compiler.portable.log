@@ -1,0 +1,21 @@
+BEGIN INFERRED ORIGINAL ZERO POWER POINTWISE APPLICATION
+INFERRED ORIGINAL ZERO POWER POINTWISE DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.verticalPowerZero_norm_pointwise : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (ν : (w : InfinitePlace K) → pointLambda C w.embedding (complexLine C w.embedding N) → ℝ)
+  (positive : Bool) (w : InfinitePlace K)
+  (x : pointLambda C w.embedding (complexLine C w.embedding (sheafTensor (SheafOfModules.unit C.X.ringCatSheaf) N))),
+  (fun e => ν w ((determinantEquiv (baseHom (complexFibreMap C w.embedding)) e) x))
+      (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailComplexIso C hregular hdim p hp w.embedding N
+        hN positive 0) =
+    (fun e => ν w ((determinantEquiv (baseHom (complexFibreMap C w.embedding)) e) x))
+      ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso (sheafTensorLeftUnitIso N))
+_private.FaltingsRRVerticalPowerZeroPointwise.0.ArithCoh.Faltings.RiemannRochConstruction.verticalPowerZero_norm_pointwise: [propext,
+ Quot.sound,
+ Classical.choice]

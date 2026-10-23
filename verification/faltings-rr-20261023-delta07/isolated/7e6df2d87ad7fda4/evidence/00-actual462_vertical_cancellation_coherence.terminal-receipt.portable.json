@@ -1,0 +1,87 @@
+{
+  "order": 88,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalHeadCoherence",
+  "source": "<temporary-check>/faltings-vertical-head-coherence-split47-uncompiled-20261023/source/FaltingsRRVerticalHeadCoherence.lean",
+  "source_sha256": "7e6df2d87ad7fda43ff2b43d111d5636d256124fe80582622e64c3ba0924f32b",
+  "source_root": "<temporary-check>/faltings-vertical-head-coherence-split47-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-head-coherence-split47-uncompiled-20261023/environment.json",
+  "environment_sha256": "fb51ba0640049433323df4a9628a87cad61cb0f93103cd968c509dea6c607d2f",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHeadCoherence.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalPowerCoherence",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerCoherence.olean",
+      "sha256": "da910a7eb37729ac418142a8819b9ab73e4b69fced9c33396e47e83634797cf1",
+      "source": "<temporary-check>/faltings-vertical-power-signature49-uncompiled-20261023/source/FaltingsRRVerticalPowerCoherence.lean",
+      "source_sha256": "2d28e52a0413f915aaf16365b05e99c3f922b3a479ce58eb699c82ea45969cd1",
+      "pending_job": "<temporary-check>/faltings-vertical-power-signature49-uncompiled-20261023/02-FaltingsRRVerticalPowerCoherence.JOB.json",
+      "pending_job_sha256": "3c985fb4b6923caf73588ab84f2db7e2c32c2a91974021d1a01b1b897437352c",
+      "binding": "BIND_SUCCESSFUL_EXACT_PREDECESSOR_RECEIPT_BEFORE_EXECUTION",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual461_vertical_power_signature/receipt.json",
+      "binding_receipt_sha256": "f478e878ca93653b6fa65c86001ed84c082ca4c504798b97d3d132c9c7625a42",
+      "binding_source_sha256": "2d28e52a0413f915aaf16365b05e99c3f922b3a479ce58eb699c82ea45969cd1"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "FaltingsRRVerticalPowerCoherence"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact cancellation continuation retaining original module owner. Core private owner redirects; typed existing inverse cancellation and explicit section-ring scalars for mul_comm; same actual cancellation map.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalHeadCoherence.lean",
+    "sha256": "0e7f2910be406ff48de5f933db5f02b45b60e0491e7a4ffda10f1509d2fbd9b3",
+    "bytes": 34930
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "verticalComm_section",
+    "actualRRVerticalPositiveNegativeCancellation",
+    "actualRRVerticalPositiveNegativeCancellation_complex",
+    "verticalTensorUnitTail_arithmeticIso",
+    "verticalTensorUnit_commProduct",
+    "actualRRVerticalNegativePositiveUnit"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-head-coherence-applications46-uncompiled-20261023/source/FaltingsRRVerticalHeadCoherence.lean",
+  "supersedes_uncompiled_source_sha256": "8e63ce67e24a411bf685557b0f965fd37d67cbedd84af7b9febc9fc57e9074f8",
+  "predecessor_job": "<temporary-check>/faltings-vertical-head-coherence-applications46-uncompiled-20261023/01-FaltingsRRVerticalHeadCoherence.JOB.json",
+  "predecessor_job_sha256": "48c992bf57ef38ec0a2cb5d2f841a219d820abad449c714e296cde8d3e897009",
+  "failed_predecessor_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual456_vertical_head_coherence_applications/receipt.json",
+  "failed_predecessor_receipt_sha256": "43b376988aef6133b404ba7fd10630167bbd8c5da71edcb40d9624cd1b37e08d",
+  "direct_source_imports_verified": [
+    "FaltingsRRVerticalPowerCoherence"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHeadCoherence.olean",
+    "FaltingsRRVerticalHeadCoherence.lean"
+  ],
+  "started_utc": "2026-10-23T09:06:11.527574+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3448208,
+  "elapsed_seconds": 50.688,
+  "finished_utc": "2026-10-23T09:07:02.215781+00:00",
+  "log_sha256": "9b7a629964636b5289c90c8a82b6a4f02168cd5a764eed97234f232663bfde4f",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHeadCoherence.olean",
+      "sha256": "c1b8614920bf444baaef86c5533d3aec4c8ee68733e365c47df40f7243630b21",
+      "bytes": 882384
+    }
+  ]
+}

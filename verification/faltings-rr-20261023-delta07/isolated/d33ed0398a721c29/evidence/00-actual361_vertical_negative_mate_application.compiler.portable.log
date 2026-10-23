@@ -1,0 +1,35 @@
+BEGIN verticalNativeNegativeUnit_mateApplication
+UNIT NEG: cached predecessor for mate bound typeHash=1674962964
+UNIT NEG: argument begin mate
+UNIT NEG: argument elaborated mate termHash=292266225 typeHash=1276196769 typeHead=(some Eq)
+UNIT NEG: argument applied mate appHash=3564025501 typeHash=3984765118 typeHead=none
+UNIT NEG: returning exact mate application with inferred result type
+UNIT NEG: verticalNativeNegativeUnit_mateApplication declaration boundary reached
+AUDIT COMPLETE FaltingsRRVerticalNativeNegativeUnitMateApplication
+@ArithCoh.Faltings.RiemannRochConstruction.verticalNativeNegativeUnit_mateApplication : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [AlgebraicGeometry.IsIntegral C.X]
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (σ : K →+* ℂ),
+  (ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedIdealIso C p hp).hom ≫
+        immersionIdealInclusion (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝ C p) =
+      immersionIdealInclusion (ArithCoh.Faltings.RiemannRochConstruction.vImmersion✝ C p hp) →
+    ∀ (W : C.X.Opens) (g : ↑Γ(immersionIdealSheaf (ArithCoh.Faltings.RiemannRochConstruction.vImmersion✝¹ C p hp), W)),
+      (ConcreteCategory.hom
+            (Scheme.Modules.Hom.app (ArithCoh.Faltings.RiemannRochConstruction.vNegativeUnit✝ C p hp σ).hom
+              (complexFibreι C σ ⁻¹ᵁ W)))
+          ((ConcreteCategory.hom
+              (Scheme.Modules.Hom.app
+                ((Scheme.Modules.pullbackPushforwardAdjunction (complexFibreι C σ)).unit.app
+                  (ArithCoh.Faltings.RiemannRochConstruction.vNegative✝ C p))
+                W))
+            ((ConcreteCategory.hom
+                (Scheme.Modules.Hom.app
+                  (ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedIdealIso C p hp).hom W))
+              g)) =
+        (ConcreteCategory.hom (Scheme.Hom.app (complexFibreι C σ) W))
+          ((ConcreteCategory.hom
+              (Scheme.Modules.Hom.app
+                (immersionIdealInclusion (ArithCoh.Faltings.RiemannRochConstruction.vImmersion✝² C p hp)) W))
+            g)
+_private.FaltingsRRVerticalNativeNegativeUnitMateApplication.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNativeNegativeUnit_mateApplication: [propext,
+ Quot.sound,
+ Classical.choice]

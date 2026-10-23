@@ -1,0 +1,90 @@
+BEGIN FaltingsRRVerticalFixedHeadIncrement.:
+BEGIN FaltingsRRVerticalFixedHeadIncrement.:
+BEGIN FaltingsRRVerticalFixedHeadIncrement.(q
+BEGIN FaltingsRRVerticalFixedHeadIncrement.(q
+BEGIN FaltingsRRVerticalFixedHeadIncrement.verticalHeadScalarExtension_naturality
+BEGIN FaltingsRRVerticalFixedHeadIncrement.verticalHeadHaarPointMap_eq
+BEGIN FaltingsRRVerticalFixedHeadIncrement.verticalHeadTopTransport_symm
+BEGIN FaltingsRRVerticalFixedHeadIncrement.verticalHeadCohomologyTransport_symm
+BEGIN FaltingsRRVerticalFixedHeadIncrement.verticalHeadHaarPointLambda_inverse_unit
+EXACT NATIVE HAAR DECLARATION SLICE AUDIT COMPLETE
+@ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_naturality : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (σ : K →+* ℂ) (q : Fin 2)
+  (x :
+    ℂ ⊗[K]
+      (K ⊗[𝓞 K]
+        ArithCoh.Faltings.RiemannRochConstruction.verticalA✝ C hregular hdim p
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯ N hN ↑q)),
+  (ArithCoh.Faltings.RiemannRochConstruction.originalHaarPointScalarExtension C
+        (originalRegularModel_verticalPositiveTwist C hregular hdim p
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝¹ C p hp) ⋯ N hN)
+        ⋯ σ q)
+      ((LinearMap.baseChange ℂ
+          (LinearMap.baseChange K
+            (ArithCoh.Faltings.RiemannRochConstruction.verticalF✝ C hregular hdim p
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝² C p hp) ⋯ N hN ↑q)))
+        x) =
+    (cohomologyLinearMap (baseHom (complexFibreMap C σ))
+        ((Scheme.Modules.pullback (complexFibreι C σ)).map
+          (ArithCoh.Faltings.RiemannRochConstruction.directVerticalOriginalRow C hregular hdim p
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝³ C p hp) ⋯ N hN).f)
+        ↑q)
+      ((ArithCoh.Faltings.RiemannRochConstruction.originalHaarPointScalarExtension C N hN σ q) x)
+@ArithCoh.Faltings.RiemannRochConstruction.verticalHeadHaarPointMap_eq : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (σ : K →+* ℂ) (q : Fin 2),
+  ↑(ArithCoh.Faltings.RiemannRochConstruction.originalVerticalHaarPointMap C hregular hdim p
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯ N hN σ q) =
+    cohomologyLinearMap (baseHom (complexFibreMap C σ))
+      ((Scheme.Modules.pullback (complexFibreι C σ)).map
+        (ArithCoh.Faltings.RiemannRochConstruction.directVerticalOriginalRow C hregular hdim p
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝¹ C p hp) ⋯ N hN).f)
+      ↑q
+@ArithCoh.Faltings.RiemannRochConstruction.verticalHeadTopTransport_symm : ∀ {X Y : Type} [inst : AddCommGroup X]
+  [inst_1 : Module ℂ X] [FiniteDimensional ℂ X] [inst_3 : AddCommGroup Y] [inst_4 : Module ℂ Y] [FiniteDimensional ℂ Y]
+  (e : X ≃ₗ[ℂ] Y), topExteriorTransport e.symm = (topExteriorTransport e).symm
+@ArithCoh.Faltings.RiemannRochConstruction.verticalHeadCohomologyTransport_symm : ∀ {X0 X1 Y0 Y1 : Type}
+  [inst : AddCommGroup X0] [inst_1 : Module ℂ X0] [FiniteDimensional ℂ X0] [inst_3 : AddCommGroup X1]
+  [inst_4 : Module ℂ X1] [FiniteDimensional ℂ X1] [inst_6 : AddCommGroup Y0] [inst_7 : Module ℂ Y0]
+  [FiniteDimensional ℂ Y0] [inst_9 : AddCommGroup Y1] [inst_10 : Module ℂ Y1] [FiniteDimensional ℂ Y1]
+  (e0 : X0 ≃ₗ[ℂ] Y0) (e1 : X1 ≃ₗ[ℂ] Y1),
+  (cohomologyExteriorTransport e0 e1).symm = cohomologyExteriorTransport e0.symm e1.symm
+@ArithCoh.Faltings.RiemannRochConstruction.verticalHeadHaarPointLambda_inverse_unit : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (σ : K →+* ℂ),
+  (ArithCoh.Faltings.RiemannRochConstruction.originalVerticalHaarPointLambda C hregular hdim p
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯ N hN σ).symm =
+    determinantEquiv (baseHom (complexFibreMap C σ))
+      (ArithCoh.Faltings.RiemannRochConstruction.verticalNativePositiveComplexIso C hregular hdim p hp N hN σ)
+_private.FaltingsRRVerticalNativeHaarComparison.0.ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_naturality: [propext,
+ Quot.sound,
+ Classical.choice]
+ArithCoh.Faltings.RiemannRochConstruction.verticalHeadHaarPointMap_eq: [propext, Quot.sound, Classical.choice]
+_private.FaltingsRRVerticalNativeHaarComparison.0.ArithCoh.Faltings.RiemannRochConstruction.verticalHeadTopTransport_symm: [propext,
+ Quot.sound,
+ Classical.choice]
+_private.FaltingsRRVerticalNativeHaarComparison.0.ArithCoh.Faltings.RiemannRochConstruction.verticalHeadCohomologyTransport_symm: [propext,
+ Quot.sound,
+ Classical.choice]
+ArithCoh.Faltings.RiemannRochConstruction.verticalHeadHaarPointLambda_inverse_unit: [propext,
+ Quot.sound,
+ Classical.choice]

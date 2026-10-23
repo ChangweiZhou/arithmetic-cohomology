@@ -1,0 +1,12 @@
+BEGIN verticalNativeFixedIdealIso_inclusion_readback
+BODY COMPLETE verticalNativeFixedIdealIso_inclusion_readback
+AUDIT COMPLETE FaltingsRRVerticalNativeIdealSquareReadback
+@ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedIdealIso_inclusion_readback : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [AlgebraicGeometry.IsIntegral C.X]
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥),
+  (fun m => m ≫ immersionIdealInclusion (ArithCoh.Faltings.RiemannRochConstruction.fixedIota✝ C p))
+      (ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedIdealIso C p hp).hom =
+    immersionIdealInclusion (ArithCoh.Faltings.RiemannRochConstruction.nativeIota✝ C p hp)
+_private.FaltingsRRVerticalNativeIdealSquareReadback.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedIdealIso_inclusion_readback: [propext,
+ Quot.sound,
+ Classical.choice]

@@ -1,0 +1,75 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "source_root": "<temporary-check>/faltings-vertical-fixed-positive-evaluation42-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-fixed-positive-evaluation42-uncompiled-20261023/environment.json",
+  "environment_sha256": "41d2cb182463a29cdd722f08f2181a6c17e11e521290e517c50776c4ce513694",
+  "source_only_not_kernel_acceptance": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_AFTER_EXACT_IMPORT_BINDING",
+  "predecessor_job": "<temporary-check>/faltings-vertical-fixed-positive-boundaries41-uncompiled-20261023/02-FaltingsRRVerticalFixedPositiveNormNative.JOB.json",
+  "predecessor_job_sha256": "aa114fd67381cdfa7a61be797ab3dd1b512cd7242b4f2a49e67136791b975580",
+  "failed_predecessor_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual438_fixed_positive_norm_native/receipt.json",
+  "failed_predecessor_receipt_sha256": "23a0830c2d0fef53fb902316161bcee4e0c285828cc09e9a9f24ceabefa63049",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8
+  },
+  "module": "FaltingsRRVerticalFixedPositiveNormNative",
+  "source": "<temporary-check>/faltings-vertical-fixed-positive-evaluation42-uncompiled-20261023/source/FaltingsRRVerticalFixedPositiveNormNative.lean",
+  "source_sha256": "fd4daea45349e0b75da4079eeaa666bd6ec23b9c55221c0e572704abfb24f552",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedPositiveNormNative.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalFixedPositiveNormEvaluation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedPositiveNormEvaluation.olean",
+      "sha256": "654e1af52191e778fe421d07bb514e017bde83d2a461bf987efca08d5dd65182",
+      "source": "<temporary-check>/faltings-vertical-fixed-positive-evaluation43-uncompiled-20261023/source/FaltingsRRVerticalFixedPositiveNormEvaluation.lean",
+      "source_sha256": "207935bb46c107abebd290709773c5deeba8653ddcd340fffddc2e7300166fb2",
+      "pending_job": "<temporary-check>/faltings-vertical-fixed-positive-evaluation43-uncompiled-20261023/01-FaltingsRRVerticalFixedPositiveNormEvaluation.JOB.json",
+      "binding": "BIND_SUCCESSFUL_EXACT_PREDECESSOR_RECEIPT_BEFORE_EXECUTION",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual442_fixed_positive_norm_evaluation_open/receipt.json",
+      "binding_receipt_sha256": "f77cba08d9018f18fc8255bf87c6742868f6343d28deb75f6ed43f8c3c2396a0",
+      "binding_source_sha256": "207935bb46c107abebd290709773c5deeba8653ddcd340fffddc2e7300166fb2"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "FaltingsRRVerticalFixedPositiveNormEvaluation"
+  ],
+  "all_direct_imports_accepted": false,
+  "required_audits": [
+    "_private.FaltingsRRVerticalFixedPositiveNormNative.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalFixedPositiveHeadNorm_native"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalFixedPositiveHeadHaarChi_increment",
+  "reason": "Exact438 measured determinant-composition rw boundary: replace all concrete unfolding/rw by one direct abstract evaluation application, with explicit original X/L/M/N, original e/f/g and accepted437 factorization proof. Same norm-native equality, seed-derived norm and private owner. Existing literal finite proofs unchanged.",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedPositiveNormNative.olean",
+    "FaltingsRRVerticalFixedPositiveNormNative.lean"
+  ],
+  "started_utc": "2026-10-23T08:27:22.552741+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3647156,
+  "elapsed_seconds": 125.386,
+  "finished_utc": "2026-10-23T08:29:27.939213+00:00",
+  "log_sha256": "b0e83df55b9536b5b5a43cbb13a27e7e6b24a25e6a41251037f2f74d03bee073",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedPositiveNormNative.olean",
+      "sha256": "e1e90c439e97d6bd3add73d68628ca76dc950d05597aaa244fa85691a0f6ca2f",
+      "bytes": 1227928
+    }
+  ]
+}

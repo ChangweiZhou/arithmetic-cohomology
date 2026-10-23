@@ -1,0 +1,96 @@
+{
+  "order": 94,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalSignedStep",
+  "source": "<temporary-check>/faltings-vertical-negative-signed-paste52-uncompiled-20261023/source/FaltingsRRVerticalSignedStep.lean",
+  "source_sha256": "5da74f85bff30af663e1ccca0c1c35d8ee6adcbf515aca506fe17d9f9e0900e5",
+  "source_root": "<temporary-check>/faltings-vertical-negative-signed-paste52-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-negative-signed-paste52-uncompiled-20261023/environment.json",
+  "environment_sha256": "ca9071842ed298a01abbc5f9d3e12bc169fbdb13e33564dcaa799cdbbbc7eccc",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalSignedStep.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalNegativePacketIncrement",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNegativePacketIncrement.olean",
+      "sha256": "c243dd58c66dd59254f530f1787d0cd4afc04458d2e984bef602c2fb6127cdbb",
+      "source": "<temporary-check>/faltings-vertical-negative-norm-boundary55-uncompiled-20261023/source/FaltingsRRVerticalNegativePacketIncrement.lean",
+      "source_sha256": "82641a0c4d96ce874783ffde7ee89eaf841c32edd412a549952c854c6f2957f0",
+      "pending_job": "<temporary-check>/faltings-vertical-negative-final-attachment72-uncompiled-20261023/02-FaltingsRRVerticalNegativePacketIncrement.JOB.json",
+      "pending_job_sha256": "6f2bbdeb549d8343c3e6f7082cf6eb6b39bf28b05a4eb46a98e2b9d9eaaa910f",
+      "binding": "BIND_EXACT_SUCCESSFUL_PREDECESSOR",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual530_vertical_negative_numerical_increment/receipt.json",
+      "binding_receipt_sha256": "a82e4e099a1a709044aa8d1996a7c6b44b357bb7be3d6fbcd34eede2da6af9e7",
+      "binding_source_sha256": "82641a0c4d96ce874783ffde7ee89eaf841c32edd412a549952c854c6f2957f0"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "FaltingsRRVerticalNegativePacketIncrement"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Unchanged continuation source; only exact72 original hn predecessor/accepted roots rebound. No source body edits.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalSignedStep.lean",
+    "sha256": "5d492f80f5c52e777ef4a5659b6346169e525bcfb6356e2067cb189e3dcdc3b0",
+    "bytes": 11751
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "actualRRVerticalSignedPacket_increment"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-norm-notation45-uncompiled-20261023/source/FaltingsRRVerticalSignedStep.lean",
+  "supersedes_uncompiled_source_sha256": "8f7cebd24c1d64ed47045c5679fe0e5fef09559396370b4e9896f995b4ae231b",
+  "proof_only_variable_inclusions": {
+    "actualRRVerticalSignedStepNorm_hom": "h\u03bd",
+    "actualRRVerticalSignedStepNorm_pos": "h\u03bdpos",
+    "verticalNativePacket_increment": "h\u03bd h\u03bdpos",
+    "actualRRVerticalPositivePacket_increment": "h\u03bd h\u03bdpos",
+    "actualRRVerticalNegativePacket_increment": "h\u03bd h\u03bdpos",
+    "actualRRVerticalSignedPacket_increment": "h\u03bd h\u03bdpos"
+  },
+  "diagnostic_blocks_annotated": 7,
+  "mathematical_source_byte_invariant": true,
+  "predecessor_job": "<temporary-check>/faltings-vertical-negative-pointwise-paste63-uncompiled-20261023/04-FaltingsRRVerticalSignedStep.JOB.json",
+  "predecessor_job_sha256": "6ce7c90e3f67e1eff9663b339ac78c8592cdfc9c7ea73fdddefd3a894f103f90",
+  "failed_predecessor_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual471_vertical_negative_signed_packet/receipt.json",
+  "failed_predecessor_receipt_sha256": "1d5082b1d7fe018c453a803a55013384d10d40ab031fe7b1400311723fd4c41d",
+  "signature_byte_invariant": {
+    "actualRRVerticalNegativePacket_increment": "309f831b3f0ca02373712ca7d91a174fc7dc098a6763d10759ba7e38a70d3f4a",
+    "actualRRVerticalSignedPacket_increment": "d99ab3f3a76e0e26f55c87eaf73ded2869773a052e55a71d4ee8114a88c65d0c"
+  },
+  "direct_source_imports_verified": [
+    "FaltingsRRVerticalNegativePacketIncrement"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalSignedStep.olean",
+    "FaltingsRRVerticalSignedStep.lean"
+  ],
+  "started_utc": "2026-10-23T11:35:42.888474+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3339648,
+  "elapsed_seconds": 64.46,
+  "finished_utc": "2026-10-23T11:36:47.348322+00:00",
+  "log_sha256": "c8b96a7fd4dc875609bd017a7599478910e9569127eae0fc08dd2d7a92f548c8",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalSignedStep.olean",
+      "sha256": "36ed0af7aae21ac52b0ce8f5f76ef7816869ce82d7c008ce22fe40043c685d7b",
+      "bytes": 1037432
+    }
+  ]
+}

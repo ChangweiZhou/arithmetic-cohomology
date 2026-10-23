@@ -1,0 +1,104 @@
+{
+  "order": 109,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.Faltings.Calculus.OriginalVerticalFibreSectionKernel",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/Faltings/Calculus/OriginalVerticalFibreSectionKernel.lean",
+  "source_sha256": "918ecd432611bbf8b52ea9a6d73e94392627a5b128a9f2781ae369f86af2c1a4",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalVerticalFibreSectionKernel.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.Calculus.AffineClosedPullbackKernel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/AffineClosedPullbackKernel.olean",
+      "sha256": "b053bcaffaf4a526425dbbc34fb0b22adbf0878205c8eea22610938916facb5c",
+      "bytes": 72600,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Faltings/Calculus/AffineClosedPullbackKernel.lean",
+      "source_sha256": "17cd85a24901040ed36593397512f86681f9bb6accf11f85a38c1a77c4433035",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/required123_affineclosedpullbackkernel/receipt.json",
+      "receipt_sha256": "b36a33c9a3f1cb8199dc132b0442334a112804c115f70b9fe2205b5e5059109c"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.RelativeCartierCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/RelativeCartierCore.olean",
+      "sha256": "ee40f16b437f1980e1306f4ace6a58461719b61af5cfc9bf6fee62a2c6197cc5",
+      "bytes": 109192,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.Fiber",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/Fiber.olean",
+      "sha256": "d3ed9f7d99aee22a7530fd15e0ca5479e42019ed4492e0f51d77cafd74d14a30",
+      "bytes": 119608,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "Mathlib.NumberTheory.NumberField.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/NumberTheory/NumberField/Basic.olean",
+      "sha256": "3a824d333a4182e312b07b27c7a49d53f0240d93bddc5a63e71c09f06bd0ea7b",
+      "bytes": 508440,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/DedekindDomain/Ideal/Lemmas.olean",
+      "sha256": "0cd778899e949e5cf57a27e076eacb23f11805cca98c8ed4485b0e29833c8675",
+      "bytes": 699016,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Faltings/Calculus/OriginalVerticalFibreSectionKernel.lean",
+    "sha256": "918ecd432611bbf8b52ea9a6d73e94392627a5b128a9f2781ae369f86af2c1a4",
+    "bytes": 3701
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalVerticalFibreSectionKernel.olean",
+    "RequestProject/Faltings/Calculus/OriginalVerticalFibreSectionKernel.lean"
+  ],
+  "started_utc": "2026-10-23T05:14:15.697776+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 3.876,
+  "finished_utc": "2026-10-23T05:14:19.573906+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalVerticalFibreSectionKernel.olean.private",
+      "sha256": "b3af23e960cf2a40fadf5e0385f3b5e72a287e91ba7c97a74dec173851930af9",
+      "bytes": 41096
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalVerticalFibreSectionKernel.olean.server",
+      "sha256": "11b0191e9a1077e69ec4365dfb5aef3549c254660738c5c49c6ac9525e079d38",
+      "bytes": 4208
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalVerticalFibreSectionKernel.olean",
+      "sha256": "5d47365f40b538fe1cf9bac2454840879363d0687a9a6ab9d61daf5a874b0b39",
+      "bytes": 167696
+    }
+  ]
+}

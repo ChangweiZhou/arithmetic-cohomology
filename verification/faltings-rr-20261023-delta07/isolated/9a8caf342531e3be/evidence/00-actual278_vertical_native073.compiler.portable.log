@@ -1,0 +1,35 @@
+def ArithCoh.Faltings.RiemannRochConstruction.actualAmbientTorsionEquiv.{u_1, u_2, u_3} : {R : Type u_1} →
+  {M : Type u_2} →
+    {N : Type u_3} →
+      [inst : CommRing R] →
+        [inst_1 : AddCommGroup M] →
+          [inst_2 : Module R M] →
+            [inst_3 : AddCommGroup N] →
+              [inst_4 : Module R N] → (M ≃ₗ[R] N) → ↥(Submodule.torsion R M) ≃ₗ[R] ↥(Submodule.torsion R N) :=
+fun {R} {M} {N} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] a =>
+  { toFun := fun x => ⟨a ↑x, ⋯⟩, map_add' := ⋯, map_smul' := ⋯, invFun := fun y => ⟨a.symm ↑y, ⋯⟩, left_inv := ⋯,
+    right_inv := ⋯ }
+'ArithCoh.Faltings.RiemannRochConstruction.actualAmbientTorsionEquiv' depends on axioms: [propext, Quot.sound]
+theorem ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticSerreH1Torsion_card : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules) (hL : LocallyRankOne L),
+  Nat.card ↥(Submodule.torsion (𝓞 K) (HR (baseHom C.f) (arithmeticSerreTarget C L hL) 1)) =
+    Nat.card ↥(Submodule.torsion (𝓞 K) (HR (baseHom C.f) L 1)) :=
+fun {K} [Field K] [NumberField K] C L hL =>
+  let S := arithmeticSerreTarget C L hL;
+  let hS := arithmeticSerreTarget_locallyRankOne C L hL;
+  let M := commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL;
+  let N := commonCechFiniteModel C.toProjectiveFlatRelativeCurve S hS;
+  let a := arithmeticSerreGeometricModelTrace C L hL M N;
+  have ha := arithmeticSerreGeometricModelTrace_isQuasiIso C L hL M N;
+  let eN := Faltings.RiemannRochConstruction.actualAmbientModelH1 C S hS N;
+  let eM := Faltings.RiemannRochConstruction.actualAmbientModelH1 C L hL M;
+  let eD := LinearEquiv.ofBijective a.H1map ha.right;
+  Trans.trans
+    (Trans.trans
+      (Trans.trans (Eq.symm (Nat.card_congr (Faltings.RiemannRochConstruction.actualAmbientTorsionEquiv eN).toEquiv))
+        (Nat.card_congr (Faltings.RiemannRochConstruction.actualAmbientTorsionEquiv eD).toEquiv))
+      (Faltings.RiemannRochConstruction.actualAmbientDualH1Torsion_card M.d))
+    (Nat.card_congr (Faltings.RiemannRochConstruction.actualAmbientTorsionEquiv eM).toEquiv)
+'ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticSerreH1Torsion_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

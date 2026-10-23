@@ -1,0 +1,19 @@
+@ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionLocalModule_card : ∀ {R : Type u_1} {M : Type u_2}
+  [inst : CommRing R] [inst_1 : IsLocalRing R] [inst_2 : AddCommGroup M] [inst_3 : Module R M],
+  IsFiniteLength R M → Nat.card M = Nat.card (IsLocalRing.ResidueField R) ^ (Module.length R M).toNat
+'ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionLocalModule_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionLocalModule_log_card : ∀ {R : Type u_1} {M : Type u_2}
+  [inst : CommRing R] [inst_1 : IsLocalRing R] [inst_2 : AddCommGroup M] [inst_3 : Module R M],
+  IsFiniteLength R M →
+    Real.log ↑(Nat.card M) = ↑(Module.length R M).toNat * Real.log ↑(Nat.card (IsLocalRing.ResidueField R))
+'ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionLocalModule_log_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionModule_residue_factors : ∀ {R : Type u_1} {M : Type u_2}
+  [inst : CommRing R] [inst_1 : AddCommGroup M] [inst_2 : Module R M],
+  IsFiniteLength R M → ∃ l, Nat.card M = (List.map (fun p => Nat.card (R ⧸ p.asIdeal)) l).prod
+'ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionModule_residue_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

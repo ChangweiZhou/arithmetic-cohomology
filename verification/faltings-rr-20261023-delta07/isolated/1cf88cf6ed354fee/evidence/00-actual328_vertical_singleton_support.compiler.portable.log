@@ -1,0 +1,39 @@
+BEGIN singleton actualRRPrimeSingletonWordIso
+BEGIN singleton actualRRPrimeSingletonCanonicalSection
+@actualRRPrimeSingletonWordIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) →
+                ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf✝ C hregular hdim
+                    (finitePrime (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C) (InfinitePlace K) q) ≅
+                  sheafTensor
+                    (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝ C hregular hdim q)
+                      (SheafOfModules.unit C.X.ringCatSheaf))
+                    (SheafOfModules.unit C.X.ringCatSheaf)
+'_private.FaltingsRRActualPrimeSingletonSection.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeSingletonWordIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@actualRRPrimeSingletonCanonicalSection : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) →
+                SheafOfModules.unit C.X.ringCatSheaf ⟶
+                  ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf✝ C hregular hdim
+                    (finitePrime (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C) (InfinitePlace K) q)
+'_private.FaltingsRRActualPrimeSingletonSection.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeSingletonCanonicalSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

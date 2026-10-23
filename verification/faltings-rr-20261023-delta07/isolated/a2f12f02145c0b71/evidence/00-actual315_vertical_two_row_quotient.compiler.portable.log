@@ -1,0 +1,82 @@
+BEGIN actualRowHq_naturality
+BEGIN actualRowFreeH1_naturality
+BEGIN actualRowH0CokernelEquiv
+BEGIN actualRowFreeH1CokernelEquiv
+BEGIN nativeCanonicalIdealArrow
+BEGIN nativeCanonicalDualLine
+BEGIN nativeCanonicalDualArrow
+BEGIN nativeCanonicalOriginalRow
+BEGIN nativeCanonicalDualRow
+BEGIN nativeCanonicalOriginalKernelIso
+BEGIN nativeCanonicalOriginalKernelIso_inclusion
+BEGIN nativeCanonicalDualKernelIso
+BEGIN nativeCanonicalDualKernelIso_inclusion
+BEGIN nativeCanonicalOriginalIndex0
+BEGIN nativeCanonicalOriginalIndex1
+BEGIN nativeCanonicalDualIndex0
+BEGIN nativeCanonicalDualIndex1
+BEGIN nativeCanonicalCartier_indices_swap
+BEGIN nativeCanonicalCartier_torsion_swap
+@Faltings.RiemannRochConstruction.actualRowHq_naturality : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) {A A' B : C.X.Modules} (f : A ⟶ B) (g : A' ⟶ B) (e : A ≅ A'),
+  e.hom ≫ g = f →
+    ∀ (q : ℕ) (x : HR (baseHom C.f) A q),
+      (cohomologyLinearMap (baseHom C.f) f q) x =
+        (cohomologyLinearMap (baseHom C.f) g q) ((Faltings.RiemannRochConstruction.actualIsoHR C A A' e q) x)
+'ArithCoh.Faltings.RiemannRochConstruction.actualRowHq_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.actualRowFreeH1_naturality : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) {A A' B : C.X.Modules} (f : A ⟶ B) (g : A' ⟶ B) (e : A ≅ A'),
+  e.hom ≫ g = f →
+    ∀ (x : HR (baseHom C.f) A 1 ⧸ Submodule.torsion (𝓞 K) (HR (baseHom C.f) A 1)),
+      (Faltings.RiemannRochConstruction.actualTorsionFreeMap (cohomologyLinearMap (baseHom C.f) f 1)) x =
+        (Faltings.RiemannRochConstruction.actualTorsionFreeMap (cohomologyLinearMap (baseHom C.f) g 1))
+          ((Faltings.RiemannRochConstruction.actualTorsionFreeEquiv
+              (Faltings.RiemannRochConstruction.actualIsoHR C A A' e 1))
+            x)
+'ArithCoh.Faltings.RiemannRochConstruction.actualRowFreeH1_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.nativeCanonicalCartier_indices_swap : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : LCIProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+  (hx : C.f ↑x = originalFiniteBasePrime v),
+  Faltings.RiemannRochConstruction.nativeCanonicalDualIndex0 C hregular hdim x v hx =
+      Faltings.RiemannRochConstruction.nativeCanonicalOriginalIndex1 C hregular hdim x v hx ∧
+    Faltings.RiemannRochConstruction.nativeCanonicalDualIndex1 C hregular hdim x v hx =
+      Faltings.RiemannRochConstruction.nativeCanonicalOriginalIndex0 C hregular hdim x v hx
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalCartier_indices_swap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.nativeCanonicalCartier_torsion_swap : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : LCIProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+  (hx : C.f ↑x = originalFiniteBasePrime v),
+  Nat.card
+        ↥(Submodule.torsion (𝓞 K)
+            (HR (baseHom C.f) (Faltings.RiemannRochConstruction.nativeCanonicalDualRow C hregular hdim x v hx).X₁ 1)) =
+      Nat.card
+        ↥(Submodule.torsion (𝓞 K)
+            (HR (baseHom C.f) (Faltings.RiemannRochConstruction.nativeCanonicalOriginalRow C hregular hdim x v hx).X₂
+              1)) ∧
+    Nat.card
+        ↥(Submodule.torsion (𝓞 K)
+            (HR (baseHom C.f) (Faltings.RiemannRochConstruction.nativeCanonicalDualRow C hregular hdim x v hx).X₂ 1)) =
+      Nat.card
+        ↥(Submodule.torsion (𝓞 K)
+            (HR (baseHom C.f) (Faltings.RiemannRochConstruction.nativeCanonicalOriginalRow C hregular hdim x v hx).X₁
+              1))
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalCartier_torsion_swap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

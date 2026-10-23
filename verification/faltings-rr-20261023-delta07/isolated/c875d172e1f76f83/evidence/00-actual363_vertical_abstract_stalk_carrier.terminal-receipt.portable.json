@@ -1,0 +1,79 @@
+{
+  "order": 105,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRROriginalPullbackStalkKernel",
+  "source": "<temporary-check>/faltings-vertical-stalk-carrier48-uncompiled-20261023/source/FaltingsRROriginalPullbackStalkKernel.lean",
+  "source_sha256": "c875d172e1f76f832bffcd9b63340e32cd36d72076ce7eb1d62d9170f5aa347b",
+  "source_root": "<temporary-check>/faltings-vertical-stalk-carrier48-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-stalk-carrier48-uncompiled-20261023/environment.json",
+  "environment_sha256": "64bd45b5e91bd55a607052dee0aebb36270105f2e5f2b9d99792c232381be3f0",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPullbackStalkKernel.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualMeetingQuotientDonorPrefix",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualMeetingQuotientDonorPrefix.olean",
+      "sha256": "063893fea5fbb27510f6396250a46af1f8eb2346ea0692b8be23003ed7eb5089",
+      "binding": "ACCEPTED_EXACT_RECEIPT",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual333_vertical_meeting_quotient_prefix/receipt.json",
+      "accepted_receipt_sha256": "432f6305b864f4c4b236c4086e22a704780045f546c89e658403228fc11c15d3"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_ALL_DIRECT_HASHES_VERIFIED",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact359 only: pin the pullback point binder to Scheme and the diagnostic #eval do block to IO Unit. All theorem statement meaning and proof bodies preserved.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRROriginalPrimeMeetingStalk.lean",
+    "sha256": "42c2fa5e7237a3f7b7aca825aaab26b437643a09b470268aa2f681ac261e5b2a",
+    "bytes": 4899
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "originalClosedImmersionPullback_firstStalkKernel",
+    "actualRRMeeting_idealMapSquare",
+    "actualRRMeeting_idealMapPaste"
+  ],
+  "suborder": 1,
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-stalk-abstract47-uncompiled-20261023/source/FaltingsRROriginalPullbackStalkKernel.lean",
+  "supersedes_uncompiled_source_sha256": "59dc323527d86e0a3aa93f0880b53cf89d9d686f5ccbe5f563dce0d30fd3d50d",
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual359_vertical_abstract_pullback_stalk/receipt.json",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8,
+    "max_heartbeats": 1000000
+  },
+  "failure_receipt_sha256": "308b3a63349dd1b3cb1c9867d5a0f9367bddee48431bd58fe112fff8cf18609e",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPullbackStalkKernel.olean",
+    "FaltingsRROriginalPullbackStalkKernel.lean"
+  ],
+  "started_utc": "2026-10-23T05:44:43.884314+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3258488,
+  "elapsed_seconds": 5.226,
+  "finished_utc": "2026-10-23T05:44:49.110598+00:00",
+  "log_sha256": "e89105c4de0ffceb678fdb08e5ffc5b83faad31de16033c80c0943f120b80f5a",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPullbackStalkKernel.olean",
+      "sha256": "ee41002fbe42e8c7e811c6acff042bb520d0224298388d63814f5959be5eb57f",
+      "bytes": 213768
+    }
+  ]
+}

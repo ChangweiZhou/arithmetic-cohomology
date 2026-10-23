@@ -1,0 +1,115 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRROriginalCommonCechH1Naturality",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta07/isolated/8286ff1e9ab8de71/FaltingsRROriginalCommonCechH1Naturality.lean",
+  "primary_source_sha256": "de5679dbd908e2efc5c56507fbb5976281db4b6cadb3e286501cf2c9e94c7552",
+  "compiled_original_source_sha256": "8286ff1e9ab8de716c686904f825f6c804e5720bd145674143c85215c31846b5",
+  "source_bytes": 2611,
+  "compiled_original_source_bytes": 2622,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Exact282: avoid rewriting whole target through a nested cohomology-map coercion. Bind the existing cechClass_map at the literal original cycle and the existing arithmeticCurve_sheafH_linearEquiv_naturality at its exact cechClass, then compose congrArg of original curve equivalence with that equality. Same quotient induction, maps and hypotheses. No new Cech theorem.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual284_common_cech_h1_explicit",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T03:22:44.468617+00:00",
+      "finished_utc": "2026-10-23T03:23:00.740489+00:00",
+      "elapsed_seconds": 16.272,
+      "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/8286ff1e9ab8de71/FaltingsRROriginalCommonCechH1Naturality.lean",
+      "verified_source_sha256": "8286ff1e9ab8de716c686904f825f6c804e5720bd145674143c85215c31846b5",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "de5679dbd908e2efc5c56507fbb5976281db4b6cadb3e286501cf2c9e94c7552",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta07/isolated/8286ff1e9ab8de71/evidence/00-actual284_common_cech_h1_explicit.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "757a83f0d7fe549646ee3915506852d8abc0adcd8fd624c6a7c8f7667142d526",
+      "portable_receipt_sha256": "86e99628e9fafaad9bfe1992f8bfc31efec61f68a353f911283464acae11e7be",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta07/isolated/8286ff1e9ab8de71/evidence/00-actual284_common_cech_h1_explicit.compiler.portable.log",
+      "raw_compiler_log_sha256": "6042d5aa42941effb02fda88d60fa8d4128643dd7777a678f54aac4338778b21",
+      "portable_compiler_log_sha256": "6042d5aa42941effb02fda88d60fa8d4128643dd7777a678f54aac4338778b21",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "cbc45e28bed6648e1a138158abe3dfb64de5905a69e4aa10b4c06229f6b608c9",
+          "bytes": 357488
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "RequestProject.SerreLambda.CommonCechH0Naturality",
+          "artifact_sha256": "68f03fceba9f086ce3afc320c056797e71933c1d29acba888f9d36a65f526286",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "ACCEPTED_539_EXISTING_ORIGINAL_H0_NATURALITY"
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.SerreLambda.commonCechTruncationH1_naturality",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.SerreLambda.commonCechTruncationH1_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta07/isolated/8286ff1e9ab8de71/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "c18b0aad3f166bf466d3ea397ef6c56b1bfc28f2637f28014f1907ecb432f766",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta07/isolated/8286ff1e9ab8de71/FaltingsRROriginalCommonCechH1Naturality.lean",
+    "compiled_original_source_sha256": "8286ff1e9ab8de716c686904f825f6c804e5720bd145674143c85215c31846b5",
+    "published_source_sha256": "de5679dbd908e2efc5c56507fbb5976281db4b6cadb3e286501cf2c9e94c7552",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta07/isolated/8286ff1e9ab8de71/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "463d229932139484796c69116fc43de449c4795515e612fa897d4da1dd547697",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "57957b03f431adf124c3252ded9260bcec619b04bcd02db8e30927de6bd6f155",
+      "published_code_stream_sha256": "57957b03f431adf124c3252ded9260bcec619b04bcd02db8e30927de6bd6f155",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 3,
+        "before_comment_sha256": "e96ca7845f21ec20937c61133ff5a9290ecd3d204d1fc7ecd0a76fdfa4c6197e",
+        "after_comment_sha256": "eed984b65bbda8655dfcd60621121004881f3c2db88e4e1b0abbcb58a690646e",
+        "before_comment": "/-! UNCOMPILED application preparation for the original arithmetic RR endpoint.\nThis adds only the missing H¹ naturality statement for the existing\ncommonCechTruncationH1 and commonCechTruncationMap. The accepted H⁰ square,\ncommon truncation, coefficient map and closed-immersion comparison are imported\nunchanged, not replaced. No assertion of checked status or final RR is made. -/",
+        "after_comment": "/-! application preparation for the original arithmetic RR endpoint.\nThis adds only the missing H¹ naturality statement for the existing\ncommonCechTruncationH1 and commonCechTruncationMap. The accepted H⁰ square,\ncommon truncation, coefficient map and closed-immersion comparison are imported\nunchanged, not replaced. No assertion of checked status or final RR is made. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

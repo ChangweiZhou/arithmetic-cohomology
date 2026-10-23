@@ -1,0 +1,209 @@
+BEGIN FaltingsRRVerticalPrimeSectionCycle.actualRRDistinctPrime_not_specializes
+BEGIN FaltingsRRVerticalPrimeSectionCycle.primeSection_nativeClosed
+BEGIN FaltingsRRVerticalPrimeSectionCycle.primeSection_originalClosed
+BEGIN FaltingsRRVerticalPrimeSectionCycle.primeSection_nativeSeparated
+BEGIN FaltingsRRVerticalPrimeSectionCycle.primeSection_cycleClosed
+BEGIN FaltingsRRVerticalPrimeSectionCycle.actualRRNativePrimeCanonicalSection_ne_zero
+BEGIN FaltingsRRVerticalPrimeSectionCycle.actualRRNativePrimeSectionZeroCycleIso
+BEGIN FaltingsRRVerticalPrimeSectionCycle.actualRRNativePrimeSectionZeroCycleIso_overComponent
+BEGIN FaltingsRRVerticalPrimeSectionCycle.actualRRNativePrimeSectionZero_coordinateEquiv
+BEGIN FaltingsRRVerticalPrimeSectionCycle.actualRRNativePrimeRestrictionDegree_cycle
+BEGIN FaltingsRRVerticalPrimeSectionCycle.actualRRNativePrimeRestrictionDegree_coordinate
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRDistinctPrime_not_specializes : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  (p q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C), p ≠ q → ¬↑q ⤳ ↑p
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRDistinctPrime_not_specializes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeCanonicalSection_ne_zero : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥)
+  (q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C),
+  p ≠ q →
+    ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeSingletonPullbackSection C hregular hdim q
+        (originalVerticalComponentImmersion C p
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯) ≠
+      0
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeCanonicalSection_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZeroCycleIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) →
+                (hp : (C.f ↑p).asIdeal ≠ ⊥) →
+                  (q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C) →
+                    (𝔘 :
+                        FiniteAffineCover
+                          (originalVerticalComponentScheme C p
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯)) →
+                      (A :
+                          LineBundleAtlas
+                            ((Scheme.Modules.pullback
+                                  (originalVerticalComponentImmersion C p
+                                    (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝¹ C p hp) ⋯)).obj
+                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf✝ C hregular hdim
+                                (finitePrime (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝² C)
+                                  (InfinitePlace K) q)))
+                            𝔘) →
+                        finiteFrameSectionZeroScheme
+                            ((Scheme.Modules.pullback
+                                  (originalVerticalComponentImmersion C p
+                                    (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝² C p hp) ⋯)).obj
+                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf✝¹ C hregular hdim
+                                (finitePrime (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝³ C)
+                                  (InfinitePlace K) q)))
+                            𝔘 A
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeSingletonPullbackSection C hregular
+                              hdim q
+                              (originalVerticalComponentImmersion C p
+                                (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝³ C p hp) ⋯)) ≅
+                          ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeVerticalPrimeCycle✝ C p hp q
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZeroCycleIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZeroCycleIso_overComponent : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥)
+  (q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C)
+  (𝔘 :
+    FiniteAffineCover
+      (originalVerticalComponentScheme C p (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯))
+  (A :
+    LineBundleAtlas
+      ((Scheme.Modules.pullback
+            (originalVerticalComponentImmersion C p
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝¹ C p hp) ⋯)).obj
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf✝ C hregular hdim
+          (finitePrime (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝² C) (InfinitePlace K) q)))
+      𝔘),
+  (ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZeroCycleIso C hregular hdim p hp q 𝔘 A).hom ≫
+      ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeVerticalPrimeCycleInclusion✝ C p hp q =
+    finiteFrameSectionZeroImmersion
+      ((Scheme.Modules.pullback
+            (originalVerticalComponentImmersion C p
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝² C p hp) ⋯)).obj
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf✝¹ C hregular hdim
+          (finitePrime (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝³ C) (InfinitePlace K) q)))
+      𝔘 A
+      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeSingletonPullbackSection C hregular hdim q
+        (originalVerticalComponentImmersion C p
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝³ C p hp) ⋯))
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZeroCycleIso_overComponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZero_coordinateEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) →
+                (hp : (C.f ↑p).asIdeal ≠ ⊥) →
+                  (q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C) →
+                    (𝔘 :
+                        FiniteAffineCover
+                          (originalVerticalComponentScheme C p
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯)) →
+                      (A :
+                          LineBundleAtlas
+                            ((Scheme.Modules.pullback
+                                  (originalVerticalComponentImmersion C p
+                                    (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝¹ C p hp) ⋯)).obj
+                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf✝ C hregular hdim
+                                (finitePrime (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝² C)
+                                  (InfinitePlace K) q)))
+                            𝔘) →
+                        let k :=
+                          (Spec { carrier := 𝓞 K, commRing := RingOfIntegers.instCommRing K }).residueField
+                            (originalFiniteBasePrime
+                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝² C p hp));
+                        let Z :=
+                          finiteFrameSectionZeroScheme
+                            ((Scheme.Modules.pullback
+                                  (originalVerticalComponentImmersion C p
+                                    (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝³ C p hp) ⋯)).obj
+                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf✝¹ C hregular hdim
+                                (finitePrime (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝³ C)
+                                  (InfinitePlace K) q)))
+                            𝔘 A
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeSingletonPullbackSection C hregular
+                              hdim q
+                              (originalVerticalComponentImmersion C p
+                                (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝⁴ C p hp) ⋯));
+                        have a :=
+                          finiteFrameSectionZeroImmersion
+                            ((Scheme.Modules.pullback
+                                  (originalVerticalComponentImmersion C p
+                                    (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝⁵ C p hp) ⋯)).obj
+                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf✝² C hregular hdim
+                                (finitePrime (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝⁴ C)
+                                  (InfinitePlace K) q)))
+                            𝔘 A
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeSingletonPullbackSection C hregular
+                              hdim q
+                              (originalVerticalComponentImmersion C p
+                                (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝⁶ C p hp) ⋯));
+                        ↑Γ(Z, ⊤) ≃ₐ[↑k]
+                          ↑Γ(ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeVerticalPrimeCycle✝ C p hp q, ⊤)
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZero_coordinateEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeRestrictionDegree_cycle : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥)
+  (q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C) (hpq : p ≠ q),
+  ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeRestrictionDegree C p hp hregular hdim q =
+    ↑(originalVerticalComponent_affineCycle_degree C p
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeVerticalPrimeCycle✝ C p hp q)
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeVerticalPrimeCycleInclusion✝ C p hp q))
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeRestrictionDegree_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeRestrictionDegree_coordinate : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥)
+  (q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C),
+  p ≠ q →
+    let k :=
+      (Spec { carrier := 𝓞 K, commRing := RingOfIntegers.instCommRing K }).residueField
+        (originalFiniteBasePrime (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp));
+    ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeRestrictionDegree C p hp hregular hdim q =
+      ↑(Module.finrank ↑k ↑Γ(ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeVerticalPrimeCycle✝ C p hp q, ⊤))
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeRestrictionDegree_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

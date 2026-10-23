@@ -1,0 +1,38 @@
+BEGIN ABSTRACT CLOSED IMMERSION PULLBACK STALK KERNEL
+ABSTRACT STALK EXISTING AFFINE KERNEL AND COMAP APPLIED
+ABSTRACT STALK EXISTING NATURALITY AND SECOND GERM KERNEL APPLIED
+FaltingsRROriginalPullbackStalkKernel.lean:56:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "ABSTRACT STALK EXISTING AFFINE KERNEL AND COMAP APPLIED"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRROriginalPullbackStalkKernel.lean:69:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "ABSTRACT STALK EXISTING NATURALITY AND SECOND GERM KERNEL APPLIED"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@ArithCoh.Faltings.RiemannRochConstruction.originalClosedImmersionPullback_firstStalkKernel : ∀ {X P Q : Scheme}
+  (ip : P ⟶ X) (iq : Q ⟶ X) [IsClosedImmersion ip] [IsClosedImmersion iq] (z : ↥(pullback ip iq))
+  (hzq : iq ((pullback.snd ip iq) z) = ip ((pullback.fst ip iq) z)),
+  RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.stalkMap (pullback.fst ip iq) z)) =
+    Ideal.map (CommRingCat.Hom.hom (Scheme.Hom.stalkMap ip ((pullback.fst ip iq) z)))
+      (hzq ▸ RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.stalkMap iq ((pullback.snd ip iq) z))))
+'ArithCoh.Faltings.RiemannRochConstruction.originalClosedImmersionPullback_firstStalkKernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRMeeting_idealMapSquare : ∀ {A : Type u_1} {B : Type u_2}
+  {D : Type u_3} {E : Type u_4} [inst : CommRing A] [inst_1 : CommRing B] [inst_2 : CommRing D] [inst_3 : CommRing E]
+  (I : Ideal A) (f : A →+* B) (g : B →+* E) (u : A →+* D) (v : D →+* E),
+  g.comp f = v.comp u → Ideal.map g (Ideal.map f I) = Ideal.map v (Ideal.map u I)
+'_private.FaltingsRROriginalPullbackStalkKernel.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRMeeting_idealMapSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRMeeting_idealMapPaste : ∀ {D : Type u_1} {E : Type u_2}
+  [inst : CommRing D] [inst_1 : CommRing E] (K L : Ideal E) (J I : Ideal D) (v : D →+* E),
+  K = L → L = Ideal.map v I → J = I → K = Ideal.map v J
+'_private.FaltingsRROriginalPullbackStalkKernel.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRMeeting_idealMapPaste' depends on axioms: [propext,
+ Quot.sound]

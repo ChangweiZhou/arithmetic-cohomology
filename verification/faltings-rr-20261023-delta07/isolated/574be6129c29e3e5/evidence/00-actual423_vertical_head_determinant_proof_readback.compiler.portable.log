@@ -1,0 +1,8 @@
+ABSTRACT DETERMINANT HAS-EXT APPLICATION READBACK COMPLETE
+ArithCoh.Faltings.RiemannRochConstruction.verticalHeadDeterminantApplication_hasExt_readback : ∀ (X : Scheme)
+  (h₁ h₂ : HasExt (Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat)) (φ : ℂ →+* ↑Γ(X, ⊤)) (M N : X.Modules)
+  (e : M ≅ N) (ν : cohomologyLine φ N → ℝ) (t : cohomologyLine φ M),
+  ν ((determinantEquiv φ e) t) = ν ((determinantEquiv φ e) t)
+ArithCoh.Faltings.RiemannRochConstruction.verticalHeadDeterminantApplication_hasExt_readback: [propext,
+ Quot.sound,
+ Classical.choice]

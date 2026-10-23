@@ -1,0 +1,81 @@
+{
+  "order": 81,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.Faltings.OriginalVerticalHaarDirectNaturality",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/Faltings/OriginalVerticalHaarDirectNaturality.lean",
+  "source_sha256": "42a5d84e657b17472efb06a52570d5bef0358a0fd56e1ba0037cbf57e3bbe0ea",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/OriginalVerticalHaarDirectNaturality.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalFiniteIndex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFiniteIndex.olean",
+      "sha256": "b05130a104f66f350001a5c51170fbe522f6e97b21068045129e7726dae3ce63",
+      "bytes": 1685400,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "FaltingsDirectSingleApply",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsDirectSingleApply.olean",
+      "sha256": "7b8b9bc5a5d7e54ba8d9a9f632d811f9318ffe5f58b5a2b099e3ff7fc0a5bc8b",
+      "bytes": 507768,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "FaltingsOriginalCoefficientHomNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalCoefficientHomNaturality.olean",
+      "sha256": "562546a1082753495d6fd6c48ddeeae652e346daa8450592f30f11dd40bd90b5",
+      "bytes": 206936,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "FaltingsRROriginalQuotientRowMorphism",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalQuotientRowMorphism.olean",
+      "sha256": "a00dc1e87edbdd057236b4936a4eaac1a36129b5635b55213ccb95552d86550d",
+      "bytes": 185896,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Faltings/OriginalVerticalHaarDirectNaturality.lean",
+    "sha256": "42a5d84e657b17472efb06a52570d5bef0358a0fd56e1ba0037cbf57e3bbe0ea",
+    "bytes": 7104
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/OriginalVerticalHaarDirectNaturality.olean",
+    "RequestProject/Faltings/OriginalVerticalHaarDirectNaturality.lean"
+  ],
+  "started_utc": "2026-10-23T03:02:20.550443+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 25.7,
+  "finished_utc": "2026-10-23T03:02:46.250438+00:00",
+  "log_sha256": "071f367b82c07149be9eec03bad08526a2d6358ba3d98e9c4698e7a7fb148c75",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/OriginalVerticalHaarDirectNaturality.olean",
+      "sha256": "dda41ba58bd6229abf3f060b1946f9c91b4b5e6812a07a65f56ca309351933b3",
+      "bytes": 1118088
+    }
+  ]
+}

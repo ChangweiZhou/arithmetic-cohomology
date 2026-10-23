@@ -1,0 +1,124 @@
+{
+  "order": 74,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalNativeCanonicalModels",
+  "source": "<temporary-check>/faltings-vertical-native-trace-split13-uncompiled-20261023/source/FaltingsRRVerticalNativeCanonicalModels.lean",
+  "source_sha256": "a13d4ceda4874fd83410dd628520f164cefa9fcf191fb83a71b1d062dee904e9",
+  "source_root": "<temporary-check>/faltings-vertical-native-trace-split13-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-native-trace-split13-uncompiled-20261023/environment.json",
+  "environment_sha256": "12ae990569f7a8fdfe6cf0cf6cc257978fa023116a5d0c35de354ae08f63d280",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeCanonicalModels.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveSections",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalVerticalComponentPositiveSections.olean",
+      "sha256": "a347cea155a046e23748be24c0000db658b7b9992cbda48b237a706155a3d19d",
+      "bytes": 105288,
+      "source": "<temporary-check>/faltings-actual-degree-cut-20261021/source/RequestProject/Faltings/Calculus/OriginalVerticalComponentPositiveSections.lean",
+      "source_sha256": "10b29adfc6013c3011bea4a22c7bd447476578b855b9eeb041913bddb6a97bcf",
+      "resolved_artifact": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentPositiveSections.olean",
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreGeometricTraceNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticSerreGeometricTraceNaturality.olean",
+      "sha256": "3c76a56f3120b5fb7e50db59a47b6d7b338959eec1541dd7a970ede9f06551fa",
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/ArithmeticSerreGeometricTraceNaturality.lean",
+      "source_sha256": "d490be10081328db4f6c3081a03d7e8fed48720738ba3a2c0cb9a0ba7f2b7bd9",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library536_vertical_trace072/receipt.json",
+      "receipt_sha256": "9687e9e166213f275aedeec806ce13b25c545c20a58e94058352a84a3fec96bb"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentNativeLocalRankOne",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalVerticalComponentNativeLocalRankOne.olean",
+      "sha256": "3ee7e7c437351c0ba004b56df58afb02cc558bfe9559fe044fd5da0660d8fafb",
+      "bytes": 95056,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "FaltingsRRActualDualBoundaryIndex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualDualBoundaryIndex.olean",
+      "sha256": "45982a75a5b50657ce7193233a6680ce6fc87847b9f5274ff2d6ef03ab9736ab",
+      "bytes": 719664,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-dual-boundary-explicit-frame03-20261023/source/FaltingsRRActualDualBoundaryIndex.lean",
+      "source_sha256": "c226be8af99892ad7a79c025356f8a7d03ed4db0d7bc0f1cde701b17be47cc6f",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual234_vertical_dual_boundary_frame/receipt.json",
+      "receipt_sha256": "8d97a59bd9928ae788e4c301a0ab2706663bb6fbae178970abe0e64015c01af3"
+    },
+    {
+      "module": "FaltingsRRVerticalAmbientTorsion",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalAmbientTorsion.olean",
+      "sha256": "7c380a4c9b15de2dfe0cc4eb01af8677dcfaff9b1580ff2c2c8b2e4c96792b5c",
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-vertical-ambient-torsion-fields08-uncompiled-20261023/source/FaltingsRRVerticalAmbientTorsion.lean",
+      "source_sha256": "9a8caf342531e3be8aa4efa3a046e35e5888ab7f1a71e392c521d548f75aa899",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual278_vertical_native073/receipt.json",
+      "receipt_sha256": "ae79eb3f87b40bd580e02e87ac63ba472dfafafc5ded2ada3024706b46afbe54"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "BIND_SPLIT_PREDECESSOR_RECEIPTS_THEN_CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact283 timeout with empty log after earlier partial281 diagnostics. Split only at existing declaration boundaries. Preserve every original public name, mathematical statement and proof body. Direct stderr markers identify the expensive declaration; successful prefixes may be cached. No cap increase.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalNativeModelTraceSquare.lean",
+    "sha256": "3edf5439ea2b542ce516e2d4151049a3a046b8847eb6e781118b917547bee5b5",
+    "bytes": 5432
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "nativeCanonicalImmersion",
+    "nativeCanonicalIdeal",
+    "nativeCanonicalUnit",
+    "nativeCanonicalIdeal_rankOne",
+    "nativeCanonicalIdealModel",
+    "nativeCanonicalUnitModel",
+    "nativeCanonicalSerreIdealModel",
+    "nativeCanonicalSerreUnitModel"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-trace-typeonly10-uncompiled-20261023/source/FaltingsRRVerticalNativeModelTraceSquare.lean",
+  "supersedes_uncompiled_source_sha256": "3fb1ba59d0ab6ed1d3a2dfe1a6637ba1fe5cf470d10fefd276734df3f1fdcb51",
+  "proof_only_variable_inclusions": {
+    "nativeCanonicalIdeal_rankOne": "hregular hdim"
+  },
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual283_vertical_native074/receipt.json",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8
+  },
+  "suborder": 1,
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeCanonicalModels.olean",
+    "FaltingsRRVerticalNativeCanonicalModels.lean"
+  ],
+  "started_utc": "2026-10-23T03:27:32.874119+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 30.047,
+  "finished_utc": "2026-10-23T03:28:02.921571+00:00",
+  "log_sha256": "3fb066feedca79ca3da368f4bfdcd648e7907eb06f52d07b4e5067f16a5f9dcb",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeCanonicalModels.olean",
+      "sha256": "6f9d786d1c7cd5053a22519b2034f339d784f74c8764ba9c979e17d425925452",
+      "bytes": 161416
+    }
+  ]
+}

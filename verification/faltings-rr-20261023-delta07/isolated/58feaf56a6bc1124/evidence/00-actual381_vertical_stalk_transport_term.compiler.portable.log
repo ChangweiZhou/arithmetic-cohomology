@@ -1,0 +1,20 @@
+BEGIN ORIGINAL SECOND IDEAL TRANSPORT APPLICATION
+ORIGINAL TRANSPORT APPLICATION SYNCHRONOUS DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_secondIdeal_transportApplication : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  (p q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C)
+  (z : ↥(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting✝ C p q)),
+  ⋯ ▸
+      ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeStalkIdeal✝ C q
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRMeetingSecondSourcePoint✝ C p q z) =
+    ⋯ ▸
+      (fun t =>
+          RingHom.ker
+            (CommRingCat.Hom.hom
+              (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝ C q) t)))
+        ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹ C p)
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝² C q))
+          z)
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_secondIdeal_transportApplication' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,71 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "source_only_not_kernel_acceptance": true,
+  "module": "FaltingsRRVerticalSignedNormBoolReadback",
+  "source": "<temporary-check>/faltings-vertical-negative-bool-readback62-uncompiled-20261023/source/FaltingsRRVerticalSignedNormBoolReadback.lean",
+  "source_sha256": "f3931f4c6b484f87039f324fb84fde90a70d4bef8537c129c736ef84bd6bd740",
+  "source_root": "<temporary-check>/faltings-vertical-negative-bool-readback62-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-negative-bool-readback62-uncompiled-20261023/environment.json",
+  "environment_sha256": "b2e6a3f88b7c4f189ce0389ddcc78fca1f0125187a1af5e0a0b59c9b0ff745ec",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalSignedNormBoolReadback.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalHeadDeterminantProofReadback",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHeadDeterminantProofReadback.olean",
+      "sha256": "5ee3c869740687df613afc84375b50a0240b42b5ad76103b0d9a62ef13241d50",
+      "source": "<temporary-check>/faltings-vertical-head-determinant-proof37-uncompiled-20261023/source/FaltingsRRVerticalHeadDeterminantProofReadback.lean",
+      "source_sha256": "574be6129c29e3e533c52112b9e81abad9f85f2f5aac1197a86cfc7e01b61f37",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual423_vertical_head_determinant_proof_readback/receipt.json",
+      "receipt_sha256": "714b705c1deab447e936d21ccc0e6df92b57e0ea6bd9ba5248c2bdc31add0286",
+      "binding": "EXACT_ACCEPTED423_STANDARD_ONLY"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.verticalSignedNormBoolDeterminant_readback"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalNegativePacket_increment",
+  "reason": "Abstract exact497 literal Bool carrier and HasExt witness readback; no new mathematical premise.",
+  "diagnostic_evidence": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual497_negative_norm_carrier_leaves/receipt.json",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8
+  },
+  "direct_source_imports_verified": [
+    "FaltingsRRVerticalHeadDeterminantProofReadback"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalSignedNormBoolReadback.olean",
+    "FaltingsRRVerticalSignedNormBoolReadback.lean"
+  ],
+  "started_utc": "2026-10-23T10:31:30.184314+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3554716,
+  "elapsed_seconds": 33.787,
+  "finished_utc": "2026-10-23T10:32:03.971436+00:00",
+  "log_sha256": "08c1f86ebd7dd1102ca951bebee8144bf9c27a28da0eb1dc28bee9df039e8b2d",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalSignedNormBoolReadback.olean",
+      "sha256": "680305f6b63d74c05622385f8cbdb4a260771f848b4d4cfd65401c88ca3c1df5",
+      "bytes": 322128
+    }
+  ]
+}

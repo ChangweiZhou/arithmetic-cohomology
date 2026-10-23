@@ -1,0 +1,99 @@
+BEGIN FaltingsRRVerticalCanonicalCorrection.nativeCanonicalOriginalQuotientH
+BEGIN FaltingsRRVerticalCanonicalCorrection.nativeCanonicalDualQuotientH
+BEGIN FaltingsRRVerticalCanonicalCorrection.nativeCanonicalCartier_card_product
+CARD PRODUCT PROOF ENTERED
+CARD PRODUCT ALIASES COMPLETE
+CARD PRODUCT ORIGINAL ROW COMPLETE
+CARD PRODUCT DUAL ROW COMPLETE
+CARD PRODUCT SWAP PRODUCERS COMPLETE
+CARD PRODUCT DUAL ROW NORMALIZED
+CARD PRODUCT INDEX POSITIVITY COMPLETE
+CARD PRODUCT TORSION FINITE COMPLETE
+CARD PRODUCT TORSION POSITIVITY COMPLETE
+CARD PRODUCT ALGEBRA COMPLETE
+FaltingsRRVerticalCanonicalCardProduct.lean:67:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "CARD PRODUCT PROOF ENTERED"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalCanonicalCardProduct.lean:85:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "CARD PRODUCT ALIASES COMPLETE"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalCanonicalCardProduct.lean:91:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "CARD PRODUCT ORIGINAL ROW COMPLETE"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalCanonicalCardProduct.lean:96:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "CARD PRODUCT DUAL ROW COMPLETE"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalCanonicalCardProduct.lean:102:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "CARD PRODUCT SWAP PRODUCERS COMPLETE"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalCanonicalCardProduct.lean:110:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "CARD PRODUCT DUAL ROW NORMALIZED"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalCanonicalCardProduct.lean:116:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "CARD PRODUCT INDEX POSITIVITY COMPLETE"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalCanonicalCardProduct.lean:126:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "CARD PRODUCT TORSION FINITE COMPLETE"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalCanonicalCardProduct.lean:131:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "CARD PRODUCT TORSION POSITIVITY COMPLETE"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalCanonicalCardProduct.lean:142:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "CARD PRODUCT ALGEBRA COMPLETE"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@Faltings.RiemannRochConstruction.nativeCanonicalCartier_card_product : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : LCIProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+  (hx : C.f ↑x = originalFiniteBasePrime v),
+  Nat.card (Faltings.RiemannRochConstruction.nativeCanonicalDualQuotientH C hregular hdim x v hx 0) *
+      Nat.card (Faltings.RiemannRochConstruction.nativeCanonicalOriginalQuotientH C hregular hdim x v hx 0) =
+    Nat.card (Faltings.RiemannRochConstruction.nativeCanonicalDualQuotientH C hregular hdim x v hx 1) *
+      Nat.card (Faltings.RiemannRochConstruction.nativeCanonicalOriginalQuotientH C hregular hdim x v hx 1)
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalCartier_card_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

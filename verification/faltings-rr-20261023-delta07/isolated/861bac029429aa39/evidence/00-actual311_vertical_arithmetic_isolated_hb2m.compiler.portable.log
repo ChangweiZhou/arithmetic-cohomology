@@ -1,0 +1,99 @@
+BEGIN actual arithmetic image-index theorem declaration
+INDEX PROOF ENTERED
+INDEX NATIVE LINE BINDINGS COMPLETE
+INDEX MODEL TRACE BINDINGS COMPLETE
+INDEX COKERNEL EQUIVALENCES COMPLETE
+INDEX FINITE INSTANCES COMPLETE
+INDEX H0 INJECTIVITY COMPLETE
+INDEX FREE H1 EQUIVALENCES COMPLETE
+INDEX H1 INJECTIVITY COMPLETE
+INDEX H0 CARDINALITY CALL
+INDEX H1 CARDINALITY CALL
+ARITHMETIC INDEX FILE COMPLETE
+FaltingsRRVerticalArithmeticDualIndices.lean:50:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "INDEX PROOF ENTERED"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalArithmeticDualIndices.lean:59:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "INDEX NATIVE LINE BINDINGS COMPLETE"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalArithmeticDualIndices.lean:75:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "INDEX MODEL TRACE BINDINGS COMPLETE"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalArithmeticDualIndices.lean:83:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "INDEX COKERNEL EQUIVALENCES COMPLETE"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalArithmeticDualIndices.lean:91:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "INDEX FINITE INSTANCES COMPLETE"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalArithmeticDualIndices.lean:101:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "INDEX H0 INJECTIVITY COMPLETE"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalArithmeticDualIndices.lean:107:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "INDEX FREE H1 EQUIVALENCES COMPLETE"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalArithmeticDualIndices.lean:117:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "INDEX H1 INJECTIVITY COMPLETE"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalArithmeticDualIndices.lean:122:4: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "INDEX H0 CARDINALITY CALL"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalArithmeticDualIndices.lean:129:4: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "INDEX H1 CARDINALITY CALL"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@Faltings.RiemannRochConstruction.actualArithmeticSerre_image_indices : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : LCIProjectiveFlatRelativeCurve K) {L L' : C.X.Modules} (hL : LocallyRankOne L)
+  (hL' : LocallyRankOne L') (f : L ⟶ L'),
+  Function.Injective ⇑(cohomologyLinearMap (baseHom C.f) f 0) →
+    Function.Injective
+        ⇑(Faltings.RiemannRochConstruction.actualTorsionFreeMap (cohomologyLinearMap (baseHom C.f) f 1)) →
+      ∀ [Finite (Faltings.RiemannRochConstruction.actualArithmeticH0Cokernel C f)]
+        [Finite (Faltings.RiemannRochConstruction.actualArithmeticH1FreeCokernel C f)],
+        Nat.card (Faltings.RiemannRochConstruction.actualArithmeticH0Cokernel C (arithmeticSerreTargetMap C hL hL' f)) =
+            Nat.card (Faltings.RiemannRochConstruction.actualArithmeticH1FreeCokernel C f) ∧
+          Nat.card
+              (Faltings.RiemannRochConstruction.actualArithmeticH1FreeCokernel C
+                (arithmeticSerreTargetMap C hL hL' f)) =
+            Nat.card (Faltings.RiemannRochConstruction.actualArithmeticH0Cokernel C f)
+'ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticSerre_image_indices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

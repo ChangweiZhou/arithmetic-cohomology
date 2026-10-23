@@ -1,0 +1,156 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRROriginalRestrictionFiniteRingCard",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta07/isolated/25d6ba592154a4fc/FaltingsRROriginalRestrictionFiniteRingCard.lean",
+  "primary_source_sha256": "1a44b8ab3609961dd1dd8f06bae92e7414667e6a9c31fb5b78d0327970066213",
+  "compiled_original_source_sha256": "25d6ba592154a4fc60b684a9d320d42b3038f8b3793e3f037bc9b31cff57b2b7",
+  "source_bytes": 5140,
+  "compiled_original_source_bytes": 5153,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Exact342: isArtinian_of_finite has implicit R/M arguments in pinned mathlib. Correct those applications only; original finite-ring localization and length/cardinality proofs unchanged.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual343_vertical_restriction_artinian_implicit",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T05:05:04.022153+00:00",
+      "finished_utc": "2026-10-23T05:05:08.512368+00:00",
+      "elapsed_seconds": 4.49,
+      "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/25d6ba592154a4fc/FaltingsRROriginalRestrictionFiniteRingCard.lean",
+      "verified_source_sha256": "25d6ba592154a4fc60b684a9d320d42b3038f8b3793e3f037bc9b31cff57b2b7",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "1a44b8ab3609961dd1dd8f06bae92e7414667e6a9c31fb5b78d0327970066213",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta07/isolated/25d6ba592154a4fc/evidence/00-actual343_vertical_restriction_artinian_implicit.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "0d54d3cec5f0afcdd16283e3de63aa10824136755cdb6d30943f90d4803159d8",
+      "portable_receipt_sha256": "224cbe7dd790a60e33adbfbaa1945d6f58b51a4a9e706bb29cfc3199bdf73424",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta07/isolated/25d6ba592154a4fc/evidence/00-actual343_vertical_restriction_artinian_implicit.compiler.portable.log",
+      "raw_compiler_log_sha256": "49de7b4b3452ca9d2f3986265bbd1018a7d4d022041711fe0a19de368925db04",
+      "portable_compiler_log_sha256": "49de7b4b3452ca9d2f3986265bbd1018a7d4d022041711fe0a19de368925db04",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "12a990eec734f45a525475be90958e28bb16138f907fbf201323c810bb0ef88e",
+          "bytes": 111128
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRROriginalRestrictionFiniteCard",
+          "artifact_sha256": "ddcfdfb364753f34d966f09e00d874e18a6366d3f17a958cd2157886ed25c73f",
+          "source_sha256": "1414e2872156c9ad1579408c21c75d015641b18fd6982b4451a64c04be28fc19",
+          "receipt_id": "actual341_vertical_restriction_quotient_length",
+          "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION"
+        },
+        {
+          "module": "Mathlib.RingTheory.Spectrum.Prime.Noetherian",
+          "artifact_sha256": "8f8d9c1e3e180c8c18caf6ee065e004269828ade46d799f96f4ac1eb1155dc7e",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "Mathlib.RingTheory.Artinian.Ring",
+          "artifact_sha256": "3203a73e30470e3bf8dd1e72d89a1e0f1bcf0c134c6e6e9ebf9987bab7dfebc8",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionFiniteRingLocalizationEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionFiniteRingLocalizationEquiv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionFiniteRingLocalization_finite",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionFiniteRingLocalization_finite' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionFiniteRing_card",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionFiniteRing_card' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionFiniteRing_log_card",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionFiniteRing_log_card' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta07/isolated/25d6ba592154a4fc/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "f1f91219332f2aad51e6206c0393e218a0a0d3a7583d8bcb86233eb4ed732800",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta07/isolated/25d6ba592154a4fc/FaltingsRROriginalRestrictionFiniteRingCard.lean",
+    "compiled_original_source_sha256": "25d6ba592154a4fc60b684a9d320d42b3038f8b3793e3f037bc9b31cff57b2b7",
+    "published_source_sha256": "1a44b8ab3609961dd1dd8f06bae92e7414667e6a9c31fb5b78d0327970066213",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta07/isolated/25d6ba592154a4fc/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "d03001709e211aed0b9bba81e92cd1eae05fb823d33b8d0f490fcd3441c475d2",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "79bbd1b7afab8a5be679abf8ac6db54d86053eff66b9ab9a26736cc506952fb8",
+      "published_code_stream_sha256": "79bbd1b7afab8a5be679abf8ac6db54d86053eff66b9ab9a26736cc506952fb8",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 5,
+        "before_comment_sha256": "ca084ab6ce527fe19523d4b17d8b1d8cf9d9cf9b5f54a4c9b30466d789da82fe",
+        "after_comment_sha256": "7cf2d9564f8f75e50a795a074fc630517b3b3bae79edc4648f5ec2667c6a2e11",
+        "before_comment": "/-! SOURCE-ONLY. The exact global finite-ring receiver for the original\nscheme-theoretic intersection. The canonical product is a product of FULL\nlocalizations, not residue fields or the reduced quotient. Thus all mixed-\ncharacteristic and nilpotent thickening multiplicities survive. -/",
+        "after_comment": "/-! The exact global finite-ring receiver for the original\nscheme-theoretic intersection. The canonical product is a product of FULL\nlocalizations, not residue fields or the reduced quotient. Thus all mixed-\ncharacteristic and nilpotent thickening multiplicities survive. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

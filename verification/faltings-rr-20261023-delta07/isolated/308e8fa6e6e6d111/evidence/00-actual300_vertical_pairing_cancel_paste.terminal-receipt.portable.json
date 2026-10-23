@@ -1,0 +1,77 @@
+{
+  "order": 82,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalNativeGeneratorPairing",
+  "source": "<temporary-check>/faltings-vertical-generator-pairing-cancel-paste01-uncompiled-20261023/source/FaltingsRRVerticalNativeGeneratorPairing.lean",
+  "source_sha256": "308e8fa6e6e6d1110db455a83d2a69c7fe1964ca3e1e1cad7b756db3dd1b88d2",
+  "source_root": "<temporary-check>/faltings-vertical-generator-pairing-cancel-paste01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-generator-pairing-cancel-paste01-uncompiled-20261023/environment.json",
+  "environment_sha256": "e92e272976f3f04dfd00eec2881904c4cca9a7e2d149bb061f41f6c26ce859aa",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeGeneratorPairing.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalNativeGeneratorPairingCoordinates",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeGeneratorPairingCoordinates.olean",
+      "sha256": "1e0572d0a3d85699b8c38ffd8fdab9b15dce6c48f9aa8151575c14fb6f4d32ff",
+      "bytes": 273280,
+      "binding": "ACCEPTED_ACTUAL292_EXACT_HASH",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual292_vertical_pairing_split01/receipt.json",
+      "accepted_receipt_sha256": "dbf30bc14622e05f9e734a73b6a1af6dabdb1a171cafc9141327d52bc54f9e67",
+      "accepted_source_sha256": "f5c32eec52b3aa80c83fadd5e0f63b69600b2817d597350e902325b3ee28ada4"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_EXACT293_SUCCESSOR",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact293 timeout with only BEGIN: stage the same three equations; elaborate original sheaf-iso cancellation abstractly, then paste only proofs through the identical native pairing function. No new norm/scalar/compatibility premise or changed original map.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalNativeGeneratorPairing.lean",
+    "sha256": "d4cacc526fa393528a5d0b1dd9758f35061158995e177e4cb97d1e1808260826",
+    "bytes": 4719
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "verticalNativeGeneratorPairing_native",
+    "verticalNativeFixedInverse_generator_pairing"
+  ],
+  "suborder": 2,
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-generator-pairing-split14-uncompiled-20261023/source/FaltingsRRVerticalNativeGeneratorPairing.lean",
+  "supersedes_uncompiled_source_sha256": "c6e950dc0171242df362d0753b49923ea341e0194152fe2ecc3ebe2ce81ad0c1",
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual293_vertical_pairing_split02/receipt.json",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8
+  },
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields describe preparation, terminal receipt supplies outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeGeneratorPairing.olean",
+    "FaltingsRRVerticalNativeGeneratorPairing.lean"
+  ],
+  "started_utc": "2026-10-23T03:45:23.617842+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 16.606,
+  "finished_utc": "2026-10-23T03:45:40.224368+00:00",
+  "log_sha256": "d1f1acadc6f40a1420a1a7f330ce7a9d32534b2b35f9927e507169bd1c630dbe",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeGeneratorPairing.olean",
+      "sha256": "ca9cc057a0ad14f36ee5ae153d9063182b65dcceb47dfa2ca107c613c8d44d46",
+      "bytes": 312512
+    }
+  ]
+}

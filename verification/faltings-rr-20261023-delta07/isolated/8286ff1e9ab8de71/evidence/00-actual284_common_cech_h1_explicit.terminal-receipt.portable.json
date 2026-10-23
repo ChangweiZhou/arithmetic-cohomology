@@ -1,0 +1,65 @@
+{
+  "order": 79,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRROriginalCommonCechH1Naturality",
+  "source": "<temporary-check>/faltings-common-cech-h1-explicit-naturality02-uncompiled-20261023/source/FaltingsRROriginalCommonCechH1Naturality.lean",
+  "source_sha256": "8286ff1e9ab8de716c686904f825f6c804e5720bd145674143c85215c31846b5",
+  "source_root": "<temporary-check>/faltings-common-cech-h1-explicit-naturality02-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalCommonCechH1Naturality.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.CommonCechH0Naturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonCechH0Naturality.olean",
+      "sha256": "68f03fceba9f086ce3afc320c056797e71933c1d29acba888f9d36a65f526286",
+      "binding": "ACCEPTED_539_EXISTING_ORIGINAL_H0_NATURALITY"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact282: avoid rewriting whole target through a nested cohomology-map coercion. Bind the existing cechClass_map at the literal original cycle and the existing arithmeticCurve_sheafH_linearEquiv_naturality at its exact cechClass, then compose congrArg of original curve equivalence with that equality. Same quotient induction, maps and hypotheses. No new Cech theorem.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRROriginalCommonCechH1Naturality.lean",
+    "sha256": "730daad3dec47af7dfb96e5306b11c8eb4cc978a7f0095dd3c81a9f83fa3d18c",
+    "bytes": 2057
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "ArithCoh.SerreLambda.commonCechTruncationH1_naturality"
+  ],
+  "predecessor_job": "<temporary-check>/faltings-common-cech-h1-quotient-argument01-uncompiled-20261023/JOB.json",
+  "predecessor_job_sha256": "194eb29ce924aa58ae46da151122e434c420cbb4e443721e8f002e0493d57240",
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-common-cech-h1-quotient-argument01-uncompiled-20261023/source/FaltingsRROriginalCommonCechH1Naturality.lean",
+  "supersedes_uncompiled_source_sha256": "e676acb0a844e1c6f69a0c12cc3417d405f4d3968623c151db7324147a9c2400",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalCommonCechH1Naturality.olean",
+    "FaltingsRROriginalCommonCechH1Naturality.lean"
+  ],
+  "started_utc": "2026-10-23T03:22:44.468617+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 16.272,
+  "finished_utc": "2026-10-23T03:23:00.740489+00:00",
+  "log_sha256": "6042d5aa42941effb02fda88d60fa8d4128643dd7777a678f54aac4338778b21",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalCommonCechH1Naturality.olean",
+      "sha256": "cbc45e28bed6648e1a138158abe3dfb64de5905a69e4aa10b4c06229f6b608c9",
+      "bytes": 357488
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+BEGIN ABSTRACT LITERAL SCHEME STALK TRANSPORT
+ABSTRACT LITERAL SCHEME STALK TRANSPORT DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.originalSchemeStalkTransport_readback : ∀ {X Q : Scheme} (iq : Q ⟶ X)
+  {zq zq' : ↥Q} {x : ↥X},
+  zq = zq' →
+    ∀ (e : iq zq = x) (e' : iq zq' = x) (I : Ideal ↑(X.presheaf.stalk (iq zq))),
+      I = RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.stalkMap iq zq)) →
+        e ▸ I = e' ▸ RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.stalkMap iq zq'))
+'ArithCoh.Faltings.RiemannRochConstruction.originalSchemeStalkTransport_readback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

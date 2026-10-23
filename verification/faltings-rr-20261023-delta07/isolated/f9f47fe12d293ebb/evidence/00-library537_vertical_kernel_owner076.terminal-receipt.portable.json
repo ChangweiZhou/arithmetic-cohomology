@@ -1,0 +1,97 @@
+{
+  "order": 76,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.TwistGeneration.KernelLinearSequences",
+  "source": "<temporary-check>/faltings-vertical-module-audit-split01-uncompiled-20261023/source/RequestProject/TwistGeneration/KernelLinearSequences.lean",
+  "source_sha256": "f9f47fe12d293ebb296b3ce9b133313afb8226c76f247c8bb3851ce8dbaf4f49",
+  "source_root": "<temporary-check>/faltings-vertical-module-audit-split01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-module-audit-split01-uncompiled-20261023/environment.json",
+  "environment_sha256": "357acf89fe529e292f630858bfcdd86193f0c380c211f25b24db9e7c58b4cf10",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelLinearSequences.olean",
+  "imports": [
+    {
+      "module": "RequestProject.TwistGeneration.KernelLinearSequencesCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelLinearSequencesCore.olean",
+      "sha256": "feb082253efe24428fab373a130085445ec8e5e234094633ead1b82ba6b4de1f",
+      "bytes": 242352,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "RequestProject.BaseLinear.SchemeAction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/SchemeAction.olean",
+      "sha256": "91f457d7d8eddbf6e292dc3129c3a1eed5649c0a21f0379c6ad70aa601326125",
+      "bytes": 168752,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact524: module syntax forbids inline #print axioms. Move added audits to a separate plain importing source. Preserve every module/public visibility declaration, import, definition and proof body.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/TwistGeneration/KernelLinearSequences.lean",
+    "sha256": "c490caa709be4cf95cad33ef643dd80c5131377a17c2a7f2c3db9eee12451673",
+    "bytes": 6898
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "ArithCoh.TwistGeneration.module_baseAct_naturality",
+    "ArithCoh.TwistGeneration.cohomologyLinearMapOn",
+    "ArithCoh.TwistGeneration.cohomologyLinearMap",
+    "ArithCoh.TwistGeneration.cohomologyLinearMap_apply",
+    "ArithCoh.TwistGeneration.abelianKernelScalar",
+    "ArithCoh.TwistGeneration.kernelConnectingLinearMapOn",
+    "ArithCoh.TwistGeneration.kernelConnectingLinearMap",
+    "ArithCoh.TwistGeneration.kernelConnectingLinearMap_apply",
+    "ArithCoh.TwistGeneration.kernelCohomologyLinearSequence",
+    "ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_forget",
+    "ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_exact"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/TwistGeneration/KernelLinearSequences.lean",
+  "supersedes_uncompiled_source_sha256": "d24f6f41ef5463eee4d1f207465410c96bf4f93874056bf8f55ffb12de0690ae",
+  "audit_source": "<temporary-check>/faltings-vertical-module-audit-split01-uncompiled-20261023/audit/076-RequestProject_TwistGeneration_KernelLinearSequencesAudit.lean",
+  "audit_source_sha256": "fe6b6fb659f778593a01b099f62ad77dcf62e4ddb02e146fcae030531a65f748",
+  "required_audit_source": "<temporary-check>/faltings-vertical-module-audit-split01-uncompiled-20261023/audit/076-RequestProject_TwistGeneration_KernelLinearSequencesAudit.lean",
+  "audit_gate": "Accept only after module compilation AND plain importing audit file succeeds with intended full types and standard-only transitive axioms.",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelLinearSequences.olean",
+    "RequestProject/TwistGeneration/KernelLinearSequences.lean"
+  ],
+  "started_utc": "2026-10-23T03:11:13.387259+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 1.858,
+  "finished_utc": "2026-10-23T03:11:15.245131+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelLinearSequences.olean.private",
+      "sha256": "26e55b0e2fb5cfd53c23b475ca7b22268d4297a63f0912c92faf88476284ea35",
+      "bytes": 96
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelLinearSequences.olean.server",
+      "sha256": "033976ecab9eea1ffba6b15f1df044c66e218d2fec589734c4447c1821b7deba",
+      "bytes": 3008
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelLinearSequences.olean",
+      "sha256": "c7b4805cd9b1548632e16404b02276db56222dc72a894c52c09d22ec19e356ff",
+      "bytes": 38808
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+@Faltings.RiemannRochConstruction.actualTraceH0_index_eq_H1Free : ∀ {K P0 P1 Q0 Q1 U0 U1 V0 V1 : Type} [inst : Field K]
+  [NumberField K] [inst_2 : AddCommGroup P0] [inst_3 : Module (𝓞 K) P0] [inst_4 : AddCommGroup P1]
+  [inst_5 : Module (𝓞 K) P1] [inst_6 : AddCommGroup Q0] [inst_7 : Module (𝓞 K) Q0] [inst_8 : AddCommGroup Q1]
+  [inst_9 : Module (𝓞 K) Q1] [inst_10 : AddCommGroup U0] [inst_11 : Module (𝓞 K) U0] [inst_12 : AddCommGroup U1]
+  [inst_13 : Module (𝓞 K) U1] [inst_14 : AddCommGroup V0] [inst_15 : Module (𝓞 K) V0] [inst_16 : AddCommGroup V1]
+  [inst_17 : Module (𝓞 K) V1] [Module.Finite (𝓞 K) P1] [Module.Projective (𝓞 K) P1] [Module.Finite (𝓞 K) Q1]
+  [Module.Projective (𝓞 K) Q1] {dP : P0 →ₗ[𝓞 K] P1} {dQ : Q0 →ₗ[𝓞 K] Q1} {dU : U0 →ₗ[𝓞 K] U1} {dV : V0 →ₗ[𝓞 K] V1}
+  (f : TwoTermHom dP dQ) (g : TwoTermHom dU dV) (a : TwoTermHom dV (DRR.dualD dP)) (b : TwoTermHom dU (DRR.dualD dQ)),
+  IsQuasiIso a →
+    IsQuasiIso b →
+      ∀ (H : TwoTermHomotopy (a.comp g) ((dualHom f).comp b)),
+        Function.Injective ⇑(Faltings.RiemannRochConstruction.actualTorsionFreeMap f.H1map) →
+          ∀ [Finite (integralH1Free dQ ⧸ (Faltings.RiemannRochConstruction.actualTorsionFreeMap f.H1map).range)],
+            Nat.card (↥(TwoTermH0 dV) ⧸ g.H0map.range) =
+              Nat.card (integralH1Free dQ ⧸ (Faltings.RiemannRochConstruction.actualTorsionFreeMap f.H1map).range)
+'ArithCoh.Faltings.RiemannRochConstruction.actualTraceH0_index_eq_H1Free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.actualTraceH1Free_index_eq_H0 : ∀ {K P0 P1 Q0 Q1 U0 U1 V0 V1 : Type} [inst : Field K]
+  [NumberField K] [inst_2 : AddCommGroup P0] [inst_3 : Module (𝓞 K) P0] [inst_4 : AddCommGroup P1]
+  [inst_5 : Module (𝓞 K) P1] [inst_6 : AddCommGroup Q0] [inst_7 : Module (𝓞 K) Q0] [inst_8 : AddCommGroup Q1]
+  [inst_9 : Module (𝓞 K) Q1] [inst_10 : AddCommGroup U0] [inst_11 : Module (𝓞 K) U0] [inst_12 : AddCommGroup U1]
+  [inst_13 : Module (𝓞 K) U1] [inst_14 : AddCommGroup V0] [inst_15 : Module (𝓞 K) V0] [inst_16 : AddCommGroup V1]
+  [inst_17 : Module (𝓞 K) V1] [Module.Finite (𝓞 K) P1] [Module.Projective (𝓞 K) P1] [Module.Finite (𝓞 K) Q1]
+  [Module.Projective (𝓞 K) Q1] {dP : P0 →ₗ[𝓞 K] P1} {dQ : Q0 →ₗ[𝓞 K] Q1} {dU : U0 →ₗ[𝓞 K] U1} {dV : V0 →ₗ[𝓞 K] V1}
+  (f : TwoTermHom dP dQ) (g : TwoTermHom dU dV) (a : TwoTermHom dV (DRR.dualD dP)) (b : TwoTermHom dU (DRR.dualD dQ)),
+  IsQuasiIso a →
+    IsQuasiIso b →
+      ∀ (H : TwoTermHomotopy (a.comp g) ((dualHom f).comp b)) [Module.Finite (𝓞 K) Q0] [Module.Projective (𝓞 K) Q0],
+        Function.Injective ⇑f.H0map →
+          ∀ [Finite (↥(TwoTermH0 dQ) ⧸ f.H0map.range)],
+            Nat.card (integralH1Free dV ⧸ (Faltings.RiemannRochConstruction.actualTorsionFreeMap g.H1map).range) =
+              Nat.card (↥(TwoTermH0 dQ) ⧸ f.H0map.range)
+'ArithCoh.Faltings.RiemannRochConstruction.actualTraceH1Free_index_eq_H0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

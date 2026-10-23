@@ -1,0 +1,28 @@
+BEGIN FaltingsRROriginalMeetingLogCardReadback.:
+BEGIN FaltingsRROriginalMeetingLogCardReadback.:
+BEGIN FaltingsRROriginalMeetingLogCardReadback.:
+BEGIN actualRRPrimeMeeting_I04_secondIdealReadback
+actualRRPrimeMeeting_I04_secondIdealReadback DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_I04_secondIdealReadback : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  (p q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C)
+  (z : ↥(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting✝ C p q)),
+  Ideal.map
+      (CommRingCat.Hom.hom
+        (C.X.presheaf.germ
+          (↑↑(ArithCoh.Faltings.RiemannRochConstruction.actualRRStalkChart✝ C
+                ((ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeetingImmersion✝ C p q) z)))
+          ((ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeetingImmersion✝¹ C p q) z) ⋯))
+      ((ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeClosureIdeal✝ C q).ideal
+        ↑(ArithCoh.Faltings.RiemannRochConstruction.actualRRStalkChart✝¹ C
+            ((ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeetingImmersion✝² C p q) z))) =
+    ⋯ ▸
+      RingHom.ker
+        (CommRingCat.Hom.hom
+          (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝ C q)
+            ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹ C p)
+                (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝² C q))
+              z)))
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_I04_secondIdealReadback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

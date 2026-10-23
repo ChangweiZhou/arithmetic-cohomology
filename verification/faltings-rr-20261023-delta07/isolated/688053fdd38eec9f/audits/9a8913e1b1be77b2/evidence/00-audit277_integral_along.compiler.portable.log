@@ -1,0 +1,248 @@
+theorem ArithCoh.SerreLambda.modelComparisonAlong_exists.{u} : ∀ {R : Type u} [inst : CommRing R] {C0 C1 D0 D1 : Type u}
+  [inst_1 : AddCommGroup C0] [inst_2 : Module R C0] [inst_3 : AddCommGroup C1] [inst_4 : Module R C1]
+  [inst_5 : AddCommGroup D0] [inst_6 : Module R D0] [inst_7 : AddCommGroup D1] [inst_8 : Module R D1] {dC : C0 →ₗ[R] C1}
+  {dD : D0 →ₗ[R] D1} (M : ArithCoh.FiniteProjectiveModel R dC) (N : ArithCoh.FiniteProjectiveModel R dD)
+  (u : ArithCoh.TwoTermHom dC dD), ∃ f, Nonempty (ArithCoh.TwoTermHomotopy (N.toC.comp f) (u.comp M.toC)) :=
+fun {R} [CommRing R] {C0 C1 D0 D1} [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1] [AddCommGroup D0]
+    [Module R D0] [AddCommGroup D1] [Module R D1] {dC} {dD} M N u =>
+  ArithCoh.exists_lift_of_quasiIso (u.comp M.toC) N.toC N.quasiIso
+'ArithCoh.SerreLambda.modelComparisonAlong_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.SerreLambda.modelComparisonAlong.{u} : {R : Type u} →
+  [inst : CommRing R] →
+    {C0 C1 D0 D1 : Type u} →
+      [inst_1 : AddCommGroup C0] →
+        [inst_2 : Module R C0] →
+          [inst_3 : AddCommGroup C1] →
+            [inst_4 : Module R C1] →
+              [inst_5 : AddCommGroup D0] →
+                [inst_6 : Module R D0] →
+                  [inst_7 : AddCommGroup D1] →
+                    [inst_8 : Module R D1] →
+                      {dC : C0 →ₗ[R] C1} →
+                        {dD : D0 →ₗ[R] D1} →
+                          (M : ArithCoh.FiniteProjectiveModel R dC) →
+                            (N : ArithCoh.FiniteProjectiveModel R dD) →
+                              ArithCoh.TwoTermHom dC dD → ArithCoh.TwoTermHom M.d N.d :=
+fun {R} [CommRing R] {C0 C1 D0 D1} [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1] [AddCommGroup D0]
+    [Module R D0] [AddCommGroup D1] [Module R D1] {dC} {dD} M N u =>
+  ⋯.choose
+'ArithCoh.SerreLambda.modelComparisonAlong' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.SerreLambda.modelComparisonAlong_homotopy.{u} : {R : Type u} →
+  [inst : CommRing R] →
+    {C0 C1 D0 D1 : Type u} →
+      [inst_1 : AddCommGroup C0] →
+        [inst_2 : Module R C0] →
+          [inst_3 : AddCommGroup C1] →
+            [inst_4 : Module R C1] →
+              [inst_5 : AddCommGroup D0] →
+                [inst_6 : Module R D0] →
+                  [inst_7 : AddCommGroup D1] →
+                    [inst_8 : Module R D1] →
+                      {dC : C0 →ₗ[R] C1} →
+                        {dD : D0 →ₗ[R] D1} →
+                          (M : ArithCoh.FiniteProjectiveModel R dC) →
+                            (N : ArithCoh.FiniteProjectiveModel R dD) →
+                              (u : ArithCoh.TwoTermHom dC dD) →
+                                ArithCoh.TwoTermHomotopy (N.toC.comp (ArithCoh.SerreLambda.modelComparisonAlong M N u))
+                                  (u.comp M.toC) :=
+fun {R} [CommRing R] {C0 C1 D0 D1} [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1] [AddCommGroup D0]
+    [Module R D0] [AddCommGroup D1] [Module R D1] {dC} {dD} M N u =>
+  ⋯.some
+'ArithCoh.SerreLambda.modelComparisonAlong_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ArithCoh.SerreLambda.modelComparisonAlong_isQuasiIso.{u} : ∀ {R : Type u} [inst : CommRing R]
+  {C0 C1 D0 D1 : Type u} [inst_1 : AddCommGroup C0] [inst_2 : Module R C0] [inst_3 : AddCommGroup C1]
+  [inst_4 : Module R C1] [inst_5 : AddCommGroup D0] [inst_6 : Module R D0] [inst_7 : AddCommGroup D1]
+  [inst_8 : Module R D1] {dC : C0 →ₗ[R] C1} {dD : D0 →ₗ[R] D1} (M : ArithCoh.FiniteProjectiveModel R dC)
+  (N : ArithCoh.FiniteProjectiveModel R dD) (u : ArithCoh.TwoTermHom dC dD),
+  ArithCoh.IsQuasiIso u → ArithCoh.IsQuasiIso (ArithCoh.SerreLambda.modelComparisonAlong M N u) :=
+fun {R} [CommRing R] {C0 C1 D0 D1} [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1] [AddCommGroup D0]
+    [Module R D0] [AddCommGroup D1] [Module R D1] {dC} {dD} M N u hu =>
+  ArithCoh.isQuasiIso_of_comp_homotopy (ArithCoh.IsQuasiIso.comp hu M.quasiIso) N.quasiIso
+    (ArithCoh.SerreLambda.modelComparisonAlong M N u) (ArithCoh.SerreLambda.modelComparisonAlong_homotopy M N u)
+'ArithCoh.SerreLambda.modelComparisonAlong_isQuasiIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ArithCoh.SerreLambda.modelComparisonAlong_unique.{u} : ∀ {R : Type u} [inst : CommRing R] {C0 C1 D0 D1 : Type u}
+  [inst_1 : AddCommGroup C0] [inst_2 : Module R C0] [inst_3 : AddCommGroup C1] [inst_4 : Module R C1]
+  [inst_5 : AddCommGroup D0] [inst_6 : Module R D0] [inst_7 : AddCommGroup D1] [inst_8 : Module R D1] {dC : C0 →ₗ[R] C1}
+  {dD : D0 →ₗ[R] D1} (M : ArithCoh.FiniteProjectiveModel R dC) (N : ArithCoh.FiniteProjectiveModel R dD)
+  (u : ArithCoh.TwoTermHom dC dD) (f : ArithCoh.TwoTermHom M.d N.d)
+  (H : ArithCoh.TwoTermHomotopy (N.toC.comp f) (u.comp M.toC)),
+  Nonempty (ArithCoh.TwoTermHomotopy f (ArithCoh.SerreLambda.modelComparisonAlong M N u)) :=
+fun {R} [CommRing R] {C0 C1 D0 D1} [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1] [AddCommGroup D0]
+    [Module R D0] [AddCommGroup D1] [Module R D1] {dC} {dD} M N u f H =>
+  ArithCoh.homotopy_of_comp_homotopy N.quasiIso f (ArithCoh.SerreLambda.modelComparisonAlong M N u)
+    (H.trans (ArithCoh.SerreLambda.modelComparisonAlong_homotopy M N u).symm)
+'ArithCoh.SerreLambda.modelComparisonAlong_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ArithCoh.SerreLambda.modelComparisonAlong_comp.{u} : ∀ {R : Type u} [inst : CommRing R]
+  {C0 C1 D0 D1 E0 E1 : Type u} [inst_1 : AddCommGroup C0] [inst_2 : Module R C0] [inst_3 : AddCommGroup C1]
+  [inst_4 : Module R C1] [inst_5 : AddCommGroup D0] [inst_6 : Module R D0] [inst_7 : AddCommGroup D1]
+  [inst_8 : Module R D1] [inst_9 : AddCommGroup E0] [inst_10 : Module R E0] [inst_11 : AddCommGroup E1]
+  [inst_12 : Module R E1] {dC : C0 →ₗ[R] C1} {dD : D0 →ₗ[R] D1} {dE : E0 →ₗ[R] E1}
+  (M : ArithCoh.FiniteProjectiveModel R dC) (N : ArithCoh.FiniteProjectiveModel R dD)
+  (T : ArithCoh.FiniteProjectiveModel R dE) (u : ArithCoh.TwoTermHom dC dD) (v : ArithCoh.TwoTermHom dD dE),
+  Nonempty
+    (ArithCoh.TwoTermHomotopy
+      ((ArithCoh.SerreLambda.modelComparisonAlong N T v).comp (ArithCoh.SerreLambda.modelComparisonAlong M N u))
+      (ArithCoh.SerreLambda.modelComparisonAlong M T (v.comp u))) :=
+fun {R} [CommRing R] {C0 C1 D0 D1 E0 E1} [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1]
+    [AddCommGroup D0] [Module R D0] [AddCommGroup D1] [Module R D1] [AddCommGroup E0] [Module R E0] [AddCommGroup E1]
+    [Module R E1] {dC} {dD} {dE} M N T u v =>
+  ArithCoh.SerreLambda.modelComparisonAlong_unique M T (v.comp u)
+    ((ArithCoh.SerreLambda.modelComparisonAlong N T v).comp (ArithCoh.SerreLambda.modelComparisonAlong M N u))
+    ((ArithCoh.SerreLambda.modelComparisonAlong_homotopy N T v).compRight.trans
+      (ArithCoh.SerreLambda.modelComparisonAlong_homotopy M N u).compLeft)
+'ArithCoh.SerreLambda.modelComparisonAlong_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ArithCoh.SerreLambda.modelComparisonAlong_homotopic.{u} : ∀ {R : Type u} [inst : CommRing R]
+  {C0 C1 D0 D1 : Type u} [inst_1 : AddCommGroup C0] [inst_2 : Module R C0] [inst_3 : AddCommGroup C1]
+  [inst_4 : Module R C1] [inst_5 : AddCommGroup D0] [inst_6 : Module R D0] [inst_7 : AddCommGroup D1]
+  [inst_8 : Module R D1] {dC : C0 →ₗ[R] C1} {dD : D0 →ₗ[R] D1} (M : ArithCoh.FiniteProjectiveModel R dC)
+  (N : ArithCoh.FiniteProjectiveModel R dD) {u v : ArithCoh.TwoTermHom dC dD} (H : ArithCoh.TwoTermHomotopy u v),
+  Nonempty
+    (ArithCoh.TwoTermHomotopy (ArithCoh.SerreLambda.modelComparisonAlong M N u)
+      (ArithCoh.SerreLambda.modelComparisonAlong M N v)) :=
+fun {R} [CommRing R] {C0 C1 D0 D1} [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1] [AddCommGroup D0]
+    [Module R D0] [AddCommGroup D1] [Module R D1] {dC} {dD} M N {u v} H =>
+  ArithCoh.SerreLambda.modelComparisonAlong_unique M N v (ArithCoh.SerreLambda.modelComparisonAlong M N u)
+    ((ArithCoh.SerreLambda.modelComparisonAlong_homotopy M N u).trans H.compRight)
+'ArithCoh.SerreLambda.modelComparisonAlong_homotopic' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ArithCoh.SerreLambda.modelComparisonAlong_id.{u} : ∀ {R : Type u} [inst : CommRing R] {C0 C1 : Type u}
+  [inst_1 : AddCommGroup C0] [inst_2 : Module R C0] [inst_3 : AddCommGroup C1] [inst_4 : Module R C1] {dC : C0 →ₗ[R] C1}
+  (M : ArithCoh.FiniteProjectiveModel R dC),
+  Nonempty
+    (ArithCoh.TwoTermHomotopy (ArithCoh.TwoTermHom.id M.d)
+      (ArithCoh.SerreLambda.modelComparisonAlong M M (ArithCoh.TwoTermHom.id dC))) :=
+fun {R} [CommRing R] {C0 C1} [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1] {dC} M =>
+  ArithCoh.SerreLambda.modelComparisonAlong_unique M M (ArithCoh.TwoTermHom.id dC) (ArithCoh.TwoTermHom.id M.d)
+    (ArithCoh.TwoTermHomotopy.refl M.toC)
+'ArithCoh.SerreLambda.modelComparisonAlong_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.SerreLambda.modelDeterminantAlong.{u, v} : {R : Type u} →
+  [inst : CommRing R] →
+    {C0 C1 D0 D1 : Type u} →
+      [inst_1 : AddCommGroup C0] →
+        [inst_2 : Module R C0] →
+          [inst_3 : AddCommGroup C1] →
+            [inst_4 : Module R C1] →
+              [inst_5 : AddCommGroup D0] →
+                [inst_6 : Module R D0] →
+                  [inst_7 : AddCommGroup D1] →
+                    [inst_8 : Module R D1] →
+                      {dC : C0 →ₗ[R] C1} →
+                        {dD : D0 →ₗ[R] D1} →
+                          (M : ArithCoh.FiniteProjectiveModel R dC) →
+                            (N : ArithCoh.FiniteProjectiveModel R dD) →
+                              {K : Type v} →
+                                [inst_9 : Field K] →
+                                  [inst_10 : Algebra R K] →
+                                    [FaithfulSMul R K] →
+                                      (p0 : ArithCoh.SerreLambda.IntegralDeterminantData R K M.P0) →
+                                        (p1 : ArithCoh.SerreLambda.IntegralDeterminantData R K M.P1) →
+                                          (q0 : ArithCoh.SerreLambda.IntegralDeterminantData R K N.P0) →
+                                            (q1 : ArithCoh.SerreLambda.IntegralDeterminantData R K N.P1) →
+                                              (u : ArithCoh.TwoTermHom dC dD) →
+                                                ArithCoh.IsQuasiIso u →
+                                                  ArithCoh.SerreLambda.LambdaLine p0.lattice p1.lattice ≃ₗ[R]
+                                                    ArithCoh.SerreLambda.LambdaLine q0.lattice q1.lattice :=
+fun {R} [CommRing R] {C0 C1 D0 D1} [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1] [AddCommGroup D0]
+    [Module R D0] [AddCommGroup D1] [Module R D1] {dC} {dD} M N {K} [Field K] [Algebra R K] [FaithfulSMul R K] p0 p1 q0
+    q1 u hu =>
+  ArithCoh.SerreLambda.twoTermDetTransport p0 p1 q0 q1 (ArithCoh.SerreLambda.modelComparisonAlong M N u) ⋯
+'ArithCoh.SerreLambda.modelDeterminantAlong' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ArithCoh.SerreLambda.modelDeterminantAlong_unique.{u, v} : ∀ {R : Type u} [inst : CommRing R]
+  {C0 C1 D0 D1 : Type u} [inst_1 : AddCommGroup C0] [inst_2 : Module R C0] [inst_3 : AddCommGroup C1]
+  [inst_4 : Module R C1] [inst_5 : AddCommGroup D0] [inst_6 : Module R D0] [inst_7 : AddCommGroup D1]
+  [inst_8 : Module R D1] {dC : C0 →ₗ[R] C1} {dD : D0 →ₗ[R] D1} (M : ArithCoh.FiniteProjectiveModel R dC)
+  (N : ArithCoh.FiniteProjectiveModel R dD) {K : Type v} [inst_9 : Field K] [inst_10 : Algebra R K]
+  [inst_11 : FaithfulSMul R K] (p0 : ArithCoh.SerreLambda.IntegralDeterminantData R K M.P0)
+  (p1 : ArithCoh.SerreLambda.IntegralDeterminantData R K M.P1)
+  (q0 : ArithCoh.SerreLambda.IntegralDeterminantData R K N.P0)
+  (q1 : ArithCoh.SerreLambda.IntegralDeterminantData R K N.P1) (u : ArithCoh.TwoTermHom dC dD)
+  (hu : ArithCoh.IsQuasiIso u) (f : ArithCoh.TwoTermHom M.d N.d) (hf : ArithCoh.IsQuasiIso f)
+  (H : ArithCoh.TwoTermHomotopy (N.toC.comp f) (u.comp M.toC)),
+  ArithCoh.SerreLambda.twoTermDetTransport p0 p1 q0 q1 f hf =
+    ArithCoh.SerreLambda.modelDeterminantAlong M N p0 p1 q0 q1 u hu :=
+fun {R} [CommRing R] {C0 C1 D0 D1} [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1] [AddCommGroup D0]
+    [Module R D0] [AddCommGroup D1] [Module R D1] {dC} {dD} M N {K} [Field K] [Algebra R K] [FaithfulSMul R K] p0 p1 q0
+    q1 u hu f hf H =>
+  Nonempty.casesOn (ArithCoh.SerreLambda.modelComparisonAlong_unique M N u f H) fun h =>
+    Eq.symm
+      (ArithCoh.SerreLambda.twoTermDetTransport_homotopy p0 p1 q0 q1 h hf
+        (ArithCoh.SerreLambda.modelComparisonAlong_isQuasiIso M N u hu))
+'ArithCoh.SerreLambda.modelDeterminantAlong_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ArithCoh.SerreLambda.modelDeterminantAlong_comp.{u, v} : ∀ {R : Type u} [inst : CommRing R]
+  {C0 C1 D0 D1 E0 E1 : Type u} [inst_1 : AddCommGroup C0] [inst_2 : Module R C0] [inst_3 : AddCommGroup C1]
+  [inst_4 : Module R C1] [inst_5 : AddCommGroup D0] [inst_6 : Module R D0] [inst_7 : AddCommGroup D1]
+  [inst_8 : Module R D1] [inst_9 : AddCommGroup E0] [inst_10 : Module R E0] [inst_11 : AddCommGroup E1]
+  [inst_12 : Module R E1] {dC : C0 →ₗ[R] C1} {dD : D0 →ₗ[R] D1} {dE : E0 →ₗ[R] E1}
+  (M : ArithCoh.FiniteProjectiveModel R dC) (N : ArithCoh.FiniteProjectiveModel R dD)
+  (T : ArithCoh.FiniteProjectiveModel R dE) {K : Type v} [inst_13 : Field K] [inst_14 : Algebra R K]
+  [inst_15 : FaithfulSMul R K] (p0 : ArithCoh.SerreLambda.IntegralDeterminantData R K M.P0)
+  (p1 : ArithCoh.SerreLambda.IntegralDeterminantData R K M.P1)
+  (q0 : ArithCoh.SerreLambda.IntegralDeterminantData R K N.P0)
+  (q1 : ArithCoh.SerreLambda.IntegralDeterminantData R K N.P1)
+  (s0 : ArithCoh.SerreLambda.IntegralDeterminantData R K T.P0)
+  (s1 : ArithCoh.SerreLambda.IntegralDeterminantData R K T.P1) (u : ArithCoh.TwoTermHom dC dD)
+  (v : ArithCoh.TwoTermHom dD dE) (hu : ArithCoh.IsQuasiIso u) (hv : ArithCoh.IsQuasiIso v),
+  ArithCoh.SerreLambda.modelDeterminantAlong M N p0 p1 q0 q1 u hu ≪≫ₗ
+      ArithCoh.SerreLambda.modelDeterminantAlong N T q0 q1 s0 s1 v hv =
+    ArithCoh.SerreLambda.modelDeterminantAlong M T p0 p1 s0 s1 (v.comp u) ⋯ :=
+fun {R} [CommRing R] {C0 C1 D0 D1 E0 E1} [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1]
+    [AddCommGroup D0] [Module R D0] [AddCommGroup D1] [Module R D1] [AddCommGroup E0] [Module R E0] [AddCommGroup E1]
+    [Module R E1] {dC} {dD} {dE} M N T {K} [Field K] [Algebra R K] [FaithfulSMul R K] p0 p1 q0 q1 s0 s1 u v hu hv =>
+  Nonempty.casesOn (ArithCoh.SerreLambda.modelComparisonAlong_comp M N T u v) fun h =>
+    id
+      (Eq.mpr
+        (id
+          (congrArg
+            (fun _a =>
+              _a =
+                ArithCoh.SerreLambda.twoTermDetTransport p0 p1 s0 s1
+                  (ArithCoh.SerreLambda.modelComparisonAlong M T (v.comp u))
+                  (ArithCoh.SerreLambda.modelComparisonAlong_isQuasiIso M T (v.comp u)
+                    (ArithCoh.IsQuasiIso.comp hv hu)))
+            (Eq.symm
+              (ArithCoh.SerreLambda.twoTermDetTransport_comp p0 p1 q0 q1 s0 s1
+                (ArithCoh.SerreLambda.modelComparisonAlong M N u) (ArithCoh.SerreLambda.modelComparisonAlong N T v)
+                (ArithCoh.SerreLambda.modelComparisonAlong_isQuasiIso M N u hu)
+                (ArithCoh.SerreLambda.modelComparisonAlong_isQuasiIso N T v hv)))))
+        (Eq.symm
+          (ArithCoh.SerreLambda.twoTermDetTransport_homotopy p0 p1 s0 s1 h
+            (ArithCoh.IsQuasiIso.comp (ArithCoh.SerreLambda.modelComparisonAlong_isQuasiIso N T v hv)
+              (ArithCoh.SerreLambda.modelComparisonAlong_isQuasiIso M N u hu))
+            (ArithCoh.SerreLambda.modelComparisonAlong_isQuasiIso M T (v.comp u) (ArithCoh.IsQuasiIso.comp hv hu)))))
+'ArithCoh.SerreLambda.modelDeterminantAlong_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ArithCoh.SerreLambda.modelDeterminantAlong_homotopic.{u, v} : ∀ {R : Type u} [inst : CommRing R]
+  {C0 C1 D0 D1 : Type u} [inst_1 : AddCommGroup C0] [inst_2 : Module R C0] [inst_3 : AddCommGroup C1]
+  [inst_4 : Module R C1] [inst_5 : AddCommGroup D0] [inst_6 : Module R D0] [inst_7 : AddCommGroup D1]
+  [inst_8 : Module R D1] {dC : C0 →ₗ[R] C1} {dD : D0 →ₗ[R] D1} (M : ArithCoh.FiniteProjectiveModel R dC)
+  (N : ArithCoh.FiniteProjectiveModel R dD) {K : Type v} [inst_9 : Field K] [inst_10 : Algebra R K]
+  [inst_11 : FaithfulSMul R K] (p0 : ArithCoh.SerreLambda.IntegralDeterminantData R K M.P0)
+  (p1 : ArithCoh.SerreLambda.IntegralDeterminantData R K M.P1)
+  (q0 : ArithCoh.SerreLambda.IntegralDeterminantData R K N.P0)
+  (q1 : ArithCoh.SerreLambda.IntegralDeterminantData R K N.P1) {u v : ArithCoh.TwoTermHom dC dD}
+  (H : ArithCoh.TwoTermHomotopy u v) (hu : ArithCoh.IsQuasiIso u) (hv : ArithCoh.IsQuasiIso v),
+  ArithCoh.SerreLambda.modelDeterminantAlong M N p0 p1 q0 q1 u hu =
+    ArithCoh.SerreLambda.modelDeterminantAlong M N p0 p1 q0 q1 v hv :=
+fun {R} [CommRing R] {C0 C1 D0 D1} [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1] [AddCommGroup D0]
+    [Module R D0] [AddCommGroup D1] [Module R D1] {dC} {dD} M N {K} [Field K] [Algebra R K] [FaithfulSMul R K] p0 p1 q0
+    q1 {u v} H hu hv =>
+  Nonempty.casesOn (ArithCoh.SerreLambda.modelComparisonAlong_homotopic M N H) fun h =>
+    Eq.symm
+      (ArithCoh.SerreLambda.twoTermDetTransport_homotopy p0 p1 q0 q1 h
+        (ArithCoh.SerreLambda.modelComparisonAlong_isQuasiIso M N u hu)
+        (ArithCoh.SerreLambda.modelComparisonAlong_isQuasiIso M N v hv))
+'ArithCoh.SerreLambda.modelDeterminantAlong_homotopic' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ArithCoh.SerreLambda.modelDeterminantAlong_id.{u, v} : ∀ {R : Type u} [inst : CommRing R] {C0 C1 : Type u}
+  [inst_1 : AddCommGroup C0] [inst_2 : Module R C0] [inst_3 : AddCommGroup C1] [inst_4 : Module R C1] {dC : C0 →ₗ[R] C1}
+  (M : ArithCoh.FiniteProjectiveModel R dC) {K : Type v} [inst_5 : Field K] [inst_6 : Algebra R K]
+  [inst_7 : FaithfulSMul R K] (p0 : ArithCoh.SerreLambda.IntegralDeterminantData R K M.P0)
+  (p1 : ArithCoh.SerreLambda.IntegralDeterminantData R K M.P1),
+  ArithCoh.SerreLambda.modelDeterminantAlong M M p0 p1 p0 p1 (ArithCoh.TwoTermHom.id dC) ⋯ =
+    LinearEquiv.refl R (ArithCoh.SerreLambda.LambdaLine p0.lattice p1.lattice) :=
+fun {R} [CommRing R] {C0 C1} [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1] {dC} M {K} [Field K]
+    [Algebra R K] [FaithfulSMul R K] p0 p1 =>
+  Nonempty.casesOn (ArithCoh.SerreLambda.modelComparisonAlong_id M) fun h =>
+    Eq.trans
+      (ArithCoh.SerreLambda.twoTermDetTransport_homotopy p0 p1 p0 p1 h (ArithCoh.isQuasiIso_id M.d)
+        (ArithCoh.SerreLambda.modelComparisonAlong_isQuasiIso M M (ArithCoh.TwoTermHom.id dC)
+          (ArithCoh.isQuasiIso_id dC)))
+      (ArithCoh.SerreLambda.twoTermDetTransport_id p0 p1 M.d)
+'ArithCoh.SerreLambda.modelDeterminantAlong_id' depends on axioms: [propext, Classical.choice, Quot.sound]

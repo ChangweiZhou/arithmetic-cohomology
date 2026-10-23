@@ -1,0 +1,77 @@
+{
+  "order": 85,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalNativeMatePrecompHomSection",
+  "source": "<temporary-check>/faltings-vertical-negative-section-abstract-hom14-uncompiled-20261023/source/FaltingsRRVerticalNativeMatePrecompHomSection.lean",
+  "source_sha256": "d6c098b8b38a6cfbc3ccbbf4472c445cbfda0048ed11b4b92d2e85fff1730e1b",
+  "source_root": "<temporary-check>/faltings-vertical-negative-section-abstract-hom14-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-negative-section-abstract-hom14-uncompiled-20261023/environment.json",
+  "environment_sha256": "b93fd349ba2994e425a4329a4b08f073982bce03df73bcaeecdbc5bd846b7672",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeMatePrecompHomSection.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalNativeMatePrecompSection",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeMatePrecompSection.olean",
+      "sha256": "a7657ffb79462c7b635d23a71b9bd1c4908b7219f3d96545492ed25c193e6148",
+      "binding": "ACCEPTED_EXACT326_RECEIPT",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual326_vertical_abstract_mate_precomp/receipt.json",
+      "accepted_receipt_sha256": "d3099861a4ca993983440696849dad2ed94b26101c45cc39c8b24caf27ea5cba",
+      "accepted_source_sha256": "2e41b1edc5f9470a1bc94424dcf04f24630ce2cd1cde052f2fc4bbecf52ddae6"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_ACTUAL_THEOREM_AND_FATAL_AXIOM_AUDIT",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Actual348 formed all actual arguments and assigned the original goal, but kernel checking timed out. Move only the existing psi=phi hom projection transport into an abstract helper; actual theorem has no concrete-target rw and directly supplies original psi/phi, original hom projection, original mate and original inclusion square. Original theorem signature is unchanged.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalNativeUnitArrow.lean",
+    "sha256": "ed3351309c545eaea8c7ee8e5137b83cf3e66204ae8761f0606c18c0ca3ced1a",
+    "bytes": 18847
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "unitArrow_mate_precomp_hom_section"
+  ],
+  "supersedes_uncompiled_source": null,
+  "supersedes_uncompiled_source_sha256": null,
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8
+  },
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual348_vertical_negative_section_exact_meta/receipt.json",
+  "suborder": 1,
+  "diagnostic_evidence_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/diagnostic346_vertical_negative_application/receipt.json",
+  "diagnostic_evidence_receipt_sha256": "ed4da0e691ac9333d0867382a2a2bc07cc5ea7572a3ca43aa0aa98229fc37ad8",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeMatePrecompHomSection.olean",
+    "FaltingsRRVerticalNativeMatePrecompHomSection.lean"
+  ],
+  "started_utc": "2026-10-23T05:23:13.943963+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 18.613,
+  "finished_utc": "2026-10-23T05:23:32.557269+00:00",
+  "log_sha256": "a5e17e7c181ec4811c7ed209e0900510528f738b9a7a4fcc2f5a285a56ea0375",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeMatePrecompHomSection.olean",
+      "sha256": "b6a127718650cc45ec495fd6eb2e62d5d2085a77a6126dcc045e9a3ce234cc39",
+      "bytes": 224136
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "order": 88,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalPowerCoherence",
+  "source": "<temporary-check>/faltings-vertical-power-signature49-uncompiled-20261023/source/FaltingsRRVerticalPowerCoherence.lean",
+  "source_sha256": "2d28e52a0413f915aaf16365b05e99c3f922b3a479ce58eb699c82ea45969cd1",
+  "source_root": "<temporary-check>/faltings-vertical-power-signature49-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-power-signature49-uncompiled-20261023/environment.json",
+  "environment_sha256": "2b51061910d4458449da5a1717ae1c529646df9d5847d164b657ba18a3ac8dcc",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerCoherence.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalTensorCoherenceCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalTensorCoherenceCore.olean",
+      "sha256": "03d7b888fb5deeef4288ec851c7bd829f34a9e38243d5ad3465543028fedce59",
+      "source": "<temporary-check>/faltings-vertical-head-coherence-split47-uncompiled-20261023/source/FaltingsRRVerticalTensorCoherenceCore.lean",
+      "source_sha256": "1144efd51398b3e4dbc449cd28cd899ad9136b8d41257654a79f93bd2c48f73a",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual458_vertical_tensor_coherence_core/receipt.json",
+      "receipt_sha256": "99785392cd1b7a87f8258605c764f12613a9225b064414b877555068d43350e4",
+      "binding": "EXACT_ACCEPTED458_STANDARD_ONLY"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Restore exact46 successor declaration signature, including nested locally rank-one witness; final body from47 starts only after the final target assignment. All six power/cons signatures byte checked.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalHeadCoherence.lean",
+    "sha256": "0e7f2910be406ff48de5f933db5f02b45b60e0491e7a4ffda10f1509d2fbd9b3",
+    "bytes": 34930
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "actualRRVerticalSignedFactorComplexUnitIso",
+    "actualRRVerticalSignedFactorTailIso",
+    "actualRRVerticalPowerTailComplexIso",
+    "actualRRVerticalPowerTailComplexIso_zero",
+    "actualRRVerticalPowerTailComplexIso_succ",
+    "actualRRVerticalConsPullbackIso_eq_power"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-head-coherence-applications46-uncompiled-20261023/source/FaltingsRRVerticalHeadCoherence.lean",
+  "supersedes_uncompiled_source_sha256": "8e63ce67e24a411bf685557b0f965fd37d67cbedd84af7b9febc9fc57e9074f8",
+  "predecessor_job": "<temporary-check>/faltings-vertical-head-coherence-split47-uncompiled-20261023/02-FaltingsRRVerticalPowerCoherence.JOB.json",
+  "predecessor_job_sha256": "b6173e7f35d9b7c836b667f9bf5f6c65b95741781a06d1033e0e1eaa96a2a033",
+  "failed_predecessor_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual460_vertical_power_tail_coherence/receipt.json",
+  "failed_predecessor_receipt_sha256": "c666df8b7713c2b701e76ad6d69bcceb31e0ed9dffd070c595e903a9798b0c54",
+  "signature_byte_invariant": {
+    "actualRRVerticalSignedFactorComplexUnitIso": {
+      "signature_sha256": "382075e75dd2ccc3201e6a6a756ae9c97085bfd1b517de5d2513ecea3b702022",
+      "byte_identical_to46": true
+    },
+    "actualRRVerticalSignedFactorTailIso": {
+      "signature_sha256": "da2182579994ba0c7d26a29fcb5f749e1c96c03a0453e9699f7014ffc940df0b",
+      "byte_identical_to46": true
+    },
+    "actualRRVerticalPowerTailComplexIso": {
+      "signature_sha256": "54cc98d95a739e1b81d98229da4248a91a62d468bd40325d4e0a7f36784bbbc8",
+      "byte_identical_to46": true
+    },
+    "actualRRVerticalPowerTailComplexIso_zero": {
+      "signature_sha256": "06d9b80c212486a3075a58d1fbb3f284b5d7536265955ffb09fd0b7f6b7dfb1f",
+      "byte_identical_to46": true
+    },
+    "actualRRVerticalConsPullbackIso_eq_power": {
+      "signature_sha256": "e591d5c38d48e775826735669ee2864d6ec363123a7812e772b95a1d0ee5eda3",
+      "byte_identical_to46": true
+    },
+    "actualRRVerticalPowerTailComplexIso_succ": {
+      "signature_sha256": "657ae3e737e2278808a1717a2584e6f0699ead3ca1423dffaec745905b1ef1f6",
+      "byte_identical_to46": true,
+      "body_boundary": "actualRRVerticalPowerTailComplexIso C hregular hdim p hp \u03c3 N hN positive n := by"
+    }
+  },
+  "direct_source_imports_verified": [
+    "FaltingsRRVerticalTensorCoherenceCore"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerCoherence.olean",
+    "FaltingsRRVerticalPowerCoherence.lean"
+  ],
+  "started_utc": "2026-10-23T09:04:42.585381+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3589584,
+  "elapsed_seconds": 52.033,
+  "finished_utc": "2026-10-23T09:05:34.618311+00:00",
+  "log_sha256": "05a1d634c177cbce5eff5ab94a24daeadd2ed9157ec22a55a68c28d17d2710fd",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerCoherence.olean",
+      "sha256": "da910a7eb37729ac418142a8819b9ab73e4b69fced9c33396e47e83634797cf1",
+      "bytes": 524064
+    }
+  ]
+}

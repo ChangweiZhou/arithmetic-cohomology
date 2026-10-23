@@ -1,0 +1,81 @@
+BEGIN augmentation actualCanonicalModelH0_naturality
+BEGIN augmentation actualCanonicalModelH1_naturality
+BEGIN augmentation actualCanonicalModelH1Free
+BEGIN augmentation actualCanonicalModelH1Free_naturality
+BEGIN augmentation actualCanonicalModelH0CokernelEquiv
+BEGIN augmentation actualCanonicalModelH1FreeCokernelEquiv
+AUGMENTATION BODY COMPLETE
+AUGMENTATION AUDIT COMPLETE
+@Faltings.RiemannRochConstruction.actualCanonicalModelH0_naturality : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) {L L' : C.X.Modules} (f : L ⟶ L')
+  (M : FiniteProjectiveModel (𝓞 K) (commonCechTruncation C L))
+  (N : FiniteProjectiveModel (𝓞 K) (commonCechTruncation C L')) (x : ↥(TwoTermH0 M.d)),
+  (Faltings.RiemannRochConstruction.actualCanonicalModelH0 C N) ((commonCechSourceModelMap C f M N).H0map x) =
+    (cohomologyLinearMap (baseHom C.f) f 0) ((Faltings.RiemannRochConstruction.actualCanonicalModelH0 C M) x)
+'ArithCoh.Faltings.RiemannRochConstruction.actualCanonicalModelH0_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.actualCanonicalModelH1_naturality : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) {L L' : C.X.Modules} (hL : LocallyRankOne L)
+  (hL' : LocallyRankOne L') (f : L ⟶ L') (M : FiniteProjectiveModel (𝓞 K) (commonCechTruncation C L))
+  (N : FiniteProjectiveModel (𝓞 K) (commonCechTruncation C L')) (x : TwoTermH1 M.d),
+  (Faltings.RiemannRochConstruction.actualCanonicalModelH1 C hL' N) ((commonCechSourceModelMap C f M N).H1map x) =
+    (cohomologyLinearMap (baseHom C.f) f 1) ((Faltings.RiemannRochConstruction.actualCanonicalModelH1 C hL M) x)
+'ArithCoh.Faltings.RiemannRochConstruction.actualCanonicalModelH1_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.actualCanonicalModelH1Free : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        {L : C.X.Modules} →
+          LocallyRankOne L →
+            (M : FiniteProjectiveModel (𝓞 K) (commonCechTruncation C L)) →
+              (TwoTermH1 M.d ⧸ Submodule.torsion (𝓞 K) (TwoTermH1 M.d)) ≃ₗ[𝓞 K]
+                HR (baseHom C.f) L 1 ⧸ Submodule.torsion (𝓞 K) (HR (baseHom C.f) L 1)
+'ArithCoh.Faltings.RiemannRochConstruction.actualCanonicalModelH1Free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.actualCanonicalModelH1Free_naturality : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) {L L' : C.X.Modules} (hL : LocallyRankOne L)
+  (hL' : LocallyRankOne L') (f : L ⟶ L') (M : FiniteProjectiveModel (𝓞 K) (commonCechTruncation C L))
+  (N : FiniteProjectiveModel (𝓞 K) (commonCechTruncation C L')) (x : integralH1Free M.d),
+  (Faltings.RiemannRochConstruction.actualCanonicalModelH1Free C hL' N)
+      ((Faltings.RiemannRochConstruction.actualTorsionFreeMap (commonCechSourceModelMap C f M N).H1map) x) =
+    (Faltings.RiemannRochConstruction.actualTorsionFreeMap (cohomologyLinearMap (baseHom C.f) f 1))
+      ((Faltings.RiemannRochConstruction.actualCanonicalModelH1Free C hL M) x)
+'ArithCoh.Faltings.RiemannRochConstruction.actualCanonicalModelH1Free_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.actualCanonicalModelH0CokernelEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        {L L' : C.X.Modules} →
+          (f : L ⟶ L') →
+            (M : FiniteProjectiveModel (𝓞 K) (commonCechTruncation C L)) →
+              (N : FiniteProjectiveModel (𝓞 K) (commonCechTruncation C L')) →
+                (↥(TwoTermH0 N.d) ⧸ (commonCechSourceModelMap C f M N).H0map.range) ≃ₗ[𝓞 K]
+                  HR (baseHom C.f) L' 0 ⧸ (cohomologyLinearMap (baseHom C.f) f 0).range
+'ArithCoh.Faltings.RiemannRochConstruction.actualCanonicalModelH0CokernelEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.actualCanonicalModelH1FreeCokernelEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        {L L' : C.X.Modules} →
+          LocallyRankOne L →
+            LocallyRankOne L' →
+              (f : L ⟶ L') →
+                (M : FiniteProjectiveModel (𝓞 K) (commonCechTruncation C L)) →
+                  (N : FiniteProjectiveModel (𝓞 K) (commonCechTruncation C L')) →
+                    (integralH1Free N.d ⧸
+                        (Faltings.RiemannRochConstruction.actualTorsionFreeMap
+                            (commonCechSourceModelMap C f M N).H1map).range) ≃ₗ[𝓞 K]
+                      (HR (baseHom C.f) L' 1 ⧸ Submodule.torsion (𝓞 K) (HR (baseHom C.f) L' 1)) ⧸
+                        (Faltings.RiemannRochConstruction.actualTorsionFreeMap
+                            (cohomologyLinearMap (baseHom C.f) f 1)).range
+'ArithCoh.Faltings.RiemannRochConstruction.actualCanonicalModelH1FreeCokernelEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

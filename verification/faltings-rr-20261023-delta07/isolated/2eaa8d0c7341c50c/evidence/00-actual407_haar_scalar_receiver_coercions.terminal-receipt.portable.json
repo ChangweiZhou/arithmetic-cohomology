@@ -1,0 +1,67 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalHaarScalarNaturalityReceiver",
+  "source": "<temporary-check>/faltings-vertical-haar-abstract-coercions33-uncompiled-20261023/source/FaltingsRRVerticalHaarScalarNaturalityReceiver.lean",
+  "source_sha256": "2eaa8d0c7341c50cf795ec483d691d94e9f018fc306fe8f58e8fe6ff03ea80b5",
+  "source_root": "<temporary-check>/faltings-vertical-haar-abstract-coercions33-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-haar-abstract-coercions33-uncompiled-20261023/environment.json",
+  "environment_sha256": "267e5c1e5f023ae9ad8cfc9ee3ffc66be7f8e3a6c9f8de2ee65b4b0cb731dbe9",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHaarScalarNaturalityReceiver.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalHaarScalarExtensionReadback",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHaarScalarExtensionReadback.olean",
+      "sha256": "3bc5189ff6cd80a7c51a1eb741cdfaa3502fe687d1353905f72bd1c8425a326f",
+      "source": "<temporary-check>/faltings-vertical-haar-scalar-readback29-uncompiled-20261023/source/FaltingsRRVerticalHaarScalarExtensionReadback.lean",
+      "source_sha256": "15a10e12491728945c3ce54aadabca7fc0aa6c1212108b15ecb6dfb190e3b95a",
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual397_haar_scalar_extension_readback/receipt.json",
+      "receipt_sha256": "71bd787af753e1b55804f30aa706029ac300a05df8fd0729d65aa93898cdbe12"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_naturality_zero",
+    "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_naturality_one"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_naturality_one",
+  "source_only_not_kernel_acceptance": true,
+  "reason": "Exact405 only: normalize LinearEquiv.coe_coe before existing apply_symm_apply; normalize comp_apply/coe_coe on the supplied original point equality. Both abstract degrees retain same actual maps and statement.",
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-haar-abstract-naturality32-uncompiled-20261023/source/FaltingsRRVerticalHaarScalarNaturalityReceiver.lean",
+  "supersedes_uncompiled_source_sha256": "575d6cf102677b6207d6681dbf09a9cbe14e2796d03aad1cf504d52c352197b6",
+  "predecessor_job": "<temporary-check>/faltings-vertical-haar-abstract-naturality32-uncompiled-20261023/01-FaltingsRRVerticalHaarScalarNaturalityReceiver.JOB.json",
+  "predecessor_job_sha256": "d0803d41411c42cc73386aeb8a9b208efbad22582d4a994bb88675fe94aac295",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHaarScalarNaturalityReceiver.olean",
+    "FaltingsRRVerticalHaarScalarNaturalityReceiver.lean"
+  ],
+  "started_utc": "2026-10-23T07:15:40.938485+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3516108,
+  "elapsed_seconds": 53.429,
+  "finished_utc": "2026-10-23T07:16:34.367277+00:00",
+  "log_sha256": "b056271594b302d28ecaf90e12b1be23012e08fc94615e3693db0091b1c26b80",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHaarScalarNaturalityReceiver.olean",
+      "sha256": "4102db8bd86003280706888be4ae7e089314651f9ee8ba44bb89cc4a43536a29",
+      "bytes": 611872
+    }
+  ]
+}

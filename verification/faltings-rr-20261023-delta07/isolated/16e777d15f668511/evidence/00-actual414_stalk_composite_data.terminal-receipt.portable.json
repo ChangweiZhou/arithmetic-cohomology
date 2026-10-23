@@ -1,0 +1,89 @@
+{
+  "order": 105,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRROriginalPrimeMeetingStalkCompositeData",
+  "source": "<temporary-check>/faltings-vertical-stalk-composite-data67-uncompiled-20261023/source/FaltingsRROriginalPrimeMeetingStalkCompositeData.lean",
+  "source_sha256": "16e777d15f668511f54b400b84cf1a932d3f2fab20776c46d10209f9a148cfe8",
+  "source_root": "<temporary-check>/faltings-vertical-stalk-composite-data67-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-stalk-composite-data67-uncompiled-20261023/FaltingsRROriginalPrimeMeetingStalkCompositeData.environment.json",
+  "environment_sha256": "717848ef4fb170232ae1bf225db3043f8aedf3d2c246c1ee5c120da9c3fc88ba",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingStalkCompositeData.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRStalkCompositeTargetReadback",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRStalkCompositeTargetReadback.olean",
+      "sha256": "5ac2063367f6478f6271c86cee4521fb77601b8d1eabd32ea7e3c771120a1eed",
+      "binding": "ACCEPTED_EXACT_RECEIPT",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual410_stalk_composite_target_receiver/receipt.json",
+      "accepted_receipt_sha256": "18923705f4ae2073f736fa23367652228b114bc2d6db8b0894ebddd36d22a08b"
+    },
+    {
+      "module": "FaltingsRROriginalPrimeMeetingStalkLiteralReadback",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingStalkLiteralReadback.olean",
+      "sha256": "e704bb3d7817e2bcc9828355c4a9de21759dc3396074f96a048d94f7fdee8778",
+      "binding": "ACCEPTED_EXACT_RECEIPT",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual395_stalk_literal_readback/receipt.json",
+      "accepted_receipt_sha256": "eb759e1b32c1c24de7b4d4bd5bfe763a2f0cb6eb611e3966d32ff8e4f7b222f6"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_ALL_DIRECT_HASHES_VERIFIED",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact413 checked all original410 argument elaborations. Cache identical scheme/map/point data, original composite equality, original nested equality/J, and395 as separate ordinary declarations to isolate kernel checking; no new law, equality variant, or endpoint premise.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRROriginalPrimeMeetingStalk.lean",
+    "sha256": "42c2fa5e7237a3f7b7aca825aaab26b437643a09b470268aa2f681ac261e5b2a",
+    "bytes": 4899
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "actualRRPrimeMeeting_secondIdeal_compositeData"
+  ],
+  "suborder": 11,
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-stalk-inferred-paste60-uncompiled-20261023/source/FaltingsRROriginalPrimeMeetingStalkKernel.lean",
+  "supersedes_uncompiled_source_sha256": "bbfb0add02f4a63745bd79c8f8ec03e1ebe7aa7bf1ecab7c4b6b4c13f00aeaff",
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual411_original_stalk_composite_readback/receipt.json",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8,
+    "max_heartbeats": 1000000
+  },
+  "failure_receipt_sha256": "a0d6499801e684bae6d88a5b5dc68f0e3a4565b024c7a981516550c6f78f6448",
+  "fatal_axiom_gate": true,
+  "inferred_result_type_requires_review": true,
+  "diagnostic_evidence_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual413_stalk_composite_argument_diagnostic/receipt.json",
+  "diagnostic_evidence_receipt_sha256": "0823bc03811c8203cc987212a98badfb5be18de847085d9b5bb4b94af75ec696",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingStalkCompositeData.olean",
+    "FaltingsRROriginalPrimeMeetingStalkCompositeData.lean"
+  ],
+  "started_utc": "2026-10-23T07:31:16.220844+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3663740,
+  "elapsed_seconds": 7.078,
+  "finished_utc": "2026-10-23T07:31:23.298972+00:00",
+  "log_sha256": "46b761a0f892599c815617501371924c48cf8ba15b66e704a21f41d0c2d26c98",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingStalkCompositeData.olean",
+      "sha256": "b1823e9b13ff8282b3a43a508bd4c3b9e839eeb4479c256f13b3cf4ed99a8a72",
+      "bytes": 1020712
+    }
+  ]
+}

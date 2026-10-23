@@ -1,0 +1,20 @@
+--- compiled-original/FaltingsRRVerticalCanonicalPresentationDegree.lean
++++ comment-cleaned/FaltingsRRVerticalCanonicalPresentationDegree.lean
+@@ -3,7 +3,7 @@
+ import FaltingsRRVerticalNativeFixedIdeal
+ import RequestProject.DRR.HorizontalIteration.TensorCancellation
+ 
+-/- SOURCE ONLY / UNCOMPILED. The genuine canonical algebraic presentation
++/- The genuine canonical algebraic presentation
+ is the SAME signed divisor sheaf word used in the final arithmetic target.
+ The native inverse ideal is compared with the fixed positive prime using
+ only original tensor evaluation isomorphisms. Its degree is not supplied.
+@@ -183,7 +183,7 @@
+ 
+ end ArithCoh.Faltings.RiemannRochConstruction
+ 
+-/- Named full-type and transitive axiom audits. Source-only until kernel acceptance. -/
++/- Named full-type and transitive axiom audits.  -/
+ #check @ArithCoh.Faltings.RiemannRochConstruction.actualRRCanonicalNativeRestrictionDegree_add_prime
+ #print axioms ArithCoh.Faltings.RiemannRochConstruction.actualRRCanonicalNativeRestrictionDegree_add_prime
+ #check @ArithCoh.Faltings.RiemannRochConstruction.actualRRCanonicalNativeRestrictionDegree_word_add_prime

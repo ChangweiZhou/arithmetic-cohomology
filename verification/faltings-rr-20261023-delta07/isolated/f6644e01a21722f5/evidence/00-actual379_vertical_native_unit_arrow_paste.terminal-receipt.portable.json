@@ -1,0 +1,81 @@
+{
+  "order": 85,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalNativeUnitArrow",
+  "source": "<temporary-check>/faltings-vertical-native-unit-arrow-prefix-paste21-uncompiled-20261023/source/FaltingsRRVerticalNativeUnitArrow.lean",
+  "source_sha256": "f6644e01a21722f5878ce1c5a9fff9bc82a1a7e6b6cec9d7f1d4e195c0978ec4",
+  "source_root": "<temporary-check>/faltings-vertical-native-unit-arrow-prefix-paste21-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-native-unit-arrow-prefix-paste21-uncompiled-20261023/environment.json",
+  "environment_sha256": "4242a4fd8a113e80dff5fa8557d4f0b3b2cc984d428ca7e681d2559393768d96",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeUnitArrow.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalNativePositiveUnitGenerator",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativePositiveUnitGenerator.olean",
+      "sha256": "a5e8ababa7337bda1f2a615e12f21ecf577bd7591722b3c078dbe3280eb14e0f",
+      "binding": "ACCEPTED_EXACT377_RECEIPT",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual377_vertical_positive_unit_generator/receipt.json",
+      "accepted_receipt_sha256": "d9df5e2090f241d3c9ae8092ef8777004de3d736748b34cb9d2d8d21572ff533",
+      "accepted_source_sha256": "14713ac65d111b10dc1befc7da1bf0651b5043b1591964ce2cfd4631de9039f2"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_FULL_ORIGINAL_ROW_AND_FATAL_AXIOM_AUDIT",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "374 exact failed whole-target naturality rewrite replaced by independently typed original naturality equations and the accepted abstract mapEquality_compose pasting through original J, tensor comparison, tensor map and left-unit map. Original positive generator prefix is separately cached without body edits. No new premise, changed map or new geometric theorem.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalNativeUnitArrow.lean",
+    "sha256": "ed3351309c545eaea8c7ee8e5137b83cf3e66204ae8761f0606c18c0ca3ced1a",
+    "bytes": 18847
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "verticalNativePositiveUnit_generator",
+    "verticalNativePositiveComplexIso_row_frame",
+    "verticalNativePositiveComplexIso_row"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-native-unit-arrow-local-eta20-uncompiled-20261023/source/FaltingsRRVerticalNativeUnitArrow.lean",
+  "supersedes_uncompiled_source_sha256": "dac8ea98ca80c7c5c8bca573cf3a42b50f3ba971ccc9f08a0f4c9f669fb8d7d7",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8
+  },
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual373_vertical_unit_arrow_typed_sections/receipt.json",
+  "suborder": 2,
+  "failure_receipt_sha256": "4447ea5b56ee0cca955b1abf56125d5ad61fd2e599219449705ffa5fdd80da6c",
+  "predecessor_job": "<temporary-check>/faltings-vertical-native-unit-arrow-prefix-paste21-uncompiled-20261023/02-FaltingsRRVerticalNativeUnitArrow.JOB.json",
+  "predecessor_job_sha256": "1d519cfa5159d5e7fd178bbdb7b4b8a15e59b85b6c5eb24cc1518116740c2a48",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeUnitArrow.olean",
+    "FaltingsRRVerticalNativeUnitArrow.lean"
+  ],
+  "started_utc": "2026-10-23T06:11:16.438688+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 4385448,
+  "elapsed_seconds": 26.96,
+  "finished_utc": "2026-10-23T06:11:43.399044+00:00",
+  "log_sha256": "29aeabab610aca9cf97707e2ba2f4ef929d2cda8fc0f59ba0ed2073dfdaddf30",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeUnitArrow.olean",
+      "sha256": "8762efd922ca53c4f02134c20e77540df7ed6dbdd0c435881ebf1a65097f6769",
+      "bytes": 837568
+    }
+  ]
+}

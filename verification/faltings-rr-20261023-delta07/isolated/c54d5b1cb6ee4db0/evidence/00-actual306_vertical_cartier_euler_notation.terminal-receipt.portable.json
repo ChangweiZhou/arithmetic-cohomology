@@ -1,0 +1,86 @@
+{
+  "order": 91,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalCartierEulerReadback",
+  "source": "<temporary-check>/faltings-vertical-notation-projections20-uncompiled-20261023/source/FaltingsRRVerticalCartierEulerReadback.lean",
+  "source_sha256": "c54d5b1cb6ee4db080d560b2287c6da956d090688a811b5285adbd0c872ffa63",
+  "source_root": "<temporary-check>/faltings-vertical-notation-projections20-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-notation-projections20-uncompiled-20261023/FaltingsRRVerticalCartierEulerReadback.environment.json",
+  "environment_sha256": "e0a91b6b9b904eed5cc7a3852b930cc88ed6ac2618a522cd4fdd8b9d535ed038",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCartierEulerReadback.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalCartierFiniteIndex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCartierFiniteIndex.olean",
+      "sha256": "9509263a4b096ab4bfee03507f64c94f5a851ff000a0a210c4250483ea41d989",
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-vertical-cartier-row-owner19-uncompiled-20261023/source/FaltingsRRVerticalCartierFiniteIndex.lean",
+      "source_sha256": "f5c442032443c34ec99881199cfa891cee6d7ffb27aa40dd80a9ace2aac70a1e",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual302_vertical_cartier_row_owner/receipt.json",
+      "receipt_sha256": "8e39b4c1686fef87c92f23d3839ef12229bf5216dd8d79c6b439a95c6690e314"
+    },
+    {
+      "module": "FaltingsRRActualVerticalGeometricDegree",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualVerticalGeometricDegree.olean",
+      "sha256": "3cb38d5c5aa5ba78112af483ed16f7935da925b20b83a40e7f3e7219fcf5bbb4",
+      "bytes": 1254728,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentAnyLineLogEuler",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalVerticalComponentAnyLineLogEuler.olean",
+      "sha256": "9cec5ef54a1bfb292d32d71d3506868db24a58a955ab121521ef2fbf7c8acf00",
+      "bytes": 142752,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact303 Lean.Parser.Term.proj in local notation RHS. Replace only projection syntax by existing named projections. Unit receivers are the literal original native component. No math statements/proofs changed, no quotPrecheck disabling.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalCartierEulerReadback.lean",
+    "sha256": "5668896b097e05bfbfd85612c04374a0830f7ff3f86fabd101ac1037c0db98d7",
+    "bytes": 4672
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "verticalCartier_quotient_card",
+    "verticalCartier_quotient_logEuler",
+    "verticalCartier_unit_quotient_logEuler"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/FaltingsRRVerticalCartierEulerReadback.lean",
+  "supersedes_uncompiled_source_sha256": "5668896b097e05bfbfd85612c04374a0830f7ff3f86fabd101ac1037c0db98d7",
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual303_vertical_cartier_euler_readback/receipt.json",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCartierEulerReadback.olean",
+    "FaltingsRRVerticalCartierEulerReadback.lean"
+  ],
+  "started_utc": "2026-10-23T04:01:56.614974+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 21.095,
+  "finished_utc": "2026-10-23T04:02:17.709738+00:00",
+  "log_sha256": "96c1e06ae52b03ed7b9edd477622fc7efe37c45b9de3750bda634b13057f2a3d",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCartierEulerReadback.olean",
+      "sha256": "af35d5bb7aba42b243c7c8c3cde8599797840eebc8f19f62fdb01a2ce7dfc7e9",
+      "bytes": 599944
+    }
+  ]
+}

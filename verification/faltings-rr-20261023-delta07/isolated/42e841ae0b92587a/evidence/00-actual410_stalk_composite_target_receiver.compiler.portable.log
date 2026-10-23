@@ -1,0 +1,12 @@
+BEGIN originalSchemeCompositeStalkTarget_readback
+originalSchemeCompositeStalkTarget_readback SYNCHRONOUS DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.originalSchemeCompositeStalkTarget_readback : ∀ {X P Q Z : Scheme}
+  (f : Z ⟶ P) (ip : P ⟶ X) (iq : Q ⟶ X) (z : ↥Z) (zq : ↥Q) (e : iq zq = (f ≫ ip) z) (e' : iq zq = ip (f z))
+  (J : Ideal ↑(X.presheaf.stalk ((f ≫ ip) z))),
+  J = e ▸ RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.stalkMap iq zq)) →
+    (have this := J;
+      this) =
+      e' ▸ RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.stalkMap iq zq))
+'ArithCoh.Faltings.RiemannRochConstruction.originalSchemeCompositeStalkTarget_readback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

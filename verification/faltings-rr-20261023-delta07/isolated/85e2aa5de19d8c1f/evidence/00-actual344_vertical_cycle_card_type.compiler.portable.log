@@ -1,0 +1,39 @@
+BEGIN FaltingsRRVerticalNativeCycleCard.:
+BEGIN FaltingsRRVerticalNativeCycleCard.:
+BEGIN FaltingsRRVerticalNativeCycleCard.actualRRVerticalMeeting_isAffine
+BEGIN FaltingsRRVerticalNativeCycleCard.actualRRVerticalMeeting_sectionsFinite
+BEGIN FaltingsRRVerticalNativeCycleCard.actualRRNativeVerticalCycle_degree_log_card
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalMeeting_isAffine : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K),
+  (∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+    ∀ (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C),
+      (C.f ↑p).asIdeal ≠ ⊥ →
+        ∀ (q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C),
+          p ≠ q → IsAffine (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting✝ C p q)
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalMeeting_isAffine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalMeeting_sectionsFinite : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K),
+  (∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+    ∀ (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C),
+      (C.f ↑p).asIdeal ≠ ⊥ →
+        ∀ (q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C),
+          p ≠ q → Finite ↑Γ(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting✝ C p q, ⊤)
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalMeeting_sectionsFinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeVerticalCycle_degree_log_card : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥)
+  (q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C) (hpq : p ≠ q),
+  ↑(originalVerticalComponent_affineCycle_degree C p
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeVerticalPrimeCycle✝ C p hp q)
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeVerticalPrimeCycleInclusion✝ C p hp q)) *
+      Real.log ↑(Ideal.absNorm (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝¹ C p hp).asIdeal) =
+    Real.log ↑(Nat.card ↑Γ(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting✝ C p q, ⊤))
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeVerticalCycle_degree_log_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

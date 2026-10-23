@@ -1,0 +1,110 @@
+{
+  "order": 92,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalCanonicalCardProduct",
+  "source": "<temporary-check>/faltings-vertical-canonical-card-split26-uncompiled-20261023/source/FaltingsRRVerticalCanonicalCardProduct.lean",
+  "source_sha256": "75917a25e5428772d50292868d07e7380aea806cb497e89e9430a894e58aa467",
+  "source_root": "<temporary-check>/faltings-vertical-canonical-card-split26-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-canonical-card-split26-uncompiled-20261023/FaltingsRRVerticalCanonicalCardProduct.environment.json",
+  "environment_sha256": "c285d3fef43b5ae5be457a9c885b745e780d4660cd86df0b682d9c2adab1a6b9",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCanonicalCardProduct.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveSections",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalVerticalComponentPositiveSections.olean",
+      "sha256": "a347cea155a046e23748be24c0000db658b7b9992cbda48b237a706155a3d19d",
+      "bytes": 105288,
+      "source": "<temporary-check>/faltings-actual-degree-cut-20261021/source/RequestProject/Faltings/Calculus/OriginalVerticalComponentPositiveSections.lean",
+      "source_sha256": "10b29adfc6013c3011bea4a22c7bd447476578b855b9eeb041913bddb6a97bcf",
+      "resolved_artifact": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentPositiveSections.olean",
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeTwoRowIndices",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeTwoRowIndices.olean",
+      "sha256": "cc4062cad05ba199c3331035f81e40da341084090aa77b58d67c4600922e25b3",
+      "binding": "ACCEPTED_EXACT_RECEIPT",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual315_vertical_two_row_quotient/receipt.json",
+      "accepted_receipt_sha256": "3c19d5b40e2999742ba3e70dbec234c2999e3af7e48f92b1f33a98dc386f6dee",
+      "accepted_source_sha256": "a2f12f02145c0b716d75b1bc39ac5dc7f32d53a379b9381e58b2243256787eef"
+    },
+    {
+      "module": "FaltingsRRVerticalCartierEulerReadback",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCartierEulerReadback.olean",
+      "sha256": "af35d5bb7aba42b243c7c8c3cde8599797840eebc8f19f62fdb01a2ce7dfc7e9",
+      "binding": "ACCEPTED_EXACT_RECEIPT",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual306_vertical_cartier_euler_notation/receipt.json",
+      "accepted_receipt_sha256": "45987d6f8f4c31c707413234faf823ffb57ddb19c5a5d425c6828727f1e1b9ea",
+      "accepted_source_sha256": "c54d5b1cb6ee4db080d560b2287c6da956d090688a811b5285adbd0c872ffa63"
+    },
+    {
+      "module": "Mathlib.NumberTheory.NumberField.FinitePlaces",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/NumberTheory/NumberField/FinitePlaces.olean",
+      "sha256": "28e30343887aff3fa76511cf910eb6fe00c308393a13f5fdb6ecaedee0ae08d0",
+      "bytes": 305784,
+      "binding": "ACCEPTED_EXACT_RECEIPT",
+      "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/Mathlib/NumberTheory/NumberField/FinitePlaces.lean",
+      "source_sha256": "569fbe920eec5617fb525bc77e08cf7228282252545bc2fef4bbaf435da733a2",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/required152_finiteplaces/receipt.json",
+      "receipt_sha256": "01f8e8d55cb3763481c86d094e5e03b1d40201fcf471127e644124db624a0f09",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/required152_finiteplaces/receipt.json",
+      "accepted_receipt_sha256": "01f8e8d55cb3763481c86d094e5e03b1d40201fcf471127e644124db624a0f09",
+      "accepted_source_sha256": "569fbe920eec5617fb525bc77e08cf7228282252545bc2fef4bbaf435da733a2"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_ALL_DIRECT_HASHES_VERIFIED",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact316 declaration boundary split: card product has measured in-proof stages; continuation explicitly normalizes existing native degree/Euler identity and applies original canonical Euler theorem. No new hypotheses or numerical identities supplied.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalCanonicalCorrection.lean",
+    "sha256": "e836ccb0837b411338d4fac022314c5603c1485f186f78af26ab0b2b31bf592d",
+    "bytes": 9244
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "nativeCanonicalCartier_card_product"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-immediate-synchronous25-uncompiled-20261023/source/FaltingsRRVerticalCanonicalCorrection.lean",
+  "supersedes_uncompiled_source_sha256": "7847c67717e2f69b2a13152b36bfa43066ed84c8659bc11cddf1053f3c1711fe",
+  "suborder": 1,
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual316_vertical_canonical_correction/receipt.json",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8,
+    "max_heartbeats": 2000000
+  },
+  "execution_configuration_note": "Exact card-product declaration already exhausted cumulative1M in316 without hitting180s. One controlled2M isolated acceptance check, same180s/M5000, unchanged mathematical body. No escalating wall or memory limit.",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=2000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCanonicalCardProduct.olean",
+    "FaltingsRRVerticalCanonicalCardProduct.lean"
+  ],
+  "started_utc": "2026-10-23T04:25:20.122354+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 69.117,
+  "finished_utc": "2026-10-23T04:26:29.239538+00:00",
+  "log_sha256": "decbb21b60b578f7890e0a38b9c11b6c1bc7e02777668d6830f867b19f6181d2",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCanonicalCardProduct.olean",
+      "sha256": "0bbe1dc202de18518b128eaadf704c2e570e8cf2c88517bb6231e34bc7575e48",
+      "bytes": 313960
+    }
+  ]
+}

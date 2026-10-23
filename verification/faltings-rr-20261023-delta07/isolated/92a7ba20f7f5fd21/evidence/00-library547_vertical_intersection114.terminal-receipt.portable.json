@@ -1,0 +1,84 @@
+{
+  "order": 114,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.Faltings.Calculus.OriginalHorizontalVerticalSurfaceQuotient",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalSurfaceQuotient.lean",
+  "source_sha256": "92a7ba20f7f5fd21b70a4ae25848b35a5e91ec90ccd82b27c9de98ff289e97ed",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalSurfaceQuotient.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalHorizontalVerticalStalkComap",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalStalkComap.olean",
+      "sha256": "0b9486b436115edd614843c782a9b9a7846c8dfed400d3d26fb1e01d2477834e",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 113,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library546_vertical_intersection113/receipt.json",
+      "binding_receipt_sha256": "98b09b94f4df446a06da3d113ec99334057dd94043bd219c4253e81fb311a468",
+      "binding_source_sha256": "2a60f6cfc1d1ae4de9a12c961b00756ab4c560d8479ffbc9826e4730e057e32d"
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Quotient.Operations",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Ideal/Quotient/Operations.olean",
+      "sha256": "ec57902d4edbd8322c9adc3d405c4d674d8ef6d65b45fe1bdca925b46c1cf8b8",
+      "bytes": 1525464,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "RequestProject.Faltings.Calculus.OriginalHorizontalVerticalStalkComap"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalSurfaceQuotient.lean",
+    "sha256": "92a7ba20f7f5fd21b70a4ae25848b35a5e91ec90ccd82b27c9de98ff289e97ed",
+    "bytes": 10590
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalSurfaceQuotient.olean",
+    "RequestProject/Faltings/Calculus/OriginalHorizontalVerticalSurfaceQuotient.lean"
+  ],
+  "started_utc": "2026-10-23T05:14:31.046219+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 3.683,
+  "finished_utc": "2026-10-23T05:14:34.730089+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalSurfaceQuotient.olean.private",
+      "sha256": "bd53540c9e5a0d191fc4ddaaf5fba79c2aeaffdd11e57161bb39e9ee81039fe6",
+      "bytes": 28976
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalSurfaceQuotient.olean.server",
+      "sha256": "d5b6559106b4064afa2e697c4623983ad2b01c45f5c103008a5414515d42637c",
+      "bytes": 7464
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/OriginalHorizontalVerticalSurfaceQuotient.olean",
+      "sha256": "429abb3fe3698c89d125799a1a98ff8715bda80583f92c065add352dd8d5ac43",
+      "bytes": 234816
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRActualPositiveSectionZeroIdeal",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta07/isolated/4d56b23673dbd4cd/FaltingsRRActualPositiveSectionZeroIdeal.lean",
+  "primary_source_sha256": "9fe6ed5f61dc80af16f4174b93fa51d35d458db9ffbd203fdd2e8b58a9cc1658",
+  "compiled_original_source_sha256": "4d56b23673dbd4cdf7ba5f13e6e42d69e2ca9e9f400212c210a7ccec2871340c",
+  "source_bytes": 20604,
+  "compiled_original_source_bytes": 20630,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Exact345: use existing Scheme.Modules.Hom.app_smul for additive section apps; apply existing chartSections_res and pullbackChartIso_unit_coordinate at explicit actual chart and section instead of whole-target rewrite matching. All actual sections/maps/ideals unchanged.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual349_vertical_zero_ideal_linearity",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T05:14:52.017711+00:00",
+      "finished_utc": "2026-10-23T05:15:39.625255+00:00",
+      "elapsed_seconds": 47.607,
+      "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/4d56b23673dbd4cd/FaltingsRRActualPositiveSectionZeroIdeal.lean",
+      "verified_source_sha256": "4d56b23673dbd4cdf7ba5f13e6e42d69e2ca9e9f400212c210a7ccec2871340c",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "9fe6ed5f61dc80af16f4174b93fa51d35d458db9ffbd203fdd2e8b58a9cc1658",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta07/isolated/4d56b23673dbd4cd/evidence/00-actual349_vertical_zero_ideal_linearity.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "c941b5b394a88c962c49d466a0366c443eb641ba48037affebb52aa7f62fa75b",
+      "portable_receipt_sha256": "f1bcdbbc95496fcbd05bbd43d1b17421a459e201473aa9296a8ab285a5ba1cc5",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta07/isolated/4d56b23673dbd4cd/evidence/00-actual349_vertical_zero_ideal_linearity.compiler.portable.log",
+      "raw_compiler_log_sha256": "f5f8b23acaa24c32db890bd6e5ef9ba4b2a645a62f763af0fddc7719484fc58e",
+      "portable_compiler_log_sha256": "f5f8b23acaa24c32db890bd6e5ef9ba4b2a645a62f763af0fddc7719484fc58e",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "7823da49ac31ccd317bf892586a78d5285c39488f884392ab9fd2ded142e8229",
+          "bytes": 1507024
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveSections",
+          "artifact_sha256": "a347cea155a046e23748be24c0000db658b7b9992cbda48b237a706155a3d19d",
+          "source_sha256": "10b29adfc6013c3011bea4a22c7bd447476578b855b9eeb041913bddb6a97bcf",
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "FaltingsRRActualPositiveSectionEquation",
+          "artifact_sha256": "82f40333e693e28467180bfc34f4fc159854881dac54c7d02b06134c79387d3b",
+          "source_sha256": "b9efb6a4cb96f0bb794b3a886c09101d85b9763764f950c4269fedd9e2ad1ca9",
+          "receipt_id": "actual141_positive_section_equation",
+          "binding": "ACCEPTED_EXACT_RECEIPT"
+        },
+        {
+          "module": "FaltingsRRActualPrimeSingletonSection",
+          "artifact_sha256": "aa38fab5444f8f676d0b4282d58bdcf0b488b604941f0250d871d048871026e1",
+          "source_sha256": "1cf88cf6ed354fee6c06c10735170b932f8149b3bf2b75fce1c4c596938fdcb8",
+          "receipt_id": null,
+          "binding": "ACCEPTED_EXACT_RECEIPT"
+        },
+        {
+          "module": "RequestProject.Archimedean.OriginalTensorPullbackNormalization",
+          "artifact_sha256": "870c4ba9758b58384bed4c821a4273aa3d79f5bd8991cd8bb2da2e8d6bf1d92c",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "RequestProject.Archimedean.ThetaFamily.OriginalFramedPullback",
+          "artifact_sha256": "a9c93ee2f50bb5b745acb645976e80f480fea7806e7f79486214720791a226c6",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "RequestProject.TwistGeneration.InverseLineNativeIdealIsoCore",
+          "artifact_sha256": "4084667eb37f32823a306220284876290302fbc4da8353c84ccea9672eaa4c82",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "RequestProject.Faltings.Calculus.IdealSheafAffinePullbackKernel",
+          "artifact_sha256": "72cd104651106dbacbc693c9f6b6a6b9e5ca8595d41e4751199fd605b9d213a6",
+          "source_sha256": "7aecc31a01f11ace3e6f54460692ced6c2888b1b543f40bdb70daf5f8b04de5a",
+          "receipt_id": "library262_ideal_pullback_kernel",
+          "binding": "ACCEPTED_EXACT_RECEIPT"
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeSingletonPullback_zeroIdeal",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeSingletonPullback_zeroIdeal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeRestrictionCanonicalSection_zeroIdeal",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeRestrictionCanonicalSection_zeroIdeal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta07/isolated/4d56b23673dbd4cd/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "3139f6d3920241875d655fe0445d4053dd3d8fcba218a22e14d7060350d66d04",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta07/isolated/4d56b23673dbd4cd/FaltingsRRActualPositiveSectionZeroIdeal.lean",
+    "compiled_original_source_sha256": "4d56b23673dbd4cdf7ba5f13e6e42d69e2ca9e9f400212c210a7ccec2871340c",
+    "published_source_sha256": "9fe6ed5f61dc80af16f4174b93fa51d35d458db9ffbd203fdd2e8b58a9cc1658",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta07/isolated/4d56b23673dbd4cd/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "fc82140c4bdf33fa1770091ee882e50bf14621ccaec1f6680b89d51cc8e7c8ea",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "1c81bdefd48407a5a35f6e551724569805a540c5151a2aeb85057c13fa333b45",
+      "published_code_stream_sha256": "1c81bdefd48407a5a35f6e551724569805a540c5151a2aeb85057c13fa333b45",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 9,
+        "before_comment_sha256": "7910d76543a26908edcf279ca6e6d9b68258a952835a0a87bfe1052df34d51a5",
+        "after_comment_sha256": "c887ee44217abd4c0c9475e9897105d3b857164ca221a1f143439dfbf1de4b1c",
+        "before_comment": "/-! SOURCE ONLY / UNCOMPILED. The zero ideal of the SAME positive singleton\nsection is the pullback of the SAME original prime ideal. The singleton word\nretains both of its unit factors. The proof uses the original insertion\ncoordinate, actual pullback adjunction and chart isomorphism, and existing\naffine ideal-sheaf comap formula. It does not assume the section is nonzero,\nthat the two primes differ, or any equation for its zero scheme. -/",
+        "after_comment": "/-! The zero ideal of the SAME positive singleton\nsection is the pullback of the SAME original prime ideal. The singleton word\nretains both of its unit factors. The proof uses the original insertion\ncoordinate, actual pullback adjunction and chart isomorphism, and existing\naffine ideal-sheaf comap formula. It does not assume the section is nonzero,\nthat the two primes differ, or any equation for its zero scheme. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

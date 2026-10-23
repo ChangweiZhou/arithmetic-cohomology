@@ -1,0 +1,68 @@
+BEGIN FaltingsRRActualPositiveSectionZeroIdeal.positiveZeroPresheafMonoidal
+BEGIN FaltingsRRActualPositiveSectionZeroIdeal.positiveZeroRightUnit_tmul
+BEGIN FaltingsRRActualPositiveSectionZeroIdeal.positiveZeroWordIso
+BEGIN FaltingsRRActualPositiveSectionZeroIdeal.positiveZeroWordIso_section
+BEGIN FaltingsRRActualPositiveSectionZeroIdeal.positiveZeroWord_coordinate
+BEGIN FaltingsRRActualPositiveSectionZeroIdeal.positiveZero_originalKernel
+BEGIN FaltingsRRActualPositiveSectionZeroIdeal.actualRRPrimeSingletonPullbackSection
+BEGIN FaltingsRRActualPositiveSectionZeroIdeal.positiveZero_pullbackSection_on_preimage
+BEGIN FaltingsRRActualPositiveSectionZeroIdeal.positiveZeroPullbackChartIso
+BEGIN FaltingsRRActualPositiveSectionZeroIdeal.positiveZeroPullbackFrame
+BEGIN FaltingsRRActualPositiveSectionZeroIdeal.positiveZeroPullbackFrame_coordinate
+BEGIN FaltingsRRActualPositiveSectionZeroIdeal.positiveZero_ideal_on_small_affine
+BEGIN FaltingsRRActualPositiveSectionZeroIdeal.actualRRPrimeSingletonPullback_zeroIdeal
+BEGIN FaltingsRRActualPositiveSectionZeroIdeal.actualRRPrimeRestrictionCanonicalSection_zeroIdeal
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeSingletonPullback_zeroIdeal : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) {Y : Scheme} (f : Y ⟶ C.X) [Y.IsSeparated]
+  [IsAffineHom f] (𝔘 : FiniteAffineCover Y)
+  (A :
+    LineBundleAtlas
+      ((Scheme.Modules.pullback f).obj
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf✝ C hregular hdim
+          (finitePrime (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C) (InfinitePlace K) q)))
+      𝔘),
+  Scheme.Hom.ker
+      (finiteFrameSectionZeroImmersion
+        ((Scheme.Modules.pullback f).obj
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf✝¹ C hregular hdim
+            (finitePrime (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝² C) (InfinitePlace K) q)))
+        𝔘 A (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeSingletonPullbackSection C hregular hdim q f)) =
+    (Scheme.Hom.ker (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝ C q)).comap f
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeSingletonPullback_zeroIdeal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeRestrictionCanonicalSection_zeroIdeal : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (q p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C)
+  (𝔘 : FiniteAffineCover (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeClosure✝ C p))
+  (A :
+    LineBundleAtlas
+      ((Scheme.Modules.pullback (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝ C p)).obj
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf✝ C hregular hdim
+          (finitePrime (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C) (InfinitePlace K) q)))
+      𝔘),
+  Scheme.Hom.ker
+      (finiteFrameSectionZeroImmersion
+        ((Scheme.Modules.pullback (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹ C p)).obj
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf✝¹ C hregular hdim
+            (finitePrime (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝² C) (InfinitePlace K) q)))
+        𝔘 A
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeSingletonPullbackSection C hregular hdim q
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝² C p))) =
+    (Scheme.Hom.ker (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝³ C q)).comap
+      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁴ C p)
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeRestrictionCanonicalSection_zeroIdeal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

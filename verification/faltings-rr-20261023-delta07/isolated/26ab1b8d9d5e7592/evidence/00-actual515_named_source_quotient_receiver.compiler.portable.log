@@ -1,0 +1,25 @@
+BEGIN COMPLETE QUOTIENT WITH ABSTRACT NAMED SOURCE SCHEME
+COMPLETE ABSTRACT NAMED SOURCE QUOTIENT DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.originalNamedClosedImmersionPullback_surfaceQuotientEquivStalk : {X P Q Z :
+    Scheme} →
+  (ip : P ⟶ X) →
+    (iq : Q ⟶ X) →
+      [IsClosedImmersion ip] →
+        [IsClosedImmersion iq] →
+          (h : HasPullback ip iq) →
+            (hZ : Z = pullback ip iq) →
+              (f : Z ⟶ P) →
+                f ≍ pullback.fst ip iq →
+                  (i : Z ⟶ X) →
+                    i = f ≫ ip →
+                      (z : ↥Z) →
+                        (zq : ↥Q) →
+                          zq = (pullback.snd ip iq) (hZ ▸ z) →
+                            (I J : Ideal ↑(X.presheaf.stalk (i z))) →
+                              I ≍ RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.stalkMap ip (f z))) →
+                                (e : iq zq = i z) →
+                                  J = e ▸ RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.stalkMap iq zq)) →
+                                    ↑(X.presheaf.stalk (i z)) ⧸ I ⊔ J ≃+* ↑(Z.presheaf.stalk z)
+'ArithCoh.Faltings.RiemannRochConstruction.originalNamedClosedImmersionPullback_surfaceQuotientEquivStalk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

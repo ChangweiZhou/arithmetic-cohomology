@@ -1,0 +1,140 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRVerticalCanonicalCorrection",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta07/isolated/0df212c19165fb85/FaltingsRRVerticalCanonicalCorrection.lean",
+  "primary_source_sha256": "ae30407dc3cc678fdbb73721e392216834e7416a37c4a730a458b08635219075",
+  "compiled_original_source_sha256": "0df212c19165fb8580e93b81d4cad706f75559e649df6703d22b7abe2dddefbe",
+  "source_bytes": 7580,
+  "compiled_original_source_bytes": 7642,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Exact316 declaration boundary split: card product has measured in-proof stages; continuation explicitly normalizes existing native degree/Euler identity and applies original canonical Euler theorem. No new hypotheses or numerical identities supplied.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual319_vertical_canonical_correction_continuation",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T04:30:10.731237+00:00",
+      "finished_utc": "2026-10-23T04:30:52.076285+00:00",
+      "elapsed_seconds": 41.345,
+      "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/0df212c19165fb85/FaltingsRRVerticalCanonicalCorrection.lean",
+      "verified_source_sha256": "0df212c19165fb8580e93b81d4cad706f75559e649df6703d22b7abe2dddefbe",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "ae30407dc3cc678fdbb73721e392216834e7416a37c4a730a458b08635219075",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta07/isolated/0df212c19165fb85/evidence/00-actual319_vertical_canonical_correction_continuation.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "63d3029abce03b4ee36956c80ec4eb29cf89aee4618d4092f80b0bc15064d5d1",
+      "portable_receipt_sha256": "4339f0b7dd5f000a90486e5569334222a27a8f15717916f63e76d4327baf14be",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta07/isolated/0df212c19165fb85/evidence/00-actual319_vertical_canonical_correction_continuation.compiler.portable.log",
+      "raw_compiler_log_sha256": "ff5aee21db8ab6ee3795b3849189267504fca382dcaca01c0fa14336d61a6471",
+      "portable_compiler_log_sha256": "ff5aee21db8ab6ee3795b3849189267504fca382dcaca01c0fa14336d61a6471",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "5cebe9ff606d556537d91b3903be0005be0bb557b9bb3d0fac814255b330c0de",
+          "bytes": 1113304
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRVerticalCanonicalCardProduct",
+          "artifact_sha256": "0bbe1dc202de18518b128eaadf704c2e570e8cf2c88517bb6231e34bc7575e48",
+          "source_sha256": "75917a25e5428772d50292868d07e7380aea806cb497e89e9430a894e58aa467",
+          "receipt_id": "actual318_vertical_canonical_card_product",
+          "binding": "BIND_SUCCESSFUL_EARLIER_SPLIT_JOB_RECEIPT"
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalCartier_logEuler_neg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalCartier_logEuler_neg' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalRestriction_euler",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalRestriction_euler' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalRestriction_geometricDegree",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalRestriction_geometricDegree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta07/isolated/0df212c19165fb85/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "c32f2d602713a9c5c0a13a256d4ca04436cbb7368fe4ee1dcb53e572e24207a3",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta07/isolated/0df212c19165fb85/FaltingsRRVerticalCanonicalCorrection.lean",
+    "compiled_original_source_sha256": "0df212c19165fb8580e93b81d4cad706f75559e649df6703d22b7abe2dddefbe",
+    "published_source_sha256": "ae30407dc3cc678fdbb73721e392216834e7416a37c4a730a458b08635219075",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta07/isolated/0df212c19165fb85/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "13acb11285f0b0575683362ae0ce1c84d49590a519f3a4f664cb85ab45c09841",
+    "obsolete_status_passages_removed": 2,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "c42a03e71f352f80d149296d06b40f648c0c661b2ac9cf560536ad3b07b56fec",
+      "published_code_stream_sha256": "c42a03e71f352f80d149296d06b40f648c0c661b2ac9cf560536ad3b07b56fec",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 125,
+        "before_comment_sha256": "3e253b34abaa7f58cf6e4f5993112cc050366203321b18725cbf6f1ba2cd6501",
+        "after_comment_sha256": "e23b4d22254b611cec42d4d656afa74bf09be86f11cdbf5b5be15996354ac3b1",
+        "before_comment": "/- Named full-type and transitive axiom audits. Source-only until kernel acceptance. -/",
+        "after_comment": "/- Named full-type and transitive axiom audits.  -/"
+      },
+      {
+        "original_line": 3,
+        "before_comment_sha256": "6fd1fbf85f2c745336f74909f833effa04277954d77bfbf6b8e63ffaf110d859",
+        "after_comment_sha256": "c01d0538dc8356da9edf2d898a38de285fe6f2f02e11ca4a0c2d5d11e7663d89",
+        "before_comment": "/- SOURCE ONLY / UNCOMPILED. The actual native canonical correction follows\nfrom the TWO original Cartier six-term identities, the actual ambient S3B\nnaturality square, ordinary O_K-dual image-index equality, and full H1 torsion\ncardinality. Neither a supported-duality premise nor a canonical-degree value\nis supplied. The final degree is the independently defined finite-zero-scheme\ngeometric degree, read back through the existing native curve Euler theorem. -/",
+        "after_comment": "/- The actual native canonical correction follows\nfrom the TWO original Cartier six-term identities, the actual ambient S3B\nnaturality square, ordinary O_K-dual image-index equality, and full H1 torsion\ncardinality. Neither a supported-duality premise nor a canonical-degree value\nis supplied. The final degree is the independently defined finite-zero-scheme\ngeometric degree, read back through the existing native curve Euler theorem. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

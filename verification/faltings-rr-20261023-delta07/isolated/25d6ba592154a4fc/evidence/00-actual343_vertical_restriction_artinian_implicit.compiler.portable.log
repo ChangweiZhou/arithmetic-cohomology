@@ -1,0 +1,28 @@
+ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionFiniteRingLocalizationEquiv : (R : Type u_1) →
+  [inst : CommRing R] → [Finite R] → R ≃+* ((p : PrimeSpectrum R) → Localization.AtPrime p.asIdeal)
+'ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionFiniteRingLocalizationEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionFiniteRingLocalization_finite : ∀ (R : Type u_1)
+  [inst : CommRing R] [Finite R] (p : PrimeSpectrum R), Finite (Localization.AtPrime p.asIdeal)
+'ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionFiniteRingLocalization_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionFiniteRing_card : ∀ (R : Type u_1) [inst : CommRing R]
+  [inst_1 : Finite R],
+  Nat.card R =
+    ∏ p,
+      Nat.card (IsLocalRing.ResidueField (Localization.AtPrime p.asIdeal)) ^
+        (Module.length (Localization.AtPrime p.asIdeal) (Localization.AtPrime p.asIdeal)).toNat
+'ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionFiniteRing_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionFiniteRing_log_card : ∀ (R : Type u_1) [inst : CommRing R]
+  [inst_1 : Finite R],
+  Real.log ↑(Nat.card R) =
+    ∑ p,
+      ↑(Module.length (Localization.AtPrime p.asIdeal) (Localization.AtPrime p.asIdeal)).toNat *
+        Real.log ↑(Nat.card (IsLocalRing.ResidueField (Localization.AtPrime p.asIdeal)))
+'ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionFiniteRing_log_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

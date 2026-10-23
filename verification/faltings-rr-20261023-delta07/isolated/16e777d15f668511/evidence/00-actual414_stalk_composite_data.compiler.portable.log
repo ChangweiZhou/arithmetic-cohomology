@@ -1,0 +1,71 @@
+BEGIN actualRRPrimeMeeting_secondIdeal_compositeData
+COMPOSITE SCHEME X bound hash=12550347
+COMPOSITE SCHEME P bound hash=2348648652
+COMPOSITE SCHEME Q bound hash=3548401775
+COMPOSITE SCHEME Z bound hash=274662115
+COMPOSITE ARGUMENT BEGIN f
+COMPOSITE ARGUMENT ELABORATED f termHash=4118291546 typeHash=3476186933 typeHead=(some Quiver.Hom)
+COMPOSITE ARGUMENT APPLIED f appHash=2261821884 typeHash=3061058998 typeHead=none
+COMPOSITE ARGUMENT BEGIN ip
+COMPOSITE ARGUMENT ELABORATED ip termHash=338084478 typeHash=2797968523 typeHead=(some Quiver.Hom)
+COMPOSITE ARGUMENT APPLIED ip appHash=1459393829 typeHash=3495468586 typeHead=none
+COMPOSITE ARGUMENT BEGIN iq
+COMPOSITE ARGUMENT ELABORATED iq termHash=2410074397 typeHash=2344507264 typeHead=(some Quiver.Hom)
+COMPOSITE ARGUMENT APPLIED iq appHash=3856842351 typeHash=2302799267 typeHead=none
+COMPOSITE ARGUMENT BEGIN z
+COMPOSITE ARGUMENT ELABORATED z termHash=139971079 typeHash=1010049350 typeHead=(some TopCat.carrier)
+COMPOSITE ARGUMENT APPLIED z appHash=3149510099 typeHash=3757088271 typeHead=none
+COMPOSITE ARGUMENT BEGIN zq
+COMPOSITE ARGUMENT ELABORATED zq termHash=225293524 typeHash=2415855407 typeHead=(some TopCat.carrier)
+COMPOSITE ARGUMENT APPLIED zq appHash=2773470393 typeHash=4251365554 typeHead=none
+COMPOSITE DATA-ONLY EXACT PARTIAL APPLICATION RETURNED
+actualRRPrimeMeeting_secondIdeal_compositeData SYNCHRONOUS DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_secondIdeal_compositeData : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  (p q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C)
+  (z : ↥(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting✝ C p q))
+  (e :
+    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝ C q)
+        ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹ C p)
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝² C q))
+          z) =
+      (pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝³ C p)
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁴ C q) ≫
+          ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁵ C p)
+        z)
+  (e' :
+    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁶ C q)
+        ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁷ C p)
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁸ C q))
+          z) =
+      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁹ C p)
+        ((pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁰ C p)
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹¹ C q))
+          z))
+  (J :
+    Ideal
+      ↑(C.X.presheaf.stalk
+          ((pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹² C p)
+                (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹³ C q) ≫
+              ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁴ C p)
+            z))),
+  J =
+      e ▸
+        RingHom.ker
+          (CommRingCat.Hom.hom
+            (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁵ C q)
+              ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁶ C p)
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁷ C q))
+                z))) →
+    (have this := J;
+      this) =
+      e' ▸
+        RingHom.ker
+          (CommRingCat.Hom.hom
+            (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁸ C q)
+              ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹⁹ C p)
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝²⁰ C q))
+                z)))
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_secondIdeal_compositeData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

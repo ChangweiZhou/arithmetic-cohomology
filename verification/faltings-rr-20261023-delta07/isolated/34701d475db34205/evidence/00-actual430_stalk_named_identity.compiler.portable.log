@@ -1,0 +1,32 @@
+BEGIN actualRRPrimeMeeting_secondIdeal_namedIdentity
+actualRRPrimeMeeting_secondIdeal_namedIdentity SYNCHRONOUS DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_secondIdeal_namedIdentity : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  (p q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C)
+  (z : ↥(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting✝ C p q))
+  (zq : ↥(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeClosure✝ C q))
+  (e :
+    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝ C q) zq =
+      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeetingImmersion✝ C p q) z)
+  (e' :
+    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹ C q) zq =
+      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝² C p)
+        ((pullback.fst (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝³ C p)
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁴ C q))
+          z))
+  (J :
+    Ideal ↑(C.X.presheaf.stalk ((ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeetingImmersion✝¹ C p q) z))),
+  J =
+      e ▸
+        RingHom.ker
+          (CommRingCat.Hom.hom
+            (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁵ C q) zq)) →
+    (have this := ⋯ ▸ J;
+      this) =
+      e' ▸
+        RingHom.ker
+          (CommRingCat.Hom.hom
+            (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁶ C q) zq))
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_secondIdeal_namedIdentity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

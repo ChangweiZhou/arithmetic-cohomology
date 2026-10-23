@@ -1,0 +1,78 @@
+{
+  "order": 78,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.CommonCechH0Naturality",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/CommonCechH0Naturality.lean",
+  "source_sha256": "b587751debf95bc0e7811d5d162bec5ff232e60e2d01cff213cc1175662ea3cf",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonCechH0Naturality.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.CommonCechSourceMap",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonCechSourceMap.olean",
+      "sha256": "1afabc81e9ef45a00ba95cd5b5d3c20e8f4f7b5b0eb875c94da98a1dd9f9ea79",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 46,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library506_vertical_trace046/receipt.json",
+      "binding_receipt_sha256": "c30942303768f7088ea600202fc897e70c922fc4db0df4403c254b9ae3873df8",
+      "binding_source_sha256": "e03629c5a2a89b932645cc7b39860ae072ad694d8ff97fbc0d893be565e9e4bf"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ModuleCohomologyNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ModuleCohomologyNaturality.olean",
+      "sha256": "0ac6c7c072a1d3280d729f318bc55502c7b3f8d9f329bd389d5a90b03d0e1f3f",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 77,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library538_vertical_cohomology077/receipt.json",
+      "binding_receipt_sha256": "7f32fe69391265edee2e8b9ee233c28bc98b88f40576cd07ba6fed904105f212",
+      "binding_source_sha256": "947d05e2cb931d4fc3d560db67043504eb81ce6e571a9bdb30c37ec8151c100e"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "RequestProject.SerreLambda.CommonCechSourceMap",
+    "RequestProject.ClosedImmersion.ModuleCohomologyNaturality"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/CommonCechH0Naturality.lean",
+    "sha256": "b587751debf95bc0e7811d5d162bec5ff232e60e2d01cff213cc1175662ea3cf",
+    "bytes": 6067
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonCechH0Naturality.olean",
+    "RequestProject/SerreLambda/CommonCechH0Naturality.lean"
+  ],
+  "started_utc": "2026-10-23T03:12:47.867235+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 20.719,
+  "finished_utc": "2026-10-23T03:13:08.586826+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonCechH0Naturality.olean",
+      "sha256": "68f03fceba9f086ce3afc320c056797e71933c1d29acba888f9d36a65f526286",
+      "bytes": 403640
+    }
+  ]
+}
