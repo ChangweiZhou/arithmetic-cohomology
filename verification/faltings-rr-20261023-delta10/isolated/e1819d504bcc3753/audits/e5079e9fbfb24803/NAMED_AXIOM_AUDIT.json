@@ -1,0 +1,79 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta10/isolated/e1819d504bcc3753/audits/e5079e9fbfb24803/FaltingsRRHorizontalCompatibleArithmeticRowAudit.lean",
+  "verified_source_sha256": "e5079e9fbfb24803b99335c5b73041c5deadfe1e4ecf5f206d48b55d55c5abb8",
+  "published_source_sha256": "e5079e9fbfb24803b99335c5b73041c5deadfe1e4ecf5f206d48b55d55c5abb8",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual742_horizontal_arithmetic_row_remaining_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "e5079e9fbfb24803b99335c5b73041c5deadfe1e4ecf5f206d48b55d55c5abb8",
+      "compiled_log_sha256": "bacf748a3f287a209096a7979dd6f5583ed0e86841a7888965ba2ac56101c4f7",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_projection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_projection: [propext,\n Quot.sound,\n Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual742_horizontal_arithmetic_row_remaining_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "e5079e9fbfb24803b99335c5b73041c5deadfe1e4ecf5f206d48b55d55c5abb8",
+      "compiled_log_sha256": "bacf748a3f287a209096a7979dd6f5583ed0e86841a7888965ba2ac56101c4f7",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_connecting",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_connecting: [propext,\n Quot.sound,\n Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual742_horizontal_arithmetic_row_remaining_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "e5079e9fbfb24803b99335c5b73041c5deadfe1e4ecf5f206d48b55d55c5abb8",
+      "compiled_log_sha256": "bacf748a3f287a209096a7979dd6f5583ed0e86841a7888965ba2ac56101c4f7",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_inclusion1",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_inclusion1: [propext,\n Quot.sound,\n Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "e1819d504bcc3753ef19d1764517fcf31b607769f0ee21f78a2c7557195b694d",
+    "primary_module": "FaltingsRRActualCompatibleArithmeticRow",
+    "imported_primary_artifact_sha256": "b687fc6745b11c5c610693ae568024d23d06cffe996b314fec18f44e58019a30"
+  },
+  "separate_audits_attached_to_this_primary": [],
+  "required_target_audit_verification": {
+    "required_declarations": [
+      "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_projection",
+      "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_connecting",
+      "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_inclusion1"
+    ],
+    "all_required_named_axiom_results_present": true,
+    "ordinary_kernel_checking_guard_present": true,
+    "synchronous_elaboration_required": true,
+    "full_type_command_present": true,
+    "explicit_and_universe_printing_enabled": false,
+    "fatal_transitive_standard_only_guard_present": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_named_result_count": 3,
+    "claim_limit": "The exact audit source and terminal log are included. Named-target full-type commands and fatal transitive standard-only guards were present in the accepted audit execution. This is not a blanket audit claim for every declaration."
+  }
+}

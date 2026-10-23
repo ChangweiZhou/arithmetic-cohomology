@@ -1,0 +1,95 @@
+{
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "source_local_resource_overrides": [],
+  "no_compiler_run": true,
+  "predecessor_source": "<temporary-check>/faltings-horizontal-arithmetic-row-noncomputable09-uncompiled-20261023/source/FaltingsRRActualCompatibleArithmeticRow.lean",
+  "predecessor_source_sha256": "5c5485ddb73df37db0adfa6011fc9ff57fed6c20068af1920af4c256d86ca0c6",
+  "private_owner_scan": "No explicit private declarations or literal private-owner references in predecessor. Local canonical instances are repeated only as unchanged lexical setup in the continuation.",
+  "reason": "Whole-declaration split only after726. Five original explicit-noncomputable map definitions move byte-preserved to a unique owner; four original theorem statements and bodies remain byte-preserved under the original row owner. No new mathematics, premise, safe export, or resource change.",
+  "module": "FaltingsRRActualCompatibleArithmeticRowMaps",
+  "status": "ACCEPTED_SOURCE",
+  "source": "<temporary-check>/faltings-horizontal-arithmetic-row-map-split10-uncompiled-20261023/source/FaltingsRRActualCompatibleArithmeticRowMaps.lean",
+  "source_sha256": "ebd03c1f62dba392069fd180686d71997248d931365c13990dd4b654f2bb9846",
+  "source_root": "<temporary-check>/faltings-horizontal-arithmetic-row-map-split10-uncompiled-20261023/source",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleArithmeticRowMaps.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualSmartTruncationConnecting",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualSmartTruncationConnecting.olean",
+      "sha256": "6bab8e2af648bb8c1734cf6e9d56afccddd4cb4ce966775aa5d204b13f4c831f",
+      "source": "<temporary-check>/faltings-horizontal-smart-connecting-overbase06-uncompiled-20261023/source/FaltingsRRActualSmartTruncationConnecting.lean",
+      "source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual711_horizontal_smart_connecting_overbase/receipt.json",
+      "receipt_sha256": "9496d4a42b11fa3737dd75a909c81ac37ea3cc993f217936ba20e8b5bacfca29"
+    },
+    {
+      "module": "FaltingsOriginalImageGenericRows",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalImageGenericRows.olean",
+      "sha256": "740512bebe1c762411e5f2e71d687b21f12f4baef486c3427ded678f72bccf63",
+      "source": "<checked-workspace>/rr-actual-construction01/image-density01/source/FaltingsOriginalImageGenericRows.lean",
+      "source_sha256": "ef86f2c557c71d31dbaa200b8ebb0a7c023337fe87f3c580e068e04c13798fa5",
+      "receipt": "<checked-workspace>/rr-actual-construction01/image-density01/logs/original_generic02/receipt.json",
+      "receipt_sha256": "7472ca383f2dda37fea993b61de7878536cd729934da2a079ff79e4b8fdc35b4",
+      "status": "EXISTING_ACCEPTED_HISTORICAL_ROOT_EXACT_SOURCE_ARTIFACT_RECEIPT_VERIFIED"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionMaps",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionMaps.olean",
+      "sha256": "1fdac4c1473664eb38873cf99e8f269ee3622242f94ceee5870868b18bdb8164",
+      "source": "<temporary-check>/faltings-horizontal-curve-quotient-data01-uncompiled-20261023/source/RequestProject/DRR/Divisor/CurveInsertionMaps.lean",
+      "source_sha256": "1311bd8f5f0ba77001d7562f2f4f577ad58e7fca0b219138c8485bc7ab9d94df",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual697_horizontal_curve_insertion_maps/receipt.json",
+      "receipt_sha256": "068ad2fb82bd967db50c65b7fa4692cb43150e5f46e5dbf1d7ed90d910a46475"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Left",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH1Left",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Middle",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH1Middle",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Quotient"
+  ],
+  "audit_source": "<temporary-check>/faltings-horizontal-arithmetic-row-map-split10-uncompiled-20261023/source/FaltingsRRActualCompatibleArithmeticRowMapsAudit.lean",
+  "required_audit_source": "<temporary-check>/faltings-horizontal-arithmetic-row-map-split10-uncompiled-20261023/source/FaltingsRRActualCompatibleArithmeticRowMapsAudit.lean",
+  "audit_source_sha256": "1fb82babc4f46578ef178741ea687173f92709d3767209ae2aa50b927c27b01b",
+  "execution_gate": "SOLE_COMPILER_PRIMARY_THEN_REQUIRED_AUDIT",
+  "direct_source_imports_verified": [
+    "FaltingsRRActualSmartTruncationConnecting",
+    "FaltingsOriginalImageGenericRows",
+    "RequestProject.DRR.Divisor.CurveInsertionMaps"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleArithmeticRowMaps.olean",
+    "FaltingsRRActualCompatibleArithmeticRowMaps.lean"
+  ],
+  "started_utc": "2026-10-23T20:20:57.795575+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3138364,
+  "elapsed_seconds": 59.389,
+  "finished_utc": "2026-10-23T20:21:57.185257+00:00",
+  "log_sha256": "b704e8f665877dab938d1fa72a881ca2e1b85fb1cbe7510848d7b7185313be85",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleArithmeticRowMaps.olean",
+      "sha256": "1194edab79da61a48108fb740ae99985b6757fd36908143df54f245ebf24f279",
+      "bytes": 490168
+    }
+  ]
+}
