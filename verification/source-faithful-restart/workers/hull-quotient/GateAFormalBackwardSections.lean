@@ -11,19 +11,6 @@ set_option maxErrors 1
 open CategoryTheory Opposite AlgebraicGeometry FormalSpectrum
 universe u
 namespace Iut.SourceFaithful.GateAFormalBackwardSections
-/-- Cancellation of the exact coordinate composite, over plain functions.
-No structured-ring instance comparison is needed when specializing this identity. -/
-theorem function_coordinates {A B C D E L : Type u}
-    (e : B → L) (x : B → C) (xi : C → B) (v : E → C)
-    (y : D → E) (l : C → L) (f : A → D) (aY : A → E)
-    (F : A → B) (G : A → L)
-    (he : ∀ b, e b = l (x b))
-    (hF : ∀ a, F a = xi (v (y (f a))))
-    (hG : ∀ a, G a = l (v (aY a)))
-    (hx : ∀ c, x (xi c) = c)
-    (a : A) (hy : y (f a) = aY a) : e (F a) = G a := by
-  rw [he, hF, hx, hy, hG]
-
 variable (R : Type u) [CommRing R] (I : Ideal R) (q : R) (hI : I.FG)
 
 /-- The literal contravariant ring map of the original backward chart composite. -/
@@ -75,38 +62,37 @@ theorem chartEquiv_raw_eq :
       (AdicCompletion.congrIdeal (annulusChart_locIdeal_eq R I q)).trans
         (overlapEquiv R I q hI) := rfl
 
-set_option linter.defProp false in
-/-- Exact y-completion structural identity with its literal inferred proposition. -/
-@[irreducible] def yCompletion_function_eq :=
-  funext (GateACompletionTransport.awayCompletionHom_congr
-    (annulusIdealOfDefinition R I q) (overlapY R I q)
-    (annulusChartY_locIdeal_eq R I q))
+/-- Unfolding of the literal backward completion composite at one element.
+Only generic rewriting lemmas are used, so the kernel never has to unfold the
+concrete completed rings or their ring equivalences. -/
+theorem backwardCompletionMap_apply (a : annulusAlgebra R I q) :
+    backwardCompletionMap R I q hI a =
+      (AdicCompletion.congrIdeal (annulusChart_locIdeal_eq R I q)).symm
+        ((annulusOverlapInversion R I q hI).symm
+          (AdicCompletion.congrIdeal (annulusChartY_locIdeal_eq R I q)
+            (awayCompletionHom (annulusIdealOfDefinition R I q) (overlapY R I q) a))) := by
+  rw [backwardCompletionMap, RingHom.comp_apply, RingHom.comp_apply, RingHom.comp_apply]
+  rw [RingEquiv.toRingHom_eq_coe, RingEquiv.toRingHom_eq_coe, RingEquiv.toRingHom_eq_coe,
+    RingHom.coe_coe, RingHom.coe_coe, RingHom.coe_coe]
 
-set_option linter.defProp false in
-/-- The exact original backward-coordinate proposition, inferred from the
-plain-function computation to avoid repeated nested completion-type synthesis. -/
-@[irreducible] def backwardCompletion_coordinates (a : annulusAlgebra R I q) :=
-  function_coordinates
-    (annulusOverlapChartRingEquiv R I q hI)
-    (AdicCompletion.congrIdeal (annulusChart_locIdeal_eq R I q))
-    (AdicCompletion.congrIdeal (annulusChart_locIdeal_eq R I q)).symm
-    (annulusOverlapInversion R I q hI).symm
-    (AdicCompletion.congrIdeal (annulusChartY_locIdeal_eq R I q))
-    (overlapEquiv R I q hI)
-    (awayCompletionHom (annulusIdealOfDefinition R I q) (overlapY R I q))
-    (algebraMap (annulusAlgebra R I q) (annulusOverlapY R I q))
-    (backwardCompletionMap R I q hI)
-    (GateANodePolynomialBackward.backwardMap R I q hI)
-    (fun b => congrArg
-      (fun e : awayCompletion (annulusIdealOfDefinition R I q) (overlapX R I q) ≃+*
-          RestrictedLaurentSeries R I => e b)
-      (chartEquiv_raw_eq R I q hI))
-    (fun _ => rfl) (fun _ => rfl)
-    (fun c => (AdicCompletion.congrIdeal
-      (annulusChart_locIdeal_eq R I q)).apply_symm_apply c) a
-    (congrFun (yCompletion_function_eq R I q) a)
+/-- Unfolding of the original polynomial-edge backward map at one element. -/
+theorem backwardMap_apply (a : annulusAlgebra R I q) :
+    GateANodePolynomialBackward.backwardMap R I q hI a =
+      overlapEquiv R I q hI ((annulusOverlapInversion R I q hI).symm
+        (algebraMap (annulusAlgebra R I q) (annulusOverlapY R I q) a)) := by
+  rw [GateANodePolynomialBackward.backwardMap, RingHom.comp_apply, RingHom.comp_apply]
+  rw [RingEquiv.toRingHom_eq_coe, RingEquiv.toRingHom_eq_coe,
+    RingHom.coe_coe, RingHom.coe_coe]
 
-#check @backwardCompletion_coordinates
+/-- The exact original backward-coordinate proposition: the original chart
+equivalence carries the literal backward completion composite to the backward
+Laurent map of the polynomial edge. -/
+theorem backwardCompletion_coordinates (a : annulusAlgebra R I q) :
+    annulusOverlapChartRingEquiv R I q hI (backwardCompletionMap R I q hI a) =
+      GateANodePolynomialBackward.backwardMap R I q hI a := by
+  rw [backwardCompletionMap_apply, backwardMap_apply, chartEquiv_raw_eq,
+    RingEquiv.trans_apply, RingEquiv.apply_symm_apply,
+    GateACompletionTransport.awayCompletionHom_congr]
 
 section Sections
 variable [IsNoetherianRing R]
@@ -116,6 +102,16 @@ local instance : IsAdicRing (awayCompletionIdeal (annulusIdealOfDefinition R I q
     (overlapX R I q)) :=
   isAdicRing_awayCompletionIdeal _ _
     (annulusIdealOfDefinition_fg _ _ _ (IsNoetherian.noetherian I))
+
+/-- Generic: a morphism of formal spectra whose global-sections map is `φ`
+pulls back the global section of `a` to the global section of `φ a`. -/
+theorem sections_pullback {A S : Type u} [CommRing A] [CommRing S] (J : Ideal A) (K : Ideal S)
+    [TopologicalSpace A] [IsAdicRing J] [TopologicalSpace S] [IsAdicRing K]
+    (f : locallyRingedSpaceObj K ⟶ locallyRingedSpaceObj J) (φ : A →+* S)
+    (hf : globalSectionsMap J K f = φ) (a : A) :
+    (f.c.app (op (⊤ : TopologicalSpace.Opens (FormalSpectrum J)))).hom
+        ((globalSectionsEquiv J).symm a) = (globalSectionsEquiv K).symm (φ a) := by
+  rw [← hf, globalSectionsMap_apply, RingEquiv.symm_apply_apply]
 
 /-- Taking global sections recovers the original backward completion ring map. -/
 theorem globalSectionsMap_backward :
@@ -134,12 +130,13 @@ theorem global_pullback (a : annulusAlgebra R I q) :
       (overlapX R I q))).symm
       ((annulusOverlapChartRingEquiv R I q hI).symm
         (GateANodePolynomialBackward.backwardMap R I q hI a)) := by
-  have hs := (globalSectionsEquiv
-    (awayCompletionIdeal (annulusIdealOfDefinition R I q) (overlapX R I q))).eq_symm_apply.mpr
-      (RingHom.congr_fun (globalSectionsMap_backward R I q hI) a)
+  have h := sections_pullback (annulusIdealOfDefinition R I q)
+    (awayCompletionIdeal (annulusIdealOfDefinition R I q) (overlapX R I q))
+    ((annulusChartTransitionInvSpf R I q hI).hom ≫ annulusOverlapChartY R I q)
+    (backwardCompletionMap R I q hI) (globalSectionsMap_backward R I q hI) a
   have hc := (annulusOverlapChartRingEquiv R I q hI).eq_symm_apply.mpr
     (backwardCompletion_coordinates R I q hI a)
-  exact hs.trans (congrArg (globalSectionsEquiv
+  exact h.trans (congrArg (globalSectionsEquiv
     (awayCompletionIdeal (annulusIdealOfDefinition R I q) (overlapX R I q))).symm hc)
 
 end Sections

@@ -1,0 +1,24 @@
+CURRENT REVIEW QUALIFICATION — applies to the imported Aristotle checkpoints
+
+Gate A remains OPEN. The latest imported source snapshot is completed Aristotle task
+14ff5787-de7a-422f-a637-743f5b640536; task b29e53ea-cd1c-4ead-b1d1-120db5b5ebd3 is still running
+and received the corrections directly. Its unfinished work is not part of this checkpoint.
+
+Historical status notes and source docstrings must be read with these qualifications:
+1. PiY is the original graph kernel. A nontrivial component shift belongs to the larger
+   PiX graph quotient; the proposed comparison must distinguish that action and its restriction.
+2. The deck/shift/mu_N commutator is not the second tau-preserving action of EtTh Lemma 1.2.
+   The J_N/doubled scalar extensions and source-marked pair of actions remain to be handled.
+3. Existing tempered-to-Andre and fibre-functor interfaces should be reused. A concrete marked
+   cover-category adapter remains open; a general algebraization claim is not established here.
+4. The specialized tower uses qrootOf. Transport to the closing theorem's arbitrary specified
+   z, with original marked paths/evaluations, is not supplied by profile reparameterization alone.
+   The maps called actualLevelTwoEllBaseChange/toSourceSpace are morphisms, not proved
+   cartesian source-identification isomorphisms.
+
+The generic component proofs are retained unchanged; these review issues do not assert a Lean
+contradiction or a gap in IUT. No JointNativeAt witness or closed Gate A is claimed.
+Independent local kernel check: GateASourceConstants.lean passed against the pinned local
+Mathlib, with no output. Remaining imported checks are Aristotle-reported; the full imported
+closure has not been independently rebuilt locally. The full default build was not rerun.
+Detailed review: verification/aristotle-gate-a-focus-20261023/review/SOURCE_REVIEW.txt.

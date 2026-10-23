@@ -1,0 +1,47 @@
+Please apply this source review to the RUNNING Gate A work. Preserve current results and do not repeat fixes already made. This corrects the comparison target, not the Gate A closure contract. Continue in this same project toward JointNativeAt.
+
+Priority corrections:
+- A component-index shift is in the graph quotient of PiX, not the original PiY graph kernel. Construct/identify the correct larger action or only the necessary marked H action; distinguish restrictions, constants semilinearity and maps over Y. Do not assert the prior PiY-generated-by-shift comparison.
+- The deck/shift commutator belongs to the geometric theta-group construction. It is NOT the second tau_N-preserving action of EtTh Lemma 1.2, nor the difference of that action from Proposition 1.1. Restore this distinction and the J_N/doubled scalar extensions in the source-marked construction.
+- Reuse the existing comparison/fibre-functor interfaces listed below. The missing concrete cover-object adapter is not automatically supplied by a group equivalence, but rebuilding the whole abstract equivalence is not justified. Do not invoke general algebraization on an infinite/nonproper chain without hypotheses.
+- Preserve the arbitrary original root z. Either specialize the generic p construction directly to that root or prove a geometric transport preserving all marked paths and evaluations. Profile-region reparameterization alone is insufficient.
+
+The cited Iut/Anabelian/TemperedAndre.lean and Iut/Cor312/ThetaData/AndreLocal.lean exist in our consolidated local source. If your environment lacks a cited module, identify that source-sync problem explicitly; do not invent its theorem or rebuild the full theory without checking the pinned dependency APIs. The dependency's temperedPi1 is already FibreAut(tempFibre). The source-cover and original marking remain to be identified.
+
+Do not request confidential information or treat review-export housekeeping as a prerequisite. The user has authorized us to integrate and publish available results locally; continue your mathematics while that happens. Your current work must retain no-sorry/no-unjustified-axiom/no-target-field restrictions and exact original data. Correct status claims, then prioritize the source-marked cover-category adapter and actual pair of actions. Full review follows:
+
+GATE A ARISTOTLE SOURCE REVIEW
+Snapshot: task 14ff5787-de7a-422f-a637-743f5b640536, retrieved actions archive plus preceding level-system snapshot.
+
+VERDICT
+The explicit root-algebra, level-map and geometric deck/shift constructions are relevant supporting work. They are not evidence that the original source identification or the second theta-trivialization action has been completed. The next comparison target needs correction. No contradiction in IUT is established by these findings. No accepted main-project Lean source has been overwritten or merged in this review.
+
+1. HIGH PRIORITY: CORRECT THE GROUP IN THE PROPOSED COMPARISON
+GATE_A_OBLIGATIONS_STATUS_20261023b.md:63-68 proposes an action of PiY whose geometric part is generated in part by cuspGlobalShift. But ActualThetaKummerSourceTypes.lean:151 defines PiY as the kernel of the graph character. GateAGluedShift.lean:141-146 explicitly shows the shift moving component i to i+1. In EtTh.txt:470-484 the graph translation Z=Gal(Y/X) is the quotient of PiX by PiY. With the intended canonical graph marking, the nontrivial component shift belongs to the larger PiX action, not to the graph-kernel action over Y. This is a defect in the proposed next theorem, not a Lean contradiction in the already proved commutator formula.
+Correction: construct the appropriately semilinear PiX/source quotient action, record its graph character and constants action, then restrict to PiY and the marked doubled subgroup H. Keep base movement distinct from an action over Y or over O_KN.
+
+2. HIGH PRIORITY: DO NOT CONFUSE THETA-GROUP GENERATORS WITH THE TWO SOURCE ACTIONS
+GateAFullAction.lean:158-171 proves commutation and a deck/shift/mu_N commutator. This is useful geometry of lifts, but does not construct the second action preserving the compatible theta trivializations tau_N. EtTh.txt:966-979 explicitly defines the required difference between the Proposition 1.1 action and the Lemma 1.2 tau-preserving action, on the doubled line spaces. The reviewed action files do not construct that pair on the same marked line or produce CompatibleCoverEtaSystem.
+Moreover, the source Proposition 1.1 action lives after the J_N extension (EtTh.txt:638,730-736), and the doubled version uses its corresponding extension. GateASourceConstants defines K_N=K(mu_N,q_N), not that extra extension. GateAFullAction.cuspDeckMap_shift still takes hu:u^N=-1 as input. A claim that the full action exists over the constructed K_N cannot be inferred from that conditional formula. Supply the required source scalar extensions or prove a valid descent/alternative, then type/apply Lemma 1.2 on the same source line and tau system. Reuse the existing quadratic-divisor/line components; do not substitute the cusp section s1 for the vertical tau section.
+
+3. MEDIUM PRIORITY: REUSE THE EXISTING TEMPERED/FIBRE-FUNCTOR INFRASTRUCTURE
+The report's survey emphasizes tempToEtale and the arithmetic projection. The accepted repository also contains Iut/Anabelian/TemperedAndre.lean:80 (Orbicurve.temperedEquivAndre), Iut/Cor312/ThetaData/AndreLocal.lean:56 (pivBadEquivAndre), and the dependency defines temperedPi1 as FibreAut(tempFibre) at Tempered/Category.lean:287-303; Andre/Defs.lean:129 defines the corresponding semistable fibre automorphism group. Base-change and functoriality interfaces are present too.
+These do NOT identify the newly constructed formal covers automatically, and their analytic-source scope must still be respected. They do show that rebuilding the entire abstract tempered-to-Andre comparison is not the demonstrated missing task. First exhibit the actual punctured generic-fibre/root cover as an object or compatible system in the existing cover category, with basepoint/marking and automorphism compatibility, then use fibre-functor evaluation/naturality. Do not simply assert general Grothendieck existence for the infinite/nonproper chain; state and prove applicable hypotheses, or use a valid explicit/generic-fibre construction.
+
+4. MEDIUM PRIORITY: RETAIN THE ARBITRARY ORIGINAL ROOT AND THE STRENGTH OF THE SOURCE COMPARISON
+GateASourceConstTower.lean:254 specializes to ActualNativeTateBase.parameter, defined from qrootOf, with no arbitrary z argument. The closing JointNativeAt is indexed by arbitrary z:rootFiber (ActualOriginalThetaJointPacket.lean:39-55). Thus the tower currently anchors one chosen original root. A transport theorem to the specified z is still required, preserving marked points, paths and evaluations. The existing ActualOriginalThetaSourceRootOrbit lemmas transport arithmetic profiles/regions; they do not by themselves transport all the geometric path data in JointNativeAt.
+Similarly, actualLevelTwoEllBaseChange is only a morphism (lines 284-289), and actualLevelTwoEll_toSourceSpace is a composite morphism (307-313); neither is an isomorphism or a proved cartesian base-change square. The level polynomial pullback identities do not alone prove the chain is the normalized source Y_N on the original curve or that its section is the marked EtTh s1. Keep these as adapter obligations rather than treating names/docstrings as source-identification proofs. The generic p-parameterized constants lemmas should make a direct arbitrary-z adapter feasible without discarding this work.
+
+POSITIVE RESULTS FROM THE REVIEW
+- The factorial-chain q-root construction has an explicit coherent-root proof, including its prescribed-root level. The constant fields adjoin all roots of unity rather than choosing unrelated primitive roots.
+- Level maps visibly use the appropriate power substitutions, derive root equations, and prove overlap/gluing and composition compatibility. These are concrete statements, not assumed hEval inputs.
+- The actual cusp specializations derive the generic DeckData laws from the constructed coefficients; the inspected files do not add JointNativeAt or its desired evaluation as an assumed field.
+- No sorry/admit/custom axiom/unsafe implementation declaration was found in the inspected downloaded Lean files by source scan. This is not an exhaustive transitive kernel-axiom audit.
+
+VALIDATION AND LIMITS
+Independently ran:
+  lake env lean -Dwarn.sorry=true verification/aristotle-gate-a-focus-20261023/actions/received/GateASourceConstants.lean
+Result: exit 0, no output. This verifies that one module against the current local pinned Mathlib. Other downloaded modules were inspected statically, not independently rebuilt in the isolated formal-scheme context. Aristotle's larger build claims remain reported claims. No full build or independent audit of all library-source correspondences was performed. Source hashes and check scope are saved in source-review-evidence.json.
+
+RECOMMENDED NEXT CHECKPOINT
+A concrete source-marked cover-category adapter, with the correct PiX/PiY distinction and J_N/doubled constants, whose fibre action can actually be applied to the original H. Then construct the compatible tau-preserving action and its difference. Further chart identities count only when they discharge one of those exact premises. Keep the useful component proofs; do not claim Gate A closed until JointNativeAt and its unchanged application are checked.

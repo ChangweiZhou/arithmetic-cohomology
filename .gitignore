@@ -36,3 +36,18 @@ verification/source-faithful-restart/.worker-build/
 
 # Local checker ownership locks
 verification/source-faithful-restart/.check-locks/
+
+# Generated Aristotle transport payloads and duplicate review snapshots
+/verification/aristotle-*/SOURCE_TEXT.json
+/verification/aristotle-*/received/
+/verification/aristotle-gate-a-focus-*/**/received/
+/verification/aristotle-gate-a-focus-*/next/*.lean
+/verification/aristotle-gate-a-focus-*/review/*.lean
+/verification/aristotle-gate-a-focus-*/task-*.txt
+/verification/aristotle-*/task-report*.txt
+/verification/aristotle-*/task-before*.json
+/verification/aristotle-*/task-after*.json
+/verification/source-faithful-restart/monitor/runtime/
+/monitor/runtime/
+/verification/aristotle-*/task-*.txt
+/verification/aristotle-*/*cli-response.txt

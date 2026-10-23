@@ -1,0 +1,947 @@
+{
+ "checkpoint_base_commit": "c6edc5b97db5752afc0433b4fb89bbbddeef3284",
+ "gate_a_isolated_checker": "verification/source-faithful-restart/workers/hull-quotient/check_gate_a_formal.py",
+ "gate_a_invocation": "cd verification/source-faithful-restart && python3 workers/hull-quotient/check_gate_a_formal.py <Module>",
+ "ordinary_checker": "verification/source-faithful-restart/local-continuation-20261020/check.py",
+ "ordinary_invocation": "cd verification/source-faithful-restart && python3 local-continuation-20261020/check.py --historical-deps <Module>",
+ "note": "Derived summary. Raw checker logs and raw invocation records are not reproduced here; they remain as individual tracked files. Historical dependency artifacts were reused where hash records matched; not a fresh certification of every historical dependency.",
+ "gate_a_closure_size": 229,
+ "gate_a_closure_files_differing_from_checkpoint": [
+  "verification/source-faithful-restart/workers/hull-quotient/GateACuspLocalEquation.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateACuspRootAlgebra.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateACuspRootCover.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateACuspRootCoverGraded.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateACuspRootCoverSheaf.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateACuspRootSymmetry.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateACuspThetaFullRestriction.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateACuspThetaLimit.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateACuspThetaPowerLine.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateACuspThetaSectionCompat.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateAFormalBackwardSectionConsumer.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateAFormalBackwardSections.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateANodeCuspRoot.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateANodeCuspRootShift.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateANodeCuspTheta.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalCuspRootCover.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalCuspThetaLimit.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalCuspThetaSection.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalDegreeOneLine.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalDivisorCoefficient.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalDivisorCompatibility.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalDivisorSection.lean",
+  "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalOverlapRestriction.lean"
+ ],
+ "modules": [
+  {
+   "module": "GateBWholeArithmeticComparison",
+   "path": "verification/source-faithful-restart/workers/descent-ipl/GateBWholeArithmeticComparison.lean",
+   "source_sha256": "504770c8207c6fd7987ab0abdd25200671f44d3a853a04120c1d0ac5f40d00a0",
+   "bytes": 4269,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateBWholeArithmeticComparison.bundleDivisor_bundleOfDivisor",
+    "Iut.SourceFaithful.GateBWholeArithmeticComparison.comparison_essentially_surjective",
+    "Iut.SourceFaithful.GateBWholeArithmeticComparison.comparison_isEquivalence"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T00:47:11.114528+00:00",
+   "record_key": "c91006ddaa16f2245fe2b1169de6338790f32cc31ffa3fbed1e0117e0269ad76",
+   "olean_sha256": "db7f65d4916fbda6cef9b6bd326f31039ec8f01d34027a8fe1c22ac48485e272",
+   "context": {
+    "schema": 2,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d"
+   },
+   "options": [
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 3,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "ordinary"
+  },
+  {
+   "module": "GateACuspLocalEquation",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateACuspLocalEquation.lean",
+   "source_sha256": "9fd5d107ad2768f7792b285ff3eeeb23a4dd02636000ac837562248bfffd1081",
+   "bytes": 7478,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateACuspLocalEquation.cusp_transition",
+    "Iut.SourceFaithful.GateACuspLocalEquation.thetaCorrection_telescope",
+    "Iut.SourceFaithful.GateACuspLocalEquation.truncatedCusp_transition_aux"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T15:33:33.055249+00:00",
+   "record_key": "339f795718e94fe259286ea1e5c6fb6aacbb5905a651ac6f89cd65f65b979f04",
+   "olean_sha256": "c2c942d4e34c806e0c1caee527a0a8b0af3d17978077f1efe7b51f6954f9d57e",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 3,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateACuspRootAlgebra",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateACuspRootAlgebra.lean",
+   "source_sha256": "3ecfed39be14afe8e22437fb35142e307d243a0d1bc299e084c526a8582a7580",
+   "bytes": 9641,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateACuspRootAlgebra.forwardRoot_root_eq",
+    "Iut.SourceFaithful.GateACuspRootAlgebra.rootTransition",
+    "Iut.SourceFaithful.GateACuspRootAlgebra.backwardRoot_eq",
+    "Iut.SourceFaithful.GateACuspRootAlgebra.rootAction",
+    "Iut.SourceFaithful.GateACuspRootAlgebra.forwardRoot_action",
+    "Iut.SourceFaithful.GateACuspRootAlgebra.backwardRoot_action"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T18:13:09.950841+00:00",
+   "record_key": "6460b5e47d08e93039840bc9555f9fd5eb001bdab8cfdd72d55972b23fe18b26",
+   "olean_sha256": "75e3ef442024959e29ca863cf5d200b9a4619ea4ac1a0d324af2e9b9b64e04a8",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 6,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateACuspRootCover",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateACuspRootCover.lean",
+   "source_sha256": "794e23057104c0d20e177424de47efa497f8d0df017b40609b6509ac72120e3d",
+   "bytes": 23994,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateACuspRootCover.CuspSectionData.rootCoverRes_comp",
+    "Iut.SourceFaithful.GateACuspRootCover.CuspSectionData.rootCoverRes_structureMap",
+    "Iut.SourceFaithful.GateACuspRootCover.CuspSectionData.coverAction_res",
+    "Iut.SourceFaithful.GateACuspRootCover.CuspSectionData.coverAction_mul",
+    "Iut.SourceFaithful.GateACuspRootCover.CuspSectionData.localIso",
+    "Iut.SourceFaithful.GateACuspRootCover.CuspSectionData.localIso_coverAction"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T18:16:14.322846+00:00",
+   "record_key": "f65368f5c02569c3b54b972f10c9aefaea866f5a93717a87874485ea4ae6506f",
+   "olean_sha256": "0ad598e3143414e78ca2e75a5a7aa491cb28ac98f2c99b889fdb23bf588d95a0",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 6,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateACuspRootCoverGraded",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateACuspRootCoverGraded.lean",
+   "source_sha256": "eb71103e404a9385d59a6ae3594efc0484e8c632a852f240b94d5cbd850ce4ce",
+   "bytes": 15326,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateACuspRootCover.CuspSectionData.coord_chartChange",
+    "Iut.SourceFaithful.GateACuspRootCover.CuspSectionData.gradedEquiv",
+    "Iut.SourceFaithful.GateACuspRootCover.CuspSectionData.gradedComp_structureMap_mul",
+    "Iut.SourceFaithful.GateACuspRootCover.CuspSectionData.gradedComp_res",
+    "Iut.SourceFaithful.GateACuspRootCover.CuspSectionData.gradedComp_coverAction"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T18:16:34.309847+00:00",
+   "record_key": "76fdbe18f3bdb9b553614b8e5ee2fd8d0b40461b10d608d26b71f9c6b2037b21",
+   "olean_sha256": "22a323135f2d5be3e999832f149d5859135aaa5687eaed3227ded1369a6fb0fe",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 5,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateACuspRootCoverSheaf",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateACuspRootCoverSheaf.lean",
+   "source_sha256": "46d547df30d6ff4d3f7e58b319ae155056b367e83d09bf2e3f4e42bf997ff4bf",
+   "bytes": 12222,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateACuspRootCover.CuspSectionData.coord_localRes",
+    "Iut.SourceFaithful.GateACuspRootCover.CuspSectionData.localAlg_glue",
+    "Iut.SourceFaithful.GateACuspRootCover.CuspSectionData.rootCover_existsUnique_gluing"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T18:16:24.413074+00:00",
+   "record_key": "783177ed456ebebd9ea1dcd63b24677140f420e936ad73b66108a2fe7525d1fc",
+   "olean_sha256": "940726f635792e7882dfacc1d78e033040261adcac1b5dee4de9536e8886dfef",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 3,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateACuspRootSymmetry",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateACuspRootSymmetry.lean",
+   "source_sha256": "63bc16757ebb3237dea850236bd395ff722383ba31a8763dfbbb0819753518b5",
+   "bytes": 10819,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateACuspRootSymmetry.baseLift_comp",
+    "Iut.SourceFaithful.GateACuspRootSymmetry.eq_baseLift",
+    "Iut.SourceFaithful.GateACuspRootSymmetry.baseLift_action",
+    "Iut.SourceFaithful.GateACuspRootSymmetry.baseLift_unique_up_to_action",
+    "Iut.SourceFaithful.GateACuspRootSymmetry.baseLift_action_commutator",
+    "Iut.SourceFaithful.GateACuspRootSymmetry.baseLift_forwardRoot",
+    "Iut.SourceFaithful.GateACuspRootSymmetry.rootPowerBasis",
+    "Iut.SourceFaithful.GateACuspRootSymmetry.rootPowerBasis_dim",
+    "Iut.SourceFaithful.GateACuspRootSymmetry.forwardRoot_root_pow_eq"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T18:13:16.741842+00:00",
+   "record_key": "270ea2cc73e877f2c976eb2a2568af5e09e4e7ada078fe2dd317199696afea89",
+   "olean_sha256": "0004fb82da5720bbf8293521e45b3847e53445d27dbc4448079a4bfb55d6c0f7",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 9,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateACuspThetaFullRestriction",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateACuspThetaFullRestriction.lean",
+   "source_sha256": "04c75bb704b67fa074bb8956ed3a3842e9004252a81fb2799a0b6a1bf0169bac",
+   "bytes": 12125,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateACuspThetaFullRestriction.gen_forward_full",
+    "Iut.SourceFaithful.GateACuspThetaFullRestriction.gen_backward_full",
+    "Iut.SourceFaithful.GateACuspThetaFullRestriction.gen_cusp_compat"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T17:58:25.789632+00:00",
+   "record_key": "d78ef5500da48749121d3b3efcfcdd1864f78026cc4e4ab4592704266cdb7ba6",
+   "olean_sha256": "450433d8338b9eae4081613dd455498162835bb7f631dd50f09f708dad4fbda4",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 3,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateACuspThetaLimit",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateACuspThetaLimit.lean",
+   "source_sha256": "185f3b7ccf31c2dec3e9954a4d5af4d8314d9c7971f52a199658ff1364753b53",
+   "bytes": 12472,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateACuspThetaLimit.thetaCorrection_unique",
+    "Iut.SourceFaithful.GateACuspThetaLimit.thetaCorrection_isUnit",
+    "Iut.SourceFaithful.GateACuspThetaLimit.cuspTheta_transition"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T17:42:48.810109+00:00",
+   "record_key": "bd4a6f0c6f4bc38244440e1e3808111c31947f110557af0dbc8288d74534a673",
+   "olean_sha256": "fe7c6fc234ef4cd5c69bd59ffb46c31f7a74cfd892364a865fcd3476368d1781",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 3,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateACuspThetaPowerLine",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateACuspThetaPowerLine.lean",
+   "source_sha256": "8ff566aa7fbc296b3f34b3c685d152a122b007cf70e5961e778c7a6f2cb9e6dd",
+   "bytes": 11974,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateACuspThetaPowerLine.powerCocycle_eq_pow",
+    "Iut.SourceFaithful.GateACuspThetaPowerLine.linePowerSuccIso",
+    "Iut.SourceFaithful.GateACuspThetaPowerLine.signed_compatibility",
+    "Iut.SourceFaithful.GateACuspThetaPowerLine.globalSignedCuspSection",
+    "Iut.SourceFaithful.GateACuspThetaPowerLine.signedCuspSection_unitHomEquiv"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T18:12:58.350426+00:00",
+   "record_key": "0543a62bd4cfeaa206b3f3c296100ff39190402f830dd5ad8f2e9bd414e221c8",
+   "olean_sha256": "96d90ca59ebf8966d8badcdb218b96f8d32faa770b09ee8ec6444b6b23137ccf",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 5,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateACuspThetaSectionCompat",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateACuspThetaSectionCompat.lean",
+   "source_sha256": "ecbda4a178f2630331e5fc4bb3ccc4873969a3a845f6ed3de5ca2c4a89c5ad53",
+   "bytes": 5301,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateACuspThetaSectionCompat.cuspTheta_overlap_compat",
+    "Iut.SourceFaithful.GateACuspThetaSectionCompat.cuspTheta_intersection_compat"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T18:08:52.807515+00:00",
+   "record_key": "bbc8e9db2516773adde1e0bb0d5855b4c22d7dddeb7781a82571606254a51037",
+   "olean_sha256": "8c3c37c8ee9c38a9f0ecf5877992289462fb33532c1fd6574037f4f45e6ca6f8",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 2,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateAFormalBackwardSectionConsumer",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateAFormalBackwardSectionConsumer.lean",
+   "source_sha256": "12cce421e61facfdc5e836f20afc8960f100656bd73137e2f5b7b48d01872925",
+   "bytes": 3837,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateAFormalBackwardSectionConsumer.backward_restriction"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T17:56:56.597485+00:00",
+   "record_key": "e87894f17035fb9ad0a251ca18a4a467ea43f1443ab4ee5a3d0f428b1d3176f6",
+   "olean_sha256": "f18fdd187a16b18a3bbe8a3cb89a431c92d06afca1f252640953005a8ae266af",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 1,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateAFormalBackwardSections",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateAFormalBackwardSections.lean",
+   "source_sha256": "516e2f9999150b7cd87fcaa0957ea06354bd9823cfd09dc6f92b64dc8341a6ca",
+   "bytes": 8214,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateAFormalBackwardSections.backwardMorphism_eq",
+    "Iut.SourceFaithful.GateAFormalBackwardSections.backwardCompletion_coordinates",
+    "Iut.SourceFaithful.GateAFormalBackwardSections.global_pullback"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T17:56:50.896136+00:00",
+   "record_key": "d039e063b9d788a7431c10e9f3af792566759f9040d1aee91358171af1c0fa01",
+   "olean_sha256": "2b199a985b3817c074f8359d56ed5acd4e408631844283d6d192050e0a25f4a5",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 3,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateANodeCuspRoot",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateANodeCuspRoot.lean",
+   "source_sha256": "243fb9952dbf3fbc55052a3b2985a7ab21ac1f57c8749e90b4409cd4f1d36062",
+   "bytes": 7351,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateANodeCuspRoot.nodeCoeff_transition",
+    "Iut.SourceFaithful.GateANodeCuspRoot.node_root_relation",
+    "Iut.SourceFaithful.GateANodeCuspRoot.nodeRootTransition",
+    "Iut.SourceFaithful.GateANodeCuspRoot.node_forward_action",
+    "Iut.SourceFaithful.GateANodeCuspRoot.node_backward_action",
+    "Iut.SourceFaithful.GateANodeCuspRoot.original_root_relation"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T18:13:50.296805+00:00",
+   "record_key": "ace32181522c2f458ae80dd55a6ed3ea96c73ebe61fdb8ca55facbdd108fdd60",
+   "olean_sha256": "08a7304c9b20c1c3929d2b91adbbae7a8dfe73ca681a6c80ff10b3b15feb543b",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 6,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateANodeCuspRootShift",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateANodeCuspRootShift.lean",
+   "source_sha256": "ffffd57f0a74493e189b4d85bd5298f1c1d321f96acddf467c0f8c2404993b28",
+   "bytes": 7223,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateANodeCuspRootShift.nodeShift",
+    "Iut.SourceFaithful.GateANodeCuspRootShift.nodeShift_forward",
+    "Iut.SourceFaithful.GateANodeCuspRootShift.nodeShift_backward",
+    "Iut.SourceFaithful.GateANodeCuspRootShift.nodeShift_action",
+    "Iut.SourceFaithful.GateANodeCuspRootShift.nodeShift_choice",
+    "Iut.SourceFaithful.GateANodeCuspRootShift.nodeShift_root_pow"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T18:27:04.736826+00:00",
+   "record_key": "df0a940d54b1b9b051a6d60d059f55eefc8834d3a8647fa66575910bc75a3a17",
+   "olean_sha256": "20e9f3c966078b2d5ba9f82ed7b191cf90005eadc5d445da6393cdad4da84098",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 6,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateANodeCuspTheta",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateANodeCuspTheta.lean",
+   "source_sha256": "0e4368d6a40a2513445640761fff1b2f376723e655fccc09bbd5a479d600e3fd",
+   "bytes": 8285,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateANodeCuspTheta.nodeThetaCorrection_isUnit",
+    "Iut.SourceFaithful.GateANodeCuspTheta.nodePolynomial_truncatedCusp_tendsto",
+    "Iut.SourceFaithful.GateANodeCuspTheta.nodeCuspTheta_transition"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T17:43:17.935854+00:00",
+   "record_key": "e38270f8d4b4082cc25f86ec64c1fe26bb01e65dc03a629567364028bae412a6",
+   "olean_sha256": "dbe04c54903d131709ff9e86639d12c84b08a015c8cad6208e12faaddaecca10",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 3,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateAOriginalCuspRootCover",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalCuspRootCover.lean",
+   "source_sha256": "24a4effd65941f982e74f97bd9f4616ca2b2153ba1787cf9ec6fc3c2cc833274",
+   "bytes": 10983,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateAOriginalCuspRootCover.cuspSectionData",
+    "Iut.SourceFaithful.GateAOriginalCuspRootCover.nodeIso",
+    "Iut.SourceFaithful.GateAOriginalCuspRootCover.rootCoverGraded",
+    "Iut.SourceFaithful.GateAOriginalCuspRootCover.rootCover_existsUnique_gluing",
+    "Iut.SourceFaithful.GateAOriginalCuspRootCover.nodeChartHom_root",
+    "Iut.SourceFaithful.GateAOriginalCuspRootCover.nodeChartHom_action"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T18:21:44.813165+00:00",
+   "record_key": "97a2ec3134a5a6ad97e162c3a9ee0f52748b2196581ba8fc3d60933ad9637f30",
+   "olean_sha256": "0a102bd03d62973384982d75b8916646cbaff4df4b08cb7a2bfb337067fde131",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 6,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateAOriginalCuspThetaLimit",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalCuspThetaLimit.lean",
+   "source_sha256": "77a7de92ff793bf273f3364effee7320049b93a883e2779c09162c6b3ed365f0",
+   "bytes": 5116,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateAOriginalCuspThetaLimit.truncatedCusp_tendsto",
+    "Iut.SourceFaithful.GateAOriginalCuspThetaLimit.cuspThetaElement_eq",
+    "Iut.SourceFaithful.GateAOriginalCuspThetaLimit.nodeSectionFull_cuspThetaElement"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T15:34:01.031743+00:00",
+   "record_key": "8d0f34ceaa317647ad3852fe60ebb2d6604e89fde10b1c504ce361eb5b8c087f",
+   "olean_sha256": "3a26424c471675d7d47c86644872411380b1dd3ee704b5cd4dceb3bd0b4f6af7",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 3,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateAOriginalCuspThetaSection",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalCuspThetaSection.lean",
+   "source_sha256": "a2d8cfc40f003e660cab4d01847267e6e8c20657959aee8af23e1354a88e2af3",
+   "bytes": 11065,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateAOriginalCuspThetaSection.cuspUnits_eq",
+    "Iut.SourceFaithful.GateAOriginalCuspThetaSection.node_compatibility",
+    "Iut.SourceFaithful.GateAOriginalCuspThetaSection.globalCuspThetaSection",
+    "Iut.SourceFaithful.GateAOriginalCuspThetaSection.cuspThetaSection_unitHomEquiv"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T18:12:45.119569+00:00",
+   "record_key": "a45f7c84b30accf4f8daca5f15a029ffe07653bd5d6f48d24238788a42cc92f3",
+   "olean_sha256": "a4c8839807a847fe680d9d7bc5eac3b6339df2a8281dea5a46a98b18459ba4a8",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 4,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateAOriginalDegreeOneLine",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalDegreeOneLine.lean",
+   "source_sha256": "4f252fbb9f44baceb934fd25496d550b1d8de21c43a926ffea63ec0afd156298",
+   "bytes": 10138,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateAOriginalDegreeOneLine.divisorCocycle_eq_sq",
+    "Iut.SourceFaithful.GateAOriginalDegreeOneLine.quadraticLineIsoSq",
+    "Iut.SourceFaithful.GateAOriginalDegreeOneLine.thetaTrivialization_inv"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T18:11:48.581296+00:00",
+   "record_key": "a98a5added8679b74fd84d9431941f251fdf3f2b0ed8a3796b5f4c924250a912",
+   "olean_sha256": "06951d63c7133686e7dbe5072b98c2d755abc5769e93760293f04bef60eb07d8",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 3,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateAOriginalDivisorCoefficient",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalDivisorCoefficient.lean",
+   "source_sha256": "b201a0ff40a73ab107cfcc821bf37b1d549151da9904bfbc3baaf35fda3ecbc8",
+   "bytes": 3117,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateAOriginalDivisorCoefficient.divisorSection_app_one",
+    "Iut.SourceFaithful.GateAOriginalDivisorCoefficient.sectionsEquiv_divisorSectionOn",
+    "Iut.SourceFaithful.GateAOriginalDivisorCoefficient.divisorSection_coefficient"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T18:10:00.947339+00:00",
+   "record_key": "6e7da0faf941b5a45caf95a00d99e89aecbf3b426ed732f2ef7c60a1a2f5f0a4",
+   "olean_sha256": "9674d935b0d731fae8a80f334be26627832d7c5f05802c79152a711671c3d3b4",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 3,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateAOriginalDivisorCompatibility",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalDivisorCompatibility.lean",
+   "source_sha256": "bb9eb4cf4076ecfd496990c9f44de6733493b818ac8027ec6548470b766630a6",
+   "bytes": 9594,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateAOriginalDivisorCompatibility.gen_backward_along",
+    "Iut.SourceFaithful.GateAOriginalDivisorCompatibility.nodeSection_backward",
+    "Iut.SourceFaithful.GateAOriginalDivisorCompatibility.divisor_overlap_compat",
+    "Iut.SourceFaithful.GateAOriginalDivisorCompatibility.divisor_intersection_compat"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T17:57:57.681391+00:00",
+   "record_key": "521b6b6413bdc75000c1eb89a9a475c7e8875f74d20c299d0c3c36be0c4eede6",
+   "olean_sha256": "620a40966c01c29692462ee269aea1e0a95f5b9bc244348b1ba56587f0abbb47",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 4,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateAOriginalDivisorSection",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalDivisorSection.lean",
+   "source_sha256": "2b8416a76251f3ee00ea21040c57133b8798fc2c7c738293270a76c4986be034",
+   "bytes": 8877,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateAOriginalDivisorSection.original_adjacent_compatibility",
+    "Iut.SourceFaithful.GateAOriginalDivisorSection.original_node_compatibility",
+    "Iut.SourceFaithful.GateAOriginalDivisorSection.globalDivisorSection",
+    "Iut.SourceFaithful.GateAOriginalDivisorSection.divisorSection_unitHomEquiv"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T18:09:50.524717+00:00",
+   "record_key": "867f8942a9be4463e1ea71b822d6495a24423bd66304e72b72baab942e6cec33",
+   "olean_sha256": "9acd5aebfd952e74bf6371da89818ac2b8333c66cf4c586df4f02aa3ce456379",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 4,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  },
+  {
+   "module": "GateAOriginalOverlapRestriction",
+   "path": "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalOverlapRestriction.lean",
+   "source_sha256": "5ba7a5d2a604f978ce7744c970d3261f5860d37b9bc69accd7bdd81896cce23c",
+   "bytes": 10485,
+   "print_axioms_targets": [
+    "Iut.SourceFaithful.GateAOriginalOverlapRestriction.gen_forward",
+    "Iut.SourceFaithful.GateAOriginalOverlapRestriction.gen_forward_along",
+    "Iut.SourceFaithful.GateAOriginalOverlapRestriction.nodeSection_forward"
+   ],
+   "status": "ACCEPTED",
+   "exit_code": 0,
+   "finished_at": "2026-10-22T17:56:31.454799+00:00",
+   "record_key": "3d0b729cee8086f1e6070cd61ccb6c2da42d0ea8704e98d29675bccacd8f3529",
+   "olean_sha256": "9547c10dff02c51bef56a3ee7a08f3c31875b9eebb9b19bb90857ab1b15cc99c",
+   "context": {
+    "isolated_formal": true,
+    "toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "manifest": "1cdcbee570e10ce8905f98bbe73c3987c510ed27d9936b7524c210c4dba88a0d",
+    "vendor_manifest": "7f591c29e48100632034973e25f6cce244a3dfaa6a55b246fd505e33af8f89a0"
+   },
+   "options": [
+    "-DrelaxedAutoImplicit=false",
+    "-DElab.async=false",
+    "-Dwarn.sorry=true",
+    "-DmaxErrors=12"
+   ],
+   "current_log_bound_to_record": true,
+   "axiom_reports_in_log": 3,
+   "axioms_reported": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "axioms_within_standard_three": true,
+   "checker": "gate_a_isolated"
+  }
+ ]
+}

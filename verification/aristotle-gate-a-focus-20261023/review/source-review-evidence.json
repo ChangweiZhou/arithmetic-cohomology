@@ -1,0 +1,63 @@
+{
+  "scope": "Downloaded level-system and constants/action snapshots; main accepted sources unchanged. No new Aristotle continuation submitted during this review.",
+  "sources": [
+    {
+      "path": "verification/aristotle-gate-a-focus-20261023/received/GateALevelActionCompat.lean",
+      "sha256": "c9bd7e143f325fe27c5483335f9e0469af8ff94f3087d3a20310d1835beb69ba"
+    },
+    {
+      "path": "verification/aristotle-gate-a-focus-20261023/received/GateALevelCoherence.lean",
+      "sha256": "bc64573538aec760419f2385afcca7bfe2d1edffc6d7b75089e73462cf5c8802"
+    },
+    {
+      "path": "verification/aristotle-gate-a-focus-20261023/received/GateALevelNodeMap.lean",
+      "sha256": "a21378828fd51157900da9474e9243b7ea5cd6dd3a78ce2c882bba4548979d54"
+    },
+    {
+      "path": "verification/aristotle-gate-a-focus-20261023/received/GateALevelRootChainMap.lean",
+      "sha256": "6851fab7b46a577fbdec1d6f23274b27a326cec2b6813b222371e95c4af31104"
+    },
+    {
+      "path": "verification/aristotle-gate-a-focus-20261023/received/GateALevelRootCover.lean",
+      "sha256": "0424d1b2c6a95a246851ba07493fee63474357cb37e58d3d90e3b635d9fca06f"
+    },
+    {
+      "path": "verification/aristotle-gate-a-focus-20261023/received/GateALevelThetaPullback.lean",
+      "sha256": "5987028438ddd2bef92085bb12029114126e4a2ed86bf2c51078e65af031a252"
+    },
+    {
+      "path": "verification/aristotle-gate-a-focus-20261023/received/GateALevelTower.lean",
+      "sha256": "a17976c849f5f4b1b2b9a484a19dc22f3f08c3cd2f680d018d00cde563142aae"
+    },
+    {
+      "path": "verification/aristotle-gate-a-focus-20261023/actions/received/GateAFullAction.lean",
+      "sha256": "adfc97a625fe4cccbc3aff9dcafb2aee755f3074145bd695f2542cef7da09289"
+    },
+    {
+      "path": "verification/aristotle-gate-a-focus-20261023/actions/received/GateAGluedShift.lean",
+      "sha256": "7b72a79f5f3ec5f66f970d3e94b015c8c0cdb4efec5a83b2e618b10fb0aad200"
+    },
+    {
+      "path": "verification/aristotle-gate-a-focus-20261023/actions/received/GateANodeDeck.lean",
+      "sha256": "47df32bf27fbdf13a93f83d1a50dad3b6be7cead6b9aefd103ceee15e268a585"
+    },
+    {
+      "path": "verification/aristotle-gate-a-focus-20261023/actions/received/GateARootDeck.lean",
+      "sha256": "52195ce97c719962bbec3ed94b92a866d7cfeb1a0aef6741f49db7379eccf0cb"
+    },
+    {
+      "path": "verification/aristotle-gate-a-focus-20261023/actions/received/GateASourceConstTower.lean",
+      "sha256": "b62462291af149609c3f609a093c2a7e7eca3a3f07861bf15e885f4e48064d08"
+    },
+    {
+      "path": "verification/aristotle-gate-a-focus-20261023/actions/received/GateASourceConstants.lean",
+      "sha256": "e87b292eb668273c7b420472f87a7c662783ab4f5134eb43be6577299ea6e6e8"
+    }
+  ],
+  "independent_check": {
+    "command": "lake env lean -Dwarn.sorry=true verification/aristotle-gate-a-focus-20261023/actions/received/GateASourceConstants.lean",
+    "exit_code": 0,
+    "output": "",
+    "scope": "This single self-contained module only; remaining downloaded modules were read, not rebuilt. No independent exhaustive transitive axiom audit."
+  }
+}
