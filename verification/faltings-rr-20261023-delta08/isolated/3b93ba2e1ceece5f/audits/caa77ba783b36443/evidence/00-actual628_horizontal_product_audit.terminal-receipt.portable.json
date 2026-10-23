@@ -1,0 +1,67 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRActualCompatibleProductCohomologyAudit",
+  "source": "<temporary-check>/faltings-horizontal-product-audit08-uncompiled-20261023/source/FaltingsRRActualCompatibleProductCohomologyAudit.lean",
+  "source_sha256": "caa77ba783b364431897a7f5f896e10e515487da708ed1164beb1cc5674cff1c",
+  "source_root": "<temporary-check>/faltings-horizontal-product-audit08-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-horizontal-product-audit08-uncompiled-20261023/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleProductCohomologyAudit.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleProductCohomology",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleProductCohomology.olean",
+      "sha256": "4560d710e664d6da3f278851aaac5d32c3429d9817108284ae412cffde5ab60e",
+      "source": "<temporary-check>/faltings-horizontal-product-projection07-uncompiled-20261023/source/FaltingsRRActualCompatibleProductCohomology.lean",
+      "source_sha256": "3b93ba2e1ceece5f2c3bb7b135ac3a08133eafad327a92f3a91f747b43830697",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual626_horizontal_product_projection/receipt.json",
+      "receipt_sha256": "5c30dfafb20ec272b189fd1fc5e69ec236863733cd4c39f89ab647580d7b660c"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductCochainEquiv",
+    "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductH0",
+    "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductH1",
+    "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_inl",
+    "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_snd"
+  ],
+  "execution_gate": "CENTRAL_SOLE_COMPILER_AFTER_ACCEPTED626",
+  "reason": "Plain importing full-type and fatal standard-only audit of the five accepted original compatible product declarations. No mathematical source changes.",
+  "source_only_not_kernel_acceptance": true,
+  "direct_source_imports_verified": [
+    "FaltingsRRActualCompatibleProductCohomology"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleProductCohomologyAudit.olean",
+    "FaltingsRRActualCompatibleProductCohomologyAudit.lean"
+  ],
+  "started_utc": "2026-10-23T17:10:50.885420+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3904608,
+  "elapsed_seconds": 17.09,
+  "finished_utc": "2026-10-23T17:11:07.975677+00:00",
+  "log_sha256": "9cb178675077b68bfa282faf5450a18b40a7d270f3fdcf1109a6eeff9890997e",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleProductCohomologyAudit.olean",
+      "sha256": "cf5c8e376de177cb9749bc0d52e29badda262275d18961b819e64f31f429ec4c",
+      "bytes": 40024
+    }
+  ]
+}

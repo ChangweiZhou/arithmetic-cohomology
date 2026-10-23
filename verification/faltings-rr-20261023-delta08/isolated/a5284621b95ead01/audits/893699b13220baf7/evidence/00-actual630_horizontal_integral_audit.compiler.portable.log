@@ -1,0 +1,99 @@
+@ArithCoh.Faltings.RiemannRochConstruction.originalLinearEquivThreeSquare : ∀ {U₀ : Type u_1} {U₁ : Type u_2}
+  {V₀ : Type u_3} {V₁ : Type u_4} {W₀ : Type u_5} {W₁ : Type u_6} {H₀ : Type u_7} {H₁ : Type u_8}
+  [inst : AddCommGroup U₀] [inst_1 : _root_.Module ℂ U₀] [inst_2 : AddCommGroup U₁] [inst_3 : _root_.Module ℂ U₁]
+  [inst_4 : AddCommGroup V₀] [inst_5 : _root_.Module ℂ V₀] [inst_6 : AddCommGroup V₁] [inst_7 : _root_.Module ℂ V₁]
+  [inst_8 : AddCommGroup W₀] [inst_9 : _root_.Module ℂ W₀] [inst_10 : AddCommGroup W₁] [inst_11 : _root_.Module ℂ W₁]
+  [inst_12 : AddCommGroup H₀] [inst_13 : _root_.Module ℂ H₀] [inst_14 : AddCommGroup H₁] [inst_15 : _root_.Module ℂ H₁]
+  {u : U₀ ≃ₗ[ℂ] U₁} {v₀ : U₀ ≃ₗ[ℂ] V₀} {v₁ : U₁ ≃ₗ[ℂ] V₁} {w₀ : V₀ ≃ₗ[ℂ] W₀} {w₁ : V₁ ≃ₗ[ℂ] W₁} {v : V₀ ≃ₗ[ℂ] V₁}
+  {w : W₀ ≃ₗ[ℂ] W₁} {h₀ : W₀ ≃ₗ[ℂ] H₀} {h₁ : W₁ ≃ₗ[ℂ] H₁} {h : H₀ ≃ₗ[ℂ] H₁},
+  u ≪≫ₗ v₁ = v₀ ≪≫ₗ v →
+    w₀ ≪≫ₗ w = v ≪≫ₗ w₁ → w ≪≫ₗ h₁ = h₀ ≪≫ₗ h → u ≪≫ₗ (v₁ ≪≫ₗ (w₁ ≪≫ₗ h₁)) = v₀ ≪≫ₗ (w₀ ≪≫ₗ h₀) ≪≫ₗ h
+ArithCoh.Faltings.RiemannRochConstruction.originalLinearEquivThreeSquare: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalIntegralCohomologyCoordinate : {R : Type u_1} →
+  {K : Type u_2} →
+    [inst : CommRing R] →
+      [inst_1 : Field K] →
+        [inst_2 : Algebra R K] →
+          [inst_3 : Algebra K ℂ] →
+            [inst_4 : Algebra R ℂ] →
+              [IsScalarTower R K ℂ] →
+                [FaithfulSMul R K] →
+                  {P0 : Type u_3} →
+                    {P1 : Type u_4} →
+                      [inst_7 : AddCommGroup P0] →
+                        [inst_8 : _root_.Module R P0] →
+                          [inst_9 : AddCommGroup P1] →
+                            [inst_10 : _root_.Module R P1] →
+                              [InnerProductSpace.Core ℂ (ArithCoh.DRR.ComplexComparison.complexTerm P0)] →
+                                [InnerProductSpace.Core ℂ (ArithCoh.DRR.ComplexComparison.complexTerm P1)] →
+                                  [FiniteDimensional ℂ (ArithCoh.DRR.ComplexComparison.complexTerm P0)] →
+                                    [FiniteDimensional ℂ (ArithCoh.DRR.ComplexComparison.complexTerm P1)] →
+                                      (p0 : ArithCoh.SerreLambda.IntegralDeterminantData R K P0) →
+                                        (p1 : ArithCoh.SerreLambda.IntegralDeterminantData R K P1) →
+                                          (dP : P0 →ₗ[R] P1) →
+                                            TensorProduct R ℂ
+                                                (ArithCoh.SerreLambda.LambdaLine p0.lattice p1.lattice) ≃ₗ[ℂ]
+                                              ArithCoh.Archimedean.ComplexPointInsertion.CohomologyLine
+                                                (↥(ArithCoh.TwoTermH0
+                                                    (ArithCoh.DRR.ComplexComparison.complexDifferential dP)))
+                                                (ArithCoh.TwoTermH1
+                                                  (ArithCoh.DRR.ComplexComparison.complexDifferential dP))
+ArithCoh.Faltings.RiemannRochConstruction.originalIntegralCohomologyCoordinate: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalIntegralTransport_topCohomology : ∀ {R : Type u_1} {K : Type u_2}
+  [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : Algebra K ℂ] [inst_4 : Algebra R ℂ]
+  [inst_5 : IsScalarTower R K ℂ] [inst_6 : FaithfulSMul R K] {P0 : Type u_3} {P1 : Type u_4} {Q0 : Type u_5}
+  {Q1 : Type u_6} [inst_7 : AddCommGroup P0] [inst_8 : _root_.Module R P0] [inst_9 : AddCommGroup P1]
+  [inst_10 : _root_.Module R P1] [inst_11 : AddCommGroup Q0] [inst_12 : _root_.Module R Q0] [inst_13 : AddCommGroup Q1]
+  [inst_14 : _root_.Module R Q1] [inst_15 : Module.Projective R P0] [inst_16 : Module.Projective R P1]
+  [inst_17 : Module.Projective R Q0] [inst_18 : Module.Projective R Q1]
+  [inst_19 : InnerProductSpace.Core ℂ (ArithCoh.DRR.ComplexComparison.complexTerm P0)]
+  [inst_20 : InnerProductSpace.Core ℂ (ArithCoh.DRR.ComplexComparison.complexTerm P1)]
+  [inst_21 : InnerProductSpace.Core ℂ (ArithCoh.DRR.ComplexComparison.complexTerm Q0)]
+  [inst_22 : InnerProductSpace.Core ℂ (ArithCoh.DRR.ComplexComparison.complexTerm Q1)]
+  [inst_23 : FiniteDimensional ℂ (ArithCoh.DRR.ComplexComparison.complexTerm P0)]
+  [inst_24 : FiniteDimensional ℂ (ArithCoh.DRR.ComplexComparison.complexTerm P1)]
+  [inst_25 : FiniteDimensional ℂ (ArithCoh.DRR.ComplexComparison.complexTerm Q0)]
+  [inst_26 : FiniteDimensional ℂ (ArithCoh.DRR.ComplexComparison.complexTerm Q1)] {dP : P0 →ₗ[R] P1} {dQ : Q0 →ₗ[R] Q1}
+  (p0 : ArithCoh.SerreLambda.IntegralDeterminantData R K P0) (p1 : ArithCoh.SerreLambda.IntegralDeterminantData R K P1)
+  (q0 : ArithCoh.SerreLambda.IntegralDeterminantData R K Q0) (q1 : ArithCoh.SerreLambda.IntegralDeterminantData R K Q1)
+  (f : ArithCoh.TwoTermHom dP dQ) (hf : ArithCoh.IsQuasiIso f) (s : ArithCoh.SerreLambda.IntegralConeSection f),
+  LinearEquiv.baseChange R ℂ (ArithCoh.SerreLambda.LambdaLine p0.lattice p1.lattice)
+        (ArithCoh.SerreLambda.LambdaLine q0.lattice q1.lattice)
+        (ArithCoh.SerreLambda.integralTwoTermDeterminantTransport p0 p1 q0 q1 f hf s) ≪≫ₗ
+      ArithCoh.Faltings.RiemannRochConstruction.originalIntegralCohomologyCoordinate q0 q1 dQ =
+    ArithCoh.Faltings.RiemannRochConstruction.originalIntegralCohomologyCoordinate p0 p1 dP ≪≫ₗ
+      ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport
+        (LinearEquiv.ofBijective (ArithCoh.Faltings.RiemannRochConstruction.originalComplexConeHom f).H0map ⋯)
+        (LinearEquiv.ofBijective (ArithCoh.Faltings.RiemannRochConstruction.originalComplexConeHom f).H1map ⋯)
+ArithCoh.Faltings.RiemannRochConstruction.originalIntegralTransport_topCohomology: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalTwoTermTransport_topCohomology : ∀ {R : Type u_1} {K : Type u_2}
+  [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : Algebra K ℂ] [inst_4 : Algebra R ℂ]
+  [inst_5 : IsScalarTower R K ℂ] [inst_6 : FaithfulSMul R K] {P0 : Type u_3} {P1 : Type u_4} {Q0 : Type u_5}
+  {Q1 : Type u_6} [inst_7 : AddCommGroup P0] [inst_8 : _root_.Module R P0] [inst_9 : AddCommGroup P1]
+  [inst_10 : _root_.Module R P1] [inst_11 : AddCommGroup Q0] [inst_12 : _root_.Module R Q0] [inst_13 : AddCommGroup Q1]
+  [inst_14 : _root_.Module R Q1] [inst_15 : Module.Projective R P0] [inst_16 : Module.Projective R P1]
+  [inst_17 : Module.Projective R Q0] [inst_18 : Module.Projective R Q1]
+  [inst_19 : InnerProductSpace.Core ℂ (ArithCoh.DRR.ComplexComparison.complexTerm P0)]
+  [inst_20 : InnerProductSpace.Core ℂ (ArithCoh.DRR.ComplexComparison.complexTerm P1)]
+  [inst_21 : InnerProductSpace.Core ℂ (ArithCoh.DRR.ComplexComparison.complexTerm Q0)]
+  [inst_22 : InnerProductSpace.Core ℂ (ArithCoh.DRR.ComplexComparison.complexTerm Q1)]
+  [inst_23 : FiniteDimensional ℂ (ArithCoh.DRR.ComplexComparison.complexTerm P0)]
+  [inst_24 : FiniteDimensional ℂ (ArithCoh.DRR.ComplexComparison.complexTerm P1)]
+  [inst_25 : FiniteDimensional ℂ (ArithCoh.DRR.ComplexComparison.complexTerm Q0)]
+  [inst_26 : FiniteDimensional ℂ (ArithCoh.DRR.ComplexComparison.complexTerm Q1)] {dP : P0 →ₗ[R] P1} {dQ : Q0 →ₗ[R] Q1}
+  (p0 : ArithCoh.SerreLambda.IntegralDeterminantData R K P0) (p1 : ArithCoh.SerreLambda.IntegralDeterminantData R K P1)
+  (q0 : ArithCoh.SerreLambda.IntegralDeterminantData R K Q0) (q1 : ArithCoh.SerreLambda.IntegralDeterminantData R K Q1)
+  (f : ArithCoh.TwoTermHom dP dQ) (hf : ArithCoh.IsQuasiIso f),
+  LinearEquiv.baseChange R ℂ (ArithCoh.SerreLambda.LambdaLine p0.lattice p1.lattice)
+        (ArithCoh.SerreLambda.LambdaLine q0.lattice q1.lattice)
+        (ArithCoh.SerreLambda.twoTermDetTransport p0 p1 q0 q1 f hf) ≪≫ₗ
+      ArithCoh.Faltings.RiemannRochConstruction.originalIntegralCohomologyCoordinate q0 q1 dQ =
+    ArithCoh.Faltings.RiemannRochConstruction.originalIntegralCohomologyCoordinate p0 p1 dP ≪≫ₗ
+      ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport
+        (LinearEquiv.ofBijective (ArithCoh.Faltings.RiemannRochConstruction.originalComplexConeHom f).H0map ⋯)
+        (LinearEquiv.ofBijective (ArithCoh.Faltings.RiemannRochConstruction.originalComplexConeHom f).H1map ⋯)
+ArithCoh.Faltings.RiemannRochConstruction.originalTwoTermTransport_topCohomology: [propext,
+ Quot.sound,
+ Classical.choice]

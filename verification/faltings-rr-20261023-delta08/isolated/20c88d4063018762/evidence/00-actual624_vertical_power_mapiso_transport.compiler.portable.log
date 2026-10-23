@@ -1,0 +1,10 @@
+ORIGINAL SOURCE TRANSPORT BEFORE MAPISO DECLARATION RETURNED
+ArithCoh.Faltings.RiemannRochConstruction.verticalPowerSourceMapIsoTransport_evaluation : ∀ (Y X : Scheme)
+  [inst : HasExt (Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat)] (f : Y.Modules ⥤ X.Modules)
+  (J : Y.Modules → Y.Modules) (φ : ℂ →+* ↑Γ(X, ⊤)) (L L' Q : Y.Modules) (h : L = L') (e : J L' ≅ Q)
+  (ν : cohomologyLine φ (f.obj Q) → ℝ) (t : cohomologyLine φ (f.obj (J L))),
+  ν ((determinantEquiv φ (f.mapIso (Eq.rec (motive := fun S x => (J S ≅ Q) → (J L ≅ Q)) (fun g => g) h e))) t) =
+    ν ((determinantEquiv φ (f.mapIso e)) (h ▸ t))
+ArithCoh.Faltings.RiemannRochConstruction.verticalPowerSourceMapIsoTransport_evaluation: [propext,
+ Quot.sound,
+ Classical.choice]

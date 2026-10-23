@@ -1,0 +1,65 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRActualIntegralPointCohomology",
+  "source": "<temporary-check>/faltings-horizontal-three-square06-20261023/source/FaltingsRRActualIntegralPointCohomology.lean",
+  "source_sha256": "a5284621b95ead019491e77ab3857dd2062f5c2690932d9fb1a6ebf4b51b15e9",
+  "source_root": "<temporary-check>/faltings-horizontal-three-square06-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualIntegralPointCohomology.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualConeTopCohomology",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeTopCohomology.olean",
+      "sha256": "f3d2bad3146ca08b5d1f5f7b6b3d8b6f12ae6a4b0768d08c19979beb006197f3",
+      "source": "<temporary-check>/faltings-cone-top-cohomology-pointwise05-20261022/source/FaltingsRRActualConeTopCohomology.lean",
+      "source_sha256": "6d6be81173834cfa2d0702b792f67e2633f5f81f04670930aaad8c7080aba5a2",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual204_cone_top_pointwise/receipt.json",
+      "receipt_sha256": "bc1251fadb699dc97c270f8a7241fda6de83fb07ef8b8a08e829bde50226a9b4"
+    }
+  ],
+  "reason": "Exact270 intermediate carrier inference repair: all three actual equation orientations match the abstract lemma. Pin only the8 existing carrier types, which include intermediate types occurring only inside trans factors and hence not fixed by equation endpoint types. All10 maps remain implicit and inferred from successful hE/hT/hH; do not reconstruct explicit cohomologyExteriorTransport or other maps. No mathematical statement/data/hypothesis changes.",
+  "predecessor": "<temporary-check>/faltings-horizontal-three-square05-20261023/source/FaltingsRRActualIntegralPointCohomology.lean",
+  "predecessor_sha256": "ac267e6341e43ab5d12f6b104286dea63f5fdef6091530a4d3b4752a499c0e47",
+  "frozen_predecessor_receipt": "actual215_integral_whole_map_recdepth4096",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ROOT_AUTHORIZED_INDEPENDENT_HORIZONTAL_CONSUMER",
+  "predecessor_job": "<temporary-check>/faltings-horizontal-three-square06-20261023/INTEGRAL_THREE_SQUARE_INFERRED_MAPS_TYPED_JOB.json",
+  "predecessor_job_sha256": "88926a1197c1da56e6b30205131d0eb59841874487f40c84f444c20c419b1b2a",
+  "source_bytes_unchanged": true,
+  "target": "originalIntegralTransport_topCohomology",
+  "audit_scope": "Existing printed audits retained; full-type/fatal importing gate required after success before endpoint use",
+  "direct_source_imports_verified": [
+    "FaltingsRRActualConeTopCohomology"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualIntegralPointCohomology.olean",
+    "FaltingsRRActualIntegralPointCohomology.lean"
+  ],
+  "started_utc": "2026-10-23T17:12:21.241866+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 4376948,
+  "elapsed_seconds": 154.99,
+  "finished_utc": "2026-10-23T17:14:56.232206+00:00",
+  "log_sha256": "49b513d3e560a88063d63f3b6dbf311e0dcc22d1d64b275f7dfd46c2f220319a",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualIntegralPointCohomology.olean",
+      "sha256": "438c0fc890cde78e2db49efe58cc55871733194791b99e06ec9fe9d74ecaeab1",
+      "bytes": 858328
+    }
+  ]
+}

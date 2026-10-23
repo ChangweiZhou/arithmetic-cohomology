@@ -1,0 +1,140 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRVerticalPowerSuccessorOuterPointwise",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta08/isolated/2df71d710b9e00e4/FaltingsRRVerticalPowerSuccessorOuterPointwise.lean",
+  "primary_source_sha256": "6111d2e73a768e8d57660e557d8c1b5f5186f221ec1be83456a50753c6f33c18",
+  "compiled_original_source_sha256": "2df71d710b9e00e448682d0dae0b5e8b8e3d1275c9b96d62c7e08d6c7d1a7614",
+  "source_bytes": 21108,
+  "compiled_original_source_bytes": 21134,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "One-site603 command API repair: explicit Command.liftCoreM around ordinary Lean.addDecl. Exact original internal proof, copied type/constant-value, kernel and opacity/axiom gates unchanged. PUBLICATION SCOPE: Exact opaque pointwise equality piece or finite join only; not the final original successor attachment or power induction.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual604_vertical_power_outer_cache",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T15:49:01.553973+00:00",
+      "finished_utc": "2026-10-23T15:50:20.304047+00:00",
+      "elapsed_seconds": 78.75,
+      "verified_source_path": "verification/faltings-rr-20261023-delta08/isolated/2df71d710b9e00e4/FaltingsRRVerticalPowerSuccessorOuterPointwise.lean",
+      "verified_source_sha256": "2df71d710b9e00e448682d0dae0b5e8b8e3d1275c9b96d62c7e08d6c7d1a7614",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "6111d2e73a768e8d57660e557d8c1b5f5186f221ec1be83456a50753c6f33c18",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta08/isolated/2df71d710b9e00e4/evidence/00-actual604_vertical_power_outer_cache.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "9052d2cb10d4e928024aab575d25286b8581caddc77c314af5a8ec9002bfca8c",
+      "portable_receipt_sha256": "56d44c46b3edece852fa00b95d9206e16ab529be7829d0ef2ab711343265febc",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta08/isolated/2df71d710b9e00e4/evidence/00-actual604_vertical_power_outer_cache.compiler.portable.log",
+      "raw_compiler_log_sha256": "6e61f955510862ac5c07369b17f2674f94ce78b5d539a5ffbd7660c03e43d561",
+      "portable_compiler_log_sha256": "6e61f955510862ac5c07369b17f2674f94ce78b5d539a5ffbd7660c03e43d561",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "0d2e46256c27ade103182cc37de16cbfd60f58c4d813b15c7fd50bef08a5192b",
+          "bytes": 2821344
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRVerticalPowerSuccessorPointwise",
+          "artifact_sha256": "51673e56e1a72c154698edda283eeff18922106fbdef483753f0dcad705efc4e",
+          "source_sha256": "d1897a4bb4a90b2375e7df9e1d3026e4d804729e32a11cec6e0502d75b7f330c",
+          "receipt_id": "actual557_vertical_power_successor_inferred",
+          "binding": null
+        },
+        {
+          "module": "FaltingsRRVerticalPowerZeroCoercionReadback",
+          "artifact_sha256": "604798a20a6a2854b62e54135aa78647ba2d3b0ba974e97e5c36f6f8ef6c77c8",
+          "source_sha256": "ab9ada4076be6d5885aa820dd42ec90399951b072671dff1237add8077612c13",
+          "receipt_id": "actual548_vertical_power_zero_receiver",
+          "binding": null
+        },
+        {
+          "module": "FaltingsRRVerticalNativeIdealHomReadback",
+          "artifact_sha256": "dad5594e5d7a41ac2d271fbe6078238c724d1a5d1c87b1f0efc6fa0b4d7d750b",
+          "source_sha256": "520e52895e32e6e84d775e0ca820ee45b30fd337c1330de182d42b75a8931081",
+          "receipt_id": "actual366_vertical_native_ideal_hom_readback",
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "_private.FaltingsRRVerticalPowerSuccessorOuterPointwise.0.ArithCoh.Faltings.RiemannRochConstruction.verticalPowerSuccessor_outer_pointwise_value",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "_private.FaltingsRRVerticalPowerSuccessorOuterPointwise.0.ArithCoh.Faltings.RiemannRochConstruction.verticalPowerSuccessor_outer_pointwise_value: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "_private.FaltingsRRVerticalPowerSuccessorOuterPointwise.0.ArithCoh.Faltings.RiemannRochConstruction.verticalPowerSuccessor_outer_pointwise",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "_private.FaltingsRRVerticalPowerSuccessorOuterPointwise.0.ArithCoh.Faltings.RiemannRochConstruction.verticalPowerSuccessor_outer_pointwise: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta08/isolated/2df71d710b9e00e4/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "a1b852770d3ad23e6b7e149de5a111223ae8af82d2ec34f6fdbc068f77c1cca8",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta08/isolated/2df71d710b9e00e4/FaltingsRRVerticalPowerSuccessorOuterPointwise.lean",
+    "compiled_original_source_sha256": "2df71d710b9e00e448682d0dae0b5e8b8e3d1275c9b96d62c7e08d6c7d1a7614",
+    "published_source_sha256": "6111d2e73a768e8d57660e557d8c1b5f5186f221ec1be83456a50753c6f33c18",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta08/isolated/2df71d710b9e00e4/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "00a9cc0c6acaf49ec1070a6c39a6a9295153069e24c30d106199e0c0b290e5d9",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "b11572a12c4d21588140cb352ce7ab4a18a915157dd1a9fcc666ed0ee9d88a5f",
+      "published_code_stream_sha256": "b11572a12c4d21588140cb352ce7ab4a18a915157dd1a9fcc666ed0ee9d88a5f",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 5,
+        "before_comment_sha256": "f2e2ac171dccdfb6fa9d125c250a7ce351536ff7672a76b020cf25db193ba2fb",
+        "after_comment_sha256": "e7b40a99a5da696cdf3bbeb60efd2f047c6fcccb26f41f8372880700a8af5320",
+        "before_comment": "/-! SOURCE ONLY / UNCOMPILED. Telescoping is along the literal signed power\nand literal suffix used by finite06. No support ordering/descent theorem and\nno universal divisor recurrence is imposed. -/",
+        "after_comment": "/-! Telescoping is along the literal signed power\nand literal suffix used by finite06. No support ordering/descent theorem and\nno universal divisor recurrence is imposed. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

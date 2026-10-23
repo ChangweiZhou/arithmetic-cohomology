@@ -1,0 +1,144 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRActualIntegralPointCohomology",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta08/isolated/a5284621b95ead01/FaltingsRRActualIntegralPointCohomology.lean",
+  "primary_source_sha256": "8e0bb879a75cf38ceb80b3bbc544b6be26c26140954063415d7d9de70b3ef98e",
+  "compiled_original_source_sha256": "a5284621b95ead019491e77ab3857dd2062f5c2690932d9fb1a6ebf4b51b15e9",
+  "source_bytes": 10741,
+  "compiled_original_source_bytes": 10765,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Exact270 intermediate carrier inference repair: all three actual equation orientations match the abstract lemma. Pin only the8 existing carrier types, which include intermediate types occurring only inside trans factors and hence not fixed by equation endpoint types. All10 maps remain implicit and inferred from successful hE/hT/hH; do not reconstruct explicit cohomologyExteriorTransport or other maps. No mathematical statement/data/hypothesis changes.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual629_horizontal_integral_three_square",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T17:12:21.241866+00:00",
+      "finished_utc": "2026-10-23T17:14:56.232206+00:00",
+      "elapsed_seconds": 154.99,
+      "verified_source_path": "verification/faltings-rr-20261023-delta08/isolated/a5284621b95ead01/FaltingsRRActualIntegralPointCohomology.lean",
+      "verified_source_sha256": "a5284621b95ead019491e77ab3857dd2062f5c2690932d9fb1a6ebf4b51b15e9",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "8e0bb879a75cf38ceb80b3bbc544b6be26c26140954063415d7d9de70b3ef98e",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta08/isolated/a5284621b95ead01/evidence/00-actual629_horizontal_integral_three_square.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "1687848c86b5dd9fd5ad06af770f511841f00951d131f017d2f5bd44bf0bb52c",
+      "portable_receipt_sha256": "7b3a25a0d85826c00defa78f1e9d0123c895a421f51d22047a0e4eac77d8634a",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta08/isolated/a5284621b95ead01/evidence/00-actual629_horizontal_integral_three_square.compiler.portable.log",
+      "raw_compiler_log_sha256": "49b513d3e560a88063d63f3b6dbf311e0dcc22d1d64b275f7dfd46c2f220319a",
+      "portable_compiler_log_sha256": "49b513d3e560a88063d63f3b6dbf311e0dcc22d1d64b275f7dfd46c2f220319a",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "438c0fc890cde78e2db49efe58cc55871733194791b99e06ec9fe9d74ecaeab1",
+          "bytes": 858328
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRActualConeTopCohomology",
+          "artifact_sha256": "f3d2bad3146ca08b5d1f5f7b6b3d8b6f12ae6a4b0768d08c19979beb006197f3",
+          "source_sha256": "6d6be81173834cfa2d0702b792f67e2633f5f81f04670930aaad8c7080aba5a2",
+          "receipt_id": "actual204_cone_top_pointwise",
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalLinearEquivThreeSquare",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.originalLinearEquivThreeSquare' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalIntegralCohomologyCoordinate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.originalIntegralCohomologyCoordinate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalIntegralTransport_topCohomology",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.originalIntegralTransport_topCohomology' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalTwoTermTransport_topCohomology",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.originalTwoTermTransport_topCohomology' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta08/isolated/a5284621b95ead01/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "efe98cb65396aee1e20791a71278132ad9dfed32677ed5d55744312206c785ae",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [
+    "893699b13220baf782c1be59afb2fb16cf9078093d3c3a0292293f4b462794af"
+  ],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta08/isolated/a5284621b95ead01/FaltingsRRActualIntegralPointCohomology.lean",
+    "compiled_original_source_sha256": "a5284621b95ead019491e77ab3857dd2062f5c2690932d9fb1a6ebf4b51b15e9",
+    "published_source_sha256": "8e0bb879a75cf38ceb80b3bbc544b6be26c26140954063415d7d9de70b3ef98e",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta08/isolated/a5284621b95ead01/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "7e17a698e604711dde10d08b5f8d96648a3be6866c2b1a085510ddaac10a908e",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "40a2da71b766425c39592e7b604524947bb21d3ccf1141ddfb47efd75b538ecf",
+      "published_code_stream_sha256": "40a2da71b766425c39592e7b604524947bb21d3ccf1141ddfb47efd75b538ecf",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 3,
+        "before_comment_sha256": "40c857083b2f719bece14c5715cf6e1609fbb24478e11e71e9193a56c008472b",
+        "after_comment_sha256": "eb1a7901af42603ec74f195fa1510b643f518ebaf58c55b4a05a79b1959b2e12",
+        "before_comment": "/-! SOURCE-ONLY THREE-SQUARE SUCCESSOR. UNCOMPILED.\nThe frozen whole-map lifting/simplification proof is replaced structurally\nby one abstract pasting theorem and its direct concrete application.\nAll actual coordinate and transport signatures are retained.\n\n Literal integral transport to actual\nkernel/full-cokernel top exterior powers. This also applies to a reversed-dual\nfinite model: neither endpoint has to be renamed as a geometric sheaf. -/",
+        "after_comment": "/-! THREE-SQUARE SUCCESSOR.\nThe frozen whole-map lifting/simplification proof is replaced structurally\nby one abstract pasting theorem and its direct concrete application.\nAll actual coordinate and transport signatures are retained.\n\n Literal integral transport to actual\nkernel/full-cokernel top exterior powers. This also applies to a reversed-dual\nfinite model: neither endpoint has to be renamed as a geometric sheaf. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

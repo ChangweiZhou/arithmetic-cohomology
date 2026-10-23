@@ -1,0 +1,122 @@
+BEGIN A3a ACTUAL OPAQUE BINARY JOIN
+A3a LEFT OPAQUE APPLICATION BEGIN
+A3a LEFT OPAQUE APPLICATION RETURNED; RIGHT BEGIN
+A3a BOTH OPAQUE APPLICATIONS RETURNED; EXACT TRANS BEGIN
+A3a EXACT BINARY TRANS RETURNED
+A3a ACTUAL INTERNAL JOIN DECLARATION RETURNED
+A3a OPAQUE ACTUAL JOIN COMMITTED AND AUDITED
+@ArithCoh.Faltings.RiemannRochConstruction.verticalPowerSuccessor_leftTail_pointwise_value : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (ν : (w : InfinitePlace K) → pointLambda C w.embedding (complexLine C w.embedding N) → ℝ)
+  (positive : Bool) (n : ℕ) (w : InfinitePlace K)
+  (x :
+    pointLambda C w.embedding
+      (complexLine C w.embedding
+        (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝ C hregular hdim p positive (n + 1))
+          N))),
+  ν w
+      ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailComplexIso C hregular hdim p hp
+            w.embedding N hN positive n))
+        ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedFactorTailIso C hregular hdim p hp
+              w.embedding
+              (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝¹ C hregular hdim p positive n)
+                N)
+              ⋯ positive))
+          ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+              ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso
+                (tensorAssocLineIso
+                  (if positive = true then
+                    ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝ C hregular hdim p
+                  else ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝ C p)
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝² C hregular hdim p positive n) N ⋯ ⋯
+                  hN)))
+            x))) =
+    (fun sectionValue =>
+        ν w
+          ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailComplexIso C hregular hdim p hp
+                w.embedding N hN positive n))
+            ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+                (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedFactorTailIso C hregular hdim p hp
+                  w.embedding
+                  (sheafTensor
+                    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝³ C hregular hdim p positive n) N)
+                  ⋯ positive))
+              sectionValue)))
+      ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+          ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso
+            (tensorAssocLineIso
+              (if positive = true then
+                ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝¹ C hregular hdim p
+              else ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝¹ C p)
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝⁴ C hregular hdim p positive n) N ⋯ ⋯ hN)))
+        x)
+_private.FaltingsRRVerticalPowerSuccessorLeftTailPointwise.0.ArithCoh.Faltings.RiemannRochConstruction.verticalPowerSuccessor_leftTail_pointwise_value: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalPowerSuccessor_leftTail_pointwise : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (ν : (w : InfinitePlace K) → pointLambda C w.embedding (complexLine C w.embedding N) → ℝ)
+  (positive : Bool) (n : ℕ) (w : InfinitePlace K)
+  (x :
+    pointLambda C w.embedding
+      (complexLine C w.embedding
+        (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝ C hregular hdim p positive (n + 1))
+          N))),
+  ν w
+      ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailComplexIso C hregular hdim p hp
+            w.embedding N hN positive n))
+        ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedFactorTailIso C hregular hdim p hp
+              w.embedding
+              (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝¹ C hregular hdim p positive n)
+                N)
+              ⋯ positive))
+          ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+              ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso
+                (tensorAssocLineIso
+                  (if positive = true then
+                    ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝ C hregular hdim p
+                  else ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝ C p)
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝² C hregular hdim p positive n) N ⋯ ⋯
+                  hN)))
+            x))) =
+    (fun sectionValue =>
+        ν w
+          ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailComplexIso C hregular hdim p hp
+                w.embedding N hN positive n))
+            ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+                (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedFactorTailIso C hregular hdim p hp
+                  w.embedding
+                  (sheafTensor
+                    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝³ C hregular hdim p positive n) N)
+                  ⋯ positive))
+              sectionValue)))
+      ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+          ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso
+            (tensorAssocLineIso
+              (if positive = true then
+                ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝¹ C hregular hdim p
+              else ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝¹ C p)
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝⁴ C hregular hdim p positive n) N ⋯ ⋯ hN)))
+        x)
+_private.FaltingsRRVerticalPowerSuccessorLeftTailPointwise.0.ArithCoh.Faltings.RiemannRochConstruction.verticalPowerSuccessor_leftTail_pointwise: [propext,
+ Quot.sound,
+ Classical.choice]

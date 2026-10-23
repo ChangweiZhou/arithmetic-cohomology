@@ -1,0 +1,10 @@
+SINGLE SOURCE TRANSPORT EVALUATION DECLARATION RETURNED
+ArithCoh.Faltings.RiemannRochConstruction.verticalPowerSourceTransport_evaluation : ∀ (Y X : Scheme)
+  [inst : HasExt (Sheaf (Opens.grothendieckTopology ↥X) AddCommGrpCat)] (H : Y.Modules → X.Modules) (φ : ℂ →+* ↑Γ(X, ⊤))
+  (L L' : Y.Modules) (Q : X.Modules) (h : L = L') (e : H L' ≅ Q) (ν : cohomologyLine φ Q → ℝ)
+  (t : cohomologyLine φ (H L)),
+  ν ((determinantEquiv φ (Eq.rec (motive := fun S x => (H S ≅ Q) → (H L ≅ Q)) (fun f => f) h e)) t) =
+    ν ((determinantEquiv φ e) (h ▸ t))
+ArithCoh.Faltings.RiemannRochConstruction.verticalPowerSourceTransport_evaluation: [propext,
+ Quot.sound,
+ Classical.choice]

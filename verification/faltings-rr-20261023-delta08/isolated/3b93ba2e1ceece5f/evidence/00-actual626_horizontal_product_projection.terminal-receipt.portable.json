@@ -1,0 +1,83 @@
+{
+  "module": "FaltingsRRActualCompatibleProductCohomology",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleProductCohomology.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleScalarExtension",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleScalarExtension.olean",
+      "sha256": "fcab284736dca97fb9d86bfaecd0a4f36416c7dc0f4021a2fe15b7aaac8ccbf2",
+      "source": "<temporary-check>/faltings-compatible-scalar-extension-direct-composition13-20261022/source/FaltingsRRActualCompatibleScalarExtension.lean",
+      "source_sha256": "2a27fb29a0923cab8f70d3e19995c1f33e78dc71a653a4b23f1fd2b97013f035",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual137_compatible_direct_composition/receipt.json",
+      "receipt_sha256": "23a7fff54423d07ca0c3de6b727ba843a4fd8d9a106fd14d67b87b2ba08ff94f"
+    },
+    {
+      "module": "FaltingsRRActualIntegralConeExterior",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualIntegralConeExterior.olean",
+      "sha256": "c4ac133ceb85acc7f49154570a1fe8a12fc3811ed48e6460e153c5f3fe29105e",
+      "source": "<temporary-check>/faltings-integral-cone-exterior-same-basis04-20261022/source/FaltingsRRActualIntegralConeExterior.lean",
+      "source_sha256": "cd0ce4bde8eb3e56cdbd5e06522d1766cff648ef384a90c00077c66d4fa77842",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual192_integral_same_basis/receipt.json",
+      "receipt_sha256": "98435a34285cd70a61d32c0cc5de2c0a7fac479800f74e659302a62ec26d47de"
+    }
+  ],
+  "target": "Original compatible product cochain equivalence and inclusion/projection cohomology readbacks",
+  "required_audits": [
+    "originalCompatibleProductCochainEquiv",
+    "originalCompatibleProductH0",
+    "originalCompatibleProductH1",
+    "originalCompatibleProduct_inl",
+    "originalCompatibleProduct_snd"
+  ],
+  "audit_scope": "Existing five #print axioms retained; full fatal importing gate required after success before endpoint use",
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ROOT_AUTHORIZED_HORIZONTAL_IDLE_GAP",
+  "status": "ACCEPTED_SOURCE",
+  "source": "<temporary-check>/faltings-horizontal-product-projection07-uncompiled-20261023/source/FaltingsRRActualCompatibleProductCohomology.lean",
+  "source_sha256": "3b93ba2e1ceece5f2c3bb7b135ac3a08133eafad327a92f3a91f747b43830697",
+  "source_root": "<temporary-check>/faltings-horizontal-product-projection07-uncompiled-20261023/source",
+  "predecessor_source": "<temporary-check>/faltings-horizontal-product-explicit-coprod06-20261023/source/FaltingsRRActualCompatibleProductCohomology.lean",
+  "predecessor_source_sha256": "f6573e3c95f0f65c00befeb6f25528109a91a791b4c0bf0ba57287933b9f60eb",
+  "predecessor_job": "<temporary-check>/faltings-horizontal-product-explicit-coprod06-20261023/PRODUCT_COHOMOLOGY_EXPLICIT_COPROD_JOB.json",
+  "predecessor_job_sha256": "374b72b8b54d03d5bd9879d27aecc0e0b35e55a6249dd0872fbe791faabb7099",
+  "all_direct_imports_accepted": true,
+  "pending_direct_dependencies": [],
+  "reason": "One-site correction of actual623: remove nonexistent Prod.snd_mk from the existing simp-only list. The pair projection is reduced definitionally by simp after originalComplexProduct_tmul; all other source bytes and five named audits are unchanged.",
+  "source_only_not_kernel_acceptance": true,
+  "direct_source_imports_verified": [
+    "FaltingsRRActualCompatibleScalarExtension",
+    "FaltingsRRActualIntegralConeExterior"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleProductCohomology.olean",
+    "FaltingsRRActualCompatibleProductCohomology.lean"
+  ],
+  "started_utc": "2026-10-23T17:06:31.864179+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3433760,
+  "elapsed_seconds": 38.948,
+  "finished_utc": "2026-10-23T17:07:10.812612+00:00",
+  "log_sha256": "4a807873bd39b032e9fd90b80c8fac3543f444c453543b1812732f563422a0df",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleProductCohomology.olean",
+      "sha256": "4560d710e664d6da3f278851aaac5d32c3429d9817108284ae412cffde5ab60e",
+      "bytes": 992912
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+@ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductCochainEquiv : {R K :
+    Type} →
+  [inst : CommRing R] →
+    [inst_1 : Field K] →
+      [inst_2 : Algebra R K] →
+        [inst_3 : Algebra K ℂ] →
+          [inst_4 : Algebra R ℂ] →
+            [IsScalarTower R K ℂ] →
+              [FaithfulSMul R K] →
+                {A0 A1 B0 B1 C0 C1 : Type} →
+                  [inst_7 : AddCommGroup A0] →
+                    [inst_8 : _root_.Module R A0] →
+                      [inst_9 : AddCommGroup A1] →
+                        [inst_10 : _root_.Module R A1] →
+                          [inst_11 : AddCommGroup B0] →
+                            [inst_12 : _root_.Module R B0] →
+                              [inst_13 : AddCommGroup B1] →
+                                [inst_14 : _root_.Module R B1] →
+                                  [inst_15 : AddCommGroup C0] →
+                                    [inst_16 : _root_.Module R C0] →
+                                      [inst_17 : AddCommGroup C1] →
+                                        [inst_18 : _root_.Module R C1] →
+                                          {dA : A0 →ₗ[R] A1} →
+                                            {dB : B0 →ₗ[R] B1} →
+                                              {dC : C0 →ₗ[R] C1} →
+                                                (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC) →
+                                                  (M : ArithCoh.FiniteProjectiveModel R dA) →
+                                                    [inst_19 : Module.Projective R ↥(ArithCoh.TwoTermH0 dC)] →
+                                                      ArithCoh.TwoTermHomotopyEquiv
+                                                        ((ArithCoh.DRR.ComplexComparison.complexDifferential M.d).coprod
+                                                          (ArithCoh.DRR.ComplexComparison.complexDifferential
+                                                            (ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteExtension E
+                                                              M)))
+                                                        (ArithCoh.DRR.ComplexComparison.complexDifferential
+                                                          (ArithCoh.DRR.InsertionMaps.ExtensionModel.differential E M))
+ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductCochainEquiv: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductH0 : {R K : Type} →
+  [inst : CommRing R] →
+    [inst_1 : Field K] →
+      [inst_2 : Algebra R K] →
+        [inst_3 : Algebra K ℂ] →
+          [inst_4 : Algebra R ℂ] →
+            [IsScalarTower R K ℂ] →
+              [FaithfulSMul R K] →
+                {A0 A1 B0 B1 C0 C1 : Type} →
+                  [inst_7 : AddCommGroup A0] →
+                    [inst_8 : _root_.Module R A0] →
+                      [inst_9 : AddCommGroup A1] →
+                        [inst_10 : _root_.Module R A1] →
+                          [inst_11 : AddCommGroup B0] →
+                            [inst_12 : _root_.Module R B0] →
+                              [inst_13 : AddCommGroup B1] →
+                                [inst_14 : _root_.Module R B1] →
+                                  [inst_15 : AddCommGroup C0] →
+                                    [inst_16 : _root_.Module R C0] →
+                                      [inst_17 : AddCommGroup C1] →
+                                        [inst_18 : _root_.Module R C1] →
+                                          {dA : A0 →ₗ[R] A1} →
+                                            {dB : B0 →ₗ[R] B1} →
+                                              {dC : C0 →ₗ[R] C1} →
+                                                (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC) →
+                                                  (M : ArithCoh.FiniteProjectiveModel R dA) →
+                                                    [inst_19 : Module.Projective R ↥(ArithCoh.TwoTermH0 dC)] →
+                                                      ↥(ArithCoh.TwoTermH0
+                                                            ((ArithCoh.DRR.ComplexComparison.complexDifferential
+                                                                  M.d).coprod
+                                                              (ArithCoh.DRR.ComplexComparison.complexDifferential
+                                                                (ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteExtension
+                                                                  E M)))) ≃ₗ[ℂ]
+                                                        ↥(ArithCoh.TwoTermH0
+                                                            (ArithCoh.DRR.ComplexComparison.complexDifferential
+                                                              (ArithCoh.DRR.InsertionMaps.ExtensionModel.differential E
+                                                                M)))
+ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductH0: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductH1 : {R K : Type} →
+  [inst : CommRing R] →
+    [inst_1 : Field K] →
+      [inst_2 : Algebra R K] →
+        [inst_3 : Algebra K ℂ] →
+          [inst_4 : Algebra R ℂ] →
+            [IsScalarTower R K ℂ] →
+              [FaithfulSMul R K] →
+                {A0 A1 B0 B1 C0 C1 : Type} →
+                  [inst_7 : AddCommGroup A0] →
+                    [inst_8 : _root_.Module R A0] →
+                      [inst_9 : AddCommGroup A1] →
+                        [inst_10 : _root_.Module R A1] →
+                          [inst_11 : AddCommGroup B0] →
+                            [inst_12 : _root_.Module R B0] →
+                              [inst_13 : AddCommGroup B1] →
+                                [inst_14 : _root_.Module R B1] →
+                                  [inst_15 : AddCommGroup C0] →
+                                    [inst_16 : _root_.Module R C0] →
+                                      [inst_17 : AddCommGroup C1] →
+                                        [inst_18 : _root_.Module R C1] →
+                                          {dA : A0 →ₗ[R] A1} →
+                                            {dB : B0 →ₗ[R] B1} →
+                                              {dC : C0 →ₗ[R] C1} →
+                                                (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC) →
+                                                  (M : ArithCoh.FiniteProjectiveModel R dA) →
+                                                    [inst_19 : Module.Projective R ↥(ArithCoh.TwoTermH0 dC)] →
+                                                      ArithCoh.TwoTermH1
+                                                          ((ArithCoh.DRR.ComplexComparison.complexDifferential
+                                                                M.d).coprod
+                                                            (ArithCoh.DRR.ComplexComparison.complexDifferential
+                                                              (ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteExtension
+                                                                E M))) ≃ₗ[ℂ]
+                                                        ArithCoh.TwoTermH1
+                                                          (ArithCoh.DRR.ComplexComparison.complexDifferential
+                                                            (ArithCoh.DRR.InsertionMaps.ExtensionModel.differential E
+                                                              M))
+ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductH1: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_inl : ∀ {R K : Type}
+  [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : Algebra K ℂ] [inst_4 : Algebra R ℂ]
+  [IsScalarTower R K ℂ] [FaithfulSMul R K] {A0 A1 B0 B1 C0 C1 : Type} [inst_7 : AddCommGroup A0]
+  [inst_8 : _root_.Module R A0] [inst_9 : AddCommGroup A1] [inst_10 : _root_.Module R A1] [inst_11 : AddCommGroup B0]
+  [inst_12 : _root_.Module R B0] [inst_13 : AddCommGroup B1] [inst_14 : _root_.Module R B1] [inst_15 : AddCommGroup C0]
+  [inst_16 : _root_.Module R C0] [inst_17 : AddCommGroup C1] [inst_18 : _root_.Module R C1] {dA : A0 →ₗ[R] A1}
+  {dB : B0 →ₗ[R] B1} {dC : C0 →ₗ[R] C1} (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC)
+  (M : ArithCoh.FiniteProjectiveModel R dA) [inst_19 : Module.Projective R ↥(ArithCoh.TwoTermH0 dC)]
+  (x : ArithCoh.DRR.ComplexComparison.complexTerm M.P0),
+  ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalComplexProduct.symm (x, 0) =
+    (ArithCoh.Faltings.RiemannRochConstruction.originalComplexConeHom
+          (ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteInjection E M)).f0
+      x
+ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_inl: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_snd : ∀ {R K : Type}
+  [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : Algebra K ℂ] [inst_4 : Algebra R ℂ]
+  [IsScalarTower R K ℂ] [FaithfulSMul R K] {A0 A1 B0 B1 C0 C1 : Type} [inst_7 : AddCommGroup A0]
+  [inst_8 : _root_.Module R A0] [inst_9 : AddCommGroup A1] [inst_10 : _root_.Module R A1] [inst_11 : AddCommGroup B0]
+  [inst_12 : _root_.Module R B0] [inst_13 : AddCommGroup B1] [inst_14 : _root_.Module R B1] [inst_15 : AddCommGroup C0]
+  [inst_16 : _root_.Module R C0] [inst_17 : AddCommGroup C1] [inst_18 : _root_.Module R C1] {dA : A0 →ₗ[R] A1}
+  {dB : B0 →ₗ[R] B1} {dC : C0 →ₗ[R] C1} (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC)
+  (M : ArithCoh.FiniteProjectiveModel R dA) [Module.Projective R ↥(ArithCoh.TwoTermH0 dC)]
+  (x : ArithCoh.DRR.ComplexComparison.complexTerm (M.P0 × ↥(ArithCoh.TwoTermH0 dC))),
+  (ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalComplexProduct x).2 =
+    (ArithCoh.DRR.ComplexComparison.complexDifferential (ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteRow0 M).q) x
+ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_snd: [propext,
+ Quot.sound,
+ Classical.choice]
