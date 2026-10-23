@@ -1,0 +1,16 @@
+import FaltingsRRActualRestrictionPointEvaluationGluingCore
+import FaltingsRRActualRestrictionPointEvaluationInverseCore
+import FaltingsRRActualRestrictionSectionsPointEvaluation
+import FaltingsRRActualRestrictionPointEvaluationPrefix
+import FaltingsRRActualRestrictionGreenFrame
+import RequestProject.ClosedImmersion.PushforwardSectionsCore
+import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
+import Lean.Elab.Term
+
+set_option Elab.async false
+set_option stderrAsMessages false
+
+run_elab do
+  let err ← IO.getStderr
+  err.putStrLn "RR_EXACT_IMPORTS_SENTINEL reached after literal actual174 imports"
+  err.flush

@@ -1,0 +1,64 @@
+{
+  "module": "RequestProject.SerreLambda.AffineSectionBaseChange",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/AffineSectionBaseChange.lean",
+  "source_sha256": "d20a0bff1088514fe6f52e4b5f029f99a452bbcf3514dc49fb1414afbbaf00f0",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineSectionBaseChange.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.ExtSheafCoefficientRestriction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtSheafCoefficientRestriction.olean",
+      "sha256": "85780b0909a0bc554b99f9391adfbd77c221ac0f7d5ab26c667a9872e9732858"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAffineChartRestriction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAffineChartRestriction.olean",
+      "sha256": "cb6566a6a84563ae6bdcb53e1c4fbbc6142d8a1314f18855924831695589d59d"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineSectionBaseChange.olean",
+    "RequestProject/SerreLambda/AffineSectionBaseChange.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T23:45:44.294331+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 3.101,
+  "finished_utc": "2026-10-22T23:45:47.395817+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineSectionBaseChange.olean.private",
+      "sha256": "acce630f3b85d6e953b34413d95c180a7b9e29e607e6a3cef5207ffdd433884c",
+      "bytes": 41672
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineSectionBaseChange.olean.server",
+      "sha256": "8f4cc8ce87fdbc3b5cdba7bf5c795590aa507da7dc6be2d728c3cd51e56b42cb",
+      "bytes": 4304
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineSectionBaseChange.olean",
+      "sha256": "854e59dc4d17f6f4e6100e6d1a8f239993e283e05198e7726fdabd5e4fc0e33a",
+      "bytes": 86984
+    }
+  ]
+}

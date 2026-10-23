@@ -1,0 +1,84 @@
+{
+  "order": 90,
+  "phase": "ORIGINAL_PENDING_S3B214_CONTINUATION",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.RelativeCanonical.ConormalExteriorFrames",
+  "action": "compile_unchanged_pending_original",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/RelativeCanonical/ConormalExteriorFrames.lean",
+  "source_sha256": "987fbe017bae1c1d5f21f4372b085505262d0f1d98295c70bcc41759879cb3a6",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ConormalExteriorFrames.olean",
+  "imports": [
+    {
+      "module": "RequestProject.RelativeCanonical.RankFrameTransitions",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/RankFrameTransitions.olean",
+      "sha256": "99409b033af827a1de987ac2b34ba2e904e947045d753e2361077f66589c7415",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 89,
+      "required_successor_source_sha256": "9c4f7a03be001d6c27c0f24e965cb613193be6330025f14fce6da73840857550",
+      "predecessor_artifact_sha256": null,
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ExteriorFrameTransition",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ExteriorFrameTransition.olean",
+      "sha256": "bda490f7e31f11a933f1ef1e4fd60608290825a39ef1220401c8d2c6a1150bea",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.RelativeCanonical.RankFrameTransitions"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/RelativeCanonical/ConormalExteriorFrames.lean",
+    "sha256": "987fbe017bae1c1d5f21f4372b085505262d0f1d98295c70bcc41759879cb3a6",
+    "bytes": 1628
+  },
+  "original_receipt": null,
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/090_ConormalExteriorFrames/JOB.json",
+  "job_sha256": "0dc2547672f02275a49cb78e61a5006b90087ff73e192144ef0d6aade117e609",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ConormalExteriorFrames.olean",
+    "RequestProject/RelativeCanonical/ConormalExteriorFrames.lean"
+  ],
+  "started_utc": "2026-10-23T00:54:16.236574+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.572,
+  "finished_utc": "2026-10-23T00:54:18.808348+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ConormalExteriorFrames.olean.private",
+      "sha256": "d674a21aeee4890f58f934afd941ec610dc442002fa9fe95b51f2ff37e4cdc25",
+      "bytes": 35944
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ConormalExteriorFrames.olean.server",
+      "sha256": "b7f30f0d597f7e0251055b54182c6a30ea5267f9f2fa73c533e1c00be693ad2d",
+      "bytes": 3592
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ConormalExteriorFrames.olean",
+      "sha256": "d22cb5c5f4feb600d6c8a9baa2bdbab4266e6b4b3125d6fd3a2f2d553fd0b96e",
+      "bytes": 80632
+    }
+  ]
+}

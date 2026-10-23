@@ -1,0 +1,95 @@
+{
+  "order": 25,
+  "phase": "PRESERVED_EXISTING_FAMILY_CUT",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.ArithmeticS3BComparison",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/ArithmeticS3BComparison.lean",
+  "source_sha256": "2f485707e6cc4bb4fd1cb1980ce59f83ac3b8b9c0d0642dc5888051dd4ab97b7",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticS3BComparison.olean",
+  "imports": [
+    {
+      "module": "Init",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Init.olean",
+      "sha256": "9536a81d186ceaf681a93dfedc99d48f4438266389b69538feee86985306d8e2",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonCechFiniteModel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonCechFiniteModel.olean",
+      "sha256": "51fed8203b94728f096b15bbbb5550c448c796160b9246aa79402ddfac6cc771",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BProjectiveComparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BProjectiveComparison.olean",
+      "sha256": "16887ae50744854354e459eee42ba9fc17f79d13069a8eb9739d26ed6b6aafc5",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 23,
+      "required_successor_source_sha256": "ca24d0c7c3e1f2337a7e49ac57bf0c0ac941ab10d2f34693170b4925570a563f",
+      "predecessor_artifact_sha256": "16887ae50744854354e459eee42ba9fc17f79d13069a8eb9739d26ed6b6aafc5",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LCIAtlas",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/LCIAtlas.olean",
+      "sha256": "18c07373a923ab146c548742074b2984fe2e595ebc1018fb2073873b6c539ec3",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 24,
+      "required_successor_source_sha256": "2c474e244597ca6f1dbff459e502077accb500a946b705ca97b7cf6a13c8f6c8",
+      "predecessor_artifact_sha256": "73384843816babec13836cd1339863cc03cdd75fe5a8ed8ffb33e8e851399b72",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.PNSerreDuality.S3BProjectiveComparison",
+    "RequestProject.RelativeCanonical.LCIAtlas"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/ArithmeticS3BComparison.lean",
+    "sha256": "2f485707e6cc4bb4fd1cb1980ce59f83ac3b8b9c0d0642dc5888051dd4ab97b7",
+    "bytes": 5332
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library302_s3b_three_owner_15/receipt.json",
+    "sha256": "abb72f35c59ab3e8083f65e6596bd254ab2375bbcea1227084a5ebb41f9a496e",
+    "bytes": 3179
+  },
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/025_ArithmeticS3BComparison/JOB.json",
+  "job_sha256": "d7cc1716e519a3650b1420ed8a82eec9af99a23a87fc2e70a49ea28bcd3794ba",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticS3BComparison.olean",
+    "RequestProject/SerreLambda/ArithmeticS3BComparison.lean"
+  ],
+  "started_utc": "2026-10-23T00:33:27.468509+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 5.49,
+  "finished_utc": "2026-10-23T00:33:32.958600+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticS3BComparison.olean",
+      "sha256": "64c7e7c907100f80bac9a7a404d58faf807bd92e0fedf02c1c99298bf8d7769f",
+      "bytes": 200512
+    }
+  ]
+}

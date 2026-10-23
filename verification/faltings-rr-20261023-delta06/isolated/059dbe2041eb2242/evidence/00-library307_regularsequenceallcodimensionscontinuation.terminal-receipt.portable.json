@@ -1,0 +1,72 @@
+{
+  "module": "RequestProject.SerreLambda.RegularSequenceAllCodimensionsContinuation",
+  "source": "<temporary-check>/faltings-regularsequence-allcodim-continuation01-uncompiled-20261022/source/RequestProject/SerreLambda/RegularSequenceAllCodimensionsContinuation.lean",
+  "source_sha256": "059dbe2041eb22421ce1dccbef9573055f082bd89da1de9bbc4ca6e9b2d2780d",
+  "source_root": "<temporary-check>/faltings-regularsequence-allcodim-continuation01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-regularsequence-allcodim-continuation01-uncompiled-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceAllCodimensionsContinuation.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceTopExt",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceTopExt.olean",
+      "sha256": "61ec2a7e4bbe1c8f1dd73a446d036fbb4632ac579ccfe445077bfc6d855cf4de"
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceExtVanishing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceExtVanishing.olean",
+      "sha256": "21b147ea78c306eb155a23ca7fe1c877c27f06d9c142206cefe8853de0fb33c7"
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Quotient.Operations",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Ideal/Quotient/Operations.olean",
+      "sha256": "ec57902d4edbd8322c9adc3d405c4d674d8ef6d65b45fe1bdca925b46c1cf8b8"
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceAllCodimensions",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceAllCodimensions.olean",
+      "sha256": "8bb56edab23dc767f4dece156e45b21185ebfe5eb27510e062b0cdc4bcec621d"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Verbatim original all-codimension suffix continuation plus original prerequisites and import-only ExtConormalComparison; existing prefix artifacts unchanged. No mathematical body or hypothesis change.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceAllCodimensionsContinuation.olean",
+    "RequestProject/SerreLambda/RegularSequenceAllCodimensionsContinuation.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T23:03:15.880684+00:00",
+  "environment_sha256": "925a59b577787ea22f53a2a350ae4562d0b4a45040e049339aad2dfc606be8e5",
+  "exit_code": 0,
+  "elapsed_seconds": 2.229,
+  "finished_utc": "2026-10-22T23:03:18.109466+00:00",
+  "log_sha256": "b23d57073ff921175c9d372987025a4c5f100628968a4491f7ebf7f82bb3f6e4",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceAllCodimensionsContinuation.olean.private",
+      "sha256": "e9c14d67730a76700bc72bd9fa530628cd608daf1a2e1754ddf10451ee219fad",
+      "bytes": 70360
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceAllCodimensionsContinuation.olean.server",
+      "sha256": "2790c5e09635fa870515786d8c2a5f77bf2177947bc6ecd916a37cd27fa59f7a",
+      "bytes": 4712
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceAllCodimensionsContinuation.olean",
+      "sha256": "8f43af081c9e96141dd328c2757537cad7f5f5b9a56dd3acf904c022063f079a",
+      "bytes": 119792
+    }
+  ]
+}

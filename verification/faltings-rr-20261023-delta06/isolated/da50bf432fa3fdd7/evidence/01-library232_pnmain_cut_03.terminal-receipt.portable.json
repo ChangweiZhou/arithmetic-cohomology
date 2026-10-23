@@ -1,0 +1,63 @@
+{
+  "module": "RequestProject.PNSerreDuality.Trace",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNSerreDuality/Trace.lean",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "source_sha256": "da50bf432fa3fdd78aa56ba9462d5c8fc9c9f8c5e32622c5a1e28b6b39ba849e",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/Trace.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.Canonical",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/Canonical.olean",
+      "sha256": "ac7c26bf71b5645487407a7269289c4849512290dc317b7ba0e025e6f30f8890"
+    },
+    {
+      "module": "RequestProject.PNCohomology.PNMain",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/PNMain.olean",
+      "sha256": "3118d6fa1d65fd66ff38f5daeb5d893e5ec8d1567bdbeb8a0184a082ae414bfe"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary fixed original S3B dependency owner integration: PNMain existing finite Core and verbatim unique tail; dependent current accepted bodies unchanged. No cohomology proof reconstruction.",
+  "queue_manifest": "<temporary-check>/faltings-pnmain-shared-owner01-uncompiled-20261022/CENTRAL_EXECUTION_ORDER.json",
+  "queue_manifest_sha256": "39c8e13426622fa9a8b8176c48e6005359f4395ddf6918ae03bca2db0a65d65f",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/Trace.olean",
+    "RequestProject/PNSerreDuality/Trace.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T19:04:59.249191+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 3.855,
+  "finished_utc": "2026-10-22T19:05:03.104671+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/Trace.olean.private",
+      "sha256": "2b7f1755987590508c5c2f284e431608b4985ad6a0379329493721397a289d01",
+      "bytes": 55512
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/Trace.olean.server",
+      "sha256": "930f3cea268399f2af4620a3df8b2d113a549993d4dbb2cedb862562b7d5ce8d",
+      "bytes": 4376
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/Trace.olean",
+      "sha256": "90bac19bbb0e3caecd89320b048f42010cf0f52458df22c50cf99b347ed20636",
+      "bytes": 111632
+    }
+  ]
+}

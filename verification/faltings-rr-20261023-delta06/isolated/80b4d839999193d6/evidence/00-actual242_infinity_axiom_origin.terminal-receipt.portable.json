@@ -1,0 +1,47 @@
+{
+  "module": "FaltingsInfinityAxiomOrigin",
+  "source": "<temporary-check>/faltings-infinity-axiom-origin01-20261023/source/FaltingsInfinityAxiomOrigin.lean",
+  "source_sha256": "80b4d839999193d6a05f0bf5aabd5c1b67cb16fdeb87f298a4333a4c007e89d8",
+  "source_root": "<temporary-check>/faltings-infinity-axiom-origin01-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsInfinityAxiomOrigin.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCanonicalDegree",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCanonicalDegree.olean",
+      "sha256": "e08ff4fcafb56f72f2796579d2657bc3d1e8b56129b2be5c55c215c4d851b17f"
+    }
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Locate actual241 sorryAx transitive origin among literal accepted producers. No proof changes and no theorem acceptance inferred from exit0.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsInfinityAxiomOrigin.olean",
+    "FaltingsInfinityAxiomOrigin.lean"
+  ],
+  "started_utc": "2026-10-23T01:15:01.903673+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 52.506,
+  "finished_utc": "2026-10-23T01:15:54.409803+00:00",
+  "log_sha256": "ea3793bb317babed9b90d832b24cdee4f93d617e86141b8ef31a9ed5f3fe884e",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsInfinityAxiomOrigin.olean",
+      "sha256": "7099b57dcf5f72ad2f4cec82055f0cc7fb088b53b403fb7794e229e0ac59c5a3",
+      "bytes": 39496
+    }
+  ]
+}

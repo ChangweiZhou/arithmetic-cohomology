@@ -1,0 +1,122 @@
+{
+  "order": 1,
+  "phase": "SINGLE_OWNER_COMPATIBILITY_FACADE",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.PNCohomology.SheafLinearLESCore",
+  "action": "replace_existing_owner",
+  "source": "<temporary-check>/faltings-whole-infinity-les-owner01-uncompiled-20261023/source/RequestProject/PNCohomology/SheafLinearLESCore.lean",
+  "source_sha256": "f00b457a364a74b5233b4e1e17b24454f88b582f49edf39bf89f850bd03be390",
+  "source_root": "<temporary-check>/faltings-whole-infinity-les-owner01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-infinity-les-owner01-uncompiled-20261023/environment.json",
+  "environment_sha256": "c6a12a84da11e54e582f4eb34cb332993d19bb2158dfe25de70a9e5568aeb087",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/SheafLinearLESCore.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SheafCohomology.SheafActionCohomologyCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SheafCohomology/SheafActionCohomologyCore.olean",
+      "sha256": "54067bd636a502f5675718eeaeb06b598acf15e5042b3b07a23ada76d1dfc3d3",
+      "bytes": 404008,
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.BaseLinear.ExtClassNaturalityCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/ExtClassNaturalityCore.olean",
+      "sha256": "0dbfdcf7c389b046c9eb47f13486b34b262c0da0ff9945cb42263182289dd46c",
+      "bytes": 49928,
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.PNCohomology.LESFiniteness",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/LESFiniteness.olean",
+      "sha256": "080f0d6b15471d863b52734dfe106e9631f84711edda16b7cba3747d8bfc64d5",
+      "bytes": 197184,
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRGreenHaarChi_infinite_quadratic_increment",
+  "reason": "Exact WholeInfinity union currently imports two owners of extConnR/shortActHom. Reuse unchanged accepted LESFiniteness via this existing Core module facade. All five original Core declaration blocks are byte-identical; all10 shared private-level constants have identical semantic types/values, differing only hygienic binder names. No new math or assumptions.",
+  "original_source": {
+    "path": "<checked-workspace>/repair-variant/source/RequestProject/PNCohomology/SheafLinearLESCore.lean",
+    "sha256": "fb4d8db3afde0897322aff05205fe3c19a03141cf2a7a343109d330bca9fef13",
+    "bytes": 2978
+  },
+  "original_receipt": {
+    "receipt": {
+      "path": "<checked-workspace>/repair-variant/logs/gate-1792281510.jsonl",
+      "sha256": "66010df02f6749441e7eb7e181483c036b8bf983b84d5cfe82397cc4032890f1",
+      "bytes": 32658
+    },
+    "line": 39,
+    "line_sha256": "19483831e9ef7e6e080e8c464d4e41d7c246c4c28ad46a2ca89a70437e23daf3",
+    "record": {
+      "module": "RequestProject.PNCohomology.SheafLinearLESCore",
+      "source_sha256": "fb4d8db3afde0897322aff05205fe3c19a03141cf2a7a343109d330bca9fef13",
+      "command": [
+        "timeout",
+        "180",
+        "lean",
+        "-j1",
+        "-M6500",
+        "-DmaxHeartbeats=200000",
+        "-DsynthInstance.maxHeartbeats=20000",
+        "-o",
+        "<checked-workspace>/repair-variant/build/RequestProject/PNCohomology/SheafLinearLESCore.olean",
+        "RequestProject/PNCohomology/SheafLinearLESCore.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 11.54,
+      "log": "<checked-workspace>/repair-variant/logs/RequestProject.PNCohomology.SheafLinearLESCore.log",
+      "output_exists": true
+    },
+    "source_matches": true,
+    "artifact_output_path_matches_resolved": true,
+    "artifact_hash_note": "Original gate records path/existence and source hash, not artifact hash. Current public artifact pinned separately and imported by already accepted NumericalInfinity/Intersection closure."
+  },
+  "compiled_type_representation_delta": "Only hygienic binder names differ; all constant references, levels, scalar metadata, safety and hints equal. See evidence/PRIVATE_NAME_AND_EXPRESSION_DELTAS.json.",
+  "required_preservation_plan": {
+    "path": "<temporary-check>/faltings-whole-infinity-les-owner01-uncompiled-20261023/ARTIFACT_PRESERVATION_PLAN.json",
+    "sha256": "bbfda448cfce3d09c1ba3c467e746a038adb2192e36572376c7810101dcfb314",
+    "bytes": 5230
+  },
+  "cached_downstream_rebuilds": [],
+  "execution_gate": "After current package03 batch completes, central lane alone verifies source/import/facet pins and preserves4 facets before replacing only this overlay family. No compiler invoked by preparer. Cached consumers remain unchanged; actual original WholeInfinity/final consumer is the new union validation.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/SheafLinearLESCore.olean",
+    "RequestProject/PNCohomology/SheafLinearLESCore.lean"
+  ],
+  "started_utc": "2026-10-23T00:56:13.178659+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 1.846,
+  "finished_utc": "2026-10-23T00:56:15.025076+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/SheafLinearLESCore.olean.private",
+      "sha256": "009d1868c868b35bb5f2e7376392e0117f95ad1b2143df1f9b9977cfeb0c12b1",
+      "bytes": 96
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/SheafLinearLESCore.olean.server",
+      "sha256": "9e071cb7c363cdc50d25e8359ad81c2cc57abea6c9cbc343817eaed9fabef943",
+      "bytes": 2560
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/SheafLinearLESCore.olean",
+      "sha256": "7bbdc8a65a0e19ba43a5f9cc447c4988efc9bc8ebb7b08631fce6e59f1fa3568",
+      "bytes": 38568
+    }
+  ]
+}

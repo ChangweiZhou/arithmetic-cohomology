@@ -1,0 +1,63 @@
+{
+  "module": "RequestProject.PNCohomology.TwistResolution",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNCohomology/TwistResolution.lean",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "source_sha256": "052c26cc71cc202e0ddc841c5ffd53cea8662e459361a109f2784eccb2ae2a93",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/TwistResolution.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNCohomology.LESFiniteness",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/LESFiniteness.olean",
+      "sha256": "080f0d6b15471d863b52734dfe106e9631f84711edda16b7cba3747d8bfc64d5"
+    },
+    {
+      "module": "RequestProject.PNCohomology.PNMain",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/PNMain.olean",
+      "sha256": "3118d6fa1d65fd66ff38f5daeb5d893e5ec8d1567bdbeb8a0184a082ae414bfe"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary fixed original S3B dependency owner integration: PNMain existing finite Core and verbatim unique tail; dependent current accepted bodies unchanged. No cohomology proof reconstruction.",
+  "queue_manifest": "<temporary-check>/faltings-pnmain-shared-owner01-uncompiled-20261022/CENTRAL_EXECUTION_ORDER.json",
+  "queue_manifest_sha256": "39c8e13426622fa9a8b8176c48e6005359f4395ddf6918ae03bca2db0a65d65f",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/TwistResolution.olean",
+    "RequestProject/PNCohomology/TwistResolution.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T19:04:44.302969+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 14.908,
+  "finished_utc": "2026-10-22T19:04:59.210975+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/TwistResolution.olean.private",
+      "sha256": "786a7c2ec5e6aa266517aa375109c2619b14acd273898a2e79b24e1df8dbeb72",
+      "bytes": 173256
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/TwistResolution.olean.server",
+      "sha256": "b3b3463b65cbda1aee67484a95840300fb8269665bcecf6d5ef182641dbc4142",
+      "bytes": 8760
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/TwistResolution.olean",
+      "sha256": "3b0182ebda22d07654b40109d80173eaf256af428edb89dde79dd869422067d7",
+      "bytes": 258936
+    }
+  ]
+}

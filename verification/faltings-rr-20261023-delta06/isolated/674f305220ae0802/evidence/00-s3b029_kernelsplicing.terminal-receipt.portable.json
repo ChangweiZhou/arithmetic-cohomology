@@ -1,0 +1,58 @@
+{
+  "module": "RequestProject.TwistGeneration.KernelSplicing",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/TwistGeneration/KernelSplicing.lean",
+  "source_sha256": "674f305220ae08027aa0daf98f0465fc3747233b901ccdde97d52fe16183ee88",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelSplicing.olean",
+  "imports": [
+    {
+      "module": "Mathlib.Algebra.Homology.ExactSequence",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/ExactSequence.olean",
+      "sha256": "66f9ecdc1744ebcd03c9f77e6134e6bea2d8f8f63abc93d6ca6218094d676461"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelSplicing.olean",
+    "RequestProject/TwistGeneration/KernelSplicing.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T17:58:14.635696+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.155,
+  "finished_utc": "2026-10-22T17:58:16.790796+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelSplicing.olean.private",
+      "sha256": "6eac690988c5231658ca7c56990b9f0db8b16dc55836726312a5ef11613f557f",
+      "bytes": 103496
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelSplicing.olean.server",
+      "sha256": "9c1355c512f422e68080402c9aafec1c7fb74a7c925103641b57a7a3b3efb88b",
+      "bytes": 4872
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelSplicing.olean",
+      "sha256": "1e1cf019025609a2c100ae1a2f2d97d65be9920850bee9a031fffefb00a0cd90",
+      "bytes": 67768
+    }
+  ]
+}

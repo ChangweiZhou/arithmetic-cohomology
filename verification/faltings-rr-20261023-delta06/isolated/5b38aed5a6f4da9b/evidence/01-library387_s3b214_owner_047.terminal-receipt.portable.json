@@ -1,0 +1,94 @@
+{
+  "order": 47,
+  "phase": "PRESERVED_EXISTING_FAMILY_CUT",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.ExtAffineChartComparison",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/ExtAffineChartComparison.lean",
+  "source_sha256": "5b38aed5a6f4da9b171a6cbc3b45654523d08986240ace0cb74b8dbc0aafef63",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAffineChartComparison.olean",
+  "imports": [
+    {
+      "module": "Init",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Init.olean",
+      "sha256": "9536a81d186ceaf681a93dfedc99d48f4438266389b69538feee86985306d8e2",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtConormalOverlap",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalOverlap.olean",
+      "sha256": "810a5a21845a44fa9d86d9d0e9a1fdc79147b918406c2e60c0c5c927b3957c5f",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ChartAdjunction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ChartAdjunction.olean",
+      "sha256": "8f95e3e6477febbee1e572efeb59378715059e72753a20227f42b83cf1346eb1",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 46,
+      "required_successor_source_sha256": "2ed54f16c7a9dad0d48483ed6c769a6457171378023653522bcdc6a2ab15e4a9",
+      "predecessor_artifact_sha256": "c1c74d1047862a178e81ec48876213ef6795ed458a0eec0c250faace45702f37",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.RelativeCanonical.ChartAdjunction"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/ExtAffineChartComparison.lean",
+    "sha256": "5b38aed5a6f4da9b171a6cbc3b45654523d08986240ace0cb74b8dbc0aafef63",
+    "bytes": 3625
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/s3b137_extaffinechartcomparison/receipt.json",
+    "sha256": "bfb71d6cf0e63812745f7efd1d5d03d76a00f42844967ed9721690bbcb12faab",
+    "bytes": 3297
+  },
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/047_ExtAffineChartComparison/JOB.json",
+  "job_sha256": "7937b37dda4c1ec1ce4facd3c48b8b17526cde79410ce5e8b131cfca0bd67853",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAffineChartComparison.olean",
+    "RequestProject/SerreLambda/ExtAffineChartComparison.lean"
+  ],
+  "started_utc": "2026-10-23T00:37:37.461208+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 3.802,
+  "finished_utc": "2026-10-23T00:37:41.263758+00:00",
+  "log_sha256": "1666ee1d45f0b6133c89b4b96fded1b0a0d8d7aa454a267f51b820ff31655191",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAffineChartComparison.olean.private",
+      "sha256": "addbc11198ef825fbe6e492dbaa468be8225befcc49f8de7540a5470b2c34cba",
+      "bytes": 21104
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAffineChartComparison.olean.server",
+      "sha256": "60bf7a2635b6a40bc0ec26f445fb43b540a1e94f12bc8a7d6e908fe45658687c",
+      "bytes": 5824
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAffineChartComparison.olean",
+      "sha256": "6dc8518e314b095245005fc2f058fd584f06b7c0417dba06e4bc8f312351a677",
+      "bytes": 137472
+    }
+  ]
+}

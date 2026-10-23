@@ -1,0 +1,68 @@
+{
+  "module": "RequestProject.DRR.ComplexComparison.ExteriorComparison",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/DRR/ComplexComparison/ExteriorComparison.lean",
+  "source_sha256": "7521b4b821584f47455a45e2d849247964ad5b874c3e3e7efc014d5c306a53a2",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/ExteriorComparison.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.ComplexComparison.FiniteCone",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/FiniteCone.olean",
+      "sha256": "6e7cbd4f284f93d2d3d3cc13462716e17df574a01db4fbe7460a33936404c93f"
+    },
+    {
+      "module": "RequestProject.FiniteHermitian.CohomologyDeterminant",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/FiniteHermitian/CohomologyDeterminant.olean",
+      "sha256": "61b1d550365ccf3ebb7045ddc3c0da490e0061ac46a843aa7c9b89ea565c4041"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.TensorProduct.Basis",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/TensorProduct/Basis.olean",
+      "sha256": "5402f298cf54d4e3e431b6f205e62cabe1dc1879dda8eb175b13a258b22e8c48"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRHorizontalCanonicalRestrictionIntersection -> FaltingsRRHorizontalAdjunctionProductFormula -> FaltingsRRActualCanonicalResidueDeterminant -> FaltingsRRActualAdjunctionComplexScalar -> FaltingsRRActualAdjunctionUnitPoint -> FaltingsRRActualArithmeticQuotientPoint -> FaltingsRRActualCompatibleQuotientCoordinate -> RequestProject.DRR.ComplexComparison.ExteriorComparison",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/ExteriorComparison.olean",
+    "RequestProject/DRR/ComplexComparison/ExteriorComparison.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T16:37:25.670680+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 25.849,
+  "finished_utc": "2026-10-22T16:37:51.520286+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/ExteriorComparison.olean.private",
+      "sha256": "a11b7aa58ec29d79f0d062b8fb4280cdb31f4528de99c475f796d3f7532dd046",
+      "bytes": 516528
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/ExteriorComparison.olean.server",
+      "sha256": "79d76739a6c2795b41376ea84b1acb35763b250c43532dbea4822e25f1248401",
+      "bytes": 7072
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/ExteriorComparison.olean",
+      "sha256": "66027cdd6d84e7944fce0e678a063618d33101ef6f3b176fb17a57f81cccec5c",
+      "bytes": 779792
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "order": 56,
+  "phase": "PRESERVED_EXISTING_FAMILY_CUT",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.ExtIdealChartRestriction",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/ExtIdealChartRestriction.lean",
+  "source_sha256": "ea3629f24d417d8bbdea098214e08b07f54fdf086c850c52829a161b4078efe1",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtIdealChartRestriction.olean",
+  "imports": [
+    {
+      "module": "Init",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Init.olean",
+      "sha256": "9536a81d186ceaf681a93dfedc99d48f4438266389b69538feee86985306d8e2",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtIdealBaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtIdealBaseChange.olean",
+      "sha256": "23f80c3f12d90ba3464b584130fc73e3e529a0b464850632d2c564be456bfd88",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 53,
+      "required_successor_source_sha256": "85ea5fca528151c6ca12685e88ec9632467d4b713a639d0c1b13fc0203185904",
+      "predecessor_artifact_sha256": "4a3f21d3e728dbc1be6298eabb8506f5409da2f1ec45bf6b1d2a04faf75647e7",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtIdealAffineUnit",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtIdealAffineUnit.olean",
+      "sha256": "78f76c79b835106f608dd2f0d55bb35b272dd024447fe15712780254d3ae57ac",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 55,
+      "required_successor_source_sha256": "c9d84d38e3fb6c935b217edab06f6e8cc36f288f999cff379e3838a17ab5c06d",
+      "predecessor_artifact_sha256": "9e46f99595f2503840a51fd2db80cb2d4e5c42d03c397ff8e17cd1e63159ef85",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAffineSectionRestriction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAffineSectionRestriction.olean",
+      "sha256": "35bd2c8123be264b11bcfc92c2ee9aed0db71765237396a61b2fa7fb31d649be",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.SerreLambda.ExtIdealBaseChange",
+    "RequestProject.SerreLambda.ExtIdealAffineUnit"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/source/RequestProject/SerreLambda/ExtIdealChartRestriction.lean",
+    "sha256": "ea3629f24d417d8bbdea098214e08b07f54fdf086c850c52829a161b4078efe1",
+    "bytes": 7543
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library320_s3b173_owner_07/receipt.json",
+    "sha256": "0a77971c935a2877140a88f4937e309480ba432c6702a970545ba9c6fa3786bf",
+    "bytes": 5465
+  },
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/056_ExtIdealChartRestriction/JOB.json",
+  "job_sha256": "25acb9b876453e198d4bcd7fdf1b76c06a9f5f5c86cf80e53cc4b12033e43b33",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtIdealChartRestriction.olean",
+    "RequestProject/SerreLambda/ExtIdealChartRestriction.lean"
+  ],
+  "started_utc": "2026-10-23T00:38:22.412898+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 45.555,
+  "finished_utc": "2026-10-23T00:39:07.967802+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtIdealChartRestriction.olean.private",
+      "sha256": "10ed4b742550611c37b86dc4a9fe5097c9791bda00380139d1a45c3c2cd60527",
+      "bytes": 404680
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtIdealChartRestriction.olean.server",
+      "sha256": "73dd65d48f9963377962d91c23b9e0dcb66eb4184800a6edda5722dd4fe2d8d0",
+      "bytes": 4032
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtIdealChartRestriction.olean",
+      "sha256": "c787226cf2141aced42dc303d9c34dd915f546894cf1e4d0dcd1c9fa968a8f3a",
+      "bytes": 161856
+    }
+  ]
+}

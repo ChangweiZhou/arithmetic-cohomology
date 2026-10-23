@@ -1,0 +1,69 @@
+{
+  "module": "RequestProject.RelativeCanonical.AffineIdealModel",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/RelativeCanonical/AffineIdealModel.lean",
+  "source_sha256": "228d7746fc4f073389f82d1f81c5c35ae25079e3c3bed6b50ad6578bbac39c1c",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/AffineIdealModel.olean",
+  "imports": [
+    {
+      "module": "RequestProject.RelativeCanonical.IdealSections",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/IdealSections.olean",
+      "sha256": "1fcca2805871e2c415fd4b3c47421fad85b401484b4a31be2eae6f2b4454ba65"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.SectionModuleComparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/SectionModuleComparison.olean",
+      "sha256": "bc3ed190f7f147c469107297f3b58ed962d12e087fba0e42c3ef64fd0066141a"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.AffineDenominators",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/AffineDenominators.olean",
+      "sha256": "6d1b532983fb564b00c5f4ebfae7e10c6e78edc7b1ee09089d70ab56ced50bb9"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/AffineIdealModel.olean",
+    "RequestProject/RelativeCanonical/AffineIdealModel.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T23:46:41.395505+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 4.643,
+  "finished_utc": "2026-10-22T23:46:46.038723+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/AffineIdealModel.olean.private",
+      "sha256": "4c9184076ce359a612ad804ac3aba8d4741db279bc1e740cf168e9cb855da736",
+      "bytes": 46400
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/AffineIdealModel.olean.server",
+      "sha256": "a10ecab5c2adb7564221720405a86b5536856faf4ae9bb4ab9678553dc697da2",
+      "bytes": 3176
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/AffineIdealModel.olean",
+      "sha256": "2caa27d08f9cca39c840c35e90a7dae4eb8e4355ad5932b75d6c806092fb331b",
+      "bytes": 133720
+    }
+  ]
+}

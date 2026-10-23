@@ -1,0 +1,58 @@
+{
+  "module": "FaltingsRRActualConeScalarExtension",
+  "source": "<temporary-check>/faltings-cone-scalar-extension-zero-projections03-20261022/source/FaltingsRRActualConeScalarExtension.lean",
+  "source_root": "<temporary-check>/faltings-cone-scalar-extension-zero-projections03-20261022/source",
+  "source_sha256": "35505a6dbc760d2d9eda0f3d3a5fb3b3a5f9bddd2b03d5414cdea4f6a539dcb8",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeScalarExtension.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualConeHarmonicSection",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeHarmonicSection.olean",
+      "sha256": "bb7f76074445b6b5927f41ac5ac80f61ae15482914d3d12d74813c3873f0e006"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDualNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualNaturality.olean",
+      "sha256": "133fed84fba4bc87314bf792dfcd5e1cf76c9b4af8ad5fce451bdedc79acd7d6"
+    },
+    {
+      "module": "RequestProject.DRR.ComplexComparison.FiniteCone",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/FiniteCone.olean",
+      "sha256": "6e7cbd4f284f93d2d3d3cc13462716e17df574a01db4fbe7460a33936404c93f"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Original cone scalar extension; exact existing product-zero projection simplification, original maps and field instance unchanged.",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeScalarExtension.olean",
+    "FaltingsRRActualConeScalarExtension.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T19:22:45.752981+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 8.363,
+  "finished_utc": "2026-10-22T19:22:54.116673+00:00",
+  "log_sha256": "83461ca2970213ac8b6ee27f10fd361e9dfdf5029c56e58a46a5ebc86ec9049d",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeScalarExtension.olean",
+      "sha256": "49241ea91c71f46a6052800ee2e170202d5c01674c1a187ac7f8772cdb12026e",
+      "bytes": 968808
+    }
+  ]
+}

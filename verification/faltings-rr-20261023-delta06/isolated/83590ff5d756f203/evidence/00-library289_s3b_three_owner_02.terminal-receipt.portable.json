@@ -1,0 +1,64 @@
+{
+  "module": "RequestProject.TwistGeneration.KernelSplicing",
+  "source": "<temporary-check>/faltings-arithmetics3b-minimal-owner-cut01-uncompiled-20261022/source/RequestProject/TwistGeneration/KernelSplicing.lean",
+  "source_root": "<temporary-check>/faltings-arithmetics3b-minimal-owner-cut01-uncompiled-20261022/source",
+  "source_sha256": "83590ff5d756f203a1600d885eb4c535d7bb449c5b69a6471cb376703653658d",
+  "environment": "<temporary-check>/faltings-arithmetics3b-minimal-owner-cut01-uncompiled-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelSplicing.olean",
+  "imports": [
+    {
+      "module": "Mathlib.Algebra.Homology.ExactSequence",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/ExactSequence.olean",
+      "sha256": "66f9ecdc1744ebcd03c9f77e6134e6bea2d8f8f63abc93d6ca6218094d676461"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelSplicingConstructionCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelSplicingConstructionCore.olean",
+      "sha256": "02bf83efd8a3e338f911c0a7f514223d2e678ddc78399a07751b3ba9ac8cc261"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary original S3B final-consumer closure: three actual duplicate owners reused; eleven dependent bodies unchanged. AffineQuasicoherent explicitly fixes existing Prop instance, not a new hypothesis. Final original consumer must accept.",
+  "queue_manifest": "<temporary-check>/faltings-arithmetics3b-minimal-owner-cut01-uncompiled-20261022/RECOMPILE_JOBS.json",
+  "queue_manifest_sha256": "269c945fd737eebd9b650f42bfbab6fc206912cad619bb3771c41e7838eba983",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelSplicing.olean",
+    "RequestProject/TwistGeneration/KernelSplicing.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T22:28:50.948127+00:00",
+  "environment_sha256": "df2333a00c6054f054155672024e673e1c6646b46a3182cf7a9a074a490c71f8",
+  "exit_code": 0,
+  "elapsed_seconds": 1.841,
+  "finished_utc": "2026-10-22T22:28:52.788823+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelSplicing.olean.private",
+      "sha256": "78c1e4fe0cf0c51ca925985c3a5e13bbf41606b442a3d040be2cbac0eca276fd",
+      "bytes": 102960
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelSplicing.olean.server",
+      "sha256": "89e3e475edbd5e8e05962af123b4d4c6e08545a9b6b9279f083a71d6e4317281",
+      "bytes": 4496
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelSplicing.olean",
+      "sha256": "4a4601433edf13e539ff933a0243ce0a2a09fc90dd25a8250b8037ee3d1b8cbb",
+      "bytes": 62744
+    }
+  ]
+}

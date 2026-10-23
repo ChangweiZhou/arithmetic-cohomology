@@ -1,0 +1,96 @@
+{
+  "order": 119,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRActualTerminalFold",
+  "source": "<temporary-check>/faltings-terminal-fold-support-nil05-uncompiled-20261023/source/FaltingsRRActualTerminalFold.lean",
+  "source_sha256": "5eed4b84be9100f98990480fea369175b338fd226ec1c380080ea728cbe83b2c",
+  "source_root": "<temporary-check>/faltings-terminal-fold-support-nil05-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-terminal-fold-support-nil05-uncompiled-20261023/environment.json",
+  "environment_sha256": "f758776764dc94e95e6a90d254e83fca1cfcc591480605f209a509b6059374cb",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualTerminalFold.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualWholeInfinity",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualWholeInfinity.olean",
+      "sha256": "8533de1862526a8dbbc4bfe282e51b485de022cf6998e9148d2f4f303dd45a49",
+      "bytes": 501832,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-whole-infinity-explicit-geometric-carriers04-20261023/source/FaltingsRRActualWholeInfinity.lean",
+      "source_sha256": "b4da6377299f36d7f401ab53c332429a30118802d73fc8f06d125f67c140d7c0",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual247_infinity_explicit_geometry/receipt.json",
+      "receipt_sha256": "6ef6bbf9f407b7073e4640dd1b14b21cfe1916dbcf3e2cf4e1638317cf5f51c3"
+    },
+    {
+      "module": "RequestProject.Faltings.RRVariation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/RRVariation.olean",
+      "sha256": "1fd74f6a1c2a3e6de292f286bc6bd0c3a66a65e2eab6fa592ac2d3ec4a98aa7c",
+      "bytes": 291704,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Faltings/RRVariation.lean",
+      "source_sha256": "19536b33857fcfee9947319805951dd6943e5dd4a9b8d64a5a7b003059c88a4e",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/required173_rrvariation/receipt.json",
+      "receipt_sha256": "a42851d2ffc18eecf1a29bb9a81ef6369d4d4a7378377a96926c2d2de7d9ef5c"
+    },
+    {
+      "module": "Mathlib.Algebra.BigOperators.Group.List.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/BigOperators/Group/List/Basic.olean",
+      "sha256": "dd522be2af9374a7aba1586cdf7508c07a2912a8e4fa6268d51c10428edbbdf5",
+      "bytes": 275544,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "Mathlib.Algebra.BigOperators.Pi",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/BigOperators/Pi.olean",
+      "sha256": "56e3ec3caa1a64da56603be6fdc61612cd776861de8a36a4157deaeee33041ff",
+      "bytes": 203840,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact265: derive nil chi from original support readback at zero (same definitionally identical nil seed packet) instead of dependent sheaf congr; explicitly include already-declared proof-only sigma,hGI,eOmega in infinity theorem. No new hypotheses beyond intended existing geometric data.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRActualTerminalFold.lean",
+    "sha256": "ffd1063116b7f39c9e109aa80c1c77785e95d9513aefb3171c4bd1aa3715768e",
+    "bytes": 9572
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "actualRRFixedWordDivisor",
+    "actualRRFixedWordChi",
+    "actualRRGreenHaarChi_quadratic_defect_infinite"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-explicit-binders04-uncompiled-20261023/source/FaltingsRRActualTerminalFold.lean",
+  "supersedes_uncompiled_source_sha256": "181e28ca537c37b7e858b7e8427b641ce1f1f525a9fa7a6ddd8bd53ec0bc3905",
+  "diagnostic_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual265_terminal_fold_zero_list/receipt.json",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualTerminalFold.olean",
+    "FaltingsRRActualTerminalFold.lean"
+  ],
+  "started_utc": "2026-10-23T01:54:57.206071+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 70.333,
+  "finished_utc": "2026-10-23T01:56:07.539260+00:00",
+  "log_sha256": "5e47576e384bc7fae0406904e477d5c35b88b7914a2180908306294440c7c2fe",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualTerminalFold.olean",
+      "sha256": "75de7fb63f25ac8292b1a5069e3cc4b05f8833a012712d9dfc71d12e9d6b9d9e",
+      "bytes": 1367768
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "order": 2,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.RelativeCanonical.AffineIdealModel",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/source/RequestProject/RelativeCanonical/AffineIdealModel.lean",
+  "source_sha256": "228d7746fc4f073389f82d1f81c5c35ae25079e3c3bed6b50ad6578bbac39c1c",
+  "source_root": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/environment.json",
+  "environment_sha256": "4db6c35b5c44e62404415bad09859388d90155735ec92ecb3c51ad78e0512dec",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/AffineIdealModel.olean",
+  "imports": [
+    {
+      "module": "RequestProject.RelativeCanonical.IdealSections",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/IdealSections.olean",
+      "sha256": "1fcca2805871e2c415fd4b3c47421fad85b401484b4a31be2eae6f2b4454ba65",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.SectionModuleComparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/SectionModuleComparison.olean",
+      "sha256": "97276e294fad83f9830bde30c496c526d8995643f7840e15d67928ed6767baa7",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 1,
+      "required_successor_source_sha256": "c291938ff4456ae0970cb4051c266a3bbc0d5b1547c974a5dc523cefe6f48a1f",
+      "predecessor_artifact_sha256": "bc3ed190f7f147c469107297f3b58ed962d12e087fba0e42c3ef64fd0066141a",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.TwistGeneration.AffineDenominators",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/AffineDenominators.olean",
+      "sha256": "6d1b532983fb564b00c5f4ebfae7e10c6e78edc7b1ee09089d70ab56ced50bb9",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.ClosedImmersion.SectionModuleComparison"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Minimal exact duplicate-owner compatibility cut required only for unchanged S3B173 integration. No new proof or assumption.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/RelativeCanonical/AffineIdealModel.lean",
+    "sha256": "228d7746fc4f073389f82d1f81c5c35ae25079e3c3bed6b50ad6578bbac39c1c",
+    "bytes": 1482
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/s3b144_affineidealmodel/receipt.json",
+    "sha256": "7f87347b5c14464ee69d6464c5c34ef696f71395004847fee7ba0ff3f681f37e",
+    "bytes": 3590
+  },
+  "prior_acceptance_preserved": true,
+  "execution_gate": "Central validator only; first preserve all 26 old families, then bind null dependency hashes from earlier successful new receipts and execute serially. Never treat old predecessor hashes as current accepted replacement dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/jobs/02_AffineIdealModel/JOB.json",
+  "job_sha256": "856bb0286a6b04bf34d27c0d35c2f20b35ae03dd7f468e48d69ebb3c0cd9eacc",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/AffineIdealModel.olean",
+    "RequestProject/RelativeCanonical/AffineIdealModel.lean"
+  ],
+  "started_utc": "2026-10-23T00:07:15.536451+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 5.067,
+  "finished_utc": "2026-10-23T00:07:20.603127+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/AffineIdealModel.olean.private",
+      "sha256": "4c9184076ce359a612ad804ac3aba8d4741db279bc1e740cf168e9cb855da736",
+      "bytes": 46400
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/AffineIdealModel.olean.server",
+      "sha256": "a10ecab5c2adb7564221720405a86b5536856faf4ae9bb4ab9678553dc697da2",
+      "bytes": 3176
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/AffineIdealModel.olean",
+      "sha256": "2caa27d08f9cca39c840c35e90a7dae4eb8e4355ad5932b75d6c806092fb331b",
+      "bytes": 133720
+    }
+  ]
+}

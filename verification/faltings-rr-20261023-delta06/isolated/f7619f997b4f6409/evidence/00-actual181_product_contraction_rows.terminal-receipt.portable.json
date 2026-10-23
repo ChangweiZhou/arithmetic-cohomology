@@ -1,0 +1,52 @@
+{
+  "module": "FaltingsRROriginalProductContractionRows",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRROriginalProductContractionRows.lean",
+  "source_sha256": "f7619f997b4f640914629b5d37d6b0e12defc432fc70d3b6b8292be1490cb9d1",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalProductContractionRows.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatiblePointContraction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatiblePointContraction.olean",
+      "sha256": "150cc5a987f61dd79d1dea768d801f61f741ff395cbbacadb64a589631e02c3c"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorRowNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/ComplexPointInsertion/ExteriorRowNaturality.olean",
+      "sha256": "f95c06a058a85ca0013426f0bb123a62f34e0ada7bd1f7394e46360ecc50586a"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Unchanged original product contraction row/naturality consumer in final horizontal map path; all direct imports accepted.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalProductContractionRows.olean",
+    "FaltingsRROriginalProductContractionRows.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T19:56:08.085084+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 11.198,
+  "finished_utc": "2026-10-22T19:56:19.283599+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalProductContractionRows.olean",
+      "sha256": "272d8b688201d223c237a4c76e168b4d4f0b0819de140a673bd915f57186c138",
+      "bytes": 658448
+    }
+  ]
+}

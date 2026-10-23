@@ -1,0 +1,74 @@
+{
+  "module": "RequestProject.PNCohomology.CanonicalAdapter",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNCohomology/CanonicalAdapter.lean",
+  "source_sha256": "1bb4317811a05ac9928a41bca05c13ce53ad464b8349592920c4da10fae89ef0",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CanonicalAdapter.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNTwist.LocalizedDegree",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNTwist/LocalizedDegree.olean",
+      "sha256": "532df664ce344c99d2933ac8fa48accadd9fe17c42b10a2dbae4eb495082d139"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwistFurtherRestriction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistFurtherRestriction.olean",
+      "sha256": "ca03db6e603134c2304c2e5c082647c5154f5b5945a7d77b5d0d533826611978"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwistP1Comparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistP1Comparison.olean",
+      "sha256": "aace5331d1630579704112e296c6e30cd061982c7f42c02a69b3c495e6e07675"
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Round4E/ProjectiveCurve.olean",
+      "sha256": "4141dfb126becbbcc90e06b31f43d795c14251c244bee6aac5ab721c3d2b2617"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CanonicalAdapter.olean",
+    "RequestProject/PNCohomology/CanonicalAdapter.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T23:30:59.913577+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 9.406,
+  "finished_utc": "2026-10-22T23:31:09.319633+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CanonicalAdapter.olean.private",
+      "sha256": "75cb5904724640c86028f7e1592ebf394e0f0318bc1e0848a43f7b4482b3c47f",
+      "bytes": 302408
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CanonicalAdapter.olean.server",
+      "sha256": "d41a03b6309c8069628bffa33a4f02a72e50dacfe83ba902583b1e195e9c0179",
+      "bytes": 11048
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CanonicalAdapter.olean",
+      "sha256": "af204fe2507f80c71df5f4cb7a5d5c383d2e71b690ed47083e3185367663d909",
+      "bytes": 350224
+    }
+  ]
+}

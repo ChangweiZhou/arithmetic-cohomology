@@ -1,0 +1,448 @@
+theorem ArithCoh.Faltings.RiemannRochConstruction.actualRRGreenHaarChi_infinite_quadratic_increment : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : LCIProjectiveFlatRelativeCurve K)
+  [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (P :
+    (w : InfinitePlace K) →
+      ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve w.embedding hSmooth
+        (SheafOfModules.unit C.X.ringCatSheaf))
+  (A :
+    (w : InfinitePlace K) →
+      ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve w.embedding hSmooth
+        (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected :
+    ∀ (w : InfinitePlace K), PreconnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve w.embedding))
+  (ν0 :
+    (w : InfinitePlace K) →
+      pointLambda C.toProjectiveFlatRelativeCurve w.embedding
+          (complexLine C.toProjectiveFlatRelativeCurve w.embedding (SheafOfModules.unit C.X.ringCatSheaf)) →
+        ℝ)
+  (hν0Hom :
+    ∀ (w : InfinitePlace K) (c : ℂ)
+      (x :
+        pointLambda C.toProjectiveFlatRelativeCurve w.embedding
+          (complexLine C.toProjectiveFlatRelativeCurve w.embedding (SheafOfModules.unit C.X.ringCatSheaf))),
+      ν0 w (c • x) = ‖c‖ * ν0 w x)
+  (hν0Pos :
+    ∀ (w : InfinitePlace K)
+      (x :
+        pointLambda C.toProjectiveFlatRelativeCurve w.embedding
+          (complexLine C.toProjectiveFlatRelativeCurve w.embedding (SheafOfModules.unit C.X.ringCatSheaf))),
+      x ≠ 0 → 0 < ν0 w x)
+  (σ : K →+* ℂ),
+  GeometricallyIrreducible (genericFibreMap C.toProjectiveFlatRelativeCurve) →
+    ∀ (omega_rel : ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisor✝ C.toProjectiveFlatRelativeCurve)
+      (eOmega :
+        ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf✝ C.toProjectiveFlatRelativeCurve hregular hdim
+            omega_rel ≅
+          omegaAdj C)
+      (D : ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisor✝¹ C.toProjectiveFlatRelativeCurve)
+      (v : InfinitePlace K) (t : ℝ),
+      actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos
+          (D +
+            infiniteFibre (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C.toProjectiveFlatRelativeCurve)
+              (InfinitePlace K) v t) =
+        actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D +
+          (actualRRIntersection C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected).pair
+              (infiniteFibre (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C.toProjectiveFlatRelativeCurve)
+                (InfinitePlace K) v t)
+              (2 • D +
+                  infiniteFibre
+                    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝² C.toProjectiveFlatRelativeCurve)
+                    (InfinitePlace K) v t -
+                omega_rel) /
+            2 :=
+fun {K} [Field K] [NumberField K] C [AlgebraicGeometry.IsIntegral C.X] hregular hdim hSmooth P A hConnected ν0 hν0Hom
+    hν0Pos σ hGI omega_rel eOmega D v t =>
+  let I := actualRRIntersection C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected;
+  let degree :=
+    finiteGenericDegreeHom
+      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeGenericDegree✝ C.toProjectiveFlatRelativeCurve hregular
+        hdim);
+  let F :=
+    infiniteFibre (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C.toProjectiveFlatRelativeCurve)
+      (InfinitePlace K) v t;
+  let g :=
+    ↑(finrank K
+        (HR (baseHom (genericFibreMap C.toProjectiveFlatRelativeCurve))
+          (SheafOfModules.unit (genericFibre C.toProjectiveFlatRelativeCurve).ringCatSheaf) 1));
+  have hcanonical := actualRRCanonicalDegree_from_existingS3B C hregular hdim σ hSmooth hGI omega_rel eOmega;
+  have hmass :=
+    of_eq_true
+      (Eq.trans
+        (congrFun'
+          (congrArg Eq
+            (Eq.trans
+              (Eq.trans
+                (Finset.sum_congr (Eq.refl Finset.univ) fun x a =>
+                  Eq.trans (mul_ite (x = v) (↑x.mult) t 0)
+                    (ite_congr (Eq.refl (x = v)) (fun a => Eq.refl (↑x.mult * t)) fun a => mul_zero ↑x.mult))
+                (Finset.sum_ite_eq' Finset.univ v fun x => ↑x.mult * t))
+              (Eq.trans
+                (ite_congr (actualRRGreenHaarChi_infinite_quadratic_increment._simp_1_1 v)
+                  (fun a => Eq.refl (↑v.mult * t)) fun a => Eq.refl 0)
+                (if_true (↑v.mult * t) 0))))
+          (↑v.mult * t))
+        (eq_self (↑v.mult * t)));
+  have hdegree :=
+    id
+      (Eq.mpr
+        (id (congrArg (fun _a => degree (_a - omega_rel.1) = 2 * degree D.1 - degree omega_rel.1) (add_zero (2 • D.1))))
+        (Eq.mpr
+          (id (congrArg (fun _a => _a = 2 * degree D.1 - degree omega_rel.1) (map_sub degree (2 • D.1) omega_rel.1)))
+          (Eq.mpr
+            (id
+              (congrArg (fun _a => _a - degree omega_rel.1 = 2 * degree D.1 - degree omega_rel.1)
+                (map_nsmul degree 2 D.1)))
+            (of_eq_true
+              (Eq.trans
+                (Eq.trans
+                  (congrFun'
+                    (congrArg Eq
+                      (congrFun'
+                        (congrArg HSub.hSub
+                          (Eq.trans (nsmul_eq_mul 2 (degree D.1))
+                            (congrFun'
+                              (congrArg HMul.hMul
+                                (Mathlib.Meta.NormNum.IsNat.to_eq
+                                  (Mathlib.Meta.NormNum.isNat_natCast 2 2
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)))
+                                  (Eq.refl 2)))
+                              (degree D.1))))
+                        (degree omega_rel.1)))
+                    (2 * degree D.1 - degree omega_rel.1))
+                  (eq_self (2 * degree D.1 - degree omega_rel.1)))
+                (eq_true True.intro))))));
+  have hfibre :=
+    arakelovInfinityExtension_pair_fibre
+      (finiteKernelAdditiveIntersection
+        (actualRRPrimeIntersectionKernel C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeIntersectionKernel_symm✝ C.toProjectiveFlatRelativeCurve
+          hregular hdim hSmooth P A hConnected))
+      (finiteGenericDegreeHom
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeGenericDegree✝¹ C.toProjectiveFlatRelativeCurve hregular
+          hdim))
+      (2 • D + F - omega_rel) fun w => if w = v then t else 0;
+  have hpair :=
+    Trans.trans
+      (Trans.trans (congrArg (fun x => x / 2) (I.symm F (2 • D + F - omega_rel))) (congrArg (fun x => x / 2) hfibre))
+      (Eq.mpr
+        (id
+          (congrArg
+            (fun _a => (_a * archFibreMass fun w => if w = v then t else 0) / 2 = ↑v.mult * t * (degree D.1 + 1 - g))
+            hdegree))
+        (Eq.mpr
+          (id
+            (congrArg (fun _a => (2 * degree D.1 - degree omega_rel.1) * _a / 2 = ↑v.mult * t * (degree D.1 + 1 - g))
+              hmass))
+          (Eq.mpr
+            (id
+              (congrArg (fun _a => (2 * degree D.1 - _a) * (↑v.mult * t) / 2 = ↑v.mult * t * (degree D.1 + 1 - g))
+                hcanonical))
+            (Mathlib.Tactic.Ring.of_eq
+              (Mathlib.Tactic.Ring.div_congr
+                (Mathlib.Tactic.Ring.mul_congr
+                  (Mathlib.Tactic.Ring.sub_congr
+                    (Mathlib.Tactic.Ring.mul_congr
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                      (Mathlib.Tactic.Ring.atom_pf (degree D.1))
+                      (Mathlib.Tactic.Ring.add_mul
+                        (Mathlib.Tactic.Ring.mul_add
+                          (Mathlib.Tactic.Ring.mul_pf_right (degree D.1) (Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.mul_one (Nat.rawCast 2)))
+                          (Mathlib.Tactic.Ring.mul_zero (Nat.rawCast 2))
+                          (Mathlib.Tactic.Ring.add_pf_add_zero (degree D.1 ^ Nat.rawCast 1 * Nat.rawCast 2 + 0)))
+                        (Mathlib.Tactic.Ring.zero_mul (degree D.1 ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                        (Mathlib.Tactic.Ring.add_pf_add_zero (degree D.1 ^ Nat.rawCast 1 * Nat.rawCast 2 + 0))))
+                    (Mathlib.Tactic.Ring.sub_congr
+                      (Mathlib.Tactic.Ring.mul_congr
+                        (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                        (Mathlib.Tactic.Ring.atom_pf g)
+                        (Mathlib.Tactic.Ring.add_mul
+                          (Mathlib.Tactic.Ring.mul_add
+                            (Mathlib.Tactic.Ring.mul_pf_right g (Nat.rawCast 1)
+                              (Mathlib.Tactic.Ring.mul_one (Nat.rawCast 2)))
+                            (Mathlib.Tactic.Ring.mul_zero (Nat.rawCast 2))
+                            (Mathlib.Tactic.Ring.add_pf_add_zero (g ^ Nat.rawCast 1 * Nat.rawCast 2 + 0)))
+                          (Mathlib.Tactic.Ring.zero_mul (g ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                          (Mathlib.Tactic.Ring.add_pf_add_zero (g ^ Nat.rawCast 1 * Nat.rawCast 2 + 0))))
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                      (Mathlib.Tactic.Ring.sub_pf
+                        (Mathlib.Tactic.Ring.neg_add
+                          (Mathlib.Tactic.Ring.neg_one_mul
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                (Eq.refl (Int.negOfNat 2)))))
+                          Mathlib.Tactic.Ring.neg_zero)
+                        (Mathlib.Tactic.Ring.add_pf_add_gt (Int.negOfNat 2).rawCast
+                          (Mathlib.Tactic.Ring.add_pf_add_zero (g ^ Nat.rawCast 1 * Nat.rawCast 2 + 0)))))
+                    (Mathlib.Tactic.Ring.sub_pf
+                      (Mathlib.Tactic.Ring.neg_add
+                        (Mathlib.Tactic.Ring.neg_one_mul
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.IsInt.to_isNat
+                              (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 2)) (Eq.refl (Int.ofNat 2))))))
+                        (Mathlib.Tactic.Ring.neg_add
+                          (Mathlib.Tactic.Ring.neg_mul g (Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.neg_one_mul
+                              (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                  (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                  (Eq.refl (Int.negOfNat 2))))))
+                          Mathlib.Tactic.Ring.neg_zero))
+                      (Mathlib.Tactic.Ring.add_pf_add_gt (Nat.rawCast 2)
+                        (Mathlib.Tactic.Ring.add_pf_add_lt (degree D.1 ^ Nat.rawCast 1 * Nat.rawCast 2)
+                          (Mathlib.Tactic.Ring.add_pf_zero_add (g ^ Nat.rawCast 1 * (Int.negOfNat 2).rawCast + 0))))))
+                  (Mathlib.Tactic.Ring.mul_congr (Mathlib.Tactic.Ring.atom_pf ↑v.mult) (Mathlib.Tactic.Ring.atom_pf t)
+                    (Mathlib.Tactic.Ring.add_mul
+                      (Mathlib.Tactic.Ring.mul_add
+                        (Mathlib.Tactic.Ring.mul_pf_left (↑v.mult) (Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.mul_pf_right t (Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.one_mul (Nat.rawCast 1))))
+                        (Mathlib.Tactic.Ring.mul_zero (↑v.mult ^ Nat.rawCast 1 * Nat.rawCast 1))
+                        (Mathlib.Tactic.Ring.add_pf_add_zero
+                          (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1) + 0)))
+                      (Mathlib.Tactic.Ring.zero_mul (t ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                      (Mathlib.Tactic.Ring.add_pf_add_zero
+                        (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1) + 0))))
+                  (Mathlib.Tactic.Ring.add_mul
+                    (Mathlib.Tactic.Ring.mul_add
+                      (Mathlib.Tactic.Ring.mul_pf_right (↑v.mult) (Nat.rawCast 1)
+                        (Mathlib.Tactic.Ring.mul_pf_right t (Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.mul_one (Nat.rawCast 2))))
+                      (Mathlib.Tactic.Ring.mul_zero (Nat.rawCast 2))
+                      (Mathlib.Tactic.Ring.add_pf_add_zero
+                        (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 2) + 0)))
+                    (Mathlib.Tactic.Ring.add_mul
+                      (Mathlib.Tactic.Ring.mul_add
+                        (Mathlib.Tactic.Ring.mul_pf_left (degree D.1) (Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.mul_pf_right (↑v.mult) (Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.mul_pf_right t (Nat.rawCast 1)
+                              (Mathlib.Tactic.Ring.mul_one (Nat.rawCast 2)))))
+                        (Mathlib.Tactic.Ring.mul_zero (degree D.1 ^ Nat.rawCast 1 * Nat.rawCast 2))
+                        (Mathlib.Tactic.Ring.add_pf_add_zero
+                          (degree D.1 ^ Nat.rawCast 1 *
+                              (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 2)) +
+                            0)))
+                      (Mathlib.Tactic.Ring.add_mul
+                        (Mathlib.Tactic.Ring.mul_add
+                          (Mathlib.Tactic.Ring.mul_pf_left g (Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.mul_pf_right (↑v.mult) (Nat.rawCast 1)
+                              (Mathlib.Tactic.Ring.mul_pf_right t (Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.mul_one (Int.negOfNat 2).rawCast))))
+                          (Mathlib.Tactic.Ring.mul_zero (g ^ Nat.rawCast 1 * (Int.negOfNat 2).rawCast))
+                          (Mathlib.Tactic.Ring.add_pf_add_zero
+                            (g ^ Nat.rawCast 1 *
+                                (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * (Int.negOfNat 2).rawCast)) +
+                              0)))
+                        (Mathlib.Tactic.Ring.zero_mul
+                          (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1) + 0))
+                        (Mathlib.Tactic.Ring.add_pf_add_zero
+                          (g ^ Nat.rawCast 1 *
+                              (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * (Int.negOfNat 2).rawCast)) +
+                            0)))
+                      (Mathlib.Tactic.Ring.add_pf_add_lt
+                        (degree D.1 ^ Nat.rawCast 1 * (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 2)))
+                        (Mathlib.Tactic.Ring.add_pf_zero_add
+                          (g ^ Nat.rawCast 1 *
+                              (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * (Int.negOfNat 2).rawCast)) +
+                            0))))
+                    (Mathlib.Tactic.Ring.add_pf_add_gt
+                      (degree D.1 ^ Nat.rawCast 1 * (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 2)))
+                      (Mathlib.Tactic.Ring.add_pf_add_gt
+                        (g ^ Nat.rawCast 1 * (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * (Int.negOfNat 2).rawCast)))
+                        (Mathlib.Tactic.Ring.add_pf_add_zero
+                          (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 2) + 0))))))
+                (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                (Mathlib.Tactic.Ring.div_pf
+                  (Mathlib.Tactic.Ring.inv_single
+                    (Mathlib.Meta.NormNum.IsNNRat.to_raw_eq
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2)))))
+                  (Mathlib.Tactic.Ring.add_mul
+                    (Mathlib.Tactic.Ring.mul_add
+                      (Mathlib.Tactic.Ring.mul_pf_left (degree D.1) (Nat.rawCast 1)
+                        (Mathlib.Tactic.Ring.mul_pf_left (↑v.mult) (Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.mul_pf_left t (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                              (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                  (Mathlib.Meta.NormNum.IsNNRat.of_raw ℝ 1 2
+                                    (Mathlib.Meta.NormNum.IsNNRat.den_nz
+                                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                          (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2)))))
+                                  (Eq.refl (Nat.mul 2 1)) (Eq.refl 2)))))))
+                      (Mathlib.Tactic.Ring.mul_zero
+                        (degree D.1 ^ Nat.rawCast 1 * (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 2))))
+                      (Mathlib.Tactic.Ring.add_pf_add_zero
+                        (degree D.1 ^ Nat.rawCast 1 * (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1)) +
+                          0)))
+                    (Mathlib.Tactic.Ring.add_mul
+                      (Mathlib.Tactic.Ring.mul_add
+                        (Mathlib.Tactic.Ring.mul_pf_left g (Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.mul_pf_left (↑v.mult) (Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.mul_pf_left t (Nat.rawCast 1)
+                              (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                (Mathlib.Meta.NormNum.IsRat.to_isInt
+                                  (Mathlib.Meta.NormNum.isRat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsInt.to_isRat
+                                      (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 2)))
+                                    (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+                                      (Mathlib.Meta.NormNum.IsNNRat.of_raw ℝ 1 2
+                                        (Mathlib.Meta.NormNum.IsNNRat.den_nz
+                                          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                              (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))))))
+                                    (Eq.refl ((Int.negOfNat 2).mul (Int.ofNat 1))) (Eq.refl 2)))))))
+                        (Mathlib.Tactic.Ring.mul_zero
+                          (g ^ Nat.rawCast 1 *
+                            (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * (Int.negOfNat 2).rawCast))))
+                        (Mathlib.Tactic.Ring.add_pf_add_zero
+                          (g ^ Nat.rawCast 1 *
+                              (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast)) +
+                            0)))
+                      (Mathlib.Tactic.Ring.add_mul
+                        (Mathlib.Tactic.Ring.mul_add
+                          (Mathlib.Tactic.Ring.mul_pf_left (↑v.mult) (Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.mul_pf_left t (Nat.rawCast 1)
+                              (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                  (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                    (Mathlib.Meta.NormNum.IsNNRat.of_raw ℝ 1 2
+                                      (Mathlib.Meta.NormNum.IsNNRat.den_nz
+                                        (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                          (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                            (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2)))))
+                                    (Eq.refl (Nat.mul 2 1)) (Eq.refl 2))))))
+                          (Mathlib.Tactic.Ring.mul_zero (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 2)))
+                          (Mathlib.Tactic.Ring.add_pf_add_zero
+                            (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1) + 0)))
+                        (Mathlib.Tactic.Ring.zero_mul (NNRat.rawCast 1 2 + 0))
+                        (Mathlib.Tactic.Ring.add_pf_add_zero
+                          (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1) + 0)))
+                      (Mathlib.Tactic.Ring.add_pf_add_lt
+                        (g ^ Nat.rawCast 1 * (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast)))
+                        (Mathlib.Tactic.Ring.add_pf_zero_add
+                          (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1) + 0))))
+                    (Mathlib.Tactic.Ring.add_pf_add_lt
+                      (degree D.1 ^ Nat.rawCast 1 * (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1)))
+                      (Mathlib.Tactic.Ring.add_pf_zero_add
+                        (g ^ Nat.rawCast 1 *
+                            (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast)) +
+                          (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1) + 0)))))))
+              (Mathlib.Tactic.Ring.mul_congr
+                (Mathlib.Tactic.Ring.mul_congr (Mathlib.Tactic.Ring.atom_pf ↑v.mult) (Mathlib.Tactic.Ring.atom_pf t)
+                  (Mathlib.Tactic.Ring.add_mul
+                    (Mathlib.Tactic.Ring.mul_add
+                      (Mathlib.Tactic.Ring.mul_pf_left (↑v.mult) (Nat.rawCast 1)
+                        (Mathlib.Tactic.Ring.mul_pf_right t (Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.one_mul (Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.mul_zero (↑v.mult ^ Nat.rawCast 1 * Nat.rawCast 1))
+                      (Mathlib.Tactic.Ring.add_pf_add_zero
+                        (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1) + 0)))
+                    (Mathlib.Tactic.Ring.zero_mul (t ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                    (Mathlib.Tactic.Ring.add_pf_add_zero
+                      (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1) + 0))))
+                (Mathlib.Tactic.Ring.sub_congr
+                  (Mathlib.Tactic.Ring.add_congr (Mathlib.Tactic.Ring.atom_pf (degree D.1))
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                    (Mathlib.Tactic.Ring.add_pf_add_gt (Nat.rawCast 1)
+                      (Mathlib.Tactic.Ring.add_pf_add_zero (degree D.1 ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))
+                  (Mathlib.Tactic.Ring.atom_pf g)
+                  (Mathlib.Tactic.Ring.sub_pf
+                    (Mathlib.Tactic.Ring.neg_add
+                      (Mathlib.Tactic.Ring.neg_mul g (Nat.rawCast 1)
+                        (Mathlib.Tactic.Ring.neg_one_mul
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                              (Eq.refl (Int.negOfNat 1))))))
+                      Mathlib.Tactic.Ring.neg_zero)
+                    (Mathlib.Tactic.Ring.add_pf_add_lt (Nat.rawCast 1)
+                      (Mathlib.Tactic.Ring.add_pf_add_lt (degree D.1 ^ Nat.rawCast 1 * Nat.rawCast 1)
+                        (Mathlib.Tactic.Ring.add_pf_zero_add (g ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0))))))
+                (Mathlib.Tactic.Ring.add_mul
+                  (Mathlib.Tactic.Ring.mul_add
+                    (Mathlib.Tactic.Ring.mul_pf_left (↑v.mult) (Nat.rawCast 1)
+                      (Mathlib.Tactic.Ring.mul_pf_left t (Nat.rawCast 1) (Mathlib.Tactic.Ring.one_mul (Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.mul_add
+                      (Mathlib.Tactic.Ring.mul_pf_right (degree D.1) (Nat.rawCast 1)
+                        (Mathlib.Tactic.Ring.mul_pf_left (↑v.mult) (Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.mul_pf_left t (Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.one_mul (Nat.rawCast 1)))))
+                      (Mathlib.Tactic.Ring.mul_add
+                        (Mathlib.Tactic.Ring.mul_pf_right g (Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.mul_pf_left (↑v.mult) (Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.mul_pf_left t (Nat.rawCast 1)
+                              (Mathlib.Tactic.Ring.one_mul (Int.negOfNat 1).rawCast))))
+                        (Mathlib.Tactic.Ring.mul_zero (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1)))
+                        (Mathlib.Tactic.Ring.add_pf_add_zero
+                          (g ^ Nat.rawCast 1 *
+                              (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast)) +
+                            0)))
+                      (Mathlib.Tactic.Ring.add_pf_add_lt
+                        (degree D.1 ^ Nat.rawCast 1 * (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1)))
+                        (Mathlib.Tactic.Ring.add_pf_zero_add
+                          (g ^ Nat.rawCast 1 *
+                              (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast)) +
+                            0))))
+                    (Mathlib.Tactic.Ring.add_pf_add_gt
+                      (degree D.1 ^ Nat.rawCast 1 * (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1)))
+                      (Mathlib.Tactic.Ring.add_pf_add_gt
+                        (g ^ Nat.rawCast 1 * (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast)))
+                        (Mathlib.Tactic.Ring.add_pf_add_zero
+                          (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1) + 0)))))
+                  (Mathlib.Tactic.Ring.zero_mul
+                    (Nat.rawCast 1 +
+                      (degree D.1 ^ Nat.rawCast 1 * Nat.rawCast 1 +
+                        (g ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0))))
+                  (Mathlib.Tactic.Ring.add_pf_add_zero
+                    (degree D.1 ^ Nat.rawCast 1 * (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1)) +
+                      (g ^ Nat.rawCast 1 * (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast)) +
+                        (↑v.mult ^ Nat.rawCast 1 * (t ^ Nat.rawCast 1 * Nat.rawCast 1) + 0))))))))));
+  have hchi :=
+    actualRRGreenHaarChi_infinite_increment C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+      hν0Hom hν0Pos σ hGI D v t;
+  Eq.mpr
+    (id
+      (congrArg
+        (fun _a =>
+          _a =
+            actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos
+                D +
+              (actualRRIntersection C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected).pair
+                  (infiniteFibre
+                    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C.toProjectiveFlatRelativeCurve)
+                    (InfinitePlace K) v t)
+                  (2 • D +
+                      infiniteFibre
+                        (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝² C.toProjectiveFlatRelativeCurve)
+                        (InfinitePlace K) v t -
+                    omega_rel) /
+                2)
+        hchi))
+    (congrArg
+      (fun x =>
+        actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D +
+          x)
+      (Eq.symm hpair))
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRGreenHaarChi_infinite_quadratic_increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRCanonicalDegree_from_existingS3B' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

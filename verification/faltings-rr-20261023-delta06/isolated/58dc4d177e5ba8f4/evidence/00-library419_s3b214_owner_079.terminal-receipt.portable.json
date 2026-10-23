@@ -1,0 +1,100 @@
+{
+  "order": 79,
+  "phase": "ORIGINAL_PENDING_S3B214_CONTINUATION",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.S3BFramedExtCoordinates",
+  "action": "compile_unchanged_pending_original",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/S3BFramedExtCoordinates.lean",
+  "source_sha256": "58dc4d177e5ba8f435073141749e9d336c8182fdf7e359d210acda7817eff75a",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BFramedExtCoordinates.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.FramedEquationExtCoordinates",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FramedEquationExtCoordinates.olean",
+      "sha256": "8abc8df9d35567e9a97094a09141d8bf60ea517fd4e2251070f7f8898b193a18",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 76,
+      "required_successor_source_sha256": "6f91e7e7a5ce7bd46e02dd33f97d90ffcb7472846123e3344f2698012771f4f1",
+      "predecessor_artifact_sha256": "8abc8df9d35567e9a97094a09141d8bf60ea517fd4e2251070f7f8898b193a18",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.AffineLineFrameChanges",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineLineFrameChanges.olean",
+      "sha256": "4eb96cb7125cb3f54a7898ea12cfaf95bd4ccaa374ff17d8b63380f16efab6d8",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 78,
+      "required_successor_source_sha256": "b4cadcdd1626821bb8d04ce4f8c732a9a23aae683ef2901428bfd618e5a21ab0",
+      "predecessor_artifact_sha256": "4eb96cb7125cb3f54a7898ea12cfaf95bd4ccaa374ff17d8b63380f16efab6d8",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BAffineDualRow",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BAffineDualRow.olean",
+      "sha256": "29a5a6c908d0e737735ad53900c4c0e0258bae59c101281de1be48076417b88e",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 34,
+      "required_successor_source_sha256": "f537191e16a25376efb96490049392555f041efe8c1c0fcaeb49bbefebf65aca",
+      "predecessor_artifact_sha256": "29a5a6c908d0e737735ad53900c4c0e0258bae59c101281de1be48076417b88e",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.SerreLambda.FramedEquationExtCoordinates",
+    "RequestProject.SerreLambda.AffineLineFrameChanges",
+    "RequestProject.PNSerreDuality.S3BAffineDualRow"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/S3BFramedExtCoordinates.lean",
+    "sha256": "58dc4d177e5ba8f435073141749e9d336c8182fdf7e359d210acda7817eff75a",
+    "bytes": 5893
+  },
+  "original_receipt": null,
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/079_S3BFramedExtCoordinates/JOB.json",
+  "job_sha256": "705c02c4ad01112b04e39b3d9dac0390cc48ba539871cd8abdf70fe16b397ea7",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BFramedExtCoordinates.olean",
+    "RequestProject/SerreLambda/S3BFramedExtCoordinates.lean"
+  ],
+  "started_utc": "2026-10-23T00:47:07.315870+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 6.607,
+  "finished_utc": "2026-10-23T00:47:13.922966+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BFramedExtCoordinates.olean.private",
+      "sha256": "fe4ef6b9760b8eabf83763037435c703f3a1af4c60d260b192f4bf0dc4a562b9",
+      "bytes": 47000
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BFramedExtCoordinates.olean.server",
+      "sha256": "54a309f3a02ca4c24d3bf2c0ef9e5f4e44cca4fd984aaf3515deac278995fa8f",
+      "bytes": 4544
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BFramedExtCoordinates.olean",
+      "sha256": "d690ab6f8edf8aacba4df24f5c4a8658595b5a95c4f8b61776d73abd8ab501f1",
+      "bytes": 268112
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "module": "FaltingsRRActualConeCohomology",
+  "source": "<temporary-check>/faltings-cone-cohomology-explicit-frames05-20261022/source/FaltingsRRActualConeCohomology.lean",
+  "source_sha256": "d6056d114106e479341a6c55d68e790ba1b35b2bb5217b5b7f58f60bb1ec8fd9",
+  "source_root": "<temporary-check>/faltings-cone-cohomology-explicit-frames05-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeCohomology.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualConeHarmonicSection",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeHarmonicSection.olean",
+      "sha256": "bb7f76074445b6b5927f41ac5ac80f61ae15482914d3d12d74813c3873f0e006"
+    },
+    {
+      "module": "RequestProject.DRR.ComplexComparison.ExteriorComparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ComplexComparison/ExteriorComparison.olean",
+      "sha256": "66027cdd6d84e7944fce0e678a063618d33101ef6f3b176fb17a57f81cccec5c"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Only explicitly apply originalConeActualCohomology_coordinate to the retained f, hf, bH, bHprime, bJ, bJprime in the final contraction square; eliminate source-frame metavariables without altering the scalar or maps.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeCohomology.olean",
+    "FaltingsRRActualConeCohomology.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T19:54:50.583329+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 30.107,
+  "finished_utc": "2026-10-22T19:55:20.691041+00:00",
+  "log_sha256": "ee1e60162dc2a6374c4fdebdebe9db0c6d013ebf4ee0a10416eaf7571860b8ef",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeCohomology.olean",
+      "sha256": "e1d4603faface0313578769c676fdf04a22e440b8599a97b8ff6285e4fec1f6c",
+      "bytes": 1504352
+    }
+  ]
+}

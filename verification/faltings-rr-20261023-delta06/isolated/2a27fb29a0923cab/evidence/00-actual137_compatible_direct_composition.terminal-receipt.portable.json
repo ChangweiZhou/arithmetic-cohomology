@@ -1,0 +1,56 @@
+{
+  "module": "FaltingsRRActualCompatibleScalarExtension",
+  "source": "<temporary-check>/faltings-compatible-scalar-extension-direct-composition13-20261022/source/FaltingsRRActualCompatibleScalarExtension.lean",
+  "source_sha256": "2a27fb29a0923cab8f70d3e19995c1f33e78dc71a653a4b23f1fd2b97013f035",
+  "source_root": "<temporary-check>/faltings-compatible-scalar-extension-direct-composition13-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleScalarExtension.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleProductL2",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleProductL2.olean",
+      "sha256": "6eeb148a0a8bcea9ff5c38d9807b9a4073d374c3d3d34edd49c28d7fde5ced05"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleScalarFrames",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleScalarFrames.olean",
+      "sha256": "285a0e17a3116ad0be1e2511716a41b3002d4afb3998b2bf018ce3a29ab003c9"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionKernelCoordinates",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExtensionKernelCoordinates.olean",
+      "sha256": "79ca7f0b1a827c0c9d92af01006adbedffd9585e287e9b243cc40da449870e49"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Original scalar-extension equality: compose fully instantiated exterior and existing cohomology equalities via typed contraction congrArg, not whole-target rw.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleScalarExtension.olean",
+    "FaltingsRRActualCompatibleScalarExtension.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:18:57.726725+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 110.811,
+  "finished_utc": "2026-10-22T18:20:48.537466+00:00",
+  "log_sha256": "c6e702fe43af37cad102ff7a1edc7beb13c0498865507c57d47405de93455a05",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleScalarExtension.olean",
+      "sha256": "fcab284736dca97fb9d86bfaecd0a4f36416c7dc0f4021a2fe15b7aaac8ccbf2",
+      "bytes": 1725760
+    }
+  ]
+}

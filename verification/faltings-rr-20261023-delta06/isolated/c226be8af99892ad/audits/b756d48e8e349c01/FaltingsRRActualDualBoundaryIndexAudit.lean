@@ -1,0 +1,7 @@
+import FaltingsRRActualDualBoundaryIndex
+#check ArithCoh.Faltings.RiemannRochConstruction.actualDualBoundaryGenericEquiv_eq_baseChange
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualDualBoundaryGenericEquiv_eq_baseChange
+#check ArithCoh.Faltings.RiemannRochConstruction.actualBoundary_dual_card_eq
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualBoundary_dual_card_eq
+#check ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDualH1Torsion_card
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDualH1Torsion_card

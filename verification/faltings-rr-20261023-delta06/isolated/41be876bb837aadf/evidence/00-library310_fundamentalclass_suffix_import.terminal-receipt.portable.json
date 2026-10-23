@@ -1,0 +1,77 @@
+{
+  "module": "RequestProject.SerreLambda.ExtEquationChangeFundamentalClass",
+  "source": "<temporary-check>/faltings-s3b-remaining-allcodim-imports01-uncompiled-20261022/source/RequestProject/SerreLambda/ExtEquationChangeFundamentalClass.lean",
+  "source_sha256": "41be876bb837aadfcef896cb7f1191c4d591b67d280fc3c9707bb392cb95dab5",
+  "source_root": "<temporary-check>/faltings-s3b-remaining-allcodim-imports01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-s3b-remaining-allcodim-imports01-uncompiled-20261022/environment.json",
+  "environment_sha256": "373ae6c50c6a50c7d056fcf742c2f80e2d3acb6269457d6c232a9b3c73d788ff",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationChangeFundamentalClass.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationChangeMatrix",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationChangeMatrix.olean",
+      "sha256": "836bc903f84627ff4a190f4eff6aab6ed347000da2c1e0b113145987f5690799",
+      "bytes": 139336
+    },
+    {
+      "module": "RequestProject.SerreLambda.EquationYonedaNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/EquationYonedaNaturality.olean",
+      "sha256": "9cc9ecc9d040e30647900c3e5249e29a79b6f8db687e7154fddfa02f276f92a6",
+      "bytes": 236760
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceAllCodimensions",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceAllCodimensions.olean",
+      "sha256": "8bb56edab23dc767f4dece156e45b21185ebfe5eb27510e062b0cdc4bcec621d",
+      "bytes": 135232
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceAllCodimensionsContinuation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceAllCodimensionsContinuation.olean",
+      "sha256": "8f43af081c9e96141dd328c2757537cad7f5f5b9a56dd3acf904c022063f079a",
+      "bytes": 119792
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned S3B114 actual missing all-codimension generator, repaired only by public import of already accepted307 continuation; no proof/body changes.",
+  "frozen_queue_index": 114,
+  "status": "ACCEPTED_SOURCE",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationChangeFundamentalClass.olean",
+    "RequestProject/SerreLambda/ExtEquationChangeFundamentalClass.lean"
+  ],
+  "started_utc": "2026-10-22T23:28:42.509270+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.532,
+  "finished_utc": "2026-10-22T23:28:45.041902+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationChangeFundamentalClass.olean.private",
+      "sha256": "ab3ed25fd1f3071790400441e0d9b6b043876a1c97ddd97947369540dbd934a9",
+      "bytes": 86624
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationChangeFundamentalClass.olean.server",
+      "sha256": "19040966c3491d2a49fb23831069bca6ec17ed4691d94393a146968e69b64f4b",
+      "bytes": 5112
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationChangeFundamentalClass.olean",
+      "sha256": "c8a9b960c3493f6324ac4f1b14800392b54ec944ebd51a1f728ae56a3510c2a7",
+      "bytes": 111792
+    }
+  ]
+}

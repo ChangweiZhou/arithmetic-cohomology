@@ -1,0 +1,78 @@
+{
+  "order": 88,
+  "phase": "ORIGINAL_PENDING_S3B214_CONTINUATION",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.ExtConormalClassAlgebra",
+  "action": "compile_unchanged_pending_original",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/ExtConormalClassAlgebra.lean",
+  "source_sha256": "cab0fa059ad8931d96189207bc52ec5145dc76e58dd404d128e3c4423075f521",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalClassAlgebra.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.ExtGlobalConormalRestriction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtGlobalConormalRestriction.olean",
+      "sha256": "812403238c5e5399b01ef3bcebe76403feadf4777c8948da6b4d4742920361e2",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 65,
+      "required_successor_source_sha256": "21c80d570ee0b50647312075a618bb9b669ae843aee653b9ade2dd6619b90d79",
+      "predecessor_artifact_sha256": "3920532d0b918fce9f409ef124b5d24b5ad5cd9ca2eafc214c5d2cabb5ed4e24",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.SerreLambda.ExtGlobalConormalRestriction"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/ExtConormalClassAlgebra.lean",
+    "sha256": "cab0fa059ad8931d96189207bc52ec5145dc76e58dd404d128e3c4423075f521",
+    "bytes": 2384
+  },
+  "original_receipt": null,
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/088_ExtConormalClassAlgebra/JOB.json",
+  "job_sha256": "49b3d4b5ececf7109b54ee3374d3b5c40b7d91d84570c010bd2a6ce9b9f3e181",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalClassAlgebra.olean",
+    "RequestProject/SerreLambda/ExtConormalClassAlgebra.lean"
+  ],
+  "started_utc": "2026-10-23T00:54:10.783538+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 3.317,
+  "finished_utc": "2026-10-23T00:54:14.100715+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalClassAlgebra.olean.private",
+      "sha256": "d299715a01fa4838da8f6ee36a6f769d7a71da86ad664e1f4fefd93758985361",
+      "bytes": 56768
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalClassAlgebra.olean.server",
+      "sha256": "2eaf8b5e031821cf1edd6357aa757723dcb40d6de6e9fc2332237ddcd57445ba",
+      "bytes": 4416
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalClassAlgebra.olean",
+      "sha256": "66cca2c7b7a481d76041872194fc460f02fca89965ca07ee3aa8c745ac024b72",
+      "bytes": 109000
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "order": 115,
+  "phase": "ORIGINAL_PENDING_S3B214_CONTINUATION",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.S3BSerreLaurentColumns",
+  "action": "compile_unchanged_pending_original",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/S3BSerreLaurentColumns.lean",
+  "source_sha256": "98d63274b87b40f0a6489acd12006872a9303040ec3de0cb67360971bb14f1d4",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreLaurentColumns.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.S3BDualSheafComplex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BDualSheafComplex.olean",
+      "sha256": "436a5bc7260c51f9c9d582992335c0c2079308a6d211c2924fbd02b978350276",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 35,
+      "required_successor_source_sha256": "8d0d26a5abdade20b6a10c3f35a779106f32493c169a909e3495658b2d0812d8",
+      "predecessor_artifact_sha256": "436a5bc7260c51f9c9d582992335c0c2079308a6d211c2924fbd02b978350276",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BLocalTrace",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BLocalTrace.olean",
+      "sha256": "dc32cf87a8b7ef6bc16f7fd9d054b480dc97eaf6bf51fbee206ccaad8587e604",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 14,
+      "required_successor_source_sha256": "6b1faa968116f09e9c27cf5d657268efc95193d78bf61b9a053bbd0aadceacff",
+      "predecessor_artifact_sha256": "dc32cf87a8b7ef6bc16f7fd9d054b480dc97eaf6bf51fbee206ccaad8587e604",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.TwistSumCechLaurentEquiv",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TwistSumCechLaurentEquiv.olean",
+      "sha256": "0841167ac9014c5de30e7c448e56676b1295997a91661f184c3ec29faf447d3f",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 16,
+      "required_successor_source_sha256": "f47e3d237758fdc2c6cabbac31b078131465d08d4d2e6aee906201de47a0c159",
+      "predecessor_artifact_sha256": "0841167ac9014c5de30e7c448e56676b1295997a91661f184c3ec29faf447d3f",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BDualColumnSign",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BDualColumnSign.olean",
+      "sha256": "362c337d39f3a569cb0d14ca26965673966f063d0563604ec5f5c9d92b24c8a2",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.PNSerreDuality.S3BDualSheafComplex",
+    "RequestProject.PNSerreDuality.S3BLocalTrace",
+    "RequestProject.PNSerreDuality.TwistSumCechLaurentEquiv"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/S3BSerreLaurentColumns.lean",
+    "sha256": "98d63274b87b40f0a6489acd12006872a9303040ec3de0cb67360971bb14f1d4",
+    "bytes": 10587
+  },
+  "original_receipt": null,
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/115_S3BSerreLaurentColumns/JOB.json",
+  "job_sha256": "413962ac046ce34da8dc24d3d5cec6a030adbd2564885fae5aa272e6b9edfed4",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreLaurentColumns.olean",
+    "RequestProject/SerreLambda/S3BSerreLaurentColumns.lean"
+  ],
+  "started_utc": "2026-10-23T01:02:04.700568+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 19.398,
+  "finished_utc": "2026-10-23T01:02:24.099103+00:00",
+  "log_sha256": "1fe0024e0ac1a15ce57d818e48bebc1f5900ee34f878f79df145908bf1df36ce",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreLaurentColumns.olean.private",
+      "sha256": "82e37082b0b9468600d7c1fbedae01315a65d33813e1f4015ddc97622040f0f4",
+      "bytes": 513472
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreLaurentColumns.olean.server",
+      "sha256": "e72fca0e95788b2e17ee1068ee620af5472694bb432044b51df6d826de9a80ab",
+      "bytes": 7560
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreLaurentColumns.olean",
+      "sha256": "aeda0462644eadb1c6a1fefd3b37df5c3d528cd85233f91c4cf7d994cdb13c48",
+      "bytes": 349504
+    }
+  ]
+}

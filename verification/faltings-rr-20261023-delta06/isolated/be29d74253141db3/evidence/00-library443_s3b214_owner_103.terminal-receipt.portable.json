@@ -1,0 +1,79 @@
+{
+  "order": 103,
+  "phase": "ORIGINAL_PENDING_S3B214_CONTINUATION",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.S3BSerreLocalExactness",
+  "action": "compile_unchanged_pending_original",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/S3BSerreLocalExactness.lean",
+  "source_sha256": "be29d74253141db3daa823f23f85afd373b0a9516e9ecaaec9f3a0df52db804f",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreLocalExactness.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreLocalMap",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreLocalMap.olean",
+      "sha256": "f10bbcea6f98d22cf805f508a22ea5fb3e985cc499b9a162fd11b08eedc54333",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 96,
+      "required_successor_source_sha256": "6560cb6a216065aa30ff689d442e95783bf1631ec2418f6fbe43e3a3040d0496",
+      "predecessor_artifact_sha256": null,
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BDualCycleSections",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BDualCycleSections.olean",
+      "sha256": "9939e84faa4647e2c5dd94dee8245ab2eccbb4f6f6f608364872fe20dcf5fa0a",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 102,
+      "required_successor_source_sha256": "c1c913d09f8424f999db03291a2b391a9847e615b11dfcb0e6f4a81fac8bd7c7",
+      "predecessor_artifact_sha256": null,
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.SerreLambda.S3BSerreLocalMap",
+    "RequestProject.SerreLambda.S3BDualCycleSections"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/S3BSerreLocalExactness.lean",
+    "sha256": "be29d74253141db3daa823f23f85afd373b0a9516e9ecaaec9f3a0df52db804f",
+    "bytes": 4019
+  },
+  "original_receipt": null,
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/103_S3BSerreLocalExactness/JOB.json",
+  "job_sha256": "26d96c8fbcec36c3eab55dc14cb66706a6c00b4cd04780f79caa897a62785581",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreLocalExactness.olean",
+    "RequestProject/SerreLambda/S3BSerreLocalExactness.lean"
+  ],
+  "started_utc": "2026-10-23T00:59:36.110110+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 12.179,
+  "finished_utc": "2026-10-23T00:59:48.288771+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreLocalExactness.olean",
+      "sha256": "6a023b55ad86c6b330a4eeb72e2442f1bdfa763078181c5c30202963152bd11c",
+      "bytes": 211992
+    }
+  ]
+}

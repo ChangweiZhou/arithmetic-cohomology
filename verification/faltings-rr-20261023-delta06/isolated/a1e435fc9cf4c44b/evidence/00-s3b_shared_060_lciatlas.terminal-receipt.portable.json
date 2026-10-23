@@ -1,0 +1,103 @@
+{
+  "module": "RequestProject.RelativeCanonical.LCIAtlas",
+  "source": "<temporary-check>/faltings-s3b-six-shared-owners01-uncompiled-20261022/source/RequestProject/RelativeCanonical/LCIAtlas.lean",
+  "source_sha256": "a1e435fc9cf4c44b48593f225897b18964111a96b869041e2a23416ef2dcea2d",
+  "source_root": "<temporary-check>/faltings-s3b-six-shared-owners01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/LCIAtlas.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Round4E/ProjectiveCurve.olean",
+      "sha256": "4141dfb126becbbcc90e06b31f43d795c14251c244bee6aac5ab721c3d2b2617"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalFinite",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ConormalFinite.olean",
+      "sha256": "de8798ace209de524f620a6b5f246dd36819e556c94a1fc0fbd4192a9119ce40"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalSheaf",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ConormalSheaf.olean",
+      "sha256": "ef41fc575bbfaa22c281e6bba85351b88d7c26627ce20a55d740739b70cb2770"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ListConormalBasis",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ListConormalBasis.olean",
+      "sha256": "adffb93fc3877d21079c72824435cb797a3a58ebbe697e43957ba486fc231f5b"
+    },
+    {
+      "module": "Mathlib.RingTheory.Regular.RegularSequence",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Regular/RegularSequence.olean",
+      "sha256": "a91c0181e4b22a42339e52d4e9338e49de634d68380a10e5e150298867bc1e93"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.Modules.Tilde",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/Modules/Tilde.olean",
+      "sha256": "05fad19f1efb1a2aab5450139e8ae0b7731d31f4cf3c79ba59384628493aedff"
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Cotangent",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Ideal/Cotangent.olean",
+      "sha256": "655597c785bd74abf273414b8f3769150890fd1959e2448d502a8d9434ad96c2"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.FreeModule.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/FreeModule/Basic.olean",
+      "sha256": "2d40b64f8c2d49de9f5f2c249e1b714b9c31fe7c7f338c393a130c09f235ef59"
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Quotient.Operations",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Ideal/Quotient/Operations.olean",
+      "sha256": "ec57902d4edbd8322c9adc3d405c4d674d8ef6d65b45fe1bdca925b46c1cf8b8"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LCIAtlasCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/LCIAtlasCore.olean",
+      "sha256": "2172a6e1c54009def8844e2598f6120ccf18fa9341705776c2290fc4842b2f87"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/LCIAtlas.olean",
+    "RequestProject/RelativeCanonical/LCIAtlas.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:55:32.626983+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 3.079,
+  "finished_utc": "2026-10-22T18:55:35.706146+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/LCIAtlas.olean.private",
+      "sha256": "69d2a6e04ec40bb6d38e3795c14f6671948e8034b92d33fa12ad56ed8cbb4ff6",
+      "bytes": 20504
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/LCIAtlas.olean.server",
+      "sha256": "773f0a7ffe050101de01a1b62c54e31b8f27bcec1fbdb5754dda382c09f4b2cf",
+      "bytes": 6760
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/LCIAtlas.olean",
+      "sha256": "73384843816babec13836cd1339863cc03cdd75fe5a8ed8ffb33e8e851399b72",
+      "bytes": 139744
+    }
+  ]
+}

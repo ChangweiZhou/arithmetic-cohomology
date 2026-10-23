@@ -1,0 +1,59 @@
+{
+  "module": "RequestProject.PNSerreDuality.S3BColumns",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNSerreDuality/S3BColumns.lean",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "source_sha256": "720a516aa536340a91c15fd7634d6bf5c39d53cfa27c4bb924be14113a9ac78c",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BColumns.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.S3BCechCone",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCechCone.olean",
+      "sha256": "d85587fba5a1d9b2783916d75326b57e3f30c82350c44a707523b113b13c2040"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary original S3B final-consumer closure: three actual duplicate owners reused; eleven dependent bodies unchanged. AffineQuasicoherent explicitly fixes existing Prop instance, not a new hypothesis. Final original consumer must accept.",
+  "queue_manifest": "<temporary-check>/faltings-arithmetics3b-minimal-owner-cut01-uncompiled-20261022/RECOMPILE_JOBS.json",
+  "queue_manifest_sha256": "269c945fd737eebd9b650f42bfbab6fc206912cad619bb3771c41e7838eba983",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BColumns.olean",
+    "RequestProject/PNSerreDuality/S3BColumns.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T22:30:32.230120+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 17.428,
+  "finished_utc": "2026-10-22T22:30:49.657823+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BColumns.olean.private",
+      "sha256": "d6d1c77e20d0032906f7da429f6332ca41d922959f1ea34f3273581df7de9189",
+      "bytes": 756368
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BColumns.olean.server",
+      "sha256": "87f403bc4d17edf44698dbc9476c44a87ccb1423bff30bd717ac2b9f17c3398f",
+      "bytes": 5392
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BColumns.olean",
+      "sha256": "47c0be9beb36d90f954f2397feb1b2d6593f95eb3bf925f5f57310b89d869811",
+      "bytes": 346576
+    }
+  ]
+}

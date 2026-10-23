@@ -1,0 +1,105 @@
+{
+  "order": 22,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.ExtConormalFrameGeneratorCore",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/source/RequestProject/SerreLambda/ExtConormalFrameGeneratorCore.lean",
+  "source_sha256": "3dba412d0b323828e345d72899f824ff1c1b5e600b55013981e0b6bde034794f",
+  "source_root": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/environment.json",
+  "environment_sha256": "4db6c35b5c44e62404415bad09859388d90155735ec92ecb3c51ad78e0512dec",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalFrameGeneratorCore.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.ExtGlobalConormalChartUnit",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtGlobalConormalChartUnit.olean",
+      "sha256": "ac84370cc2cbdb10436706532f85b2e1717ddcdd42ca72e0b02ebe906eb58ffe",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 21,
+      "required_successor_source_sha256": "e416e811bf0e34a0d11bf0b8561b0c85cb716c109379020a7d55f7d378bed973",
+      "predecessor_artifact_sha256": "ac84370cc2cbdb10436706532f85b2e1717ddcdd42ca72e0b02ebe906eb58ffe",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasEquationFamily",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasEquationFamily.olean",
+      "sha256": "6f500d4b5b50961d34b34dcfdc5dd1a17293b9439ea675cfab5eac3b2ff4019c",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationChangeConormalTransition",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationChangeConormalTransition.olean",
+      "sha256": "309d59ee469fd594cd049372e9dee19f29b614438d60a881e97d9e308fec8a29",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ModuleRankFrames",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ModuleRankFrames.olean",
+      "sha256": "757a2688411f68b07310d8be98439a52fc85e6fcbf026bfac62fac19e198d8aa",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtOverFrameGenerator",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtOverFrameGenerator.olean",
+      "sha256": "5f0eb38ca11401ec27fc4df48777910e8629ee05a8b0f5330c4eea5745e098b2",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.SerreLambda.ExtGlobalConormalChartUnit"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Minimal exact duplicate-owner compatibility cut required only for unchanged S3B173 integration. No new proof or assumption.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-extconormalframe-explicit-ring01-20261022/source/RequestProject/SerreLambda/ExtConormalFrameGeneratorCore.lean",
+    "sha256": "3dba412d0b323828e345d72899f824ff1c1b5e600b55013981e0b6bde034794f",
+    "bytes": 22449
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library313_extconormalframe_explicit_ring/receipt.json",
+    "sha256": "c18484d8776fef8d0a7a35aa051ce45a5ae75a47d59aa7233ef7a81d522b6c43",
+    "bytes": 4107
+  },
+  "prior_acceptance_preserved": true,
+  "execution_gate": "Central validator only; first preserve all 26 old families, then bind null dependency hashes from earlier successful new receipts and execute serially. Never treat old predecessor hashes as current accepted replacement dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/jobs/22_ExtConormalFrameGeneratorCore/JOB.json",
+  "job_sha256": "03d8ba0404648b6b0b0a002ca0e3c2fe0355c643dc7950abdaef47c1c82496e6",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalFrameGeneratorCore.olean",
+    "RequestProject/SerreLambda/ExtConormalFrameGeneratorCore.lean"
+  ],
+  "started_utc": "2026-10-23T00:10:43.094639+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 68.83,
+  "finished_utc": "2026-10-23T00:11:51.924903+00:00",
+  "log_sha256": "925b0e194a2fa7488da24083a6f5bc3d56b98c304c2bc64498a03746b5120b6d",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalFrameGeneratorCore.olean.private",
+      "sha256": "c406990a78f86cb04e1a3ba41f0f1de95ebd545118b0c406a1095c642aaa201e",
+      "bytes": 719400
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalFrameGeneratorCore.olean.server",
+      "sha256": "81681931cba1b3951566cd29735d882d6a3e36960967d3dce18540952cd46675",
+      "bytes": 9880
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalFrameGeneratorCore.olean",
+      "sha256": "cfb3630b023f1e287adaa1ba9dc15cac57ac6c51944592b672cffa21afa9a348",
+      "bytes": 661416
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "order": 118,
+  "phase": "ORIGINAL_PENDING_S3B214_CONTINUATION",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.S3BSerreTwoTermComparison",
+  "action": "compile_unchanged_pending_original",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/S3BSerreTwoTermComparison.lean",
+  "source_sha256": "db91e4e8fe7f1a217ff252dd6e90216bc7329399166183c52e766b340769dd63",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTwoTermComparison.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreFiniteModel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreFiniteModel.olean",
+      "sha256": "98c59a9337af3f5f8b00841b573f80217e9606d380f73afb1bb5a5b708eadb02",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 117,
+      "required_successor_source_sha256": "19e6f795c6d6e30662fa2a303df1290f46df540a051cdbd50f54ee8c1b978acf",
+      "predecessor_artifact_sha256": null,
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.TwoTermCochainExtraction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/TwoTermCochainExtraction.olean",
+      "sha256": "08ad933bd38787d3717e93655c55b60d786333b3814a288cd2ca431091484663",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "Mathlib.Algebra.Homology.Embedding.ExtendHomotopy",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/Embedding/ExtendHomotopy.olean",
+      "sha256": "2751ba8e0c3fbea43be54f291d59014585c718bc7396bed79a35e49ab206d02b",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.SerreLambda.S3BSerreFiniteModel"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/S3BSerreTwoTermComparison.lean",
+    "sha256": "db91e4e8fe7f1a217ff252dd6e90216bc7329399166183c52e766b340769dd63",
+    "bytes": 9557
+  },
+  "original_receipt": null,
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/118_S3BSerreTwoTermComparison/JOB.json",
+  "job_sha256": "01396062f86534701f3990d14d9b634b3c4179eb59dc6422d89bd55c386de5cc",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTwoTermComparison.olean",
+    "RequestProject/SerreLambda/S3BSerreTwoTermComparison.lean"
+  ],
+  "started_utc": "2026-10-23T01:04:22.391560+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 18.889,
+  "finished_utc": "2026-10-23T01:04:41.280327+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTwoTermComparison.olean",
+      "sha256": "4405666f4463a1f4347add806f80d9b018db2cb1f27533628578096034a38b7a",
+      "bytes": 555000
+    }
+  ]
+}

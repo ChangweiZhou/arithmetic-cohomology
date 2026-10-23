@@ -1,0 +1,131 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRActualConeCohomology",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta06/isolated/d6056d114106e479/FaltingsRRActualConeCohomology.lean",
+  "primary_source_sha256": "5d318411e0240768a007ca45c830660e16e2a68724124843215daef739a2c22a",
+  "compiled_original_source_sha256": "d6056d114106e479341a6c55d68e790ba1b35b2bb5217b5b7f58f60bb1ec8fd9",
+  "source_bytes": 10839,
+  "compiled_original_source_bytes": 10850,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Only explicitly apply originalConeActualCohomology_coordinate to the retained f, hf, bH, bHprime, bJ, bJprime in the final contraction square; eliminate source-frame metavariables without altering the scalar or maps.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual180_cone_explicit_frames",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-22T19:54:50.583329+00:00",
+      "finished_utc": "2026-10-22T19:55:20.691041+00:00",
+      "elapsed_seconds": 30.107,
+      "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/d6056d114106e479/FaltingsRRActualConeCohomology.lean",
+      "verified_source_sha256": "d6056d114106e479341a6c55d68e790ba1b35b2bb5217b5b7f58f60bb1ec8fd9",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "5d318411e0240768a007ca45c830660e16e2a68724124843215daef739a2c22a",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta06/isolated/d6056d114106e479/evidence/00-actual180_cone_explicit_frames.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "34c16e0a71c359fb181c973939317b5d56c1a9b32c329e688d823b537fe5cd9b",
+      "portable_receipt_sha256": "b890bc6257bdf6e4e286d4e37a90ffe7a0878cda935368bce1007965e2327743",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta06/isolated/d6056d114106e479/evidence/00-actual180_cone_explicit_frames.compiler.portable.log",
+      "raw_compiler_log_sha256": "ee1e60162dc2a6374c4fdebdebe9db0c6d013ebf4ee0a10416eaf7571860b8ef",
+      "portable_compiler_log_sha256": "ee1e60162dc2a6374c4fdebdebe9db0c6d013ebf4ee0a10416eaf7571860b8ef",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "e1d4603faface0313578769c676fdf04a22e440b8599a97b8ff6285e4fec1f6c",
+          "bytes": 1504352
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRActualConeHarmonicSection",
+          "artifact_sha256": "bb7f76074445b6b5927f41ac5ac80f61ae15482914d3d12d74813c3873f0e006",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "RequestProject.DRR.ComplexComparison.ExteriorComparison",
+          "artifact_sha256": "66027cdd6d84e7944fce0e678a063618d33101ef6f3b176fb17a57f81cccec5c",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalConeActualCoordinates_normalized",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.originalConeActualCoordinates_normalized' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalConeActualAdaptedTransport_cohomology",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.originalConeActualAdaptedTransport_cohomology' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta06/isolated/d6056d114106e479/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "620f1f375ddc609f14aa3f2a00236af0b15b4cd053621edb38d1576bb8845d1e",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta06/isolated/d6056d114106e479/FaltingsRRActualConeCohomology.lean",
+    "compiled_original_source_sha256": "d6056d114106e479341a6c55d68e790ba1b35b2bb5217b5b7f58f60bb1ec8fd9",
+    "published_source_sha256": "5d318411e0240768a007ca45c830660e16e2a68724124843215daef739a2c22a",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta06/isolated/d6056d114106e479/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "d298a8f1f48d7822b1949a43daf71d4afc4ebb106402ddaf734755d8ca5e1f36",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "ae1a0986592ad85a3fbc8353cb2ba79ad6e7b0d9ece34590549a29995ab7dee1",
+      "published_code_stream_sha256": "ae1a0986592ad85a3fbc8353cb2ba79ad6e7b0d9ece34590549a29995ab7dee1",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 4,
+        "before_comment_sha256": "e1f8f43f41678d90cfd4a03383173f9d63bd14e9e95ad237b44d85dd9eb62d16",
+        "after_comment_sha256": "8eaf7144e060aa9ae4d4dc218475ce6c3fadcdabcf3584ee77700912b7f97929",
+        "before_comment": "/-! PRIVATE UNCOMPILED SOURCE ASSEMBLY. The normalized original cone map,\nnot an arbitrary scalar map, induces the determinant of its actual H0 and\nfull-cokernel maps. The auxiliary harmonic coordinates only calculate this\nalgebraic map. No determinant norm is replaced by a standard inner product. -/",
+        "after_comment": "/-! PRIVATE SOURCE ASSEMBLY. The normalized original cone map,\nnot an arbitrary scalar map, induces the determinant of its actual H0 and\nfull-cokernel maps. The auxiliary harmonic coordinates only calculate this\nalgebraic map. No determinant norm is replaced by a standard inner product. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

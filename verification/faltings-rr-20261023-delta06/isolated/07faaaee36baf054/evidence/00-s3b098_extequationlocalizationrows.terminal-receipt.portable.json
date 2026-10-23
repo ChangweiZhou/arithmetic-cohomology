@@ -1,0 +1,74 @@
+{
+  "module": "RequestProject.SerreLambda.ExtEquationLocalizationRows",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/ExtEquationLocalizationRows.lean",
+  "source_sha256": "07faaaee36baf054531efaf3b968928d37eba621b06c88d01295120c343fb40b",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationLocalizationRows.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationLocalization",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationLocalization.olean",
+      "sha256": "14696611fed912c1ad0920899691c7d5fd2892f18517247fd6dc12b5479120e3"
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceExt",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceExt.olean",
+      "sha256": "208d5532862623c6840102fa7cd3400229242dbcfd4cfcdec1b43d38dbf9e4fe"
+    },
+    {
+      "module": "Mathlib.Algebra.Category.ModuleCat.Descent",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Category/ModuleCat/Descent.olean",
+      "sha256": "f4b9fc98bf557d51e8dcf29ba2586d16727d3faa11df39104234e73c9e632505"
+    },
+    {
+      "module": "Mathlib.Algebra.Category.ModuleCat.Images",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Category/ModuleCat/Images.olean",
+      "sha256": "a565931bc9c172370d5db838c9bec0e302b45920a7be8bf2b910609e3cc05352"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationLocalizationRows.olean",
+    "RequestProject/SerreLambda/ExtEquationLocalizationRows.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T22:54:31.458992+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.643,
+  "finished_utc": "2026-10-22T22:54:34.102329+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationLocalizationRows.olean.private",
+      "sha256": "a754f3ec7952c1c27a2f93070b036731a48a8837fbc3a2ec652a82a642a4173a",
+      "bytes": 115600
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationLocalizationRows.olean.server",
+      "sha256": "ce4a392b5e0556ea7f8162c7c8ef8b805b51b25953dec49d25af4e0842cf7ade",
+      "bytes": 7048
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationLocalizationRows.olean",
+      "sha256": "4dab7a3248bc6d1af5960544df1c605f936500303f02af2bb884db4289873d94",
+      "bytes": 152720
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRActualConeTopCohomology",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta06/isolated/6d6be81173834cfa/FaltingsRRActualConeTopCohomology.lean",
+  "primary_source_sha256": "4ae42d3d3af5ab9c12734f3cb4e54c4fb099b2a9c28e2160a8ab3f93e505c24b",
+  "compiled_original_source_sha256": "6d6be81173834cfa2d0702b792f67e2633f5f81f04670930aaad8c7080aba5a2",
+  "source_bytes": 7589,
+  "compiled_original_source_bytes": 7600,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Specialize existing hQ at the exact originalConeFrameTransport(... ) y before simplifying LinearEquiv.trans_apply. Rewrite that pointwise hQx followed by hx and hP in its forward direction. No statement, frame, rank, cone section, map, H1 or final hN change; source-only successor to actual202.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual204_cone_top_pointwise",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-22T23:06:58.375901+00:00",
+      "finished_utc": "2026-10-22T23:07:19.923334+00:00",
+      "elapsed_seconds": 21.547,
+      "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/6d6be81173834cfa/FaltingsRRActualConeTopCohomology.lean",
+      "verified_source_sha256": "6d6be81173834cfa2d0702b792f67e2633f5f81f04670930aaad8c7080aba5a2",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "4ae42d3d3af5ab9c12734f3cb4e54c4fb099b2a9c28e2160a8ab3f93e505c24b",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta06/isolated/6d6be81173834cfa/evidence/00-actual204_cone_top_pointwise.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "bc1251fadb699dc97c270f8a7241fda6de83fb07ef8b8a08e829bde50226a9b4",
+      "portable_receipt_sha256": "ecfa4719eedc9a9ba91fc776ea73110963c3bffd1f1dd77051a1a90ea37652d9",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta06/isolated/6d6be81173834cfa/evidence/00-actual204_cone_top_pointwise.compiler.portable.log",
+      "raw_compiler_log_sha256": "7c30b9bde7682399e7a783bfd821b9c18e529b4ecca3e3c079c4d1680d30363e",
+      "portable_compiler_log_sha256": "7c30b9bde7682399e7a783bfd821b9c18e529b4ecca3e3c079c4d1680d30363e",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "f3d2bad3146ca08b5d1f5f7b6b3d8b6f12ae6a4b0768d08c19979beb006197f3",
+          "bytes": 1886904
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRActualIntegralConeExterior",
+          "artifact_sha256": "c4ac133ceb85acc7f49154570a1fe8a12fc3811ed48e6460e153c5f3fe29105e",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "FaltingsRRActualCompatibleExtensionCohomology",
+          "artifact_sha256": "6a26dd8035f51e2722a789f1c7d4a4b83cb8b4eaf21dcaa59324b78c4e5db630",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorFiveTermNaturality",
+          "artifact_sha256": "3f08d0e0f817fa163a1bbd81d959adfeafb550c60c85886569384ab7fa5f8bbb",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta06/isolated/6d6be81173834cfa/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "2e119bf2952dc8b0de90d74d11dd6123b5e347d93538cc995de9ae566735a678",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta06/isolated/6d6be81173834cfa/FaltingsRRActualConeTopCohomology.lean",
+    "compiled_original_source_sha256": "6d6be81173834cfa2d0702b792f67e2633f5f81f04670930aaad8c7080aba5a2",
+    "published_source_sha256": "4ae42d3d3af5ab9c12734f3cb4e54c4fb099b2a9c28e2160a8ab3f93e505c24b",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta06/isolated/6d6be81173834cfa/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "332bfc0426a2d90eb6cc1a89ba36f6367b29bc667abd2d04989281bfa129c04c",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "46a0a4792895bdf1ae18726be8a3f0799d21b3fdcd795fd7d4e0261d6bf182f6",
+      "published_code_stream_sha256": "46a0a4792895bdf1ae18726be8a3f0799d21b3fdcd795fd7d4e0261d6bf182f6",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 5,
+        "before_comment_sha256": "e6a1f6505a817c308c8d49e49c1e1e9f73ce8c5e2fe04deea586db5060404166",
+        "after_comment_sha256": "48618e717933695321dd0c28aad5a5869c2e204758d5cc665b036a85a0c34126",
+        "before_comment": "/-! PRIVATE UNCOMPILED SOURCE ASSEMBLY. Only top-exterior degree transports\nare added to the actual normalized cone/cohomology square. The cohomology\ncontraction is the existing contraction, with the full cokernel retained. -/",
+        "after_comment": "/-! PRIVATE SOURCE ASSEMBLY. Only top-exterior degree transports\nare added to the actual normalized cone/cohomology square. The cohomology\ncontraction is the existing contraction, with the full cokernel retained. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

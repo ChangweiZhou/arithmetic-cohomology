@@ -1,0 +1,5 @@
+import FaltingsRRVerticalAmbientDualNormalForm
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDualH1TorsionCokernelEquiv
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDualH1Torsion_card_eq_dualBoundaryIndex
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDualH1FreeEquiv
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDualH0FreeEquiv

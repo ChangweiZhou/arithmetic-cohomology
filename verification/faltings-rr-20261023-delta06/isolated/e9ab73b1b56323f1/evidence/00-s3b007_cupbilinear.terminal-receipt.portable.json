@@ -1,0 +1,58 @@
+{
+  "module": "RequestProject.PNSerreDuality.CupBilinear",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNSerreDuality/CupBilinear.lean",
+  "source_sha256": "e9ab73b1b56323f1155c9e854d9ba6f57a379c7604d1520c4639851abc4d5462",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CupBilinear.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.Multiplication",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/Multiplication.olean",
+      "sha256": "181250ac66b3bc34f5ab66ecb80ff4b9f974f313ed8cc54561f6dbb53d69e3f1"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CupBilinear.olean",
+    "RequestProject/PNSerreDuality/CupBilinear.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T16:54:38.380778+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 19.537,
+  "finished_utc": "2026-10-22T16:54:57.917662+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CupBilinear.olean.private",
+      "sha256": "c5f8cc5efadd1a5e2c66ec1b0de156aeeea27a7e47e2765b4286da59dea0431f",
+      "bytes": 217712
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CupBilinear.olean.server",
+      "sha256": "92a6ba3f7f3383a712e4d5429358668ca14b7ae11d2fdb08c4e4b7876dc7107f",
+      "bytes": 3992
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CupBilinear.olean",
+      "sha256": "455059d1fbaa0913f61db3768f485a00cb966d1282f39c4459610451591638c7",
+      "bytes": 114864
+    }
+  ]
+}

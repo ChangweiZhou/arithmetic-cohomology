@@ -1,0 +1,100 @@
+{
+  "order": 27,
+  "phase": "PRESERVED_EXISTING_FAMILY_CUT",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.S3BSerreCechTotal",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/S3BSerreCechTotal.lean",
+  "source_sha256": "89ed7e4c9533982fe868fa5362b617a2280ea88c32034be226ebc85a1796dbe7",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreCechTotal.olean",
+  "imports": [
+    {
+      "module": "Init",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Init.olean",
+      "sha256": "9536a81d186ceaf681a93dfedc99d48f4438266389b69538feee86985306d8e2",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.SheafCechComplex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SheafCechComplex.olean",
+      "sha256": "1494409235ecf37a96aa068c509ee0d813c474d41fdbdf7740f4ae6044547568",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.TwistSumCechLaurentEquiv",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TwistSumCechLaurentEquiv.olean",
+      "sha256": "0841167ac9014c5de30e7c448e56676b1295997a91661f184c3ec29faf447d3f",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 16,
+      "required_successor_source_sha256": "f47e3d237758fdc2c6cabbac31b078131465d08d4d2e6aee906201de47a0c159",
+      "predecessor_artifact_sha256": "0841167ac9014c5de30e7c448e56676b1295997a91661f184c3ec29faf447d3f",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "Mathlib.Algebra.Homology.TotalComplex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/TotalComplex.olean",
+      "sha256": "44bd5da78122325b0ef738c9dc564908fa7e27d5f6fb2ea1689753274d7b923d",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.PNSerreDuality.TwistSumCechLaurentEquiv"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/S3BSerreCechTotal.lean",
+    "sha256": "89ed7e4c9533982fe868fa5362b617a2280ea88c32034be226ebc85a1796dbe7",
+    "bytes": 4274
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/s3b067_s3bserrecechtotal/receipt.json",
+    "sha256": "2a91ed9b72c5c302efc9e55b74ec9ef3b4ef6c43acd1e54c5cf01e314cefb8f7",
+    "bytes": 3526
+  },
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/027_S3BSerreCechTotal/JOB.json",
+  "job_sha256": "b6c7f35508359876bb88ec30fbbe35d5e6e9096669f7b0232d77b3a5a8916ddb",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreCechTotal.olean",
+    "RequestProject/SerreLambda/S3BSerreCechTotal.lean"
+  ],
+  "started_utc": "2026-10-23T00:33:36.080900+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.738,
+  "finished_utc": "2026-10-23T00:33:38.818613+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreCechTotal.olean.private",
+      "sha256": "cbaff74d7356fbedbb8b586b9badae05cf0634e5a62d5a72112c3e79c21e4c79",
+      "bytes": 58368
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreCechTotal.olean.server",
+      "sha256": "aa9d12244c76762fb1630cd47dac5c53776641d760cdaf9d3430723c4fcb139b",
+      "bytes": 7200
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreCechTotal.olean",
+      "sha256": "173c02a1bc2d307c1bf466d20e7e20dc49b86a3796334de0fd2a30d256b8f500",
+      "bytes": 120520
+    }
+  ]
+}

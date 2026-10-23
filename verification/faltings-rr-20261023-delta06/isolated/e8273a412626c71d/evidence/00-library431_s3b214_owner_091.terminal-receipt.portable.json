@@ -1,0 +1,90 @@
+{
+  "order": 91,
+  "phase": "ORIGINAL_PENDING_S3B214_CONTINUATION",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.RelativeCanonical.DeterminantCocycle",
+  "action": "compile_pending_core_owner_facade",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/RelativeCanonical/DeterminantCocycle.lean",
+  "source_sha256": "e8273a412626c71de9ca61810e4644c176ac1f74a390a8e82e6dc11c0299fc5a",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/DeterminantCocycle.olean",
+  "imports": [
+    {
+      "module": "RequestProject.RelativeCanonical.RankFrameTransitions",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/RankFrameTransitions.olean",
+      "sha256": "99409b033af827a1de987ac2b34ba2e904e947045d753e2361077f66589c7415",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 89,
+      "required_successor_source_sha256": "9c4f7a03be001d6c27c0f24e965cb613193be6330025f14fce6da73840857550",
+      "predecessor_artifact_sha256": null,
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.DeterminantCocycleCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/DeterminantCocycleCore.olean",
+      "sha256": "dcdbf1d1f4b56f8f02a32a7176f9c92c14e2e38309e44235e3b2552b90343d71",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.FiniteChartGluing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/FiniteChartGluing.olean",
+      "sha256": "3e97b096f94c8d4517c96890cff93e37c64dd6de12687e67aeaaf3146b5dc56d",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.RelativeCanonical.RankFrameTransitions"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/RelativeCanonical/DeterminantCocycle.lean",
+    "sha256": "f7bdc02b46811f92379c88592538865fa60559e1e83f2c74d4e0761744392ce4",
+    "bytes": 2744
+  },
+  "original_receipt": null,
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/091_DeterminantCocycle/JOB.json",
+  "job_sha256": "bcc51c7693f9d994f9989a6b003c9f78edbe4381dbba100d071459ac55ab6006",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/DeterminantCocycle.olean",
+    "RequestProject/RelativeCanonical/DeterminantCocycle.lean"
+  ],
+  "started_utc": "2026-10-23T00:54:18.848938+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 1.899,
+  "finished_utc": "2026-10-23T00:54:20.748046+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/DeterminantCocycle.olean.private",
+      "sha256": "33edc383caa05ced5a0da6bf69f860260c0bad7cf9e271585889e681a2426817",
+      "bytes": 96
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/DeterminantCocycle.olean.server",
+      "sha256": "f10575efb9ca91aeaa6e718c7813d95c7f67d19d195f494c1e9b9af9400e51ae",
+      "bytes": 2664
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/DeterminantCocycle.olean",
+      "sha256": "9eafaa62192411409137a54f4aa76731c476af911e59c0d97d5024bdc191b296",
+      "bytes": 38944
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRVerticalAmbientDualNormalForm",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta06/isolated/361040f24f3ff15b/FaltingsRRVerticalAmbientDualNormalForm.lean",
+  "primary_source_sha256": "8235f3859bbbad771622535814094128604c97b69916a5fc81a6b401296a06fe",
+  "compiled_original_source_sha256": "361040f24f3ff15b732ead114eea010afd147727e4b55fe27103b1d3ae6345f0",
+  "source_bytes": 16684,
+  "compiled_original_source_bytes": 16709,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Expose the actual kernel subtype val before applying its underlying linear functional to x in the dual H0 readback statement. Same map and reflexivity proof.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual229_vertical_ambient_dualH0_val",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T00:39:34.715012+00:00",
+      "finished_utc": "2026-10-23T00:39:54.056752+00:00",
+      "elapsed_seconds": 19.342,
+      "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/361040f24f3ff15b/FaltingsRRVerticalAmbientDualNormalForm.lean",
+      "verified_source_sha256": "361040f24f3ff15b732ead114eea010afd147727e4b55fe27103b1d3ae6345f0",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "8235f3859bbbad771622535814094128604c97b69916a5fc81a6b401296a06fe",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta06/isolated/361040f24f3ff15b/evidence/00-actual229_vertical_ambient_dualH0_val.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "759ceb7e6c5fd6bd56059bac6dc49bf5c3e55475e6adfe5936ff0be0db43d1c1",
+      "portable_receipt_sha256": "33d75c4be54cb215eb0c35728e65e8cc905998e7e2a633158cba73fb31d701e2",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta06/isolated/361040f24f3ff15b/evidence/00-actual229_vertical_ambient_dualH0_val.compiler.portable.log",
+      "raw_compiler_log_sha256": "5aac1708557c849c41b5d714424921a5ea5bc0903bbc14b4989ee9cd66347d9e",
+      "portable_compiler_log_sha256": "5aac1708557c849c41b5d714424921a5ea5bc0903bbc14b4989ee9cd66347d9e",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "a1765332c63020e8d4c7f49e30b9f7784ba2b4183140edfa58c495b429bbcaa1",
+          "bytes": 1599304
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "RequestProject.Faltings.ActualArithmeticChiCanonicalSections",
+          "artifact_sha256": "176c07646b7a74c1224348201e2f9ebd348bb722c83940841fc89d25f429651c",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "RequestProject.DRR.ReversedDual",
+          "artifact_sha256": "c515c1154156ee89dae3b040115935e85dcdb90da0b3be2ab4cf8f76017b5084",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Dual.Lemmas",
+          "artifact_sha256": "09c7ac24bce880258cb501a0180fb83bbadc7aa0d495cbaa0f02b07a628ecbb5",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "RequestProject.Arith.TwoTermQuasiIsoCore",
+          "artifact_sha256": "44ee3e02c76a98e8c9f7d2fcf23c22fd684904b85e17d05f5470c05a7abba27a",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta06/isolated/361040f24f3ff15b/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "54c7b80d0986f171ad52e7c0e1ddac33029d4eec69e2027d128c530f61d916b9",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [
+    "2667296083ecde1651c2a98b823f1ce4993ba37f1b9a3129a156dc083ce1facc"
+  ],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta06/isolated/361040f24f3ff15b/FaltingsRRVerticalAmbientDualNormalForm.lean",
+    "compiled_original_source_sha256": "361040f24f3ff15b732ead114eea010afd147727e4b55fe27103b1d3ae6345f0",
+    "published_source_sha256": "8235f3859bbbad771622535814094128604c97b69916a5fc81a6b401296a06fe",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta06/isolated/361040f24f3ff15b/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "64ac6997d14a09c0820b3ab2966279131f9524ff79cc88c4ceda98fc0b4a1350",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "c2fb1ea9a8077e227f09a742b07c4c4fa4be3394eef7735b097efa5c2263b44f",
+      "published_code_stream_sha256": "c2fb1ea9a8077e227f09a742b07c4c4fa4be3394eef7735b097efa5c2263b44f",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 6,
+        "before_comment_sha256": "283d58dbcf5cac0457ac71c88657c6f0b04876f0b325d5567e84702fe4f8860e",
+        "after_comment_sha256": "5716c8b991f84e4c8a806db72cd80874adfb4141e736c6d25ffb2baab9341f5d",
+        "before_comment": "/- SOURCE ONLY / UNCOMPILED.\nExact application of the already constructed kernel/free cohomology row\nsplittings to the ordinary negative-transpose differential. The original\nboundary inclusion is retained. This file does NOT assert equality between the original and dual boundary\nindices or a vertical canonical Euler correction. It identifies dual H1\ntorsion with the literal cokernel of the actual dual boundary inclusion.\nNo new supported complex, duality hypothesis, or supplied splitting is used. -/",
+        "after_comment": "/- \nExact application of the already constructed kernel/free cohomology row\nsplittings to the ordinary negative-transpose differential. The original\nboundary inclusion is retained. This file does NOT assert equality between the original and dual boundary\nindices or a vertical canonical Euler correction. It identifies dual H1\ntorsion with the literal cokernel of the actual dual boundary inclusion.\nNo new supported complex, duality hypothesis, or supplied splitting is used. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

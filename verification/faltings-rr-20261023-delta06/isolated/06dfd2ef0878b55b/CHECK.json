@@ -1,0 +1,126 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRActualFiniteCohomologyBaseChange",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta06/isolated/06dfd2ef0878b55b/FaltingsRRActualFiniteCohomologyBaseChange.lean",
+  "primary_source_sha256": "c8e5a5b7e6215b69f72b90cd970672dae792ef87c281e8abc244c03c4dd18e5f",
+  "compiled_original_source_sha256": "06dfd2ef0878b55bef32bc6455037943c85ddd5d928080bcf0551b3497f286de",
+  "source_bytes": 3501,
+  "compiled_original_source_bytes": 3512,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Original finite cohomology maps: exact root lTensor_exact specialization and correct kernel/range iff orientation only.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual169_finite_cohomology_exact_api",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-22T19:29:44.562441+00:00",
+      "finished_utc": "2026-10-22T19:29:54.571626+00:00",
+      "elapsed_seconds": 10.009,
+      "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/06dfd2ef0878b55b/FaltingsRRActualFiniteCohomologyBaseChange.lean",
+      "verified_source_sha256": "06dfd2ef0878b55bef32bc6455037943c85ddd5d928080bcf0551b3497f286de",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "c8e5a5b7e6215b69f72b90cd970672dae792ef87c281e8abc244c03c4dd18e5f",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta06/isolated/06dfd2ef0878b55b/evidence/00-actual169_finite_cohomology_exact_api.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "273d392ed443d6649fc2117b8a3f4f28f1b056120326a68989d8d766b815bb7c",
+      "portable_receipt_sha256": "1b7d8e74a60e0b330aef1592de71203008c3ec2e07d2ab4904c13267cb1dc3dd",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta06/isolated/06dfd2ef0878b55b/evidence/00-actual169_finite_cohomology_exact_api.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "200e83437dc967003ea968d1ca9ad715ee1df72fe1a60747dfae22a9b9c58bd4",
+          "bytes": 578984
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRActualConeScalarExtension",
+          "artifact_sha256": "49241ea91c71f46a6052800ee2e170202d5c01674c1a187ac7f8772cdb12026e",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Mathlib.RingTheory.Flat.Equalizer",
+          "artifact_sha256": "35510c11d88673332ea251c2a24eb193ec896a11d440094cefd4ba6316333d17",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.TensorProduct.RightExactness",
+          "artifact_sha256": "39675593b6bc7599fff53e9a9445dbab40d2dce38ac9604f616967a71f076d64",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Isomorphisms",
+          "artifact_sha256": "3f158df1d6fb48e49e14abcca7f60362e3c1ca7defcf4c194408fba0715be2fe",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta06/isolated/06dfd2ef0878b55b/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "37f3d90cac2f4c35aa5832955d9ad059b64746b1e65c6cd7b21591f85c7d2801",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta06/isolated/06dfd2ef0878b55b/FaltingsRRActualFiniteCohomologyBaseChange.lean",
+    "compiled_original_source_sha256": "06dfd2ef0878b55bef32bc6455037943c85ddd5d928080bcf0551b3497f286de",
+    "published_source_sha256": "c8e5a5b7e6215b69f72b90cd970672dae792ef87c281e8abc244c03c4dd18e5f",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta06/isolated/06dfd2ef0878b55b/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "83ffb1cab087af7db6cbaed541b9391acf2f9a74a443b8adb3c6d4bd55312c64",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "8c99696bb411de0e2e8d388a453c6e8554d59d3f2859544d1f61135b34ed4298",
+      "published_code_stream_sha256": "8c99696bb411de0e2e8d388a453c6e8554d59d3f2859544d1f61135b34ed4298",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 6,
+        "before_comment_sha256": "11b232ea3410f1ac21a48137ca404a96628d55e6506a83ef11cbada824f82070",
+        "after_comment_sha256": "7ab22217e11a8ddf21a2cdda34480ba63c1f8011f43c9f8195b556276b928ad4",
+        "before_comment": "/-! PRIVATE UNCOMPILED SOURCE ASSEMBLY. Apply Mathlib's actual flat kernel\nand right-exact cokernel maps to the original finite differential. These are\nthe receiver maps for the integral-cone square, not new cohomology models. -/",
+        "after_comment": "/-! PRIVATE SOURCE ASSEMBLY. Apply Mathlib's actual flat kernel\nand right-exact cokernel maps to the original finite differential. These are\nthe receiver maps for the integral-cone square, not new cohomology models. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

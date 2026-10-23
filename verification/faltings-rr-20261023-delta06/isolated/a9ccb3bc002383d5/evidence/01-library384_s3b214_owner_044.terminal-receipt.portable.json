@@ -1,0 +1,117 @@
+{
+  "order": 44,
+  "phase": "PRESERVED_EXISTING_FAMILY_CUT",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.AffineLineCoefficientFrames",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/AffineLineCoefficientFrames.lean",
+  "source_sha256": "a9ccb3bc002383d5ed3c14e85d4482bf193fb369a53da28eccfe2b07e6b3b21a",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineLineCoefficientFrames.olean",
+  "imports": [
+    {
+      "module": "Init",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Init.olean",
+      "sha256": "9536a81d186ceaf681a93dfedc99d48f4438266389b69538feee86985306d8e2",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.PushforwardSections",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/PushforwardSections.olean",
+      "sha256": "5725674d1ca06e4aec94f22b921c26e7d431270f783a2d486271cda8d59f32e3",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LineCoordinates",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/LineCoordinates.olean",
+      "sha256": "ce9a47571a46654f0a6a1c929e11866cd290eb36a110801c721417cc129a8842",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtConormalSourceRestriction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalSourceRestriction.olean",
+      "sha256": "37bfab2631160070d3d23a3525aa6e1b07cf4faae081499763ac856f4402fb3c",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 41,
+      "required_successor_source_sha256": "28463f73866487ad0797120a7a821a432590dc0ae9494d18d1dc2492043db799",
+      "predecessor_artifact_sha256": "2071356d0799da83e59035fc1ac78e4a6cef38839ea3c7567716f48350a3d3fb",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.PNCohomology.CanonicalAdapter",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CanonicalAdapter.olean",
+      "sha256": "b9987233b18be169ce89072475e6c0cdd6a78ede1b6acf941d853cfdf4f39b70",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 43,
+      "required_successor_source_sha256": "a085724013a88ee0ef40703590e63b8c24a804a4c103010a89f898c40b18f11e",
+      "predecessor_artifact_sha256": "af204fe2507f80c71df5f4cb7a5d5c383d2e71b690ed47083e3185367663d909",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ProjectiveCanonicalLineCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ProjectiveCanonicalLineCore.olean",
+      "sha256": "709ba66983b5b31e4205bab1be1731edb8926cd247a05622dda0cf9c51c74c06",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.SerreLambda.ExtConormalSourceRestriction",
+    "RequestProject.PNCohomology.CanonicalAdapter"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-affinelineframes-canonical-core-import01-uncompiled-20261022/source/RequestProject/SerreLambda/AffineLineCoefficientFrames.lean",
+    "sha256": "a9ccb3bc002383d5ed3c14e85d4482bf193fb369a53da28eccfe2b07e6b3b21a",
+    "bytes": 5776
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library311_affinelineframes_core_import/receipt.json",
+    "sha256": "944a7b06124f1c6d1b3104465831f76561db591785330f7b6b7029b5e9684581",
+    "bytes": 4305
+  },
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/044_AffineLineCoefficientFrames/JOB.json",
+  "job_sha256": "2224be1a3f912f4af96ad7e70fcc3b43fd32f30d8081275be04b4d87fcaac274",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineLineCoefficientFrames.olean",
+    "RequestProject/SerreLambda/AffineLineCoefficientFrames.lean"
+  ],
+  "started_utc": "2026-10-23T00:36:29.975339+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 6.573,
+  "finished_utc": "2026-10-23T00:36:36.548757+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineLineCoefficientFrames.olean.private",
+      "sha256": "4a6a2660a60f0ddc10f757014cf8d3c29f3e65962dc7003df86bcff4d476e3aa",
+      "bytes": 97704
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineLineCoefficientFrames.olean.server",
+      "sha256": "c84994bfd8a788537eb2a0e28a2cb07756fb7c3b5979cb59429fd96c00cd4f11",
+      "bytes": 6272
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineLineCoefficientFrames.olean",
+      "sha256": "c0c5b9c27c746c24e918264ed91bc7339ddc8ea098bf9dea1d7f51a7ec1ef2ab",
+      "bytes": 241624
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "module": "RequestProject.TwistGeneration.FiniteTwistResolution",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/TwistGeneration/FiniteTwistResolution.lean",
+  "source_sha256": "7cb8552046de71ae7ffe220e470c7b8b678e186467d4b7a10a8c196558cbf437",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistResolution.olean",
+  "imports": [
+    {
+      "module": "RequestProject.TwistGeneration.FinitePresentationConstruction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FinitePresentationConstruction.olean",
+      "sha256": "1e87294c47e2b5407b7df6ed9645c455e283d37f977baae5e31a89d9a8e00a9d"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.ProjectiveKernels",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/ProjectiveKernels.olean",
+      "sha256": "7b63afbda6daaea2750a4adb4bf7f69e7bf6a13f1a2825d47860d68d6aa51165"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelSplicing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelSplicing.olean",
+      "sha256": "1e1cf019025609a2c100ae1a2f2d97d65be9920850bee9a031fffefb00a0cd90"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelSequences",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelSequences.olean",
+      "sha256": "ea5d499022db928606d9191410845ec068682feaaf0f39d6437bb08fca0a576e"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Existing exact FiniteTwistSums/Core shared-owner integration, no mathematical body edits; necessary S3B original canonical degree dependency.",
+  "source_plan": "<temporary-check>/faltings-finitetwistsums-shared-owner01-uncompiled-20261022/CENTRAL_EXECUTION_ORDER.json",
+  "source_plan_sha256": "36f84ea4efb09575556c40f364e0872e3a675277ea76acc6b7729c048cfd6368",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistResolution.olean",
+    "RequestProject/TwistGeneration/FiniteTwistResolution.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:05:06.608689+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 29.434,
+  "finished_utc": "2026-10-22T18:05:36.042964+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistResolution.olean.private",
+      "sha256": "5d18684173740e86467d2d8a6a74a5360a3b48909dae2bd6eeb0482d1e487935",
+      "bytes": 249664
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistResolution.olean.server",
+      "sha256": "93fc63d9879b1a2de7ef948d8fa9840a123d7597cb55f3d2498800f28750569e",
+      "bytes": 13072
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistResolution.olean",
+      "sha256": "370398464371635147e6f4e2bcac572ee55c7a0bbf7ef16c7f218e35a9128318",
+      "bytes": 350976
+    }
+  ]
+}

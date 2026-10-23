@@ -1,0 +1,73 @@
+{
+  "module": "RequestProject.PNCohomology.AffineAcyclic",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNCohomology/AffineAcyclic.lean",
+  "source_sha256": "d9cb012ef93cb9eaf6bdc4828a50ee48b39e86c55beab69b157aaaf5e8158ad2",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/AffineAcyclic.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNCohomology.LocalizingExact",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/LocalizingExact.olean",
+      "sha256": "b8bfd9a9fdeb4ea517b8e50a9d9c638d8fe9a226d034ebfaafdde9630953214b"
+    },
+    {
+      "module": "RequestProject.PNCohomology.SheafCech",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/SheafCech.olean",
+      "sha256": "b351497298a080adbb4889b3e08ea69991e35d39b7aecb832ad5f00900d711df"
+    },
+    {
+      "module": "RequestProject.Projective.TildeVanishing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Projective/TildeVanishing.olean",
+      "sha256": "a9ca59f1d39e746b395c95d02fc539b75cc5a642b53532b5fe2db679eef75361"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H2Vanishing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SheafCohomology/H2Vanishing.olean",
+      "sha256": "b3b86d3f407a3f6ccf6b51f0546a9c6ccf276ff646edd55388998dbd62648006"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/AffineAcyclic.olean",
+    "RequestProject/PNCohomology/AffineAcyclic.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:44:30.622985+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 13.121,
+  "finished_utc": "2026-10-22T18:44:43.744595+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/AffineAcyclic.olean.private",
+      "sha256": "aa12c5ccbd0dc772a1d8d4b54bf4a497cefee2afe264848b7e6a8fdd8596d7ef",
+      "bytes": 1276768
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/AffineAcyclic.olean.server",
+      "sha256": "acddf27936704e63fa945b50d08e44d988f47753bbb238fedddd47533e2946d4",
+      "bytes": 9544
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/AffineAcyclic.olean",
+      "sha256": "b24c3a21e3cbb17c4de152363e6ecbf2776b93951f56e1055c874457834b861c",
+      "bytes": 229968
+    }
+  ]
+}

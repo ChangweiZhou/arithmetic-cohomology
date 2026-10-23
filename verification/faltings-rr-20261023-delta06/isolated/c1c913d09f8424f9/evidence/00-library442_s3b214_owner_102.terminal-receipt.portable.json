@@ -1,0 +1,90 @@
+{
+  "order": 102,
+  "phase": "ORIGINAL_PENDING_S3B214_CONTINUATION",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.S3BDualCycleSections",
+  "action": "compile_unchanged_pending_original",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/S3BDualCycleSections.lean",
+  "source_sha256": "c1c913d09f8424f999db03291a2b391a9847e615b11dfcb0e6f4a81fac8bd7c7",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BDualCycleSections.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.S3BDualCycles",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BDualCycles.olean",
+      "sha256": "ee5166cc37a8bac9a1634a1fbc2dc98fb0c90d3f81bc4501041bce3c15347376",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 37,
+      "required_successor_source_sha256": "de73d354770881e0d8453c8b6b46c9d735927d17cc39660a7dba435ffb202f98",
+      "predecessor_artifact_sha256": "ee5166cc37a8bac9a1634a1fbc2dc98fb0c90d3f81bc4501041bce3c15347376",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Category/ModuleCat/Sheaf/Limits.olean",
+      "sha256": "21b94d1a32149f711313fc26b70fe7fb6c124bd3f13b96ed6d42a5787b62b400",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.olean",
+      "sha256": "922200fcc10002e9e6956b0947e250d3a1c73edab122e025929e474f3be7a91f",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.PNSerreDuality.S3BDualCycles"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/S3BDualCycleSections.lean",
+    "sha256": "c1c913d09f8424f999db03291a2b391a9847e615b11dfcb0e6f4a81fac8bd7c7",
+    "bytes": 10392
+  },
+  "original_receipt": null,
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/102_S3BDualCycleSections/JOB.json",
+  "job_sha256": "ffecaacb25aa89d7e3cd77a5ec010905426b1dfb34dba7f60be8889455c5a44a",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BDualCycleSections.olean",
+    "RequestProject/SerreLambda/S3BDualCycleSections.lean"
+  ],
+  "started_utc": "2026-10-23T00:59:17.662327+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 18.412,
+  "finished_utc": "2026-10-23T00:59:36.074863+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BDualCycleSections.olean.private",
+      "sha256": "4a15fbd78c46c958f6917f624378ab98430e0426f5b872e9858b63b25b7701aa",
+      "bytes": 326704
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BDualCycleSections.olean.server",
+      "sha256": "88ef131cf2f5fe64c258d631253d71e6ca5f8e792b6e178ab83566e40c37d68e",
+      "bytes": 8864
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BDualCycleSections.olean",
+      "sha256": "9939e84faa4647e2c5dd94dee8245ab2eccbb4f6f6f608364872fe20dcf5fa0a",
+      "bytes": 270256
+    }
+  ]
+}

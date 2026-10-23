@@ -1,0 +1,47 @@
+{
+  "module": "FaltingsRRVerticalAmbientDualNormalFormAudit",
+  "source": "<temporary-check>/faltings-vertical-dual-normal-accepted-audit01-20261023/source/FaltingsRRVerticalAmbientDualNormalFormAudit.lean",
+  "source_root": "<temporary-check>/faltings-vertical-dual-normal-accepted-audit01-20261023/source",
+  "source_sha256": "2667296083ecde1651c2a98b823f1ce4993ba37f1b9a3129a156dc083ce1facc",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalAmbientDualNormalFormAudit.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalAmbientDualNormalForm",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalAmbientDualNormalForm.olean",
+      "sha256": "a1765332c63020e8d4c7f49e30b9f7784ba2b4183140edfa58c495b429bbcaa1"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Named transitive axiom audit of actual dual torsion cokernel and free H0/H1 identifications; no new theorem.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalAmbientDualNormalFormAudit.olean",
+    "FaltingsRRVerticalAmbientDualNormalFormAudit.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-23T00:40:12.817327+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 4.204,
+  "finished_utc": "2026-10-23T00:40:17.021516+00:00",
+  "log_sha256": "3a4b2acfbed4b8f13f74838024525e9ef82df4560accf6d102ef84177cbd099c",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalAmbientDualNormalFormAudit.olean",
+      "sha256": "679e195a837a8044a56b484a4b30c363666826dbd9a8c76e3a24ccf5901c3b48",
+      "bytes": 38120
+    }
+  ]
+}

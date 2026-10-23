@@ -1,0 +1,68 @@
+{
+  "module": "RequestProject.Projective.QcohAffineVanishing",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Projective/QcohAffineVanishing.lean",
+  "source_sha256": "e520d71c778edfa0975918227c8dda13bec0a92fce4721ab99e248fc52f29ef3",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Projective/QcohAffineVanishing.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SheafCohomology.SchemeCech",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SheafCohomology/SchemeCech.olean",
+      "sha256": "b374a43b34f6b9a8dc0166a7b45034c9f9f0bd8f3bb52ed4a54dc31854238100"
+    },
+    {
+      "module": "RequestProject.Curves.FiniteAffineCover",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Curves/FiniteAffineCover.olean",
+      "sha256": "eebf8a60fffd66593be81b4d3bf694a17f4b713810d258bc31ee4ba1bab839ef"
+    },
+    {
+      "module": "RequestProject.Projective.QcohAffineH1",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Projective/QcohAffineH1.olean",
+      "sha256": "38d66cfcae096987b85381b2dd6fae890540b274042f33632379e0d5e92e5bbb"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Projective/QcohAffineVanishing.olean",
+    "RequestProject/Projective/QcohAffineVanishing.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:32:11.684549+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.543,
+  "finished_utc": "2026-10-22T18:32:14.227829+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Projective/QcohAffineVanishing.olean.private",
+      "sha256": "bbc2037ca4d4761b045a976f839a9ad238334b750cf7e9295729e4a4435cc7ab",
+      "bytes": 204112
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Projective/QcohAffineVanishing.olean.server",
+      "sha256": "4866230fef60930972d69337bc4ec11705f6c87828f7913d2c44d1b06d688ea0",
+      "bytes": 4224
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Projective/QcohAffineVanishing.olean",
+      "sha256": "8f43f8394bde4efde2c57ae550c9cf7bbb60c13b117ca36003369a064f14a373",
+      "bytes": 41928
+    }
+  ]
+}

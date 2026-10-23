@@ -1,0 +1,58 @@
+{
+  "module": "RequestProject.DRR.InsertionMaps.ExtensionSequence",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/DRR/InsertionMaps/ExtensionSequence.lean",
+  "source_sha256": "06a650d6aeabcdb2b08255a31920e5d9f8d564d9f72d6454ce87431f56f2a3b6",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExtensionSequence.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionModelQuasiIso",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExtensionModelQuasiIso.olean",
+      "sha256": "52c2263bf814f6f2a0d16656bd071cfdc9ef847e1d8ef0f38011bcfb8ed38ff4"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRHorizontalCanonicalRestrictionIntersection -> FaltingsRRHorizontalAdjunctionProductFormula -> FaltingsRRActualCanonicalResidueDeterminant -> FaltingsRRActualAdjunctionComplexScalar -> FaltingsRRActualAdjunctionUnitPoint -> FaltingsRRActualArithmeticQuotientPoint -> FaltingsRRActualCompatibleQuotientCoordinate -> RequestProject.DRR.InsertionMaps.ExtensionDeterminant -> RequestProject.DRR.InsertionMaps.ExtensionSequence",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExtensionSequence.olean",
+    "RequestProject/DRR/InsertionMaps/ExtensionSequence.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T16:48:45.394238+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 7.383,
+  "finished_utc": "2026-10-22T16:48:52.777333+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExtensionSequence.olean.private",
+      "sha256": "8d3bff31d61b3823a208aa2f33b16a04bb6991f449b261779be8111d5adc431a",
+      "bytes": 229568
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExtensionSequence.olean.server",
+      "sha256": "5426dc7fdd29f5320a8288a2158d8888827055321a53238db920c1f71853424b",
+      "bytes": 8416
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExtensionSequence.olean",
+      "sha256": "b4ff3f839ef0d1c38b34cae4951babe1b812b2c49f5256f0cc9f1de7a343be5f",
+      "bytes": 344432
+    }
+  ]
+}

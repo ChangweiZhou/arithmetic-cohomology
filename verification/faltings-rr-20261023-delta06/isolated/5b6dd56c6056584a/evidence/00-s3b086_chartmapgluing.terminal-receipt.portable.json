@@ -1,0 +1,64 @@
+{
+  "module": "RequestProject.TwistGeneration.ChartMapGluing",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/TwistGeneration/ChartMapGluing.lean",
+  "source_sha256": "5b6dd56c6056584a75e871d136c8d04435652d4ccfb10ee74160be41258c8153",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/ChartMapGluing.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwist",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwist.olean",
+      "sha256": "1fd95c22e51ac950742cfe665a9effa3716e05ce9c994b2d3666191dcf85c1e9"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.ChartMapCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/ChartMapCore.olean",
+      "sha256": "938ce06e4ba084a4654c3682176c46969ec7a709de5a6823d9b8f22c5cf98e2b"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/ChartMapGluing.olean",
+    "RequestProject/TwistGeneration/ChartMapGluing.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T22:46:45.435713+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 3.383,
+  "finished_utc": "2026-10-22T22:46:48.819277+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/ChartMapGluing.olean.private",
+      "sha256": "afbda31063066302120385bce0f384e1f9ef127839569de007728e18469db28d",
+      "bytes": 40120
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/ChartMapGluing.olean.server",
+      "sha256": "415db876dc564662ce8e4b5479b4619d074757ce054763e09f12c73ff489ab9b",
+      "bytes": 4296
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/ChartMapGluing.olean",
+      "sha256": "e5ef5dbc300cbeb2fd8368199dc94e4c55c969a8f750b60479b2afa24cf7b85a",
+      "bytes": 112688
+    }
+  ]
+}

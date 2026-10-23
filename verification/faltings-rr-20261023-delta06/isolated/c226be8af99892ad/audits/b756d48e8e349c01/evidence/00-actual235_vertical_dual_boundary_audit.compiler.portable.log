@@ -1,0 +1,30 @@
+ArithCoh.Faltings.RiemannRochConstruction.actualDualBoundaryGenericEquiv_eq_baseChange {K : Type} [Field K]
+  [NumberField K] {P0 P1 : Type} [AddCommGroup P0] [Module (NumberField.RingOfIntegers K) P0] [AddCommGroup P1]
+  [Module (NumberField.RingOfIntegers K) P1] [Module.Finite (NumberField.RingOfIntegers K) P1]
+  [Module.Projective (NumberField.RingOfIntegers K) P1] (d : P0 →ₗ[NumberField.RingOfIntegers K] P1) :
+  ↑(ArithCoh.Faltings.RiemannRochConstruction.actualDualBoundaryGenericEquiv d) =
+    LinearMap.baseChange K (ArithCoh.Faltings.ActualRR.actualBoundaryInclusion d).dualMap
+'ArithCoh.Faltings.RiemannRochConstruction.actualDualBoundaryGenericEquiv_eq_baseChange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.actualBoundary_dual_card_eq {K : Type} [Field K] [NumberField K]
+  {P0 P1 : Type} [AddCommGroup P0] [Module (NumberField.RingOfIntegers K) P0] [AddCommGroup P1]
+  [Module (NumberField.RingOfIntegers K) P1] [Module.Finite (NumberField.RingOfIntegers K) P1]
+  [Module.Projective (NumberField.RingOfIntegers K) P1] (d : P0 →ₗ[NumberField.RingOfIntegers K] P1) :
+  Nat.card
+      (Module.Dual (NumberField.RingOfIntegers K) ↥d.range ⧸
+        (ArithCoh.Faltings.ActualRR.actualBoundaryInclusion d).dualMap.range) =
+    Nat.card
+      (↥(ArithCoh.Faltings.ActualRR.saturatedBoundaries d) ⧸ ArithCoh.Faltings.ActualRR.boundariesInsideSaturation d)
+'ArithCoh.Faltings.RiemannRochConstruction.actualBoundary_dual_card_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDualH1Torsion_card {K : Type} [Field K] [NumberField K]
+  {P0 P1 : Type} [AddCommGroup P0] [Module (NumberField.RingOfIntegers K) P0] [AddCommGroup P1]
+  [Module (NumberField.RingOfIntegers K) P1] [Module.Finite (NumberField.RingOfIntegers K) P1]
+  [Module.Projective (NumberField.RingOfIntegers K) P1] (d : P0 →ₗ[NumberField.RingOfIntegers K] P1) :
+  Nat.card ↥(ArithCoh.Faltings.ActualRR.integralH1Torsion (ArithCoh.DRR.dualD d)) =
+    Nat.card ↥(ArithCoh.Faltings.ActualRR.integralH1Torsion d)
+'ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDualH1Torsion_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

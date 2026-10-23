@@ -1,0 +1,124 @@
+{
+  "order": 42,
+  "phase": "PRESERVED_EXISTING_FAMILY_CUT",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.PNTwist.LocalizedDegree",
+  "action": "replace_existing_owner",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/PNTwist/LocalizedDegree.lean",
+  "source_sha256": "eafb147f61ae662198e2f4a62aa278d137f4ce9ef62f86a2565902f17ec1645b",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNTwist/LocalizedDegree.olean",
+  "imports": [
+    {
+      "module": "Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/GradedAlgebra/HomogeneousLocalization.olean",
+      "sha256": "b14811cbc0ebe3b66ef865ded67a89983b127f26b644283b25113a1fa33d764d",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.PNCohomology.HomogeneousFractionDegreeCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/HomogeneousFractionDegreeCore.olean",
+      "sha256": "98dfa3bc40443a8bc2c77d6505e0c1b0d6e2b51c22611513966305a050ddebe1",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "Mathlib.Tactic.Linarith",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Linarith.olean",
+      "sha256": "a2a3d8d40cd9cf77f8f5fc2a61879c91569862d267ac7916fd837517c93bebb6",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "Mathlib.Tactic.Positivity",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Positivity.olean",
+      "sha256": "d13571fbcfb2d624522039ad3f3333ebff31e588080524fbc24b5f8fb845dfd2",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "Mathlib.Tactic.Ring",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Ring.olean",
+      "sha256": "cd036a8987e01698b5d2e3ef07f2e59a61202e395395e5b73103819eaf537ece",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "Mathlib.Tactic.Zify",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Zify.olean",
+      "sha256": "95d59c2581ff07572a166ad689a00c8429382b6c767940cbd64e56ffe6250afe",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "Lean.Elab.Tactic.NormCast",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Lean/Elab/Tactic/NormCast.olean",
+      "sha256": "7161a7e010160ac3d80186589d48cd4aff5ea2dc83e86eed9b4bcd94a12ba769",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "Lean.Elab.Tactic.Omega",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Lean/Elab/Tactic/Omega.olean",
+      "sha256": "43395343a4285781fdc7e838ed07ca3f02d2d96da43c320d5d7acf05951b7a28",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "Lean.Elab.Tactic.Ext",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Lean/Elab/Tactic/Ext.olean",
+      "sha256": "60fd1482b6d07642b782ed2608f1372373da83da84dfae21badcd79fd3114361",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNTwist/LocalizedDegree.lean",
+    "sha256": "af478394d84cff6eee1a8632628083912573b517c6d0a22fb81aa561fc35d7c5",
+    "bytes": 14941
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/s3b124_localizeddegree/receipt.json",
+    "sha256": "c91c6db27244564f8c5f57292fab6685f76175b4578887d0763c2b960d1bfe74",
+    "bytes": 4609
+  },
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/042_LocalizedDegree/JOB.json",
+  "job_sha256": "ca8761f5a65dc4f684192d9d00ed4986d88c7a7c6e9e779411906664d57835c7",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNTwist/LocalizedDegree.olean",
+    "RequestProject/PNTwist/LocalizedDegree.lean"
+  ],
+  "started_utc": "2026-10-23T00:36:26.623177+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 1.284,
+  "finished_utc": "2026-10-23T00:36:27.907546+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNTwist/LocalizedDegree.olean.private",
+      "sha256": "866065df4f97c36bd9ebb043a467a32aaabb6e4ac632c7eeeebaf45faa9a811d",
+      "bytes": 96
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNTwist/LocalizedDegree.olean.server",
+      "sha256": "90d1844f305fe42f7646dc23d63250f404f595510a0eef6ba3ae6c20ced2d3de",
+      "bytes": 3824
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNTwist/LocalizedDegree.olean",
+      "sha256": "91988a545970115b11862232d844d34f82d93fc1f34308c9f6729069772913e3",
+      "bytes": 37944
+    }
+  ]
+}

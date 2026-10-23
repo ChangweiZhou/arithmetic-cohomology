@@ -1,0 +1,28 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRCanonicalDivisorPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRCanonicalDivisorPresentation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : LCIProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve)) →
+                ((w : InfinitePlace K) →
+                    ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve w.embedding hSmooth
+                      (SheafOfModules.unit C.X.ringCatSheaf)) →
+                  ((w : InfinitePlace K) →
+                      ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve w.embedding hSmooth
+                        (SheafOfModules.unit C.X.ringCatSheaf)) →
+                    (∀ (w : InfinitePlace K),
+                        PreconnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve w.embedding)) →
+                      (omega_rel :
+                          ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisor✝ C.toProjectiveFlatRelativeCurve) →
+                        (ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf✝ C.toProjectiveFlatRelativeCurve
+                              hregular hdim omega_rel ≅
+                            omegaAdj C) →
+                          Prop

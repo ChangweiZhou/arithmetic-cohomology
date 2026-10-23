@@ -1,0 +1,81 @@
+{
+  "order": 18,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.ExtSourceConormalGenerators",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/source/RequestProject/SerreLambda/ExtSourceConormalGenerators.lean",
+  "source_sha256": "ac681af7b6ac787224b2e9c2e4613f777a2d776c63d6382f608ed600a45149d5",
+  "source_root": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/environment.json",
+  "environment_sha256": "4db6c35b5c44e62404415bad09859388d90155735ec92ecb3c51ad78e0512dec",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtSourceConormalGenerators.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.ExtSourceConormalUnit",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtSourceConormalUnit.olean",
+      "sha256": "1c1b6556ea4f4c4a15e4bfb9961856ca71d8f64473ff62f23cb8643bf358192d",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 17,
+      "required_successor_source_sha256": "cfbb487da9d91acc1418c380339df05969cdf7e9db5d0afcde7d9db5518485e2",
+      "predecessor_artifact_sha256": "1c1b6556ea4f4c4a15e4bfb9961856ca71d8f64473ff62f23cb8643bf358192d",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.SerreLambda.ExtSourceConormalUnit"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Minimal exact duplicate-owner compatibility cut required only for unchanged S3B173 integration. No new proof or assumption.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/ExtSourceConormalGenerators.lean",
+    "sha256": "ac681af7b6ac787224b2e9c2e4613f777a2d776c63d6382f608ed600a45149d5",
+    "bytes": 4679
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/s3b161_extsourceconormalgenerators/receipt.json",
+    "sha256": "ba2dd1928e67323f79fd993c7a90162b2b31ee654ed15511698a97a891aea5f8",
+    "bytes": 3035
+  },
+  "prior_acceptance_preserved": true,
+  "execution_gate": "Central validator only; first preserve all 26 old families, then bind null dependency hashes from earlier successful new receipts and execute serially. Never treat old predecessor hashes as current accepted replacement dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/jobs/18_ExtSourceConormalGenerators/JOB.json",
+  "job_sha256": "cc98ed4b191243c706feb7710c2de9d5123a85c152dbbcb9a3c4dccc538ba19a",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtSourceConormalGenerators.olean",
+    "RequestProject/SerreLambda/ExtSourceConormalGenerators.lean"
+  ],
+  "started_utc": "2026-10-23T00:09:52.433274+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 4.565,
+  "finished_utc": "2026-10-23T00:09:56.998166+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtSourceConormalGenerators.olean.private",
+      "sha256": "42d2181267f0195adab8766a52deeea0362e06e392f326c1ee84ba9dd6040957",
+      "bytes": 101096
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtSourceConormalGenerators.olean.server",
+      "sha256": "7bbd1edbce7ae2f951e936d92a0eff378b09393a45096f4f1412d2a6052be31d",
+      "bytes": 3560
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtSourceConormalGenerators.olean",
+      "sha256": "a7e6553e9a2089ad128747e57b101d270a33a81bc395064d42067436a39e7200",
+      "bytes": 151840
+    }
+  ]
+}

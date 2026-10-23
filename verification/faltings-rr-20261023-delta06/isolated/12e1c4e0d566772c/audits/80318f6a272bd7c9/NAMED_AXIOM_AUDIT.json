@@ -1,0 +1,30 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/12e1c4e0d566772c/audits/80318f6a272bd7c9/FaltingsRRActualHaarChiIsoAudit.lean",
+  "verified_source_sha256": "80318f6a272bd7c97d46513e08e301198185439efe5bdd14c3ecb43d3bc8ed15",
+  "published_source_sha256": "80318f6a272bd7c97d46513e08e301198185439efe5bdd14c3ecb43d3bc8ed15",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual128_haar_iso_named_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "80318f6a272bd7c97d46513e08e301198185439efe5bdd14c3ecb43d3bc8ed15",
+      "compiled_log_sha256": "4d285bcee425145cdd9c019de87e7fc518c75c3a75d34cc06c31a524dd6f15c6",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi_arithmeticIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi_arithmeticIso' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "12e1c4e0d566772c05207bc461df9ea503978460ec5262ee2213c18dfe4a17c3",
+    "primary_module": "FaltingsRRActualHaarChiIsoTransport",
+    "imported_primary_artifact_sha256": "2d46e705b5c71aacef8f02bc28acaa6adbb25ab690870f35cc41dbf51748961d"
+  },
+  "separate_audits_attached_to_this_primary": []
+}
