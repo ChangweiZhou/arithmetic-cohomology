@@ -1,0 +1,107 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 342,
+  "module": "FaltingsRROriginalCommonCechH1Naturality",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "1b3ebe7261238d71813e411b81c461a8ee07b4116b916bd01e1527db382ef337",
+  "original_receipt_bytes": 2608,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current342/FaltingsRROriginalCommonCechH1Naturality.lean",
+    "sha256": "082ba9e231505a1bb656e628ec24d258be8d3299e97161a3c50cd51a142f511e",
+    "bytes": 2649
+  },
+  "compiled_source_sha256": "8286ff1e9ab8de716c686904f825f6c804e5720bd145674143c85215c31846b5",
+  "compiled_source_bytes": 2622,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T10:22:47.372873+00:00",
+  "finished_utc": "2026-10-24T10:23:02.113709+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 14.741,
+  "peak_child_rss_kib": 3921236,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.CommonCechH0Naturality",
+      "artifact_sha256": "b801a2fdcf6a4e3f9f13e17b223a93ca294c73a662bfa2d1e8c2c1191b43b26c"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRROriginalCommonCechH1Naturality",
+      "artifact_kind": "olean",
+      "sha256": "cbc45e28bed6648e1a138158abe3dfb64de5905a69e4aa10b4c06229f6b608c9",
+      "bytes": 357488,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      343,
+      342
+    ],
+    [
+      349,
+      348,
+      342
+    ],
+    [
+      365,
+      364,
+      348,
+      342
+    ],
+    [
+      367,
+      366,
+      364,
+      348,
+      342
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "6042d5aa42941effb02fda88d60fa8d4128643dd7777a678f54aac4338778b21",
+    "full_original_log_bytes": 737,
+    "full_original_log_lines": 8,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 8,
+        "exact_text": "COMMON_CECH_H1 before original naturality application\n'ArithCoh.SerreLambda.commonCechTruncationH1_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]\n@ArithCoh.SerreLambda.commonCechTruncationH1_naturality : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]\n  (C : ProjectiveFlatRelativeCurve K) {L L' : C.X.Modules} (f : L ⟶ L') (hL : LocallyRankOne L)\n  (hL' : LocallyRankOne L') (x : ArithCoh.TwoTermH1 (ArithCoh.SerreLambda.commonCechTruncation C L)),\n  (ArithCoh.SerreLambda.commonCechTruncationH1 C L' hL') ((ArithCoh.SerreLambda.commonCechTruncationMap C f).H1map x) =\n    (ArithCoh.TwistGeneration.cohomologyLinearMap (baseHom C.f) f 1)\n      ((ArithCoh.SerreLambda.commonCechTruncationH1 C L hL) x)\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.SerreLambda.commonCechTruncationH1_naturality",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 2,
+      "end_line_1based": 2
+    }
+  ],
+  "named_axiom_target_count": 1,
+  "all_recorded_axioms_standard": true
+}

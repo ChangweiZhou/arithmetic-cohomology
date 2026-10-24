@@ -1,0 +1,666 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 393,
+  "module": "FaltingsRRCurrentComplexPointCohomologyLESUnionAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "b3dc1793ec38f81e18237c958e91375f2c932036e5979f6d3b88ba2647d00ba7",
+  "original_receipt_bytes": 3922,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current393/FaltingsRRCurrentComplexPointCohomologyLESUnionAudit.lean",
+    "sha256": "2187e7b4516d0c196f9435a3270d65692886a508930c9a84afa2dff1b0a1196c",
+    "bytes": 4108
+  },
+  "compiled_source_sha256": "2187e7b4516d0c196f9435a3270d65692886a508930c9a84afa2dff1b0a1196c",
+  "compiled_source_bytes": 4108,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T11:25:09.717949+00:00",
+  "finished_utc": "2026-10-24T11:26:34.250499+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 84.532,
+  "peak_child_rss_kib": 4360624,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointCohomologyInsertion",
+      "artifact_sha256": "40da12a90253b22b6a291bd640bd5f3fe6717435911d9913e267f350ef394401"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleArithmeticRow",
+      "artifact_sha256": "4941f5080154bcd5524878fee759a4ffa2f2a9c4776b82b1a8321d5b9cbafd50"
+    },
+    {
+      "module": "FaltingsOriginalRestrictionCanonicalPointFrames",
+      "artifact_sha256": "78636746ae6d44338fa24b4c6440d90e6c1242f7f1c2cd1b62e198edfa29764f"
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentComplexPointCohomologyLESUnionAudit",
+      "artifact_kind": "olean",
+      "sha256": "714cb329a6a54932b19d7c3bb819ba302c74c46c2b5eab141b437e10ea24b6fc",
+      "bytes": 40800,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "7371f0103ccd7f3efc63f495667097e434e92f99035f20e79919946d1237a6a3",
+    "full_original_log_bytes": 3690360,
+    "full_original_log_lines": 42423,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 168,
+        "end_line_1based": 168,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointH: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 180,
+        "end_line_1based": 180,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointLambda: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 218,
+        "end_line_1based": 218,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointClosed: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 325,
+        "end_line_1based": 325,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointRestrictionSheafMap: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 465,
+        "end_line_1based": 465,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointAbelianSequence: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 764,
+        "end_line_1based": 764,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointSequence_shortExact: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 1902,
+        "end_line_1based": 1902,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_comm: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2980,
+        "end_line_1based": 2980,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_comm: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 4021,
+        "end_line_1based": 4021,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 5065,
+        "end_line_1based": 5065,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 6292,
+        "end_line_1based": 6292,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 7840,
+        "end_line_1based": 7840,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_apply: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 9332,
+        "end_line_1based": 9332,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_zero_injective: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 10882,
+        "end_line_1based": 10882,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_restriction_exact: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 12351,
+        "end_line_1based": 12351,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_connecting_exact: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 13907,
+        "end_line_1based": 13907,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_inclusion_exact: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 14141,
+        "end_line_1based": 14141,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointQuotient_H1_subsingleton: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 15633,
+        "end_line_1based": 15633,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_one_surjective: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 16880,
+        "end_line_1based": 16880,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointQuotient_H0_finite: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 17607,
+        "end_line_1based": 17607,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointEvaluationImage: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 18345,
+        "end_line_1based": 18345,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointConnectingImage: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 20080,
+        "end_line_1based": 20080,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointFirstRow: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 21841,
+        "end_line_1based": 21841,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointMiddleRow: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 23573,
+        "end_line_1based": 23573,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointLastRow: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 25812,
+        "end_line_1based": 25812,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.complexPointCohomologyInsertion: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 27428,
+        "end_line_1based": 27428,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.complexPointCohomologyInsertion_tmul: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 29233,
+        "end_line_1based": 29233,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.complexModuleSpecΓ_smul_baseSec: [Classical.choice, propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 29404,
+        "end_line_1based": 29404,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.geometricFibre_nonempty_linearEquiv: [Classical.choice, propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 29875,
+        "end_line_1based": 29875,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.supportedH0PointFibre: [Classical.choice, propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 31722,
+        "end_line_1based": 31722,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.supportedH0PointFibre_restriction: [Classical.choice, propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 32160,
+        "end_line_1based": 32160,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.supportedH0PointFibre_finite: [Classical.choice, propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 32615,
+        "end_line_1based": 32615,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.supportedH0PointFibre_finrank_one: [Classical.choice, propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 33464,
+        "end_line_1based": 33464,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientH0FibreEquiv: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 35078,
+        "end_line_1based": 35080,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientH0FibreEquiv_restriction: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 36931,
+        "end_line_1based": 36931,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientDetFibreEquiv: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 37779,
+        "end_line_1based": 37779,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointTwist_H0_finite: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 38627,
+        "end_line_1based": 38627,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.pointTwist_H1_finite: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 40788,
+        "end_line_1based": 40788,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.complexPointGeometricInsertion: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 42423,
+        "end_line_1based": 42423,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.complexPointGeometricInsertion_tmul: [propext, Quot.sound, Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointH",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 168,
+      "end_line_1based": 168
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointLambda",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 180,
+      "end_line_1based": 180
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointClosed",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 218,
+      "end_line_1based": 218
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointRestrictionSheafMap",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 325,
+      "end_line_1based": 325
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointAbelianSequence",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 465,
+      "end_line_1based": 465
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointSequence_shortExact",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 764,
+      "end_line_1based": 764
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_comm",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1902,
+      "end_line_1based": 1902
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_comm",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2980,
+      "end_line_1based": 2980
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 4021,
+      "end_line_1based": 4021
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 5065,
+      "end_line_1based": 5065
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 6292,
+      "end_line_1based": 6292
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_apply",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 7840,
+      "end_line_1based": 7840
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_zero_injective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 9332,
+      "end_line_1based": 9332
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_restriction_exact",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 10882,
+      "end_line_1based": 10882
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_connecting_exact",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 12351,
+      "end_line_1based": 12351
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_inclusion_exact",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 13907,
+      "end_line_1based": 13907
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointQuotient_H1_subsingleton",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 14141,
+      "end_line_1based": 14141
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_one_surjective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 15633,
+      "end_line_1based": 15633
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointQuotient_H0_finite",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 16880,
+      "end_line_1based": 16880
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointEvaluationImage",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 17607,
+      "end_line_1based": 17607
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointConnectingImage",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 18345,
+      "end_line_1based": 18345
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointFirstRow",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 20080,
+      "end_line_1based": 20080
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointMiddleRow",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 21841,
+      "end_line_1based": 21841
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointLastRow",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 23573,
+      "end_line_1based": 23573
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.complexPointCohomologyInsertion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 25812,
+      "end_line_1based": 25812
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.complexPointCohomologyInsertion_tmul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 27428,
+      "end_line_1based": 27428
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.complexModuleSpecΓ_smul_baseSec",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 29233,
+      "end_line_1based": 29233
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.geometricFibre_nonempty_linearEquiv",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 29404,
+      "end_line_1based": 29404
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.supportedH0PointFibre",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 29875,
+      "end_line_1based": 29875
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.supportedH0PointFibre_restriction",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 31722,
+      "end_line_1based": 31722
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.supportedH0PointFibre_finite",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 32160,
+      "end_line_1based": 32160
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.supportedH0PointFibre_finrank_one",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 32615,
+      "end_line_1based": 32615
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientH0FibreEquiv",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 33464,
+      "end_line_1based": 33464
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientH0FibreEquiv_restriction",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 35078,
+      "end_line_1based": 35080
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientDetFibreEquiv",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 36931,
+      "end_line_1based": 36931
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointTwist_H0_finite",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 37779,
+      "end_line_1based": 37779
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.pointTwist_H1_finite",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 38627,
+      "end_line_1based": 38627
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.complexPointGeometricInsertion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 40788,
+      "end_line_1based": 40788
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.complexPointGeometricInsertion_tmul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 42423,
+      "end_line_1based": 42423
+    }
+  ],
+  "named_axiom_target_count": 39,
+  "all_recorded_axioms_standard": true
+}

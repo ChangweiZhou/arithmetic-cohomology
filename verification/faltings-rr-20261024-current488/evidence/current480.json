@@ -1,0 +1,121 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 480,
+  "module": "FaltingsOriginalDeltaSquareContinuation",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "677e7abfd9e900712f957278c0be1844fdf9f3b41afceceaee5ea032829ed051",
+  "original_receipt_bytes": 2990,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current480/FaltingsOriginalDeltaSquareContinuation.lean",
+    "sha256": "5088de56047bbe4e159c08c5e082ba5623df69aa8f6aa7fdbabbbdf9373417b5",
+    "bytes": 19898
+  },
+  "compiled_source_sha256": "74634fa97b0672b8ee2b54b28ee4e49d930343ad0ee0d8dd0d7c2c3fc7e843c3",
+  "compiled_source_bytes": 19834,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T13:20:46.649143+00:00",
+  "finished_utc": "2026-10-24T13:21:49.207279+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 62.558,
+  "peak_child_rss_kib": 4141172,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsOriginalDeltaSquare",
+      "artifact_sha256": "beded6a0eb796054272be49916305b77f725ca9dd36979e9c2b8628637feeca1"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsOriginalDeltaSquareContinuation",
+      "artifact_kind": "olean",
+      "sha256": "2cb53212c4ca64bd97e44e760ee311a374834749279453d14f5bc462f46948f9",
+      "bytes": 1849304,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      481,
+      480
+    ],
+    [
+      484,
+      482,
+      480
+    ],
+    [
+      488,
+      486,
+      483,
+      482,
+      480
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "09c70adb1543d2ad78ed85659a00c1a6f765e1fc43850b07a7d0785254f6e055",
+    "full_original_log_bytes": 1147,
+    "full_original_log_lines": 19,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 19,
+        "exact_text": "'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0Class' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_cech' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_tmul' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n@arithmeticOriginalDeltaSquare_tmul : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]\n  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules)\n  (hN : LocallyRankOne N) (z : ℂ) (x : HR (baseHom C.f) (restrictQuot E.ι N) 0),\n  let qσ := arithmeticComplexSupportInclusion C σ E;\n  let M := complexLine C σ N;\n  have hS₀ := ⋯;\n  have hS := ⋯;\n  (cohomologyLinearMap (baseHom (complexFibreMap C σ)) (arithmeticOriginalKernelSheafMap C σ E N) 1)\n      ((«arithmeticPointH1» C σ (twistDown E.ι N) ⋯) (z ⊗ₜ[𝓞 K] Ext.comp x hS₀.extClass ⋯)) =\n    Ext.comp ((arithmeticOriginalQuotientH0 C σ E N hN) (z ⊗ₜ[𝓞 K] x)) hS.extClass ⋯\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0Class",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 1,
+      "end_line_1based": 3
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_cech",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 4,
+      "end_line_1based": 6
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_tmul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 7,
+      "end_line_1based": 9
+    }
+  ],
+  "named_axiom_target_count": 3,
+  "all_recorded_axioms_standard": true
+}

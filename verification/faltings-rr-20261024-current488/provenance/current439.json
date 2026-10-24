@@ -1,0 +1,27 @@
+{
+  "representation": "REVERSIBLE_COMMENT_ONLY_PUBLICATION_CLEANUP",
+  "run": 439,
+  "module": "FaltingsRRCurrentInsertionDirectNaturalityUnionAudit",
+  "compiled_source_sha256": "07140cbba5a2ac086b4f465cb37afdd2f1645a218b4353f6bbbf566032f84919",
+  "compiled_source_bytes": 2667,
+  "mathematical_prefix_sha256": "07140cbba5a2ac086b4f465cb37afdd2f1645a218b4353f6bbbf566032f84919",
+  "mathematical_prefix_bytes": 2667,
+  "noncomment_bytes_equal": true,
+  "original_noncomment_sha256": "49a3a73a03dca62db0ae7ff1d7b281314a9ce0aa112686d97c35e452933434b9",
+  "reconstruction": "Replace each published comment by its original comment in ordered comment spans to reconstruct the exact retained mathematical prefix.",
+  "writer_qualification": null,
+  "published_source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current439/FaltingsRRCurrentInsertionDirectNaturalityUnionAudit.lean",
+    "sha256": "c654c8e6aab35c85edac57bd84f7fd881b3145e8a59fafa194493a0cc34213c0",
+    "bytes": 2709
+  },
+  "comment_edits": [
+    {
+      "original_start_byte": 265,
+      "original_end_byte": 874,
+      "original_comment": "/-!\nSource-only, plain-import audit of exactly the two original private theorems in\n`FaltingsRRActualInsertionDirectNaturality`.\n\nSelected source SHA-256:\n5715c578dcf9344e33fb18f4026c94a7ee39cedc0ad4e3af6bb6c248d6309468\n\nThis audit does not restate, replace, or reprove either theorem. It resolves each\noriginal private name from its original module, checks its full type, and fails\nif its transitive axiom set contains anything other than `propext`,\n`Classical.choice`, or `Quot.sound`. Source preparation is not compilation or\nkernel-check evidence; the importing audit must still pass the primary build.\n-/",
+      "published_comment": "/-!\nChecked component, plain-import audit of exactly the two original private theorems in\n`FaltingsRRActualInsertionDirectNaturality`.\n\nSelected source SHA-256:\n5715c578dcf9344e33fb18f4026c94a7ee39cedc0ad4e3af6bb6c248d6309468\n\nThis audit does not restate, replace, or reprove either theorem. It resolves each\noriginal private name from its original module, checks its full type, and fails\nif its transitive axiom set contains anything other than `propext`,\n`Classical.choice`, or `Quot.sound`. The ordinary current439 importing run passed against the exact current437\nprimary artifact; the completed receipt and fatal gates are recorded separately.\n-/"
+    }
+  ],
+  "status_comment_correction_scope": "Obsolete preparation-status comments corrected after exact source/output/importing-audit hash verification. Mathematical code, real limitations, and frozen cutoff unchanged."
+}

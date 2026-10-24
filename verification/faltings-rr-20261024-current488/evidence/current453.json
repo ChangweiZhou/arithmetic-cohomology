@@ -1,0 +1,259 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 453,
+  "module": "FaltingsRRCurrentPositiveTensorLiftsUnionAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "8f291473a3769f274359a343ea9e81cdb8fcc0c1ad198788365299d568c64290",
+  "original_receipt_bytes": 4509,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current453/FaltingsRRCurrentPositiveTensorLiftsUnionAudit.lean",
+    "sha256": "e2f481eb758cb719a315d65755d628a7753d54499fa2985e4d12282e9a22b99c",
+    "bytes": 4018
+  },
+  "compiled_source_sha256": "e2f481eb758cb719a315d65755d628a7753d54499fa2985e4d12282e9a22b99c",
+  "compiled_source_bytes": 4018,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T12:53:28.254702+00:00",
+  "finished_utc": "2026-10-24T12:53:43.970341+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 15.715,
+  "peak_child_rss_kib": 4371432,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsOriginalPositiveTensorLifts",
+      "artifact_sha256": "eda5b25c79d99cb96fa727cc88f46cfdff724bce4b18030567ea26d6f5094dd7"
+    },
+    {
+      "module": "FaltingsRROriginalModelDeterminantPointComparison",
+      "artifact_sha256": "7d3fe97b54832c303df6365f37a05f94fb759126b586d638034681ea1ded0d6a"
+    },
+    {
+      "module": "FaltingsRROriginalProductContraction",
+      "artifact_sha256": "e1f78985e07f0d1ae76b331caec0e447d950ad3fa7bc438f21c463635f6e7596"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleArithmeticRow",
+      "artifact_sha256": "4941f5080154bcd5524878fee759a4ffa2f2a9c4776b82b1a8321d5b9cbafd50"
+    },
+    {
+      "module": "FaltingsOriginalRestrictionCanonicalPointFrames",
+      "artifact_sha256": "78636746ae6d44338fa24b4c6440d90e6c1242f7f1c2cd1b62e198edfa29764f"
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentPositiveTensorLiftsUnionAudit",
+      "artifact_kind": "olean",
+      "sha256": "eeeec1512b0ddade6698743459277aacd383624e2a7a8cb45b803b2ac2622e56",
+      "bytes": 40848,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "4860b9d044d30520b0c2dcd06a2873f296173626239df90da5757aee9171a99c",
+    "full_original_log_bytes": 221619,
+    "full_original_log_lines": 2729,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 46,
+        "exact_text": "POSITIVE_TENSOR_LIFTS_AUDIT101 BEGIN\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.coefficientAliasHead\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_RETURNED _private.FaltingsOriginalPositiveTensorLifts.0.coefficientAliasHead\nPOSITIVE_TENSOR_LIFTS_AUDIT101 AXIOMS_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.coefficientAliasHead\nPOSITIVE_TENSOR_LIFTS_AUDIT101 FATAL_GATE_PASSED _private.FaltingsOriginalPositiveTensorLifts.0.coefficientAliasHead\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.originalScalarNode\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_RETURNED _private.FaltingsOriginalPositiveTensorLifts.0.originalScalarNode\nPOSITIVE_TENSOR_LIFTS_AUDIT101 AXIOMS_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.originalScalarNode\nPOSITIVE_TENSOR_LIFTS_AUDIT101 FATAL_GATE_PASSED _private.FaltingsOriginalPositiveTensorLifts.0.originalScalarNode\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorImage\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_RETURNED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorImage\nPOSITIVE_TENSOR_LIFTS_AUDIT101 AXIOMS_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorImage\nPOSITIVE_TENSOR_LIFTS_AUDIT101 FATAL_GATE_PASSED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorImage\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorCochain\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_RETURNED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorCochain\nPOSITIVE_TENSOR_LIFTS_AUDIT101 AXIOMS_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorCochain\nPOSITIVE_TENSOR_LIFTS_AUDIT101 FATAL_GATE_PASSED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorCochain\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorCochain_conc\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_RETURNED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorCochain_conc\nPOSITIVE_TENSOR_LIFTS_AUDIT101 AXIOMS_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorCochain_conc\nPOSITIVE_TENSOR_LIFTS_AUDIT101 FATAL_GATE_PASSED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorCochain_conc\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.positiveNormalizeScalarAliases\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_RETURNED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.positiveNormalizeScalarAliases\nPOSITIVE_TENSOR_LIFTS_AUDIT101 AXIOMS_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.positiveNormalizeScalarAliases\nPOSITIVE_TENSOR_LIFTS_AUDIT101 FATAL_GATE_PASSED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.positiveNormalizeScalarAliases\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_RETURNED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift\nPOSITIVE_TENSOR_LIFTS_AUDIT101 AXIOMS_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift\nPOSITIVE_TENSOR_LIFTS_AUDIT101 FATAL_GATE_PASSED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_toCoch\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_RETURNED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_toCoch\nPOSITIVE_TENSOR_LIFTS_AUDIT101 AXIOMS_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_toCoch\nPOSITIVE_TENSOR_LIFTS_AUDIT101 FATAL_GATE_PASSED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_toCoch\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_d\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_RETURNED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_d\nPOSITIVE_TENSOR_LIFTS_AUDIT101 AXIOMS_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_d\nPOSITIVE_TENSOR_LIFTS_AUDIT101 FATAL_GATE_PASSED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_d\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.positiveOriginalFinDecidableEqSeed\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_RETURNED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.positiveOriginalFinDecidableEqSeed\nPOSITIVE_TENSOR_LIFTS_AUDIT101 AXIOMS_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.positiveOriginalFinDecidableEqSeed\nPOSITIVE_TENSOR_LIFTS_AUDIT101 FATAL_GATE_PASSED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.positiveOriginalFinDecidableEqSeed\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_naturality\nPOSITIVE_TENSOR_LIFTS_AUDIT101 TYPE_RETURNED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_naturality\nPOSITIVE_TENSOR_LIFTS_AUDIT101 AXIOMS_BEGIN _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_naturality\nPOSITIVE_TENSOR_LIFTS_AUDIT101 FATAL_GATE_PASSED _private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_naturality\nPOSITIVE_TENSOR_LIFTS_AUDIT101 COMPLETE ALL 11 DECLARATIONS\n"
+      },
+      {
+        "start_line_1based": 48,
+        "end_line_1based": 48,
+        "exact_text": "_private.FaltingsOriginalPositiveTensorLifts.0.coefficientAliasHead: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 50,
+        "end_line_1based": 50,
+        "exact_text": "_private.FaltingsOriginalPositiveTensorLifts.0.originalScalarNode: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 337,
+        "end_line_1based": 339,
+        "exact_text": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorImage: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 477,
+        "end_line_1based": 479,
+        "exact_text": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorCochain: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 599,
+        "end_line_1based": 601,
+        "exact_text": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorCochain_conc: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 603,
+        "end_line_1based": 605,
+        "exact_text": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.positiveNormalizeScalarAliases: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 857,
+        "end_line_1based": 859,
+        "exact_text": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 1060,
+        "end_line_1based": 1062,
+        "exact_text": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_toCoch: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 1643,
+        "end_line_1based": 1645,
+        "exact_text": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_d: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 1652,
+        "end_line_1based": 1654,
+        "exact_text": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.positiveOriginalFinDecidableEqSeed: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2727,
+        "end_line_1based": 2729,
+        "exact_text": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_naturality: [propext,\n Quot.sound,\n Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "_private.FaltingsOriginalPositiveTensorLifts.0.coefficientAliasHead",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 48,
+      "end_line_1based": 48
+    },
+    {
+      "name": "_private.FaltingsOriginalPositiveTensorLifts.0.originalScalarNode",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 50,
+      "end_line_1based": 50
+    },
+    {
+      "name": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorImage",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 337,
+      "end_line_1based": 339
+    },
+    {
+      "name": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorCochain",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 477,
+      "end_line_1based": 479
+    },
+    {
+      "name": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorCochain_conc",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 599,
+      "end_line_1based": 601
+    },
+    {
+      "name": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.positiveNormalizeScalarAliases",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 603,
+      "end_line_1based": 605
+    },
+    {
+      "name": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 857,
+      "end_line_1based": 859
+    },
+    {
+      "name": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_toCoch",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1060,
+      "end_line_1based": 1062
+    },
+    {
+      "name": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_d",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1643,
+      "end_line_1based": 1645
+    },
+    {
+      "name": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.positiveOriginalFinDecidableEqSeed",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1652,
+      "end_line_1based": 1654
+    },
+    {
+      "name": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_naturality",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2727,
+      "end_line_1based": 2729
+    }
+  ],
+  "named_axiom_target_count": 11,
+  "all_recorded_axioms_standard": true
+}

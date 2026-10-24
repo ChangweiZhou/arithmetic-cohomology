@@ -1,0 +1,368 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 464,
+  "module": "FaltingsRRCurrentQuotientCoefficientMateUnionAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "2fd4b67e710d15fa8074aba0916757e86a2b3a316ce8607dde83eec66d0befb7",
+  "original_receipt_bytes": 4896,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current464/FaltingsRRCurrentQuotientCoefficientMateUnionAudit.lean",
+    "sha256": "ba7e181ab592f5f895d9b9fe3315aeb2f00aa1e730cc784940509bebb49f80b2",
+    "bytes": 5327
+  },
+  "compiled_source_sha256": "c6a44a3c2cbc68ad969aead4a695905aeab7fe5d66d2b6e22a87f27a0e3f5924",
+  "compiled_source_bytes": 5325,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T13:07:19.569376+00:00",
+  "finished_utc": "2026-10-24T13:07:44.061799+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 24.492,
+  "peak_child_rss_kib": 4351676,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsRROriginalQuotientCoefficientUnitComposite02Check",
+      "artifact_sha256": "a6034e29dcfeacabbd88a8c565de004284d3479a5da3cb0740cfa81368746360"
+    },
+    {
+      "module": "FaltingsRROriginalQuotientMateUnitSectionCheck",
+      "artifact_sha256": "2ccf4e8a69c49ceaabd93893acf1fe87163a4aa9a7d3b0231e1bb21083e80095"
+    },
+    {
+      "module": "FaltingsRROriginalModelDeterminantPointComparison",
+      "artifact_sha256": "7d3fe97b54832c303df6365f37a05f94fb759126b586d638034681ea1ded0d6a"
+    },
+    {
+      "module": "FaltingsRROriginalProductContraction",
+      "artifact_sha256": "e1f78985e07f0d1ae76b331caec0e447d950ad3fa7bc438f21c463635f6e7596"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleArithmeticRow",
+      "artifact_sha256": "4941f5080154bcd5524878fee759a4ffa2f2a9c4776b82b1a8321d5b9cbafd50"
+    },
+    {
+      "module": "FaltingsOriginalRestrictionCanonicalPointFrames",
+      "artifact_sha256": "78636746ae6d44338fa24b4c6440d90e6c1242f7f1c2cd1b62e198edfa29764f"
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentQuotientCoefficientMateUnionAudit",
+      "artifact_kind": "olean",
+      "sha256": "75fc94e720d88758a80c818831ac82d0cb9e849fa35b09b2d5a233fafd511fd4",
+      "bytes": 41016,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "30207af6b9dffad2c07304505ae4dedd7ed948af7e270da35500df2abf628c33",
+    "full_original_log_bytes": 1728170,
+    "full_original_log_lines": 22421,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 74,
+        "exact_text": "QUOTIENT_COEFFICIENT_MATE_AUDIT105 BEGIN\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModuleIso_inv_hom_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModuleIso_inv_hom_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModuleIso_inv_hom_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModuleIso_inv_hom_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportPullbackComp_cancel_unit\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportPullbackComp_cancel_unit\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportPullbackComp_cancel_unit\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportPullbackComp_cancel_unit\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_comp_unit_component\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_comp_unit_component\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_comp_unit_component\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_comp_unit_component\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplex_comp_unit_component\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplex_comp_unit_component\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplex_comp_unit_component\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplex_comp_unit_component\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_coefficient_Iso_app\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_coefficient_Iso_app\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_coefficient_Iso_app\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_coefficient_Iso_app\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_pullbackIso_hom_factor\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_pullbackIso_hom_factor\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_pullbackIso_hom_factor\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_pullbackIso_hom_factor\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModulesNatTrans_three_app\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModulesNatTrans_three_app\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModulesNatTrans_three_app\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModulesNatTrans_three_app\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportTripleAppWitness\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportTripleAppWitness\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportTripleAppWitness\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportTripleAppWitness\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportFactorWitness\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportFactorWitness\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportFactorWitness\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportFactorWitness\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModulesHom_three_apply\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModulesHom_three_apply\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModulesHom_three_apply\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModulesHom_three_apply\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_coefficient_factor_component\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_coefficient_factor_component\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_coefficient_factor_component\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_coefficient_factor_component\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.pullbackCongr_unit_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.pullbackCongr_unit_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.pullbackCongr_unit_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.pullbackCongr_unit_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_congr_unit_component\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_congr_unit_component\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_congr_unit_component\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED _private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_congr_unit_component\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexSupportCoefficientIso_unit\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexSupportCoefficientIso_unit\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexSupportCoefficientIso_unit\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexSupportCoefficientIso_unit\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN _private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackUnit_naturality_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED _private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackUnit_naturality_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN _private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackUnit_naturality_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED _private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackUnit_naturality_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN _private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackCounit_unit_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED _private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackCounit_unit_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN _private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackCounit_unit_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED _private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackCounit_unit_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN _private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackMate_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED _private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackMate_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN _private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackMate_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED _private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackMate_top\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientSheafMap_unit_section\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientSheafMap_unit_section\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 AXIOMS_BEGIN ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientSheafMap_unit_section\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientSheafMap_unit_section\nQUOTIENT_COEFFICIENT_MATE_AUDIT105 COMPLETE ALL 18 DECLARATIONS\n"
+      },
+      {
+        "start_line_1based": 1389,
+        "end_line_1based": 1391,
+        "exact_text": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModuleIso_inv_hom_top: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2718,
+        "end_line_1based": 2720,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportPullbackComp_cancel_unit: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 4044,
+        "end_line_1based": 4046,
+        "exact_text": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_comp_unit_component: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 5385,
+        "end_line_1based": 5387,
+        "exact_text": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplex_comp_unit_component: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 5643,
+        "end_line_1based": 5645,
+        "exact_text": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_coefficient_Iso_app: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 6143,
+        "end_line_1based": 6145,
+        "exact_text": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_pullbackIso_hom_factor: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 6276,
+        "end_line_1based": 6278,
+        "exact_text": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModulesNatTrans_three_app: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 7257,
+        "end_line_1based": 7259,
+        "exact_text": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportTripleAppWitness: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 7955,
+        "end_line_1based": 7957,
+        "exact_text": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportFactorWitness: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 9890,
+        "end_line_1based": 9892,
+        "exact_text": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModulesHom_three_apply: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 11209,
+        "end_line_1based": 11211,
+        "exact_text": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_coefficient_factor_component: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 13144,
+        "end_line_1based": 13146,
+        "exact_text": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.pullbackCongr_unit_top: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 14485,
+        "end_line_1based": 14487,
+        "exact_text": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_congr_unit_component: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 15798,
+        "end_line_1based": 15800,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexSupportCoefficientIso_unit: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 17735,
+        "end_line_1based": 17737,
+        "exact_text": "_private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackUnit_naturality_top: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 19311,
+        "end_line_1based": 19313,
+        "exact_text": "_private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackCounit_unit_top: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 21240,
+        "end_line_1based": 21242,
+        "exact_text": "_private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackMate_top: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 22419,
+        "end_line_1based": 22421,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientSheafMap_unit_section: [propext,\n Quot.sound,\n Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModuleIso_inv_hom_top",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1389,
+      "end_line_1based": 1391
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportPullbackComp_cancel_unit",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2718,
+      "end_line_1based": 2720
+    },
+    {
+      "name": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_comp_unit_component",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 4044,
+      "end_line_1based": 4046
+    },
+    {
+      "name": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplex_comp_unit_component",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 5385,
+      "end_line_1based": 5387
+    },
+    {
+      "name": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_coefficient_Iso_app",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 5643,
+      "end_line_1based": 5645
+    },
+    {
+      "name": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_pullbackIso_hom_factor",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 6143,
+      "end_line_1based": 6145
+    },
+    {
+      "name": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModulesNatTrans_three_app",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 6276,
+      "end_line_1based": 6278
+    },
+    {
+      "name": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportTripleAppWitness",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 7257,
+      "end_line_1based": 7259
+    },
+    {
+      "name": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportFactorWitness",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 7955,
+      "end_line_1based": 7957
+    },
+    {
+      "name": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.originalModulesHom_three_apply",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 9890,
+      "end_line_1based": 9892
+    },
+    {
+      "name": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_coefficient_factor_component",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 11209,
+      "end_line_1based": 11211
+    },
+    {
+      "name": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.pullbackCongr_unit_top",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 13144,
+      "end_line_1based": 13146
+    },
+    {
+      "name": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_congr_unit_component",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 14485,
+      "end_line_1based": 14487
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexSupportCoefficientIso_unit",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 15798,
+      "end_line_1based": 15800
+    },
+    {
+      "name": "_private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackUnit_naturality_top",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 17735,
+      "end_line_1based": 17737
+    },
+    {
+      "name": "_private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackCounit_unit_top",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 19311,
+      "end_line_1based": 19313
+    },
+    {
+      "name": "_private.FaltingsRROriginalQuotientMateUnitSectionCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalPullbackMate_top",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 21240,
+      "end_line_1based": 21242
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientSheafMap_unit_section",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 22419,
+      "end_line_1based": 22421
+    }
+  ],
+  "named_axiom_target_count": 18,
+  "all_recorded_axioms_standard": true
+}

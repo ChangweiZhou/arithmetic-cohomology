@@ -1,0 +1,100 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 323,
+  "module": "RequestProject.DRR.Divisor.NormLineProjectiveGeometricCore",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "59c24fed8c499e5348bcb8c394f35a2440acc399de50dd4be1a1998f3d3497f0",
+  "original_receipt_bytes": 3521,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current323/RequestProject/DRR/Divisor/NormLineProjectiveGeometricCore.lean",
+    "sha256": "e7966ccf7df4668e9d78a31638290434612fc62f043a9b76fb802379c245f25a",
+    "bytes": 5209
+  },
+  "compiled_source_sha256": "e7966ccf7df4668e9d78a31638290434612fc62f043a9b76fb802379c245f25a",
+  "compiled_source_bytes": 5209,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T10:05:57.954245+00:00",
+  "finished_utc": "2026-10-24T10:06:06.195282+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 8.241,
+  "peak_child_rss_kib": 3572240,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionGeometricCore",
+      "artifact_sha256": "8818aab6f5e6c205e12b76491964a4798f95f9f544d5157a47038847e957ba3d"
+    },
+    {
+      "module": "RequestProject.DRR.FiniteProjectivityCore",
+      "artifact_sha256": "57bf6c7b009ce017eec2c128d1872c7130024b29edcc5365fe0b68d258f2b390"
+    },
+    {
+      "module": "Mathlib.RingTheory.Flat.TorsionFree",
+      "artifact_sha256": "0d83d199318e243b4e10307cba0b0392f8e8283a2881ee6947ba2c96be51d3d7"
+    },
+    {
+      "module": "Mathlib.RingTheory.RingHom.Flat",
+      "artifact_sha256": "edff36669066a2a03df271b1ffa448de6ccd10a539e99203ad66d61814803d96"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.DRR.Divisor.NormLineProjectiveGeometricCore",
+      "artifact_kind": "olean",
+      "sha256": "b7495e2639c10d2dd21ab008320509f1e706459cbf6a14a8eac1c352a15ce9d9",
+      "bytes": 375728,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      324,
+      323
+    ],
+    [
+      326,
+      325,
+      323
+    ],
+    [
+      359,
+      358,
+      323
+    ],
+    [
+      328,
+      327,
+      325,
+      323
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "full_original_log_bytes": 0,
+    "full_original_log_lines": 0,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": []
+  },
+  "named_axiom_evidence": [],
+  "named_axiom_target_count": 0,
+  "all_recorded_axioms_standard": true
+}

@@ -1,0 +1,99 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 416,
+  "module": "FaltingsRROriginalProductContractionAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "6ae420079de90ef24d96f53bf9564b37bdc7aeea0c69e01ddc1560eb9d547bcb",
+  "original_receipt_bytes": 2908,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current416/FaltingsRROriginalProductContractionAudit.lean",
+    "sha256": "51e3b2f22dce241576fe9970c136fc72e95976bb5cb4b6a7800d09159b8e3a26",
+    "bytes": 963
+  },
+  "compiled_source_sha256": "51e3b2f22dce241576fe9970c136fc72e95976bb5cb4b6a7800d09159b8e3a26",
+  "compiled_source_bytes": 963,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T11:43:30.299774+00:00",
+  "finished_utc": "2026-10-24T11:43:35.474507+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 5.175,
+  "peak_child_rss_kib": 3977864,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsRROriginalProductContraction",
+      "artifact_sha256": "e1f78985e07f0d1ae76b331caec0e447d950ad3fa7bc438f21c463635f6e7596"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRROriginalProductContractionAudit",
+      "artifact_kind": "olean",
+      "sha256": "55a230bd35d568e4a5dfcf0e4aa3fd8d1ff9936c0539aaa597ca43d4cde68d37",
+      "bytes": 39952,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "9220ed1ac41f631087d8222c6d0e3bea6eab4473a4302746b1192370b65675da",
+    "full_original_log_bytes": 6215,
+    "full_original_log_lines": 65,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 31,
+        "end_line_1based": 33,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction_inverse: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 63,
+        "end_line_1based": 65,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction: [propext,\n Quot.sound,\n Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction_inverse",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 31,
+      "end_line_1based": 33
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 63,
+      "end_line_1based": 65
+    }
+  ],
+  "named_axiom_target_count": 2,
+  "all_recorded_axioms_standard": true
+}

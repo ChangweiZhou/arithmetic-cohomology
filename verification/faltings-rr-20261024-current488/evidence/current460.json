@@ -1,0 +1,137 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 460,
+  "module": "FaltingsRROriginalQuotientTensorNormalization07Check",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "ea1fcf1b946876a03b400983a130b44ce53c74721ff1742faf21e70fbf030c27",
+  "original_receipt_bytes": 5308,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current460/FaltingsRROriginalQuotientTensorNormalization07Check.lean",
+    "sha256": "0a525e62aec59f63565a1b754cfca06081c2a346fe5a9c09df3592aadcb54901",
+    "bytes": 7838
+  },
+  "compiled_source_sha256": "0a525e62aec59f63565a1b754cfca06081c2a346fe5a9c09df3592aadcb54901",
+  "compiled_source_bytes": 7838,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T13:03:59.004833+00:00",
+  "finished_utc": "2026-10-24T13:04:15.626699+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 16.622,
+  "peak_child_rss_kib": 3853980,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsRROriginalQuotientH0Construction07Check",
+      "artifact_sha256": "2a47e68e6a0e943366f5a078623a53e1fbee3ad7a06fdc5547b1b5f8b778bf98"
+    },
+    {
+      "module": "FaltingsRROriginalQuotientDefinitions",
+      "artifact_sha256": "4b1e2b57a83e42ae75e7346a831ebf553b8311a8ecb9c46c35b6a1abf7d6cdfc"
+    },
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "artifact_sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.RelativeCartierCore",
+      "artifact_sha256": "ee40f16b437f1980e1306f4ace6a58461719b61af5cfc9bf6fee62a2c6197cc5"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.SupportedQuotientH1",
+      "artifact_sha256": "9e3f46c4ed2a61197db929932e6513eab8570c2a5a571593bad4cab7d0da017b"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+      "artifact_sha256": "92efa91c8fac6d985c6d36b1ed4fd4420bfb76f068d751c3329bf0e204f50442"
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalPullbackUnitNaturality",
+      "artifact_sha256": "a2116ccb6d541f38debf9a0cf4e6ebd9eeb388ddcbaa9d1be3010d60a981c7f6"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelLinearSequencesCore",
+      "artifact_sha256": "feb082253efe24428fab373a130085445ec8e5e234094633ead1b82ba6b4de1f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRROriginalQuotientTensorNormalization07Check",
+      "artifact_kind": "olean",
+      "sha256": "6954cebfb0d47286365f913724b9687b92b3ab3dbd927840ac7f357180b35b37",
+      "bytes": 842448,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      461,
+      460
+    ],
+    [
+      469,
+      468,
+      460
+    ],
+    [
+      478,
+      472,
+      468,
+      460
+    ],
+    [
+      481,
+      479,
+      474,
+      473,
+      472,
+      468,
+      460
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "9112ca016221dc5ee4ea1265586ebf105421092531e1f63e6f4e5fb96b1d5935",
+    "full_original_log_bytes": 1067,
+    "full_original_log_lines": 17,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 17,
+        "exact_text": "RR tensor07: imported exact accepted adapter; before pure-tensor statement\nArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportComplexSections_tmul {K : Type} [Field K] [NumberField K]\n  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules)\n  (hN : LocallyRankOne N) (z : ℂ) (x : ↑Γ((Scheme.Modules.pullback E.ι).obj N, ⊤)) :\n  (ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportComplexSections✝ C σ E N hN) (z ⊗ₜ[𝓞 K] x) =\n    (baseHom (arithmeticComplexSupportMap C σ E)) z •\n      have this :=\n        (ConcreteCategory.hom\n            (Scheme.Modules.Hom.app\n              ((Scheme.Modules.pullbackPushforwardAdjunction (arithmeticComplexSupportFirst C σ E)).unit.app\n                ((Scheme.Modules.pullback E.ι).obj N))\n              ⊤))\n          x;\n      this\n'_private.FaltingsRROriginalQuotientTensorNormalization07Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportComplexSections_tmul' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "_private.FaltingsRROriginalQuotientTensorNormalization07Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportComplexSections_tmul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 15,
+      "end_line_1based": 17
+    }
+  ],
+  "named_axiom_target_count": 1,
+  "all_recorded_axioms_standard": true
+}

@@ -1,0 +1,142 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 462,
+  "module": "FaltingsRROriginalQuotientCoefficientUnitComposite02Check",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "4feeb7353bebc5cac07c1c494600fd10bcb0e1515c5b713cb189b30d673ecac4",
+  "original_receipt_bytes": 4705,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current462/FaltingsRROriginalQuotientCoefficientUnitComposite02Check.lean",
+    "sha256": "522811cbec7bd7402e5db2ab1001ff6f5dd534435689218a09e0b7efcf2235f8",
+    "bytes": 11766
+  },
+  "compiled_source_sha256": "522811cbec7bd7402e5db2ab1001ff6f5dd534435689218a09e0b7efcf2235f8",
+  "compiled_source_bytes": 11766,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T13:06:28.356694+00:00",
+  "finished_utc": "2026-10-24T13:06:53.229935+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 24.873,
+  "peak_child_rss_kib": 3838156,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsRROriginalQuotientDefinitions",
+      "artifact_sha256": "4b1e2b57a83e42ae75e7346a831ebf553b8311a8ecb9c46c35b6a1abf7d6cdfc"
+    },
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "artifact_sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.RelativeCartierCore",
+      "artifact_sha256": "ee40f16b437f1980e1306f4ace6a58461719b61af5cfc9bf6fee62a2c6197cc5"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.SupportedQuotientH1",
+      "artifact_sha256": "9e3f46c4ed2a61197db929932e6513eab8570c2a5a571593bad4cab7d0da017b"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+      "artifact_sha256": "92efa91c8fac6d985c6d36b1ed4fd4420bfb76f068d751c3329bf0e204f50442"
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalPullbackUnitNaturality",
+      "artifact_sha256": "a2116ccb6d541f38debf9a0cf4e6ebd9eeb388ddcbaa9d1be3010d60a981c7f6"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRROriginalQuotientCoefficientUnitComposite02Check",
+      "artifact_kind": "olean",
+      "sha256": "a6034e29dcfeacabbd88a8c565de004284d3479a5da3cb0740cfa81368746360",
+      "bytes": 379192,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      464,
+      462
+    ],
+    [
+      469,
+      468,
+      463,
+      462
+    ],
+    [
+      478,
+      472,
+      468,
+      463,
+      462
+    ],
+    [
+      481,
+      479,
+      474,
+      473,
+      472,
+      468,
+      463,
+      462
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "b4f6deeb8765841ed8080e79fc13cdeb9c09e03c65922481be77887c762c46f1",
+    "full_original_log_bytes": 4096,
+    "full_original_log_lines": 82,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 82,
+        "exact_text": "RR coefficient app boundary: statement elaborated\nRR coefficient functor factor: exact statement elaborated\nRR coefficient section: before inferred exact application\nRR pullback congr unit: generic statement elaborated\nRR coefficient unit composite: before original statement\nRR coefficient unit composite: original statement elaborated\nRR unit boundary: normalized statement elaborated\nRR unit boundary: original composition-unit instantiated\nRR unit boundary: original top-section equality instantiated\nFaltingsRROriginalQuotientCoefficientUnitComposite02Check.lean:52:2: warning: 'run_tac\n  do\n    IO.println \"RR unit boundary: normalized statement elaborated\"\n    (← IO.getStdout).flush' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFaltingsRROriginalQuotientCoefficientUnitComposite02Check.lean:56:2: warning: 'run_tac\n  do\n    IO.println \"RR unit boundary: original composition-unit instantiated\"\n    (← IO.getStdout).flush' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFaltingsRROriginalQuotientCoefficientUnitComposite02Check.lean:60:2: warning: 'run_tac\n  do\n    IO.println \"RR unit boundary: original top-section equality instantiated\"\n    (← IO.getStdout).flush' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nRR complex unit boundary: normalized statement elaborated\nRR complex unit boundary: original composition-unit instantiated\nRR complex unit boundary: original top-section equality instantiated\nFaltingsRROriginalQuotientCoefficientUnitComposite02Check.lean:75:2: warning: 'run_tac\n  do\n    IO.println \"RR complex unit boundary: normalized statement elaborated\"\n    (← IO.getStdout).flush' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFaltingsRROriginalQuotientCoefficientUnitComposite02Check.lean:80:2: warning: 'run_tac\n  do\n    IO.println \"RR complex unit boundary: original composition-unit instantiated\"\n    (← IO.getStdout).flush' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFaltingsRROriginalQuotientCoefficientUnitComposite02Check.lean:84:2: warning: 'run_tac\n  do\n    IO.println \"RR complex unit boundary: original top-section equality instantiated\"\n    (← IO.getStdout).flush' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFaltingsRROriginalQuotientCoefficientUnitComposite02Check.lean:93:2: warning: 'run_tac\n  do\n    let err ← IO.getStderr\n    err.putStrLn \"RR coefficient app boundary: statement elaborated\"\n    err.flush' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFaltingsRROriginalQuotientCoefficientUnitComposite02Check.lean:106:2: warning: 'run_tac\n  do\n    let err ← IO.getStderr\n    err.putStrLn \"RR coefficient functor factor: exact statement elaborated\"\n    err.flush' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n'_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_coefficient_factor_component' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nFaltingsRROriginalQuotientCoefficientUnitComposite02Check.lean:166:2: warning: 'run_tac\n  do\n    let err ← IO.getStderr\n    err.putStrLn \"RR pullback congr unit: generic statement elaborated\"\n    err.flush' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFaltingsRROriginalQuotientCoefficientUnitComposite02Check.lean:200:2: warning: 'run_tac\n  do\n    let err ← IO.getStderr\n    err.putStrLn \"RR coefficient unit composite: original statement elaborated\"\n    err.flush' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n'ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexSupportCoefficientIso_unit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "_private.FaltingsRROriginalQuotientCoefficientUnitComposite02Check.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_coefficient_factor_component",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 63,
+      "end_line_1based": 65
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexSupportCoefficientIso_unit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 80,
+      "end_line_1based": 82
+    }
+  ],
+  "named_axiom_target_count": 2,
+  "all_recorded_axioms_standard": true
+}

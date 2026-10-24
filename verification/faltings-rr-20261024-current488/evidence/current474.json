@@ -1,0 +1,114 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 474,
+  "module": "FaltingsOriginalReceivingQuotientH0",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "93f97c773bf56e2bdb5431bcf7cd5ed8f583907c3f6db19f6bcda5be87a9a555",
+  "original_receipt_bytes": 3304,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current474/FaltingsOriginalReceivingQuotientH0.lean",
+    "sha256": "e682768b60282dea674f723e37412262710199ef735de5afe80695c978e92de5",
+    "bytes": 6690
+  },
+  "compiled_source_sha256": "ac8e2673ee054fd570b65f5421852042b0ede7618bca65ce484c9b94b6cc44b1",
+  "compiled_source_bytes": 6672,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T13:14:32.660147+00:00",
+  "finished_utc": "2026-10-24T13:14:45.727544+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 13.067,
+  "peak_child_rss_kib": 3883040,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsOriginalClosedH0SectionsReadback",
+      "artifact_sha256": "a66be4625a3b4d9c44fbd80de56bb38f5f8df0d2a480700a24d74926e3ae2a52"
+    },
+    {
+      "module": "FaltingsOriginalReceivingQuotientSectionApplication",
+      "artifact_sha256": "9d4233c2442317734df21894204f9a0b3bf6396870242302b674c819793e139e"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsOriginalReceivingQuotientH0",
+      "artifact_kind": "olean",
+      "sha256": "50b4f8515b8692068dc02256150118c7837ee774edbfce0a4160150e17e86260",
+      "bytes": 411544,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      478,
+      474
+    ],
+    [
+      481,
+      479,
+      474
+    ],
+    [
+      484,
+      482,
+      480,
+      479,
+      474
+    ],
+    [
+      488,
+      486,
+      483,
+      482,
+      480,
+      479,
+      474
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "cfd1a3d1a82895939e7318c9c3b9bf8d3b3295f2ba17ce9f11a37584a66cb027",
+    "full_original_log_bytes": 2414,
+    "full_original_log_lines": 18,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 18,
+        "exact_text": "EXACT QH0-receiver-carrier: structural identity false; AddCommGrpCat.carrier/1/AddCommGrpCat.carrier/1\nDIFF QH0-receiver-carrier.0.5.1.1.2.2.1.1: LEFT TopCat.str/1; RIGHT AlgebraicGeometry.SheafedSpace.instTopologicalSpaceCarrierCarrier/3\nDIFF QH0-receiver-carrier.0.5.1.1.2.2.0.1: LEFT TopCat.str/1; RIGHT AlgebraicGeometry.SheafedSpace.instTopologicalSpaceCarrierCarrier/3\nDIFF QH0-receiver-carrier.0.5.1.1.2.1.1.1.1.1.1.1: LEFT TopCat.str/1; RIGHT AlgebraicGeometry.SheafedSpace.instTopologicalSpaceCarrierCarrier/3\nDIFF QH0-receiver-carrier.0.5.1.1.2.1.1.1.1.1.0.1: LEFT TopCat.str/1; RIGHT AlgebraicGeometry.SheafedSpace.instTopologicalSpaceCarrierCarrier/3\nEXACT QH0-receiver-left: structural identity false; DFunLike.coe/6/DFunLike.coe/6\nDIFF QH0-receiver-left.5.5.5.5.4.4: LEFT lambda/0; RIGHT lambda/0\nDIFF QH0-receiver-left.5.5.5.5.4.3: LEFT CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover/17; RIGHT ArithCoh.Faltings.RiemannRochConstruction.instHasSheafifyOpensGrothendieckTopologyAddCommGrpCat_faltingsOriginalReceivingQuotientH0/2\nDIFF QH0-receiver-left.5.5.5.5.3.3.2.1.1.1.1.0.4: LEFT lambda/0; RIGHT lambda/0\nDIFF QH0-receiver-left.5.5.5.5.3.3.2.1.1.1.1.0.3: LEFT CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover/17; RIGHT ArithCoh.Faltings.RiemannRochConstruction.instHasSheafifyOpensGrothendieckTopologyAddCommGrpCat_faltingsOriginalReceivingQuotientH0/2\nEXACT QH0-receiver-right: structural identity false; DFunLike.coe/6/DFunLike.coe/6\nDIFF QH0-receiver-right.4.4: LEFT lambda/0; RIGHT lambda/0\nDIFF QH0-receiver-right.4.3: LEFT CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover/17; RIGHT ArithCoh.Faltings.RiemannRochConstruction.instHasSheafifyOpensGrothendieckTopologyAddCommGrpCat_faltingsOriginalReceivingQuotientH0/2\nDIFF QH0-receiver-right.3.3.2.1.1.1.1.0.4: LEFT lambda/0; RIGHT lambda/0\nDIFF QH0-receiver-right.3.3.2.1.1.1.1.0.3: LEFT CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover/17; RIGHT ArithCoh.Faltings.RiemannRochConstruction.instHasSheafifyOpensGrothendieckTopologyAddCommGrpCat_faltingsOriginalReceivingQuotientH0/2\n'_private.FaltingsOriginalReceivingQuotientH0.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "_private.FaltingsOriginalReceivingQuotientH0.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 16,
+      "end_line_1based": 18
+    }
+  ],
+  "named_axiom_target_count": 1,
+  "all_recorded_axioms_standard": true
+}

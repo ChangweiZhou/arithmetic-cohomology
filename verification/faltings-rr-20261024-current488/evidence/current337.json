@@ -1,0 +1,114 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 337,
+  "module": "FaltingsRRHorizontalInsertionCohomologyMapsAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "380580d251a692ac54bd3433e99552e3bbdd6e80c2c4f06d8d7d21dd9f334def",
+  "original_receipt_bytes": 2676,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current337/FaltingsRRHorizontalInsertionCohomologyMapsAudit.lean",
+    "sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+    "bytes": 814
+  },
+  "compiled_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+  "compiled_source_bytes": 814,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T10:20:05.329991+00:00",
+  "finished_utc": "2026-10-24T10:20:12.320043+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 6.99,
+  "peak_child_rss_kib": 3540488,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionCohomologyMaps",
+      "artifact_sha256": "a1243bea3d85c549eff0eb56e37836a96a6f1c6ddcdf9f621af26cc256d01e06"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRHorizontalInsertionCohomologyMapsAudit",
+      "artifact_kind": "olean",
+      "sha256": "cb3af803b8e9185338fc0865ce80762d9c3434d7d4c6d3868311544014a955b9",
+      "bytes": 39568,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "f0f701d80d871c693fe47c6590e7cd67be0b502db8aafcb27207cff0f24e29f9",
+    "full_original_log_bytes": 1776,
+    "full_original_log_lines": 28,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 9,
+        "end_line_1based": 9,
+        "exact_text": "ArithCoh.DRR.Divisor.acyclicInsertionInjection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 18,
+        "end_line_1based": 18,
+        "exact_text": "ArithCoh.DRR.Divisor.insertionRestrictionOnX: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 28,
+        "end_line_1based": 28,
+        "exact_text": "ArithCoh.DRR.Divisor.acyclicInsertionRestriction: [propext, Quot.sound, Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.DRR.Divisor.acyclicInsertionInjection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 9,
+      "end_line_1based": 9
+    },
+    {
+      "name": "ArithCoh.DRR.Divisor.insertionRestrictionOnX",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 18,
+      "end_line_1based": 18
+    },
+    {
+      "name": "ArithCoh.DRR.Divisor.acyclicInsertionRestriction",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 28,
+      "end_line_1based": 28
+    }
+  ],
+  "named_axiom_target_count": 3,
+  "all_recorded_axioms_standard": true
+}

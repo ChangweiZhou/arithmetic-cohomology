@@ -1,0 +1,443 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 481,
+  "module": "FaltingsRRCurrentOriginalDeltaSquareUnionAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "a89be3186533c0d119faf344d986a2979f99f517bd5a03216599b733ef20cf8c",
+  "original_receipt_bytes": 4781,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current481/FaltingsRRCurrentOriginalDeltaSquareUnionAudit.lean",
+    "sha256": "5c18ea03f94dabfc3c87dbae96a4c659ff9cc9813e0b1a695ec354ca1e14130a",
+    "bytes": 6359
+  },
+  "compiled_source_sha256": "fce58927ec761485676a46c2062a5645bf3662b287f36fc7bcf576b0df0f6a97",
+  "compiled_source_bytes": 6316,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T13:22:59.298180+00:00",
+  "finished_utc": "2026-10-24T13:23:51.212731+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 51.914,
+  "peak_child_rss_kib": 4418380,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsOriginalDeltaSquare",
+      "artifact_sha256": "beded6a0eb796054272be49916305b77f725ca9dd36979e9c2b8628637feeca1"
+    },
+    {
+      "module": "FaltingsOriginalDeltaSquareContinuation",
+      "artifact_sha256": "2cb53212c4ca64bd97e44e760ee311a374834749279453d14f5bc462f46948f9"
+    },
+    {
+      "module": "FaltingsRROriginalModelDeterminantPointComparison",
+      "artifact_sha256": "7d3fe97b54832c303df6365f37a05f94fb759126b586d638034681ea1ded0d6a"
+    },
+    {
+      "module": "FaltingsRROriginalProductContraction",
+      "artifact_sha256": "e1f78985e07f0d1ae76b331caec0e447d950ad3fa7bc438f21c463635f6e7596"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleArithmeticRow",
+      "artifact_sha256": "4941f5080154bcd5524878fee759a4ffa2f2a9c4776b82b1a8321d5b9cbafd50"
+    },
+    {
+      "module": "FaltingsOriginalRestrictionCanonicalPointFrames",
+      "artifact_sha256": "78636746ae6d44338fa24b4c6440d90e6c1242f7f1c2cd1b62e198edfa29764f"
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentOriginalDeltaSquareUnionAudit",
+      "artifact_kind": "olean",
+      "sha256": "43bbcb75bf0c58d663bd75cdb4ff609f7212792957cf7e8dc06ac919069c7f3a",
+      "bytes": 40976,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "5bb87b90aeccfd3c55799733af3705a31872f259bf80eabe13acab2f3c2d968f",
+    "full_original_log_bytes": 1486697,
+    "full_original_log_lines": 18216,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 94,
+        "exact_text": "ORIGINAL_DELTA_SQUARE_AUDIT111 BEGIN\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionCycle_of_lifts\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionCycle_of_lifts\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionCycle_of_lifts\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionCycle_of_lifts\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernel_direct_value\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernel_direct_value\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernel_direct_value\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernel_direct_value\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalH1_coefficient_top_cast\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalH1_coefficient_top_cast\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalH1_coefficient_top_cast\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalH1_coefficient_top_cast\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalCechClass_eq_of_cochain\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalCechClass_eq_of_cochain\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalCechClass_eq_of_cochain\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalCechClass_eq_of_cochain\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_tensor_cochain\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_tensor_cochain\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_tensor_cochain\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_tensor_cochain\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_tensor_class\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_tensor_class\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_tensor_class\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_tensor_class\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_receiving_class\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_receiving_class\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_receiving_class\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_receiving_class\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_left_readback\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_left_readback\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_left_readback\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_left_readback\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingUnit_top_typed\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingUnit_top_typed\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingUnit_top_typed\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingUnit_top_typed\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientMap\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientMap\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientMap\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientMap\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingUnit_top\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingUnit_top\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingUnit_top\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingUnit_top\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_topSection\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_topSection\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_topSection\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_topSection\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_sectionCancel\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_sectionCancel\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_sectionCancel\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_sectionCancel\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_mkSection\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_mkSection\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_mkSection\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_mkSection\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_sectionClass\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_sectionClass\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_sectionClass\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_sectionClass\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0_typed\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0_typed\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0_typed\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0_typed\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingClosedH0\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingClosedH0\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingClosedH0\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingClosedH0\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingClosedH0_sections\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingClosedH0_sections\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingClosedH0_sections\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingClosedH0_sections\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientSection_typed\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientSection_typed\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientSection_typed\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientSection_typed\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0Class_typed\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0Class_typed\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0Class_typed\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED _private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0Class_typed\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0Class\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0Class\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0Class\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0Class\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_cech\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_cech\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_cech\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_cech\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_tmul\nORIGINAL_DELTA_SQUARE_AUDIT111 TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_tmul\nORIGINAL_DELTA_SQUARE_AUDIT111 AXIOMS_BEGIN ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_tmul\nORIGINAL_DELTA_SQUARE_AUDIT111 FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_tmul\nORIGINAL_DELTA_SQUARE_AUDIT111 COMPLETE ALL 23 DECLARATIONS\n"
+      },
+      {
+        "start_line_1based": 1421,
+        "end_line_1based": 1423,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionCycle_of_lifts: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2614,
+        "end_line_1based": 2616,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernel_direct_value: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 3491,
+        "end_line_1based": 3493,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalH1_coefficient_top_cast: [Quot.sound,\n propext,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 3749,
+        "end_line_1based": 3751,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalCechClass_eq_of_cochain: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 4136,
+        "end_line_1based": 4138,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_tensor_cochain: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 5682,
+        "end_line_1based": 5684,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_tensor_class: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 6016,
+        "end_line_1based": 6018,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_receiving_class: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 7242,
+        "end_line_1based": 7244,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_left_readback: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 7645,
+        "end_line_1based": 7647,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingUnit_top_typed: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 7693,
+        "end_line_1based": 7695,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientMap: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 8082,
+        "end_line_1based": 8084,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingUnit_top: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 9407,
+        "end_line_1based": 9409,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_topSection: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 10345,
+        "end_line_1based": 10347,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_sectionCancel: [Quot.sound,\n propext,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 12476,
+        "end_line_1based": 12478,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_mkSection: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 14632,
+        "end_line_1based": 14634,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_sectionClass: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 14720,
+        "end_line_1based": 14722,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0_typed: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 14984,
+        "end_line_1based": 14986,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingClosedH0: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 16291,
+        "end_line_1based": 16293,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingClosedH0_sections: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 16378,
+        "end_line_1based": 16380,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientSection_typed: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 16536,
+        "end_line_1based": 16538,
+        "exact_text": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0Class_typed: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 16694,
+        "end_line_1based": 16696,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0Class: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 17159,
+        "end_line_1based": 17159,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_cech: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 18216,
+        "end_line_1based": 18216,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_tmul: [propext, Quot.sound, Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionCycle_of_lifts",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1421,
+      "end_line_1based": 1423
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernel_direct_value",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2614,
+      "end_line_1based": 2616
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalH1_coefficient_top_cast",
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "start_line_1based": 3491,
+      "end_line_1based": 3493
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalCechClass_eq_of_cochain",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 3749,
+      "end_line_1based": 3751
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_tensor_cochain",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 4136,
+      "end_line_1based": 4138
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_tensor_class",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 5682,
+      "end_line_1based": 5684
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_receiving_class",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 6016,
+      "end_line_1based": 6018
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionH1_left_readback",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 7242,
+      "end_line_1based": 7244
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingUnit_top_typed",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 7645,
+      "end_line_1based": 7647
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientMap",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 7693,
+      "end_line_1based": 7695
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingUnit_top",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 8082,
+      "end_line_1based": 8084
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_topSection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 9407,
+      "end_line_1based": 9409
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_sectionCancel",
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "start_line_1based": 10345,
+      "end_line_1based": 10347
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_mkSection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 12476,
+      "end_line_1based": 12478
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingH0_sectionClass",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 14632,
+      "end_line_1based": 14634
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0_typed",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 14720,
+      "end_line_1based": 14722
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingClosedH0",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 14984,
+      "end_line_1based": 14986
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingClosedH0_sections",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 16291,
+      "end_line_1based": 16293
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientSection_typed",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 16378,
+      "end_line_1based": 16380
+    },
+    {
+      "name": "_private.FaltingsOriginalDeltaSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0Class_typed",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 16536,
+      "end_line_1based": 16538
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0Class",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 16694,
+      "end_line_1based": 16696
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_cech",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 17159,
+      "end_line_1based": 17159
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_tmul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 18216,
+      "end_line_1based": 18216
+    }
+  ],
+  "named_axiom_target_count": 23,
+  "all_recorded_axioms_standard": true
+}

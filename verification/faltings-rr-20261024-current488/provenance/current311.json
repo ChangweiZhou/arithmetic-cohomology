@@ -1,0 +1,27 @@
+{
+  "representation": "REVERSIBLE_COMMENT_ONLY_PUBLICATION_CLEANUP",
+  "run": 311,
+  "module": "RequestProject.DRR.Divisor.TwistTensorCore",
+  "compiled_source_sha256": "742329a73b74692a45209b0b88debd4ca3806482ec93dfed167473c7084a2ca9",
+  "compiled_source_bytes": 18591,
+  "mathematical_prefix_sha256": "742329a73b74692a45209b0b88debd4ca3806482ec93dfed167473c7084a2ca9",
+  "mathematical_prefix_bytes": 18591,
+  "published_source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current311/RequestProject/DRR/Divisor/TwistTensorCore.lean",
+    "sha256": "7c8b392d9efa1e598c88e17d8ddb65c160a908f8877caaaaf6cce1adf417ec61",
+    "bytes": 18592
+  },
+  "noncomment_bytes_equal": true,
+  "original_noncomment_sha256": "f14be8184fea8346b198b94396a6be18555dccedaa2331d57e0e08991274b8e1",
+  "reconstruction": "Replace each published_comment by its original_comment at the corresponding ordered comment span. This reconstructs the exact mathematical prefix. For qualified writers only, the executable footer remains local and is not reconstructed by this public metadata.",
+  "comment_edits": [
+    {
+      "original_start_byte": 140,
+      "original_end_byte": 1786,
+      "original_comment": "/-!\nSOURCE-ONLY IMPORT-NARROWING CANDIDATE. Original declaration bodies unchanged.\nPending exact accepted M donor qualification; no build or acceptance claimed.\n\n# CUBE-H4: `N(-D) ≅ 𝒪(-D) ⊗ N`\n\nLet `ι : D ⟶ X` be a closed immersion and `N` a line bundle on `X`. Write\n`𝒪(-D) := ker(𝒪_X ⟶ ι_* ι^* 𝒪_X)`, which is the ideal sheaf `I_D` (`twistDownUnitIso`), and\n`N(-D) := ker(N ⟶ ι_* ι^* N)`.\n\n* `twistDownTensorIso`: `𝒪(-D) ⊗ N ≅ N(-D)`, induced by multiplication, with the actual sheaf tensor\n  product.\n* `twistDownIdealTensorIso`: `I_D ⊗ N ≅ N(-D)`.\n* `locallyRankOne_twistDown`: `N(-D)` is a line bundle when `N` is and `I_D` is.\n\nIngredients:\n* `kernel_ι_app_injective`, `exists_kernel_section` (now in\n  `ProjectiveFiniteness/ModuleSections.lean`): sections of a kernel of `𝒪_X`-modules are the kernel\n  of the map on sections.\n* `unit_app_smul_eq_zero`: the unit kills `a • s` whenever `ι^♯ a = 0`, since `ι_* ι^* N` is an\n  `𝒪_X`-module through `ι^♯`.\n* `app_coord_eq_zero_of_unit_app_eq_zero` (**frame lemma**). On an open `U` with\n  `t : N|_U ≅ 𝒪_U`, if a section of `N` dies in `ι_* ι^* N` then `ι^♯` kills its `t`-coordinate.\n  The proof uses only:\n  - the two factorisations of the unit of `(ι⁻¹U).ι ≫ ι = ι ∣_ U ≫ U.ι` (`exists_unit_factor`);\n  - the restriction/pullback coherence;\n  - the case `N = 𝒪` (`unit_app_unit_comp`).\n* `idealMulKernel_app_bijective`: the sectionwise multiplication `Γ(𝒪(-D), W) ⊗ Γ(N, W) ⟶\n  Γ(N(-D), W)` is bijective on every open `W` of a trivialising open. Then\n  `sheafificationMap_isIso_of_cover` applies.\n-/",
+      "published_comment": "/-!\nCHECKED IMPORT-NARROWED SOURCE. Original declaration bodies unchanged.\nWhole-source current311 and exact importing audit312 passed; see their bound evidence.\n\n# CUBE-H4: `N(-D) ≅ 𝒪(-D) ⊗ N`\n\nLet `ι : D ⟶ X` be a closed immersion and `N` a line bundle on `X`. Write\n`𝒪(-D) := ker(𝒪_X ⟶ ι_* ι^* 𝒪_X)`, which is the ideal sheaf `I_D` (`twistDownUnitIso`), and\n`N(-D) := ker(N ⟶ ι_* ι^* N)`.\n\n* `twistDownTensorIso`: `𝒪(-D) ⊗ N ≅ N(-D)`, induced by multiplication, with the actual sheaf tensor\n  product.\n* `twistDownIdealTensorIso`: `I_D ⊗ N ≅ N(-D)`.\n* `locallyRankOne_twistDown`: `N(-D)` is a line bundle when `N` is and `I_D` is.\n\nIngredients:\n* `kernel_ι_app_injective`, `exists_kernel_section` (now in\n  `ProjectiveFiniteness/ModuleSections.lean`): sections of a kernel of `𝒪_X`-modules are the kernel\n  of the map on sections.\n* `unit_app_smul_eq_zero`: the unit kills `a • s` whenever `ι^♯ a = 0`, since `ι_* ι^* N` is an\n  `𝒪_X`-module through `ι^♯`.\n* `app_coord_eq_zero_of_unit_app_eq_zero` (**frame lemma**). On an open `U` with\n  `t : N|_U ≅ 𝒪_U`, if a section of `N` dies in `ι_* ι^* N` then `ι^♯` kills its `t`-coordinate.\n  The proof uses only:\n  - the two factorisations of the unit of `(ι⁻¹U).ι ≫ ι = ι ∣_ U ≫ U.ι` (`exists_unit_factor`);\n  - the restriction/pullback coherence;\n  - the case `N = 𝒪` (`unit_app_unit_comp`).\n* `idealMulKernel_app_bijective`: the sectionwise multiplication `Γ(𝒪(-D), W) ⊗ Γ(N, W) ⟶\n  Γ(N(-D), W)` is bijective on every open `W` of a trivialising open. Then\n  `sheafificationMap_isIso_of_cover` applies.\n-/"
+    }
+  ],
+  "writer_qualification": null,
+  "status_comment_correction_scope": "Obsolete preparation-status comments corrected after exact source/output/importing-audit hash verification. Mathematical code, real limitations, and frozen cutoff unchanged."
+}

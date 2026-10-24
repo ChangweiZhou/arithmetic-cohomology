@@ -1,0 +1,103 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 409,
+  "module": "FaltingsRRActualCompatibleScalarExtension",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "fb6579d47d26d79e4a890e1ff9623691435692e651890f753bd33a95919d84a4",
+  "original_receipt_bytes": 3536,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current409/FaltingsRRActualCompatibleScalarExtension.lean",
+    "sha256": "647683e771d3f2ee22cd54b5d52c8f0a2fc1e0635ad266354fceafaf42cedd37",
+    "bytes": 15079
+  },
+  "compiled_source_sha256": "2a27fb29a0923cab8f70d3e19995c1f33e78dc71a653a4b23f1fd2b97013f035",
+  "compiled_source_bytes": 15079,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T11:37:17.474145+00:00",
+  "finished_utc": "2026-10-24T11:39:01.202332+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 103.728,
+  "peak_child_rss_kib": 4373292,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleProductL2",
+      "artifact_sha256": "6eeb148a0a8bcea9ff5c38d9807b9a4073d374c3d3d34edd49c28d7fde5ced05"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleScalarFrames",
+      "artifact_sha256": "227e4e365ccff6ec58e0f66d673b55c372f6cb7579395943d588fb4f302ee361"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionKernelCoordinates",
+      "artifact_sha256": "649a6dbf8be78db96ef9336f234a00e98d45f84ac5ff64c0fe1449a1799bd5fc"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRActualCompatibleScalarExtension",
+      "artifact_kind": "olean",
+      "sha256": "06e9826bbb8dfe19a04e710c04e4fce82d52265d276463376d72cdceb71e093c",
+      "bytes": 1737960,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      410,
+      409
+    ],
+    [
+      412,
+      411,
+      409
+    ],
+    [
+      416,
+      415,
+      411,
+      409
+    ],
+    [
+      427,
+      415,
+      411,
+      409
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "c6e702fe43af37cad102ff7a1edc7beb13c0498865507c57d47405de93455a05",
+    "full_original_log_bytes": 3403,
+    "full_original_log_lines": 46,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 46,
+        "exact_text": "FaltingsRRActualCompatibleScalarExtension.lean:84:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_coordinate`:\n  [Algebra K ℂ]\n  [Algebra R ℂ]\n  [IsScalarTower R K ℂ]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Algebra K ℂ] [Algebra R ℂ] [IsScalarTower R K ℂ] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nFaltingsRRActualCompatibleScalarExtension.lean:98:1: warning: automatically included section variable(s) unused in theorem `ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_frame`:\n  [Module.Projective R ↥(TwoTermH0 dC)]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Module.Projective R ↥(TwoTermH0 dC)] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nFaltingsRRActualCompatibleScalarExtension.lean:161:68: warning: This simp argument is unused:\n  Prod.mk_zero_zero\n\nHint: Omit it from the simp argument list.\n  simp only [̵T̵e̵n̵s̵o̵r̵P̵r̵o̵d̵u̵c̵t̵.̵t̵m̵u̵l̵_̵z̵e̵r̵o̵,̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵a̵p̵_̵z̵e̵r̵o̵,̵P̵r̵o̵d̵.̵m̵k̵_̵z̵e̵r̵o̵_̵z̵e̵r̵o̵]̵[̲T̲e̲n̲s̲o̲r̲P̲r̲o̲d̲u̲c̲t̲.̲t̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲L̲i̲n̲e̲a̲r̲M̲a̲p̲.̲m̲a̲p̲_̲z̲e̲r̲o̲]̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFaltingsRRActualCompatibleScalarExtension.lean:174:48: warning: This simp argument is unused:\n  TensorProduct.tmul_zero\n\nHint: Omit it from the simp argument list.\n  simp only [LinearMap.comp_apply, LinearMap.inl_apply, LinearEquiv.coe_coe, hp,\n  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲LinearMap.coprod_apply, complexDifferential, LinearMap.baseChange_tmul, differential_apply,\n  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲LinearMap.map_zero, T̵e̵n̵s̵o̵r̵P̵r̵o̵d̵u̵c̵t̵.̵t̵m̵u̵l̵_̵z̵e̵r̵o̵,̵ ̵add_zero]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFaltingsRRActualCompatibleScalarExtension.lean:178:68: warning: This simp argument is unused:\n  Prod.mk_zero_zero\n\nHint: Omit it from the simp argument list.\n  simp only [̵T̵e̵n̵s̵o̵r̵P̵r̵o̵d̵u̵c̵t̵.̵t̵m̵u̵l̵_̵z̵e̵r̵o̵,̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵a̵p̵_̵z̵e̵r̵o̵,̵P̵r̵o̵d̵.̵m̵k̵_̵z̵e̵r̵o̵_̵z̵e̵r̵o̵]̵[̲T̲e̲n̲s̲o̲r̲P̲r̲o̲d̲u̲c̲t̲.̲t̲m̲u̲l̲_̲z̲e̲r̲o̲,̲ ̲L̲i̲n̲e̲a̲r̲M̲a̲p̲.̲m̲a̲p̲_̲z̲e̲r̲o̲]̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFaltingsRRActualCompatibleScalarExtension.lean:191:48: warning: This simp argument is unused:\n  TensorProduct.tmul_zero\n\nHint: Omit it from the simp argument list.\n  simp only [LinearMap.comp_apply, LinearMap.inr_apply, LinearEquiv.coe_coe, hp,\n  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲LinearMap.coprod_apply, complexDifferential, LinearMap.baseChange_tmul, differential_apply,\n  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲LinearMap.map_zero, T̵e̵n̵s̵o̵r̵P̵r̵o̵d̵u̵c̵t̵.̵t̵m̵u̵l̵_̵z̵e̵r̵o̵,̵ ̵zero_add]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [],
+  "named_axiom_target_count": 0,
+  "all_recorded_axioms_standard": true
+}

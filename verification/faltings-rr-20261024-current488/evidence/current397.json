@@ -1,0 +1,944 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 397,
+  "module": "FaltingsRRHorizontalSharedProvidersAudit89",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "3933ac571dfaff00fde04a93c5ab9422310425d975971e9609745894d2baa41e",
+  "original_receipt_bytes": 4484,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current397/FaltingsRRHorizontalSharedProvidersAudit89.lean",
+    "sha256": "13b2119d9aa217558b945ac3b67ef1bbb4c520bd44046219d7455742f24b4986",
+    "bytes": 7224
+  },
+  "compiled_source_sha256": "cdd2bee2fe70171b2fda22dc1c98230929b7257c5a17c75438869257c26d4fe2",
+  "compiled_source_bytes": 7221,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T11:30:45.128461+00:00",
+  "finished_utc": "2026-10-24T11:31:11.525523+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 26.397,
+  "peak_child_rss_kib": 4327632,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointTwoInsertionCore",
+      "artifact_sha256": "73ad6946d2f4da8eaa83566557e5f753f9b20ed4fccff3a84b9723fe5c82b76c"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorFiveTermNaturality",
+      "artifact_sha256": "3f08d0e0f817fa163a1bbd81d959adfeafb550c60c85886569384ab7fa5f8bbb"
+    },
+    {
+      "module": "FaltingsImageInsertionDensity",
+      "artifact_sha256": "4b99875bca4404fa09cad9d882e137f35f376ccc3c322046faa12c0394e77b4a"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleArithmeticRow",
+      "artifact_sha256": "4941f5080154bcd5524878fee759a4ffa2f2a9c4776b82b1a8321d5b9cbafd50"
+    },
+    {
+      "module": "FaltingsOriginalRestrictionCanonicalPointFrames",
+      "artifact_sha256": "78636746ae6d44338fa24b4c6440d90e6c1242f7f1c2cd1b62e198edfa29764f"
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRHorizontalSharedProvidersAudit89",
+      "artifact_kind": "olean",
+      "sha256": "deddefbd72c79c6a38e4b86444ac9efba9cc3021e9ffa5d5cb9369bfc5f37cfb",
+      "bytes": 42352,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "fcfe7cb7e2b9128bd2ea50e018cdef845d82c970fbff674b070a0014a56f56f2",
+    "full_original_log_bytes": 2315635,
+    "full_original_log_lines": 27288,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 683,
+        "end_line_1based": 683,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.exists_connecting_compatible_section: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 896,
+        "end_line_1based": 896,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.connecting_split_apply: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 1045,
+        "end_line_1based": 1045,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.evaluationImageInjection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 1167,
+        "end_line_1based": 1167,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.evaluationImageProjection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 1562,
+        "end_line_1based": 1562,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.evaluationImageRow: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 1666,
+        "end_line_1based": 1666,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.connectingImageInjection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 1803,
+        "end_line_1based": 1803,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.connectingImageProjection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2029,
+        "end_line_1based": 2029,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.connectingImageRow: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2119,
+        "end_line_1based": 2121,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.fiveTermExterior_transitivity_generators: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2211,
+        "end_line_1based": 2211,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.fiveTermExterior_transitivity: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2974,
+        "end_line_1based": 2974,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.evaluationImageSection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 3377,
+        "end_line_1based": 3377,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.connectingImageSection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 4342,
+        "end_line_1based": 4342,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.totalMiddleImageSection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 5345,
+        "end_line_1based": 5345,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.totalMiddleImageSection_split: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 6172,
+        "end_line_1based": 6172,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.middleImage_split_square: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 6503,
+        "end_line_1based": 6503,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.evaluationImage_filtration: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 6730,
+        "end_line_1based": 6730,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.connectingImage_filtration: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 8215,
+        "end_line_1based": 8215,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.topExteriorEvaluation_eq_acyclic: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 11246,
+        "end_line_1based": 11246,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 11385,
+        "end_line_1based": 11385,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.finiteImageInsertion_transitivity: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 11468,
+        "end_line_1based": 11470,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.evaluationImage_finrank_eq_connectingKernel: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 11484,
+        "end_line_1based": 11486,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.cokernelSequence_shortExact: [Classical.choice,\n propext,\n Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 11503,
+        "end_line_1based": 11503,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.filtration: [Classical.choice, propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 11522,
+        "end_line_1based": 11524,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.filtration_shortExact: [Classical.choice,\n propext,\n Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 11655,
+        "end_line_1based": 11657,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.extConnecting_natural: [Classical.choice,\n propext,\n Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 11691,
+        "end_line_1based": 11691,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.cokernelIsoOriginal: [Classical.choice, propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 11784,
+        "end_line_1based": 11786,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.cokernelIsoOriginal_π: [Classical.choice,\n propext,\n Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 11917,
+        "end_line_1based": 11919,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.cokernelIsoOriginal_π_assoc: [Classical.choice,\n propext,\n Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 12024,
+        "end_line_1based": 12026,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.cokernelIsoOriginal_inv_π: [Classical.choice,\n propext,\n Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 12169,
+        "end_line_1based": 12171,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.cokernelIsoOriginal_inv_π_assoc: [Classical.choice,\n propext,\n Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 12376,
+        "end_line_1based": 12378,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.mapped_extConnecting_natural: [Classical.choice,\n propext,\n Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 12467,
+        "end_line_1based": 12467,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.supportedFiltration: [Classical.choice, propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 12566,
+        "end_line_1based": 12568,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.supportedFiltrationIso: [Classical.choice,\n propext,\n Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 12659,
+        "end_line_1based": 12661,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.supportedFiltration_shortExact: [Classical.choice,\n propext,\n Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 12751,
+        "end_line_1based": 12753,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.supportedTotal_shortExact: [Classical.choice,\n propext,\n Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 12861,
+        "end_line_1based": 12863,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.firstOriginalToTotal: [Classical.choice,\n propext,\n Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 12971,
+        "end_line_1based": 12973,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.totalToSecondOriginal: [Classical.choice,\n propext,\n Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 13184,
+        "end_line_1based": 13186,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.supported_first_connecting_square: [Classical.choice,\n propext,\n Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 13464,
+        "end_line_1based": 13466,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.supported_second_connecting_square: [Classical.choice,\n propext,\n Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 15207,
+        "end_line_1based": 15207,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 16694,
+        "end_line_1based": 16694,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport_tmul: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 16786,
+        "end_line_1based": 16786,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.fiveTermExteriorMap_naturality: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 16857,
+        "end_line_1based": 16857,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.map_range_eq_of_square: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 17005,
+        "end_line_1based": 17005,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.rangeEquivOfSquare: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 17216,
+        "end_line_1based": 17216,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.rangeEquivOfSquare_val: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 17346,
+        "end_line_1based": 17346,
+        "exact_text": "ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion_naturality: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 17391,
+        "end_line_1based": 17391,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.imageRowDeterminantScalar: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 18864,
+        "end_line_1based": 18864,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.imageRowDeterminantScalar_smul: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 18909,
+        "end_line_1based": 18909,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.imageRowDeterminantScalar_ne_zero: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 20411,
+        "end_line_1based": 20411,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.imageFiveTermInsertion_basis_mul: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 21922,
+        "end_line_1based": 21922,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.imageFiveTermInsertion_basis: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 23434,
+        "end_line_1based": 23436,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.imageFiveTermInsertion_basis_coordinate: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 24982,
+        "end_line_1based": 24984,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.imageFiveTermInsertion_basis_coordinate_norm: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 25270,
+        "end_line_1based": 25270,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.imageFiveTermInsertionScalar: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 25456,
+        "end_line_1based": 25456,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.imageFiveTermInsertionScalar_ne_zero: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 26967,
+        "end_line_1based": 26969,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.imageFiveTermInsertion_scalar_generator: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 27288,
+        "end_line_1based": 27288,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.imageFiveTermInsertionScalar_eq_basis: [propext, Quot.sound, Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.exists_connecting_compatible_section",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 683,
+      "end_line_1based": 683
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.connecting_split_apply",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 896,
+      "end_line_1based": 896
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.evaluationImageInjection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1045,
+      "end_line_1based": 1045
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.evaluationImageProjection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1167,
+      "end_line_1based": 1167
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.evaluationImageRow",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1562,
+      "end_line_1based": 1562
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.connectingImageInjection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1666,
+      "end_line_1based": 1666
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.connectingImageProjection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1803,
+      "end_line_1based": 1803
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.connectingImageRow",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2029,
+      "end_line_1based": 2029
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.fiveTermExterior_transitivity_generators",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2119,
+      "end_line_1based": 2121
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.fiveTermExterior_transitivity",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2211,
+      "end_line_1based": 2211
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.evaluationImageSection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2974,
+      "end_line_1based": 2974
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.connectingImageSection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 3377,
+      "end_line_1based": 3377
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.totalMiddleImageSection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 4342,
+      "end_line_1based": 4342
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.totalMiddleImageSection_split",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 5345,
+      "end_line_1based": 5345
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.middleImage_split_square",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 6172,
+      "end_line_1based": 6172
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.evaluationImage_filtration",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 6503,
+      "end_line_1based": 6503
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.connectingImage_filtration",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 6730,
+      "end_line_1based": 6730
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.topExteriorEvaluation_eq_acyclic",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 8215,
+      "end_line_1based": 8215
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 11246,
+      "end_line_1based": 11246
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.finiteImageInsertion_transitivity",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 11385,
+      "end_line_1based": 11385
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.evaluationImage_finrank_eq_connectingKernel",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 11468,
+      "end_line_1based": 11470
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.cokernelSequence_shortExact",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 11484,
+      "end_line_1based": 11486
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.filtration",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 11503,
+      "end_line_1based": 11503
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.filtration_shortExact",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 11522,
+      "end_line_1based": 11524
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.extConnecting_natural",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 11655,
+      "end_line_1based": 11657
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.cokernelIsoOriginal",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 11691,
+      "end_line_1based": 11691
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.cokernelIsoOriginal_π",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 11784,
+      "end_line_1based": 11786
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.cokernelIsoOriginal_π_assoc",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 11917,
+      "end_line_1based": 11919
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.cokernelIsoOriginal_inv_π",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 12024,
+      "end_line_1based": 12026
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.cokernelIsoOriginal_inv_π_assoc",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 12169,
+      "end_line_1based": 12171
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.mapped_extConnecting_natural",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 12376,
+      "end_line_1based": 12378
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.supportedFiltration",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 12467,
+      "end_line_1based": 12467
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.supportedFiltrationIso",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 12566,
+      "end_line_1based": 12568
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.supportedFiltration_shortExact",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 12659,
+      "end_line_1based": 12661
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.supportedTotal_shortExact",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 12751,
+      "end_line_1based": 12753
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.firstOriginalToTotal",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 12861,
+      "end_line_1based": 12863
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.totalToSecondOriginal",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 12971,
+      "end_line_1based": 12973
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.supported_first_connecting_square",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 13184,
+      "end_line_1based": 13186
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.OriginalCokernel.supported_second_connecting_square",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 13464,
+      "end_line_1based": 13466
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 15207,
+      "end_line_1based": 15207
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport_tmul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 16694,
+      "end_line_1based": 16694
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.fiveTermExteriorMap_naturality",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 16786,
+      "end_line_1based": 16786
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.map_range_eq_of_square",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 16857,
+      "end_line_1based": 16857
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.rangeEquivOfSquare",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 17005,
+      "end_line_1based": 17005
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.rangeEquivOfSquare_val",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 17216,
+      "end_line_1based": 17216
+    },
+    {
+      "name": "ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion_naturality",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 17346,
+      "end_line_1based": 17346
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.imageRowDeterminantScalar",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 17391,
+      "end_line_1based": 17391
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.imageRowDeterminantScalar_smul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 18864,
+      "end_line_1based": 18864
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.imageRowDeterminantScalar_ne_zero",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 18909,
+      "end_line_1based": 18909
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.imageFiveTermInsertion_basis_mul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 20411,
+      "end_line_1based": 20411
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.imageFiveTermInsertion_basis",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 21922,
+      "end_line_1based": 21922
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.imageFiveTermInsertion_basis_coordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 23434,
+      "end_line_1based": 23436
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.imageFiveTermInsertion_basis_coordinate_norm",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 24982,
+      "end_line_1based": 24984
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.imageFiveTermInsertionScalar",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 25270,
+      "end_line_1based": 25270
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.imageFiveTermInsertionScalar_ne_zero",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 25456,
+      "end_line_1based": 25456
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.imageFiveTermInsertion_scalar_generator",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 26967,
+      "end_line_1based": 26969
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.imageFiveTermInsertionScalar_eq_basis",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 27288,
+      "end_line_1based": 27288
+    }
+  ],
+  "named_axiom_target_count": 57,
+  "all_recorded_axioms_standard": true
+}

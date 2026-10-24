@@ -1,0 +1,144 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 412,
+  "module": "FaltingsRRActualCompatibleProductCohomologyAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "a2416816a3c3da812dc0b243df3a360e6d7d321000e586eac25e6ed533c0976d",
+  "original_receipt_bytes": 2973,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current412/FaltingsRRActualCompatibleProductCohomologyAudit.lean",
+    "sha256": "caa77ba783b364431897a7f5f896e10e515487da708ed1164beb1cc5674cff1c",
+    "bytes": 1333
+  },
+  "compiled_source_sha256": "caa77ba783b364431897a7f5f896e10e515487da708ed1164beb1cc5674cff1c",
+  "compiled_source_bytes": 1333,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T11:40:21.476079+00:00",
+  "finished_utc": "2026-10-24T11:40:26.009350+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 4.533,
+  "peak_child_rss_kib": 3960676,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleProductCohomology",
+      "artifact_sha256": "ced700d08b73e98c2d9acf57e31e8a4934d23277a58c62ef896c796298b3e5f0"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRActualCompatibleProductCohomologyAudit",
+      "artifact_kind": "olean",
+      "sha256": "cf5c8e376de177cb9749bc0d52e29badda262275d18961b819e64f31f429ec4c",
+      "bytes": 40024,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "9cb178675077b68bfa282faf5450a18b40a7d270f3fdcf1109a6eeff9890997e",
+    "full_original_log_bytes": 10832,
+    "full_original_log_lines": 148,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 36,
+        "end_line_1based": 38,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductCochainEquiv: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 76,
+        "end_line_1based": 78,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductH0: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 116,
+        "end_line_1based": 118,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductH1: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 132,
+        "end_line_1based": 134,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_inl: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 146,
+        "end_line_1based": 148,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_snd: [propext,\n Quot.sound,\n Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductCochainEquiv",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 36,
+      "end_line_1based": 38
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductH0",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 76,
+      "end_line_1based": 78
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProductH1",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 116,
+      "end_line_1based": 118
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_inl",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 132,
+      "end_line_1based": 134
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_snd",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 146,
+      "end_line_1based": 148
+    }
+  ],
+  "named_axiom_target_count": 5,
+  "all_recorded_axioms_standard": true
+}

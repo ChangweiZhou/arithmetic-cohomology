@@ -1,0 +1,207 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 482,
+  "module": "FaltingsOriginalProjectionSquare",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "3f792bde2473afe2688b4f6e5af4c05c402df5a071de8528ad05bf0350d8bda2",
+  "original_receipt_bytes": 5335,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current482/FaltingsOriginalProjectionSquare.lean",
+    "sha256": "04b79d7a95867795180d928856c34cf8b40855d203bb22dabbfd317a5040455d",
+    "bytes": 31310
+  },
+  "compiled_source_sha256": "c6ae826ee51e6030123c76a3aca96f22eab7ffe55ef1b00e40459d9a7926c42d",
+  "compiled_source_bytes": 31304,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T13:23:51.318301+00:00",
+  "finished_utc": "2026-10-24T13:25:04.328002+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 73.01,
+  "peak_child_rss_kib": 4439536,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsOriginalDeltaSquareContinuation",
+      "artifact_sha256": "2cb53212c4ca64bd97e44e760ee311a374834749279453d14f5bc462f46948f9"
+    },
+    {
+      "module": "FaltingsOriginalCompleteArithmeticH1Readback",
+      "artifact_sha256": "6cd3c0e9490475e47a0736d13ad3e6600eeaad004b810cd755e30a2e3929a577"
+    },
+    {
+      "module": "FaltingsOriginalCompleteEmbeddingCycleReadback",
+      "artifact_sha256": "312f34ef8dd1c9c66fc846681069c47bdbd4b35f9ed300e387aa587c1551ee5d"
+    },
+    {
+      "module": "FaltingsOriginalReceivingAugmented",
+      "artifact_sha256": "e4302b27d6205948e3ff9f1b8d72e8bdab3e24dc5c9bea18f17cb1fbe6d430b7"
+    },
+    {
+      "module": "FaltingsOriginalReceivingQuotientH0",
+      "artifact_sha256": "50b4f8515b8692068dc02256150118c7837ee774edbfce0a4160150e17e86260"
+    },
+    {
+      "module": "FaltingsOriginalPositiveTensorLifts",
+      "artifact_sha256": "eda5b25c79d99cb96fa727cc88f46cfdff724bce4b18030567ea26d6f5094dd7"
+    },
+    {
+      "module": "FaltingsOriginalConnectingDirectRow",
+      "artifact_sha256": "b4d8fcc7636dc7ac0bc4c3e8006376f549683c080a8f0d32dcf5065116acc4b5"
+    },
+    {
+      "module": "FaltingsDirectSingleApply",
+      "artifact_sha256": "7b8b9bc5a5d7e54ba8d9a9f632d811f9318ffe5f58b5a2b099e3ff7fc0a5bc8b"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelLinearSequencesCore",
+      "artifact_sha256": "feb082253efe24428fab373a130085445ec8e5e234094633ead1b82ba6b4de1f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsOriginalProjectionSquare",
+      "artifact_kind": "olean",
+      "sha256": "bddbd700b2f606ccafef9e1db09c31fee4801acfa33f9ca79c5775581fcd7cb0",
+      "bytes": 1796416,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      484,
+      482
+    ],
+    [
+      488,
+      486,
+      483,
+      482
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "6a7740ecc06b1e079514c056b979c994ce81c9dc6437441d289430c6c25574d7",
+    "full_original_log_bytes": 1688,
+    "full_original_log_lines": 27,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 27,
+        "exact_text": "'_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalToCoch_zero_section' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalH0_section_cycle' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalH0_mappedCycle_of_augmented' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalH0_coefficient_top_cast' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCechH0_original_cycle' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.complexFibreCechH0_original_cycle' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticEmbeddingCechHomologyIso_original_zero_cycle' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticEmbeddingCechHomologyIso_original_zero_cycle_cochain' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalProjection_direct_value' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalToCoch_zero_section",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 1,
+      "end_line_1based": 3
+    },
+    {
+      "name": "_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalH0_section_cycle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 4,
+      "end_line_1based": 6
+    },
+    {
+      "name": "_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalH0_mappedCycle_of_augmented",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 7,
+      "end_line_1based": 9
+    },
+    {
+      "name": "_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.originalH0_coefficient_top_cast",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 10,
+      "end_line_1based": 12
+    },
+    {
+      "name": "_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCechH0_original_cycle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 13,
+      "end_line_1based": 15
+    },
+    {
+      "name": "_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.complexFibreCechH0_original_cycle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 16,
+      "end_line_1based": 18
+    },
+    {
+      "name": "_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticEmbeddingCechHomologyIso_original_zero_cycle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 19,
+      "end_line_1based": 21
+    },
+    {
+      "name": "_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticEmbeddingCechHomologyIso_original_zero_cycle_cochain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 22,
+      "end_line_1based": 24
+    },
+    {
+      "name": "_private.FaltingsOriginalProjectionSquare.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalProjection_direct_value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 25,
+      "end_line_1based": 27
+    }
+  ],
+  "named_axiom_target_count": 9,
+  "all_recorded_axioms_standard": true
+}
