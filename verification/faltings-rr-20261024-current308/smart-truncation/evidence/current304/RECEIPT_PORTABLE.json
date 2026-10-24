@@ -1,0 +1,56 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "365207a61922150c0728b80771ca75ddbe0fc621a3466e168d98dbdec5972851",
+  "original_receipt_bytes": 3257,
+  "run": 304,
+  "module": "RequestProject.DRR.InsertionMaps.SmartTruncationExact",
+  "original_source_sha256": "1654118113b8e5b4078ced85747e8ab10c2c1cb867325fa4e394ae175356abdd",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "purpose_as_recorded": "Unchanged latest completed original smart-truncation exact row, actual ArithmeticRow input; standalone eight-name importing audit required",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T09:00:13.780774+00:00",
+  "finished_utc": "2026-10-24T09:00:18.061824+00:00",
+  "elapsed_seconds": 4.281,
+  "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.TwoTerm",
+      "artifact_sha256": "6761a762df1f6bf470ec5ff9494eaabb8d03de587b021ce1e0ddeab21eb58f79"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.SmartTruncationExact",
+      "artifact_format": "olean.private",
+      "sha256": "2d676b309d071c1f7c66c362d5645fc71ae3b1e02c4cb6b8ac21a1253d98b202",
+      "bytes": 266304
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.SmartTruncationExact",
+      "artifact_format": "olean.server",
+      "sha256": "cdf9bcb6c27d588e9a177f04caefa36da0ed9581ccdcd17fd41ee3cab0e5458f",
+      "bytes": 5912
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.SmartTruncationExact",
+      "artifact_format": "olean",
+      "sha256": "2a1cd6c05908f8e2a68311fbc6e7ece4021c4a30c02bdc1f13ae611de6269bbd",
+      "bytes": 316344
+    }
+  ],
+  "raw_originals_preserved_locally": true,
+  "qualification_note": null
+}
