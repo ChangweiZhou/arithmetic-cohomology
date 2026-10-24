@@ -1,0 +1,59 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "d4373d14c7de2caa76940b489140a79fc3dff47fc1c8251432f8e56d64044a4f",
+  "original_receipt_bytes": 3334,
+  "module": "RequestProject.DRR.ComplexComparison.BaseChange",
+  "original_source_sha256": "ac36837e180e303a7cca727fbf6618c4ce57c5d77dda241f10cc54c00ce88554",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T01:34:04.821730+00:00",
+  "finished_utc": "2026-10-24T01:34:11.052119+00:00",
+  "elapsed_seconds": 6.23,
+  "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.IntegralDeterminantComposition",
+      "artifact_sha256": "6d893a5650361a99ac6ea31494673763b31848aade9fcfffc50a335a81fb3467"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+      "artifact_sha256": "db46c6ddf5e39cafb6c09c224c08bd8ad9734f2d902beb461df8f8298d57aee2"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.DRR.ComplexComparison.BaseChange",
+      "artifact_format": ".olean",
+      "sha256": "d753af6570b9319b40ac772f8d94adc50ed5f1cebb62481d2e47385879965dfe",
+      "bytes": 287424
+    },
+    {
+      "module": "RequestProject.DRR.ComplexComparison.BaseChange",
+      "artifact_format": ".server",
+      "sha256": "0b93fdb8407a6e8fbfdb2de73a0fed06eec047488e7c4b8fd0a23682410de65f",
+      "bytes": 6800
+    },
+    {
+      "module": "RequestProject.DRR.ComplexComparison.BaseChange",
+      "artifact_format": ".private",
+      "sha256": "e8f69d363a4d5e51d574dbfecb962c5569d529672f3a35bcd8b3858e954ac52d",
+      "bytes": 262984
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

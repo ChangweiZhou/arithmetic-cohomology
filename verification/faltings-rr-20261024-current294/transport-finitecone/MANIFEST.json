@@ -1,0 +1,421 @@
+{
+  "scope": "Exact full current integral two-term determinant transport continuation and finite-cone comparison dependency chain, with mandatory audits221 and225.",
+  "limits": [],
+  "cutoff": 294,
+  "runs": [
+    {
+      "run": "current220_integraltransportcontinuation",
+      "number": 220,
+      "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport",
+      "role": "checked_primary",
+      "receipt_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current220_integraltransportcontinuation/receipt.json",
+      "receipt_sha256": "9c6f8b7e8a925217fb3b7243ee3812dde09d13ced27d7634d5cf860044d46452",
+      "source_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current220_integraltransportcontinuation/source/IntegralTwoTermDeterminantTransport.lean",
+      "source_sha256": "dc7ea2b0249632f3dab19c8bfccf1507488afc6debbdb45b2a813bdae37f3502",
+      "source_bytes": 19586,
+      "published_evidence_source_sha256": "dc7ea2b0249632f3dab19c8bfccf1507488afc6debbdb45b2a813bdae37f3502",
+      "original_source_reconstruction_diff": null,
+      "log_index_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current220_integraltransportcontinuation/LOG_EXTRACTS.json",
+      "log_sha256": "b88be5fe68ecf89dc5e38672f98598a32dd44f1a2412b7919f0fd1960c722287",
+      "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+      "environment_sha256": "9098003ac8ac444edca7c57937eafdfe280acdcbc87a59ae3c9edc8cf6830345",
+      "exit_code": 0,
+      "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+      "imports": [
+        {
+          "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransportData",
+          "path_origin_filename": "IntegralTwoTermDeterminantTransportData.olean",
+          "path_private_path_omitted": true,
+          "sha256": "e2c98611590b7b23ce7022fc3a417967b0d58f8c00b82ffacc373c5032e852f1"
+        },
+        {
+          "module": "RequestProject.SerreLambda.IntegralDeterminantLineMaps",
+          "path_origin_filename": "IntegralDeterminantLineMaps.olean",
+          "path_private_path_omitted": true,
+          "sha256": "da9012b00470faeb8e9c9d5a9a621e1c72cefac3e4f9ef800a5bfdb38e6265bc"
+        },
+        {
+          "module": "RequestProject.SerreLambda.IntegralDeterminantAlgebraCore",
+          "path_origin_filename": "IntegralDeterminantAlgebraCore.olean",
+          "path_private_path_omitted": true,
+          "sha256": "6d4c494b787002e2309ee15b875fd57044419b1eaa271a072065281bb525714c"
+        },
+        {
+          "module": "RequestProject.Arith.TwoTermQuasiIsoCore",
+          "path_origin_filename": "TwoTermQuasiIsoCore.olean",
+          "path_private_path_omitted": true,
+          "sha256": "44ee3e02c76a98e8c9f7d2fcf23c22fd684904b85e17d05f5470c05a7abba27a"
+        },
+        {
+          "module": "RequestProject.DRR.TwoTermConeData",
+          "path_origin_filename": "TwoTermConeData.olean",
+          "path_private_path_omitted": true,
+          "sha256": "906f4fb30dc8c9c7caa8d78c06e809ce68cf70d5c13eb38121c2d1cc07682413"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Basis.Fin",
+          "path_origin_filename": "Fin.olean",
+          "path_private_path_omitted": true,
+          "sha256": "cb0a94a717f8f505d57d5dc684f7e14ca0a147165ac34d440f2ab9ae4a01bed9"
+        },
+        {
+          "module": "Mathlib.Algebra.Module.PUnit",
+          "path_origin_filename": "PUnit.olean",
+          "path_private_path_omitted": true,
+          "sha256": "3838e2e4ed25ec646807645e41ed1c25db4c11f07472f3be9858170846e90aa4"
+        }
+      ],
+      "outputs": [
+        {
+          "path_origin_filename": "IntegralTwoTermDeterminantTransport.olean",
+          "path_private_path_omitted": true,
+          "sha256": "64c33a2d52c7d7a649c0e2afdd12b82b927a0b454264946175e571ab9d7cdc0d",
+          "bytes": 744272
+        },
+        {
+          "path_origin_filename": "IntegralTwoTermDeterminantTransport.olean.private",
+          "path_private_path_omitted": true,
+          "sha256": "51a7988bfbe48ea90c772a2bc42fe0cf5673a022f0a3a1dafd0b220178ca5bd2",
+          "bytes": 861888
+        },
+        {
+          "path_origin_filename": "IntegralTwoTermDeterminantTransport.olean.server",
+          "path_private_path_omitted": true,
+          "sha256": "3e62b83d91a6ad829fc02dae9faf9863ddbed4a638692e10fe188ea4f39b21c2",
+          "bytes": 13880
+        }
+      ],
+      "original_receipt_sha256": "b57aa812c37f4218facfef7e8e4bf7e396775801086ad784446cde57fee4c0b9",
+      "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL",
+      "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+      "environment_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+    },
+    {
+      "run": "current221_faltingsrrcurrenttransportcontinuationaudit",
+      "number": 221,
+      "module": "FaltingsRRCurrentTransportContinuationAudit",
+      "role": "mandatory_fatal_audit",
+      "receipt_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current221_faltingsrrcurrenttransportcontinuationaudit/receipt.json",
+      "receipt_sha256": "9e13c60490ab169573d76850bede0c347c29abdec95f3ca1062e49ff6d242cc0",
+      "source_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current221_faltingsrrcurrenttransportcontinuationaudit/source/FaltingsRRCurrentTransportContinuationAudit.lean",
+      "source_sha256": "4fd4803b5caa6997b17c477d95b0bd735a41a34bacd53bc9b81a2ee110c0a8bd",
+      "source_bytes": 2826,
+      "published_evidence_source_sha256": "4fd4803b5caa6997b17c477d95b0bd735a41a34bacd53bc9b81a2ee110c0a8bd",
+      "original_source_reconstruction_diff": null,
+      "log_index_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current221_faltingsrrcurrenttransportcontinuationaudit/LOG_EXTRACTS.json",
+      "log_sha256": "6e99d89c23d2379fef3966c0cb0e10b8260df5c391a0d32e8194d567f913d335",
+      "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+      "environment_sha256": "9098003ac8ac444edca7c57937eafdfe280acdcbc87a59ae3c9edc8cf6830345",
+      "exit_code": 0,
+      "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+      "imports": [
+        {
+          "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport",
+          "path_origin_filename": "IntegralTwoTermDeterminantTransport.olean",
+          "path_private_path_omitted": true,
+          "sha256": "64c33a2d52c7d7a649c0e2afdd12b82b927a0b454264946175e571ab9d7cdc0d"
+        },
+        {
+          "module": "Lean",
+          "path_origin_filename": "Lean.olean",
+          "path_private_path_omitted": true,
+          "sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+        }
+      ],
+      "outputs": [
+        {
+          "path_origin_filename": "FaltingsRRCurrentTransportContinuationAudit.olean",
+          "path_private_path_omitted": true,
+          "sha256": "1e2ce23ee5cab2673f330bd6cf0b776af2bae6b238a889519ba39cf73f19c457",
+          "bytes": 39056
+        }
+      ],
+      "original_receipt_sha256": "7d4e5a70f8bb5e56fbafb921074f87a1a7e343b5dd63e19fd397f507f782e923",
+      "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL",
+      "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+      "environment_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+    },
+    {
+      "run": "current222_requestproject_serrelambda_integraldeterminantcomposition",
+      "number": 222,
+      "module": "RequestProject.SerreLambda.IntegralDeterminantComposition",
+      "role": "checked_primary",
+      "receipt_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current222_requestproject_serrelambda_integraldeterminantcomposition/receipt.json",
+      "receipt_sha256": "f34f9a324383c973958c9c5768c3df586b21a55c5a08075e5ce39a2f14c3b3d7",
+      "source_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current222_requestproject_serrelambda_integraldeterminantcomposition/source/IntegralDeterminantComposition.lean",
+      "source_sha256": "aea9eaebb1775749502275a97054b2f6dbecf6595c52842cd4f132437c94b8cb",
+      "source_bytes": 29293,
+      "published_evidence_source_sha256": "aea9eaebb1775749502275a97054b2f6dbecf6595c52842cd4f132437c94b8cb",
+      "original_source_reconstruction_diff": null,
+      "log_index_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current222_requestproject_serrelambda_integraldeterminantcomposition/LOG_EXTRACTS.json",
+      "log_sha256": "b25951ab4c5870da365a3df0a755009d2b891313d4d5035cb2941013fd66377b",
+      "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+      "environment_sha256": "9098003ac8ac444edca7c57937eafdfe280acdcbc87a59ae3c9edc8cf6830345",
+      "exit_code": 0,
+      "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+      "imports": [
+        {
+          "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport",
+          "path_origin_filename": "IntegralTwoTermDeterminantTransport.olean",
+          "path_private_path_omitted": true,
+          "sha256": "64c33a2d52c7d7a649c0e2afdd12b82b927a0b454264946175e571ab9d7cdc0d"
+        },
+        {
+          "module": "RequestProject.SerreLambda.IntegralDeterminantCoordinatesCore",
+          "path_origin_filename": "IntegralDeterminantCoordinatesCore.olean",
+          "path_private_path_omitted": true,
+          "sha256": "0dba1124d899ab0232a1c00063929d35a943822df071d441ed841752b0cc43e7"
+        },
+        {
+          "module": "Mathlib.GroupTheory.Perm.Fin",
+          "path_origin_filename": "Fin.olean",
+          "path_private_path_omitted": true,
+          "sha256": "4c6a12852cf25e9f00df87c65092f629db7f9b4de4f62ca00804a84e30115a93"
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Fin",
+          "path_origin_filename": "Fin.olean",
+          "path_private_path_omitted": true,
+          "sha256": "fac59e7107df82ea641b44c1529654b14329b8eefe515ea973fd5fbcbb3b3dda"
+        }
+      ],
+      "outputs": [
+        {
+          "path_origin_filename": "IntegralDeterminantComposition.olean",
+          "path_private_path_omitted": true,
+          "sha256": "6d893a5650361a99ac6ea31494673763b31848aade9fcfffc50a335a81fb3467",
+          "bytes": 745848
+        },
+        {
+          "path_origin_filename": "IntegralDeterminantComposition.olean.server",
+          "path_private_path_omitted": true,
+          "sha256": "6675b837e9e50f2542961d980f4d7a97e997c3162967b83021ffa2d5799e17cc",
+          "bytes": 12960
+        },
+        {
+          "path_origin_filename": "IntegralDeterminantComposition.olean.private",
+          "path_private_path_omitted": true,
+          "sha256": "e9e678ffba077e8ea634b0a2b2589ae1f2f5cd771a8cd0c2b613d5fb30a2bd8a",
+          "bytes": 1690024
+        }
+      ],
+      "original_receipt_sha256": "c41a231f04961b03f82ace74fb346e6d97d54f11cf91b5868015aaf98e8fe3aa",
+      "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL",
+      "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+      "environment_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+    },
+    {
+      "run": "current223_requestproject_drr_complexcomparison_basechange",
+      "number": 223,
+      "module": "RequestProject.DRR.ComplexComparison.BaseChange",
+      "role": "checked_primary",
+      "receipt_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current223_requestproject_drr_complexcomparison_basechange/receipt.json",
+      "receipt_sha256": "f2153a7e105cbb2c47132e01e09e7d4a5031ee9471da8203a76b03ce27dd2c27",
+      "source_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current223_requestproject_drr_complexcomparison_basechange/source/BaseChange.lean",
+      "source_sha256": "ac36837e180e303a7cca727fbf6618c4ce57c5d77dda241f10cc54c00ce88554",
+      "source_bytes": 7269,
+      "published_evidence_source_sha256": "ac36837e180e303a7cca727fbf6618c4ce57c5d77dda241f10cc54c00ce88554",
+      "original_source_reconstruction_diff": null,
+      "log_index_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current223_requestproject_drr_complexcomparison_basechange/LOG_EXTRACTS.json",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+      "environment_sha256": "9098003ac8ac444edca7c57937eafdfe280acdcbc87a59ae3c9edc8cf6830345",
+      "exit_code": 0,
+      "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+      "imports": [
+        {
+          "module": "RequestProject.SerreLambda.IntegralDeterminantComposition",
+          "path_origin_filename": "IntegralDeterminantComposition.olean",
+          "path_private_path_omitted": true,
+          "sha256": "6d893a5650361a99ac6ea31494673763b31848aade9fcfffc50a335a81fb3467"
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+          "path_origin_filename": "Lemmas.olean",
+          "path_private_path_omitted": true,
+          "sha256": "db46c6ddf5e39cafb6c09c224c08bd8ad9734f2d902beb461df8f8298d57aee2"
+        }
+      ],
+      "outputs": [
+        {
+          "path_origin_filename": "BaseChange.olean",
+          "path_private_path_omitted": true,
+          "sha256": "d753af6570b9319b40ac772f8d94adc50ed5f1cebb62481d2e47385879965dfe",
+          "bytes": 287424
+        },
+        {
+          "path_origin_filename": "BaseChange.olean.server",
+          "path_private_path_omitted": true,
+          "sha256": "0b93fdb8407a6e8fbfdb2de73a0fed06eec047488e7c4b8fd0a23682410de65f",
+          "bytes": 6800
+        },
+        {
+          "path_origin_filename": "BaseChange.olean.private",
+          "path_private_path_omitted": true,
+          "sha256": "e8f69d363a4d5e51d574dbfecb962c5569d529672f3a35bcd8b3858e954ac52d",
+          "bytes": 262984
+        }
+      ],
+      "original_receipt_sha256": "d4373d14c7de2caa76940b489140a79fc3dff47fc1c8251432f8e56d64044a4f",
+      "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL",
+      "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+      "environment_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+    },
+    {
+      "run": "current224_requestproject_drr_complexcomparison_finitecone",
+      "number": 224,
+      "module": "RequestProject.DRR.ComplexComparison.FiniteCone",
+      "role": "checked_primary",
+      "receipt_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current224_requestproject_drr_complexcomparison_finitecone/receipt.json",
+      "receipt_sha256": "2e5ec6b4f52bc879ee0695ddbad3680dd37be62bba2774f46b01d285fffb5867",
+      "source_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current224_requestproject_drr_complexcomparison_finitecone/source/FiniteCone.lean",
+      "source_sha256": "8ca68a2e17dc734906a3feb73c3a7503516a99814fbbdf0a6d5146d547e75ff9",
+      "source_bytes": 7189,
+      "published_evidence_source_sha256": "8ca68a2e17dc734906a3feb73c3a7503516a99814fbbdf0a6d5146d547e75ff9",
+      "original_source_reconstruction_diff": null,
+      "log_index_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current224_requestproject_drr_complexcomparison_finitecone/LOG_EXTRACTS.json",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+      "environment_sha256": "9098003ac8ac444edca7c57937eafdfe280acdcbc87a59ae3c9edc8cf6830345",
+      "exit_code": 0,
+      "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+      "imports": [
+        {
+          "module": "RequestProject.DRR.ComplexComparison.BaseChange",
+          "path_origin_filename": "BaseChange.olean",
+          "path_private_path_omitted": true,
+          "sha256": "d753af6570b9319b40ac772f8d94adc50ed5f1cebb62481d2e47385879965dfe"
+        }
+      ],
+      "outputs": [
+        {
+          "path_origin_filename": "FiniteCone.olean.server",
+          "path_private_path_omitted": true,
+          "sha256": "dab4b4aaf80727334823bfcbc33fc7775cb1bd0fd138e7ccaa0c38631c707657",
+          "bytes": 6576
+        },
+        {
+          "path_origin_filename": "FiniteCone.olean",
+          "path_private_path_omitted": true,
+          "sha256": "dc9c3199f3427d4d28e0603a15023787daa334b131ec0a16f818663e5b04abf1",
+          "bytes": 280832
+        },
+        {
+          "path_origin_filename": "FiniteCone.olean.private",
+          "path_private_path_omitted": true,
+          "sha256": "077ca5efbf66c2c5af086370104910bdc8729b6467b7116867e9e9156adc7604",
+          "bytes": 281728
+        }
+      ],
+      "original_receipt_sha256": "393bc7962ec7007e1cb4e41299081da4b9d2733a92a6821d5e768e0c63b2dbc3",
+      "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL",
+      "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+      "environment_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+    },
+    {
+      "run": "current225_faltingsrrcurrentfiniteconecomparisonaudit",
+      "number": 225,
+      "module": "FaltingsRRCurrentFiniteConeComparisonAudit",
+      "role": "mandatory_fatal_audit",
+      "receipt_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current225_faltingsrrcurrentfiniteconecomparisonaudit/receipt.json",
+      "receipt_sha256": "cdc2a8adc92d9d14294bf37218cc1c9cdfa5affb3428c1b127ca4bdf8800b9d2",
+      "source_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current225_faltingsrrcurrentfiniteconecomparisonaudit/source/FaltingsRRCurrentFiniteConeComparisonAudit.lean",
+      "source_sha256": "13560be0f517d143fb027fd374a310477de2ef47490316534df45448faf66af3",
+      "source_bytes": 1126,
+      "published_evidence_source_sha256": "13560be0f517d143fb027fd374a310477de2ef47490316534df45448faf66af3",
+      "original_source_reconstruction_diff": null,
+      "log_index_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current225_faltingsrrcurrentfiniteconecomparisonaudit/LOG_EXTRACTS.json",
+      "log_sha256": "82713cd64a5036261b708b822a4e8e0793400f6fe826f2298140851cf5398d71",
+      "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+      "environment_sha256": "9098003ac8ac444edca7c57937eafdfe280acdcbc87a59ae3c9edc8cf6830345",
+      "exit_code": 0,
+      "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+      "imports": [
+        {
+          "module": "RequestProject.DRR.ComplexComparison.FiniteCone",
+          "path_origin_filename": "FiniteCone.olean",
+          "path_private_path_omitted": true,
+          "sha256": "dc9c3199f3427d4d28e0603a15023787daa334b131ec0a16f818663e5b04abf1"
+        },
+        {
+          "module": "Lean",
+          "path_origin_filename": "Lean.olean",
+          "path_private_path_omitted": true,
+          "sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+        }
+      ],
+      "outputs": [
+        {
+          "path_origin_filename": "FaltingsRRCurrentFiniteConeComparisonAudit.olean",
+          "path_private_path_omitted": true,
+          "sha256": "0e5eedac0f8d5189770e008f580376c10deffa2639b9778110e56a23482a8e56",
+          "bytes": 39112
+        }
+      ],
+      "original_receipt_sha256": "e29eaf2b5747dfe2b9f3efa17922c2f685da929e1e781b0417fb215dc8d74af8",
+      "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL",
+      "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+      "environment_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+    }
+  ],
+  "primaries": [
+    {
+      "number": 220,
+      "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport",
+      "check_path": "verification/faltings-rr-20261024-current294/transport-finitecone/source/dc7ea2b0249632f3dab19c8bfccf1507488afc6debbdb45b2a813bdae37f3502/CHECK.json",
+      "source_path": "verification/faltings-rr-20261024-current294/transport-finitecone/source/dc7ea2b0249632f3dab19c8bfccf1507488afc6debbdb45b2a813bdae37f3502/IntegralTwoTermDeterminantTransport.lean",
+      "source_sha256": "dc7ea2b0249632f3dab19c8bfccf1507488afc6debbdb45b2a813bdae37f3502",
+      "compiled_original_source_sha256": "dc7ea2b0249632f3dab19c8bfccf1507488afc6debbdb45b2a813bdae37f3502",
+      "comment_cleanup_applied": false
+    },
+    {
+      "number": 222,
+      "module": "RequestProject.SerreLambda.IntegralDeterminantComposition",
+      "check_path": "verification/faltings-rr-20261024-current294/transport-finitecone/source/aea9eaebb1775749502275a97054b2f6dbecf6595c52842cd4f132437c94b8cb/CHECK.json",
+      "source_path": "verification/faltings-rr-20261024-current294/transport-finitecone/source/aea9eaebb1775749502275a97054b2f6dbecf6595c52842cd4f132437c94b8cb/IntegralDeterminantComposition.lean",
+      "source_sha256": "aea9eaebb1775749502275a97054b2f6dbecf6595c52842cd4f132437c94b8cb",
+      "compiled_original_source_sha256": "aea9eaebb1775749502275a97054b2f6dbecf6595c52842cd4f132437c94b8cb",
+      "comment_cleanup_applied": false
+    },
+    {
+      "number": 223,
+      "module": "RequestProject.DRR.ComplexComparison.BaseChange",
+      "check_path": "verification/faltings-rr-20261024-current294/transport-finitecone/source/ac36837e180e303a7cca727fbf6618c4ce57c5d77dda241f10cc54c00ce88554/CHECK.json",
+      "source_path": "verification/faltings-rr-20261024-current294/transport-finitecone/source/ac36837e180e303a7cca727fbf6618c4ce57c5d77dda241f10cc54c00ce88554/BaseChange.lean",
+      "source_sha256": "ac36837e180e303a7cca727fbf6618c4ce57c5d77dda241f10cc54c00ce88554",
+      "compiled_original_source_sha256": "ac36837e180e303a7cca727fbf6618c4ce57c5d77dda241f10cc54c00ce88554",
+      "comment_cleanup_applied": false
+    },
+    {
+      "number": 224,
+      "module": "RequestProject.DRR.ComplexComparison.FiniteCone",
+      "check_path": "verification/faltings-rr-20261024-current294/transport-finitecone/source/8ca68a2e17dc734906a3feb73c3a7503516a99814fbbdf0a6d5146d547e75ff9/CHECK.json",
+      "source_path": "verification/faltings-rr-20261024-current294/transport-finitecone/source/8ca68a2e17dc734906a3feb73c3a7503516a99814fbbdf0a6d5146d547e75ff9/FiniteCone.lean",
+      "source_sha256": "8ca68a2e17dc734906a3feb73c3a7503516a99814fbbdf0a6d5146d547e75ff9",
+      "compiled_original_source_sha256": "8ca68a2e17dc734906a3feb73c3a7503516a99814fbbdf0a6d5146d547e75ff9",
+      "comment_cleanup_applied": false
+    }
+  ],
+  "audits": [
+    {
+      "run": "current221_faltingsrrcurrenttransportcontinuationaudit",
+      "path": "verification/faltings-rr-20261024-current294/transport-finitecone/audits/current221-NAMED_AXIOM_AUDIT.json",
+      "named_result_count": 34
+    },
+    {
+      "run": "current225_faltingsrrcurrentfiniteconecomparisonaudit",
+      "path": "verification/faltings-rr-20261024-current294/transport-finitecone/audits/current225-NAMED_AXIOM_AUDIT.json",
+      "named_result_count": 4
+    }
+  ],
+  "scope_rule": "Every source is accepted only at its exact recorded snapshot. An audited prefix, selected declaration or compatibility facade does not certify omitted portions of a historical owner. Different historical owner branches are not asserted to form one compiled union.",
+  "joint_from_source_whole_project_build": false,
+  "historical_BaseChange14_source_unavailable_exception_preserved": true,
+  "full_RR_accepted": false,
+  "full_horizontal_insertion_accepted": false,
+  "vertical_chi_successor_accepted": false,
+  "all_compiled_artifacts_excluded": true,
+  "public_receipts_and_environments_are_portable_summaries": true,
+  "raw_original_hashes_retained": true,
+  "private_absolute_paths_omitted": true
+}

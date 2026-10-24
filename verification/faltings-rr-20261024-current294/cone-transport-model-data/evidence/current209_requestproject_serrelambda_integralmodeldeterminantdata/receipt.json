@@ -1,0 +1,63 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "253c589b737483fe182eccdb80fa7efa37fb503ce716e1909f20b763852d40ec",
+  "original_receipt_bytes": 3720,
+  "module": "RequestProject.SerreLambda.IntegralModelDeterminantData",
+  "original_source_sha256": "14c7139aca62424d67f3fd82ec1f4d4d7598dee22ef1095215abcc0a3d661f57",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T00:52:42.605523+00:00",
+  "finished_utc": "2026-10-24T00:52:44.412497+00:00",
+  "elapsed_seconds": 1.807,
+  "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransportData",
+      "artifact_sha256": "e2c98611590b7b23ce7022fc3a417967b0d58f8c00b82ffacc373c5032e852f1"
+    },
+    {
+      "module": "RequestProject.BaseLinear.ProjectiveModel",
+      "artifact_sha256": "b8efec35baae3677637a62c6a89d6e3cc75ab8d43901600981283fc3766e940d"
+    },
+    {
+      "module": "RequestProject.BaseLinear.ProjectiveModelComparison",
+      "artifact_sha256": "5f07e72da4eb97cbff6182557f0d9a27e3b7ea1fb52093e097d06d29707f7d13"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.SerreLambda.IntegralModelDeterminantData",
+      "artifact_format": ".olean",
+      "sha256": "b99044067986759f82a852eff94a7fe6c0a281037e74bd18c015ff88d6dadace",
+      "bytes": 76000
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralModelDeterminantData",
+      "artifact_format": ".private",
+      "sha256": "66f727f04afb18a4043baa1bdf124f62412af2b6b869ca59d9815497a63fe1fd",
+      "bytes": 2728
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralModelDeterminantData",
+      "artifact_format": ".server",
+      "sha256": "7d3df8425ea48c5cce42b30097bfff4ae4d7f14198d42c26cddfe5b41c954a14",
+      "bytes": 3424
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

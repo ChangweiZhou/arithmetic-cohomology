@@ -1,0 +1,63 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "3017d414b756ce9eac5903952704c9d74a40b5708eda6906e68bcecff4375903",
+  "original_receipt_bytes": 3516,
+  "module": "RequestProject.Projective.QcohAffineVanishing",
+  "original_source_sha256": "e520d71c778edfa0975918227c8dda13bec0a92fce4721ab99e248fc52f29ef3",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T00:15:45.952256+00:00",
+  "finished_utc": "2026-10-24T00:15:48.587228+00:00",
+  "elapsed_seconds": 2.635,
+  "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.SheafCohomology.SchemeCech",
+      "artifact_sha256": "b374a43b34f6b9a8dc0166a7b45034c9f9f0bd8f3bb52ed4a54dc31854238100"
+    },
+    {
+      "module": "RequestProject.Curves.FiniteAffineCover",
+      "artifact_sha256": "eebf8a60fffd66593be81b4d3bf694a17f4b713810d258bc31ee4ba1bab839ef"
+    },
+    {
+      "module": "RequestProject.Projective.QcohAffineH1",
+      "artifact_sha256": "38d66cfcae096987b85381b2dd6fae890540b274042f33632379e0d5e92e5bbb"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.Projective.QcohAffineVanishing",
+      "artifact_format": ".olean",
+      "sha256": "8f43f8394bde4efde2c57ae550c9cf7bbb60c13b117ca36003369a064f14a373",
+      "bytes": 41928
+    },
+    {
+      "module": "RequestProject.Projective.QcohAffineVanishing",
+      "artifact_format": ".private",
+      "sha256": "bbc2037ca4d4761b045a976f839a9ad238334b750cf7e9295729e4a4435cc7ab",
+      "bytes": 204112
+    },
+    {
+      "module": "RequestProject.Projective.QcohAffineVanishing",
+      "artifact_format": ".server",
+      "sha256": "4866230fef60930972d69337bc4ec11705f6c87828f7913d2c44d1b06d688ea0",
+      "bytes": 4224
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

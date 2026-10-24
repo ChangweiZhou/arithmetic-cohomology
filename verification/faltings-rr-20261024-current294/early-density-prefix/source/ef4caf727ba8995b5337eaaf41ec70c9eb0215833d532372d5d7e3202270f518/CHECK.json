@@ -1,0 +1,59 @@
+{
+  "module": "RequestProject.Faltings.OriginalPointNormHaarDiscrete",
+  "run": "current063_originalpointnormhaardiscrete",
+  "status": "ORDINARY_KERNEL_CHECKED_EXACT_RECEIPT_SOURCE",
+  "source_scope": "Discrete-lattice continuation of the exact coordinate prefix only; no arithmetic RR endpoint closure.",
+  "compiled_original_source_sha256": "ef4caf727ba8995b5337eaaf41ec70c9eb0215833d532372d5d7e3202270f518",
+  "comment_clean_source_evidence_path": "verification/faltings-rr-20261024-current294/early-density-prefix/evidence/current063_originalpointnormhaardiscrete/source/OriginalPointNormHaarDiscrete.lean",
+  "original_source_reconstruction_diff": "verification/faltings-rr-20261024-current294/early-density-prefix/evidence/current063_originalpointnormhaardiscrete/ORIGINAL_SOURCE_RECONSTRUCTION.diff",
+  "published_source_sha256": "ae59d09305fe7b39d4ee84a86afbe39136f47f4b312d759c91d5a7561d3cdaa1",
+  "published_source_path": "verification/faltings-rr-20261024-current294/early-density-prefix/source/ef4caf727ba8995b5337eaaf41ec70c9eb0215833d532372d5d7e3202270f518/OriginalPointNormHaarDiscrete.lean",
+  "receipt_path": "verification/faltings-rr-20261024-current294/early-density-prefix/evidence/current063_originalpointnormhaardiscrete/receipt.json",
+  "receipt_sha256": "12bf1cfa19572ca41174873470cc4d0d455a32eff5f745f94ee8073588665c74",
+  "log_index_path": "verification/faltings-rr-20261024-current294/early-density-prefix/evidence/current063_originalpointnormhaardiscrete/LOG_EXTRACTS.json",
+  "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+  "artifact_sha256_not_included": "c7515f60e8777060dc09932c25f22c8409974505eb22bdb75b0a6050284ae464",
+  "required_group_audits": [
+    "current065_densityaudit"
+  ],
+  "exact_importing_audit_linkages": [
+    {
+      "audit_run": "current065_densityaudit",
+      "named_result_count": 5,
+      "audit_summary_path": "verification/faltings-rr-20261024-current294/early-density-prefix/audits/current065-NAMED_AXIOM_AUDIT.json",
+      "exact_artifact_dependency_path": [
+        {
+          "consumer_run": "current065",
+          "module": "RequestProject.Faltings.OriginalPointNormHaarDensityContinuation",
+          "artifact_sha256": "6ee44a65554f656879ea4746bb6ae7309816610c718ffc4e47ca8258fad90f8c"
+        },
+        {
+          "consumer_run": "current064",
+          "module": "RequestProject.Faltings.OriginalPointNormHaarDiscrete",
+          "artifact_sha256": "c7515f60e8777060dc09932c25f22c8409974505eb22bdb75b0a6050284ae464"
+        }
+      ],
+      "scope": "This proves the importing audit used this artifact, not that every declaration in this module was individually named by the audit."
+    }
+  ],
+  "no_whole_owner_or_project_acceptance_inferred": true,
+  "comment_only_cleanup": {
+    "changed": true,
+    "removed_exact_status_strings": [
+      "SOURCE-ONLY."
+    ],
+    "comment_erased_byte_stream_identical": true,
+    "comment_erased_sha256": "a45fe69892c26ec805d90a45e7f4d4cabd69768d424c853b0a5554e3bce07068",
+    "proof_tokens_changed": false,
+    "diff_path": "verification/faltings-rr-20261024-current294/early-density-prefix/source/ef4caf727ba8995b5337eaaf41ec70c9eb0215833d532372d5d7e3202270f518/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "cleaned_bytes_recompiled": false,
+    "published_source_is_exact_compiled_bytes": false
+  },
+  "source_classification": "checked_bounded_scope_source",
+  "source_role_scope_limitations": [
+    "Discrete-lattice continuation of the exact coordinate prefix only; no arithmetic RR endpoint closure."
+  ],
+  "full_historical_owner_acceptance": false,
+  "original_receipt_sha256": "19ba0cfb3ca66ad7b7f0b52f12f019dd26a7162d250cf593f5fafeec2ce16de4",
+  "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+}

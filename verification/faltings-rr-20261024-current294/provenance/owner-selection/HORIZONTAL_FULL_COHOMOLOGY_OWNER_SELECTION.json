@@ -1,0 +1,145 @@
+{
+  "representation": "PORTABLE_OWNER_SELECTION_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_selection_manifest_sha256": "d8073057c7b86c0d3c6773f6b1586e6b76031de6678808c33b3867bae25ba085",
+  "original_selection_manifest_bytes": 7996,
+  "data": {
+    "scope": "Measured190 duplicate full Cech cohomology ownership; reuse identical existing original owner throughout immediate finite-model union.",
+    "files": [
+      {
+        "module": "RequestProject.SerreLambda.FullCechAtlasComparison",
+        "source_origin_filename": "FullCechAtlasComparison.lean",
+        "source_private_path_omitted": true,
+        "sha256": "7deb3f1ae7f28fe4d091b7a5c1d71616e8b4b6c97c64ae67ed865c39bd89a9c4",
+        "role": "Actual consumer: remove only redundant conflicting import",
+        "original_source_origin_filename": "FullCechAtlasComparison.lean",
+        "original_source_private_path_omitted": true,
+        "original_sha256": "9f1407aaf28a740184ed79a763939f383f771baae807f7705d314fbefdce3efb",
+        "delta": "Remove FullCechCohomology; use identical existing compatibility owner already imported through ArithmeticCurve"
+      },
+      {
+        "module": "RequestProject.SerreLambda.FullCechTruncationCohomologyCompatible",
+        "source_origin_filename": "FullCechTruncationCohomologyCompatible.lean",
+        "source_private_path_omitted": true,
+        "sha256": "3c54940f28fd290de35a14d23e361a9ca4b8599c86fd5d46d79cffeb9c8f1ebc",
+        "role": "Unique import-only continuation",
+        "original_source_origin_filename": "FullCechTruncation.lean",
+        "original_source_private_path_omitted": true,
+        "original_sha256": "abcbc7e8c621eeb2149363c8bf1080a35185a56b2415c29b2327f1f8929e0726",
+        "delta": "RequestProject.SerreLambda.FullCechCohomology -> FaltingsRRFullCechCohomologyCompatibility"
+      },
+      {
+        "module": "RequestProject.SerreLambda.TwoTermCochainMapsCohomologyCompatible",
+        "source_origin_filename": "TwoTermCochainMapsCohomologyCompatible.lean",
+        "source_private_path_omitted": true,
+        "sha256": "73e120e8c71286d4734142296eebe3dd5b2efaa48387617c109b7232e9c52fa7",
+        "role": "Unique import-only continuation",
+        "original_source_origin_filename": "TwoTermCochainMaps.lean",
+        "original_source_private_path_omitted": true,
+        "original_sha256": "7600daa40d371918229b432c4cf995e26470b998d9d01af9d55a13b87934615e",
+        "delta": "RequestProject.SerreLambda.FullCechTruncation -> RequestProject.SerreLambda.FullCechTruncationCohomologyCompatible"
+      },
+      {
+        "module": "RequestProject.SerreLambda.CommonCechFiniteModel",
+        "source_origin_filename": "CommonCechFiniteModel.lean",
+        "source_private_path_omitted": true,
+        "sha256": "bde8236c498aae348a799528e24fecfeeacd458eece544f922cd7b84d0075e42",
+        "role": "Pending actual consumer: one-import-only successor",
+        "original_source_origin_filename": "CommonCechFiniteModel.lean",
+        "original_source_private_path_omitted": true,
+        "original_sha256": "59805b446306625169a104ec88387f13d8482bb9c2d0003ddd1177d675a2a342",
+        "delta": "RequestProject.SerreLambda.TwoTermCochainMaps -> RequestProject.SerreLambda.TwoTermCochainMapsCohomologyCompatible"
+      },
+      {
+        "module": "FaltingsRRCurrentFullAtlasOwnerAudit",
+        "source_origin_filename": "FaltingsRRCurrentFullAtlasOwnerAudit.lean",
+        "source_private_path_omitted": true,
+        "sha256": "19d1a926ce0dfdd1e371a45cdde6d40a48edcce9558bef9c964568b8a93ac4c5",
+        "role": "Mandatory full-type/fatal standard-only audit",
+        "audited_names": [
+          "ArithCoh.SerreLambda.atlasCech_cover",
+          "ArithCoh.SerreLambda.atlasCech_acyclic",
+          "ArithCoh.SerreLambda.fullAtlasPositiveHomologyEquiv",
+          "ArithCoh.SerreLambda.fullAtlasZeroHomologyEquiv",
+          "ArithCoh.SerreLambda.fullAtlasHomologyEquiv",
+          "ArithCoh.SerreLambda.fullArithmeticCechHomology_finite"
+        ],
+        "extra_union_imports": []
+      },
+      {
+        "module": "FaltingsRRCurrentTruncationCohomologyCompatibleAudit",
+        "source_origin_filename": "FaltingsRRCurrentTruncationCohomologyCompatibleAudit.lean",
+        "source_private_path_omitted": true,
+        "sha256": "2df3e0f7e8c70e623c8bfc03852444ea692d74079ea328fc9a71c65f1ced73b7",
+        "role": "Mandatory full-type/fatal standard-only audit",
+        "audited_names": [
+          "ArithCoh.SerreLambda.twoTermCochainX",
+          "ArithCoh.SerreLambda.twoTermCochainD",
+          "ArithCoh.SerreLambda.twoTermCochain",
+          "ArithCoh.SerreLambda.twoTermCochain_d_zero",
+          "ArithCoh.SerreLambda.twoTermCochain_d_succ",
+          "ArithCoh.SerreLambda.fullCechTruncationComplex",
+          "ArithCoh.SerreLambda.fullCechTruncationInclusion",
+          "ArithCoh.SerreLambda.fullCechTruncationInclusion_f_zero",
+          "ArithCoh.SerreLambda.fullCechTruncationInclusion_f_one",
+          "ArithCoh.SerreLambda.fullCechTruncationInclusion_f_ge_two",
+          "ArithCoh.SerreLambda.fullCechTruncationInclusion_quasiIsoAt_zero",
+          "ArithCoh.SerreLambda.fullCechTruncationH1Data",
+          "ArithCoh.SerreLambda.fullCechTruncationShortMap",
+          "ArithCoh.SerreLambda.fullCechTruncationH1MapData",
+          "ArithCoh.SerreLambda.fullCechTruncationInclusion_quasiIsoAt_one",
+          "ArithCoh.SerreLambda.fullCechTruncationComplex_exactAt",
+          "ArithCoh.SerreLambda.fullCechTruncationInclusion_quasiIso"
+        ],
+        "extra_union_imports": []
+      },
+      {
+        "module": "FaltingsRRCurrentCochainMapsCohomologyUnionAudit",
+        "source_origin_filename": "FaltingsRRCurrentCochainMapsCohomologyUnionAudit.lean",
+        "source_private_path_omitted": true,
+        "sha256": "9d032c50678dd057dadc107f5891f01431081e5ccced4d88f991b9791a03fbd5",
+        "role": "Mandatory full-type/fatal standard-only audit; checks actual immediate finite-model import union",
+        "audited_names": [
+          "ArithCoh.SerreLambda.twoTermCochainMap",
+          "ArithCoh.SerreLambda.twoTermCochainH0Data",
+          "ArithCoh.SerreLambda.twoTermCochainH1Data",
+          "ArithCoh.SerreLambda.twoTermCochainH0MapData",
+          "ArithCoh.SerreLambda.twoTermCochainH1MapData",
+          "ArithCoh.SerreLambda.twoTermCochainMap_quasiIso",
+          "ArithCoh.SerreLambda.fullCechTruncationKernelEquiv",
+          "ArithCoh.SerreLambda.fullCechH0Data",
+          "ArithCoh.SerreLambda.fullCechTruncationH0MapData",
+          "ArithCoh.SerreLambda.fullCechTruncationH0MapData_hom",
+          "ArithCoh.SerreLambda.fullCechTruncationH1MapData_hom"
+        ],
+        "extra_union_imports": [
+          "RequestProject.ProjectiveFiniteness.ArithmeticCurve",
+          "RequestProject.ClosedImmersion.ProjectivePushforward"
+        ]
+      }
+    ],
+    "reused_owner": "FaltingsRRFullCechCohomologyCompatibility",
+    "reused_source_origin_filename": "FaltingsRRFullCechCohomologyCompatibility.lean",
+    "reused_source_private_path_omitted": true,
+    "reused_source_sha256": "3e588d63329a8e1932ee9bebcd0441a9be8de75e40a12a0e25106c81fed52286",
+    "all_11_math_declarations_byte_identical": true,
+    "mathematical_section_sha256": "0527521213c484f0c158cb43eef708439c3766017ee0b4decf48b85b1a147ad5",
+    "private_owner_redirects_required": false,
+    "all_remaining_body_bytes_preserved": true,
+    "accepted144_174_176_untouched": true,
+    "other_consumers_not_selected_here": [
+      "RequestProject.SerreLambda.TwoTermCochainExtraction",
+      "RequestProject.PNSerreDuality.S3BProjectiveComparison"
+    ],
+    "status": "Uncompiled source-only; no kernel acceptance claimed",
+    "order": [
+      "RequestProject.SerreLambda.FullCechAtlasComparison",
+      "FaltingsRRCurrentFullAtlasOwnerAudit",
+      "RequestProject.SerreLambda.FullCechTruncationCohomologyCompatible",
+      "FaltingsRRCurrentTruncationCohomologyCompatibleAudit",
+      "RequestProject.SerreLambda.TwoTermCochainMapsCohomologyCompatible",
+      "FaltingsRRCurrentCochainMapsCohomologyUnionAudit",
+      "RequestProject.SerreLambda.CommonCechFiniteModel"
+    ]
+  },
+  "raw_originals_preserved_locally": true
+}

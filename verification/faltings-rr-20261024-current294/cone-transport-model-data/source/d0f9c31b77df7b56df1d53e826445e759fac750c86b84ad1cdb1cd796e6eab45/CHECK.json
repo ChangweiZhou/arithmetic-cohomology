@@ -1,0 +1,67 @@
+{
+  "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransportData",
+  "run": "current207_requestproject_serrelambda_integraltwotermdeterminanttransportdata",
+  "status": "ORDINARY_KERNEL_CHECKED_EXACT_RECEIPT_SOURCE",
+  "source_scope": "Exact original cone algebra, integral determinant transport data and model determinant data with their separate mandatory audits.",
+  "compiled_original_source_sha256": "d0f9c31b77df7b56df1d53e826445e759fac750c86b84ad1cdb1cd796e6eab45",
+  "comment_clean_source_evidence_path": "verification/faltings-rr-20261024-current294/cone-transport-model-data/evidence/current207_requestproject_serrelambda_integraltwotermdeterminanttransportdata/source/IntegralTwoTermDeterminantTransportData.lean",
+  "original_source_reconstruction_diff": null,
+  "published_source_sha256": "d0f9c31b77df7b56df1d53e826445e759fac750c86b84ad1cdb1cd796e6eab45",
+  "published_source_path": "verification/faltings-rr-20261024-current294/cone-transport-model-data/source/d0f9c31b77df7b56df1d53e826445e759fac750c86b84ad1cdb1cd796e6eab45/IntegralTwoTermDeterminantTransportData.lean",
+  "receipt_path": "verification/faltings-rr-20261024-current294/cone-transport-model-data/evidence/current207_requestproject_serrelambda_integraltwotermdeterminanttransportdata/receipt.json",
+  "receipt_sha256": "4f4f5692848c6fb71889542342b45d92b8b689cb8672645af2cd9a190dbf49c0",
+  "log_index_path": "verification/faltings-rr-20261024-current294/cone-transport-model-data/evidence/current207_requestproject_serrelambda_integraltwotermdeterminanttransportdata/LOG_EXTRACTS.json",
+  "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+  "artifact_sha256_not_included": "e2c98611590b7b23ce7022fc3a417967b0d58f8c00b82ffacc373c5032e852f1",
+  "required_group_audits": [
+    "current206_faltingsrrtwotermconedataaudit",
+    "current208_faltingsrrintegraltransportdataaudit",
+    "current210_faltingsrrmodeldeterminantdataaudit"
+  ],
+  "exact_importing_audit_linkages": [
+    {
+      "audit_run": "current208_faltingsrrintegraltransportdataaudit",
+      "named_result_count": 12,
+      "audit_summary_path": "verification/faltings-rr-20261024-current294/cone-transport-model-data/audits/current208-NAMED_AXIOM_AUDIT.json",
+      "exact_artifact_dependency_path": [
+        {
+          "consumer_run": "current208",
+          "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransportData",
+          "artifact_sha256": "e2c98611590b7b23ce7022fc3a417967b0d58f8c00b82ffacc373c5032e852f1"
+        }
+      ],
+      "scope": "This proves the importing audit used this artifact, not that every declaration in this module was individually named by the audit."
+    },
+    {
+      "audit_run": "current210_faltingsrrmodeldeterminantdataaudit",
+      "named_result_count": 1,
+      "audit_summary_path": "verification/faltings-rr-20261024-current294/cone-transport-model-data/audits/current210-NAMED_AXIOM_AUDIT.json",
+      "exact_artifact_dependency_path": [
+        {
+          "consumer_run": "current210",
+          "module": "RequestProject.SerreLambda.IntegralModelDeterminantData",
+          "artifact_sha256": "b99044067986759f82a852eff94a7fe6c0a281037e74bd18c015ff88d6dadace"
+        },
+        {
+          "consumer_run": "current209",
+          "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransportData",
+          "artifact_sha256": "e2c98611590b7b23ce7022fc3a417967b0d58f8c00b82ffacc373c5032e852f1"
+        }
+      ],
+      "scope": "This proves the importing audit used this artifact, not that every declaration in this module was individually named by the audit."
+    }
+  ],
+  "no_whole_owner_or_project_acceptance_inferred": true,
+  "comment_only_cleanup": {
+    "changed": false,
+    "removed_exact_status_strings": [],
+    "comment_erased_byte_stream_identical": true,
+    "comment_erased_sha256": "f5f3081826149c5b03da0bdec7e19deebb8a7380c42dcb5510c4b65fbbd5ea89",
+    "proof_tokens_changed": false,
+    "diff_path": null,
+    "cleaned_bytes_recompiled": null,
+    "published_source_is_exact_compiled_bytes": true
+  },
+  "original_receipt_sha256": "ea146784e943d44dbc2b6cdbe43150509c2b88c094dbfe2d545401f8215910e4",
+  "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+}

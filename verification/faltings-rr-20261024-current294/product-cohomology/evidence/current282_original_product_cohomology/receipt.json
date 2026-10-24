@@ -1,0 +1,47 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "baf0bea34cf67d23fd27d4f7f81606890a09370972956c8c84f7549d527de525",
+  "original_receipt_bytes": 2749,
+  "module": "FaltingsRRActualCompatibleProductCohomology",
+  "original_source_sha256": "3b93ba2e1ceece5f2c3bb7b135ac3a08133eafad327a92f3a91f747b43830697",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T04:31:18.913305+00:00",
+  "finished_utc": "2026-10-24T04:31:41.955566+00:00",
+  "elapsed_seconds": 23.042,
+  "full_original_log_sha256": "4a807873bd39b032e9fd90b80c8fac3543f444c453543b1812732f563422a0df",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleScalarExtension",
+      "artifact_sha256": "06e9826bbb8dfe19a04e710c04e4fce82d52265d276463376d72cdceb71e093c"
+    },
+    {
+      "module": "FaltingsRRActualIntegralConeExterior",
+      "artifact_sha256": "15cbcd15609a7ef82e22be96129b55b0f5e3a23cdec618982411a24b73f310da"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRActualCompatibleProductCohomology",
+      "artifact_format": ".olean",
+      "sha256": "ced700d08b73e98c2d9acf57e31e8a4934d23277a58c62ef896c796298b3e5f0",
+      "bytes": 998256
+    }
+  ],
+  "purpose_as_recorded": "Actual original product cohomology maps, unchanged checked-source bytes, directly feeding the middle determinant comparison",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

@@ -1,0 +1,51 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "fe0a4338d2a59595b9263a799a43e47c504564507000b18a710462441e4af088",
+  "original_receipt_bytes": 2869,
+  "module": "FaltingsRRActualVerticalFoldHead",
+  "original_source_sha256": "6d9adb62f7b03a2543d63568643182365c5699c31fbde8efd449f4987df4da3e",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-23T22:59:40.331415+00:00",
+  "finished_utc": "2026-10-23T22:59:48.289262+00:00",
+  "elapsed_seconds": 7.958,
+  "full_original_log_sha256": "585f83c04df95fd81b54411f13010a2a868e69601b8570821ec1557a15481d11",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "FaltingsRRActualSignedDivisorLines",
+      "artifact_sha256": "ca66f5f88e91d82dccfd13e23f5cf5cbce19e14c06614e9e1f55df69dced24c8"
+    },
+    {
+      "module": "FaltingsRRActualComplexFold",
+      "artifact_sha256": "b2fe15ca4f76f3f6da694ba9875b6d8af5c6dea776f818d16941ec10eaf0a899"
+    },
+    {
+      "module": "FaltingsRRActualVerticalSignedFactors",
+      "artifact_sha256": "835b938a108f2c3c354b773977e0a1593d6884a42bba88bb423c67f6a2be73a9"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRActualVerticalFoldHead",
+      "artifact_format": ".olean",
+      "sha256": "a7e782172e7f9bd58ea4c0017b8e4ab4828ac3a13455ef475cc668922da39870",
+      "bytes": 168920
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

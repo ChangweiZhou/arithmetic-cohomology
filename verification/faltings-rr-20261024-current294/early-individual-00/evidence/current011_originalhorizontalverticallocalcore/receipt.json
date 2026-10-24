@@ -1,0 +1,67 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "b1b189761478d6d8d2e7caeb268edad71fdb3be9cfcafdd25a46a6072ef1147b",
+  "original_receipt_bytes": 3998,
+  "module": "RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore",
+  "original_source_sha256": "b250abd075dce4461d07d512a6fa07e1d2bade2978e5b07cf4da1f5863a4172e",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-23T22:46:57.129127+00:00",
+  "finished_utc": "2026-10-23T22:47:00.028317+00:00",
+  "elapsed_seconds": 2.899,
+  "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "artifact_sha256": "4141dfb126becbbcc90e06b31f43d795c14251c244bee6aac5ab721c3d2b2617"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.RelativeCartierCore",
+      "artifact_sha256": "ee40f16b437f1980e1306f4ace6a58461719b61af5cfc9bf6fee62a2c6197cc5"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.Fiber",
+      "artifact_sha256": "d3ed9f7d99aee22a7530fd15e0ca5479e42019ed4492e0f51d77cafd74d14a30"
+    },
+    {
+      "module": "Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas",
+      "artifact_sha256": "0cd778899e949e5cf57a27e076eacb23f11805cca98c8ed4485b0e29833c8675"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore",
+      "artifact_format": ".olean",
+      "sha256": "34732153ea4578bcb0e6c2ecae2046bec3c390e206313ad0b4ea48a05bdee03f",
+      "bytes": 108472
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore",
+      "artifact_format": ".private",
+      "sha256": "ac032569a9b1ee5d3f8259b5a0cf7faf9951924e1f99cefb54495d944471e6fa",
+      "bytes": 29696
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore",
+      "artifact_format": ".server",
+      "sha256": "803647025f364a8a2b59df797c44e528cfc36b86b5e795a1ed564a1af6ab7cdd",
+      "bytes": 8536
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

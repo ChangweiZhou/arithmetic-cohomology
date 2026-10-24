@@ -1,0 +1,51 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "edde415fbc7e890df97c41e788894f61014f803aa390320b95df1329a3c720c2",
+  "original_receipt_bytes": 3025,
+  "module": "FaltingsRRActualFinitePointModelComparison",
+  "original_source_sha256": "b586f56f96d397d441eb5cb77c365d25bbb266cf38ecc6cbd02db4ce5e9d55af",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T00:41:16.555244+00:00",
+  "finished_utc": "2026-10-24T00:45:26.109132+00:00",
+  "elapsed_seconds": 249.554,
+  "full_original_log_sha256": "dadda2f5b38d8cce033ddf0b1cfd6ac8ab53d6451c12084ae1279e745135f5e0",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.BaseLinear.ProjectiveModelComparison",
+      "artifact_sha256": "5f07e72da4eb97cbff6182557f0d9a27e3b7ea1fb52093e097d06d29707f7d13"
+    },
+    {
+      "module": "FaltingsRRActualFinitePointCohomology",
+      "artifact_sha256": "f58254ff2cd7e428fb94f7efb3b5f798ebdfa69d549b891893d896eda869d175"
+    },
+    {
+      "module": "FaltingsRRActualComplexConeHomData",
+      "artifact_sha256": "51fab5e4ef3b30fa09b881494fb5a74b3a1e0e6b9b9b7677ca94e8bd202bb197"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRActualFinitePointModelComparison",
+      "artifact_format": ".olean",
+      "sha256": "97b99c93131c05a699482e57bce907471e8747d56684914e04ef93fde0cfa0c9",
+      "bytes": 1914024
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

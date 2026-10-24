@@ -1,0 +1,43 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "232e5dfe56cab1d572058d93dc125579dbcd9559a29474123f0504aec365476f",
+  "original_receipt_bytes": 2535,
+  "module": "FaltingsRROriginalProductContractionAudit",
+  "original_source_sha256": "51e3b2f22dce241576fe9970c136fc72e95976bb5cb4b6a7800d09159b8e3a26",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T06:27:57.010362+00:00",
+  "finished_utc": "2026-10-24T06:28:02.055337+00:00",
+  "elapsed_seconds": 5.045,
+  "full_original_log_sha256": "9220ed1ac41f631087d8222c6d0e3bea6eab4473a4302746b1192370b65675da",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "FaltingsRROriginalProductContraction",
+      "artifact_sha256": "e1f78985e07f0d1ae76b331caec0e447d950ad3fa7bc438f21c463635f6e7596"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRROriginalProductContractionAudit",
+      "artifact_format": ".olean",
+      "sha256": "55a230bd35d568e4a5dfcf0e4aa3fd8d1ff9936c0539aaa597ca43d4cde68d37",
+      "bytes": 39952
+    }
+  ],
+  "purpose_as_recorded": "Required importing full-type and fatal standard-only audit of original product contraction and inverse, current289",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

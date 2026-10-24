@@ -1,0 +1,59 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "0b3d436495b7d6c06fff89a9683c5214350e4e8f733bc5cb30684b726ba09fc9",
+  "original_receipt_bytes": 3240,
+  "module": "RequestProject.DRR.InsertionMaps.BaseChange",
+  "original_source_sha256": "c1140f5c76234d704afe2eedb213873a0115b8cd3be25318d992f97a302c54c7",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T02:32:53.423241+00:00",
+  "finished_utc": "2026-10-24T02:32:58.597476+00:00",
+  "elapsed_seconds": 5.174,
+  "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.TwoTerm",
+      "artifact_sha256": "6761a762df1f6bf470ec5ff9494eaabb8d03de587b021ce1e0ddeab21eb58f79"
+    },
+    {
+      "module": "RequestProject.DRR.ComplexComparison.BaseChange",
+      "artifact_sha256": "d753af6570b9319b40ac772f8d94adc50ed5f1cebb62481d2e47385879965dfe"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.BaseChange",
+      "artifact_format": ".olean",
+      "sha256": "1c855a0b1910cd8d0a34fe56d58a1812a955b2538cd31f2ee7e2fb15e07a200e",
+      "bytes": 215488
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.BaseChange",
+      "artifact_format": ".server",
+      "sha256": "aefde74039378af4bb9c052cd19744c9031e31e9a520febc5fb74f2d23f9be45",
+      "bytes": 4120
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.BaseChange",
+      "artifact_format": ".private",
+      "sha256": "17b4fed2aa66d1a8cf9178a053310ed5aa99eaf74da2feea9eaa656e902dc348",
+      "bytes": 168064
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

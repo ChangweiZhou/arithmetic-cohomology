@@ -1,0 +1,95 @@
+{
+  "representation": "PORTABLE_OWNER_SELECTION_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_selection_manifest_sha256": "2be55ebf7be224a96e24b4fa58203d02563e3644b96621c596fb904db57409f9",
+  "original_selection_manifest_bytes": 4916,
+  "data": {
+    "scope": "Measured158 missing rank-one owner and accepted155 compatible import ownership only; no changed proof or premise",
+    "files": [
+      {
+        "module": "RequestProject.SerreLambda.TwoAffineAmplitudeSectionCompatible",
+        "source_origin_filename": "TwoAffineAmplitudeSectionCompatible.lean",
+        "source_private_path_omitted": true,
+        "sha256": "6eb86aa507f583df75d1aa575abc66502a49240a40304f0aeb249258f3066055",
+        "role": "Unique compatible owner preserving accepted155; all original bodies unchanged",
+        "original_source_origin_filename": "TwoAffineAmplitude.lean",
+        "original_source_private_path_omitted": true,
+        "original_sha256": "2cfdf2ceb42c788d3b2612f9fb3394469e69bd7dfbf4ab4fe5bff43d2b95dd85",
+        "changes": [
+          "public import RequestProject.BaseLinear.SchemeAction -> public import RequestProject.BaseLinear.SchemeActionCore"
+        ]
+      },
+      {
+        "module": "RequestProject.SerreLambda.FibreCohomologyVanishing",
+        "source_origin_filename": "FibreCohomologyVanishing.lean",
+        "source_private_path_omitted": true,
+        "sha256": "7ee4ae0fad9ca1b4e0237bc0bfb80c422e3ca8dc1775489bf2ecdd4da0a6a435",
+        "role": "Measured158: exact defining import plus compatible amplitude owner only",
+        "original_source_origin_filename": "FibreCohomologyVanishing.lean",
+        "original_source_private_path_omitted": true,
+        "original_sha256": "70364f2a9054b369af9f15ba9202eca826a0004f3d148fb4ebc8e9af002f3297",
+        "changes": [
+          "Add LocalLineFramesCore, which reexports PullbackLocalFramesCore",
+          "RequestProject.SerreLambda.TwoAffineAmplitude -> RequestProject.SerreLambda.TwoAffineAmplitudeSectionCompatible"
+        ]
+      },
+      {
+        "module": "RequestProject.SerreLambda.ArithmeticAmplitude",
+        "source_origin_filename": "ArithmeticAmplitude.lean",
+        "source_private_path_omitted": true,
+        "sha256": "61d0819a08e66b846afa25323547e149f9b927e807318dd01d6e38098ffcd414",
+        "role": "Pending consumer; only two compatible owner import redirects",
+        "original_source_origin_filename": "ArithmeticAmplitude.lean",
+        "original_source_private_path_omitted": true,
+        "original_sha256": "e9b7c2c5e896ef6050602b195cc84de19de2917edc69e55f879b6c0181333a20",
+        "changes": [
+          "RequestProject.SerreLambda.TwoAffineAmplitude -> RequestProject.SerreLambda.TwoAffineAmplitudeSectionCompatible",
+          "public import RequestProject.SerreLambda.FibrePrincipalCover -> public import RequestProject.SerreLambda.FibrePrincipalCoverSectionCompatible"
+        ]
+      },
+      {
+        "module": "FaltingsRRCurrentTwoAffineSectionCompatibleAudit",
+        "source_origin_filename": "FaltingsRRCurrentTwoAffineSectionCompatibleAudit.lean",
+        "source_private_path_omitted": true,
+        "sha256": "ace1839428fdf5ec0a9b72d499b0a4b341b4b9d004ea8c16add3083cc52193f2",
+        "role": "Mandatory full-type/fatal standard-only audit",
+        "audited_names": [
+          "ArithCoh.SerreLambda.Hsucc_union_subsingleton",
+          "ArithCoh.SerreLambda.twoAffine_Hq_subsingleton",
+          "ArithCoh.SerreLambda.twoAffineCover_Hq_subsingleton",
+          "ArithCoh.SerreLambda.twoAffineCover_HR_subsingleton"
+        ]
+      },
+      {
+        "module": "FaltingsRRCurrentFibreRankImportsAudit",
+        "source_origin_filename": "FaltingsRRCurrentFibreRankImportsAudit.lean",
+        "source_private_path_omitted": true,
+        "sha256": "35bf0fce6230fed02a1a2dfbdb4c2283c91d4480e10221455e54f6a69e72e98f",
+        "role": "Mandatory full-type/fatal standard-only audit",
+        "audited_names": [
+          "ArithCoh.SerreLambda.locallyRankOne_isQuasicoherent",
+          "ArithCoh.SerreLambda.fibreLine",
+          "ArithCoh.SerreLambda.projectiveCurve_fibreLine_Hq_subsingleton",
+          "ArithCoh.SerreLambda.projectiveCurve_fibreLine_HR_subsingleton"
+        ]
+      }
+    ],
+    "accepted155_untouched": true,
+    "all_body_bytes_preserved": true,
+    "private_owner_redirects_required": false,
+    "known_defining_owners": {
+      "localFrames_of_locallyRankOne": "RequestProject.RelativeCanonical.LocalLineFramesCore",
+      "LocallyRankOne": "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+      "pullback_locallyRankOne": "RequestProject.RelativeCanonical.PullbackLocalFramesCore"
+    },
+    "two_affine_scheme_exact_use": "Only HR from SchemeActionCore is used; no declaration from full SchemeAction is used.",
+    "order": [
+      "RequestProject.SerreLambda.TwoAffineAmplitudeSectionCompatible",
+      "FaltingsRRCurrentTwoAffineSectionCompatibleAudit",
+      "RequestProject.SerreLambda.FibreCohomologyVanishing",
+      "FaltingsRRCurrentFibreRankImportsAudit",
+      "RequestProject.SerreLambda.ArithmeticAmplitude"
+    ],
+    "status": "Source-only, uncompiled current validation"
+  },
+  "raw_originals_preserved_locally": true
+}
