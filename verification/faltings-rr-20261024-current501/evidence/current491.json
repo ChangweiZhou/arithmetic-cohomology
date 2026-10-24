@@ -1,0 +1,172 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 491,
+  "module": "FaltingsRRCurrentPointMapsAudit",
+  "role": "required_importing_fatal_audit",
+  "original_receipt_sha256": "0b2a272228d2a97f4bdbd074cc81afb5572a7583556c79b292f05509947d6275",
+  "original_receipt_bytes": 4402,
+  "original_status": "COMPILED_CURRENT_DEPENDENCY",
+  "source": {
+    "path": "verification/faltings-rr-20261024-current501/source/current491/FaltingsRRCurrentPointMapsAudit.lean",
+    "sha256": "1b64557b38fa12da21396c488b45de31f7709e63c98ef93602fc05420fdb605c",
+    "bytes": 2100
+  },
+  "compiled_source_sha256": "1b64557b38fa12da21396c488b45de31f7709e63c98ef93602fc05420fdb605c",
+  "compiled_source_bytes": 2100,
+  "source_scope": "Complete checked source byte-for-byte.",
+  "noncomment_bytes_sha256": "cd44e7aa76582197d56ae663b41fd50c16463f8f9158b3d42575f9f591a91b32",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T13:41:16.523106+00:00",
+  "finished_utc": "2026-10-24T13:41:35.042092+00:00",
+  "elapsed_seconds": 18.519,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "compiled_affected_dag_sha256": "af2799365394519789f2621a415d2133f592ce9baddf8c6f6ecd69cc4a8c8229",
+  "additional_affected_modules_sha256": "f50ca9ca70d5f7225cf883deb6ea039dc3e7f7f62821041890657240a0306165",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatiblePointMaps",
+      "artifact_sha256": "55f663b94672498c204edc629db07d0468bff91341056b808ce4a9d9d40df1e0",
+      "artifact_bytes": 1286752,
+      "local_hash_verified": true
+    },
+    {
+      "module": "FaltingsRROriginalModelDeterminantPointComparison",
+      "artifact_sha256": "7d3fe97b54832c303df6365f37a05f94fb759126b586d638034681ea1ded0d6a",
+      "artifact_bytes": 2949072,
+      "local_hash_verified": true
+    },
+    {
+      "module": "FaltingsRROriginalProductContraction",
+      "artifact_sha256": "e1f78985e07f0d1ae76b331caec0e447d950ad3fa7bc438f21c463635f6e7596",
+      "artifact_bytes": 1125944,
+      "local_hash_verified": true
+    },
+    {
+      "module": "FaltingsRRActualCompatibleArithmeticRow",
+      "artifact_sha256": "4941f5080154bcd5524878fee759a4ffa2f2a9c4776b82b1a8321d5b9cbafd50",
+      "artifact_bytes": 879288,
+      "local_hash_verified": true
+    },
+    {
+      "module": "FaltingsOriginalRestrictionCanonicalPointFrames",
+      "artifact_sha256": "78636746ae6d44338fa24b4c6440d90e6c1242f7f1c2cd1b62e198edfa29764f",
+      "artifact_bytes": 243280,
+      "local_hash_verified": true
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f",
+      "artifact_bytes": 27760,
+      "local_hash_verified": true
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentPointMapsAudit",
+      "artifact_kind": "olean",
+      "sha256": "e8158f0b3f5ba5f4f96eff813826a6dacd58c37586eccf8b5824ad609ce893d1",
+      "bytes": 41192,
+      "local_hash_verified": true,
+      "included": false
+    }
+  ],
+  "writer_workaround": false,
+  "audit_targets": [
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH0Left",
+      "typecheck_returned": true,
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "fatal_transitive_axiom_gate_passed": true
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH1Left",
+      "typecheck_returned": true,
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "fatal_transitive_axiom_gate_passed": true
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH0Middle",
+      "typecheck_returned": true,
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "fatal_transitive_axiom_gate_passed": true
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH1Middle",
+      "typecheck_returned": true,
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "fatal_transitive_axiom_gate_passed": true
+    }
+  ],
+  "audit_binding": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "dfb33ff6475009885415468b3d8c6cbdcd490ac26463b79eaa57b3a53945323a",
+    "full_original_log_bytes": 607435,
+    "full_original_log_lines": 6614,
+    "display_elision": "Audit sources deliberately bound pretty printing (pp.maxSteps 5000, pp.proofs false, pp.deepTerms false); actual #check commands and fatal axiom gates are complete. Extracts are not full type dumps.",
+    "extract_rule": "Only complete original lines are included, with original one-based line coordinates; no included line is edited. Complete original logs remain local.",
+    "terminal_success_basis": "Completed exit-zero original receipt, exact matching checked output artifact, and successful required importing fatal audit, not progress markers alone.",
+    "whole_log_scan": {
+      "PANIC": 0,
+      "\\berror\\b": 0,
+      "\\bsorry\\b": 0,
+      "sorryAx": 0,
+      "writeModule": 0,
+      "LibrarySuggestions": 0
+    },
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 9,
+        "exact_text": "HORIZONTAL_ENDPOINT AUDIT TYPE BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH0Left\nHORIZONTAL_ENDPOINT AUDIT TYPE RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH0Left\nHORIZONTAL_ENDPOINT AUDIT TYPE BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH1Left\nHORIZONTAL_ENDPOINT AUDIT TYPE RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH1Left\nHORIZONTAL_ENDPOINT AUDIT TYPE BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH0Middle\nHORIZONTAL_ENDPOINT AUDIT TYPE RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH0Middle\nHORIZONTAL_ENDPOINT AUDIT TYPE BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH1Middle\nHORIZONTAL_ENDPOINT AUDIT TYPE RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH1Middle\n@ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH0Left : {K : ⋯} →\n"
+      },
+      {
+        "start_line_1based": 1659,
+        "end_line_1based": 1660,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH0Left: [propext, Quot.sound, Classical.choice]\n@ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH1Left : {K : ⋯} →\n"
+      },
+      {
+        "start_line_1based": 3362,
+        "end_line_1based": 3363,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH1Left: [propext, Quot.sound, Classical.choice]\n@ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH0Middle : {K : ⋯} →\n"
+      },
+      {
+        "start_line_1based": 4961,
+        "end_line_1based": 4962,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH0Middle: [propext, Quot.sound, Classical.choice]\n@ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH1Middle : {K : ⋯} →\n"
+      },
+      {
+        "start_line_1based": 6614,
+        "end_line_1based": 6614,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatiblePointH1Middle: [propext, Quot.sound, Classical.choice]\n"
+      }
+    ]
+  }
+}

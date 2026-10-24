@@ -1,0 +1,111 @@
+{
+  "format": "FALTINGS_PORTABLE_CHECKED_ADDITIVE_PACKET_V1",
+  "frozen_utc": "2026-10-24T19:07:42.737232+00:00",
+  "previous_published_cutoff": 488,
+  "highest_admitted_run": 501,
+  "admitted_runs": [
+    490,
+    491,
+    500,
+    501
+  ],
+  "baseline_commit": "7de7bf88499fdbbf6dccb78e8e9ef116f05098ac",
+  "baseline_tree": "c609fc9d7df747c2f51d7193acd8f6ddc3a53a8f",
+  "new_directory_only": "verification/faltings-rr-20261024-current501",
+  "primary_count": 2,
+  "fatal_audit_count": 2,
+  "audited_declaration_count": 8,
+  "records": [
+    {
+      "run": 490,
+      "module": "FaltingsRRActualCompatiblePointMaps",
+      "role": "checked_primary",
+      "source": {
+        "path": "verification/faltings-rr-20261024-current501/source/current490/FaltingsRRActualCompatiblePointMaps.lean",
+        "sha256": "23dae51ba3a3db1efc564f17a47cecc85bb8fd45ac8f21540235f884bc91e30f",
+        "bytes": 8707
+      },
+      "compiled_source_sha256": "53f30d3f1ac9cadfd50a2193bedbadf24da941ae643fdc7419de33161074d356",
+      "evidence": {
+        "path": "verification/faltings-rr-20261024-current501/evidence/current490.json",
+        "sha256": "59d9a900e856f21e6b0da4a547c8715e3739ef5e554e6bffdaa45dd16d240500",
+        "bytes": 5302
+      }
+    },
+    {
+      "run": 491,
+      "module": "FaltingsRRCurrentPointMapsAudit",
+      "role": "required_importing_fatal_audit",
+      "source": {
+        "path": "verification/faltings-rr-20261024-current501/source/current491/FaltingsRRCurrentPointMapsAudit.lean",
+        "sha256": "1b64557b38fa12da21396c488b45de31f7709e63c98ef93602fc05420fdb605c",
+        "bytes": 2100
+      },
+      "compiled_source_sha256": "1b64557b38fa12da21396c488b45de31f7709e63c98ef93602fc05420fdb605c",
+      "evidence": {
+        "path": "verification/faltings-rr-20261024-current501/evidence/current491.json",
+        "sha256": "2963e51d0e6c3077946bbd124395b3f1ad24369b77f521cb2e7435db34a97733",
+        "bytes": 7794
+      }
+    },
+    {
+      "run": 500,
+      "module": "FaltingsImageDensityFrames",
+      "role": "checked_primary",
+      "source": {
+        "path": "verification/faltings-rr-20261024-current501/source/current500/FaltingsImageDensityFrames.lean",
+        "sha256": "b6cba8b35921828e7fcebde8edab59360db34894fe40fdc49f52c261b97a94bb",
+        "bytes": 3092
+      },
+      "compiled_source_sha256": "b6cba8b35921828e7fcebde8edab59360db34894fe40fdc49f52c261b97a94bb",
+      "evidence": {
+        "path": "verification/faltings-rr-20261024-current501/evidence/current500.json",
+        "sha256": "89847830bb80590764165a40e6951912017d2168867cbf1a5a9ac9ee7150fbc7",
+        "bytes": 3925
+      }
+    },
+    {
+      "run": 501,
+      "module": "FaltingsRRCurrentImageDensityFramesAudit122",
+      "role": "required_importing_fatal_audit",
+      "source": {
+        "path": "verification/faltings-rr-20261024-current501/source/current501/FaltingsRRCurrentImageDensityFramesAudit122.lean",
+        "sha256": "6a5dce38482ece1b16589bc23e79d33d31bd3ac936eb0507bb6c3cd50277c4b3",
+        "bytes": 2372
+      },
+      "compiled_source_sha256": "6a5dce38482ece1b16589bc23e79d33d31bd3ac936eb0507bb6c3cd50277c4b3",
+      "evidence": {
+        "path": "verification/faltings-rr-20261024-current501/evidence/current501.json",
+        "sha256": "b021d56c42a387863bc1748eedc3f4a976fadd95f7da783f0242e679bc8eb75c",
+        "bytes": 9150
+      }
+    }
+  ],
+  "acceptance_manifests": [
+    {
+      "path": "verification/faltings-rr-20261024-current501/acceptance/CURRENT_ACTUAL_POINT_MAPS_CHECKED_490_491.json",
+      "sha256": "bd65fab79c274c335760a3fbd4e7f3d5bffb4d8f907441299967e0d0bc70eff4",
+      "bytes": 1943
+    },
+    {
+      "path": "verification/faltings-rr-20261024-current501/acceptance/CURRENT_IMAGE_DENSITY_FRAMES_CHECKED_500_501.json",
+      "sha256": "07f42e2a0879d829a8cdba1af01f50430708f25fa1781fe0d107930393a13120",
+      "bytes": 1858
+    }
+  ],
+  "receipt_scan": {
+    "path": "verification/faltings-rr-20261024-current501/SCAN_CURRENT490_531.json",
+    "sha256": "4169a85b0bc332f00025f9ad8a0c2329b63f979429050fed585905357f6874d6",
+    "bytes": 14756
+  },
+  "status_comment_corrections": {
+    "path": "verification/faltings-rr-20261024-current501/STATUS_COMMENT_CORRECTIONS.json",
+    "sha256": "1a99280943662ccac84fad696b12750866af907b50044b0fb6dca5afa65b84f0",
+    "bytes": 1242
+  },
+  "compiled_artifacts_included": false,
+  "raw_private_evidence_included": false,
+  "writer_workarounds": [],
+  "no_more_run_admission": true,
+  "scope": "Four finite-to-point H0/full-H1 left/middle equivalences and four transported-frame declarations only; not the generator, full insertion determinant, norm increment, or full Riemann-Roch theorem."
+}

@@ -1,0 +1,91 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 500,
+  "module": "FaltingsImageDensityFrames",
+  "role": "checked_primary",
+  "original_receipt_sha256": "3a7b78cd400ab328fa2fceafc32a96b14464957b00d42ce82a1148431e15ef45",
+  "original_receipt_bytes": 3369,
+  "original_status": "COMPILED_CURRENT_DEPENDENCY",
+  "source": {
+    "path": "verification/faltings-rr-20261024-current501/source/current500/FaltingsImageDensityFrames.lean",
+    "sha256": "b6cba8b35921828e7fcebde8edab59360db34894fe40fdc49f52c261b97a94bb",
+    "bytes": 3092
+  },
+  "compiled_source_sha256": "b6cba8b35921828e7fcebde8edab59360db34894fe40fdc49f52c261b97a94bb",
+  "compiled_source_bytes": 3092,
+  "source_scope": "Complete checked source byte-for-byte.",
+  "noncomment_bytes_sha256": "b1ce78bd37a47ba15aa939d21634f8ff25e02e625b95d4bca11da11ad90c6df5",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T15:01:22.526275+00:00",
+  "finished_utc": "2026-10-24T15:01:26.888955+00:00",
+  "elapsed_seconds": 4.363,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "compiled_affected_dag_sha256": "af2799365394519789f2621a415d2133f592ce9baddf8c6f6ecd69cc4a8c8229",
+  "additional_affected_modules_sha256": "f3ef6ed98ce25abf9717e478342ac6d8ed907bd6e3684a45d0b96635f0695cd3",
+  "imports": [
+    {
+      "module": "FaltingsImageInsertionDensity",
+      "artifact_sha256": "4b99875bca4404fa09cad9d882e137f35f376ccc3c322046faa12c0394e77b4a",
+      "artifact_bytes": 603360,
+      "local_hash_verified": true
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorFiveTermNaturality",
+      "artifact_sha256": "3f08d0e0f817fa163a1bbd81d959adfeafb550c60c85886569384ab7fa5f8bbb",
+      "artifact_bytes": 399360,
+      "local_hash_verified": true
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsImageDensityFrames",
+      "artifact_kind": "olean",
+      "sha256": "e5551c01cdd937c07e29ae0620852a18a400d0444b7af0677c539a6c3e2d2bda",
+      "bytes": 208120,
+      "local_hash_verified": true,
+      "included": false
+    }
+  ],
+  "writer_workaround": false,
+  "audit_targets": [],
+  "audit_binding": {
+    "audit_run": 501,
+    "direct_import_module": "FaltingsImageDensityFrames",
+    "direct_import_artifact_sha256": "e5551c01cdd937c07e29ae0620852a18a400d0444b7af0677c539a6c3e2d2bda"
+  },
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "076f777e9b0d43285569b956231f0decb2344826b546c5d218f46b5dbfe92458",
+    "full_original_log_bytes": 145,
+    "full_original_log_lines": 3,
+    "display_elision": "Audit sources deliberately bound pretty printing (pp.maxSteps 5000, pp.proofs false, pp.deepTerms false); actual #check commands and fatal axiom gates are complete. Extracts are not full type dumps.",
+    "extract_rule": "Only complete original lines are included, with original one-based line coordinates; no included line is edited. Complete original logs remain local.",
+    "terminal_success_basis": "Completed exit-zero original receipt, exact matching checked output artifact, and successful required importing fatal audit, not progress markers alone.",
+    "whole_log_scan": {
+      "PANIC": 0,
+      "\\berror\\b": 0,
+      "\\bsorry\\b": 0,
+      "sorryAx": 0,
+      "writeModule": 0,
+      "LibrarySuggestions": 0
+    },
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 3,
+        "exact_text": "'ArithCoh.Faltings.RiemannRochConstruction.imageDensity_cohomologyTransport_vector' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      }
+    ]
+  }
+}
