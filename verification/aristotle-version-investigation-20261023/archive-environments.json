@@ -1,0 +1,45 @@
+[
+  {
+    "archive": "iut-aristotle-gatea-eta-20261023.tar.gz",
+    "files": 1502,
+    "lean_toolchain": {
+      "lean-toolchain": "leanprover/lean4:v4.32.0"
+    },
+    "mathlib_source_files": 0,
+    "compiler_binary_files": 0,
+    "compiled_olean_files": 0
+  },
+  {
+    "archive": "iut-aristotle-gatea-reconstructed-20261023.tar.gz",
+    "files": 2807,
+    "lean_toolchain": {
+      "lean-toolchain": "leanprover/lean4:v4.32.0"
+    },
+    "mathlib_source_files": 0,
+    "compiler_binary_files": 0,
+    "compiled_olean_files": 0,
+    "restore_script_header": "from pathlib import Path\nimport json,hashlib\nroot=Path(__file__).resolve().parent\nd=json.loads((root/'DEPENDENCY_SOURCES.json').read_text())\nfor n,s in d['contents'].items():\n p=Path(n)\n if p.is_absolute() or '..' in p.parts or not n.startswith('.lake/'):raise SystemExit('Unsafe path')\n b=s.encode()\n if hashlib.sha256(b).hexdigest()!=d['sha256'][n]:raise SystemExit('Hash mismatch '+n)\n q=root/p;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(b)\nprint('Restored',len(d['contents']),'source-only dependency files')\n"
+  },
+  {
+    "archive": "iut-aristotle-proposal-20261023f.tar.gz",
+    "files": 2811,
+    "lean_toolchain": {
+      "lean-toolchain": "leanprover/lean4:v4.32.0"
+    },
+    "mathlib_source_files": 0,
+    "compiler_binary_files": 0,
+    "compiled_olean_files": 0,
+    "restore_script_header": "from pathlib import Path\nimport json,hashlib\nroot=Path(__file__).resolve().parent\nd=json.loads((root/'DEPENDENCY_SOURCES.json').read_text())\nfor n,s in d['contents'].items():\n p=Path(n)\n if p.is_absolute() or '..' in p.parts or not n.startswith('.lake/'):raise SystemExit('Unsafe path')\n b=s.encode()\n if hashlib.sha256(b).hexdigest()!=d['sha256'][n]:raise SystemExit('Hash mismatch '+n)\n q=root/p;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(b)\nprint('Restored',len(d['contents']),'source-only dependency files')\n"
+  },
+  {
+    "archive": "iut-aristotle-version-investigation-latest.tar.gz",
+    "files": 2815,
+    "lean_toolchain": {
+      "lean-toolchain": "leanprover/lean4:v4.32.0"
+    },
+    "mathlib_source_files": 0,
+    "compiler_binary_files": 0,
+    "compiled_olean_files": 0,
+    "restore_script_header": "from pathlib import Path\nimport json,hashlib\nroot=Path(__file__).resolve().parent\nd=json.loads((root/'DEPENDENCY_SOURCES.json').read_text())\nfor n,s in d['contents'].items():\n p=Path(n)\n if p.is_absolute() or '..' in p.parts or not n.startswith('.lake/'):raise SystemExit('Unsafe path')\n b=s.encode()\n if hashlib.sha256(b).hexdigest()!=d['sha256'][n]:raise SystemExit('Hash mismatch '+n)\n q=root/p;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(b)\nprint('Restored',len(d['contents']),'source-only dependency files')\n"
+  }
+]

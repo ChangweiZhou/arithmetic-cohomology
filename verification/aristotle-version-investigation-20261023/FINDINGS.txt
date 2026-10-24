@@ -1,0 +1,36 @@
+FOLLOW-UP RESOLUTION (task 4e62a670-0456-49fc-8f9d-ccb52ff730e4)
+Aristotle acknowledged that its missing-source report was mistaken: it had inspected a
+separate RequestProject starter tree. The actual uploaded repository is present and complete.
+The original workspace/mount hypothesis below is historical, not an established platform fault.
+The remaining reported remote blocker is unavailable Lean/Mathlib 4.32. Aristotle reports
+successful escalation to Harmonic, reference 596ba3f0. Subsequently the user authorized isolated
+Mathlib-only 4.28 subproblems, both now integrated and verified locally under 4.32. See
+verification/aristotle-stage1-lean428-subproblems-20261024/results/local-checks.json.
+
+ARISTOTLE VERSION / WORKSPACE INVESTIGATION — 2026-10-23
+
+CONCLUSION
+The observed break coincides with forced remote-project migrations, not a change to the project's Lean pin. There are now two distinct reported problems: loss of a usable 4.32 execution environment and a mismatch between exported project files and the workspace the latest task says it inspected. A service-side sandbox/mount/reset problem is a plausible explanation, but the available public task history does not establish the backend cause.
+
+VERIFIED LOCALLY / THROUGH THE API
+1. The primary repository's lean-toolchain has stayed at leanprover/lean4:v4.32.0 across the relevant commits and exports. Git history shows the same pin in f1c33dfc and all inspected Oct23 exports. The last source integration did not upgrade Lean.
+2. Continuation of project 0bbbb861-29d6-44c4-9e44-475a30eb8618 was refused with HTTP409: "This project predates the sandbox security update and can no longer run. Please start a new project." The saved request result is verification/aristotle-gate-a-sync-20261023-eta/submission.json.
+3. The task migrated to 40f36b25-0ac7-438a-898e-bf94a64a7cf8. Task 05291918-8008-4e3f-99bd-6ce79ee1a919 ran 17:02–19:47 UTC Oct23 and reported compiling the reconstructed modules and dependent chain. Its public events expose the summary and review markers, not compiler transcripts, so the compiler actually used cannot independently be determined from those events.
+4. The new project then also refused continuation with HTTP409: "This project can't run anymore. Start a new project to keep going." See verification/aristotle-gate-a-sync-20261023-reconstructed/submission.json.
+5. Project 12dbbc08-5329-45e2-b185-6fa4c05f23fc task 9512ace8-9d6b-4344-8a46-52f414eacc45 started 19:53 UTC and reported at 19:58 UTC that 3173 dependency sources restored successfully but no matching compiler/Mathlib were available. This is the first explicit compiler-version blocker among the inspected task summaries. The service's separately recorded expected toolchain is 4.28.0, but that advertised default alone does not establish earlier runtime versions.
+6. The local version guard was added in bf5a2139 (20:01 UTC Oct23). It prevents silently treating a wrong compiler as pinned verification; it cannot explain the reported absence of lean/lake/elan, matching Mathlib or source files.
+7. Latest task 28144fd4-b6de-48ba-a43d-48985247f853 (22:07–22:12 UTC) says it saw only a 4.28 starter tree with RequestProject/Main.lean, and could not find the Gate A sources, migration scripts, or EtTh text.
+8. Independently downloaded the latest project export after that task. It has 2815 files, root pin 4.32.0, 244 hull-quotient Lean sources, the migration files, and NO RequestProject paths. GateADoubleCover.lean, GateAEtaObjects.lean, GateAJointAssembly.lean, supplied next-instructions.txt and EtTh.txt exactly match our local bytes (SHA256 comparisons). Both root EtTh.txt and references/EtTh.txt exist in the export. The newest task's filesystem account and the project's exported state are therefore inconsistent. Successful upload/export storage does NOT prove these files were mounted in the task's active execution workspace.
+9. The source handoffs contain neither compiler binaries nor compiled oleans nor direct Mathlib sources. Our source-only dependency restoration and the installed SDK's default upload rules deliberately omit Mathlib/standard packages, relying on the service to supply them. That reliance is a concrete handoff weakness once the execution environment no longer supplies matching 4.32 dependencies. This omission does not explain why the latest task also cannot see sources that ARE in its project export.
+
+WHAT CANNOT BE CONCLUDED
+- We cannot certify the exact compiler available in earlier remote sessions from narrative summaries alone.
+- The export contradiction cannot distinguish a wrong mount, sandbox reset, archive/runner routing fault or inaccurate agent inspection without service-side confirmation.
+- The 4.28 default does not prove that every older 4.32 build report was false. Local 4.32 checks remain separate evidence.
+- Changing the source pin to 4.28 is not a repair for executing against the wrong/missing project tree.
+
+RECOMMENDED NEXT ACTION
+Before another mathematical run, establish that its execution workspace contains the expected project/manifest/source hashes AND that its compiler imports the matching Mathlib. Ask Harmonic to reconcile the execution workspace with the export for task 28144fd4 and the environment transition between tasks 05291918 and 9512ace8. Request restoration/support of the pinned 4.32 toolchain plus Mathlib, or continue compilation locally. Do not migrate again, repeatedly re-upload the same sources, or downgrade the primary project on this evidence alone.
+
+INVESTIGATION LIMIT
+One batch of read-only event retrieval returned HTTP429. No existing tasks were canceled and no new mathematical jobs were created. The retrieved public task summaries and the archive/hash comparisons suffice for the findings above; internal execution logs were not requested.

@@ -2,18 +2,51 @@
   "project_id": "12dbbc08-5329-45e2-b185-6fa4c05f23fc",
   "previous_project_id": "40f36b25-0ac7-438a-898e-bf94a64a7cf8",
   "reason": "Continuation endpoint returned HTTP409 requiring a fresh project; reconstructed sources carried forward.",
-  "assignment": "Construct actual source-marked theta-root objects, pair of actions, E, hJoint and closing Gate A application.",
+  "assignment": "Standalone Lean 4.28 Mathlib-only rescaled root-algebra level maps/composition/equivariance and normalization quotient lemmas; later local 4.32 integration",
   "handoff": "verification/aristotle-gate-a-sync-20261023-reconstructed/migration-inventory.json",
   "toolchain": "leanprover/lean4:v4.32.0; preserve pinned version despite service recommendation v4.28.0",
   "missing_export_modules": [],
-  "local_merged_commit": "67cdc1d4",
-  "task_id": "9512ace8-9d6b-4344-8a46-52f414eacc45",
-  "last_observed_status": "QUEUED",
+  "local_merged_commit": "bf5a2139",
+  "task_id": "8bc486c0-deca-42ea-a13e-bf6525aabd83",
+  "last_observed_status": "COMPLETE_WITH_ERRORS",
   "recovered_modules": [
     "GateAGraphCharacter",
     "GateADoubleCover"
   ],
   "recovered_sources_merged_locally": true,
   "reconstructed_source_task": "05291918-8008-4e3f-99bd-6ce79ee1a919",
-  "integration_record": "verification/aristotle-gate-a-sync-20261023-reconstructed/MERGE_RESULT.txt"
+  "integration_record": "verification/aristotle-gate-a-sync-20261023-reconstructed/MERGE_RESULT.txt",
+  "runtime_blocker": {
+    "required": "Lean/Mathlib 4.32.0",
+    "available_service_toolchain": "4.28.0",
+    "effect": "No remote compilation or new E/hJoint proof; source access confirmed"
+  },
+  "latest_assignment_record": "verification/aristotle-stage1-lean428-subproblems-20261024/submission.json",
+  "latest_synced_result": {
+    "task_id": "8bc486c0-deca-42ea-a13e-bf6525aabd83",
+    "scope": "Both standalone algebra modules downloaded, hash-checked and integrated locally; local 4.32 compilation and 21-declaration axiom audit passed",
+    "checks": "verification/aristotle-stage1-lean428-subproblems-20261024/results/local-checks.json",
+    "gate_A_closed": false
+  },
+  "version_investigation": "verification/aristotle-version-investigation-20261023/FINDINGS.txt",
+  "source_visibility_issue": {
+    "task_id": "4e62a670-0456-49fc-8f9d-ccb52ff730e4",
+    "resolution": "Aristotle acknowledges inspecting separate RequestProject starter; actual repository present and complete. No re-upload required.",
+    "evidence_scope": "Aristotle diagnostic response"
+  },
+  "support_escalation": {
+    "reported_by": "Aristotle",
+    "delivery_confirmed_by_agent": true,
+    "reference_id": "596ba3f0",
+    "reply_in_chat_expected": false
+  },
+  "local_verification": {
+    "target": "GateAJointAssembly",
+    "compiler": "Lean 4.32.0",
+    "source_modules_passed": 294,
+    "exit_code": 0,
+    "scope": "Conditional assembly and prerequisites; not E/hJoint existence or Gate A closure"
+  },
+  "isolated_428_authorized": true,
+  "primary_project_toolchain_unchanged": true
 }

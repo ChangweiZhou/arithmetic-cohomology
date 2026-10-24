@@ -1,0 +1,24 @@
+# Summary of changes for run 28144fd4-b6de-48ba-a43d-48985247f853
+I couldn't do any of the requested Gate A work because none of the source files it depends on are in this project. Gate A is still open: `E` and `hJoint` are still unbuilt, and I did not apply `jointNativeAt_of`. I wrote no Lean files, changed nothing, and have no new import lists to return.
+
+**What the project contains:** only `ARISTOTLE_SUMMARY.md`, an imports-only `RequestProject/Main.lean`, `lakefile.toml`, `lake-manifest.json` and `lean-toolchain`. The toolchain is pinned to Lean v4.28.0 and Mathlib v4.28.0, not the v4.32.0 you named.
+
+**What is missing:** I searched the whole filesystem and none of these are present anywhere:
+- the migration packages, `MIGRATION_README.txt`, `RESTORE_DEPENDENCIES.py` and `GATE_A_CONTINUATION.txt`;
+- the theta library that defines `theta_zpow_q_smul`;
+- `GateADoubleOriginal`, `GateAMarking`, `GateAGraphCharacter` and `GateADoubleCover`;
+- the modules defining `TempObj`, `HasNativeThetaEvaluationAt` and `jointNativeAt_of`;
+- the Tate parametrization, isogeny and divisor APIs;
+- `references/EtTh.txt`, which you described as already local, and `GATE_A_THETA_ROOT_OBJECTS_PROPOSAL_20261023f.md`.
+
+**Why I stopped rather than writing a candidate:** your next deliverable is a candidate file proving `thetaDD_shift`, `F_periodic`, `lambda_periodic`, `F_level` and `lambda_cocycle` against the *actual* `theta_zpow_q_smul` signature, with module paths checked against the sources. I can't see that signature, its normalization or its types for positive `N`/`k`. Any file I wrote would rest on a guessed signature or a stand-in theta function, which is the pseudocode or replacement model you ruled out.
+
+The same applies to everything after it:
+- the audit of points 1–4 (curve period \(\pi^N\) versus parameter \(q^N\), the H-stable orbit, the Kummer-class constants, and algebraizing `F_N`);
+- the first concrete step on T1;
+- the Prop. 1.1 and Lemma 1.2 actions with the doubled constants from EtTh;
+- `E`, `hJoint` and the closing application.
+
+Each of these needs those declarations or that reference text, and I didn't reconstruct any of it from memory.
+
+**To continue:** please upload the restored Gate A source packages (including the theta library, the Gate A modules and the `TempObj`/`JointNativeAt` modules), `references/EtTh.txt` and the proposal file into this project. With those in place I can start on the candidate theta-identities file and the T1 construction.

@@ -1,0 +1,55 @@
+{
+  "compiler": "Lean (version 4.32.0, arm64-apple-darwin24.6.0, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)",
+  "checks": [
+    {
+      "module": "Iut.SourceFaithful.Algebra.RescaledRoot",
+      "exit_code": 0,
+      "seconds": 10.369065083097667,
+      "command": [
+        "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.32.0/bin/lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project",
+        "-Dwarn.sorry=true",
+        "-DrelaxedAutoImplicit=false",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/RescaledRoot.lean",
+        "-o",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.gate-build/Iut/SourceFaithful/Algebra/RescaledRoot.olean"
+      ]
+    },
+    {
+      "module": "Iut.SourceFaithful.Algebra.NormalizationQuotient",
+      "exit_code": 0,
+      "seconds": 6.892509582918137,
+      "command": [
+        "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.32.0/bin/lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project",
+        "-Dwarn.sorry=true",
+        "-DrelaxedAutoImplicit=false",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/NormalizationQuotient.lean",
+        "-o",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.gate-build/Iut/SourceFaithful/Algebra/NormalizationQuotient.olean"
+      ]
+    }
+  ],
+  "scope": "Standalone algebra only; no Gate A source class or object identification",
+  "axiom_audit": {
+    "exit_code": 0,
+    "declarations": 21,
+    "only_standard_axioms": true
+  },
+  "integrated_sources": [
+    {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/RescaledRoot.lean",
+      "sha256": "0ed1e9dcc9525999c10cf1b0b6028bb2e042565dd7b898c9d42440c840506d52"
+    },
+    {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/NormalizationQuotient.lean",
+      "sha256": "3d317a04ffcf51a89b0dd58b31bd00e9c77b0f897aafa6fbcd8ab8f0f1c46798"
+    }
+  ],
+  "adaptations": [
+    "Remove module/public header; use noncomputable section",
+    "Rename standalone namespace to Iut.SourceFaithful.Algebra",
+    "Adapt audit import paths; theorem statements/proofs unchanged"
+  ],
+  "gate_A_closed": false
+}

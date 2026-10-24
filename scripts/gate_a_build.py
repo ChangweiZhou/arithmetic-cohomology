@@ -109,6 +109,27 @@ def main():
     stamp_file = OUT / 'stamps.json'
     stamps = json.loads(stamp_file.read_text()) if stamp_file.exists() else {}
     done = {m for m in info if info[m][0] == 'pre'}
+    # A partial namespace in OUT shadows every later search root, including
+    # transitive imports of prebuilt modules. Mirror complete pinned package
+    # artifact trees, retaining modules selected for compilation from source.
+    from_source = {m for m in info if info[m][0] == 'src'}
+    for package in PREBUILT:
+        for original in package.rglob('*'):
+            if not original.is_file() or not ('.olean' in original.name or original.suffix == '.ir'):
+                continue
+            relative = original.relative_to(package)
+            stem = str(relative).split('.olean', 1)[0] if '.olean' in original.name else str(relative.with_suffix(''))
+            module = stem.replace(os.sep, '.')
+            if module in from_source:
+                continue
+            link = OUT / relative
+            link.parent.mkdir(parents=True, exist_ok=True)
+            if link.is_symlink():
+                if link.resolve() == original.resolve():
+                    continue
+                link.unlink()
+            if not link.exists():
+                link.symlink_to(original.resolve())
     keys = {m: sha(info[m][1]) for m in done}
     context = [sha(lean), sha(ROOT / 'lean-toolchain'), sha(ROOT / 'lake-manifest.json')]
 
@@ -120,6 +141,13 @@ def main():
         _, root, src = info[m]
         o = OUT / rel(m).with_suffix('.olean')
         o.parent.mkdir(parents=True, exist_ok=True)
+        # A module can move from a prebuilt dependency to a source target between
+        # invocations. Never let compiler output overwrite a pinned cache through
+        # one of the artifact links created above.
+        for suffix in ('.olean', '.olean.private', '.olean.server', '.ilean', '.ir'):
+            artifact = OUT / rel(m).with_suffix(suffix)
+            if artifact.is_symlink():
+                artifact.unlink()
         log = OUT / 'logs' / (m + '.log')
         log.parent.mkdir(parents=True, exist_ok=True)
         t = time.monotonic()
@@ -161,7 +189,9 @@ def main():
                 o = OUT / rel(m).with_suffix('.olean')
                 if rc == 0 and o.exists() and not re.search(r"declaration uses [‘']sorry[’']", text):
                     keys[m] = sha(o); done.add(m); stamps[m] = {'key': k, 'olean_sha256': keys[m]}
-                    stamp_file.write_text(json.dumps(stamps, indent=1))
+                    temporary = stamp_file.with_suffix('.tmp')
+                    temporary.write_text(json.dumps(stamps, indent=1))
+                    temporary.replace(stamp_file)
                     warn = ' (declaration uses sorry!)' if 'declaration uses \'sorry\'' in text else ''
                     print(f'PASS {m} {sec}s{warn}', flush=True)
                 else:

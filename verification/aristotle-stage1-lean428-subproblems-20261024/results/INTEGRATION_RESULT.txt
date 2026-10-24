@@ -1,0 +1,12 @@
+Integrated Aristotle task 8bc486c0-deca-42ea-a13e-bf6525aabd83.
+Both downloaded Lean sources match their reported SHA256 values. Preserved original sources
+and 4.28 status separately. Added reusable algebra modules under Iut/SourceFaithful/Algebra,
+removing module/public headers and adapting namespaces only; mathematical statements and
+proofs are unchanged. Both modules passed local pinned Lean 4.32.0 checks with warn.sorry=true
+and relaxedAutoImplicit=false. The 21-declaration axiom audit passed with only propext,
+Classical.choice and Quot.sound (or subsets). No full/default build is claimed.
+
+These modules provide rescaled different-degree root-algebra maps, composition, root-action
+equivariance, factorization and generic normalization quotient identities. They do not yet
+identify those maps with the original theta covers, construct canonical E, prove hJoint,
+or close Gate A. The primary toolchain and dependency pins are unchanged.
