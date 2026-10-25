@@ -2,6 +2,10 @@
 
 Verified 2026-10-25 against preserved original source bytes, compiler logs, terminal receipts and already-published repository evidence. This corrects and replaces the absence claims in this memo as first published at commit `484cc235df934bbfeff0448272670712832ea14d`. No compilation or new proof acceptance occurred during this correction.
 
+## Current horizontal progress (2026-10-25 14:10 UTC)
+
+The actual full-map naturality `originalCompatiblePointInsertion_naturality_direct` (hn) is now accepted after retained ordinary export and a separate normal fatal importing audit. [Source, audit and qualified warning evidence](../faltings-rr-20261025-naturality/README.md) record the exact boundary. Middle pointwise comparison (hp) and actual insertion consumer remain unaccepted; no complete horizontal increment or final RR acceptance follows. The correction and existing-object reuse guidance below remain in force.
+
 ## Correction
 
 The earlier search covered unpacked current sources but missed archived checked owners. It incorrectly suggested that the actual all-divisor norm, Haar chi and intersection constructor had not been built, and identified only the generic RR endpoint. Those statements are withdrawn. Missing current-library artifacts are not evidence of missing definitions or missing historical proofs.

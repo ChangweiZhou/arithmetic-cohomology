@@ -1,0 +1,85 @@
+{
+  "module": "FaltingsRROriginalPointInsertionNaturalityDirect",
+  "status": "DIAGNOSTIC_STANDARD_WRITER_OUTPUT_NOT_ACCEPTED",
+  "exit_code": 0,
+  "source_sha256": "6be19175dd1689299224233ff33f358161f24258d93b1c9d7638551e5196d391",
+  "elapsed_seconds": 473.192,
+  "started_utc": "2026-10-25T14:02:26.117681+00:00",
+  "finished_utc": "2026-10-25T14:10:19.309638+00:00",
+  "log_sha256": "56dac7e100559bc61797a59c1fe77fa42fe7dd87c291fdfe8bd5ce075bbd3105",
+  "max_memory_mib": 6500,
+  "max_heartbeats": 8000000,
+  "max_rec_depth": 4096,
+  "max_errors": 1,
+  "runner_sha256": "9bd36f1f074c40663873e45d96e716ca60c21a392aad6055bb11126e065447fd",
+  "raw_receipt_sha256": "dcda46f1d1721a89eaf8030fc832a9a94ab95539da72c6745205660796199b33",
+  "full_log_bytes": 105489,
+  "published_source_sha256": "ea760cc97abef90ec37e8ec68eb476e279a6341468ebb3e6cdf0f897630355e6",
+  "toolchain": "Lean4.28.0",
+  "lean_options": [
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=8000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096",
+    "--profile"
+  ],
+  "ordinary_cli_output_flag": false,
+  "imports": [
+    {
+      "module": "FaltingsRRActualArithmeticPointHelpers06",
+      "sha256": "9c4a5b9c24e70457b680be1af2a3df99b283677f263d2d99cf3fe2e91d4194dd"
+    },
+    {
+      "module": "FaltingsRRActualCompatiblePointMaps",
+      "sha256": "55f663b94672498c204edc629db07d0468bff91341056b808ce4a9d9d40df1e0"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleScalarExtension",
+      "sha256": "06e9826bbb8dfe19a04e710c04e4fce82d52265d276463376d72cdceb71e093c"
+    },
+    {
+      "module": "FaltingsImageDensityFrames",
+      "sha256": "e5551c01cdd937c07e29ae0620852a18a400d0444b7af0677c539a6c3e2d2bda"
+    },
+    {
+      "module": "FaltingsRRActualArithmeticQuotientPoint",
+      "sha256": "9942c4c47d1ab5b782deb8ae55613d6b27d486b26a4e23d0b16538d0c8571544"
+    },
+    {
+      "module": "FaltingsRROriginalRetainedTransportCore",
+      "sha256": "7f60265e71dff0d1afbb3a2fdcba2d404abf15ae5303c38fe7a68f4b74d108ce"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRROriginalPointInsertionNaturalityDirect",
+      "sha256": "8597de39fc2c89222006b0888c2d3ef90e78b80d5a2328ca1e03e3d4033bbbfa",
+      "bytes": 4103056
+    }
+  ],
+  "exact_log_extracts": [
+    {
+      "line": 1451,
+      "text": "PANIC at _private.Lean.LibrarySuggestions.SymbolFrequency.0.Lean.Environment.unsafeRunMetaM Lean.LibrarySuggestions.SymbolFrequency:75:24: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+    },
+    {
+      "line": 1555,
+      "text": "PANIC at _private.Lean.LibrarySuggestions.SymbolFrequency.0.Lean.Environment.unsafeRunMetaM Lean.LibrarySuggestions.SymbolFrequency:75:24: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached"
+    },
+    {
+      "line": 1659,
+      "text": "POINT_WRITER_LIFETIME ORDINARY_WRITE_MODULE RETURNED elapsed_ms=385 output_exists=true"
+    },
+    {
+      "line": 1661,
+      "text": "POINT_WRITER_LIFETIME EXTRA_REFERENCE_RELEASE RETURNED elapsed_ms=0"
+    },
+    {
+      "line": 1662,
+      "text": "POINT_WRITER_LIFETIME DIAGNOSTIC RETURNED; NORMAL_FRONTEND_UNMODIFIED"
+    }
+  ]
+}
