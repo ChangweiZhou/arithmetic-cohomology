@@ -1,0 +1,80 @@
+{
+  "module": "FaltingsRROriginalMiddlePointPastingAudit",
+  "status": "COMPILED_CURRENT_DEPENDENCY",
+  "exit_code": 0,
+  "source_sha256": "bc7d69e069d3c28ea82c3dbcfdb01dbae49c6a73fac26b05da78303d9ae87e2a",
+  "elapsed_seconds": 5.004,
+  "started_utc": "2026-10-25T21:03:56.022800+00:00",
+  "finished_utc": "2026-10-25T21:04:01.026642+00:00",
+  "log_sha256": "a6761aab80d9b1690c647e142998eaca0431af0f5ae93de318176e90c8437932",
+  "max_memory_mib": 6500,
+  "max_heartbeats": 8000000,
+  "max_rec_depth": 4096,
+  "runner_sha256": "394512e914320cc417077bf359f10fa2ca8293e7deb3a8911fccd9fec66a5e0e",
+  "raw_receipt_sha256": "7f8a6f70846d71f5d092d41878c729e4019221756cc2da5d076c7ca47c46bdfc",
+  "full_log_bytes": 3376,
+  "toolchain": "Lean4.28.0",
+  "ordinary_cli_output": true,
+  "retained_writer": false,
+  "publication_recompiled": false,
+  "source_published_sha256": "bc7d69e069d3c28ea82c3dbcfdb01dbae49c6a73fac26b05da78303d9ae87e2a",
+  "lean_options": [
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=8000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096",
+    "--profile",
+    "-o <module output>"
+  ],
+  "imports": [
+    {
+      "module": "FaltingsRROriginalMiddlePointPasting",
+      "sha256": "02550de08f7ac72cf91f8a0aff218657cddf7475fd151235890cd46209dacfc7"
+    },
+    {
+      "module": "FaltingsRROriginalModelDeterminantPointComparison",
+      "sha256": "7d3fe97b54832c303df6365f37a05f94fb759126b586d638034681ea1ded0d6a"
+    },
+    {
+      "module": "FaltingsRROriginalProductContraction",
+      "sha256": "e1f78985e07f0d1ae76b331caec0e447d950ad3fa7bc438f21c463635f6e7596"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleArithmeticRow",
+      "sha256": "4941f5080154bcd5524878fee759a4ffa2f2a9c4776b82b1a8321d5b9cbafd50"
+    },
+    {
+      "module": "FaltingsOriginalRestrictionCanonicalPointFrames",
+      "sha256": "78636746ae6d44338fa24b4c6440d90e6c1242f7f1c2cd1b62e198edfa29764f"
+    },
+    {
+      "module": "Lean",
+      "sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRROriginalMiddlePointPastingAudit",
+      "sha256": "3165d22feacf0d9eee5de9d537a4bac3251da7fcfbe07d03ca247a7eae9b1026",
+      "bytes": 41192
+    }
+  ],
+  "exact_log_extracts": [
+    {
+      "line": 2,
+      "text": "HORIZONTAL_ENDPOINT AUDIT TYPE BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalMiddlePointPasting"
+    },
+    {
+      "line": 3,
+      "text": "HORIZONTAL_ENDPOINT AUDIT TYPE RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalMiddlePointPasting"
+    },
+    {
+      "line": 48,
+      "text": "ArithCoh.Faltings.RiemannRochConstruction.originalMiddlePointPasting: [propext, Quot.sound, Classical.choice]"
+    }
+  ],
+  "warning_contexts": []
+}

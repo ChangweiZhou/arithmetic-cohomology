@@ -2,6 +2,10 @@
 
 Verified 2026-10-25 against preserved original source bytes, compiler logs, terminal receipts and already-published repository evidence. This corrects and replaces the absence claims in this memo as first published at commit `484cc235df934bbfeff0448272670712832ea14d`. No compilation or new proof acceptance occurred during this correction.
 
+## Generic Middle component progress (2026-10-25 21:04 UTC)
+
+`originalMiddlePointPasting`, the exact generic original coordinate equation, now has ordinary producer compilation and a fresh fatal full-type/standard-axiom importing audit. [Checked source and evidence](../faltings-rr-20261025-middle-pasting/README.md) disclose its precise scope and producer linter warning. The actual geometric specialization `originalCompatibleMiddle_point_apply` (hp) remains open; the insertion consumer and final actual RR remain unaccepted. This does not change the existing hn acceptance or the corrected reuse guidance below.
+
 ## Current horizontal progress (2026-10-25 14:10 UTC)
 
 The actual full-map naturality `originalCompatiblePointInsertion_naturality_direct` (hn) is now accepted after retained ordinary export and a separate normal fatal importing audit. [Source, audit and qualified warning evidence](../faltings-rr-20261025-naturality/README.md) record the exact boundary. Middle pointwise comparison (hp) and actual insertion consumer remain unaccepted; no complete horizontal increment or final RR acceptance follows. The correction and existing-object reuse guidance below remain in force.
