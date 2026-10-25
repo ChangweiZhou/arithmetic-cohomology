@@ -114,6 +114,13 @@ class Monitor:
             age = float("inf")
         compiler = self.compiler_state()
         evidence = self.current_evidence()
+        health = read_json(self.health_path) or {}
+        health_enabled = health.get("enabled") is True
+        try:
+            health_age = max(0, (datetime.now(timezone.utc) - datetime.fromisoformat(health["checked_at"])).total_seconds())
+        except (KeyError, TypeError, ValueError):
+            health_age = float("inf")
+        health_overdue = health_enabled and health_age > health.get("overdue_after_seconds", 360)
         workers = []
         for number, item in enumerate(current.get("workers", []), 1):
             item = dict(item)
@@ -124,7 +131,7 @@ class Monitor:
                 if path.is_file() and path.suffix in EXTENSIONS:
                     artifacts.append({"name": path.name, "modified_at": datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat(), "size": path.stat().st_size})
             artifacts.sort(key=lambda a: a["modified_at"], reverse=True)
-            report = read_json(self.seed_path.parent / "runtime" / (key + ".json"))
+            report = read_json(folder / "status.json") or read_json(self.seed_path.parent / "runtime" / (key + ".json"))
             stamp = (report or {}).get("updated_at", observed)
             try: report_age = max(0, (datetime.now(timezone.utc) - datetime.fromisoformat(stamp)).total_seconds())
             except (TypeError, ValueError): report_age = float("inf")
@@ -150,6 +157,24 @@ class Monitor:
                 runtime = "checking" if compiler["active"] else "unavailable"
                 checked_at = utcnow() if compiler["active"] else stamp
                 reason = "Compiler process observed on each refresh" if compiler["active"] else "No visible compiler; not a claim that agents stopped"
+            observation = health.get("workers", {}).get(key, {}) if health_enabled else {}
+            if observation:
+                runtime = observation.get("runtime_state", "unavailable")
+                checked_at = observation.get("checked_at", health.get("checked_at"))
+                reason = observation.get("reason", "Agent runtime observation")
+                if health_overdue:
+                    state = "unknown"
+                    reason = "Agent runtime observation overdue; " + reason
+                elif runtime in {"errored", "unavailable"}:
+                    state = "needs_input" if runtime == "errored" else "unknown"
+                elif runtime == "retrying":
+                    state = "queued"
+                elif runtime == "running":
+                    state = "completed" if (report or {}).get("state") == "completed" else "queued" if (report or {}).get("state") in {"queued", "waiting"} else "running"
+                elif runtime == "completed":
+                    state = "completed" if (report or {}).get("state") == "completed" else "unknown"
+                    if state == "unknown":
+                        reason += "; finished agent turn needs assignment-scope review"
             entries = [r for r in evidence.get("components", []) if r["folder"] == item.get("folder", key)]
             count = sum(r["printed_axiom_audits"] for r in entries)
             item.update(number=number, state=state, updated_at=stamp, status_source="worker progress feed" if report else "coordinator snapshot", status_read_error=False,
@@ -160,7 +185,7 @@ class Monitor:
         return {"observed_at": utcnow(), "poll_seconds": 3, "stale_after_seconds": 600,
                 "proof_status": "unverified", "proof_note": "Stage 1 gates A–D remain open. Checked components and finished assignments do not establish Corollary 3.12 or ABC.",
                 "workers": workers, "gates": current.get("gates", []), "evidence": evidence, "compiler": compiler,
-                "health": {"enabled": False, "checked_at": observed, "overdue": age > 600, "mode": "worker_progress_and_live_compilers"}}
+                "health": {"enabled": health_enabled, "checked_at": health.get("checked_at", observed), "overdue": health_overdue if health_enabled else age > 600, "mode": "agent_runtime_and_worker_reports" if health_enabled else "worker_progress_and_live_compilers"}}
 
     @staticmethod
     def compiler_state():

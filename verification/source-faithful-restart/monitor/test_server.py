@@ -46,6 +46,37 @@ class MonitorTests(unittest.TestCase):
         self.assertEqual(result['workers'][0]['state'], 'unknown')
         self.assertEqual(result['proof_status'], 'unverified')
 
+    def test_current_agent_observation_overrides_stale_report(self):
+        self.health("running")
+        data = {"workers": [{"id": "hull-quotient"}]}
+        with patch.object(Monitor, 'compiler_state', return_value={"active": False}), patch.object(Monitor, 'current_evidence', return_value={"components": []}):
+            result = self.monitor.current_snapshot(data)
+        self.assertEqual(result['workers'][0]['state'], 'running')
+        self.assertTrue(result['health']['enabled'])
+
+    def test_current_error_observation_overrides_running_report(self):
+        self.health("errored")
+        data = {"runtime_checked_at": datetime.now(timezone.utc).isoformat(), "workers": [{"id": "hull-quotient", "runtime_state": "running"}]}
+        with patch.object(Monitor, 'compiler_state', return_value={"active": False}), patch.object(Monitor, 'current_evidence', return_value={"components": []}):
+            result = self.monitor.current_snapshot(data)
+        self.assertEqual(result['workers'][0]['state'], 'needs_input')
+        self.assertEqual(result['workers'][0]['runtime']['runtime_state'], 'errored')
+
+    def test_current_overdue_observation_is_unknown(self):
+        self.health("running", age_minutes=7)
+        data = {"workers": [{"id": "hull-quotient"}]}
+        with patch.object(Monitor, 'compiler_state', return_value={"active": False}), patch.object(Monitor, 'current_evidence', return_value={"components": []}):
+            result = self.monitor.current_snapshot(data)
+        self.assertEqual(result['workers'][0]['state'], 'unknown')
+
+    def test_current_reads_worker_status_file(self):
+        self.health("running")
+        (self.folder / 'status.json').write_text(json.dumps({'state': 'running', 'phase': 'Actual source proof', 'updated_at': datetime.now(timezone.utc).isoformat()}))
+        data = {"workers": [{"id": "hull-quotient"}]}
+        with patch.object(Monitor, 'compiler_state', return_value={"active": False}), patch.object(Monitor, 'current_evidence', return_value={"components": []}):
+            result = self.monitor.current_snapshot(data)
+        self.assertEqual(result['workers'][0]['phase'], 'Actual source proof')
+
     def test_current_completed_draft_does_not_become_active(self):
         data = {"runtime_checked_at":datetime.now(timezone.utc).isoformat(), "workers":[{"id":"hull-quotient", "runtime_state":"completed"}]}
         with patch.object(Monitor, 'compiler_state', return_value={"active":True,"module":"Elsewhere"}), patch.object(Monitor, 'current_evidence', return_value={"components":[]}):

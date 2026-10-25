@@ -126,8 +126,8 @@ def originalParameter : (completionImage prime w)ˣ :=
 theorem originalParameter_tate (hw : Iut.IsBadK D w) :
     (((originalParameter D htwo prime w : (completionImage prime w)ˣ) : completionImage prime w) :
       PadicAlgCl prime) = completionEmbedding prime w ((D.tate.S w hw).t.q : Iut.localCompletion w) := by
-  change completionEmbedding prime w ((Iut.qrootOf D htwo w) ^ (2*D.ℓ)) = _
-  rw[Iut.qrootOf_spec D htwo hw]
+  change completionEmbedding prime w ((Iut.qrootOf D w) ^ (2*D.ℓ)) = _
+  rw[Iut.qrootOf_spec D hw]
 
 /-- The actual source K_N for the ORIGINAL initial-Theta local Tate parameter. -/
 def originalTateField (N : ℕ) :=
@@ -145,12 +145,12 @@ theorem originalTateField_finite (N : ℕ) (hN : 0 < N) :
     (originalParameter D htwo prime w) N hN
 
 /-- The original prescribed2ell root is present in the actual2ell theta-cover field. -/
-theorem original_underlined_mem : completionEmbedding prime w (Iut.qrootOf D htwo w) ∈
+theorem original_underlined_mem : completionEmbedding prime w (Iut.qrootOf D w) ∈
     originalTateField D htwo prime w (2*D.ℓ) := by
   apply root_mem_tate
   left
-  change (completionEmbedding prime w (Iut.qrootOf D htwo w)) ^ (2*D.ℓ) =
-    completionEmbedding prime w ((Iut.qrootOf D htwo w) ^ (2*D.ℓ))
+  change (completionEmbedding prime w (Iut.qrootOf D w)) ^ (2*D.ℓ) =
+    completionEmbedding prime w ((Iut.qrootOf D w) ^ (2*D.ℓ))
   exact (map_pow (completionEmbedding prime w) _ _).symm
 
 end InitialTheta

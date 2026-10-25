@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-10-20T16:09:24.288785+00:00",
+  "updated_at": "2026-10-25T23:09:19.647011+00:00",
   "reason": "Observed substantial memory compression during three concurrent cold Lean import/check processes; user requested faster progress.",
-  "policy": "Drain existing processes safely. Start at most ONE subsequent memory-heavy Lean/LSP/CLI at a time, granted by coordinator after current reported processes close. Source review/editing can continue. No passing rebuilds, model changes or blind compiler interruption.",
-  "phase": "idle",
+  "policy": "At most one new Lean process globally; geometry owns initial grant, actions then evaluation. Preserve passing caches. No full builds or lake update.",
+  "phase": "paused",
   "current_grant": null,
   "reported_existing_processes": {
     "hull-quotient": {
@@ -25,11 +25,14 @@
       "completion_scope": "Three scoped exports + new-three63 standard-axiom audit; full source/Psi/E open."
     }
   },
-  "next_priority": [],
-  "source_of_process_state": "Worker1 confirms sequential one-thread dependency orchestrator; Worker2 compiler closed.",
+  "next_priority": [
+    "volume-comparison: SourceChartCoordinates3 then SourceIdeal12",
+    "hull-quotient: ChartPartial3 after coordinates"
+  ],
+  "source_of_process_state": "Constants compiler ended, failed log reviewed, actions explicitly released; HTTP monitor observed empty slot before geometry grant",
   "source_only_assignments": {
-    "shifts-she": "Preserve PASS28; prepare literal existence consumer; no concurrent compiler.",
-    "descent-ipl": "Read-only zero-label residue audit finished: marked division-cover normalization chart still absent."
+    "shifts-she": "GateASourceEtaConstants drafted; queued next",
+    "volume-comparison": "GateANativeThetaEvaluation drafted; queued after actions"
   },
   "grant_history": [
     {
@@ -44,6 +47,621 @@
       "scope": "Only missing pinned Pi1.FundamentalGroup.Point dependency closure and existing ordinary/affine path checks under consolidated pins; no full build.",
       "release_required": true,
       "preflight": "ps observed no Lean or Lake compiler before this run; old grant is historical."
+    },
+    {
+      "worker": "hull-quotient",
+      "target": "GateAFiniteThetaQuotient",
+      "released_at": "2026-10-25T15:31:47.216346+00:00",
+      "exit_code": 1,
+      "scope": "Unverified quotient descent; final orientation rewrite corrected and awaiting recheck; no accepted proof"
+    },
+    {
+      "worker": "shifts-she",
+      "target": "GateASourceEtaConstants",
+      "released_at": "2026-10-25T15:36:48.472564+00:00",
+      "exit_code": 1,
+      "scope": "Blocked by stale qrootOf API in unverified prerequisite; no constants artifact accepted; minimal repair awaiting recheck"
+    },
+    {
+      "worker": "volume-comparison",
+      "target": "GateANativeThetaEvaluation",
+      "released_at": "2026-10-25T15:39:36.936634+00:00",
+      "exit_code": 1,
+      "scope": "Unit-power coercion elaboration error; repair saved, retry queued; no accepted nonvanishing theorem"
+    },
+    {
+      "worker": "hull-quotient",
+      "targets": [
+        "GateAFiniteThetaQuotient",
+        "GateAFiniteThetaWeightTwo"
+      ],
+      "released_at": "2026-10-25T15:44:22.688312+00:00",
+      "exit_code": 0,
+      "scope": "Literal analytic quotient descent and weight-two coordinate span checked; not all-N algebraicity/TempObj or Gate A closure"
+    },
+    {
+      "worker": "shifts-she",
+      "target": "GateASourceEtaConstants",
+      "released_at": "2026-10-25T15:54:22.389419+00:00",
+      "exit_code": 1,
+      "scope": "Repaired ActualThetaRadicalFields passed; new constants failed membership coercions and deterministic kernel timeouts; no constants artifact accepted"
+    },
+    {
+      "worker": "volume-comparison",
+      "target": "GateANativeThetaEvaluation",
+      "released_at": "2026-10-25T15:56:47.959410+00:00",
+      "exit_code": 0,
+      "scope": "Six original marked analytic/denominator lemmas passed with standard axioms; no source E or hJoint identification"
+    },
+    {
+      "worker": "hull-quotient",
+      "targets": [
+        "GateAFiniteThetaWeightThree",
+        "GateAFiniteThetaCoordinateEvaluation"
+      ],
+      "released_at": "2026-10-25T16:00:00.828411+00:00",
+      "exit_code": 1,
+      "scope": "Weight3 namespace/set-order failure; coordinate target blocked; no new component accepted; zero compiler observed"
+    },
+    {
+      "worker": "shifts-she",
+      "target": "GateASourceEtaConstants",
+      "released_at": "2026-10-25T16:04:34.053627+00:00",
+      "exit_code": 1,
+      "scope": "Integer-vs-natural exponent and concrete inclusion kernel timeout; no accepted constants theorem; source repairs planned"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 7178,
+      "released_at": "2026-10-25T16:09:09.766971+00:00",
+      "exit_code": 1,
+      "scope": "Residual coeff3 simplification failed; corrected source unverified; coordinate dependency blocked"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 68027,
+      "released_at": "2026-10-25T16:11:43.806019+00:00",
+      "exit_code": 1,
+      "scope": "11-declaration relative check failed proof mechanics; repaired source unverified; no relative artifact accepted"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 33213,
+      "released_at": "2026-10-25T16:16:34.314639+00:00",
+      "exit_code": 0,
+      "scope": "Exact doubled constants and GK-equivariant inclusion, 11 standard-axiom audits; no canonical E or hJoint"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 71600,
+      "released_at": "2026-10-25T16:20:36.982882+00:00",
+      "exit_code": 1,
+      "scope": "Weight3 passed; coordinate evaluation API failure, corrected source unverified"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 8955,
+      "exit_code": 1,
+      "released_at": "2026-10-25T16:23:36.015799+00:00",
+      "scope": "Relative retry failed map simplification and deterministic timeout; no accepted module, concrete hom repair saved"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 86765,
+      "released_at": "2026-10-25T16:35:35.596173+00:00",
+      "exit_code": 1,
+      "scope": "60 prerequisites passed/cached; DivisorLevel failed power commutations and missing existing node-map Noetherian instance, repaired source unverified"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 59122,
+      "released_at": "2026-10-25T16:38:32.555268+00:00",
+      "exit_code": 1,
+      "scope": "Coordinate target failed generator binding/eval proof inference; cache reused, corrected source unverified"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 56230,
+      "released_at": "2026-10-25T16:42:02.476906+00:00",
+      "exit_code": 1,
+      "scope": "Only transition proof failed; whole relative target unaccepted, typed map rewrite repair saved"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 92016,
+      "exit_code": 0,
+      "released_at": "2026-10-25T16:54:27.577596+00:00",
+      "scope": "Original local divisor kth-power pullback and completed-node square checked, standard axioms; no global E/hJoint"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 99622,
+      "exit_code": 1,
+      "released_at": "2026-10-25T17:19:40.523100+00:00",
+      "scope": "Single evaluator simplification failed; seven declarations not accepted; explicit quotient-evaluation rewrite repair saved"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 89428,
+      "exit_code": 0,
+      "released_at": "2026-10-25T17:22:36.297285+00:00",
+      "scope": "14 standard-axiom audits: common-zero relative identity, native GK cocycle preserving root correction/coherent transition; no canonical E or hJoint"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 34511,
+      "exit_code": 1,
+      "released_at": "2026-10-25T17:27:37.355133+00:00",
+      "scope": "21 prerequisites passed/cached; base-chain target failed gluing elaboration, repair source-only"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 28254,
+      "exit_code": 1,
+      "released_at": "2026-10-25T17:30:04.252631+00:00",
+      "scope": "Coordinate local evaluator equations elaborated; final semireducible rewrite failed, repaired source unverified"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 50141,
+      "exit_code": 1,
+      "released_at": "2026-10-25T17:34:10.824094+00:00",
+      "scope": "79prerequisites reused; base-chain y-square/gluing cast elaboration failed, no accepted map"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 93489,
+      "exit_code": 0,
+      "released_at": "2026-10-25T17:36:08.119478+00:00",
+      "scope": "Actual Tate coordinate-ring faithful K-algebra evaluation and evaluated monomial independence; no F_N/cover/E/hJoint"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 41204,
+      "exit_code": 0,
+      "released_at": "2026-10-25T17:40:58.024656+00:00",
+      "scope": "8 standard-axiom declarations for actual doubled root chart,2N cusps/Nth root/T\u00b2 transition; no E/hJoint"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 57676,
+      "exit_code": 0,
+      "released_at": "2026-10-25T17:43:09.104426+00:00",
+      "scope": "Actual inversion-glued base-chain levelMap and6standard audits; all-N Jdouble instantiation/line/actions E still open"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 56945,
+      "exit_code": 1,
+      "released_at": "2026-10-25T17:45:08.668254+00:00",
+      "scope": "Monomial singleton summability/convolution transparency failed, span blocked; no accepted target"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 37996,
+      "exit_code": 1,
+      "released_at": "2026-10-25T17:55:08.121369+00:00",
+      "scope": "TauRatio alias-conversion recursion and cross-product type conversion timeout; no accepted target; source repair planned"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 14771,
+      "exit_code": 1,
+      "released_at": "2026-10-25T17:57:39.975612+00:00",
+      "scope": "MonomialFamilies passed standard audits; CoordinateSpan failed3API/transparency goals; only Span retry needed"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 64724,
+      "exit_code": 0,
+      "released_at": "2026-10-25T18:05:08.740294+00:00",
+      "scope": "Actual doubled radical-field divisibility inclusions and original GK compatibility; no finite integral model/E"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 40885,
+      "exit_code": 1,
+      "released_at": "2026-10-25T18:09:27.844639+00:00",
+      "scope": "TauRatio final multiplication equality elaboration failed; no accepted target, typed repair planned"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 83870,
+      "exit_code": 0,
+      "released_at": "2026-10-25T18:12:42.846521+00:00",
+      "scope": "Constructive positive-weight coordinate basis/normalized polynomial expression, standard audits; actual F_N membership not yet checked"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 21182,
+      "exit_code": 1,
+      "released_at": "2026-10-25T18:20:05.853345+00:00",
+      "scope": "Coherent-root prerequisite passed; IntegralBridge failed restrictScalars conversions, repaired source unverified"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 73270,
+      "exit_code": 0,
+      "released_at": "2026-10-25T18:25:07.657743+00:00",
+      "scope": "Original tau coefficient/T\u00b2 transition and signed reciprocal cross-product in actual doubled overlap root ring; no finite class/E/hJoint"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 36758,
+      "exit_code": 1,
+      "released_at": "2026-10-25T18:27:36.318155+00:00",
+      "scope": "OddFamilies embedding/cast/zpow proof failed; repaired source unverified"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 72139,
+      "exit_code": 0,
+      "released_at": "2026-10-25T18:32:45.905123+00:00",
+      "scope": "Same-closure coherent K_N/all-root identification, original GK and integral-closure/radical ideal maps,5standard audits; not E"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 65280,
+      "exit_code": 1,
+      "released_at": "2026-10-25T18:37:39.121373+00:00",
+      "scope": "RootOpen power alias/type conversion timeout, no accepted target; actual source repair saved"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 35986,
+      "exit_code": 1,
+      "released_at": "2026-10-25T18:39:35.287317+00:00",
+      "scope": "OddFamilies2scalar/unit simplification failures; no accepted target"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 32219,
+      "exit_code": 1,
+      "released_at": "2026-10-25T19:19:09.385367+00:00",
+      "scope": "17prerequisites passed/cached; LevelLine failed chart/open/section conversion/concrete comparison/namespace, no accepted target"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 89047,
+      "exit_code": 1,
+      "released_at": "2026-10-25T19:23:38.290778+00:00",
+      "scope": "RootOpen final ring/universe specialization failed; explicit repair saved, no pass"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 64626,
+      "exit_code": 1,
+      "released_at": "2026-10-25T19:26:07.298241+00:00",
+      "scope": "OddFamilies single scalar product permutation failed; source repair saved, no accepted target"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 12139,
+      "exit_code": 1,
+      "released_at": "2026-10-25T19:31:06.644151+00:00",
+      "scope": "Generic line2coercion/simplification failures,216valid dependencies retained; no target pass"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 95339,
+      "exit_code": 0,
+      "released_at": "2026-10-25T19:34:06.571101+00:00",
+      "scope": "Original doubled root principal-open signed tau/xi power equation,5standard audits; no global fibre/E/hJoint"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 78036,
+      "exit_code": 1,
+      "released_at": "2026-10-25T19:36:42.180214+00:00",
+      "scope": "Odd sole hidden definitional equality failed; diagnostic/reflexivity repair saved, no accepted target"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 96174,
+      "exit_code": 0,
+      "released_at": "2026-10-25T19:41:30.062728+00:00",
+      "scope": "Generic actual T\u00b2cocycle/coherent base-map/quadratic line3standard audits; original comparison excluded, no E"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 96247,
+      "exit_code": 1,
+      "released_at": "2026-10-25T19:44:05.111548+00:00",
+      "scope": "Original carrier proof omitted proof-only hw binder; no accepted target, source repair saved"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 20718,
+      "exit_code": 1,
+      "released_at": "2026-10-25T19:46:32.724033+00:00",
+      "scope": "Odd diagnostic isolated distinct scalar zpow/typeclass instance paths; no accepted result"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 68929,
+      "exit_code": 1,
+      "released_at": "2026-10-25T19:50:29.217432+00:00",
+      "scope": "Canonical factor period lemmas omitted proof-only binders; no accepted target, repair saved"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 80663,
+      "exit_code": 1,
+      "released_at": "2026-10-25T19:53:11.062132+00:00",
+      "scope": "Carrier cast2 normalization failed; no accepted target, source repair pending"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 12551,
+      "exit_code": 0,
+      "released_at": "2026-10-25T19:55:28.975842+00:00",
+      "scope": "Literal thetaOdd convergence/value and F_N same-weight numerator/denominator on source-compatible carriers; no rational/cover/E claim"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 46777,
+      "exit_code": 0,
+      "released_at": "2026-10-25T20:04:52.083533+00:00",
+      "scope": "Original GK phase/integral node factors5standard audits, not eta/full action/E"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 7109,
+      "exit_code": 1,
+      "released_at": "2026-10-25T20:09:58.461736+00:00",
+      "scope": "Carrier redundant exponent rewrite failed after normalization, no accepted target"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 66413,
+      "exit_code": 1,
+      "released_at": "2026-10-25T20:11:51.921345+00:00",
+      "scope": "RationalExpression common-block multiplier commutation failed; source repair saved, target unaccepted"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 64321,
+      "exit_code": 1,
+      "released_at": "2026-10-25T20:16:22.204980+00:00",
+      "scope": "IntegralAction map_div/galRestrict implicit parameters failed; no target accepted"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 62193,
+      "exit_code": 0,
+      "released_at": "2026-10-25T20:21:27.777194+00:00",
+      "scope": "Exact original marked OffOrbit/carrier incl common zero,2standard audits; no fibre/E/hJoint"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 18951,
+      "exit_code": 0,
+      "released_at": "2026-10-25T20:23:53.400873+00:00",
+      "scope": "Actual F_N coordinate rational expression/nonzero denominator on explicit common-open and source-compatible carrier; no divisor/cover/E"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 1319,
+      "exit_code": 0,
+      "released_at": "2026-10-25T20:26:23.470724+00:00",
+      "scope": "Actual original integral coefficient automorphism/radical/period/derived phase law,5standard audits; no full theta action/E"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 14099,
+      "exit_code": 1,
+      "released_at": "2026-10-25T20:32:52.688095+00:00",
+      "scope": "OpenMaps forwardSource_xi source-alias elaboration timeout; source repair saved, no pass"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 25403,
+      "exit_code": 1,
+      "released_at": "2026-10-25T20:35:49.086424+00:00",
+      "scope": "Node syntax error doc comment before scoped variable;4standard audits insufficient for acceptance, repair saved"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 63540,
+      "exit_code": 1,
+      "released_at": "2026-10-25T20:37:28.161374+00:00",
+      "scope": "SourcePower redundant tactic after solved goal, target rejected; removal saved"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 34517,
+      "exit_code": 1,
+      "released_at": "2026-10-25T20:41:22.571496+00:00",
+      "scope": "OpenMaps mapped-root whnf timeout; abstract repair saved, no accepted target"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 72651,
+      "exit_code": 0,
+      "released_at": "2026-10-25T20:43:52.113661+00:00",
+      "scope": "Actual original GK/phase completed-node morphism4standard audits, no overlap/global line/E"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 34302,
+      "exit_code": 0,
+      "released_at": "2026-10-25T20:46:21.889312+00:00",
+      "scope": "Literal root-parameter thetaOdd power-pullback coefficients/weight checked; no formal correction or original source binding"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 65306,
+      "exit_code": 1,
+      "released_at": "2026-10-25T20:50:54.465741+00:00",
+      "scope": "OpenMaps concrete mapped-root application timeout; explicit type repair saved, no accepted target"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 31111,
+      "exit_code": 1,
+      "released_at": "2026-10-25T20:53:24.188352+00:00",
+      "scope": "TauPolynomial helper constant equality unspecified variable type; no accepted target"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 42287,
+      "exit_code": 1,
+      "released_at": "2026-10-25T20:55:52.627622+00:00",
+      "scope": "SourceProduct power-specialization unit coercion failed; no accepted module, repair saved"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 91282,
+      "exit_code": 1,
+      "released_at": "2026-10-25T21:41:04.799918+00:00",
+      "scope": "Repeated concrete mapped-root whnf timeout, explicit unfolding repair saved; no accepted target"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 52800,
+      "exit_code": 0,
+      "released_at": "2026-10-25T21:43:56.897820+00:00",
+      "scope": "Original tau polynomial scaling/inverse factor/adjacent multiplier/anchor4standard audits; no global action/E"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 21402,
+      "exit_code": 0,
+      "released_at": "2026-10-25T21:46:04.536880+00:00",
+      "scope": "Exact scalar cusp theta product sign/Euler factor and boundary support; no formal evaluation/source cover binding"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 85071,
+      "exit_code": 1,
+      "released_at": "2026-10-25T21:48:36.687405+00:00",
+      "scope": "CompletedIntegers missing Valued notation scope, source repair saved;no target pass"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 49205,
+      "exit_code": 1,
+      "released_at": "2026-10-25T21:53:11.934584+00:00",
+      "scope": "Overlap namespace/forward-y quotient constant rewrites failed; no pass, repair saved"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 61826,
+      "exit_code": 1,
+      "released_at": "2026-10-25T21:55:36.147638+00:00",
+      "scope": "CuspMap proof-only ideal-map binder omitted; repair saved, no accepted target"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 72434,
+      "exit_code": 1,
+      "released_at": "2026-10-25T21:58:04.948391+00:00",
+      "scope": "CompletedIntegers norm/valuation coercion timeouts, no target accepted; minimal proof extraction removed unrelated dependencies"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 72736,
+      "exit_code": 0,
+      "released_at": "2026-10-25T22:03:18.460078+00:00",
+      "scope": "Actual completed action restriction/inversion squares6standard audits; global Chain/composition/source-line/E unproved"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 44990,
+      "exit_code": 0,
+      "released_at": "2026-10-25T22:05:35.738256+00:00",
+      "scope": "Actual adic correction naturality under ideal-preserving map4,standard audits; not evaluation existence/source marking"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 95892,
+      "exit_code": 0,
+      "released_at": "2026-10-25T22:07:36.155650+00:00",
+      "scope": "Actual same-closure completed valuation ring complete/principal ideal normballs/adic completeness,5standard audits; no source map yet"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 60692,
+      "exit_code": 1,
+      "released_at": "2026-10-25T22:15:15.925759+00:00",
+      "scope": "GLOBALChain missing proof binder/original Phi namespace caused cascading errors; no accepted map, repair saved"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 81474,
+      "exit_code": 1,
+      "released_at": "2026-10-25T22:17:07.509220+00:00",
+      "scope": "CompletedProduct norm-limit API/subtype proof failed; source repair saved, no module pass"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 28482,
+      "exit_code": 1,
+      "released_at": "2026-10-25T22:24:06.705414+00:00",
+      "scope": "NormBall5passed;SourceIntegerMap missing derived local Algebra instance, source repair saved"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 34520,
+      "exit_code": 1,
+      "released_at": "2026-10-25T22:28:35.163940+00:00",
+      "scope": "GLOBALChain continuity proof binders/map conversions/gluing elaboration failed; source repair saved,no map pass"
+    },
+    {
+      "worker": "hull-quotient",
+      "session": 99570,
+      "exit_code": 0,
+      "released_at": "2026-10-25T22:30:36.123533+00:00",
+      "scope": "Analytic finite-product limit and actual Cp adic correction native-norm convergence, standard audits; no original eval map/finite-product specialization"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 15128,
+      "exit_code": 0,
+      "released_at": "2026-10-25T22:35:03.914116+00:00",
+      "scope": "Concrete original integer\u2192same Cp valuation-integer map4standard audits, no original chart eval yet"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 18244,
+      "exit_code": 1,
+      "released_at": "2026-10-25T22:40:05.183366+00:00",
+      "scope": "GLOBALChain continuity alias/ring-to-Spf transport failed, source repair saved; no global theorem"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 43325,
+      "exit_code": 1,
+      "released_at": "2026-10-25T22:45:04.467973+00:00",
+      "scope": "Closure base compatibility conversion failed; coefficient not reached, no module accepted"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 98367,
+      "exit_code": 0,
+      "released_at": "2026-10-25T22:50:07.215585+00:00",
+      "scope": "GLOBAL original same coherent-chain morphism/GK specialization/exact node restriction3standard audits; not group action/source RN/E"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 47257,
+      "exit_code": 1,
+      "released_at": "2026-10-25T22:55:11.422148+00:00",
+      "scope": "SourceClosureMap7 passed; CoefficientMap parser line break failed, no coefficient pass"
+    },
+    {
+      "worker": "shifts-she",
+      "session": 17226,
+      "exit_code": 1,
+      "released_at": "2026-10-25T23:00:09.169336+00:00",
+      "scope": "GLOBALGroup coefficient coercion/chart restriction rewriting failed, no action-law theorem accepted"
+    },
+    {
+      "worker": "volume-comparison",
+      "session": 7371,
+      "exit_code": 0,
+      "released_at": "2026-10-25T23:04:34.511898+00:00",
+      "scope": "Actual original O_KN\u2192same completed valuation coefficients7standard audits, no actual node eval/global descent"
     }
   ],
   "last_completion": {

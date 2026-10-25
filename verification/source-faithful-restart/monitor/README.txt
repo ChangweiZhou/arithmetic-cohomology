@@ -53,3 +53,12 @@ Automatic recovery
   source-file heartbeat is used. A failed runtime overrides an old Running
   report. An observation more than6minutes old yields Unknown for active
   reports. A completed worker turn does not certify its proof assignment.
+
+CURRENT GATE A RESTART (2026-10-25)
+  Worker1 hull-quotient: /root/gate_a_geometry — actual finite theta cover / TempObj.
+  Worker2 shifts-she: /root/gate_a_actions — source action pair / canonical E.
+  Worker3 volume-comparison: /root/gate_a_evaluation — SAME E native hJoint.
+  Worker4 descent-ipl: /root — integration, source fidelity, one-compiler queue.
+The heartbeat is active every two minutes. Runtime observations are separate from progress
+reports and compiler visibility; expired observations display Unknown. Scalar theta/algebra
+lemmas and the existing conditional assembly are checked; Gate A is still open.
