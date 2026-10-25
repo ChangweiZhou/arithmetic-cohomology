@@ -1,35 +1,91 @@
-# Actual-object RR: remaining assembly, 2026-10-25
+# Correction: existing actual RR objects and final assembly
 
-This supplements, rather than replaces, [the current501 gap list](../faltings-rr-20261024-current501/GAPS.md). The sole newly published theorem is original left transport539/540. The following is a bounded inspection of existing endpoint sources and acceptance records, not an assertion that every named source is already published or accepted.
+Verified 2026-10-25 against preserved original source bytes, compiler logs, terminal receipts and already-published repository evidence. This corrects and replaces the absence claims in this memo as first published at commit `484cc235df934bbfeff0448272670712832ea14d`. No compilation or new proof acceptance occurred during this correction.
 
-## Horizontal boundary
+## Correction
 
-The existing generator proof contains the full-map naturality equality needed by the actual point insertion consumer. Extracting that equality could avoid the generator/linearity detour, but the extracted source is **unaccepted** and is not published. The actual consumer `originalArithmeticInsertion_point` compares the original integral insertion after base change with the actual sequence insertion up to its Koszul sign; even acceptance of that theorem would not itself prove the arithmetic Euler-characteristic RR formula.
+The earlier search covered unpacked current sources but missed archived checked owners. It incorrectly suggested that the actual all-divisor norm, Haar chi and intersection constructor had not been built, and identified only the generic RR endpoint. Those statements are withdrawn. Missing current-library artifacts are not evidence of missing definitions or missing historical proofs.
 
-At this snapshot the Middle comparison remains unaccepted (the resumed normal compile failed at the 8M-heartbeat bound). Direct naturality has no accepted artifact; a lower-memory attempt failed and a higher-memory attempt remains pending. Resource failures and elaborator progress are not proofs of a mathematical mismatch or exported acceptance. The required importing audit and actual horizontal/vertical mixed union remain outstanding.
+The following concrete objects already exist and must be reused, not rebuilt. They are also already published on `codex/faltings-branch`, not merely stored in a private archive:
 
-## Existing actual objects versus missing assembly
+- `FaltingsRRActualNumericalInfinity.lean:63`: `actualRRGreenLambdaNorm`, the fixed signed finite norm multiplied by the actual infinite-coordinate exponential.
+- Same owner, line94: `actualRRGreenHaarChi`, the original H0/H1 Haar expression on that norm, including torsion and base-covolume normalization.
+- Same owner, line122: `actualRRGreenHaarChi_infinite_increment`.
+- `FaltingsRRActualIntersection.lean:165`: `actualRRPrimeIntersectionKernel`, using actual self-restriction degrees on the diagonal and actual finite intersection lengths plus Green contributions off-diagonal.
+- Same owner, line188: `actualRRIntersection`, the existing symmetric finite-kernel/infinite-fibre extension on the actual divisor carrier.
 
-- The signed-divisor decomposition and generation theorem `actualRR_hDecompose` already has an exit0/standard-axiom acceptance record. Do not re-prove it merely to instantiate the generic global theorem.
-- `FaltingsRRActualSignedDivisorLines` constructs the fixed signed prime-word sheaf O(D), with rank-one, zero/unit and infinite-fibre invariance results. Its accepted dependency status does not supply a completed divisor-indexed metric system.
-- The original Haar chi is built from actual cohomology, torsion and full-lattice covolumes, not from an RR recurrence. The actual arithmetic-isomorphism transport is accepted. `FaltingsRRActualFiniteSignedNorm` is existing source for the fixed finite divisor word, not an accepted final all-D chi construction.
-- Reuse the accepted native infinity Haar-scaling equation. The eventual all-D definition must use the same exponential rescaling of the actual positive finite norm; it must not define chi to be the desired quadratic answer.
-- Actual restriction degrees, signed native degree words and weighted vertical self-degrees exist separately. A ready generic `finiteKernelAdditiveIntersection`/`arakelovInfinityExtension` interface does not supply the actual symmetric prime kernel or its geometric evaluation fields.
-- The canonical presentation numerical adapter consumes an actual sheaf isomorphism from O(omega) to the canonical line; it does not construct that presentation. Bounded searches did not find the finished actual pairing/presentation/all-D assembly or an actual invocation of `rr_of_three_local_insertion_rules_global` outside its generic owner. This is a source-inspection finding, not an impossibility claim.
+Published owners verified by the publication worker at commit `484cc235`:
+- `verification/faltings-rr-20261022-addendum-clean05/isolated/7d29ec52dcdc43b4/FaltingsRRActualNumericalInfinity.lean` (Git blob `36cdbd04b8776c2eb373dbaca9095d565a505865`).
+- `verification/faltings-rr-20261022-addendum-clean05/isolated/5638b0b151c5248b/FaltingsRRActualIntersection.lean` (Git blob `c9bd0253a7f36171fd42545505a6bd1bcac86000`).
+- Accepted `FaltingsRRActualFiniteSignedNorm.lean` is also published under `verification/faltings-rr-20261022-addendum-clean05/isolated/8d51c94c9cff5e7c/`, with `CHECK.json` and `evidence/terminal-receipt.portable.json`. The earlier memo's current-artifact absence must not be interpreted as lack of historical norm acceptance. The publication worker also verified the checked finite signed horizontal and ordered-up norm owners.
 
-## Existing vertical chain and final readback
+The old source-only intersection-evaluation fragment is not evidence that these later constructors are absent. Some restriction/intersection readbacks remain relevant dependencies; that does not mean the intersection itself needs reconstruction.
 
-`actualRRVerticalPowerHaarChi_succ` already composes the associator identity, suffix-norm homogeneity/positivity, and the signed-packet increment. The associator, signed-step core, positive/negative packet producers, signed step and successor still require their ordinary checks and importing audits. Completing only the associator would not accept this dependency chain. Vertical work remains held; this note neither resumes it nor publishes its candidates.
+## Exact acceptance evidence
 
-For a vertical prime, writing a=deg(p|p), d=deg(N|p), c=chi(O_p), the existing signed-packet expressions are `(d+c+a)*logNv` and `(-d-c)*logNv`. The canonical-word numerical identity is `deg(omega|p)+a=-2*c`, conditional on its actual presentation isomorphism. With proved actual pairing evaluations these are the expected quadratic signed increments; the evaluations must not be supplied as new RR assumptions.
+Preserved archive: `FALTINGS_RR_PUBLICATION_PACKETS_20261022T1646.tar.xz`. Within `tmp/faltings-checked-publication-addendum03-20261022/local-evidence/`:
 
-The prime-power/suffix increment also needs identification with the original fixed `D.support.toList` sheaf and norm after support/order changes. A fixed-head increment is not yet the universal all-D vertical rule. These word-to-divisor attachments and the actual all-D norm/chi remain separate obligations from accepted local equations.
+| Module | Exact source SHA256 / evidence directory | Terminal result |
+|---|---|---|
+| `FaltingsRRActualNumericalInfinity` | `7d29ec52dcdc43b4419243d325138f949caf44acbeb298a41abac7a450d69be5` | `ACCEPTED_SOURCE`, exit0, 56.288s, 2026-10-22 16:34:25 UTC |
+| `FaltingsRRActualIntersection` | `5638b0b151c5248b536f24201b934ac61a2878a46a447ca94b4f560fe6b418cd` | `ACCEPTED_SOURCE`, exit0, 7.552s, 2026-10-22 16:28:28 UTC |
 
-## Minimal route, preserving existing owners
+Each directory contains its named `.lean`, `terminal-receipt.raw.json` and `compiler.raw.log`. Source and compiler-log hashes were independently matched to the terminal receipt during this review. Original exact-source packet equivalents are under `verification/faltings-rr-20261022-addendum03/isolated/7d29ec52dcdc43b4/` and `.../5638b0b151c5248b/`, each with `CHECK.json` and `evidence/terminal-receipt.portable.json`.
 
-1. Accept and audit the actual horizontal comparisons and consumer.
-2. Only after the vertical hold is explicitly lifted, check the existing associator/signed-packet/successor chain and the real joint union.
-3. Attach the actual canonical presentation and actual pairing evaluations, without assuming the target geometry-to-number equalities.
-4. Attach the original all-D norm/chi and signed-word transitions, then apply the existing global theorem using the checked decomposition.
+The later `addendum-clean05` publication retains provenance for comment-cleaned copies; the table above identifies original compiled bytes, not an assertion that comment-cleaned bytes have the same SHA256.
 
-No complete RR claim follows from the first two steps alone. No new recurrence-defined chi, assumed metric compatibility, new axiom or replacement cohomology object is introduced by this memo.
+The NumericalInfinity log explicitly records only `propext`, `Classical.choice`, `Quot.sound` for its norm, chi and numerical infinity theorem. Intersection's CHECK records completed whole-source acceptance but **no separate named declaration axiom audit**; none is newly claimed here. Neither historical receipt certifies the current mixed-library union or the final RR theorem. A receipt's overall `target: actualFaltingsRiemannRoch` is not endpoint acceptance.
+
+## Existing actual final endpoint
+
+Preserved archive `FALTINGS_RR_WHOLE_SOURCE_FROZEN_20261022T1052.tar.xz`, member `frozen-source/FaltingsRRActualFinalAssembly03.lean:113`, already contains the source declaration
+
+```
+ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch
+```
+
+with conclusion
+
+```
+actualRRGreenHaarChi D =
+  actualRRIntersection.pair D (D - omega_rel) / 2 + actualRRGreenHaarChi 0.
+```
+
+This is the actual source endpoint, not `rr_of_three_local_insertion_rules_global`. Its source and dependency closure remain unaccepted. The source already uses the fixed norm-defining word rather than an unnecessary arbitrary reorder/presentation theorem:
+
+1. `FaltingsRRActualTerminalFold` defines `actualRRFixedWordDivisor` and `actualRRFixedWordChi` using the exact finite sheaf/norm list.
+2. Its `actualRRFixedWordDivisor_support` and `actualRRFixedWordChi_support` identify that word, once at `d.support.toList`, with the existing actual divisor and `actualRRGreenHaarChi`.
+3. `actualRRFixedWord_riemannRoch` in FinalAssembly03 inducts over this same list, using the existing source heads `actualRRFixedHorizontalWholeHead_quadratic_increment` and `actualRRFixedVerticalWholeHead_quadratic_increment`.
+4. `actualRRGreenHaarChi_finite_riemannRoch` specializes the support word; `actualFaltingsRiemannRoch` uses the existing `actualRRGreenHaarChi_quadratic_defect_infinite` to finish the infinite coordinates.
+
+Thus neither a new generic induction framework nor a fresh all-D chi/intersection construction is needed. The checked general signed decomposition remains useful existing work, but is not this terminal source's induction route.
+
+## Exact remaining finite connections
+
+Use the existing source chains, without treating old draft headers as fresh acceptance:
+
+- Horizontal: actual original insertion comparison → actual horizontal full insertion / power step → `FaltingsRRActualHorizontalIntegerHead.actualRRHorizontalListHead_full` → `FaltingsRRHorizontalQuadraticHead.actualRRFixedHorizontalWholeHead_quadratic_increment`.
+- Vertical: actual norm-to-Haar-chi successor → existing power/integer telescope and fixed-head chi in `FaltingsRRVerticalFixedPowerChi` → actual restriction/intersection readback in `FaltingsRRVerticalRestrictionIntersection` → `FaltingsRRVerticalQuadraticHead.actualRRFixedVerticalWholeHead_quadratic_increment`.
+- Both feed the existing fixed-word induction and final declaration. Current horizontal, vertical and joint-import validation gates remain real; this correction does not claim that they have passed. Previously checked owners and numerical infinity must not be rebuilt merely because their artifacts are absent from the current library.
+
+## Canonical-presentation hypothesis boundary
+
+`FaltingsRRActualCanonicalPresentationGlobal.lean:42` defines
+`actualRRCanonicalDivisorPresentation : Prop`. It universally requires the local `actualRRCanonicalDivisorPresentationAt` metric identities. It does **not** prove existence of a suitable presentation from arbitrary area data.
+
+FinalAssembly03 explicitly takes:
+- a divisor `omega_rel`;
+- an actual sheaf isomorphism `eOmega : O(omega_rel) ≅ omegaAdj C`;
+- `hcanonical : actualRRCanonicalDivisorPresentation ... omega_rel eOmega`.
+
+The local predicate identifies the original Green metric with the genuine residue-defined canonical metric under eOmega on the normalized charts; it is not an RR formula or a numerical increment premise. Even successful validation of this final source would establish **divisor-family RR with a chosen genuine residue-metrized canonical presentation**, not an existence theorem for that presentation or unrestricted arbitrary-line presentation descent. Do not describe the predicate's definition as a construction of its witness.
+
+## Revised plan
+
+Reuse the checked actual norm, Haar chi, intersection and infinity owners. Finish the existing finite horizontal/vertical transitions and their required audits, validate their coherent union, then validate the existing actual final assembly. Preserve the canonical-presentation scope explicitly. No new norms, pairing, recurrence-defined chi, generic framework, or canonical existence claim is authorized or needed by this correction.
+
+## Repository evidence links
+
+- [NumericalInfinity source](../faltings-rr-20261022-addendum-clean05/isolated/7d29ec52dcdc43b4/FaltingsRRActualNumericalInfinity.lean) and [acceptance/provenance](../faltings-rr-20261022-addendum-clean05/isolated/7d29ec52dcdc43b4/CHECK.json).
+- [Intersection source](../faltings-rr-20261022-addendum-clean05/isolated/5638b0b151c5248b/FaltingsRRActualIntersection.lean) and [acceptance/provenance](../faltings-rr-20261022-addendum-clean05/isolated/5638b0b151c5248b/CHECK.json).
+- [FiniteSignedNorm source](../faltings-rr-20261022-addendum-clean05/isolated/8d51c94c9cff5e7c/FaltingsRRActualFiniteSignedNorm.lean) and [acceptance/provenance](../faltings-rr-20261022-addendum-clean05/isolated/8d51c94c9cff5e7c/CHECK.json).
