@@ -43,3 +43,5 @@ The actual guarded CLI dry-run and `--apply` both exited0 on an isolated selecte
 ## Exact per-file verification boundary
 
 A source-bound exit-zero producer is not sufficient to assert completion of a separately required acceptance audit. In particular, some preserved records explicitly say `accepted:false` or `independent_audit_pending:true`. PER_FILE_VERIFICATION_STATUS retains those flags, and RECOVERY_PROVENANCE retains the source/hash/receipt context. None is silently relabeled fully accepted. All current consolidation files remain uncompiled/unaccepted source-recovery material, even when a historical source check or named audit exists. The user expressly authorized publishing these recovered dependencies with these distinctions; no combined-build claim is made.
+
+The separately authorized [unfinished final/head recovery](../faltings-rr-20261026-uncompiled-recovery/README.md) is now available with its source-only archives and explicit unresolved owner choice. It remains outside this installer.
