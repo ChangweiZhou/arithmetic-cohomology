@@ -4,7 +4,7 @@ import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Mathlib.LinearAlgebra.Quotient.Card
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
-/-! SOURCE-ONLY. The finite-length cardinality step needed for the original
+/-! The finite-length cardinality step needed for the original
 restricted canonical-section cokernel. In particular this does NOT treat a
 mixed-characteristic thickening as a vector space over its residue field.
 Every extension in its actual composition filtration is retained. -/
@@ -30,10 +30,12 @@ theorem originalRestrictionLocalModule_card
       have hcard : Nat.card (M ⧸ S) = Nat.card (IsLocalRing.ResidueField R) := by
         rw [Nat.card_congr e.toEquiv, hIeq]
         rfl
+      have hquotlen : Module.length R (M ⧸ S) = 1 :=
+        Module.length_eq_one_iff.mpr hsimple
       have hlen : Module.length R M = Module.length R S + 1 := by
         rw [Module.length_eq_add_of_exact S.subtype S.mkQ
           (Submodule.subtype_injective S) (Submodule.mkQ_surjective S)
-          (LinearMap.exact_subtype_mkQ S), Module.length_eq_one]
+          (LinearMap.exact_subtype_mkQ S), hquotlen]
       rw [Submodule.card_eq_card_quotient_mul_card S, ih, hcard, hlen,
         ENat.toNat_add (Module.length_ne_top_iff.mpr hS) (by simp),
         ENat.toNat_one, pow_succ]
@@ -68,3 +70,10 @@ theorem originalRestrictionModule_residue_factors
       exact mul_comm _ _
 
 end ArithCoh.Faltings.RiemannRochConstruction
+
+#check @ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionLocalModule_card
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionLocalModule_card
+#check @ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionLocalModule_log_card
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionLocalModule_log_card
+#check @ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionModule_residue_factors
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.originalRestrictionModule_residue_factors
