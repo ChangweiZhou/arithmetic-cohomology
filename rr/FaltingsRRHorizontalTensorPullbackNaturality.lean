@@ -53,7 +53,7 @@ theorem actualRROriginalTensorPullback_unit_tmul
           (sheafTensorSection F G W (x ⊗ₜ[Γ(X, W)] y)))) = _
   erw [← app_moduleRes ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
     (sheafTensor F G))]
-  rw [show moduleRes (sheafTensor F G) inf_le_left
+  erw [show moduleRes (sheafTensor F G) inf_le_left
       (sheafTensorSection F G W (x ⊗ₜ[Γ(X, W)] y)) =
       sheafTensorSection F G (W ⊓ U i)
         (moduleRes F inf_le_left x ⊗ₜ[Γ(X, W ⊓ U i)]
@@ -171,9 +171,20 @@ theorem actualRRLineTensorPullback_comp
   intro W x y
   simp only [Iso.trans_hom, Functor.mapIso_hom, Scheme.Modules.Hom.comp_app,
     ConcreteCategory.comp_apply]
-  rw [pullbackComp_unit_section, pullbackUnit_naturality,
-    actualRRLineTensorPullback_unit_tmul, actualRRLineTensorPullback_unit_tmul]
-  simp only [← Scheme.Modules.Hom.comp_app, Category.assoc, Iso.inv_hom_id_assoc]
-  rw [actualRRLineTensorPullback_unit_tmul, sheafTensorSection_map,
-    pullbackComp_unit_section, pullbackComp_unit_section]
+  rw [show ∀ z, (((Scheme.Modules.pullbackComp g f).app (sheafTensor F G)).hom).app
+      ((g ≫ f) ⁻¹ᵁ W) (((Scheme.Modules.pullbackComp g f).inv.app (sheafTensor F G)).app
+        ((g ≫ f) ⁻¹ᵁ W) z) = z from fun z => by
+    change ((((Scheme.Modules.pullbackComp g f).app (sheafTensor F G)).inv ≫
+      ((Scheme.Modules.pullbackComp g f).app (sheafTensor F G)).hom).app _) z = z
+    rw [Iso.inv_hom_id]
+    rfl]
+  rw [pullbackComp_unit_section]
+  erw [pullbackUnit_naturality g (lineTensorPullbackIso f F G hF hG).hom (f ⁻¹ᵁ W)]
+  rw [actualRRLineTensorPullback_unit_tmul f F G hF hG W x y]
+  erw [actualRRLineTensorPullback_unit_tmul g _ _ _ _ (f ⁻¹ᵁ W)]
+  rw [actualRRLineTensorPullback_unit_tmul (g ≫ f) F G hF hG W x y]
+  erw [sheafTensorSection_map]
+  rw [Iso.symm_hom, Iso.symm_hom, Iso.app_inv, Iso.app_inv, pullbackComp_unit_section,
+    pullbackComp_unit_section]
+  rfl
 end ArithCoh.Faltings.RiemannRochConstruction

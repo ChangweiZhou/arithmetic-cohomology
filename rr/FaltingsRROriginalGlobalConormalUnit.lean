@@ -80,15 +80,16 @@ private theorem originalConormalIdealTilde_unit
     rw [originalConormalRestrictTop_unit]
     dsimp only [S, R, originalAffineSectionsLinearIso, Iso.trans_hom,
       Scheme.Modules.restrictAppIso]
-    trace_state
     simp only [Scheme.Modules.restrictFunctorComp_hom_app_app,
       Scheme.Modules.restrict_map, ConcreteCategory.comp_apply, Iso.refl_hom,
       CategoryTheory.Functor.mapIso_hom]
     change (I.presheaf.map _ ≫ I.presheaf.map _ ≫ I.presheaf.map _ ≫
       I.presheaf.map _ ≫ I.presheaf.map _) s = s
     simp only [← CategoryTheory.Functor.map_comp]
-    rw [show _ = 𝟙 (op U) from Subsingleton.elim _ _, CategoryTheory.Functor.map_id]
-    rfl
+    have hmap : ∀ f : op U ⟶ op U, I.presheaf.map f s = s := fun f => by
+      rw [Subsingleton.elim f (𝟙 _), CategoryTheory.Functor.map_id]
+      rfl
+    exact hmap _
   have he : S.hom (R.hom.app ⊤ (e.inv.app ⊤ (tilde.toOpen J ⊤ x))) = s := by
     exact congrArg (fun f => f x) (originalIdealAffineTildeIso_unit i U hU)
   have hve : v = e.inv.app ⊤ (tilde.toOpen J ⊤ x) := by
