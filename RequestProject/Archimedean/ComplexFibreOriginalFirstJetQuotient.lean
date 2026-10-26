@@ -74,15 +74,11 @@ theorem complexFibreOriginalFirstJet_kernel_is_pointIdealSquare
     ((complexFibrePrincipalOriginalFirstJet
       C σ hSmooth p W i a hW r z hz).ker :
         Set (ComplexFibreOpenSectionRing C σ W)) =
-      ((RingHom.ker (complexFibrePrincipalChartEvaluationAlgHom
-          C σ hSmooth p W i a hW r z).toRingHom) ^ 2 :
+      (((RingHom.ker (complexFibrePrincipalChartEvaluationAlgHom
+          C σ hSmooth p W i a hW r z).toRingHom) ^ 2 : Ideal _) :
         Set (ComplexFibreOpenSectionRing C σ W)) := by
   ext s
-  change
-    complexFibrePrincipalOriginalFirstJet C σ hSmooth p W i a hW r z hz s =
-      (0, 0) ↔
-      s ∈ (RingHom.ker (complexFibrePrincipalChartEvaluationAlgHom
-        C σ hSmooth p W i a hW r z).toRingHom) ^ 2
+  rw [SetLike.mem_coe, SetLike.mem_coe, LinearMap.mem_ker]
   exact complexFibrePrincipalOriginalFirstJet_kernel_iff_pointIdealSq
     C σ hSmooth p W i a hW r z hz t s hker
 

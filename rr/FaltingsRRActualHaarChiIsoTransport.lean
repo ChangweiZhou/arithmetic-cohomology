@@ -1,4 +1,4 @@
-import RequestProject.Archimedean.ComplexLineCohomologyFinite
+import FaltingsRRActualHaarChiIsoArrowNaturality
 import FaltingsRRActualInsertionArithmeticCech
 import FaltingsRRActualInsertionEmbeddingCech
 import FaltingsRRActualInsertionRectangleCech
@@ -10,7 +10,7 @@ import RequestProject.Faltings.OriginalInsertionHaarChiReadback
 import RequestProject.Archimedean.ComplexPointInsertion.ExteriorTransportNormalization
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
-/-! SOURCE ONLY / UNCOMPILED. The shared arithmetic-sheaf-isomorphism
+/-! The shared arithmetic-sheaf-isomorphism
 application for the fixed signed RR fold. The two original HR coordinate
 lattices, actual torsion modules and original pointLambda norm are unchanged.
 The only norm is pulled through the actual PB.mapIso determinant map. No
@@ -150,313 +150,17 @@ local macro "isoFrameChange%" : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsImageRowBaseChange
     `ArithCoh.Faltings.RiemannRochConstruction.imageDensity_topDetVector_change)
 namespace ArithCoh.Faltings.RiemannRochConstruction
-section ArrowNaturality
-variable {K : Type} [Field K] [NumberField K]
-  (C : ProjectiveFlatRelativeCurve K)
-  (N M : C.X.Modules) (hN : LocallyRankOne N) (hM : LocallyRankOne M)
-  (u : N ⟶ M) (σ : K →+* ℂ)
-local notation "A" => N
-local notation "hA" => hN
-local notation "L" => N
-local notation "fA" q:arg => cohomologyLinearMap (baseHom C.f) u q
-local notation "uσ" => (Scheme.Modules.pullback
-  (RelativeRectangle.first C.f (complexArithmeticBaseMap K σ))).map u
-local notation "φσ" => baseHom (complexFibreMap C σ)
-local instance : HasExt.{0}
-    (CategoryTheory.Sheaf (Opens.grothendieckTopology (complexFibre C σ)) AddCommGrpCat.{0}) :=
-  ArithCoh.SheafCoh.abelianSheaf_hasExt (TopCat.of (complexFibre C σ))
-/-- The accepted chain specialized to the literal two original coefficient
-components, not an expanded functor-composition presentation of them. -/
-private theorem actualIsoDirectRaw_naturality (q : ℕ)
-    (x : HR (baseHom (RelativeRectangle.projection C.f (complexArithmeticBaseMap K σ)))
-      (directComplexLine C σ L) q) :
-    H'map ((SheafOfModules.toSheaf _).map
-      (((Scheme.Modules.restrictFunctorIsoPullback (complexFibreDirectIso C σ).hom).app
-        (directComplexLine C σ M) ≪≫ complexLineDirectBaseChangeIso C σ M).hom)) q ⊤
-      (closedImmersion_sheafH_equiv (complexFibreDirectIso C σ).hom
-        ((directComplexLine C σ M).restrict (complexFibreDirectIso C σ).hom) q
-        (H'map ((SheafOfModules.toSheaf _).map
-          ((Scheme.Modules.restrictAdjunction (complexFibreDirectIso C σ).hom).unit.app
-            (directComplexLine C σ M))) q ⊤
-          (H'map ((SheafOfModules.toSheaf _).map
-            ((Scheme.Modules.pullback (RelativeRectangle.first C.f
-              (complexArithmeticBaseMap K σ))).map u)) q ⊤ x))) =
-    H'map ((SheafOfModules.toSheaf _).map
-      ((Scheme.Modules.pullback (complexFibreι C σ)).map u)) q ⊤
-      (H'map ((SheafOfModules.toSheaf _).map
-        (((Scheme.Modules.restrictFunctorIsoPullback (complexFibreDirectIso C σ).hom).app
-          (directComplexLine C σ L) ≪≫ complexLineDirectBaseChangeIso C σ L).hom)) q ⊤
-        (closedImmersion_sheafH_equiv (complexFibreDirectIso C σ).hom
-          ((directComplexLine C σ L).restrict (complexFibreDirectIso C σ).hom) q
-          (H'map ((SheafOfModules.toSheaf _).map
-            ((Scheme.Modules.restrictAdjunction (complexFibreDirectIso C σ).hom).unit.app
-              (directComplexLine C σ L))) q ⊤ x))) := by
-  let i := (complexFibreDirectIso C σ).hom
-  let F := Scheme.Modules.pullback (pullback.fst C.f (complexArithmeticBaseMap K σ))
-  let G := Scheme.Modules.pullback (complexFibreι C σ)
-  let a := ((Scheme.Modules.restrictFunctorIsoPullback i).app
-    (directComplexLine C σ L) ≪≫ complexLineDirectBaseChangeIso C σ L).hom
-  let b := ((Scheme.Modules.restrictFunctorIsoPullback i).app
-    (directComplexLine C σ M) ≪≫ complexLineDirectBaseChangeIso C σ M).hom
-  have hab := isoCoefficientSquare% C σ u
-  letI : Abelian ((complexFibre C σ).toTopCat.Sheaf AddCommGrpCat.{0}) :=
-    CategoryTheory.sheafIsAbelian
-      (J := _root_.Opens.grothendieckTopology (complexFibre C σ)) (D := AddCommGrpCat.{0})
-  letI : Abelian ((directComplexFibre C σ).toTopCat.Sheaf AddCommGrpCat.{0}) :=
-    CategoryTheory.sheafIsAbelian
-      (J := _root_.Opens.grothendieckTopology (directComplexFibre C σ)) (D := AddCommGrpCat.{0})
-  let hX : HasExt.{0} ((complexFibre C σ).toTopCat.Sheaf AddCommGrpCat.{0}) :=
-    abelianSheaf_hasExt (complexFibre C σ).toTopCat
-  let hY : HasExt.{0} ((directComplexFibre C σ).toTopCat.Sheaf AddCommGrpCat.{0}) :=
-    abelianSheaf_hasExt (directComplexFibre C σ).toTopCat
-  have hc := isoChain% i hX hY (F.map u) a b (G.map u) hab q x
-  simpa only [closedImmersion_sheafH_equiv] using hc
 
-/-- The original direct-to-original cohomology maps commute with the original
-line morphism. This is just the three accepted exact value/chain equations. -/
-theorem actualIsoDirectH_naturality (q : ℕ)
-    (x : HR (baseHom (RelativeRectangle.projection C.f (complexArithmeticBaseMap K σ)))
-      (directComplexLine C σ L) q) :
-    directToOriginalComplexH C σ M q
-      (H'map ((SheafOfModules.toSheaf _).map
-        ((Scheme.Modules.pullback (RelativeRectangle.first C.f
-          (complexArithmeticBaseMap K σ))).map u)) q ⊤ x) =
-      H'map ((SheafOfModules.toSheaf _).map
-        ((Scheme.Modules.pullback (complexFibreι C σ)).map u)) q ⊤
-        (directToOriginalComplexH C σ L q x) := by
-  have hl := isoSingleApply% C σ M q
-    (H'map ((SheafOfModules.toSheaf _).map
-      ((Scheme.Modules.pullback (RelativeRectangle.first C.f
-        (complexArithmeticBaseMap K σ))).map u)) q ⊤ x)
-  have hr := congrArg (fun y => H'map ((SheafOfModules.toSheaf _).map
-    ((Scheme.Modules.pullback (complexFibreι C σ)).map u)) q ⊤ y)
-      (isoSingleApply% C σ L q x)
-  exact hl.trans ((actualIsoDirectRaw_naturality C N M u σ q x).trans hr.symm)
-
-private theorem actualIsoEmbeddingH0_naturality :
-    letI := (complexArithmeticBaseMap K σ).sectionsAlgebra (⊤ : Scheme.Opens embeddingBase)
-    ∀ x : embeddingScalarRing ⊗[𝓞 K] HR (baseHom C.f) A 0,
-    arithmeticEmbeddingH0 C σ M hM
-      (((fA 0).baseChange embeddingScalarRing) x) =
-    H'map ((SheafOfModules.toSheaf _).map uσ) 0 ⊤
-      (arithmeticEmbeddingH0 C σ A hA x) := by
-  letI := (complexArithmeticBaseMap K σ).sectionsAlgebra (⊤ : Scheme.Opens embeddingBase)
-  intro x
-  let F := ModuleCat.extendScalars (algebraMap (𝓞 K) embeddingScalarRing)
-  let eA := (arithmeticCechH0 C A).toModuleIso
-  let eN := (arithmeticCechH0 C M).toModuleIso
-  let f := ModuleCat.ofHom (fA 0)
-  let c := HomologicalComplex.homologyMap (originalSysMap% C u).complexMap 0
-  let d := HomologicalComplex.homologyMap (rectangleSysMap% C σ u).complexMap 0
-  let bA := arithmeticEmbeddingCechHomologyIso C σ A hA 0
-  let bN := arithmeticEmbeddingCechHomologyIso C σ M hM 0
-  let rA := (complexFibreCechH0 C σ A).toModuleIso
-  let rN := (complexFibreCechH0 C σ M).toModuleIso
-  let φ := (RelativeRectangle.projection C.f (complexArithmeticBaseMap K σ)).appTop.hom
-  let r := ModuleCat.ofHom (H'mapR (baseAction φ (directComplexLine C σ A))
-    (baseAction φ (directComplexLine C σ M)) ((SheafOfModules.toSheaf _).map uσ)
-    (toSheaf_map_baseAct_comm φ uσ) 0 ⊤)
-  have hc : c ≫ eN.hom = eA.hom ≫ f := by
-    ext y
-    exact arithmeticCech0% C u y
-  have hci : f ≫ eN.inv = eA.inv ≫ c := by
-    calc
-      f ≫ eN.inv = eA.inv ≫ (eA.hom ≫ f) ≫ eN.inv := by
-        simp only [Category.assoc, Iso.inv_hom_id_assoc]
-      _ = eA.inv ≫ (c ≫ eN.hom) ≫ eN.inv := by rw [hc]
-      _ = eA.inv ≫ c := by simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  have hb : F.map c ≫ bN.hom = bA.hom ≫ d :=
-    embeddingCech% C σ u hN hM 0
-  have hr : d ≫ rN.hom = rA.hom ≫ r := by
-    ext y
-    exact rectangleCech0% C σ u y
-  have hh : F.map f ≫ (F.map eN.inv ≫ bN.hom ≫ rN.hom) =
-      (F.map eA.inv ≫ bA.hom ≫ rA.hom) ≫ r := by
-    calc
-      _ = F.map (f ≫ eN.inv) ≫ bN.hom ≫ rN.hom := by
-        simp only [CategoryTheory.Functor.map_comp, Category.assoc]
-      _ = F.map (eA.inv ≫ c) ≫ bN.hom ≫ rN.hom := by rw [hci]
-      _ = F.map eA.inv ≫ (F.map c ≫ bN.hom) ≫ rN.hom := by
-        simp only [CategoryTheory.Functor.map_comp, Category.assoc]
-      _ = F.map eA.inv ≫ (bA.hom ≫ d) ≫ rN.hom := by rw [hb]
-      _ = (F.map eA.inv ≫ bA.hom ≫ rA.hom) ≫ r := by
-        simp only [Category.assoc]
-        rw [hr]
-  exact congrArg (fun v => v x) hh
-
-/-- The fixed original scalar iso on pure tensors, followed by the preceding
-literal embedding square; no scalar representative is changed. -/
-private theorem actualIsoComplexH0_naturality_tmul (z : ℂ)
-    (x : HR (baseHom C.f) A 0) :
-    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-    arithmeticComplexH0 C σ M hM
-      (z ⊗ₜ[𝓞 K] (fA 0) x) =
-    H'map ((SheafOfModules.toSheaf _).map uσ) 0 ⊤
-      (arithmeticComplexH0 C σ A hA (z ⊗ₜ[𝓞 K] x)) := by
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI := (complexArithmeticBaseMap K σ).sectionsAlgebra (⊤ : Scheme.Opens embeddingBase)
-  have h := actualIsoEmbeddingH0_naturality C N M hN hM u σ
-    (((Scheme.ΓSpecIso (CommRingCat.of ℂ)).inv z) ⊗ₜ[𝓞 K] x)
-  simpa only [LinearMap.baseChange_tmul] using h
-
-/-- Exact original arithmeticPoint square for the native vertical row. -/
-theorem actualIsoPointH0_naturality :
-    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-    (arithmeticPointH0 C σ M hM).toLinearMap.comp ((fA 0).baseChange ℂ) =
-      (cohomologyLinearMap φσ ((Scheme.Modules.pullback (complexFibreι C σ)).map u) 0).comp
-        (arithmeticPointH0 C σ N hN).toLinearMap := by
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  ext x
-  induction x using TensorProduct.induction_on with
-  | zero => simp only [LinearMap.comp_apply, map_zero]
-  | add x y hx hy => simp only [LinearMap.comp_apply, map_add, hx, hy]
-  | tmul z x =>
-    have hc := actualIsoComplexH0_naturality_tmul C N M hN hM u σ z x
-    have hd := actualIsoDirectH_naturality C N M u σ 0
-      (arithmeticComplexH0 C σ N hN (z ⊗ₜ[𝓞 K] x))
-    exact (congrArg (directToOriginalComplexH C σ M 0) hc).trans hd
-
-private theorem actualIsoEmbeddingH1_naturality :
-    letI := (complexArithmeticBaseMap K σ).sectionsAlgebra (⊤ : Scheme.Opens embeddingBase)
-    ∀ x : embeddingScalarRing ⊗[𝓞 K] HR (baseHom C.f) A 1,
-    arithmeticEmbeddingH1 C σ M hM
-      (((fA 1).baseChange embeddingScalarRing) x) =
-    H'map ((SheafOfModules.toSheaf _).map uσ) 1 ⊤
-      (arithmeticEmbeddingH1 C σ A hA x) := by
-  letI := (complexArithmeticBaseMap K σ).sectionsAlgebra (⊤ : Scheme.Opens embeddingBase)
-  intro x
-  let F := ModuleCat.extendScalars (algebraMap (𝓞 K) embeddingScalarRing)
-  let eA := (arithmeticCechH1 C A hA).toModuleIso
-  let eN := (arithmeticCechH1 C M hM).toModuleIso
-  let f := ModuleCat.ofHom (fA 1)
-  let c := HomologicalComplex.homologyMap (originalSysMap% C u).complexMap 1
-  let d := HomologicalComplex.homologyMap (rectangleSysMap% C σ u).complexMap 1
-  let bA := arithmeticEmbeddingCechHomologyIso C σ A hA 1
-  let bN := arithmeticEmbeddingCechHomologyIso C σ M hM 1
-  let rA := (complexFibreCechH1 C σ A hA).toModuleIso
-  let rN := (complexFibreCechH1 C σ M hM).toModuleIso
-  let φ := (RelativeRectangle.projection C.f (complexArithmeticBaseMap K σ)).appTop.hom
-  let r := ModuleCat.ofHom (H'mapR (baseAction φ (directComplexLine C σ A))
-    (baseAction φ (directComplexLine C σ M)) ((SheafOfModules.toSheaf _).map uσ)
-    (toSheaf_map_baseAct_comm φ uσ) 1 ⊤)
-  have hc : c ≫ eN.hom = eA.hom ≫ f := by
-    ext y
-    exact arithmeticCech1% C u hN hM y
-  have hci : f ≫ eN.inv = eA.inv ≫ c := by
-    calc
-      f ≫ eN.inv = eA.inv ≫ (eA.hom ≫ f) ≫ eN.inv := by
-        simp only [Category.assoc, Iso.inv_hom_id_assoc]
-      _ = eA.inv ≫ (c ≫ eN.hom) ≫ eN.inv := by rw [hc]
-      _ = eA.inv ≫ c := by simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  have hb : F.map c ≫ bN.hom = bA.hom ≫ d :=
-    embeddingCech% C σ u hN hM 1
-  have hr : d ≫ rN.hom = rA.hom ≫ r := by
-    ext y
-    exact rectangleCech1% C σ u hN hM y
-  have hh : F.map f ≫ (F.map eN.inv ≫ bN.hom ≫ rN.hom) =
-      (F.map eA.inv ≫ bA.hom ≫ rA.hom) ≫ r := by
-    calc
-      _ = F.map (f ≫ eN.inv) ≫ bN.hom ≫ rN.hom := by
-        simp only [CategoryTheory.Functor.map_comp, Category.assoc]
-      _ = F.map (eA.inv ≫ c) ≫ bN.hom ≫ rN.hom := by rw [hci]
-      _ = F.map eA.inv ≫ (F.map c ≫ bN.hom) ≫ rN.hom := by
-        simp only [CategoryTheory.Functor.map_comp, Category.assoc]
-      _ = F.map eA.inv ≫ (bA.hom ≫ d) ≫ rN.hom := by rw [hb]
-      _ = (F.map eA.inv ≫ bA.hom ≫ rA.hom) ≫ r := by
-        simp only [Category.assoc]
-        rw [hr]
-  exact congrArg (fun v => v x) hh
-
-/-- The fixed original scalar iso on pure tensors, followed by the preceding
-literal embedding square; no scalar representative is changed. -/
-private theorem actualIsoComplexH1_naturality_tmul (z : ℂ)
-    (x : HR (baseHom C.f) A 1) :
-    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-    arithmeticComplexH1 C σ M hM
-      (z ⊗ₜ[𝓞 K] (fA 1) x) =
-    H'map ((SheafOfModules.toSheaf _).map uσ) 1 ⊤
-      (arithmeticComplexH1 C σ A hA (z ⊗ₜ[𝓞 K] x)) := by
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI := (complexArithmeticBaseMap K σ).sectionsAlgebra (⊤ : Scheme.Opens embeddingBase)
-  have h := actualIsoEmbeddingH1_naturality C N M hN hM u σ
-    (((Scheme.ΓSpecIso (CommRingCat.of ℂ)).inv z) ⊗ₜ[𝓞 K] x)
-  simpa only [LinearMap.baseChange_tmul] using h
-
-/-- Exact original arithmeticPoint square for the native vertical row. -/
-theorem actualIsoPointH1_naturality :
-    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-    (arithmeticPointH1 C σ M hM).toLinearMap.comp ((fA 1).baseChange ℂ) =
-      (cohomologyLinearMap φσ ((Scheme.Modules.pullback (complexFibreι C σ)).map u) 1).comp
-        (arithmeticPointH1 C σ N hN).toLinearMap := by
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  ext x
-  induction x using TensorProduct.induction_on with
-  | zero => simp only [LinearMap.comp_apply, map_zero]
-  | add x y hx hy => simp only [LinearMap.comp_apply, map_add, hx, hy]
-  | tmul z x =>
-    have hc := actualIsoComplexH1_naturality_tmul C N M hN hM u σ z x
-    have hd := actualIsoDirectH_naturality C N M u σ 1
-      (arithmeticComplexH1 C σ N hN (z ⊗ₜ[𝓞 K] x))
-    exact (congrArg (directToOriginalComplexH C σ M 1) hc).trans hd
-
-local instance : IsProper (complexFibreMap C σ) := complexFibreMap_isProper C σ
-local instance (q : ℕ) : FiniteDimensional ℂ (pointH C σ (complexLine C σ N) q) :=
-  complexFibre_line_cohomology_finite C σ (complexLine C σ N)
-    (pullback_locallyRankOne (complexFibreι C σ) N hN) q
-local instance (q : ℕ) : FiniteDimensional ℂ (pointH C σ (complexLine C σ M) q) :=
-  complexFibre_line_cohomology_finite C σ (complexLine C σ M)
-    (pullback_locallyRankOne (complexFibreι C σ) M hM) q
-
-/-- The actual double scalar extension used by the Haar frame, not a newly
-chosen base-change comparison. -/
-private theorem actualIsoScalarExtension_naturality (q : Fin 2) :
-    letI : Algebra K ℂ := σ.toAlgebra
-    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    ∀ x,
-    originalHaarPointScalarExtension C M hM σ q
-      (((fA q).baseChange K).baseChange ℂ x) =
-      cohomologyLinearMap φσ ((Scheme.Modules.pullback (complexFibreι C σ)).map u) q
-        (originalHaarPointScalarExtension C N hN σ q x) := by
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  intro x
-  fin_cases q
-  · change arithmeticPointH0 C σ M hM
-        (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
-          (HR (baseHom C.f) M 0) (((fA 0).baseChange K).baseChange ℂ x)) =
-      cohomologyLinearMap φσ ((Scheme.Modules.pullback (complexFibreι C σ)).map u) 0
-        (arithmeticPointH0 C σ N hN
-          (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
-            (HR (baseHom C.f) N 0) x))
-    rw [LinearMap.baseChange_baseChange]
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
-    exact congrArg (fun f => f
-      (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
-        (HR (baseHom C.f) N 0) x))
-      (actualIsoPointH0_naturality C N M hN hM u σ)
-  · change arithmeticPointH1 C σ M hM
-        (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
-          (HR (baseHom C.f) M 1) (((fA 1).baseChange K).baseChange ℂ x)) =
-      cohomologyLinearMap φσ ((Scheme.Modules.pullback (complexFibreι C σ)).map u) 1
-        (arithmeticPointH1 C σ N hN
-          (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
-            (HR (baseHom C.f) N 1) x))
-    rw [LinearMap.baseChange_baseChange]
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
-    exact congrArg (fun f => f
-      (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
-        (HR (baseHom C.f) N 1) x))
-      (actualIsoPointH1_naturality C N M hN hM u σ)
-
-end ArrowNaturality
+local macro "actualIsoScalarExtension_naturality" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualHaarChiIsoArrowNaturality
+    `ArithCoh.Faltings.RiemannRochConstruction.actualIsoScalarExtension_naturality)
 
 section ArithmeticIso
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K)
   (N M : C.X.Modules) (hN : LocallyRankOne N) (hM : LocallyRankOne M)
   (e : N ≅ M)
+include e
 
 /-- The actual original HR map and its actual inverse. -/
 def actualIsoHR (q : ℕ) :
@@ -474,7 +178,6 @@ def actualIsoHR (q : ℕ) :
 
 private def actualIsoGeneric (q : ℕ) :=
   LinearEquiv.baseChange (𝓞 K) K _ _ (actualIsoHR C N M e q)
-include e in
 private theorem actualIsoRank (q : ℕ) :
     originalHRRank C N q = originalHRRank C M q :=
   (actualIsoGeneric C N M e q).finrank_eq
@@ -652,24 +355,25 @@ private def actualIsoTorsion (q : ℕ) :
     Submodule.torsion (𝓞 K) (HR (baseHom C.f) N q) ≃ₗ[𝓞 K]
       Submodule.torsion (𝓞 K) (HR (baseHom C.f) M q) := by
   let a := actualIsoHR C N M e q
-  have h1 : ∀ x : HR (baseHom C.f) N q, x ∈ Submodule.torsion (𝓞 K) (HR (baseHom C.f) N q) →
-      a x ∈ Submodule.torsion (𝓞 K) (HR (baseHom C.f) M q) := fun x hx => by
-    obtain ⟨r, hr⟩ := (Submodule.mem_torsion_iff _).mp hx
-    refine (Submodule.mem_torsion_iff _).mpr ⟨r, ?_⟩
-    rw [Submonoid.smul_def, ← map_smul, ← Submonoid.smul_def, hr, map_zero]
-  have h2 : ∀ y : HR (baseHom C.f) M q, y ∈ Submodule.torsion (𝓞 K) (HR (baseHom C.f) M q) →
-      a.symm y ∈ Submodule.torsion (𝓞 K) (HR (baseHom C.f) N q) := fun y hy => by
-    obtain ⟨r, hr⟩ := (Submodule.mem_torsion_iff _).mp hy
-    refine (Submodule.mem_torsion_iff _).mpr ⟨r, ?_⟩
-    rw [Submonoid.smul_def, ← map_smul, ← Submonoid.smul_def, hr, map_zero]
   exact
-    { toFun := fun x => ⟨a x.val, h1 x.val x.property⟩
-      invFun := fun y => ⟨a.symm y.val, h2 y.val y.property⟩
-      left_inv := fun x => Subtype.ext (a.symm_apply_apply x.val)
-      right_inv := fun y => Subtype.ext (a.apply_symm_apply y.val)
-      map_add' := fun x y => Subtype.ext (a.map_add x.val y.val)
-      map_smul' := fun r x => Subtype.ext (a.map_smul r x.val) }
-include e in
+    { toFun := fun x => ⟨a x.val, by
+        obtain ⟨r, hr⟩ := (Submodule.mem_torsion_iff _).mp x.property
+        apply (Submodule.mem_torsion_iff _).mpr
+        refine ⟨r, ?_⟩
+        change (r : 𝓞 K) • x.val = 0 at hr
+        change (r : 𝓞 K) • a x.val = 0
+        rw [← a.map_smul, hr, a.map_zero]⟩
+      invFun := fun y => ⟨a.symm y.val, by
+        obtain ⟨r, hr⟩ := (Submodule.mem_torsion_iff _).mp y.property
+        apply (Submodule.mem_torsion_iff _).mpr
+        refine ⟨r, ?_⟩
+        change (r : 𝓞 K) • y.val = 0 at hr
+        change (r : 𝓞 K) • a.symm y.val = 0
+        rw [← a.symm.map_smul, hr, a.symm.map_zero]⟩
+      left_inv := by intro x; apply Subtype.ext; exact a.symm_apply_apply x.val
+      right_inv := by intro y; apply Subtype.ext; exact a.apply_symm_apply y.val
+      map_add' := by intro x y; apply Subtype.ext; exact a.map_add x.val y.val
+      map_smul' := by intro r x; apply Subtype.ext; exact a.map_smul r x.val }
 private theorem actualIsoTorsionOrder (q : ℕ) :
     (isoReadback% originalChiTorsionOrder) C M q =
       (isoReadback% originalChiTorsionOrder) C N q := by
@@ -754,8 +458,8 @@ private theorem actualIsoPointMatrix_coordinate (q : Fin 2) :
     rw [Basis.det_apply]
     apply congrArg Matrix.det
     ext i j
-    rw [Basis.toMatrix_apply, actualIsoMatrix, LinearMap.toMatrix_apply]
-    try rfl
+    simp only [Basis.toMatrix_apply, actualIsoMatrix, LinearMap.toMatrix_apply,
+      LinearEquiv.coe_coe]
   exact hbase.trans (congrArg (algebraMap K ℂ) hk)
 
 private theorem actualIsoPointMatrix_top (q : Fin 2) :
@@ -775,7 +479,7 @@ private theorem actualIsoPointMatrix_top (q : Fin 2) :
     funext i
     simp only [Basis.map_apply, Basis.baseChange_apply]
     exact actualIsoPointMap_generic C N M hN hM e σ q ((1 : ℂ) ⊗ₜ[K] (bA q) i)
-  exact (congrArg (((bB q).baseChange ℂ).map (eB q)).det hb).trans
+  exact (congrArg (fun v => (((bB q).baseChange ℂ).map (eB q)).det v) hb).trans
     (actualIsoPointMatrix_coordinate C N M hN hM e σ q)
 
 /-- The lower Jacobian basis differs from the original chi basis only by its
@@ -829,9 +533,9 @@ theorem actualIsoPoint_dual :
   let T := topExteriorTransport (F 1)
   have hz : σ (D 1).det ≠ 0 := (map_ne_zero σ).2
     (actualIsoMatrix_det_ne_zero C N M hN hM e 1)
+  have ht : T (detVector (pA 1)) = σ (D 1).det • detVector (pB 1) :=
+    actualIsoPoint_top C N M hN hM e σ (1 : Fin 2)
   have hs : T.symm (detVector (pB 1)) = (σ (D 1).det)⁻¹ • detVector (pA 1) := by
-    have ht : T (detVector (pA 1)) = σ (D 1).det • detVector (pB 1) :=
-      actualIsoPoint_top C N M hN hM e σ 1
     apply T.injective
     rw [LinearEquiv.apply_symm_apply, LinearEquiv.map_smul,
       ht, smul_smul, inv_mul_cancel₀ hz, one_smul]
@@ -879,11 +583,12 @@ local macro "closeActualIsoTensorDegreeTransport" : tactic => do
     unless ha.size == 3 && ga.size == 3 do
       throwError "Expected exact tensor equality propositions"
     let aliases := #[``ArithCoh.Archimedean.ComplexPointInsertion.CohomologyLine,
-      ``ArithCoh.Archimedean.ComplexPointInsertion.pointLambda,
-      ``ArithCoh.Archimedean.ComplexPointInsertion.TopExterior,
-      ``ArithCoh.FiniteHermitian.DetLine,
       ``ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyLine,
-      ``ArithCoh.Curves.HR, ``ArithCoh.Archimedean.ComplexPointInsertion.pointH]
+      ``ArithCoh.Archimedean.ComplexPointInsertion.pointLambda,
+      ``ArithCoh.Archimedean.ComplexPointInsertion.pointH,
+      ``ArithCoh.Archimedean.complexLine,
+      ``ArithCoh.Archimedean.ComplexPointInsertion.TopExterior,
+      ``ArithCoh.FiniteHermitian.DetLine]
     let hc ← Lean.Meta.deltaExpand ha[0]! aliases.contains
     let gc ← Lean.Meta.deltaExpand ga[0]! aliases.contains
     let ht' ← Lean.instantiateMVars (← Lean.Meta.deltaExpand
@@ -971,10 +676,18 @@ theorem originalPointNormHaarChi_arithmeticIso
     have hn := (hνpos w _
       ((isoDensity% originalPointVolumeElement_ne_zero) C M hM w.embedding)).ne'
     change Real.log (ν w (determinantEquiv _ _ _)) - _ = _
-    erw [hv]
-    rw [hν, map_div₀, norm_div, Real.log_mul (div_ne_zero hd0 hd1) hn,
-      Real.log_div hd0 hd1]
-    ring
+    calc
+      _ = Real.log (ν w (w.embedding
+          ((actualIsoMatrix C N M hN hM e 0).det /
+            (actualIsoMatrix C N M hN hM e 1).det) •
+          (isoDensity% originalPointVolumeElement) C M hM w.embedding)) -
+          Real.log (ν w ((isoDensity% originalPointVolumeElement) C M hM w.embedding)) :=
+        congrArg (fun x => Real.log (ν w x) -
+          Real.log (ν w ((isoDensity% originalPointVolumeElement) C M hM w.embedding))) hv
+      _ = _ := by
+        rw [hν, map_div₀, norm_div, Real.log_mul (div_ne_zero hd0 hd1) hn,
+          Real.log_div hd0 hd1]
+        ring
   have hs := Finset.sum_congr (s₁ := Finset.univ) (s₂ := Finset.univ) rfl
     (fun w _ => congrArg (fun a : ℝ => (w.mult : ℝ) * a) (hlog w))
   simp only [mul_sub, Finset.sum_sub_distrib] at hs

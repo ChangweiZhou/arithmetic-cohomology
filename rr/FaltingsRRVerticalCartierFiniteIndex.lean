@@ -1,3 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveSections
 import RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveTwist
 import RequestProject.DRR.Divisor.TwistTensorCore
 import RequestProject.DRR.Divisor.TwistUnitIdealCore
@@ -16,7 +17,7 @@ import Mathlib.GroupTheory.Index
 import Mathlib.GroupTheory.OrderOfElement
 
 
-/-! SOURCE ONLY / UNCOMPILED. Concrete second receiver for the accepted
+/-! Concrete second receiver for the accepted
 vertical finite-index proof. ONLY its geometric receiver changes to the
 literal original Cartier row twistDown(iV,L) -> L -> iV_* iV^*L.
 The finite-index/cardinality cancellation bodies below are unchanged from
@@ -65,7 +66,9 @@ theorem verticalCartierOriginalRow_shortExact :
   exact ShortComplex.ShortExact.mk'
     (ShortComplex.kernelSequence_exact
       ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app N))
-    (inferInstance) hEpi
+    (by
+      change Mono (kernel.ι ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app N))
+      infer_instance) hEpi
 
 private abbrev verticalCartierRow := verticalCartierOriginalRow
   C hregular hdim x v hx N hN
@@ -497,3 +500,23 @@ def verticalCartierCanonicalDualRowIso :
 end CanonicalReceiver
 
 end ArithCoh.Faltings.RiemannRochConstruction
+
+/- Named type and transitive axiom audits of the actual original Cartier row endpoints. -/
+#check @ArithCoh.Faltings.RiemannRochConstruction.verticalCartierOriginalRow_shortExact
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.verticalCartierOriginalRow_shortExact
+#check @ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_f0_injective
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_f0_injective
+#check @ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_free_injective
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_free_injective
+#check @ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_finite_index_identity
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_finite_index_identity
+#check @ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_coker0_finite
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_coker0_finite
+#check @ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_freeCoker1_finite
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_freeCoker1_finite
+#check @ArithCoh.Faltings.RiemannRochConstruction.verticalCartierUnitKernelIso
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.verticalCartierUnitKernelIso
+#check @ArithCoh.Faltings.RiemannRochConstruction.verticalCartierUnitKernelIso_inclusion
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.verticalCartierUnitKernelIso_inclusion
+#check @ArithCoh.Faltings.RiemannRochConstruction.verticalCartierCanonicalDualRowIso
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.verticalCartierCanonicalDualRowIso

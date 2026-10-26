@@ -137,7 +137,8 @@ theorem complexFibrePrincipalOriginalFirstJetDet_mul
     C σ hSmooth p W i a hW r z hz u t
   change E (u * s) * D (u * t) - E (u * t) * D (u * s) =
     (E u) ^ 2 * (E s * D t - E t * D s)
-  rw [map_mul, map_mul, hs, ht]
+  rw [show E (u * s) = E u * E s from map_mul E u s,
+    show E (u * t) = E u * E t from map_mul E u t, hs, ht]
   ring
 
 /-- The original simple Cartier generator gives a NONZERO oriented
@@ -172,8 +173,10 @@ theorem complexFibrePrincipalOriginalFirstJetDet_cartier_basis
       complexFibrePrincipalChartDerivativeLinear
         C σ hSmooth p W i a hW r z hz t := by
     unfold complexFibrePrincipalOriginalFirstJetDet
+    simp only []
     rw [hJone, ht.1]
-    simp
+    simp only [one_mul, mul_zero, sub_zero]
+    rfl
   exact ⟨hd, hd.symm ▸ ht.2⟩
 
 end ArithCoh.Archimedean
