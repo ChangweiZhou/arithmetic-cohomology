@@ -20,9 +20,9 @@ theorem originalRestrictionPullback_unit
   rw [Adjunction.homEquiv_naturality_right,
     Scheme.Modules.restrictFunctorIsoPullback,
     Adjunction.homEquiv_leftAdjointUniq_hom_app]
-  change (SheafOfModules.pullbackPushforwardAdjunction (F := Opens.map f.base)
+  change (SheafOfModules.pullbackPushforwardAdjunction (F := TopologicalSpace.Opens.map f.base)
     f.toRingCatSheafHom).homEquiv _ _
-    (SheafOfModules.pullbackObjUnitToUnit (F := Opens.map f.base) f.toRingCatSheafHom) = _
+    (SheafOfModules.pullbackObjUnitToUnit (F := TopologicalSpace.Opens.map f.base) f.toRingCatSheafHom) = _
   rw [SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit]
   apply Scheme.Modules.hom_ext
   intro V
