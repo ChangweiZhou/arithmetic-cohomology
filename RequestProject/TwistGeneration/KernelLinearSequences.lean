@@ -34,14 +34,7 @@ namespace ArithCoh.TwistGeneration
 variable {X : Scheme.{u}} {R : Type u} [CommRing R]
   (φ : R →+* Γ(X, ⊤))
 
-@[simp] lemma cohomologyLinearMap_apply {M N : X.Modules} (g : M ⟶ N) (q : ℕ)
-    (x : HR φ M q) :
-    cohomologyLinearMap φ g q x = H'map ((moduleSheafToAb X).map g) q ⊤ x := rfl
-
 variable {E F : X.Modules} (f : E ⟶ F)
-
-@[simp] lemma kernelConnectingLinearMap_apply [Epi f] (q : ℕ) (x : HR φ F q) :
-    kernelConnectingLinearMap φ f q x = kernelConnecting f q ⊤ x := rfl
 
 /-- Faithful exact forgetting reflects exactness of the same composable arrows. -/
 private theorem moduleSequence_exact_of_forget {n : ℕ}

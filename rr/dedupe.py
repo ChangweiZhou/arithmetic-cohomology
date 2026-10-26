@@ -4,7 +4,7 @@ def imps(p):
     return [m.group(1) for l in open(p) for m in [re.match(r'\s*(?:public )?import\s+(\S+)',l)] if m]
 def path(m):
     p=m.replace('.','/')+'.lean'
-    if os.path.exists(p): return p
+    if '/' in p and os.path.exists(p): return p
     q='rr/'+m+'.lean'
     return q if os.path.exists(q) else None
 lake=open('lakefile.toml').read()
@@ -34,7 +34,7 @@ def parse(p):
         if l.startswith('/--'):
             while j<len(lines) and '-/' not in lines[j]: j+=1
             j+=1
-        while j<len(lines) and lines[j].startswith('@['): j+=1
+        while j<len(lines) and lines[j].startswith('@[') and not dre.match(lines[j]): j+=1
         if j<len(lines):
             m=dre.match(lines[j])
             if m and 'private' not in m.group(1):

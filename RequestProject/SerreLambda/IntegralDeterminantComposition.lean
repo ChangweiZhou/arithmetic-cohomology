@@ -53,11 +53,6 @@ def compositeConeSection (f : TwoTermHom dP dQ) (g : TwoTermHom dQ dS)
     (compositeConeSection f g s t).1 z =
       ((s.1 (t.1 z).1).1, g.f0 (s.1 (t.1 z).1).2 + (t.1 z).2) := rfl
 
-@[simp] theorem lastTwoSwap_apply {A B C : Type*}
-    [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
-    [AddCommGroup C] [Module R C] (a : A) (b : B) (c : C) :
-    lastTwoSwap (R := R) ((a, b), c) = ((a, c), b) := rfl
-
 /-- Sequential use of the two integral cone splittings on a stabilized cone. -/
 def sequentialConeSplit (f : TwoTermHom dP dQ) (g : TwoTermHom dQ dS)
     (hf : IsQuasiIso f) (hg : IsQuasiIso g)
@@ -272,16 +267,6 @@ variable {K A B C D E : Type*} [Field K]
   [AddCommGroup C] [Module K C] [AddCommGroup D] [Module K D]
   [AddCommGroup E] [Module K E]
   {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
-
-@[simp] theorem finProdBasis_castAdd {m n : ℕ}
-    (a : Module.Basis (Fin m) K A) (b : Module.Basis (Fin n) K B) (i : Fin m) :
-    finProdBasis a b (Fin.castAdd n i) = (a i, 0) := by
-  simp [finProdBasis]
-
-@[simp] theorem finProdBasis_natAdd {m n : ℕ}
-    (a : Module.Basis (Fin m) K A) (b : Module.Basis (Fin n) K B) (i : Fin n) :
-    finProdBasis a b (Fin.natAdd m i) = (0, b i) := by
-  simp [finProdBasis]
 
 end FiniteDeterminantCoordinates
 

@@ -37,10 +37,6 @@ variable {R : Type*} [CommRing R]
   [AddCommGroup Q0] [Module R Q0] [AddCommGroup Q1] [Module R Q1]
   {dP : P0 →ₗ[R] P1} {dQ : Q0 →ₗ[R] Q1}
 
-@[simp] theorem integralConeSplit_apply (f : TwoTermHom dP dQ)
-    (hf : IsQuasiIso f) (s : IntegralConeSection f) (p : P0) (q : Q1) :
-    integralConeSplit f hf s (p, q) = coneIn dP f.f0 p + s.1 q := rfl
-
 @[simp] theorem integralConeSplit_out (f : TwoTermHom dP dQ)
     (hf : IsQuasiIso f) (s : IntegralConeSection f) (z : P0 × Q1) :
     coneOut dQ f.f1 (integralConeSplit f hf s z) = z.2 := by
@@ -54,10 +50,6 @@ variable {R : Type*} [CommRing R]
     (hf : IsQuasiIso f) (s : IntegralConeSection f) (z : P1 × Q0) :
     ((integralConeSplit f hf s).symm z).2 = coneOut dQ f.f1 z := by
   rw [← integralConeSplit_out f hf s, LinearEquiv.apply_symm_apply]
-
-@[simp] theorem upperShear_apply {A B : Type*} [AddCommGroup A] [Module R A]
-    [AddCommGroup B] [Module R B] (u : B →ₗ[R] A) (a : A) (b : B) :
-    upperShear u (a, b) = (a + u b, b) := rfl
 
 /-- The change of section is the first coordinate of the second section in
 the first splitting. It is an integral linear map. -/
@@ -168,9 +160,6 @@ variable {K A B : Type*} [Field K]
   [AddCommGroup A] [Module K A] [AddCommGroup B] [Module K B]
   {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-@[simp] theorem lowerShear_apply (u : A →ₗ[K] B) (a : A) (b : B) :
-    lowerShear u (a, b) = (a, b + u a) := rfl
-
 end ShearDeterminant
 
 section GenericProducts
@@ -180,12 +169,6 @@ variable {R K : Type*} [CommRing R] [Field K] [Algebra R K]
   [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
   [AddCommGroup C] [Module R C] [AddCommGroup D] [Module R D]
   [AddCommGroup E] [Module R E] [AddCommGroup F] [Module R F]
-
-@[simp] theorem genericProdEquiv_tmul (e : (A × B) ≃ₗ[R] C × D)
-    (k : K) (a : A) (b : B) :
-    genericProdEquiv (K := K) e (k ⊗ₜ[R] a, k ⊗ₜ[R] b) =
-      (k ⊗ₜ[R] (e (a, b)).1, k ⊗ₜ[R] (e (a, b)).2) := by
-  simp [genericProdEquiv, baseChangeEquiv]
 
 end GenericProducts
 
@@ -201,44 +184,7 @@ section ScalarLattices
 
 variable {R K : Type*} [CommRing R] [Field K] [Algebra R K]
 
-@[simp] theorem scalarLatticeEquiv_apply (c : K) (hc : c ≠ 0)
-    (I J : Submodule R K) (hJ : J = Submodule.span R {c} * I) (x : I) :
-    (scalarLatticeEquiv c hc I J hJ x : K) = c * x := rfl
-
-@[simp] theorem scalarLatticeEquiv_one (I : Submodule R K)
-    (h : I = Submodule.span R {(1 : K)} * I) :
-    scalarLatticeEquiv 1 one_ne_zero I I h = LinearEquiv.refl R I := by
-  apply LinearEquiv.ext
-  intro x
-  apply Subtype.ext
-  exact one_mul _
-
 variable [FaithfulSMul R K]
-
-@[simp] theorem lambdaTransportFromScalar_coordinate (I0 I1 J0 J1 : (Submodule R K)ˣ)
-    (c : K) (hc : c ≠ 0)
-    (h : (J0 : Submodule R K) * I1 = Submodule.span R {c} * ((I0 : Submodule R K) * J1))
-    (x : LambdaLine I0 I1) :
-    (lambdaLatticeEquiv J0 J1 (lambdaTransportFromScalar I0 I1 J0 J1 c hc h x) : K) =
-      c * (lambdaLatticeEquiv I0 I1 x : K) := by
-  change (lambdaLatticeEquiv J0 J1 ((lambdaLatticeEquiv J0 J1).symm
-    (scalarLatticeEquiv c hc _ _ (cancelDeterminantProduct I0 I1 J0 J1 c hc h)
-      (lambdaLatticeEquiv I0 I1 x))) : K) = _
-  rw [LinearEquiv.apply_symm_apply, scalarLatticeEquiv_apply]
-
-@[simp] theorem lambdaTransportFromScalar_one (I0 I1 : (Submodule R K)ˣ)
-    (h : (I0 : Submodule R K) * I1 = Submodule.span R {(1 : K)} *
-      ((I0 : Submodule R K) * I1)) :
-    lambdaTransportFromScalar I0 I1 I0 I1 1 one_ne_zero h =
-      LinearEquiv.refl R (LambdaLine I0 I1) := by
-  apply LinearEquiv.ext
-  intro x
-  apply (lambdaLatticeEquiv I0 I1).injective
-  apply Subtype.ext
-  change (lambdaLatticeEquiv I0 I1
-    (lambdaTransportFromScalar I0 I1 I0 I1 1 one_ne_zero h x) : K) =
-      (lambdaLatticeEquiv I0 I1 x : K)
-  rw [lambdaTransportFromScalar_coordinate, one_mul]
 
 end ScalarLattices
 

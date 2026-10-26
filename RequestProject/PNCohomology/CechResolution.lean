@@ -49,19 +49,14 @@ instance (X : TopCat.{u}) : HasFiniteBiproducts (Sh X) := Abelian.hasFiniteBipro
 
 variable {ι : Type u'} [LinearOrder ι] [Fintype ι] (O : OpenSys X ι)
 
-omit [Fintype ι] in
 /-! ### Exactness of the resolution -/
 
 variable [EnoughInjectives (Sh X)]
 
 /-! ### The comparison theorem (C2) -/
 
-omit [LinearOrder ι] [Fintype ι] in
 variable [HasExt.{u} (Sh X)] (hcov : O.O ∅ ≤ ⨆ i, O.O {i})
 
-omit [EnoughInjectives (Sh X)] [HasExt.{u} (Sh X)] in
-omit [EnoughInjectives (Sh X)] in
-omit [EnoughInjectives (Sh X)] in
 variable {O hcov} {F : Sh X}
   (hacyc : ∀ I : Finset ι, I.Nonempty → ∀ j, 0 < j → Subsingleton (F.H' j (O.O I)))
 include hacyc

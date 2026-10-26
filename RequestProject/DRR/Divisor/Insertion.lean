@@ -84,8 +84,6 @@ abbrev lambdaClass (p : X ⟶ Spec (CommRingCat.of R)) (L : X.Modules)
 
 variable {p : X ⟶ Spec (CommRingCat.of R)} (E : RelEffCartierDivisor p)
 
-omit [IsDomain R] [IsDedekindDomain R] in
-omit [IsDomain R] [IsDedekindDomain R] in
 /-- **CUBE-H2. Class-level divisor insertion.** For an effective relative Cartier divisor `D`
 finite flat over `S = Spec R` and a line bundle `N` on `X` whose `N` and `N(-D)` have finite
 `H⁰`, `H¹`,

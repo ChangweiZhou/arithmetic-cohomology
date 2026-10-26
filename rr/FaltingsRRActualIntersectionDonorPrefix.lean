@@ -3,6 +3,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.RingTheory.Length
 public import Mathlib.RingTheory.Ideal.IsPrincipal
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import RequestProject.Mumford.SurfaceCartierIntersection
 
 /- Private exact declaration cut for the actual-prime application.
 All declaration bodies below are copied unchanged from the frozen original
@@ -12,10 +13,6 @@ set_option autoImplicit false
 open AlgebraicGeometry
 namespace ArithCoh.Mumford.SurfaceCartierIntersection
 variable (A : Type*) [CommRing A]
-abbrev intersectionIdeal (f g : A) : Ideal A := Ideal.span {f, g}
-
-abbrev IntersectionRing (f g : A) := A ⧸ intersectionIdeal A f g
-
 end ArithCoh.Mumford.SurfaceCartierIntersection
 
 namespace ArithCoh.Faltings.Calculus

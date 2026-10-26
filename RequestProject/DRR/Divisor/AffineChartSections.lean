@@ -48,11 +48,6 @@ namespace ArithCoh.DRR.Divisor
 variable {Y : Scheme.{0}} {ι : Type} {V : ι → Y.Opens} (k : ChartCocycle V)
   (r : Γ(Y, ⊤)) (l₀ : ι) (hr : Y.basicOpen r ≤ V l₀)
 
-include hr in
-include hr in
-include hr in
-include hr in
-include hr in
 section Mul
 
 open scoped TensorProduct
@@ -61,10 +56,6 @@ variable {Y : Scheme.{0}} {ι : Type} {V : ι → Y.Opens}
   {k₁ k₂ k : ChartCocycle V}
   (hk : ∀ i j, k.transition i j = k₁.transition i j * k₂.transition i j)
 
-@[simp] lemma chartMul_tmul (a : ChartSec V k₁ ⊤) (b : ChartSec V k₂ ⊤) :
-    chartMul hk (a ⊗ₜ b) = chartSecMul hk a b := rfl
-
-variable (V) in
 end Mul
 
 

@@ -31,5 +31,4 @@ variable [EnoughInjectives (Sh X)] [HasExt.{0} (Sh X)]
   (hcov : O.O ∅ ≤ ⨆ i, O.O {i})
   (hacyc : ∀ I : Finset ι, I.Nonempty → ∀ j, 0 < j → Subsingleton (F.H' j (O.O I)))
 
-include hcov in
 end ArithCoh.SerreLambda

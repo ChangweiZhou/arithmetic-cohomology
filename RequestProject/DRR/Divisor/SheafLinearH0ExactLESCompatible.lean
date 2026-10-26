@@ -17,5 +17,4 @@ variable {X : TopCat.{u}} {R : Type u} [CommRing R]
   (hg : ∀ r, ρ₂.act r ≫ S.g = S.g ≫ ρ₃.act r)
   (U : Opens X)
 
-include hS in
 end ArithCoh.DRR

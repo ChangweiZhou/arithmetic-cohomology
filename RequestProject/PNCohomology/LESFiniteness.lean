@@ -48,8 +48,6 @@ variable {S : ShortComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{
   (ρ₃ : SheafRAction R S.X₃)
   (hf : ∀ r, ρ₁.act r ≫ S.f = S.f ≫ ρ₂.act r) (hg : ∀ r, ρ₂.act r ≫ S.g = S.g ≫ ρ₃.act r)
 
-include hf hg in
-include hS in
 include hS hf hg in
 /-- **Cokernel step.** Over a Noetherian ring, if every `H^q(U, F₁)` and `H^q(U, F₂)` is a
 finite `R`-module, then so is every `H^q(U, F₃)`. -/

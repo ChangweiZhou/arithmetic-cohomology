@@ -40,13 +40,6 @@ section Frames
 
 variable {X : Scheme.{0}} {ι : Type} {U : ι → X.Opens} (g : ChartCocycle U)
 
-/-- The glued map sends the chart frame to the prescribed section. -/
-@[simp] lemma chartMap_app_chartUnitFrame (hU : (⨆ i, U i) = ⊤) (F : X.Modules)
-    (t : ∀ i, Γ(F, U i))
-    (ht : ∀ i j, g.transition i j • moduleRes F inf_le_left (t i) = moduleRes F inf_le_right (t j))
-    (i : ι) : (chartMap U g F hU t ht).app (U i) (chartUnitFrame g i) = t i :=
-  chartMap_app_frame U g F hU t ht i
-
 end Frames
 
 
@@ -56,9 +49,6 @@ variable {X Y : Scheme.{0}} (f : Y ⟶ X) {ι : Type} {U : ι → X.Opens} (g : 
 
 set_option quotPrecheck false in
 local notation "η" f => (Scheme.Modules.pullbackPushforwardAdjunction f).unit
-
-@[simp] lemma pullbackCocycle_transition (i j : ι) :
-    (pullbackCocycle f g).transition i j = f.app (U i ⊓ U j) (g.transition i j) := rfl
 
 variable (hU : (⨆ i, U i) = ⊤)
 

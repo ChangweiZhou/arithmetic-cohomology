@@ -41,10 +41,6 @@ theorem conormal_finite (j : A.ι) :
 
 variable [IsClosedImmersion i]
 
-@[simp] theorem quotientRingEquiv_mk (j : A.ι) (a : Γ(Y, A.U j)) :
-    A.quotientRingEquiv j (Ideal.Quotient.mk _ a) = (i.app (A.U j)).hom a :=
-  RingHom.quotientKerEquivOfSurjective_apply_mk _ _
-
 end RegularImmersionAtlas
 
 namespace LCIProjectiveFlatRelativeCurve

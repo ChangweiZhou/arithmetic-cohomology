@@ -31,11 +31,4 @@ variable (R : Type) [CommRing R] (N : ℕ) (F : (space R N).Modules)
 
 include ht
 
-/-- The constructed sheaf map sends the canonical chart frame to `t_j`. -/
-@[simp] lemma twistMapOfCompatible_app_frame (j : Fin (N + 1)) :
-    (twistMapOfCompatible R N F m t ht).app (standardOpen R N j)
-      ((twistChartSections R N (-(m : ℤ)) j le_rfl).symm 1) = t j :=
-  chartMap_app_frame (standardOpen R N) (coordinatePowerCocycle R N (-(m : ℤ))) F
-    (standardOpen_covers R N) t (twistCoefficient_dual_compatible R N F m t ht) j
-
 end ArithCoh.Projective

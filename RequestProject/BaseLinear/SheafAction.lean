@@ -63,9 +63,6 @@ instance (W : Opens X) : Module R (RSec ρ W) where
   add_smul r s x := ρ.smul_add W r s x
   zero_smul x := ρ.smul_zero' W x
 
-@[simp] lemma rres_apply {W W' : Opens X} (h : W' ≤ W) (x : RSec ρ W) :
-    rres ρ h x = sres F h x := rfl
-
 /-! ### The `R`-linear Čech complex -/
 
 variable {κ : Type u} (W : κ → Opens X)

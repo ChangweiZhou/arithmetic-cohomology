@@ -22,6 +22,5 @@ universe u
 variable {R : Type u} [CommRing R] [IsDomain R] [IsDedekindDomain R]
   {B : Type u} [CommRing B] [Algebra R B] [Module.Finite R B]
 
-include R in
 end ArithCoh.DRR.Divisor
 

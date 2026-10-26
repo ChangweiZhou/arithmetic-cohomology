@@ -100,7 +100,6 @@ def coeffAction : SheafRAction R (coeffSheaf ρ N) where
 
 variable [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
 
-variable {ρ} in
 end ArithCoh.SheafCoh
 
 namespace ArithCoh.P1Geom

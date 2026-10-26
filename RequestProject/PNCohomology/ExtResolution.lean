@@ -59,10 +59,6 @@ include hepi
 
 variable {F : C}
 
-omit [HasExt.{w} C] in
-omit [HasExt.{w} C] in
-omit [HasExt.{w} C] in
-omit [HasExt.{w} C] in
 /-! ### Dimension shifting -/
 
 variable (hF : ∀ p j, 0 < j → ∀ x : Ext (K (p + 1)) F j, x = 0)

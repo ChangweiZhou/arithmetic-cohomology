@@ -25,8 +25,6 @@ variable (R : Type) [CommRing R] (N : ℕ)
 
 variable [IsNoetherianRing R] (F : (space R N).Modules) [F.IsFinitePresentation]
 
-@[simp] theorem resolutionKernel_zero : resolutionKernel R N F 0 = F := rfl
-
 /-- The construction starts with the actual kernel short exact sequence followed by zero. -/
 theorem finiteTwistResolution_zero :
     finiteTwistResolution R N F 0 =

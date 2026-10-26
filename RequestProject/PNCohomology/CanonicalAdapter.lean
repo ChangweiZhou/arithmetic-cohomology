@@ -51,6 +51,5 @@ variable (n : ℤ) (i : Fin (N + 1)) {f : MvPolynomial (Fin (N + 1)) R} {d : ℕ
   (hf : f ∈ grading R N d) (hd : 0 < d) {g : MvPolynomial (Fin (N + 1)) R}
   (hg : g ∈ grading R N (d - 1)) (hfg : f = Xn i * g)
 
-include hfg in
 end SectionEquiv
 end ArithCoh.Projective

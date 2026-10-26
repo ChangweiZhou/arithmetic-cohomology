@@ -54,7 +54,6 @@ variable {X : TopCat.{u}} {R : Type u} [CommRing R]
   (hf : ∀ r, ρ₁.act r ≫ S.f = S.f ≫ ρ₂.act r) (hg : ∀ r, ρ₂.act r ≫ S.g = S.g ≫ ρ₃.act r)
   (U : Opens X)
 
-include hS in
 variable [IsDomain R] [IsDedekindDomain R] (K : Type u) [Field K] [Algebra R K]
   [IsFractionRing R K]
 

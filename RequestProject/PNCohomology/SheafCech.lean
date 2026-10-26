@@ -46,9 +46,6 @@ end OpenSys
 
 variable (F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})
 
-@[simp] lemma sys_ρ (O : OpenSys X ι) {I J : Finset ι} (h : I ⊆ J)
-    (x : F.val.obj (op (O.O I))) : (sys F O).ρ h x = sres F (O.anti h) x := rfl
-
 /-! ### Standard open systems and cochain maps -/
 
 variable {F} {G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}}

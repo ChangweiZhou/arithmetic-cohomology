@@ -50,31 +50,13 @@ section Frame
 
 variable {h g : A} (hh : h ∈ 𝒜 1) (hg : g ∈ 𝒜 (d - 1)) (hfhg : f = h * g)
 
-include hfhg in
-include hh hd in
-include hg in
-include hh hg in
-@[simp] lemma awayDegFrameEquiv_val (n : ℤ) (z : Away 𝒜 f) :
-    (awayDegFrameEquiv hf hd hh hg hfhg n z : Localization.Away f) =
-      z.val * ((frameUnit hfhg ^ n : (Localization.Away f)ˣ) : Localization.Away f) := rfl
-
 end Frame
 
 /-! ### Functorial restriction under further homogeneous localization -/
 
 section Restriction
 
-@[simp] lemma locMap_algebraMap {f x : A} (hdvd : f ∣ x) (a : A) :
-    locMap hdvd (algebraMap A _ a) = algebraMap A _ a :=
-  IsLocalization.lift_eq _ _
-
 variable {e : ℕ} {g x : A} (hg : g ∈ 𝒜 e) (hx : x = f * g)
-
-omit hd in
-include hf hg hx in
-include hg in
-@[simp] lemma awayDegMap_val (n : ℤ) (y : AwayDeg hf hd n) :
-    (awayDegMap hf hd hg hx n y : Localization.Away x) = locMap ⟨g, hx⟩ y := rfl
 
 end Restriction
 

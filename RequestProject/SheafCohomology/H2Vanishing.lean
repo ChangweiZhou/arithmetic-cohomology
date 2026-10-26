@@ -88,7 +88,6 @@ variable {S : ShortComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{
   (hS : S.ShortExact)
 include hS
 
-omit hS in
 /-- **The quotient of an injective by a sheaf trivialised on an affine open is Čech-refinable.** -/
 theorem cechRefinable_quotient_of_trivialOn_affine [Injective S.X₂] {U : X.Opens}
     (hU : IsAffineOpen U) (t : TrivialOn S.X₁ U) : CechRefinable (X := X.toTopCat) S.X₃ U := by

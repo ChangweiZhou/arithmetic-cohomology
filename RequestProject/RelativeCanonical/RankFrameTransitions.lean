@@ -16,10 +16,4 @@ variable {X : Scheme.{0}} {F : X.Modules} {n : ℕ}
 
 variable {ι : Type} (U : ι → X.Opens) (A : ∀ i, ModuleRankFrameOn F (U i) n)
 
-@[simp] theorem frameTransitionMatrix_apply (i j : ι) (W : X.Opens)
-    (hi : W ≤ U i) (hj : W ≤ U j) (a b : Fin n) :
-    frameTransitionMatrix U A i j W hi hj a b =
-      (A i).e W hi (((A j).e W hj).symm (Pi.single b 1)) a :=
-  LinearMap.toMatrix'_apply _ _ _
-
 end ArithCoh.RelativeCanonical

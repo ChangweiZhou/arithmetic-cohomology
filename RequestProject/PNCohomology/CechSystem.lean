@@ -44,8 +44,6 @@ variable {ι : Type u} [LinearOrder ι]
 
 /-! ### Signs -/
 
-@[simp] lemma sgn_empty (i : ι) : sgn i (∅ : Finset ι) = 1 := by simp [sgn]
-
 /-! ### Systems -/
 
 attribute [instance] System.grp System.mod
@@ -56,18 +54,12 @@ variable {R : Type w} [CommRing R] (S : System.{u, v, w} ι R)
 
 variable {S}
 
-omit [LinearOrder ι] in
-omit [LinearOrder ι] in
 variable (S)
 
 /-! ### Cardinality bookkeeping -/
 
 variable {S}
 
-omit [LinearOrder ι] in
-omit [LinearOrder ι] in
-omit [LinearOrder ι] in
-omit [LinearOrder ι] in
 variable (S)
 
 /-! ### Support in a subset of the index type -/

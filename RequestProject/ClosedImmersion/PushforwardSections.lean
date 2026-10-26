@@ -14,9 +14,6 @@ open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
 namespace ArithCoh.ClosedImmersion
 variable {X Y : Scheme.{u}} (i : X ⟶ Y) (M : X.Modules)
 
-@[simp] theorem sectionsEquiv_apply (U : Y.Opens) (s : Γ(pushforward i M, U)) :
-    sectionsEquiv i M U s = s := rfl
-
 open ArithCoh.Curves ArithCoh.SheafCoh ArithCoh.Geom
 
 variable {R : Type u} [CommRing R]

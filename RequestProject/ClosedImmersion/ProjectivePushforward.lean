@@ -36,7 +36,6 @@ variable {R : Type} [CommRing R] [IsNoetherianRing R] {N : ℕ}
   {X : Scheme} [X.IsSeparated] (i : X ⟶ space R N) [IsClosedImmersion i]
   (L : X.Modules) {𝔘 : FiniteAffineCover X} (A : LineBundleAtlas L 𝔘)
 
-include A in
 omit [IsNoetherianRing R] in
 include A in
 /-- The canonical projective direct image is also quasicoherent. -/

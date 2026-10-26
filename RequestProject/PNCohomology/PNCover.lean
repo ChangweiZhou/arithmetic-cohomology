@@ -40,11 +40,8 @@ variable {R : Type} [CommRing R] {N : ℕ}
 
 /-! ### (A2) Finite intersections of standard opens -/
 
-variable (R N) in
-variable (R N) in
 /-! ### (A3) Acyclicity of `O(n)` on the standard intersections -/
 
 /-! ### The standard Čech system -/
 
-variable (R N) in
 end ArithCoh.PNCoh

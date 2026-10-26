@@ -41,27 +41,8 @@ namespace TwoTermHom
 
 variable {dP : P0 →ₗ[R] P1} {dQ : Q0 →ₗ[R] Q1} {dS : S0 →ₗ[R] S1}
 
-@[ext] lemma ext' {f g : TwoTermHom dP dQ} (h0 : f.f0 = g.f0) (h1 : f.f1 = g.f1) : f = g := by
-  cases f; cases g; cases h0; cases h1; rfl
-
-variable (dP) in
-@[simp] lemma id_f0 : (id dP).f0 = LinearMap.id := rfl
-@[simp] lemma id_f1 : (id dP).f1 = LinearMap.id := rfl
-@[simp] lemma comp_f0 (g : TwoTermHom dQ dS) (f : TwoTermHom dP dQ) :
-    (g.comp f).f0 = g.f0 ∘ₗ f.f0 := rfl
-@[simp] lemma comp_f1 (g : TwoTermHom dQ dS) (f : TwoTermHom dP dQ) :
-    (g.comp f).f1 = g.f1 ∘ₗ f.f1 := rfl
-
 /-! ### Induced maps on `H⁰ = ker` and `H¹ = coker` -/
 
-@[simp] lemma H0map_coe (f : TwoTermHom dP dQ) (x : TwoTermH0 dP) :
-    (f.H0map x : Q0) = f.f0 x := rfl
-
-@[simp] lemma H1map_mk (f : TwoTermHom dP dQ) (q : P1) :
-    f.H1map (Submodule.Quotient.mk q) = Submodule.Quotient.mk (f.f1 q) := rfl
-
-variable (dP) in
-variable (dP) in
 end TwoTermHom
 
 /-! ### Chain homotopies -/
@@ -76,7 +57,6 @@ end TwoTermHomotopy
 
 /-! ### Quasi-isomorphisms -/
 
-variable (dP) in
 namespace TwoTermHomotopyEquiv
 
 end TwoTermHomotopyEquiv
