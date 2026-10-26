@@ -20,7 +20,7 @@ def actualTorsionFreeMap (f : M →ₗ[R] N) :
   (Submodule.torsion R M).mapQ (Submodule.torsion R N) f (by
     intro x hx
     obtain ⟨a, ha⟩ := hx
-    exact ⟨a, by rw [← map_smul, ha, map_zero]⟩)
+    exact ⟨a, by rw [Submonoid.smul_def, ← map_smul, ← Submonoid.smul_def, ha, map_zero]⟩)
 
 @[simp] theorem actualTorsionFreeMap_mk (f : M →ₗ[R] N) (x : M) :
     actualTorsionFreeMap f ((Submodule.torsion R M).mkQ x) =
@@ -40,11 +40,15 @@ def actualTorsionFreeEquiv (e : M ≃ₗ[R] N) :
     left_inv := by
       intro x
       induction x using Submodule.Quotient.induction_on with
-      | _ x => simp only [actualTorsionFreeMap_mk, LinearEquiv.symm_apply_apply]
+      | _ x =>
+        change (Submodule.torsion R M).mkQ (e.symm (e x)) = _
+        rw [LinearEquiv.symm_apply_apply]; rfl
     right_inv := by
       intro x
       induction x using Submodule.Quotient.induction_on with
-      | _ x => simp only [actualTorsionFreeMap_mk, LinearEquiv.apply_symm_apply] }
+      | _ x =>
+        change (Submodule.torsion R N).mkQ (e (e.symm x)) = _
+        rw [LinearEquiv.apply_symm_apply]; rfl }
 
 @[simp] theorem actualTorsionFreeEquiv_mk (e : M ≃ₗ[R] N) (x : M) :
     actualTorsionFreeEquiv e ((Submodule.torsion R M).mkQ x) =
@@ -62,6 +66,7 @@ def actualCokernelEquivOfSquare (f : M →ₗ[R] N) (g : P →ₗ[R] Q)
       exact ⟨eA x, (h x).symm⟩
     · rintro ⟨x, rfl⟩
       refine ⟨f (eA.symm x), ⟨eA.symm x, rfl⟩, ?_⟩
+      change eB (f (eA.symm x)) = g x
       rw [h, LinearEquiv.apply_symm_apply])
 
 end QuotientMaps
@@ -96,8 +101,7 @@ theorem actualAmbientDualH0Free_naturality :
     (actualAmbientDualH0FreeEquiv dP).toLinearMap.comp (dualHom f).H0map =
       (actualTorsionFreeMap f.H1map).dualMap.comp
         (actualAmbientDualH0FreeEquiv dQ).toLinearMap := by
-  ext φ z
-  obtain ⟨x, rfl⟩ := toIntegralH1Free_surjective dP z
+  ext φ x
   change actualAmbientDualH0FreeEquiv dP ((dualHom f).H0map φ)
       (toIntegralH1Free dP x) =
     actualAmbientDualH0FreeEquiv dQ φ (toIntegralH1Free dQ (f.f1 x))

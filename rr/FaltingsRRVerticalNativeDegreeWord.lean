@@ -128,7 +128,10 @@ theorem actualRRNativePrimePowerRestrictionDegree
             (sheafTensor_locallyRankOne _ _
               ((nativeWordLines% actualRRPrimeNegative_locallyRankOne) C hregular hdim q)
               ((nativeWordLines% actualRRPrimePower_locallyRankOne) C hregular hdim q false n)) = _
-          rw [actualRRNativeRestrictionDegree_tensor, actualRRNativeNegativeRestrictionDegree, ih]
+          rw [actualRRNativeRestrictionDegree_tensor C p hp _ _
+            ((nativeWordLines% actualRRPrimeNegative_locallyRankOne) C hregular hdim q)
+            ((nativeWordLines% actualRRPrimePower_locallyRankOne) C hregular hdim q false n),
+            actualRRNativeNegativeRestrictionDegree C p hp hregular hdim q, ih]
           simp only [Bool.false_eq_true, ↓reduceIte, Nat.cast_add, Nat.cast_one]
           ring
       | true =>
@@ -138,7 +141,9 @@ theorem actualRRNativePrimePowerRestrictionDegree
             (sheafTensor_locallyRankOne _ _
               ((nativeWordLines% actualRRPrimePositive_locallyRankOne) C hregular hdim q)
               ((nativeWordLines% actualRRPrimePower_locallyRankOne) C hregular hdim q true n)) = _
-          rw [actualRRNativeRestrictionDegree_tensor, ih]
+          rw [actualRRNativeRestrictionDegree_tensor C p hp _ _
+            ((nativeWordLines% actualRRPrimePositive_locallyRankOne) C hregular hdim q)
+            ((nativeWordLines% actualRRPrimePower_locallyRankOne) C hregular hdim q true n), ih]
           change actualRRNativePrimeRestrictionDegree C p hp hregular hdim q +
             (n : ℤ) * actualRRNativePrimeRestrictionDegree C p hp hregular hdim q = _
           simp only [↓reduceIte, Nat.cast_add, Nat.cast_one]
@@ -178,7 +183,10 @@ theorem actualRRNativeFiniteWordRestrictionDegree
         (sheafTensor_locallyRankOne _ _
           ((nativeWordLines% actualRRIntegerPrimeSheaf_locallyRankOne) C hregular hdim q (d q))
           ((nativeWordLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d qs)) = _
-      rw [actualRRNativeRestrictionDegree_tensor, actualRRNativeIntegerPrimeRestrictionDegree, ih]
+      rw [actualRRNativeRestrictionDegree_tensor C p hp _ _
+        ((nativeWordLines% actualRRIntegerPrimeSheaf_locallyRankOne) C hregular hdim q (d q))
+        ((nativeWordLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d qs),
+        actualRRNativeIntegerPrimeRestrictionDegree C p hp hregular hdim q (d q), ih]
       rfl
 
 /-- Direct readback on the already defined actual divisor restriction. -/
@@ -204,7 +212,7 @@ same native degree word. No independently supplied self-intersection occurs. -/
 theorem actualRRVerticalSelfRestrictionDegree_prime :
     actualRRVerticalSelfRestrictionDegree C hregular hdim p hp =
       (actualRRNativePrimeRestrictionDegree C p hp hregular hdim p : ℝ) *
-        Real.log (Ideal.absNorm v.asIdeal : ℝ) := by
+        Real.log (Ideal.absNorm (v).asIdeal : ℝ) := by
   unfold actualRRVerticalSelfRestrictionDegree
   rw [actualRRNativeFinitePrimeRestrictionDegree]
 

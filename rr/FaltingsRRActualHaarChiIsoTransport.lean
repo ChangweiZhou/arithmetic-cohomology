@@ -652,25 +652,24 @@ private def actualIsoTorsion (q : ℕ) :
     Submodule.torsion (𝓞 K) (HR (baseHom C.f) N q) ≃ₗ[𝓞 K]
       Submodule.torsion (𝓞 K) (HR (baseHom C.f) M q) := by
   let a := actualIsoHR C N M e q
-  refine
-    { toFun := fun x => ⟨a x.val, ?_⟩
-      invFun := fun y => ⟨a.symm y.val, ?_⟩
-      left_inv := ?_
-      right_inv := ?_
-      map_add' := ?_
-      map_smul' := ?_ }
-  · obtain ⟨r, hr⟩ := (Submodule.mem_torsion_iff _).mp x.property
-    apply (Submodule.mem_torsion_iff _).mpr
-    refine ⟨r, ?_⟩
-    rw [← map_smul, hr, map_zero]
-  · obtain ⟨r, hr⟩ := (Submodule.mem_torsion_iff _).mp y.property
-    apply (Submodule.mem_torsion_iff _).mpr
-    refine ⟨r, ?_⟩
-    rw [← map_smul, hr, map_zero]
-  · intro x; apply Subtype.ext; exact a.symm_apply_apply x.val
-  · intro y; apply Subtype.ext; exact a.apply_symm_apply y.val
-  · intro x y; apply Subtype.ext; exact a.map_add x.val y.val
-  · intro r x; apply Subtype.ext; exact a.map_smul r x.val
+  have h1 : ∀ x : HR (baseHom C.f) N q, x ∈ Submodule.torsion (𝓞 K) (HR (baseHom C.f) N q) →
+      a x ∈ Submodule.torsion (𝓞 K) (HR (baseHom C.f) M q) := fun x hx => by
+    obtain ⟨r, hr⟩ := (Submodule.mem_torsion_iff _).mp hx
+    refine (Submodule.mem_torsion_iff _).mpr ⟨r, ?_⟩
+    rw [Submonoid.smul_def, ← map_smul, ← Submonoid.smul_def, hr, map_zero]
+  have h2 : ∀ y : HR (baseHom C.f) M q, y ∈ Submodule.torsion (𝓞 K) (HR (baseHom C.f) M q) →
+      a.symm y ∈ Submodule.torsion (𝓞 K) (HR (baseHom C.f) N q) := fun y hy => by
+    obtain ⟨r, hr⟩ := (Submodule.mem_torsion_iff _).mp hy
+    refine (Submodule.mem_torsion_iff _).mpr ⟨r, ?_⟩
+    rw [Submonoid.smul_def, ← map_smul, ← Submonoid.smul_def, hr, map_zero]
+  exact
+    { toFun := fun x => ⟨a x.val, h1 x.val x.property⟩
+      invFun := fun y => ⟨a.symm y.val, h2 y.val y.property⟩
+      left_inv := fun x => Subtype.ext (a.symm_apply_apply x.val)
+      right_inv := fun y => Subtype.ext (a.apply_symm_apply y.val)
+      map_add' := fun x y => Subtype.ext (a.map_add x.val y.val)
+      map_smul' := fun r x => Subtype.ext (a.map_smul r x.val) }
+include e in
 private theorem actualIsoTorsionOrder (q : ℕ) :
     (isoReadback% originalChiTorsionOrder) C M q =
       (isoReadback% originalChiTorsionOrder) C N q := by
@@ -733,7 +732,7 @@ private theorem actualIsoPointMap_generic (q : Fin 2) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    ∀ x, F q (eA q x) = eB q ((LinearEquiv.baseChange K ℂ _ _ (g q)) x) := by
+    ∀ x, (F q) ((eA q) x) = (eB q) ((LinearEquiv.baseChange K ℂ _ _ (g q)) x) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -755,8 +754,8 @@ private theorem actualIsoPointMatrix_coordinate (q : Fin 2) :
     rw [Basis.det_apply]
     apply congrArg Matrix.det
     ext i j
-    rw [Basis.toMatrix_apply, LinearMap.toMatrix_apply]
-    rfl
+    rw [Basis.toMatrix_apply, actualIsoMatrix, LinearMap.toMatrix_apply]
+    try rfl
   exact hbase.trans (congrArg (algebraMap K ℂ) hk)
 
 private theorem actualIsoPointMatrix_top (q : Fin 2) :
@@ -776,8 +775,8 @@ private theorem actualIsoPointMatrix_top (q : Fin 2) :
     funext i
     simp only [Basis.map_apply, Basis.baseChange_apply]
     exact actualIsoPointMap_generic C N M hN hM e σ q ((1 : ℂ) ⊗ₜ[K] (bA q) i)
-  rw [hb]
-  exact actualIsoPointMatrix_coordinate C N M hN hM e σ q
+  exact (congrArg (((bB q).baseChange ℂ).map (eB q)).det hb).trans
+    (actualIsoPointMatrix_coordinate C N M hN hM e σ q)
 
 /-- The lower Jacobian basis differs from the original chi basis only by its
 proved length equality, which is already sign-free on top exterior powers. -/
@@ -831,9 +830,11 @@ theorem actualIsoPoint_dual :
   have hz : σ (D 1).det ≠ 0 := (map_ne_zero σ).2
     (actualIsoMatrix_det_ne_zero C N M hN hM e 1)
   have hs : T.symm (detVector (pB 1)) = (σ (D 1).det)⁻¹ • detVector (pA 1) := by
+    have ht : T (detVector (pA 1)) = σ (D 1).det • detVector (pB 1) :=
+      actualIsoPoint_top C N M hN hM e σ 1
     apply T.injective
     rw [LinearEquiv.apply_symm_apply, LinearEquiv.map_smul,
-      actualIsoPoint_top, smul_smul, inv_mul_cancel₀ hz, one_smul]
+      ht, smul_smul, inv_mul_cancel₀ hz, one_smul]
   apply detExterior_linearMap_ext (pB 1)
   change detCoordinate (pA 1) (T.symm (detVector (pB 1))) =
     (σ (D 1).det)⁻¹ * detCoordinate (pB 1) (detVector (pB 1))
@@ -880,7 +881,8 @@ local macro "closeActualIsoTensorDegreeTransport" : tactic => do
     let aliases := #[``ArithCoh.Archimedean.ComplexPointInsertion.CohomologyLine,
       ``ArithCoh.Archimedean.ComplexPointInsertion.pointLambda,
       ``ArithCoh.Archimedean.ComplexPointInsertion.TopExterior,
-      ``ArithCoh.FiniteHermitian.DetLine]
+      ``ArithCoh.FiniteHermitian.DetLine,
+      ``ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyLine]
     let hc ← Lean.Meta.deltaExpand ha[0]! aliases.contains
     let gc ← Lean.Meta.deltaExpand ga[0]! aliases.contains
     let ht' ← Lean.instantiateMVars (← Lean.Meta.deltaExpand
@@ -959,6 +961,7 @@ theorem originalPointNormHaarChi_arithmeticIso
       Real.log ‖w.embedding (actualIsoMatrix C N M hN hM e 0).det‖ -
         Real.log ‖w.embedding (actualIsoMatrix C N M hN hM e 1).det‖ := by
     have hv := actualIsoPointLambda_volume C N M hN hM e w.embedding
+    dsimp only at hv
     have hd0 : ‖w.embedding (actualIsoMatrix C N M hN hM e 0).det‖ ≠ 0 :=
       norm_ne_zero_iff.mpr ((map_ne_zero w.embedding).2
         (actualIsoMatrix_det_ne_zero C N M hN hM e 0))
