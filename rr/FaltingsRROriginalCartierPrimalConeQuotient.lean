@@ -7,6 +7,7 @@ import RequestProject.SerreLambda.S3BSerreLocalMap
 import RequestProject.TwistGeneration.KernelSequences
 import RequestProject.ClosedImmersion.ExactPushforward
 import RequestProject.DRR.Divisor.NormLine
+import RequestProject.SerreLambda.S3BSerreCechDifferential
 
 /-! SOURCE ONLY / UNCOMPILED. The primal counterpart of the fixed dual
 Cartier cone quotient. Every arrow is the actual common S3B augmentation,
@@ -31,7 +32,6 @@ local notation "F" => (Scheme.Modules.pushforward C.embedding).obj I
 local notation "G" => (Scheme.Modules.pushforward C.embedding).obj O
 local notation "f" => (Scheme.Modules.pushforward C.embedding).map (immersionIdealInclusion i)
 local instance : IsClosedImmersion C.embedding := C.closed
-local instance : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
 local instance : (G).IsFinitePresentation :=
   s3bArithmeticSource_isFinitePresentation C O (locallyRankOne_unit C.X)
 
@@ -39,7 +39,7 @@ local instance : (G).IsFinitePresentation :=
 canonical pullback-unit iso is only used later to compare the supported
 scalar receiver; it does not change this row's inclusion. -/
 def originalCartierPrimalAmbientRow : ShortComplex (PN).Modules :=
-  (ShortComplex.kernelSequence (structureSheafMap i)).map
+  (ShortComplex.kernelSequence (C := C.X.Modules) (structureSheafMap i)).map
     (Scheme.Modules.pushforward C.embedding)
 
 theorem originalCartierPrimalAmbientRow_shortExact :
@@ -55,15 +55,18 @@ def originalCartierPrimalCechRow : ShortComplex (CochainComplex (ModuleCat (𝓞
 
 /-- The SAME common-to-unit total map used by the transpose cone. -/
 abbrev originalCartierPrimalTotalArrow :=
+  letI : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
   commonTwistCechRight (𝓞 K) C.dimension F G f C.dimension_pos
 
 /-- The strict square is the original augmentation square on every
 nonnegative degree and the zero target in negative degrees. -/
 theorem originalCartierPrimalAugmentation_square :
+    letI : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
     originalCartierPrimalTotalArrow C i hI ≫
       s3bAugmentation (𝓞 K) C.dimension G C.dimension_pos =
     commonTwistAugmentationCech (𝓞 K) C.dimension F G f C.dimension_pos ≫
       (originalCartierPrimalCechRow C i).f := by
+  letI : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
   apply HomologicalComplex.hom_ext
   intro k
   by_cases hk : k < 0
@@ -81,12 +84,17 @@ theorem originalCartierPrimalAugmentation_square :
     change moduleCechLinearMap f q
       (commonTwistAugmentationNatLinear (𝓞 K) C.dimension F G f C.dimension_pos q x) = _
     rw [← commonTwistAugmentationCech_coordinates]
-    rfl
+    symm
+    exact congrArg (fun g => g.hom
+      (((commonTwistAugmentationCech (𝓞 K) C.dimension F G f C.dimension_pos).f q).hom x))
+      (SerreCechTotalCoordinates.extendMap_f_hom
+        ((serreSheafCechFunctor (𝓞 K) C.dimension).map f) q)
 
 /-- The actual map of cones, with the original two augmentations. -/
 def originalCartierPrimalConeRight :
     mappingCone (originalCartierPrimalTotalArrow C i hI) ⟶
       mappingCone (originalCartierPrimalCechRow C i).f :=
+  letI : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
   mappingCone.map (originalCartierPrimalTotalArrow C i hI)
     (originalCartierPrimalCechRow C i).f
     (commonTwistAugmentationCech (𝓞 K) C.dimension F G f C.dimension_pos)
@@ -107,7 +115,7 @@ def originalCartierPrimalConeQuotientTotal :
     s3bAugmentation (𝓞 K) C.dimension G C.dimension_pos ≫
       (originalCartierPrimalCechRow C i).g := by
   simp only [originalCartierPrimalConeQuotientTotal, originalCartierPrimalConeRight,
-    mappingCone.map, Category.assoc, mappingCone.inr_desc,
+    mappingCone.map, Category.assoc, mappingCone.inr_desc, mappingCone.inr_desc_assoc,
     mappingCone.inr_descShortComplex]
 
 theorem originalCartierPrimalConeQuotientTotal_inl (n : ℤ) :
@@ -119,13 +127,15 @@ theorem originalCartierPrimalConeQuotientTotal_inl (n : ℤ) :
 
 /-- The original minus-projection triangle, not a new connecting map. -/
 @[reassoc] theorem originalCartierPrimalConeRight_boundary :
+    letI : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
     originalCartierPrimalConeRight C i hI ≫
       (mappingCone.triangle (originalCartierPrimalCechRow C i).f).mor₃ =
     (mappingCone.triangle (originalCartierPrimalTotalArrow C i hI)).mor₃ ≫
       (commonTwistAugmentationCech (𝓞 K) C.dimension F G f C.dimension_pos)⟦(1 : ℤ)⟧' :=
+  letI : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
   (mappingCone.triangleMap (originalCartierPrimalTotalArrow C i hI)
     (originalCartierPrimalCechRow C i).f
     (commonTwistAugmentationCech (𝓞 K) C.dimension F G f C.dimension_pos)
     (s3bAugmentation (𝓞 K) C.dimension G C.dimension_pos)
-    (originalCartierPrimalAugmentation_square C i hI)).comm₃
+    (originalCartierPrimalAugmentation_square C i hI)).comm₃.symm
 end ArithCoh.Faltings.RiemannRochConstruction

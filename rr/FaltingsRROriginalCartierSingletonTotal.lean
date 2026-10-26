@@ -90,6 +90,20 @@ def originalCartierTotalSingleton
     subst j
     exact (cartierTotalSingletonTerm_d C a J i).symm
 
+private theorem cartierTotalSingleton_natural_transport
+    {J J' : CochainComplex (space R N).Modules ℤ} (f : J ⟶ J') (n m : ℤ) (hm : m = n)
+    (y : ((serreSheafCechFunctor R N).obj (J.X m)).X 0) :
+    cartierSingletonExtract C a (J'.X n)
+      (eqToHom (congrArg (fun k : ℤ => ((serreSheafCechFunctor R N).obj (J'.X k)).X 0) hm)
+        (((serreSheafCechFunctor R N).map (f.f m)).f 0 y)) =
+      (originalCartierSingletonFunctor C a).map (f.f n)
+        (cartierSingletonExtract C a (J.X n)
+          (eqToHom (congrArg (fun k : ℤ => ((serreSheafCechFunctor R N).obj (J.X k)).X 0) hm)
+            y)) := by
+  subst hm
+  simp only [eqToHom_refl, ModuleCat.id_apply]
+  rfl
+
 /-- Actual singleton extraction commutes with every original sheaf-chain
 map, including both truncation inclusions and both fixed quotient roofs. -/
 @[reassoc] theorem originalCartierTotalSingleton_natural
@@ -99,20 +113,21 @@ map, including both truncation inclusions and both fixed quotient roofs. -/
         ((originalCartierSingletonFunctor C a).mapHomologicalComplex (ComplexShape.up ℤ)).map f := by
   apply HomologicalComplex.hom_ext
   intro n
-  have h := SerreCechTotalCoordinates.totalMap_projection
-    ((serreCechBicomplexFunctor R N).map f) n 0
   apply ModuleCat.hom_ext
   ext x
-  have h' := congrArg (fun v => v x) h
-  unfold originalCartierTotalSingleton cartierTotalSingletonTerm
-  simp only [HomologicalComplex.comp_f,ModuleCat.comp_apply]
-  simp only [serreCechComponentProjection,ModuleCat.comp_apply,← h',
-    SerreCechTotalCoordinates.componentMap,serreCechComponentIso,
-    serreCechBicomplexFunctor,serreSheafCechFunctorZ,Functor.comp_map,
-    SerreCechTotalCoordinates.extendMap_f_hom,cartierSingletonExtract,
-    originalCartierSingletonFunctor,serreSheafCechFunctor,ModuleCat.ofHom_apply,
-    sub_zero,eqToHom_refl,ModuleCat.id_apply]
-  rfl
+  have h := congrArg (fun g => g.hom x)
+    (serreCechTotalMap_projection R N f n ⟨0, Nat.zero_lt_succ _⟩)
+  simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at h
+  change cartierSingletonExtract C a (J'.X n)
+      (eqToHom (congrArg (fun k : ℤ => ((serreSheafCechFunctor R N).obj (J'.X k)).X 0)
+        (sub_zero n)) ((serreCechComponentProjection R N J' n ⟨0, Nat.zero_lt_succ _⟩).hom
+        (((serreCechTotalMap R N f).f n).hom x))) =
+    (originalCartierSingletonFunctor C a).map (f.f n)
+      (cartierSingletonExtract C a (J.X n)
+        (eqToHom (congrArg (fun k : ℤ => ((serreSheafCechFunctor R N).obj (J.X k)).X 0)
+          (sub_zero n)) ((serreCechComponentProjection R N J n ⟨0, Nat.zero_lt_succ _⟩).hom x)))
+  rw [h]
+  exact cartierTotalSingleton_natural_transport C a f n _ (sub_zero n) _
 
 /-- The literal component readback; no cohomology-class representative is
 chosen by this map. -/
