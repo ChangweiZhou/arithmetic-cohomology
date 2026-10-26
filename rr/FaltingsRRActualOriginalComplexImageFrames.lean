@@ -33,7 +33,6 @@ variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
   (N : C.X.Modules) (σ : K →+* ℂ)
 local instance : Module.Flat (𝓞 K) K := IsLocalization.flat K (𝓞 K)⁰
-local instance : Module.Flat (𝓞 K) ℂ := Module.Flat.trans (𝓞 K) K ℂ
 
 /-- Scalar extension of the retained saturation inclusion. -/
 def arithmeticOriginalComplexBoundaryEquiv :
@@ -83,7 +82,7 @@ def arithmeticOriginalComplexJSatEquiv :
     (complexImageJ% C E N σ)
 
 @[simp] theorem arithmeticOriginalComplexJSatEquiv_val
-    (x : ℂ ⊗[𝓞 K] originalImageJsat C E N) :
+    (x : letI : Algebra K ℂ := σ.toAlgebra; letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra; ℂ ⊗[𝓞 K] originalImageJsat C E N) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -120,7 +119,7 @@ private theorem arithmeticOriginalComplexJSat_range :
     exact (arithmeticOriginalComplexJSatEquiv C E N σ y).2
   · intro hx
     refine ⟨(arithmeticOriginalComplexJSatEquiv C E N σ).symm ⟨x, hx⟩, ?_⟩
-    rw [← arithmeticOriginalComplexJSatEquiv_val, LinearEquiv.apply_symm_apply]
+    rw [← arithmeticOriginalComplexJSatEquiv_val (K := K), LinearEquiv.apply_symm_apply]
 
 private theorem arithmeticOriginalComplexKFree_ker (hN : LocallyRankOne N) :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -131,6 +130,7 @@ private theorem arithmeticOriginalComplexKFree_ker (hN : LocallyRankOne N) :
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  letI : Module.Flat (𝓞 K) ℂ := Module.Flat.trans (𝓞 K) K ℂ
   have hs := Module.Flat.lTensor_exact ℂ
     (ActualRR.cohomologyFreeRow (originalImageRestriction C E N)).exact
   have hd := Module.Flat.lTensor_exact ℂ
@@ -149,15 +149,15 @@ def arithmeticOriginalComplexKFreeEquiv (hN : LocallyRankOne N) :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
  
-  (((ActualRR.toIntegralH1Free (originalImageRestriction C E N)).baseChange ℂ).
-    quotKerEquivOfSurjective (LinearMap.lTensor_surjective ℂ
+  (LinearMap.quotKerEquivOfSurjective
+    ((ActualRR.toIntegralH1Free (originalImageRestriction C E N)).baseChange ℂ) (LinearMap.lTensor_surjective ℂ
       (ActualRR.toIntegralH1Free_surjective (originalImageRestriction C E N)))).symm.trans
     ((Submodule.quotEquivOfEq _ _ (arithmeticOriginalComplexKFree_ker C E N σ hN)).trans
       ((originalImageConnecting C E N hN).baseChange ℂ).quotKerEquivRange)
 
 @[simp] theorem arithmeticOriginalComplexKFreeEquiv_projection
     (hN : LocallyRankOne N)
-    (x : ℂ ⊗[𝓞 K] HR (baseHom C.f) (restrictQuot E.ι N) 0) :
+    (x : letI : Algebra K ℂ := σ.toAlgebra; letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra; ℂ ⊗[𝓞 K] HR (baseHom C.f) (restrictQuot E.ι N) 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -189,7 +189,7 @@ def arithmeticOriginalComplexH1FreeEquiv :
       (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ _))
 
 @[simp] theorem arithmeticOriginalComplexH1FreeEquiv_projection
-    (x : ℂ ⊗[𝓞 K] HR (baseHom C.f) N 1) :
+    (x : letI : Algebra K ℂ := σ.toAlgebra; letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra; ℂ ⊗[𝓞 K] HR (baseHom C.f) N 1) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -239,6 +239,7 @@ def arithmeticOriginalMiddleImageRowScalar_baseChange (hN : LocallyRankOne N) :=
   letI := (complexImageActual% actualMiddleQ_projective) C E N hN
   let q := (originalImageRestriction C E N).baseChange ℂ
   let δ := (originalImageConnecting C E N hN).baseChange ℂ
+  letI : Module.Flat (𝓞 K) ℂ := Module.Flat.trans (𝓞 K) K ℂ
   let hqδ := Module.Flat.lTensor_exact ℂ
     ((complexImageActual% actualMiddle_restriction_connecting_exact) C E N hN)
   let P := originalImageMiddleFieldRow C E N
