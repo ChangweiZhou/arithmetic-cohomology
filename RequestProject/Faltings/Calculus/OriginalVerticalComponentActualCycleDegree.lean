@@ -67,6 +67,9 @@ noncomputable def originalVerticalComponent_affineCycle_lineSectionsEquivRing
     let k := (Spec (CommRingCat.of (𝓞 K))).residueField
       (originalFiniteBasePrime v)
     let P := Γ((Scheme.Modules.pullback a).obj L, ⊤)
+    let rho := baseHom (a ≫ originalVerticalComponentToResidueField C x v hx)
+    letI : Algebra k Γ(Z, ⊤) := rho.toAlgebra
+    letI : Module k P := Module.compHom P rho
     P ≃ₗ[k] Γ(Z, ⊤) := by
   let k := (Spec (CommRingCat.of (𝓞 K))).residueField
     (originalFiniteBasePrime v)
@@ -106,9 +109,19 @@ theorem originalVerticalComponent_affineCycle_lineSections_finrank_eq
     (hL : LocallyRankOne L) :
     let k := (Spec (CommRingCat.of (𝓞 K))).residueField
       (originalFiniteBasePrime v)
+    let rho := baseHom (a ≫ originalVerticalComponentToResidueField C x v hx)
+    letI : Algebra k Γ(Z, ⊤) := rho.toAlgebra
+    letI : Module k Γ((Scheme.Modules.pullback a).obj L, ⊤) :=
+      Module.compHom Γ((Scheme.Modules.pullback a).obj L, ⊤) rho
     Module.finrank k Γ((Scheme.Modules.pullback a).obj L, ⊤) =
-      Module.finrank k Γ(Z, ⊤) :=
-  (originalVerticalComponent_affineCycle_lineSectionsEquivRing
+      Module.finrank k Γ(Z, ⊤) := by
+  letI : Algebra ((Spec (CommRingCat.of (𝓞 K))).residueField (originalFiniteBasePrime v))
+      Γ(Z, ⊤) :=
+    (baseHom (a ≫ originalVerticalComponentToResidueField C x v hx)).toAlgebra
+  letI : Module ((Spec (CommRingCat.of (𝓞 K))).residueField (originalFiniteBasePrime v))
+      Γ((Scheme.Modules.pullback a).obj L, ⊤) :=
+    Module.compHom _ (baseHom (a ≫ originalVerticalComponentToResidueField C x v hx))
+  exact (originalVerticalComponent_affineCycle_lineSectionsEquivRing
     C x v hx Z a L hL).finrank_eq
 
 end ArithCoh.Faltings.Calculus
