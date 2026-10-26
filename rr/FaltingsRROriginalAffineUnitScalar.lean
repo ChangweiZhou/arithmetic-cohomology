@@ -11,7 +11,7 @@ namespace ArithCoh.Faltings.RiemannRochConstruction
 
 private def originalRestrictUnitProjection {X Y : Scheme.{0}}
     (f : X ⟶ Y) [IsOpenImmersion f] :
-    (SheafOfModules.unit Y.ringCatSheaf).restrict f ⟶
+    Scheme.Modules.restrict (SheafOfModules.unit Y.ringCatSheaf) f ⟶
       SheafOfModules.unit X.ringCatSheaf :=
   (Scheme.Modules.restrictFunctorIsoPullback f).hom.app
       (SheafOfModules.unit Y.ringCatSheaf) ≫ (pullbackUnitIso f).hom
@@ -26,22 +26,23 @@ private theorem originalRestrictUnitProjection_app {X Y : Scheme.{0}}
       (Scheme.Modules.pushforward f).map q =
       SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom := by
     dsimp only [q,originalRestrictUnitProjection]
-    rw [Functor.map_comp,← Category.assoc,originalRestrictPullback_unit]
-    simpa only [Functor.map_id,Category.id_comp] using
+    rw [CategoryTheory.Functor.map_comp,← Category.assoc,originalRestrictPullback_unit]
+    simpa only [CategoryTheory.Functor.map_id,Category.id_comp] using
       pullbackProjection_unit f (𝟙 O)
   let hV : V ≤ f ⁻¹ᵁ (f ''ᵁ V) := (f.preimage_image_eq V).ge
   have hs := congrArg (fun m => m.app (f ''ᵁ V) s) hu
   have hn := congrArg (fun m => m
     (((Scheme.Modules.restrictAdjunction f).unit.app O).app (f ''ᵁ V) s))
     (q.mapPresheaf.naturality (homOfLE hV).op)
-  have hi : (O.restrict f).presheaf.map (homOfLE hV).op
+  have hi : (Scheme.Modules.restrict O f).presheaf.map (homOfLE hV).op
       (((Scheme.Modules.restrictAdjunction f).unit.app O).app (f ''ᵁ V) s) = s := by
     change (Y.presheaf.map _ ≫ Y.presheaf.map _) s = s
-    rw [← Functor.map_comp]
+    rw [← CategoryTheory.Functor.map_comp]
     change Y.presheaf.map (𝟙 _) s = s
-    rw [Functor.map_id]
+    rw [CategoryTheory.Functor.map_id]
     rfl
-  rw [hi] at hn
+  dsimp only at hn
+  rw [ConcreteCategory.comp_apply,ConcreteCategory.comp_apply,hi] at hn
   change q.app V s = X.presheaf.map (homOfLE hV).op
     (q.app (f ⁻¹ᵁ (f ''ᵁ V))
       (((Scheme.Modules.restrictAdjunction f).unit.app O).app (f ''ᵁ V) s)) at hn
@@ -52,14 +53,14 @@ private theorem originalRestrictUnitProjection_app {X Y : Scheme.{0}}
 
 private def originalAffineUnitProjection {Y : Scheme.{0}}
     (U : Y.Opens) (hU : IsAffineOpen U) :
-    ((SheafOfModules.unit Y.ringCatSheaf).restrict U.ι).restrict hU.isoSpec.inv ⟶
+    Scheme.Modules.restrict (Scheme.Modules.restrict (SheafOfModules.unit Y.ringCatSheaf) U.ι) hU.isoSpec.inv ⟶
       SheafOfModules.unit (Spec Γ(Y,U)).ringCatSheaf :=
   (Scheme.Modules.restrictFunctorComp hU.isoSpec.inv U.ι).inv.app
     (SheafOfModules.unit Y.ringCatSheaf) ≫ originalRestrictUnitProjection hU.fromSpec
 
 private theorem originalAffineUnitProjection_top {Y : Scheme.{0}}
     (U : Y.Opens) (hU : IsAffineOpen U)
-    (s : Γ(((SheafOfModules.unit Y.ringCatSheaf).restrict U.ι).restrict
+    (s : Γ(Scheme.Modules.restrict (Scheme.Modules.restrict (SheafOfModules.unit Y.ringCatSheaf) U.ι)
       hU.isoSpec.inv,⊤)) :
     (originalAffineUnitProjection U hU).app ⊤ s =
       (Scheme.ΓSpecIso Γ(Y,U)).inv
@@ -71,19 +72,20 @@ private theorem originalAffineUnitProjection_top {Y : Scheme.{0}}
   have hf : f.appLE U ⊤ ht = (Scheme.ΓSpecIso Γ(Y,U)).inv := by
     dsimp only [Scheme.Hom.appLE]
     rw [hU.fromSpec_app_self]
-    simp only [Category.assoc,← Functor.map_comp]
-    rw [show _ = 𝟙 _ from Subsingleton.elim _ _,Functor.map_id,Category.comp_id]
+    simp only [Category.assoc,← CategoryTheory.Functor.map_comp]
+    convert Category.comp_id _ using 2
   have hc := f.appLE_appIso_inv ht
   rw [hf] at hc
   dsimp only [originalAffineUnitProjection,Scheme.Modules.Hom.comp_app,
     ConcreteCategory.comp_apply]
-  rw [originalRestrictUnitProjection_app]
+  rw [ConcreteCategory.comp_apply]
+  erw [originalRestrictUnitProjection_app hU.fromSpec]
   apply (ConcreteCategory.bijective_of_isIso (f.appIso ⊤).inv).injective
   rw [Iso.hom_inv_id_apply]
   rw [← ConcreteCategory.comp_apply,hc]
   change Y.presheaf.map _ s =
     Y.presheaf.map _ (Y.presheaf.map _ (Y.presheaf.map _ s))
-  simp only [← ConcreteCategory.comp_apply,← Functor.map_comp]
+  simp only [← ConcreteCategory.comp_apply,← CategoryTheory.Functor.map_comp]
   congr 2
 
 /-- The original affine unit counit has exactly the structural scalar
@@ -92,11 +94,11 @@ theorem originalAffineUnitCounit_scalar {Y : Scheme.{0}}
     (U : Y.Opens) (hU : IsAffineOpen U) :
     (tilde.functor Γ(Y,U)).map
         (originalAffineSectionsLinearIso (SheafOfModules.unit Y.ringCatSheaf) U hU).inv ≫
-      (((SheafOfModules.unit Y.ringCatSheaf).restrict U.ι).restrict
+      (Scheme.Modules.restrict (Scheme.Modules.restrict (SheafOfModules.unit Y.ringCatSheaf) U.ι)
         hU.isoSpec.inv).fromTildeΓ ≫ originalAffineUnitProjection U hU =
       (tildeSelf (R := Γ(Y,U))).hom := by
   let O := SheafOfModules.unit Y.ringCatSheaf
-  let F := (O.restrict U.ι).restrict hU.isoSpec.inv
+  let F := Scheme.Modules.restrict (Scheme.Modules.restrict O U.ι) hU.isoSpec.inv
   let S := originalAffineSectionsLinearIso O U hU
   let q := (tilde.functor Γ(Y,U)).map S.inv ≫ F.fromTildeΓ
   have hq : (tilde.adjunction (R := Γ(Y,U))).homEquiv _ F q = S.inv :=
@@ -142,18 +144,22 @@ theorem originalIdealAffineTildeIso_inclusion_scalar
     (immersionIdealInclusion i)
   have hs := congrArg (fun m => m ≫ originalAffineUnitProjection U hU)
     (originalIdealAffineTildeIso_inclusion_counit i U hU)
-  rw [Category.assoc,Category.assoc,originalAffineUnitCounit_scalar] at hs
+  beta_reduce at hs
+  simp only [Category.assoc] at hs
+  rw [originalAffineUnitCounit_scalar] at hs
   dsimp only [originalAffineUnitProjection] at hs
   have hc : RI.hom ≫ RF.map (immersionIdealInclusion i) ≫ RO.inv =
       (Scheme.Modules.restrictFunctor hU.fromSpec).map (immersionIdealInclusion i) := by
-    rw [← hR]
-    simp only [Category.assoc,Iso.hom_inv_id,Category.comp_id]
+    dsimp only [RI, RF, RO, O, Iso.app_hom, Iso.app_inv]
+    rw [← Category.assoc, ← hR]
+    simp only [Category.assoc, Iso.hom_inv_id_app, Category.comp_id]
+    try rfl
   change (originalIdealAffineTildeIso i U hU).inv ≫
       RI.hom ≫ RF.map (immersionIdealInclusion i) ≫ RO.inv ≫
       originalRestrictUnitProjection hU.fromSpec = _ at hs
-  rw [← Category.assoc,← Category.assoc,hc] at hs
+  rw [reassoc_of% hc] at hs
   dsimp only [originalRestrictUnitProjection] at hs
-  rw [Category.assoc,hn] at hs
+  rw [reassoc_of% hn] at hs
   exact hs
 
 end ArithCoh.Faltings.RiemannRochConstruction

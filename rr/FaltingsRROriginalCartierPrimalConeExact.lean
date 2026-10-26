@@ -31,16 +31,21 @@ local notation "F" => (Scheme.Modules.pushforward C.embedding).obj I
 local notation "G" => (Scheme.Modules.pushforward C.embedding).obj O
 local notation "f" => (Scheme.Modules.pushforward C.embedding).map (immersionIdealInclusion i)
 local instance : IsClosedImmersion C.embedding := C.closed
-local instance : F.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
-local instance : G.IsFinitePresentation :=
+local instance : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+local instance : (G).IsFinitePresentation :=
   s3bArithmeticSource_isFinitePresentation C O (locallyRankOne_unit C.X)
-local instance : (originalCartierPrimalAmbientRow C i).X₁.IsQuasicoherent :=
-  inferInstanceAs F.IsQuasicoherent
+local instance : (originalCartierPrimalAmbientRow C i).X₁.IsQuasicoherent := by
+  letI : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+  exact inferInstanceAs (F).IsQuasicoherent
 
+include hI in
 /-- The actual standard-cover primal row is short exact in ALL integer
 degrees. Kernel quasicoherence is supplied by the original ideal line. -/
 theorem originalCartierPrimalCechRow_shortExact :
     (originalCartierPrimalCechRow C i).ShortExact := by
+  letI : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+  haveI : (originalCartierPrimalAmbientRow C i).X₁.IsQuasicoherent :=
+    inferInstanceAs (F).IsQuasicoherent
   let S := originalCartierPrimalAmbientRow C i
   let T := S.map (serreSheafCechFunctor (𝓞 K) C.dimension)
   have hS : S.ShortExact := originalCartierPrimalAmbientRow_shortExact C i
@@ -91,6 +96,7 @@ theorem originalCartierPrimalCechRow_shortExact :
         (hT.map_of_exact (HomologicalComplex.eval (ModuleCat (𝓞 K))
           (ComplexShape.up ℕ) q))
 
+include hI in
 /-- The standard projection from the ACTUAL primal Cech-row cone is a
 quasi-isomorphism. This is not an assertion about an arbitrary roof map. -/
 theorem originalCartierPrimalCechConeQuotient_quasiIso :
@@ -101,7 +107,8 @@ theorem originalCartierPrimalCechConeQuotient_quasiIso :
 boundary to the original derived short-exact-row boundary. The shift
 comparison is retained explicitly, so no codimension sign is discarded. -/
 @[reassoc] theorem originalCartierPrimalConeQuotientTotal_derived_boundary
-    [CategoryTheory.HasDerivedCategory (ModuleCat (𝓞 K))] :
+    [HasDerivedCategory (ModuleCat (𝓞 K))] :
+    letI : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
     DerivedCategory.Q.map (originalCartierPrimalConeQuotientTotal C i hI) ≫
       DerivedCategory.triangleOfSESδ (originalCartierPrimalCechRow_shortExact C i hI) =
     DerivedCategory.Q.map
@@ -110,6 +117,7 @@ comparison is retained explicitly, so no codimension sign is discarded. -/
         ((commonTwistAugmentationCech (𝓞 K) C.dimension F G f C.dimension_pos)⟦(1 : ℤ)⟧') ≫
       (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app
         (originalCartierPrimalCechRow C i).X₁ := by
+  letI : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
   let S := originalCartierPrimalCechRow C i
   haveI : QuasiIso (mappingCone.descShortComplex S) :=
     originalCartierPrimalCechConeQuotient_quasiIso C i hI
@@ -118,5 +126,5 @@ comparison is retained explicitly, so no codimension sign is discarded. -/
   simp only [Category.assoc, IsIso.hom_inv_id_assoc]
   rw [← Functor.map_comp_assoc, originalCartierPrimalConeRight_boundary,
     Functor.map_comp]
-  rfl
+  rw [Category.assoc]
 end ArithCoh.Faltings.RiemannRochConstruction

@@ -11,8 +11,9 @@ set_option autoImplicit false
 set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
-open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SerreLambda
+open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SerreLambda ArithCoh.Geom
 open scoped Classical TensorProduct
+attribute [local instance] RestrictScalars.moduleOrig
 namespace ArithCoh.Faltings.RiemannRochConstruction
 
 section LiteralIdealMaps
@@ -59,39 +60,39 @@ local instance : CompactSpace C.X := ArithCoh.ClosedImmersion.arithmeticCurve_co
 /-- The SAME finite common affine frames as the existing NormLineTensor proof. -/
 def actualRRNormTensorFrames := affineCommonFrames L M hL hM
 local notation "a" => actualRRNormTensorFrames C L M hL hM
-local instance : Fintype a.ι := a.fintype
-local notation "V" => fun i : a.ι => E.ι ⁻¹ᵁ a.U i
-local notation "gL" => lineFrameCocycle a.U a.A
-local notation "gM" => lineFrameCocycle a.U a.B
+local instance : Fintype (a).ι := (a).fintype
+local notation "V" => fun i : (a).ι => E.ι ⁻¹ᵁ (a).U i
+local notation "gL" => lineFrameCocycle (a).U (a).A
+local notation "gM" => lineFrameCocycle (a).U (a).B
 local notation "kL" => pullbackCocycle E.ι gL
 local notation "kM" => pullbackCocycle E.ι gM
 local notation "kLM" => pullbackCocycle E.ι (productChartCocycle gL gM)
 
 private theorem actualRRNormTensorCover : (⨆ i, V i) = ⊤ :=
-  preimage_iSup_eq_top E.ι a.cover
-private theorem actualRRNormTensorCompact (i : a.ι) : IsCompact (V i).1 :=
-  ((a.affine i).preimage E.ι).isCompact
+  preimage_iSup_eq_top E.ι (a).cover
+private theorem actualRRNormTensorCompact (i : (a).ι) : IsCompact (V i).1 :=
+  (((a).affine i).preimage E.ι).isCompact
 
 /-- The original restricted L chart, copied literally from curveNormLine_tensor. -/
 def actualRRNormTensorLeftChart :
     (Scheme.Modules.pullback E.ι).obj L ≅ chartModule V kL :=
-  (Scheme.Modules.pullback E.ι).mapIso (lineFrameIso a.U a.A a.cover).symm ≪≫
-    pullbackChartIso E.ι gL a.cover
+  (Scheme.Modules.pullback E.ι).mapIso (lineFrameIso (a).U (a).A (a).cover).symm ≪≫
+    pullbackChartIso E.ι gL (a).cover
 
 def actualRRNormTensorRightChart :
     (Scheme.Modules.pullback E.ι).obj M ≅ chartModule V kM :=
-  (Scheme.Modules.pullback E.ι).mapIso (lineFrameIso a.U a.B a.cover).symm ≪≫
-    pullbackChartIso E.ι gM a.cover
+  (Scheme.Modules.pullback E.ι).mapIso (lineFrameIso (a).U (a).B (a).cover).symm ≪≫
+    pullbackChartIso E.ι gM (a).cover
 
 /-- The tensor chart is the ORIGINAL sheafTensorIso/chartTensorIso composite,
 not a choice of Picard-class representative. -/
 def actualRRNormTensorProductChart :
     (Scheme.Modules.pullback E.ι).obj (sheafTensor L M) ≅ chartModule V kLM :=
   (Scheme.Modules.pullback E.ι).mapIso
-    (sheafTensorIso (lineFrameIso a.U a.A a.cover).symm
-      (lineFrameIso a.U a.B a.cover).symm ≪≫
-      chartTensorIso (fun _ _ => rfl) a.cover) ≪≫
-    pullbackChartIso E.ι (productChartCocycle gL gM) a.cover
+    (sheafTensorIso (lineFrameIso (a).U (a).A (a).cover).symm
+      (lineFrameIso (a).U (a).B (a).cover).symm ≪≫
+      chartTensorIso (fun _ _ => rfl) (a).cover) ≪≫
+    pullbackChartIso E.ι (productChartCocycle gL gM) (a).cover
 
 /-- Actual multiplication of global sections, with all original frames and
 base algebra maps retained. This is the same chartMulEquiv inside the
