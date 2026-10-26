@@ -2,6 +2,10 @@ module
 
 public import RequestProject.SheafCohomology.MayerVietorisNaturality
 public import RequestProject.SheafCohomology.CechCriterion
+public import Mathlib.RingTheory.Finiteness.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Mathlib.Algebra.Module.Projective
+public import Mathlib.RingTheory.Finiteness.Cardinality
 
 /-!
 # Coefficient sheaves `Hom_R(N, A)` and their cohomology
