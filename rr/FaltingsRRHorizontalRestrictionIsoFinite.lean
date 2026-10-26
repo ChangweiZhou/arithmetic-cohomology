@@ -22,7 +22,14 @@ local notation "pN" => originalSupportedCanonicalDetData C E N hN
 local notation "pM" => originalSupportedCanonicalDetData C E M hM
 
 /-- The original cohomology maps of the actual pullback iso in both directions. -/
-def actualRRRestrictionIsoH0Equiv : H[N] ≃ₗ[𝓞 K] H[M] := by
+def actualRRRestrictionIsoH0Equiv :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    H[N] ≃ₗ[𝓞 K] H[M] := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let a := (Scheme.Modules.pullback E.ι).mapIso e
   exact
     { cohomologyLinearMap φ a.hom 0 with
@@ -47,27 +54,63 @@ local instance : Module.Projective (𝓞 K) H[M] := H0_projective E _ (pullback_
 local instance : Subsingleton (H[M] ⧸ LinearMap.range eH.toLinearMap) :=
   Submodule.Quotient.subsingleton_iff.mpr (LinearMap.range_eq_top.mpr eH.surjective)
 
-def actualRRRestrictionIsoGenericEquiv : (K ⊗[𝓞 K] H[N]) ≃ₗ[K] (K ⊗[𝓞 K] H[M]) :=
+def actualRRRestrictionIsoGenericEquiv :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    (K ⊗[𝓞 K] H[N]) ≃ₗ[K] (K ⊗[𝓞 K] H[M]) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalFiniteCokernelGenericEquiv eH.toLinearMap eH.injective
 
-theorem actualRRRestrictionIso_rank : pN.rank = pM.rank := by
+theorem actualRRRestrictionIso_rank :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    pN.rank = pM.rank := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := Fintype.card_congr ((pN.basis.map
     (actualRRRestrictionIsoGenericEquiv C E N M e)).indexEquiv pM.basis)
   simpa only [Fintype.card_fin] using h
 
-def actualRRRestrictionIsoDeterminant : K :=
+def actualRRRestrictionIsoDeterminant :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    K :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   determinantScalar (pN.basis.reindex (finCongr (actualRRRestrictionIso_rank C E N M hN hM e)))
     pM.basis (actualRRRestrictionIsoGenericEquiv C E N M e)
 theorem actualRRRestrictionIsoDeterminant_ne_zero :
-    actualRRRestrictionIsoDeterminant C E N M hN hM e ≠ 0 := determinantScalar_ne_zero _ _ _
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    actualRRRestrictionIsoDeterminant C E N M hN hM e ≠ 0 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  determinantScalar_ne_zero _ _ _
 
 /-- Integral isomorphism means index one, but its CANONICAL determinant need
 not be one. The actual determinant scalar is retained. -/
 theorem actualRRRestrictionIso_finite_defect :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     -Real.log (ActualBoundaryFlag.latticeNorm (originalSupportedNormLineCanonicalLattice C E N hN)) +
       Real.log (ActualBoundaryFlag.latticeNorm (originalSupportedNormLineCanonicalLattice C E M hM)) =
     ∑ w : InfinitePlace K, (w.mult : ℝ) *
       Real.log (w (actualRRRestrictionIsoDeterminant C E N M hN hM e)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let b := pN.basis.reindex (finCongr (actualRRRestrictionIso_rank C E N M hN hM e))
   have hb : (IntegralDeterminantData.ofBasis (𝓞 K) K H[N] b).lattice = pN.lattice := by
     apply Units.ext
@@ -92,25 +135,36 @@ theorem actualRRRestrictionIso_finite_defect :
 
 section Complex
 variable (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local notation "Qσ[" L "]" => HR (baseHom (complexFibreMap C σ))
   (restrictQuot (arithmeticComplexSupportInclusion C σ E) (complexLine C σ L)) 0
 
 /-- Same original scalar extensions; no complex equivalence is supplied. -/
-def actualRRRestrictionIsoComplexEquiv : Qσ[N] ≃ₗ[ℂ] Qσ[M] :=
+def actualRRRestrictionIsoComplexEquiv :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    Qσ[N] ≃ₗ[ℂ] Qσ[M] :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalSupportedCanonicalPointScalarExtension C E N hN σ).symm.trans
     ((LinearEquiv.baseChange K ℂ _ _ (actualRRRestrictionIsoGenericEquiv C E N M e)).trans
       (originalSupportedCanonicalPointScalarExtension C E M hM σ))
 
 theorem actualRRRestrictionIsoComplex_determinant :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     determinantScalar
       ((originalSupportedCanonicalPointBasis C E N hN σ).reindex
         (finCongr (actualRRRestrictionIso_rank C E N M hN hM e)))
       (originalSupportedCanonicalPointBasis C E M hM σ)
       (actualRRRestrictionIsoComplexEquiv C E N M hN hM e σ) =
     σ (actualRRRestrictionIsoDeterminant C E N M hN hM e) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let g := actualRRRestrictionIsoGenericEquiv C E N M e
   let b := pN.basis.reindex (finCongr (actualRRRestrictionIso_rank C E N M hN hM e))
   have h := imageDensity_det_baseChange_map pM.basis

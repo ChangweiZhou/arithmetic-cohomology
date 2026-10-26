@@ -44,8 +44,14 @@ private theorem retainedBaseChangedBasis_map
     [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
     [AddCommGroup X] [Module ℂ X] {n : ℕ}
     (b : Basis (Fin n) K V) (e : V ≃ₗ[K] W) (f : (ℂ ⊗[K] W) ≃ₗ[ℂ] X) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     imageDensityBaseChangedBasis (b.map e) f =
       imageDensityBaseChangedBasis b ((LinearEquiv.baseChange K ℂ _ _ e).trans f) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply DFunLike.ext
   intro i
   simp only [imageDensityBaseChangedBasis, Basis.reindex_apply, Basis.map_apply,
@@ -54,9 +60,6 @@ private theorem retainedBaseChangedBasis_map
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
   (N : C.X.Modules) (hN : LocallyRankOne N) (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Module.Flat (𝓞 K) K := IsLocalization.flat K (𝓞 K)⁰
 local instance : Module.Flat (𝓞 K) ℂ := Module.Flat.trans (𝓞 K) K ℂ
 
@@ -64,6 +67,9 @@ local instance : Module.Flat (𝓞 K) ℂ := Module.Flat.trans (𝓞 K) K ℂ
 Q0 and inverse-dual H1 frames. The coefficient is the original arithmetic
 row scalar, not a fresh `imageFiveTermInsertionScalar` chosen by rank. -/
 def arithmeticOriginalComplexInsertion_retainedGenerator := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let A := twistDown E.ι N
   let hA := locallyRankOne_twistDown E.ι N E.cartier hN
   letI := (retainedCoord% originalHRFinite) C A hA 0

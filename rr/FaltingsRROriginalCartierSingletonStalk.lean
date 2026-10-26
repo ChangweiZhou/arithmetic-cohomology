@@ -27,10 +27,16 @@ local notation "R" => 𝓞 K
 of the singleton intersection with its original standard open transported. -/
 def originalCartierSingletonChartIso (a : Fin (C.dimension+1))
     (M : (space R C.dimension).Modules) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalCartierSingletonFunctor C a).obj M ≅
       (ModuleCat.restrictScalars (standardChartScalar R C.dimension a)).obj
         (ModuleCat.of Γ(space R C.dimension, standardOpen R C.dimension a)
           Γ(M,standardOpen R C.dimension a)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let e : ModuleCat.of R (RSec (baseAction (pnBase R C.dimension) M)
       (standardOpen R C.dimension a)) ≅
       (ModuleCat.restrictScalars (standardChartScalar R C.dimension a)).obj
@@ -48,11 +54,17 @@ def originalCartierSingletonChartIso (a : Fin (C.dimension+1))
 @[reassoc] theorem originalCartierSingletonChartIso_natural
     (a : Fin (C.dimension+1))
     {M M' : (space R C.dimension).Modules} (u : M ⟶ M') :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalCartierSingletonFunctor C a).map u ≫
       (originalCartierSingletonChartIso C a M').hom =
     (originalCartierSingletonChartIso C a M).hom ≫
       (ModuleCat.restrictScalars (standardChartScalar R C.dimension a)).map
         (s3bAffineSectionMap (standardOpen R C.dimension a) u) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply ModuleCat.hom_ext
   ext s
   simp [originalCartierSingletonChartIso, originalCartierSingletonFunctor,
@@ -61,9 +73,9 @@ def originalCartierSingletonChartIso (a : Fin (C.dimension+1))
 
 variable (E : RelEffCartierDivisor C.f) [IsIntegral E.D] (σ : K →+* ℂ)
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
-local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)
+local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
+  primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E))
 attribute [local instance] coordinateAlgebra
-local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : Field (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_field C₀ E
@@ -83,8 +95,15 @@ local notation "F" => originalCartierSingletonFunctor C i₀
 /-- The actual scalar-extension counit, NOT an asserted isomorphism. -/
 def originalCartierSingletonStalkSections
     (M : (space R C.dimension).Modules) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ModuleCat.extendScalars ρ).obj (F.obj M) ⟶
       (ModuleCat.extendScalars θ).obj (ModuleCat.of Γ(space R C.dimension,U) Γ(M,U)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (ModuleCat.extendScalars ρ).map (originalCartierSingletonChartIso C i₀ M).hom ≫
     (ModuleCat.extendScalarsComp α θ).hom.app _ ≫
       (ModuleCat.extendScalars θ).map
@@ -93,19 +112,31 @@ def originalCartierSingletonStalkSections
 
 theorem originalCartierSingletonStalkSections_one_tmul
     (M : (space R C.dimension).Modules) (s : F.obj M) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierSingletonStalkSections C E σ k M ((1 : B) ⊗ₜ[R,ρ] s) =
       (1 : B) ⊗ₜ[Γ(space R C.dimension,U),θ]
         ((originalCartierSingletonChartIso C i₀ M).hom s) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalCartierSingletonStalkSections, ModuleCat.comp_apply,
     ModuleCat.ExtendScalars.map_tmul, ModuleCat.extendScalarsComp_hom_app_one_tmul,
     ModuleCat.extendRestrictScalarsAdj_counit_app_apply_one_tmul]
 
 @[reassoc] theorem originalCartierSingletonStalkSections_natural
     {M M' : (space R C.dimension).Modules} (u : M ⟶ M') :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ModuleCat.extendScalars ρ).map (F.map u) ≫
       originalCartierSingletonStalkSections C E σ k M' =
     originalCartierSingletonStalkSections C E σ k M ≫
       (ModuleCat.extendScalars θ).map (s3bAffineSectionMap U u) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply ModuleCat.ExtendScalars.hom_ext
   intro s
   have h := congrArg (fun f => f s)
@@ -121,8 +152,15 @@ def originalCartierSingletonStalkGeometricSections
     (M : (space R C.dimension).Modules)
     [(M.restrict ((singletonStalk36% originalPointArithmeticChartAffine)
       C E σ k).fromSpec).IsQuasicoherent] :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ModuleCat.extendScalars ρ).obj (F.obj M) ⟶
       (singletonStalk36% originalPointStalkGeometricSections) C E σ k M :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalCartierSingletonStalkSections C E σ k M ≫
     (ModuleCat.extendScalarsComp
       ((singletonStalk36% originalPointAffineScalar) C E σ k)
@@ -133,6 +171,9 @@ theorem originalCartierSingletonStalkGeometricSections_one_tmul
     (M : (space R C.dimension).Modules)
     [(M.restrict ((singletonStalk36% originalPointArithmeticChartAffine)
       C E σ k).fromSpec).IsQuasicoherent] (s : F.obj M) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierSingletonStalkGeometricSections C E σ k M ((1 : B) ⊗ₜ[R,ρ] s) =
       affinePullbackSectionsUnit (CommRingCat.ofHom θ)
         (M.restrict ((singletonStalk36% originalPointArithmeticChartAffine)
@@ -140,6 +181,9 @@ theorem originalCartierSingletonStalkGeometricSections_one_tmul
         ((affineOpenSectionsIso M U
           ((singletonStalk36% originalPointArithmeticChartAffine) C E σ k)).inv
           ((originalCartierSingletonChartIso C i₀ M).hom s)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalCartierSingletonStalkGeometricSections, ModuleCat.comp_apply,
     originalCartierSingletonStalkSections_one_tmul,
     ModuleCat.extendScalarsComp_hom_app_one_tmul,
@@ -151,10 +195,16 @@ theorem originalCartierSingletonStalkGeometricSections_one_tmul
       C E σ k).fromSpec).IsQuasicoherent]
     [(M'.restrict ((singletonStalk36% originalPointArithmeticChartAffine)
       C E σ k).fromSpec).IsQuasicoherent] (u : M ⟶ M') :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ModuleCat.extendScalars ρ).map (F.map u) ≫
       originalCartierSingletonStalkGeometricSections C E σ k M' =
     originalCartierSingletonStalkGeometricSections C E σ k M ≫
       (singletonStalk36% originalPointStalkGeometricSectionMap) C E σ k u := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   unfold originalCartierSingletonStalkGeometricSections
   rw [originalCartierSingletonStalkSections_natural_assoc]
   have ht := (ModuleCat.extendScalarsComp

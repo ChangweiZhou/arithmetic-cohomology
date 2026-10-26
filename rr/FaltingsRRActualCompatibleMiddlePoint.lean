@@ -27,9 +27,6 @@ variable {K : Type} [Field K] [NumberField K]
   (M : FiniteProjectiveModel (𝓞 K)
     (commonCechTruncation C.toProjectiveFlatRelativeCurve (twistDown E.ι N)))
   (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "T" => curveInsertionExact C₀ E N hN
 local notation "B" => curveInsertionMiddleModel C₀ E N hN M
@@ -71,6 +68,9 @@ local notation "eB₁" => originalRRFiniteModelPointH1 C₀ N hN B σ
 finite-middle HR coordinate. This is the literal receiver used by
 originalArithmeticInsertion_point, including the independent middle frame. -/
 theorem originalCompatibleMiddle_point :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalCompatibleMiddleExterior M p1 b0).trans
       ((cohomologyContraction (middleDifferential d e)).trans
         (cohomologyExteriorTransport
@@ -78,6 +78,9 @@ theorem originalCompatibleMiddle_point :
           (originalCompatiblePointH1Middle C E N hN M σ))) =
     (originalIntegralCohomologyCoordinate b0 p1 B.d).trans
       (cohomologyExteriorTransport eB₀ eB₁) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hpoint :
       (cohomologyExteriorTransport (originalCompatibleProductH0 T M)
         (originalCompatibleProductH1 T M)).trans

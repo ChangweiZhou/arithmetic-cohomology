@@ -36,8 +36,14 @@ private theorem retainedTopTransport_trans
     {U V W : Type*} [AddCommGroup U] [Module ℂ U] [FiniteDimensional ℂ U]
     [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
     (e : U ≃ₗ[ℂ] V) (f : V ≃ₗ[ℂ] W) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     topExteriorTransport (e.trans f) =
       (topExteriorTransport e).trans (topExteriorTransport f) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply LinearEquiv.toLinearMap_injective
   apply topDetVector_linearMap_ext (Module.finBasis ℂ U)
   simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
@@ -51,9 +57,15 @@ private theorem retainedCohomologyTransport_trans
     [AddCommGroup W₀] [Module ℂ W₀] [AddCommGroup W₁] [Module ℂ W₁]
     (e₀ : U₀ ≃ₗ[ℂ] V₀) (e₁ : U₁ ≃ₗ[ℂ] V₁)
     (f₀ : V₀ ≃ₗ[ℂ] W₀) (f₁ : V₁ ≃ₗ[ℂ] W₁) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     cohomologyExteriorTransport (e₀.trans f₀) (e₁.trans f₁) =
       (cohomologyExteriorTransport e₀ e₁).trans
         (cohomologyExteriorTransport f₀ f₁) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply LinearEquiv.toLinearMap_injective
   apply TensorProduct.ext'
   intro x ψ
@@ -69,8 +81,14 @@ private theorem retainedTransportedBaseChangedBasis
     [AddCommGroup V] [Module K V] [AddCommGroup W] [Module ℂ W]
     [AddCommGroup X] [Module ℂ X] {n : ℕ}
     (b : Basis (Fin n) K V) (e : (ℂ ⊗[K] V) ≃ₗ[ℂ] W) (f : W ≃ₗ[ℂ] X) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     imageDensityTransportedBasis f (imageDensityBaseChangedBasis b e) =
       imageDensityBaseChangedBasis b (e.trans f) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply DFunLike.ext
   intro j
   simp only [imageDensityTransportedBasis, imageDensityBaseChangedBasis,
@@ -84,29 +102,40 @@ private theorem retainedTransportedBaseChangedBasis
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
 attribute [local instance] primeNormHasExt primeNormPointHasExt primeNormPointInjectives
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Module.Flat (𝓞 K) K := IsLocalization.flat K (𝓞 K)⁰
 local instance : Module.Flat (𝓞 K) ℂ := Module.Flat.trans (𝓞 K) K ℂ
 local notation "φ" => baseHom (complexFibreMap C σ)
 
 /-- The same retained frame on ℂ ⊗ O_K H, before the original point map. -/
 def originalHaarDirectPointTopBasis (L : C.X.Modules) (hL : LocallyRankOne L) (j : Fin 2) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   imageDensityBaseChangedBasis ((retainedBasis% originalHRBasis) C L hL j)
     (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
       (HR (baseHom C.f) L j))
 
 def originalHaarDirectPointVolume (L : C.X.Modules) (hL : LocallyRankOne L) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   detLineVector (originalHaarDirectPointTopBasis C σ L hL 0)
     (originalHaarDirectPointTopBasis C σ L hL 1)
 
 /-- Original H0 and inverse-dual H1 carry the original retained frame exactly. -/
 theorem originalHaarDirectPointVolume_transport (L : C.X.Modules) (hL : LocallyRankOne L) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     cohomologyExteriorTransport ((retainedPoint% arithmeticPointH0) C σ L hL)
       ((retainedPoint% arithmeticPointH1) C σ L hL)
       (originalHaarDirectPointVolume C σ L hL) =
         (retainedVolume% originalPointVolumeElement) C L hL σ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalHaarDirectPointVolume, imageDensity_cohomologyTransport_vector]
   have h₀ : imageDensityTransportedBasis ((retainedPoint% arithmeticPointH0) C σ L hL)
       (originalHaarDirectPointTopBasis C σ L hL 0) =
@@ -133,7 +162,14 @@ local instance : Epi ((Scheme.Modules.pullbackPushforwardAdjunction q).unit.app 
 
 /-- The κ0/κ1 determinant map itself, with its actual arithmetic producer. -/
 def arithmeticOriginalKernelPointLambdaEquiv :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointLambda C σ (complexLine C σ A) ≃ₗ[ℂ] pointLambda C σ S.X₁ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   cohomologyExteriorTransport
     (LinearEquiv.ofBijective (cohomologyLinearMap φ (arithmeticOriginalKernelSheafMap C σ E N) 0)
       (arithmeticOriginalKernelCohomology_bijective C σ E N hN).1)
@@ -172,12 +208,18 @@ local instance : FiniteDimensional ℂ (HR φ S.X₃ 0) :=
 /-- The first actual square, evaluated on the retained arithmetic frames. -/
 theorem arithmeticOriginalGeometricInsertion_retainedGenerator
     (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     sequenceImageInsertion φ S (kernelSequence_shortExact _)
       (arithmeticOriginalKernelPointLambdaEquiv C σ E N hN
           ((retainedVolume% originalPointVolumeElement) C A hA σ) ⊗ₜ[ℂ]
         topDetVector (originalSupportedRetainedPointBasis C E N hN σ)) =
       σ (originalInsertionGenericRowScalar C E N hN) •
         (retainedVolume% originalPointVolumeElement) C N hN σ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let eB₀ := (retainedPoint% arithmeticPointH0) C σ N hN
   let eB₁ := (retainedPoint% arithmeticPointH1) C σ N hN
   let eA₀ := (retainedPoint% arithmeticPointH0) C σ A hA
@@ -230,15 +272,28 @@ local notation "s" => primeHorizontalOrderedSequenceIso C E σ M hM
 /-- The original ordered quotient exterior identification, in the same
 forward orientation as its original sheaf quotient map. -/
 def arithmeticOriginalOrderedQuotientExteriorEquiv :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     TopExterior (HR φ T.X₃ 0) ≃ₗ[ℂ] TopExterior (HR φ S.X₃ 0) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   topExteriorTransport (cohomologyEquiv φ (ShortComplex.π₃.mapIso s) 0)
 
 /-- The SAME κ determinant map cancels the original ordered kernel map. -/
 theorem arithmeticOriginalOrderedKernelLambda_cancel
     (x : pointLambda C σ (complexLine C σ A)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     determinantEquiv φ (ShortComplex.π₁.mapIso s)
       (arithmeticOriginalTwistDownOrderedPointLambdaEquiv C σ E N hN x) =
         arithmeticOriginalKernelPointLambdaEquiv C σ E N hN x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [← cohomologyExteriorTransport_eq_determinantEquiv]
   unfold arithmeticOriginalTwistDownOrderedPointLambdaEquiv
   rw [← LinearEquiv.trans_apply, ← retainedCohomologyTransport_trans]
@@ -268,6 +323,9 @@ application. The quotient vector is the inverse ORIGINAL ordered quotient
 transport, not a freely chosen exterior vector. -/
 theorem arithmeticOriginalOrderedInsertion_retainedGenerator
     (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRSuffixInsertion C σ hSmooth M hM ss
       (arithmeticOriginalTwistDownOrderedPointLambdaEquiv C σ E N hN
           ((retainedVolume% originalPointVolumeElement) C A hA σ) ⊗ₜ[ℂ]
@@ -275,6 +333,9 @@ theorem arithmeticOriginalOrderedInsertion_retainedGenerator
           (topDetVector (originalSupportedRetainedPointBasis C E N hN σ))) =
       σ (originalInsertionGenericRowScalar C E N hN) •
         (retainedVolume% originalPointVolumeElement) C N hN σ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let z := arithmeticOriginalTwistDownOrderedPointLambdaEquiv C σ E N hN
     ((retainedVolume% originalPointVolumeElement) C A hA σ)
   let v := (arithmeticOriginalOrderedQuotientExteriorEquiv C σ E N hN).symm

@@ -32,16 +32,20 @@ namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
   (N : C.X.Modules) (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Module.Flat (𝓞 K) K := IsLocalization.flat K (𝓞 K)⁰
 local instance : Module.Flat (𝓞 K) ℂ := Module.Flat.trans (𝓞 K) K ℂ
 
 /-- Scalar extension of the retained saturation inclusion. -/
 def arithmeticOriginalComplexBoundaryEquiv :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ℂ ⊗[𝓞 K] originalImageJ C E N) ≃ₗ[ℂ]
       ℂ ⊗[𝓞 K] originalImageJsat C E N :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (TensorProduct.AlgebraTensorModule.cancelBaseChange
     (𝓞 K) K ℂ ℂ (originalImageJ C E N)).symm.trans
     ((LinearEquiv.baseChange K ℂ _ _
@@ -51,8 +55,14 @@ def arithmeticOriginalComplexBoundaryEquiv :
 
 @[simp] theorem arithmeticOriginalComplexBoundaryEquiv_tmul
     (z : ℂ) (x : originalImageJ C E N) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     arithmeticOriginalComplexBoundaryEquiv C E N σ (z ⊗ₜ[𝓞 K] x) =
       z ⊗ₜ[𝓞 K] ActualRR.actualBoundaryInclusion (originalImageRestriction C E N) x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [arithmeticOriginalComplexBoundaryEquiv, LinearEquiv.trans_apply,
     TensorProduct.AlgebraTensorModule.cancelBaseChange_symm_tmul,
     LinearEquiv.baseChange_tmul, ActualRR.genericActualBoundaryEquiv_tmul,
@@ -60,15 +70,28 @@ def arithmeticOriginalComplexBoundaryEquiv :
 
 /-- The SAME saturated first image, as a subspace of the original complex Q. -/
 def arithmeticOriginalComplexJSatEquiv :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ℂ ⊗[𝓞 K] originalImageJsat C E N) ≃ₗ[ℂ]
       LinearMap.range ((originalImageRestriction C E N).baseChange ℂ) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (arithmeticOriginalComplexBoundaryEquiv C E N σ).symm.trans
     (complexImageJ% C E N σ)
 
 @[simp] theorem arithmeticOriginalComplexJSatEquiv_val
     (x : ℂ ⊗[𝓞 K] originalImageJsat C E N) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (arithmeticOriginalComplexJSatEquiv C E N σ x).val =
       ((originalImageJsat C E N).subtype.baseChange ℂ) x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   obtain ⟨x, rfl⟩ := (arithmeticOriginalComplexBoundaryEquiv C E N σ).surjective x
   change ((originalImageJ C E N).subtype.baseChange ℂ)
     ((arithmeticOriginalComplexBoundaryEquiv C E N σ).symm
@@ -82,8 +105,14 @@ def arithmeticOriginalComplexJSatEquiv :
   | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy
 
 private theorem arithmeticOriginalComplexJSat_range :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     LinearMap.range ((originalImageJsat C E N).subtype.baseChange ℂ) =
       LinearMap.range ((originalImageRestriction C E N).baseChange ℂ) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   ext x
   constructor
   · rintro ⟨y, rfl⟩
@@ -94,8 +123,14 @@ private theorem arithmeticOriginalComplexJSat_range :
     rw [← arithmeticOriginalComplexJSatEquiv_val, LinearEquiv.apply_symm_apply]
 
 private theorem arithmeticOriginalComplexKFree_ker (hN : LocallyRankOne N) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     LinearMap.ker ((ActualRR.toIntegralH1Free (originalImageRestriction C E N)).baseChange ℂ) =
       LinearMap.ker ((originalImageConnecting C E N hN).baseChange ℂ) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hs := Module.Flat.lTensor_exact ℂ
     (ActualRR.cohomologyFreeRow (originalImageRestriction C E N)).exact
   have hd := Module.Flat.lTensor_exact ℂ
@@ -105,8 +140,15 @@ private theorem arithmeticOriginalComplexKFree_ker (hN : LocallyRankOne N) :
 
 /-- The retained Kfree quotient in the original complex connecting image. -/
 def arithmeticOriginalComplexKFreeEquiv (hN : LocallyRankOne N) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ℂ ⊗[𝓞 K] originalImageKfree C E N) ≃ₗ[ℂ]
       LinearMap.range ((originalImageConnecting C E N hN).baseChange ℂ) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (((ActualRR.toIntegralH1Free (originalImageRestriction C E N)).baseChange ℂ).
     quotKerEquivOfSurjective (LinearMap.lTensor_surjective ℂ
       (ActualRR.toIntegralH1Free_surjective (originalImageRestriction C E N)))).symm.trans
@@ -116,18 +158,31 @@ def arithmeticOriginalComplexKFreeEquiv (hN : LocallyRankOne N) :
 @[simp] theorem arithmeticOriginalComplexKFreeEquiv_projection
     (hN : LocallyRankOne N)
     (x : ℂ ⊗[𝓞 K] HR (baseHom C.f) (restrictQuot E.ι N) 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (arithmeticOriginalComplexKFreeEquiv C E N σ hN
       (((ActualRR.toIntegralH1Free (originalImageRestriction C E N)).baseChange ℂ) x)).val =
       ((originalImageConnecting C E N hN).baseChange ℂ) x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [arithmeticOriginalComplexKFreeEquiv, LinearEquiv.trans_apply,
     LinearMap.quotKerEquivOfSurjective_symm_apply]
   rfl
 
 /-- The original H1 quotient projection, scalar extended by the fixed σ. -/
 def arithmeticOriginalComplexH1FreeEquiv :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ℂ ⊗[𝓞 K] HR (baseHom C.f) N 1) ≃ₗ[ℂ]
       ℂ ⊗[𝓞 K] (HR (baseHom C.f) N 1 ⧸
         Submodule.torsion (𝓞 K) (HR (baseHom C.f) N 1)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (TensorProduct.AlgebraTensorModule.cancelBaseChange
     (𝓞 K) K ℂ ℂ (HR (baseHom C.f) N 1)).symm.trans
     ((LinearEquiv.baseChange K ℂ _ _ (originalH1FreeGenericEquiv C N)).trans
@@ -135,8 +190,14 @@ def arithmeticOriginalComplexH1FreeEquiv :
 
 @[simp] theorem arithmeticOriginalComplexH1FreeEquiv_projection
     (x : ℂ ⊗[𝓞 K] HR (baseHom C.f) N 1) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     arithmeticOriginalComplexH1FreeEquiv C N σ x =
       ((Submodule.torsion (𝓞 K) (HR (baseHom C.f) N 1)).mkQ.baseChange ℂ) x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   induction x using TensorProduct.induction_on with
   | zero => simp
   | tmul z x =>
@@ -150,10 +211,16 @@ def arithmeticOriginalComplexH1FreeEquiv :
 /-- The integral original last arrow square. This fixes the H1 frame transport
 before any exterior determinant or norm is evaluated. -/
 theorem arithmeticOriginalComplexH1FreeArrow_square :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ((originalLastFreeArrow C E N).baseChange ℂ).comp
       (arithmeticOriginalComplexH1FreeEquiv C (twistDown E.ι N) σ).toLinearMap =
     (arithmeticOriginalComplexH1FreeEquiv C N σ).toLinearMap.comp
       ((originalImageInclusion C E N 1).baseChange ℂ) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   ext x
   simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     arithmeticOriginalComplexH1FreeEquiv_projection]
@@ -164,6 +231,10 @@ theorem arithmeticOriginalComplexH1FreeArrow_square :
 /-- The exact middle-row scalar application on its actual complex image
 spaces. Its three frames are the retained original frames under these maps. -/
 def arithmeticOriginalMiddleImageRowScalar_baseChange (hN : LocallyRankOne N) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   letI := (complexImageActual% actualMiddleQ_finite) C E N hN
   letI := (complexImageActual% actualMiddleQ_projective) C E N hN
   let q := (originalImageRestriction C E N).baseChange ℂ

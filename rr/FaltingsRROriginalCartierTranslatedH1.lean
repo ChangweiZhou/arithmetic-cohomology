@@ -24,7 +24,6 @@ local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "c" => (C.codimension : ℤ)
 local notation "PF" => Scheme.Modules.pushforward C.embedding
 local notation "e" => ComplexShape.embeddingUpIntGE c
-local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
@@ -35,18 +34,35 @@ local instance : PreservesFiniteLimits F :=
   ModuleCat.preservesFiniteLimits_extendScalars_of_flat (RingHom.flat_algebraMap_iff.mpr inferInstance)
 
 private abbrev cartierH1Action (L : C.X.Modules) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   baseAction (pnBase R C.dimension) (PF.obj L)
 
 /-- The original full-Cech quotient, with only the existing identity-on-terms
 short-complex comparison. -/
 private def cartierFullH1Data (L : C.X.Modules) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (((serreSheafCechFunctor R C.dimension).obj (PF.obj L)).sc' 0 1 2).LeftHomologyData :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ShortComplex.LeftHomologyData.ofEpiOfIsIsoOfMono'
     (fullCechShortComplexIso (cartierH1Action C L) (pnSys R C.dimension) 0).hom
     (fullCechShortComplex (cartierH1Action C L) (pnSys R C.dimension) 0).moduleCatLeftHomologyData
 
 private def cartierTranslatedH1Data (L : C.X.Modules) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ((BC.obj (originalCartierTranslatedCech C L)).sc (c+1)).LeftHomologyData := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   change (((originalCartierTranslatedCech C L).sc' c (c+1) (c+2)).map F).LeftHomologyData
   exact (HomologicalComplex.extend.leftHomologyData
     ((serreSheafCechFunctor R C.dimension).obj (PF.obj L)) e
@@ -56,18 +72,31 @@ private def cartierTranslatedH1Data (L : C.X.Modules) :
 
 /-- SAME full H1 quotient, followed by the original arithmetic Cech comparison. -/
 def originalCartierTranslatedArithmeticH1 (L : C.X.Modules) (hL : LocallyRankOne L) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (BC.obj (originalCartierTranslatedCech C L)).homology (c+1) ≃ₗ[ℂ]
       ℂ ⊗[R] HR (baseHom C.f) L 1 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (cartierTranslatedH1Data C σ L).homologyIso.toLinearEquiv.trans
     ((commonCechTruncationH1 C₀ L hL).baseChange R ℂ _ _)
 
 private def cartierTranslatedModelH1MapData (L : C.X.Modules)
     (M : FiniteProjectiveModel R (commonCechTruncation C₀ L)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ShortComplex.LeftHomologyMapData
       ((shortComplexFunctor (ModuleCat ℂ) (ComplexShape.up ℤ) (c+1)).map
         (BC.map (HomologicalComplex.extendMap (commonCechModelToFull C₀ L M) e)))
       (translatedH1Finite% cartierFiniteH1Data σ M c)
       (cartierTranslatedH1Data C σ L) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let φ := (shortComplexFunctor (ModuleCat ℂ) (ComplexShape.up ℤ) (c+1)).map
     (BC.map (HomologicalComplex.extendMap (commonCechModelToFull C₀ L M) e))
   let h₁ := translatedH1Finite% cartierFiniteH1Data σ M c
@@ -112,11 +141,17 @@ theorem originalCartierTranslatedArithmeticH1_model
     (L : C.X.Modules) (hL : LocallyRankOne L)
     (M : FiniteProjectiveModel R (commonCechTruncation C₀ L))
     (x : (BC.obj (serreTranslatedFiniteModel M c)).homology (c+1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     arithmeticPointH1 C₀ σ L hL
       (originalCartierTranslatedArithmeticH1 C σ L hL
         (homologyMap (BC.map (HomologicalComplex.extendMap
           (commonCechModelToFull C₀ L M) e)) (c+1) x)) =
       originalCartierFinitePointH1 C₀ L hL M σ c x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := congrArg (fun f => f x) (cartierTranslatedModelH1MapData C σ L M).homologyMap_comm
   simp only [ModuleCat.comp_apply] at h
   unfold originalCartierTranslatedArithmeticH1 originalCartierFinitePointH1
@@ -140,17 +175,30 @@ theorem originalCartierTranslatedArithmeticH1_model
 extension. The input is the actual cycle module, not a selected class lift. -/
 def originalCartierTranslatedH1Cycle (L : C.X.Modules)
     (x : ℂ ⊗[R] baseCechCycles (cartierH1Action C L) (pnSys R C.dimension) 2) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (BC.obj (originalCartierTranslatedCech C L)).X (c+1) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (cartierTranslatedH1Data C σ L).i x
 
 /-- Literal cochain receiver: actual cycle inclusion, then extendXIso.inv. -/
 theorem originalCartierTranslatedH1Cycle_eq (L : C.X.Modules)
     (x : ℂ ⊗[R] baseCechCycles (cartierH1Action C L) (pnSys R C.dimension) 2) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierTranslatedH1Cycle C σ L x =
       F.map (ModuleCat.ofHom
         (baseCechCycles (cartierH1Action C L) (pnSys R C.dimension) 2).subtype ≫
         (((serreSheafCechFunctor R C.dimension).obj (PF.obj L)).extendXIso
           e (i := 1) (by rfl)).inv) x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalCartierTranslatedH1Cycle, cartierTranslatedH1Data,
     ShortComplex.LeftHomologyData.map_i, HomologicalComplex.extend.leftHomologyData_i,
     cartierFullH1Data, ShortComplex.LeftHomologyData.ofEpiOfIsIsoOfMono'_i,
@@ -159,8 +207,14 @@ theorem originalCartierTranslatedH1Cycle_eq (L : C.X.Modules)
 
 theorem originalCartierTranslatedH1Cycle_closed (L : C.X.Modules)
     (x : ℂ ⊗[R] baseCechCycles (cartierH1Action C L) (pnSys R C.dimension) 2) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (BC.obj (originalCartierTranslatedCech C L)).d (c+1) (c+2)
       (originalCartierTranslatedH1Cycle C σ L x) = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := congrArg (fun f => f x) (cartierTranslatedH1Data C σ L).wi
   simpa only [ModuleCat.comp_apply, ModuleCat.zero_apply] using h
 
@@ -169,12 +223,18 @@ no translation sign, model inverse, or free-part quotient is introduced. -/
 theorem originalCartierTranslatedArithmeticH1_cycle
     (L : C.X.Modules) (hL : LocallyRankOne L)
     (x : ℂ ⊗[R] baseCechCycles (cartierH1Action C L) (pnSys R C.dimension) 2) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierTranslatedArithmeticH1 C σ L hL
       (originalCartierTotalCycleClass (BC.obj (originalCartierTranslatedCech C L))
         (c+1) (originalCartierTranslatedH1Cycle C σ L x)
         (originalCartierTranslatedH1Cycle_closed C σ L x)) =
       ((commonCechTruncationH1 C₀ L hL).baseChange R ℂ _ _)
         (((LinearMap.range (commonCechTruncation C₀ L)).mkQ).baseChange ℂ x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [show originalCartierTotalCycleClass _ (c+1)
       (originalCartierTranslatedH1Cycle C σ L x) _ =
       (cartierTranslatedH1Data C σ L).homologyIso.inv

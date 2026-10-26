@@ -57,10 +57,9 @@ local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local notation "hO" => locallyRankOne_unit C.X
 local notation "GX" => arithmeticSerrePushforward C₀ O hO
-local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)
+local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
+  primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E))
 attribute [local instance] coordinateAlgebra
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
 local instance : Field (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_field C₀ E
 local instance : FiniteDimensional K (primeHorizontalGenericField C₀ E) :=
@@ -69,33 +68,73 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_separable C₀ E
 
 /-- The point is exactly the original support component, not a replacement. -/
-private abbrev originalPoint (k : J) := primeHorizontalOriginalPoint C₀ E σ k
+private abbrev originalPoint (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  primeHorizontalOriginalPoint C₀ E σ k
 private abbrev originalAmbientPoint (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPoint C E σ k).val ≫ complexFibreProjectiveEmbedding C₀ σ
 
 /-- Choose the witness of the CLOSED original UNIT augmentation theorem.
 The chart ideal theorem is applied to this SAME q below, not re-chosen. -/
-private def originalPointChart (k : J) : Fin (C.dimension+1) :=
+private def originalPointChart (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    Fin (C.dimension+1) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (primeHorizontalOriginalPoint_unitAugmentation C₀ E σ k).choose
 
 private def originalPointChartLift (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     AffineSchemePoint (X := complexProjectiveAmbient C₀ σ)
       (pullback.snd (structureMap (𝓞 K) C.dimension) (complexArithmeticBaseMap K σ))
       (complexProjectiveAmbientChartOpen C₀ σ (originalPointChart C E σ k)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (primeHorizontalOriginalPoint_unitAugmentation C₀ E σ k).choose_spec.choose
 
 private theorem originalPointChartLift_comp (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointChartLift C E σ k).val ≫
       (complexProjectiveAmbientChartOpen C₀ σ (originalPointChart C E σ k)).ι =
         originalAmbientPoint C E σ k :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (primeHorizontalOriginalPoint_unitAugmentation C₀ E σ k).choose_spec.choose_spec.1
 
 private abbrev originalPointArithmetic (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPoint C E σ k).val ≫ complexFibreι C₀ σ
 
 private theorem originalPointArithmetic_mem (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ⊤ ≤ (originalPointArithmetic C E σ k) ⁻¹ᵁ
       (C.embedding ⁻¹ᵁ standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro x hx
   have hqx := congrArg (fun f => f x) (originalPointChartLift_comp C E σ k)
   have hxq : originalAmbientPoint C E σ k x ∈
@@ -112,43 +151,87 @@ private theorem originalPointArithmetic_mem (k : J) :
 
 /-- Actual scalar evaluation on the original curve chart. -/
 private def originalPointScalar (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Γ(C.X, C.embedding ⁻¹ᵁ
       standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)) →+* ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (canonicalSectionScalarMap (originalPointArithmetic C E σ k)
     (C.embedding ⁻¹ᵁ standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k))
     (originalPointArithmetic_mem C E σ k)).hom
 
 /-- All ranks/degrees are those of the ORIGINAL arithmetic resolution. -/
 private abbrev originalRank (n : ℕ) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (resolutionPresentation (𝓞 K) C.dimension GX n).rank
 private abbrev originalDegree (n : ℕ) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (resolutionPresentation (𝓞 K) C.dimension GX n).degree
 
 private def originalResolutionFrame (k : J) (n : ℕ)
     (b : Fin (originalRank C n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Γ(resolutionTerm (𝓞 K) C.dimension GX n,
       standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (twistSumι (𝓞 K) C.dimension
     (fun _ : Fin (originalRank C n) => -(originalDegree C n : ℤ)) b).app _
       (chartFrame (-(originalDegree C n : ℤ)) (originalPointChart C E σ k))
 
 /-- Literal original augmentation frame, before evaluating at the point. -/
 private def originalAugmentationFrame (k : J) (b : Fin (originalRank C 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Γ(C.X, C.embedding ⁻¹ᵁ
       standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (resolutionπ (𝓞 K) C.dimension GX 0).app _
     (originalResolutionFrame C E σ k 0 b)
 
 /-- This is the requested alpha. Its value is fixed by the actual resolutionπ,
 the actual original chart frame Xi^(-d0), and the original point evaluation. -/
-private def originalPointAlpha (k : J) (b : Fin (originalRank C 0)) : ℂ :=
+private def originalPointAlpha (k : J) (b : Fin (originalRank C 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalPointScalar C E σ k (originalAugmentationFrame C E σ k b)
 
 /-- Native chart coefficient of the ORIGINAL S3B differential on its frame. -/
 private def originalDifferentialChartCoefficient (k : J) (n : ℕ)
     (b : Fin (originalRank C n)) (a : Fin (originalRank C (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Γ(space (𝓞 K) C.dimension,
       standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   twistCoord (-(originalDegree C n : ℤ)) (originalPointChart C E σ k) le_rfl
     ((twistSumπ (𝓞 K) C.dimension
       (fun _ : Fin (originalRank C n) => -(originalDegree C n : ℤ)) b).app _
@@ -157,10 +240,16 @@ private def originalDifferentialChartCoefficient (k : J) (n : ℕ)
 
 private theorem originalDifferential_frame (k : J) (n : ℕ)
     (a : Fin (originalRank C (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (s3bTwistDifferential (𝓞 K) C.dimension GX n).app _
       (originalResolutionFrame C E σ k (n+1) a) =
       ∑ b, originalDifferentialChartCoefficient C E σ k n b a •
         originalResolutionFrame C E σ k n b := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [twistSum_app_decomp
     (fun _ : Fin (originalRank C n) => -(originalDegree C n : ℤ))]
   apply Finset.sum_congr rfl
@@ -184,11 +273,17 @@ private theorem originalDifferential_frame (k : J) (n : ℕ)
 not from a freely supplied polynomial augmentation condition. -/
 private theorem originalPointAlpha_relation (k : J)
     (a : Fin (originalRank C 1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ∑ b, originalPointScalar C E σ k
         ((C.embedding.app
           (standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)))
             (originalDifferentialChartCoefficient C E σ k 0 b a)) *
       originalPointAlpha C E σ k b = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hzero := congrArg
     (fun f => f.app
       (standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k))
@@ -209,11 +304,25 @@ private theorem originalPointAlpha_relation (k : J)
 
 /-- Coefficient extension of the ORIGINAL S3B matrices, not a fresh resolution. -/
 private def originalPointLaurentScalarMap :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     LR (𝓞 K) C.dimension →+* LR ℂ C.dimension :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   AddMonoidAlgebra.mapRangeRingHom (Fin (C.dimension+1) → ℤ)
     (σ.comp (algebraMap (𝓞 K) K))
 
-private def originalPointPolyData : PolyData ℂ C.dimension := by
+private def originalPointPolyData :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    PolyData ℂ C.dimension := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let P := s3bPolyData (𝓞 K) C.dimension GX
     (by have h := C.codimension_add_one; omega)
   let c := originalPointLaurentScalarMap C σ
@@ -236,32 +345,74 @@ private def originalPointPolyData : PolyData ℂ C.dimension := by
     simpa only [map_sum, map_mul, map_zero] using h
 
 private theorem originalPointPolyData_degree (n : ℕ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointPolyData C σ).deg (-(n : ℤ)) = -(originalDegree C n : ℤ) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   s3bDeg_nat (𝓞 K) C.dimension GX n rfl
 
 /-- Reuse the EXISTING LaurentEmbed exponent map and polynomial embedding.
 These are aliases, not another exponent/reindexing algebra construction. -/
-private abbrev originalPointExponent := ArithCoh.PNCoh.expHom C.dimension
+private abbrev originalPointExponent :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  ArithCoh.PNCoh.expHom C.dimension
 private theorem originalPointExponent_injective :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Function.Injective (originalPointExponent C) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ArithCoh.PNCoh.expHom_injective
-private abbrev originalPointPolynomialEmbedding := ArithCoh.PNCoh.polyToL ℂ C.dimension
+private abbrev originalPointPolynomialEmbedding :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  ArithCoh.PNCoh.polyToL ℂ C.dimension
 private theorem originalPointPolynomialEmbedding_injective :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Function.Injective (originalPointPolynomialEmbedding C) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ArithCoh.PNCoh.polyToL_injective
 
 /-- The ORIGINAL coefficient-extended S3B entry, reindexed without a choice. -/
 private def originalPointPolynomialMatrix (n : ℕ)
     (b : Fin (originalRank C n)) (a : Fin (originalRank C (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     MvPolynomial (Fin (C.dimension+1)) ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   Finsupp.comapDomain (originalPointExponent C)
     ((originalPointPolyData C σ).mat (-(n : ℤ)) b a)
     (originalPointExponent_injective C).injOn
 
 private theorem originalPointPolynomialMatrix_laurent (n : ℕ)
     (b : Fin (originalRank C n)) (a : Fin (originalRank C (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointPolynomialEmbedding C (originalPointPolynomialMatrix C σ n b a) =
       toLaurentAlg ((originalPointPolyData C σ).mat (-(n : ℤ)) b a) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply Finsupp.mapDomain_comapDomain (originalPointExponent C)
     (originalPointExponent_injective C)
   intro α hα
@@ -276,7 +427,13 @@ private theorem originalPointPolynomialMatrix_degree (n : ℕ)
     (b : Fin (originalRank C n)) (a : Fin (originalRank C (n+1)))
     (m : Fin (C.dimension+1) →₀ ℕ)
     (hm : m ∈ (originalPointPolynomialMatrix C σ n b a).support) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (∑ v, (m v : ℤ)) = (originalDegree C (n+1) : ℤ)-originalDegree C n := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hα : originalPointExponent C m ∈
       ((originalPointPolyData C σ).mat (-(n : ℤ)) b a).support :=
     Finsupp.mem_support_iff.mpr (Finsupp.mem_support_iff.mp hm)
@@ -291,9 +448,15 @@ private theorem originalPointPolynomialMatrix_degree (n : ℕ)
 SAME original S3B Laurent matrices do; no graded-module exactness is assumed. -/
 private theorem originalPointPolynomialMatrix_squared (n : ℕ)
     (b : Fin (originalRank C n)) (a : Fin (originalRank C (n+2))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (∑ t : Fin (originalRank C (n+1)),
       originalPointPolynomialMatrix C σ n b t *
         originalPointPolynomialMatrix C σ (n+1) t a) = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply originalPointPolynomialEmbedding_injective C
   simp only [map_sum, map_mul, map_zero, originalPointPolynomialMatrix_laurent]
   have h := (originalPointPolyData C σ).mat_mul (-(n : ℤ)) b a
@@ -307,7 +470,14 @@ private theorem originalPointPolynomialMatrix_squared (n : ℕ)
   simpa only [Fin.sum_univ_eq_sum_range] using h
 
 /-- The accepted indexed actual affine coordinates, with the SAME q. -/
-private def originalPointCoordinates (k : J) : Fin C.dimension → ℂ := by
+private def originalPointCoordinates (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    Fin C.dimension → ℂ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let i := originalPointChart C E σ k
   let f := pullback.snd (structureMap (𝓞 K) C.dimension) (complexArithmeticBaseMap K σ)
   let U := complexProjectiveAmbientChartOpen C₀ σ i
@@ -325,7 +495,14 @@ choose a map on the whole Laurent ring or invert any a_r. -/
 
 private def originalArithmeticPolynomialMatrix (n : ℕ)
     (b : Fin (originalRank C n)) (a : Fin (originalRank C (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     MvPolynomial (Fin (C.dimension+1)) (𝓞 K) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   Finsupp.comapDomain (ArithCoh.PNCoh.expHom C.dimension)
     (twistSumMat (𝓞 K) C.dimension
       (s3bTwistDifferential (𝓞 K) C.dimension GX n) b a)
@@ -333,10 +510,16 @@ private def originalArithmeticPolynomialMatrix (n : ℕ)
 
 private theorem originalArithmeticPolynomialMatrix_laurent (n : ℕ)
     (b : Fin (originalRank C n)) (a : Fin (originalRank C (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ArithCoh.PNCoh.polyToL (𝓞 K) C.dimension
         (originalArithmeticPolynomialMatrix C n b a) =
       toLaurentAlg (twistSumMat (𝓞 K) C.dimension
         (s3bTwistDifferential (𝓞 K) C.dimension GX n) b a) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply Finsupp.mapDomain_comapDomain (ArithCoh.PNCoh.expHom C.dimension)
     ArithCoh.PNCoh.expHom_injective
   intro α hα
@@ -350,9 +533,15 @@ private theorem originalArithmeticPolynomialMatrix_laurent (n : ℕ)
 /-- Extension of coefficients is entrywise; no new complex resolution. -/
 private theorem originalPointPolynomialMatrix_map (n : ℕ)
     (b : Fin (originalRank C n)) (a : Fin (originalRank C (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointPolynomialMatrix C σ n b a =
       MvPolynomial.map (σ.comp (algebraMap (𝓞 K) K))
         (originalArithmeticPolynomialMatrix C n b a) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hm := s3bMat_nat (𝓞 K) C.dimension GX n rfl b a b.isLt a.isLt
   ext m
   change (σ.comp (algebraMap (𝓞 K) K))
@@ -366,7 +555,14 @@ The exponent is d_(n+1)-d_n. It can be negative: the frame is a unit, and
 no negative polynomial power is introduced. -/
 private theorem originalDifferential_localization (k : J) (n : ℕ)
     (b : Fin (originalRank C n)) (a : Fin (originalRank C (n+1))) :
-    let i := originalPointChart C E σ k
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    let i :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  originalPointChart C E σ k
     let d := (originalDegree C (n+1) : ℤ) - originalDegree C n
     ArithCoh.PN.secToLoc (coordinate_mem (𝓞 K) C.dimension i) one_pos
         (originalDifferentialChartCoefficient C E σ k n b a) *
@@ -406,7 +602,14 @@ Xi maps to one. This works for every signed matrix degree and every point,
 including points with vanishing non-denominator coordinates. -/
 private theorem originalDifferential_dehom (k : J) (n : ℕ)
     (b : Fin (originalRank C n)) (a : Fin (originalRank C (n+1))) :
-    let i := originalPointChart C E σ k
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    let i :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  originalPointChart C E σ k
     projectiveDehomogenize (𝓞 K) C.dimension i
       (basicSectionRingEquiv (𝓞 K) C.dimension (MvPolynomial.X i)
         (coordinate_mem (𝓞 K) C.dimension i) one_pos
@@ -444,19 +647,39 @@ private theorem originalDifferential_dehom (k : J) (n : ℕ)
 open ArithCoh.Archimedean.ComplexProjectiveAmbientDifferentialTransport
 
 private def originalPointHomogeneousCoordinates (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Fin (C.dimension+1) → ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   Fin.insertNth (originalPointChart C E σ k) 1 (originalPointCoordinates C E σ k)
 
 private def originalPointAmbientEval (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Γ(space (𝓞 K) C.dimension,
       standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)) →+* ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (MvPolynomial.aeval (originalPointCoordinates C E σ k)).toRingHom.comp
     (originalToPolynomial C₀ σ (originalPointChart C E σ k)).hom
 
 private theorem originalPointAmbientEval_scalar (k : J) (r : 𝓞 K) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAmbientEval C E σ k
       (standardChartScalar (𝓞 K) C.dimension (originalPointChart C E σ k) r) =
       (σ.comp (algebraMap (𝓞 K) K)) r := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   change (MvPolynomial.aeval (originalPointCoordinates C E σ k))
     (originalToPolynomial C₀ σ (originalPointChart C E σ k)
       (originalScalarMap C₀ (originalPointChart C E σ k) r)) = _
@@ -465,9 +688,15 @@ private theorem originalPointAmbientEval_scalar (k : J) (r : 𝓞 K) :
 
 private theorem originalPointAmbientEval_coordinate (k : J)
     (v : Fin (C.dimension+1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAmbientEval C E σ k
       (coordinateSection (𝓞 K) C.dimension (originalPointChart C E σ k) v) =
       originalPointHomogeneousCoordinates C E σ k v := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   refine Fin.succAboveCases (originalPointChart C E σ k) ?_ (fun r => ?_) v
   · have h := coordinateSection_self (𝓞 K) C.dimension
       (originalPointChart C E σ k) (W := standardOpen (𝓞 K) C.dimension
@@ -483,10 +712,16 @@ not merely another algebra point with the same kernel. -/
 private theorem originalPointAmbientEval_native (k : J)
     (s : Γ(space (𝓞 K) C.dimension,
       standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAmbientEval C E σ k s =
       originalPointScalar C E σ k
         ((C.embedding.app (standardOpen (𝓞 K) C.dimension
           (originalPointChart C E σ k))) s) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let i := originalPointChart C E σ k
   let U := complexProjectiveAmbientChartOpen C₀ σ i
   let f := pullback.snd (structureMap (𝓞 K) C.dimension) (complexArithmeticBaseMap K σ)
@@ -532,7 +767,14 @@ private theorem originalPointAmbientEval_native (k : J)
     Scheme.Hom.appLE, ← Functor.map_comp]
 
 private def originalPointDehomEval (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     DehomogeneousPolynomial (𝓞 K) C.dimension (originalPointChart C E σ k) →+* ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   MvPolynomial.eval₂Hom
     ((σ.comp (algebraMap (𝓞 K) K)).comp
       (RingEquiv.ofBijective (constants (𝓞 K) C.dimension)
@@ -544,12 +786,18 @@ all chart sections, by the already constructed scalar/coordinate algebra. -/
 private theorem originalPointDehomEval_section (k : J)
     (s : Γ(space (𝓞 K) C.dimension,
       standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointDehomEval C E σ k
       (projectiveDehomogenize (𝓞 K) C.dimension (originalPointChart C E σ k)
         (basicSectionRingEquiv (𝓞 K) C.dimension
           (MvPolynomial.X (originalPointChart C E σ k))
           (coordinate_mem (𝓞 K) C.dimension (originalPointChart C E σ k)) one_pos s)) =
       originalPointAmbientEval C E σ k s := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let i := originalPointChart C E σ k
   letI := (structureMap (𝓞 K) C.dimension).sectionsAlgebra
     (standardOpen (𝓞 K) C.dimension i)
@@ -587,10 +835,16 @@ private theorem originalPointDehomEval_section (k : J)
 
 private theorem originalPointDehomEval_polynomial (k : J)
     (p : MvPolynomial (Fin (C.dimension+1)) (𝓞 K)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointDehomEval C E σ k
       (projectiveDehomEval (𝓞 K) C.dimension (originalPointChart C E σ k) p) =
       MvPolynomial.eval₂ (σ.comp (algebraMap (𝓞 K) K))
         (originalPointHomogeneousCoordinates C E σ k) p := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hh : (originalPointDehomEval C E σ k).comp
       (projectiveDehomEval (𝓞 K) C.dimension (originalPointChart C E σ k)) =
       MvPolynomial.eval₂Hom (σ.comp (algebraMap (𝓞 K) K))
@@ -611,12 +865,18 @@ private theorem originalPointDehomEval_polynomial (k : J)
 chart coefficient. All original presentation and augmentation data are fixed. -/
 private theorem originalPointPolynomialMatrix_evaluation (k : J) (n : ℕ)
     (b : Fin (originalRank C n)) (a : Fin (originalRank C (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     MvPolynomial.eval (originalPointHomogeneousCoordinates C E σ k)
       (originalPointPolynomialMatrix C σ n b a) =
       originalPointScalar C E σ k
         ((C.embedding.app (standardOpen (𝓞 K) C.dimension
           (originalPointChart C E σ k)))
           (originalDifferentialChartCoefficient C E σ k n b a)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalPointPolynomialMatrix_map, ← MvPolynomial.eval₂_eq_eval_map]
   rw [← originalPointDehomEval_polynomial,
     ← originalDifferential_dehom, originalPointDehomEval_section,
@@ -626,14 +886,27 @@ private theorem originalPointPolynomialMatrix_evaluation (k : J) (n : ℕ)
 No augmentation-zero hypothesis is supplied to the subsequent lifting. -/
 private theorem originalPointAlpha_polynomial_relation (k : J)
     (a : Fin (originalRank C 1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (∑ b, MvPolynomial.eval (originalPointHomogeneousCoordinates C E σ k)
       (originalPointPolynomialMatrix C σ 0 b a) * originalPointAlpha C E σ k b) = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp_rw [originalPointPolynomialMatrix_evaluation]
   exact originalPointAlpha_relation C E σ k a
 
 /-- The precise homogeneous family in the fixed ambient coordinates. -/
 private def originalPointEquations (k : J) (r : Fin C.dimension) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     MvPolynomial (Fin (C.dimension+1)) ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   MvPolynomial.X ((originalPointChart C E σ k).succAbove r) -
     MvPolynomial.C (originalPointCoordinates C E σ k r) *
       MvPolynomial.X (originalPointChart C E σ k)
@@ -641,8 +914,15 @@ private def originalPointEquations (k : J) (r : Fin C.dimension) :
 /-- The actual triangular coordinate change fixing Xi. Only polynomial
 substitution is used, so coordinates a_r=0 cause no Laurent evaluation. -/
 private def originalPointUntwist (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     MvPolynomial (Fin (C.dimension+1)) ℂ →ₐ[ℂ]
       MvPolynomial (Fin (C.dimension+1)) ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   MvPolynomial.aeval (Fin.insertNth (originalPointChart C E σ k)
     (MvPolynomial.X (originalPointChart C E σ k))
     (fun r => MvPolynomial.X ((originalPointChart C E σ k).succAbove r) +
@@ -650,15 +930,28 @@ private def originalPointUntwist (k : J) :
         MvPolynomial.X (originalPointChart C E σ k)))
 
 private def originalPointTwist (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     MvPolynomial (Fin (C.dimension+1)) ℂ →ₐ[ℂ]
       MvPolynomial (Fin (C.dimension+1)) ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   MvPolynomial.aeval (Fin.insertNth (originalPointChart C E σ k)
     (MvPolynomial.X (originalPointChart C E σ k))
     (fun r => originalPointEquations C E σ k r))
 
 private theorem originalPointUntwist_twist (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointUntwist C E σ k).comp (originalPointTwist C E σ k) =
       AlgHom.id ℂ (MvPolynomial (Fin (C.dimension+1)) ℂ) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply MvPolynomial.algHom_ext
   intro v
   refine Fin.succAboveCases (originalPointChart C E σ k) ?_ (fun r => ?_) v
@@ -670,8 +963,14 @@ private theorem originalPointUntwist_twist (k : J) :
     ring
 
 private theorem originalPointTwist_untwist (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointTwist C E σ k).comp (originalPointUntwist C E σ k) =
       AlgHom.id ℂ (MvPolynomial (Fin (C.dimension+1)) ℂ) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply MvPolynomial.algHom_ext
   intro v
   refine Fin.succAboveCases (originalPointChart C E σ k) ?_ (fun r => ?_) v
@@ -683,24 +982,44 @@ private theorem originalPointTwist_untwist (k : J) :
     ring
 
 private def originalPointCoordinateEquiv (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     MvPolynomial (Fin (C.dimension+1)) ℂ ≃ₐ[ℂ]
       MvPolynomial (Fin (C.dimension+1)) ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   AlgEquiv.ofAlgHom (originalPointUntwist C E σ k) (originalPointTwist C E σ k)
     (originalPointUntwist_twist C E σ k) (originalPointTwist_untwist C E σ k)
 
 private theorem originalPointCoordinateEquiv_equation (k : J) (r : Fin C.dimension) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointCoordinateEquiv C E σ k (originalPointEquations C E σ k r) =
       MvPolynomial.X ((originalPointChart C E σ k).succAbove r) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   change originalPointUntwist C E σ k (originalPointEquations C E σ k r) = _
   simp [originalPointUntwist, originalPointEquations]
 
 /-- Successive coordinate regularity for the actual omitted-i order.
 Only the existing monomial-ideal membership criterion is used. -/
-private theorem originalPointVariables_regular (k : J) : ∀ n (hn : n ≤ C.dimension),
+private theorem originalPointVariables_regular (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ∀ n (hn : n ≤ C.dimension),
     RegularEquationFamily n (fun r : Fin n =>
       (MvPolynomial.X ((originalPointChart C E σ k).succAbove
         ⟨r.val, lt_of_lt_of_le r.isLt hn⟩) :
         MvPolynomial (Fin (C.dimension+1)) ℂ)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro n
   induction n with
   | zero => intro hn; trivial
@@ -737,7 +1056,13 @@ private theorem originalPointVariables_regular (k : J) : ∀ n (hn : n ≤ C.dim
 
 /-- The actual linear equations, not an assumed regular point presentation. -/
 private theorem originalPointEquations_regular (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     RegularEquationFamily C.dimension (originalPointEquations C E σ k) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hpref : ∀ n (hn : n ≤ C.dimension),
       RegularEquationFamily n (fun r : Fin n =>
         originalPointEquations C E σ k ⟨r.val, lt_of_lt_of_le r.isLt hn⟩) := by
@@ -771,28 +1096,54 @@ private theorem originalPointEquations_regular (k : J) :
   simpa using hpref C.dimension le_rfl
 
 private def originalPointKappaZero (k : J) (b : Fin (originalRank C 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     EquationTerm (MvPolynomial (Fin (C.dimension+1)) ℂ) C.dimension 0 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (equationZeroEquiv (MvPolynomial (Fin (C.dimension+1)) ℂ) C.dimension).symm
     (MvPolynomial.C (originalPointAlpha C E σ k b) *
       MvPolynomial.X (originalPointChart C E σ k) ^ originalDegree C 0)
 
 private theorem originalPointKappaZero_degree (k : J) (b : Fin (originalRank C 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (equationZeroEquiv (MvPolynomial (Fin (C.dimension+1)) ℂ) C.dimension
       (originalPointKappaZero C E σ k b)).IsHomogeneous (originalDegree C 0) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalPointKappaZero, LinearEquiv.apply_symm_apply]
   exact MvPolynomial.isHomogeneous_C_mul_X_pow _ _ _
 
 /- SOURCE ONLY. The actual first comparison cycle is in the actual homogeneous
 point ideal. This is not supplied as a parameter to the comparison. -/
 private def originalPointFirstPolynomial (k : J) (a : Fin (originalRank C 1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     MvPolynomial (Fin (C.dimension+1)) ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ∑ b, originalPointPolynomialMatrix C σ 0 b a *
     (MvPolynomial.C (originalPointAlpha C E σ k b) *
       MvPolynomial.X (originalPointChart C E σ k) ^ originalDegree C 0)
 
 private theorem originalPointFirstPolynomial_homogeneous (k : J)
     (a : Fin (originalRank C 1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointFirstPolynomial C E σ k a).IsHomogeneous (originalDegree C 1) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   unfold originalPointFirstPolynomial
   apply MvPolynomial.IsHomogeneous.sum
   intro b hb
@@ -822,8 +1173,14 @@ private theorem originalPointFirstPolynomial_homogeneous (k : J)
 
 private theorem originalPointFirstPolynomial_eval (k : J)
     (a : Fin (originalRank C 1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     MvPolynomial.eval (originalPointHomogeneousCoordinates C E σ k)
       (originalPointFirstPolynomial C E σ k a) = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simpa only [originalPointFirstPolynomial, map_sum, map_mul,
     MvPolynomial.eval_C, map_pow, MvPolynomial.eval_X,
     originalPointHomogeneousCoordinates, Fin.insertNth_apply_same,
@@ -834,8 +1191,14 @@ argument only substitutes q(X_r)=a_r q(X_i), and uses the actual degree d1
 and actual evaluated augmentation-zero relation. -/
 private theorem originalPointFirstPolynomial_mem (k : J)
     (a : Fin (originalRank C 1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointFirstPolynomial C E σ k a ∈
       Ideal.span (Set.range (originalPointEquations C E σ k)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let I := Ideal.span (Set.range (originalPointEquations C E σ k))
   let q := Ideal.Quotient.mk I
   let i := originalPointChart C E σ k
@@ -873,9 +1236,15 @@ private theorem originalPointFirstPolynomial_mem (k : J)
 zero under the SAME homogeneous point augmentation. -/
 private theorem originalPointKappaZero_augmentation (k : J)
     (a : Fin (originalRank C 1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationAugmentation (originalPointEquations C E σ k)
       (∑ b, originalPointPolynomialMatrix C σ 0 b a •
         originalPointKappaZero C E σ k b) = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   change (Ideal.Quotient.mk (Ideal.span (Set.range (originalPointEquations C E σ k))))
     ((equationZeroEquiv (MvPolynomial (Fin (C.dimension+1)) ℂ) C.dimension)
       (∑ b, originalPointPolynomialMatrix C σ 0 b a •
@@ -910,16 +1279,29 @@ local macro "pointKappaDegree%" : term =>
     `ArithCoh.Faltings.RRPointComparison.pointKappaColumn_degree)
 
 private theorem originalPointEquations_projected (k : J) (r : Fin C.dimension) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointProjection% 1 (originalPointEquations C E σ k r) =
       originalPointEquations C E σ k r :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   pointEquationDegree% C.dimension (originalPointChart C E σ k)
     (originalPointCoordinates C E σ k) r
 
 private theorem originalPointPolynomialMatrix_projected (n : ℕ)
     (b : Fin (originalRank C n)) (a : Fin (originalRank C (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointProjection% ((originalDegree C (n+1) : ℤ)-originalDegree C n)
       (originalPointPolynomialMatrix C σ n b a) =
       originalPointPolynomialMatrix C σ n b a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   ext m
   change (if (∑ v, (m v : ℤ)) =
       (originalDegree C (n+1) : ℤ)-originalDegree C n
@@ -931,8 +1313,15 @@ private theorem originalPointPolynomialMatrix_projected (n : ℕ)
 
 private theorem originalPointKappaZero_projected (k : J)
     (b : Fin (originalRank C 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointTermProjection% C.dimension (originalDegree C 0 : ℤ) C.dimension 0
       (originalPointKappaZero C E σ k b) = originalPointKappaZero C E σ k b :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   pointZeroDegree% C.dimension (originalPointChart C E σ k)
     (originalDegree C 0) (originalPointAlpha C E σ k b)
 
@@ -942,7 +1331,14 @@ point equation complex. Every argument, including alpha and augmentation,
 has a body above. Homogeneous lift choices depend on exactness only. -/
 private def originalPointKappaColumn (k : J) (n : ℕ)
     (a : Fin (originalRank C n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     EquationTerm (MvPolynomial (Fin (C.dimension+1)) ℂ) C.dimension n :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   pointKappaColumn% C.dimension (originalPointEquations C E σ k)
     (originalPointEquations_regular C E σ k)
     (originalPointEquations_projected C E σ k)
@@ -954,15 +1350,29 @@ private def originalPointKappaColumn (k : J) (n : ℕ)
 
 private theorem originalPointKappaColumn_zero (k : J)
     (a : Fin (originalRank C 0)) :
-    originalPointKappaColumn C E σ k 0 a = originalPointKappaZero C E σ k a := rfl
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    originalPointKappaColumn C E σ k 0 a = originalPointKappaZero C E σ k a :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  rfl
 
 /-- Strict ORIGINAL differential equation, not a homotopy-normalized map. -/
 private theorem originalPointKappaColumn_chain (k : J) (n : ℕ)
     (a : Fin (originalRank C (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationDifferential (originalPointEquations C E σ k) n
       (originalPointKappaColumn C E σ k (n+1) a) =
       ∑ b, originalPointPolynomialMatrix C σ n b a •
         originalPointKappaColumn C E σ k n b :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   pointKappaChain% C.dimension (originalPointEquations C E σ k)
     (originalPointEquations_regular C E σ k)
     (originalPointEquations_projected C E σ k)
@@ -976,9 +1386,16 @@ private theorem originalPointKappaColumn_chain (k : J) (n : ℕ)
 the retained integer projection; no exponent is truncated silently. -/
 private theorem originalPointKappaColumn_degree (k : J) (n : ℕ)
     (a : Fin (originalRank C n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointTermProjection% C.dimension ((originalDegree C n : ℤ)-n)
       C.dimension n (originalPointKappaColumn C E σ k n a) =
       originalPointKappaColumn C E σ k n a :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   pointKappaDegree% C.dimension (originalPointEquations C E σ k)
     (originalPointEquations_regular C E σ k)
     (originalPointEquations_projected C E σ k)
@@ -998,12 +1415,28 @@ local instance originalPointIdeal_finitePresentation : GI.IsFinitePresentation :
   s3bArithmeticSource_isFinitePresentation C (immersionIdealSheaf E.ι) E.cartier
 
 private abbrev originalCommonRank (n : ℕ) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (commonTwistPresentation (𝓞 K) C.dimension GI GX ιI n).rank
 private abbrev originalCommonDegree (n : ℕ) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (commonTwistPresentation (𝓞 K) C.dimension GI GX ιI n).degree
 private abbrev originalCommonDifferential (n : ℕ) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   commonTwistDifferential (𝓞 K) C.dimension GI GX ιI n
 private abbrev originalCommonRight (n : ℕ) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (commonTwistStage (𝓞 K) C.dimension GI GX ιI n).rightTermMap
 
 /-- Same coefficient extraction as above, now used for the actual common
@@ -1012,7 +1445,15 @@ proved by the existing twistSumMat_poly, not assumed on new entries. -/
 private def originalPointTwistPolynomial {r s : ℕ} {d e : ℕ}
     (u : twistSum (𝓞 K) C.dimension (fun _ : Fin r => -(d : ℤ)) ⟶
       twistSum (𝓞 K) C.dimension (fun _ : Fin s => -(e : ℤ)))
-    (b : Fin s) (a : Fin r) : MvPolynomial (Fin (C.dimension+1)) ℂ :=
+    (b : Fin s) (a : Fin r) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    MvPolynomial (Fin (C.dimension+1)) ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   MvPolynomial.map (σ.comp (algebraMap (𝓞 K) K))
     (Finsupp.comapDomain (ArithCoh.PNCoh.expHom C.dimension)
       (twistSumMat (𝓞 K) C.dimension u b a)
@@ -1022,9 +1463,15 @@ private theorem originalPointTwistPolynomial_laurent {r s : ℕ} {d e : ℕ}
     (u : twistSum (𝓞 K) C.dimension (fun _ : Fin r => -(d : ℤ)) ⟶
       twistSum (𝓞 K) C.dimension (fun _ : Fin s => -(e : ℤ)))
     (b : Fin s) (a : Fin r) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointPolynomialEmbedding C (originalPointTwistPolynomial C σ u b a) =
       originalPointLaurentScalarMap C σ
         (toLaurentAlg (twistSumMat (𝓞 K) C.dimension u b a)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hp : ArithCoh.PNCoh.polyToL (𝓞 K) C.dimension
       (Finsupp.comapDomain (ArithCoh.PNCoh.expHom C.dimension)
         (twistSumMat (𝓞 K) C.dimension u b a)
@@ -1048,8 +1495,14 @@ private theorem originalPointTwistPolynomial_projected {r s : ℕ} {d e : ℕ}
     (u : twistSum (𝓞 K) C.dimension (fun _ : Fin r => -(d : ℤ)) ⟶
       twistSum (𝓞 K) C.dimension (fun _ : Fin s => -(e : ℤ)))
     (b : Fin s) (a : Fin r) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointProjection% ((d : ℤ)-e) (originalPointTwistPolynomial C σ u b a) =
       originalPointTwistPolynomial C σ u b a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   ext m
   change (if (∑ v, (m v : ℤ)) = (d : ℤ)-e then _ else 0) = _
   by_cases hz : (σ.comp (algebraMap (𝓞 K) K))
@@ -1066,29 +1519,57 @@ private theorem originalPointTwistPolynomial_projected {r s : ℕ} {d e : ℕ}
 
 private def originalCommonPolynomialMatrix (n : ℕ)
     (b : Fin (originalCommonRank C E n)) (a : Fin (originalCommonRank C E (n+1))) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalPointTwistPolynomial C σ (originalCommonDifferential C E n) b a
 private def originalCommonRightPolynomial (n : ℕ)
     (b : Fin (originalRank C n)) (a : Fin (originalCommonRank C E n)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalPointTwistPolynomial C σ (originalCommonRight C E n) b a
 
 private theorem originalCommonPolynomialMatrix_projected (n : ℕ)
     (b : Fin (originalCommonRank C E n)) (a : Fin (originalCommonRank C E (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointProjection% ((originalCommonDegree C E (n+1) : ℤ)-originalCommonDegree C E n)
       (originalCommonPolynomialMatrix C E σ n b a) =
       originalCommonPolynomialMatrix C E σ n b a :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalPointTwistPolynomial_projected C σ (originalCommonDifferential C E n) b a
 
 private theorem originalCommonRightPolynomial_projected (n : ℕ)
     (b : Fin (originalRank C n)) (a : Fin (originalCommonRank C E n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointProjection% ((originalCommonDegree C E n : ℤ)-originalDegree C n)
       (originalCommonRightPolynomial C E σ n b a) =
       originalCommonRightPolynomial C E σ n b a :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalPointTwistPolynomial_projected C σ (originalCommonRight C E n) b a
 
 private theorem originalCommonPolynomialMatrix_squared (n : ℕ)
     (b : Fin (originalCommonRank C E n)) (a : Fin (originalCommonRank C E (n+2))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (∑ t, originalCommonPolynomialMatrix C E σ n b t *
       originalCommonPolynomialMatrix C E σ (n+1) t a) = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply originalPointPolynomialEmbedding_injective C
   simp only [map_sum, map_mul, map_zero, originalCommonPolynomialMatrix,
     originalPointTwistPolynomial_laurent]
@@ -1099,10 +1580,16 @@ private theorem originalCommonPolynomialMatrix_squared (n : ℕ)
 
 private theorem originalCommonRightPolynomial_chain (n : ℕ)
     (b : Fin (originalRank C n)) (a : Fin (originalCommonRank C E (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (∑ t, originalCommonRightPolynomial C E σ n b t *
         originalCommonPolynomialMatrix C E σ n t a) =
       ∑ t, originalPointPolynomialMatrix C σ n b t *
         originalCommonRightPolynomial C E σ (n+1) t a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply originalPointPolynomialEmbedding_injective C
   simp only [map_sum, map_mul, originalCommonRightPolynomial,
     originalCommonPolynomialMatrix, originalPointTwistPolynomial_laurent,
@@ -1126,15 +1613,28 @@ private theorem originalCommonRightPolynomial_chain (n : ℕ)
 specified cycles. Both matrices and κ are fixed by the original data. -/
 private def originalPointCartierComposite (k : J) (n : ℕ)
     (a : Fin (originalCommonRank C E n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     EquationTerm (MvPolynomial (Fin (C.dimension+1)) ℂ) C.dimension n :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ∑ b, originalCommonRightPolynomial C E σ n b a • originalPointKappaColumn C E σ k n b
 
 private theorem originalPointCartierComposite_chain (k : J) (n : ℕ)
     (a : Fin (originalCommonRank C E (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationDifferential (originalPointEquations C E σ k) n
       (originalPointCartierComposite C E σ k (n+1) a) =
       ∑ b, originalCommonPolynomialMatrix C E σ n b a •
         originalPointCartierComposite C E σ k n b := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointCartierComposite, map_sum, map_smul,
     originalPointKappaColumn_chain, Finset.smul_sum, smul_smul]
   rw [Finset.sum_comm]
@@ -1170,9 +1670,15 @@ local macro "pointProjectionSum%" : term =>
 
 private theorem originalPointCartierComposite_degree (k : J) (n : ℕ)
     (a : Fin (originalCommonRank C E n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointTermProjection% C.dimension ((originalCommonDegree C E n : ℤ)-n)
       C.dimension n (originalPointCartierComposite C E σ k n a) =
       originalPointCartierComposite C E σ k n a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   unfold originalPointCartierComposite
   rw [pointProjectionSum%]
   apply Finset.sum_congr rfl
@@ -1186,7 +1692,15 @@ private theorem originalPointCartierComposite_degree (k : J) (n : ℕ)
   rw [hd, originalPointKappaColumn_degree]
 
 /-- The SAME point factors through the actual arithmetic Cartier support. -/
-private def originalPointOnCartier (k : J) : Spec (CommRingCat.of ℂ) ⟶ E.D :=
+private def originalPointOnCartier (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    Spec (CommRingCat.of ℂ) ⟶ E.D :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   primeHorizontalComplexPoint K (primeHorizontalGenericField C₀ E) k ≫
     (primeHorizontalOriginalComplexAffineIso C₀ E σ).inv ≫
       pullback.snd (complexEmbeddingMap K σ)
@@ -1194,7 +1708,13 @@ private def originalPointOnCartier (k : J) : Spec (CommRingCat.of ℂ) ⟶ E.D :
           pullback.snd (genericBaseMap K) (E.ι ≫ C.f)
 
 private theorem originalPointOnCartier_comp (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointOnCartier C E σ k ≫ E.ι = originalPointArithmetic C E σ k := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointOnCartier, originalPointArithmetic, originalPoint,
     primeHorizontalOriginalPoint, Category.assoc,
     primeHorizontalOriginalComplexInclusion_arithmetic]
@@ -1204,7 +1724,13 @@ level. It uses the ideal kernel condition, not a vanishing hypothesis. -/
 private theorem originalPointScalar_ideal_zero (k : J)
     (v : Γ(immersionIdealSheaf E.ι,
       C.embedding ⁻¹ᵁ standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointScalar C E σ k ((immersionIdealInclusion E.ι).app _ v) = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let U := C.embedding ⁻¹ᵁ standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)
   have hv : E.ι.app U ((immersionIdealInclusion E.ι).app U v) = 0 := by
     exact congrArg (fun f => f.app U v) (immersionIdealInclusion_comp E.ι)
@@ -1221,8 +1747,15 @@ private theorem originalPointScalar_ideal_zero (k : J)
   rw [hv, map_zero, map_zero]
 
 private def originalPointTwistFrame (k : J) (r d : ℕ) (a : Fin r) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Γ(twistSum (𝓞 K) C.dimension (fun _ : Fin r => -(d : ℤ)),
       standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (twistSumι (𝓞 K) C.dimension (fun _ : Fin r => -(d : ℤ)) a).app _
     (chartFrame (-(d : ℤ)) (originalPointChart C E σ k))
 
@@ -1230,8 +1763,15 @@ private def originalPointTwistCoefficient (k : J) {r s d e : ℕ}
     (u : twistSum (𝓞 K) C.dimension (fun _ : Fin r => -(d : ℤ)) ⟶
       twistSum (𝓞 K) C.dimension (fun _ : Fin s => -(e : ℤ)))
     (b : Fin s) (a : Fin r) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Γ(space (𝓞 K) C.dimension,
       standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   twistCoord (-(e : ℤ)) (originalPointChart C E σ k) le_rfl
     ((twistSumπ (𝓞 K) C.dimension (fun _ : Fin s => -(e : ℤ)) b).app _
       (u.app _ (originalPointTwistFrame C E σ k r d a)))
@@ -1239,9 +1779,15 @@ private def originalPointTwistCoefficient (k : J) {r s d e : ℕ}
 private theorem originalPointTwist_frame (k : J) {r s d e : ℕ}
     (u : twistSum (𝓞 K) C.dimension (fun _ : Fin r => -(d : ℤ)) ⟶
       twistSum (𝓞 K) C.dimension (fun _ : Fin s => -(e : ℤ))) (a : Fin r) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     u.app _ (originalPointTwistFrame C E σ k r d a) =
       ∑ b, originalPointTwistCoefficient C E σ k u b a •
         originalPointTwistFrame C E σ k s e b := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [twistSum_app_decomp (fun _ : Fin s => -(e : ℤ))]
   apply Finset.sum_congr rfl
   intro b hb
@@ -1261,11 +1807,17 @@ private theorem originalPointTwistPolynomial_evaluation (k : J) {r s d e : ℕ}
     (u : twistSum (𝓞 K) C.dimension (fun _ : Fin r => -(d : ℤ)) ⟶
       twistSum (𝓞 K) C.dimension (fun _ : Fin s => -(e : ℤ)))
     (b : Fin s) (a : Fin r) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     MvPolynomial.eval (originalPointHomogeneousCoordinates C E σ k)
       (originalPointTwistPolynomial C σ u b a) =
       originalPointScalar C E σ k
         ((C.embedding.app (standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)))
           (originalPointTwistCoefficient C E σ k u b a)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let i := originalPointChart C E σ k
   let p : MvPolynomial (Fin (C.dimension+1)) (𝓞 K) :=
     Finsupp.comapDomain (ArithCoh.PNCoh.expHom C.dimension)
@@ -1336,8 +1888,14 @@ private theorem originalPointTwistPolynomial_evaluation (k : J) {r s d e : ℕ}
 actual point kills it. This is the missing degree-zero relation for κr. -/
 private theorem originalPointCartierComposite_evaluation_zero (k : J)
     (a : Fin (originalCommonRank C E 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (∑ b, MvPolynomial.eval (originalPointHomogeneousCoordinates C E σ k)
         (originalCommonRightPolynomial C E σ 0 b a) * originalPointAlpha C E σ k b) = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have haug := congrArg
     (fun f => f.app (standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k))
       (originalPointTwistFrame C E σ k (originalCommonRank C E 0)
@@ -1374,33 +1932,59 @@ local macro "pointHomogeneousAugmentationPreimage%" : term =>
 
 private theorem originalPointZeroProjection (d : ℤ) (n : ℕ)
     (x : EquationTerm (MvPolynomial (Fin (C.dimension+1)) ℂ) n 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationZeroEquiv (MvPolynomial (Fin (C.dimension+1)) ℂ) n
       (pointTermProjection% C.dimension d n 0 x) =
     pointProjection% d (equationZeroEquiv (MvPolynomial (Fin (C.dimension+1)) ℂ) n x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   induction n with
   | zero => rfl
   | succ n ih => exact ih x
 
 private def originalPointCartierPolynomial (k : J)
-    (a : Fin (originalCommonRank C E 0)) : MvPolynomial (Fin (C.dimension+1)) ℂ :=
+    (a : Fin (originalCommonRank C E 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    MvPolynomial (Fin (C.dimension+1)) ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   equationZeroEquiv (MvPolynomial (Fin (C.dimension+1)) ℂ) C.dimension
     (originalPointCartierComposite C E σ k 0 a)
 
 private theorem originalPointCartierPolynomial_formula (k : J)
     (a : Fin (originalCommonRank C E 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointCartierPolynomial C E σ k a =
       ∑ b, originalCommonRightPolynomial C E σ 0 b a *
         (MvPolynomial.C (originalPointAlpha C E σ k b) *
           MvPolynomial.X (originalPointChart C E σ k) ^ originalDegree C 0) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointCartierPolynomial, originalPointCartierComposite,
     originalPointKappaColumn_zero, originalPointKappaZero,
     map_sum, map_smul, LinearEquiv.apply_symm_apply, smul_eq_mul]
 
 private theorem originalPointCartierPolynomial_projected (k : J)
     (a : Fin (originalCommonRank C E 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointProjection% (originalCommonDegree C E 0 : ℤ)
       (originalPointCartierPolynomial C E σ k a) =
       originalPointCartierPolynomial C E σ k a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := congrArg (equationZeroEquiv (MvPolynomial (Fin (C.dimension+1)) ℂ) C.dimension)
     (originalPointCartierComposite_degree C E σ k 0 a)
   simpa only [Nat.cast_zero, sub_zero, originalPointZeroProjection,
@@ -1408,8 +1992,14 @@ private theorem originalPointCartierPolynomial_projected (k : J)
 
 private theorem originalPointCartierPolynomial_eval (k : J)
     (a : Fin (originalCommonRank C E 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     MvPolynomial.eval (originalPointHomogeneousCoordinates C E σ k)
       (originalPointCartierPolynomial C E σ k a) = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalPointCartierPolynomial_formula]
   simpa only [map_sum, map_mul, MvPolynomial.eval_C, map_pow, MvPolynomial.eval_X,
     originalPointHomogeneousCoordinates, Fin.insertNth_apply_same, one_pow, mul_one]
@@ -1417,8 +2007,14 @@ private theorem originalPointCartierPolynomial_eval (k : J)
 
 private theorem originalPointCartierPolynomial_mem (k : J)
     (a : Fin (originalCommonRank C E 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointCartierPolynomial C E σ k a ∈
       Ideal.span (Set.range (originalPointEquations C E σ k)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let I := Ideal.span (Set.range (originalPointEquations C E σ k))
   let q := Ideal.Quotient.mk I
   let i := originalPointChart C E σ k
@@ -1459,13 +2055,27 @@ private theorem originalPointCartierPolynomial_mem (k : J)
 /-- Literal homogeneous point augmentation of κr is zero. -/
 private theorem originalPointCartierComposite_augmentation (k : J)
     (a : Fin (originalCommonRank C E 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationAugmentation (originalPointEquations C E σ k)
       (originalPointCartierComposite C E σ k 0 a) = 0 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   Ideal.Quotient.eq_zero_iff_mem.mpr (originalPointCartierPolynomial_mem C E σ k a)
 
 private def originalPointCartierHZero (k : J)
     (a : Fin (originalCommonRank C E 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     EquationTerm (MvPolynomial (Fin (C.dimension+1)) ℂ) C.dimension 1 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   Classical.choose (pointHomogeneousAugmentationPreimage% C.dimension
     (originalPointEquations C E σ k) (originalPointEquations_projected C E σ k)
     ((originalCommonDegree C E 0 : ℤ)-1)
@@ -1475,10 +2085,17 @@ private def originalPointCartierHZero (k : J)
 
 private theorem originalPointCartierHZero_spec (k : J)
     (a : Fin (originalCommonRank C E 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationDifferential (originalPointEquations C E σ k) 0
       (originalPointCartierHZero C E σ k a) = originalPointCartierComposite C E σ k 0 a ∧
     pointTermProjection% C.dimension ((originalCommonDegree C E 0 : ℤ)-1)
       C.dimension 1 (originalPointCartierHZero C E σ k a) = originalPointCartierHZero C E σ k a :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   Classical.choose_spec (pointHomogeneousAugmentationPreimage% C.dimension
     (originalPointEquations C E σ k) (originalPointEquations_projected C E σ k)
     ((originalCommonDegree C E 0 : ℤ)-1)
@@ -1502,14 +2119,24 @@ private structure OriginalPointCartierNullStage (k : J) (n : ℕ) where
 private def originalPointCartierNextCycle (k : J) (n : ℕ)
     (T : OriginalPointCartierNullStage C E σ k n)
     (a : Fin (originalCommonRank C E (n+2))) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalPointCartierComposite C E σ k (n+2) a -
     ∑ b, originalCommonPolynomialMatrix C E σ (n+1) b a • T.current b
 
 private theorem originalPointCartierNextCycle_closed (k : J) (n : ℕ)
     (T : OriginalPointCartierNullStage C E σ k n)
     (a : Fin (originalCommonRank C E (n+2))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationDifferential (originalPointEquations C E σ k) (n+1)
       (originalPointCartierNextCycle C E σ k n T a) = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointCartierNextCycle, map_sub, map_sum, map_smul,
     originalPointCartierComposite_chain, T.square, smul_sub, Finset.sum_sub_distrib,
     Finset.smul_sum, smul_smul]
@@ -1531,9 +2158,15 @@ private theorem originalPointCartierNextCycle_closed (k : J) (n : ℕ)
 private theorem originalPointCartierNextCycle_degree (k : J) (n : ℕ)
     (T : OriginalPointCartierNullStage C E σ k n)
     (a : Fin (originalCommonRank C E (n+2))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointTermProjection% C.dimension (((originalCommonDegree C E (n+2) : ℤ)-(n+3))+1)
       C.dimension (n+2) (originalPointCartierNextCycle C E σ k n T a) =
       originalPointCartierNextCycle C E σ k n T a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   unfold originalPointCartierNextCycle
   simp only [sub_eq_add_neg, pointProjectionAdd%, pointProjectionSub%]
   congr 1
@@ -1552,7 +2185,13 @@ private theorem originalPointCartierNextCycle_degree (k : J) (n : ℕ)
 
 private def originalPointCartierNullNext (k : J) (n : ℕ)
     (T : OriginalPointCartierNullStage C E σ k n) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     OriginalPointCartierNullStage C E σ k (n+1) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let lift (a : Fin (originalCommonRank C E (n+2))) :=
     pointHomogeneousPreimage% C.dimension (originalPointEquations C E σ k)
       (originalPointEquations_regular C E σ k) (originalPointEquations_projected C E σ k)
@@ -1567,7 +2206,13 @@ private def originalPointCartierNullNext (k : J) (n : ℕ)
           square := fun a => (Classical.choose_spec (lift a)).1 }
 
 private def originalPointCartierNullZero (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     OriginalPointCartierNullStage C E σ k 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let z (a : Fin (originalCommonRank C E 1)) :=
     originalPointCartierComposite C E σ k 1 a -
       ∑ b, originalCommonPolynomialMatrix C E σ 0 b a • originalPointCartierHZero C E σ k b
@@ -1614,64 +2259,148 @@ private def originalPointCartierH (k : J) : (n : ℕ) → Fin (originalCommonRan
 
 private theorem originalPointCartierH_zero (k : J)
     (a : Fin (originalCommonRank C E 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationDifferential (originalPointEquations C E σ k) 0
       (originalPointCartierH C E σ k 0 a) = originalPointCartierComposite C E σ k 0 a :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPointCartierHZero_spec C E σ k a).1
 
 private theorem originalPointCartierH_succ (k : J) (n : ℕ)
     (a : Fin (originalCommonRank C E (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationDifferential (originalPointEquations C E σ k) (n+1)
       (originalPointCartierH C E σ k (n+1) a) =
     originalPointCartierComposite C E σ k (n+1) a -
       ∑ b, originalCommonPolynomialMatrix C E σ n b a • originalPointCartierH C E σ k n b := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   cases n with
   | zero => exact (originalPointCartierNullStages C E σ k 0).square a
   | succ n => exact (originalPointCartierNullStages C E σ k (n+1)).square a
 
 private theorem originalPointCartierH_degree (k : J) (n : ℕ)
     (a : Fin (originalCommonRank C E n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointTermProjection% C.dimension ((originalCommonDegree C E n : ℤ)-(n+1))
       C.dimension (n+1) (originalPointCartierH C E σ k n a) =
       originalPointCartierH C E σ k n a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   cases n with
   | zero => exact (originalPointCartierHZero_spec C E σ k a).2
   | succ n => exact (originalPointCartierNullStages C E σ k n).current_degree a
 
-private abbrev originalPointCoefficientRing := MvPolynomial (Fin (C.dimension+1)) ℂ
-private abbrev originalPointPCoefficients (n : ℕ) := Fin (originalRank C n) → originalPointCoefficientRing C
-private abbrev originalPointQCoefficients (n : ℕ) := Fin (originalCommonRank C E n) → originalPointCoefficientRing C
+private abbrev originalPointCoefficientRing :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  MvPolynomial (Fin (C.dimension+1)) ℂ
+private abbrev originalPointPCoefficients (n : ℕ) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  Fin (originalRank C n) → originalPointCoefficientRing C
+private abbrev originalPointQCoefficients (n : ℕ) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  Fin (originalCommonRank C E n) → originalPointCoefficientRing C
 
 private def originalPointPBoundary (n : ℕ) (p : originalPointPCoefficients C (n+1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointPCoefficients C n :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   fun b => ∑ a, originalPointPolynomialMatrix C σ n b a * p a
 private def originalPointQBoundary (n : ℕ) (q : originalPointQCoefficients C E (n+1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointQCoefficients C E n :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   fun b => ∑ a, originalCommonPolynomialMatrix C E σ n b a * q a
 private def originalPointRightCoefficients (n : ℕ) (q : originalPointQCoefficients C E n) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointPCoefficients C n :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   fun b => ∑ a, originalCommonRightPolynomial C E σ n b a * q a
 
 private def originalPointKappaApply (k : J) (n : ℕ) (p : originalPointPCoefficients C n) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     EquationTerm (originalPointCoefficientRing C) C.dimension n :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ∑ a, p a • originalPointKappaColumn C E σ k n a
 private def originalPointHApply (k : J) (n : ℕ) (q : originalPointQCoefficients C E n) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     EquationTerm (originalPointCoefficientRing C) C.dimension (n+1) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ∑ a, q a • originalPointCartierH C E σ k n a
 
 private theorem originalPointKappaApply_add (k : J) (n : ℕ)
     (p p' : originalPointPCoefficients C n) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointKappaApply C E σ k n (p+p') =
       originalPointKappaApply C E σ k n p + originalPointKappaApply C E σ k n p' := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointKappaApply, Pi.add_apply, add_smul, Finset.sum_add_distrib]
 private theorem originalPointHApply_neg (k : J) (n : ℕ) (q : originalPointQCoefficients C E n) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointHApply C E σ k n (-q) = -originalPointHApply C E σ k n q := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointHApply, Pi.neg_apply, neg_smul, Finset.sum_neg_distrib]
 
 private theorem originalPointKappaApply_boundary (k : J) (n : ℕ)
     (p : originalPointPCoefficients C (n+1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationDifferential (originalPointEquations C E σ k) n
       (originalPointKappaApply C E σ k (n+1) p) =
       originalPointKappaApply C E σ k n (originalPointPBoundary C σ n p) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointKappaApply, originalPointPBoundary, map_sum, map_smul,
     originalPointKappaColumn_chain, Finset.smul_sum, Finset.sum_smul, smul_smul]
   rw [Finset.sum_comm]
@@ -1683,9 +2412,15 @@ private theorem originalPointKappaApply_boundary (k : J) (n : ℕ)
 
 private theorem originalPointHApply_zero_boundary (k : J)
     (q : originalPointQCoefficients C E 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationDifferential (originalPointEquations C E σ k) 0
       (originalPointHApply C E σ k 0 q) =
       originalPointKappaApply C E σ k 0 (originalPointRightCoefficients C E σ 0 q) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointHApply, originalPointKappaApply, originalPointRightCoefficients,
     map_sum, map_smul, originalPointCartierH_zero, originalPointCartierComposite,
     Finset.smul_sum, Finset.sum_smul, smul_smul]
@@ -1698,10 +2433,16 @@ private theorem originalPointHApply_zero_boundary (k : J)
 
 private theorem originalPointHApply_succ_boundary (k : J) (n : ℕ)
     (q : originalPointQCoefficients C E (n+1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationDifferential (originalPointEquations C E σ k) (n+1)
       (originalPointHApply C E σ k (n+1) q) =
       originalPointKappaApply C E σ k (n+1) (originalPointRightCoefficients C E σ (n+1) q) -
         originalPointHApply C E σ k n (originalPointQBoundary C E σ n q) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointHApply, originalPointKappaApply, originalPointRightCoefficients,
     originalPointQBoundary, map_sum, map_smul, originalPointCartierH_succ,
     originalPointCartierComposite, smul_sub, Finset.sum_sub_distrib,
@@ -1714,35 +2455,72 @@ boundary. This is the cochain mapping-cone convention after reversing the
 nonpositive resolution columns. No trace-dependent sign is inserted. -/
 private def originalPointConeBoundaryZero
     (x : originalPointPCoefficients C 1 × originalPointQCoefficients C E 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointPCoefficients C 0 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalPointPBoundary C σ 0 x.1 + originalPointRightCoefficients C E σ 0 x.2
 private def originalPointConeBoundarySucc (n : ℕ)
     (x : originalPointPCoefficients C (n+2) × originalPointQCoefficients C E (n+1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointPCoefficients C (n+1) × originalPointQCoefficients C E n :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPointPBoundary C σ (n+1) x.1 + originalPointRightCoefficients C E σ (n+1) x.2,
     -originalPointQBoundary C E σ n x.2)
 
 private def originalPointConeKappaZero (k : J) (p : originalPointPCoefficients C 0) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalPointKappaApply C E σ k 0 p
 private def originalPointConeKappaSucc (k : J) (n : ℕ)
     (x : originalPointPCoefficients C (n+1) × originalPointQCoefficients C E n) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     EquationTerm (originalPointCoefficientRing C) C.dimension (n+1) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalPointKappaApply C E σ k (n+1) x.1 + originalPointHApply C E σ k n x.2
 
 private theorem originalPointConeKappa_chain_zero (k : J)
     (x : originalPointPCoefficients C 1 × originalPointQCoefficients C E 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationDifferential (originalPointEquations C E σ k) 0
       (originalPointConeKappaSucc C E σ k 0 x) =
       originalPointConeKappaZero C E σ k (originalPointConeBoundaryZero C E σ x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointConeKappaSucc, originalPointConeKappaZero,
     originalPointConeBoundaryZero, map_add, originalPointKappaApply_boundary,
     originalPointHApply_zero_boundary, originalPointKappaApply_add]
 
 private theorem originalPointConeKappa_chain_succ (k : J) (n : ℕ)
     (x : originalPointPCoefficients C (n+2) × originalPointQCoefficients C E (n+1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationDifferential (originalPointEquations C E σ k) (n+1)
       (originalPointConeKappaSucc C E σ k (n+1) x) =
       originalPointConeKappaSucc C E σ k n (originalPointConeBoundarySucc C E σ n x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointConeKappaSucc, originalPointConeBoundarySucc, map_add,
     originalPointKappaApply_boundary, originalPointHApply_succ_boundary,
     originalPointKappaApply_add, originalPointHApply_neg]
@@ -1784,14 +2562,32 @@ local macro "pointProjectionC%" : term =>
 
 local instance originalPointIndex_fintype (n q : ℕ) : Fintype (pointIndex% n q) :=
   pointIndexFintype% n q
-private abbrev originalPointEquationRank (n : ℕ) := Fintype.card (pointIndex% C.dimension n)
+private abbrev originalPointEquationRank (n : ℕ) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  Fintype.card (pointIndex% C.dimension n)
 private def originalPointEquationIndex (n : ℕ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Fin (originalPointEquationRank C n) ≃ pointIndex% C.dimension n :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (Fintype.equivFin (pointIndex% C.dimension n)).symm
 
-private theorem originalPointBasis_degree : ∀ n q (a : pointIndex% n q),
+private theorem originalPointBasis_degree :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ∀ n q (a : pointIndex% n q),
     pointTermProjection% C.dimension 0 n q (pointBasis% C.dimension n q a) =
       pointBasis% C.dimension n q a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro n
   induction n with
   | zero =>
@@ -1810,13 +2606,23 @@ private theorem originalPointBasis_degree : ∀ n q (a : pointIndex% n q),
 
 private def originalPointEquationMatrix (k : J) (n : ℕ)
     (b : Fin (originalPointEquationRank C n)) (a : Fin (originalPointEquationRank C (n+1))) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   pointDifferentialMatrix% C.dimension (originalPointEquations C E σ k) n
     (originalPointEquationIndex C n b) (originalPointEquationIndex C (n+1) a)
 
 private theorem originalPointEquationMatrix_projected (k : J) (n : ℕ)
     (b : Fin (originalPointEquationRank C n)) (a : Fin (originalPointEquationRank C (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointProjection% 1 (originalPointEquationMatrix C E σ k n b a) =
       originalPointEquationMatrix C E σ k n b a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   unfold originalPointEquationMatrix
   rw [← pointCoordinatesProjection%]
   change pointCoordinates% C.dimension C.dimension n
@@ -1829,8 +2635,14 @@ private theorem originalPointEquationMatrix_projected (k : J) (n : ℕ)
 
 private theorem originalPointEquationMatrix_squared (k : J) (n : ℕ)
     (b : Fin (originalPointEquationRank C n)) (a : Fin (originalPointEquationRank C (n+2))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (∑ t, originalPointEquationMatrix C E σ k n b t *
       originalPointEquationMatrix C E σ k (n+1) t a) = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := congrArg (fun z => pointCoordinates% C.dimension C.dimension n z
       (originalPointEquationIndex C n b))
     (equationDifferential_squared (originalPointEquations C E σ k) n
@@ -1842,7 +2654,13 @@ private theorem originalPointPolynomialEmbedding_support (d : ℤ)
     (p : originalPointCoefficientRing C) (hp : pointProjection% d p = p)
     (α : Fin (C.dimension+1) → ℤ)
     (hα : α ∈ (originalPointPolynomialEmbedding C p).support) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (∀ v, 0 ≤ α v) ∧ ∑ v, α v = d := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   obtain ⟨m,hm,rfl⟩ := Finset.mem_image.mp (Finsupp.mapDomain_support hα)
   refine ⟨fun v => by exact_mod_cast Nat.zero_le (m v), ?_⟩
   have hd := congrArg (MvPolynomial.coeff m) hp
@@ -1884,22 +2702,38 @@ private def originalPointEquationPolyData (k : J) : PolyData ℂ C.dimension whe
 
 private def originalPointKappaFiniteMatrix (k : J) (n : ℕ)
     (b : Fin (originalPointEquationRank C n)) (a : Fin (originalRank C n)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   pointCoordinates% C.dimension C.dimension n (originalPointKappaColumn C E σ k n a)
     (originalPointEquationIndex C n b)
 
 private theorem originalPointKappaFiniteMatrix_projected (k : J) (n : ℕ)
     (b : Fin (originalPointEquationRank C n)) (a : Fin (originalRank C n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointProjection% ((originalDegree C n : ℤ)-n)
       (originalPointKappaFiniteMatrix C E σ k n b a) =
       originalPointKappaFiniteMatrix C E σ k n b a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   unfold originalPointKappaFiniteMatrix
   rw [← pointCoordinatesProjection%, originalPointKappaColumn_degree]
 
 private theorem originalPointKappaFiniteMatrix_chain (k : J) (n : ℕ)
     (b : Fin (originalPointEquationRank C n)) (a : Fin (originalRank C (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (∑ t, originalPointKappaFiniteMatrix C E σ k n b t * originalPointPolynomialMatrix C σ n t a) =
       ∑ t, originalPointEquationMatrix C E σ k n b t *
         originalPointKappaFiniteMatrix C E σ k (n+1) t a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := congrArg (fun z => pointCoordinates% C.dimension C.dimension n z
       (originalPointEquationIndex C n b))
     (originalPointKappaColumn_chain C E σ k n a)
@@ -1948,8 +2782,16 @@ private def originalPointKappaPolyHom (k : J) :
 
 /-- Actual total maps, with the original Laurent totalization signs. -/
 private abbrev originalPointKappaPrimalTotal (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPointKappaPolyHom C E σ k).primalTotalMap
 private abbrev originalPointKappaDualTotal (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPointKappaPolyHom C E σ k).dualTotalMap
 
 
@@ -1973,9 +2815,16 @@ private def originalPointRecursiveBasis (B : Type) [CommRing B] :
   | n+1, q+1, Sum.inl a => (originalPointRecursiveBasis B n (q+1) a, 0)
   | n+1, q+1, Sum.inr a => (0, originalPointRecursiveBasis B n q a)
 
-private theorem originalPointRecursiveBasis_polynomial : ∀ n q (a : pointIndex% n q),
+private theorem originalPointRecursiveBasis_polynomial :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ∀ n q (a : pointIndex% n q),
     originalPointRecursiveBasis (originalPointCoefficientRing C) n q a =
       pointBasis% C.dimension n q a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro n
   induction n with
   | zero => intro q a; cases q <;> first | rfl | exact PEmpty.elim a
@@ -2010,10 +2859,16 @@ private theorem originalPointRecursiveBasis_zero (B : Type) [CommRing B] :
 /-- Exterior image of each actual recursive basis vector. This is the
 existing adapter, not a new equivalence of equation complexes. -/
 private theorem originalPointRecursiveBasis_exterior (B : Type) [CommRing B] :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ∀ n q (a : pointIndex% n q),
       equationExteriorEquiv B n q (originalPointRecursiveBasis B n q a) =
         exteriorPower.ιMulti B q (fun r => Pi.basisFun B (Fin n)
           (originalPointBasisColumns n q a r)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro n
   induction n with
   | zero =>
@@ -2054,8 +2909,14 @@ private theorem originalPointRecursiveBasis_exterior (B : Type) [CommRing B] :
 private theorem originalPointColumn_basis {B : Type} [CommRing B]
     (i : Fin (C.dimension+1)) (a : Fin C.dimension → B)
     (s : Fin (C.dimension+1)) (r : Fin C.dimension) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointColumn i a s (Pi.basisFun B (Fin C.dimension) r) =
       (if s = i.succAbove r then 1 else 0) - (if s = i then a r else 0) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp [pointColumn, Pi.basisFun_apply, Pi.single_apply, eq_comm]
 
 /-- This finite determinant is only the value of the inherited exterior
@@ -2065,6 +2926,9 @@ private theorem originalPointExterior_basis {B : Type} [CommRing B]
     (i : Fin (C.dimension+1)) (a : Fin C.dimension → B) (n : ℕ)
     (I : Finset (Fin (C.dimension+1))) (hI : (Finset.univ \ I).card = n)
     (b : pointIndex% C.dimension n) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointExteriorCoefficient i a n I hI (originalPointRecursiveBasis B C.dimension n b) =
       (-1 : B)^((∑ r ∈ Finset.univ \ I, r.val)+n) *
         (Matrix.of fun r t =>
@@ -2072,6 +2936,9 @@ private theorem originalPointExterior_basis {B : Type} [CommRing B]
               i.succAbove (originalPointBasisColumns C.dimension n b r) then 1 else 0) -
           (if (Finset.univ \ I).orderEmbOfFin hI t = i
               then a (originalPointBasisColumns C.dimension n b r) else 0)).det := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [pointExteriorCoefficient, LinearMap.smul_apply, LinearMap.comp_apply,
     originalPointRecursiveBasis_exterior, exteriorPower.pairingDual_ιMulti_ιMulti,
     originalPointColumn_basis, smul_eq_mul]
@@ -2080,10 +2947,16 @@ private theorem originalPointExterior_basis_map {B B' : Type} [CommRing B] [Comm
     (φ : B →+* B') (i : Fin (C.dimension+1)) (a : Fin C.dimension → B) (n : ℕ)
     (I : Finset (Fin (C.dimension+1))) (hI : (Finset.univ \ I).card = n)
     (b : pointIndex% C.dimension n) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     φ (pointExteriorCoefficient i a n I hI
         (originalPointRecursiveBasis B C.dimension n b)) =
       pointExteriorCoefficient i (φ ∘ a) n I hI
         (originalPointRecursiveBasis B' C.dimension n b) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalPointExterior_basis, originalPointExterior_basis,
     map_mul, map_pow, map_neg, map_one, RingHom.map_det]
   congr 2
@@ -2101,8 +2974,15 @@ private def originalPointTermMap {B B' : Type} [CommRing B] [CommRing B']
   | n+1, q+1 => (originalPointTermMap φ n (q+1)).prodMap (originalPointTermMap φ n q)
 
 private theorem originalPointTermMap_smul {B B' : Type} [CommRing B] [CommRing B']
-    (φ : B →+* B') : ∀ n q (r : B) (x : EquationTerm B n q),
+    (φ : B →+* B') :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ∀ n q (r : B) (x : EquationTerm B n q),
       originalPointTermMap φ n q (r • x) = φ r • originalPointTermMap φ n q x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro n
   induction n with
   | zero => intro q r x; cases q <;> first | exact φ.map_mul r x | exact Subsingleton.elim _ _
@@ -2114,16 +2994,29 @@ private theorem originalPointTermMap_smul {B B' : Type} [CommRing B] [CommRing B
 
 private theorem originalPointTermMap_zero_equiv {B B' : Type} [CommRing B] [CommRing B']
     (φ : B →+* B') (n : ℕ) (x : EquationTerm B n 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationZeroEquiv B' n (originalPointTermMap φ n 0 x) =
       φ (equationZeroEquiv B n x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   induction n with
   | zero => rfl
   | succ n ih => exact ih x
 
 private theorem originalPointTermMap_basis {B B' : Type} [CommRing B] [CommRing B']
-    (φ : B →+* B') : ∀ n q (b : pointIndex% n q),
+    (φ : B →+* B') :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ∀ n q (b : pointIndex% n q),
       originalPointTermMap φ n q (originalPointRecursiveBasis B n q b) =
         originalPointRecursiveBasis B' n q b := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro n
   induction n with
   | zero => intro q b; cases q <;> first | exact φ.map_one | exact PEmpty.elim b
@@ -2134,9 +3027,16 @@ private theorem originalPointTermMap_basis {B B' : Type} [CommRing B] [CommRing 
     | succ q => cases b <;> simp [originalPointRecursiveBasis, originalPointTermMap, ih]
 
 private theorem originalPointTermMap_differential {B B' : Type} [CommRing B] [CommRing B']
-    (φ : B →+* B') : ∀ n (F : Fin n → B) q (x : EquationTerm B n (q+1)),
+    (φ : B →+* B') :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ∀ n (F : Fin n → B) q (x : EquationTerm B n (q+1)),
       originalPointTermMap φ n q (equationDifferential F q x) =
         equationDifferential (φ ∘ F) q (originalPointTermMap φ n (q+1) x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro n
   induction n with
   | zero => intro F q x; simp
@@ -2161,6 +3061,9 @@ local notation "LA" => AddMonoidAlgebra ℂ (Fin (C.dimension+1) → ℤ)
 embedding is the differential on exactly the corresponding Laurent basis. -/
 private theorem originalPointLaurent_differential_basis (k : J) (n : ℕ)
     (a : Fin (originalPointEquationRank C (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationDifferential
       ((originalPointPolynomialEmbedding C) ∘ originalPointEquations C E σ k) n
       (originalPointRecursiveBasis LA C.dimension (n+1)
@@ -2168,6 +3071,9 @@ private theorem originalPointLaurent_differential_basis (k : J) (n : ℕ)
       ∑ b : Fin (originalPointEquationRank C n),
         originalPointPolynomialEmbedding C (originalPointEquationMatrix C E σ k n b a) •
           originalPointRecursiveBasis LA C.dimension n (originalPointEquationIndex C n b) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [← originalPointTermMap_basis (originalPointPolynomialEmbedding C),
     ← originalPointTermMap_differential, originalPointRecursiveBasis_polynomial]
   have h := congrArg (originalPointTermMap (originalPointPolynomialEmbedding C) C.dimension n)
@@ -2181,7 +3087,15 @@ private theorem originalPointLaurent_differential_basis (k : J) (n : ℕ)
 
 /-- Literal actual degree-N total representative, in the retained point
 PolyData slots. Outside those slots its entries are exactly zero. -/
-private def originalPointLaurentAmb (k : J) : Amb ℂ C.dimension := fun j l =>
+private def originalPointLaurentAmb (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    Amb ℂ C.dimension :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  fun j l =>
   if h : 0 ≤ j ∧ l < originalPointEquationRank C j.toNat then
     fun I => pointLaurentComponent (originalPointChart C E σ k)
       (originalPointCoordinates C E σ k) j.toNat I
@@ -2190,9 +3104,15 @@ private def originalPointLaurentAmb (k : J) : Amb ℂ C.dimension := fun j l =>
   else 0
 
 private theorem originalPointLaurentAmb_mem (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointLaurentAmb C E σ k ∈
       (totG ℂ C.dimension (originalPointEquationPolyData C E σ k)
         (allSlots _) (allSlots_ok _)).X C.dimension := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro j l
   constructor
   · intro hl
@@ -2227,8 +3147,15 @@ private theorem originalPointLaurentAmb_mem (k : J) :
     exact dif_neg hnot
 
 private def originalPointLaurentTerm (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (totG ℂ C.dimension (originalPointEquationPolyData C E σ k)
       (allSlots _) (allSlots_ok _)).X C.dimension :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ⟨originalPointLaurentAmb C E σ k, originalPointLaurentAmb_mem C E σ k⟩
 
 /-- The exact Laurent coefficient readback on each fixed recursive basis.
@@ -2237,10 +3164,16 @@ on the ACTUAL polynomial differential, rather than a different local model. -/
 private theorem originalPointLaurentAmb_localized (k : J) (n : ℕ)
     (b : Fin (originalPointEquationRank C n)) (I : Finset (Fin (C.dimension+1)))
     (hI : (Finset.univ \ I).card = n) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     toLaurentAlg (originalPointLaurentAmb C E σ k n b I) =
       pointLocalizedEntry (originalPointChart C E σ k)
         (originalPointCoordinates C E σ k) n I hI
         (originalPointRecursiveBasis LA C.dimension n (originalPointEquationIndex C n b)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalPointLaurentAmb, dif_pos (by simp [b.isLt]),
     pointLaurentComponent_apply]
   unfold pointLocalizedEntry
@@ -2257,10 +3190,16 @@ local macro "pointEraseCard%" : term =>
     `ArithCoh.Faltings.RRIndexedPointLaurent.pointEraseComplement_card)
 
 private theorem originalPointEquations_laurent (k : J) (r : Fin C.dimension) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointPolynomialEmbedding C (originalPointEquations C E σ k r) =
       pointLaurentX% ((originalPointChart C E σ k).succAbove r) -
         algebraMap ℂ LA (originalPointCoordinates C E σ k r) *
           pointLaurentX% (originalPointChart C E σ k) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointEquations, map_sub, map_mul, originalPointPolynomialEmbedding,
     polyToL_C, pointLaurentX%]
   congr 1 <;> congr 1 <;>
@@ -2273,6 +3212,9 @@ point Koszul term of the retained numerator-cancellation identity. -/
 private theorem originalPointLaurent_horizontal (k : J) (n : ℕ)
     (a : Fin (originalPointEquationRank C (n+1)))
     (I : Finset (Fin (C.dimension+1))) (hI : (Finset.univ \ I).card = n) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (∑ b : Fin (originalPointEquationRank C n),
       originalPointPolynomialEmbedding C (originalPointEquationMatrix C E σ k n b a) *
         toLaurentAlg (originalPointLaurentAmb C E σ k n b I)) =
@@ -2284,6 +3226,9 @@ private theorem originalPointLaurent_horizontal (k : J) (n : ℕ)
               pointLaurentX% (originalPointChart C E σ k)) n
           (originalPointRecursiveBasis LA C.dimension (n+1)
             (originalPointEquationIndex C (n+1) a))) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hF : ((originalPointPolynomialEmbedding C) ∘ originalPointEquations C E σ k) =
       fun r => pointLaurentX% ((originalPointChart C E σ k).succAbove r) -
         algebraMap ℂ LA (originalPointCoordinates C E σ k r) *
@@ -2302,9 +3247,15 @@ indexed point equations, the SAME finite matrices, their coefficient map,
 and the existing totalization sign (horizontal sign +1 in degree N).
 No cycle or trace assertion is accepted as an input. -/
 private theorem originalPointLaurentTerm_closed (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (totG ℂ C.dimension (originalPointEquationPolyData C E σ k)
       (allSlots _) (allSlots_ok _)).D C.dimension
       (originalPointLaurentTerm C E σ k).val = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let Q := originalPointEquationPolyData C E σ k
   let T := totG ℂ C.dimension Q (allSlots Q) (allSlots_ok Q)
   let y := originalPointLaurentTerm C E σ k
@@ -2378,13 +3329,23 @@ private theorem originalPointLaurentTerm_closed (k : J) :
 /-- The literal point cycle pulled back by the ACTUAL κ. This is an element
 of the ORIGINAL Pσ total, not a point Ext class used at the curve codimension. -/
 private def originalPointCurveTotalRepresentative (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((originalPointKappaDualTotal C E σ k).f C.dimension)
     (originalPointLaurentTerm C E σ k)
 
 private theorem originalPointCurveTotalRepresentative_closed (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (totG ℂ C.dimension (originalPointPolyData C σ)
       (allSlots _) (allSlots_ok _)).D C.dimension
       (originalPointCurveTotalRepresentative C E σ k).val = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := (originalPointKappaPolyHom C E σ k).dual.columnMap_D
     (fun _ => 1) (((C.dimension : ℤ)-C.dimension).negOnePow)
       (originalPointLaurentTerm C E σ k).val
@@ -2395,7 +3356,14 @@ private theorem originalPointCurveTotalRepresentative_closed (k : J) :
 /-! THE SAME ORIGINAL CARTIER CONE, IN LAURENT TOTAL COORDINATES.
 The only homotopy used is the previously constructed homogeneous H with
 prescribed zero augmentation. The fixed degree-N sign is derived below. -/
-private def originalPointCommonPolyData : PolyData ℂ C.dimension := by
+private def originalPointCommonPolyData :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    PolyData ℂ C.dimension := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let Q := commonTwistPolyData (𝓞 K) C.dimension GI GX ιI C.dimension_pos
   let c := originalPointLaurentScalarMap C σ
   refine { rank := Q.rank, deg := Q.deg,
@@ -2413,7 +3381,13 @@ private def originalPointCommonPolyData : PolyData ℂ C.dimension := by
     simpa only [map_sum,map_mul,map_zero] using h
 
 private def originalPointCommonRightPolyHom :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     PolyDataHom (originalPointCommonPolyData C E σ) (originalPointPolyData C σ) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let r := commonTwistPolyRight (𝓞 K) C.dimension GI GX ιI C.dimension_pos
   let c := originalPointLaurentScalarMap C σ
   refine { mat := fun j b a => c (toLaurentAlg (r.mat j b a)), poly := ?_, comm := ?_ }
@@ -2430,23 +3404,39 @@ private def originalPointCommonRightPolyHom :
 
 private def originalPointHFiniteMatrix (k : J) (n : ℕ)
     (b : Fin (originalPointEquationRank C (n+1))) (a : Fin (originalCommonRank C E n)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   pointCoordinates% C.dimension C.dimension (n+1)
     (originalPointCartierH C E σ k n a) (originalPointEquationIndex C (n+1) b)
 
 private theorem originalPointHFiniteMatrix_projected (k : J) (n : ℕ)
     (b : Fin (originalPointEquationRank C (n+1))) (a : Fin (originalCommonRank C E n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointProjection% ((originalCommonDegree C E n : ℤ)-(n+1))
       (originalPointHFiniteMatrix C E σ k n b a) =
         originalPointHFiniteMatrix C E σ k n b a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   unfold originalPointHFiniteMatrix
   rw [← pointCoordinatesProjection%, originalPointCartierH_degree]
 
 private theorem originalPointHFiniteMatrix_zero (k : J)
     (b : Fin (originalPointEquationRank C 0)) (a : Fin (originalCommonRank C E 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (∑ t, originalPointEquationMatrix C E σ k 0 b t *
       originalPointHFiniteMatrix C E σ k 0 t a) =
       ∑ t, originalPointKappaFiniteMatrix C E σ k 0 b t *
         originalCommonRightPolynomial C E σ 0 t a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := congrArg (fun z => pointCoordinates% C.dimension C.dimension 0 z
     (originalPointEquationIndex C 0 b)) (originalPointCartierH_zero C E σ k a)
   rw [pointDifferentialMatrixApply%] at h
@@ -2458,12 +3448,18 @@ private theorem originalPointHFiniteMatrix_zero (k : J)
 private theorem originalPointHFiniteMatrix_succ (k : J) (n : ℕ)
     (b : Fin (originalPointEquationRank C (n+1)))
     (a : Fin (originalCommonRank C E (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (∑ t, originalPointEquationMatrix C E σ k (n+1) b t *
       originalPointHFiniteMatrix C E σ k (n+1) t a) =
       (∑ t, originalPointKappaFiniteMatrix C E σ k (n+1) b t *
         originalCommonRightPolynomial C E σ (n+1) t a) -
       ∑ t, originalPointHFiniteMatrix C E σ k n b t *
         originalCommonPolynomialMatrix C E σ n t a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := congrArg (fun z => pointCoordinates% C.dimension C.dimension (n+1) z
     (originalPointEquationIndex C (n+1) b)) (originalPointCartierH_succ C E σ k n a)
   rw [pointDifferentialMatrixApply%] at h
@@ -2475,7 +3471,15 @@ private theorem originalPointHFiniteMatrix_succ (k : J) (n : ℕ)
 /-- H-transpose on the actual point representative, one column to the left.
 Its coefficient degrees are e_n−n−1, exactly what the original common twist
 requires. There is no cone or residue normalization input. -/
-private def originalPointCartierTotalPrimitive (k : J) : Amb ℂ C.dimension := fun j a =>
+private def originalPointCartierTotalPrimitive (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    Amb ℂ C.dimension :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  fun j a =>
   if h : 0 ≤ j ∧ a < originalCommonRank C E j.toNat then
     ∑ b : Fin (originalPointEquationRank C (j.toNat+1)),
       mulCochain (originalPointPolynomialEmbedding C
@@ -2484,9 +3488,15 @@ private def originalPointCartierTotalPrimitive (k : J) : Amb ℂ C.dimension := 
   else 0
 
 private theorem originalPointCartierTotalPrimitive_mem (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointCartierTotalPrimitive C E σ k ∈
       (totG ℂ C.dimension (originalPointCommonPolyData C E σ)
         (allSlots _) (allSlots_ok _)).X ((C.dimension : ℤ)-1) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro j a
   constructor
   · intro ha
@@ -2520,11 +3530,17 @@ private theorem originalPointCartierTotalPrimitive_mem (k : J) :
 /-- The exact fixed-degree cone equation. The MINUS sign is forced by the
 original dual-total horizontal signs: +1 at N, −1 at N−1. -/
 private theorem originalPointCartierTotalPrimitive_boundary (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (totG ℂ C.dimension (originalPointCommonPolyData C E σ)
       (allSlots _) (allSlots_ok _)).D ((C.dimension : ℤ)-1)
       (originalPointCartierTotalPrimitive C E σ k) =
       -((originalPointCommonRightPolyHom C E σ).dual.columnMap
         (originalPointCurveTotalRepresentative C E σ k).val) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hy := originalPointLaurentTerm_closed C E σ k
   funext j a I
   by_cases ha : allSlots (originalPointCommonPolyData C E σ) (-j) a
@@ -2596,6 +3612,10 @@ private theorem originalPointCartierTotalPrimitive_boundary (k : J) :
 MappingCone's order is source[1] then target, so this pair records (κᵗy,Hᵗy).
 No mapping-cone isomorphism is used to alter its coefficient. -/
 private def originalPointCartierConeEntries (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPointCurveTotalRepresentative C E σ k,
     (⟨originalPointCartierTotalPrimitive C E σ k,
       originalPointCartierTotalPrimitive_mem C E σ k⟩ :
@@ -2603,21 +3623,38 @@ private def originalPointCartierConeEntries (k : J) :=
         (allSlots _) (allSlots_ok _)).X ((C.dimension : ℤ)-1)))
 
 private theorem originalPointCartierConeEntries_closed (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (totG ℂ C.dimension (originalPointCommonPolyData C E σ)
       (allSlots _) (allSlots_ok _)).D ((C.dimension : ℤ)-1)
       (originalPointCartierConeEntries C E σ k).2.val +
       (originalPointCommonRightPolyHom C E σ).dual.columnMap
         (originalPointCartierConeEntries C E σ k).1.val = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalPointCartierTotalPrimitive_boundary]
   exact neg_add_cancel _
 
 /-! The literal mapping-cone term and its computed triangle sign. -/
 private abbrev originalPointCartierDualTotalArrow :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPointCommonRightPolyHom C E σ).dualTotalMap
 
 private def originalPointCartierConeTerm (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (CochainComplex.mappingCone (originalPointCartierDualTotalArrow C E σ)).X
       ((C.dimension : ℤ)-1) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (CochainComplex.mappingCone.inl (originalPointCartierDualTotalArrow C E σ)).v
       C.dimension ((C.dimension : ℤ)-1) (by omega)
         (originalPointCurveTotalRepresentative C E σ k) +
@@ -2627,9 +3664,15 @@ private def originalPointCartierConeTerm (k : J) :
           originalPointCartierTotalPrimitive_mem C E σ k⟩
 
 private theorem originalPointCartierConeTerm_closed (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (CochainComplex.mappingCone (originalPointCartierDualTotalArrow C E σ)).d
         ((C.dimension : ℤ)-1) C.dimension
       (originalPointCartierConeTerm C E σ k) = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let r := originalPointCartierDualTotalArrow C E σ
   have hcurve :
       (totG ℂ C.dimension (originalPointPolyData C σ)
@@ -2662,11 +3705,17 @@ private theorem originalPointCartierConeTerm_closed (k : J) :
 
 /-- The left cone coordinate is literally the actual κ pullback. -/
 private theorem originalPointCartierConeTerm_fst (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (CochainComplex.mappingCone.fst
       (originalPointCartierDualTotalArrow C E σ)).1.v
         ((C.dimension : ℤ)-1) C.dimension (by omega)
           (originalPointCartierConeTerm C E σ k) =
       originalPointCurveTotalRepresentative C E σ k := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointCartierConeTerm,map_add]
   simp only [← ModuleCat.comp_apply,
     CochainComplex.mappingCone.inl_v_fst_v,
@@ -2675,12 +3724,18 @@ private theorem originalPointCartierConeTerm_fst (k : J) :
 
 /-- The right coordinate is Hᵗy, not an arbitrarily chosen local primitive. -/
 private theorem originalPointCartierConeTerm_snd (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (CochainComplex.mappingCone.snd
       (originalPointCartierDualTotalArrow C E σ)).v
         ((C.dimension : ℤ)-1) ((C.dimension : ℤ)-1) (by omega)
           (originalPointCartierConeTerm C E σ k) =
       ⟨originalPointCartierTotalPrimitive C E σ k,
         originalPointCartierTotalPrimitive_mem C E σ k⟩ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointCartierConeTerm,map_add]
   simp only [← ModuleCat.comp_apply,
     CochainComplex.mappingCone.inl_v_snd_v,
@@ -2690,6 +3745,9 @@ private theorem originalPointCartierConeTerm_snd (k : J) :
 /-- The actual cone triangle boundary has coefficient MINUS ONE.
 No sign is absorbed into the point vector or a selected quasi-isomorphism. -/
 private theorem originalPointCartierConeTerm_triangle (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ((totG ℂ C.dimension (originalPointPolyData C σ)
       (allSlots _) (allSlots_ok _)).complex.shiftFunctorObjXIso
         1 ((C.dimension : ℤ)-1) C.dimension (by omega)).hom
@@ -2697,6 +3755,9 @@ private theorem originalPointCartierConeTerm_triangle (k : J) :
         (originalPointCartierDualTotalArrow C E σ)).mor₃.f
           ((C.dimension : ℤ)-1) (originalPointCartierConeTerm C E σ k)) =
       -originalPointCurveTotalRepresentative C E σ k := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointCartierConeTerm,map_add]
   simp only [← ModuleCat.comp_apply,
     CochainComplex.mappingCone.inl_v_triangle_mor₃_f,
@@ -2708,29 +3769,63 @@ private theorem originalPointCartierConeTerm_triangle (k : J) :
 The source coefficients below are not an independently chosen complex S3B.
 They are the original arithmetic section matrices through originalToPolynomial.
 The homogeneous Xi powers disappear only under the literal Xi=1 chart map. -/
-private abbrev originalPointAffineRing := MvPolynomial (Fin C.dimension) ℂ
+private abbrev originalPointAffineRing :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  MvPolynomial (Fin C.dimension) ℂ
 
 private def originalPointAffineDehom (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointCoefficientRing C →+* originalPointAffineRing C :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   MvPolynomial.eval₂Hom MvPolynomial.C
     (Fin.insertNth (originalPointChart C E σ k) 1 MvPolynomial.X)
 
 private def originalPointAffineEquations (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Fin C.dimension → originalPointAffineRing C :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalPointAffineDehom C E σ k ∘ originalPointEquations C E σ k
 
 private theorem originalPointAffineEquations_apply (k : J) (r : Fin C.dimension) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineEquations C E σ k r =
       MvPolynomial.X r - MvPolynomial.C (originalPointCoordinates C E σ k r) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp [originalPointAffineEquations,originalPointAffineDehom,
     originalPointEquations,Fin.insertNth_apply_succAbove]
 
 /-- Prescribed original projection scalar, BEFORE point evaluation. -/
 private abbrev originalPointAffineScalar (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalToPolynomial C₀ σ (originalPointChart C E σ k)).hom
 
 private theorem originalPointAffineScalar_flat (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointAffineScalar C E σ k).Flat := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let i := originalPointChart C E σ k
   let A := originalChartRing C₀ i
   letI : Algebra (𝓞 K) A := (standardChartScalar (𝓞 K) C.dimension i).toAlgebra
@@ -2756,12 +3851,18 @@ private theorem originalPointAffineScalar_flat (k : J) :
 /-- Exact original all-column section resolution, extended along the actual
 ambient projection. No new complex S3B choices occur. -/
 private def originalPointAffineSourceResolution (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ProjectiveResolution
       ((ModuleCat.extendScalars (originalPointAffineScalar C E σ k)).obj
         (ModuleCat.of
           Γ(space (𝓞 K) C.dimension, standardOpen (𝓞 K) C.dimension
             (originalPointChart C E σ k))
           Γ(GX,standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)))) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let i := originalPointChart C E σ k
   let ρ := originalPointAffineScalar C E σ k
   let F := ModuleCat.extendScalars ρ
@@ -2778,11 +3879,18 @@ private def originalPointAffineSourceResolution (k : J) :
 /-- The original normalized chart basis, not a basis of the quotient or of
 cohomology. It is used only to spell out the already constructed κ columns. -/
 private def originalPointAffineSourceBasis (k : J) (n : ℕ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Module.Basis (Fin (originalRank C n))
       Γ(space (𝓞 K) C.dimension,standardOpen (𝓞 K) C.dimension
         (originalPointChart C E σ k))
       Γ(resolutionTerm (𝓞 K) C.dimension GX n,
         standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (Pi.basisFun _ _).map
     (twistSumSectionEquiv
       (fun _ : Fin (originalRank C n) => -(originalDegree C n : ℤ))
@@ -2791,8 +3899,14 @@ private def originalPointAffineSourceBasis (k : J) (n : ℕ) :
 
 private theorem originalPointAffineSourceBasis_apply (k : J) (n : ℕ)
     (a : Fin (originalRank C n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineSourceBasis C E σ k n a =
       originalResolutionFrame C E σ k n a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointAffineSourceBasis,Module.Basis.map_apply]
   apply (twistSumSectionEquiv
     (fun _ : Fin (originalRank C n) => -(originalDegree C n : ℤ))
@@ -2802,18 +3916,31 @@ private theorem originalPointAffineSourceBasis_apply (k : J) (n : ℕ)
 
 private def originalPointAffineKappaColumn (k : J) (n : ℕ)
     (a : Fin (originalRank C n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     EquationTerm (originalPointAffineRing C) C.dimension n :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalPointTermMap (originalPointAffineDehom C E σ k) C.dimension n
     (originalPointKappaColumn C E σ k n a)
 
 /-- Literal dehomogenization preserves every actual κ chain equation. -/
 private theorem originalPointAffineKappaColumn_chain (k : J) (n : ℕ)
     (a : Fin (originalRank C (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationDifferential (originalPointAffineEquations C E σ k) n
       (originalPointAffineKappaColumn C E σ k (n+1) a) =
       ∑ b, originalPointAffineDehom C E σ k
         (originalPointPolynomialMatrix C σ n b a) •
           originalPointAffineKappaColumn C E σ k n b := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := congrArg
     (originalPointTermMap (originalPointAffineDehom C E σ k) C.dimension n)
     (originalPointKappaColumn_chain C E σ k n a)
@@ -2824,9 +3951,15 @@ private theorem originalPointAffineKappaColumn_chain (k : J) (n : ℕ)
 normalization is inserted when passing from homogeneous to affine terms. -/
 private theorem originalPointAffineKappaColumn_zero (k : J)
     (a : Fin (originalRank C 0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationZeroEquiv (originalPointAffineRing C) C.dimension
       (originalPointAffineKappaColumn C E σ k 0 a) =
       MvPolynomial.C (originalPointAlpha C E σ k a) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalPointAffineKappaColumn,originalPointKappaColumn_zero]
   rw [originalPointTermMap_zero_equiv]
   simp [originalPointKappaZero,originalPointAffineDehom]
@@ -2835,8 +3968,15 @@ private theorem originalPointAffineKappaColumn_zero (k : J)
 /-! Universal chart readback of the SAME arithmetic matrix.  This equality
 is before point evaluation; therefore it can be used in ProjectiveResolution.Hom. -/
 private def originalPointAffineDehomSection (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     DehomogeneousPolynomial (𝓞 K) C.dimension (originalPointChart C E σ k) →+*
       originalPointAffineRing C :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   MvPolynomial.eval₂Hom
     (MvPolynomial.C.comp ((σ.comp (algebraMap (𝓞 K) K)).comp
       (RingEquiv.ofBijective (constants (𝓞 K) C.dimension)
@@ -2846,12 +3986,18 @@ private def originalPointAffineDehomSection (k : J) :
 private theorem originalPointAffineDehomSection_section (k : J)
     (s : Γ(space (𝓞 K) C.dimension,
       standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineDehomSection C E σ k
       (projectiveDehomogenize (𝓞 K) C.dimension (originalPointChart C E σ k)
         (basicSectionRingEquiv (𝓞 K) C.dimension
           (MvPolynomial.X (originalPointChart C E σ k))
           (coordinate_mem (𝓞 K) C.dimension (originalPointChart C E σ k)) one_pos s)) =
       originalPointAffineScalar C E σ k s := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let i := originalPointChart C E σ k
   letI := (structureMap (𝓞 K) C.dimension).sectionsAlgebra
     (standardOpen (𝓞 K) C.dimension i)
@@ -2892,10 +4038,16 @@ private theorem originalPointAffineDehomSection_section (k : J)
 
 private theorem originalPointAffineDehomSection_polynomial (k : J)
     (p : MvPolynomial (Fin (C.dimension+1)) (𝓞 K)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineDehomSection C E σ k
       (projectiveDehomEval (𝓞 K) C.dimension (originalPointChart C E σ k) p) =
       originalPointAffineDehom C E σ k
         (MvPolynomial.map (σ.comp (algebraMap (𝓞 K) K)) p) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hh : (originalPointAffineDehomSection C E σ k).comp
       (projectiveDehomEval (𝓞 K) C.dimension (originalPointChart C E σ k)) =
       (originalPointAffineDehom C E σ k).comp
@@ -2914,15 +4066,28 @@ private theorem originalPointAffineDehomSection_polynomial (k : J)
 not a matrix known only to have the same values at the point. -/
 private theorem originalPointAffineDehom_matrix (k : J) (n : ℕ)
     (b : Fin (originalRank C n)) (a : Fin (originalRank C (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineDehom C E σ k (originalPointPolynomialMatrix C σ n b a) =
       originalPointAffineScalar C E σ k
         (originalDifferentialChartCoefficient C E σ k n b a) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalPointPolynomialMatrix_map,← originalPointAffineDehomSection_polynomial,
     ← originalDifferential_dehom,originalPointAffineDehomSection_section]
 
 /-- The affine coordinate translation has its prescribed inverse. -/
 private def originalPointAffineTranslation (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineRing C ≃ₐ[ℂ] originalPointAffineRing C :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   AlgEquiv.ofAlgHom
     (MvPolynomial.aeval fun r => MvPolynomial.X r +
       MvPolynomial.C (originalPointCoordinates C E σ k r))
@@ -2932,14 +4097,27 @@ private def originalPointAffineTranslation (k : J) :
     (by apply MvPolynomial.algHom_ext; intro r; simp)
 
 private theorem originalPointAffineTranslation_equation (k : J) (r : Fin C.dimension) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineTranslation C E σ k (originalPointAffineEquations C E σ k r) =
       MvPolynomial.X r := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalPointAffineEquations_apply]
   simp [originalPointAffineTranslation]
 
-private theorem originalPointAffineVariables_regular : ∀ n (hn : n ≤ C.dimension),
+private theorem originalPointAffineVariables_regular :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ∀ n (hn : n ≤ C.dimension),
     RegularEquationFamily n (fun r : Fin n =>
       (MvPolynomial.X ⟨r.val,lt_of_lt_of_le r.isLt hn⟩ : originalPointAffineRing C)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro n
   induction n with
   | zero => intro hn; trivial
@@ -2967,7 +4145,13 @@ private theorem originalPointAffineVariables_regular : ∀ n (hn : n ≤ C.dimen
 
 /-- Regularity of precisely Xr−a_r on the containing chart. -/
 private theorem originalPointAffineEquations_regular (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     RegularEquationFamily C.dimension (originalPointAffineEquations C E σ k) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hpref : ∀ n (hn : n ≤ C.dimension),
       RegularEquationFamily n (fun r : Fin n =>
         originalPointAffineEquations C E σ k ⟨r.val,lt_of_lt_of_le r.isLt hn⟩) := by
@@ -2998,17 +4182,31 @@ private theorem originalPointAffineEquations_regular (k : J) :
   simpa using hpref C.dimension le_rfl
 
 private abbrev originalPointAffineIdeal (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   Ideal.span (Set.range (originalPointAffineEquations C E σ k))
 private abbrev originalPointAffineQuotient (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalPointAffineRing C ⧸ originalPointAffineIdeal C E σ k
 
 /-- Every affine polynomial reduces to its value at the SAME original point.
 This is a generator calculation in the actual linear-equation quotient;
 no Nullstellensatz or replacement point is used. -/
 private theorem originalPointAffineQuotient_eval (k : J) (p : originalPointAffineRing C) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Ideal.Quotient.mk (originalPointAffineIdeal C E σ k) p =
       Ideal.Quotient.mk (originalPointAffineIdeal C E σ k)
         (MvPolynomial.C ((MvPolynomial.aeval (originalPointCoordinates C E σ k)) p)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let π := Ideal.Quotient.mk (originalPointAffineIdeal C E σ k)
   have hh : π = (π.comp MvPolynomial.C).comp
       (MvPolynomial.aeval (originalPointCoordinates C E σ k)).toRingHom := by
@@ -3025,6 +4223,10 @@ private theorem originalPointAffineQuotient_eval (k : J) (p : originalPointAffin
 /-- The target resolution is the retained equation resolution, with the
 actual affine family and the just-proved regularity. -/
 private def originalPointAffineTargetResolution (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   equationChainProjectiveResolution (originalPointAffineEquations C E σ k)
     (originalPointAffineEquations_regular C E σ k)
 
@@ -3032,33 +4234,59 @@ open scoped TensorProduct ChangeOfRings
 
 /-- Same original chart basis after the actual projection scalar extension. -/
 private def originalPointAffineBaseChangedBasis (k : J) (n : ℕ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Module.Basis (Fin (originalRank C n)) (originalPointAffineRing C)
       ((originalPointAffineSourceResolution C E σ k).complex.X n) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := (originalPointAffineScalar C E σ k).toAlgebra
   exact (originalPointAffineSourceBasis C E σ k n).baseChange (originalPointAffineRing C)
 
 /-- κ is the already constructed homogeneous comparison, on precisely the
 base-changed original S3B module. Its values are not chosen by trace. -/
 private def originalPointAffineKappaTerm (k : J) (n : ℕ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointAffineSourceResolution C E σ k).complex.X n ⟶
       (originalPointAffineTargetResolution C E σ k).complex.X n :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ModuleCat.ofHom ((originalPointAffineBaseChangedBasis C E σ k n).constr
     (originalPointAffineRing C) (originalPointAffineKappaColumn C E σ k n))
 
 private theorem originalPointAffineKappaTerm_basis (k : J) (n : ℕ)
     (a : Fin (originalRank C n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineKappaTerm C E σ k n
       (originalPointAffineBaseChangedBasis C E σ k n a) =
       originalPointAffineKappaColumn C E σ k n a :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPointAffineBaseChangedBasis C E σ k n).constr_basis _ _ a
 
 private theorem originalPointAffineSourceDifferential_basis (k : J) (n : ℕ)
     (a : Fin (originalRank C (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointAffineSourceResolution C E σ k).complex.d (n+1) n
       (originalPointAffineBaseChangedBasis C E σ k (n+1) a) =
       ∑ b, originalPointAffineScalar C E σ k
         (originalDifferentialChartCoefficient C E σ k n b a) •
           originalPointAffineBaseChangedBasis C E σ k n b := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := (originalPointAffineScalar C E σ k).toAlgebra
   change (ModuleCat.extendScalars (originalPointAffineScalar C E σ k)).map
     ((s3bAffineSectionResolution (𝓞 K) C.dimension GX
@@ -3081,10 +4309,16 @@ private theorem originalPointAffineSourceDifferential_basis (k : J) (n : ℕ)
   simp
 
 private theorem originalPointAffineKappaTerm_chain (k : J) (n : ℕ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineKappaTerm C E σ k (n+1) ≫
       (originalPointAffineTargetResolution C E σ k).complex.d (n+1) n =
     (originalPointAffineSourceResolution C E σ k).complex.d (n+1) n ≫
       originalPointAffineKappaTerm C E σ k n := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply ModuleCat.hom_ext
   apply (originalPointAffineBaseChangedBasis C E σ k (n+1)).ext
   intro a
@@ -3111,11 +4345,18 @@ private def originalPointAffineKappaChain (k : J) :
 quotient by the constant inclusion. The linearity square uses the proved
 originalToPolynomial / original point square. -/
 private def originalPointAffineSectionEvaluation (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ModuleCat.of
       Γ(space (𝓞 K) C.dimension,standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k))
       Γ(GX,standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)) ⟶
     (ModuleCat.restrictScalars (originalPointAffineScalar C E σ k)).obj
       (equationSyzygy (originalPointAffineEquations C E σ k) 0) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ModuleCat.ofHom
     { toFun := fun s => Ideal.Quotient.mk (originalPointAffineIdeal C E σ k)
         (MvPolynomial.C (originalPointScalar C E σ k s))
@@ -3138,19 +4379,32 @@ private def originalPointAffineSectionEvaluation (k : J) :
 /-- The actual degree-zero arrow O_curve→O_point, on this original affine
 presentation, extended along the actual ambient projection. -/
 private def originalPointAffineAugmentationMap (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ModuleCat.extendScalars (originalPointAffineScalar C E σ k)).obj
       (ModuleCat.of
         Γ(space (𝓞 K) C.dimension,standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k))
         Γ(GX,standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k))) ⟶
     equationSyzygy (originalPointAffineEquations C E σ k) 0 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ModuleCat.ExtendRestrictScalarsAdj.HomEquiv.fromExtendScalars
     (originalPointAffineScalar C E σ k) (originalPointAffineSectionEvaluation C E σ k)
 
 private theorem originalPointAffineKappaChain_augmentation (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointAffineKappaChain C E σ k).f 0 ≫
       (originalPointAffineTargetResolution C E σ k).π.f 0 =
     (originalPointAffineSourceResolution C E σ k).π.f 0 ≫
       originalPointAffineAugmentationMap C E σ k := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := (originalPointAffineScalar C E σ k).toAlgebra
   apply ModuleCat.hom_ext
   apply (originalPointAffineBaseChangedBasis C E σ k 0).ext
@@ -3187,10 +4441,17 @@ private def originalPointAffineKappaHom (k : J) :
 /-- Only augmentation-preserving comparisons can replace the displayed κ.
 The original map on the quotient is held fixed in this actual call. -/
 private def originalPointAffineKappa_liftHomotopy (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Homotopy (originalPointAffineKappaHom C E σ k).hom
       (ProjectiveResolution.lift (originalPointAffineAugmentationMap C E σ k)
         (originalPointAffineSourceResolution C E σ k)
         (originalPointAffineTargetResolution C E σ k)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ProjectiveResolution.liftHomotopy (originalPointAffineAugmentationMap C E σ k)
     _ _ (originalPointAffineKappaHom C E σ k).hom_comp_π
     (by simp)
@@ -3200,6 +4461,9 @@ of the actual point class; it does NOT by itself identify a Cartier boundary. -/
 private theorem originalPointAffineKappa_extMk (k : J)
     (φ : (originalPointAffineTargetResolution C E σ k).complex.X C.dimension ⟶
       ModuleCat.of (originalPointAffineRing C) (originalPointAffineRing C)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (CategoryTheory.Abelian.Ext.mk₀ (originalPointAffineAugmentationMap C E σ k)).comp
       ((originalPointAffineTargetResolution C E σ k).extMk φ (C.dimension+1) rfl
         (equationChainProjectiveResolution_top_closed _ _ φ.hom)) (Nat.zero_add _) =
@@ -3208,18 +4472,35 @@ private theorem originalPointAffineKappa_extMk (k : J)
       (C.dimension+1) rfl
       (by simp [← (originalPointAffineKappaHom C E σ k).hom.comm_assoc,
         equationChainProjectiveResolution_top_closed]) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   exact ProjectiveResolution.mk₀_comp_extMk φ (C.dimension+1) rfl
     (equationChainProjectiveResolution_top_closed _ _ φ.hom)
     (originalPointAffineKappaHom C E σ k)
 
 /-- The exact top chart exponent coming from the retained Laurent formula.
 It is a natural number determined by the original chart, not a free sign. -/
-private def originalPointLaurentTopExponent (k : J) : ℕ :=
+private def originalPointLaurentTopExponent (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ℕ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (∑ v ∈ (Finset.univ \ {originalPointChart C E σ k}), v.val) +
     C.dimension + C.dimension.choose 2
 
 private theorem originalPointLaurentTop_minor (k : J) :
-    let hI : (Finset.univ \ {originalPointChart C E σ k}).card = C.dimension := by simp
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    let hI : (Finset.univ \ {originalPointChart C E σ k}).card = C.dimension := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl) simp
     (Matrix.of fun r t : Fin C.dimension =>
       pointColumn (originalPointChart C E σ k) (originalPointCoordinates C E σ k)
         ((Finset.univ \ {originalPointChart C E σ k}).orderEmbOfFin hI t)
@@ -3237,11 +4518,17 @@ private theorem originalPointLaurentTop_minor (k : J) :
 /-- The top affine coefficient of the SAME global Laurent point cycle.
 The retained recursive top generator is used, with its exact sign. -/
 private theorem originalPointLaurentTop_singleton (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     pointLaurentComponent (originalPointChart C E σ k)
       (originalPointCoordinates C E σ k) C.dimension {originalPointChart C E σ k}
       (equationTopGenerator ℂ C.dimension) =
     Finsupp.single (inverseOpenExponent {originalPointChart C E σ k})
       ((-1 : ℂ) ^ originalPointLaurentTopExponent C E σ k) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [pointLaurentComponent_apply _ _ _ _ (by simp),pointTopExteriorCoefficient]
   rw [originalPointLaurentTop_minor,Matrix.det_one,mul_one]
   rfl
@@ -3249,26 +4536,49 @@ private theorem originalPointLaurentTop_singleton (k : J) :
 /-- Native affine coefficient after removing exactly the Xi^(-1) twist frame.
 No Laurent evaluation at a zero non-denominator coordinate is attempted. -/
 private def originalPointAffineTopHom (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     EquationHomTerm (originalPointAffineRing C) C.dimension C.dimension :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((-1 : originalPointAffineRing C) ^ originalPointLaurentTopExponent C E σ k) •
     (equationTopHomEquiv (originalPointAffineRing C) C.dimension).symm 1
 
 private theorem originalPointAffineTopHom_generator (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineTopHom C E σ k
       (equationTopGenerator (originalPointAffineRing C) C.dimension) =
       (-1 : originalPointAffineRing C) ^ originalPointLaurentTopExponent C E σ k := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp [originalPointAffineTopHom,equationTopHomEquiv]
 
 /-- Actual κ pullback of that specified local point cochain.  It is a
 closed degree-N cochain on the original curve resolution, but its affine
 Ext class is zero; we do not confuse this with the global curve H1 class. -/
 private def originalPointAffineCurveTopHom (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPointAffineKappaHom C E σ k).hom.f C.dimension ≫
     ModuleCat.ofHom (originalPointAffineTopHom C E σ k)
 
 private theorem originalPointAffineCurveTopHom_closed (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointAffineSourceResolution C E σ k).complex.d (C.dimension+1) C.dimension ≫
       originalPointAffineCurveTopHom C E σ k = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalPointAffineCurveTopHom,← Category.assoc,
     ← (originalPointAffineKappaHom C E σ k).hom.comm]
   simp only [Category.assoc,equationChainProjectiveResolution_top_closed,Category.comp_zero]
@@ -3276,12 +4586,22 @@ private theorem originalPointAffineCurveTopHom_closed (k : J) :
 /-- Actual homogeneous H on the SAME affine point equations. -/
 private def originalPointAffineHColumn (k : J) (n : ℕ)
     (a : Fin (originalCommonRank C E n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     EquationTerm (originalPointAffineRing C) C.dimension (n+1) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalPointTermMap (originalPointAffineDehom C E σ k) C.dimension (n+1)
     (originalPointCartierH C E σ k n a)
 
 private theorem originalPointAffineHColumn_succ (k : J) (n : ℕ)
     (a : Fin (originalCommonRank C E (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationDifferential (originalPointAffineEquations C E σ k) (n+1)
       (originalPointAffineHColumn C E σ k (n+1) a) =
     (∑ b, originalPointAffineDehom C E σ k
@@ -3290,6 +4610,9 @@ private theorem originalPointAffineHColumn_succ (k : J) (n : ℕ)
     ∑ b, originalPointAffineDehom C E σ k
         (originalCommonPolynomialMatrix C E σ n b a) •
       originalPointAffineHColumn C E σ k n b := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := congrArg
     (originalPointTermMap (originalPointAffineDehom C E σ k) C.dimension (n+1))
     (originalPointCartierH_succ C E σ k n a)
@@ -3299,7 +4622,13 @@ private theorem originalPointAffineHColumn_succ (k : J) (n : ℕ)
 
 /-- The original codimension equation is the only index transport. -/
 private def originalPointAffineTopHomAtCodimension (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     EquationHomTerm (originalPointAffineRing C) C.dimension (C.codimension+1) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [C.codimension_add_one]
   exact originalPointAffineTopHom C E σ k
 
@@ -3307,6 +4636,9 @@ private def originalPointAffineTopHomAtCodimension (k : J) :
 alone is not called a cocycle. Its differential is the displayed r^t κ^t y. -/
 private theorem originalPointAffineH_top_differential (k : J)
     (a : Fin (originalCommonRank C E (C.codimension+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (∑ b, originalPointAffineDehom C E σ k
         (originalCommonPolynomialMatrix C E σ C.codimension b a) *
       originalPointAffineTopHomAtCodimension C E σ k
@@ -3315,6 +4647,9 @@ private theorem originalPointAffineH_top_differential (k : J)
         (originalCommonRightPolynomial C E σ (C.codimension+1) b a) *
       originalPointAffineTopHomAtCodimension C E σ k
         (originalPointAffineKappaColumn C E σ k (C.codimension+1) b) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hN := C.codimension_add_one
   have h := originalPointAffineHColumn_succ C E σ k C.codimension a
   have hz : equationDifferential (originalPointAffineEquations C E σ k)
@@ -3338,7 +4673,15 @@ separately framed multiplication. Here u is an actual primitive, not a
 residue normalization; its existence on the local curve row is separate. -/
 private def originalPointAffineCorrectedCoefficient (k : J)
     (u : Fin (originalRank C C.codimension) → originalPointAffineRing C)
-    (b : Fin (originalCommonRank C E C.codimension)) : originalPointAffineRing C :=
+    (b : Fin (originalCommonRank C E C.codimension)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    originalPointAffineRing C :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalPointAffineTopHomAtCodimension C E σ k
       (originalPointAffineHColumn C E σ k C.codimension b) -
     ∑ t, originalPointAffineDehom C E σ k
@@ -3354,9 +4697,15 @@ private theorem originalPointAffineCorrectedCoefficient_closed (k : J)
         originalPointAffineTopHomAtCodimension C E σ k
           (originalPointAffineKappaColumn C E σ k (C.codimension+1) a))
     (a : Fin (originalCommonRank C E (C.codimension+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (∑ b, originalPointAffineDehom C E σ k
         (originalCommonPolynomialMatrix C E σ C.codimension b a) *
       originalPointAffineCorrectedCoefficient C E σ k u b) = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointAffineCorrectedCoefficient,mul_sub,Finset.sum_sub_distrib]
   rw [originalPointAffineH_top_differential]
   apply sub_eq_zero.mpr
@@ -3394,8 +4743,14 @@ private theorem originalPointTwistPolynomial_dehom (k : J) {r s d e : ℕ}
     (u : twistSum (𝓞 K) C.dimension (fun _ : Fin r => -(d : ℤ)) ⟶
       twistSum (𝓞 K) C.dimension (fun _ : Fin s => -(e : ℤ)))
     (b : Fin s) (a : Fin r) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineDehom C E σ k (originalPointTwistPolynomial C σ u b a) =
       originalPointAffineScalar C E σ k (originalPointTwistCoefficient C E σ k u b a) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let i := originalPointChart C E σ k
   let p : MvPolynomial (Fin (C.dimension+1)) (𝓞 K) :=
     Finsupp.comapDomain (ArithCoh.PNCoh.expHom C.dimension)
@@ -3466,6 +4821,9 @@ private theorem originalPointTwistPolynomial_dehom (k : J) {r s d e : ℕ}
 /-- The actual common ideal resolution, extended along exactly the scalar
 used for P and κ. No fresh resolution of the ideal is selected. -/
 private def originalPointAffineCommonResolution (k : J) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let i := originalPointChart C E σ k
   let ρ := originalPointAffineScalar C E σ k
   let F := ModuleCat.extendScalars ρ
@@ -3480,11 +4838,18 @@ private def originalPointAffineCommonResolution (k : J) := by
       (standardOpen_isAffine (𝓞 K) C.dimension i) i le_rfl)
 
 private def originalPointAffineCommonBasis (k : J) (n : ℕ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Module.Basis (Fin (originalCommonRank C E n))
       Γ(space (𝓞 K) C.dimension, standardOpen (𝓞 K) C.dimension
         (originalPointChart C E σ k))
       Γ(commonTwistTerm (𝓞 K) C.dimension GI GX ιI n,
         standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (Pi.basisFun _ _).map
     (twistSumSectionEquiv
       (fun _ : Fin (originalCommonRank C E n) => -(originalCommonDegree C E n : ℤ))
@@ -3493,9 +4858,15 @@ private def originalPointAffineCommonBasis (k : J) (n : ℕ) :
 
 private theorem originalPointAffineCommonBasis_apply (k : J) (n : ℕ)
     (a : Fin (originalCommonRank C E n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineCommonBasis C E σ k n a =
       originalPointTwistFrame C E σ k (originalCommonRank C E n)
         (originalCommonDegree C E n) a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointAffineCommonBasis,Module.Basis.map_apply]
   apply (twistSumSectionEquiv
     (fun _ : Fin (originalCommonRank C E n) => -(originalCommonDegree C E n : ℤ))
@@ -3504,16 +4875,29 @@ private theorem originalPointAffineCommonBasis_apply (k : J) (n : ℕ)
   simp [originalPointTwistFrame,twistSumSectionEquiv]
 
 private def originalPointAffineCommonBaseChangedBasis (k : J) (n : ℕ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Module.Basis (Fin (originalCommonRank C E n)) (originalPointAffineRing C)
       ((originalPointAffineCommonResolution C E σ k).complex.X n) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := (originalPointAffineScalar C E σ k).toAlgebra
   exact (originalPointAffineCommonBasis C E σ k n).baseChange (originalPointAffineRing C)
 
 /-- The SAME common right map, not multiplication in an independently
 chosen ideal trivialization. -/
 private def originalPointAffineRight (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointAffineCommonResolution C E σ k).complex ⟶
       (originalPointAffineSourceResolution C E σ k).complex :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((ModuleCat.extendScalars (originalPointAffineScalar C E σ k)).mapHomologicalComplex
     (ComplexShape.down ℕ)).map
       (commonTwistSectionRight (𝓞 K) C.dimension GI GX ιI
@@ -3521,11 +4905,17 @@ private def originalPointAffineRight (k : J) :
 
 private theorem originalPointAffineRight_basis (k : J) (n : ℕ)
     (a : Fin (originalCommonRank C E n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointAffineRight C E σ k).f n
       (originalPointAffineCommonBaseChangedBasis C E σ k n a) =
     ∑ b, originalPointAffineDehom C E σ k
       (originalCommonRightPolynomial C E σ n b a) •
         originalPointAffineBaseChangedBasis C E σ k n b := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := (originalPointAffineScalar C E σ k).toAlgebra
   change (ModuleCat.extendScalars (originalPointAffineScalar C E σ k)).map
     (s3bAffineSectionMap _ (originalCommonRight C E n))
@@ -3547,11 +4937,17 @@ private theorem originalPointAffineRight_basis (k : J) (n : ℕ)
 
 private theorem originalPointAffineCommonDifferential_basis (k : J) (n : ℕ)
     (a : Fin (originalCommonRank C E (n+1))) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointAffineCommonResolution C E σ k).complex.d (n+1) n
       (originalPointAffineCommonBaseChangedBasis C E σ k (n+1) a) =
     ∑ b, originalPointAffineDehom C E σ k
       (originalCommonPolynomialMatrix C E σ n b a) •
         originalPointAffineCommonBaseChangedBasis C E σ k n b := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := (originalPointAffineScalar C E σ k).toAlgebra
   change (ModuleCat.extendScalars (originalPointAffineScalar C E σ k)).map
     (s3bAffineSectionMap _ (originalCommonDifferential C E n))
@@ -3571,23 +4967,43 @@ private theorem originalPointAffineCommonDifferential_basis (k : J) (n : ℕ)
 
 /-- The actual homogeneous H, now a map on the original extended modules. -/
 private def originalPointAffineH (k : J) (n : ℕ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointAffineCommonResolution C E σ k).complex.X n ⟶
       (originalPointAffineTargetResolution C E σ k).complex.X (n+1) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ModuleCat.ofHom ((originalPointAffineCommonBaseChangedBasis C E σ k n).constr
     (originalPointAffineRing C) (originalPointAffineHColumn C E σ k n))
 
 private theorem originalPointAffineH_basis (k : J) (n : ℕ)
     (a : Fin (originalCommonRank C E n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineH C E σ k n
       (originalPointAffineCommonBaseChangedBasis C E σ k n a) =
       originalPointAffineHColumn C E σ k n a :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPointAffineCommonBaseChangedBasis C E σ k n).constr_basis _ _ a
 
 private theorem originalPointAffineH_zero (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineH C E σ k 0 ≫
       (originalPointAffineTargetResolution C E σ k).complex.d 1 0 =
     (originalPointAffineRight C E σ k).f 0 ≫
       (originalPointAffineKappaHom C E σ k).hom.f 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply ModuleCat.hom_ext
   apply (originalPointAffineCommonBaseChangedBasis C E σ k 0).ext
   intro a
@@ -3603,12 +5019,18 @@ private theorem originalPointAffineH_zero (k : J) :
 /-- This is the literal all-column nullhomotopy equation in the actual
 module complexes; the shifted negative Q block is not suppressed. -/
 private theorem originalPointAffineH_succ (k : J) (n : ℕ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineH C E σ k (n+1) ≫
       (originalPointAffineTargetResolution C E σ k).complex.d (n+2) (n+1) =
     (originalPointAffineRight C E σ k).f (n+1) ≫
       (originalPointAffineKappaHom C E σ k).hom.f (n+1) -
     (originalPointAffineCommonResolution C E σ k).complex.d (n+1) n ≫
       originalPointAffineH C E σ k n := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply ModuleCat.hom_ext
   apply (originalPointAffineCommonBaseChangedBasis C E σ k (n+1)).ext
   intro a
@@ -3619,6 +5041,10 @@ private theorem originalPointAffineH_succ (k : J) (n : ℕ) :
   exact originalPointAffineHColumn_succ C E σ k n a
 
 private def originalPointAffineIdealInclusion (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (ModuleCat.extendScalars (originalPointAffineScalar C E σ k)).map
     (s3bAffineSectionMap
       (standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)) ιI)
@@ -3642,6 +5068,10 @@ private def originalPointAffineRightHom (k : J) :
 /-- The affine cone resolves the original WHOLE Cartier quotient on this
 chart. It is not called a resolution of one point before localization. -/
 private def originalPointAffineCartierQuotient (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ModuleCat.of (originalPointAffineRing C)
     (_ ⧸ LinearMap.range (originalPointAffineIdealInclusion C E σ k).hom)
 
@@ -3668,8 +5098,14 @@ private def originalPointAffineConeDifferential (k : J) :
           (LinearMap.snd _ _ _)))
 
 private theorem originalPointAffineConeDifferential_squared (k : J) (n : ℕ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineConeDifferential C E σ k (n+1) ≫
       originalPointAffineConeDifferential C E σ k n = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro x
@@ -3699,7 +5135,14 @@ private theorem originalPointAffineConeDifferential_squared (k : J) (n : ℕ) :
         LinearMap.zero_apply] using hq
 
 private def originalPointAffineConeComplex (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ChainComplex (ModuleCat (originalPointAffineRing C)) ℕ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ChainComplex.of (originalPointAffineConeTerm C E σ k)
     (originalPointAffineConeDifferential C E σ k)
     (originalPointAffineConeDifferential_squared C E σ k)
@@ -3715,10 +5158,16 @@ private def originalPointAffineConeKappaTerm (k : J) :
        (originalPointAffineH C E σ k n).hom.comp (LinearMap.snd _ _ _))
 
 private theorem originalPointAffineConeKappaTerm_chain (k : J) (n : ℕ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineConeKappaTerm C E σ k (n+1) ≫
       (originalPointAffineTargetResolution C E σ k).complex.d (n+1) n =
     (originalPointAffineConeComplex C E σ k).d (n+1) n ≫
       originalPointAffineConeKappaTerm C E σ k n := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro x
@@ -3758,7 +5207,13 @@ private def originalPointAffineConeKappa (k : J) :
       simp
 
 private theorem originalPointAffineIdealInclusion_injective (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Function.Injective (originalPointAffineIdealInclusion C E σ k) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let V := standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)
   letI : Mono ιI := inferInstance
   letI : Mono (s3bAffineSectionMap V ιI) := by
@@ -3769,18 +5224,38 @@ private theorem originalPointAffineIdealInclusion_injective (k : J) :
   exact (ModuleCat.mono_iff_injective _).mp inferInstance
 
 private def originalPointAffineCartierProjection (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     _ ⟶ originalPointAffineCartierQuotient C E σ k :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ModuleCat.ofHom (LinearMap.range (originalPointAffineIdealInclusion C E σ k).hom).mkQ
 
 private def originalPointAffineConeAugmentationZero (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointAffineConeComplex C E σ k).X 0 ⟶
       originalPointAffineCartierQuotient C E σ k :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPointAffineSourceResolution C E σ k).π.f 0 ≫
     originalPointAffineCartierProjection C E σ k
 
 private theorem originalPointAffineConeAugmentationZero_condition (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointAffineConeComplex C E σ k).d 1 0 ≫
       originalPointAffineConeAugmentationZero C E σ k = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro x
@@ -3796,9 +5271,16 @@ private theorem originalPointAffineConeAugmentationZero_condition (k : J) :
   exact Submodule.Quotient.eq_zero_iff_mem.mpr ⟨_,rfl⟩
 
 private def originalPointAffineConeAugmentation (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineConeComplex C E σ k ⟶
       (ChainComplex.single₀ (ModuleCat (originalPointAffineRing C))).obj
         (originalPointAffineCartierQuotient C E σ k) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (ChainComplex.toSingle₀Equiv _ _).symm
     ⟨originalPointAffineConeAugmentationZero C E σ k,
       originalPointAffineConeAugmentationZero_condition C E σ k⟩
@@ -3806,7 +5288,13 @@ private def originalPointAffineConeAugmentation (k : J) :
 /-- Direct exactness of the ORIGINAL cone. The only new argument is the
 one Cartier row: injectivity of its original ideal inclusion. -/
 private theorem originalPointAffineCone_exact_succ (k : J) (n : ℕ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointAffineConeComplex C E σ k).ExactAt (n+1) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [HomologicalComplex.exactAt_iff' _ (n+2) (n+1) n (by simp) (by simp),
     ShortComplex.moduleCat_exact_iff]
   intro x hx
@@ -3862,9 +5350,15 @@ private theorem originalPointAffineCone_exact_succ (k : J) (n : ℕ) :
       rw [map_neg,neg_neg,hz]
 
 private theorem originalPointAffineCone_exact_augmentation (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ShortComplex.mk ((originalPointAffineConeComplex C E σ k).d 1 0)
       (originalPointAffineConeAugmentationZero C E σ k)
       (originalPointAffineConeAugmentationZero_condition C E σ k)).Exact := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [ShortComplex.moduleCat_exact_iff]
   intro x hx
   obtain ⟨a,ha⟩ := Submodule.Quotient.eq_zero_iff_mem.mp hx
@@ -3883,7 +5377,13 @@ private theorem originalPointAffineCone_exact_augmentation (k : J) :
   rw [hv,sub_add_cancel]
 
 private theorem originalPointAffineConeAugmentationZero_surjective (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Function.Surjective (originalPointAffineConeAugmentationZero C E σ k) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   exact (Submodule.mkQ_surjective _).comp
     ((ModuleCat.epi_iff_surjective _).mp
       (inferInstance : Epi ((originalPointAffineSourceResolution C E σ k).π.f 0)))
@@ -3919,8 +5419,14 @@ private def originalPointAffineConeResolution (k : J) :
 the displayed H₀ equation and the original augmentations, not a new scalar
 vanishing premise. -/
 private theorem originalPointAffineAugmentation_ideal_zero (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineIdealInclusion C E σ k ≫
       originalPointAffineAugmentationMap C E σ k = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply (cancel_epi ((originalPointAffineCommonResolution C E σ k).π.f 0)).mp
   rw [comp_zero]
   calc
@@ -3944,8 +5450,15 @@ private theorem originalPointAffineAugmentation_ideal_zero (k : J) :
 /-- Actual evaluation O_E→O_p on the whole affine Cartier quotient. Only
 a subsequent stalk specialization may turn this map into an isomorphism. -/
 private def originalPointAffineCartierToPoint (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineCartierQuotient C E σ k ⟶
       equationSyzygy (originalPointAffineEquations C E σ k) 0 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ModuleCat.ofHom
     ((LinearMap.range (originalPointAffineIdealInclusion C E σ k).hom).liftQ
       (originalPointAffineAugmentationMap C E σ k).hom (by
@@ -3953,9 +5466,15 @@ private def originalPointAffineCartierToPoint (k : J) :
         exact congrArg (fun f => f y) (originalPointAffineAugmentation_ideal_zero C E σ k)))
 
 private theorem originalPointAffineCartierToPoint_projection (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineCartierProjection C E σ k ≫
       originalPointAffineCartierToPoint C E σ k =
     originalPointAffineAugmentationMap C E σ k := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply ModuleCat.hom_ext
   exact Submodule.liftQ_mkQ _ _ _
 
@@ -3978,22 +5497,39 @@ private def originalPointAffineConeKappaHom (k : J) :
 /-- This exact comparison can now be replaced by the projective lift of the
 SAME quotient map, with an actual augmentation-preserving homotopy. -/
 private def originalPointAffineConeKappa_liftHomotopy (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Homotopy (originalPointAffineConeKappaHom C E σ k).hom
       (ProjectiveResolution.lift (originalPointAffineCartierToPoint C E σ k)
         (originalPointAffineConeResolution C E σ k)
         (originalPointAffineTargetResolution C E σ k)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ProjectiveResolution.liftHomotopy (originalPointAffineCartierToPoint C E σ k)
     _ _ (originalPointAffineConeKappaHom C E σ k).hom_comp_π (by simp)
 
 /-- Pullback of the actual top point cochain is precisely the TWO-summand
 cone cochain. Its original Laurent singleton sign is retained in y. -/
 private def originalPointAffineConeTopHom (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPointAffineConeKappaHom C E σ k).hom.f C.dimension ≫
     ModuleCat.ofHom (originalPointAffineTopHom C E σ k)
 
 private theorem originalPointAffineConeTopHom_closed (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointAffineConeResolution C E σ k).complex.d (C.dimension+1) C.dimension ≫
       originalPointAffineConeTopHom C E σ k = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalPointAffineConeTopHom,← Category.assoc,
     ← (originalPointAffineConeKappaHom C E σ k).hom.comm,Category.assoc]
   rw [equationChainProjectiveResolution_top_closed,comp_zero]
@@ -4001,6 +5537,9 @@ private theorem originalPointAffineConeTopHom_closed (k : J) :
 /-- Literal Mathlib Ext naturality on the ORIGINAL Cartier cone. This is
 not yet the conormal identification of its quotient with the Green df/f. -/
 private theorem originalPointAffineConeKappa_extMk (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (CategoryTheory.Abelian.Ext.mk₀ (originalPointAffineCartierToPoint C E σ k)).comp
       ((originalPointAffineTargetResolution C E σ k).extMk
         (ModuleCat.ofHom (originalPointAffineTopHom C E σ k)) (C.dimension+1) rfl
@@ -4008,25 +5547,45 @@ private theorem originalPointAffineConeKappa_extMk (k : J) :
     (originalPointAffineConeResolution C E σ k).extMk
       (originalPointAffineConeTopHom C E σ k) (C.dimension+1) rfl
       (originalPointAffineConeTopHom_closed C E σ k) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   exact ProjectiveResolution.mk₀_comp_extMk
     (ModuleCat.ofHom (originalPointAffineTopHom C E σ k)) (C.dimension+1) rfl
     (equationChainProjectiveResolution_top_closed _ _ _)
     (originalPointAffineConeKappaHom C E σ k)
 
 private abbrev originalPointAmbientStalk (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (complexProjectiveAmbient C₀ σ).presheaf.stalk
     (originalAmbientPoint C E σ k (IsLocalRing.closedPoint (CommRingCat.of ℂ)))
 
 private theorem originalPointAmbient_mem_chart (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalAmbientPoint C E σ k (IsLocalRing.closedPoint (CommRingCat.of ℂ)) ∈
       complexProjectiveAmbientChartOpen C₀ σ (originalPointChart C E σ k) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [← originalPointChartLift_comp]
   exact ((originalPointChartLift C E σ k).val
     (IsLocalRing.closedPoint (CommRingCat.of ℂ))).property
 
 /-- Prescribed chart germ at the SAME original complex point. -/
 private def originalPointStalkScalar (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointAffineRing C →+* originalPointAmbientStalk C E σ k :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((complexProjectiveAmbient C₀ σ).presheaf.germ
       (complexProjectiveAmbientChartOpen C₀ σ (originalPointChart C E σ k))
       (originalAmbientPoint C E σ k (IsLocalRing.closedPoint (CommRingCat.of ℂ)))
@@ -4036,7 +5595,13 @@ private def originalPointStalkScalar (k : J) :
 /-- This specialization is flat because it is the actual affine chart
 localization, preceded by the original polynomial coordinate isomorphism. -/
 private theorem originalPointStalkScalar_flat (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointStalkScalar C E σ k).Flat := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let U := complexProjectiveAmbientChartOpen C₀ σ (originalPointChart C E σ k)
   let hU := complexProjectiveAmbientChart_isAffine C₀ σ (originalPointChart C E σ k)
   let x : U := ⟨_, originalPointAmbient_mem_chart C E σ k⟩
@@ -4054,6 +5619,9 @@ private theorem originalPointStalkScalar_flat (k : J) :
 /-- Localize the original affine cone, without changing its terms,
 augmentation, κ, H or original arithmetic scalar extension. -/
 private def originalPointStalkConeResolution (k : J) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let F := ModuleCat.extendScalars (originalPointStalkScalar C E σ k)
   letI := ModuleCat.preservesFiniteLimits_extendScalars_of_flat
     (originalPointStalkScalar_flat C E σ k)
@@ -4063,6 +5631,9 @@ private def originalPointStalkConeResolution (k : J) := by
   exact F.mapProjectiveResolution (originalPointAffineConeResolution C E σ k)
 
 private def originalPointStalkPointResolution (k : J) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let F := ModuleCat.extendScalars (originalPointStalkScalar C E σ k)
   letI := ModuleCat.preservesFiniteLimits_extendScalars_of_flat
     (originalPointStalkScalar_flat C E σ k)
@@ -4072,6 +5643,10 @@ private def originalPointStalkPointResolution (k : J) := by
   exact F.mapProjectiveResolution (originalPointAffineTargetResolution C E σ k)
 
 private def originalPointStalkCartierToPoint (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (ModuleCat.extendScalars (originalPointStalkScalar C E σ k)).map
     (originalPointAffineCartierToPoint C E σ k)
 
@@ -4092,25 +5667,46 @@ private def originalPointStalkConeKappaHom (k : J) :
       Category.comp_id,Category.id_comp] using h
 
 private def originalPointStalkConeKappa_liftHomotopy (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Homotopy (originalPointStalkConeKappaHom C E σ k).hom
       (ProjectiveResolution.lift (originalPointStalkCartierToPoint C E σ k)
         (originalPointStalkConeResolution C E σ k)
         (originalPointStalkPointResolution C E σ k)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ProjectiveResolution.liftHomotopy (originalPointStalkCartierToPoint C E σ k)
     _ _ (originalPointStalkConeKappaHom C E σ k).hom_comp_π (by simp)
 
 /-- The ideal of the original linear equations after this literal germ map.
 Its identification with the appended frozen-parameter ideal is NOT assumed. -/
-private def originalPointStalkLinearIdeal (k : J) : Ideal (originalPointAmbientStalk C E σ k) :=
+private def originalPointStalkLinearIdeal (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    Ideal (originalPointAmbientStalk C E σ k) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPointAffineIdeal C E σ k).map (originalPointStalkScalar C E σ k)
 
 /-- Native quotient model of the localized point augmentation, with its
 canonical tensor-quotient map, not a chosen vector-space isomorphism. -/
 private def originalPointStalkPointQuotientIso (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ModuleCat.extendScalars (originalPointStalkScalar C E σ k)).obj
       (equationSyzygy (originalPointAffineEquations C E σ k) 0) ≅
     ModuleCat.of (originalPointAmbientStalk C E σ k)
       ((originalPointAmbientStalk C E σ k) ⧸ originalPointStalkLinearIdeal C E σ k) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := (originalPointStalkScalar C E σ k).toAlgebra
   exact (Algebra.TensorProduct.quotIdealMapEquivTensorQuot
     (originalPointAmbientStalk C E σ k) (originalPointAffineIdeal C E σ k)).symm.toLinearEquiv.toModuleIso
@@ -4118,11 +5714,17 @@ private def originalPointStalkPointQuotientIso (k : J) :
 /-- Exact accepted chart ideal application on the SAME q and index chosen
 by the original unit augmentation, without re-choosing a chart. -/
 private theorem originalPointAffineIdeal_actual_chart (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointAffineIdeal C E σ k).map
       (complexProjectiveAmbientPolynomialAlgEquiv C₀ σ
         (originalPointChart C E σ k)).toRingEquiv.toRingHom =
     RingHom.ker ((originalAmbientPoint C E σ k).app
       (complexProjectiveAmbientChartOpen C₀ σ (originalPointChart C E σ k))).hom := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalPointAffineIdeal,Ideal.map_span,← Set.range_comp]
   simpa only [Function.comp_def,originalPointAffineEquations_apply,
     originalPointCoordinates] using
@@ -4131,8 +5733,14 @@ private theorem originalPointAffineIdeal_actual_chart (k : J) :
       (originalPointChartLift_comp C E σ k)).1
 
 private theorem originalPointAmbientStalk_point_kernel (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     RingHom.ker (Scheme.stalkClosedPointTo (originalAmbientPoint C E σ k)).hom =
       IsLocalRing.maximalIdeal (originalPointAmbientStalk C E σ k) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   ext z
   rw [RingHom.mem_ker,IsLocalRing.mem_maximalIdeal,
     ← isUnit_map_iff (Scheme.stalkClosedPointTo (originalAmbientPoint C E σ k)).hom z]
@@ -4141,10 +5749,16 @@ private theorem originalPointAmbientStalk_point_kernel (k : J) :
 /-- The original rational-point chart kernel is the localization prime.
 No local complete-intersection presentation is used in this equality. -/
 private theorem originalPointAmbient_chartPrime (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ((complexProjectiveAmbientChart_isAffine C₀ σ (originalPointChart C E σ k)).primeIdealOf
       ⟨_,originalPointAmbient_mem_chart C E σ k⟩).asIdeal =
     RingHom.ker ((originalAmbientPoint C E σ k).app
       (complexProjectiveAmbientChartOpen C₀ σ (originalPointChart C E σ k))).hom := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let U := complexProjectiveAmbientChartOpen C₀ σ (originalPointChart C E σ k)
   let hU := complexProjectiveAmbientChart_isAffine C₀ σ (originalPointChart C E σ k)
   let x : U := ⟨_,originalPointAmbient_mem_chart C E σ k⟩
@@ -4169,8 +5783,14 @@ private theorem originalPointAmbient_chartPrime (k : J) :
 /-- The localized homogeneous point equations cut out precisely the SAME
 ambient point maximal ideal. This is not a point generator at curve codimension. -/
 private theorem originalPointStalkLinearIdeal_maximal (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointStalkLinearIdeal C E σ k =
       IsLocalRing.maximalIdeal (originalPointAmbientStalk C E σ k) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let U := complexProjectiveAmbientChartOpen C₀ σ (originalPointChart C E σ k)
   let hU := complexProjectiveAmbientChart_isAffine C₀ σ (originalPointChart C E σ k)
   let x : U := ⟨_,originalPointAmbient_mem_chart C E σ k⟩
@@ -4182,15 +5802,28 @@ private theorem originalPointStalkLinearIdeal_maximal (k : J) :
 
 /-- The original point family, localized at the SAME actual point. -/
 private def originalPointStalkLinearEquations (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Fin C.dimension → originalPointAmbientStalk C E σ k :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   fun r => originalPointStalkScalar C E σ k
     (originalPointAffineEquations C E σ k r)
 
 /-- Convert just the retained actual affine family to the list receiver of
 Mathlib's existing flat base-change theorem. No new equation is selected. -/
 private theorem originalPointAffineEquations_weaklyRegular (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     RingTheory.Sequence.IsWeaklyRegular (originalPointAffineRing C)
       (List.ofFn (originalPointAffineEquations C E σ k)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have aux (n : ℕ) (g : Fin n → originalPointAffineRing C)
       (hg : RegularEquationFamily n g) :
       RingTheory.Sequence.IsWeaklyRegular (originalPointAffineRing C) (List.ofFn g) := by
@@ -4209,7 +5842,13 @@ private theorem originalPointAffineEquations_weaklyRegular (k : J) :
 
 /-- Actual localization preserves the original regular point equations. -/
 private theorem originalPointStalkLinearEquations_regular (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     RegularEquationFamily C.dimension (originalPointStalkLinearEquations C E σ k) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := (originalPointStalkScalar C E σ k).toAlgebra
   letI : Module.Flat (originalPointAffineRing C) (originalPointAmbientStalk C E σ k) :=
     RingHom.flat_algebraMap_iff.mp (originalPointStalkScalar_flat C E σ k)
@@ -4221,8 +5860,14 @@ private theorem originalPointStalkLinearEquations_regular (k : J) :
 
 /-- Its ideal is the SAME original ambient point maximal ideal. -/
 private theorem originalPointStalkLinearEquations_ideal (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     familyIdeal (originalPointStalkLinearEquations C E σ k) =
       IsLocalRing.maximalIdeal (originalPointAmbientStalk C E σ k) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [familyIdeal,originalPointStalkLinearEquations,Set.range_comp,
     ← Ideal.map_span]
   exact originalPointStalkLinearIdeal_maximal C E σ k
@@ -4235,30 +5880,55 @@ points, equations and coefficient maps below are Data32's existing ones. -/
 /-- The retained recursive resolution on precisely the mapped original
 point equations. No independently chosen stalk resolution is used. -/
 private def originalPointStalkEquationResolution (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   equationChainProjectiveResolution (originalPointStalkLinearEquations C E σ k)
     (originalPointStalkLinearEquations_regular C E σ k)
 
 /-- The canonical tensor/quotient map for the same actual point family. -/
 private def originalPointStalkEquationQuotientIso (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ModuleCat.extendScalars (originalPointStalkScalar C E σ k)).obj
       (equationSyzygy (originalPointAffineEquations C E σ k) 0) ≅
     equationSyzygy (originalPointStalkLinearEquations C E σ k) 0 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   equationQuotientScalarIso (originalPointStalkScalar C E σ k)
     (originalPointAffineEquations C E σ k)
 
 /-- The literal tensor-of-pairs isomorphism, on every degree and the zero
 term tail. It preserves the original Pn⊕Q(n−1) order and the minus-Q sign. -/
 private def originalPointStalkEquationComplexIso (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointStalkPointResolution C E σ k).complex ≅
       (originalPointStalkEquationResolution C E σ k).complex :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   equationChainScalarIso (originalPointStalkScalar C E σ k)
     (originalPointAffineEquations C E σ k)
 
 /-- The same isomorphism with its actual augmentation square. -/
 private def originalPointStalkEquationComparison (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ProjectiveResolution.Hom (originalPointStalkPointResolution C E σ k)
       (originalPointStalkEquationResolution C E σ k)
       (originalPointStalkEquationQuotientIso C E σ k).hom :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   equationResolutionScalarHom (originalPointStalkScalar C E σ k)
     (originalPointStalkScalar_flat C E σ k)
     (originalPointAffineEquations C E σ k)
@@ -4266,35 +5936,61 @@ private def originalPointStalkEquationComparison (k : J) :
     (originalPointStalkLinearEquations_regular C E σ k)
 
 private theorem originalPointStalkEquationComparison_augmentation (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointStalkEquationComparison C E σ k).hom.f 0 ≫
       (originalPointStalkEquationResolution C E σ k).π.f 0 =
     (originalPointStalkPointResolution C E σ k).π.f 0 ≫
       (originalPointStalkEquationQuotientIso C E σ k).hom := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simpa only [ChainComplex.single₀_map_f_zero] using
     (originalPointStalkEquationComparison C E σ k).hom_f_zero_comp_π_f_zero
 
 /-- Literal top-generator normalization: no unit or sign is introduced by
 localizing the existing equation resolution. -/
 private theorem originalPointStalkEquationComparison_topGenerator (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointStalkEquationComparison C E σ k).hom.f C.dimension
       ((1 : originalPointAmbientStalk C E σ k) ⊗ₜ[originalPointAffineRing C,
         originalPointStalkScalar C E σ k]
         equationTopGenerator (originalPointAffineRing C) C.dimension) =
       equationTopGenerator (originalPointAmbientStalk C E σ k) C.dimension :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   equationTermScalarEquiv_topGenerator (originalPointStalkScalar C E σ k) C.dimension
 
 /-- The exact original Laurent sign, now in the same ambient stalk. -/
 private def originalPointStalkTopHom (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     EquationHomTerm (originalPointAmbientStalk C E σ k) C.dimension C.dimension :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((-1 : originalPointAmbientStalk C E σ k) ^ originalPointLaurentTopExponent C E σ k) •
     (equationTopHomEquiv (originalPointAmbientStalk C E σ k) C.dimension).symm 1
 
 /-- Scalar extension on the target ring is the canonical tensor right
 unitor. This is the actual localization of the original top cochain. -/
 private def originalPointStalkScalarUnitIso (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ModuleCat.extendScalars (originalPointStalkScalar C E σ k)).obj
       (ModuleCat.of (originalPointAffineRing C) (originalPointAffineRing C)) ≅
     ModuleCat.of (originalPointAmbientStalk C E σ k) (originalPointAmbientStalk C E σ k) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := (originalPointStalkScalar C E σ k).toAlgebra
   exact (AlgebraTensorModule.rid (originalPointAffineRing C)
     (originalPointAmbientStalk C E σ k) (originalPointAmbientStalk C E σ k)).toModuleIso
@@ -4302,11 +5998,17 @@ private def originalPointStalkScalarUnitIso (k : J) :
 /-- Full original top-functional readback. BOTH the old Laurent coefficient
 and the recursive equation orientation are retained. -/
 private theorem originalPointStalkEquationComparison_topHom (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointStalkEquationComparison C E σ k).hom.f C.dimension ≫
       ModuleCat.ofHom (originalPointStalkTopHom C E σ k) =
     (ModuleCat.extendScalars (originalPointStalkScalar C E σ k)).map
       (ModuleCat.ofHom (originalPointAffineTopHom C E σ k)) ≫
       (originalPointStalkScalarUnitIso C E σ k).hom := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := (originalPointStalkScalar C E σ k).toAlgebra
   simpa only [originalPointStalkEquationComparison,equationResolutionScalarHom,
     originalPointStalkTopHom,originalPointAffineTopHom,originalPointStalkScalarUnitIso,
@@ -4319,6 +6021,9 @@ private theorem originalPointStalkEquationComparison_topHom (k : J) :
 and cochain. The preceding theorem identifies its RHS with the localization
 of the original affine Laurent top functional, not a newly selected class. -/
 private theorem originalPointStalkEquationComparison_extMk (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (CategoryTheory.Abelian.Ext.mk₀
       (originalPointStalkEquationQuotientIso C E σ k).hom).comp
       ((originalPointStalkEquationResolution C E σ k).extMk
@@ -4329,6 +6034,10 @@ private theorem originalPointStalkEquationComparison_extMk (k : J) :
         ModuleCat.ofHom (originalPointStalkTopHom C E σ k)) (C.dimension+1) rfl
       (by simp [← (originalPointStalkEquationComparison C E σ k).hom.comm_assoc,
         equationChainProjectiveResolution_top_closed]) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ProjectiveResolution.mk₀_comp_extMk
     (ModuleCat.ofHom (originalPointStalkTopHom C E σ k)) (C.dimension+1) rfl
     (equationChainProjectiveResolution_top_closed _ _ _)
@@ -4351,14 +6060,27 @@ private def originalPointStalkConeEquationHom (k : J) :
     simp only [Category.assoc]
 
 private def originalPointStalkConeTopHom (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointStalkConeResolution C E σ k).complex.X C.dimension ⟶
       ModuleCat.of (originalPointAmbientStalk C E σ k) (originalPointAmbientStalk C E σ k) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPointStalkConeEquationHom C E σ k).hom.f C.dimension ≫
     ModuleCat.ofHom (originalPointStalkTopHom C E σ k)
 
 private theorem originalPointStalkConeTopHom_closed (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointStalkConeResolution C E σ k).complex.d (C.dimension+1) C.dimension ≫
       originalPointStalkConeTopHom C E σ k = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalPointStalkConeTopHom,← Category.assoc,
     ← (originalPointStalkConeEquationHom C E σ k).hom.comm,Category.assoc]
   rw [equationChainProjectiveResolution_top_closed,comp_zero]
@@ -4366,6 +6088,9 @@ private theorem originalPointStalkConeTopHom_closed (k : J) :
 /-- The original point coefficient and the Mathlib extMk orientation are
 both still present. No normalization is inferred from nonvanishing. -/
 private theorem originalPointStalkTopHom_extMk (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointStalkEquationResolution C E σ k).extMk
       (ModuleCat.ofHom (originalPointStalkTopHom C E σ k)) (C.dimension+1) rfl
       (equationChainProjectiveResolution_top_closed _ _ _) =
@@ -4373,6 +6098,9 @@ private theorem originalPointStalkTopHom_extMk (k : J) :
       (((-1 : originalPointAmbientStalk C E σ k)^originalPointLaurentTopExponent C E σ k) •
         equationExtTopGenerator (originalPointStalkLinearEquations C E σ k)
           (originalPointStalkLinearEquations_regular C E σ k)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hN : 0 < C.dimension := by rw [← C.codimension_add_one]; omega
   have aux {n : ℕ} (g : Fin n → originalPointAmbientStalk C E σ k)
       (hg : RegularEquationFamily n g) (hn : 0 < n)
@@ -4390,33 +6118,54 @@ private theorem originalPointStalkTopHom_extMk (k : J) :
 
 /-- Original point quotient expressed by its actual maximal ideal. -/
 private def originalPointStalkMaximalQuotientIso (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     equationSyzygy (originalPointStalkLinearEquations C E σ k) 0 ≅
       ModuleCat.of (originalPointAmbientStalk C E σ k)
         ((originalPointAmbientStalk C E σ k) ⧸
           IsLocalRing.maximalIdeal (originalPointAmbientStalk C E σ k)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   equationQuotientIdealIso (originalPointStalkLinearEquations C E σ k) _
     (originalPointStalkLinearEquations_ideal C E σ k)
 
 /-- This augmentation is fixed before any Ext class or trace is evaluated. -/
 private def originalPointStalkCartierPointAugmentation (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalPointStalkCartierToPoint C E σ k ≫
     (originalPointStalkEquationQuotientIso C E σ k).hom ≫
     (originalPointStalkMaximalQuotientIso C E σ k).hom
 
 /-- The actual local point class pulled back to the ORIGINAL Cartier quotient. -/
 private def originalPointStalkCartierPointClass (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (CategoryTheory.Abelian.Ext.mk₀ (originalPointStalkCartierPointAugmentation C E σ k)).comp
     (equationExtGeneratorAtIdeal (originalPointStalkLinearEquations C E σ k)
       (originalPointStalkLinearEquations_regular C E σ k) _
       (originalPointStalkLinearEquations_ideal C E σ k)) (Nat.zero_add _)
 
 private theorem originalPointStalkCartierPointClass_readback (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointStalkCartierPointClass C E σ k =
       (CategoryTheory.Abelian.Ext.mk₀
         (originalPointStalkCartierToPoint C E σ k ≫
           (originalPointStalkEquationQuotientIso C E σ k).hom)).comp
         (equationExtTopGenerator (originalPointStalkLinearEquations C E σ k)
           (originalPointStalkLinearEquations_regular C E σ k)) (Nat.zero_add _) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalPointStalkCartierPointClass,equationExtGeneratorAtIdeal,
     originalPointStalkCartierPointAugmentation,originalPointStalkMaximalQuotientIso,
     ← CategoryTheory.Abelian.Ext.comp_assoc_of_second_deg_zero,
@@ -4426,12 +6175,18 @@ private theorem originalPointStalkCartierPointClass_readback (k : J) :
 /-- Exact local original-cone class, from the ACTUAL κ/H augmentation and
 literal extMk naturality. The coefficient is computed, not supplied. -/
 private theorem originalPointStalkConeTopExt_readback (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointStalkConeResolution C E σ k).extMk
       (originalPointStalkConeTopHom C E σ k) (C.dimension+1) rfl
       (originalPointStalkConeTopHom_closed C E σ k) =
     ((Nat.choose (C.dimension+1) 2 : ℕ) : ℤ).negOnePow •
       (((-1 : originalPointAmbientStalk C E σ k)^originalPointLaurentTopExponent C E σ k) •
         originalPointStalkCartierPointClass C E σ k) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := ProjectiveResolution.mk₀_comp_extMk
     (ModuleCat.ofHom (originalPointStalkTopHom C E σ k)) (C.dimension+1) rfl
     (equationChainProjectiveResolution_top_closed _ _ _)
@@ -4448,19 +6203,41 @@ ModuleCat B of global sections; no Ab-valued stalk is upgraded by inference. -/
 open ArithCoh.Archimedean.H1BaseChange
 
 private abbrev originalPointArithmeticChart (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   standardOpen (𝓞 K) C.dimension (originalPointChart C E σ k)
 private abbrev originalPointArithmeticChartAffine (k : J) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   standardOpen_isAffine (𝓞 K) C.dimension (originalPointChart C E σ k)
 private def originalPointCombinedStalkScalar (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Γ(space (𝓞 K) C.dimension, originalPointArithmeticChart C E σ k) →+*
       originalPointAmbientStalk C E σ k :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPointStalkScalar C E σ k).comp (originalPointAffineScalar C E σ k)
 
 /-- Literal pullback of the original affine restriction. Its scalar ring is
 B by moduleSpecΓFunctor, independently of any underlying Ab stalk. -/
 private def originalPointStalkGeometricSections (k : J)
     (N : (space (𝓞 K) C.dimension).Modules) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ModuleCat (originalPointAmbientStalk C E σ k) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (moduleSpecΓFunctor (R := originalPointAmbientStalk C E σ k)).obj
     ((Scheme.Modules.pullback (Spec.map
       (CommRingCat.ofHom (originalPointCombinedStalkScalar C E σ k)))).obj
@@ -4468,8 +6245,15 @@ private def originalPointStalkGeometricSections (k : J)
 
 private def originalPointStalkGeometricSectionMap (k : J)
     {N N' : (space (𝓞 K) C.dimension).Modules} (g : N ⟶ N') :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointStalkGeometricSections C E σ k N ⟶
       originalPointStalkGeometricSections C E σ k N' :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (moduleSpecΓFunctor (R := originalPointAmbientStalk C E σ k)).map
     ((Scheme.Modules.pullback (Spec.map
       (CommRingCat.ofHom (originalPointCombinedStalkScalar C E σ k)))).map
@@ -4481,10 +6265,17 @@ pullback-section comparison. No new equivalence of free modules is chosen. -/
 private def originalPointStalkGeometricSectionsIso (k : J)
     (N : (space (𝓞 K) C.dimension).Modules)
     [(N.restrict (originalPointArithmeticChartAffine C E σ k).fromSpec).IsQuasicoherent] :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ModuleCat.extendScalars (originalPointStalkScalar C E σ k)).obj
       ((ModuleCat.extendScalars (originalPointAffineScalar C E σ k)).obj
         (ModuleCat.of _ Γ(N, originalPointArithmeticChart C E σ k))) ≅
       originalPointStalkGeometricSections C E σ k N :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (ModuleCat.extendScalarsComp (originalPointAffineScalar C E σ k)
     (originalPointStalkScalar C E σ k)).symm.app _ ≪≫
   (ModuleCat.extendScalars (originalPointCombinedStalkScalar C E σ k)).mapIso
@@ -4501,6 +6292,9 @@ private theorem originalPointStalkGeometricSectionsIso_one_tmul (k : J)
     (N : (space (𝓞 K) C.dimension).Modules)
     [(N.restrict (originalPointArithmeticChartAffine C E σ k).fromSpec).IsQuasicoherent]
     (s : Γ(N, originalPointArithmeticChart C E σ k)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalPointStalkGeometricSectionsIso C E σ k N).hom
       ((1 : originalPointAmbientStalk C E σ k) ⊗ₜ
         ((1 : originalPointAffineRing C) ⊗ₜ s)) =
@@ -4509,6 +6303,9 @@ private theorem originalPointStalkGeometricSectionsIso_one_tmul (k : J)
       (N.restrict (originalPointArithmeticChartAffine C E σ k).fromSpec)
       ((affineOpenSectionsIso N (originalPointArithmeticChart C E σ k)
         (originalPointArithmeticChartAffine C E σ k)).inv s) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [← ModuleCat.extendScalarsComp_hom_app_one_tmul]
   simp only [originalPointStalkGeometricSectionsIso,Iso.trans_hom,
     Iso.symm_hom,ModuleCat.comp_apply,Iso.inv_hom_id_apply,
@@ -4518,6 +6315,9 @@ private theorem originalPointStalkGeometricSectionsIso_one_tmul (k : J)
 /-- The fixed arithmetic chart comparison commutes with the ACTUAL ideal
 inclusion. Its underlying maps are only the original presheaf restrictions. -/
 private theorem originalPointStalkChartSections_inclusion (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (moduleSpecΓFunctor (R := Γ(space (𝓞 K) C.dimension,
       originalPointArithmeticChart C E σ k))).map
         ((Scheme.Modules.restrictFunctor
@@ -4527,6 +6327,9 @@ private theorem originalPointStalkChartSections_inclusion (k : J) :
     (affineOpenSectionsIso GI (originalPointArithmeticChart C E σ k)
       (originalPointArithmeticChartAffine C E σ k)).hom ≫
         s3bAffineSectionMap (originalPointArithmeticChart C E σ k) ιI := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply ModuleCat.hom_ext
   ext s
   dsimp only [affineOpenSectionsIso,originalAffineSectionsLinearIso,
@@ -4539,6 +6342,9 @@ private theorem originalPointStalkChartSections_inclusion (k : J) :
 /-- The genuine affine pullback-section unit is natural in the original
 inclusion; no caller-supplied pairing or normalization occurs. -/
 private theorem originalPointStalkPullbackUnit_inclusion (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     affinePullbackSectionsUnit
       (CommRingCat.ofHom (originalPointCombinedStalkScalar C E σ k))
       (GI.restrict (originalPointArithmeticChartAffine C E σ k).fromSpec) ≫
@@ -4551,6 +6357,9 @@ private theorem originalPointStalkPullbackUnit_inclusion (k : J) :
       affinePullbackSectionsUnit
         (CommRingCat.ofHom (originalPointCombinedStalkScalar C E σ k))
         (GX.restrict (originalPointArithmeticChartAffine C E σ k).fromSpec) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   dsimp only [affinePullbackSectionsUnit,originalPointStalkGeometricSectionMap]
   have hn := (ArithCoh.RelativeCanonical.affinePushforwardSectionsNatIso
     (CommRingCat.ofHom (originalPointCombinedStalkScalar C E σ k))).hom.naturality
@@ -4569,11 +6378,17 @@ private theorem originalPointStalkPullbackUnit_inclusion (k : J) :
 /-- SAME original localized ideal inclusion, now between genuine geometric
 section modules. Both nested scalar units and every coefficient are retained. -/
 private theorem originalPointStalkGeometricSections_inclusion (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ModuleCat.extendScalars (originalPointStalkScalar C E σ k)).map
       (originalPointAffineIdealInclusion C E σ k) ≫
         (originalPointStalkGeometricSectionsIso C E σ k GX).hom =
     (originalPointStalkGeometricSectionsIso C E σ k GI).hom ≫
       originalPointStalkGeometricSectionMap C E σ k ιI := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply ModuleCat.ExtendScalars.hom_ext
   intro z
   induction z using TensorProduct.induction_on with
@@ -4601,18 +6416,32 @@ private theorem originalPointStalkGeometricSections_inclusion (k : J) :
 
 /-- Actual P augmentation into the just-identified geometric unit module. -/
 private def originalPointStalkUnitGeometricAugmentation (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ModuleCat.extendScalars (originalPointStalkScalar C E σ k)).obj
       ((originalPointAffineSourceResolution C E σ k).complex.X 0) ⟶
       originalPointStalkGeometricSections C E σ k GX :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (ModuleCat.extendScalars (originalPointStalkScalar C E σ k)).map
     ((originalPointAffineSourceResolution C E σ k).π.f 0) ≫
       (originalPointStalkGeometricSectionsIso C E σ k GX).hom
 
 /-- Actual Q augmentation into the just-identified geometric ideal module. -/
 private def originalPointStalkIdealGeometricAugmentation (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ModuleCat.extendScalars (originalPointStalkScalar C E σ k)).obj
       ((originalPointAffineCommonResolution C E σ k).complex.X 0) ⟶
       originalPointStalkGeometricSections C E σ k GI :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (ModuleCat.extendScalars (originalPointStalkScalar C E σ k)).map
     ((originalPointAffineCommonResolution C E σ k).π.f 0) ≫
       (originalPointStalkGeometricSectionsIso C E σ k GI).hom
@@ -4620,11 +6449,17 @@ private def originalPointStalkIdealGeometricAugmentation (k : J) :
 /-- The literal original common r commutes with these actual geometric
 augmentations. This is the square used by the Cartier cone comparison. -/
 private theorem originalPointStalkGeometricAugmentation_right (k : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ModuleCat.extendScalars (originalPointStalkScalar C E σ k)).map
       ((originalPointAffineRight C E σ k).f 0) ≫
         originalPointStalkUnitGeometricAugmentation C E σ k =
     originalPointStalkIdealGeometricAugmentation C E σ k ≫
       originalPointStalkGeometricSectionMap C E σ k ιI := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   dsimp only [originalPointStalkUnitGeometricAugmentation,
     originalPointStalkIdealGeometricAugmentation]
   rw [← Functor.map_comp_assoc,

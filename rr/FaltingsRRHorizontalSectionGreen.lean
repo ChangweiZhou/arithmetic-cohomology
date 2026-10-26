@@ -64,7 +64,14 @@ namespace ArithCoh.Faltings.RiemannRochConstruction
 attribute [local instance] coordinateAlgebra
 
 private theorem originalFiniteRing_no_complex_point
-    (B : Type) [CommRing B] [Finite B] (f : B →+* ℂ) : False := by
+    (B : Type) [CommRing B] [Finite B] (f : B →+* ℂ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    False := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := congrArg f (card_nsmul_eq_zero' (x := (1 : B)))
   have hz : (Nat.card B : ℂ) = 0 := by simpa using h
   exact (Nat.cast_ne_zero.mpr (Nat.card_ne_zero (α := B))) hz
@@ -84,7 +91,14 @@ not replace a thickening by its reduced support. -/
 theorem actualRRDistinctHorizontalPrimePoints_ne
     (p q : Prime) (hp : (C.f p.1).asIdeal = ⊥)
     (hq : (C.f q.1).asIdeal = ⊥) (hpq : p ≠ q) (σ : K →+* ℂ) :
-    let E := (sectionGreenLines% actualRRHorizontalCartier) C hregular hdim p hp
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    let E :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  (sectionGreenLines% actualRRHorizontalCartier) C hregular hdim p hp
     let F := (sectionGreenLines% actualRRHorizontalCartier) C hregular hdim q hq
     letI : IsIntegral E.D := (sectionGreenLines% actualRRPrimeClosure_isIntegral) C p
     letI : IsIntegral F.D := (sectionGreenLines% actualRRPrimeClosure_isIntegral) C q
@@ -151,9 +165,15 @@ local notation "cancelU" => (sectionGreenCancel% actualRRPositiveCancellationCov
 its original ideal inclusion, after removing the two specified right units.
 This is a map equation, with no freely supplied pointwise normalization. -/
 theorem actualRRPrimeSingletonCanonicalSection_contraction :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (sheafTensorRightUnitIso Iq).inv ≫
       sheafTensorMap (𝟙 Iq) (sq ≫ word.hom) ≫ eval.hom =
         immersionIdealInclusion iq := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let V : C.X → C.X.Opens := fun t => (cI).U t ⊓ cancelU t
   have hV : (⨆ t, V t) = ⊤ := by
     apply top_unique
@@ -206,12 +226,16 @@ local notation "Iq" => (sectionGreenLines% actualRRPrimeNegative) C q
 local notation "iq" => (sectionGreenLines% actualRRPrimeImmersion) C q
 local notation "PB" => Scheme.Modules.pullback (complexFibreι C σ)
 local instance : IsClosedImmersion iq := (sectionGreenLines% actualRRPrimeImmersion_isClosedImmersion) C q
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-
 /-- The literal fibre functional of the original ideal inclusion. -/
 def actualRRPrimeIdealPointFunctional :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     GeometricComplexPointFibre ((PB).obj Iq) x.val →ₗ[ℂ] ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((sectionGreenMetric% actualRRUnitPointGreenDatum) C σ x).coordinate.toLinearMap.comp
     ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).map
       ((Scheme.Modules.pullback x.val).map ((PB).map (immersionIdealInclusion iq)))).hom
@@ -222,9 +246,15 @@ variable (U : C.X.Opens) (hU : IsAffineOpen U)
 /-- The retained native ideal basis was obtained from THIS arithmetic frame.
 Its scalar is therefore the literal inclusion of the original frame vector. -/
 private theorem actualRRPrimeNativeFrame_coefficient :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointFunctionalLocalCoefficient Iq (immersionIdealInclusion iq) U e =
       ((sectionGreenGenerator% actualRRHorizontalAffine_originalNativeBasis)
         C q U e ()).val := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let j := iq ∣_ U
   let er := (sectionGreenGenerator% actualRRHorizontalAffine_originalRestrictedFrame)
     C q U e
@@ -269,9 +299,15 @@ private theorem actualRRPrimeAwayCoordinate_inclusion
       (primeHorizontalOriginalPoint C Eq σ b).val default ∉ (u ''ᵁ W.1))
     (hxW : Set.range x.val ⊆ (u ''ᵁ W.1 : Set (complexFibre C σ)))
     (v : GeometricComplexPointFibre ((PB).obj Iq) x.val) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (sectionGreenSelected% actualRRHorizontalOriginalPrimeAwayCoordinatesAtChart)
       C hregular hdim q hq σ U hU e x W hAway hxW v =
         actualRRPrimeIdealPointFunctional C q σ x v := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   let s := (Algebra.TensorProduct.includeRight.toRingHom : S →+* ℂ ⊗[𝓞 K] S)
@@ -331,8 +367,14 @@ the already selected arithmetic chart, never exposed by the degree theorem. -/
 private theorem actualRRPrimePositiveSection_coordinate
     (eI : GeometricComplexPointFibre (complexLine C σ Iq) x.val ≃ₗ[ℂ] ℂ)
     (hI : ∀ v, eI v = actualRRPrimeIdealPointFunctional C q σ x v) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (sectionGreenTensor% actualRRPrimePositivePointCoordinates) C σ x hregular hdim q eI
       (F.map (sq ≫ word.hom) (eU.symm 1)) = 1 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let eP := Classical.choice (geometricFibre_nonempty_linearEquiv (complexLine C σ Pq)
     (pullback_locallyRankOne (complexFibreι C σ) Pq hPq) x.val)
   let T := (sectionGreenTensor% actualRRArithmeticTensorFibreEquiv) C σ x Iq Pq hIq hPq eI eP
@@ -373,12 +415,11 @@ section ActualHorizontalSection
 variable (p q : Prime) (hp : (C.f p.1).asIdeal = ⊥) (hpq : p ≠ q) (σ : K →+* ℂ)
 local notation "E" => (sectionGreenLines% actualRRHorizontalCartier) C hregular hdim p hp
 local instance : IsIntegral E.D := (sectionGreenLines% actualRRPrimeClosure_isIntegral) C p
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
 local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
 local instance : FiniteDimensional K (primeHorizontalGenericField C E) := primeHorizontalGenericField_finite C E
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) := primeHorizontalGenericField_separable C E
-local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C E)
+local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
+  primeHorizontalPointIndex K (primeHorizontalGenericField C E))
 local notation "x[" j "]" => primeHorizontalOriginalPoint C E σ j
 variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
 local instance : TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
@@ -394,7 +435,13 @@ local notation "dN[" j "]" => (sectionGreenMetric% actualRRFiniteSheafListPointG
 private theorem actualRRHorizontalSection_negativeCoordinate (j : J)
     (v : GeometricComplexPointFibre (complexLine C σ
       ((sectionGreenLines% actualRRPrimeNegative) C q)) x[j].val) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     dI[j].coordinate v = actualRRPrimeIdealPointFunctional C q σ x[j] v := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   by_cases hq : (C.f q.1).asIdeal = ⊥
   · let Q := (sectionGreenLines% actualRRHorizontalCartier) C hregular hdim q hq
     letI : IsIntegral Q.D := (sectionGreenLines% actualRRPrimeClosure_isIntegral) C q
@@ -424,8 +471,14 @@ private theorem actualRRHorizontalSection_negativeCoordinate (j : J)
 /-- This is the actual positive singleton coordinate, retaining its power
 unit and its list unit. No vector or metric is chosen by this statement. -/
 theorem actualRRHorizontalPrimeSection_coordinate (j : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     dN[j].coordinate
       (actualRRHorizontalPrimeSectionFibreVector C hregular hdim p q hp σ j) = 1 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let F := Scheme.Modules.pullback (complexFibreι C σ) ⋙
     Scheme.Modules.pullback x[j].val ⋙ moduleSpecΓFunctor (R := CommRingCat.of ℂ)
   let sq := (sectionGreenOriginal% actualRRPrimeSingletonCanonicalSection) C hregular hdim q
@@ -452,10 +505,16 @@ theorem actualRRHorizontalPrimeSection_coordinate (j : J) :
 all original off-support factors for a horizontal prime, and one for a vertical
 prime. In particular the canonical arithmetic determinant is NOT inserted here. -/
 theorem actualRRHorizontalPrimeSection_fibre_norm (j : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRFiniteSheafListPointNorm C hregular hdim σ hSmooth P A hConnected
       Dq.1 Dq.1.support.toList x[j]
       (actualRRHorizontalPrimeSectionFibreVector C hregular hdim p q hp σ j) =
         dI[j].coefficient := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [← actualRRHorizontalPrimeSectionMetricScalar_norm
     C hregular hdim p q hp σ hSmooth P A hConnected j]
   unfold actualRRHorizontalPrimeSectionMetricScalar
@@ -488,7 +547,8 @@ local instance : IsIntegral E.D := (sectionGreenLines% actualRRPrimeClosure_isIn
 local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
 local instance : FiniteDimensional K (primeHorizontalGenericField C E) := primeHorizontalGenericField_finite C E
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) := primeHorizontalGenericField_separable C E
-local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C E)
+local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
+  primeHorizontalPointIndex K (primeHorizontalGenericField C E))
 local instance : Fintype J := Fintype.ofFinite J
 local notation "Dq" => finitePrime Prime (InfinitePlace K) q
 
@@ -497,6 +557,13 @@ private theorem originalHorizontalSupport_sum
     (T : RelEffCartierDivisor C.f) [IsIntegral T.D] (σ : K →+* ℂ)
     (f : ComplexRationalPoint C σ → ℝ) :
     letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    letI : Algebra K ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  σ.toAlgebra
     letI : Field (primeHorizontalGenericField C T) := primeHorizontalGenericField_field C T
     letI : FiniteDimensional K (primeHorizontalGenericField C T) := primeHorizontalGenericField_finite C T
     letI : Algebra.IsSeparable K (primeHorizontalGenericField C T) := primeHorizontalGenericField_separable C T
@@ -517,7 +584,14 @@ private theorem originalHorizontalSupport_sum
 Off-diagonal disjointness was proved from the full meeting, and reciprocity
 is used only to place the original two arguments in I04's stated order. -/
 theorem actualRRHorizontalPrimeSection_log_norm_sum (w : InfinitePlace K) :
-    letI : Algebra K ℂ := w.embedding.toAlgebra
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    letI : Algebra K ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  w.embedding.toAlgebra
     (∑ j : J, Real.log
       (actualRRFiniteSheafListPointNorm C hregular hdim w.embedding hSmooth
         (P w) (A w) (hConnected w) Dq.1 Dq.1.support.toList

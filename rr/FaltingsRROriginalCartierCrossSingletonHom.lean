@@ -41,7 +41,6 @@ local notation "uI" => (Scheme.Modules.pushforward C.embedding).map (immersionId
 local instance : GX.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
 local instance : GI.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C _ E.cartier
 attribute [local instance] coordinateAlgebra
-local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : Field (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_field C₀ E
 local instance : FiniteDimensional K (primeHorizontalGenericField C₀ E) :=
@@ -50,7 +49,8 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_separable C₀ E
 local instance (n q : ℕ) : Fintype ((originalHomPoint% PointIndex) n q) :=
   (originalHomPoint% pointIndexFintype) n q
-local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)
+local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
+  primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E))
 variable (j k : J)
 local notation "i" => (originalHomData% originalPointChart) C E σ k
 local notation "T" => (originalHomData% originalPointAffineRing) C
@@ -75,39 +75,80 @@ local macro "crossSingletonAffine%" n:ident : term =>
     (`ArithCoh.Faltings.RRPointOriginalApplication ++ n.getId.eraseMacroScopes))
 
 /-- Actual source-point exterior coefficient at the TARGET singleton. -/
-def originalCartierCrossSingletonTopCoefficient : ℂ :=
+def originalCartierCrossSingletonTopCoefficient :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   pointExteriorCoefficient ((originalHomData% originalPointChart) C E σ j)
     ((originalHomData% originalPointCoordinates) C E σ j) N {i} (by simp)
     (equationTopGenerator ℂ N)
 local notation "λ" => originalCartierCrossSingletonTopCoefficient C E σ j k
 
 /-- The original singleton functional in the target's original omega frame. -/
-def originalCartierCrossAffineTopHom : EquationHomTerm T N N :=
+def originalCartierCrossAffineTopHom :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    EquationHomTerm T N N :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   MvPolynomial.C λ • (equationTopHomEquiv T N).symm 1
 
 private theorem crossAffineTopHom_generator :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierCrossAffineTopHom C E σ j k (equationTopGenerator T N) =
       MvPolynomial.C λ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp [originalCartierCrossAffineTopHom,equationTopHomEquiv]
 
-def originalCartierCrossAffineTopHomAtCodimension : EquationHomTerm T N (c+1) := by
+def originalCartierCrossAffineTopHomAtCodimension :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    EquationHomTerm T N (c+1) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [C.codimension_add_one]
   exact originalCartierCrossAffineTopHom C E σ j k
 
 private theorem crossTopHomBasis (n : ℕ) (hn : n = N)
     (b : (originalHomPoint% PointIndex) N n) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (show EquationHomTerm T N n from by
       rw [hn]
       exact originalCartierCrossAffineTopHom C E σ j k)
       ((originalHomData% originalPointRecursiveBasis) T N n b) = MvPolynomial.C λ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   subst n
   rw [crossSingletonOriginal% originalRecursiveTopBasis]
   exact crossAffineTopHom_generator C E σ j k
 
 private theorem crossTopLaurentBasis (n : ℕ) (hn : n = N)
     (b : Fin (rankK n)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalHomData% originalPointLaurentAmb) C E σ j (n:ℤ) b {i} =
       Finsupp.single (inverseOpenExponent {i}) λ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   subst n
   rw [originalHomData% originalPointLaurentAmb,dif_pos (by simp [b.isLt])]
   simp only [Int.toNat_natCast]
@@ -116,9 +157,15 @@ private theorem crossTopLaurentBasis (n : ℕ) (hn : n = N)
   rfl
 
 private theorem crossSingletonXi_cancel :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     polyToL ℂ N (MvPolynomial.X i) *
       (Finsupp.single (inverseOpenExponent {i}) λ : LA) =
     polyToL ℂ N (MvPolynomial.C λ) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hX : polyToL ℂ N (MvPolynomial.X i) =
       AddMonoidAlgebra.single (Pi.single i (1:ℤ)) (1:ℂ) := by
     change Finsupp.mapDomain _ (Finsupp.single _ 1) = _
@@ -132,11 +179,17 @@ private theorem crossSingletonXi_cancel :
 
 /-- Literal finite coordinate reconstruction of the SAME affine H. -/
 private theorem crossAffineH_top_sum (a : Fin (rankQ c)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierCrossAffineTopHomAtCodimension C E σ j k
       (originalPointCrossAffineH C E σ j k c
         ((originalHomData% originalPointAffineCommonBaseChangedBasis) C E σ k c a)) =
     ∑ b : Fin (rankK (c+1)),
       d₀ ((originalHomData% originalPointHFiniteMatrix) C E σ j c b a) * MvPolynomial.C λ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [crossSingletonAffine% crossH_basis]
   have hr := congrArg
     ((originalHomData% originalPointTermMap) d₀ N (c+1))
@@ -161,11 +214,17 @@ and before taking the corrected cycle. The Xi denominator cancels to one;
 the retained Laurent top exponent is not normalized away. -/
 theorem originalCartierCommonDualSingletonCoefficient_crossPrimitive
     (a : Fin (rankQ c)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierCommonDualSingletonCoefficient C E σ k c
       (originalCartierCommonTotalPrimitiveAtCodimension C E σ j) a =
     originalCartierCrossAffineTopHomAtCodimension C E σ j k
       (originalPointCrossAffineH C E σ j k c
         ((originalHomData% originalPointAffineCommonBaseChangedBasis) C E σ k c a)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let q : Aᵢ := (crossSingletonOriginal% originalCommonSingletonRange) C E σ k c
     (originalCartierCommonTotalPrimitiveAtCodimension C E σ j) a
   let F : PolyC := ∑ b : Fin (rankK (c+1)),
@@ -215,11 +274,17 @@ theorem originalCartierCommonDualSingletonCoefficient_crossPrimitive
 
 /-- The actual κ term on the original basechanged unit basis. -/
 private theorem crossAffineKappa_top_sum (a : Fin (rankP N)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierCrossAffineTopHom C E σ j k
       (originalPointCrossAffineKappaTerm C E σ j k N
         ((originalHomData% originalPointAffineBaseChangedBasis) C E σ k N a)) =
     ∑ b : Fin (rankK N),
       d₀ ((originalHomData% originalPointKappaFiniteMatrix) C E σ j N b a) * MvPolynomial.C λ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [crossSingletonAffine% crossKappaTerm_basis]
   have hr := congrArg ((originalHomData% originalPointTermMap) d₀ N N)
     ((originalHomPoint% pointCoordinates_reconstruct) N N N
@@ -237,11 +302,17 @@ private theorem crossAffineKappa_top_sum (a : Fin (rankP N)) :
 original affine κ coefficient. This is not an Ext or trace normalization. -/
 theorem originalCartierUnitDualSingletonCoefficient_crossKappa
     (a : Fin (rankP N)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierUnitDualSingletonCoefficient C E σ k N
       ((originalHomData% originalPointCurveTotalRepresentative) C E σ j) a =
     originalCartierCrossAffineTopHom C E σ j k
       (originalPointCrossAffineKappaTerm C E σ j k N
         ((originalHomData% originalPointAffineBaseChangedBasis) C E σ k N a)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let q : Aᵢ := (crossSingletonOriginal% originalUnitSingletonRange) C E σ k N
     ((originalHomData% originalPointCurveTotalRepresentative) C E σ j) a
   let F : PolyC := ∑ b : Fin (rankK N),

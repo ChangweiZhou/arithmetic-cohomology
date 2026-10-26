@@ -21,13 +21,11 @@ variable {K : Type} [Field K] [NumberField K]
   (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M)
   (σ : K →+* ℂ)
 attribute [local instance] coordinateAlgebra
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
 local instance : FiniteDimensional K (primeHorizontalGenericField C E) := primeHorizontalGenericField_finite C E
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) := primeHorizontalGenericField_separable C E
-local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C E)
+local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
+  primeHorizontalPointIndex K (primeHorizontalGenericField C E))
 local instance : Fintype J := Fintype.ofFinite _
 local notation "q[" j "]" => primeHorizontalOriginalPoint C E σ j
 local notation "LM" => sheafTensor L M
@@ -60,7 +58,13 @@ local notation "bLM" => originalSupportedCanonicalPointBasis C E LM hLM σ
 local notation "bU" => originalSupportedUnitPointBasis C E σ
 
 private theorem actualRRNormTensorRight_weighted (x : Qσ[M]) (j : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     vU (actualRRNormTensorRightComplexEquiv C E L M hL hM σ x) j = m[j] * vM x j := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   change actualRRDoublePullbackUnitCoordinate (complexFibreι C σ) q[j].val
     (actualRRRestrictionPointEvaluation C E σ O j
       (actualRRNormTensorRightComplexEquiv C E L M hL hM σ x)) = _
@@ -72,7 +76,13 @@ private theorem actualRRNormTensorRight_weighted (x : Qσ[M]) (j : J) :
   <;> ring
 
 private theorem actualRRNormTensorProduct_weighted (x : Qσ[LM]) (j : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     vL (actualRRNormTensorProductComplexEquiv C E L M hL hM σ x) j = m[j] * vLM x j := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [actualRRSupportWeightedEvaluation_apply,
     actualRRNormTensorProductComplex_point C E L M hL hM σ j x,
     actualRRNormTensorProductPoint_scalar C E σ L M hL hM j (cL j) (cM j),
@@ -86,9 +96,15 @@ private theorem actualRRNormTensorProduct_weighted (x : Qσ[LM]) (j : J) :
 
 /-- Actual right-map determinant in the retained numerator/unit frames. -/
 theorem actualRRNormTensorRight_frameNorm :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ‖σ (actualRRNormTensorRightDeterminant C E L M hL hM)‖ *
       actualRRRestrictionUnitFrameNorm C E σ =
     (∏ j : J, ‖m[j]‖) * actualRRDatumRestrictionFrameNorm C E M hM σ dM := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let r := finCongr (actualRRNormTensorRightRank C E L M hL hM)
   let idxM := actualRRSupportFramePointIndex C E σ M hM cM wM hwM
   let idxU := actualRRRestrictionUnitPointIndexEquiv C E σ
@@ -118,9 +134,15 @@ theorem actualRRNormTensorRight_frameNorm :
 
 /-- Actual product-map determinant with the SAME diagonal scalar product. -/
 theorem actualRRNormTensorProduct_frameNorm :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ‖σ (actualRRNormTensorProductDeterminant C E L M hL hM)‖ *
       actualRRDatumRestrictionFrameNorm C E L hL σ dL =
     (∏ j : J, ‖m[j]‖) * actualRRDatumRestrictionFrameNorm C E LM hLM σ dLM := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let r := finCongr (actualRRNormTensorProductRank C E L M hL hM)
   let idxLM := actualRRSupportFramePointIndex C E σ LM hLM cLM wLM hwLM
   let idxL := actualRRSupportFramePointIndex C E σ L hL cL wL hwL
@@ -146,12 +168,18 @@ theorem actualRRNormTensorProduct_frameNorm :
 /-- Exact point-frame tensor equation on the SAME retained arithmetic bases.
 This closes the complex side of the two equal-cokernel index formulas. -/
 theorem actualRRNormTensor_frameNorm_cross_mul :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRDatumRestrictionFrameNorm C E LM hLM σ dLM *
       actualRRRestrictionUnitFrameNorm C E σ *
       ‖σ (actualRRNormTensorRightDeterminant C E L M hL hM)‖ =
     actualRRDatumRestrictionFrameNorm C E L hL σ dL *
       actualRRDatumRestrictionFrameNorm C E M hM σ dM *
       ‖σ (actualRRNormTensorProductDeterminant C E L M hL hM)‖ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hR := actualRRNormTensorRight_frameNorm C E L M hL hM σ dM
   have hP := actualRRNormTensorProduct_frameNorm C E L M hL hM σ dL dM
   calc

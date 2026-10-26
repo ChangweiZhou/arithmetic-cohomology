@@ -29,8 +29,14 @@ private theorem originalSerre_coordinate_transport
     (e0 : V ≃ₗ[ℂ] V') (e1 : W ≃ₗ[ℂ] W')
     (h0 : a.map e0 = a') (h1 : b.map e1 = b')
     (x : CohomologyLine V W) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     topLineCoordinate a' b' (cohomologyExteriorTransport e0 e1 x) =
       topLineCoordinate a b x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   conv_lhs => rw [← topLineVector_spans a b x]
   rw [map_smul, topLineVector_transport, h0, h1, map_smul]
   simp only [topLineCoordinate, topLineVector, LinearEquiv.trans_apply,
@@ -39,9 +45,6 @@ private theorem originalSerre_coordinate_transport
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules) (hL : LocallyRankOne L)
   (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "S" => arithmeticSerreTarget C L hL
 local notation "hS" => arithmeticSerreTarget_locallyRankOne C L hL
@@ -83,12 +86,18 @@ rank and negative-transpose signs, whose complex norms are one. -/
 theorem originalPointSerreLambda_coefficient_norm {p q : ℕ}
     (bL0 : Basis (Fin p) ℂ H[L,0]) (bL1 : Basis (Fin q) ℂ H[L,1])
     (bS0 : Basis (Fin q) ℂ H[S,0]) (bS1 : Basis (Fin p) ℂ H[S,1]) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ‖topLineCoordinate bS0 bS1
       (originalPointSerreLambda C L hL σ (topLineVector bL0 bL1))‖ =
     ‖(originalPairingMatrix (originalPointSerrePairing0 C L hL σ).toLinearMap
         bS1 bL0).det‖ /
       ‖(originalPairingMatrix (originalPointSerrePairing1 C L hL σ).toLinearMap
         bS0 bL1).det‖ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let t0 := LinearEquiv.ofBijective (originalS3BComplexTrace C L hL σ).H0map
     (originalS3BComplexTrace_isQuasiIso C L hL σ).1
   let t1 := LinearEquiv.ofBijective (originalS3BComplexTrace C L hL σ).H1map

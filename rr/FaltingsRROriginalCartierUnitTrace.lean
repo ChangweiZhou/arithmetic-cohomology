@@ -41,16 +41,32 @@ local notation "TG" => arithmeticSerreGeometricModelTrace C O hO MO NO
 local instance : G.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
 
 /-- The direct unit model lift in degree zero, before coefficient extension. -/
-def originalCartierUnitPrimalTerm : MO.P0 →ₗ[R]
+def originalCartierUnitPrimalTerm :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    MO.P0 →ₗ[R]
     (s3bTotalCech R C.dimension G C.dimension_pos).X 0 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((arithmeticS3BModelLift C O hO MO).f 0).hom.comp
     (((twoTermCochain MO.d).extendXIso ComplexShape.embeddingUpNat
       (i := 0) (by rfl)).inv.hom)
 
 /-- The direct unit Serre-model lift in total degree N. The same original
 geometric roof is used, without the common ideal's left factor. -/
-def originalCartierUnitDualTerm : NO.P1 →ₗ[R]
+def originalCartierUnitDualTerm :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    NO.P1 →ₗ[R]
     (s3bDualTotalCech R C.dimension G C.dimension_pos).X n :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (((arithmeticSerreGeometricModelLift C O hO NO ≫
       arithmeticSerreGeometricRoofLeft C O hO).f n).hom).comp
     (((twoTermCochain NO.d).extendXIso (ComplexShape.embeddingUpIntGE c)
@@ -60,9 +76,15 @@ def originalCartierUnitDualTerm : NO.P1 →ₗ[R]
 The shifted-dual target coordinate evaluates on the original P0 term.
 No sign is borrowed from the degree-zero companion. -/
 theorem originalCartierUnitFiniteTrace_evaluation (y : NO.P1) (x : MO.P0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     TG.f1 y x = localTotPairing P n
       (originalCartierUnitDualTerm C y).val
       (originalCartierUnitPrimalTerm C x).val := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hext := congrArg (fun t => t.f n)
     (twoTermMapOfExtension_map c
       (arithmeticSerreGeometricModelTranslatedTrace C O hO MO NO))
@@ -95,7 +117,6 @@ theorem originalCartierUnitFiniteTrace_evaluation (y : NO.P1) (x : MO.P0) :
 
 section Complex
 variable (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local notation "Pσ" => (unitPointData% originalPointPolyData) C σ
@@ -103,21 +124,42 @@ local notation "TGσ" => originalComplexConeHom (K := K) TG
 
 /-- Actual unit coefficient map in any one original primal total degree. -/
 def originalCartierUnitPrimalCoefficients (m : ℤ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (totT R C.dimension P (allSlots P) (allSlots_ok P)).X m →ₗ[R]
       (totT ℂ C.dimension Pσ (allSlots Pσ) (allSlots_ok Pσ)).X m :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (unitCoefficient% cartierCoefficientTerm) P m
 
 /-- Actual unit coefficient map in the original transposed total. -/
 def originalCartierUnitDualCoefficients (m : ℤ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (totG R C.dimension P (allSlots P) (allSlots_ok P)).X m →ₗ[R]
       (totG ℂ C.dimension Pσ (allSlots Pσ) (allSlots_ok Pσ)).X m :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (unitCoefficient% cartierCoefficientTerm) P.dual m
 
 /-- Twice extending the original P0 lift. This is the actual tensor map,
 not a newly chosen total or a chosen inverse to its cohomology map. -/
 def originalCartierUnitPrimalTermComplex :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ℂ ⊗[K] (K ⊗[R] MO.P0)) →ₗ[ℂ]
       (totT ℂ C.dimension Pσ (allSlots Pσ) (allSlots_ok Pσ)).X 0 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (unitCoefficient% cartierExtendFinite) (S := ℂ)
     ((unitCoefficient% cartierExtendFinite) (S := K)
       ((originalCartierUnitPrimalCoefficients C σ 0).comp
@@ -125,8 +167,15 @@ def originalCartierUnitPrimalTermComplex :
 
 /-- Twice extending the direct geometric unit target lift in degree N. -/
 def originalCartierUnitDualTermComplex :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ℂ ⊗[K] (K ⊗[R] NO.P1)) →ₗ[ℂ]
       (totG ℂ C.dimension Pσ (allSlots Pσ) (allSlots_ok Pσ)).X n :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (unitCoefficient% cartierExtendFinite) (S := ℂ)
     ((unitCoefficient% cartierExtendFinite) (S := K)
       ((originalCartierUnitDualCoefficients C σ n).comp
@@ -134,18 +183,30 @@ def originalCartierUnitDualTermComplex :
 
 @[simp] theorem originalCartierUnitPrimalTermComplex_tmul
     (z : ℂ) (a : K) (x : MO.P0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierUnitPrimalTermComplex C σ (z ⊗ₜ[K] (a ⊗ₜ[R] x)) =
       (z * σ a) • originalCartierUnitPrimalCoefficients C σ 0
         (originalCartierUnitPrimalTerm C x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalCartierUnitPrimalTermComplex,
     unitCoefficient% cartierExtendFinite_tmul, LinearMap.comp_apply,
     IsScalarTower.smul_assoc, Algebra.smul_def]
 
 @[simp] theorem originalCartierUnitDualTermComplex_tmul
     (z : ℂ) (a : K) (y : NO.P1) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierUnitDualTermComplex C σ (z ⊗ₜ[K] (a ⊗ₜ[R] y)) =
       (z * σ a) • originalCartierUnitDualCoefficients C σ n
         (originalCartierUnitDualTerm C y) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalCartierUnitDualTermComplex,
     unitCoefficient% cartierExtendFinite_tmul, LinearMap.comp_apply,
     IsScalarTower.smul_assoc, Algebra.smul_def]
@@ -155,9 +216,15 @@ coefficient-pairing theorem is applied on the four pure tensor factors. -/
 theorem originalCartierUnitTrace_complex_evaluation
     (y : ℂ ⊗[K] (K ⊗[R] NO.P1))
     (x : ℂ ⊗[K] (K ⊗[R] MO.P0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     localTotPairing Pσ n (originalCartierUnitDualTermComplex C σ y).val
       (originalCartierUnitPrimalTermComplex C σ x).val =
     originalComplexDualTerm σ MO.P0 (TGσ.f1 y) x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   induction y using TensorProduct.induction_on with
   | zero => simp only [map_zero, Submodule.coe_zero, LinearMap.zero_apply]
   | add y y' hy hy' => simp only [map_add, Submodule.coe_add, LinearMap.add_apply, hy, hy']
@@ -195,11 +262,17 @@ are retained. No cycle is selected by its pairing value. -/
 theorem originalCartierUnitFiniteTrace_pointPairing0
     (y : ℂ ⊗[K] (K ⊗[R] NO.P1))
     (x : TwoTermH0 (complexDifferential (K := K) MO.d)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointSerrePairing0 C O hO σ
       (originalRRFiniteModelPointH1 C₀ SO
         (arithmeticSerreTarget_locallyRankOne C O hO) NO σ (Submodule.Quotient.mk y))
       (originalRRFiniteModelPointH0 C₀ O hO MO σ x) =
     originalComplexDualTerm σ MO.P0 (TGσ.f1 y) x.val := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   change originalComplexDualH1 σ MO.d
     ((originalS3BComplexTrace C O hO σ).H1map (Submodule.Quotient.mk y)) x = _
   rw [← unitFiniteIso% idealSerreGeometricTrace_H1 C O hO σ (Submodule.Quotient.mk y),
@@ -209,12 +282,18 @@ theorem originalCartierUnitFiniteTrace_pointPairing0
 theorem originalCartierUnitTrace_pointPairing0
     (y : ℂ ⊗[K] (K ⊗[R] NO.P1))
     (x : TwoTermH0 (complexDifferential (K := K) MO.d)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointSerrePairing0 C O hO σ
       (originalRRFiniteModelPointH1 C₀ SO
         (arithmeticSerreTarget_locallyRankOne C O hO) NO σ (Submodule.Quotient.mk y))
       (originalRRFiniteModelPointH0 C₀ O hO MO σ x) =
     localTotPairing Pσ n (originalCartierUnitDualTermComplex C σ y).val
       (originalCartierUnitPrimalTermComplex C σ x.val).val := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalCartierUnitFiniteTrace_pointPairing0,
     originalCartierUnitTrace_complex_evaluation]
 end Complex

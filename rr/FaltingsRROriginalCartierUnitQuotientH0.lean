@@ -58,7 +58,6 @@ local notation "qR" => originalCartierPrimalInsertionConeQuotientTotal C E
 local notation "aug" => s3bAugmentation R C.dimension GO C.dimension_pos
 local notation "liftR" => arithmeticS3BModelLift C O hO MO
 local instance : GO.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
-local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
@@ -91,25 +90,52 @@ local notation "mData" => (unitQuotientFinite% cartierFiniteH0Data) σ MO 0
 /-- The identity middle component of the ORIGINAL unit-row iso leaves
 precisely the actual S3B augmentation followed by the original restriction. -/
 @[reassoc] theorem originalCartierPrimalInsertionConeQuotientTotal_inr :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     mappingCone.inr rR ≫ qR = aug ≫ SZ.g := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp [originalCartierPrimalInsertionConeQuotientTotal,
     originalCartierPrimalInsertionConeRight,originalCartierPrimalConeRight,
     originalCartierPrimalUnitRowIso,mappingCone.map,Category.assoc]
 
-private def cartierUnitModelQuotientComplex : B ⟶ BC.obj SZ.X₃ :=
+private def cartierUnitModelQuotientComplex :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    B ⟶ BC.obj SZ.X₃ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   z.hom ≫ BC.map (commonCechModelToFullZ C₀ O MO ≫ SZ.g)
 
 private def cartierUnitModelQuotientCycles :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     TwoTermH0 MO.d →ₗ[R] _ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (fullCechTruncationKernelEquiv rhoQ U).toLinearMap.comp
     (((commonCechTruncationMap C₀ g).H0map).comp MO.toC.H0map)
 
 /-- Read this PARTICULAR model map in the existing kernel homology data.
 Its map on H0 is literally the original restriction of MO.toC.H0map. -/
 private def cartierUnitModelQuotientH0Data :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ShortComplex.LeftHomologyMapData
       ((shortComplexFunctor (ModuleCat ℂ) (ComplexShape.up ℤ) 0).map
         (cartierUnitModelQuotientComplex C E σ)) mData qData := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let f := (shortComplexFunctor (ModuleCat ℂ) (ComplexShape.up ℤ) 0).map
     (cartierUnitModelQuotientComplex C E σ)
   let u := F.map (ModuleCat.ofHom (cartierUnitModelQuotientCycles C E))
@@ -139,9 +165,15 @@ private def cartierUnitModelQuotientH0Data :
       twoTermCochainH0Data,fullCechH0Data,Functor.map_id,Category.comp_id,Category.id_comp]
 
 private theorem cartierUnitModelQuotientPointH0 (x : B.homology 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierPrimalQuotientCechPointH0 C E σ
       (homologyMap (cartierUnitModelQuotientComplex C E σ) 0 x) =
     PointPair.seqG φ S0 0 (originalCartierFinitePointH0 C₀ O hO MO σ 0 x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := congrArg (fun f => f x)
     (cartierUnitModelQuotientH0Data C E σ).homologyMap_comm
   change qData.homologyIso.hom
@@ -176,9 +208,15 @@ private theorem cartierUnitModelQuotientPointH0 (x : B.homology 0) :
 /-- The full actual unit total map, not only its finite-image restriction.
 Coverage is by its already fixed finite-lift homology equivalence. -/
 theorem originalCartierPrimalConeQuotientPointH0_inr (Y : TP.homology 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierPrimalConeQuotientPointH0 C E σ
       (homologyMap (mappingCone.inr rσ) 0 Y) =
     PointPair.seqG φ S0 0 (originalCartierUnitTotalPointH0 C E σ Y) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := originalCartierUnitPrimalFiniteComplexMap_H0 C E σ
   letI := originalCartierPrimalConeCoefficients_homologyMap_isIso C E σ
   letI := originalCartierPrimalInsertionConeQuotientTotal_quasiIso C E
@@ -221,8 +259,14 @@ theorem originalCartierPrimalConeQuotientPointH0_inr (Y : TP.homology 0) :
 one. This is just the original quotient H0/sections readback followed by
 both original pullback-unit maps, not point or trace normalization. -/
 theorem originalAdjunctionSupportScalarSection_unit :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalAdjunctionSupportScalarSection C E σ
       (PointPair.seqG φ S0 0 (originalAdjunctionPointUnitH0 C σ)) = 1 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let jσ := complexFibreι C₀ σ
   unfold originalAdjunctionSupportScalarSection
   rw [unitQuotientSectionsApply%]
@@ -250,8 +294,14 @@ theorem originalAdjunctionSupportScalarSection_unit :
 /-- Point values of the SAME restricted unit, with no Alpha or trace input. -/
 theorem originalAdjunctionSupportUnit_evaluation
     (j : primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRRestrictionUnitMetricEvaluationEquiv C₀ E σ
       (PointPair.seqG φ S0 0 (originalAdjunctionPointUnitH0 C σ)) j = 1 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalAdjunctionSupportScalarSection_point,
     originalAdjunctionSupportScalarSection_unit,map_one,map_one]
 
@@ -260,11 +310,17 @@ global unit under the EXISTING total H0 equivalence. Its supported value is
 one by the proven inr square, not by its definition. -/
 theorem originalCartierPrimalConeQuotientPointH0_inr_unit_evaluation
     (j : primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRRestrictionUnitMetricEvaluationEquiv C₀ E σ
       (originalCartierPrimalConeQuotientPointH0 C E σ
         (homologyMap (mappingCone.inr rσ) 0
           ((originalCartierUnitTotalPointH0 C E σ).symm
             (originalAdjunctionPointUnitH0 C σ)))) j = 1 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalCartierPrimalConeQuotientPointH0_inr,
     LinearEquiv.apply_symm_apply,originalAdjunctionSupportUnit_evaluation]
 

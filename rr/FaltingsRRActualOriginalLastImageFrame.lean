@@ -26,16 +26,20 @@ namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
   (N : C.X.Modules) (hN : LocallyRankOne N) (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Module.Flat (𝓞 K) K := IsLocalization.flat K (𝓞 K)⁰
 local instance : Module.Flat (𝓞 K) ℂ := Module.Flat.trans (𝓞 K) K ℂ
 
 /-- Scalar extension of the existing, fixed middle-Kfree to last-S map. -/
 def arithmeticOriginalComplexLastSameImageEquiv :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ℂ ⊗[𝓞 K] originalImageKfree C E N) ≃ₗ[ℂ]
       ℂ ⊗[𝓞 K] originalLastS C E N hN :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (TensorProduct.AlgebraTensorModule.cancelBaseChange
     (𝓞 K) K ℂ ℂ (originalImageKfree C E N)).symm.trans
     ((LinearEquiv.baseChange K ℂ _ _
@@ -47,10 +51,16 @@ def arithmeticOriginalComplexLastSameImageEquiv :
 /-- Its inclusion is exactly the original connecting arrow modulo H1 torsion. -/
 theorem arithmeticOriginalComplexLastSameImageEquiv_projection
     (x : ℂ ⊗[𝓞 K] HR (baseHom C.f) (restrictQuot E.ι N) 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ((originalLastS C E N hN).subtype.baseChange ℂ)
       (arithmeticOriginalComplexLastSameImageEquiv C E N hN σ
         (((ActualRR.toIntegralH1Free (originalImageRestriction C E N)).baseChange ℂ) x)) =
       ((originalLastFreeConnecting C E N hN).baseChange ℂ) x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   induction x using TensorProduct.induction_on with
   | zero => simp
   | tmul z x =>
@@ -64,16 +74,29 @@ theorem arithmeticOriginalComplexLastSameImageEquiv_projection
 
 /-- The actual last saturated image in the original, unquotiented complex H1. -/
 def arithmeticOriginalComplexLastSEquiv :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ℂ ⊗[𝓞 K] originalLastS C E N hN) ≃ₗ[ℂ]
       LinearMap.range ((originalImageConnecting C E N hN).baseChange ℂ) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (arithmeticOriginalComplexLastSameImageEquiv C E N hN σ).symm.trans
     (arithmeticOriginalComplexKFreeEquiv C E N σ hN)
 
 @[simp] theorem arithmeticOriginalComplexLastSEquiv_val
     (x : ℂ ⊗[𝓞 K] originalLastS C E N hN) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (arithmeticOriginalComplexLastSEquiv C E N hN σ x).val =
       (arithmeticOriginalComplexH1FreeEquiv C (twistDown E.ι N) σ).symm
         (((originalLastS C E N hN).subtype.baseChange ℂ) x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   obtain ⟨y, rfl⟩ := (arithmeticOriginalComplexLastSameImageEquiv C E N hN σ).surjective x
   obtain ⟨z, rfl⟩ := LinearMap.lTensor_surjective ℂ
     (ActualRR.toIntegralH1Free_surjective (originalImageRestriction C E N)) y
@@ -91,6 +114,10 @@ def arithmeticOriginalComplexLastSEquiv :
 middle scalar. All endpoint bases are original H1 bases via the actual quotient
 projection; the target image frame comes from the same middle Kfree basis. -/
 def arithmeticOriginalLastImageRowScalar_baseChange :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   letI := (lastComplexActual% actualMiddleQ_finite) C E N hN
   letI := (lastComplexActual% actualMiddleQ_projective) C E N hN
   let δ := (originalImageConnecting C E N hN).baseChange ℂ

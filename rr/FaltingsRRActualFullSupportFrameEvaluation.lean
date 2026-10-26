@@ -20,11 +20,11 @@ variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
   [IsIntegral E.D] (σ : K →+* ℂ)
 attribute [local instance] coordinateAlgebra primeNormHasExt primeNormPointHasExt primeNormPointInjectives
-local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
 local instance : FiniteDimensional K (primeHorizontalGenericField C E) := primeHorizontalGenericField_finite C E
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) := primeHorizontalGenericField_separable C E
-local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C E)
+local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
+  primeHorizontalPointIndex K (primeHorizontalGenericField C E))
 local instance : Fintype J := Fintype.ofFinite _
 local notation "f" => complexFibreMap C σ
 local notation "φ" => baseHom f
@@ -33,18 +33,32 @@ local notation "Pt" => ComplexRationalPoint C σ
 
 /-- The same original ordered quotient isomorphism, on H0. -/
 def actualRRFullSupportQuotientH0 (N : C.X.Modules) (hN : LocallyRankOne N) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     HR φ (cokernel (iteratedInclusion f (complexLine C σ N) ss)) 0 ≃ₗ[ℂ]
       HR φ (restrictQuot (arithmeticComplexSupportInclusion C σ E) (complexLine C σ N)) 0 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   cohomologyEquiv φ (primeHorizontalOrderedQuotientIso C E σ (complexLine C σ N)
     (complexLine_locallyRankOne C σ N hN)) 0
 
 def actualRRFullSupportQuotientExterior (N : C.X.Modules) (hN : LocallyRankOne N) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   topExteriorTransport (actualRRFullSupportQuotientH0 C E σ N hN)
 
 /-- The literal suffix component readback, with its same quotient iso spelling. -/
 theorem actualRRFullSupportQuotientH0_evaluation (N : C.X.Modules) (hN : LocallyRankOne N)
     (i : J)
     (x : HR φ (cokernel (iteratedInclusion f (complexLine C σ N) ss)) 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRSuffixPointEvaluation C σ (complexLine C σ N) ss
       (primeHorizontalOriginalPoint C E σ i) (by
         classical
@@ -52,6 +66,9 @@ theorem actualRRFullSupportQuotientH0_evaluation (N : C.X.Modules) (hN : Locally
         exact ⟨Fintype.equivFin J i, by simp⟩) x =
       actualRRRestrictionPointEvaluation C E σ N i
         (actualRRFullSupportQuotientH0 C E σ N hN x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := actualRRSuffixPointEvaluation_full_original C E σ N i x
   simpa only [actualRRFullSupportQuotientH0, cohomologyEquiv,
     primeHorizontalOrderedQuotientIso_hom] using h
@@ -67,6 +84,9 @@ theorem actualRRFullSupportFrameEvaluation
       (HR φ (restrictQuot (arithmeticComplexSupportInclusion C σ E) (complexLine C σ N)) 0))
     (hn : n = Fintype.card J)
     (l : ∀ p : Pt, GeometricComplexPointFibre (complexLine C σ N) p.val →ₗ[ℂ] ℂ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ‖actualRREvaluatedSuffixForm C σ hSmooth (complexLine C σ N)
         (complexLine_locallyRankOne C σ N hN) l ss
       ((actualRRFullSupportQuotientExterior C E σ N hN).symm (topDetVector b))‖ =
@@ -74,6 +94,9 @@ theorem actualRRFullSupportFrameEvaluation
       l (primeHorizontalOriginalPoint C E σ ((Fintype.equivFin J).symm (finCongr hn i)))
         (actualRRRestrictionPointEvaluation C E σ N
           ((Fintype.equivFin J).symm (finCongr hn i)) (b k))).det‖ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let e := actualRRFullSupportQuotientH0 C E σ N hN
   have hlen : n = ss.length := by simpa only [primeHorizontalOrderedPoints, List.length_ofFn] using hn
   let bn := (b.map e.symm).reindex (finCongr hlen)

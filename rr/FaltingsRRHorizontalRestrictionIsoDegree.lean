@@ -21,8 +21,14 @@ theorem actualRRFrameDeterminant_reindex
     {V Z : Type*} [AddCommGroup V] [Module ℂ V] [AddCommGroup Z] [Module ℂ Z]
     {n m : ℕ} (bV : Basis (Fin n) ℂ V) (bZ : Basis (Fin n) ℂ Z)
     (r : Fin n ≃ Fin m) (l : V →ₗ[ℂ] Z) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ‖(LinearMap.toMatrix (bV.reindex r) (bZ.reindex r) l).det‖ =
       ‖(LinearMap.toMatrix bV bZ l).det‖ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h : LinearMap.toMatrix (bV.reindex r) (bZ.reindex r) l =
       Matrix.reindex r r (LinearMap.toMatrix bV bZ l) := by
     ext i j
@@ -40,10 +46,8 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) := prim
 
 section OnePlace
 variable (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C E)
+local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
+  primeHorizontalPointIndex K (primeHorizontalGenericField C E))
 local instance : Fintype J := Fintype.ofFinite _
 local notation "Qσ[" L "]" => HR (baseHom (complexFibreMap C σ))
   (restrictQuot (arithmeticComplexSupportInclusion C σ E) (complexLine C σ L)) 0
@@ -54,6 +58,9 @@ local notation "bM" => originalSupportedCanonicalPointBasis C E M hM σ
 local notation "eσ" => actualRRRestrictionIsoComplexEquiv C E N M hN hM e σ
 
 private theorem actualRRRestrictionIso_weightedEvaluation :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (actualRRSupportWeightedEvaluation C E σ N
       (fun j => (dN (primeHorizontalOriginalPoint C E σ j)).coordinate)
       (fun j => (dN (primeHorizontalOriginalPoint C E σ j)).coefficient)
@@ -63,6 +70,9 @@ private theorem actualRRRestrictionIso_weightedEvaluation :
       (fun j => (d (primeHorizontalOriginalPoint C E σ j)).coefficient)
       (fun j => (d (primeHorizontalOriginalPoint C E σ j)).coefficient_pos)).toLinearMap.comp
         eσ.toLinearMap := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   ext x j
   simp only [LinearMap.comp_apply, actualRRSupportWeightedEvaluation_apply,
     actualRRDatumPullback, LinearEquiv.trans_apply]
@@ -76,9 +86,15 @@ private theorem actualRRRestrictionIso_weightedEvaluation :
 /-- The source datum is the actual pullback coordinate, so the frame change
 is derived from the actual naturality square, not postulated as an isometry. -/
 theorem actualRRDatumRestrictionFrameNorm_iso :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRDatumRestrictionFrameNorm C E N hN σ dN =
       ‖σ (actualRRRestrictionIsoDeterminant C E N M hN hM e)‖ *
         actualRRDatumRestrictionFrameNorm C E M hM σ d := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let r := finCongr (actualRRRestrictionIso_rank C E N M hN hM e)
   let cN := fun j => (dN (primeHorizontalOriginalPoint C E σ j)).coordinate
   let wN := fun j => (dN (primeHorizontalOriginalPoint C E σ j)).coefficient
@@ -112,9 +128,15 @@ actual pulled point datum. All normalization scalars cancel place by place. -/
 theorem actualRRDatumRestrictionDegree_iso
     (d : ∀ (w : InfinitePlace K) (q : ComplexRationalPoint C w.embedding),
       (isoDatum% ActualRRPointGreenDatum) C w.embedding M q) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRDatumRestrictionDegree C E N hN
       (fun w => actualRRDatumPullback C e w.embedding (d w)) =
     actualRRDatumRestrictionDegree C E M hM d := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hf := actualRRRestrictionIso_finite_defect C E N M hN hM e
   have hs := Finset.sum_congr (s := Finset.univ) (t := Finset.univ) rfl (fun w _ =>
     congrArg (fun x : ℝ => (w.mult : ℝ) * x)

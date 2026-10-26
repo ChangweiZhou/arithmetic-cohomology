@@ -21,11 +21,11 @@ variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
   [IsIntegral E.D] (σ : K →+* ℂ)
 attribute [local instance] coordinateAlgebra primeNormHasExt primeNormPointHasExt primeNormPointInjectives
-local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
 local instance : FiniteDimensional K (primeHorizontalGenericField C E) := primeHorizontalGenericField_finite C E
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) := primeHorizontalGenericField_separable C E
-local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C E)
+local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
+  primeHorizontalPointIndex K (primeHorizontalGenericField C E))
 local instance : Fintype J := Fintype.ofFinite _
 local notation "f" => complexFibreMap C σ
 local notation "φ" => baseHom f
@@ -53,7 +53,14 @@ theorem actualRRRetainedSupportEvaluation
     (N : C.X.Modules) (hN : LocallyRankOne N)
     (c : ∀ p : Pt, GeometricComplexPointFibre (complexLine C σ N) p.val ≃ₗ[ℂ] ℂ)
     (w : Pt → ℝ) (hw : ∀ p, 0 < w p) :
-    let L := fun p => actualRRWeightedPointCoordinate C σ p (c p) (w p)
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    let L :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  fun p => actualRRWeightedPointCoordinate C σ p (c p) (w p)
     let cJ := fun j => c (primeHorizontalOriginalPoint C E σ j)
     let wJ := fun j => w (primeHorizontalOriginalPoint C E σ j)
     let hwJ := fun j => hw (primeHorizontalOriginalPoint C E σ j)
@@ -82,7 +89,14 @@ theorem actualRRRetainedSupportEvaluation
 /-- Actual unit canonical matrix, with its OWN retained scalar and frame. -/
 theorem actualRRRetainedUnitSupportEvaluation
     (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)) :
-    let U := SheafOfModules.unit C.X.ringCatSheaf
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    let U :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  SheafOfModules.unit C.X.ringCatSheaf
     let hU := (evalUnitRank% originalSupportedUnitLine) C
     let a := (evalGreen% actualRRUnitPointGreenDatum) C σ
     let L := fun p => actualRRWeightedPointCoordinate C σ p (a p).coordinate (a p).coefficient

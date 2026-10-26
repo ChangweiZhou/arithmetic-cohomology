@@ -51,15 +51,39 @@ local instance : Algebra ℂ T :=
 variable (kI : C.X) (U : C.X.Opens)
   (hU : U ≤ lineInverseCover I E.cartier kI) (hTop : ⊤ ≤ f ⁻¹ᵁ U)
 
-private abbrev residueOriginalIdealGenerator : Γ(I,U) :=
+private abbrev residueOriginalIdealGenerator :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    Γ(I,U) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((lineInverseOriginalCoordinates I E.cartier kI).e U hU).symm 1
-private abbrev residueOriginalInverseGenerator : Γ(Iinv,U) :=
+private abbrev residueOriginalInverseGenerator :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    Γ(Iinv,U) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (chartSections (inverseLineFrameCocycle (lineInverseCover I E.cartier)
     (lineInverseOriginalCoordinates I E.cartier)) kI hU).symm 1
 
 /-- This is the original ideal inclusion evaluated on its original frame,
 then the actual geometric scalar map, not a supplied local parameter. -/
-private def residueOriginalEquation : T :=
+private def residueOriginalEquation :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    T :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   canonicalSectionScalarMap f U hTop
     (show Γ(C.X,U) from (immersionIdealInclusion E.ι).app U
       (residueOriginalIdealGenerator C E kI U hU))
@@ -67,7 +91,14 @@ private def residueOriginalEquation : T :=
 /-- The original normalized adjunction inverse of the UNIVERSAL derivative
 of the actual equation. No cotangent frame is selected to normalize it. -/
 private def residueOriginalDifferential :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Γ((Scheme.Modules.pullback f).obj ω, ⊤) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((Scheme.Modules.pullbackComp H πσ).hom.app ω).app ⊤
     (((Scheme.Modules.restrictFunctorIsoPullback H).hom.app
       (complexLine C.toProjectiveFlatRelativeCurve σ ω)).app ⊤
@@ -79,7 +110,14 @@ private def residueOriginalDifferential :
 /-- The actual target section before taking its point fibre: d(t) tensored
 with the inverse ORIGINAL ideal frame, transported by the normalized original
 tensor-pullback comparison. Its target is the original omega⊗I^{-1}. -/
-def residueOriginalEquationVector : Γ((Scheme.Modules.pullback f).obj W, ⊤) := by
+def residueOriginalEquationVector :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    Γ((Scheme.Modules.pullback f).obj W, ⊤) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let c := commonFrames ω Iinv (omegaAdj_locallyRankOne C)
     (lineInverse_locallyRankOne I E.cartier)
   exact (originalTensorPullbackIso f c.U c.A c.B c.iSup_eq_top).inv.app ⊤
@@ -96,9 +134,16 @@ variable (p : ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ)
 /-- Canonical composition/restriction comparison, retaining the exact actual
 point identity. This is not an arbitrary identification of fibre lines. -/
 private def residueOriginalPointPullbackIso :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (Scheme.Modules.pullback p.val).obj
       (complexLine C.toProjectiveFlatRelativeCurve σ W) ≅
         (Scheme.Modules.pullback pT).obj ((Scheme.Modules.pullback f).obj W) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (Scheme.Modules.pullbackComp p.val πσ).app W ≪≫
     (Scheme.Modules.pullbackCongr
       (show p.val ≫ πσ = pT ≫ f by rw [← Category.assoc, hpT])).app W ≪≫
@@ -107,7 +152,14 @@ private def residueOriginalPointPullbackIso :
 /-- The actual point-fibre vector to place in the specified split component.
 It is constructed from d(t) and the original inverse frame, never from trace. -/
 def residueOriginalPointEquationVector :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     GeometricComplexPointFibre (complexLine C.toProjectiveFlatRelativeCurve σ W) p.val :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (residueOriginalPointPullbackIso C E σ i a r p pT hpT).inv.app ⊤
     (canonicalPullbackSection pT ((Scheme.Modules.pullback f).obj W) ⊤
       (by simp only [Scheme.Hom.preimage_top]; exact le_rfl)
@@ -116,8 +168,6 @@ def residueOriginalPointEquationVector :
 section Supported
 variable [IsIntegral E.D]
 attribute [local instance] coordinateAlgebra
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
 local instance : Field (primeHorizontalGenericField C.toProjectiveFlatRelativeCurve E) :=
   primeHorizontalGenericField_field C.toProjectiveFlatRelativeCurve E
 local instance : FiniteDimensional K (primeHorizontalGenericField C.toProjectiveFlatRelativeCurve E) :=
@@ -132,8 +182,15 @@ def primeHorizontalOriginalResidueEquationSection
     (pT : Spec (CommRingCat.of ℂ) ⟶ Spec T)
     (hpT : pT ≫ H =
       (primeHorizontalOriginalPoint C.toProjectiveFlatRelativeCurve E σ j).val) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Γ(restrictQuot (arithmeticComplexSupportInclusion C.toProjectiveFlatRelativeCurve σ E)
       (complexLine C.toProjectiveFlatRelativeCurve σ W), ⊤) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   primeHorizontalSupportedPointSection C E σ j
     (residueOriginalPointEquationVector C E σ i a r k b h hSmooth q kI U hU hTop
       (primeHorizontalOriginalPoint C.toProjectiveFlatRelativeCurve E σ j) pT hpT)
@@ -147,7 +204,14 @@ def primeHorizontalOriginalResidueTensorH0
     (pT : Spec (CommRingCat.of ℂ) ⟶ Spec T)
     (hpT : pT ≫ H =
       (primeHorizontalOriginalPoint C.toProjectiveFlatRelativeCurve E σ j).val) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ℂ ⊗[𝓞 K] HR (baseHom C.f) (restrictQuot E.ι W) 0 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (arithmeticOriginalQuotientH0 C.toProjectiveFlatRelativeCurve σ E W
     (arithmeticSerreTarget_locallyRankOne C I E.cartier)).symm
       ((ArithCoh.SheafCoh.H0AddEquiv

@@ -22,10 +22,9 @@ variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
   [IsIntegral E.D] (σ : K →+* ℂ)
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
-local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)
+local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
+  primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E))
 attribute [local instance] coordinateAlgebra
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
 local instance : Field (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_field C₀ E
 local instance : FiniteDimensional K (primeHorizontalGenericField C₀ E) :=
@@ -41,13 +40,28 @@ local notation "RC[" t "]" => (crossStalk36% originalPointStalkConeResolution) C
 
 /-- The SAME homogeneous point equations, normalized on t's chart and then
 mapped to t's ambient stalk. Xi_j is not assumed to be a unit. -/
-def originalPointCrossStalkEquations (j t : J) : Fin N → B[t] :=
+def originalPointCrossStalkEquations (j t : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    Fin N → B[t] :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   fun r => θ[t] (originalPointCrossAffineEquations C E σ j t r)
 
 /-- The actual target germ of the original κ/H map, with the canonical
 recursive tensor-distribution isomorphism, not a chosen comparison lift. -/
 def originalPointCrossStalkConeKappa (j t : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     RC[t].complex ⟶ equationChainComplex (originalPointCrossStalkEquations C E σ j t) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((FS[t]).mapHomologicalComplex (ComplexShape.down ℕ)).map
       (originalPointCrossAffineConeKappa C E σ j t) ≫
     (equationChainScalarIso θ[t] (originalPointCrossAffineEquations C E σ j t)).hom
@@ -55,12 +69,26 @@ def originalPointCrossStalkConeKappa (j t : J) :
 /-- Any actual singleton top cochain may be used here. Off-diagonal vanishing
 is independent of its coefficient and of its original singleton orientation. -/
 def originalPointCrossStalkConeTopHom (j t : J)
-    (ψ : EquationHomTerm B[t] N N) : RC[t].complex.X N ⟶ ModuleCat.of B[t] B[t] :=
+    (ψ : EquationHomTerm B[t] N N) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    RC[t].complex.X N ⟶ ModuleCat.of B[t] B[t] :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalPointCrossStalkConeKappa C E σ j t).f N ≫ ModuleCat.ofHom ψ
 
 theorem originalPointCrossStalkConeTopHom_closed (j t : J)
     (ψ : EquationHomTerm B[t] N N) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     RC[t].complex.d (N+1) N ≫ originalPointCrossStalkConeTopHom C E σ j t ψ = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalPointCrossStalkConeTopHom,← Category.assoc,
     ← (originalPointCrossStalkConeKappa C E σ j t).comm,Category.assoc]
   have hz : (equationChainComplex (originalPointCrossStalkEquations C E σ j t)).d
@@ -75,6 +103,10 @@ theorem originalPointCrossStalkConeTopHom_closed (j t : J)
 
 def originalPointCrossStalkConeTopExt (j t : J)
     (ψ : EquationHomTerm B[t] N N) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   RC[t].extMk (originalPointCrossStalkConeTopHom C E σ j t ψ) (N+1) rfl
     (originalPointCrossStalkConeTopHom_closed C E σ j t ψ)
 
@@ -83,8 +115,14 @@ There is deliberately no regularity premise: an equation which is a unit
 already makes the whole point quotient and every top Hom class zero. -/
 private theorem crossTopPrimitive {B : Type} [CommRing B] (n : ℕ) (hn : 0 < n)
     (f : Fin n → B) (hf : ∃ r, IsUnit (f r)) (ψ : EquationHomTerm B n n) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ∃ u : (equationChainComplex f).X (n-1) ⟶ ModuleCat.of B B,
       (equationChainComplex f).d n (n-1) ≫ u = ModuleCat.ofHom ψ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   cases n with
   | zero => omega
   | succ n =>
@@ -109,7 +147,13 @@ primitive. The retained raw cone differential and all its signs are unchanged. -
 theorem originalPointCrossStalkConeTopExt_eq_zero_of_unit (j t : J)
     (hunit : ∃ r, IsUnit (originalPointCrossStalkEquations C E σ j t r))
     (ψ : EquationHomTerm B[t] N N) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointCrossStalkConeTopExt C E σ j t ψ = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hN : 0 < N := by have h := C.codimension_add_one; omega
   obtain ⟨u,hu⟩ := crossTopPrimitive N hN
     (originalPointCrossStalkEquations C E σ j t) hunit ψ
@@ -125,9 +169,15 @@ theorem originalPointCrossStalkConeTopExt_eq_zero_of_unit (j t : J)
 coordinate vanishes there. No Laurent specialization is involved. -/
 private theorem crossDehom_evaluation (t : J)
     (p : (crossStalk36% originalPointCoefficientRing) C) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (MvPolynomial.aeval ((crossStalk36% originalPointCoordinates) C E σ t))
       ((crossStalk36% originalPointAffineDehom) C E σ t p) =
     MvPolynomial.eval ((crossStalk36% originalPointHomogeneousCoordinates) C E σ t) p := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h : (MvPolynomial.aeval
       ((crossStalk36% originalPointCoordinates) C E σ t)).toRingHom.comp
       ((crossStalk36% originalPointAffineDehom) C E σ t) =
@@ -147,7 +197,13 @@ actual stalk. This avoids silently identifying chart evaluation and germ
 maps, and uses the SAME retained point ideal. -/
 private theorem crossStalk_unit_of_affine_eval_ne (t : J) (p : T)
     (hp : (MvPolynomial.aeval ((crossStalk36% originalPointCoordinates) C E σ t)) p ≠ 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     IsUnit (θ[t] p) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let v := (MvPolynomial.aeval ((crossStalk36% originalPointCoordinates) C E σ t)) p
   let I := (crossStalk36% originalPointAffineIdeal) C E σ t
   let m := IsLocalRing.maximalIdeal B[t]
@@ -172,7 +228,13 @@ theorem originalPointCrossStalkEquations_isUnit_of_eval_ne (j t : J) (r : Fin N)
     (h : MvPolynomial.eval
       ((crossStalk36% originalPointHomogeneousCoordinates) C E σ t)
       ((crossStalk36% originalPointEquations) C E σ j r) ≠ 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     IsUnit (originalPointCrossStalkEquations C E σ j t r) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply crossStalk_unit_of_affine_eval_ne C E σ t
   rwa [originalPointCrossAffineEquations,Function.comp_apply,crossDehom_evaluation]
 
@@ -185,7 +247,13 @@ theorem originalPointCrossStalkConeTopExt_eq_zero_of_equation_eval
       ((crossStalk36% originalPointHomogeneousCoordinates) C E σ t)
       ((crossStalk36% originalPointEquations) C E σ j r) ≠ 0)
     (ψ : EquationHomTerm B[t] N N) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointCrossStalkConeTopExt C E σ j t ψ = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply originalPointCrossStalkConeTopExt_eq_zero_of_unit
   obtain ⟨r,hr⟩ := h
   exact ⟨r,originalPointCrossStalkEquations_isUnit_of_eval_ne C E σ j t r hr⟩

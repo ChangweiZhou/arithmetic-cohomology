@@ -52,7 +52,6 @@ local notation "P" => (dualSeqDeltaData% originalPointPolyData) C σ
 local notation "TP" => (totT ℂ C.dimension P (allSlots P) (allSlots_ok P)).complex
 local notation "GP" => (totG ℂ C.dimension P (allSlots P) (allSlots_ok P)).complex
 local notation "inrP" => mappingCone.inr (originalCartierTotalPrimalArrow C E σ)
-local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
@@ -78,8 +77,14 @@ local notation "hs1" => kernelSequence_shortExact
 original arithmetic cycle modulo its actual boundary. -/
 theorem originalCartierDualTensorCycle_coverage (x : CD.X c)
     (hx : CD.d c (c+1) x = 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ∃ t : ℂ ⊗[R] Z, ∃ b : CD.X (c-1),
       originalCartierDualTensorCycle C E σ t + CD.d (c-1) c b = x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := originalCartierDualConeCoefficients_Hc C E σ
   obtain ⟨v,hv,b,hb⟩ := dualSeqDeltaLift% coef c x hx
   let t := (originalFiniteH0BaseChange (F := ℂ) (CDR.d c (c+1)).hom).symm ⟨v,hv⟩
@@ -91,8 +96,14 @@ theorem originalCartierDualTensorCycle_coverage (x : CD.X c)
 
 private theorem dualSeqDelta_class_cover
     (A : CochainComplex (ModuleCat ℂ) ℤ) (k : ℤ) (v : A.homology k) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ∃ z : A.X k, ∃ hz : A.d k (k+1) z = 0,
       originalCartierTotalCycleClass A k z hz = v := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   obtain ⟨a,rfl⟩ := (ModuleCat.epi_iff_surjective (A.sc k).homologyπ).1 inferInstance v
   let z := (A.sc k).moduleCatCyclesIso.hom a
   refine ⟨z.val,by simpa using z.property,?_⟩
@@ -102,9 +113,15 @@ private theorem dualSeqDelta_class_cover
 
 /-- Coverage at the exact supported degree, without changing the receiver. -/
 theorem originalCartierDualTensorClass_surjective (x : CD.homology c) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ∃ t : ℂ ⊗[R] Z,
       originalCartierTotalCycleClass CD c (originalCartierDualTensorCycle C E σ t)
         (originalCartierDualTensorCycle_closed C E σ t) = x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   obtain ⟨x,hx,rfl⟩ := dualSeqDelta_class_cover CD c x
   obtain ⟨t,b,h⟩ := originalCartierDualTensorCycle_coverage C E σ x hx
   refine ⟨t,?_⟩
@@ -117,6 +134,9 @@ connects the ORIGINAL cone pairing to the ORIGINAL SI seqδ. It neither
 uses nor defines the particular residue trace normalization. -/
 theorem originalCartierConeHomologyPairing_dualSeqDelta
     (x : CD.homology c) (y : TP.homology 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierConeHomologyPairing C E σ
       ((eqToIso (congrArg CD.homology
         (show c=n-1 by have h := C.codimension_add_one; omega))).hom x)
@@ -125,6 +145,9 @@ theorem originalCartierConeHomologyPairing_dualSeqDelta
       ((originalCartierDualPointKernel1 C E σ).symm
         (PointPair.seqδ φ S1 hs1 (originalCartierDualConeQuotientPointH0 C E σ x)))
       (originalCartierUnitTotalPointH0 C E σ y) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   obtain ⟨t,rfl⟩ := originalCartierDualTensorClass_surjective C E σ x
   obtain ⟨b,hb,rfl⟩ := dualSeqDelta_class_cover TP 0 y
   have hc : c=n-1 := by have h := C.codimension_add_one; omega

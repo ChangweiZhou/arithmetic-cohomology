@@ -44,35 +44,67 @@ local instance : G.IsFinitePresentation := s3bArithmeticSource_isFinitePresentat
 /-- Actual geometric target lift into the common omega-dual Laurent total.
 Its geometric right projection is still the original SI Cech augmentation. -/
 def originalCartierFiniteDualLift :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     serreTranslatedFiniteModel N c ⟶
       commonTwistDualTotalCech R C.dimension F G f C.dimension_pos :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   arithmeticSerreGeometricModelLift C I hI N ≫
     arithmeticSerreGeometricRoofLeft C I hI ≫
       commonTwistDualCechLeft R C.dimension F G f C.dimension_pos
 
 /-- Actual common source lift, with its existing original Cech homotopy. -/
 abbrev originalCartierFinitePrimalLift :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   arithmeticCommonTwistModelLift C I O hI hO u M
 
 /-- Read the same common trace in the actual finite negative-transpose
 coordinates. No trace map is transported through a chosen perfect form. -/
 def originalCartierFiniteTranslatedTrace :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     serreTranslatedFiniteModel N c ⟶
       (twoTermCochain (DRR.dualD M.d)).extend (ComplexShape.embeddingUpIntGE c) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalCartierFiniteDualLift C E ≫
     arithmeticCommonTwistFiniteTrace C I O hI hO u M ≫
       (finiteModelShiftedDualTwoTermIsoAt M C.dimension C.codimension
         (by have h := C.codimension_add_one; omega)).hom
 
-def originalCartierFiniteTrace : TwoTermHom N.d (DRR.dualD M.d) :=
+def originalCartierFiniteTrace :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    TwoTermHom N.d (DRR.dualD M.d) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   twoTermHomOfCochainMap (twoTermMapOfExtension c
     (originalCartierFiniteTranslatedTrace C E))
 
 /-- This is a specialization of the existing common left-trace homotopy,
 not a new or freely chosen naturality homotopy on the two Cartier cones. -/
 def originalCartierFiniteTrace_geometric_homotopy :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     TwoTermHomotopy (originalCartierFiniteTrace C E)
       (arithmeticSerreGeometricModelTrace C I hI M N) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let H := (arithmeticCommonTwistFiniteTrace_left C I O hI hO u M).some
   let H' := (H.compLeft (arithmeticSerreGeometricModelLift C I hI N ≫
     arithmeticSerreGeometricRoofLeft C I hI)).compRight
@@ -85,15 +117,31 @@ def originalCartierFiniteTrace_geometric_homotopy :
   exact twoTermHomotopyOfCochainHomotopy (twoTermMapOfExtension_homotopy c H'')
 
 /-- Original finite source coordinates, before scalar extension. -/
-def originalCartierFinitePrimalTerm : M.P1 →ₗ[R]
+def originalCartierFinitePrimalTerm :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    M.P1 →ₗ[R]
     (commonTwistTotalCech R C.dimension F G f C.dimension_pos).X 1 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((originalCartierFinitePrimalLift C E).f 1).hom.comp
     (((twoTermCochain M.d).extendXIso ComplexShape.embeddingUpNat
       (i := 1) (by rfl)).inv.hom)
 
 /-- Original finite SI degree-zero coordinates, in dual total degree c. -/
-def originalCartierFiniteDualTerm : N.P0 →ₗ[R]
+def originalCartierFiniteDualTerm :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    N.P0 →ₗ[R]
     (commonTwistDualTotalCech R C.dimension F G f C.dimension_pos).X c :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((originalCartierFiniteDualLift C E).f c).hom.comp
     (((twoTermCochain N.d).extendXIso (ComplexShape.embeddingUpIntGE c)
       (i := 0) (by simp)).inv.hom)
@@ -101,10 +149,16 @@ def originalCartierFiniteDualTerm : N.P0 →ₗ[R]
 /-- Exact all-column trace of those two actual lifts. The source/target
 coordinate maps are unsigned; the negative transpose stays in the differential. -/
 theorem originalCartierFiniteTrace_evaluation (y : N.P0) (x : M.P1) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalCartierFiniteTrace C E).f0 y x =
       localTotPairing (commonTwistPolyData R C.dimension F G f C.dimension_pos)
         c (originalCartierFiniteDualTerm C E y).val
           (originalCartierFinitePrimalTerm C E x).val := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hext := congrArg (fun t => t.f c)
     (twoTermMapOfExtension_map c (originalCartierFiniteTranslatedTrace C E))
   rw [HomologicalComplex.extendMap_f _ _ (i := 0) (by simp)] at hext
@@ -132,7 +186,6 @@ theorem originalCartierFiniteTrace_evaluation (y : N.P0) (x : M.P1) :
 
 section Complex
 variable (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local notation "Tσ" => originalComplexConeHom (K := K) (originalCartierFiniteTrace C E)
@@ -144,7 +197,13 @@ local notation "eS₀" => originalRRFiniteModelPointH0 C₀ S
 
 private theorem originalCartierFiniteTrace_complex_H0
     (y : TwoTermH0 (complexDifferential (K := K) N.d)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Tσ.H0map y = (originalS3BComplexTrace C I hI σ).H0map y := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let HK := (cartierFiniteHomotopy% originalConeScalarExtensionHomotopy)
     (F := K) (originalCartierFiniteTrace_geometric_homotopy C E)
   let HC := (cartierFiniteHomotopy% originalConeScalarExtensionHomotopy) (F := ℂ) HK
@@ -158,9 +217,15 @@ arbitrary finite-model cycle and arbitrary FULL H1 representative. -/
 theorem originalCartierFiniteTrace_pointPairing1
     (y : TwoTermH0 (complexDifferential (K := K) N.d))
     (x : ℂ ⊗[K] (K ⊗[R] M.P1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointSerrePairing1 C I hI σ (eS₀ y)
       (eI₁ (Submodule.Quotient.mk x)) =
     originalComplexDualTerm σ M.P1 (Tσ.f0 y.val) x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   change originalComplexDualH0 σ M.d
     ((originalS3BComplexTrace C I hI σ).H0map y) (Submodule.Quotient.mk x) = _
   rw [← originalCartierFiniteTrace_complex_H0 C E σ y,

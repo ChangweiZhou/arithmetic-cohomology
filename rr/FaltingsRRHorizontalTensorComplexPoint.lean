@@ -17,13 +17,11 @@ variable {K : Type} [Field K] [NumberField K]
   (L M : C.X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M)
   (σ : K →+* ℂ)
 attribute [local instance] coordinateAlgebra
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
 local instance : FiniteDimensional K (primeHorizontalGenericField C E) := primeHorizontalGenericField_finite C E
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) := primeHorizontalGenericField_separable C E
-local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C E)
+local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
+  primeHorizontalPointIndex K (primeHorizontalGenericField C E))
 local notation "LM" => sheafTensor L M
 local notation "hLM" => sheafTensor_locallyRankOne L M hL hM
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
@@ -34,11 +32,17 @@ local notation "Qσ[" N "]" => HR (baseHom (complexFibreMap C σ))
 
 /-- The exact product ComplexEquiv evaluates by the exact product E-map. -/
 theorem actualRRNormTensorProductComplex_point (j : J) (x : Qσ[LM]) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRRestrictionPointEvaluation C E σ L j
       (actualRRNormTensorProductComplexEquiv C E L M hL hM σ x) =
     actualRRRestrictionPointMap C E σ LM L
       (actualRRNormTensorProductSheafMap C E L M hL hM) j
       (actualRRRestrictionPointEvaluation C E σ LM j x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let y := (originalSupportedCanonicalPointScalarExtension C E LM hLM σ).symm x
   have hn := actualRRRestrictionCanonicalPoint_natural C E σ LM L hLM hL
     (actualRRNormTensorProductSheafMap C E L M hL hM) j y
@@ -52,11 +56,17 @@ theorem actualRRNormTensorProductComplex_point (j : J) (x : Qσ[LM]) :
 /-- The exact right ComplexEquiv evaluates by the actual O_E functional,
 followed by the inverse PB-unit comparison ALREADY in the unit extension. -/
 theorem actualRRNormTensorRightComplex_point (j : J) (x : Qσ[M]) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRRestrictionPointEvaluation C E σ O j
       (actualRRNormTensorRightComplexEquiv C E L M hL hM σ x) =
     actualRRRestrictionPointMap C E σ M O
       (actualRRNormTensorRightSheafMap C E L M hL hM ≫ (pullbackUnitIso E.ι).inv) j
       (actualRRRestrictionPointEvaluation C E σ M j x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let y := (originalSupportedCanonicalPointScalarExtension C E M hM σ).symm x
   let f := actualRRNormTensorRightMap C E L M hL hM
   let u := originalSupportedPullbackUnitH0Equiv C E

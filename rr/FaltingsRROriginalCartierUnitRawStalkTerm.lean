@@ -38,14 +38,14 @@ local notation "hO" => locallyRankOne_unit C.X
 local notation "GX" => arithmeticSerrePushforward C₀ O hO
 local instance : GX.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
 attribute [local instance] coordinateAlgebra
-local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : Field (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_field C₀ E
 local instance : FiniteDimensional K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_finite C₀ E
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_separable C₀ E
-local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)
+local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
+  primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E))
 variable (k : J)
 local notation "i" => (unitStalkData% originalPointChart) C E σ k
 local notation "T" => (unitStalkData% originalPointAffineRing) C
@@ -58,12 +58,18 @@ local notation "cL" => (unitStalkCoeff% cartierCoefficientLaurent) (R := R) (S :
 private theorem cartierUnitHom_coordinate_basis (m : ℕ)
     (s : Γ(s3bAffineDualTerm R N GX m,standardOpen R N i))
     (a : Fin (rankP m)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (omegaCoefficientFrame R N (standardOpen R N i) i le_rfl).hom
       (s3bAffineHomRowTermEquiv R N GX (standardOpen R N i) i le_rfl m s
         ((unitStalkData% originalPointAffineSourceBasis) C E σ k m a)) =
     twistCoord (s3bAffineDualDegree R N GX m) i le_rfl
       ((twistSumπ R N (fun _ : Fin (rankP m) =>
         s3bAffineDualDegree R N GX m) a).app _ s) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   change twistCoord (-((N:ℤ)+1)) i le_rfl
     (twistSumSectionHomEquiv
       (fun _ : Fin (rankP m) => -((unitStalkData% originalDegree) C m : ℤ))
@@ -80,6 +86,9 @@ arithmetic cochain. The target is the original affine polynomial ring;
 no point evaluation or residue is used. -/
 theorem originalCartierUnitDualSingletonCoefficient_original (m : ℕ)
     (x : GPR.X (m:ℤ)) (a : Fin (rankP m)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierUnitDualSingletonCoefficient C E σ k m
       ((unitStalkCoeff% cartierCoefficientTerm) (S := ℂ) PR.dual (m:ℤ) x) a =
     (unitStalkData% originalPointAffineScalar) C E σ k
@@ -89,6 +98,9 @@ theorem originalCartierUnitDualSingletonCoefficient_original (m : ℕ)
             simpa only [stdInter,Finset.inf_singleton] using
               (s3bDualColumnActual R N GX C.dimension_pos m 0 (m:ℤ) (by simp) x).val {i})
           ((unitStalkData% originalPointAffineSourceBasis) C E σ k m a))) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hc := congrArg (fun q => (q a).val {i})
     (s3bDualColumnActual_laurent R N GX C.dimension_pos m 0 (m:ℤ) (by simp) x)
   change ΛC (s3bAffineDualDegree R N GX m)
@@ -231,27 +243,55 @@ local notation "s" n => (s3bDualColumnSign C.dimension n : ℤ)
 
 /-- The SAME original unit basis after exactly the two fixed extensions. -/
 def originalCartierUnitStalkSourceBasis (m : ℕ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Module.Basis (Fin (rankP m)) B (P.complex.X m) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((correction36% originalPointAffineBaseChangedBasis) C E w.embedding j₀ m).baseChange B
 
 /-- Original unit singleton coefficient with the prescribed dual-column
 sign, as a functional on the actual twice-extended source module. -/
 def originalCartierUnitRawStalkFunctional (m : ℕ) (x : GPσ.X (m:ℤ)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     P.complex.X m ⟶ ModuleCat.of B B :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ModuleCat.ofHom ((originalCartierUnitStalkSourceBasis C hregular hdim w p hp j m).constr B
     (fun a => s m • θ (originalCartierUnitDualSingletonCoefficient C E w.embedding j₀ m x a)))
 
 theorem originalCartierUnitRawStalkFunctional_basis (m : ℕ)
     (x : GPσ.X (m:ℤ)) (a : Fin (rankP m)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierUnitRawStalkFunctional C hregular hdim w p hp j m x
       (originalCartierUnitStalkSourceBasis C hregular hdim w p hp j m a) =
     s m • θ (originalCartierUnitDualSingletonCoefficient C E w.embedding j₀ m x a) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalCartierUnitStalkSourceBasis C hregular hdim w p hp j m).constr_basis _ _ a
 
 /-- Independently the actual original total isomorphism, singleton and germ,
 and the canonical unit Hom coordinates. No raw coefficient defines this map. -/
 def originalCartierUnitArithmeticStalkTerm (m : ℕ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     FR.obj (GPR.X (m:ℤ)) ⟶ HP.X m :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   FR.map ((s3bSerreDualTotalIso (𝓞 K) C.dimension GO C.dimension_pos).hom.f (m:ℤ)) ≫
     (originalCartierSingletonStalkComplex C E w.embedding j₀
       (s3bSerreDualExtended (𝓞 K) C.dimension GO)).f (m:ℤ) ≫
@@ -263,10 +303,16 @@ this is the input needed for the actual raw complex comparison, not only
 an equality on the κ class or on cohomology. -/
 theorem originalCartierUnitRawStalkFunctional_original (m : ℕ)
     (x : GPR.X (m:ℤ)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierUnitArithmeticStalkTerm C hregular hdim w p hp j m
       ((1:B) ⊗ₜ[𝓞 K,ρ₀] x) =
     originalCartierUnitRawStalkFunctional C hregular hdim w p hp j m
       ((unitStalkCoeff% cartierCoefficientTerm) (S := ℂ) PR.dual (m:ℤ) x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply ModuleCat.hom_ext
   apply (originalCartierUnitStalkSourceBasis C hregular hdim w p hp j m).ext
   intro a

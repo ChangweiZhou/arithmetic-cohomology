@@ -17,11 +17,17 @@ namespace ArithCoh.Faltings.RiemannRochConstruction
 theorem actualRRLineTensorPullback_congr
     {X Y : Scheme.{0}} {f g : Y ⟶ X} (h : f = g)
     (M N : X.Modules) (hM : LocallyRankOne M) (hN : LocallyRankOne N) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (Scheme.Modules.pullbackCongr h).hom.app (sheafTensor M N) ≫
       (lineTensorPullbackIso g M N hM hN).hom =
     (lineTensorPullbackIso f M N hM hN).hom ≫
       sheafTensorMap ((Scheme.Modules.pullbackCongr h).hom.app M)
         ((Scheme.Modules.pullbackCongr h).hom.app N) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   subst g
   simp [Scheme.Modules.pullbackCongr]
 
@@ -29,9 +35,16 @@ theorem actualRRLineTensorPullback_congr
 def actualRRDoubleTensorPullbackIso
     {X Y Z : Scheme.{0}} (f : Y ⟶ X) (g : Z ⟶ Y)
     (M N : X.Modules) (hM : LocallyRankOne M) (hN : LocallyRankOne N) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (Scheme.Modules.pullback g).obj ((Scheme.Modules.pullback f).obj (sheafTensor M N)) ≅
     sheafTensor ((Scheme.Modules.pullback g).obj ((Scheme.Modules.pullback f).obj M))
       ((Scheme.Modules.pullback g).obj ((Scheme.Modules.pullback f).obj N)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (Scheme.Modules.pullback g).mapIso (lineTensorPullbackIso f M N hM hN) ≪≫
     lineTensorPullbackIso g _ _ (pullback_locallyRankOne f M hM)
       (pullback_locallyRankOne f N hN)
@@ -42,7 +55,14 @@ theorem actualRRDoubleTensorPullback_compCongr
     {X Y Z : Scheme.{0}} (f : Y ⟶ X) (g : Z ⟶ Y)
     (k : Z ⟶ X) (h : g ≫ f = k)
     (M N : X.Modules) (hM : LocallyRankOne M) (hN : LocallyRankOne N) :
-    let ε := Scheme.Modules.pullbackComp g f ≪≫ Scheme.Modules.pullbackCongr h
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    let ε :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  Scheme.Modules.pullbackComp g f ≪≫ Scheme.Modules.pullbackCongr h
     ε.hom.app (sheafTensor M N) ≫ (lineTensorPullbackIso k M N hM hN).hom =
       (actualRRDoubleTensorPullbackIso f g M N hM hN).hom ≫
         sheafTensorMap (ε.hom.app M) (ε.hom.app N) := by
@@ -60,7 +80,14 @@ theorem actualRRDoubleTensorPullback_square
     {X Y Y' Z : Scheme.{0}} (f : Y ⟶ X) (g : Z ⟶ Y)
     (f' : Y' ⟶ X) (g' : Z ⟶ Y') (h : g ≫ f = g' ≫ f')
     (M N : X.Modules) (hM : LocallyRankOne M) (hN : LocallyRankOne N) :
-    let η := Scheme.Modules.pullbackComp g f ≪≫ Scheme.Modules.pullbackCongr h ≪≫
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    let η :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  Scheme.Modules.pullbackComp g f ≪≫ Scheme.Modules.pullbackCongr h ≪≫
       (Scheme.Modules.pullbackComp g' f').symm
     η.hom.app (sheafTensor M N) ≫
       (actualRRDoubleTensorPullbackIso f' g' M N hM hN).hom =
@@ -89,35 +116,52 @@ local notation "R[" F "]" => (Scheme.Modules.pullback E.ι).obj F
 
 /-- The exact arithmetic support coefficient comparison is monoidal. -/
 theorem actualRRRestrictionCoefficient_tensor :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (arithmeticComplexSupportCoefficientIso C σ E (sheafTensor M N)).hom ≫
       (actualRRDoubleTensorPullbackIso t i M N hM hN).hom =
     (actualRRDoubleTensorPullbackIso E.ι p M N hM hN).hom ≫
       sheafTensorMap (arithmeticComplexSupportCoefficientIso C σ E M).hom
         (arithmeticComplexSupportCoefficientIso C σ E N).hom :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   actualRRDoubleTensorPullback_square E.ι p t i
     (arithmeticComplexSupportInclusion_first C σ E).symm M N hM hN
 
 variable [IsIntegral E.D]
 attribute [local instance] coordinateAlgebra
-local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
 local instance : FiniteDimensional K (primeHorizontalGenericField C E) := primeHorizontalGenericField_finite C E
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) := primeHorizontalGenericField_separable C E
-local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C E)
+local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
+  primeHorizontalPointIndex K (primeHorizontalGenericField C E))
 local notation "q[" j "]" => (primeHorizontalOriginalPoint C E σ j).val
 local notation "r[" j "]" => actualRRRestrictionSupportPoint C E σ j
 
 /-- Literal E-fibre to original geometric-fibre comparison. It is a composite
 of the two pre-existing coefficient/point comparisons, not a new choice. -/
 def actualRRRestrictionFibreComparison (F : C.X.Modules) (j : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (Scheme.Modules.pullback r[j]).obj ((Scheme.Modules.pullback p).obj R[F]) ≅
       (Scheme.Modules.pullback q[j]).obj ((Scheme.Modules.pullback t).obj F) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (Scheme.Modules.pullback r[j]).mapIso (arithmeticComplexSupportCoefficientIso C σ E F) ≪≫
     actualRRRestrictionPointComparison C E σ F j
 
 /-- The actual support comparison carries the E-tensor map to the same
 ambient double-pullback tensor map used by the finite06 signed datum. -/
 theorem actualRRRestrictionFibreComparison_tensor (j : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (actualRRRestrictionFibreComparison C E σ (sheafTensor M N) j).hom ≫
       (actualRRDoubleTensorPullbackIso t q[j] M N hM hN).hom =
     (Scheme.Modules.pullback r[j]).map
@@ -126,6 +170,9 @@ theorem actualRRRestrictionFibreComparison_tensor (j : J) :
         (pullback_locallyRankOne E.ι M hM) (pullback_locallyRankOne E.ι N hN)).hom ≫
       sheafTensorMap (actualRRRestrictionFibreComparison C E σ M j).hom
         (actualRRRestrictionFibreComparison C E σ N j).hom := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hr : r[j] ≫ i = q[j] := by
     simpa only [actualRRRestrictionSupportPoint, Category.assoc] using
       primeHorizontalActualSupport_component C E σ j

@@ -24,8 +24,15 @@ namespace ArithCoh.Faltings.RiemannRochConstruction
 section Coefficients
 variable {R S : Type} [CommRing R] [CommRing S] [Algebra R S] {n : ℕ}
 private def cartierCoefficientLaurent :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     AddMonoidAlgebra R (Fin (n+1) → ℤ) →+*
       AddMonoidAlgebra S (Fin (n+1) → ℤ) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   AddMonoidAlgebra.mapRangeRingHom (Fin (n+1) → ℤ) (algebraMap R S)
 private def cartierCoefficientCochain :
     (constSys (Fin (n+1)) R).Cochain →ₗ[R]
@@ -33,13 +40,27 @@ private def cartierCoefficientCochain :
   toFun x I := cartierCoefficientLaurent (x I)
   map_add' x y := by ext I a; exact map_add (algebraMap R S) _ _
   map_smul' r x := by ext I a; exact map_mul (algebraMap R S) _ _
-private def cartierCoefficientAmb : Amb R n →ₗ[R] Amb S n :=
+private def cartierCoefficientAmb :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    Amb R n →ₗ[R] Amb S n :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   LinearMap.pi fun j => LinearMap.pi fun l =>
     cartierCoefficientCochain.comp ((ev R n j l).restrictScalars R)
 
 private theorem cartierCoefficientCochain_d (x : (constSys (Fin (n+1)) R).Cochain) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     cartierCoefficientCochain ((constSys (Fin (n+1)) R).d x) =
       (constSys (Fin (n+1)) S).d (cartierCoefficientCochain x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   ext I a
   simp only [cartierCoefficientCochain,cartierCoefficientLaurent,
     System.d_apply,LinearMap.coe_mk,AddHom.coe_mk,map_sum,map_zsmul,
@@ -48,9 +69,15 @@ private theorem cartierCoefficientCochain_d (x : (constSys (Fin (n+1)) R).Cochai
 
 private theorem cartierCoefficientCochain_mul
     (p : L (Fin (n+1)) R) (x : (constSys (Fin (n+1)) R).Cochain) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     cartierCoefficientCochain (mulCochain p x) =
       mulCochain (cartierCoefficientLaurent (toLaurentAlg p))
         (cartierCoefficientCochain x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   funext I
   exact map_mul cartierCoefficientLaurent _ _
 
@@ -70,8 +97,14 @@ private def cartierCoefficientPolyData (P : PolyData R n) : PolyData S n where
 
 private theorem cartierCoefficientTerm_mem
     (P : PolyData R n) (k : ℤ) (x : totTerm P (allSlots P) k) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     cartierCoefficientAmb x.val ∈
       totTerm (cartierCoefficientPolyData (S := S) P) (allSlots _) k := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro j l
   constructor
   · intro hl
@@ -97,9 +130,15 @@ private def cartierCoefficientTerm (P : PolyData R n) (k : ℤ) :
 
 private theorem cartierCoefficientAmb_D (P : PolyData R n)
     (v : ℤ → ℤˣ) (h : ℤˣ) (x : Amb R n) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     cartierCoefficientAmb (totD P (allSlots P) v h x) =
       totD (cartierCoefficientPolyData (S := S) P) (allSlots _) v h
         (cartierCoefficientAmb x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   funext j l
   change cartierCoefficientCochain (totD P (allSlots P) v h x j l) = _
   rw [totD_apply,totD_apply]
@@ -111,9 +150,15 @@ private theorem cartierCoefficientAmb_D (P : PolyData R n)
 
 private theorem cartierCoefficientPairing (P : PolyData R n) (k : ℤ)
     (y x : Amb R n) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     localTotPairing (cartierCoefficientPolyData (S := S) P) k
       (cartierCoefficientAmb y) (cartierCoefficientAmb x) =
         algebraMap R S (localTotPairing P k y x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [localTotPairing,totPairing_apply,cartierCoefficientPolyData,map_sum]
   apply Finset.sum_congr rfl
   intro j hj
@@ -130,7 +175,14 @@ private theorem cartierCoefficientPairing (P : PolyData R n) (k : ℤ)
 private def cartierExtendFinite {V W : Type} [AddCommGroup V] [Module R V]
     [AddCommGroup W] [Module R W] [Module S W]
     [IsScalarTower R S W] [SMulCommClass R S W] (f : V →ₗ[R] W) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     S ⊗[R] V →ₗ[S] W :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   AlgebraTensorModule.lift
     { toFun := fun a => a • f
       map_add' := by intro a b; ext v; simp only [LinearMap.add_apply,
@@ -141,7 +193,14 @@ private def cartierExtendFinite {V W : Type} [AddCommGroup V] [Module R V]
     {V W : Type} [AddCommGroup V] [Module R V]
     [AddCommGroup W] [Module R W] [Module S W]
     [IsScalarTower R S W] [SMulCommClass R S W] (f : V →ₗ[R] W) (a : S) (v : V) :
-    cartierExtendFinite f (a ⊗ₜ[R] v) = a • f v := rfl
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    cartierExtendFinite f (a ⊗ₜ[R] v) = a • f v :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  rfl
 end Coefficients
 
 variable {K : Type} [Field K] [NumberField K]
@@ -165,7 +224,6 @@ local notation "Q" => commonTwistPolyData R C.dimension F G f C.dimension_pos
 local notation "Qσ" => (cartierCoefficientData% originalPointCommonPolyData) C E σ
 local instance : F.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
 local instance : G.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
-local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 attribute [local instance] coordinateAlgebra
@@ -177,28 +235,56 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
 
 /-- Actual coefficient map on the original common primal total. -/
 def originalCartierCommonPrimalCoefficients (k : ℤ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (totT R C.dimension Q (allSlots Q) (allSlots_ok Q)).X k →ₗ[R]
       (totT ℂ C.dimension Qσ (allSlots Qσ) (allSlots_ok Qσ)).X k :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   cartierCoefficientTerm Q k
 
 /-- Actual coefficient map on the original common transposed total. -/
 def originalCartierCommonDualCoefficients (k : ℤ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (totG R C.dimension Q (allSlots Q) (allSlots_ok Q)).X k →ₗ[R]
       (totG ℂ C.dimension Qσ (allSlots Qσ) (allSlots_ok Qσ)).X k :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   cartierCoefficientTerm Q.dual k
 
 /-- Pure coefficient extension of the original finite ideal source lift. -/
 def originalCartierFinitePrimalTermComplex :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ℂ ⊗[K] (K ⊗[R] M.P1)) →ₗ[ℂ]
       (totT ℂ C.dimension Qσ (allSlots Qσ) (allSlots_ok Qσ)).X 1 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   cartierExtendFinite (S := ℂ) (cartierExtendFinite (S := K)
     ((originalCartierCommonPrimalCoefficients C E σ 1).comp
       (originalCartierFinitePrimalTerm C E)))
 
 /-- Pure coefficient extension of the original finite SI target lift. -/
 def originalCartierFiniteDualTermComplex :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ℂ ⊗[K] (K ⊗[R] N.P0)) →ₗ[ℂ]
       (totG ℂ C.dimension Qσ (allSlots Qσ) (allSlots_ok Qσ)).X c :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   cartierExtendFinite (S := ℂ) (cartierExtendFinite (S := K)
     ((originalCartierCommonDualCoefficients C E σ c).comp
       (originalCartierFiniteDualTerm C E)))
@@ -207,11 +293,17 @@ def originalCartierFiniteDualTermComplex :
 sum, with no abstract duality or scalar-normalization input. -/
 theorem originalCartierFiniteTrace_complex_evaluation
     (y : ℂ ⊗[K] (K ⊗[R] N.P0)) (x : ℂ ⊗[K] (K ⊗[R] M.P1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     localTotPairing Qσ c
       (originalCartierFiniteDualTermComplex C E σ y).val
       (originalCartierFinitePrimalTermComplex C E σ x).val =
     originalComplexDualTerm σ M.P1
       ((originalComplexConeHom (K := K) (originalCartierFiniteTrace C E)).f0 y) x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   induction y using TensorProduct.induction_on with
   | zero => simp only [map_zero,Submodule.coe_zero,LinearMap.zero_apply]
   | add y y' hy hy' => simp only [map_add,Submodule.coe_add,LinearMap.add_apply,hy,hy']
@@ -249,11 +341,17 @@ these actual scalar-extended finite-model representatives. -/
 theorem originalCartierCommonTrace_pointPairing1
     (y : TwoTermH0 (complexDifferential (K := K) N.d))
     (x : ℂ ⊗[K] (K ⊗[R] M.P1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointSerrePairing1 C I hI σ
       (originalRRFiniteModelPointH0 C₀ S (arithmeticSerreTarget_locallyRankOne C I hI) N σ y)
       (originalRRFiniteModelPointH1 C₀ I hI M σ (Submodule.Quotient.mk x)) =
     localTotPairing Qσ c
       (originalCartierFiniteDualTermComplex C E σ y.val).val
       (originalCartierFinitePrimalTermComplex C E σ x).val := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalCartierFiniteTrace_pointPairing1,originalCartierFiniteTrace_complex_evaluation]
 end ArithCoh.Faltings.RiemannRochConstruction

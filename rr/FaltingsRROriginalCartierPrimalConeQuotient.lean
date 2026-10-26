@@ -3,17 +3,21 @@ import RequestProject.SerreLambda.S3BSerreCechTotal
 import RequestProject.DRR.Divisor.ClosedUnitEpi
 import RequestProject.ClosedImmersion.ProjectivePushforward
 import Mathlib.Algebra.Homology.HomotopyCategory.ShortExact
+import RequestProject.SerreLambda.S3BSerreLocalMap
+import RequestProject.TwistGeneration.KernelSequences
+import RequestProject.ClosedImmersion.ExactPushforward
 
 /-! SOURCE ONLY / UNCOMPILED. The primal counterpart of the fixed dual
 Cartier cone quotient. Every arrow is the actual common S3B augmentation,
 original structure-sheaf restriction, or the standard mapping-cone arrow.
 No homotopy, supported pairing, or scalar is supplied or selected. -/
 noncomputable section
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex
 open NumberField CochainComplex
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.Projective ArithCoh.PNSerre ArithCoh.PNCoh ArithCoh.SheafCoh
-open ArithCoh.DRR.Divisor ArithCoh.ClosedImmersion
+open ArithCoh.DRR.Divisor ArithCoh.ClosedImmersion ArithCoh.TwistGeneration
 namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K)

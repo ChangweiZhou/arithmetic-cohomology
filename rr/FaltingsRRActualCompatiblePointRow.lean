@@ -43,9 +43,6 @@ variable {K : Type} [Field K] [NumberField K]
   (M : FiniteProjectiveModel (𝓞 K)
     (commonCechTruncation C.toProjectiveFlatRelativeCurve (twistDown E.ι N)))
   (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Module.Flat (𝓞 K) K := IsLocalization.flat K (𝓞 K)⁰
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "A₀" => twistDown E.ι N
@@ -70,42 +67,86 @@ local instance : Epi ((Scheme.Modules.pullbackPushforwardAdjunction ι).unit.app
 local notation "hS" => kernelSequence_shortExact ((Scheme.Modules.pullbackPushforwardAdjunction ι).unit.app L)
 
 /-- Original finite H0, original base change, then actual κ0. -/
-def originalCompatiblePointH0Left : TwoTermH0 d ≃ₗ[ℂ] HR φ S.X₁ 0 :=
+def originalCompatiblePointH0Left :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    TwoTermH0 d ≃ₗ[ℂ] HR φ S.X₁ 0 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalRRFiniteModelPointH0 C₀ A₀ hA M σ).trans
     (LinearEquiv.ofBijective (cohomologyLinearMap φ κ 0)
       (arithmeticOriginalKernelCohomology_bijective C₀ σ E N hN).1)
 
 /-- Original FULL finite H1, original base change, then actual κ1. -/
-def originalCompatiblePointH1Left : TwoTermH1 d ≃ₗ[ℂ] HR φ S.X₁ 1 :=
+def originalCompatiblePointH1Left :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    TwoTermH1 d ≃ₗ[ℂ] HR φ S.X₁ 1 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalRRFiniteModelPointH1 C₀ A₀ hA M σ).trans
     (LinearEquiv.ofBijective (cohomologyLinearMap φ κ 1)
       (arithmeticOriginalKernelCohomology_bijective C₀ σ E N hN).2)
 
 /-- The product cochain coordinate followed by the actual compatible
 middle augmentation. No independent middle-model comparison occurs here. -/
-def originalCompatiblePointH0Middle : TwoTermH0 (d.coprod e) ≃ₗ[ℂ] HR φ S.X₂ 0 :=
+def originalCompatiblePointH0Middle :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    TwoTermH0 (d.coprod e) ≃ₗ[ℂ] HR φ S.X₂ 0 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalCompatibleProductH0 T M).trans (originalRRFiniteModelPointH0 C₀ N hN B₀ σ)
 
-def originalCompatiblePointH1Middle : TwoTermH1 (d.coprod e) ≃ₗ[ℂ] HR φ S.X₂ 1 :=
+def originalCompatiblePointH1Middle :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    TwoTermH1 (d.coprod e) ≃ₗ[ℂ] HR φ S.X₂ 1 :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalCompatibleProductH1 T M).trans (originalRRFiniteModelPointH1 C₀ N hN B₀ σ)
 
 /-- These are literally the fixed left point maps followed by original κ,
 so exterior composition uses the already fixed kernel determinant map. -/
 theorem originalCompatiblePointLeft_transport :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     cohomologyExteriorTransport (originalCompatiblePointH0Left C E N hN M σ)
       (originalCompatiblePointH1Left C E N hN M σ) =
       (cohomologyExteriorTransport (originalRRFiniteModelPointH0 C₀ A₀ hA M σ)
         (originalRRFiniteModelPointH1 C₀ A₀ hA M σ)).trans
         (arithmeticOriginalKernelPointLambdaEquiv C₀ σ E N hN) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   exact compatibleTransportTrans% _ _ _ _
 
 /-- Small same-map scalar-extension equality, with the actual first arrow. -/
 private theorem compatibleIntegralFirst_baseChange
     (x : ℂ ⊗[𝓞 K] TwoTermH0 M.d) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalCompatibleArithmeticH0Middle C₀ E N hN M).baseChange (𝓞 K) ℂ _ _
       (((ExtensionModel.finiteInjection T M).H0map.baseChange ℂ) x) =
     (originalImageInclusion C₀ E N 0).baseChange ℂ
       ((originalCompatibleArithmeticH0Left C₀ E N M).baseChange (𝓞 K) ℂ _ _ x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   induction x using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | add x y hx hy => simp only [map_add,hx,hy]
@@ -114,10 +155,16 @@ private theorem compatibleIntegralFirst_baseChange
 
 private theorem compatibleIntegralLast_baseChange
     (x : ℂ ⊗[𝓞 K] TwoTermH1 M.d) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalCompatibleArithmeticH1Middle C₀ E N hN M).baseChange (𝓞 K) ℂ _ _
       (((ExtensionModel.finiteInjection T M).H1map.baseChange ℂ) x) =
     (originalImageInclusion C₀ E N 1).baseChange ℂ
       ((originalCompatibleArithmeticH1Left C₀ E N hN M).baseChange (𝓞 K) ℂ _ _ x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   induction x using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | add x y hx hy => simp only [map_add,hx,hy]
@@ -126,11 +173,17 @@ private theorem compatibleIntegralLast_baseChange
 
 private theorem compatibleIntegralProjection_baseChange
     (x : ℂ ⊗[𝓞 K] TwoTermH0 (ExtensionModel.differential T M)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalCompatibleArithmeticH0Quotient C₀ E N).baseChange (𝓞 K) ℂ _ _
       ((((ExtensionModel.finiteRow0 (dC := commonCechTruncation C₀ (restrictQuot E.ι N)) M).q).comp
         (LinearMap.ker (ExtensionModel.differential T M)).subtype).baseChange ℂ x) =
     (originalImageRestriction C₀ E N).baseChange ℂ
       ((originalCompatibleArithmeticH0Middle C₀ E N hN M).baseChange (𝓞 K) ℂ _ _ x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   induction x using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | add x y hx hy => simp only [map_add,hx,hy]
@@ -139,10 +192,16 @@ private theorem compatibleIntegralProjection_baseChange
     exact congrArg (fun t => z ⊗ₜ[𝓞 K] t) (originalCompatibleArithmetic_projection C₀ E N hN M x)
 
 private theorem compatibleIntegralConnecting_baseChange (x : ℂ ⊗[𝓞 K] Q₀) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalCompatibleArithmeticH1Left C₀ E N hN M).baseChange (𝓞 K) ℂ _ _
       (((LinearMap.range M.d).mkQ.comp (ExtensionModel.finiteExtension T M)).baseChange ℂ x) =
     (originalImageConnecting C₀ E N hN).baseChange ℂ
       ((originalCompatibleArithmeticH0Quotient C₀ E N).baseChange (𝓞 K) ℂ _ _ x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   induction x using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | add x y hx hy => simp only [map_add,hx,hy]

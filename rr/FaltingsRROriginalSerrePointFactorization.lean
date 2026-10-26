@@ -30,10 +30,6 @@ open OriginalCompatibleExtension
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules) (hL : LocallyRankOne L)
   (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "S" => arithmeticSerreTarget C L hL
 local notation "hS" => arithmeticSerreTarget_locallyRankOne C L hL
@@ -87,18 +83,31 @@ local instance : InnerProductSpace ℂ W₁ := InnerProductSpace.ofCore _
 /-- The actual original finite-model reversal on H0/FULL-H1 determinant
 lines, using the fixed owner's coordinate-core expressions above. -/
 def originalSerreModelCohomologyDual :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     CohomologyLine (TwoTermH0 dM) (TwoTermH1 dM) ≃ₗ[ℂ]
       CohomologyLine (TwoTermH0 dD) (TwoTermH1 dD) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((cohomologyContraction dM).symm.trans (originalIntegralDualTop p₀ p₁ M.d)).trans
     (cohomologyContraction dD)
 
 /-- The integral reversal square, with the original full-cohomology
 contractions appended and their inverse canceled literally. -/
 theorem originalSerreModelCohomologyDual_square :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ((integralDualDeterminant p₀ p₁ M.d).baseChange (𝓞 K) ℂ _ _).trans
         (originalIntegralCohomologyCoordinate p₁.dual p₀.dual (DRR.dualD M.d)) =
       (originalIntegralCohomologyCoordinate p₀ p₁ M.d).trans
         (originalSerreModelCohomologyDual C L hL σ) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply LinearEquiv.ext
   intro x
   have h := LinearEquiv.congr_fun (originalIntegralDual_exterior_square p₀ p₁ M.d) x
@@ -111,6 +120,9 @@ theorem originalSerreModelCohomologyDual_square :
 by the original inverse trace, whose full-cohomology action is the already
 proved originalTwoTermTransport_topCohomology square. -/
 theorem originalSerre_integralCohomology_square :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ((SERRE_lambda C L hL).baseChange (𝓞 K) ℂ _ _).trans
         (originalIntegralCohomologyCoordinate q₀ q₁ N.d) =
       (originalIntegralCohomologyCoordinate p₀ p₁ M.d).trans
@@ -120,6 +132,9 @@ theorem originalSerre_integralCohomology_square :
               (originalS3BComplexInverse_isQuasiIso C L hL σ).1)
             (LinearEquiv.ofBijective (originalS3BComplexInverse C L hL σ).H1map
               (originalS3BComplexInverse_isQuasiIso C L hL σ).2))) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [SERRE_lambda, SERRE_lambda_chosen, arithmeticSerreLambdaChosenModels,
     LinearEquiv.baseChange_trans, LinearEquiv.trans_assoc,
     originalTwoTermTransport_topCohomology]
@@ -131,6 +146,9 @@ and last arrows are the actual finite-model/HR augmentations, and its last
 model arrows are precisely the H0 and FULL-H1 maps of the inverse already
 used inside SERRE_lambda. No pairing or norm premise occurs. -/
 theorem originalPointSerreLambda_factorization :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointSerreLambda C L hL σ =
       (cohomologyExteriorTransport eL₀.symm eL₁.symm).trans
         ((originalSerreModelCohomologyDual C L hL σ).trans
@@ -139,6 +157,9 @@ theorem originalPointSerreLambda_factorization :
               (originalS3BComplexInverse_isQuasiIso C L hL σ).1).trans eS₀)
             ((LinearEquiv.ofBijective (originalS3BComplexInverse C L hL σ).H1map
               (originalS3BComplexInverse_isQuasiIso C L hL σ).2).trans eS₁))) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let u0 := LinearEquiv.ofBijective (originalS3BComplexInverse C L hL σ).H0map
     (originalS3BComplexInverse_isQuasiIso C L hL σ).1
   let u1 := LinearEquiv.ofBijective (originalS3BComplexInverse C L hL σ).H1map

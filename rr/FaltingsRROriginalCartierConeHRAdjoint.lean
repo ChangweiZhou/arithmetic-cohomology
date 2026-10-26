@@ -41,8 +41,6 @@ local notation "TQ" => (totT ℂ C.dimension Q (allSlots Q) (allSlots_ok Q)).com
 local notation "GQ" => (totG ℂ C.dimension Q (allSlots Q) (allSlots_ok Q)).complex
 local notation "CP" => originalCartierTotalPrimalCone C E σ
 local notation "CD" => originalCartierTotalDualCone C E σ
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
 attribute [local instance] coordinateAlgebra
 local instance : Field (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_field C₀ E
 local instance : FiniteDimensional K (primeHorizontalGenericField C₀ E) :=
@@ -53,13 +51,25 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
 /-- Closedness of the literal original minus-first-projection boundary. -/
 theorem originalCartierTotalPrimalBoundary_closed
     (x : CP.X 0) (hx : CP.d 0 1 x = 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     TQ.d 1 2 (originalCartierTotalPrimalBoundary C E σ x) = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalCartierTotalPrimalBoundary,coneHRPair% cartierConeBoundary_eq,map_neg,
     ((coneHRCycles% cartierPrimal_cycle_components) r x hx).1,neg_zero]
 
 theorem originalCartierTotalDualBoundary_closed
     (z : CD.X (n-1)) (hz : CD.d (n-1) n z = 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     GP.d n (n+1) (originalCartierTotalDualBoundary C E σ z) = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalCartierTotalDualBoundary,coneHRPair% cartierDualConeBoundary_eq,map_neg,
     ((coneHRCycles% cartierDual_cycle_components) r z hz).1,neg_zero]
 
@@ -67,6 +77,10 @@ theorem originalCartierTotalDualBoundary_closed
 inverse of the EXISTING finite lift on homology, not a chosen scalar. -/
 def originalCartierPrimalConeBoundaryPointH1
     (x : CP.X 0) (hx : CP.d 0 1 x = 0) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   originalCartierCommonTotalPointH1 C E σ
     (originalCartierTotalCycleClass TQ 1 (originalCartierTotalPrimalBoundary C E σ x)
       (originalCartierTotalPrimalBoundary_closed C E σ x hx))
@@ -78,6 +92,9 @@ geometric quotient still has its own explicit original-row normalization. -/
 theorem originalCartierCone_originalPoint_delta
     (y : GQ.X c) (hy : GQ.d c (c+1) y = 0)
     (x : CP.X 0) (hx : CP.d 0 1 x = 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierTotalConePairing C E σ
       ((CochainComplex.mappingCone.inr (originalCartierTotalDualArrow C E σ)).f (n-1)
         (by simpa only [show n-1=c by have h := C.codimension_add_one; omega] using y)) x =
@@ -85,6 +102,9 @@ theorem originalCartierCone_originalPoint_delta
       (originalCartierCommonDualTotalPointH0 C E σ
         (originalCartierTotalCycleClass GQ c y hy))
       (originalCartierPrimalConeBoundaryPointH1 C E σ x hx) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hc : n-1=c := by have h := C.codimension_add_one; omega
   have hcone := originalCartierTotalConePairing_delta C E σ
     (by simpa only [hc] using y) x
@@ -98,6 +118,9 @@ boundary is the actual minus projection from the SAME strict dual cone. -/
 theorem originalCartierCone_originalPoint_q
     (z : CD.X (n-1)) (hz : CD.d (n-1) n z = 0)
     (b : TP.X 0) (hb : TP.d 0 1 b = 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierTotalConePairing C E σ z
       ((CochainComplex.mappingCone.inr (originalCartierTotalPrimalArrow C E σ)).f 0 b) =
     originalPointSerrePairing0 C O hO σ
@@ -109,6 +132,9 @@ theorem originalCartierCone_originalPoint_q
             show c+2=n+1 by have h := C.codimension_add_one; omega] using
               originalCartierTotalDualBoundary_closed C E σ z hz)))
       (originalCartierUnitTotalPointH0 C E σ (originalCartierTotalCycleClass TP 0 b hb)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hc : c+1=n := by have h := C.codimension_add_one; omega
   have hc' : c+2=n+1 := by omega
   have hcone := originalCartierTotalConePairing_q C E σ z b

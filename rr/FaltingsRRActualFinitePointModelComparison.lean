@@ -15,21 +15,30 @@ variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (L : C.X.Modules) (hL : LocallyRankOne L)
   (M N : FiniteProjectiveModel (𝓞 K) (commonCechTruncation C L))
   (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Module.Flat (𝓞 K) K := IsLocalization.flat K (𝓞 K)⁰
 
 private theorem originalModelH0_comparison (x : TwoTermH0 M.d) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualCanonicalModelH0 C N ((projectiveModel_comparison M N).H0map x) =
       actualCanonicalModelH0 C M x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hx := LinearMap.congr_fun
     (H0map_eq_of_homotopy (projectiveModel_comparison_spec M N).some) x
   exact congrArg (commonCechTruncationH0 C L) hx
 
 private theorem originalModelH1_comparison (x : TwoTermH1 M.d) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualCanonicalModelH1 C hL N ((projectiveModel_comparison M N).H1map x) =
       actualCanonicalModelH1 C hL M x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hx := LinearMap.congr_fun
     (H1map_eq_of_homotopy (projectiveModel_comparison_spec M N).some) x
   exact congrArg (commonCechTruncationH1 C L hL) hx
@@ -37,9 +46,15 @@ private theorem originalModelH1_comparison (x : TwoTermH1 M.d) :
 /-- Same original H0 map after the actual double scalar extension. -/
 theorem originalRRFiniteModelPointH0_comparison
     (x : TwoTermH0 (complexDifferential (K := K) M.d)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalRRFiniteModelPointH0 C L hL N σ
       ((originalComplexConeHom (K := K) (projectiveModel_comparison M N)).H0map x) =
     originalRRFiniteModelPointH0 C L hL M σ x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   obtain ⟨x,rfl⟩ := (originalFiniteH0BaseChange (F := ℂ) (M.d.baseChange K)).surjective x
   induction x using TensorProduct.induction_on with
   | zero => simp only [map_zero]
@@ -63,9 +78,15 @@ theorem originalRRFiniteModelPointH0_comparison
 /-- Same original FULL H1 map. The model's integral torsion was not removed. -/
 theorem originalRRFiniteModelPointH1_comparison
     (x : TwoTermH1 (complexDifferential (K := K) M.d)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalRRFiniteModelPointH1 C L hL N σ
       ((originalComplexConeHom (K := K) (projectiveModel_comparison M N)).H1map x) =
     originalRRFiniteModelPointH1 C L hL M σ x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   induction x using Submodule.Quotient.induction_on with
   | _ x =>
     induction x using TensorProduct.induction_on with

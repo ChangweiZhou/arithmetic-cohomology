@@ -32,7 +32,15 @@ namespace ArithCoh.Faltings.RiemannRochConstruction
 
 /-- Multiplication by a genuine top section, with its actual restrictions. -/
 private def unitProductMulHom {X : Scheme.{0}} (N : X.Modules)
-    (s : Γ(X, ⊤)) : N ⟶ N :=
+    (s : Γ(X, ⊤)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    N ⟶ N :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ⟨{ app := fun U => ModuleCat.ofHom
         ((baseSec (RingHom.id Γ(X, ⊤)) U.unop s) • (LinearMap.id :
           N.val.obj U →ₗ[Γ(X, U.unop)] N.val.obj U))
@@ -45,12 +53,25 @@ private def unitProductMulHom {X : Scheme.{0}} (N : X.Modules)
 
 private theorem unitProductMulHom_app {X : Scheme.{0}} (N : X.Modules)
     (s : Γ(X, ⊤)) (W : X.Opens) (x : Γ(N, W)) :
-    (unitProductMulHom N s).app W x = resO le_top s • x := rfl
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    (unitProductMulHom N s).app W x = resO le_top s • x :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  rfl
 
 private theorem unitProductMulHom_forget {X : Scheme.{0}} (N : X.Modules)
     (s : Γ(X, ⊤)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (moduleSheafToAb X).map (unitProductMulHom N s) =
       baseAct (RingHom.id Γ(X, ⊤)) N s := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply Sheaf.hom_ext
   ext U x
   rfl
@@ -59,8 +80,14 @@ private theorem unitProductMulHom_forget {X : Scheme.{0}} (N : X.Modules)
 only the original adjunction unit and its section linearity. -/
 private theorem unitProductMulHom_pullback {X Y : Scheme.{0}} (f : X ⟶ Y)
     (N : Y.Modules) (s : Γ(Y, ⊤)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (Scheme.Modules.pullback f).map (unitProductMulHom N s) =
       unitProductMulHom ((Scheme.Modules.pullback f).obj N) (f.appTop s) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let adj := Scheme.Modules.pullbackPushforwardAdjunction f
   apply (adj.homEquiv N ((Scheme.Modules.pullback f).obj N)).injective
   simp only [Adjunction.homEquiv_unit]
@@ -86,9 +113,6 @@ private theorem unitProductMulHom_pullback {X Y : Scheme.{0}} (f : X ⟶ Y)
 section OriginalUnit
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local notation "hO" => locallyRankOne_unit C.X
@@ -103,8 +127,14 @@ local notation "H[" L "," q "]" => HR φ (complexLine C₀ σ L) q
 /-- The actual contravariant target map of an O-endomorphism given by a
 section has the same coefficient, not its negative or reciprocal. -/
 private theorem unitProductTargetMap (s : Γ(C.X, ⊤)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     arithmeticSerreTargetMap C hO hO (unitProductMulHom O s) =
       unitProductMulHom SO s := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply Scheme.Modules.hom_ext
   intro W
   ext z
@@ -133,10 +163,16 @@ endomorphism needed here. Chosen trace/model comparisons are canceled by
 the already proved original augmentation helpers. -/
 private theorem unitProductPairing_naturality (u : O ⟶ O)
     (z : H[SO,1]) (b : H[O,0]) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointSerrePairing0 C O hO σ
       (cohomologyLinearMap φ (PB.map (arithmeticSerreTargetMap C hO hO u)) 1 z) b =
     originalPointSerrePairing0 C O hO σ z
       (cohomologyLinearMap φ (PB.map u) 0 b) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let F := commonCechSourceModelMap C₀ u M M
   let G := arithmeticSerreTargetModelMap C O O hO hO u N N
   let T := arithmeticSerreGeometricModelTrace C O hO M N
@@ -172,32 +208,75 @@ private theorem unitProductPairing_naturality (u : O ⟶ O)
 
 /-- The genuine global function belonging to an original H0(O) class.
 The canonical pullback-unit map is part of this definition. -/
-def originalAdjunctionGlobalFunction (b : H[O,0]) : Γ(Xσ, ⊤) :=
+def originalAdjunctionGlobalFunction (b : H[O,0]) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    Γ(Xσ, ⊤) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (pullbackUnitIso' jσ).hom.app ⊤
     ((H0AddEquiv (modAb (complexLine C₀ σ O)) ⊤) b)
 
 /-- Genuine global-function multiplication on the ORIGINAL geometric
 Serre target. This definition does not mention Serre evaluation or trace. -/
-def originalAdjunctionGlobalFunctionH1 (b : H[O,0]) : H[SO,1] →ₗ[ℂ] H[SO,1] :=
+def originalAdjunctionGlobalFunctionH1 (b : H[O,0]) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    H[SO,1] →ₗ[ℂ] H[SO,1] :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   cohomologyLinearMap φ
     (unitProductMulHom (complexLine C₀ σ SO) (originalAdjunctionGlobalFunction C σ b)) 1
 
 /-- The fixed original unit is the trace normalization. -/
-def originalPointUnitSerreTrace : H[SO,1] →ₗ[ℂ] ℂ :=
+def originalPointUnitSerreTrace :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    H[SO,1] →ₗ[ℂ] ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (LinearMap.applyₗ (originalAdjunctionPointUnitH0 C σ)).comp
     (originalPointSerrePairing0 C O hO σ).toLinearMap
 
-private theorem unitProductFunction_zero : originalAdjunctionGlobalFunction C σ 0 = 0 := by
+private theorem unitProductFunction_zero :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    originalAdjunctionGlobalFunction C σ 0 = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalAdjunctionGlobalFunction, map_zero]
 
 private theorem unitProductFunction_add (b b' : H[O,0]) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalAdjunctionGlobalFunction C σ (b + b') =
       originalAdjunctionGlobalFunction C σ b + originalAdjunctionGlobalFunction C σ b' := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalAdjunctionGlobalFunction, map_add]
 
 private theorem unitProductFunction_smul (c : ℂ) (b : H[O,0]) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalAdjunctionGlobalFunction C σ (c • b) =
       φ c * originalAdjunctionGlobalFunction C σ b := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   unfold originalAdjunctionGlobalFunction
   change (pullbackUnitIso' jσ).hom.app ⊤
       (H0AddEquiv (modAb (complexLine C₀ σ O)) ⊤
@@ -207,25 +286,43 @@ private theorem unitProductFunction_smul (c : ℂ) (b : H[O,0]) :
   simp only [baseSec, resO_refl, smul_eq_mul]
 
 private theorem unitProductH1_asAct (b : H[O,0]) (z : H[SO,1]) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalAdjunctionGlobalFunctionH1 C σ b z =
       H'map (baseAct (RingHom.id Γ(Xσ, ⊤)) (complexLine C₀ σ SO)
         (originalAdjunctionGlobalFunction C σ b)) 1 ⊤ z := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   change H'map ((moduleSheafToAb Xσ).map
     (unitProductMulHom (complexLine C₀ σ SO)
       (originalAdjunctionGlobalFunction C σ b))) 1 ⊤ z = _
   rw [unitProductMulHom_forget]
 
 private theorem unitProductH1_zero (z : H[SO,1]) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalAdjunctionGlobalFunctionH1 C σ 0 z = 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [unitProductH1_asAct, unitProductFunction_zero]
   change H'map ((baseAction (RingHom.id Γ(Xσ, ⊤))
     (complexLine C₀ σ SO)).act 0) 1 ⊤ z = 0
   rw [SheafRAction.act_zero, H'map_zero]
 
 private theorem unitProductH1_add (b b' : H[O,0]) (z : H[SO,1]) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalAdjunctionGlobalFunctionH1 C σ (b + b') z =
       originalAdjunctionGlobalFunctionH1 C σ b z +
         originalAdjunctionGlobalFunctionH1 C σ b' z := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [unitProductH1_asAct, unitProductFunction_add]
   exact (congrArg (fun u => H'map u 1 ⊤ z)
     ((baseAction (RingHom.id Γ(Xσ, ⊤)) (complexLine C₀ σ SO)).act_add
@@ -233,8 +330,14 @@ private theorem unitProductH1_add (b b' : H[O,0]) (z : H[SO,1]) :
       (originalAdjunctionGlobalFunction C σ b'))).trans (H'map_add _ _ _ _ _)
 
 private theorem unitProductH1_smul (c : ℂ) (b : H[O,0]) (z : H[SO,1]) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalAdjunctionGlobalFunctionH1 C σ (c • b) z =
       c • originalAdjunctionGlobalFunctionH1 C σ b z := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [unitProductH1_asAct, unitProductFunction_smul]
   change H'map ((baseAction (RingHom.id Γ(Xσ, ⊤))
       (complexLine C₀ σ SO)).act
@@ -249,9 +352,15 @@ this reads back the existing scalar-extension map, rather than choosing a
 new H0 comparison. -/
 private theorem unitProductFunction_one_tmul
     (b : HR (baseHom C.f) O 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalAdjunctionGlobalFunction C σ
       (arithmeticPointH0 C₀ σ O hO (1 ⊗ₜ[𝓞 K] b)) =
     jσ.appTop (H0AddEquiv (modAb O) ⊤ b) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   unfold originalAdjunctionGlobalFunction
   rw [originalArithmeticPointH0_section]
   exact pullbackUnitIso_unit_top jσ (H0AddEquiv (modAb O) ⊤ b)
@@ -260,10 +369,16 @@ private theorem unitProductFunction_one_tmul
 arithmetic class. Both canonical unit maps and the adjunction unit remain
 literal throughout the readback. -/
 private theorem unitProductH0_unit (b : HR (baseHom C.f) O 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     cohomologyLinearMap φ
       (PB.map (unitProductMulHom O (H0AddEquiv (modAb O) ⊤ b))) 0
       (originalAdjunctionPointUnitH0 C σ) =
     arithmeticPointH0 C₀ σ O hO (1 ⊗ₜ[𝓞 K] b) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply (H0AddEquiv (modAb (complexLine C₀ σ O)) ⊤).injective
   change H0AddEquiv (modAb (complexLine C₀ σ O)) ⊤
       (H'map ((moduleSheafToAb Xσ).map
@@ -280,11 +395,17 @@ private theorem unitProductH0_unit (b : HR (baseHom C.f) O 0) :
 
 private theorem unitProductTrace_one_tmul
     (b : HR (baseHom C.f) O 0) (z : H[SO,1]) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointUnitSerreTrace C σ
       (originalAdjunctionGlobalFunctionH1 C σ
         (arithmeticPointH0 C₀ σ O hO (1 ⊗ₜ[𝓞 K] b)) z) =
     originalPointSerrePairing0 C O hO σ z
       (arithmeticPointH0 C₀ σ O hO (1 ⊗ₜ[𝓞 K] b)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h := unitProductPairing_naturality C σ
     (unitProductMulHom O (H0AddEquiv (modAb O) ⊤ b)) z
     (originalAdjunctionPointUnitH0 C σ)
@@ -305,9 +426,15 @@ all global functions are constant. No scalar-action or naturality premise
 is supplied by the caller. -/
 theorem originalPointUnitSerreTrace_globalFunction
     (b : H[O,0]) (z : H[SO,1]) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalPointUnitSerreTrace C σ
       (originalAdjunctionGlobalFunctionH1 C σ b z) =
     originalPointSerrePairing0 C O hO σ z b := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   obtain ⟨b, rfl⟩ := (arithmeticPointH0 C₀ σ O hO).surjective b
   induction b using TensorProduct.induction_on with
   | zero =>

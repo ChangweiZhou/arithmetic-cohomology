@@ -49,7 +49,6 @@ local notation "Dσ" => arithmeticComplexSupport C₀ σ E
 local notation "iσ" => arithmeticComplexSupportInclusion C₀ σ E
 local notation "fσ" => arithmeticComplexSupportFirst C₀ σ E
 local notation "jσ" => complexFibreι C₀ σ
-local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
@@ -60,22 +59,37 @@ local instance : FiniteDimensional K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_finite C₀ E
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_separable C₀ E
-local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)
+local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
+  primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E))
 
 /-- The actual arithmetic supported section, evaluated by the original
 support component. Its source is PB_E O_X, not a silently replaced O_E. -/
 def originalCartierArithmeticSupportedScalar (k : J)
-    (a : HR (baseHom C.f) Q 0) : ℂ :=
+    (a : HR (baseHom C.f) Q 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ℂ :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom
     (((actualRRRestrictionSupportPoint C₀ E σ k) ≫ fσ).appTop
       ((pullbackUnitIso E.ι).hom.app ⊤ (H0AddEquiv (modAb Q) ⊤ a)))
 
 private theorem originalCartierSupportCoefficient_unit :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (arithmeticComplexSupportCoefficientIso C₀ σ E O).hom ≫
         (Scheme.Modules.pullback iσ).map (pullbackUnitIso jσ).hom ≫
         (pullbackUnitIso iσ).hom =
       (Scheme.Modules.pullback fσ).map (pullbackUnitIso E.ι).hom ≫
         (pullbackUnitIso fσ).hom := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   change (Scheme.Modules.pullbackComp fσ E.ι).hom.app O ≫
       (Scheme.Modules.pullbackCongr
         (arithmeticComplexSupportInclusion_first C₀ σ E).symm).hom.app O ≫
@@ -89,9 +103,15 @@ private theorem originalCartierSupportCoefficient_unit :
 actual original point scalar. This retains both canonical pullback units. -/
 theorem originalCartierQuotientPointEvaluation_tmul (k : J) (z : ℂ)
     (a : HR (baseHom C.f) Q 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRRestrictionUnitMetricEvaluationEquiv C₀ E σ
       (arithmeticOriginalQuotientH0 C₀ σ E O hO (z ⊗ₜ[R] a)) k =
       z * originalCartierArithmeticSupportedScalar C E σ k a := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalAdjunctionSupportScalarSection_point]
   unfold originalAdjunctionSupportScalarSection
   rw [pointQuotientSections%, arithmeticOriginalQuotientH0_tmul]
@@ -138,7 +158,14 @@ local instance : PreservesFiniteLimits F :=
     (RingHom.flat_algebraMap_iff.mpr inferInstance)
 
 private def originalCartierPrimalCoefficientDegree (n : ℤ) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (BC.obj CPR).X n ≅ CP.X n :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   mappingCone.mapHomologicalComplexXIso rR F n ≪≫
     (pointQuotientCone% originalCartierPrimalCoefficientConeDegreeIso) C E σ n
 
@@ -146,7 +173,13 @@ private def originalCartierPrimalCoefficientDegree (n : ℤ) :
 component inverse and the scalar-extended ORIGINAL kernel inclusion. -/
 theorem originalCartierPrimalTensorCycle_surjective_on_cycles
     (x : CP.X 0) (hx : CP.d 0 1 x = 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ∃ t : ℂ ⊗[R] Z, originalCartierPrimalTensorCycle C E σ t = x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let e := originalCartierPrimalCoefficientDegree C E σ 0
   let y := e.inv x
   have hy : (BC.obj CPR).d 0 1 y = 0 := by
@@ -178,6 +211,9 @@ open ArithCoh.Faltings.RRPointOriginalApplication
 /-- Restrict the SAME arithmetic supported H0 section to the original
 containing chart, then evaluate its actual quotient/unit map at the point. -/
 private theorem originalCartierArithmeticSupportedScalar_singleton (k : J) (x : Z) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierArithmeticSupportedScalar C E σ k
       (originalCartierPrimalCycleArithmeticH0 C E x) =
     (pointQuotientData% originalPointScalar) C E σ k
@@ -186,6 +222,9 @@ private theorem originalCartierArithmeticSupportedScalar_singleton (k : J) (x : 
         simpa only [stdInter, Finset.inf_singleton] using
           ((pointQuotientSmart% cartierPrimalB) C E x).val
             {(pointQuotientData% originalPointChart) C E σ k}) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let i := (pointQuotientData% originalPointChart) C E σ k
   let V := C.embedding ⁻¹ᵁ stdInter R C.dimension {i}
   let r := actualRRRestrictionSupportPoint C₀ E σ k
@@ -230,11 +269,17 @@ private theorem originalCartierArithmeticSupportedScalar_singleton (k : J) (x : 
 /-- The actual coefficient-cone map preserves its right projection on every
 pure tensor. This is the native additive-functor cone iso, not a new lift. -/
 private theorem originalCartierTensorCycle_snd_tmul (z : ℂ) (x : Z) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (mappingCone.snd (originalCartierTotalPrimalArrow C E σ)).v 0 0 (by omega)
       (originalCartierPrimalTensorCycle C E σ (z ⊗ₜ[R] x)) =
     z • (pointQuotientCoeff% cartierCoefficientTerm) (S := ℂ)
       (s3bPolyData R C.dimension (arithmeticSerrePushforward C₀ O hO) C.dimension_pos) 0
       ((mappingCone.snd rR).v 0 0 (by omega) x.val) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   unfold originalCartierPrimalTensorCycle originalCartierPrimalConeCoefficients
     originalCartierPrimalCoefficientConeMap
   simp only [LinearMap.comp_apply,HomologicalComplex.comp_f,ModuleCat.comp_apply,
@@ -254,10 +299,16 @@ private theorem originalCartierTensorCycle_snd_tmul (z : ℂ) (x : Z) :
 /-- Pure-tensor readback at the actual original point. The last equality
 uses the original resolutionπ and original Xi-chart alpha coefficients. -/
 private theorem originalCartierTensorCycle_evaluation_tmul (k : J) (z : ℂ) (x : Z) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRRestrictionUnitMetricEvaluationEquiv C₀ E σ
       (originalCartierPrimalTensorCyclesPointH0 C E σ (z ⊗ₜ[R] x)) k =
     originalPointConeAugmentation C E σ k
       (originalCartierPrimalTensorCycle C E σ (z ⊗ₜ[R] x)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   change actualRRRestrictionUnitMetricEvaluationEquiv C₀ E σ
     (arithmeticOriginalQuotientH0 C₀ σ E O hO
       (z ⊗ₜ[R] originalCartierPrimalCycleArithmeticH0 C E x)) k = _
@@ -272,9 +323,15 @@ private theorem originalCartierTensorCycle_evaluation_tmul (k : J) (z : ℂ) (x 
 
 /-- Evaluation on every scalar-extended original arithmetic cycle. -/
 theorem originalCartierTensorCycles_pointEvaluation (k : J) (t : ℂ ⊗[R] Z) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRRestrictionUnitMetricEvaluationEquiv C₀ E σ
       (originalCartierPrimalTensorCyclesPointH0 C E σ t) k =
     originalPointConeAugmentation C E σ k (originalCartierPrimalTensorCycle C E σ t) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   induction t using TensorProduct.induction_on with
   | zero =>
     simp only [map_zero, LinearEquiv.map_zero, Pi.zero_apply]
@@ -291,10 +348,16 @@ No replacement pairing, point scalar, boundary representative, or equality
 hypothesis is supplied. -/
 theorem originalCartierPrimalConeQuotientPointH0_evaluation (k : J)
     (x : CP.X 0) (hx : CP.d 0 1 x = 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     actualRRRestrictionUnitMetricEvaluationEquiv C₀ E σ
       (originalCartierPrimalConeQuotientPointH0 C E σ
         (originalCartierTotalCycleClass CP 0 x hx)) k =
       originalPointConeAugmentation C E σ k x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   obtain ⟨t, rfl⟩ := originalCartierPrimalTensorCycle_surjective_on_cycles C E σ x hx
   rw [originalCartierPrimalConeQuotientPointH0_tensor]
   exact originalCartierTensorCycles_pointEvaluation C E σ k t

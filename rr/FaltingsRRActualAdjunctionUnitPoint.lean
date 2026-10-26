@@ -28,7 +28,6 @@ variable {K : Type} [Field K] [NumberField K]
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local notation "R" => 𝓞 K
-local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local notation "d" => curveAcyclicQuotientData C₀ E O (hN := hO)
@@ -38,9 +37,15 @@ local notation "g" => (adjUnit% originalAdjunctionPullbackUnitGeneric) C E
 
 /-- The literal scalar-extension square of the actual pullback-unit map. -/
 theorem originalAdjunctionPullbackUnit_point :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (baseChangeEquiv (K := ℂ) g).trans
       (originalSupportedUnitPointScalarExtension C₀ E σ) =
     originalSupportedCanonicalPointScalarExtension C₀ E O hO σ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply LinearEquiv.toLinearMap_injective
   apply TensorProduct.AlgebraTensorModule.ext
   intro z y
@@ -61,9 +66,15 @@ theorem originalAdjunctionPullbackUnit_point :
 /-- The SAME canonical numerator frame differs from the genuine O_E frame
 by the embedded determinant of that actual unit map. -/
 theorem originalAdjunctionPullbackUnit_topFrame :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     topDetVector (originalSupportedCanonicalPointBasis C₀ E O hO σ) =
       σ (originalAdjunctionPullbackUnitScalar C E hO) •
         topDetVector (originalSupportedUnitPointBasis C₀ E σ) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let a := (d.basis.reindex (finCongr h)).map g
   let b := u.basis
   let e := originalSupportedUnitPointScalarExtension C₀ E σ
@@ -92,9 +103,15 @@ point-frame scalar. The original unit top vector remains, including its
 actual determinant norm in the final residue pairing. -/
 theorem originalAdjunctionCanonicalUnitExterior_tmul
     (b : (u.lattice : Submodule R K)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalArithmeticQuotientPointExterior C E O hO σ
       ((1 : ℂ) ⊗ₜ[R] (originalAdjunctionPullbackUnitDet C E hO).symm b) =
       σ (b : K) • topDetVector (originalSupportedUnitPointBasis C₀ E σ) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalArithmeticQuotientPointExterior_tmul, one_mul,
     originalAdjunctionPullbackUnit_topFrame, smul_smul]
   change (σ ((originalAdjunctionPullbackUnitScalar C E hO)⁻¹ * (b : K)) *

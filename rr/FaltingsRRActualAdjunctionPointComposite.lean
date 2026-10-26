@@ -18,9 +18,6 @@ variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
   (hO : LocallyRankOne (SheafOfModules.unit C.X.ringCatSheaf))
   (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local notation "R" => 𝓞 K
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
@@ -42,13 +39,26 @@ local notation "eSI" => originalArithmeticPointLambdaEquiv C SI hSI σ
 /-- The genuine canonical unit determinant conversion, followed by the
 original arithmetic quotient map. -/
 def originalAdjunctionCanonicalUnitPointExterior :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ℂ ⊗[R] (B : Submodule R K)) ≃ₗ[ℂ] TopExterior Q[O] :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((originalAdjunctionPullbackUnitDet C E hO).symm.baseChange R ℂ _ _).trans
     (originalArithmeticQuotientPointExterior C E O hO σ)
 
 @[simp] theorem originalAdjunctionCanonicalUnitPointExterior_tmul (b : B) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalAdjunctionCanonicalUnitPointExterior C E hO σ ((1 : ℂ) ⊗ₜ[R] b) =
       σ (b : K) • topDetVector (originalSupportedUnitPointBasis C₀ E σ) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalAdjunctionCanonicalUnitPointExterior, LinearEquiv.trans_apply,
     LinearEquiv.baseChange_tmul, originalAdjunctionCanonicalUnitExterior_tmul]
 
@@ -58,7 +68,14 @@ local notation "qW" => originalArithmeticQuotientPointExterior C E SI hSI σ
 /-- The actual scalar insertion, retaining the inverse integral pullback-unit
 map. This is not defined by a desired complex insertion equation. -/
 def originalAdjunctionPointScalarInsertion :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (λ[I] ⊗[ℂ] TopExterior Q[O]) ≃ₗ[ℂ] λ[O] :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (TensorProduct.congr eI.symm qB.symm).trans
     ((TensorProduct.AlgebraTensorModule.distribBaseChange R ℂ _ _).symm.trans
       ((((TensorProduct.congr (LinearEquiv.refl R _)
@@ -67,7 +84,14 @@ def originalAdjunctionPointScalarInsertion :
 
 /-- The actual dual insertion, with the independently retained SI quotient. -/
 def originalAdjunctionPointDualInsertion :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (λ[SO] ⊗[ℂ] TopExterior Q[SI]) ≃ₗ[ℂ] λ[SI] :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (TensorProduct.congr eSO.symm qW.symm).trans
     ((TensorProduct.AlgebraTensorModule.distribBaseChange R ℂ _ _).symm.trans
       (((originalAdjunctionDualInsertion C E hO).baseChange R ℂ _ _).trans eSI))
@@ -75,7 +99,14 @@ def originalAdjunctionPointDualInsertion :
 /-- The literal four-arrow complex composite. No determinant scalar or
 pairing is inserted in its definition. -/
 def originalAdjunctionPointStabilized :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ((λ[I] ⊗[ℂ] TopExterior Q[O]) ⊗[ℂ] TopExterior Q[SI]) ≃ₗ[ℂ] λ[I] :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (TensorProduct.congr (originalAdjunctionPointScalarInsertion C E hO σ)
     (LinearEquiv.refl ℂ _)).trans
     ((TensorProduct.congr (originalPointSerreLambda C O hO σ)
@@ -86,9 +117,15 @@ def originalAdjunctionPointStabilized :
 private theorem originalAdjunction_distrib_unit_tmul
     {X Y : Type*} [AddCommGroup X] [Module R X]
     [AddCommGroup Y] [Module R Y] (x : X) (y : Y) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (TensorProduct.AlgebraTensorModule.distribBaseChange R ℂ X Y).symm
       (((1 : ℂ) ⊗ₜ[R] x) ⊗ₜ[ℂ] ((1 : ℂ) ⊗ₜ[R] y)) =
       (1 : ℂ) ⊗ₜ[R] (x ⊗ₜ[R] y) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   change ((1 : ℂ) • (1 : ℂ)) ⊗ₜ[R] (x ⊗ₜ[R] y) = _
   rw [one_smul]
 
@@ -96,12 +133,18 @@ private theorem originalAdjunction_distrib_unit_tmul
 the map equality to which the two actual insertion readbacks are applied. -/
 theorem originalAdjunctionPointStabilized_integral
     (x : originalAdjunctionIdealLambda C E) (b : B) (v : W) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalAdjunctionPointStabilized C E hO σ
       ((eI ((1 : ℂ) ⊗ₜ[R] x) ⊗ₜ[ℂ] qB ((1 : ℂ) ⊗ₜ[R] b)) ⊗ₜ[ℂ]
         qW ((1 : ℂ) ⊗ₜ[R] v)) =
     eI (((originalAdjunctionIntegralStabilized C E hO).baseChange R ℂ _ _)
       ((1 : ℂ) ⊗ₜ[R]
         ((x ⊗ₜ[R] (originalAdjunctionPullbackUnitDet C E hO).symm b) ⊗ₜ[R] v))) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalAdjunctionPointStabilized, originalAdjunctionPointScalarInsertion,
     originalAdjunctionPointDualInsertion, originalPointSerreLambda,
     LinearEquiv.trans_apply, LinearEquiv.symm_trans_apply,
@@ -114,12 +157,18 @@ theorem originalAdjunctionPointStabilized_integral
 All three integral elements remain visible for the final nonzero cancellation. -/
 theorem originalAdjunctionPointStabilized_canonical
     (x : originalAdjunctionIdealLambda C E) (b : B) (v : W) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalAdjunctionPointStabilized C E hO σ
       ((eI ((1 : ℂ) ⊗ₜ[R] x) ⊗ₜ[ℂ]
         (σ (b : K) • topDetVector (originalSupportedUnitPointBasis C₀ E σ))) ⊗ₜ[ℂ]
         (σ (v : K) • topDetVector (originalSupportedCanonicalPointBasis C₀ E SI hSI σ))) =
       (σ (originalAdjunctionCanonicalScalar C E hO) * σ (b : K) * σ (v : K)) •
         eI ((1 : ℂ) ⊗ₜ[R] x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hv := originalArithmeticQuotientPointExterior_tmul C E SI hSI σ 1 v
   simp only [one_mul] at hv
   rw [← originalAdjunctionCanonicalUnitPointExterior_tmul, ← hv]
@@ -140,7 +189,14 @@ theorem originalAdjunctionPointStabilized_frame
     (bO0 : Basis (Fin o0) ℂ H[O,0]) (bO1 : Basis (Fin o1) ℂ H[O,1])
     (bSO0 : Basis (Fin o1) ℂ H[SO,0]) (bSO1 : Basis (Fin o0) ℂ H[SO,1])
     (bSI0 : Basis (Fin i1) ℂ H[SI,0]) (bSI1 : Basis (Fin i0) ℂ H[SI,1]) :
-    let zI := topLineVector bI0 bI1
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    let zI :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  topLineVector bI0 bI1
     let zO := topLineVector bO0 bO1
     let zSO := topLineVector bSO0 bSO1
     let α := topLineCoordinate bO0 bO1

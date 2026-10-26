@@ -39,7 +39,6 @@ local notation "CD" => originalCartierTotalDualCone C E σ
 local notation "φ" => baseHom (complexFibreMap C₀ σ)
 local notation "ι" => arithmeticComplexSupportInclusion C₀ σ E
 local notation "S1" => insertionSequence ι (complexLine C₀ σ SI)
-local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Algebra R ℂ := (σ.comp (algebraMap R K)).toAlgebra
 local instance : IsScalarTower R K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 local instance : Module.Flat R K := IsLocalization.flat K R⁰
@@ -56,7 +55,14 @@ local notation "b" => originalCartierCommonDualRoofCoefficient C E σ
 local notation "k" => originalCartierDualConeCoefficients C E σ
 
 /-- The literal complex cone H0 receiver into the original supported row. -/
-def originalCartierDualConeQuotientPointH0 : CD.homology c →ₗ[ℂ] HR φ S1.X₃ 0 := by
+def originalCartierDualConeQuotientPointH0 :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    CD.homology c →ₗ[ℂ] HR φ S1.X₃ 0 := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := originalCartierDualConeCoefficients_Hc C E σ
   exact (originalCartierDualTruncatedConeQuotientPointH0 C E σ).comp
     (inv (homologyMap k c)).hom
@@ -64,8 +70,14 @@ def originalCartierDualConeQuotientPointH0 : CD.homology c →ₗ[ℂ] HR φ S1.
 /-- Retaining the original left/right roof, before any residue evaluation. -/
 theorem originalCartierDualConeQuotientPointH0_original
     (x : (BC.obj (mappingCone a)).homology c) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierDualConeQuotientPointH0 C E σ (homologyMap k c x) =
       originalCartierDualTruncatedConeQuotientPointH0 C E σ x := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   letI := originalCartierDualConeCoefficients_Hc C E σ
   unfold originalCartierDualConeQuotientPointH0
   simp only [LinearMap.comp_apply,← ModuleCat.comp_apply,IsIso.hom_inv_id,ModuleCat.id_apply]
@@ -75,9 +87,15 @@ original inverse-finite-model H0 receiver. This is the needed second-row
 application, not an abstract chosen-map assertion. -/
 theorem originalCartierDualConeQuotientPointH0_inr
     (y : GQ.homology c) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalCartierDualConeQuotientPointH0 C E σ
       (homologyMap (mappingCone.inr rσ) c y) =
     PointPair.seqG φ S1 0 (originalCartierCommonDualTotalPointH0 C E σ y) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   haveI : QuasiIsoAt b c := by
     letI := arithmeticCommonTwistSerreRoofLeft_quasiIso C I O hI hO
       (immersionIdealInclusion E.ι)
