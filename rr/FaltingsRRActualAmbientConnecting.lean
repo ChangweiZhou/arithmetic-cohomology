@@ -10,7 +10,7 @@ noncomputable section
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.ClosedImmersion
-open ArithCoh.Archimedean ArithCoh.Archimedean.H1BaseChange
+-- (open ArithCoh.Archimedean ArithCoh.Archimedean.H1BaseChange removed: namespaces not imported)
 open ArithCoh.SheafCoh ArithCoh.SerreLambda
 
 namespace ArithCoh.Faltings.RiemannRochConstruction
