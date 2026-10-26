@@ -1,5 +1,7 @@
 # Correction: existing actual RR objects and final assembly
 
+**PAUSED, 2026-10-26.** Run188 was terminated at the user's request; compiler lock free, no Middle artifact. No new accepted result after485ff71. The [final pause handoff](../faltings-rr-20261026-paused/PAUSE_HANDOFF.md) records the exact binder finding, five remaining gaps (including independent I04), separate canonical scope, and explicit no-restart boundary. Earlier progress below is historical, not a running-work instruction.
+
 Verified 2026-10-25 against preserved original source bytes, compiler logs, terminal receipts and already-published repository evidence. This corrects and replaces the absence claims in this memo as first published at commit `484cc235df934bbfeff0448272670712832ea14d`. No compilation or new proof acceptance occurred during this correction.
 
 ## Generic Middle component progress (2026-10-25 21:04 UTC)
