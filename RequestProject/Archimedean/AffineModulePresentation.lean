@@ -1,4 +1,8 @@
-import RequestProject.Archimedean.AffineQuasicoherentRestriction
+module
+
+public import RequestProject.Archimedean.AffineQuasicoherentRestriction
+
+@[expose] public section
 
 /-! Actual presentations from the canonical affine counit, and their transport
 back to the original open site. The second construction is the map used in

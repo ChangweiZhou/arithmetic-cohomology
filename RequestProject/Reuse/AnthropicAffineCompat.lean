@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 2021, 2024 Andrew Yang. All rights reserved.
 Released under Apache 2.0 license as described in the Mathlib LICENSE.
@@ -7,7 +9,9 @@ AlgebraicGeometry/Morphisms/Affine.lean and AlgebraicGeometry/Restrict.lean.
 Modified 2026-10-09: use the existing Lean4.28 affine-diagram preservation and
 restriction arrow isomorphism directly. No new scheme geometry is assumed.
 -/
-import Mathlib.AlgebraicGeometry.Morphisms.Affine
+public import Mathlib.AlgebraicGeometry.Morphisms.Affine
+
+@[expose] public section
 
 noncomputable section
 universe u

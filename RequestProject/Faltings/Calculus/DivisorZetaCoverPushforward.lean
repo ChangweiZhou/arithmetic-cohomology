@@ -1,6 +1,10 @@
-import RequestProject.Faltings.Calculus.DivisorZetaMonotonic
-import Mathlib.Topology.Algebra.InfiniteSum.Group
-import Mathlib.Topology.Algebra.InfiniteSum.Order
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaMonotonic
+public import Mathlib.Topology.Algebra.InfiniteSum.Group
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+
+@[expose] public section
 
 /-!
 # Faltings 1984, §8 Theorem 9(b): cover-to-base divisor counting

@@ -1,6 +1,10 @@
-import RequestProject.Archimedean.OpenModulePushforwardComparison
-import RequestProject.Archimedean.AffineModulePresentation
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+module
+
+public import RequestProject.Archimedean.OpenModulePushforwardComparison
+public import RequestProject.Archimedean.AffineModulePresentation
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+
+@[expose] public section
 
 /-! Actual closed-immersion direct image preserves quasicoherence. Every affine
 target chart is compared with the pushforward by its actual section-ring map;

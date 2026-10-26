@@ -1,5 +1,9 @@
-import RequestProject.ClosedImmersion.OpenRestriction
-import RequestProject.Reuse.AnthropicModuleFrames
+module
+
+public import RequestProject.ClosedImmersion.OpenRestriction
+public import RequestProject.Reuse.AnthropicModuleFrames
+
+@[expose] public section
 
 /-!
 # An actual generating section supplies the local scalar sheaf isomorphism

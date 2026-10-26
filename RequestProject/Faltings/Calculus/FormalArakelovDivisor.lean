@@ -1,6 +1,10 @@
-import Mathlib.Data.Finsupp.Basic
-import Mathlib.Data.Finsupp.Single
-import Mathlib.Data.Real.Basic
+module
+
+public import Mathlib.Data.Finsupp.Basic
+public import Mathlib.Data.Finsupp.Single
+public import Mathlib.Data.Real.Basic
+
+@[expose] public section
 
 /-!
 # Faltings (1984), §2: formal Arakelov divisors before intersection theory

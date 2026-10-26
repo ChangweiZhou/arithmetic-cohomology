@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright 2026 Anthropic, PBC. Released under Apache-2.0.
 Adapted from P2M/Sol/S_AlgebraicGeometry_Scheme_Modules_forall_exists_basis_map_eq_of_forall_isAffineOpen.lean
@@ -7,9 +9,11 @@ private/helper namespaces and the exported theorem. Mathematical proof bodies re
 Source-only preparation; not compiled or asserted checked.
 See Anthropic/{LICENSE,NOTICE,UPSTREAM_ATTRIBUTION.md}.
 -/
-import Mathlib.AlgebraicGeometry.Modules.Sheaf
-import Mathlib.AlgebraicGeometry.AffineScheme
-import Mathlib.LinearAlgebra.Basis.Defs
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import Mathlib.AlgebraicGeometry.AffineScheme
+public import Mathlib.LinearAlgebra.Basis.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

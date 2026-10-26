@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright 2026 Anthropic, PBC.
 Released under Apache-2.0; see RequestProject/Reuse/Anthropic/LICENSE and NOTICE.
@@ -5,15 +7,17 @@ Adapted from P2M/Sol/S_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_
 at upstream commit 6e837e75355538c7f80bab5b956861e86c4eacc2.
 Modified 2026-10-09: removed P2M packaging and replaced the Mathlib umbrella import by explicit dependencies. Retraction-kernel and section-local-equation proofs retained.
 -/
-import RequestProject.Reuse.AnthropicRelativeDivisor
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.RingTheory.Etale.Basic
-import Mathlib.RingTheory.Unramified.Finite
-import Mathlib.RingTheory.Smooth.Flat
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.Polynomial.Quotient
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.Tactic.Ring
+public import RequestProject.Reuse.AnthropicRelativeDivisor
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.RingTheory.Etale.Basic
+public import Mathlib.RingTheory.Unramified.Finite
+public import Mathlib.RingTheory.Smooth.Flat
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.Polynomial.Quotient
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 

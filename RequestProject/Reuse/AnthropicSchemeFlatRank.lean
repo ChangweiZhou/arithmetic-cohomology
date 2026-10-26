@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 2025 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in RequestProject/Reuse/Anthropic/LICENSE.
@@ -6,12 +8,14 @@ Extracted from Mathlib at db584cd6d46c92f209a44c0f1c829460d327499d.
 Modified 2026-10-09 for the Lean 4.28 dependency boundary: retain only rank,
 base-change, and isomorphism compatibility required by the divisor product.
 -/
-import RequestProject.Reuse.AnthropicRingFlatRank
-import RequestProject.Reuse.AnthropicAffineCompat
-import Mathlib.AlgebraicGeometry.Morphisms.Flat
-import Mathlib.AlgebraicGeometry.Morphisms.Finite
-import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
-import Mathlib.AlgebraicGeometry.PullbackCarrier
+public import RequestProject.Reuse.AnthropicRingFlatRank
+public import RequestProject.Reuse.AnthropicAffineCompat
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+public import Mathlib.AlgebraicGeometry.PullbackCarrier
+
+@[expose] public section
 
 open CategoryTheory Limits TopologicalSpace TensorProduct
 

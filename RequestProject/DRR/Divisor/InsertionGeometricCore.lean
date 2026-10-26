@@ -1,15 +1,19 @@
+module
 
-import RequestProject.DRR.Divisor.RelativeCartierCore
-import RequestProject.DRR.Divisor.InsertionKernel
-import RequestProject.DRR.Divisor.ClosedUnitEpi
-import RequestProject.PNCohomology.LESFiniteness
-import RequestProject.TwistGeneration.KernelLinearSequencesCore
-import RequestProject.ClosedImmersion.DerivedTransport
-import RequestProject.ProjectiveFiniteness.AffineQuasicoherent
-import RequestProject.SerreLambda.FibreCohomologyVanishing
-import Mathlib.RingTheory.DedekindDomain.Basic
-import Mathlib.AlgebraicGeometry.Morphisms.Finite
-import Mathlib.AlgebraicGeometry.Morphisms.Flat
+
+public import RequestProject.DRR.Divisor.RelativeCartierCore
+public import RequestProject.DRR.Divisor.InsertionKernel
+public import RequestProject.DRR.Divisor.ClosedUnitEpi
+public import RequestProject.PNCohomology.LESFiniteness
+public import RequestProject.TwistGeneration.KernelLinearSequencesCore
+public import RequestProject.ClosedImmersion.DerivedTransport
+public import RequestProject.ProjectiveFiniteness.AffineQuasicoherent
+public import RequestProject.SerreLambda.FibreCohomologyVanishing
+public import Mathlib.RingTheory.DedekindDomain.Basic
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+
+@[expose] public section
 
 /-! Exact original geometric support cut; class-only declarations remain in the compatible continuation.
 # CUBE-H2: divisor insertion for effective relative Cartier divisors finite flat over the base

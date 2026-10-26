@@ -1,8 +1,12 @@
-import RequestProject.Vasiu.IdealSheafModuleSections
-import RequestProject.Reuse.AnthropicModuleFrames
-import Mathlib.AlgebraicGeometry.Morphisms.Flat
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.LinearAlgebra.Basis.Basic
+module
+
+public import RequestProject.Vasiu.IdealSheafModuleSections
+public import RequestProject.Reuse.AnthropicModuleFrames
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.LinearAlgebra.Basis.Basic
+
+@[expose] public section
 
 /-! # Regular affine ideal equations give actual module-sheaf frames
 

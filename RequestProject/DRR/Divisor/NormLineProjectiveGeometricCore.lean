@@ -1,8 +1,12 @@
+module
 
-import RequestProject.DRR.Divisor.InsertionGeometricCore
-import RequestProject.DRR.FiniteProjectivityCore
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.RingHom.Flat
+
+public import RequestProject.DRR.Divisor.InsertionGeometricCore
+public import RequestProject.DRR.FiniteProjectivityCore
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.RingHom.Flat
+
+@[expose] public section
 
 /-!
 # CUBE-H3 (b): the finite-flat norm line is an actual line

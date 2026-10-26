@@ -1,6 +1,10 @@
-import RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport
-import RequestProject.SerreLambda.CommonCechFiniteModel
-import RequestProject.RelativeCanonical.LCIAtlas
+module
+
+public import RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport
+public import RequestProject.SerreLambda.CommonCechFiniteModel
+public import RequestProject.RelativeCanonical.LCIAtlas
+
+@[expose] public section
 
 /-! Exact original arithmetic determinant-data owner.
 The three declarations below are copied verbatim from ArithmeticSerreDeterminant.

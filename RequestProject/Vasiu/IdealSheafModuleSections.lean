@@ -1,7 +1,11 @@
-import RequestProject.Vasiu.IdealSheafModules
-import Mathlib.Algebra.Category.ModuleCat.Kernels
-import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
-import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
+module
+
+public import RequestProject.Vasiu.IdealSheafModules
+public import Mathlib.Algebra.Category.ModuleCat.Kernels
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits
+public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
+
+@[expose] public section
 
 /-! # Affine sections of the actual ideal module sheaf
 

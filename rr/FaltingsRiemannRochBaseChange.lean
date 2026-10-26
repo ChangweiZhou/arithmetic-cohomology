@@ -30,24 +30,24 @@ namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
 
-def arithmeticStandardOpens : OpenSys C.X.toTopCat (Fin (C.dimension+1)) where
+private def arithmeticStandardOpens : OpenSys C.X.toTopCat (Fin (C.dimension+1)) where
   O I := C.embedding ⁻¹ᵁ (pnSys (𝓞 K) C.dimension).O I
   union I J := by
     rw [(pnSys (𝓞 K) C.dimension).union, Scheme.Hom.preimage_inf]
 
-theorem arithmeticStandardOpens_empty :
+private theorem arithmeticStandardOpens_empty :
     (arithmeticStandardOpens C).O ∅ = ⊤ := by
   change C.embedding ⁻¹ᵁ (pnSys (𝓞 K) C.dimension).O ∅ = ⊤
   rw [pnSys_empty, Scheme.Hom.preimage_top]
 
-theorem arithmeticStandardOpens_cov :
+private theorem arithmeticStandardOpens_cov :
     (arithmeticStandardOpens C).O ∅ ≤ ⨆ i, (arithmeticStandardOpens C).O {i} := by
   change C.embedding ⁻¹ᵁ (pnSys (𝓞 K) C.dimension).O ∅ ≤
     ⨆ i, C.embedding ⁻¹ᵁ (pnSys (𝓞 K) C.dimension).O {i}
   rw [← Scheme.Hom.preimage_iSup]
   exact C.embedding.preimage_mono (pnSys_cov (R := 𝓞 K) (N := C.dimension))
 
-theorem arithmeticStandardOpens_affine
+private theorem arithmeticStandardOpens_affine
     (I : Finset (Fin (C.dimension+1))) (hI : I.Nonempty) :
     IsAffineOpen ((arithmeticStandardOpens C).O I) := by
   letI : IsClosedImmersion C.embedding := C.closed
@@ -103,7 +103,7 @@ private def arithmeticSheafCechIso (L : C.X.Modules) :
     funext I
     rfl
 
-def arithmeticCechH0 (L : C.X.Modules) :
+private def arithmeticCechH0 (L : C.X.Modules) :
     (systemCechComplex (RelativeCech.curveSystem C.f L
       (arithmeticStandardOpens C))).homology 0 ≃ₗ[𝓞 K] HR (baseHom C.f) L 0 := by
   have e := (HomologicalComplex.homologyMapIso (arithmeticSheafCechIso C L) 0).toLinearEquiv.trans
@@ -124,8 +124,8 @@ private def arithmeticCechH1 (L : C.X.Modules) (hL : LocallyRankOne L) :
       (arithmeticStandardOpens_cov C) hacyc 0)
   simpa only [arithmeticStandardOpens_empty] using e
 
-abbrev embeddingBase := Spec (CommRingCat.of ℂ)
-abbrev embeddingScalarRing := Γ(embeddingBase, ⊤)
+private abbrev embeddingBase := Spec (CommRingCat.of ℂ)
+private abbrev embeddingScalarRing := Γ(embeddingBase, ⊤)
 
 def embeddingSectionsAlgEquiv :
     letI := (complexArithmeticBaseMap K σ).sectionsAlgebra (⊤ : embeddingBase.Opens)
@@ -275,7 +275,7 @@ private def originalCechTopEquiv
     {U : TopologicalSpace.Opens X} (h : U = ⊤) (e : A ≃ₗ[R] RH ρ q U) :
     A ≃ₗ[R] RH ρ q ⊤ := h ▸ e
 
-def complexFibreCechH0 (L : C.X.Modules) :
+private def complexFibreCechH0 (L : C.X.Modules) :
     (systemCechComplex (RelativeCech.rectangleSystem C.f (complexArithmeticBaseMap K σ)
       L (arithmeticStandardOpens C) ⊤)).homology 0 ≃ₗ[embeddingScalarRing]
     HR (RelativeRectangle.projection C.f (complexArithmeticBaseMap K σ)).appTop.hom
@@ -339,7 +339,7 @@ def complexFibreCohomologyScalarIso (L : C.X.Modules) (q : ℕ) :
     apply ModuleCat.hom_ext
     rfl
 
-def embeddingTensorScalarIso (M : ModuleCat (𝓞 K)) :
+private def embeddingTensorScalarIso (M : ModuleCat (𝓞 K)) :
     letI := (complexArithmeticBaseMap K σ).sectionsAlgebra (⊤ : embeddingBase.Opens)
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     ModuleCat.of ℂ (ℂ ⊗[𝓞 K] M) ≅
@@ -414,7 +414,7 @@ def arithmeticComplexH1 (L : C.X.Modules) (hL : LocallyRankOne L) :
 /-- The literal pullback-pasting map carries direct-fibre cohomology to the
 original iterated complex fibre. This is only composition of existing sheaf
 isomorphism and closed-immersion cohomology transports. -/
-def directToOriginalComplexH (L : C.X.Modules) (q : ℕ) :
+private def directToOriginalComplexH (L : C.X.Modules) (q : ℕ) :
     HR (baseHom (RelativeRectangle.projection C.f (complexArithmeticBaseMap K σ)))
       (directComplexLine C σ L) q ≃ₗ[ℂ]
     HR (baseHom (complexFibreMap C σ)) (complexLine C σ L) q := by
@@ -738,6 +738,7 @@ private theorem arithmeticCechH1_original_cycle_class
       (show (modAb L).H' 1 ⊤ from (arithmeticStandardOpens_empty C) ▸ y)) hclass
   simpa only [arithmeticCechH1, LinearEquiv.trans_apply, Iso.toLinearEquiv_apply]
     using htop
+
 
 
 end ArithCoh.Faltings.RiemannRochConstruction

@@ -1,5 +1,9 @@
-import RequestProject.DRR.Divisor.TwistTensorCore
-import RequestProject.SerreLambda.SheafTensorSectionCore
+module
+
+public import RequestProject.DRR.Divisor.TwistTensorCore
+public import RequestProject.SerreLambda.SheafTensorSectionCore
+
+@[expose] public section
 
 /-!
 # Literal multiplication formula of the existing DRR ideal-tensor-to-kernel iso

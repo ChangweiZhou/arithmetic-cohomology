@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright 2026 Anthropic, PBC.
 Released under Apache-2.0; see RequestProject/Reuse/Anthropic/LICENSE and NOTICE.
@@ -5,12 +7,14 @@ Adapted from Definitions/Def_AlgebraicGeometry_RelEffCartierDiv.lean, Definition
 at upstream commit 6e837e75355538c7f80bab5b956861e86c4eacc2.
 Modified 2026-10-09: extracted only relative divisors, graph products, base-change transport, and invertible ideals; omitted curve-model, symmetric-power, and ideal-hom interfaces.
 -/
-import Mathlib.AlgebraicGeometry.Pullbacks
-import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
-import RequestProject.Reuse.AnthropicSchemeFlatRank
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
+public import Mathlib.AlgebraicGeometry.Pullbacks
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+public import RequestProject.Reuse.AnthropicSchemeFlatRank
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+
+@[expose] public section
 
 set_option autoImplicit false
 

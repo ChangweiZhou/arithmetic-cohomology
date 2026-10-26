@@ -1,4 +1,8 @@
-import RequestProject.ClosedImmersion.OpenRestriction
+module
+
+public import RequestProject.ClosedImmersion.OpenRestriction
+
+@[expose] public section
 
 /-! Actual direct image commutes with open restriction. The proofs are adapted
 from ClosedImmersion/RestrictionPushforward.lean at arithmetic-cohomology

@@ -1,7 +1,11 @@
-import RequestProject.Reuse.AnthropicSectionCartier
-import RequestProject.Vasiu.IdealSheafModuleFrames
-import RequestProject.RelativeCanonical.SectionFrameIso
-import RequestProject.RelativeCanonical.PullbackLocalFramesCore
+module
+
+public import RequestProject.Reuse.AnthropicSectionCartier
+public import RequestProject.Vasiu.IdealSheafModuleFrames
+public import RequestProject.RelativeCanonical.SectionFrameIso
+public import RequestProject.RelativeCanonical.PullbackLocalFramesCore
+
+@[expose] public section
 
 /-! Generic original section-ideal frames extracted from the universal source.
 The two declaration bodies are unchanged. Their previously checked regular-equation

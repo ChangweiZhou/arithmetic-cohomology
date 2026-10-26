@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright 2026 Anthropic, PBC. Released under Apache-2.0.
 Selected unit-section and Frame declarations from
@@ -7,8 +9,10 @@ Modified 2026-10-09: use SheafOfModules.unit directly, discard unrelated
 tensor/tensor-power definitions, and add the rank-one affine-basis criterion.
 Source-only; no compiler check. See Anthropic/{LICENSE,NOTICE,UPSTREAM_ATTRIBUTION.md}.
 -/
-import RequestProject.Reuse.AnthropicAffineSectionBases
-import Mathlib.LinearAlgebra.Basis.Defs
+public import RequestProject.Reuse.AnthropicAffineSectionBases
+public import Mathlib.LinearAlgebra.Basis.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

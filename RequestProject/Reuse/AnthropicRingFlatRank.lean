@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 2025 Christian Merten. All rights reserved.
 Released under Apache 2.0 license as described in RequestProject/Reuse/Anthropic/LICENSE.
@@ -6,9 +8,11 @@ Extracted from Mathlib at db584cd6d46c92f209a44c0f1c829460d327499d.
 Modified 2026-10-09 for the Lean 4.28 dependency boundary: retain only rank,
 base-change, and isomorphism compatibility required by the divisor product.
 -/
-import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
-import Mathlib.RingTheory.RingHom.Flat
-import Mathlib.Algebra.Category.Ring.Constructions
+public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
+public import Mathlib.RingTheory.RingHom.Flat
+public import Mathlib.Algebra.Category.Ring.Constructions
+
+@[expose] public section
 
 noncomputable section
 universe u

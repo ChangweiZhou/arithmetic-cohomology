@@ -1,6 +1,10 @@
-import RequestProject.Faltings.Calculus.DivisorZetaCoverDensity
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import RequestProject.Faltings.Calculus.DivisorZetaCoverDensity
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+@[expose] public section
 
 /-!
 # Faltings 1984, §8, pp. 421–424: divisor-series monotonicity
