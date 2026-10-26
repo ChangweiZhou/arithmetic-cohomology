@@ -100,7 +100,7 @@ theorem sectionCartierDualOffPole_local_coordinates
   have hv : v = c v • s := by
     apply c.injective
     rw [c.map_smul, hs, smul_eq_mul, mul_one]
-  rw [hv, map_smul, smul_eq_mul]
+  rw [hv, _root_.map_smul, smul_eq_mul]
   have hc := cartierCanonicalDualPoint_coordinates p.ker q U t ht hI hqU
   change
     geometricComplexPointDualFrameCoordinates p.ker.toModules q U.1
@@ -111,7 +111,8 @@ theorem sectionCartierDualOffPole_local_coordinates
           (q.appLE U.1 ⊤ (fun x _ => hqU ⟨x, rfl⟩) t) at hc
   rw [hc, ← cartierPointEquationEvaluation_eq_appLE U q hqU t]
   change c v * cartierPointEquationEvaluation U q hqU t =
-    cartierPointEquationEvaluation U q hqU t * c v
+    cartierPointEquationEvaluation U q hqU t * c (c v • s)
+  rw [c.map_smul, hs, smul_eq_mul, mul_one]
   exact mul_comm _ _
 
 /-- The global Green norm agrees with ANY original local Cartier norm
