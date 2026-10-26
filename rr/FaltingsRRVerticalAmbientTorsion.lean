@@ -1,7 +1,7 @@
 import FaltingsRRActualDualBoundaryIndex
 import RequestProject.SerreLambda.ArithmeticSerreModelGeometry
 
-/-! SOURCE ONLY / UNCOMPILED. The O_K-dual boundary cardinality is transported
+/-! The O_K-dual boundary cardinality is transported
 through the ORIGINAL finite-model quasi-isomorphisms and original geometric
 Serre trace to actual arithmetic sheaf cohomology. No naturality, supported
 complex, canonical degree, or torsion-cardinality premise is introduced. -/
@@ -18,25 +18,31 @@ def actualAmbientTorsionEquiv
     {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] (a : M ≃ₗ[R] N) :
     Submodule.torsion R M ≃ₗ[R] Submodule.torsion R N := by
-  refine
-    { toFun := fun x => ⟨a x.val, ?_⟩
-      invFun := fun y => ⟨a.symm y.val, ?_⟩
-      left_inv := ?_
-      right_inv := ?_
-      map_add' := ?_
-      map_smul' := ?_ }
-  · obtain ⟨r, hr⟩ := (Submodule.mem_torsion_iff _).mp x.property
-    apply (Submodule.mem_torsion_iff _).mpr
-    refine ⟨r, ?_⟩
-    rw [← map_smul, hr, map_zero]
-  · obtain ⟨r, hr⟩ := (Submodule.mem_torsion_iff _).mp y.property
-    apply (Submodule.mem_torsion_iff _).mpr
-    refine ⟨r, ?_⟩
-    rw [← map_smul, hr, map_zero]
-  · intro x; apply Subtype.ext; exact a.symm_apply_apply x.val
-  · intro y; apply Subtype.ext; exact a.apply_symm_apply y.val
-  · intro x y; apply Subtype.ext; exact a.map_add x.val y.val
-  · intro r x; apply Subtype.ext; exact a.map_smul r x.val
+  exact
+    { toFun := fun x => ⟨a x.val, by
+        obtain ⟨r, hr⟩ := (Submodule.mem_torsion_iff _).mp x.property
+        change (r : R) • x.val = 0 at hr
+        apply (Submodule.mem_torsion_iff _).mpr
+        refine ⟨r, ?_⟩
+        change (r : R) • a x.val = 0
+        calc
+          (r : R) • a x.val = a ((r : R) • x.val) :=
+            (a.map_smul (r : R) x.val).symm
+          _ = 0 := by rw [hr, map_zero]⟩
+      invFun := fun y => ⟨a.symm y.val, by
+        obtain ⟨r, hr⟩ := (Submodule.mem_torsion_iff _).mp y.property
+        change (r : R) • y.val = 0 at hr
+        apply (Submodule.mem_torsion_iff _).mpr
+        refine ⟨r, ?_⟩
+        change (r : R) • a.symm y.val = 0
+        calc
+          (r : R) • a.symm y.val = a.symm ((r : R) • y.val) :=
+            (a.symm.map_smul (r : R) y.val).symm
+          _ = 0 := by rw [hr, map_zero]⟩
+      left_inv := by intro x; apply Subtype.ext; exact a.symm_apply_apply x.val
+      right_inv := by intro y; apply Subtype.ext; exact a.apply_symm_apply y.val
+      map_add' := by intro x y; apply Subtype.ext; exact a.map_add x.val y.val
+      map_smul' := by intro r x; apply Subtype.ext; exact a.map_smul r x.val }
 
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules) (hL : LocallyRankOne L)
@@ -77,3 +83,9 @@ theorem actualArithmeticSerreH1Torsion_card :
     _ = _ := Nat.card_congr (actualAmbientTorsionEquiv eM).toEquiv
 
 end ArithCoh.Faltings.RiemannRochConstruction
+
+/- Named full-type and transitive axiom audits on the original native index path. -/
+#print ArithCoh.Faltings.RiemannRochConstruction.actualAmbientTorsionEquiv
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualAmbientTorsionEquiv
+#print ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticSerreH1Torsion_card
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticSerreH1Torsion_card

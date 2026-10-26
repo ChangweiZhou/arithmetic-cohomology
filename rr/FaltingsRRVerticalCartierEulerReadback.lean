@@ -2,13 +2,12 @@ import FaltingsRRVerticalCartierFiniteIndex
 import FaltingsRRActualVerticalGeometricDegree
 import RequestProject.Faltings.Calculus.OriginalVerticalComponentAnyLineLogEuler
 
-/-! SOURCE ONLY / UNCOMPILED. The two actual supported quotient cohomology
+/-! The two actual supported quotient cohomology
 carriers in the original Cartier row are transported to the SAME residue-field
 cohomology, then evaluated by the existing finite-field log-card producer.
 Both H0 and H1 remain. This does not assume the canonical correction. -/
 noncomputable section
 set_option autoImplicit false
-set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.Faltings.Calculus ArithCoh.DRR.Divisor
@@ -62,7 +61,8 @@ local notation "hxₚ" => (cartierEulerDegree% actualRRVerticalPlace_image) C p 
 local notation "Vₚ" => (cartierEulerDegree% actualRRNativeVerticalScheme) C p hp
 local notation "iₚ" => originalVerticalComponentImmersion C p (vₚ) (hxₚ)
 local notation "Oₓ" => SheafOfModules.unit C.X.ringCatSheaf
-local notation "Oᵥ" => SheafOfModules.unit (Vₚ).ringCatSheaf
+local notation "Oᵥ" => SheafOfModules.unit (Scheme.ringCatSheaf
+  (originalVerticalComponentScheme C p (vₚ) (hxₚ)))
 
 /-- Unit restriction is the original pullbackUnitIso, not definitional carrier
 identification. This is the first of the two actual canonical Cartier rows. -/
@@ -82,3 +82,11 @@ theorem verticalCartier_unit_quotient_logEuler :
   rw [h]
 end OriginalUnit
 end ArithCoh.Faltings.RiemannRochConstruction
+
+/- Named actual supported-row Euler readback audits. -/
+#check @ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_quotient_card
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_quotient_card
+#check @ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_quotient_logEuler
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_quotient_logEuler
+#check @ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_unit_quotient_logEuler
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_unit_quotient_logEuler

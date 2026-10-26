@@ -1,7 +1,7 @@
 import FaltingsRRActualFreeDualIndex
-import FaltingsRRVerticalNativeModelTraceSquare
+import FaltingsRRVerticalNativeCanonicalTraceHomotopy
 
-/- SOURCE ONLY / UNCOMPILED. The existing trace homotopy, not chosen
+/- The existing trace homotopy, not chosen
 cohomology isomorphisms, identifies the two actual image-index cokernels.
 The only finite-index step is the proved ordinary O_K-dual boundary theorem. -/
 noncomputable section
@@ -31,14 +31,21 @@ def actualTraceH0CokernelEquiv :
     (TwoTermH0 dV ⧸ LinearMap.range g.H0map) ≃ₗ[𝓞 K]
       Module.Dual (𝓞 K) (integralH1Free dP) ⧸
         LinearMap.range (actualTorsionFreeMap f.H1map).dualMap := by
-  let e1 := actualCokernelEquivOfSquare g.H0map (dualHom f).H0map
+  let e1 := actualCokernelEquivOfSquare
+    (R := 𝓞 K) (M := TwoTermH0 dU) (N := TwoTermH0 dV)
+    (P := TwoTermH0 (DRR.dualD dQ)) (Q := TwoTermH0 (DRR.dualD dP))
+    g.H0map (dualHom f).H0map
     (LinearEquiv.ofBijective b.H0map hb.1)
     (LinearEquiv.ofBijective a.H0map ha.1) (by
       intro x
       have h := H0map_eq_of_homotopy H
       simpa only [TwoTermHom.H0map_comp, LinearMap.comp_apply] using
         LinearMap.congr_fun h x)
-  let e2 := actualCokernelEquivOfSquare (dualHom f).H0map
+  let e2 := actualCokernelEquivOfSquare
+    (R := 𝓞 K) (M := TwoTermH0 (DRR.dualD dQ)) (N := TwoTermH0 (DRR.dualD dP))
+    (P := Module.Dual (𝓞 K) (integralH1Free dQ))
+    (Q := Module.Dual (𝓞 K) (integralH1Free dP))
+    (dualHom f).H0map
     (actualTorsionFreeMap f.H1map).dualMap
     (actualAmbientDualH0FreeEquiv dQ) (actualAmbientDualH0FreeEquiv dP)
     (fun x => LinearMap.congr_fun (actualAmbientDualH0Free_naturality f) x)
@@ -65,6 +72,7 @@ def actualTraceH1FreeCokernelEquiv :
     (fun x => LinearMap.congr_fun (actualAmbientDualH1Free_naturality f) x)
   exact e1.trans e2
 
+include ha hb H in
 /-- The two finite free-cohomology indices really swap under the geometric
 trace square. No norm/index identity is a hypothesis. -/
 theorem actualTraceH0_index_eq_H1Free
@@ -81,6 +89,7 @@ theorem actualTraceH0_index_eq_H1Free
 
 variable [Module.Finite (𝓞 K) Q0] [Module.Projective (𝓞 K) Q0]
 
+include ha hb H in
 theorem actualTraceH1Free_index_eq_H0 (hf : Function.Injective f.H0map)
     [Finite (TwoTermH0 dQ ⧸ LinearMap.range f.H0map)] :
     Nat.card (integralH1Free dV ⧸ LinearMap.range (actualTorsionFreeMap g.H1map)) =
@@ -96,3 +105,9 @@ theorem actualTraceH1Free_index_eq_H0 (hf : Function.Injective f.H0map)
 
 end ExactTraceSquare
 end ArithCoh.Faltings.RiemannRochConstruction
+
+/- Named full-type and transitive axiom audits on the original native index path. -/
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualTraceH0_index_eq_H1Free
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualTraceH0_index_eq_H1Free
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualTraceH1Free_index_eq_H0
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualTraceH1Free_index_eq_H0

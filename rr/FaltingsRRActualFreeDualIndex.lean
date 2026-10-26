@@ -2,7 +2,7 @@ import FaltingsRRActualDualBoundaryIndex
 import FaltingsRRVerticalFreeDualNaturality
 import Mathlib.GroupTheory.OrderOfElement
 
-/- SOURCE ONLY / UNCOMPILED. The already proved actual O_K boundary index
+/- The already proved actual O_K boundary index
 identity is applied to an injective cohomology map itself. Its finite cokernel
 makes its saturation all of the target. No new norm or transpose theorem. -/
 noncomputable section
@@ -37,9 +37,17 @@ private def actualInjectiveRangeEquiv : M ≃ₗ[𝓞 K] LinearMap.range f :=
       rintro ⟨y, x, hxy⟩
       exact ⟨x, Subtype.ext hxy⟩⟩
 
-private def actualFiniteSaturationEquiv : saturatedBoundaries f ≃ₗ[𝓞 K] N :=
+private def actualFiniteSaturationEquiv
+    (hT : Module.IsTorsion (𝓞 K) (N ⧸ LinearMap.range f)) :
+    saturatedBoundaries f ≃ₗ[𝓞 K] N :=
   LinearEquiv.ofBijective (saturatedBoundaries f).subtype
-    ⟨Subtype.val_injective, fun y => ⟨⟨y, hT⟩, rfl⟩⟩
+    ⟨Subtype.val_injective, by
+      intro y
+      refine ⟨⟨y, ?_⟩, rfl⟩
+      change (LinearMap.range f).mkQ y ∈
+        Submodule.torsion (𝓞 K) (N ⧸ LinearMap.range f)
+      exact (Submodule.mem_torsion_iff _).mpr
+        (hT (x := (LinearMap.range f).mkQ y))⟩
 
 private theorem actualFullBoundary_range :
     LinearMap.range (actualBoundaryInclusion f) = boundariesInsideSaturation f := by
@@ -50,6 +58,7 @@ private theorem actualFullBoundary_range :
   · intro hx
     exact ⟨⟨x.val, hx⟩, Subtype.ext rfl⟩
 
+include hf hT in
 /-- Actual finite-index equality for an injective map, with no supplied basis
 or determinant. It is precisely the proved B→Bsat result with Bsat=N. -/
 theorem actualInjectiveTorsionCokernel_dual_card :
@@ -66,7 +75,8 @@ theorem actualInjectiveTorsionCokernel_dual_card :
   let cD := actualCokernelEquivOfSquare (actualBoundaryInclusion f).dualMap f.dualMap
     eS.dualMap.symm eB.dualMap (by
       intro φ
-      ext x
+      apply LinearMap.ext
+      intro x
       change φ (actualBoundaryInclusion f (eB x)) = φ (eS.symm (f x))
       congr 1
       apply eS.injective
@@ -82,6 +92,7 @@ theorem actualInjectiveTorsionCokernel_dual_card :
       rw [actualFullBoundary_range]
     _ = _ := (Nat.card_congr c.toEquiv).symm
 
+include hf in
 /-- The finite free-cohomology image-index application needed by the native
 Cartier rows. The ordinary dual remains over O_K throughout. -/
 theorem actualInjectiveFiniteCokernel_dual_card [Finite (N ⧸ LinearMap.range f)] :
@@ -90,3 +101,9 @@ theorem actualInjectiveFiniteCokernel_dual_card [Finite (N ⧸ LinearMap.range f
   actualInjectiveTorsionCokernel_dual_card f hf actualFiniteModule_isTorsion
 
 end ArithCoh.Faltings.RiemannRochConstruction
+
+/- Exact arithmetic index theorem type and transitive axiom audits. -/
+#print ArithCoh.Faltings.RiemannRochConstruction.actualInjectiveTorsionCokernel_dual_card
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualInjectiveTorsionCokernel_dual_card
+#print ArithCoh.Faltings.RiemannRochConstruction.actualInjectiveFiniteCokernel_dual_card
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualInjectiveFiniteCokernel_dual_card

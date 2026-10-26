@@ -32,8 +32,8 @@ def actualRRAffineGammaLift
     (j : (moduleSpecΓFunctor (R := R)).obj F →ₗ[R]
       (moduleSpecΓFunctor (R := R)).obj G) : F ⟶ G :=
   (asIso F.fromTildeΓ).inv ≫
-    (tilde.functor R).map (⟨j⟩ : (moduleSpecΓFunctor (R := R)).obj F ⟶
-      (moduleSpecΓFunctor (R := R)).obj G) ≫ G.fromTildeΓ
+    (tilde.functor R).map (ModuleCat.ofHom (R := R) (X := (moduleSpecΓFunctor (R := R)).obj F)
+      (Y := (moduleSpecΓFunctor (R := R)).obj G) j) ≫ G.fromTildeΓ
 
 /-- The lift has exactly the prescribed global-sections map, not a scalar
 multiple of it. This is the adjunction triangle and naturality of toOpen. -/
@@ -42,7 +42,9 @@ theorem actualRRAffineGammaLift_apply
       (moduleSpecΓFunctor (R := R)).obj G)
     (x : (moduleSpecΓFunctor (R := R)).obj F) :
     (actualRRAffineGammaLift F G j).app ⊤ x = j x := by
-  let jj : (moduleSpecΓFunctor (R := R)).obj F ⟶ (moduleSpecΓFunctor (R := R)).obj G := ⟨j⟩
+  let jj : (moduleSpecΓFunctor (R := R)).obj F ⟶ (moduleSpecΓFunctor (R := R)).obj G :=
+    ModuleCat.ofHom (R := R) (X := (moduleSpecΓFunctor (R := R)).obj F)
+      (Y := (moduleSpecΓFunctor (R := R)).obj G) j
   change G.fromTildeΓ.app ⊤
     (((tilde.functor R).map jj).app ⊤
       ((asIso F.fromTildeΓ).inv.app ⊤ x)) = j x
@@ -61,10 +63,13 @@ not an arbitrary extension with merely the same Γ map. -/
 theorem actualRRAffineGammaLift_map (j : F ⟶ G) :
     actualRRAffineGammaLift F G
       ((moduleSpecΓFunctor (R := R)).map j).hom = j := by
-  unfold actualRRAffineGammaLift
-  rw [Scheme.Modules.fromTildeΓNatTrans.naturality j]
-  simp only [Functor.comp_map, Functor.id_map, Category.assoc,
-    Iso.inv_hom_id_assoc]
+  have h := Scheme.Modules.fromTildeΓNatTrans.naturality j
+  change (tilde.functor R).map ((moduleSpecΓFunctor (R := R)).map j) ≫ G.fromTildeΓ =
+    F.fromTildeΓ ≫ j at h
+  change (asIso F.fromTildeΓ).inv ≫
+    (tilde.functor R).map ((moduleSpecΓFunctor (R := R)).map j) ≫ G.fromTildeΓ = j
+  rw [h]
+  exact (asIso F.fromTildeΓ).inv_hom_id_assoc j
 end AffineLift
 
 section ActualSpecTensor
@@ -170,7 +175,8 @@ theorem actualRRSpecTensor_sameScalar (j : G ⟶ U)
   | zero => simp only [map_zero, mul_zero]
   | tmul x y =>
       simp only [TensorProduct.map_tmul, TensorProduct.congr_tmul,
-        Functor.map_id, ModuleCat.id_apply, TensorProduct.lid_tmul, smul_eq_mul]
+        CategoryTheory.Functor.map_id, ModuleCat.id_apply, ModuleCat.hom_id,
+        LinearMap.id_apply, TensorProduct.lid_tmul, smul_eq_mul]
       rw [actualRRSpecPointMapScalar_apply G U eG eU j y]
       ring
   | add x y hx hy =>

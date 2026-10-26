@@ -4,14 +4,15 @@ import FaltingsRRVerticalNativeDegreeWord
 import FaltingsRRVerticalPrimeCycleFinite
 import RequestProject.ClosedImmersion.PushforwardSectionsCore
 
-/-! SOURCE ONLY / UNCOMPILED. The actual restricted positive singleton
+/-! The actual restricted positive singleton
 section is nonzero for distinct original primes. Its native zero scheme is
 the original native p-by-q cycle, over the native component, and its
 independently defined native degree is that cycle's coordinate dimension.
 The local-length/cardinality readback is deliberately not repeated here. -/
 noncomputable section
 set_option autoImplicit false
-set_option quotPrecheck false
+set_option stderrAsMessages false
+set_option Elab.async false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Opposite TopologicalSpace
 open ArithCoh.Curves ArithCoh.Geom ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.DRR.Divisor ArithCoh.Faltings.Calculus ArithCoh.TwistGeneration
@@ -28,6 +29,12 @@ local macro "primeSectionDegree%" n:ident : term =>
 
 namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K)
+
+#eval do
+  let err ← IO.getStderr
+  err.putStrLn "BEGIN FaltingsRRVerticalPrimeSectionCycle.actualRRDistinctPrime_not_specializes"
+  err.flush
+
 
 /-- Exact extraction of the nested hgen/ hincomparable proof in
 FaltingsRRActualNativeCycleAffine.actualRRDistinctPrimeMeeting_zeroDim.
@@ -106,20 +113,50 @@ local notation "Wq" => (primeSectionLines% actualRRDivisorSheaf) C hregular hdim
   (finitePrime ((primeSectionLines% actualRRPrime) C) (InfinitePlace K) q)
 local notation "hWq" => (primeSectionLines% actualRRDivisorSheaf_locallyRankOne)
   C hregular hdim (finitePrime ((primeSectionLines% actualRRPrime) C) (InfinitePlace K) q)
-local notation "L" => (Scheme.Modules.pullback jV).obj Wq
+local notation "L" => CategoryTheory.Functor.obj (Scheme.Modules.pullback jV) Wq
 local notation "hL" => pullback_locallyRankOne jV Wq hWq
 local notation "s" => actualRRPrimeSingletonPullbackSection C hregular hdim q jV
 local notation "Zpq" => (primeSectionCycle% actualRRNativeVerticalPrimeCycle) C p hp q
 local notation "apq" => (primeSectionCycle% actualRRNativeVerticalPrimeCycleInclusion) C p hp q
 
+#eval do
+  let err ← IO.getStderr
+  err.putStrLn "BEGIN FaltingsRRVerticalPrimeSectionCycle.primeSection_nativeClosed"
+  err.flush
+
+
 local instance primeSection_nativeClosed : IsClosedImmersion jV :=
   originalVerticalComponent_isClosedImmersion C p v hx
+
+#eval do
+  let err ← IO.getStderr
+  err.putStrLn "BEGIN FaltingsRRVerticalPrimeSectionCycle.primeSection_originalClosed"
+  err.flush
+
 local instance primeSection_originalClosed : IsClosedImmersion iq :=
   (primeSectionLines% actualRRPrimeImmersion_isClosedImmersion) C q
-local instance primeSection_nativeSeparated : V.IsSeparated :=
+
+#eval do
+  let err ← IO.getStderr
+  err.putStrLn "BEGIN FaltingsRRVerticalPrimeSectionCycle.primeSection_nativeSeparated"
+  err.flush
+
+local instance primeSection_nativeSeparated : Scheme.IsSeparated (V) :=
   originalVerticalComponent_isSeparated C p v hx
+
+#eval do
+  let err ← IO.getStderr
+  err.putStrLn "BEGIN FaltingsRRVerticalPrimeSectionCycle.primeSection_cycleClosed"
+  err.flush
+
 local instance primeSection_cycleClosed : IsClosedImmersion apq :=
   (primeSectionCycle% actualRRNativeVerticalPrimeCycle_isClosedImmersion) C p hp q
+
+#eval do
+  let err ← IO.getStderr
+  err.putStrLn "BEGIN FaltingsRRVerticalPrimeSectionCycle.actualRRNativePrimeCanonicalSection_ne_zero"
+  err.flush
+
 
 /-- A zero section would make the pulled-back original q ideal have full
 support, placing the original p point in closure(q), contrary to the existing
@@ -137,23 +174,34 @@ theorem actualRRNativePrimeCanonicalSection_ne_zero (hpq : p ≠ q) : s ≠ 0 :=
     rw [finiteFrameSectionZeroImmersion_ideal]
     simp only [lineSectionCoordinateIdeal, hs, map_zero,
       Ideal.span_singleton_zero, Scheme.IdealSheafData.ideal_bot, Pi.bot_apply]
-  have hc : iq.ker.comap jV = ⊥ := hz.symm.trans hbot
+  have hc : (Scheme.Hom.ker (iq)).comap jV = ⊥ := hz.symm.trans hbot
   obtain ⟨x, hxpoint⟩ : ∃ x : V, jV x = p.1 := by
     change p.1 ∈ Set.range jV
     rw [originalVerticalComponentImmersion_range C p v hx]
     exact subset_closure (Set.mem_singleton p.1)
-  have hsupp : x ∈ (iq.ker.comap jV).support := by
+  have hsupp : x ∈ ((Scheme.Hom.ker (iq)).comap jV).support := by
     rw [hc, Scheme.IdealSheafData.support_bot]
     trivial
   rw [Scheme.IdealSheafData.support_comap] at hsupp
-  change jV x ∈ iq.ker.support at hsupp
-  rw [Scheme.Hom.support_ker,
-    (primeSectionLines% actualRRPrimeImmersion_range) C q, closure_closure,
-    hxpoint] at hsupp
+  change jV x ∈ (Scheme.Hom.ker (iq)).support at hsupp
+  have hsupport := congrArg (fun T : Set C.X => jV x ∈ T)
+    (Scheme.Hom.support_ker (iq))
+  have hclosure := hsupport.mp hsupp
+  rw [(primeSectionLines% actualRRPrimeImmersion_range) C q,
+    closure_closure, hxpoint] at hclosure
   exact actualRRDistinctPrime_not_specializes C p q hpq
-    (specializes_iff_mem_closure.mpr hsupp)
+    (specializes_iff_mem_closure.mpr hclosure)
 
-variable (𝔘 : FiniteAffineCover V) (A : LineBundleAtlas L 𝔘)
+variable (𝔘 : FiniteAffineCover (originalVerticalComponentScheme C p ((primeSectionDegree% actualRRVerticalPlace) C p hp) ((primeSectionDegree% actualRRVerticalPlace_image) C p hp)))
+  (A : LineBundleAtlas ((Scheme.Modules.pullback (originalVerticalComponentImmersion C p ((primeSectionDegree% actualRRVerticalPlace) C p hp) ((primeSectionDegree% actualRRVerticalPlace_image) C p hp))).obj
+    ((primeSectionLines% actualRRDivisorSheaf) C hregular hdim
+      (finitePrime ((primeSectionLines% actualRRPrime) C) (InfinitePlace K) q))) 𝔘)
+
+#eval do
+  let err ← IO.getStderr
+  err.putStrLn "BEGIN FaltingsRRVerticalPrimeSectionCycle.actualRRNativePrimeSectionZeroCycleIso"
+  err.flush
+
 
 /-- Original zero scheme ≅ original native cycle, by equality of the actual
 closed-immersion kernels. This iso remains over V; it is not a point bijection. -/
@@ -161,16 +209,28 @@ def actualRRNativePrimeSectionZeroCycleIso :
     finiteFrameSectionZeroScheme L 𝔘 A s ≅ Zpq := by
   let a := finiteFrameSectionZeroImmersion L 𝔘 A s
   letI : IsClosedImmersion a := finiteFrameSectionZeroImmersion_isClosed L 𝔘 A s
-  have h : apq.ker = a.ker :=
+  have h : (Scheme.Hom.ker (apq)) = a.ker :=
     (Scheme.IdealSheafData.ker_fst_of_isClosedImmersion iq jV).trans
       (actualRRPrimeSingletonPullback_zeroIdeal C hregular hdim q jV 𝔘 A).symm
   letI := IsClosedImmersion.isIso_lift apq a h
   exact asIso (IsClosedImmersion.lift apq a h.le)
 
+#eval do
+  let err ← IO.getStderr
+  err.putStrLn "BEGIN FaltingsRRVerticalPrimeSectionCycle.actualRRNativePrimeSectionZeroCycleIso_overComponent"
+  err.flush
+
+
 theorem actualRRNativePrimeSectionZeroCycleIso_overComponent :
     (actualRRNativePrimeSectionZeroCycleIso C hregular hdim p hp q 𝔘 A).hom ≫ apq =
       finiteFrameSectionZeroImmersion L 𝔘 A s := by
   exact IsClosedImmersion.lift_fac _ _ _
+
+#eval do
+  let err ← IO.getStderr
+  err.putStrLn "BEGIN FaltingsRRVerticalPrimeSectionCycle.actualRRNativePrimeSectionZero_coordinateEquiv"
+  err.flush
+
 
 /-- The SAME scheme iso induces an isomorphism of actual κ(v)-coordinate
 algebras. Scalar compatibility follows from its over-component square and
@@ -189,14 +249,20 @@ def actualRRNativePrimeSectionZero_coordinateEquiv :
   letI : Algebra k Γ(Zpq, ⊤) := (baseHom (apq ≫ πV)).toAlgebra
   let e := actualRRNativePrimeSectionZeroCycleIso C hregular hdim p hp q 𝔘 A
   let eR : Γ(Z, ⊤) ≃+* Γ(Zpq, ⊤) := (asIso e.inv.appTop).commRingCatIsoToRingEquiv
-  have hi : e.inv ≫ a = apq := by
-    rw [← actualRRNativePrimeSectionZeroCycleIso_overComponent
-      C hregular hdim p hp q 𝔘 A, ← Category.assoc, Iso.inv_hom_id, Category.id_comp]
+  have he : e.hom ≫ apq = a :=
+    actualRRNativePrimeSectionZeroCycleIso_overComponent C hregular hdim p hp q 𝔘 A
+  have hi : e.inv ≫ a = apq := (e.inv_comp_eq).mpr he.symm
   have hscalar : e.inv.appTop.hom.comp (baseHom (a ≫ πV)) =
       baseHom (apq ≫ πV) := by
     rw [← ArithCoh.ClosedImmersion.baseHom_comp, ← Category.assoc, hi]
   exact AlgEquiv.ofRingEquiv (f := eR) (fun r =>
     congrArg (fun t : k →+* Γ(Zpq, ⊤) => t r) hscalar)
+
+#eval do
+  let err ← IO.getStderr
+  err.putStrLn "BEGIN FaltingsRRVerticalPrimeSectionCycle.actualRRNativePrimeRestrictionDegree_cycle"
+  err.flush
+
 
 /-- The independent native prime restriction degree is the degree of its
 literal original finite native cycle. Both singleton units have already been
@@ -233,6 +299,12 @@ theorem actualRRNativePrimeRestrictionDegree_cycle (hpq : p ≠ q) :
     (actualRRNativeFinitePrimeRestrictionDegree C p hp hregular hdim q).symm
   exact hword.trans (hdegree.trans (congrArg (fun n : ℕ => (n : ℤ)) hcoord))
 
+#eval do
+  let err ← IO.getStderr
+  err.putStrLn "BEGIN FaltingsRRVerticalPrimeSectionCycle.actualRRNativePrimeRestrictionDegree_coordinate"
+  err.flush
+
+
 /-- Exact coordinate-ring endpoint for the retained finite-k local-length
 application. The scalar action is baseHom(apq ≫ πV), with nilpotents retained. -/
 theorem actualRRNativePrimeRestrictionDegree_coordinate (hpq : p ≠ q) :
@@ -245,3 +317,19 @@ theorem actualRRNativePrimeRestrictionDegree_coordinate (hpq : p ≠ q) :
   exact actualRRNativePrimeRestrictionDegree_cycle C hregular hdim p hp q hpq
 
 end ArithCoh.Faltings.RiemannRochConstruction
+
+/- Full-type and transitive axiom audits. -/
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualRRDistinctPrime_not_specializes
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualRRDistinctPrime_not_specializes
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeCanonicalSection_ne_zero
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeCanonicalSection_ne_zero
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZeroCycleIso
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZeroCycleIso
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZeroCycleIso_overComponent
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZeroCycleIso_overComponent
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZero_coordinateEquiv
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeSectionZero_coordinateEquiv
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeRestrictionDegree_cycle
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeRestrictionDegree_cycle
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeRestrictionDegree_coordinate
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualRRNativePrimeRestrictionDegree_coordinate
