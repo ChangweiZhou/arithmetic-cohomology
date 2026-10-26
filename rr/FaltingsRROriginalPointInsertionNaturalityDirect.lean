@@ -10,6 +10,10 @@ Extracts existing original map naturality without fixed-generator evaluation
 or final quotient-basis conversion. Original four-arrow proofs and hNatural
 are unchanged. See README for qualified retained-writer provenance, fatal
 importing audit, and source-only publication normalization. -/
+
+-- The historical receipt checked this module at the default instance budget; a larger
+-- budget makes failing instance searches in the proof run for hours.
+set_option synthInstance.maxHeartbeats 20000
 noncomputable section
 set_option autoImplicit false
 set_option Elab.async false
