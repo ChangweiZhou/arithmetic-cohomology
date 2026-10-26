@@ -1,6 +1,9 @@
 import RequestProject.Archimedean.ThetaFamily.FixedOrderedInsertionPullback
 import RequestProject.DRR.Divisor.InsertionKernelRestrictionCore
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Inclusion-normalized iteration on ONE fixed ordered parameter space
 

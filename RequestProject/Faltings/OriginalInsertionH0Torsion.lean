@@ -1,5 +1,8 @@
 import FaltingsOriginalImageGenericRows
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! SOURCE-ONLY: the H0 torsion cancellation for the literal original insertion
 row. The existing original first row and the actual projective supported
 quotient are reused. No vanishing of H0 torsion is assumed. -/

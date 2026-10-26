@@ -3,6 +3,9 @@ module
 public import RequestProject.RelativeCanonical.GeometricComplexRankPointFibre
 public import RequestProject.RelativeCanonical.FreeSheafSections
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Finite-free point coordinates and the actual sheaf projections
 

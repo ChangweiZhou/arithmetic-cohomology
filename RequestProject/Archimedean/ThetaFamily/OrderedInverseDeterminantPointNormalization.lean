@@ -1,6 +1,9 @@
 import RequestProject.Archimedean.ThetaFamily.OrderedQuotientChosenPointCoordinates
 import RequestProject.RelativeCanonical.RankPointSectionEvaluation
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # The actual inverse-determinant chart at an actual ordered parameter point
 

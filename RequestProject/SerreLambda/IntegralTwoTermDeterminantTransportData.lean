@@ -7,6 +7,9 @@ public import RequestProject.DRR.TwoTermConeData
 public import Mathlib.LinearAlgebra.Basis.Fin
 public import Mathlib.Algebra.Module.PUnit
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 Current endpoint data owner. All selected mathematical declarations are original.
 The documentation referring to section independence describes the preserved full

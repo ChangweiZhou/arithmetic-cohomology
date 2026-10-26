@@ -1,6 +1,9 @@
 import RequestProject.Archimedean.ThetaFamily.OrderedHeadFiniteCohomologyInputs
 import RequestProject.Archimedean.ThetaFamily.OrderedHeadInsertionPullbackFiveTerm
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # The original ordered five-term square from finite tail cohomology
 

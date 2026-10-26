@@ -7,6 +7,9 @@ import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.RingTheory.Finiteness.Basic
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Algebraic cohomology of an arbitrary line on the actual complex fibre
 

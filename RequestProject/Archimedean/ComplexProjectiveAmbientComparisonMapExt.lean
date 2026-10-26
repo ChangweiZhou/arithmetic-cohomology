@@ -1,5 +1,8 @@
 import RequestProject.Archimedean.ComplexProjectiveAmbientComparisonChartMaps
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # The exact affine-target extensionality needed by the ambient overlap proof
 

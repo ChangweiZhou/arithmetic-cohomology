@@ -1,6 +1,9 @@
 import RequestProject.Archimedean.ThetaFamily.OrderedQuotientPointCoordinates
 import RequestProject.Archimedean.ThetaFamily.OrderedDeterminantLineCarrier
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Constructed point coordinates of the original ordered quotient
 

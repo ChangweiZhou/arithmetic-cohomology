@@ -1,6 +1,9 @@
 import RequestProject.RelativeCanonical.ModuleSectionMateTransport
 import RequestProject.Archimedean.ThetaFamily.FixedOrderedSupportedCancellation
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # The canonical family comparison on the original one-step supported cokernel
 

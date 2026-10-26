@@ -1,5 +1,8 @@
 import RequestProject.Archimedean.ComplexProjectiveAmbientComparisonMapExt
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Forward compatibility of the actual normalized ambient chart comparisons
 

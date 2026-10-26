@@ -3,6 +3,9 @@ module
 public import Mathlib.Algebra.Exact
 public import RequestProject.DRR.LambdaClass
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! Original algebraic Cone section of LambdaClass, with no class-level continuation. -/
 @[expose] public section
 

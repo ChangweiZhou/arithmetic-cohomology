@@ -6,6 +6,9 @@ import RequestProject.SheafCohomology.AbelianSheafExt
 import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Invertibility of the canonical ordered-quotient comparison
 

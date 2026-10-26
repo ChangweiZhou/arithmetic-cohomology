@@ -1,6 +1,9 @@
 import RequestProject.RelativeCanonical.ModuleSquareComparison
 import RequestProject.Archimedean.ThetaFamily.OrderedParameterFibre
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # The canonical comparison map on the actual ordered parameter fibre
 

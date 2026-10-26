@@ -4,6 +4,9 @@ public import RequestProject.RelativeCanonical.GeometricComplexPointFibre
 public import RequestProject.RelativeCanonical.RankFrameTransitionsCore
 public import Mathlib.LinearAlgebra.Finsupp.Defs
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Finite-rank coordinates of the original geometric point fibre
 

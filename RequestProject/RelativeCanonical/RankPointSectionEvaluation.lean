@@ -4,6 +4,9 @@ import RequestProject.RelativeCanonical.RankPointProjectionPullbackUnit
 import RequestProject.RelativeCanonical.GeometricComplexPointSection
 import RequestProject.RelativeCanonical.GeometricComplexUnitCoordinates
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Original point-section evaluation in the actual finite-rank coordinates
 

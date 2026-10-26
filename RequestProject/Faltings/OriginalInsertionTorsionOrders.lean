@@ -2,6 +2,9 @@ import RequestProject.Faltings.OriginalInsertionTorsionKernel
 import RequestProject.Faltings.ActualArithmeticChiBoundaryIndex
 import Mathlib.LinearAlgebra.Quotient.Card
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! SOURCE-ONLY actual finite-index cancellation. These are the original
 insertion torsion maps, now attached to the retained middle/last map owners.
 The two H1 torsion orders are kept. No Haar or index identity is supplied. -/

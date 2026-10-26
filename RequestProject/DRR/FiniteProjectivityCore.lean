@@ -4,6 +4,9 @@ public import Mathlib.RingTheory.Flat.EquationalCriterion
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.Algebra.Module.FinitePresentation
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 @[expose] public section
 namespace ArithCoh.DRR
 universe u

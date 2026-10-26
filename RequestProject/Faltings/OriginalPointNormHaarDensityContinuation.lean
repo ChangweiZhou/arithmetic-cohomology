@@ -1,6 +1,9 @@
 import RequestProject.Faltings.OriginalPointNormHaarDiscrete
 import OriginalPointUpPositivity
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! Continuation of the literal original χ/Haar owner. SOURCE-ONLY.
 Only its exact already-elaborated coordinate prefix is imported; the maps,
 coordinates and original cohomology carriers are unchanged.

@@ -3,6 +3,9 @@ import RequestProject.RelativeCanonical.PullbackUnit
 import RequestProject.TwistGeneration.KernelLinearSequencesCore
 import RequestProject.SerreLambda.IntegralDeterminantAlgebraCore
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! Literal unit denominator of the horizontal restriction norm line. The
 canonical pullback-unit sheaf isomorphism is applied to original HR. No unit
 cohomology lattice or its determinant is discarded or declared trivial.

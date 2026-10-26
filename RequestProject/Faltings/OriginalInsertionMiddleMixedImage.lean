@@ -5,6 +5,9 @@ import RequestProject.ProjectiveFiniteness.ArithmeticCurve
 import RequestProject.ClosedImmersion.DerivedTransport
 import RequestProject.DRR.Divisor.NormLineProjectiveGeometricCore
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! Actual original middle-row application. CHECKED COMPONENT SOURCE.
 The finite/projective instances below are derived from the original q/δ exact
 row, arithmetic curve finiteness, and finite-flat divisor H0 projectivity.

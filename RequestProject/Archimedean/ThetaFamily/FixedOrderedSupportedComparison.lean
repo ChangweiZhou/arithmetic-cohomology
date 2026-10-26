@@ -1,6 +1,9 @@
 import RequestProject.RelativeCanonical.ModuleSquareUnitNormalization
 import RequestProject.Archimedean.ThetaFamily.FixedOrderedInsertionPullback
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # The canonical support mate is the original ordered quotient-row map
 

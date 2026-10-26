@@ -2,6 +2,9 @@ import RequestProject.Faltings.OriginalInsertionFirstBoundaryVolume
 import RequestProject.Faltings.OriginalInsertionLastBoundaryHaarVolume
 import RequestProject.Faltings.OriginalInsertionTorsionCancellation
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! SOURCE-ONLY actual five-term volume cancellation. All volume and index
 identities are theorem calls on the original row; none is an input assumption.
 The remaining archimedean comparison must identify this exact three-row factor

@@ -1,6 +1,9 @@
 import RequestProject.Faltings.OriginalInsertionLastKernel
 import RequestProject.Faltings.ActualArithmeticChiGenericBoundary
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! SOURCE-ONLY actual last boundary coordinates. The middle Kfree lattice is
 identified integrally with the image of the original connecting morphism in
 H1/torsion. The last saturated-image basis is transported from that SAME frame. -/

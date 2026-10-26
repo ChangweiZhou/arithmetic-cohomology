@@ -2,6 +2,9 @@ import RequestProject.Faltings.OriginalInsertionLastIntegralSplit
 import RequestProject.Faltings.OriginalInsertionLastBoundaryCoordinates
 import RequestProject.Faltings.OriginalH1FreeGenericCoordinates
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! SOURCE-ONLY final original row matrix/image application. The S frame is
 transported from the SAME middle Kfree frame. Af and Bf use precisely the original
 H1 frames carried by their actual quotient projections; no new basis is chosen. -/

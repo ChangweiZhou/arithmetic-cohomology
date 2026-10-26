@@ -1,5 +1,8 @@
 import RequestProject.RelativeCanonical.ModuleSquareComparison
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # The original unit normalization of the canonical module-square mate
 

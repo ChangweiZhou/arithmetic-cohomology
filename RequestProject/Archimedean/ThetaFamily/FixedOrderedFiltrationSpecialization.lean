@@ -1,6 +1,9 @@
 import RequestProject.Archimedean.ThetaFamily.FixedOrderedIteratedSpecialization
 import RequestProject.DRR.Divisor.DoubleInsertionCokernel
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Both literal original cokernel-filtration arrows under specialization
 

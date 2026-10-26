@@ -6,6 +6,9 @@ public import RequestProject.DRR.FiniteProjectivityCore
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.RingHom.Flat
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 @[expose] public section
 
 /-!

@@ -4,6 +4,9 @@ import RequestProject.Faltings.ActualArithmeticChiCochainHaar
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! SOURCE-ONLY literal last-row Haar application. The accepted original
 last split and middle-Kfree-compatible coordinates are retained literally.
 The required last-row imports are still uncompiled; no acceptance is claimed. -/

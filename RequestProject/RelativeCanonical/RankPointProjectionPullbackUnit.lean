@@ -3,6 +3,9 @@ module
 public import FaltingsOriginalPullbackUnitNaturality
 public import RequestProject.RelativeCanonical.PullbackUnit
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Pullback-unit normalization for an actual coordinate morphism
 

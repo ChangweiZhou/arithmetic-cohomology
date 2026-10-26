@@ -2,6 +2,9 @@ import RequestProject.RelativeCanonical.GeometricComplexRankPointFibre
 import RequestProject.RelativeCanonical.RankFrameRestrictionIso
 import RequestProject.Archimedean.OrderedFamily.ComplexOrderedQuotient
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Original ordered quotient point-fibre coordinates
 

@@ -1,5 +1,8 @@
 import RequestProject.Archimedean.ComplexProjectiveAmbientComparisonOverlaps
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Exact chart-map section and open identities
 

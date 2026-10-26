@@ -2,6 +2,9 @@ import FaltingsRiemannRochBaseChange
 import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 import Mathlib.RingTheory.Norm.Transitivity
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! The finite real Jacobian calculation on the original arithmetic sheaf
 cohomology coordinates. This is the actual mixed embedding, not a supplied
 comparison map or determinant-volume hypothesis. -/

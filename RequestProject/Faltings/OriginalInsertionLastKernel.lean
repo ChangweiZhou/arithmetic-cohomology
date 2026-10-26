@@ -2,6 +2,9 @@ import RequestProject.DRR.Divisor.SheafLinearH0ExactLESCompatible
 import RequestProject.Faltings.OriginalInsertionMiddleMixedImage
 import RequestProject.DRR.Divisor.SupportedQuotientH1
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! CHECKED COMPONENT SOURCE. The last integral image row of the original
 insertion, retaining the actual H1 torsion quotients. The row section is the
 existing actualFreeRowSection of the original connecting map followed by

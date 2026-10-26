@@ -1,6 +1,9 @@
 import RequestProject.Faltings.OriginalInsertionMiddleMixedImage
 import RequestProject.SerreLambda.IntegralDeterminantAlgebraCore
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! First exact carrier/frame application for the quotient Haar-to-norm-line
 calculation. The original supported H0 equivalence is used literally. The
 finite determinant image is transported from the retained quotient basis to

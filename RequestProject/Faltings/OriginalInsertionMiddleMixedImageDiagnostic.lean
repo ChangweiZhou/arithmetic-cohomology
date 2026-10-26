@@ -6,6 +6,9 @@ import RequestProject.DRR.Divisor.SupportedQuotientH1
 import RequestProject.Faltings.ActualArithmeticChiCanonicalSections
 import RequestProject.Faltings.OriginalCohomologyMixedJacobian
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! CONDITIONAL DIAGNOSTIC, NOT AN RR ENDPOINT.
 This compiler bisection retains the literal original quotient cohomology Q,
 restriction arrow and new middle-row lattice-image application. Only the two

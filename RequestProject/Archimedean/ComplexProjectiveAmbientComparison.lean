@@ -1,6 +1,9 @@
 import RequestProject.Archimedean.ComplexProjectiveAmbientComparisonCompatibility
 import Mathlib.AlgebraicGeometry.Gluing
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # The actual complex projective ambient isomorphism over the actual complex base
 

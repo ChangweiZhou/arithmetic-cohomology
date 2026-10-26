@@ -1,6 +1,9 @@
 import RequestProject.Archimedean.RankOneTildeTensorNormalization
 import RequestProject.RelativeCanonical.OriginalLineFrameHomExt
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Frame independence of the constructed affine tensor comparison
 

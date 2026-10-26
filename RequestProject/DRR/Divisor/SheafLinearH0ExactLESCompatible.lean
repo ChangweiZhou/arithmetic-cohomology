@@ -3,6 +3,9 @@ module
 public import RequestProject.PNCohomology.LESFiniteness
 public import RequestProject.DRR.Divisor.SheafLinearH0ExactCore
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! Existing original H0 injection and remaining Ext exactness identity, without determinant-class imports. -/
 @[expose] public noncomputable section
 universe u

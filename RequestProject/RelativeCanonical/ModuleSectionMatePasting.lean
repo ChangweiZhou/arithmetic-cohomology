@@ -1,6 +1,9 @@
 import RequestProject.RelativeCanonical.MateCancellation
 import RequestProject.RelativeCanonical.ModuleSquareConjugation
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Section pasting for the original canonical module comparison
 

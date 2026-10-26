@@ -4,6 +4,9 @@ public import RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport
 public import RequestProject.SerreLambda.CommonCechFiniteModel
 public import RequestProject.RelativeCanonical.LCIAtlas
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 @[expose] public section
 
 /-! Exact original arithmetic determinant-data owner.

@@ -2,6 +2,9 @@ import RequestProject.Archimedean.OrderedFamily.LocalFiltrationSplitting
 import RequestProject.Archimedean.OrderedFamily.IteratedSectionQuotient
 import RequestProject.RelativeCanonical.GeometricComplexRankPointFibre
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # The original pushed filtration remains exact at an actual complex point
 

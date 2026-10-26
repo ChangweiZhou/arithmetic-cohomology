@@ -2,6 +2,9 @@ import FaltingsPrimeHorizontalOrderedKernel
 import FaltingsOrderedCohomologicalDeterminantFibre
 import RequestProject.Archimedean.ComplexPointInsertion.ComplexPointNormTransport
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! actual finite-prime point-norm iteration. No norm square is
 an input: each step is the accepted pointUpNorm on the literal suffix line.
 The total quotient-exterior identification is the separate original suffix

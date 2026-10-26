@@ -1,6 +1,9 @@
 import RequestProject.Faltings.OriginalSupportedQuotientDeterminantCoordinates
 import RequestProject.Faltings.OriginalSupportedUnitH0
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! The unit denominator has its own retained quotient frame and its own
 actual change-of-frame scalar. Its determinant lattice is not discarded. -/
 noncomputable section

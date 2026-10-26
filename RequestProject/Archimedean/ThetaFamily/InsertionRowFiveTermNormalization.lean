@@ -1,5 +1,8 @@
 import RequestProject.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # The normalized five-term receiver for an actual insertion-row isomorphism
 

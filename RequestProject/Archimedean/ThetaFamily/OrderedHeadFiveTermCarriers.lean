@@ -1,5 +1,8 @@
 import RequestProject.Archimedean.ThetaFamily.OrderedHeadInsertionPullbackSequence
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Named literal carriers for the ordered five-term application
 

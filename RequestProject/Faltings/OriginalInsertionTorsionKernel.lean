@@ -2,6 +2,9 @@ import RequestProject.Faltings.OriginalInsertionLastKernel
 import RequestProject.Faltings.ActualArithmeticChiBoundaryIndex
 import Mathlib.LinearAlgebra.Quotient.Card
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! Exact bisection at the original torsion map and its kernel.
 This prefix does not assert the remaining torsion cokernel or cardinal cancellation. -/
 noncomputable section

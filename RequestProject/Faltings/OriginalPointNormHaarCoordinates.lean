@@ -10,6 +10,8 @@ import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 import Mathlib.RingTheory.Finiteness.Cardinality
 import RequestProject.Faltings.ActualArithmeticChiHaar
 
+set_option maxHeartbeats 8000000
+
 set_option synthInstance.maxHeartbeats 400000
 
 /-!

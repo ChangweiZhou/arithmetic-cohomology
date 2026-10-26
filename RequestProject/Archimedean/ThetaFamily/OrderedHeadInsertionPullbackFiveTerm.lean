@@ -1,6 +1,9 @@
 import RequestProject.Archimedean.ThetaFamily.OrderedHeadFiveTermCarriers
 import RequestProject.Archimedean.ThetaFamily.InsertionRowFiveTermNormalization
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # The actual ordered five-term normalization on the named original carriers
 

@@ -13,6 +13,9 @@ public import Mathlib.RingTheory.DedekindDomain.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 @[expose] public section
 
 /-! Exact original geometric support cut; class-only declarations remain in the compatible continuation.

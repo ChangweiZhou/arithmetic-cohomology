@@ -1,5 +1,8 @@
 import RequestProject.RelativeCanonical.ModuleSectionMatePasting
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Transport the same section-pasting identity through genuine support data
 

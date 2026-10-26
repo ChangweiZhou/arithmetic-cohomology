@@ -1,5 +1,8 @@
 import RequestProject.Archimedean.ComplexProjectiveAmbientSections
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Actual complex projective ambient: normalized affine chart comparison
 

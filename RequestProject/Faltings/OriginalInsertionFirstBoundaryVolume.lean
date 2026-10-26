@@ -2,6 +2,9 @@ import RequestProject.Faltings.OriginalInsertionFirstHaarVolume
 import RequestProject.Faltings.OriginalInsertionMiddleHaarVolume
 import RequestProject.Faltings.ActualArithmeticChiBoundaryIndex
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! SOURCE-ONLY actual J/Jsat covolume comparison in the SAME middle coordinates.
 The canonical mixed sup norm is unchanged. Integer basis determinants are used
 only to compare two lattices against one common Haar fundamental domain. -/

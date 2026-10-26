@@ -1,6 +1,9 @@
 import RequestProject.Archimedean.ComplexProjectiveAmbientComparisonCharts
 import RequestProject.TwistGeneration.CoordinateBasicOpen
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Actual ambient coordinate overlap laws and cover
 

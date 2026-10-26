@@ -2,6 +2,9 @@
 Not a new canonical metric, and not a covariance theorem replacement. -/
 import RequestProject.Archimedean.ComplexFibreMultiplicativeGreen
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Faltings 1984, Theorem 1(iii): original Green residue chart covariance
 

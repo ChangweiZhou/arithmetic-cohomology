@@ -2,6 +2,9 @@ import RequestProject.Faltings.OriginalInsertionHaarProduct
 import RequestProject.Faltings.OriginalInsertionH0Torsion
 import FaltingsOriginalArithmeticTorsionFinite
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! SOURCE-ONLY literal original χ application. No new formal χ is defined.
 The actual five-term lattice product is read back through the accepted original
 H0/H1 Haar definition and its actual pointLambda density. No scalar compatibility,

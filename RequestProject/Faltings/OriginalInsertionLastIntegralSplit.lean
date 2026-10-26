@@ -1,5 +1,8 @@
 import RequestProject.Faltings.OriginalInsertionLastFreeQuotient
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! SOURCE-ONLY retained last integral section, on the actual H1/torsion carriers. -/
 noncomputable section
 set_option autoImplicit false

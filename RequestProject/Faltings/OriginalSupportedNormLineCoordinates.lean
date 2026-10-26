@@ -1,5 +1,8 @@
 import RequestProject.Faltings.OriginalSupportedUnitDeterminantCoordinates
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! Actual numerator and unit denominator, in the retained quotient frames and
 in the geometry's canonical frames. Only their explicit finite coordinate
 change is evaluated here; no Haar or product-fibre norm identity is assumed. -/

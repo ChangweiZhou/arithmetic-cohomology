@@ -1,5 +1,8 @@
 import RequestProject.Archimedean.ThetaFamily.FixedOrderedSupportedComparison
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Genuine cancellation isomorphisms for the original supported cokernel
 

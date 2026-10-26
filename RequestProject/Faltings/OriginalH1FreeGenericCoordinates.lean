@@ -1,6 +1,9 @@
 import RequestProject.Faltings.OriginalPointNormHaarCoordinates
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! SOURCE-ONLY actual H1/torsion coordinates. The generic equivalence is the
 literal scalar extension of the original quotient projection. Its basis is the
 image of the retained original H1 basis, never a separately chosen free basis. -/

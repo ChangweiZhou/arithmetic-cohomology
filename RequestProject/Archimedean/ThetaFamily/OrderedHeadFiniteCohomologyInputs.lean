@@ -1,6 +1,9 @@
 import RequestProject.Archimedean.ThetaFamily.ComplexFibreCohomologyScalar
 import RequestProject.Archimedean.ComplexPointInsertion.ComplexPointCohomologyInsertion
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Finite cohomology inputs for the original ordered insertion
 

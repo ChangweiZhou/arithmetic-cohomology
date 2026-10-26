@@ -1,5 +1,8 @@
 import Mathlib.CategoryTheory.Adjunction.Mates
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Cancellation through the second mates correspondence
 

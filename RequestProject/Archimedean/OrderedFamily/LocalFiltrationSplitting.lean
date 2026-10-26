@@ -4,6 +4,9 @@ public import RequestProject.Archimedean.OrderedFamily.LocalRankExtension
 public import RequestProject.ClosedImmersion.OpenRestriction
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Actual local splitting of an original module-sheaf row
 

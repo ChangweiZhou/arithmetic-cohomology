@@ -2,6 +2,9 @@ import RequestProject.Archimedean.ComplexLineCohomologyFinite
 import RequestProject.Archimedean.ThetaFamily.OrderedHeadFiveTermFromTailFiniteness
 import RequestProject.SheafCohomology.AbelianSheafExt
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # The original ordered five-term comparison with its finite inputs proved
 

@@ -1,6 +1,9 @@
 import Mathlib.AlgebraicGeometry.Modules.Sheaf
 import Mathlib.CategoryTheory.Adjunction.Mates
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # The canonical module comparison of an actual commuting scheme square
 

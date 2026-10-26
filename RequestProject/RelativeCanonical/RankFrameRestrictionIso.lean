@@ -2,6 +2,9 @@ module
 
 public import RequestProject.RelativeCanonical.ModuleRankFramesCore
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # Recovering the actual finite-free sheaf frame from natural coordinates
 

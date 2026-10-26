@@ -4,6 +4,9 @@ import RequestProject.Archimedean.ComplexPointInsertion.ComplexPointCohomologyIn
 import RequestProject.RelativeCanonical.DeterminantCocycleCore
 import RequestProject.RelativeCanonical.TensorLocalFramesCore
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # The actual insertion-based determinant line carrier
 

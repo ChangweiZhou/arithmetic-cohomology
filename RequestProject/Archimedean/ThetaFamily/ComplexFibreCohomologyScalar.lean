@@ -2,6 +2,9 @@ import RequestProject.Archimedean.AffineSchemePoint
 import RequestProject.BaseLinear.SchemeActionCore
 import RequestProject.Archimedean.ThetaFamily.OrderedHeadFiveTermCarriers
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 # The original cohomology scalar on the complex fibre
 

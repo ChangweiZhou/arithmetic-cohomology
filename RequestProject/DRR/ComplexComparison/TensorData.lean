@@ -2,6 +2,9 @@ module
 public import Mathlib.Data.Complex.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /- The two original tensor-term data declarations. No cone, norm, cohomology transport, or new mathematical hypothesis is introduced. -/
 @[expose] public section
 set_option autoImplicit false

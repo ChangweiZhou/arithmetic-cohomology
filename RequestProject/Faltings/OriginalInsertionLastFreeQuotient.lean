@@ -1,5 +1,8 @@
 import RequestProject.Faltings.OriginalInsertionLastKernel
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! Exact continuation at the actual last-row quotient boundary.
 No independent quotient map, image frame or section is introduced. -/
 noncomputable section

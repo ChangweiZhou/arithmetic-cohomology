@@ -1,6 +1,9 @@
 import FaltingsOriginalImageGenericRows
 import RequestProject.Faltings.OriginalPointNormHaarCoordinates
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! SOURCE-ONLY actual first-row mixed image and identical-matrix Jacobian.
 The original A0/B0 coordinates and the retained middle Jsat frame are used.
 The first integral/generic split is imported unchanged; no new split is chosen. -/

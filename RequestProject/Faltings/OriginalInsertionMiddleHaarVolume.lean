@@ -5,6 +5,9 @@ import RequestProject.Faltings.OriginalPointNormHaarCoordinates
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /-! SOURCE-ONLY actual middle-row Haar application. The original supported
 quotient, retained generic frames and checked integral split are used literally.
 No finite/full-lattice, Jacobian or volume identity is a supplied premise. -/

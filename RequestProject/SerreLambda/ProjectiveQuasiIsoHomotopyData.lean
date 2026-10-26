@@ -1,5 +1,8 @@
 import RequestProject.Curves.PerfectModel
 
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
+
 /- Exact original projective homotopy inverse, retained separately from reversed-dual determinant comparisons. -/
 noncomputable section
 namespace ArithCoh.SerreLambda
