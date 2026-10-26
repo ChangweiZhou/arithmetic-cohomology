@@ -128,21 +128,25 @@ private theorem originalSupportedUnitPointScalarExtension_comp :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply LinearEquiv.toLinearMap_injective
-  apply TensorProduct.AlgebraTensorModule.ext
-  intro z x
-  induction x using TensorProduct.induction_on with
+  apply LinearMap.ext
+  intro w
+  induction w using TensorProduct.induction_on with
   | zero => simp
-  | tmul k x =>
-      simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
-        LinearEquiv.baseChange_tmul, originalSupportedUnitPointScalarExtension,
-        originalSupportedRetainedPointScalarExtension,
-        TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
-      change arithmeticOriginalQuotientH0 C σ E (SheafOfModules.unit C.X.ringCatSheaf)
-        ((frameUnit% originalSupportedUnitLine) C)
-        ((LinearEquiv.baseChange (𝓞 K) ℂ _ _ (originalSupportedUnitQuotientEquiv C E).symm)
-          ((k • z) ⊗ₜ[𝓞 K] originalSupportedUnitQuotientEquiv C E x)) = _
-      rw [LinearEquiv.baseChange_tmul, LinearEquiv.symm_apply_apply]
-  | add x y hx hy => simpa only [map_add, TensorProduct.tmul_add] using congrArg₂ (· + ·) hx hy
+  | add u v hu hv => simp only [map_add, hu, hv]
+  | tmul z x =>
+      induction x using TensorProduct.induction_on with
+      | zero => simp
+      | tmul k x =>
+          simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
+            LinearEquiv.baseChange_tmul, originalSupportedUnitPointScalarExtension,
+            originalSupportedRetainedPointScalarExtension,
+            TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
+          change arithmeticOriginalQuotientH0 C σ E (SheafOfModules.unit C.X.ringCatSheaf)
+            ((frameUnit% originalSupportedUnitLine) C)
+            ((LinearEquiv.baseChange (𝓞 K) ℂ _ _ (originalSupportedUnitQuotientEquiv C E).symm)
+              ((k • z) ⊗ₜ[𝓞 K] originalSupportedUnitQuotientEquiv C E x)) = _
+          rw [LinearEquiv.baseChange_tmul, LinearEquiv.symm_apply_apply]
+      | add x y hx hy => simpa only [map_add, TensorProduct.tmul_add] using congrArg₂ (· + ·) hx hy
 
 theorem originalSupportedRetainedUnitPointVector_canonical :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -172,8 +176,10 @@ theorem originalSupportedRetainedUnitPointVector_canonical :
       ((1 : ℂ) ⊗ₜ[K] (originalSupportedUnitQDetData C E).basis ((finCongr r).symm i))
     simpa only [LinearEquiv.trans_apply, LinearEquiv.baseChange_tmul] using hc
   have hd : b'.det a = σ (originalSupportedUnitBasisChangeScalar C E) := by
-    change ((c.baseChange ℂ).map f).det (fun i => f ((1 : ℂ) ⊗ₜ[K] e (b i))) = _
-    rw [imageDensity_det_baseChange_map]
+    have ha : (a : _ → _) = fun i => f ((1 : ℂ) ⊗ₜ[K] e (b i)) := by
+      funext i
+      simp only [a, Basis.map_apply, Basis.baseChange_apply]
+    rw [ha, imageDensity_det_baseChange_map]
     rfl
   have hv := frameVectorChange% a b'
   rw [hd, hb, topDetVector_reindex_finCongr] at hv
