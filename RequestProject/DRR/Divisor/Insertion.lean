@@ -11,6 +11,7 @@ public import RequestProject.SerreLambda.FibreCohomologyVanishing
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import RequestProject.DRR.Divisor.InsertionGeometricCore
+public import RequestProject.DRR.LambdaClass
 
 /-!
 # CUBE-H2: divisor insertion for effective relative Cartier divisors finite flat over the base
@@ -75,12 +76,6 @@ section ClassLevel
 
 variable {R : Type} [CommRing R] [IsDomain R] [IsDedekindDomain R] (K : Type) [Field K]
   [Algebra R K] [IsFractionRing R K] {X : Scheme.{0}}
-
-/-- The λ-class `Det H⁰(X, L) · (Det H¹(X, L))⁻¹ ∈ Pic R` of an `𝒪_X`-module over `S = Spec R`. -/
-abbrev lambdaClass (p : X ⟶ Spec (CommRingCat.of R)) (L : X.Modules)
-    [Module.Finite R (HR (baseHom p) L 0)] [Module.Finite R (HR (baseHom p) L 1)] :
-    CommRing.Pic R :=
-  sheafLambdaClass K (baseAction (baseHom p) L) ⊤
 
 variable {p : X ⟶ Spec (CommRingCat.of R)} (E : RelEffCartierDivisor p)
 

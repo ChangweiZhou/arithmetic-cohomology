@@ -20,13 +20,6 @@ namespace ArithCoh.ProjectiveFiniteness
 variable {R : Type} [CommRing R] {N : ℕ}
   (F : (space R N).Modules)
 
-/-- The original generic Čech-to-derived map on the canonical standard cover. -/
-abbrev projectiveCechClass (m : ℕ)
-    (c : (sys (modAb F) (pnSys R N)).Cochain)
-    (hc : (sys (modAb F) (pnSys R N)).Conc (m + 2) c)
-    (hdc : (sys (modAb F) (pnSys R N)).d c = 0) : (modAb F).H' (m + 1) ⊤ :=
-  cechClass (pnSys R N) pnSys_cov m c hc hdc
-
 variable [F.IsQuasicoherent]
 
 /-- Quasicoherent modules localize on every nonempty standard intersection. -/
