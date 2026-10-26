@@ -13,6 +13,7 @@ it does not define multiplication through point evaluation, replace the unit
 frame, or assume a trace, metric, scalar, or pairing compatibility equation.
 -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Opposite
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.SheafCoh

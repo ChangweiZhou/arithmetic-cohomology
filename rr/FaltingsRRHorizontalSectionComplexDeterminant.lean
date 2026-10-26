@@ -8,6 +8,7 @@ import FaltingsRRActualFiniteSignedPointGreenNorm
 through the original unit/numerator scalar extensions. Its determinant is the
 embedding of the SAME arithmetic scalar. Neither complex frame is replaced. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh ArithCoh.Archimedean

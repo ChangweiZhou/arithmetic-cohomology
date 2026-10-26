@@ -11,6 +11,7 @@ cycle module. The first component of canonicalDualInsertionRowIso is
 retained and cancelled only by originalAdjunctionDualKernelIso.inv.
 No cone boundary is renamed as seq-delta, and no trace or square is assumed. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open CochainComplex HomComplex

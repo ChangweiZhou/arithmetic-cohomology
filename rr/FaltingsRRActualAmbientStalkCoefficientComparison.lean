@@ -16,6 +16,7 @@ pushout is obtained from the actual embedding's section and stalk kernels.
 No map Spec B -> curve, Ab-stalk module upgrade, or base-change premise is used.
 -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Opposite
 open ArithCoh.Curves ArithCoh.Projective ArithCoh.RelativeCanonical ArithCoh.SerreLambda

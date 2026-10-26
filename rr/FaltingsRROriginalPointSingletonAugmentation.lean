@@ -8,6 +8,7 @@ augmentation on its actual containing singleton chart. Only Xi is inverted.
 The homogeneous twist power is retained, and evaluates to one because the
 actual original point has normalized Xi-coordinate one. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Opposite Finset
 open ArithCoh.Curves ArithCoh.Projective ArithCoh.PNCoh ArithCoh.PNSerre

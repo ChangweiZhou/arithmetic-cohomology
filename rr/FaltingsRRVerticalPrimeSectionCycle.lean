@@ -10,6 +10,7 @@ the original native p-by-q cycle, over the native component, and its
 independently defined native degree is that cycle's coordinate dimension.
 The local-length/cardinality readback is deliberately not repeated here. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 set_option stderrAsMessages false
 set_option Elab.async false

@@ -8,6 +8,7 @@ common dual section row in the SAME omegaPN point-chart coefficient frame.
 The Hom comparison is Mathlib's canonical finite-free dual base change,
 not a new projective resolution or a trace-selected coordinate. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean

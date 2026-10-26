@@ -14,6 +14,7 @@ The exact imported original point-row and middle contraction owners now
 have concrete source bodies. This composition remains UNCOMPILED, and its
 source dependencies have not been jointly validated. No acceptance is claimed. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open scoped Classical TensorProduct nonZeroDivisors

@@ -13,6 +13,7 @@ import RequestProject.Archimedean.OriginalTensorPullbackNormalization
 
 /-! PRIVATE SOURCE ONLY, UNCOMPILED. Normalization of the ORIGINAL common S6 target at the actual point. All scalar maps are actual geometric point maps; no trace value or target isometry is supplied. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

@@ -7,6 +7,7 @@ are applied to the ORIGINAL integral adjunction generators. In particular
 this keeps the scalar-kernel unit and the evaluation-normalized dual-kernel
 isomorphism, the actual quotient coordinates, and both explicit Koszul signs. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

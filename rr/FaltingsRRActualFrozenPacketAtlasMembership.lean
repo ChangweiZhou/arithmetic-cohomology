@@ -3,6 +3,7 @@ import FaltingsRRActualFrozenAppendedStalkFamilyAt
 /-! SOURCE ONLY / UNCOMPILED. Read the original atlas membership directly
 from the SAME genuine η packet's refined chart square. No new chart is chosen. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

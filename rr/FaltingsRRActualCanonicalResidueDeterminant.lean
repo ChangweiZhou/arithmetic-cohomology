@@ -6,6 +6,7 @@ The imported original complex adjunction scalar producer is NOT yet written.
 This file records the literal final norm application, but does not supply or
 assume that missing equality. It is not a completed adjunction proof. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Archimedean

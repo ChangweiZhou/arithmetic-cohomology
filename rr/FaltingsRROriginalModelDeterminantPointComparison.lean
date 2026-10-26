@@ -8,6 +8,7 @@ acts as the identity on the original complex HR determinant. This is the
 independent-middle map needed by the original arithmetic insertion; it
 introduces no alternative lambda coordinate or cohomology comparison. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open scoped Classical TensorProduct

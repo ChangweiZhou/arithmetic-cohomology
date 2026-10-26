@@ -6,6 +6,7 @@ structure-sheaf scalar quotient. Its point value uses the original support
 component, the original coefficient pullback square and the actual Cartier
 pullback counit. No trivialization of SI or trace is used. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open Opposite CochainComplex

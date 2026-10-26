@@ -10,6 +10,7 @@ additive-functor/cone comparison, followed by the strict-square cone map.
 Only the three cone components needed at degree c are used for coverage. No full
 total tensor equivalence, replacement resolution, or homotopy is selected. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open CochainComplex HomComplex

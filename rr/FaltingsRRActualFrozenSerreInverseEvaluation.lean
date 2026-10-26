@@ -8,6 +8,7 @@ ORIGINAL lineInverseEvaluation. The ideal vector is the genuine point
 pullback of the SAME frozen Cartier frame on Spec of the curve stalk.
 No residue, trace, metric, or source-frame scalar is assumed. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

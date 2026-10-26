@@ -6,6 +6,7 @@ import FaltingsRROriginalProjectiveSignedWedgeTransition
 signed differential transition at the SAME ambient stalk. Both chart labels
 and the original twist transition function remain literal. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

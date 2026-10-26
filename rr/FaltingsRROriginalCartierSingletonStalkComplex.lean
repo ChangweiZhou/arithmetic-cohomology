@@ -7,6 +7,7 @@ actual scalar-extension counit at the original ambient stalk. The term map
 is the already fixed singleton map, not an inverse on a selected finite
 image. Its strict naturality supplies the actual local cone square. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex Opposite NumberField
 open CochainComplex

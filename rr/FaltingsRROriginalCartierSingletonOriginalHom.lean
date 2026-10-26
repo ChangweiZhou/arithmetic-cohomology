@@ -7,6 +7,7 @@ Xi.  In particular this computation does not evaluate the full Laurent ring
 at a point, choose a representative, or alter the original top orientation.
 -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Opposite Finset
 open ArithCoh.Curves ArithCoh.Projective ArithCoh.PNCoh ArithCoh.PNSerre

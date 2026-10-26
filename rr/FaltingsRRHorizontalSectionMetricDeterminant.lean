@@ -6,6 +6,7 @@ import FaltingsRRActualRestrictionDegree
 section on the SAME numerator/unit point frames. The point multiplier is
 computed from the actual ambient section, not assumed as a norm equality. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh ArithCoh.Archimedean

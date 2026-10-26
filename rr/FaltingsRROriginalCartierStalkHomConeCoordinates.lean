@@ -6,6 +6,7 @@ base change twice and the SAME original omegaPN-i₀ frame. Their strict
 right square is literal original affine precomposition. Extension by zero
 and the usual mappingCone.map retain every original degree coordinate. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean

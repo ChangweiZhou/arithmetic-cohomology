@@ -8,6 +8,7 @@ unchanged. No homotopy is selected. The raw cone pairing has two PLUS
 summands; the normalized pairing is its negative, because the original
 mapping-cone triangle is minus the first projection. -/
 noncomputable section
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex
 open NumberField CochainComplex HomComplex
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

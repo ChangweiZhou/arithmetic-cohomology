@@ -6,6 +6,7 @@ scalar extension of the actual common augmentation followed by the original
 Cech cycle/boundary quotient, commonCechTruncationH1, and arithmeticPointH1.
 The only homotopy used is arithmeticCommonTwistModelLift_homotopy. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

@@ -7,6 +7,7 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 closed-embedding stalk kernel. The quotient equivalence is induced by the
 same surjective stalk map, and the original atlas basis is not replaced. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean

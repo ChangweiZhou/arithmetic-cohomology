@@ -8,6 +8,7 @@ import FaltingsOriginalDeltaSquare
 normalized conormal adjunction to the actual frozen ambient lift. The derivative and point receivers now have source bodies; the entire chain
 is still uncompiled. No normalization is a premise. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

@@ -6,6 +6,7 @@ The chosen quotient lifts are the existing seqH0Row.chooseSection. The lower
 left block vanishes by original component readback; arbitrary head entries of
 those lifts are retained and do not enter the determinant. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh

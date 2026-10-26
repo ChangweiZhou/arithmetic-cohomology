@@ -6,6 +6,7 @@ scalar extension of the SAME arithmetic dual cone cycles. Reuses the exact
 translated H0 datum and original arithmetic quotient receiver. No new
 homology equivalence or supported scalar is chosen. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open CochainComplex

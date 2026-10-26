@@ -7,6 +7,7 @@ proportionality of the two normalized coordinate vectors. The remaining
 geometric comparison is their actual projective-chart comparison, not an
 inference from a trace normalization. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Archimedean

@@ -5,6 +5,7 @@ as a linear functional on the existing top exterior power. The basis argument
 supplies only the proved equality of exterior degrees. Its vectors do not
 enter the definition, and basis independence is proof irrelevance. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh

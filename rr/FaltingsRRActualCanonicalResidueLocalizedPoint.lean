@@ -7,6 +7,7 @@ original raw point cone, actual signed corrected Ext class, original S6
 projection, and SAME geometric dfG/fG vector. The supported-inr statement
 is provided by its original supported-point owner; no premise is supplied. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

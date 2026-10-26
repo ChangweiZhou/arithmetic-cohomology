@@ -17,6 +17,7 @@ be carried to this cone, and its image under THIS quotient map has to be
 identified with the literal normalized df/f representative.
 -/
 noncomputable section
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex
 open NumberField CochainComplex HomComplex
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

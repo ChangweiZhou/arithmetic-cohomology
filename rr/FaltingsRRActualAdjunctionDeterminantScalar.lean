@@ -4,6 +4,7 @@ import FaltingsRRActualAdjunctionDeterminantCancel
 integral determinant pairing. The scalar is extracted from that map, not
 supplied, selected from Picard equality, or fixed by a residue convention. -/
 noncomputable section
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.DRR.Divisor

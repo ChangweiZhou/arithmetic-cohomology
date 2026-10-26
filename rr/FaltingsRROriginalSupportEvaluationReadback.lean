@@ -5,6 +5,7 @@ import FaltingsPrimeHorizontalImageInsertion
 component maps is the SAME support evaluation used in the retained canonical
 Gram matrices. The only comparison is the actual pullback composition mate. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh

@@ -7,6 +7,7 @@ augmentation and descShortComplex; its complex comparison is the existing
 coefficient cone. Invertibility uses the two actual augmentation quasiisos,
 not rank or an assumed supported pairing. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open CategoryTheory.Pretriangulated CochainComplex

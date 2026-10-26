@@ -12,6 +12,7 @@ No full-total tensor equivalence or replacement resolution is introduced.
 The resulting local quasi-isomorphism permits actual inverse HOMOLOGY
 classes, so arbitrary complex cycles are not silently assumed finite lifts. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.PNSerre

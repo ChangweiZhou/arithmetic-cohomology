@@ -5,6 +5,7 @@ import RequestProject.Faltings.OriginalSupportedUnitDeterminantCoordinates
 restriction-H0 coordinates. The scalar denominator still requires the
 actual pullback-unit cohomology map; this file retains its determinant. -/
 noncomputable section
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SheafCoh

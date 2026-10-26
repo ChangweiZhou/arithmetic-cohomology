@@ -8,6 +8,7 @@ being supplied separately; this file must not be reported source-closed until
 that owner has its body. No trace, adjoint, scalar determinant, or metric
 consumer is imported. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

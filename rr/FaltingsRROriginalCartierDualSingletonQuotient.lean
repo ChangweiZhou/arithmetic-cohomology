@@ -8,6 +8,7 @@ it does not use a cone/total isomorphism, an arbitrary local lift, or a chosen
 homology map. The first summand is retained and killed only by the actual
 Cartier quotient. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex
 open NumberField CochainComplex

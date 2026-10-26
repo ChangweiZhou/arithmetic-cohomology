@@ -6,6 +6,7 @@ used by the frozen residue vector factors through the SAME original nested
 adjunction receiver. All maps below are the canonical maps already used in
 CommonRefinedAdjunctionSections; no comparison scalar is an argument. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean

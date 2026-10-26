@@ -9,6 +9,7 @@ other-point Green multipliers in the residue fibres. It uses the EXISTING
 original Green reciprocity and the SAME unit insertion factor. It neither
 constructs a metric nor proves a new order-independence theorem. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean

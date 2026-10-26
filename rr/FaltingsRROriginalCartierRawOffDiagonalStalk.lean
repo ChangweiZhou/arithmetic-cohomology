@@ -7,6 +7,7 @@ The source point and target chart are independent. The original point-K
 unit produces an actual primitive, which is pulled through original κ/H.
 -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean

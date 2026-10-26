@@ -10,6 +10,7 @@ versus the SAME original normal/omega frame and frozen inverse Green factor.
 The coefficient is the original identity source map in the two existing
 frames. No point vector or scalar is selected by trace. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

@@ -9,6 +9,7 @@ unit coefficient frame followed by stalkClosedPointTo. Arbitrary coefficients
 are covered because the actual curve stalk is the quotient of the ambient
 stalk. This is not an inference from the unit vector without generation. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Opposite
 open ArithCoh.Curves ArithCoh.Projective ArithCoh.RelativeCanonical ArithCoh.SerreLambda

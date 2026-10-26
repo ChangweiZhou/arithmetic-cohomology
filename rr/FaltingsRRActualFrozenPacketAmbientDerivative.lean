@@ -7,6 +7,7 @@ eta's original nested ambient receiver. The construction uses only canonical
 scalar-extension compositions and the actual ambient/curve stalk square.
 It is NOT the inverse of adjunction, and no new normalization is chosen. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

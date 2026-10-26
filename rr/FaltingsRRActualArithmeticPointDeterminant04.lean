@@ -12,6 +12,7 @@ to original complex HR determinant. The auxiliary cochain inner products
 below only select splittings for the EXISTING basis-independent cohomology
 determinant map. They are never used as Faltings norms or Haar densities. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 set_option Elab.async false
 set_option stderrAsMessages false

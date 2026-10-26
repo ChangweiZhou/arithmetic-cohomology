@@ -5,6 +5,7 @@ import FaltingsRRActualFrozenAppendedStalkFamilyAt
 the actual original atlas k supplied by the genuine η packet, not a fresh
 atlas chart. The only extra input is its genuine chart membership. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

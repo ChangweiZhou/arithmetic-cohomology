@@ -6,6 +6,7 @@ import FaltingsRROriginalCartierSingletonOriginalHom
 arbitrary complex cochains. Surjectivity is the existing original coefficient
 component bijectivity, not an assumed finite-image property. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean

@@ -6,6 +6,7 @@ classes and the ordinary homology-pi classes are literally the same.
 The retained isoSc' has identity middle component, so this comparison
 introduces no scalar or shift sign and changes no homology receiver. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open CochainComplex

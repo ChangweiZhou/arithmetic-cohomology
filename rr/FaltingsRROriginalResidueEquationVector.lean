@@ -12,6 +12,7 @@ is chosen by a trace condition. The supported global section is obtained by
 feeding its actual point-fibre value to PrimeSupportedPointSection.
 A trace-one theorem is NOT claimed here. -/
 noncomputable section
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Geom ArithCoh.SheafCoh
 open ArithCoh.DRR.Divisor ArithCoh.Archimedean

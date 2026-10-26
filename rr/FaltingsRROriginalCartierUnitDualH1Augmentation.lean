@@ -6,6 +6,7 @@ right roof followed by translated Cech H1 and arithmeticPointH1. The sole
 homotopy is arithmeticSerreGeometricModelLift_homotopy. No new roof,
 comparison, trace functional or cohomology-square assumption is introduced. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

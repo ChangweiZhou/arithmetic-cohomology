@@ -7,6 +7,7 @@ cokernel descent of its ORIGINAL point restriction. The two filtration arrows
 are not replaced; their original projection-normalized squares determine every
 component below. No splitting, quotient basis or metric is supplied. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh

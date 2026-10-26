@@ -5,6 +5,7 @@ import FaltingsRROriginalCartierDualQuotientQuasiIso
 supported receiver follows from the two actual roof quasi-isomorphisms and
 the existing original support H0 equivalence. No newly chosen map. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

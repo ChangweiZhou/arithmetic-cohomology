@@ -7,6 +7,7 @@ choice in the residue packet: its additional open can be intersected with
 this open, or one can use the canonical stalk map exported below directly.
 -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Opposite
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

@@ -4,6 +4,7 @@ import FaltingsRROriginalCartierConePairing
 calculation. Boundary cancellation uses only the accepted all-column
 Laurent chain identity and STRICT polynomial-transpose naturality. -/
 noncomputable section
+set_option quotPrecheck false
 open CategoryTheory CategoryTheory.Limits HomologicalComplex CochainComplex HomComplex
 open ArithCoh.PNSerre ArithCoh.SerreLambda
 local macro "conePair%" n:ident : term =>

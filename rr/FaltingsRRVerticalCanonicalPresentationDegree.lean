@@ -10,6 +10,7 @@ only original tensor evaluation isomorphisms. Its degree is not supplied.
 No metric premise is needed for this vertical algebraic consequence; the
 canonical presentation's separate residue-metric specification is unchanged. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 set_option stderrAsMessages false
 set_option Elab.async false

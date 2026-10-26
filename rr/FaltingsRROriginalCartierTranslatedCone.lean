@@ -11,6 +11,7 @@ is separate and must keep the Cech-degree sign on its first summand.
 No final point trace or SecondTraceRow is imported.
 -/
 noncomputable section
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex
 open NumberField CochainComplex
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

@@ -7,6 +7,7 @@ determinant. The proof uses the real original Cartier row, its forced β,
 the explicit cone coboundary and triangle minus. It is upstream of trace,
 all adjoint consumers, the determinant metric, and Riemann--Roch. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

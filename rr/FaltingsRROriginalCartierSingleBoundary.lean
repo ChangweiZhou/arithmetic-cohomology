@@ -15,6 +15,7 @@ adjoint assertion is imported. This file does not assert a new comparison
 between total(mappingCone f) and mappingCone(total f).
 -/
 noncomputable section
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex
 open NumberField CochainComplex
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

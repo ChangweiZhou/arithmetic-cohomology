@@ -5,6 +5,7 @@ import RequestProject.Archimedean.ComplexFibreConormalDifferentialSquare
 comparison is the pullback of the SAME original ideal, followed by its
 prescribed affine presentation. This merely exposes the existing factors. -/
 noncomputable section
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.Projective ArithCoh.RelativeCanonical
 open ArithCoh.Archimedean

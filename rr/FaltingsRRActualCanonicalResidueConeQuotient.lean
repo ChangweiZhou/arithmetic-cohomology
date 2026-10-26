@@ -10,6 +10,7 @@ SAME already chosen geometric dfG/fG vector. All other stalks vanish by
 the actual point-K contracting primitive. No trace normalization, pairing
 square, arbitrary lift or extra scalar is supplied. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Archimedean

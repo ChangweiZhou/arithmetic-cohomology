@@ -6,6 +6,7 @@ The target remains genuine sections on Spec of the original ambient stalk.
 This only applies the original affine unit and restriction naturality; it
 asserts no new point-frame, Ext comparison, or trace identity. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Projective ArithCoh.Curves ArithCoh.PNSerre ArithCoh.SerreLambda

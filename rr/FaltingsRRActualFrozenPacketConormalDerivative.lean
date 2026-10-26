@@ -7,6 +7,7 @@ nested conormal injection and packet ambient Kaehler receiver. This source
 retains every original coefficient action and the genuine common-open germ.
 All proof bodies are explicit; no validation or acceptance is asserted. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

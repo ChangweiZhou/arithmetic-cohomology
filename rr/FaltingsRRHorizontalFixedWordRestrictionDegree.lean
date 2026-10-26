@@ -8,6 +8,7 @@ now both have source bodies. No degree/readback premise replaces either
 application. The original list and intermediate head packets are retained;
 Lean elaboration and kernel validation remain deferred. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh

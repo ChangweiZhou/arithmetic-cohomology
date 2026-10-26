@@ -15,6 +15,7 @@ import Mathlib.LinearAlgebra.Dual.BaseChange
 
 /-! PRIVATE SOURCE ONLY / UNCOMPILED. Original common target restriction and point counit, on the SAME original closed section. No normalization or target compatibility is assumed. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean

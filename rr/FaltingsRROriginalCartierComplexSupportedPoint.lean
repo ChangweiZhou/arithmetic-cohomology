@@ -8,6 +8,7 @@ import FaltingsRRActualFrozenPacketStalkScalars
 has its actual complex H0 and singleton-point readback. Restriction of scalars
 is carried through its canonical homology comparison explicitly. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean

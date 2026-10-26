@@ -13,6 +13,7 @@ coordinate, actual pullback adjunction and chart isomorphism, and existing
 affine ideal-sheaf comap formula. It does not assume the section is nonzero,
 that the two primes differ, or any equation for its zero scheme. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 set_option stderrAsMessages false
 set_option Elab.async false

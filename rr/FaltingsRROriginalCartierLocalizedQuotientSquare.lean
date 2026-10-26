@@ -6,6 +6,7 @@ localized through the original singleton and its genuine counit, agrees
 with the actual localized right cone roof. This is a strict chain square;
 no trace, supported-point basis, or normalized local Ext map is used. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean

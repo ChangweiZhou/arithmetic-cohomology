@@ -8,6 +8,7 @@ the original left roof, the minus-first cone boundary, and the canonical
 homology shift all remain explicit. No right-roof, trace or adjoint equation
 is assumed. The final receiver is the existing unit dual total H1 map. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open CochainComplex HomComplex

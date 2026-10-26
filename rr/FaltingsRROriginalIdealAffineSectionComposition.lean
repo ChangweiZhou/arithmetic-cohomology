@@ -5,6 +5,7 @@ import RequestProject.Archimedean.OriginalLinePullbackSectionRefinement
 specified affine ideal receiver. All source opens are genuine original opens;
 the two spectrum maps below need not be open immersions. -/
 noncomputable section
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory
 open ArithCoh.Archimedean ArithCoh.RelativeCanonical
 open ArithCoh.Archimedean.ActualOmegaTensorRefinement

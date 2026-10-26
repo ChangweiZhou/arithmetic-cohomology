@@ -7,6 +7,7 @@ with the SAME frozen Green parameter lift appended. Both regularity and the
 point ideal are derived here. The quotient augmentation is the literal
 original ambient stalk quotient, not a residue-normalized isomorphism. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

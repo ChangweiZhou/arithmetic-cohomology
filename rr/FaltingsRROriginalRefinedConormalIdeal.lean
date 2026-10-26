@@ -6,6 +6,7 @@ factored through the direct pullback of the original standard-open ideal.
 Only the existing open refinement is a restriction; subsequent stalk maps
 will use pullback. -/
 noncomputable section
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.Projective ArithCoh.RelativeCanonical
 open ArithCoh.Archimedean

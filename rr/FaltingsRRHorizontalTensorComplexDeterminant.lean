@@ -4,6 +4,7 @@ import FaltingsRRHorizontalRestrictionIsoDegree
 original canonical scalar extensions. Their complex determinants are the
 embeddings of the SAME arithmetic determinant scalars. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh

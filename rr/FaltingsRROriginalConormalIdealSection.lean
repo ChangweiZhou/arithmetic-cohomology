@@ -6,6 +6,7 @@ the ideal pullback-unit are read through the SAME refined affine ideal
 presentation, on their original open. The atlas equation need not extend
 across the entire standard projective chart. -/
 noncomputable section
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.Projective ArithCoh.RelativeCanonical
 open ArithCoh.Archimedean

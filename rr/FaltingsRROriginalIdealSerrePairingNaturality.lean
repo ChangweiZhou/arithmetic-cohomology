@@ -11,6 +11,7 @@ contravariant target maps are the original ones. Auxiliary finite-model
 naturality is private to this application. No perfect pairing, commuting
 square, determinant or norm identity is supplied by the caller. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

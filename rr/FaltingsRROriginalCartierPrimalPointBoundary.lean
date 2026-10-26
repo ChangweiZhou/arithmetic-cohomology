@@ -10,6 +10,7 @@ minus-first boundary is the one proved by the existing smart Snake formula.
 All scalar extension maps below act on that fixed cycle module. No new
 cohomology model, trace normalization, or connecting-square premise occurs. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

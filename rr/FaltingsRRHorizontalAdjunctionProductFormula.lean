@@ -9,6 +9,7 @@ matrix proof. No such identity is assumed as a parameter or declared here.
 Once that genuine producer exists, the body below is the literal product
 formula on its SAME canonical frames and independently defined b_E. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

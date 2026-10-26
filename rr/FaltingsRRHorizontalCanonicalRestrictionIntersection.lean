@@ -12,6 +12,7 @@ restriction-degree, b_E, intersection, or isometry equation is a parameter.
 The upstream tensor and canonical-residue determinant owners remain source
 dependencies, not accepted proofs. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

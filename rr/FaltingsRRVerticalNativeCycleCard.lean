@@ -8,6 +8,7 @@ literal native distinct-prime meeting cycle is converted to the logarithm
 of its SAME full coordinate ring. No reduction/nilpotent deletion, residue
 replacement, or Euler definition of degree occurs. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 set_option stderrAsMessages false
 set_option Elab.async false

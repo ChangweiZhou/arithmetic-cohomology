@@ -15,6 +15,7 @@ or isometry is an input. The local residue calculation remains the existing
 residue owner's responsibility; the vector below is not selected by trace.
 -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

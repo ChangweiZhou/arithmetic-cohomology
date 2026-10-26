@@ -5,6 +5,7 @@ per original support point. The selection is from the genuine chart witnesses
 and its proved geometric norm, NEVER from a trace value. The chart identity is
 retained so the original trace consumer must apply to this exact same vector. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Archimedean

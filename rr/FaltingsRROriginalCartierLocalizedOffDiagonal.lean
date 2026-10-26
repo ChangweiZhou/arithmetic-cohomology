@@ -5,6 +5,7 @@ import FaltingsRROriginalCartierRawOffDiagonalStalk
 original point class vanishes at every different support point. The cross
 point-K primitive and whole cone boundary are retained upstream. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean

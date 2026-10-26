@@ -6,6 +6,7 @@ integral adjunction composite. This uses mathlib's existing tensor
 cancellation equivalence, not a basis or a Picard-class representative.
 Only the two quotient DETERMINANT lines are paired here. -/
 noncomputable section
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.DRR.Divisor

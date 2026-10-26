@@ -13,6 +13,7 @@ The input is an actual fibre vector, not a scalar coordinate, trace, or duality
 premise. The residue application must insert the original adjunction vector;
 this file alone does NOT call an arbitrary vector the normalized residue unit. -/
 noncomputable section
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Opposite
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.DRR.Divisor ArithCoh.Archimedean ArithCoh.SerreLambda
@@ -115,7 +116,8 @@ private theorem residueSupportOpen_cover :
   apply TopologicalSpace.Opens.mem_iSup.mpr
   refine ⟨j, u, trivial, ?_⟩
   change (eσ).hom (Sigma.ι (fun _ : J => Spec (CommRingCat.of ℂ)) j u) = z
-  rw [← AlgebraicGeometry.sigmaMk_mk, hu, hy]
+  rw [← AlgebraicGeometry.sigmaMk_mk, hu]
+  exact hy
 
 private theorem residueSupportOpen_inf (j k : J) (hjk : j ≠ k) :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -155,7 +157,7 @@ private theorem residueSupportSections_glue
       have hbot : U j ⊓ U k = ⊥ := residueSupportOpen_inf C E σ j k hjk
       rw [hbot] at hz
       exact hz.elim
-  exact (modAb Fσ).existsUnique_gluing' U ⊤ (fun _ => homOfLE le_top)
+  exact TopCat.Sheaf.existsUnique_gluing' (modAb Fσ) U ⊤ (fun _ => homOfLE le_top)
     (residueSupportOpen_cover C E σ) sf hcompat
 
 /-- Extend a specified ACTUAL fibre vector by zero on every other original
@@ -182,7 +184,8 @@ theorem primeHorizontalSupportedPointSection_component (j : J)
     (Fσ).presheaf.map (homOfLE (show residueSupportOpen C E σ k ≤ ⊤ from le_top)).op
       (ArithCoh.ClosedImmersion.globalSectionsEquiv iσ Fσ
         (primeHorizontalSupportedPointSection C E σ j v)) =
-      residueSupportLocalSection C E σ k (Pi.single j v k) := by
+      residueSupportLocalSection C E σ k
+        (Pi.single (M := fun k : J => GeometricComplexPointFibre Wσ (pσ k).val) j v k) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)

@@ -6,6 +6,7 @@ has its original arithmetic quotient H0 and actual complex restriction-map
 readback. The quotient is the right roof followed by the actual row map,
 not a cohomology map defined to force seqG. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

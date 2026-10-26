@@ -6,6 +6,7 @@ identity on arbitrary classes of the SAME two actual complexes. Only
 surjectivity of homology-pi and the fixed inr cycle-class naturality are
 used. The degree c = n-1 coordinate is retained as its actual eqToIso. -/
 noncomputable section
+set_option quotPrecheck false
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open CochainComplex
