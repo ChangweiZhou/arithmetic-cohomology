@@ -5,8 +5,14 @@ Route: `docs/MUM_GLOBAL_ROUTE_SELECTION_2026-10-04.md` §0.4 and §5 (route (iii
 polynomial base); `docs/D1_EFIM_INTEGRALITY_ANALYSIS_2026-10-04.md` §0 (the integral statements
 available today are for explicit families). This is **not** MUM in general, and not DRR.
 
-**Status when this file was first committed: statement only, UNCOMPILED.** Compilation status
-of each Lean file is recorded in `verification/universal_weierstrass/` receipts, and nowhere else.
+**Status.** First committed (ed9df6ad) as a statement only, uncompiled. The closing theorem
+`ArithCoh.UniversalWeierstrass.universalWeierstrass_mumford` in
+`RequestProject/Mumford/UniversalWeierstrass/Closing.lean` is now **proved and checked** with the pinned
+Lean 4.28.0 / Mathlib 8f9d9cff, axioms `propext`, `Classical.choice`, `Quot.sound` only. The evidence
+(source sha256s, exact commands, exit codes, `#print axioms` output) is
+`verification/universal_weierstrass/RECEIPT_2026-10-26.txt`. A file whose sha256 differs from the
+receipt is not covered by it. "Proved" means the statement of §3, which is (MUM) for this family
+**modulo the interfaces of §4**; it is not (MUM) in general.
 
 ## 1. Family and base, and why
 
@@ -61,7 +67,7 @@ theorem universalWeierstrass_mumford :
     mumfordSection Wuniv ≠ 0 ∧
     (∀ τ : TensorPower RUniv 12 (lambdaO Wuniv),
       Submodule.span RUniv {τ} = Submodule.span RUniv {mumfordSection Wuniv} →
-        τ = mumfordSection Wuniv ∨ τ = -mumfordSection Wuniv)
+        τ = mumfordSection Wuniv ∨ τ = (-1 : RUniv) • mumfordSection Wuniv)
 ```
 
 Where the 12 comes from: `xi` has scaling weight `+1` (computed from the ring maps:
