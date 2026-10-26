@@ -75,7 +75,7 @@ theorem originalVerticalComponent_baseHom_factorsFiniteResidue
         ((Scheme.ΓSpecIso (CommRingCat.of k)).hom.hom
           ((baseHom g) r)))
   exact congrArg p.appTop.hom
-    ((Iso.inv_hom_id_apply (C := CommRingCat)
+    ((Iso.hom_inv_id_apply (C := CommRingCat)
       (Scheme.ΓSpecIso (CommRingCat.of k)) ((baseHom g) r)).symm)
 
 /-- The coefficient field through which the ORIGINAL vertical
