@@ -111,6 +111,18 @@ theorem originalVerticalComponent_cartierAffineInsertion_euler
   letI : Module.Finite k (HR φ L 1) := hLfinite 1
   letI : Module.Finite k (HR φ Q 0) := hQfinite 0
   letI : Module.Finite k (HR φ Q 1) := hQfinite 1
+  letI : Module.Finite (IsLocalRing.ResidueField ((Spec (CommRingCat.of (𝓞 K))).presheaf.stalk
+      (originalFiniteBasePrime v))) (RH (baseAction φ B) 0 ⊤) := hBfinite 0
+  letI : Module.Finite (IsLocalRing.ResidueField ((Spec (CommRingCat.of (𝓞 K))).presheaf.stalk
+      (originalFiniteBasePrime v))) (RH (baseAction φ B) 1 ⊤) := hBfinite 1
+  letI : Module.Finite (IsLocalRing.ResidueField ((Spec (CommRingCat.of (𝓞 K))).presheaf.stalk
+      (originalFiniteBasePrime v))) (RH (baseAction φ L) 0 ⊤) := hLfinite 0
+  letI : Module.Finite (IsLocalRing.ResidueField ((Spec (CommRingCat.of (𝓞 K))).presheaf.stalk
+      (originalFiniteBasePrime v))) (RH (baseAction φ L) 1 ⊤) := hLfinite 1
+  letI : Module.Finite (IsLocalRing.ResidueField ((Spec (CommRingCat.of (𝓞 K))).presheaf.stalk
+      (originalFiniteBasePrime v))) (RH (baseAction φ Q) 0 ⊤) := hQfinite 0
+  letI : Module.Finite (IsLocalRing.ResidueField ((Spec (CommRingCat.of (𝓞 K))).presheaf.stalk
+      (originalFiniteBasePrime v))) (RH (baseAction φ Q) 1 ⊤) := hQfinite 1
   have h2 : Subsingleton (HR φ B 2) :=
     originalVerticalComponent_residueFieldHR_Hq_subsingleton
       C x v hx B hB 2 (by omega)
