@@ -94,7 +94,7 @@ theorem actualRROrderedDownNorm_up
         rfl
       apply eq_of_heq
       refine HEq.trans (h1 _ List.drop_length _) ?_
-      exact hmpN _ _ _ _
+      exact hmpN _ _ (by simp only [List.drop_length, iteratedKernel]) _
     · let p := ss[i.val]
       let M := iteratedKernel (complexFibreMap C σ) N (ss.drop (i.val + 1))
       let hM := iteratedKernel_locallyRankOne (complexFibreMap C σ) N hN
@@ -115,7 +115,10 @@ theorem actualRROrderedDownNorm_up
               (κ i)) := by
         intro L hL h
         subst hL
-        rfl
+        rw [cancelNormEq% actualRROrderedDownNorm,
+          FiniteSignedOrderedDownNorm.actualRROrderedDownNorm.eq_2]
+        trace_state
+        exact HEq.rfl
       simp only [up, primeHorizontalOrderedUpNorm, cancelOrderedEq% primeHorizontalListUpNorm,
         Fin.induction_succ, cancelOrderedEq% primeHorizontalListFinSuccessor,
         cancelOrderedEq% primeHorizontalListNormSuccessor,
