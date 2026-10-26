@@ -60,11 +60,7 @@ theorem originalVerticalComponent_anyLine_logEuler_absNorm
     Real.log (Nat.card H0) - Real.log (Nat.card H1) =
       ((Module.finrank k H0 : ℝ) - (Module.finrank k H1 : ℝ)) *
         Real.log (Ideal.absNorm v.asIdeal) := by
-  let k := (Spec (CommRingCat.of (𝓞 K))).residueField
-    (originalFiniteBasePrime v)
-  let p := originalVerticalComponentToResidueField C x v hx
-  let H0 := HR (baseHom p) L 0
-  let H1 := HR (baseHom p) L 1
+  intro k p H0 H1
   letI : Module.Finite k H0 :=
     originalVerticalComponent_anyLine_Hq_finiteResidue C x v hx L hL 0
   letI : Module.Finite k H1 :=
