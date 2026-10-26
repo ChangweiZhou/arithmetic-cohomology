@@ -1,6 +1,7 @@
 import FaltingsRiemannRochBaseChange
 import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 import Mathlib.RingTheory.Norm.Transitivity
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
 set_option maxHeartbeats 8000000
 set_option synthInstance.maxHeartbeats 400000
@@ -23,6 +24,12 @@ abbrev originalHRRank (q : ℕ) :=
 
 abbrev originalHRMixedSpace (q : ℕ) :=
   Fin (originalHRRank C L q) → mixedEmbedding.mixedSpace K
+
+/-- The Borel structure of the mixed coordinate space, fixed once. In the consolidated
+environment instance search inside later proofs reaches `Countable` of the real places
+through an unrelated category instance and then fails to unify. -/
+instance originalHRMixedSpace_borelSpace (q : ℕ) : BorelSpace (originalHRMixedSpace C L q) :=
+  Pi.borelSpace
 
 /-- Real coordinate map of an actual generic cohomology change of frame. -/
 def originalHRMixedCoordinateMap (q : ℕ)

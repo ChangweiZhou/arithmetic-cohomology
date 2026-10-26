@@ -54,7 +54,7 @@ theorem originalSupportedNormLineCanonicalLattice_eq :
     (originalSupportedNormLineBasisChangeScalar C E N hN) (div_ne_zero hQ hU)
   rw [originalSupportedCanonicalDetData_lattice, originalSupportedUnitDetData_lattice,
     ← hspan]
-  ac_rfl
+  ring
 
 #print axioms originalSupportedNormLineCanonicalLattice_eq
 end ArithCoh.Faltings.RiemannRochConstruction
