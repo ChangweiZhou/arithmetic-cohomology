@@ -117,8 +117,6 @@ theorem actualRROrderedDownNorm_up
         subst hL
         rw [cancelNormEq% actualRROrderedDownNorm,
           FiniteSignedOrderedDownNorm.actualRROrderedDownNorm.eq_2]
-        trace_state
-        exact HEq.rfl
       simp only [up, primeHorizontalOrderedUpNorm, cancelOrderedEq% primeHorizontalListUpNorm,
         Fin.induction_succ, cancelOrderedEq% primeHorizontalListFinSuccessor,
         cancelOrderedEq% primeHorizontalListNormSuccessor,
@@ -127,9 +125,21 @@ theorem actualRROrderedDownNorm_up
       apply eq_of_heq
       refine HEq.trans (h2 _ (List.drop_eq_getElem_cons i.isLt) _) ?_
       refine HEq.trans (heq_of_eq hd) ?_
-      exact hmpS _ _ _ _
+      exact hmpS _ _ ((cancelOrdered% primeHorizontalListSuffix_eq) C σ N ss i) _
   have hzero := hreverse 0
-  simpa only [Fin.val_zero, List.drop_zero, up, primeHorizontalOrderedUpNorm,
-    cancelOrdered% primeHorizontalListUpNorm, Fin.induction_zero,
-    cancelOrdered% primeHorizontalListInitialNorm, ηB] using hzero
+  have h0 : ∀ (L : List (ComplexRationalPoint C σ)) (hL : L = ss) (h : L.Nodup),
+      HEq ((cancelNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected N hN cN
+        ηB L h).val
+        ((cancelNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected N hN cN
+          ηB ss hss).val := by
+    intro L hL h
+    subst hL
+    exact HEq.rfl
+  simp only [up, primeHorizontalOrderedUpNorm, cancelOrderedEq% primeHorizontalListUpNorm,
+    Fin.induction_zero, cancelOrderedEq% primeHorizontalListInitialNorm] at hzero
+  apply eq_of_heq
+  refine HEq.trans (h0 (ss.drop 0) List.drop_zero (hss.drop (i := 0))).symm ?_
+  refine HEq.trans (heq_of_eq hzero) ?_
+  exact hmpS _ _ (congrArg (iteratedKernel (complexFibreMap C σ) N)
+    (List.drop_zero (l := ss)).symm) _
 end ArithCoh.Faltings.RiemannRochConstruction
