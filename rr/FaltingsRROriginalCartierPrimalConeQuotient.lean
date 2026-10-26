@@ -6,6 +6,7 @@ import Mathlib.Algebra.Homology.HomotopyCategory.ShortExact
 import RequestProject.SerreLambda.S3BSerreLocalMap
 import RequestProject.TwistGeneration.KernelSequences
 import RequestProject.ClosedImmersion.ExactPushforward
+import RequestProject.DRR.Divisor.NormLine
 
 /-! SOURCE ONLY / UNCOMPILED. The primal counterpart of the fixed dual
 Cartier cone quotient. Every arrow is the actual common S3B augmentation,
@@ -30,14 +31,14 @@ local notation "F" => (Scheme.Modules.pushforward C.embedding).obj I
 local notation "G" => (Scheme.Modules.pushforward C.embedding).obj O
 local notation "f" => (Scheme.Modules.pushforward C.embedding).map (immersionIdealInclusion i)
 local instance : IsClosedImmersion C.embedding := C.closed
-local instance : F.IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
-local instance : G.IsFinitePresentation :=
+local instance : (F).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+local instance : (G).IsFinitePresentation :=
   s3bArithmeticSource_isFinitePresentation C O (locallyRankOne_unit C.X)
 
 /-- The original ideal row, with its actual structure-ring quotient. The
 canonical pullback-unit iso is only used later to compare the supported
 scalar receiver; it does not change this row's inclusion. -/
-def originalCartierPrimalAmbientRow : ShortComplex PN.Modules :=
+def originalCartierPrimalAmbientRow : ShortComplex (PN).Modules :=
   (ShortComplex.kernelSequence (structureSheafMap i)).map
     (Scheme.Modules.pushforward C.embedding)
 
