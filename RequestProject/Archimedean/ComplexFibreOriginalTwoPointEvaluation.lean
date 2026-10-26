@@ -62,7 +62,7 @@ theorem complexFibreOriginalPrincipalCoordinate_evaluation
       C σ hSmooth p W i a hW r).target) :
     complexFibrePrincipalChartEvaluationAlgHom
       C σ hSmooth p W i a hW r z
-      (complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i a hW r) =
+      (complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i) =
         z + sectionEvaluation (complexFibreMap C σ)
           (complexFibreChosenChart C σ hSmooth p).center
           (complexFibreChosenChart C σ hSmooth p).coordinate := by
@@ -89,9 +89,9 @@ theorem complexFibreOriginalPrincipalCoordinate_separates
     (hw : w ∈ (complexFibrePrincipalChart C σ hSmooth p W i a hW r).target)
     (hzw : z ≠ w) :
     complexFibrePrincipalChartEvaluationAlgHom C σ hSmooth p W i a hW r
-      w (complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i a hW r) ≠
+      w (complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i) ≠
     complexFibrePrincipalChartEvaluationAlgHom C σ hSmooth p W i a hW r
-      z (complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i a hW r) := by
+      z (complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i) := by
   rw [complexFibreOriginalPrincipalCoordinate_evaluation
       C σ hSmooth p W i a hW r w hw,
     complexFibreOriginalPrincipalCoordinate_evaluation
@@ -132,7 +132,7 @@ theorem complexFibrePrincipalOriginalTwoPointEvaluation_surjective
       (complexFibrePrincipalOriginalTwoPointEvaluation
         C σ hSmooth p W i a hW r z w) := by
   let E := complexFibrePrincipalChartEvaluationAlgHom C σ hSmooth p W i a hW r
-  let x := complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i a hW r
+  let x := complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i
   let d : ℂ := E w x - E z x
   have hdiff : d ≠ 0 := sub_ne_zero.mpr
     (complexFibreOriginalPrincipalCoordinate_separates
@@ -142,6 +142,7 @@ theorem complexFibrePrincipalOriginalTwoPointEvaluation_surjective
     exact sub_self _
   have hright : E w (x - algebraMap ℂ (ComplexFibreOpenSectionRing C σ W) (E z x)) = d := by
     rw [map_sub, (E w).commutes]
+    rfl
   rintro ⟨b, c⟩
   let t : ComplexFibreOpenSectionRing C σ W :=
     algebraMap ℂ (ComplexFibreOpenSectionRing C σ W) b +

@@ -77,7 +77,7 @@ No analytic coordinate normalization is supplied as a hypothesis. -/
 theorem complexFibreOriginalPrincipalCoordinate_derivative :
     complexFibrePrincipalChartDerivativeLinear
       C σ hSmooth p W i a hW r z hz
-      (complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i a hW r) =
+      (complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i) =
         (1 : ℂ) := by
   have h := complexFibrePrincipalChartKaehlerEvaluation_coordinate
     C σ hSmooth p W i a hW r z hz
@@ -115,10 +115,10 @@ supply a determinant-one frame in the length-two geometric quotient. -/
 theorem complexFibreOriginalLengthTwoEvaluation_coordinate :
     complexFibreOriginalLengthTwoEvaluation
       C σ hSmooth p W i a hW r z w hz
-      (complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i a hW r) =
+      (complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i) =
     (complexFibrePrincipalChartEvaluationAlgHom
       C σ hSmooth p W i a hW r z
-      (complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i a hW r), 1) := by
+      (complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i), 1) := by
   rw [complexFibreOriginalLengthTwoEvaluation_apply,
     complexFibreOriginalPrincipalCoordinate_dslope
       C σ hSmooth p W i a hW r z w hz hw]
@@ -133,7 +133,7 @@ theorem complexFibreOriginalLengthTwoEvaluation_surjective_coordinate :
         C σ hSmooth p W i a hW r z w hz) := by
   let T := complexFibreOriginalLengthTwoEvaluation
     C σ hSmooth p W i a hW r z w hz
-  let x := complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i a hW r
+  let x := complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i
   let q := complexFibrePrincipalChartEvaluationAlgHom
     C σ hSmooth p W i a hW r z x
   have h1 : T (1 : ComplexFibreOpenSectionRing C σ W) = (1,0) :=
@@ -157,7 +157,7 @@ two ordinary evaluations would be linearly dependent. -/
 theorem complexFibreOriginalLengthTwoEvaluation_basis_determinant :
     let T := complexFibreOriginalLengthTwoEvaluation
       C σ hSmooth p W i a hW r z w hz
-    let x := complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i a hW r
+    let x := complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i
     (T (1 : ComplexFibreOpenSectionRing C σ W)).1 * (T x).2 -
       (T x).1 * (T (1 : ComplexFibreOpenSectionRing C σ W)).2 = 1 := by
   rw [complexFibreOriginalLengthTwoEvaluation_one

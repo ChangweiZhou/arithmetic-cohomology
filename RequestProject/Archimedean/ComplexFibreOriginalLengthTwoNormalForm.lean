@@ -60,7 +60,7 @@ def complexFibreOriginalLengthTwoCenteredCoordinate :
     ComplexFibreOpenSectionRing C σ W :=
   let E := complexFibrePrincipalChartEvaluationAlgHom
     C σ hSmooth p W i a hW r z
-  complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i a hW r -
+  complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i -
     (E (complexFibreOriginalPrincipalCoordinate
        C σ hSmooth p W i a hW r)) • (1 : ComplexFibreOpenSectionRing C σ W)
 
