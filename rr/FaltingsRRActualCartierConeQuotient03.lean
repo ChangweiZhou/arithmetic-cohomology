@@ -42,7 +42,7 @@ local instance : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresen
   s3bArithmeticSource_isFinitePresentation C O hO
 
 /-- The actual normalized dual Cartier row, in the original ambient space. -/
-def originalCartierDualAmbientRow : ShortComplex PN.Modules :=
+def originalCartierDualAmbientRow : ShortComplex (PN).Modules :=
   (canonicalDualInsertionRow C i hI hO).map (Scheme.Modules.pushforward C.embedding)
 
 theorem originalCartierDualAmbientRow_shortExact :
@@ -52,14 +52,14 @@ theorem originalCartierDualAmbientRow_shortExact :
 
 /-- The original row in its actual codimension, not an arbitrary shifted
 dual and not a point specialization of the curve generator theorem. -/
-def originalCartierDualSingleRow : ShortComplex (CochainComplex PN.Modules ℤ) :=
+def originalCartierDualSingleRow : ShortComplex (CochainComplex (PN).Modules ℤ) :=
   (originalCartierDualAmbientRow C i hI hO).map
-    (HomologicalComplex.single PN.Modules (ComplexShape.up ℤ) c)
+    (HomologicalComplex.single (PN).Modules (ComplexShape.up ℤ) c)
 
 theorem originalCartierDualSingleRow_shortExact :
     (originalCartierDualSingleRow C i hI hO).ShortExact :=
   (originalCartierDualAmbientRow_shortExact C i hI hO).map_of_exact
-    (HomologicalComplex.single PN.Modules (ComplexShape.up ℤ) c)
+    (HomologicalComplex.single (PN).Modules (ComplexShape.up ℤ) c)
 
 /-- This is the same truncation arrow as in the accepted original common
 roof. Both endpoints still retain their actual sheaf complexes. -/
@@ -167,7 +167,7 @@ def originalCartierDualSheafConeQuotientTotal :
 its ORIGINAL derived short-exact-row connecting map. This is the degree-one
 attachment, not an appeal to degree-zero Ext source naturality. -/
 @[reassoc] theorem originalCartierDualSheafConeQuotient_derived_boundary
-    [CategoryTheory.HasDerivedCategory PN.Modules] :
+    [CategoryTheory.HasDerivedCategory (PN).Modules] :
     DerivedCategory.Q.map (originalCartierDualSheafConeQuotient C i hI hO) ≫
       DerivedCategory.triangleOfSESδ
         (originalCartierDualSingleRow_shortExact C i hI hO) =
