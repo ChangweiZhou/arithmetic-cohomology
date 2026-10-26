@@ -30,6 +30,7 @@ intersection pairing remain open.
 
 @[expose] public noncomputable section
 open scoped Finset nonZeroDivisors
+open NumberField
 
 namespace ArithCoh.Faltings.Calculus
 
@@ -66,7 +67,7 @@ theorem infinitePlaceLogNorm_sum (x : K) (hx : x ≠ 0) :
   have hv : ∀ v : NumberField.InfinitePlace K, v x ≠ 0 :=
     fun v => (NumberField.InfinitePlace.pos_iff.mpr hx).ne'
   have h := congrArg Real.log (NumberField.InfinitePlace.prod_eq_abs_norm x)
-  simpa only [Real.log_prod (fun v _ => pow_ne_zero _ (hv v)), Real.log_pow] using h
+  simpa only [Real.log_prod (fun v _ => pow_ne_zero _ (hv v)), Real.log_pow, Rat.cast_abs] using h
 
 /-- Actual principal degree vanishing for the base of the arithmetic
 surface, from independent norm and place formulas. -/
