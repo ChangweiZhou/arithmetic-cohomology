@@ -1,6 +1,6 @@
 import FaltingsRRVerticalNativeDegreeTensor
 
-/-! SOURCE ONLY / UNCOMPILED. The fixed independent native degree is evaluated
+/-! The fixed independent native degree is evaluated
 on the actual finite zero scheme of ANY original nonzero section. The section
 zero scheme, local frames and cancellation are constructed by the existing
 native producer. This is not a degree definition by Euler characteristic. -/
@@ -25,7 +25,7 @@ local notation "hx" => (nativeSectionDegree% actualRRVerticalPlace_image) C p hp
 /-- The zero scheme is the SAME finiteFrameSectionZeroScheme produced by the
 original nonzero-section theorem, and its degree is coordinate dimension. -/
 theorem actualRRNativeLineDegree_sectionZero
-    (L : V.Modules) (hL : LocallyRankOne L) (s : Γ(L, ⊤)) (hs : s ≠ 0) :
+    (L : (V).Modules) (hL : LocallyRankOne L) (s : Γ(L, ⊤)) (hs : s ≠ 0) :
     let hz := originalVerticalComponent_section_exists_finiteRegularZeroScheme C p v hx L hL s hs
     let U := Classical.choose hz
     let A := Classical.choose (Classical.choose_spec hz)
@@ -47,11 +47,11 @@ theorem actualRRNativeLineDegree_sectionZero
   letI : IsFinite (a ≫ f) := (Classical.choose_spec (Classical.choose_spec hz)).1
   letI : IsAffine Z := isAffine_of_isAffineHom (a ≫ f)
   letI : IsIntegral V := originalVerticalComponent_isIntegral C p v hx
-  letI : V.IsSeparated := originalVerticalComponent_isSeparated C p v hx
+  letI : (V).IsSeparated := originalVerticalComponent_isSeparated C p v hx
   have hI := nativeZeroIdeal_locallyRankOne L U A s hL hs
   let e := (nativeSectionDegree% actualRRNativePositiveSectionKernelIso) C p hp L hL U A s hs
   have he := (nativeSectionDegree% actualRRNativeEuler_iso) C p hp (twistDown a L)
-    (SheafOfModules.unit V.ringCatSheaf) (locallyRankOne_twistDown a L hI hL)
+    (SheafOfModules.unit (V).ringCatSheaf) (locallyRankOne_twistDown a L hI hL)
     (originalUnit_locallyRankOne V) e
   have hzEuler := originalVerticalComponent_cartierAffineInsertion_euler_eq_degree
     C p v hx Z a hI L hL

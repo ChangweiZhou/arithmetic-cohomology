@@ -19,6 +19,8 @@ are separate obligations.
 
 noncomputable section
 set_option autoImplicit false
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
 open AlgebraicGeometry CategoryTheory NumberField Set Filter TopologicalSpace
 open AlgebraicGeometry.Scheme.Modules
 open ArithCoh.Curves ArithCoh.RelativeCanonical
@@ -33,11 +35,17 @@ variable {K : Type} [Field K] [NumberField K]
     (SheafOfModules.unit C.X.ringCatSheaf))
   (A : ComplexFibreSmoothAreaDensity C σ hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
 
 local instance originalGreenDualPointTopology :
     TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
+
+local instance originalGreenDualSectionAlgebra (W : (complexFibre C σ).Opens) :
+    Algebra ℂ (ComplexFibreOpenSectionRing C σ W) :=
+  affineSectionAlgebra (complexFibreMap C σ) W
+
+variable (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
+
 
 /-- The old pole-fibre Hermitian construction, now with its regular part
 actually obtained from the global mean-zero Green potential. -/
@@ -142,8 +150,8 @@ theorem complexFibreOriginalGreenDualPointCore_canonicalSection_norm
     (complexFibreOriginalGreenPointCoefficient C σ hSmooth P A hConnected p z) hH
   have he := complexFibrePrincipalCartierPoint_evaluation C σ hSmooth p W i
     d.a rfl d.r z d.equation
-  simpa only [complexFibreOriginalGreenDualPointCore,
-    complexFibreOriginalGreenCanonicalSectionScalarNorm, he] using hn
+  rw [he] at hn
+  exact hn
 
 /-- A genuine neighborhood of the original pole has positive smooth Green
 weights, and the actual canonical-section scalar norm is the restriction of

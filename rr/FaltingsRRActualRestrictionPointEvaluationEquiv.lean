@@ -8,6 +8,7 @@ now applied to the actual arbitrary coefficient N instead of the Serre target.
 No new split, fibre coordinate, metric, or comparison map is chosen. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Opposite
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh ArithCoh.Geom
 open ArithCoh.DRR.Divisor ArithCoh.Archimedean ArithCoh.SerreLambda
