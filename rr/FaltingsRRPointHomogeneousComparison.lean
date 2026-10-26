@@ -72,24 +72,32 @@ private theorem coeffProjection_mul {N : ℕ} (d r : ℤ) (p q : S N)
     coeffProjection d (p*q) = coeffProjection (d-r) p * q := by
   ext m
   rw [coeff_coeffProjection, MvPolynomial.coeff_mul, MvPolynomial.coeff_mul]
-  rw [← Finset.sum_ite_irrel]
-  apply Finset.sum_congr rfl
-  intro uv huv
-  have huv' : uv.1 + uv.2 = m := Finset.mem_antidiagonal.mp huv
-  have hdeg : monomialDegree uv.1 + monomialDegree uv.2 = monomialDegree m := by
-    rw [← monomialDegree_add, huv']
-  have hq' := congrArg (MvPolynomial.coeff uv.2) hq
-  rw [coeff_coeffProjection] at hq'
-  by_cases hz : MvPolynomial.coeff uv.2 q = 0
-  · simp [hz]
-  · have hr : monomialDegree uv.2 = r := by
-      by_contra hn
-      rw [if_neg hn] at hq'
-      exact hz hq'.symm
-    rw [coeff_coeffProjection]
-    by_cases hm : monomialDegree m = d
-    · rw [if_pos hm, if_pos (by omega)]
-    · rw [if_neg hm, if_neg (by omega), zero_mul]
+  have key : ∀ uv ∈ Finset.antidiagonal m, MvPolynomial.coeff uv.2 q ≠ 0 →
+      monomialDegree uv.2 = r ∧ monomialDegree uv.1 + monomialDegree uv.2 = monomialDegree m := by
+    intro uv huv hz
+    have huv' : uv.1 + uv.2 = m := Finset.mem_antidiagonal.mp huv
+    have hq' := congrArg (MvPolynomial.coeff uv.2) hq
+    rw [coeff_coeffProjection] at hq'
+    refine ⟨?_, by rw [← monomialDegree_add, huv']⟩
+    by_contra hn
+    rw [if_neg hn] at hq'
+    exact hz hq'.symm
+  by_cases hm : monomialDegree m = d
+  · rw [if_pos hm]
+    apply Finset.sum_congr rfl
+    intro uv huv
+    by_cases hz : MvPolynomial.coeff uv.2 q = 0
+    · simp [hz]
+    · obtain ⟨hr, hdeg⟩ := key uv huv hz
+      rw [coeff_coeffProjection, if_pos (by omega)]
+  · rw [if_neg hm]
+    symm
+    apply Finset.sum_eq_zero
+    intro uv huv
+    by_cases hz : MvPolynomial.coeff uv.2 q = 0
+    · simp [hz]
+    · obtain ⟨hr, hdeg⟩ := key uv huv hz
+      rw [coeff_coeffProjection, if_neg (by omega), zero_mul]
 
 /-- Coefficientwise projection on the existing recursive equation terms. -/
 private def termProjection (N : ℕ) (d : ℤ) :
@@ -105,7 +113,9 @@ private theorem termProjection_zero (N : ℕ) (d : ℤ) : ∀ n q,
   intro n
   induction n with
   | zero => intro q; cases q <;> simp [termProjection, coeffProjection_zero]
-  | succ n ih => intro q; cases q <;> simp [termProjection, ih]
+  | succ n ih =>
+    intro q
+    cases q <;> simp [termProjection, ih, Prod.fst_zero, Prod.snd_zero, Prod.mk_zero_zero]
 
 private theorem termProjection_add (N : ℕ) (d : ℤ) : ∀ n q
     (x y : EquationTerm (S N) n q),
@@ -117,8 +127,12 @@ private theorem termProjection_add (N : ℕ) (d : ℤ) : ∀ n q
     intro q x y
     cases q
     · exact coeffProjection_add d x y
-    · exact Subsingleton.elim _ _
-  | succ n ih => intro q; cases q <;> intros <;> simp [termProjection, ih]
+    · exact @Subsingleton.elim _ (equationTerm_subsingleton (S N) 0 _ (Nat.succ_pos _)) _ _
+  | succ n ih =>
+    intro q
+    cases q with
+    | zero => intro x y; exact ih 0 x y
+    | succ q => intro x y; exact Prod.ext (ih (q+1) x.1 y.1) (ih q x.2 y.2)
 
 private theorem termProjection_neg (N : ℕ) (d : ℤ) : ∀ n q
     (x : EquationTerm (S N) n q),
@@ -129,8 +143,12 @@ private theorem termProjection_neg (N : ℕ) (d : ℤ) : ∀ n q
     intro q x
     cases q
     · exact coeffProjection_neg d x
-    · exact Subsingleton.elim _ _
-  | succ n ih => intro q; cases q <;> intros <;> simp [termProjection, ih]
+    · exact @Subsingleton.elim _ (equationTerm_subsingleton (S N) 0 _ (Nat.succ_pos _)) _ _
+  | succ n ih =>
+    intro q
+    cases q with
+    | zero => intro x; exact ih 0 x
+    | succ q => intro x; exact Prod.ext (ih (q+1) x.1) (ih q x.2)
 
 private theorem termProjection_smul (N : ℕ) (d r : ℤ) (b : S N)
     (hb : coeffProjection r b = b) : ∀ n q (x : EquationTerm (S N) n q),
@@ -142,8 +160,12 @@ private theorem termProjection_smul (N : ℕ) (d r : ℤ) (b : S N)
     cases q
     · simpa only [termProjection, smul_eq_mul, mul_comm] using
         coeffProjection_mul d r x b hb
-    · exact Subsingleton.elim _ _
-  | succ n ih => intro q; cases q <;> intros <;> simp [termProjection, ih]
+    · exact @Subsingleton.elim _ (equationTerm_subsingleton (S N) 0 _ (Nat.succ_pos _)) _ _
+  | succ n ih =>
+    intro q
+    cases q with
+    | zero => intro x; exact ih 0 x
+    | succ q => intro x; exact Prod.ext (ih (q+1) x.1) (ih q x.2)
 
 private theorem termProjection_idem (N : ℕ) (d : ℤ) : ∀ n q
     (x : EquationTerm (S N) n q),
@@ -155,8 +177,12 @@ private theorem termProjection_idem (N : ℕ) (d : ℤ) : ∀ n q
     intro q x
     cases q
     · exact coeffProjection_idem d x
-    · exact Subsingleton.elim _ _
-  | succ n ih => intro q; cases q <;> intros <;> simp [termProjection, ih]
+    · exact @Subsingleton.elim _ (equationTerm_subsingleton (S N) 0 _ (Nat.succ_pos _)) _ _
+  | succ n ih =>
+    intro q
+    cases q with
+    | zero => intro x; exact ih 0 x
+    | succ q => intro x; exact Prod.ext (ih (q+1) x.1) (ih q x.2)
 
 /-- The exact homogeneous-degree identity for the ORIGINAL differential. -/
 private theorem termProjection_differential (N : ℕ) (d : ℤ) :
@@ -232,12 +258,14 @@ private def pointEquations (N : ℕ) (i : Fin (N+1)) (a : Fin N → ℂ)
 private theorem coeffProjection_C (N : ℕ) (c : ℂ) :
     coeffProjection 0 (C c : S N) = C c := by
   change Finsupp.filter _ (Finsupp.single 0 c) = Finsupp.single 0 c
-  exact Finsupp.filter_single_of_pos (by simp [monomialDegree])
+  exact Finsupp.filter_single_of_pos (p := fun m => monomialDegree m = 0)
+    (by simp [monomialDegree])
 
 private theorem coeffProjection_X (N : ℕ) (i : Fin (N+1)) :
     coeffProjection 1 (X i : S N) = X i := by
   change Finsupp.filter _ (Finsupp.single (Finsupp.single i 1) 1) = _
-  exact Finsupp.filter_single_of_pos (by simp [monomialDegree])
+  exact Finsupp.filter_single_of_pos (p := fun m => monomialDegree m = 1)
+    (by simp [monomialDegree, Finsupp.single_apply])
 
 private theorem coeffProjection_X_pow (N : ℕ) (i : Fin (N+1)) (d : ℕ) :
     coeffProjection (d : ℤ) ((X i : S N)^d) = (X i)^d := by
@@ -311,11 +339,30 @@ private def pointCoordinates (N : ℕ) : ∀ n q,
 
 private def pointBasis (N : ℕ) : ∀ n q,
     PointIndex n q → EquationTerm (S N) n q
-  | 0, 0, _ => 1
+  | 0, 0, _ => (1 : S N)
   | 0, _+1, i => PEmpty.elim i
   | n+1, 0, i => pointBasis N n 0 i
   | n+1, q+1, Sum.inl i => (pointBasis N n (q+1) i, 0)
   | n+1, q+1, Sum.inr i => (0, pointBasis N n q i)
+
+private theorem eqTerm_add_mk {N n q : ℕ} (a b : EquationTerm (S N) n (q+1))
+    (c d : EquationTerm (S N) n q) :
+    ((a, c) : EquationTerm (S N) (n+1) (q+1)) + (b, d) = (a + b, c + d) := rfl
+
+private theorem eqTerm_smul_mk {N n q : ℕ} (r : S N) (a : EquationTerm (S N) n (q+1))
+    (c : EquationTerm (S N) n q) :
+    r • ((a, c) : EquationTerm (S N) (n+1) (q+1)) = (r • a, r • c) := rfl
+
+private theorem eqTerm_sum {N n q : ℕ} {ι : Type} (s : Finset ι)
+    (g : ι → EquationTerm (S N) (n+1) (q+1)) :
+    (∑ i ∈ s, g i) =
+      ((∑ i ∈ s, (g i).1, ∑ i ∈ s, (g i).2) : EquationTerm (S N) (n+1) (q+1)) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => rfl
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha, ih, Finset.sum_insert ha, Finset.sum_insert ha]
+    rfl
 
 private theorem pointCoordinates_reconstruct (N : ℕ) : ∀ n q
     (z : EquationTerm (S N) n q),
@@ -325,18 +372,28 @@ private theorem pointCoordinates_reconstruct (N : ℕ) : ∀ n q
   | zero =>
     intro q z
     cases q
-    · simp [pointCoordinates, pointBasis, smul_eq_mul]
-    · exact Subsingleton.elim _ _
+    · simp [pointCoordinates, pointBasis, smul_eq_mul, PointIndex]
+      rfl
+    · exact @Subsingleton.elim _ (equationTerm_subsingleton (S N) 0 _ (Nat.succ_pos _)) _ _
   | succ n ih =>
     intro q z
     cases q with
     | zero => exact ih 0 z
     | succ q =>
       rcases z with ⟨x,y⟩
-      rw [Fintype.sum_sum_type]
+      erw [Fintype.sum_sum_type]
+      rw [eqTerm_sum, eqTerm_sum, eqTerm_add_mk]
       apply Prod.ext
-      · simpa [pointCoordinates, pointBasis] using ih (q+1) x
-      · simpa [pointCoordinates, pointBasis] using ih q y
+      · calc _ = (∑ i, pointCoordinates N n (q+1) x i • pointBasis N n (q+1) i) +
+              ∑ i : PointIndex n q, (0 : EquationTerm (S N) n (q+1)) :=
+            congrArg₂ (· + ·) (Finset.sum_congr rfl fun i _ => rfl)
+              (Finset.sum_congr rfl fun i _ => smul_zero _)
+          _ = x := by rw [Finset.sum_const_zero, add_zero]; exact ih (q+1) x
+      · calc _ = (∑ i : PointIndex n (q+1), (0 : EquationTerm (S N) n q)) +
+              ∑ i, pointCoordinates N n q y i • pointBasis N n q i :=
+            congrArg₂ (· + ·) (Finset.sum_congr rfl fun i _ => smul_zero _)
+              (Finset.sum_congr rfl fun i _ => rfl)
+          _ = y := by rw [Finset.sum_const_zero, zero_add]; exact ih q y
 
 private theorem pointCoordinates_projection (N : ℕ) (d : ℤ) : ∀ n q
     (z : EquationTerm (S N) n q) (i : PointIndex n q),
@@ -401,6 +458,7 @@ private def pointNextCycle {n : ℕ}
     (T : PointLiftStage N f rank degree D n) (a : Fin (rank (n+2))) :
     EquationTerm (S N) N (n+1) := ∑ b, D (n+1) b a • T.current b
 
+include Dsq in
 private theorem pointNextCycle_closed {n : ℕ}
     (T : PointLiftStage N f rank degree D n) (a : Fin (rank (n+2))) :
     equationDifferential f n (pointNextCycle N f rank degree D T a) = 0 := by
@@ -418,6 +476,7 @@ private theorem pointNextCycle_closed {n : ℕ}
       rw [mul_comm]
     _ = 0 := by simp only [Dsq, zero_smul, Finset.sum_const_zero]
 
+include Ddeg in
 private theorem pointNextCycle_degree {n : ℕ}
     (T : PointLiftStage N f rank degree D n) (a : Fin (rank (n+2))) :
     termProjection N (((degree (n+2) : ℤ)-(n+2))+1) N (n+1)
@@ -455,6 +514,7 @@ variable
   (kappa0_augmentation : ∀ a : Fin (rank 1),
     equationAugmentation f (∑ b, D 0 b a • kappa0 b) = 0)
 
+include Ddeg kappa0_degree in
 private theorem pointFirstCycle_degree (a : Fin (rank 1)) :
     termProjection N (((degree 1 : ℤ)-1)+1) N 0
       (∑ b, D 0 b a • kappa0 b) = ∑ b, D 0 b a • kappa0 b := by
@@ -541,6 +601,7 @@ private theorem pointKappaMatrix_chain (n : ℕ) (b : PointIndex N n)
   have h := congrArg (fun z => pointCoordinates N N n z b)
     (pointKappaColumn_chain N f hf hfdeg rank degree D Dsq Ddeg kappa0
       kappa0_degree kappa0_augmentation n a)
+  dsimp only at h
   rw [pointDifferentialMatrix_apply] at h
   simp only [map_sum, map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h
   simpa only [pointKappaMatrix, mul_comm] using h.symm
