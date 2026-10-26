@@ -22,17 +22,17 @@ private theorem originalComplexDualTerm_dualMap_evaluation
     [AddCommGroup Q] [Module (𝓞 K) Q]
     [Module.Finite (𝓞 K) P] [Module.Projective (𝓞 K) P]
     [Module.Finite (𝓞 K) Q] [Module.Projective (𝓞 K) Q]
-    (g : P →ₗ[𝓞 K] Q)
-    (φ : ℂ ⊗[K] (K ⊗[𝓞 K] Module.Dual (𝓞 K) Q))
-    (x : ℂ ⊗[K] (K ⊗[𝓞 K] P)) :
+    (g : P →ₗ[𝓞 K] Q) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ∀ (φ : ℂ ⊗[K] (K ⊗[𝓞 K] Module.Dual (𝓞 K) Q)) (x : ℂ ⊗[K] (K ⊗[𝓞 K] P)),
     originalComplexDualTerm σ P ((g.dualMap.baseChange K).baseChange ℂ φ) x =
       originalComplexDualTerm σ Q φ ((g.baseChange K).baseChange ℂ x) := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  intro φ x
   induction φ using TensorProduct.induction_on with
   | zero => simp
   | add φ ψ hφ hψ =>
@@ -70,12 +70,11 @@ variable {P0 P1 Q0 Q1 : Type*}
 
 /-- Pullback of a full dual-H1 class evaluates on the actual forward H0
 map. The maps are the literal double scalar extensions of f and dualHom f. -/
-theorem originalComplexDualH1_dualHom_evaluation
-    (y : TwoTermH1 (complexDifferential (K := K) (DRR.dualD dQ)))
-    (x : TwoTermH0 (complexDifferential (K := K) dP)) :
+theorem originalComplexDualH1_dualHom_evaluation :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ∀ (y : TwoTermH1 (complexDifferential (K := K) (DRR.dualD dQ))) (x : TwoTermH0 (complexDifferential (K := K) dP)),
     originalComplexDualH1 σ dP
         ((originalComplexConeHom (K := K) (dualHom f)).H1map y) x =
       originalComplexDualH1 σ dQ y
@@ -83,6 +82,7 @@ theorem originalComplexDualH1_dualHom_evaluation
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  intro y x
   obtain ⟨φ, rfl⟩ := Submodule.Quotient.mk_surjective _ y
   rw [TwoTermHom.H1map_mk, originalComplexDualH1_evaluation,
     originalComplexDualH1_evaluation, TwoTermHom.H0map_coe]
@@ -93,12 +93,11 @@ theorem originalComplexDualH1_dualHom_evaluation
 
 /-- Pullback of a dual-H0 cocycle evaluates on the actual forward full-H1
 map, with no new sign beyond the already fixed negative-transpose differential. -/
-theorem originalComplexDualH0_dualHom_evaluation
-    (y : TwoTermH0 (complexDifferential (K := K) (DRR.dualD dQ)))
-    (x : TwoTermH1 (complexDifferential (K := K) dP)) :
+theorem originalComplexDualH0_dualHom_evaluation :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ∀ (y : TwoTermH0 (complexDifferential (K := K) (DRR.dualD dQ))) (x : TwoTermH1 (complexDifferential (K := K) dP)),
     originalComplexDualH0 σ dP
         ((originalComplexConeHom (K := K) (dualHom f)).H0map y) x =
       originalComplexDualH0 σ dQ y
@@ -106,6 +105,7 @@ theorem originalComplexDualH0_dualHom_evaluation
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  intro y x
   obtain ⟨v, rfl⟩ := Submodule.Quotient.mk_surjective _ x
   rw [TwoTermHom.H1map_mk, originalComplexDualH0_evaluation,
     originalComplexDualH0_evaluation, TwoTermHom.H0map_coe]
