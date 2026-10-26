@@ -20,7 +20,8 @@ private theorem originalLineFrame_projection {X : Scheme.{0}}
   simp only [Iso.trans_hom,Iso.symm_hom,Category.assoc]
   have h : (freeOneIso U.toScheme.ringCatSheaf).inv ≫
       freeSheafProjection U.toScheme.ringCatSheaf 1 0 = 𝟙 _ := by
-    simp [freeOneIso,freeSheafProjection,SheafOfModules.ιFree,biproductIso]
+    simp [freeOneIso,freeSheafProjection,biproductIso]
+    exact biproduct.ι_π_self _ _
   rw [h,Category.comp_id]
 
 /-- The old line coordinate is precisely the original pulled-back frame

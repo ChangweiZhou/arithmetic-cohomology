@@ -15,7 +15,7 @@ noncomputable section
 set_option autoImplicit false
 open Module ArithCoh.FiniteHermitian ArithCoh.DRR.InsertionMaps
 open ArithCoh.SerreLambda ArithCoh.Archimedean.ComplexPointInsertion
-open scoped Classical TensorProduct BigOperators
+open scoped Classical TensorProduct BigOperators Matrix
 namespace ArithCoh.Faltings.RiemannRochConstruction
 
 section PairingCoordinates
@@ -109,7 +109,9 @@ theorem originalDualRowAdaptedMatrix_blocks :
   · simp only [originalDualRowAdaptedMatrix, ExactRow.split_apply,
       map_zero, zero_add, add_zero, Matrix.fromBlocks_apply₁₁,
       Matrix.smul_apply, smul_eq_mul, originalPairingMatrix]
-    rw [hi, LinearMap.congr_fun t.2]
+    rw [hi]
+    have ht : F.q (t.1 (a' i)) = a' i := LinearMap.congr_fun t.2 (a' i)
+    rw [ht]
   · simp only [originalDualRowAdaptedMatrix, ExactRow.split_apply,
       map_zero, zero_add, add_zero, Matrix.fromBlocks_apply₁₂]
   · simp only [originalDualRowAdaptedMatrix, ExactRow.split_apply,
@@ -120,7 +122,9 @@ theorem originalDualRowAdaptedMatrix_blocks :
   · simp only [originalDualRowAdaptedMatrix, ExactRow.split_apply,
       map_zero, zero_add, add_zero, Matrix.fromBlocks_apply₂₂,
       Matrix.smul_apply, smul_eq_mul, originalPairingMatrix]
-    rw [hq, LinearMap.congr_fun s.2]
+    rw [hq]
+    have hs : E.q (s.1 (c j)) = c j := LinearMap.congr_fun s.2 (c j)
+    rw [hs]
 
 include hi hq in
 /-- Finite dual-row determinant cancellation.  It uses no positivity or
@@ -163,7 +167,8 @@ theorem originalDualRowPairing_determinants
       simp only [originalPairingMatrix, originalDualRowPrimalAdaptedBasis,
         originalDualRowReversedAdaptedBasis, Basis.map_apply, Basis.prod_apply,
         LinearEquiv.trans_apply, LinearEquiv.prodComm_apply,
-        originalDualRowAdaptedMatrix, LinearMap.inl_apply, LinearMap.inr_apply]
+        originalDualRowAdaptedMatrix, LinearMap.inl_apply, LinearMap.inr_apply,
+        Sum.elim_inl, Sum.elim_inr, Function.comp_apply, Prod.swap_prod_mk]
   have hc := originalPairingMatrix_change_norm PB b'
     (originalDualRowReversedAdaptedBasis F a' c' t) b
     (originalDualRowPrimalAdaptedBasis E a c s)
@@ -199,14 +204,14 @@ theorem originalImageRowScalar_eq_adapted :
   let ab := (orderedSumBasis a c).map (E.split s)
   have ht : rowExterior E (detVector a ⊗ₜ[ℂ] detVector c) =
       topDetVector (originalImageRowAdaptedBasis E a c s) := by
-    rw [rowExterior_topDetVector E a c s]
+    have hr := rowExterior_topDetVector E a c s
+    rw [topDetVector_finrank, topDetVector_finrank] at hr
+    rw [hr]
     exact (topDetVector_reindex_finCongr ab (basisLength_eq_finrank ab)).symm
   have hc : topDetVector (originalImageRowAdaptedBasis E a c s) =
       b.det (originalImageRowAdaptedBasis E a c s) • detVector b := by
-    unfold topDetVector
-    rw [detVector_change b (originalImageRowAdaptedBasis E a c s),
-      LinearEquiv.map_smul]
-    rfl
+    rw [topDetVector_finrank]
+    exact detVector_change b (originalImageRowAdaptedBasis E a c s)
   rw [imageRowDeterminantScalar, ht, hc, map_smul,
     detCoordinate_detVector, smul_eq_mul, mul_one]
 

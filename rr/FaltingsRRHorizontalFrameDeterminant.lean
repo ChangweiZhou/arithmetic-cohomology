@@ -23,8 +23,11 @@ theorem actualRRFrameDeterminant_precompose
   have hd : (LinearMap.toMatrix bV bW e.toLinearMap).det =
       determinantScalar bV bW e := by
     rw [determinantScalar, Basis.det_apply]
+    congr 1
+    ext i j
+    rw [LinearMap.toMatrix_apply, Basis.toMatrix_apply]
     rfl
-  rw [LinearMap.toMatrix_comp, Matrix.det_mul, norm_mul, hd, mul_comm]
+  rw [LinearMap.toMatrix_comp bV bW bZ l e.toLinearMap, Matrix.det_mul, norm_mul, hd, mul_comm]
 
 /-- Product of pointwise scalar factors in the SAME finite support order. -/
 theorem actualRRFrameDeterminant_diagonal {n : ℕ}

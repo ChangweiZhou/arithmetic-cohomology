@@ -62,22 +62,20 @@ or vector is a pure tensor over the ring of integers. -/
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalComplexDualTerm, LinearEquiv.trans_apply,
     LinearEquiv.baseChange_tmul]
-  rw [TensorProduct.tmul_eq_smul_one_tmul w x, map_smul,
-    IsBaseChange.toDualBaseChange_tmul]
+  rw [TensorProduct.tmul_eq_smul_one_tmul w x, map_smul]
+  have h : ((TensorProduct.isBaseChange K (K ⊗[𝓞 K] P) ℂ).toDualBaseChange
+      (z ⊗ₜ[K] integralDualBaseChange (R := 𝓞 K) (K := K) P φ)) (1 ⊗ₜ[K] x) =
+      z * algebraMap K ℂ (integralDualBaseChange (R := 𝓞 K) (K := K) P φ x) :=
+    IsBaseChange.toDualBaseChange_tmul _ z _ x
+  rw [h]
   change w * (z * σ (integralDualBaseChange (R := 𝓞 K) (K := K) P φ x)) = _
   ring
 
 private theorem originalIntegralDualTerm_evaluation
     (a b : K) (φ : Module.Dual (𝓞 K) P) (x : P) :
-    letI : Algebra K ℂ := σ.toAlgebra
-    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     integralDualBaseChange (R := 𝓞 K) (K := K) P
       (a ⊗ₜ[𝓞 K] φ) (b ⊗ₜ[𝓞 K] x) =
       a * b * algebraMap (𝓞 K) K (φ x) := by
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [integralDualBaseChange_tmul, LinearMap.smul_apply,
     TensorProduct.tmul_eq_smul_one_tmul b x, map_smul,
     integralDualChart_apply]
@@ -99,9 +97,9 @@ There is no unspecified scalar factor in this comparison. -/
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalComplexDualTerm_outer_evaluation, originalIntegralDualTerm_evaluation]
 
+variable {P} in
 /-- The actual complex reference frame of the integral dual determinant
 data maps to the literal dual basis of the original complex frame. -/
-variable {P} in
 theorem originalComplexDualTerm_basis
     (p : IntegralDeterminantData (𝓞 K) K P) :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -112,7 +110,6 @@ theorem originalComplexDualTerm_basis
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  classical
   apply Module.Basis.eq_of_apply_eq
   intro i
   apply (complexTermBasis p).ext
@@ -139,8 +136,8 @@ variable {P0 P1 : Type*}
 /-- Evaluation of the actual twice extended negative transpose. The minus
 sign belongs to the original differential, not to a later determinant choice. -/
 theorem originalComplexDualTerm_dualD_evaluation
-    (φ : ℂ ⊗[K] (K ⊗[𝓞 K] Module.Dual (𝓞 K) P1))
-    (x : ℂ ⊗[K] (K ⊗[𝓞 K] P0)) :
+    (φ :letI : Algebra K ℂ := σ.toAlgebra;  ℂ ⊗[K] (K ⊗[𝓞 K] Module.Dual (𝓞 K) P1))
+    (x :letI : Algebra K ℂ := σ.toAlgebra;  ℂ ⊗[K] (K ⊗[𝓞 K] P0)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -247,8 +244,8 @@ def originalComplexDualH0 :
 
 /-- H0 readback on an arbitrary representative of the FULL H1 quotient. -/
 @[simp] theorem originalComplexDualH0_evaluation
-    (φ : TwoTermH0 (((DRR.dualD d).baseChange K).baseChange ℂ))
-    (x : ℂ ⊗[K] (K ⊗[𝓞 K] P1)) :
+    (φ :letI : Algebra K ℂ := σ.toAlgebra;  TwoTermH0 (((DRR.dualD d).baseChange K).baseChange ℂ))
+    (x :letI : Algebra K ℂ := σ.toAlgebra;  ℂ ⊗[K] (K ⊗[𝓞 K] P1)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -282,7 +279,7 @@ private theorem originalComplexDualH1Restriction_surjective :
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro ψ
   obtain ⟨φ, hφ⟩ :=
-    (Submodule.dualRestrict_surjective
+    (Subspace.dualRestrict_surjective
       (W := LinearMap.ker ((d.baseChange K).baseChange ℂ))) ψ
   refine ⟨(originalComplexDualTerm σ P0).symm φ, ?_⟩
   change (LinearMap.ker ((d.baseChange K).baseChange ℂ)).dualRestrict
@@ -344,8 +341,8 @@ def originalComplexDualH1 :
 
 /-- H1 readback on the literal dual quotient and an original H0 cocycle. -/
 @[simp] theorem originalComplexDualH1_evaluation
-    (φ : ℂ ⊗[K] (K ⊗[𝓞 K] Module.Dual (𝓞 K) P0))
-    (x : TwoTermH0 ((d.baseChange K).baseChange ℂ)) :
+    (φ :letI : Algebra K ℂ := σ.toAlgebra;  ℂ ⊗[K] (K ⊗[𝓞 K] Module.Dual (𝓞 K) P0))
+    (x :letI : Algebra K ℂ := σ.toAlgebra;  TwoTermH0 ((d.baseChange K).baseChange ℂ)) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)

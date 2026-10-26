@@ -51,10 +51,10 @@ theorem originalIdealAffineTildeIso_inclusion_counit
         (ModuleCat.ofHom (RingHom.ker (i.app U).hom).subtype) ≫
       (tilde.functor Γ(Y,U)).map
         (originalAffineSectionsLinearIso (SheafOfModules.unit Y.ringCatSheaf) U hU).inv ≫
-      (((SheafOfModules.unit Y.ringCatSheaf).restrict U.ι).restrict
+      ((((SheafOfModules.unit Y.ringCatSheaf : Y.Modules)).restrict U.ι).restrict
         hU.isoSpec.inv).fromTildeΓ := by
   let I := immersionIdealSheaf i
-  let O := SheafOfModules.unit Y.ringCatSheaf
+  let O : Y.Modules := SheafOfModules.unit Y.ringCatSheaf
   let F := (I.restrict U.ι).restrict hU.isoSpec.inv
   let G := (O.restrict U.ι).restrict hU.isoSpec.inv
   let r : F ⟶ G := (Scheme.Modules.restrictFunctor hU.isoSpec.inv).map
@@ -86,7 +86,7 @@ theorem originalIdealAffineTildeIso_inclusion_counit
   change (tilde.functor Γ(Y,U)).map e.inv ≫
       (tilde.functor Γ(Y,U)).map
         ((moduleSpecΓFunctor (R := Γ(Y,U))).map r) ≫ G.fromTildeΓ = _
-  rw [← Functor.map_comp_assoc, he, Functor.map_comp]
+  rw [← CategoryTheory.Functor.map_comp_assoc, he, CategoryTheory.Functor.map_comp]
   exact Category.assoc _ _ _
 
 end ArithCoh.Faltings.RiemannRochConstruction

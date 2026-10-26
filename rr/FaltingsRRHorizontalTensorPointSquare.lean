@@ -32,7 +32,8 @@ def actualRRAffineGammaLift
     (j : (moduleSpecΓFunctor (R := R)).obj F →ₗ[R]
       (moduleSpecΓFunctor (R := R)).obj G) : F ⟶ G :=
   (asIso F.fromTildeΓ).inv ≫
-    (tilde.functor R).map (ModuleCat.ofHom j) ≫ G.fromTildeΓ
+    (tilde.functor R).map (⟨j⟩ : (moduleSpecΓFunctor (R := R)).obj F ⟶
+      (moduleSpecΓFunctor (R := R)).obj G) ≫ G.fromTildeΓ
 
 /-- The lift has exactly the prescribed global-sections map, not a scalar
 multiple of it. This is the adjunction triangle and naturality of toOpen. -/
@@ -41,13 +42,14 @@ theorem actualRRAffineGammaLift_apply
       (moduleSpecΓFunctor (R := R)).obj G)
     (x : (moduleSpecΓFunctor (R := R)).obj F) :
     (actualRRAffineGammaLift F G j).app ⊤ x = j x := by
+  let jj : (moduleSpecΓFunctor (R := R)).obj F ⟶ (moduleSpecΓFunctor (R := R)).obj G := ⟨j⟩
   change G.fromTildeΓ.app ⊤
-    (((tilde.functor R).map (ModuleCat.ofHom j)).app ⊤
+    (((tilde.functor R).map jj).app ⊤
       ((asIso F.fromTildeΓ).inv.app ⊤ x)) = j x
   rw [specGammaCounit_inv_section F]
   have hj := congrArg (fun u => u x)
-    (tilde.toOpen_map_app (ModuleCat.ofHom j) ⊤)
-  change ((tilde.functor R).map (ModuleCat.ofHom j)).app ⊤
+    (tilde.toOpen_map_app jj ⊤)
+  change ((tilde.functor R).map jj).app ⊤
       (tilde.toOpen ((moduleSpecΓFunctor (R := R)).obj F) ⊤ x) =
     tilde.toOpen ((moduleSpecΓFunctor (R := R)).obj G) ⊤ (j x) at hj
   rw [hj]
@@ -112,7 +114,8 @@ end ActualSpecTensor
 
 section ScalarFunctional
 variable (F G U : (Spec (CommRingCat.of ℂ)).Modules)
-  [IsIso F.fromTildeΓ] [IsIso G.fromTildeΓ] [IsIso U.fromTildeΓ]
+  [IsIso (F.fromTildeΓ (R := CommRingCat.of ℂ))] [IsIso (G.fromTildeΓ (R := CommRingCat.of ℂ))]
+  [IsIso (U.fromTildeΓ (R := CommRingCat.of ℂ))]
   (eF : (moduleSpecΓFunctor (R := CommRingCat.of ℂ)).obj F ≃ₗ[ℂ] ℂ)
   (eG : (moduleSpecΓFunctor (R := CommRingCat.of ℂ)).obj G ≃ₗ[ℂ] ℂ)
   (eU : (moduleSpecΓFunctor (R := CommRingCat.of ℂ)).obj U ≃ₗ[ℂ] ℂ)

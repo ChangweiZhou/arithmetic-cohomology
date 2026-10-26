@@ -58,10 +58,13 @@ theorem originalProjectiveSignedWedge_transition_map
   let M := ModuleCat.of Γ(space R N,W) Γ((structureMap R N).kaehler,W)
   let e := exteriorPower.alternatingMapLinearEquiv
     ((originalTop% restrictExteriorAlternating) χ M V d N)
+  have hw : ∀ (k : Fin (N+1)) (hk : W ≤ standardOpen R N k),
+      e (exteriorPower.ιMulti Γ(space R N,W) N (projectiveCoordinateSheafBasis R N k hk)) =
+        exteriorPower.ιMulti S N (fun v => d (projectiveCoordinateSheafBasis R N k hk v)) :=
+    fun k hk => (originalTop% restrictExteriorAlternating_lift_wedge) χ M V d N _
   have h := congrArg e (originalProjectiveSignedWedge_transition R N i j hi hj)
-  simpa only [e,map_smul,
-    originalTop% restrictExteriorAlternating_lift_wedge,
-    ModuleCat.restrictScalars.smul_def,map_pow,map_neg,map_one,Function.comp_def]
-    using h
+  simp only [map_smul] at h
+  rw [hw j hj, hw i hi] at h
+  simpa only [ModuleCat.restrictScalars.smul_def, map_pow, map_neg, map_one] using h
 
 end ArithCoh.Projective

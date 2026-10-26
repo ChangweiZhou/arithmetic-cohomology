@@ -21,7 +21,9 @@ local notation "R" => 𝓞 K
 local notation "F" => (Scheme.Modules.pushforward C.embedding).obj L
 local notation "G" => (Scheme.Modules.pushforward C.embedding).obj L'
 local notation "u" => (Scheme.Modules.pushforward C.embedding).map f
-variable [F.IsFinitePresentation] [G.IsFinitePresentation]
+variable [((Scheme.Modules.pushforward C.embedding).obj L).IsFinitePresentation]
+  [((Scheme.Modules.pushforward C.embedding).obj L').IsFinitePresentation]
+local instance : IsClosedImmersion C.embedding := C.closed
 
 /-- The common right roof carries an arbitrary affine homology class to
 its prescribed original signed Ext section. No supplied square is used. -/

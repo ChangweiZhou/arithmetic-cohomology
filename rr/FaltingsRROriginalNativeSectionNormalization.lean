@@ -100,6 +100,7 @@ private theorem originalNativeSectionKernelIso_coordinates
   change chartSections (cocycleInv gA) i hW (eI.inv.app W t) *
     chartSections gA i hW (eL.inv.app W z) = _
   rw [SerreLambda.lineFrameIso_inv_coordinates]
+  rfl
 
 /-- Exact original-map identity. Unlike a cancellation of Picard classes, it
 fixes the section and hence the finite cokernel and its generic determinant. -/

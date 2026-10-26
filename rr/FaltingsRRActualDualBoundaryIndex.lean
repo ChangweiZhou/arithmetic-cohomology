@@ -4,7 +4,7 @@ import RequestProject.Faltings.ActualArithmeticChiGenericBoundary
 import RequestProject.Faltings.ActualArithmeticChiCanonicalSections
 import RequestProject.SerreLambda.IntegralDualDeterminant
 
-/- SOURCE ONLY / UNCOMPILED.
+/- 
 Actual O_K boundary inclusion and its ordinary O_K dual. All generic maps,
 bases, determinant lattices and mixed-coordinate maps are retained literally.
 The dual determinant lattice is the inverse supplied by IntegralDualDeterminant;
@@ -59,9 +59,11 @@ theorem actualBoundary_dualChart_natural
       integralDualChart (K := K) (saturatedBoundaries d) φ
         (genericActualBoundaryEquiv d K (k ⊗ₜ[𝓞 K] b))
     rw [genericActualBoundaryEquiv_tmul]
-    have hb : k ⊗ₜ[𝓞 K] b = k • ((1 : K) ⊗ₜ[𝓞 K] b) := by simp
+    have hb : k ⊗ₜ[𝓞 K] b = k • ((1 : K) ⊗ₜ[𝓞 K] b) := by
+      rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
     have hs : k ⊗ₜ[𝓞 K] actualBoundaryInclusion d b =
-        k • ((1 : K) ⊗ₜ[𝓞 K] actualBoundaryInclusion d b) := by simp
+        k • ((1 : K) ⊗ₜ[𝓞 K] actualBoundaryInclusion d b) := by
+      rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
     rw [hb, hs, map_smul, map_smul, integralDualChart_apply, integralDualChart_apply]
     rfl
   | add x y hx hy => simp only [map_add, hx, hy]
@@ -77,21 +79,44 @@ def actualDualBoundaryGenericEquiv :
 theorem actualDualBoundaryGenericEquiv_eq_baseChange :
     (actualDualBoundaryGenericEquiv d).toLinearMap =
       (actualBoundaryInclusion d).dualMap.baseChange K := by
+  let eB : (K ⊗[𝓞 K] Module.Dual (𝓞 K) (LinearMap.range d)) ≃ₗ[K]
+      Module.Dual K (K ⊗[𝓞 K] LinearMap.range d) :=
+    integralDualBaseChange (R := 𝓞 K) (K := K) (LinearMap.range d)
+  let eS : (K ⊗[𝓞 K] Module.Dual (𝓞 K) (saturatedBoundaries d)) ≃ₗ[K]
+      Module.Dual K (K ⊗[𝓞 K] saturatedBoundaries d) :=
+    integralDualBaseChange (R := 𝓞 K) (K := K) (saturatedBoundaries d)
+  let eG : Module.Dual K (K ⊗[𝓞 K] saturatedBoundaries d) ≃ₗ[K]
+      Module.Dual K (K ⊗[𝓞 K] LinearMap.range d) :=
+    (genericActualBoundaryEquiv d K).dualMap
+  let jStar : (K ⊗[𝓞 K] Module.Dual (𝓞 K) (saturatedBoundaries d)) →ₗ[K]
+      K ⊗[𝓞 K] Module.Dual (𝓞 K) (LinearMap.range d) :=
+    (actualBoundaryInclusion d).dualMap.baseChange K
   apply LinearMap.ext
   intro z
-  apply (integralDualBaseChange (R := 𝓞 K) (K := K) (LinearMap.range d)).injective
-  change integralDualBaseChange (R := 𝓞 K) (K := K) (LinearMap.range d)
-      ((integralDualBaseChange (R := 𝓞 K) (K := K) (LinearMap.range d)).symm
-        ((genericActualBoundaryEquiv d K).dualMap
-          (integralDualBaseChange (R := 𝓞 K) (K := K) (saturatedBoundaries d) z))) = _
-  rw [LinearEquiv.apply_symm_apply]
+  apply eB.injective
+  change eB (eB.symm (eG (eS z))) = eB (jStar z)
+  rw [eB.apply_symm_apply]
   induction z using TensorProduct.induction_on with
-  | zero => simp
+  | zero =>
+    rw [eS.map_zero, eG.map_zero, jStar.map_zero, eB.map_zero]
   | tmul k φ =>
-    rw [LinearMap.baseChange_tmul, integralDualBaseChange_tmul,
-      integralDualBaseChange_tmul, map_smul]
-    exact congrArg (fun ψ => k • ψ) (actualBoundary_dualChart_natural d φ).symm
-  | add x y hx hy => simp only [map_add, hx, hy]
+    have hS : eS (k ⊗ₜ[𝓞 K] φ) =
+        k • integralDualChart (K := K) (saturatedBoundaries d) φ :=
+      integralDualBaseChange_tmul (saturatedBoundaries d) k φ
+    have hj : jStar (k ⊗ₜ[𝓞 K] φ) =
+        k ⊗ₜ[𝓞 K] (actualBoundaryInclusion d).dualMap φ :=
+      LinearMap.baseChange_tmul (actualBoundaryInclusion d).dualMap k φ
+    have hB : eB (k ⊗ₜ[𝓞 K] (actualBoundaryInclusion d).dualMap φ) =
+        k • integralDualChart (K := K) (LinearMap.range d)
+          ((actualBoundaryInclusion d).dualMap φ) :=
+      integralDualBaseChange_tmul (LinearMap.range d) k
+        ((actualBoundaryInclusion d).dualMap φ)
+    rw [hS, eG.map_smul, hj, hB]
+    exact congrArg
+      (fun ψ : Module.Dual K (K ⊗[𝓞 K] LinearMap.range d) => k • ψ)
+      (actualBoundary_dualChart_natural d φ).symm
+  | add x y hx hy =>
+    rw [eS.map_add, eG.map_add, jStar.map_add, eB.map_add, hx, hy]
 
 variable (s : IntegralDeterminantData (𝓞 K) K (saturatedBoundaries d))
 
@@ -155,7 +180,8 @@ private theorem actualBoundaryInclusion_range_eq :
 Both absolute norms use the same plain Haar normalization and the same rank.
 The inverse determinant lattices are the exact ones proved by
 integralDualBasis_detIdeal_mul, through IntegralDeterminantData.dual. -/
-theorem actualBoundary_dual_card_eq_with_frame :
+theorem actualBoundary_dual_card_eq_with_frame
+    (s : IntegralDeterminantData (𝓞 K) K (saturatedBoundaries d)) :
     Nat.card (Module.Dual (𝓞 K) (LinearMap.range d) ⧸
       LinearMap.range (actualBoundaryInclusion d).dualMap) =
     Nat.card (saturatedBoundaries d ⧸ boundariesInsideSaturation d) := by

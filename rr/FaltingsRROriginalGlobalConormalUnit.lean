@@ -85,8 +85,8 @@ private theorem originalConormalIdealTilde_unit
       CategoryTheory.Functor.mapIso_hom]
     change (I.presheaf.map _ ≫ I.presheaf.map _ ≫ I.presheaf.map _ ≫
       I.presheaf.map _ ≫ I.presheaf.map _) s = s
-    simp only [← Functor.map_comp]
-    rw [show _ = 𝟙 (op U) from Subsingleton.elim _ _, Functor.map_id]
+    simp only [← CategoryTheory.Functor.map_comp]
+    rw [show _ = 𝟙 (op U) from Subsingleton.elim _ _, CategoryTheory.Functor.map_id]
     rfl
   have he : S.hom (R.hom.app ⊤ (e.inv.app ⊤ (tilde.toOpen J ⊤ x))) = s := by
     exact congrArg (fun f => f x) (originalIdealAffineTildeIso_unit i U hU)
