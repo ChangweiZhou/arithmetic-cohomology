@@ -1,0 +1,23 @@
+import FaltingsRRActualNumericalInfinity
+import FaltingsRRActualIntersection
+import FaltingsRRActualFiniteSignedNorm
+import FaltingsRRActualTerminalFold
+import FaltingsRRActualWholeInfinity
+import FaltingsRRActualCanonicalPresentationGlobal
+import FaltingsRROriginalPointInsertionNaturalityDirect
+import FaltingsRROriginalMiddlePointPasting
+
+/-! Axiom audit of the accepted Faltings RR owners in the single consolidated library. -/
+open ArithCoh.Faltings.RiemannRochConstruction
+#print axioms actualRRGreenLambdaNorm
+#print axioms actualRRGreenHaarChi
+#print axioms actualRRGreenHaarChi_infinite_increment
+#print axioms actualRRPrimeIntersectionKernel
+#print axioms actualRRIntersection
+#print axioms actualRRFiniteSignedNorm
+#print axioms actualRRFixedWordChi
+#print axioms actualRRGreenHaarChi_quadratic_defect_infinite
+#print axioms actualRRGreenHaarChi_infinite_quadratic_increment
+#print axioms actualRRCanonicalDivisorPresentation
+#print axioms originalCompatiblePointInsertion_naturality_direct
+#print axioms originalMiddlePointPasting

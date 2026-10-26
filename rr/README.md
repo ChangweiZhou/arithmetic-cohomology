@@ -27,3 +27,20 @@ Source-only consolidation, 2026-10-26. **Not compiled yet**: no build or axiom a
   `PositiveTwist` (added `..._cancelNative`).
 - The rest of the `FaltingsRR` closure is being built; hp, the horizontal and vertical
   RR heads, I04 and the final assembly remain open.
+
+## Status 2026-10-26, later: whole consolidated library builds
+
+- `lake build FaltingsRR` succeeds (9600 jobs) in one library: every accepted RR owner and
+  its full dependency closure, jointly, with ordinary Lake export (no retained-writer
+  workaround). The hn naturality module needs its receipt's instance budget
+  (`synthInstance.maxHeartbeats 20000`) and its namespace excluded from Lean's
+  library-suggestion symbol-frequency export.
+- `rr/FaltingsRRConsolidatedAxiomAudit.lean`: actualRRGreenLambdaNorm,
+  actualRRGreenHaarChi, actualRRGreenHaarChi_infinite_increment,
+  actualRRPrimeIntersectionKernel, actualRRIntersection, actualRRFiniteSignedNorm,
+  actualRRFixedWordChi, actualRRGreenHaarChi_quadratic_defect_infinite,
+  actualRRGreenHaarChi_infinite_quadratic_increment, actualRRCanonicalDivisorPresentation,
+  originalCompatiblePointInsertion_naturality_direct (hn), originalMiddlePointPasting:
+  each depends only on propext, Classical.choice, Quot.sound.
+- Not proved: hp, horizontal and vertical quadratic heads, I04 readback, final
+  `actualFaltingsRiemannRoch`. Faltings RR itself is NOT formalized yet.
