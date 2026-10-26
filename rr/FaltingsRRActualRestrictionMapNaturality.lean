@@ -30,15 +30,8 @@ namespace ArithCoh.Faltings.RiemannRochConstruction
 theorem actualRRH0Map_sections
     {R : Type} [CommRing R] {X : Scheme} (φ : R →+* Γ(X, ⊤))
     {F G : X.Modules} (a : F ⟶ G) (x : HR φ F 0) :
-    letI : Algebra K ℂ := σ.toAlgebra
-    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     H0AddEquiv (modAb G) ⊤ (cohomologyLinearMap φ a 0 x) =
       a.app ⊤ (H0AddEquiv (modAb F) ⊤ x) :=
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
- 
   H0AddEquiv_comp_mk₀ ⊤ x ((moduleSheafToAb X).map a)
 
 section OriginalRestriction
@@ -65,7 +58,6 @@ def actualRRRestrictionComplexSheafMap (a : R[N] ⟶ R[M]) :
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
- 
   (arithmeticComplexSupportCoefficientIso C σ E N).inv ≫
     (Scheme.Modules.pullback p).map a ≫
       (arithmeticComplexSupportCoefficientIso C σ E M).hom
@@ -100,7 +92,6 @@ def actualRRRestrictionComplexH0Map (a : R[N] ⟶ R[M]) :
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
- 
   cohomologyLinearMap φσ ((Scheme.Modules.pushforward i).map
     (actualRRRestrictionComplexSheafMap C E σ N M a)) 0
 
@@ -162,18 +153,15 @@ theorem actualRRRestrictionQuotientBaseChange_natural (a : R[N] ⟶ R[M]) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    letI : Algebra (𝓞 K) ℂ :=
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     ∀ x : ℂ ⊗[𝓞 K] HR (baseHom C.f) Q[N] 0,
     actualRRRestrictionComplexH0Map C E σ N M a
       (arithmeticOriginalQuotientH0 C σ E N hN x) =
     arithmeticOriginalQuotientH0 C σ E M hM
       ((cohomologyLinearMap (baseHom C.f)
         ((Scheme.Modules.pushforward E.ι).map a) 0).baseChange ℂ x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro x
   induction x using TensorProduct.induction_on with
   | zero => simp only [map_zero]
@@ -203,13 +191,6 @@ theorem actualRRRestrictionQuotientBaseChange_natural (a : R[N] ⟶ R[M]) :
 both scalar-extension stages and the retained closed-immersion comparison. -/
 theorem actualRRRestrictionCanonicalScalarExtension_natural (a : R[N] ⟶ R[M]) :
     letI : Algebra K ℂ := σ.toAlgebra
-    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    letI : Algebra K ℂ :=
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     ∀ x : ℂ ⊗[K] (K ⊗[𝓞 K] HR φ R[N] 0),
@@ -268,7 +249,6 @@ def actualRRRestrictionPointComparison (N : C.X.Modules) (j : J) :
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
- 
   (Scheme.Modules.pullbackComp r[j] i).app (complexLine C σ N) ≪≫
     (Scheme.Modules.pullbackCongr (show r[j] ≫ i = q[j] from by
       simpa only [actualRRRestrictionSupportPoint, Category.assoc] using
@@ -286,7 +266,6 @@ def actualRRRestrictionPointMap (N M : C.X.Modules)
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
- 
   ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).map
     ((actualRRRestrictionPointComparison C E σ N j).inv ≫
       (Scheme.Modules.pullback r[j]).map
