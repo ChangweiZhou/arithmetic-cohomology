@@ -719,3 +719,9 @@ theorem originalCompatiblePointInsertion_naturality_direct
   exact hNatural
 
 end ArithCoh.Faltings.RiemannRochConstruction
+
+/- Export-time library-suggestion bookkeeping (`symbolFrequency`) folds over every theorem
+type of this module; on these types it does not terminate in practice. Excluding the
+namespace from premise selection affects only library suggestions, not any declaration. -/
+run_cmd Lean.modifyEnv fun env =>
+  Lean.LibrarySuggestions.nameDenyListExt.addEntry env "RiemannRochConstruction"
