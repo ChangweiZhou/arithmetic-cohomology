@@ -57,6 +57,7 @@ noncomputable def complexFibreOriginalTwoPointQuotientEquiv :
       (complexFibrePrincipalOriginalTwoPointEvaluation_surjective
         C σ hSmooth p W i a hW r z w hz hw hzw)
 
+include hz hw hzw in
 /-- The submodule quotient denominator is the PRODUCT of the original
 geometric point ideals, viewed as a subset of the original ring. -/
 theorem complexFibreOriginalTwoPointQuotient_kernel_product :
@@ -76,6 +77,7 @@ theorem complexFibreOriginalTwoPointQuotient_kernel_product :
   exact complexFibrePrincipalOriginalTwoPointEvaluation_zero_iff_product
     C σ hSmooth p W i a hW r z w hz hw hzw s
 
+include hz hw hzw in
 /-- The quotient of the original affine section module by the product
 of distinct point ideals has complex dimension EXACTLY two. -/
 theorem complexFibreOriginalTwoPointQuotient_finrank_two :
