@@ -6,6 +6,7 @@ in the exact harmonic-first frames used by the negative-transpose block
 calculation. Both actual image determinants are retained until they cancel. -/
 noncomputable section
 set_option autoImplicit false
+set_option synthInstance.maxHeartbeats 400000
 open scoped Classical TensorProduct
 open Module ArithCoh.FiniteHermitian
 open ArithCoh.Archimedean.ComplexPointInsertion
@@ -36,10 +37,12 @@ theorem originalTopContraction_adaptedGenerator :
   rw [cohomologyContraction, contractionInFrames_independent d _ _ _ a cQ bB]
   unfold contractionInFrames contraction
   rw [hc]
-  change lineDegree a cQ
-    (cohomologyDeterminantEquiv d a c (bB.map (dA d).symm) bB
-      (detLineVector (originalInsertionAdaptedBasis0 d a bA)
-        (originalInsertionAdaptedBasis1 d c bB))) = _
+  have hdeg : lineDegree (sourceBasis d a bB (sourceRow d).chooseSection)
+      (targetBasis d cQ bB (targetRow d).chooseSection) =
+      lineDegree (originalInsertionAdaptedBasis0 d a bA)
+        (originalInsertionAdaptedBasis1 d c bB) := rfl
+  rw [LinearEquiv.trans_apply, LinearEquiv.trans_apply, hdeg, topLineVector,
+    LinearEquiv.symm_apply_apply]
   rw [cohomologyDeterminantEquiv_basis_independent d a a c c
     (bB.map (dA d).symm) bA bB bB,
     originalInsertion_cohomology_adaptedGenerator, map_smul]
