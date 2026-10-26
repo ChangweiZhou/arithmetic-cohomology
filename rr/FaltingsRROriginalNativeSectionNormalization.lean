@@ -9,6 +9,7 @@ This records the normalization which an unnormalized line isomorphism alone
 would not supply. No equation of maps is a hypothesis. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open ArithCoh.Geom ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.DRR.Divisor ArithCoh.TwistGeneration
@@ -21,7 +22,7 @@ private theorem originalFrame_hom_coordinates {X : Scheme.{0}} {F : X.Modules}
     (z : Γ(chartModule U (lineFrameCocycle U A), W)) :
     (A j).e W hW ((lineFrameIso U A hU).hom.app W z) =
       chartSections (lineFrameCocycle U A) j hW z := by
-  have h := lineFrameIso_inv_coordinates U A hU j W hW
+  have h := SerreLambda.lineFrameIso_inv_coordinates U A hU j W hW
     ((lineFrameIso U A hU).hom.app W z)
   have hi := congrArg (fun f => f.app W z) (lineFrameIso U A hU).hom_inv_id
   change (lineFrameIso U A hU).inv.app W ((lineFrameIso U A hU).hom.app W z) = z at hi
@@ -31,25 +32,30 @@ private theorem originalFrame_hom_coordinates {X : Scheme.{0}} {F : X.Modules}
 /-- A map out of the actual structure module is multiplication by its actual
 section at one. Restriction and the actual O-linear action fix the scalar. -/
 theorem originalUnitMap_section {X : Scheme.{0}} (L : X.Modules)
-    (a : SheafOfModules.unit X.ringCatSheaf ⟶ L) (W : X.Opens) (r : Γ(X, W)) :
-    a.app W r = r • moduleRes L le_top (a.app ⊤ 1) := by
+    (a : (SheafOfModules.unit X.ringCatSheaf : X.Modules) ⟶ L) (W : X.Opens) (r : Γ(X, W)) :
+    Scheme.Modules.Hom.app a W r = r • moduleRes L le_top (Scheme.Modules.Hom.app a ⊤ (1 : Γ(X, ⊤))) := by
   have hn := moduleHom_res a (le_top : W ≤ ⊤) (1 : Γ(X, ⊤))
   have h1 : moduleRes (SheafOfModules.unit X.ringCatSheaf)
-      (le_top : W ≤ ⊤) (1 : Γ(X, ⊤)) = 1 := map_one _
-  rw [h1] at hn
-  rw [← hn]
-  simpa only [smul_eq_mul, mul_one] using (a.app W).hom.map_smul r (1 : Γ(X, W))
+      (le_top : W ≤ ⊤) (1 : Γ(X, ⊤)) = (1 : Γ(X, W)) := by
+    change (X.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op).hom 1 = 1
+    exact map_one _
+  rw [hn, h1]
+  have hs := (Scheme.Modules.Hom.app a W).hom.map_smul r (1 : Γ(X, W))
+  have hr : (r • (1 : Γ(X, W)) : Γ(SheafOfModules.unit X.ringCatSheaf, W)) = r :=
+    mul_one r
+  rw [hr] at hs
+  exact hs
 
 section Native
 variable {X : Scheme.{0}} [X.IsSeparated] [IsIntegral X]
   (L : X.Modules) (hL : LocallyRankOne L)
   (U : FiniteAffineCover X) (A : LineBundleAtlas L U)
-  (a : SheafOfModules.unit X.ringCatSheaf ⟶ L)
-  (ha : a.app ⊤ 1 ≠ 0)
-local notation "s" => a.app ⊤ (1 : Γ(X, ⊤))
+  (a : (SheafOfModules.unit X.ringCatSheaf : X.Modules) ⟶ L)
+  (ha : Scheme.Modules.Hom.app a ⊤ (1 : Γ(X, ⊤)) ≠ 0)
+local notation "s" => Scheme.Modules.Hom.app a ⊤ (1 : Γ(X, ⊤))
 local notation "j" => finiteFrameSectionZeroImmersion L U A s
 local notation "I" => immersionIdealSheaf j
-local notation "g" => lineFrameCocycle U.U A
+local notation "gA" => lineFrameCocycle U.U A
 local notation "gU" => lineFrameCocycle U.U (fun i => unitFrame (U.U i))
 local instance : IsClosedImmersion j := finiteFrameSectionZeroImmersion_isClosed L U A s
 
@@ -59,7 +65,7 @@ def originalNativeSectionKernelIso : twistDown j L ≅ SheafOfModules.unit X.rin
   (twistDownIdealTensorIso j L hL).symm ≪≫
     sheafTensorIso (inverseLineNativeZeroIdealIso L U A s hL ha).symm
       (lineFrameIso U.U A U.covers).symm ≪≫
-    chartTensorIso (g'' := gU) (g := cocycleInv g) (g' := g)
+    chartTensorIso (g'' := gU) (g := cocycleInv gA) (g' := gA)
       (fun i k => by
         rw [unitFrameCocycle_transition, mul_comm, cocycle_mul_inv_transition]) U.covers ≪≫
     lineFrameIso U.U (fun i => unitFrame (U.U i)) U.covers
@@ -70,7 +76,7 @@ private theorem originalNativeSectionKernelIso_coordinates
     (originalNativeSectionKernelIso L hL U A a ha).hom.app W
       ((twistDownIdealTensorIso j L hL).hom.app W
         (sheafTensorSection I L W (t ⊗ₜ[Γ(X, W)] z))) =
-      chartSections (cocycleInv g) i hW
+      chartSections (cocycleInv gA) i hW
         ((inverseLineNativeZeroIdealIso L U A s hL ha).inv.app W t) *
       (A i).e W hW z := by
   let eI := inverseLineNativeZeroIdealIso L U A s hL ha
@@ -81,15 +87,15 @@ private theorem originalNativeSectionKernelIso_coordinates
       (sheafTensorSection I L W (t ⊗ₜ[Γ(X, W)] z))) J.hom_inv_id
   change J.inv.app W (J.hom.app W _) = _ at hJ
   change eU.hom.app W
-      ((chartTensorIso (g'' := gU) (g := cocycleInv g) (g' := g) _ U.covers).hom.app W
+      ((chartTensorIso (g'' := gU) (g := cocycleInv gA) (g' := gA) _ U.covers).hom.app W
         ((sheafTensorMap eI.inv eL.inv).app W (J.inv.app W (J.hom.app W _)))) = _
   rw [hJ, sheafTensorSection_map, chartTensorIso_section]
   change (unitFrame (U.U i)).e W hW (eU.hom.app W _) = _
   rw [originalFrame_hom_coordinates]
   simp only [chartSections_apply, chartSecMul_apply, map_mul]
-  change chartSections (cocycleInv g) i hW (eI.inv.app W t) *
-    chartSections g i hW (eL.inv.app W z) = _
-  rw [lineFrameIso_inv_coordinates]
+  change chartSections (cocycleInv gA) i hW (eI.inv.app W t) *
+    chartSections gA i hW (eL.inv.app W z) = _
+  rw [SerreLambda.lineFrameIso_inv_coordinates]
 
 /-- Exact original-map identity. Unlike a cancellation of Picard classes, it
 fixes the section and hence the finite cokernel and its generic determinant. -/
@@ -99,8 +105,8 @@ theorem originalNativeSectionKernelIso_insertion :
   let eI := inverseLineNativeZeroIdealIso L U A s hL ha
   let J := twistDownIdealTensorIso j L hL
   have hlocal (i : U.ι) (W : X.Opens) (hW : W ≤ U.U i) (r : Γ(X, W)) :
-      (insertionSequence j L).f.app W (e.inv.app W r) = a.app W r := by
-    let v := (chartSections (cocycleInv g) i hW).symm 1
+      (insertionSequence j L).f.app W (e.inv.app W r) = Scheme.Modules.Hom.app a W r := by
+    let v := (chartSections (cocycleInv gA) i hW).symm 1
     let t := eI.hom.app W v
     let z := ((A i).e W hW).symm r
     let b := J.hom.app W (sheafTensorSection I L W (t ⊗ₜ[Γ(X, W)] z))

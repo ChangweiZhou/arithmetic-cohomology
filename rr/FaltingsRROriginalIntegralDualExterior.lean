@@ -46,7 +46,7 @@ theorem originalIntegralDual_exterior_square :
     intro z x
     simp only [LinearMap.comp_apply, LinearMap.baseChange_tmul,
       extensionCoordinate_tmul, LinearMap.mulLeft_apply]
-    rw [integralDualDeterminant_coordinate, map_mul, map_pow, map_neg, map_one]
+    rw [LinearEquiv.coe_coe, integralDualDeterminant_coordinate, map_mul, map_pow, map_neg, map_one]
     ring
   apply LinearEquiv.ext
   intro x

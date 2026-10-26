@@ -28,8 +28,6 @@ open ArithCoh.DRR.ComplexComparison
 namespace ArithCoh.Faltings.RiemannRochConstruction
 
 variable {K : Type} [Field K] [NumberField K] (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
-
 section Term
 variable (P : Type*) [AddCommGroup P] [Module (𝓞 K) P]
   [Module.Finite (𝓞 K) P] [Module.Projective (𝓞 K) P]
@@ -37,8 +35,15 @@ variable (P : Type*) [AddCommGroup P] [Module (𝓞 K) P]
 /-- The actual ordinary integral dual, extended first to K and then to ℂ,
 identified by evaluation with the dual of the original complex term. -/
 def originalComplexDualTerm :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ℂ ⊗[K] (K ⊗[𝓞 K] Module.Dual (𝓞 K) P)) ≃ₗ[ℂ]
       Module.Dual ℂ (ℂ ⊗[K] (K ⊗[𝓞 K] P)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((integralDualBaseChange (R := 𝓞 K) (K := K) P).baseChange K ℂ _ _).trans
     (TensorProduct.isBaseChange K (K ⊗[𝓞 K] P) ℂ).toDualBaseChange
 
@@ -47,8 +52,14 @@ or vector is a pure tensor over the ring of integers. -/
 @[simp] theorem originalComplexDualTerm_outer_evaluation
     (z w : ℂ) (φ : K ⊗[𝓞 K] Module.Dual (𝓞 K) P)
     (x : K ⊗[𝓞 K] P) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalComplexDualTerm σ P (z ⊗ₜ[K] φ) (w ⊗ₜ[K] x) =
       z * w * σ (integralDualBaseChange (R := 𝓞 K) (K := K) P φ x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [originalComplexDualTerm, LinearEquiv.trans_apply,
     LinearEquiv.baseChange_tmul]
   rw [TensorProduct.tmul_eq_smul_one_tmul w x, map_smul,
@@ -58,9 +69,15 @@ or vector is a pure tensor over the ring of integers. -/
 
 private theorem originalIntegralDualTerm_evaluation
     (a b : K) (φ : Module.Dual (𝓞 K) P) (x : P) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     integralDualBaseChange (R := 𝓞 K) (K := K) P
       (a ⊗ₜ[𝓞 K] φ) (b ⊗ₜ[𝓞 K] x) =
       a * b * algebraMap (𝓞 K) K (φ x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [integralDualBaseChange_tmul, LinearMap.smul_apply,
     TensorProduct.tmul_eq_smul_one_tmul b x, map_smul,
     integralDualChart_apply]
@@ -71,9 +88,15 @@ private theorem originalIntegralDualTerm_evaluation
 There is no unspecified scalar factor in this comparison. -/
 @[simp] theorem originalComplexDualTerm_evaluation
     (z w : ℂ) (a b : K) (φ : Module.Dual (𝓞 K) P) (x : P) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalComplexDualTerm σ P (z ⊗ₜ[K] (a ⊗ₜ[𝓞 K] φ))
       (w ⊗ₜ[K] (b ⊗ₜ[𝓞 K] x)) =
       z * w * σ (a * b * algebraMap (𝓞 K) K (φ x)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [originalComplexDualTerm_outer_evaluation, originalIntegralDualTerm_evaluation]
 
 /-- The actual complex reference frame of the integral dual determinant
@@ -81,8 +104,14 @@ data maps to the literal dual basis of the original complex frame. -/
 variable {P} in
 theorem originalComplexDualTerm_basis
     (p : IntegralDeterminantData (𝓞 K) K P) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (complexTermBasis p.dual).map (originalComplexDualTerm σ P) =
       (complexTermBasis p).dualBasis := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   classical
   apply Module.Basis.eq_of_apply_eq
   intro i
@@ -112,8 +141,14 @@ sign belongs to the original differential, not to a later determinant choice. -/
 theorem originalComplexDualTerm_dualD_evaluation
     (φ : ℂ ⊗[K] (K ⊗[𝓞 K] Module.Dual (𝓞 K) P1))
     (x : ℂ ⊗[K] (K ⊗[𝓞 K] P0)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalComplexDualTerm σ P0 (((DRR.dualD d).baseChange K).baseChange ℂ φ) x =
       -(originalComplexDualTerm σ P1 φ ((d.baseChange K).baseChange ℂ x)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   induction φ using TensorProduct.induction_on with
   | zero => simp
   | add φ ψ hφ hψ =>
@@ -141,10 +176,16 @@ theorem originalComplexDualTerm_dualD_evaluation
 /-- The actual scalar-extended ordinary dual complex and the negative
 transpose of the actual complex fibre have this exact commuting square. -/
 theorem originalComplexDualTerm_dualD :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (originalComplexDualTerm σ P0).toLinearMap.comp
         (((DRR.dualD d).baseChange K).baseChange ℂ) =
       (DRR.dualD ((d.baseChange K).baseChange ℂ)).comp
         (originalComplexDualTerm σ P1).toLinearMap := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply LinearMap.ext
   intro φ
   apply LinearMap.ext
@@ -152,15 +193,22 @@ theorem originalComplexDualTerm_dualD :
   exact originalComplexDualTerm_dualD_evaluation σ d φ x
 
 private def originalComplexDualH0Annihilator :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     TwoTermH0 (((DRR.dualD d).baseChange K).baseChange ℂ) ≃ₗ[ℂ]
-      (LinearMap.range ((d.baseChange K).baseChange ℂ)).dualAnnihilator where
-  toFun φ := ⟨originalComplexDualTerm σ P1 φ.val, by
+      (LinearMap.range ((d.baseChange K).baseChange ℂ)).dualAnnihilator :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  {
+  toFun := fun φ => ⟨originalComplexDualTerm σ P1 φ.val, by
     rw [Submodule.mem_dualAnnihilator]
     rintro y ⟨x, rfl⟩
     have h := originalComplexDualTerm_dualD_evaluation σ d φ.val x
     rw [φ.property, map_zero, LinearMap.zero_apply] at h
     exact neg_eq_zero.mp h.symm⟩
-  invFun ψ := ⟨(originalComplexDualTerm σ P1).symm ψ.val, by
+  ,invFun := fun ψ => ⟨(originalComplexDualTerm σ P1).symm ψ.val, by
     apply (originalComplexDualTerm σ P0).injective
     rw [map_zero]
     apply LinearMap.ext
@@ -168,24 +216,31 @@ private def originalComplexDualH0Annihilator :
     rw [originalComplexDualTerm_dualD_evaluation, LinearEquiv.apply_symm_apply]
     rw [(Submodule.mem_dualAnnihilator ψ.val).mp ψ.property _ ⟨x, rfl⟩,
       neg_zero]⟩
-  left_inv φ := by
+  ,left_inv := fun φ => by
     apply Subtype.ext
     exact (originalComplexDualTerm σ P1).symm_apply_apply φ.val
-  right_inv ψ := by
+  ,right_inv := fun ψ => by
     apply Subtype.ext
     exact (originalComplexDualTerm σ P1).apply_symm_apply ψ.val
-  map_add' φ ψ := by
+  ,map_add' := fun φ ψ => by
     apply Subtype.ext
     exact (originalComplexDualTerm σ P1).map_add φ.val ψ.val
-  map_smul' z φ := by
+  ,map_smul' := fun z φ => by
     apply Subtype.ext
-    exact (originalComplexDualTerm σ P1).map_smul z φ.val
+    exact (originalComplexDualTerm σ P1).map_smul z φ.val }
 
 /-- Dual-model H0 is dual FULL original H1, through literal quotient
 evaluation. This is not a free-part replacement of integral H1. -/
 def originalComplexDualH0 :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     TwoTermH0 (((DRR.dualD d).baseChange K).baseChange ℂ) ≃ₗ[ℂ]
       Module.Dual ℂ (TwoTermH1 ((d.baseChange K).baseChange ℂ)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (originalComplexDualH0Annihilator σ d).trans
     (Submodule.dualQuotEquivDualAnnihilator
       (LinearMap.range ((d.baseChange K).baseChange ℂ))).symm
@@ -194,17 +249,37 @@ def originalComplexDualH0 :
 @[simp] theorem originalComplexDualH0_evaluation
     (φ : TwoTermH0 (((DRR.dualD d).baseChange K).baseChange ℂ))
     (x : ℂ ⊗[K] (K ⊗[𝓞 K] P1)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalComplexDualH0 σ d φ (Submodule.Quotient.mk x) =
-      originalComplexDualTerm σ P1 φ.val x := rfl
+      originalComplexDualTerm σ P1 φ.val x :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  rfl
 
 private def originalComplexDualH1Restriction :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (ℂ ⊗[K] (K ⊗[𝓞 K] Module.Dual (𝓞 K) P0)) →ₗ[ℂ]
       Module.Dual ℂ (TwoTermH0 ((d.baseChange K).baseChange ℂ)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (LinearMap.ker ((d.baseChange K).baseChange ℂ)).dualRestrict.comp
     (originalComplexDualTerm σ P0).toLinearMap
 
 private theorem originalComplexDualH1Restriction_surjective :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     Function.Surjective (originalComplexDualH1Restriction σ d) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro ψ
   obtain ⟨φ, hφ⟩ :=
     (Submodule.dualRestrict_surjective
@@ -217,8 +292,14 @@ private theorem originalComplexDualH1Restriction_surjective :
 /-- The kernel is exactly the image of the ORIGINAL twice extended negative
 transpose. The quotient is not replaced by a merely equidimensional space. -/
 private theorem originalComplexDualH1Restriction_ker :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     LinearMap.ker (originalComplexDualH1Restriction σ d) =
       LinearMap.range (((DRR.dualD d).baseChange K).baseChange ℂ) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   ext φ
   constructor
   · intro hφ
@@ -248,8 +329,15 @@ private theorem originalComplexDualH1Restriction_ker :
 representatives. Over ℂ restriction is onto, and its kernel is the actual
 negative-transpose image proved above. -/
 def originalComplexDualH1 :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     TwoTermH1 (((DRR.dualD d).baseChange K).baseChange ℂ) ≃ₗ[ℂ]
       Module.Dual ℂ (TwoTermH0 ((d.baseChange K).baseChange ℂ)) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (Submodule.quotEquivOfEq _ _ (originalComplexDualH1Restriction_ker σ d).symm).trans
     ((originalComplexDualH1Restriction σ d).quotKerEquivOfSurjective
       (originalComplexDualH1Restriction_surjective σ d))
@@ -258,8 +346,15 @@ def originalComplexDualH1 :
 @[simp] theorem originalComplexDualH1_evaluation
     (φ : ℂ ⊗[K] (K ⊗[𝓞 K] Module.Dual (𝓞 K) P0))
     (x : TwoTermH0 ((d.baseChange K).baseChange ℂ)) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     originalComplexDualH1 σ d (Submodule.Quotient.mk φ) x =
-      originalComplexDualTerm σ P0 φ x.val := rfl
+      originalComplexDualTerm σ P0 φ x.val :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  rfl
 
 end Differential
 end ArithCoh.Faltings.RiemannRochConstruction
