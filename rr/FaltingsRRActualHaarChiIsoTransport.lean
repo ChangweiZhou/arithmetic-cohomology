@@ -1,3 +1,4 @@
+import RequestProject.Archimedean.ComplexLineCohomologyFinite
 import FaltingsRRActualInsertionArithmeticCech
 import FaltingsRRActualInsertionEmbeddingCech
 import FaltingsRRActualInsertionRectangleCech
@@ -273,10 +274,10 @@ private theorem actualIsoEmbeddingH0_naturality :
       (F.map eA.inv ≫ bA.hom ≫ rA.hom) ≫ r := by
     calc
       _ = F.map (f ≫ eN.inv) ≫ bN.hom ≫ rN.hom := by
-        simp only [Functor.map_comp, Category.assoc]
+        simp only [CategoryTheory.Functor.map_comp, Category.assoc]
       _ = F.map (eA.inv ≫ c) ≫ bN.hom ≫ rN.hom := by rw [hci]
       _ = F.map eA.inv ≫ (F.map c ≫ bN.hom) ≫ rN.hom := by
-        simp only [Functor.map_comp, Category.assoc]
+        simp only [CategoryTheory.Functor.map_comp, Category.assoc]
       _ = F.map eA.inv ≫ (bA.hom ≫ d) ≫ rN.hom := by rw [hb]
       _ = (F.map eA.inv ≫ bA.hom ≫ rA.hom) ≫ r := by
         simp only [Category.assoc]
@@ -356,10 +357,10 @@ private theorem actualIsoEmbeddingH1_naturality :
       (F.map eA.inv ≫ bA.hom ≫ rA.hom) ≫ r := by
     calc
       _ = F.map (f ≫ eN.inv) ≫ bN.hom ≫ rN.hom := by
-        simp only [Functor.map_comp, Category.assoc]
+        simp only [CategoryTheory.Functor.map_comp, Category.assoc]
       _ = F.map (eA.inv ≫ c) ≫ bN.hom ≫ rN.hom := by rw [hci]
       _ = F.map eA.inv ≫ (F.map c ≫ bN.hom) ≫ rN.hom := by
-        simp only [Functor.map_comp, Category.assoc]
+        simp only [CategoryTheory.Functor.map_comp, Category.assoc]
       _ = F.map eA.inv ≫ (bA.hom ≫ d) ≫ rN.hom := by rw [hb]
       _ = (F.map eA.inv ≫ bA.hom ≫ rA.hom) ≫ r := by
         simp only [Category.assoc]
@@ -430,7 +431,7 @@ private theorem actualIsoScalarExtension_naturality (q : Fin 2) :
           (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
             (HR (baseHom C.f) N 0) x))
     rw [LinearMap.baseChange_baseChange]
-    simp only [LinearMap.comp_apply, LinearEquiv.apply_symm_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
     exact congrArg (fun f => f
       (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
         (HR (baseHom C.f) N 0) x))
@@ -443,7 +444,7 @@ private theorem actualIsoScalarExtension_naturality (q : Fin 2) :
           (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
             (HR (baseHom C.f) N 1) x))
     rw [LinearMap.baseChange_baseChange]
-    simp only [LinearMap.comp_apply, LinearEquiv.apply_symm_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
     exact congrArg (fun f => f
       (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
         (HR (baseHom C.f) N 1) x))
@@ -465,14 +466,15 @@ def actualIsoHR (q : ℕ) :
   · ext x
     change H'map ((moduleSheafToAb C.X).map e.hom) q ⊤
       (H'map ((moduleSheafToAb C.X).map e.inv) q ⊤ x) = x
-    rw [← H'map_comp, ← Functor.map_comp, e.inv_hom_id, Functor.map_id, H'map_id]
+    rw [← H'map_comp, ← CategoryTheory.Functor.map_comp, e.inv_hom_id, CategoryTheory.Functor.map_id, H'map_id]
   · ext x
     change H'map ((moduleSheafToAb C.X).map e.inv) q ⊤
       (H'map ((moduleSheafToAb C.X).map e.hom) q ⊤ x) = x
-    rw [← H'map_comp, ← Functor.map_comp, e.hom_inv_id, Functor.map_id, H'map_id]
+    rw [← H'map_comp, ← CategoryTheory.Functor.map_comp, e.hom_inv_id, CategoryTheory.Functor.map_id, H'map_id]
 
 private def actualIsoGeneric (q : ℕ) :=
   LinearEquiv.baseChange (𝓞 K) K _ _ (actualIsoHR C N M e q)
+include e in
 private theorem actualIsoRank (q : ℕ) :
     originalHRRank C N q = originalHRRank C M q :=
   (actualIsoGeneric C N M e q).finrank_eq

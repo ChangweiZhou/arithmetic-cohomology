@@ -27,7 +27,7 @@ local notation "hx" => (nativeDegree% actualRRVerticalPlace_image) C p hp
 
 /-- The geometric degree is unchanged by an actual native sheaf isomorphism. -/
 theorem actualRRNativeLineDegree_iso
-    (F G : V.Modules) (hF : LocallyRankOne F) (hG : LocallyRankOne G)
+    (F G : (V).Modules) (hF : LocallyRankOne F) (hG : LocallyRankOne G)
     (e : F ≅ G) :
     (nativeDegree% actualRRNativeLineDegree) C p hp F hF =
       (nativeDegree% actualRRNativeLineDegree) C p hp G hG := by
@@ -37,7 +37,7 @@ theorem actualRRNativeLineDegree_iso
 
 theorem actualRRNativeLineDegree_unit :
     (nativeDegree% actualRRNativeLineDegree) C p hp
-      (SheafOfModules.unit V.ringCatSheaf) (originalUnit_locallyRankOne V) = 0 := by
+      (SheafOfModules.unit (V).ringCatSheaf) (originalUnit_locallyRankOne V) = 0 := by
   rw [← (nativeDegree% actualRRNativeLineDegree_euler)]
   exact sub_self _
 
@@ -45,16 +45,13 @@ theorem actualRRNativeLineDegree_unit :
 The finite restriction dimension is independent of G by the already proved
 finite affine Cartier insertion degree theorem. -/
 theorem actualRRNativeLineDegree_tensor_euler
-    (L G : V.Modules) (hL : LocallyRankOne L) (hG : LocallyRankOne G) :
+    (L G : (V).Modules) (hL : LocallyRankOne L) (hG : LocallyRankOne G) :
     originalVerticalComponent_anyLine_eulerDimension C p v hx
       (sheafTensor L G) (sheafTensor_locallyRankOne L G hL hG) -
     originalVerticalComponent_anyLine_eulerDimension C p v hx G hG =
       (nativeDegree% actualRRNativeLineDegree) C p hp L hL := by
   classical
-  let V := (nativeDegree% actualRRNativeVerticalScheme) C p hp
-  let v := (nativeDegree% actualRRVerticalPlace) C p hp
-  let hx := (nativeDegree% actualRRVerticalPlace_image) C p hp
-  let O := SheafOfModules.unit V.ringCatSheaf
+  let O := SheafOfModules.unit (V).ringCatSheaf
   let b := originalVerticalComponent_projectiveEmbedding C p v hx
   let hc := originalVerticalComponent_common_nonzero_twisted_sections C p v hx L hL
   let m := Classical.choose hc
@@ -88,7 +85,7 @@ theorem actualRRNativeLineDegree_tensor_euler
   letI : IsAffine Zs := isAffine_of_isAffineHom (iS ≫ f)
   letI : IsAffine Zt := isAffine_of_isAffineHom (iT ≫ f)
   letI : IsIntegral V := originalVerticalComponent_isIntegral C p v hx
-  letI : V.IsSeparated := originalVerticalComponent_isSeparated C p v hx
+  letI : (V).IsSeparated := originalVerticalComponent_isSeparated C p v hx
   let g := (coordinatePowerCocycle (𝓞 K) C.dimension (m : ℤ)).comap b
   have hcover : (⨆ j, b ⁻¹ᵁ standardOpen (𝓞 K) C.dimension j) = ⊤ := by
     apply top_unique
@@ -161,7 +158,7 @@ theorem actualRRNativeLineDegree_tensor_euler
 
 /-- Tensor additivity for the independently defined actual native degree. -/
 theorem actualRRNativeLineDegree_tensor
-    (L G : V.Modules) (hL : LocallyRankOne L) (hG : LocallyRankOne G) :
+    (L G : (V).Modules) (hL : LocallyRankOne L) (hG : LocallyRankOne G) :
     (nativeDegree% actualRRNativeLineDegree) C p hp (sheafTensor L G)
       (sheafTensor_locallyRankOne L G hL hG) =
     (nativeDegree% actualRRNativeLineDegree) C p hp L hL +
