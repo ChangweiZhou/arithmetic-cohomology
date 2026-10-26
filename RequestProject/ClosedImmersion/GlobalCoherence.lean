@@ -86,18 +86,4 @@ theorem closedImmersion_pushforward_isQuasicoherent (A : LineBundleAtlas L 𝔘)
     presentation U := affineOverPresentation i L U.1 U.2 A }
   exact D.isQuasicoherent
 
-/-- CI6: finite presentation follows from the actual finite affine chart modules. -/
-theorem closedImmersion_pushforward_isFinitePresentation [IsLocallyNoetherian Y]
-    (A : LineBundleAtlas L 𝔘) :
-    SheafOfModules.IsFinitePresentation ((Scheme.Modules.pushforward i).obj L) := by
-  let D : SheafOfModules.QuasicoherentData.{u, u, u, u} ((Scheme.Modules.pushforward i).obj L) := {
-    I := Y.affineOpens
-    X := fun U ↦ U.1
-    coversTop := (TopologicalSpace.Opens.coversTop_iff (fun U : Y.affineOpens ↦ U.1)).mpr (iSup_affineOpens_eq_top Y)
-    presentation U := (finiteAffineOverPresentation i L U.1 U.2 A).val }
-  haveI : D.IsFinitePresentation := {
-    isFinite_presentation U := (finiteAffineOverPresentation i L U.1 U.2 A).property }
-  constructor
-  exact ⟨D, inferInstance⟩
-
 end ArithCoh.ClosedImmersion

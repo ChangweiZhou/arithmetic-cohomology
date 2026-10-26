@@ -69,7 +69,8 @@ for full,v in own.items():
     for x in v:
         if x is keep: continue
         sig=lambda t: re.sub(r'\s+',' ',re.split(r':=| where\b',t,1)[0]).strip()
-        if x[3]==keep[3] or sig(x[3])==sig(keep[3]): plan[x[0]].append((x[1],x[2],keep[0],full))
+        isthm=re.match(r'(?:@\[[^\]]*\]\s*)?(?:protected |noncomputable )*(theorem|lemma|instance)\b',x[3])
+        if x[3]==keep[3] or sig(x[3])==sig(keep[3]) or (isthm and keep[0] in trans(x[0])): plan[x[0]].append((x[1],x[2],keep[0],full))
         else: diff[(x[0],keep[0])].append(full)
 print('files to edit',len(plan),'decls',sum(len(v) for v in plan.values()))
 print('differing groups',len(diff))

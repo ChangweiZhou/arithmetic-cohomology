@@ -21,11 +21,4 @@ variable {R : Type} [CommRing R] {N : ℕ} (F : (space R N).Modules)
 
 variable [F.IsQuasicoherent]
 
-/-- Actual higher cohomology of an arbitrary quasicoherent module on `ℙᴺ_R`
-vanishes for `q > N`. -/
-theorem projective_Hq_subsingleton_gt_dim {q : ℕ} (hq : N < q) :
-    Subsingleton ((modAb F).H' q ⊤) := by
-  obtain ⟨m, rfl⟩ : ∃ m, q = m + 1 := ⟨q - 1, by omega⟩
-  exact projective_Hsucc_subsingleton_of_exactAt F m (projective_cech_exactAt_gt_dim F hq)
-
 end ArithCoh.ProjectiveFiniteness
