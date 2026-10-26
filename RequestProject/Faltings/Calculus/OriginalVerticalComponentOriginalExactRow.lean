@@ -96,8 +96,9 @@ noncomputable def originalRegularModel_verticalOriginalExactRowIso
     (Iso.refl (ArithCoh.DRR.Divisor.restrictQuot j M)) ?_ ?_
   · change e.hom ≫ (e.inv ≫ (ArithCoh.DRR.Divisor.insertionSequence j M).f) =
       (ArithCoh.DRR.Divisor.insertionSequence j M).f ≫ 𝟙 M
-    rw [← Category.assoc, e.hom_inv_id, Category.id_comp, Category.comp_id]
-  · simp
+    rw [← Category.assoc, e.hom_inv_id, Category.id_comp]
+    exact (Category.comp_id _).symm
+  · exact (Category.id_comp _).trans (Category.comp_id _).symm
 
 /-- Exactness of the source-shaped original vertical insertion row,
 including the proper component's potentially nonzero H¹.
