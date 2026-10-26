@@ -10,6 +10,7 @@ actual one-row calculation below gives (-1)^(q+1), hence choose(N+1,2).
 No comparison scalar, chosen resolution, or Ext equality is a hypothesis. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
 open CategoryTheory.Localization CochainComplex CochainComplex.HomComplex
 namespace ArithCoh.SerreLambda

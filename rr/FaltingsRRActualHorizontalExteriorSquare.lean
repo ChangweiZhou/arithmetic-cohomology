@@ -42,11 +42,9 @@ local instance (Z : Type) [TopologicalSpace Z] :
 
 
 local macro "originalPointH0%" : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRiemannRochBaseChange
-    `ArithCoh.Faltings.RiemannRochConstruction.arithmeticPointH0)
+  return Lean.mkIdent `ArithCoh.Faltings.RiemannRochConstruction.arithmeticPointH0
 local macro "originalPointH1%" : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRiemannRochBaseChange
-    `ArithCoh.Faltings.RiemannRochConstruction.arithmeticPointH1)
+  return Lean.mkIdent `ArithCoh.Faltings.RiemannRochConstruction.arithmeticPointH1
 local macro "originalPointInclusion0%" : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualInsertionPointInclusions
     `ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticPointH0_inclusion)

@@ -6,6 +6,7 @@ under the ORIGINAL negative-positive evaluation. This is a coordinate identity,
 not a supplied metric equality. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Archimedean
 open scoped Classical TensorProduct

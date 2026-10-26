@@ -17,6 +17,7 @@ are retained throughout. Auxiliary cohomology bases are complex bases only.
 -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.DRR.InsertionMaps ArithCoh.FiniteHermitian

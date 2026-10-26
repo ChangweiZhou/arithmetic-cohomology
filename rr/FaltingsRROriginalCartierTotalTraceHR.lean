@@ -7,6 +7,7 @@ identity. Coverage is supplied by the already constructed coefficient
 window maps, not by an unsupported finite-image assertion. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.PNSerre ArithCoh.DRR.Divisor ArithCoh.Projective

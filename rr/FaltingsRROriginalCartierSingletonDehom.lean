@@ -12,6 +12,7 @@ polynomial ring. It is used to localize the unchanged kappa/H Laurent
 cochains; no non-denominator coordinate is inverted. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Opposite Finset
 open ArithCoh.Curves ArithCoh.Projective ArithCoh.PNCoh ArithCoh.PNSerre
 open ArithCoh.Archimedean ArithCoh.Laurent ArithCoh.CechSys

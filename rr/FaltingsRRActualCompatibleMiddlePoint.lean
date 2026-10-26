@@ -9,6 +9,7 @@ maps, and fixed coordinate cores occur on both sides. No isometry, scalar,
 or cohomology square is a parameter. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open scoped Classical TensorProduct nonZeroDivisors
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh

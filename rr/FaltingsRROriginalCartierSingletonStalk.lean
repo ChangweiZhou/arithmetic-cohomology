@@ -8,6 +8,7 @@ The singleton/standardOpen equality is retained. No Ext comparison, point
 normalization, or supplied commutative square occurs in this receiver. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Opposite
 open ArithCoh.Curves ArithCoh.Projective ArithCoh.PNCoh ArithCoh.PNSerre
 open ArithCoh.SerreLambda ArithCoh.SheafCoh ArithCoh.CechSys

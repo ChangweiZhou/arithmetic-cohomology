@@ -11,6 +11,7 @@ coordinates are the original extendXIso, and both adjacent column signs
 are retained until the literal recurrence is applied. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Faltings.Calculus ArithCoh.SerreLambda

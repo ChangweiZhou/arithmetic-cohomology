@@ -21,6 +21,7 @@ projection, actual quotient and original point receiver. No new point square,
 trace normalization or insertion isometry is assumed. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Faltings.Calculus ArithCoh.SerreLambda

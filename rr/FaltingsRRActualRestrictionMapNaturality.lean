@@ -11,6 +11,7 @@ component, and point pullback comparisons are all retained. No matrix or
 pointwise equality is supplied by the caller. No compiler/tests/build/Git. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.ClosedImmersion
 open ArithCoh.SheafCoh ArithCoh.SerreLambda ArithCoh.DRR.Divisor

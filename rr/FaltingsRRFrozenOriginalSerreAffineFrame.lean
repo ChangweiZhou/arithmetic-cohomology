@@ -10,6 +10,7 @@ Ext normalization, or point is replaced. The coefficient ring map is the
 actual arithmetic germ followed by the original projection stalk map. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Faltings.Calculus ArithCoh.SerreLambda

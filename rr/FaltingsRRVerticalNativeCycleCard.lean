@@ -8,6 +8,7 @@ of its SAME full coordinate ring. No reduction/nilpotent deletion, residue
 replacement, or Euler definition of degree occurs. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.Faltings.Calculus ArithCoh.RelativeCanonical
 open ArithCoh.DRR.Divisor

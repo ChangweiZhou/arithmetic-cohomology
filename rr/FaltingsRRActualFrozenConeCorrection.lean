@@ -11,6 +11,7 @@ existence of a primitive is supplied as a premise. This file does not yet
 identify the corrected cycle with the original sheaf quotient roof. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Faltings.Calculus ArithCoh.SerreLambda

@@ -10,6 +10,7 @@ is supplied. The final degree is the independently defined finite-zero-scheme
 geometric degree, read back through the existing native curve Euler theorem. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.SerreLambda ArithCoh.Faltings.Calculus

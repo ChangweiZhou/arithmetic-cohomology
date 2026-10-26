@@ -13,6 +13,7 @@ application are not yet claimed. No such square is introduced as a premise.
 -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Archimedean
 open ArithCoh.Archimedean.ComplexFibreExtendedConormal

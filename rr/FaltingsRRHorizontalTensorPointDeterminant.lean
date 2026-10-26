@@ -7,6 +7,7 @@ therefore give the exact archimedean tensor defect, with the original unit
 frame still present. No metric or determinant compatibility is an input. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SerreLambda ArithCoh.Archimedean

@@ -13,6 +13,7 @@ No pairing, scalar, norm, or cohomology compatibility is a premise.
 -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open scoped TensorProduct
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

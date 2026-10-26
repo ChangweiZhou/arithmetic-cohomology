@@ -8,6 +8,7 @@ its cotangent differential square, split out before the atlas application.
 The three receiver definitions are exposed with their same bodies. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.Archimedean

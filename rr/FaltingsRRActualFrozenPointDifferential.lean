@@ -8,6 +8,7 @@ because the original linear point equations lie in the actual maximal ideal.
 The resulting determinant is exactly the one in the Ext generator comparison. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.Archimedean ArithCoh.Archimedean.ThetaFamily

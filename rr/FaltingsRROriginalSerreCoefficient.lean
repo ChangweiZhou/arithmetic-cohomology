@@ -8,6 +8,7 @@ No chosen comparison scalar, pairing normalization, metric identity, or
 rank-only replacement is assumed. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open scoped Classical TensorProduct
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

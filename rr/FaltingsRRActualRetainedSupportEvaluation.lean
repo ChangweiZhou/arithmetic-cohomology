@@ -8,6 +8,7 @@ with their own canonical basis scalars, evaluated in the same stored Green
 coordinates. Neither scalar nor the unit determinant is discarded. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.DRR.Divisor ArithCoh.TwistGeneration ArithCoh.Archimedean

@@ -8,6 +8,7 @@ all higher Cech components, and discards those components only through the
 actual total projection. No new Cech model or trace map is introduced. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex Opposite NumberField
 open ArithCoh.Projective ArithCoh.PNSerre ArithCoh.PNCoh ArithCoh.SheafCoh ArithCoh.SheafCech
 open ArithCoh.CechSys ArithCoh.SerreLambda ArithCoh.Curves

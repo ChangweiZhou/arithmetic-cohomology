@@ -9,6 +9,7 @@ The imported arithmetic embedding H0/sections application is separately
 owned. No choice of a supported point value enters these maps. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open CochainComplex Opposite
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

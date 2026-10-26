@@ -8,6 +8,7 @@ seqG formula is a theorem, not its definition. No compatibility premise,
 trace scalar, residue basis choice, or additional geometric hypothesis. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.PNSerre ArithCoh.DRR.Divisor ArithCoh.Projective ArithCoh.SheafCoh

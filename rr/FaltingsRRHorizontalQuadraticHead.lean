@@ -11,6 +11,7 @@ sources must be completed and then the whole chain validated. This file is
 not an acceptance claim for those dependencies or the complete RR theorem. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Faltings ArithCoh.Faltings.Calculus

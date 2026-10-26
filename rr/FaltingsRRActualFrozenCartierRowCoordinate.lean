@@ -10,6 +10,7 @@ augmentation is a SEPARATE normalization, not assumed here. The coordinate is
 the existing signed framed-Ext coordinate on the actual corrected Q class. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.Archimedean ArithCoh.Archimedean.ThetaFamily

@@ -8,6 +8,7 @@ The only degree transport below is C.codimension_add_one. No trace, sign
 comparison, class normalizer or replacement resolution occurs. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Faltings.Calculus ArithCoh.SerreLambda

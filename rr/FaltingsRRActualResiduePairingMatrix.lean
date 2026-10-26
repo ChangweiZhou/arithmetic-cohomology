@@ -10,6 +10,7 @@ original S6/cone quotient pairing remains the separate actual trace theorem.
 -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Archimedean
 open ArithCoh.Archimedean.ComplexFibreExtendedConormal

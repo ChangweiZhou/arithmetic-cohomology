@@ -12,6 +12,7 @@ projection, germ, and point map. No equality of the projective chart labels,
 new frame, residue functional, or normalization premise is introduced. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite NumberField
 open ArithCoh.Curves ArithCoh.Geom ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.Archimedean ArithCoh.DRR.Divisor ArithCoh.Projective

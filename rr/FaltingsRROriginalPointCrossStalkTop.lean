@@ -10,6 +10,7 @@ The geometric off-diagonal separator is a separate input to the last theorem,
 not an assertion that diagonal normalization proves support. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Archimedean
 open scoped Classical TensorProduct

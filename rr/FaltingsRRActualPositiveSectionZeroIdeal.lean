@@ -13,6 +13,7 @@ affine ideal-sheaf comap formula. It does not assume the section is nonzero,
 that the two primes differ, or any equation for its zero scheme. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Opposite TopologicalSpace
 open ArithCoh.Curves ArithCoh.Geom ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.DRR.Divisor ArithCoh.Faltings.Calculus ArithCoh.TwistGeneration

@@ -12,6 +12,7 @@ No commutation, sign, pairing, metric or determinant equality is a premise.
 -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.DRR.Divisor ArithCoh.TwistGeneration

@@ -10,6 +10,7 @@ actual I04 local-length evaluation. No support reorder or Pic-class equality
 is used. All tensor comparisons are original sheaf/frame isomorphisms. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.Faltings.Calculus ArithCoh.RelativeCanonical
 open ArithCoh.DRR.Divisor ArithCoh.Archimedean

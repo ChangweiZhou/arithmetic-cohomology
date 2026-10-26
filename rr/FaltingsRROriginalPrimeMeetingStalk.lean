@@ -7,6 +7,7 @@ SAME scheme-theoretic meeting of any two original primes, including vertical
 primes. No new support, ideal, Cartier equation or compatibility is supplied. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.Faltings.Calculus ArithCoh.RelativeCanonical
 open scoped Classical

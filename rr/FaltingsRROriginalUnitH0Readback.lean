@@ -13,6 +13,7 @@ for an arbitrary original coefficient section. No compilation was performed.
 -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 set_option maxRecDepth 3000
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
 open Opposite NumberField TopologicalSpace

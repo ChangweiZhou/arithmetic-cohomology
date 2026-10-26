@@ -6,6 +6,7 @@ index t are independent. In particular Xi_j is never inverted at t.
 No point resolution, comparison homotopy, or trace-selected class is chosen. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.Archimedean ArithCoh.Projective ArithCoh.PNSerre

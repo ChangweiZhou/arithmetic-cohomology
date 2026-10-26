@@ -10,6 +10,7 @@ The auxiliary cochain inner products select the existing decompositions;
 none is used as a geometric line metric. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open Module ArithCoh.FiniteHermitian
 open scoped Classical BigOperators
 namespace ArithCoh.Faltings.RiemannRochConstruction

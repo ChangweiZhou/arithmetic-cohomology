@@ -7,6 +7,7 @@ that literal row isomorphism, retaining every recursive and exterior sign.
 This file does not yet assert the corrected-class determinant coefficient. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.Archimedean ArithCoh.Archimedean.ThetaFamily

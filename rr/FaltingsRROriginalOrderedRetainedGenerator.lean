@@ -9,6 +9,7 @@ through the original arithmetic κ square and the original ordered-support
 square. No map, square, scalar normalization, or metric is a new premise. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.DRR.Divisor ArithCoh.DRR.InsertionMaps ArithCoh.TwistGeneration

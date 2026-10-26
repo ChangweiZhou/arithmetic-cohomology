@@ -9,6 +9,7 @@ three-degree coefficient map. Arbitrary point cycles are not chosen to
 match a trace: the lift is any preimage of their fixed homology class. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.PNSerre
 open ArithCoh.SerreLambda ArithCoh.DRR.Divisor ArithCoh.Projective

@@ -7,6 +7,7 @@ cycle is read in its original projective-resolution Ext carrier. Only the
 accepted extend homology-pi and original extMk normalization occur. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Faltings.Calculus ArithCoh.SerreLambda

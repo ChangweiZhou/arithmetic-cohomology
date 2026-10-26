@@ -11,6 +11,7 @@ stalk map. Its image is fixed to the actual tG germ; it is not chosen by trace,
 residue, derivative, determinant, or norm. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.Archimedean ArithCoh.Archimedean.ThetaFamily

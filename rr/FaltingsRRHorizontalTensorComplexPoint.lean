@@ -6,6 +6,7 @@ import FaltingsRRHorizontalTensorPointScalar
 retained canonical complex maps. No new map, basis, unit, or determinant. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.DRR.Divisor ArithCoh.SerreLambda ArithCoh.Archimedean

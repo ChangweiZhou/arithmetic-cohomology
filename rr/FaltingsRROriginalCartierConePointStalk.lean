@@ -7,6 +7,7 @@ quotient has exactly the actual singleton/germ supported-point readback.
 This applies to every original cone homology class, not merely finite lifts. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Faltings.Calculus ArithCoh.SerreLambda

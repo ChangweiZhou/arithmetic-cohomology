@@ -5,6 +5,7 @@ scalars. The finite tensor defect is their weighted logarithmic difference,
 by the existing all-rank index formula and the literal equal cokernels. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SerreLambda

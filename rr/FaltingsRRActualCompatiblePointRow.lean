@@ -11,6 +11,7 @@ Snake lift. The arithmetic-to-point squares use the original δ/H0 owners.
 There is no assumed square, replacement point row, or H1 vanishing premise. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open scoped TensorProduct nonZeroDivisors
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh

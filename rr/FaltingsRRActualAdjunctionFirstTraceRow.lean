@@ -10,6 +10,7 @@ by ProductTrace; the final first-row exponent is zero, not an arbitrary scalar.
 -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Archimedean
 open ArithCoh.DRR.Divisor ArithCoh.TwistGeneration ArithCoh.SheafCoh

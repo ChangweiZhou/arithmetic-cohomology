@@ -10,6 +10,7 @@ isomorphism for an infinite total and no new geometric resolution is used.
 The trace equality is proved on pure tensors by its original finite sums. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory HomologicalComplex NumberField Finset
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.PNSerre
 open ArithCoh.SerreLambda ArithCoh.DRR.Divisor ArithCoh.DRR.ComplexComparison

@@ -9,6 +9,7 @@ existing original quotient H0/sections comparison and canonical unit maps.
 -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.SheafCoh
 open ArithCoh.DRR.Divisor ArithCoh.Archimedean ArithCoh.TwistGeneration

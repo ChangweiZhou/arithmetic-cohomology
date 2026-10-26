@@ -7,6 +7,7 @@ horizontal affine scheme, using its own affine counit. No ambient extension,
 new ideal representation, metric comparison, build, or test is used. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory Opposite
 open ArithCoh.Archimedean ArithCoh.DRR.Divisor
 namespace ArithCoh.Faltings.RiemannRochConstruction

@@ -11,6 +11,7 @@ unit. The action is not defined through the pairing. All private lemmas
 below are local to this single original O -> O application. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory Opposite NumberField TopologicalSpace
 open ArithCoh ArithCoh.Curves ArithCoh.Geom ArithCoh.RelativeCanonical
 open ArithCoh.SerreLambda ArithCoh.SheafCoh ArithCoh.TwistGeneration

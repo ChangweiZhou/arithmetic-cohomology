@@ -12,6 +12,7 @@ No cycle or trace normalization is an input.
 -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Opposite Finset
 open ArithCoh.Curves ArithCoh.Projective ArithCoh.PNCoh ArithCoh.PNSerre
 open ArithCoh.Archimedean ArithCoh.Laurent ArithCoh.CechSys

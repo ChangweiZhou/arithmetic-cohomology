@@ -21,6 +21,7 @@ This is divisor-family RR, not full arbitrary-line presentation descent.
 -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Faltings
 open ArithCoh.Faltings.Calculus ArithCoh.Archimedean

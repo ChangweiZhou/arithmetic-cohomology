@@ -7,6 +7,7 @@ whole integer-power/associator recursion and not a canonical intersection
 correction. No norm on a nonzero divisor is supplied. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh ArithCoh.Faltings.Calculus
 open ArithCoh.Archimedean ArithCoh.SerreLambda ArithCoh.DRR.Divisor

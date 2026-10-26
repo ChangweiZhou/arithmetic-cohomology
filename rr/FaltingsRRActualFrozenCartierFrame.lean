@@ -11,6 +11,7 @@ original regularEquationSection frame on SAME W. Its inclusion coefficient is
 the prescribed germ tG, not a scalar chosen from Ext or trace. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.Archimedean ArithCoh.Archimedean.ThetaFamily

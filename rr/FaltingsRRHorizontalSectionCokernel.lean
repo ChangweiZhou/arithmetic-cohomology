@@ -14,6 +14,7 @@ with the full meeting ring by the existing Artinian invertible-module proof.
 No coefficient field, reduced support, arbitrary section or degree is assumed. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace NumberField
 open ArithCoh.Geom ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.TwistGeneration ArithCoh.ClosedImmersion

@@ -18,6 +18,7 @@ not a metric. The final result retains the SAME R_eta and Q_unit.
 -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Archimedean
 open ArithCoh.Archimedean.ComplexFibreExtendedConormal

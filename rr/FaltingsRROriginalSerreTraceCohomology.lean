@@ -9,6 +9,7 @@ the original negative-transpose trace, not independently selected perfect
 forms. The inverse is identified by its actual supplied chain homotopy. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.DRR.ComplexComparison

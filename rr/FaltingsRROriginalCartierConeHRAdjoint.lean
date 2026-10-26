@@ -8,6 +8,7 @@ The supported quotient-to-HR connecting square is deliberately separate:
 this file does not rename the cone's minus projection as PointPair.seqδ. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.PNSerre ArithCoh.DRR.Divisor ArithCoh.Projective

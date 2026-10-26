@@ -8,6 +8,7 @@ and the actual ambient ideal-class receiver have the same value on every
 original ideal tensor. The old basis is not changed. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.Archimedean

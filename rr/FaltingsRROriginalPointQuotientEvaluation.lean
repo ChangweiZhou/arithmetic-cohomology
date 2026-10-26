@@ -10,6 +10,7 @@ QH0 base-change map, and the actual arithmetic augmentation are retained.
 The evaluation is not defined by the Laurent trace or by the desired equality. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open CochainComplex Opposite
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

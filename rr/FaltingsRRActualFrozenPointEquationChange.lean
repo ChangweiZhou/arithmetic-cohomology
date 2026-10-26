@@ -9,6 +9,7 @@ SAME frozen Green lift appended. The determinant is retained explicitly.
 No scalar is selected by residue, trace, norm, or an abstract Ext equivalence. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.Archimedean ArithCoh.Archimedean.ThetaFamily

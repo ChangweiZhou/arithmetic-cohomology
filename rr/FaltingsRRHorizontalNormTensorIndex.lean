@@ -8,6 +8,7 @@ passing to Pic. This is the finite-index input for the same-chart horizontal
 restriction tensor application, not yet a metrized multiplicativity claim. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SerreLambda

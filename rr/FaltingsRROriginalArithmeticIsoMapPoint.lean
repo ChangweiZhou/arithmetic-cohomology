@@ -9,6 +9,7 @@ lambda map of a genuine sheaf isomorphism. No alternate determinant map,
 metric isometry, rank or commuting-square premise is supplied. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open scoped TensorProduct nonZeroDivisors
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

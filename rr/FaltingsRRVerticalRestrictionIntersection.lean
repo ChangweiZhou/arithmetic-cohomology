@@ -12,6 +12,7 @@ Green terms vanish by the actual I04 definition. No numeric degree, index,
 isometry, self-intersection, or local-length identity is a premise. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Faltings ArithCoh.Faltings.Calculus

@@ -8,6 +8,7 @@ are composed here, with the same arithmetic determinant cancelled once.
 The diagonal is the existing actual self-restriction definition. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh ArithCoh.Archimedean
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SerreLambda

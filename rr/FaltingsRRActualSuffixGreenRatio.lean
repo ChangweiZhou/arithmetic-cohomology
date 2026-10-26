@@ -8,6 +8,7 @@ its common Green factor between two coefficient lines. It neither changes
 point order nor defines a new norm or a new Green normalization. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.DRR.Divisor ArithCoh.TwistGeneration ArithCoh.Archimedean

@@ -9,6 +9,7 @@ already used in the accepted right-square proof. The final two statements
 specialize the actual q=0 total column; they do not normalize a point trace. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex Opposite NumberField
 open ArithCoh.Projective ArithCoh.PNSerre ArithCoh.Curves ArithCoh.RelativeCanonical
 namespace ArithCoh.Faltings.RiemannRochConstruction

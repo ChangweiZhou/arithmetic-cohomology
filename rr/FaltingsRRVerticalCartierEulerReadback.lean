@@ -8,6 +8,7 @@ cohomology, then evaluated by the existing finite-field log-card producer.
 Both H0 and H1 remain. This does not assume the canonical correction. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.Faltings.Calculus ArithCoh.DRR.Divisor

@@ -7,6 +7,7 @@ computed exponents. This data owner does not assert the pending geometric
 cone quotient equality and imports no final adjoint, trace or norm result. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Archimedean
 open ArithCoh.DRR.Divisor ArithCoh.TwistGeneration ArithCoh.SheafCoh

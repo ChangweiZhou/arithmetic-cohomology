@@ -15,6 +15,7 @@ signed affine Ext reconstruction at the actual point. Both the section and
 its frame are the original Serre target, not a new residue-normalized map. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Faltings.Calculus ArithCoh.SerreLambda

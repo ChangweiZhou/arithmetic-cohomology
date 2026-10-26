@@ -9,6 +9,7 @@ quotient tensor map, isoSpec map and both restriction comparisons are retained.
 No frame, conormal coordinate, scalar normalization or compatibility is supplied. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Archimedean.ActualOmegaTensorRefinement

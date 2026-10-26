@@ -6,6 +6,7 @@ degree zero, after retaining and comparing its canonical numerator with the
 actual H0(E,O_E) denominator. Neither determinant lattice is set to one. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SerreLambda ArithCoh.Archimedean

@@ -9,6 +9,7 @@ quotient-to-point map followed only by canonical equation-quotient maps.
 The actual determinant and all retained recursive signs remain explicit. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.Archimedean ArithCoh.Archimedean.ThetaFamily

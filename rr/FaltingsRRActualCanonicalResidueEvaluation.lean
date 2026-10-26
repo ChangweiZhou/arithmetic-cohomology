@@ -7,6 +7,7 @@ This file does not assert that the trace or integral adjunction scalar equals
 that residue determinant. The still-required scalar comparison is separate. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Archimedean
 open ArithCoh.Archimedean.ComplexFibreExtendedConormal

@@ -11,6 +11,7 @@ is a concrete source dependency in GlobalConormalUnit02. All files remain uncomp
 equation, point chart, or normalization premise is introduced. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open scoped Classical

@@ -14,6 +14,7 @@ scalar normalization, differential equation, or trace equality is assumed.
 -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Opposite
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Archimedean.H1BaseChange

@@ -7,6 +7,7 @@ import RequestProject.Archimedean.OriginalConormalFrameRefinement
 ideal functional. All coordinates remain the original finite06 coordinates. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.DRR.Divisor ArithCoh.Archimedean

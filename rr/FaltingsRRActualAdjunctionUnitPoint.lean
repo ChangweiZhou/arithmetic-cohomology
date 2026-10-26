@@ -8,6 +8,7 @@ nontrivial determinant is retained until it cancels against the inverse
 integral unit-determinant map; no unit frame is declared to have norm one. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.DRR.ComplexComparison

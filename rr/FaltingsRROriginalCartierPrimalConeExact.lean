@@ -12,6 +12,7 @@ zero extension. No H2 vanishing or quotient torsion removal is used.
 -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex
 open NumberField CochainComplex
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

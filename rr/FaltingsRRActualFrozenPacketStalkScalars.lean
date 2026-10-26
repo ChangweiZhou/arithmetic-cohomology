@@ -8,6 +8,7 @@ section map and actual germs. They identify the packet and point-chart complex
 actions with the structural germ, then retain the polynomial/curve square. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory Opposite NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.Archimedean

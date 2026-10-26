@@ -11,6 +11,7 @@ independently defined native degree is that cycle's coordinate dimension.
 The local-length/cardinality readback is deliberately not repeated here. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Opposite TopologicalSpace
 open ArithCoh.Curves ArithCoh.Geom ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.DRR.Divisor ArithCoh.Faltings.Calculus ArithCoh.TwistGeneration

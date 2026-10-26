@@ -7,6 +7,7 @@ import RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnit
 normal-then-ambient tensor order. No point-chart equality is used. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Archimedean ArithCoh.Geom
 open ArithCoh.Archimedean.ComplexFibreExtendedConormal

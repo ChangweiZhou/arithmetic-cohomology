@@ -10,6 +10,7 @@ are removed only by the already proved chain pairing. No final point trace
 or SecondTraceRow is imported, so this is a non-circular lower receiver. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open CochainComplex HomComplex
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

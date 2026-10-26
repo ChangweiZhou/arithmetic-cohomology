@@ -14,6 +14,7 @@ constructed source map, then compared with the fixed Green frame using the
 actual source endomorphism scalar. No frame square is assumed. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.Archimedean ArithCoh.Archimedean.ThetaFamily

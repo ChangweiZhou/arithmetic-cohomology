@@ -9,6 +9,7 @@ arithmetic common resolution basis. The arithmetic comparison below reads
 all source coefficients before taking a cycle class or selecting a residue. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Faltings.Calculus ArithCoh.SerreLambda

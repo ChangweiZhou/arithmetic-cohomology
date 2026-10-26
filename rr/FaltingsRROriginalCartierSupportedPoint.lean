@@ -16,6 +16,7 @@ import Mathlib.LinearAlgebra.Dual.BaseChange
 /-! PRIVATE SOURCE ONLY / UNCOMPILED. The actual supported SI section at the SAME original point, with its original support factorization and pullback composition maps. Its localized single-homology map is not defined by a trace or by the desired cone identity. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Faltings.Calculus ArithCoh.SerreLambda

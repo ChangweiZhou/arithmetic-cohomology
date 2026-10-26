@@ -8,6 +8,7 @@ E-sheaf morphisms. No ideal is chosen here: actualRRNormTensorIdealData is
 used literally in both maps. The tensor source is the original chart map. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Opposite
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SerreLambda

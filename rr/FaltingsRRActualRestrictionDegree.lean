@@ -13,6 +13,7 @@ matrices. No map, metric, section, or degree equation is an input.
 The final restricted norm/intersection theorem is not claimed by this file. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Module Opposite
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh ArithCoh.Archimedean
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SerreLambda

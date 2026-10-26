@@ -11,6 +11,7 @@ raw point-wedge vector. Auxiliary scalar coordinates occur only inside the
 existing coordinate-independent Gamma tensor comparison. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.Archimedean ArithCoh.Archimedean.ThetaFamily

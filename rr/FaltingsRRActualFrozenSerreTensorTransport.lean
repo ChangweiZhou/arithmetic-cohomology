@@ -8,6 +8,7 @@ below apply the existing pullback-adjunction unit and Gamma tensor formulas;
 they do not choose an isometry, a point scalar, or a new monoidal structure. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory Opposite NumberField TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Geom
 open ArithCoh.Archimedean ArithCoh.Archimedean.ThetaFamily

@@ -5,6 +5,7 @@ and literal suffix used by finite06. No support ordering/descent theorem and
 no universal divisor recurrence is imposed. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh ArithCoh.Faltings.Calculus
 open ArithCoh.Archimedean ArithCoh.SerreLambda ArithCoh.DRR.Divisor

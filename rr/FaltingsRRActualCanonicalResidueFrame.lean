@@ -9,6 +9,7 @@ and fixed O(E) metric, transported by the evaluation-normalized inverse map.
 No point norm, determinant metric, scalar, or isometry is a hypothesis. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.Archimedean ArithCoh.SheafCoh

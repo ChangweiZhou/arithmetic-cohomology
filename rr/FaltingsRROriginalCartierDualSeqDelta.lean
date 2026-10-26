@@ -8,6 +8,7 @@ coverage used is the existing coefficient comparison and cycle lift; the
 full unit H1 receiver is not replaced by a trace-selected functional. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open CochainComplex
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda

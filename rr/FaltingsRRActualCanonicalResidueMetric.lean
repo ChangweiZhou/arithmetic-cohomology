@@ -13,6 +13,7 @@ The remaining attachment to residueOriginalPointEquationVector must use the
 original equation's unit change, not a freely chosen scalar. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Archimedean
 open ArithCoh.Archimedean.ComplexPointInsertion

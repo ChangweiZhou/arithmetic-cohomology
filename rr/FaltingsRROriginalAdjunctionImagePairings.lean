@@ -6,6 +6,7 @@ original row sections, not extra perfect-pairing data. The six row-adjoint
 identities below follow from the four original arrow identities. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open Module ArithCoh.DRR.InsertionMaps ArithCoh.FiniteHermitian
 open ArithCoh.Archimedean.ComplexPointInsertion
 namespace ArithCoh.Faltings.RiemannRochConstruction.OriginalAdjunctionImagePairings

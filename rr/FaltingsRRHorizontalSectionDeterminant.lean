@@ -9,6 +9,7 @@ numerator frames. The actual scalar is retained, not set to one by choosing
 a different arithmetic frame. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh ArithCoh.TwistGeneration
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SerreLambda

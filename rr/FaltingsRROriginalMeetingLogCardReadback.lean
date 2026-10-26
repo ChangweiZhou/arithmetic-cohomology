@@ -10,6 +10,7 @@ ideals and support. Affineness and finiteness are the existing geometric
 instances, not a replacement ring, reduced intersection, or coefficient field. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.Faltings.Calculus
 open scoped Classical BigOperators

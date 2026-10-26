@@ -9,6 +9,7 @@ original cancelBaseChange map. No cohomology equivalence is supplied and
 no arbitrary total cycle is asserted to belong to the finite lift image. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex NumberField
 open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.PNSerre ArithCoh.DRR.Divisor

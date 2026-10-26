@@ -7,6 +7,7 @@ H has no extra totalization sign. The cone pairing is the prescribed minus
 of its two raw summands. No local df/f identity is assumed or asserted. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Finset
 open ArithCoh.Curves ArithCoh.Projective ArithCoh.PNCoh ArithCoh.PNSerre
 open ArithCoh.Archimedean ArithCoh.Laurent ArithCoh.CechSys

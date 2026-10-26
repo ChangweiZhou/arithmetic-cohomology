@@ -7,6 +7,7 @@ canonical scalar and its two determinant lattices. This has no metric,
 residue norm, adjunction-degree, or chi hypothesis. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SheafCoh

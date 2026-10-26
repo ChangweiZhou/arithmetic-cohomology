@@ -7,6 +7,7 @@ applied to the retained frame. The ordered quotient map is the already fixed
 map, and simultaneous equality reindexing preserves its determinant. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.DRR.Divisor ArithCoh.TwistGeneration ArithCoh.Archimedean

@@ -9,6 +9,7 @@ the SAME Ext connecting map is consumed from extConnR, not postulated and
 not replaced by an independently normalized cone or cup product. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite NumberField TopologicalSpace
 open ArithCoh.Curves ArithCoh.Geom ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.SheafCoh ArithCoh.TwistGeneration ArithCoh.DRR.Divisor ArithCoh.Archimedean

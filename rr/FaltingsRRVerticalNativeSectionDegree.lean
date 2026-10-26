@@ -6,6 +6,7 @@ zero scheme, local frames and cancellation are constructed by the existing
 native producer. This is not a degree definition by Euler characteristic. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 open ArithCoh.Curves ArithCoh.Faltings.Calculus ArithCoh.RelativeCanonical
 open ArithCoh.DRR.Divisor ArithCoh.TwistGeneration

@@ -7,6 +7,7 @@ inverted. The singleton exterior coefficient is retained literally, rather
 than replaced by the diagonal determinant or a trace normalization. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Opposite Finset
 open ArithCoh.Curves ArithCoh.Projective ArithCoh.PNCoh ArithCoh.PNSerre
 open ArithCoh.Archimedean ArithCoh.Laurent ArithCoh.CechSys

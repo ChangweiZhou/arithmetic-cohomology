@@ -8,6 +8,7 @@ or a norm identity. The support map and retained arithmetic frame are fixed.
 This covers the exact finite-word and intermediate power/tail coordinates. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh ArithCoh.Geom
 open ArithCoh.DRR.Divisor ArithCoh.Archimedean ArithCoh.SerreLambda

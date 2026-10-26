@@ -7,6 +7,7 @@ integral adjunction arrows into the original pointLambda and quotient
 exterior carriers. No norm or row-compatibility hypothesis is used. -/
 noncomputable section
 set_option autoImplicit false
+set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory NumberField Module
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 open ArithCoh.DRR.Divisor ArithCoh.Archimedean.ComplexPointInsertion
