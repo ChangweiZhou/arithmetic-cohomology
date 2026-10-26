@@ -51,17 +51,7 @@ variable {X : TopCat.{u}} {R : Type v} [CommRing R]
 
 /-! ### Sections -/
 
-instance (W : Opens X) : AddCommGroup (RSec ρ W) :=
-  inferInstanceAs (AddCommGroup (F.val.obj (op W)))
 
-instance (W : Opens X) : Module R (RSec ρ W) where
-  smul r x := ρ.smul W r x
-  one_smul x := ρ.smul_one W x
-  mul_smul r s x := ρ.smul_mul W r s x
-  smul_zero r := map_zero (ρ.smul W r)
-  smul_add r x y := map_add (ρ.smul W r) x y
-  add_smul r s x := ρ.smul_add W r s x
-  zero_smul x := ρ.smul_zero' W x
 
 /-! ### The `R`-linear Čech complex -/
 
@@ -114,10 +104,7 @@ theorem cechD0ZR_restrictScalars :
 
 variable [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
 
-instance (q : ℕ) (U : Opens X) : AddCommGroup (RH ρ q U) :=
-  inferInstanceAs (AddCommGroup (F.H' q U))
 
-instance (q : ℕ) (U : Opens X) : Module R (RH ρ q U) := ρ.h'Module q U
 
 omit [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})] in
 lemma H'map_eq_cohomologyPresheafFunctor

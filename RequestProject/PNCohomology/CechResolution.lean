@@ -45,7 +45,6 @@ open CategoryTheory Limits Opposite TopologicalSpace Finset Abelian
 
 variable {X : TopCat.{u}}
 
-instance (X : TopCat.{u}) : HasFiniteBiproducts (Sh X) := Abelian.hasFiniteBiproducts
 
 variable {ι : Type u'} [LinearOrder ι] [Fintype ι] (O : OpenSys X ι)
 

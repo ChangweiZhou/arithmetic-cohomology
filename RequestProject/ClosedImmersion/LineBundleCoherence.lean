@@ -43,9 +43,5 @@ namespace ArithCoh.ClosedImmersion
 open ArithCoh.Curves
 variable {X : Scheme.{u}} {L : X.Modules} {𝔘 : FiniteAffineCover X}
 
-instance (A : LineBundleAtlas L 𝔘) : (lineBundleQuasicoherentData A).IsFinitePresentation where
-  isFinite_presentation i := by
-    dsimp [lineBundleQuasicoherentData]
-    infer_instance
 
 end ArithCoh.ClosedImmersion

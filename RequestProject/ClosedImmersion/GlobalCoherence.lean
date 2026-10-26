@@ -63,11 +63,6 @@ theorem affineChartOverlapIso_cocycle (A : LineBundleAtlas L 𝔘)
     (affineOpenTildeIso i L U hU A) (affineOpenTildeIso i L V hV A)
     (affineOpenTildeIso i L Z hZ A)
 
-instance (A : LineBundleAtlas L 𝔘)
-    (P : SheafOfModules.Presentation.{u} (tilde (affineChartModule i L U hU))) [P.IsFinite] :
-    (presentationOnAffineOfChartPresentation i L U hU A P).IsFinite := by
-  dsimp [presentationOnAffineOfChartPresentation]
-  infer_instance
 
 /-- Every actual affine chart has a presentation, without any Noetherian hypothesis. -/
 def affineOverPresentation (A : LineBundleAtlas L 𝔘) :

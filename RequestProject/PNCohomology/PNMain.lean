@@ -42,8 +42,6 @@ variable {R : Type} [CommRing R]
 
 /-! ### Index sets -/
 
-instance (N k : ℕ) : Fintype (H0Idx N k) :=
-  Fintype.ofEquiv _ (Sym.equivNatSumOfFintype (Fin (N + 1)) k)
 
 theorem card_H0Idx (N k : ℕ) : Fintype.card (H0Idx N k) = (k + N).choose N := by
   have e := Fintype.card_congr (α := Sym (Fin (N + 1)) k) (β := H0Idx N k)
@@ -51,7 +49,6 @@ theorem card_H0Idx (N k : ℕ) : Fintype.card (H0Idx N k) = (k + N).choose N := 
   rw [← e, Sym.card_sym_eq_choose,
     Fintype.card_fin, show N + 1 + k - 1 = k + N by omega, Nat.choose_symm_add]
 
-instance (N : ℕ) (n : ℤ) : Fintype (TopIdx N n) := Fintype.ofFinite _
 
 /-- For `n ≤ -(N+1)`, `TopIdx N n ≃ H0Idx N (-n-N-1)`. -/
 def topIdxH0Idx (N : ℕ) (n : ℤ) (hn : n ≤ -((N : ℤ) + 1)) :
