@@ -119,7 +119,7 @@ noncomputable def originalVerticalComponent_arithmeticGenus
   1 - originalVerticalComponent_anyLine_eulerDimension C x v hx
     (SheafOfModules.unit
       (originalVerticalComponentScheme C x v hx).ringCatSheaf)
-    (locallyRankOne_unit _)
+    (fun _ => ⟨⊤, trivial, ⟨Scheme.Modules.restrictUnitIso (⊤ : (originalVerticalComponentScheme C x v hx).Opens).ι⟩⟩)
 
 /-- The structure-sheaf normalization is a genuine identity,
 without ever assuming geometric connectedness, smoothness
@@ -133,7 +133,7 @@ theorem originalVerticalComponent_structure_euler_eq_one_sub_genus
     originalVerticalComponent_anyLine_eulerDimension C x v hx
       (SheafOfModules.unit
         (originalVerticalComponentScheme C x v hx).ringCatSheaf)
-      (locallyRankOne_unit _) =
+      (fun _ => ⟨⊤, trivial, ⟨Scheme.Modules.restrictUnitIso (⊤ : (originalVerticalComponentScheme C x v hx).Opens).ι⟩⟩) =
       1 - originalVerticalComponent_arithmeticGenus C x v hx := by
   unfold originalVerticalComponent_arithmeticGenus
   ring
