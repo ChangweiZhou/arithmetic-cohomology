@@ -25,6 +25,8 @@ def conv(s):
     if not found: return s, 0
     n = len(found)
     for p in PATS: s = re.sub(p, "", s)
+    s = re.sub(r'local notation "J" => (primeHorizontalPointIndex K\s*\([^\n]*\))',
+               r'local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra\n  \1)', s)
     lets = LETS[:3]
     out = []; pos = 0; cnt = 0
     for m in DECL.finditer(s):

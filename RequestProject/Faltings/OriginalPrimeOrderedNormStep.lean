@@ -6,6 +6,8 @@ and the existing transitivity sign are retained; the sign has proved norm one.
 This is the suffix step, not yet the full norm telescope or arithmetic square. -/
 noncomputable section
 set_option autoImplicit false
+set_option maxHeartbeats 8000000
+set_option synthInstance.maxHeartbeats 400000
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.DRR.Divisor ArithCoh.DRR.InsertionMaps ArithCoh.TwistGeneration

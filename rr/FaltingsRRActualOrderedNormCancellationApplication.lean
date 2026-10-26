@@ -1,4 +1,5 @@
 import FaltingsRRActualFiniteSignedNorm
+import RequestProject.Faltings.OriginalPrimeOrderedQuotientSquare
 
 /-! SOURCE ONLY / UNCOMPILED. Apply the existing single-point inverse law to
 exactly the fin09 finite recursion used by finite06. No Green cancellation,
@@ -61,7 +62,7 @@ theorem actualRROrderedDownNorm_up
   let ηB := (cancelNorm% actualRROrderedUpNorm) C σ hSmooth P A hConnected E N hN cN η
   have hreverse : ∀ j : Fin (ss.length + 1),
       ((cancelNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected N hN cN
-        ηB (ss.drop j.val) (hss.drop j.val)).val = (up j).val := by
+        ηB (ss.drop j.val) (hss.drop (i := j.val))).val = (up j).val := by
     refine Fin.reverseInduction ?_ (fun i ih => ?_)
     · simp only [Fin.val_last, List.drop_length, cancelNorm% actualRROrderedDownNorm,
         ηB, cancelNorm% actualRROrderedUpNorm, up, κ]
