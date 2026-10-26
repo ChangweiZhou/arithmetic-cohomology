@@ -136,7 +136,20 @@ private theorem arithmeticOriginalComplexKFree_ker (hN : LocallyRankOne N) :
   have hd := Module.Flat.lTensor_exact ℂ
     ((complexImageActual% actualMiddle_restriction_connecting_exact) C E N hN)
   rw [LinearMap.exact_iff] at hs hd
-  rw [hs, hd, arithmeticOriginalComplexJSat_range C E N σ]
+  have hs' : LinearMap.ker (LinearMap.lTensor ℂ
+      (ActualRR.toIntegralH1Free (originalImageRestriction C E N))) =
+      LinearMap.range (LinearMap.lTensor ℂ (originalImageJsat C E N).subtype) := hs
+  have hd' : LinearMap.ker (LinearMap.lTensor ℂ (originalImageConnecting C E N hN)) =
+      LinearMap.range (LinearMap.lTensor ℂ (originalImageRestriction C E N)) := hd
+  have hr := arithmeticOriginalComplexJSat_range C E N σ
+  ext x
+  have hx := congrArg (x ∈ ·) hr
+  simp only [LinearMap.mem_range, LinearMap.baseChange_eq_ltensor] at hx
+  simp only [LinearMap.mem_ker]
+  rw [LinearMap.baseChange_eq_ltensor, LinearMap.baseChange_eq_ltensor,
+    ← LinearMap.mem_ker, ← LinearMap.mem_ker, hs', hd', LinearMap.mem_range,
+    LinearMap.mem_range]
+  exact Iff.of_eq hx
 
 /-- The retained Kfree quotient in the original complex connecting image. -/
 def arithmeticOriginalComplexKFreeEquiv (hN : LocallyRankOne N) :
@@ -222,10 +235,9 @@ theorem arithmeticOriginalComplexH1FreeArrow_square :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   ext x
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
-    arithmeticOriginalComplexH1FreeEquiv_projection]
-  rw [← LinearMap.comp_apply, ← LinearMap.baseChange_comp,
-    ← LinearMap.comp_apply, ← LinearMap.baseChange_comp]
+  simp only [TensorProduct.AlgebraTensorModule.curry_apply, TensorProduct.curry_apply,
+    LinearMap.restrictScalars_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+    arithmeticOriginalComplexH1FreeEquiv_projection, LinearMap.baseChange_tmul]
   rfl
 
 /-- The exact middle-row scalar application on its actual complex image
@@ -254,12 +266,15 @@ def arithmeticOriginalMiddleImageRowScalar_baseChange (hN : LocallyRankOne N) :=
     (𝓞 K) K ℂ ℂ (originalImageKfree C E N)).trans
       (arithmeticOriginalComplexKFreeEquiv C E N σ hN)
   have si : Q.i.comp eJ.toLinearMap = eQ.toLinearMap.comp (P.i.baseChange ℂ) := by
-    ext z x
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
-      LinearEquiv.trans_apply, arithmeticOriginalComplexJSatEquiv_val]
+    apply LinearMap.ext
+    intro y
+    change (arithmeticOriginalComplexJSatEquiv C E N σ
+      ((TensorProduct.AlgebraTensorModule.cancelBaseChange
+        (𝓞 K) K ℂ ℂ (originalImageJsat C E N)) y)).val = eQ ((P.i.baseChange ℂ) y)
+    rw [arithmeticOriginalComplexJSatEquiv_val]
     exact LinearMap.congr_fun (TensorProduct.AlgebraTensorModule.lTensor_comp_cancelBaseChange
       (R := 𝓞 K) (A := K) (B := ℂ) (M := ℂ)
-      (ActualRR.cohomologyFreeRow (originalImageRestriction C E N)).i) (z ⊗ₜ[K] x)
+      (ActualRR.cohomologyFreeRow (originalImageRestriction C E N)).i) y
   have sq : Q.q.comp eQ.toLinearMap = eV.toLinearMap.comp (P.q.baseChange ℂ) := by
     apply LinearMap.ext
     intro x
@@ -270,7 +285,11 @@ def arithmeticOriginalMiddleImageRowScalar_baseChange (hN : LocallyRankOne N) :=
     have ht := LinearMap.congr_fun (TensorProduct.AlgebraTensorModule.lTensor_comp_cancelBaseChange
       (R := 𝓞 K) (A := K) (B := ℂ) (M := ℂ)
       (ActualRR.toIntegralH1Free (originalImageRestriction C E N))) x
-    rw [← ht, arithmeticOriginalComplexKFreeEquiv_projection]
+    have ht' : (TensorProduct.AlgebraTensorModule.cancelBaseChange
+        (𝓞 K) K ℂ ℂ (originalImageKfree C E N)) ((P.q.baseChange ℂ) x) =
+        ((ActualRR.toIntegralH1Free (originalImageRestriction C E N)).baseChange ℂ) (eQ x) :=
+      ht.symm
+    rw [ht', arithmeticOriginalComplexKFreeEquiv_projection]
   imageDensity_rowScalar_baseChange P s Q eJ eQ eV si sq
     ((remainingMiddle% originalMiddleJbasis) C E N hN)
     ((remainingMiddle% originalMiddleQbasis) C E N hN)
