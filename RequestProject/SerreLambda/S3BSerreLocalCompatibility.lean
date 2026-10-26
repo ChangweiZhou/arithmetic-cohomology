@@ -2,6 +2,7 @@ module
 
 public import RequestProject.SerreLambda.S3BSerreLocalMap
 public import RequestProject.SerreLambda.SerreTargetFramesOmega
+public import RequestProject.RelativeCanonical.ArithmeticIdealCoherence
 
 /-! The actual signed Ext coordinate and the independent geometric target
 have the same original equation, omega and L transitions. Their reconstructed
