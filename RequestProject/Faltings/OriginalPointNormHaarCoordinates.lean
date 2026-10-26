@@ -10,6 +10,8 @@ import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 import Mathlib.RingTheory.Finiteness.Cardinality
 import RequestProject.Faltings.ActualArithmeticChiHaar
 
+set_option synthInstance.maxHeartbeats 400000
+
 /-!
 Private RR application, not a new Haar/determinant API. UNCOMPILED.
 
