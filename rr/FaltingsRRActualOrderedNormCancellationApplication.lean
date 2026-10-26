@@ -21,6 +21,12 @@ local macro "cancelOrdered%" n:ident : term =>
 local macro "cancelPoints%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsPrimeHorizontalOrderedKernelIso
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "cancelNormEq%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualFiniteSignedNorm
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes ++ `eq_def))
+local macro "cancelOrderedEq%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `RequestProject.Faltings.OriginalPrimeOrderedNormFamily
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes ++ `eq_def))
 namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
@@ -64,8 +70,8 @@ theorem actualRROrderedDownNorm_up
       ((cancelNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected N hN cN
         ηB (ss.drop j.val) (hss.drop (i := j.val))).val = (up j).val := by
     refine Fin.reverseInduction ?_ (fun i ih => ?_)
-    · simp only [Fin.val_last, List.drop_length, cancelNorm% actualRROrderedDownNorm,
-        ηB, cancelNorm% actualRROrderedUpNorm, up, κ]
+    · simp only [Fin.val_last, List.drop_length, cancelNormEq% actualRROrderedDownNorm,
+        ηB, cancelNormEq% actualRROrderedUpNorm, up, κ]
     · let p := ss[i.val]
       let M := iteratedKernel (complexFibreMap C σ) N (ss.drop (i.val + 1))
       let hM := iteratedKernel_locallyRankOne (complexFibreMap C σ) N hN
@@ -77,10 +83,10 @@ theorem actualRROrderedDownNorm_up
       have hκ : ∀ x, x ≠ 0 → 0 < κ i x := ActualDoubleDownNorm.coreNorm_pos _
       have hd := congrArg
         (fun ν : pointLambda C σ M → ℝ => pointDownNorm C σ p M hM ν (κ i)) ih
-      simp only [up, primeHorizontalOrderedUpNorm, cancelOrdered% primeHorizontalListUpNorm,
-        Fin.induction_succ, cancelOrdered% primeHorizontalListFinSuccessor,
-        cancelOrdered% primeHorizontalListNormSuccessor,
-        cancelOrdered% primeHorizontalOrderedPointUpNorm_receiver] at hd
+      simp only [up, primeHorizontalOrderedUpNorm, cancelOrderedEq% primeHorizontalListUpNorm,
+        Fin.induction_succ, cancelOrderedEq% primeHorizontalListFinSuccessor,
+        cancelOrderedEq% primeHorizontalListNormSuccessor,
+        cancelOrderedEq% primeHorizontalOrderedPointUpNorm_receiver] at hd
       rw [pointDownNorm_upNorm C σ p M hM _ (κ i) hκ] at hd
       simpa only [Fin.val_castSucc, Fin.val_succ,
         List.drop_eq_getElem_cons i.isLt, cancelNorm% actualRROrderedDownNorm,

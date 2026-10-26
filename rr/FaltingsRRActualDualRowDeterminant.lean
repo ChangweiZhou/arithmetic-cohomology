@@ -40,11 +40,7 @@ theorem originalPairingMatrix_change
     smul_eq_mul, Matrix.mul_apply, Matrix.transpose_apply, Basis.toMatrix_apply,
     originalPairingMatrix]
   simp only [Finset.sum_mul, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro a ha
-  apply Finset.sum_congr rfl
-  intro b hb
+  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => ?_))
   ring
 
 /-- Determinant form, with BOTH original basis-change scalars retained. -/

@@ -65,6 +65,12 @@ theorem originalProjectiveSignedWedge_transition_map
   have h := congrArg e (originalProjectiveSignedWedge_transition R N i j hi hj)
   simp only [map_smul] at h
   rw [hw j hj, hw i hi] at h
-  simpa only [ModuleCat.restrictScalars.smul_def, map_pow, map_neg, map_one] using h
+  have h' : χ ((-1 : Γ(space R N,W)) ^ j.val) • exteriorPower.ιMulti S N
+        (fun v => d (projectiveCoordinateSheafBasis R N j hj v)) =
+      χ (resO (le_inf hi hj)
+        ((coordinatePowerCocycle R N (-((N+1 : ℕ) : ℤ))).transition i j)) •
+        (χ ((-1 : Γ(space R N,W)) ^ i.val) • exteriorPower.ιMulti S N
+          (fun v => d (projectiveCoordinateSheafBasis R N i hi v))) := h
+  simpa only [map_pow, map_neg, map_one] using h'
 
 end ArithCoh.Projective

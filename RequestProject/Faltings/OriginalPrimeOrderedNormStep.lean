@@ -8,6 +8,7 @@ noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 8000000
 set_option synthInstance.maxHeartbeats 400000
+set_option maxRecDepth 4096
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField TopologicalSpace
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.DRR.Divisor ArithCoh.DRR.InsertionMaps ArithCoh.TwistGeneration

@@ -20,8 +20,9 @@ theorem originalRestrictionPullback_unit
   rw [Adjunction.homEquiv_naturality_right,
     Scheme.Modules.restrictFunctorIsoPullback,
     Adjunction.homEquiv_leftAdjointUniq_hom_app]
-  change (Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _
-    (pullbackUnitIso f).hom = _
+  change (SheafOfModules.pullbackPushforwardAdjunction (F := Opens.map f.base)
+    f.toRingCatSheafHom).homEquiv _ _
+    (SheafOfModules.pullbackObjUnitToUnit (F := Opens.map f.base) f.toRingCatSheafHom) = _
   rw [SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit]
   apply Scheme.Modules.hom_ext
   intro V
@@ -43,7 +44,7 @@ def originalPointFunctionalLocalCoefficient
     (e : F.restrict U.ι ≅ SheafOfModules.unit U.toScheme.ringCatSheaf) :
     Γ(U.toScheme, ⊤) :=
   (e.inv ≫ (Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app F ≫
-    (Scheme.Modules.pullback U.ι).map a ≫ (pullbackUnitIso U.ι).hom).app ⊤ 1
+    (Scheme.Modules.pullback U.ι).map a ≫ (pullbackUnitIso U.ι).hom).app ⊤ (1 : Γ(U.toScheme, ⊤))
 
 theorem originalPointFunctionalLocalCoefficient_restrict
     {X : Scheme.{0}} (F : X.Modules)
@@ -51,7 +52,7 @@ theorem originalPointFunctionalLocalCoefficient_restrict
     (e : F.restrict U.ι ≅ SheafOfModules.unit U.toScheme.ringCatSheaf) :
     originalPointFunctionalLocalCoefficient F a U e =
       (e.inv ≫ (Scheme.Modules.restrictFunctor U.ι).map a ≫
-        (Scheme.Modules.restrictUnitIso U.ι).hom).app ⊤ 1 := by
+        (Scheme.Modules.restrictUnitIso U.ι).hom).app ⊤ (1 : Γ(U.toScheme, ⊤)) := by
   unfold originalPointFunctionalLocalCoefficient
   rw [← (Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.naturality_assoc a,
     originalRestrictionPullback_unit]
@@ -82,11 +83,11 @@ theorem originalPointFunctional_coordinate
     dsimp only [P, Q, pointPullbackFrameIso, pullbackUnitEndomorphism, b,
       Iso.trans_inv, Iso.symm_inv, Iso.app_inv, Functor.mapIso_inv,
       Scheme.Modules.pullbackCongr]
-    simp only [eqToIso_refl, Iso.refl_inv, Category.id_comp, Category.comp_id]
-    rw [Category.assoc, Category.assoc,
-      (Scheme.Modules.pullbackComp pU U.ι).hom.naturality_assoc a,
+    simp only [eqToIso_refl, Iso.refl_inv, NatTrans.id_app, Category.id_comp,
+      Category.assoc]
+    rw [← (Scheme.Modules.pullbackComp pU U.ι).hom.naturality_assoc a,
       originalPullbackUnitIso_comp]
-    simp only [Functor.map_comp, Category.assoc]
+    simp only [Functor.comp_map, Functor.map_comp, Category.assoc]
   let c := geometricComplexPointFibreCoordinates F p U pU hp e
   let l : GeometricComplexPointFibre F p →ₗ[ℂ] ℂ :=
     geometricComplexUnitFibreIso.hom.hom.comp
@@ -99,9 +100,10 @@ theorem originalPointFunctional_coordinate
     rw [← hmap]
     simp only [geometricComplexUnitEndomorphismScalar, l, c,
       geometricComplexPointFibreCoordinates, Functor.map_comp,
-      LinearMap.comp_apply, ConcreteCategory.comp_apply, Iso.toLinearEquiv_symm]
+      LinearMap.comp_apply, ConcreteCategory.comp_apply]
+    rfl
   change l v = _
-  rw [hv, map_smul, hc, geometricComplexUnitEndomorphismScalar_pullback]
-  change c v * _ = _ * c v
-  exact mul_comm _ _
+  rw [show l v = l (c v • c.symm 1) from congrArg l hv, map_smul, hc,
+    geometricComplexUnitEndomorphismScalar_pullback, smul_eq_mul, mul_comm]
+  rfl
 end ArithCoh.Faltings.RiemannRochConstruction

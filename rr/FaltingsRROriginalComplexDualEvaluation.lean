@@ -112,16 +112,18 @@ theorem originalComplexDualTerm_basis
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply Module.Basis.eq_of_apply_eq
   intro i
+  obtain ⟨i, rfl⟩ : ∃ i' : Fin p.rank, (i' : Fin p.dual.rank) = i := ⟨i, rfl⟩
   apply (complexTermBasis p).ext
   intro j
-  rw [Module.Basis.map_apply, Module.Basis.dualBasis_apply_self]
+  rw [Module.Basis.map_apply]
+  simp only [Module.Basis.dualBasis_apply]
   simp only [complexTermBasis, Module.Basis.baseChange_apply]
   change originalComplexDualTerm σ P
       (1 ⊗ₜ[K] integralDualBasis p.basis i) (1 ⊗ₜ[K] p.basis j) = _
   rw [originalComplexDualTerm_outer_evaluation, integralDualBasis_evaluation]
   by_cases h : i = j
-  · simp [h]
-  · simp [h, Ne.symm h]
+  · simp [h, Module.Basis.repr_self, Finsupp.single_apply]
+  · simp [h, Ne.symm h, Module.Basis.repr_self, Finsupp.single_apply]
 
 end Term
 
@@ -212,7 +214,7 @@ private def originalComplexDualH0Annihilator :
     intro x
     rw [originalComplexDualTerm_dualD_evaluation, LinearEquiv.apply_symm_apply]
     rw [(Submodule.mem_dualAnnihilator ψ.val).mp ψ.property _ ⟨x, rfl⟩,
-      neg_zero]⟩
+      neg_zero, LinearMap.zero_apply]⟩
   ,left_inv := fun φ => by
     apply Subtype.ext
     exact (originalComplexDualTerm σ P1).symm_apply_apply φ.val

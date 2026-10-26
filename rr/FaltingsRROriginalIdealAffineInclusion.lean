@@ -51,8 +51,8 @@ theorem originalIdealAffineTildeIso_inclusion_counit
         (ModuleCat.ofHom (RingHom.ker (i.app U).hom).subtype) ≫
       (tilde.functor Γ(Y,U)).map
         (originalAffineSectionsLinearIso (SheafOfModules.unit Y.ringCatSheaf) U hU).inv ≫
-      ((((SheafOfModules.unit Y.ringCatSheaf : Y.Modules)).restrict U.ι).restrict
-        hU.isoSpec.inv).fromTildeΓ := by
+      (Scheme.Modules.restrict (Scheme.Modules.restrict
+        (SheafOfModules.unit Y.ringCatSheaf) U.ι) hU.isoSpec.inv).fromTildeΓ := by
   let I := immersionIdealSheaf i
   let O : Y.Modules := SheafOfModules.unit Y.ringCatSheaf
   let F := (I.restrict U.ι).restrict hU.isoSpec.inv
@@ -64,13 +64,17 @@ theorem originalIdealAffineTildeIso_inclusion_counit
   let J := originalIdealSectionsIso i U
   let e := S ≪≫ J
   let R := (Scheme.Modules.restrictFunctorComp hU.isoSpec.inv U.ι).app I
+  haveI := originalRestriction_isQuasicoherent I U.ι
+  haveI := originalRestriction_isQuasicoherent (I.restrict U.ι) hU.isoSpec.inv
+  haveI : F.IsQuasicoherent := inferInstance
   have he : e.inv ≫ (moduleSpecΓFunctor (R := Γ(Y,U))).map r =
       ModuleCat.ofHom (RingHom.ker (i.app U).hom).subtype ≫ S'.inv := by
     apply (cancel_mono S'.hom).mp
     simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id]
     rw [originalAffineSections_naturality (immersionIdealInclusion i) U hU]
     rw [← originalIdealSectionsIso_inclusion i U]
-    simp only [e, Iso.trans_inv, Category.assoc, Iso.inv_hom_id_assoc]
+    simp only [e, S, J, Iso.trans_inv, Category.assoc]
+    rw [Iso.inv_hom_id_assoc, Iso.inv_hom_id_assoc]
   have hR : (originalIdealAffineTildeIso i U hU).inv ≫ R.hom =
       (tilde.functor Γ(Y,U)).map e.inv ≫ F.fromTildeΓ := by
     change (R ≪≫ (asIso F.fromTildeΓ).symm ≪≫
@@ -81,8 +85,10 @@ theorem originalIdealAffineTildeIso_inclusion_counit
     (tilde.functor Γ(Y,U)).map
       (ModuleCat.ofHom (RingHom.ker (i.app U).hom).subtype) ≫
       (tilde.functor Γ(Y,U)).map S'.inv ≫ G.fromTildeΓ
-  rw [← Category.assoc, hR, Category.assoc,
-    ← Scheme.Modules.fromTildeΓNatTrans.naturality r]
+  have hn := Scheme.Modules.fromTildeΓNatTrans.naturality r
+  change (tilde.functor Γ(Y,U)).map ((moduleSpecΓFunctor (R := Γ(Y,U))).map r) ≫
+    G.fromTildeΓ = F.fromTildeΓ ≫ r at hn
+  rw [← Category.assoc, hR, Category.assoc, ← hn]
   change (tilde.functor Γ(Y,U)).map e.inv ≫
       (tilde.functor Γ(Y,U)).map
         ((moduleSpecΓFunctor (R := Γ(Y,U))).map r) ≫ G.fromTildeΓ = _

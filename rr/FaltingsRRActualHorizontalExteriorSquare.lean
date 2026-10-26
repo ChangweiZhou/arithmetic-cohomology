@@ -77,11 +77,9 @@ local macro "originalH1Surjective%" : term =>
     `ArithCoh.Faltings.RiemannRochConstruction.originalLastH1_surjective)
 
 local macro "originalProjectionSquare%" : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsOriginalProjectionSquare
-    `ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalProjectionSquare)
+  return Lean.mkIdent `ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalProjectionSquare
 local macro "originalDeltaSquare_tmul%" : term =>
-  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsOriginalDeltaSquare
-    `ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_tmul)
+  return Lean.mkIdent `ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_tmul
 
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
@@ -142,6 +140,13 @@ def arithmeticOriginalFiveTermInsertion_naturality
   letI : FiniteDimensional ℂ (HR φ S.X₃ 0) :=
     module_finite_of_exact (PointPair.seqG φ S 0) (PointPair.seqδ φ S hS)
       (LinearMap.exact_iff.mp (PointPair.seqGδ_exact φ S hS)).symm
+  letI : FiniteDimensional ℂ (HR (baseHom (complexFibreMap C σ)) (complexLine C σ N) 0) :=
+    complexFibre_line_cohomology_finite C σ M (complexLine_locallyRankOne C σ N hN) 0
+  letI : FiniteDimensional ℂ (HR (baseHom (complexFibreMap C σ)) (complexLine C σ N) 1) :=
+    complexFibre_line_cohomology_finite C σ M (complexLine_locallyRankOne C σ N hN) 1
+  letI : FiniteDimensional ℂ (HR (baseHom (complexFibreMap C σ))
+      (restrictQuot (arithmeticComplexSupportInclusion C σ E) (complexLine C σ N)) 0) :=
+    (inferInstance : FiniteDimensional ℂ (HR φ S.X₃ 0))
   letI := FiniteDimensional.of_injective a0.toLinearMap a0.injective
   letI := FiniteDimensional.of_injective a1.toLinearMap a1.injective
   letI := FiniteDimensional.of_injective eB0.toLinearMap eB0.injective
@@ -166,16 +171,16 @@ def arithmeticOriginalFiveTermInsertion_naturality
   have sh : eB1.toLinearMap.comp f1 = g1.comp eA1.toLinearMap := by
     change eB1.toLinearMap.comp f1 = g1.comp (k1.comp a1.toLinearMap)
     simpa only [LinearMap.comp_assoc] using originalPointInclusion1% C σ E N hN
-  have hf0 : Function.Exact f0 fq :=
+  let hf0 : Function.Exact f0 fq :=
     Module.Flat.lTensor_exact ℂ (originalH0Exact% C E N hN)
-  have hfq : Function.Exact fq fδ :=
+  let hfq : Function.Exact fq fδ :=
     Module.Flat.lTensor_exact ℂ (originalQDeltaExact% C E N hN)
-  have hfδ : Function.Exact fδ f1 :=
+  let hfδ : Function.Exact fδ f1 :=
     Module.Flat.lTensor_exact ℂ (originalDeltaH1Exact% C E N hN)
-  have hf0inj : Function.Injective f0 :=
+  let hf0inj : Function.Injective f0 :=
     Module.Flat.lTensor_preserves_injective_linearMap (M := ℂ)
       (originalImageInclusion C E N 0) (originalH0Injective% C E N hN)
-  have hf1surj : Function.Surjective f1 :=
+  let hf1surj : Function.Surjective f1 :=
     LinearMap.lTensor_surjective ℂ (originalH1Surjective% C E N hN)
   imageFiveTermInsertion_naturality f0 fq fδ f1 g0 gq gδ g1
     hf0inj hf0 hfq hfδ hf1surj
