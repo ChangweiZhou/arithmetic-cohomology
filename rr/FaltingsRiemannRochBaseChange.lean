@@ -273,7 +273,8 @@ private def originalCechTopEquiv
     [HasExt.{0} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{0})]
     (ρ : SheafRAction R F) (q : ℕ) {A : Type} [AddCommGroup A] [Module R A]
     {U : TopologicalSpace.Opens X} (h : U = ⊤) (e : A ≃ₗ[R] RH ρ q U) :
-    A ≃ₗ[R] RH ρ q ⊤ := h ▸ e
+    A ≃ₗ[R] RH ρ q ⊤ :=
+  Eq.mp (congrArg (fun V => A ≃ₗ[R] RH ρ q V) h) e
 
 private def complexFibreCechH0 (L : C.X.Modules) :
     (systemCechComplex (RelativeCech.rectangleSystem C.f (complexArithmeticBaseMap K σ)

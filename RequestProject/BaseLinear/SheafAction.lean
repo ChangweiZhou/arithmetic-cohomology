@@ -3,8 +3,8 @@ module
 public import RequestProject.BaseLinear.CechNaturality
 public import RequestProject.SheafCohomology.CoeffLinear
 public import RequestProject.Arith.TwoTermQuasiIso
-public import FaltingsRRSectionRestrictionCompatibility
 public import RequestProject.BaseLinear.SectionModuleCore
+public import FaltingsRRSectionRestrictionCompatibility
 public import RequestProject.SheafCohomology.SheafActionCohomologyCore
 
 /-!
