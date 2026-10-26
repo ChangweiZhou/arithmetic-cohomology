@@ -1,7 +1,7 @@
 import RequestProject.Faltings.OriginalSupportedQuotientHaarDeterminant
 import RequestProject.SerreLambda.IntegralDualDeterminant
 
-/- SOURCE ONLY / UNCOMPILED.
+/- 
 Carrier-only generalization of the existing supported-Q coordinate-flag Haar
 proofs. The old geometric receiver is replaced solely by a finite projective
 O_K-module M and its retained determinant datum p. The coordinate flag,
@@ -30,7 +30,7 @@ variable {K : Type} [Field K] [NumberField K]
 
 abbrev carrierMixedSpace := Fin p.rank → mixedEmbedding.mixedSpace K
 
-def carrierCoordinate : M →ₗ[𝓞 K] Fin p.rank →₀ K :=
+def carrierCoordinateVector : M →ₗ[𝓞 K] Fin p.rank →₀ K :=
   (p.basis.repr.toLinearMap.restrictScalars (𝓞 K)).comp
     (TensorProduct.mk (𝓞 K) K M 1)
 
@@ -45,18 +45,22 @@ def carrierMixedLattice : Submodule ℤ (carrierMixedSpace M p) :=
 private theorem carrierMixedMap_apply (x : M) (i : Fin p.rank) :
     carrierMixedMap M p x i = mixedEmbedding K (p.basis.repr ((1 : K) ⊗ₜ[𝓞 K] x) i) := rfl
 private theorem carrierCoordinate_apply (x : M) (i : Fin p.rank) :
-    carrierCoordinate M p x i = p.basis.repr ((1 : K) ⊗ₜ[𝓞 K] x) i := rfl
+    carrierCoordinateVector M p x i = p.basis.repr ((1 : K) ⊗ₜ[𝓞 K] x) i := rfl
 /-- A common denominator is derived from finite generation of the actual
 cohomology module. It is not assumed as part of its real realization. -/
 private theorem carrierMixedDenominator :
     ∃ a : (𝓞 K)⁰, ∀ x i, IsLocalization.IsInteger (𝓞 K)
-      ((a : 𝓞 K) • carrierCoordinate M p x i) := by
+      ((a : 𝓞 K) • carrierCoordinateVector M p x i) := by
   classical
   obtain ⟨n, s, hs⟩ := Module.Finite.exists_fin (R := 𝓞 K)
     (M := M)
-  obtain ⟨a, ha⟩ := IsLocalization.exist_integer_multiples_of_finite (𝓞 K)⁰
-    (fun p : Fin n × Fin (p.rank) =>
-      carrierCoordinate M p (s p.1) p.2)
+  let coordinates : Fin n × Fin p.rank → K :=
+    fun ij => carrierCoordinateVector M p (s ij.1) ij.2
+  have hdenominator : ∃ a : (𝓞 K)⁰, ∀ ij : Fin n × Fin p.rank,
+      IsLocalization.IsInteger (𝓞 K) ((a : 𝓞 K) • coordinates ij) :=
+    IsLocalization.exist_integer_multiples_of_finite
+      (R := 𝓞 K) (S := K) (𝓞 K)⁰ coordinates
+  obtain ⟨a, ha⟩ := hdenominator
   refine ⟨a, fun x i => ?_⟩
   have hx : x ∈ Submodule.span (𝓞 K) (Set.range s) := by rw [hs]; trivial
   induction hx using Submodule.span_induction with
@@ -120,7 +124,7 @@ private theorem carrierMixedLattice_span :
   let b := Pi.basis fun i => (mixedEmbedding.latticeBasis K).map
     ((LinearEquiv.smulOfUnit (M := mixedEmbedding.mixedSpace K) (u i)).restrictScalars ℝ)
   have hcoord (i k : Fin (p.rank)) :
-      carrierCoordinate M p (z i).1 k =
+      carrierCoordinateVector M p (z i).1 k =
         ((z i).2 : 𝓞 K) • (Finsupp.single i (1 : K)) k := by
     have h := congrArg (fun v => (p.basis).repr v k) (hz i)
     change (p.basis).repr
@@ -142,7 +146,7 @@ private theorem carrierMixedLattice_span :
     refine ⟨(Module.Free.chooseBasis ℤ (𝓞 K) j) • (z i).1, ?_⟩
     funext k
     change mixedEmbedding K
-      (carrierCoordinate M p
+      (carrierCoordinateVector M p
         ((Module.Free.chooseBasis ℤ (𝓞 K) j) • (z i).1) k) = _
     rw [map_smul, Finsupp.smul_apply, hcoord]
     by_cases hik : i = k
@@ -1376,7 +1380,7 @@ theorem latticeNorm_ne_zero (I : (Submodule (𝓞 K) K)ˣ) : latticeNorm I ≠ 0
 
 @[simp] theorem latticeNorm_inv (I : (Submodule (𝓞 K) K)ˣ) :
     latticeNorm I⁻¹ = (latticeNorm I)⁻¹ := by
-  apply (eq_inv_iff_mul_eq_one (latticeNorm_ne_zero I)).mpr
+  apply (mul_eq_one_iff_eq_inv₀ (latticeNorm_ne_zero I)).mp
   rw [← latticeNorm_mul, inv_mul_cancel, latticeNorm_one]
 
 variable (M : Type) [AddCommGroup M] [Module (𝓞 K) M]
@@ -1468,16 +1472,42 @@ theorem actualMap_card_coker_eq_norm_ratio
     change Nat.card (N ⧸ L) = _
     exact Nat.card_congr
       (Submodule.Quotient.restrictScalarsEquiv ℤ (LinearMap.range f)).toEquiv
-  have hc := ZLattice.covolume_div_covolume_eq_relIndex' LM LN hle
+  have hc : ZLattice.covolume LM volume / ZLattice.covolume LN volume =
+      (LM.toAddSubgroup.relIndex LN.toAddSubgroup : ℝ) := by
+    classical
+    let b₁ := Module.Free.chooseBasis ℤ LM
+    let b₂ := (Module.Free.chooseBasis ℤ LN).reindex
+      (((Module.Free.chooseBasis ℤ LN).ofZLatticeBasis ℝ).indexEquiv
+        (b₁.ofZLatticeBasis ℝ))
+    rw [AddSubgroup.relIndex_eq_natAbs_det LM.toAddSubgroup LN.toAddSubgroup hle b₁ b₂,
+      Nat.cast_natAbs, Int.cast_abs]
+    trans |(b₂.ofZLatticeBasis ℝ).det (b₁.ofZLatticeBasis ℝ)|
+    · have hcov := ZLattice.covolume_eq_det_mul_measureReal LM volume b₁
+        (b₂.ofZLatticeBasis ℝ)
+      have hfund := ZLattice.covolume_eq_measure_fundamentalDomain LN volume
+        (ZLattice.isAddFundamentalDomain b₂ volume)
+      rw [← hfund] at hcov
+      rw [hcov, mul_div_cancel_right₀ _ (ZLattice.covolume_ne_zero LN volume)]
+      apply congrArg abs
+      apply congrArg (b₂.ofZLatticeBasis ℝ).det
+      funext i
+      exact (b₁.ofZLatticeBasis_apply ℝ LM i).symm
+    · rw [Basis.det_apply, Basis.det_apply, Int.cast_det]
+      congr; ext i j
+      rw [Matrix.map_apply, Basis.toMatrix_apply, Basis.toMatrix_apply,
+        Basis.ofZLatticeBasis_apply]
+      exact b₂.ofZLatticeBasis_repr_apply ℝ LN
+        ⟨(b₁ j).val, hle (b₁ j).property⟩ i
   rw [hi] at hc
   rw [← hc, carrierHaar_det M pM, carrierHaar_det N pN]
   change (latticeNorm pM.lattice *
       ZLattice.covolume (mixedEmbedding.integerLattice K) volume ^ n) /
     (latticeNorm pN.lattice *
-      ZLattice.covolume (mixedEmbedding.integerLattice K) volume ^ n) = _
+      ZLattice.covolume (mixedEmbedding.integerLattice K) volume ^ n) =
+        latticeNorm pM.lattice / latticeNorm pN.lattice
   have hz : ZLattice.covolume (mixedEmbedding.integerLattice K) volume ^ n ≠ 0 :=
     pow_ne_zero _ (ZLattice.covolume_ne_zero (mixedEmbedding.integerLattice K) volume)
-  field_simp [hz, latticeNorm_ne_zero pN.lattice]
+  field_simp [hz, latticeNorm_ne_zero pN.lattice] <;> ring
 
 end ExactIndexReadback
 end ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag

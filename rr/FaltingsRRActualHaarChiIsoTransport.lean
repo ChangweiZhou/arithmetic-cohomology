@@ -882,7 +882,8 @@ local macro "closeActualIsoTensorDegreeTransport" : tactic => do
       ``ArithCoh.Archimedean.ComplexPointInsertion.pointLambda,
       ``ArithCoh.Archimedean.ComplexPointInsertion.TopExterior,
       ``ArithCoh.FiniteHermitian.DetLine,
-      ``ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyLine]
+      ``ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology.cohomologyLine,
+      ``ArithCoh.Curves.HR, ``ArithCoh.Archimedean.ComplexPointInsertion.pointH]
     let hc ← Lean.Meta.deltaExpand ha[0]! aliases.contains
     let gc ← Lean.Meta.deltaExpand ga[0]! aliases.contains
     let ht' ← Lean.instantiateMVars (← Lean.Meta.deltaExpand
@@ -961,7 +962,6 @@ theorem originalPointNormHaarChi_arithmeticIso
       Real.log ‖w.embedding (actualIsoMatrix C N M hN hM e 0).det‖ -
         Real.log ‖w.embedding (actualIsoMatrix C N M hN hM e 1).det‖ := by
     have hv := actualIsoPointLambda_volume C N M hN hM e w.embedding
-    dsimp only at hv
     have hd0 : ‖w.embedding (actualIsoMatrix C N M hN hM e 0).det‖ ≠ 0 :=
       norm_ne_zero_iff.mpr ((map_ne_zero w.embedding).2
         (actualIsoMatrix_det_ne_zero C N M hN hM e 0))
@@ -971,7 +971,8 @@ theorem originalPointNormHaarChi_arithmeticIso
     have hn := (hνpos w _
       ((isoDensity% originalPointVolumeElement_ne_zero) C M hM w.embedding)).ne'
     change Real.log (ν w (determinantEquiv _ _ _)) - _ = _
-    rw [hv, hν, map_div₀, norm_div, Real.log_mul (div_ne_zero hd0 hd1) hn,
+    erw [hv]
+    rw [hν, map_div₀, norm_div, Real.log_mul (div_ne_zero hd0 hd1) hn,
       Real.log_div hd0 hd1]
     ring
   have hs := Finset.sum_congr (s₁ := Finset.univ) (s₂ := Finset.univ) rfl
