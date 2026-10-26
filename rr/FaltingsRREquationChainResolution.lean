@@ -48,20 +48,24 @@ def equationChainAugmentation (F : Fin n → B) :
 private theorem equationChainComplex_exactAt_succ (F : Fin n → B)
     (hF : RegularEquationFamily n F) (q : ℕ) :
     (equationChainComplex F).ExactAt (q+1) := by
-  rw [HomologicalComplex.exactAt_iff' _ (q+2) (q+1) q (by simp) (by simp)]
-  change (ShortComplex.mk (ModuleCat.ofHom (equationDifferential F (q+1)))
-    (ModuleCat.ofHom (equationDifferential F q)) _).Exact
-  rw [ShortComplex.moduleCat_exact_iff]
+  rw [HomologicalComplex.exactAt_iff' _ (q+1+1) (q+1) q (by simp) (by simp),
+    ShortComplex.moduleCat_exact_iff]
   intro x hx
-  exact equationDifferential_exact F hF q x hx
+  have hx' : equationDifferential F q x = 0 := by
+    simpa only [HomologicalComplex.sc', HomologicalComplex.shortComplexFunctor'_obj_g, equationChainComplex_d,
+      ModuleCat.hom_ofHom] using hx
+  obtain ⟨w, hw⟩ := equationDifferential_exact F hF q x hx'
+  exact ⟨w, by
+    simpa only [HomologicalComplex.sc', HomologicalComplex.shortComplexFunctor'_obj_f, equationChainComplex_d,
+      ModuleCat.hom_ofHom] using hw⟩
 
 private theorem equationChainComplex_exact_augmentation (F : Fin n → B) :
     (ShortComplex.mk ((equationChainComplex F).d 1 0)
       (ModuleCat.ofHom (equationAugmentation F)) (equationChainAugmentation_condition F)).Exact := by
-  rw [equationChainComplex_d]
   rw [ShortComplex.moduleCat_exact_iff]
   intro x hx
-  exact (equationAugmentation_exact F x).mp hx
+  obtain ⟨y, hy⟩ := (equationAugmentation_exact F x).mp hx
+  exact ⟨y, by simpa only [equationChainComplex_d F 0, ModuleCat.hom_ofHom] using hy⟩
 
 /-- This is the existing free equation complex with its actual augmentation.
 All degrees, including the proved zero tail, are retained. -/
@@ -84,7 +88,7 @@ def equationChainProjectiveResolution (F : Fin n → B)
         · exact (ModuleCat.epi_iff_surjective _).mpr (equationAugmentation_surjective F)
       all_goals rfl
     | succ q =>
-      rw [HomologicalComplex.quasiIsoAt_iff_exactAt']
+      rw [quasiIsoAt_iff_exactAt']
       · exact equationChainComplex_exactAt_succ F hF q
       · exact ChainComplex.exactAt_succ_single_obj _ _⟩
 
@@ -99,14 +103,16 @@ def equationChainProjectiveResolution (F : Fin n → B)
     apply LinearMap.ext
     intro x
     apply Subtype.ext
-    exact equationDifferential_squared F q x
+    simpa only [equationChainProjectiveResolution, equationChainComplex_d] using
+      equationDifferential_squared F q x
 
 /-- The top literal cochain is closed because the next actual equation term
 is proved zero. There is no omitted terminal syzygy. -/
 theorem equationChainProjectiveResolution_top_closed (F : Fin n → B)
     (hF : RegularEquationFamily n F) (φ : EquationHomTerm B n n) :
     (equationChainProjectiveResolution F hF).complex.d (n+1) n ≫ ModuleCat.ofHom φ = 0 := by
-  letI := equationTerm_subsingleton B n (n+1) (Nat.lt_succ_self n)
+  haveI : Subsingleton ((equationChainProjectiveResolution F hF).complex.X (n+1)) :=
+    equationTerm_subsingleton B n (n+1) (Nat.lt_succ_self n)
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro x
