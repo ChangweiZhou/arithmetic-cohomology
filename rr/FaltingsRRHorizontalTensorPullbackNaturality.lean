@@ -36,8 +36,9 @@ theorem actualRROriginalTensorPullback_unit_tmul
        (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app G).app W y)) := by
   let T := sheafTensor ((Scheme.Modules.pullback f).obj F)
     ((Scheme.Modules.pullback f).obj G)
-  have hc : (⨆ i, f ⁻¹ᵁ (W ⊓ U i)) = f ⁻¹ᵁ W := by
-    rw [← Scheme.Hom.preimage_iSup, chartMap_cover U hU W]
+  have hc : f ⁻¹ᵁ W ≤ ⨆ i, f ⁻¹ᵁ (W ⊓ U i) := by
+    rw [← Scheme.Hom.preimage_iSup]
+    exact f.preimage_mono (chartMap_cover U hU W)
   refine TopCat.Sheaf.eq_of_locally_eq' ⟨T.presheaf, T.isSheaf⟩
     (fun i => f ⁻¹ᵁ (W ⊓ U i)) (f ⁻¹ᵁ W)
     (fun i => homOfLE (f.preimage_mono inf_le_left)) hc _ _ (fun i => ?_)
@@ -50,7 +51,7 @@ theorem actualRROriginalTensorPullback_unit_tmul
         (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
           (sheafTensor F G)).app W
           (sheafTensorSection F G W (x ⊗ₜ[Γ(X, W)] y)))) = _
-  rw [← app_moduleRes ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+  erw [← app_moduleRes ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
     (sheafTensor F G))]
   rw [show moduleRes (sheafTensor F G) inf_le_left
       (sheafTensorSection F G W (x ⊗ₜ[Γ(X, W)] y)) =

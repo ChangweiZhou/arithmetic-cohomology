@@ -64,7 +64,7 @@ private theorem originalConormalIdealTilde_unit
       (((Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).inv.app
         (immersionIdealSheaf i)).app ⊤
         (pullbackSectionTop hU.fromSpec (immersionIdealSheaf i) U
-          (by simp [IsAffineOpen.fromSpec])
+          hU.fromSpec_preimage_self.ge
           ((originalIdealSectionsIso i U).inv x))) =
     tilde.toOpen (ModuleCat.of Γ(Y,U) (RingHom.ker (i.app U).hom)) ⊤ x := by
   let I := immersionIdealSheaf i
@@ -74,12 +74,13 @@ private theorem originalConormalIdealTilde_unit
   let e := originalIdealAffineTildeIso i U hU
   let s := (originalIdealSectionsIso i U).inv x
   let v := ((Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).inv.app I).app ⊤
-    (pullbackSectionTop hU.fromSpec I U (by simp [IsAffineOpen.fromSpec]) s)
+    (pullbackSectionTop hU.fromSpec I U hU.fromSpec_preimage_self.ge s)
   have hv : S.hom (R.hom.app ⊤ v) = s := by
     dsimp only [v]
     rw [originalConormalRestrictTop_unit]
     dsimp only [S, R, originalAffineSectionsLinearIso, Iso.trans_hom,
-      ModuleCat.isoMk_hom, Scheme.Modules.restrictAppIso]
+      Scheme.Modules.restrictAppIso]
+    trace_state
     simp only [Scheme.Modules.restrictFunctorComp_hom_app_app,
       Scheme.Modules.restrict_map, ConcreteCategory.comp_apply, Iso.refl_hom,
       CategoryTheory.Functor.mapIso_hom]
@@ -110,8 +111,8 @@ private theorem originalAffineIdealConormal_unit (J : Ideal B) (x : J) :
     (affineIdealPullbackConormalIso J).hom.app ⊤
       (pullbackSectionTop (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))
         (tilde (ModuleCat.of B J)) ⊤ (by simp)
-        (tilde.toOpen (ModuleCat.of B J) ⊤ x)) =
-    tilde.toOpen (ModuleCat.of (B ⧸ J) J.Cotangent) ⊤ (J.toCotangent x) := by
+        (tilde.toOpen (R := CommRingCat.of B) (ModuleCat.of B J) ⊤ x)) =
+    tilde.toOpen (R := CommRingCat.of (B ⧸ J)) (ModuleCat.of (B ⧸ J) J.Cotangent) ⊤ (J.toCotangent x) := by
   change ((tilde.functor (CommRingCat.of (B ⧸ J))).map
     (quotientTensorConormalEquivOverQuotient J).toModuleIso.hom).app ⊤
       (((affineTildePullbackIso (CommRingCat.ofHom (Ideal.Quotient.mk J))).hom.app
@@ -119,7 +120,7 @@ private theorem originalAffineIdealConormal_unit (J : Ideal B) (x : J) :
   rw [affineTildePullbackIso_sectionTop]
   have h := congrArg (fun f => f ((1 : B ⧸ J) ⊗ₜ[B] x))
     (tilde.toOpen_map_app (quotientTensorConormalEquivOverQuotient J).toModuleIso.hom ⊤)
-  change _ = tilde.toOpen (ModuleCat.of (B ⧸ J) J.Cotangent) ⊤
+  change _ = tilde.toOpen (R := CommRingCat.of (B ⧸ J)) (ModuleCat.of (B ⧸ J) J.Cotangent) ⊤
     (quotientTensorConormalEquiv J ((1 : B ⧸ J) ⊗ₜ[B] x)) at h
   simpa only [← map_one (Ideal.Quotient.mk J),
     quotientTensorConormalEquiv_generator, one_smul] using h
@@ -129,12 +130,13 @@ private theorem originalAffineSourceConormal_unit
     (x : RingHom.ker φ.hom) :
     (affineSourceConormalIso φ hφ).hom.app ⊤
       (pullbackSectionTop (Spec.map φ) (tilde (ModuleCat.of B (RingHom.ker φ.hom)))
-        ⊤ (by simp) (tilde.toOpen (ModuleCat.of B (RingHom.ker φ.hom)) ⊤ x)) =
+        ⊤ (by simp) (tilde.toOpen (R := B) (ModuleCat.of B (RingHom.ker φ.hom)) ⊤ x)) =
     pullbackSectionTop
       (Spec.map (CommRingCat.ofHom (affineQuotientEquiv φ hφ).toRingHom))
       (tilde (ModuleCat.of (B ⧸ RingHom.ker φ.hom) (RingHom.ker φ.hom).Cotangent))
       ⊤ (by simp)
-      (tilde.toOpen (ModuleCat.of (B ⧸ RingHom.ker φ.hom)
+      (tilde.toOpen (R := CommRingCat.of (B ⧸ RingHom.ker φ.hom))
+        (ModuleCat.of (B ⧸ RingHom.ker φ.hom)
         (RingHom.ker φ.hom).Cotangent) ⊤ ((RingHom.ker φ.hom).toCotangent x)) := by
   dsimp only [affineSourceConormalIso, Iso.trans_hom, Iso.app_hom,
     Iso.symm_hom, Functor.mapIso_hom, Scheme.Modules.Hom.comp_app]
@@ -150,14 +152,16 @@ private theorem originalConormalAffineSpec_unit
     (conormalAffineSpecIso i U hU).hom.app ⊤
       ((linePullbackIsoAux (hU.preimage i).fromSpec i (immersionIdealSheaf i)).inv.app ⊤
         (pullbackSectionTop ((hU.preimage i).fromSpec ≫ i)
-          (immersionIdealSheaf i) U (by simp [IsAffineOpen.fromSpec])
+          (immersionIdealSheaf i) U (by
+            rw [Scheme.Hom.comp_preimage]; exact (hU.preimage i).fromSpec_preimage_self.ge)
           ((originalIdealSectionsIso i U).inv x))) =
     pullbackSectionTop
       (Spec.map (CommRingCat.ofHom
         (affineQuotientEquiv (i.app U) (i.app_surjective U hU)).toRingHom))
       (tilde (ModuleCat.of (Γ(Y,U) ⧸ RingHom.ker (i.app U).hom)
         (RingHom.ker (i.app U).hom).Cotangent)) ⊤ (by simp)
-      (tilde.toOpen (ModuleCat.of (Γ(Y,U) ⧸ RingHom.ker (i.app U).hom)
+      (tilde.toOpen (R := CommRingCat.of (Γ(Y,U) ⧸ RingHom.ker (i.app U).hom))
+        (ModuleCat.of (Γ(Y,U) ⧸ RingHom.ker (i.app U).hom)
         (RingHom.ker (i.app U).hom).Cotangent) ⊤
         ((RingHom.ker (i.app U).hom).toCotangent x)) := by
   let M := immersionIdealSheaf i
@@ -169,7 +173,7 @@ private theorem originalConormalAffineSpec_unit
     simpa only [g, a, Scheme.Hom.appLE_eq_app] using
       (IsAffineOpen.SpecMap_appLE_fromSpec i hU (hU.preimage i) le_rfl).symm
   have ht : t.hom.app ⊤
-      (pullbackSectionTop hU.fromSpec M U (by simp [IsAffineOpen.fromSpec])
+      (pullbackSectionTop hU.fromSpec M U hU.fromSpec_preimage_self.ge
         ((originalIdealSectionsIso i U).inv x)) =
       tilde.toOpen (ModuleCat.of Γ(Y,U) (RingHom.ker (i.app U).hom)) ⊤ x :=
     originalConormalIdealTilde_unit i U hU x
@@ -194,49 +198,49 @@ local instance : IsClosedImmersion C.embedding := C.closed
 local instance : (immersionIdealSheaf C.embedding).IsQuasicoherent :=
   immersionIdealSheaf_isQuasicoherent_of_isClosedImmersion C.embedding
 local notation "A" => C.regularImmersion
-local notation "U" => A.U k
+local notation "U" => (A).U k
 local notation "V" => conormalCover C k
 local notation "I" => immersionIdealSheaf C.embedding
 local notation "F" => immersionConormalSheaf C.embedding
 
 /-- The literal original ideal section, then original embedding unit, then
 actual top restriction. Its definition has no chart or conormal normalization. -/
-def originalArithmeticConormalUnitTop (x : A.ideal k) : Γ(F.restrict V.ι, ⊤) :=
-  ((Scheme.Modules.restrictFunctorIsoPullback V.ι).inv.app F).app ⊤
-    (pullbackSectionTop V.ι F V (by simp)
+def originalArithmeticConormalUnitTop (x : (A).ideal k) : Γ((F).restrict (V).ι, ⊤) :=
+  ((Scheme.Modules.restrictFunctorIsoPullback (V).ι).inv.app F).app ⊤
+    (pullbackSectionTop (V).ι F V (by simp)
       (((Scheme.Modules.pullbackPushforwardAdjunction C.embedding).unit.app I).app U
         ((originalIdealSectionsIso C.embedding U).inv x)))
 
 /-- Explicit restriction version for the existing original frame-coordinate
 readback. No second pullback unit is silently identified with restriction. -/
-theorem originalArithmeticConormalUnitTop_restriction (x : A.ideal k) :
+theorem originalArithmeticConormalUnitTop_restriction (x : (A).ideal k) :
     originalArithmeticConormalUnitTop C k x =
-    (F.restrict V.ι).presheaf.map (homOfLE (show ⊤ ≤ V.ι ⁻¹ᵁ V by simp)).op
-      (F.presheaf.map (homOfLE (V.ι.image_preimage_le V)).op
+    ((F).restrict (V).ι).presheaf.map (homOfLE (show ⊤ ≤ (V).ι ⁻¹ᵁ V by simp)).op
+      ((F).presheaf.map (homOfLE ((V).ι.image_preimage_le V)).op
         (((Scheme.Modules.pullbackPushforwardAdjunction C.embedding).unit.app I).app U
           ((originalIdealSectionsIso C.embedding U).inv x))) :=
-  originalConormalRestrictTop_unit V.ι F V (by simp) _
+  originalConormalRestrictTop_unit (V).ι F V (by simp) _
 
 /-- The ORIGINAL atlas chart sends the ORIGINAL conormal unit to the class
 of the SAME arithmetic ideal element, pulled through the actual source chart. -/
-theorem originalArithmeticGlobalConormalChart_unit (x : A.ideal k) :
-    (A.globalConormalChartIso k).hom.app ⊤ (originalArithmeticConormalUnitTop C k x) =
-    pullbackSectionTop (A.sourceChartMap k) (A.quotientConormalSheaf k) ⊤ (by simp)
-      (tilde.toOpen (ModuleCat.of (A.quotientRing k) (A.conormal k)) ⊤
-        ((A.ideal k).toCotangent x)) := by
-  let hV := (A.affine k).preimage C.embedding
+theorem originalArithmeticGlobalConormalChart_unit (x : (A).ideal k) :
+    ((A).globalConormalChartIso k).hom.app ⊤ (originalArithmeticConormalUnitTop C k x) =
+    pullbackSectionTop ((A).sourceChartMap k) ((A).quotientConormalSheaf k) ⊤ (by simp)
+      (tilde.toOpen (ModuleCat.of ((A).quotientRing k) ((A).conormal k)) ⊤
+        (((A).ideal k).toCotangent x)) := by
+  let hV := ((A).affine k).preimage C.embedding
   let a := hV.isoSpec.hom
   let g := hV.fromSpec
-  let b := Spec.map (CommRingCat.ofHom (A.quotientRingEquiv k).toRingHom)
-  let Q := A.quotientConormalSheaf k
-  let e : F.restrict g ≅ (Scheme.Modules.pullback b).obj Q :=
-    conormalAffineSpecIso C.embedding U (A.affine k)
-  have hj : V.ι = a ≫ g := by
+  let b := Spec.map (CommRingCat.ofHom ((A).quotientRingEquiv k).toRingHom)
+  let Q := (A).quotientConormalSheaf k
+  let e : (F).restrict g ≅ (Scheme.Modules.pullback b).obj Q :=
+    conormalAffineSpecIso C.embedding U ((A).affine k)
+  have hj : (V).ι = a ≫ g := by
     simp only [a, g, IsAffineOpen.fromSpec, Iso.hom_inv_id_assoc]
-  have hQ : V.ι ≫ C.embedding = a ≫ (g ≫ C.embedding) := by
+  have hQ : (V).ι ≫ C.embedding = a ≫ (g ≫ C.embedding) := by
     rw [hj, Category.assoc]
-  let R := lineRestrictionIsoAux a g V.ι hj F
-  let D := R ≪≫ (Scheme.Modules.restrictFunctorIsoPullback a).app (F.restrict g)
+  let R := lineRestrictionIsoAux a g (V).ι hj F
+  let D := R ≪≫ (Scheme.Modules.restrictFunctorIsoPullback a).app ((F).restrict g)
   have hR : ((Scheme.Modules.restrictFunctorCongr hj.symm).inv.app F ≫
       (Scheme.Modules.restrictFunctorComp a g).hom.app F) = R.hom := by
     apply Scheme.Modules.hom_ext
@@ -245,7 +249,7 @@ theorem originalArithmeticGlobalConormalChart_unit (x : A.ideal k) :
       Scheme.Modules.Hom.comp_app,
       Scheme.Modules.restrictFunctorCongr_inv_app_app,
       Scheme.Modules.restrictFunctorCongr_hom_app_app]
-  have he : (A.globalConormalChartIso k).hom = D.hom ≫
+  have he : ((A).globalConormalChartIso k).hom = D.hom ≫
       (Scheme.Modules.pullback a).map e.hom ≫
       (Scheme.Modules.pullbackComp a b).hom.app Q := by
     dsimp only [RegularImmersionAtlas.globalConormalChartIso, D, R,
@@ -254,19 +258,19 @@ theorem originalArithmeticGlobalConormalChart_unit (x : A.ideal k) :
     simp only [Category.assoc]
     rw [(Scheme.Modules.restrictFunctorIsoPullback a).hom.naturality_assoc]
     have hR' := congrArg (fun f => f ≫
-      (Scheme.Modules.restrictFunctorIsoPullback a).hom.app (F.restrict g) ≫
+      (Scheme.Modules.restrictFunctorIsoPullback a).hom.app ((F).restrict g) ≫
       (Scheme.Modules.pullback a).map e.hom ≫
       (Scheme.Modules.pullbackComp a b).hom.app Q) hR
     simpa only [R, D, lineRestrictionIsoAux, Iso.trans_hom, Iso.app_hom,
       Category.assoc] using hR'
-  have hu := linePullbackSectionTop_refinement a g V.ι C.embedding I hj hQ U
-    (by simp [g, IsAffineOpen.fromSpec]) (by simp [V, conormalCover])
+  have hu := linePullbackSectionTop_refinement a g (V).ι C.embedding I hj hQ U
+    (by rw [Scheme.Hom.comp_preimage]; exact hV.fromSpec_preimage_self.ge) (by rw [Scheme.Hom.comp_preimage, Scheme.Opens.ι_preimage_self])
     ((originalIdealSectionsIso C.embedding U).inv x)
   have hsource : originalArithmeticConormalUnitTop C k x =
-      (linePullbackIsoAux V.ι C.embedding I).inv.app ⊤
-        (pullbackSectionTop (V.ι ≫ C.embedding) I U
-          (by simp [V, conormalCover]) ((originalIdealSectionsIso C.embedding U).inv x)) :=
-    originalConormalUnitTop_eq_composite V.ι C.embedding I U _ _
+      (linePullbackIsoAux (V).ι C.embedding I).inv.app ⊤
+        (pullbackSectionTop ((V).ι ≫ C.embedding) I U
+          (by rw [Scheme.Hom.comp_preimage, Scheme.Opens.ι_preimage_self]) ((originalIdealSectionsIso C.embedding U).inv x)) :=
+    originalConormalUnitTop_eq_composite (V).ι C.embedding I U _ _
   rw [he, Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply,
     Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply, hsource]
   rw [show D.hom.app ⊤ _ = _ from hu, pullbackSectionTop_map,
