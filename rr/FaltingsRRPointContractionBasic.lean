@@ -31,6 +31,7 @@ theorem pointContract_multivector (d : Module.Dual R (Fin N → R)) :
       ExteriorAlgebra.ιMulti_zero_apply, mul_one,
       CliffordAlgebra.contractLeft_ι, Fin.val_zero, pow_zero, one_smul,
       Algebra.smul_def]
+    simp only [map_one, one_mul]
   | succ j ih =>
     intro v
     have hremove (i : Fin (j+1)) :
@@ -49,6 +50,7 @@ theorem pointContract_multivector (d : Module.Dual R (Fin N → R)) :
     rw [hremove, ExteriorAlgebra.ιMulti_succ_apply]
     simp only [Fin.cons_zero, Fin.tail_cons, Fin.val_succ, pow_succ,
       mul_neg_one, neg_smul, mul_smul_comm]
+    rfl
 
 /-- The finite determinant expansion with the original pairing convention:
 functionals index columns, vectors index rows. -/
