@@ -2,6 +2,7 @@ module
 
 public import RequestProject.PNSerreDuality.LaurentComplex
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.Data.Int.Interval
 
 /-!
 # The Laurent Čech complex retracts onto its cohomology

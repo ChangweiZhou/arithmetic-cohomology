@@ -110,6 +110,6 @@ theorem originalVerticalComponent_structure_Hq_finiteOK
   originalVerticalComponent_anyLine_Hq_finiteOK C x v hx
     (SheafOfModules.unit
       (originalVerticalComponentScheme C x v hx).ringCatSheaf)
-    (locallyRankOne_unit _) q
+    (fun _ => ⟨⊤, trivial, ⟨Scheme.Modules.restrictUnitIso (⊤ : (originalVerticalComponentScheme C x v hx).Opens).ι⟩⟩) q
 
 end ArithCoh.Faltings.Calculus
