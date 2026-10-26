@@ -63,10 +63,10 @@ variable {X S Y T : Scheme.{u}} (f : X ⟶ S)
 
 /-- The rank of a morphism `f : X ⟶ S` of schemes at a point `s : S`, when `S` is affine.
 This is used as an auxiliary definition to define `AlgebraicGeometry.finrank`. -/
-private def IsAffine.finrank [IsAffine S] (f : X ⟶ S) (s : S) : ℕ :=
+def IsAffine.finrank [IsAffine S] (f : X ⟶ S) (s : S) : ℕ :=
   f.appTop.hom.finrank (S.isoSpec.hom s)
 
-private lemma IsAffine.finrank_of_isPullback [IsAffine S] [IsAffine T]
+lemma IsAffine.finrank_of_isPullback [IsAffine S] [IsAffine T]
     (f' : Y ⟶ T) (g' : Y ⟶ X) (g : T ⟶ S) (h : IsPullback g' f' f g) [Flat f] [IsFinite f]
     (s : S) (t : T) (hs : g t = s) :
     IsAffine.finrank f' t = IsAffine.finrank f s := by
@@ -78,12 +78,12 @@ private lemma IsAffine.finrank_of_isPullback [IsAffine S] [IsAffine T]
     ← Scheme.Hom.comp_apply, ← Scheme.isoSpec_hom_naturality]
   rfl
 
-private lemma IsAffine.finrank_snd [IsAffine S] [IsAffine T]
+lemma IsAffine.finrank_snd [IsAffine S] [IsAffine T]
     (g : T ⟶ S) [Flat f] [IsFinite f] (x : T) :
     IsAffine.finrank (pullback.snd f g) x = IsAffine.finrank f (g x) :=
   finrank_of_isPullback f _ _ _ (.of_hasPullback _ _) _ _ rfl
 
-private lemma IsAffine.finrank_comp_left_of_isIso [IsAffine S]
+lemma IsAffine.finrank_comp_left_of_isIso [IsAffine S]
     (f : X ⟶ Y) (g : Y ⟶ S) [IsIso f] [IsFinite g] [Flat g] :
     IsAffine.finrank (f ≫ g) = IsAffine.finrank g := by
   ext z
@@ -97,7 +97,7 @@ def Scheme.Hom.finrank {X S : Scheme.{u}} (f : X ⟶ S) (s : S) : ℕ :=
   IsAffine.finrank (pullback.snd f (S.affineOpenCover.f <| S.affineOpenCover.idx s))
     (S.affineOpenCover.covers s).choose
 
-private lemma Scheme.Hom.finrank_eq_finrank_snd_of_isAffine (g : T ⟶ S) [IsAffine T] (t : T)
+lemma Scheme.Hom.finrank_eq_finrank_snd_of_isAffine (g : T ⟶ S) [IsAffine T] (t : T)
     [Flat f] [IsFinite f] :
     f.finrank (g t) = IsAffine.finrank (pullback.snd f g) t := by
   let i := S.affineOpenCover.f (S.affineOpenCover.idx (g t))
@@ -114,7 +114,7 @@ private lemma Scheme.Hom.finrank_eq_finrank_snd_of_isAffine (g : T ⟶ S) [IsAff
   · simp_rw [← hyr]
     exact IsAffine.finrank_snd (pullback.snd f g) (u ≫ pullback.snd _ _) z
 
-private lemma Scheme.Hom.finrank_eq_of_isAffine [IsAffine S] [Flat f] [IsFinite f] (s : S) :
+lemma Scheme.Hom.finrank_eq_of_isAffine [IsAffine S] [Flat f] [IsFinite f] (s : S) :
     f.finrank s = IsAffine.finrank f s := by
   rw [show s = (𝟙 S : S ⟶ S) s from rfl, finrank_eq_finrank_snd_of_isAffine,
     IsAffine.finrank_snd]

@@ -86,5 +86,5 @@ theorem toModulesSectionsEquiv_coe (U : X.affineOpens)
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
-#print axioms AlgebraicGeometry.Scheme.IdealSheafData.toModulesSectionsEquiv
-#print axioms AlgebraicGeometry.Scheme.IdealSheafData.toModulesSectionsEquiv_coe
+-- (moved out of module) #print axioms AlgebraicGeometry.Scheme.IdealSheafData.toModulesSectionsEquiv
+-- (moved out of module) #print axioms AlgebraicGeometry.Scheme.IdealSheafData.toModulesSectionsEquiv_coe

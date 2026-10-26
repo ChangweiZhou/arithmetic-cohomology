@@ -59,5 +59,5 @@ theorem subschemeι_app_toModulesι (U : X.Opens) (s : Γ(I.toModules, U)) :
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
-#print axioms AlgebraicGeometry.Scheme.IdealSheafData.toModules
-#print axioms AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_app_toModulesι
+-- (moved out of module) #print axioms AlgebraicGeometry.Scheme.IdealSheafData.toModules
+-- (moved out of module) #print axioms AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_app_toModulesι

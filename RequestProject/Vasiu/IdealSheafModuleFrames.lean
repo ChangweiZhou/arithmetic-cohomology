@@ -151,6 +151,6 @@ theorem isFrameOn_regularEquationSection (U : X.affineOpens) {t : Γ(X, U.1)}
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 
-#print axioms VasiuICM.regularPrincipalIdealEquiv
-#print axioms VasiuICM.affineRestriction_mem_nonZeroDivisors
-#print axioms AlgebraicGeometry.Scheme.IdealSheafData.isFrameOn_regularEquationSection
+-- (moved out of module) #print axioms VasiuICM.regularPrincipalIdealEquiv
+-- (moved out of module) #print axioms VasiuICM.affineRestriction_mem_nonZeroDivisors
+-- (moved out of module) #print axioms AlgebraicGeometry.Scheme.IdealSheafData.isFrameOn_regularEquationSection
