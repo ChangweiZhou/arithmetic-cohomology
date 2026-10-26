@@ -47,6 +47,20 @@ private def cartierTotalSingletonTerm
     eqToHom (congrArg (fun k : ℤ => ((serreSheafCechFunctor R N).obj (J.X k)).X 0)
       (sub_zero n)) ≫ cartierSingletonExtract C a (J.X n)
 
+private theorem cartierTotalSingleton_transport
+    (J : CochainComplex (space R N).Modules ℤ) (n m m' : ℤ) (hm : m = n) (hm' : m' = n + 1)
+    (y : ((serreSheafCechFunctor R N).obj (J.X m)).X 0) :
+    cartierSingletonExtract C a (J.X (n + 1))
+      (eqToHom (congrArg (fun k : ℤ => ((serreSheafCechFunctor R N).obj (J.X k)).X 0) hm')
+        (((serreSheafCechFunctor R N).map (J.d m m')).f 0 y)) =
+      (originalCartierSingletonFunctor C a).map (J.d n (n + 1))
+        (cartierSingletonExtract C a (J.X n)
+          (eqToHom (congrArg (fun k : ℤ => ((serreSheafCechFunctor R N).obj (J.X k)).X 0) hm)
+            y)) := by
+  subst hm hm'
+  simp only [eqToHom_refl, ModuleCat.id_apply]
+  rfl
+
 private theorem cartierTotalSingletonTerm_d
     (J : CochainComplex (space R N).Modules ℤ) (n : ℤ) :
     (serreCechTotal R N J).d n (n+1) ≫ cartierTotalSingletonTerm C a J (n+1) =
@@ -56,12 +70,12 @@ private theorem cartierTotalSingletonTerm_d
   ext x
   have h := serreCechTotal_d_projection_of_lower_zero R N J n
     ⟨0, Nat.zero_lt_succ _⟩ x (fun b hb => absurd hb (Nat.not_lt_zero _))
-  have h' := congrArg (fun z => z.val {a}) h
-  simpa only [cartierTotalSingletonTerm,cartierSingletonExtract,
-    serreCechComponentSheafDifferential,serreCechComponent,
-    originalCartierSingletonFunctor,serreSheafCechFunctor,ModuleCat.comp_apply,
-    eqToHom_refl,ModuleCat.id_apply,ModuleCat.ofHom_apply,Fin.val_zero,
-    Nat.cast_zero,sub_zero,Int.negOnePow_zero,one_smul] using h'
+  simp only [cartierTotalSingletonTerm, ModuleCat.hom_comp, LinearMap.comp_apply]
+  rw [h]
+  have h0 : (((⟨0, Nat.zero_lt_succ _⟩ : Fin (N + 1)) : ℕ) : ℤ).negOnePow = 1 := by
+    simp
+  rw [h0, one_smul]
+  exact cartierTotalSingleton_transport C a J n _ _ (sub_zero n) (sub_zero (n + 1)) _
 
 /-- This is the literal projection to Cech degree zero and then the chosen
 original singleton. It is a chain map because no negative Cech degree feeds
@@ -74,7 +88,7 @@ def originalCartierTotalSingleton
   comm' i j hij := by
     have hj : j = i+1 := hij.symm
     subst j
-    exact cartierTotalSingletonTerm_d C a J i
+    exact (cartierTotalSingletonTerm_d C a J i).symm
 
 /-- Actual singleton extraction commutes with every original sheaf-chain
 map, including both truncation inclusions and both fixed quotient roofs. -/
@@ -95,7 +109,7 @@ map, including both truncation inclusions and both fixed quotient roofs. -/
   simp only [serreCechComponentProjection,ModuleCat.comp_apply,← h',
     SerreCechTotalCoordinates.componentMap,serreCechComponentIso,
     serreCechBicomplexFunctor,serreSheafCechFunctorZ,Functor.comp_map,
-    SerreCechTotalCoordinates.extendMap_f_hom_assoc,cartierSingletonExtract,
+    SerreCechTotalCoordinates.extendMap_f_hom,cartierSingletonExtract,
     originalCartierSingletonFunctor,serreSheafCechFunctor,ModuleCat.ofHom_apply,
     sub_zero,eqToHom_refl,ModuleCat.id_apply]
   rfl
