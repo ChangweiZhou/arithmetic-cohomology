@@ -22,13 +22,11 @@ variable {K : Type} [Field K] [NumberField K]
   [IsIntegral E.D] (σ : K →+* ℂ) (N : C.X.Modules)
 attribute [local instance] coordinateAlgebra
 local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
-local instance : FiniteDimensional K (primeHorizontalGenericField C E) :=
-  primeHorizontalGenericField_finite C E
-local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) :=
-  primeHorizontalGenericField_separable C E
-local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
-  primeHorizontalPointIndex K (primeHorizontalGenericField C E))
+attribute [local instance] instFieldPrimeHorizontalGenericField_faltingsRRActualRestrictionGreenFrame
+  instFiniteDimensionalPrimeHorizontalGenericField_faltingsRRActualRestrictionGreenFrame
+  instIsSeparablePrimeHorizontalGenericField_faltingsRRActualRestrictionGreenFrame
+local notation "J" =>
+  @primeHorizontalPointIndex K (primeHorizontalGenericField C E) _ _ _ σ.toAlgebra
 local notation "Dσ" => arithmeticComplexSupport C σ E
 local notation "iσ" => arithmeticComplexSupportInclusion C σ E
 local notation "pσ" => primeHorizontalOriginalPoint C E σ
@@ -83,11 +81,10 @@ private def actualRRRestrictionSectionsPointEvaluation (j : J) :
     Γ(Fσ, ⊤) →ₗ[ℂ] GeometricComplexPointFibre Wσ (pσ j).val where
   toFun s := ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
       (actualRRRestrictionSupportFibreIso C E σ N j)).hom
-    (by simpa only [Scheme.Hom.preimage_top] using
-      (((Scheme.Modules.pullbackPushforwardAdjunction
-        (actualRRRestrictionSupportPoint C E σ j)).unit.app Fσ).app ⊤ s))
+    (((Scheme.Modules.pullbackPushforwardAdjunction
+        (actualRRRestrictionSupportPoint C E σ j)).unit.app Fσ).app ⊤ s)
   map_add' s t := by
-    simp only [map_add, id_eq]
+    simp only [map_add]
   map_smul' c s := by
     let r := actualRRRestrictionSupportPoint C E σ j
     let u := (Scheme.Modules.pullbackPushforwardAdjunction r).unit.app Fσ
