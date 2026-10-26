@@ -30,11 +30,11 @@ abbrev originalChartRing : CommRingCat :=
 abbrev polynomialChartRing : CommRingCat :=
   CommRingCat.of (MvPolynomial (Fin C.dimension) ℂ)
 
-local instance originalSectionsAlgebra : Algebra (𝓞 K) (originalChartRing C i) :=
+local instance originalSectionsAlgebra_ComplexProjectiveAmbientDifferentialTransport : Algebra (𝓞 K) (originalChartRing C i) :=
   (structureMap (𝓞 K) C.dimension).sectionsAlgebra
     (standardOpen (𝓞 K) C.dimension i)
 
-local instance ambientSectionsAlgebra :
+local instance ambientSectionsAlgebra_ComplexProjectiveAmbientDifferentialTransport :
     Algebra ℂ Γ(complexProjectiveAmbient C σ, complexProjectiveAmbientChartOpen C σ i) :=
   affineSectionAlgebra
     (pullback.snd (structureMap (𝓞 K) C.dimension) (complexArithmeticBaseMap K σ))

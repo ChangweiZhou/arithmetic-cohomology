@@ -29,7 +29,7 @@ variable {K : Type} [Field K] [NumberField K]
 variable (C : LCIProjectiveFlatRelativeCurve K)
 variable (i : Fin (C.dimension + 1))
 
-local instance originalSectionsAlgebra :
+local instance originalSectionsAlgebra_ComplexOriginalTopDifferentialGenerator :
     Algebra (𝓞 K) (originalChartRing C.toProjectiveFlatRelativeCurve i) :=
   (structureMap (𝓞 K) C.dimension).sectionsAlgebra
     (standardOpen (𝓞 K) C.dimension i)

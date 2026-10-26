@@ -17,7 +17,7 @@ variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)) (L : C.X.Modules)
 
-local instance pointTopology : TopologicalSpace (ComplexRationalPoint C σ) :=
+local instance pointTopology_ComplexFibreIntegratedH1MetricAudit : TopologicalSpace (ComplexRationalPoint C σ) :=
   complexRationalPointTopology C σ
 
 variable (P : ComplexFibreFiniteFramePartition C σ hSmooth L)

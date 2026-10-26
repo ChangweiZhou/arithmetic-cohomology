@@ -31,7 +31,7 @@ variable (C : LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
 variable (i : Fin (C.dimension + 1)) {T : CommRingCat}
 variable (f : chartRing C.toProjectiveFlatRelativeCurve σ i ⟶ T)
 
-local instance originalSectionsAlgebra :
+local instance originalSectionsAlgebra_ComplexRefinedAmbientTopComparison :
     Algebra (𝓞 K) (originalChartRing C.toProjectiveFlatRelativeCurve i) :=
   (structureMap (𝓞 K) C.dimension).sectionsAlgebra
     (standardOpen (𝓞 K) C.dimension i)

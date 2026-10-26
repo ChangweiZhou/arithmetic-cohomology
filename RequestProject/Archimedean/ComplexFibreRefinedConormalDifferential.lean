@@ -30,7 +30,7 @@ namespace ArithCoh.Archimedean.ComplexFibreRefinedConormalDifferential
 variable {K : Type} [Field K] [NumberField K]
 variable (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
 variable (i : Fin (C.dimension + 1))
-local instance actualCurveAlgebra : Algebra ℂ (chartRing C σ i) :=
+local instance actualCurveAlgebra_ComplexFibreRefinedConormalDifferential : Algebra ℂ (chartRing C σ i) :=
   affineSectionAlgebra (complexFibreMap C σ) (complexFibreCurveChartOpen C σ i)
 /-- Original ideal unit tensors generate the actual double-extension source.
 Thus the geometric normalization determines a morphism on every element. -/

@@ -33,12 +33,12 @@ variable {K : Type} [Field K] [NumberField K]
 variable (C : LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
 variable (i : Fin (C.dimension + 1))
 
-local instance originalSectionsAlgebra :
+local instance originalSectionsAlgebra_ComplexRefinedAmbientDifferentialComparison :
     Algebra (𝓞 K) (originalChartRing C.toProjectiveFlatRelativeCurve i) :=
   (structureMap (𝓞 K) C.dimension).sectionsAlgebra
     (standardOpen (𝓞 K) C.dimension i)
 
-local instance chartAlgebra :
+local instance chartAlgebra_ComplexRefinedAmbientDifferentialComparison :
     Algebra ℂ (chartRing C.toProjectiveFlatRelativeCurve σ i) :=
   affineSectionAlgebra (complexFibreMap C.toProjectiveFlatRelativeCurve σ)
     (complexFibreCurveChartOpen C.toProjectiveFlatRelativeCurve σ i)

@@ -23,7 +23,7 @@ variable {K : Type} [Field K] [NumberField K]
   (p : ComplexRationalPoint C σ)
 
 local notation "d" => complexFibreChosenChart C σ hSmooth p
-local instance coordinateFrameSectionAlgebra : Algebra ℂ (SectionRing C σ hSmooth p) :=
+local instance coordinateFrameSectionAlgebra_ChosenChartDiagonalCoordinateFrame : Algebra ℂ (SectionRing C σ hSmooth p) :=
   affineSectionAlgebra (complexFibreMap C σ) (d).affineOpen
 local notation "X" => tensorScheme C σ hSmooth p
 local notation "f" => tensorStructure C σ hSmooth p

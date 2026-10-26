@@ -31,7 +31,7 @@ local instance curveSectionsAlgebra :
   affineSectionAlgebra (complexFibreMap C.toProjectiveFlatRelativeCurve σ)
     (complexFibreCurveChartOpen C.toProjectiveFlatRelativeCurve σ i)
 
-local instance ambientSectionsAlgebra :
+local instance ambientSectionsAlgebra_ComplexRefinedAmbientScalarMap :
     Algebra ℂ Γ(complexProjectiveAmbient C.toProjectiveFlatRelativeCurve σ,
       complexProjectiveAmbientChartOpen C.toProjectiveFlatRelativeCurve σ i) :=
   affineSectionAlgebra

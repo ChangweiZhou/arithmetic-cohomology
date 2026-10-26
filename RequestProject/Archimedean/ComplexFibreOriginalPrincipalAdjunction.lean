@@ -26,7 +26,7 @@ variable {K : Type} [Field K] [NumberField K]
 variable (C : LCIProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
 variable (i : Fin (C.dimension + 1))
 
-local instance chartComplexAlgebra : Algebra ℂ (chartRing C.toProjectiveFlatRelativeCurve σ i) :=
+local instance chartComplexAlgebra_ComplexFibreOriginalPrincipalAdjunction : Algebra ℂ (chartRing C.toProjectiveFlatRelativeCurve σ i) :=
   affineSectionAlgebra (complexFibreMap C.toProjectiveFlatRelativeCurve σ)
     (complexFibreCurveChartOpen C.toProjectiveFlatRelativeCurve σ i)
 

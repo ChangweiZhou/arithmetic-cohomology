@@ -17,7 +17,7 @@ open AlgebraicGeometry CategoryTheory Limits Opposite
 open ArithCoh.Projective ArithCoh.PNCoh ArithCoh.SheafCoh ArithCoh.Curves
   ArithCoh.TwistGeneration
 
-local instance twistCohomologyHasFiniteBiproducts (X : Scheme.{0}) :
+local instance twistCohomologyHasFiniteBiproducts_TwistCohomology (X : Scheme.{0}) :
     HasFiniteBiproducts X.Modules := HasFiniteBiproducts.of_hasFiniteProducts
 
 namespace ArithCoh.ProjectiveFiniteness

@@ -25,7 +25,7 @@ variable {K : Type} [Field K] [NumberField K]
 variable (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
 variable (i : Fin (C.dimension + 1))
 
-local instance originalSectionsAlgebra : Algebra (𝓞 K) (originalChartRing C i) :=
+local instance originalSectionsAlgebra_ComplexProjectiveAmbientDifferentialBaseChange : Algebra (𝓞 K) (originalChartRing C i) :=
   (structureMap (𝓞 K) C.dimension).sectionsAlgebra
     (standardOpen (𝓞 K) C.dimension i)
 

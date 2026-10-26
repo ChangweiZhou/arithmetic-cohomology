@@ -23,11 +23,11 @@ variable {K : Type} [Field K] [NumberField K]
 variable (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
 variable (i : Fin (C.dimension + 1))
 
-local instance actualAmbientAlgebra :
+local instance actualAmbientAlgebra_ComplexFibreConormalChartComparison :
     Algebra ℂ Γ(complexProjectiveAmbient C σ, complexProjectiveAmbientChartOpen C σ i) :=
   affineSectionAlgebra (pullback.snd (structureMap (𝓞 K) C.dimension)
     (complexArithmeticBaseMap K σ)) (complexProjectiveAmbientChartOpen C σ i)
-local instance actualCurveAlgebra :
+local instance actualCurveAlgebra_ComplexFibreConormalChartComparison :
     Algebra ℂ Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i) :=
   affineSectionAlgebra (complexFibreMap C σ) (complexFibreCurveChartOpen C σ i)
 

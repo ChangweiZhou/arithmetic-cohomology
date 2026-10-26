@@ -19,7 +19,7 @@ variable (i : Fin (C.dimension + 1))
 abbrev chartRing : CommRingCat :=
   Γ(complexFibre C σ, complexFibreCurveChartOpen C σ i)
 
-local instance chartAlgebra : Algebra ℂ (chartRing C σ i) :=
+local instance chartAlgebra_ComplexFibreExtendedConormal : Algebra ℂ (chartRing C σ i) :=
   affineSectionAlgebra (complexFibreMap C σ) (complexFibreCurveChartOpen C σ i)
 
 abbrev polynomialConormalModule : ModuleCat (chartRing C σ i) :=

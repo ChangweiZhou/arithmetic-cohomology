@@ -23,10 +23,10 @@ variable {K : Type} [Field K] [NumberField K]
 variable (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
 variable (i : Fin (C.dimension + 1))
 
-local instance chartAlgebra : Algebra ℂ (chartRing C σ i) :=
+local instance chartAlgebra_ComplexFibreAmbientDifferentialFrame : Algebra ℂ (chartRing C σ i) :=
   affineSectionAlgebra (complexFibreMap C σ) (complexFibreCurveChartOpen C σ i)
 
-local instance presentationAlgebra :
+local instance presentationAlgebra_ComplexFibreAmbientDifferentialFrame :
     Algebra (MvPolynomial (Fin C.dimension) ℂ) (chartRing C σ i) :=
   (complexFibreCoordinatePolynomialExtension C σ i).algebra₂
 

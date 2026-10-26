@@ -1,6 +1,6 @@
 import re,subprocess
 files=subprocess.check_output(['git','diff','--name-only','8a8b9b87','--','RequestProject','rr']).decode().split()
-MOD=re.compile(r'^(variable|include|omit) .* in\s*$')
+MOD=re.compile(r'^(variable|include|omit|set_option) .* in\s*$')
 DEC=re.compile(r'^(?:@\[|/--|(?:private |protected |noncomputable |partial |unsafe |scoped |local )*(?:def|theorem|lemma|abbrev|instance|structure|class|inductive|opaque|example|irreducible_def|alias|notation|macro|syntax|elab|attribute)\b)')
 for f in files:
     if not f.endswith('.lean'): continue

@@ -16,18 +16,18 @@ universe u
 open CategoryTheory Limits AlgebraicGeometry Opposite TopologicalSpace
 open ArithCoh.Curves ArithCoh.SheafCoh
 
-local instance kernelLinearHasSheafify {C : Type u} [Category.{u} C]
+local instance kernelLinearHasSheafify_KernelLinearSequences {C : Type u} [Category.{u} C]
     (J : GrothendieckTopology C) : HasSheafify J AddCommGrpCat.{u} :=
   CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover
     (J := J) (D := AddCommGrpCat.{u})
-local instance kernelLinearHasWeakSheafify {C : Type u} [Category.{u} C]
+local instance kernelLinearHasWeakSheafify_KernelLinearSequences {C : Type u} [Category.{u} C]
     (J : GrothendieckTopology C) : HasWeakSheafify J AddCommGrpCat.{u} :=
   HasSheafify.isRightAdjoint
-local instance kernelLinearAbGrothendieck : IsGrothendieckAbelian.{u} AddCommGrpCat.{u} :=
+local instance kernelLinearAbGrothendieck_KernelLinearSequences : IsGrothendieckAbelian.{u} AddCommGrpCat.{u} :=
   IsGrothendieckAbelian.of_equivalence
     ((ModuleCat.restrictScalarsEquivalenceOfRingEquiv (ULift.ringEquiv (R := ℤ))).symm.trans
       (forget₂ (ModuleCat.{u} ℤ) AddCommGrpCat.{u}).asEquivalence)
-local instance kernelLinearHasExt (X : Scheme.{u}) :
+local instance kernelLinearHasExt_KernelLinearSequences (X : Scheme.{u}) :
     HasExt.{u} (Sheaf (_root_.Opens.grothendieckTopology X) AddCommGrpCat.{u}) := inferInstance
 
 namespace ArithCoh.TwistGeneration

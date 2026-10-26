@@ -128,7 +128,7 @@ variable {K : Type} [Field K] [NumberField K]
       AddCommGrpCat.{0})]
   (p q : ComplexRationalPoint C σ) (N : (complexFibre C σ).Modules)
 
-local instance pointClosed (r : ComplexRationalPoint C σ) :
+local instance pointClosed_ComplexPointTwoInsertionSetup (r : ComplexRationalPoint C σ) :
     IsClosedImmersion r.val := by
   letI : IsProper (complexFibreMap C σ) := complexFibreMap_isProper C σ
   haveI : IsClosedImmersion (r.val ≫ complexFibreMap C σ) := by
