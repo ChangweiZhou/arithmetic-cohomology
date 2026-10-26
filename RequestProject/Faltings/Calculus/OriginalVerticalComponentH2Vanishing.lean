@@ -5,6 +5,9 @@ public import RequestProject.SerreLambda.TwoAffineAmplitude
 public import RequestProject.SerreLambda.TwoAffineCurveCover
 public import RequestProject.SerreLambda.FibreCohomologyVanishing
 public import RequestProject.Archimedean.ClosedImmersionPushforwardQuasicoherent
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.AlgebraicGeometry.Fiber
 
 /-!
 # H^q(C_v,L)=0 for q>=2 on the ORIGINAL vertical component
@@ -58,7 +61,9 @@ theorem originalVerticalComponent_Hq_subsingleton_of_locallyRankOne
   let s := originalFiniteBasePrime v
   let Y := C.f.fiber s
   let t : D ⟶ Y := originalVerticalComponentToFibre C x v hx
-  letI : IsClosedImmersion t := inferInstance
+  letI : IsClosedImmersion t := by
+    change IsClosedImmersion (originalVerticalComponentIdeal C x v hx).subschemeι
+    infer_instance
   haveI : IsProper C.f := C.proper
   haveI : IsProper (originalVerticalComponentToResidueField C x v hx) :=
     originalVerticalComponentToResidueField_isProper C x v hx
@@ -70,6 +75,8 @@ theorem originalVerticalComponent_Hq_subsingleton_of_locallyRankOne
   let Q := (Scheme.Modules.pushforward t).obj L
   haveI : Q.IsQuasicoherent :=
     ArithCoh.Archimedean.originalClosedImmersion_pushforward_isQuasicoherent t L
+  haveI : IsSeparated (C.f.fiberToSpecResidueField s) :=
+    MorphismProperty.pullback_snd _ _ inferInstance
   haveI : Y.IsSeparated := by
     constructor
     rw [← terminal.comp_from (C.f.fiberToSpecResidueField s)]
