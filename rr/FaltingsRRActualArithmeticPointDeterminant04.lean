@@ -629,7 +629,9 @@ theorem originalArithmeticPointLambdaEquiv_modelTransport
       (originalComplexConeHom_isQuasiIso f hf).2))
     (originalIntegralCohomologyCoordinate p₀ p₁ (M).d v)
   simp only [LinearEquiv.trans_apply] at h1 h2 h3 h4 ⊢
-  rw [h2, h1, h3]
-  exact h4.symm
+  exact h2.trans ((congrArg (cohomologyExteriorTransport e'₀ e'₁) h3).trans
+    (h4.symm.trans (congrArg (fun w => cohomologyExteriorTransport
+      (originalArithmeticModelPointH0 C L hL σ L' hL' f hf)
+      (originalArithmeticModelPointH1 C L hL σ L' hL' f hf) w) h1.symm)))
 
 end ArithCoh.Faltings.RiemannRochConstruction
