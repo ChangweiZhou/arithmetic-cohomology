@@ -45,7 +45,7 @@ local notation "U" => LinearMap.range q
 local notation "V" => LinearMap.range δ
 local notation "U'" => LinearMap.range q'
 local notation "V'" => LinearMap.range δ'
-variable (s0 : (R0).Section) (t0 : (T0).Section)
+variable (s0 : (firstImageRow f q hf h0).Section) (t0 : (firstImageRow f' q' hf' h0').Section)
 
 include PB0 s0 in
 /-- The original B0 pairing evaluated on the actual section of range(q). -/
