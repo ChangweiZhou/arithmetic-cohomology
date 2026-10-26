@@ -31,6 +31,7 @@ principal divisor evaluation are independent predecessor obligations.
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
+open NumberField
 
 namespace ArithCoh.Faltings.Calculus
 
@@ -109,7 +110,7 @@ theorem finiteArithmeticKernel_symm_of_Cartier
   · subst q
     rfl
   · unfold finiteArithmeticKernel
-    rw [if_neg hpq, if_neg hpq.symm]
+    rw [if_neg hpq, if_neg (Ne.symm hpq)]
     apply Finset.sum_congr rfl
     intro z _
     rw [localCartierMultiplicity_symmetric
