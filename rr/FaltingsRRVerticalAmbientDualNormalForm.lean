@@ -1,6 +1,7 @@
 import RequestProject.Faltings.ActualArithmeticChiCanonicalSections
 import RequestProject.DRR.ReversedDual
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import RequestProject.Arith.TwoTermQuasiIsoCore
 
 /- SOURCE ONLY / UNCOMPILED.
 Exact application of the already constructed kernel/free cohomology row
@@ -43,7 +44,7 @@ private theorem saturationRetraction_subtype (s : saturatedBoundaries d) :
     saturationRetraction d s.val = s := by
   have hs : freeSplit d (s, 0) = s.val := by
     simp only [freeSplit, DRR.InsertionMaps.ExactRow.split_apply,
-      cohomologyFreeRow, map_zero, add_zero]
+      cohomologyFreeRow, map_zero, add_zero, Submodule.subtype_apply]
   change ((freeSplit d).symm s.val).1 = s
   rw [← hs, LinearEquiv.symm_apply_apply]
 
@@ -67,7 +68,7 @@ private theorem dualCokernelCoordinates_surjective :
     ext x
     have hx : kernelSplit d (x, 0) = x.val := by
       simp only [kernelSplit, DRR.InsertionMaps.ExactRow.split_apply,
-        cohomologyKernelRow, map_zero, add_zero]
+        cohomologyKernelRow, map_zero, add_zero, Submodule.subtype_apply]
     change (a.coprod b) ((kernelSplit d).symm x.val) = a x
     rw [← hx, LinearEquiv.symm_apply_apply]
     simp
@@ -78,7 +79,7 @@ private theorem dualCokernelCoordinates_surjective :
     ext x
     have hx : kernelSplit d (0, x) = boundarySection d x := by
       simp only [kernelSplit, DRR.InsertionMaps.ExactRow.split_apply,
-        cohomologyKernelRow, map_zero, zero_add]
+        cohomologyKernelRow, map_zero, zero_add, Submodule.subtype_apply]
     change (a.coprod b) ((kernelSplit d).symm (boundarySection d x)) = b x
     rw [← hx, LinearEquiv.symm_apply_apply]
     simp
@@ -172,13 +173,18 @@ private def actualAmbientDualH1TorsionEquiv :
     have he : (a : R) • e x.val = 0 := by
       rw [← map_smul, ha, map_zero]
     exact congrArg Prod.snd he
+  · intro x y
+    apply Subtype.ext
+    exact congrArg Prod.snd (e.map_add x.val y.val)
+  · intro r x
+    apply Subtype.ext
+    exact congrArg Prod.snd (e.map_smul r x.val)
+
   · obtain ⟨a, ha⟩ := z.property
     change (a : R) • z.val = 0 at ha
     refine ⟨a, ?_⟩
     change (a : R) • e.symm (0, z.val) = 0
-    rw [← map_smul]
-    change e.symm (0, (a : R) • z.val) = 0
-    rw [ha]
+    rw [← map_smul, Prod.smul_mk, smul_zero, ha]
     exact e.symm.map_zero
   · intro x
     apply Subtype.ext
@@ -190,13 +196,6 @@ private def actualAmbientDualH1TorsionEquiv :
     apply Subtype.ext
     change (e (e.symm (0, z.val))).2 = z.val
     rw [e.apply_symm_apply]
-  · intro x y
-    apply Subtype.ext
-    exact congrArg Prod.snd (e.map_add x.val y.val)
-  · intro r x
-    apply Subtype.ext
-    exact congrArg Prod.snd (e.map_smul r x.val)
-
 /-- A common nonzero annihilator of the actual H1 torsion multiplies the
 saturated boundaries into the actual boundaries. Applying any boundary
 functional after this multiplication proves that the LITERAL dual-boundary
@@ -205,7 +204,7 @@ private theorem actualDualBoundaryCokernel_isTorsion :
     Module.IsTorsion R (actualDualBoundaryCokernel d) := by
   obtain ⟨a, ha, hna⟩ :=
     Submodule.annihilator_top_inter_nonZeroDivisors
-      (Submodule.torsion_isTorsion R (integralH1 d))
+      (Submodule.torsion_isTorsion (R := R) (M := integralH1 d))
   have kills (s : saturatedBoundaries d) :
       a • s.val ∈ LinearMap.range d := by
     have h := (Submodule.mem_annihilator.mp ha)
@@ -359,7 +358,7 @@ def actualAmbientDualH0FreeEquiv :
 
 @[simp] theorem actualAmbientDualH0FreeEquiv_symm_apply
     (ψ : Module.Dual R (integralH1Free d)) (x : P1) :
-    (actualAmbientDualH0FreeEquiv d).symm ψ x = ψ (toIntegralH1Free d x) := rfl
+    ((actualAmbientDualH0FreeEquiv d).symm ψ).val x = ψ (toIntegralH1Free d x) := rfl
 
 theorem actualAmbientDualH0FreeEquiv_apply
     (φ : TwoTermH0 (DRR.dualD d)) (x : P1) :

@@ -289,7 +289,7 @@ private theorem actualIsoComplexH0_naturality_tmul (z : ℂ)
     (x : HR (baseHom C.f) A 0) :
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     arithmeticComplexH0 C σ M hM
-      (z ⊗ₜ[𝓞 K] fA 0 x) =
+      (z ⊗ₜ[𝓞 K] (fA 0) x) =
     H'map ((SheafOfModules.toSheaf _).map uσ) 0 ⊤
       (arithmeticComplexH0 C σ A hA (z ⊗ₜ[𝓞 K] x)) := by
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -372,7 +372,7 @@ private theorem actualIsoComplexH1_naturality_tmul (z : ℂ)
     (x : HR (baseHom C.f) A 1) :
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     arithmeticComplexH1 C σ M hM
-      (z ⊗ₜ[𝓞 K] fA 1 x) =
+      (z ⊗ₜ[𝓞 K] (fA 1) x) =
     H'map ((SheafOfModules.toSheaf _).map uσ) 1 ⊤
       (arithmeticComplexH1 C σ A hA (z ⊗ₜ[𝓞 K] x)) := by
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
