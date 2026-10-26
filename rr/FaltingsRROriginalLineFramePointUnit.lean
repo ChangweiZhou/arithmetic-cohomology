@@ -33,8 +33,8 @@ theorem originalLineFrame_pullback_unit
     (pullbackRestrictedProjection U a F e.hom).app ((a ≫ U.ι) ⁻¹ᵁ V)
       (((Scheme.Modules.pullbackPushforwardAdjunction (a ≫ U.ι)).unit.app F).app V s) =
       (a ≫ U.ι).app V ((lineCoordinatesOfRestrictionIso e).e V hV s) := by
-  let t := e ≪≫ (freeOneIso U.toScheme.ringCatSheaf).symm
-  have h := originalRestrictionPullbackFrame_coordinate_unit a t V hV s (0 : Fin 1)
+  have h := originalRestrictionPullbackFrame_coordinate_unit a
+    (e ≪≫ (freeOneIso U.toScheme.ringCatSheaf).symm) V hV s (0 : Fin 1)
   rw [originalRestrictionPullbackFrame_projection,originalLineFrame_projection] at h
   exact h
 
