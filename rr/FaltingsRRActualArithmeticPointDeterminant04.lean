@@ -610,6 +610,32 @@ theorem originalArithmeticPointLambdaEquiv_modelTransport
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  letI : InnerProductSpace.Core ℂ V₀ := originalFiniteCoordinateCore (complexTermBasis p₀)
+  letI : InnerProductSpace.Core ℂ V₁ := originalFiniteCoordinateCore (complexTermBasis p₁)
+  letI : NormedAddCommGroup V₀ := InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℂ) (F := V₀)
+  letI : NormedAddCommGroup V₁ := InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℂ) (F := V₁)
+  letI : InnerProductSpace ℂ V₀ := InnerProductSpace.ofCore _
+  letI : InnerProductSpace ℂ V₁ := InnerProductSpace.ofCore _
+  letI : FiniteDimensional ℂ H₀ := Module.Finite.equiv e₀
+  letI : FiniteDimensional ℂ H₁ := Module.Finite.equiv e₁
+  letI : InnerProductSpace.Core ℂ (complexTerm (R := 𝓞 K) (K := K) (N).P0) :=
+    originalFiniteCoordinateCore (complexTermBasis q₀)
+  letI : InnerProductSpace.Core ℂ (complexTerm (R := 𝓞 K) (K := K) (N).P1) :=
+    originalFiniteCoordinateCore (complexTermBasis q₁)
+  letI : NormedAddCommGroup (complexTerm (R := 𝓞 K) (K := K) (N).P0) :=
+    InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℂ)
+      (F := complexTerm (R := 𝓞 K) (K := K) (N).P0)
+  letI : NormedAddCommGroup (complexTerm (R := 𝓞 K) (K := K) (N).P1) :=
+    InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℂ)
+      (F := complexTerm (R := 𝓞 K) (K := K) (N).P1)
+  letI : InnerProductSpace ℂ (complexTerm (R := 𝓞 K) (K := K) (N).P0) :=
+    InnerProductSpace.ofCore _
+  letI : InnerProductSpace ℂ (complexTerm (R := 𝓞 K) (K := K) (N).P1) :=
+    InnerProductSpace.ofCore _
+  letI : FiniteDimensional ℂ (pointH C.toProjectiveFlatRelativeCurve σ
+      (complexLine C.toProjectiveFlatRelativeCurve σ L') 0) := Module.Finite.equiv e'₀
+  letI : FiniteDimensional ℂ (pointH C.toProjectiveFlatRelativeCurve σ
+      (complexLine C.toProjectiveFlatRelativeCurve σ L') 1) := Module.Finite.equiv e'₁
   apply LinearEquiv.ext
   intro v
   have h1 := LinearEquiv.congr_fun
@@ -629,9 +655,11 @@ theorem originalArithmeticPointLambdaEquiv_modelTransport
       (originalComplexConeHom_isQuasiIso f hf).2))
     (originalIntegralCohomologyCoordinate p₀ p₁ (M).d v)
   simp only [LinearEquiv.trans_apply] at h1 h2 h3 h4 ⊢
-  exact h2.trans ((congrArg (cohomologyExteriorTransport e'₀ e'₁) h3).trans
-    (h4.symm.trans (congrArg (fun w => cohomologyExteriorTransport
-      (originalArithmeticModelPointH0 C L hL σ L' hL' f hf)
-      (originalArithmeticModelPointH1 C L hL σ L' hL' f hf) w) h1.symm)))
+  have k1 := h2.trans (congrArg (cohomologyExteriorTransport e'₀ e'₁) h3)
+  have k2 := k1.trans h4.symm
+  have k3 := k2.trans (congrArg (fun w => cohomologyExteriorTransport
+    (originalArithmeticModelPointH0 C L hL σ L' hL' f hf)
+    (originalArithmeticModelPointH1 C L hL σ L' hL' f hf) w) h1.symm)
+  exact k3
 
 end ArithCoh.Faltings.RiemannRochConstruction

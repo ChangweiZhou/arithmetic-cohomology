@@ -18,8 +18,10 @@ variable {K : Type} [Field K] [NumberField K]
 
 local notation "R" => 𝓞 K
 local notation "L" => originalAdjunctionIdealLambda C E
-local notation "B" => originalAdjunctionScalarQuotientDet C E hO
-local notation "W" => originalAdjunctionDualQuotientDet C E
+local notation "B" => ↥((originalAdjunctionScalarQuotientDet C E hO : (Submodule (𝓞 K) K)ˣ) :
+  Submodule (𝓞 K) K)
+local notation "W" => ↥((originalAdjunctionDualQuotientDet C E : (Submodule (𝓞 K) K)ˣ) :
+  Submodule (𝓞 K) K)
 
 /-- Reorder only tensor factors of the actual stabilized original map. -/
 def originalAdjunctionIntegralRightStabilized :
@@ -54,7 +56,7 @@ theorem originalAdjunctionIntegralPairingLinear_rTensor :
 existing faithful tensor cancellation. No finite-support duality is used. -/
 theorem originalAdjunctionIntegralPairingLinear_bijective :
     Function.Bijective (originalAdjunctionIntegralPairingLinear C E hO) := by
-  apply (Module.Invertible.rTensor_bijective_iff (R := R) (M := L)).mp
+  apply (Module.Invertible.rTensor_bijective_iff («R» := 𝓞 K) (M := L)).mp
   rw [originalAdjunctionIntegralPairingLinear_rTensor C E hO]
   exact (originalAdjunctionIntegralRightStabilized C E hO).bijective
 
