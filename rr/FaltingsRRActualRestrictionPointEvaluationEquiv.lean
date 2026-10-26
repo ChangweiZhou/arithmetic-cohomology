@@ -196,6 +196,18 @@ private theorem actualRRRestrictionSupportSections_glue
   exact TopCat.Sheaf.existsUnique_gluing' (modAb Fσ) U ⊤ (fun _ => homOfLE le_top)
     (actualRRRestrictionSupportOpen_cover C E σ) sf hcompat
 
+/-- The literal readback of the fixed GreenFrame point evaluation through the
+original section comparison. Its kernel check unfolds both constructions;
+it is performed exactly once here. -/
+set_option maxHeartbeats 0 in
+private theorem actualRRRestrictionPointEvaluation_sections (j : J)
+    (x : HR (baseHom (complexFibreMap C σ)) (restrictQuot iσ Wσ) 0) :
+    actualRRRestrictionPointEvaluation C E σ N j x =
+      actualRRRestrictionSectionsPointEvaluation C E σ N j ((restrictionSections%) C σ E N x) := by
+  unfold actualRRRestrictionPointEvaluation actualRRRestrictionSectionsPointEvaluation
+    actualRRRestrictionSupportFibreIso
+  rfl
+
 /-- Total ORIGINAL evaluation on H0, not a replacement evaluation. -/
 def actualRRRestrictionTotalEvaluation :
     HR (baseHom (complexFibreMap C σ)) (restrictQuot iσ Wσ) 0 →ₗ[ℂ]
@@ -206,7 +218,8 @@ def actualRRRestrictionTotalEvaluation :
 @[simp] theorem actualRRRestrictionTotalEvaluation_apply
     (x : HR (baseHom (complexFibreMap C σ)) (restrictQuot iσ Wσ) 0) (j : J) :
     actualRRRestrictionTotalEvaluation C E σ N x j =
-      actualRRRestrictionPointEvaluation C E σ N j x := rfl
+      actualRRRestrictionPointEvaluation C E σ N j x :=
+  (actualRRRestrictionPointEvaluation_sections C E σ N j x).symm
 
 /-- The inverse is the ORIGINAL disjoint-component sheaf gluing. -/
 def actualRRRestrictionPointEvaluationEquiv :
@@ -243,5 +256,6 @@ def actualRRRestrictionPointEvaluationEquiv :
 @[simp] theorem actualRRRestrictionPointEvaluationEquiv_apply
     (x : HR (baseHom (complexFibreMap C σ)) (restrictQuot iσ Wσ) 0) (j : J) :
     actualRRRestrictionPointEvaluationEquiv C E σ N x j =
-      actualRRRestrictionPointEvaluation C E σ N j x := rfl
+      actualRRRestrictionPointEvaluation C E σ N j x :=
+  (actualRRRestrictionPointEvaluation_sections C E σ N j x).symm
 end ArithCoh.Faltings.RiemannRochConstruction
