@@ -108,9 +108,9 @@ theorem middle_second (u : U') (x : Q) :
   rw [← ht, hδAdj]
   rfl
 
+include hfAdj in
 /-- These are exactly the two outer original arrow equations. Their other
 squares are imageU_descends and imageV_descends above. -/
-include hfAdj in
 theorem first_first (y : D1) (x : A0) :
     PB0 y ((R0).i x) = (-1 : ℂ)^ε0 * PA0 ((T1).q y) x := hfAdj y x
 
