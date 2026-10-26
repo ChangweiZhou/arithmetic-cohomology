@@ -27,7 +27,8 @@ local instance : FiniteDimensional K (primeHorizontalGenericField C E) :=
   primeHorizontalGenericField_finite C E
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) :=
   primeHorizontalGenericField_separable C E
-local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C E)
+local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
+  primeHorizontalPointIndex K (primeHorizontalGenericField C E))
 local notation "Dσ" => arithmeticComplexSupport C σ E
 local notation "iσ" => arithmeticComplexSupportInclusion C σ E
 local notation "pσ" => primeHorizontalOriginalPoint C E σ
@@ -86,14 +87,26 @@ private def actualRRRestrictionSectionsPointEvaluation (j : J) :
       (((Scheme.Modules.pullbackPushforwardAdjunction
         (actualRRRestrictionSupportPoint C E σ j)).unit.app Fσ).app ⊤ s))
   map_add' s t := by
-    simp only [map_add]
+    simp only [map_add, id_eq]
   map_smul' c s := by
     let r := actualRRRestrictionSupportPoint C E σ j
     let u := (Scheme.Modules.pullbackPushforwardAdjunction r).unit.app Fσ
     have hc : r.appTop (algebraMap ℂ Γ(Dσ, ⊤) c) =
         (Scheme.ΓSpecIso (CommRingCat.of ℂ)).inv c := by
-      change r.appTop (baseHom (arithmeticComplexSupportMap C σ E) c) = _
-      rw [← ArithCoh.ClosedImmersion.baseHom_comp]
+      have hle : (arithmeticComplexSupportMap C σ E).appLE ⊤ ⊤ le_top =
+          (arithmeticComplexSupportMap C σ E).appTop :=
+        Scheme.Hom.appLE_eq_app (arithmeticComplexSupportMap C σ E) (U := ⊤)
+      have halg : algebraMap ℂ Γ(Dσ, ⊤) c =
+          baseHom (arithmeticComplexSupportMap C σ E) c := by
+        change ((arithmeticComplexSupportMap C σ E).appLE ⊤ ⊤ le_top).hom
+          ((Scheme.ΓSpecIso (CommRingCat.of ℂ)).inv.hom c) = _
+        rw [hle]
+        rfl
+      have hcomp := congrArg (fun φ : ℂ →+* Γ(Spec (CommRingCat.of ℂ), ⊤) => φ c)
+        (ArithCoh.ClosedImmersion.baseHom_comp r (arithmeticComplexSupportMap C σ E))
+      rw [halg]
+      refine hcomp.symm.trans ?_
+      dsimp only
       rw [actualRRRestrictionSupportPoint_base C E σ j]
       rfl
     change ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
@@ -102,9 +115,11 @@ private def actualRRRestrictionSectionsPointEvaluation (j : J) :
     rw [Scheme.Modules.Hom.app_smul]
     change ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
         (actualRRRestrictionSupportFibreIso C E σ N j)).hom
-      ((r.appTop (algebraMap ℂ Γ(Dσ, ⊤) c)) • u.app ⊤ s) = _
+      ((r.appTop (algebraMap ℂ Γ(Dσ, ⊤) c)) •
+        (show Γ((Scheme.Modules.pullback r).obj Fσ, ⊤) from u.app ⊤ s)) = _
     rw [hc]
-    exact map_smul _ c (u.app ⊤ s)
+    exact ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
+      (actualRRRestrictionSupportFibreIso C E σ N j)).hom.hom.map_smul c (u.app ⊤ s)
 
 /-- The adjunction unit is restriction after the ORIGINAL restriction/pullback
 comparison. This is the exact normalization needed to reuse the gluing body. -/
@@ -133,8 +148,12 @@ private theorem actualRRRestrictionSupportLocalSection_evaluation
       ((actualRRRestrictionSupportFibreIso C E σ N j).inv.app ⊤
         ((actualRRRestrictionSupportFibreIso C E σ N j).hom.app ⊤
           (((Scheme.Modules.pullbackPushforwardAdjunction r).unit.app Fσ).app ⊤ s))) = _
-  rw [← AddCommGrpCat.comp_apply, ← Scheme.Modules.Hom.comp_app,
-    Iso.hom_inv_id, Scheme.Modules.Hom.id_app, AddCommGrpCat.id_apply, ← hunit]
+  have hinv : ∀ y, (actualRRRestrictionSupportFibreIso C E σ N j).inv.app ⊤
+      ((actualRRRestrictionSupportFibreIso C E σ N j).hom.app ⊤ y) = y := by
+    intro y
+    rw [← AddCommGrpCat.comp_apply, ← Scheme.Modules.Hom.comp_app, Iso.hom_inv_id,
+      Scheme.Modules.Hom.id_app, AddCommGrpCat.id_apply]
+  rw [hinv, ← hunit]
   rw [← AddCommGrpCat.comp_apply, ← Scheme.Modules.Hom.comp_app,
     NatIso.hom_inv_id_app, Scheme.Modules.Hom.id_app, AddCommGrpCat.id_apply]
 

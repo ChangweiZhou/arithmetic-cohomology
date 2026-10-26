@@ -144,14 +144,13 @@ theorem arithmeticSerreLambdaOnCovers_source
   let b1 := integralDeterminantData (𝓞 K) K P.P1
   let c0 := integralDeterminantData (𝓞 K) K Q.P0
   let c1 := integralDeterminantData (𝓞 K) K Q.P1
-  exact linearEquivSandwich_source
-    (arithmeticCoverModelDeterminant C L hL M M' p0 p1 p0' p1')
-    (arithmeticCoverModelDeterminant C L hL M' P p0' p1' b0 b1)
-    (arithmeticCoverModelDeterminant C L hL M P p0 p1 b0 b1)
-    (SERRE_lambda_chosen C L hL)
-    (arithmeticCoverModelDeterminant C (arithmeticSerreTarget C L hL)
+  apply LinearEquiv.ext
+  intro x
+  exact congrArg (fun y => (arithmeticCoverModelDeterminant C (arithmeticSerreTarget C L hL)
       (arithmeticSerreTarget_locallyRankOne C L hL) Q N c0 c1 q0 q1)
-    (arithmeticCoverModelDeterminant_comp C L hL M M' P p0 p1 p0' p1' b0 b1)
+      (SERRE_lambda_chosen C L hL y))
+    (LinearEquiv.congr_fun
+      (arithmeticCoverModelDeterminant_comp C L hL M M' P p0 p1 p0' p1' b0 b1) x)
 
 /-- The corresponding target cover/model/coordinate square commutes as an
 equality of integral linear equivalences, before passage to any Picard class. -/
@@ -179,17 +178,12 @@ theorem arithmeticSerreLambdaOnCovers_target
   let b1 := integralDeterminantData (𝓞 K) K P.P1
   let c0 := integralDeterminantData (𝓞 K) K Q.P0
   let c1 := integralDeterminantData (𝓞 K) K Q.P1
-  exact linearEquivSandwich_target
-    (arithmeticCoverModelDeterminant C L hL M P p0 p1 b0 b1)
-    (SERRE_lambda_chosen C L hL)
-    (arithmeticCoverModelDeterminant C (arithmeticSerreTarget C L hL)
-      (arithmeticSerreTarget_locallyRankOne C L hL) Q N c0 c1 q0 q1)
-    (arithmeticCoverModelDeterminant C (arithmeticSerreTarget C L hL)
-      (arithmeticSerreTarget_locallyRankOne C L hL) N N' q0 q1 q0' q1')
-    (arithmeticCoverModelDeterminant C (arithmeticSerreTarget C L hL)
-      (arithmeticSerreTarget_locallyRankOne C L hL) Q N' c0 c1 q0' q1')
+  apply LinearEquiv.ext
+  intro x
+  exact LinearEquiv.congr_fun
     (arithmeticCoverModelDeterminant_comp C (arithmeticSerreTarget C L hL)
       (arithmeticSerreTarget_locallyRankOne C L hL) Q N N' c0 c1 q0 q1 q0' q1')
+    (SERRE_lambda_chosen C L hL (arithmeticCoverModelDeterminant C L hL M P p0 p1 b0 b1 x))
 
 /-- On the original geometric anchor models this is exactly the checked
 chosen integral Serre map, with no scalar renormalization. -/
@@ -207,12 +201,13 @@ theorem arithmeticSerreLambdaOnCovers_anchor :
   let b1 := integralDeterminantData (𝓞 K) K P.P1
   let c0 := integralDeterminantData (𝓞 K) K Q.P0
   let c1 := integralDeterminantData (𝓞 K) K Q.P1
-  exact linearEquivSandwich_eq_of_refl (SERRE_lambda_chosen C L hL)
-    (arithmeticCoverModelDeterminant C L hL P P b0 b1 b0 b1)
-    (arithmeticCoverModelDeterminant C (arithmeticSerreTarget C L hL)
+  apply LinearEquiv.ext
+  intro x
+  exact (congrArg (fun y => (arithmeticCoverModelDeterminant C (arithmeticSerreTarget C L hL)
       (arithmeticSerreTarget_locallyRankOne C L hL) Q Q c0 c1 c0 c1)
-    (arithmeticCoverModelDeterminant_id C L hL P b0 b1)
-    (arithmeticCoverModelDeterminant_id C (arithmeticSerreTarget C L hL)
-      (arithmeticSerreTarget_locallyRankOne C L hL) Q c0 c1)
+      (SERRE_lambda_chosen C L hL y))
+    (LinearEquiv.congr_fun (arithmeticCoverModelDeterminant_id C L hL P b0 b1) x)).trans
+    (LinearEquiv.congr_fun (arithmeticCoverModelDeterminant_id C (arithmeticSerreTarget C L hL)
+      (arithmeticSerreTarget_locallyRankOne C L hL) Q c0 c1) (SERRE_lambda_chosen C L hL x))
 
 end ArithCoh.SerreLambda
