@@ -45,24 +45,27 @@ local notation "U" => LinearMap.range q
 local notation "V" => LinearMap.range δ
 local notation "U'" => LinearMap.range q'
 local notation "V'" => LinearMap.range δ'
-variable (s0 : R0.Section) (t0 : T0.Section)
+variable (s0 : (R0).Section) (t0 : (T0).Section)
 
+include PB0 s0 in
 /-- The original B0 pairing evaluated on the actual section of range(q). -/
 def imageU : V' →ₗ[ℂ] Module.Dual ℂ U :=
   s0.val.dualMap.comp (PB0.comp (LinearMap.range δ').subtype)
+include PA1 t0 in
 /-- The original A1 pairing evaluated on the actual section of range(q'). -/
 def imageV : U' →ₗ[ℂ] Module.Dual ℂ V :=
-  (LinearMap.range δ).subtype.dualMap.comp (PA1.comp t0.val)
+  ((LinearMap.range δ).subtype.dualMap : Module.Dual ℂ A1 →ₗ[ℂ] Module.Dual ℂ V).comp
+    (PA1.comp (t0.val : U' →ₗ[ℂ] E0))
 
-include hfAdj in
+include hfAdj h1' in
 /-- An actual dual boundary annihilates the first primal image. -/
 theorem imageU_descends (v : V') (b : B0) :
-    PB0 (v : D1) b = imageU (f := f) (q := q) (hf := hf) (h0 := h0) (δ' := δ') (PB0 := PB0) s0 v (q.rangeRestrict b) := by
+    PB0 (v : D1) b = imageU f q hf h0 δ' PB0 s0 v (q.rangeRestrict b) := by
   obtain ⟨w, hw⟩ := v.property
   have hv : h' (v : D1) = 0 := (h1' _).2 ⟨w, hw⟩
-  let z := (R0.split s0).symm b
-  have hz : (R0.split s0) z = b := (R0.split s0).apply_symm_apply b
-  have hqz : z.2 = q.rangeRestrict b := R0.split_symm_snd s0 b
+  let z := ((R0).split s0).symm b
+  have hz : ((R0).split s0) z = b := ((R0).split s0).apply_symm_apply b
+  have hqz : z.2 = q.rangeRestrict b := (R0).split_symm_snd s0 b
   conv_lhs => rw [← hz]
   change PB0 (v : D1) (f z.1 + s0.val z.2) = _
   rw [map_add, hfAdj, hv, map_zero, LinearMap.zero_apply, mul_zero, zero_add]
@@ -70,15 +73,15 @@ theorem imageU_descends (v : V') (b : B0) :
   rw [hqz]
   rfl
 
-include hhAdj in
+include hhAdj h1 in
 /-- The last primal boundary annihilates the first dual image. -/
 theorem imageV_descends (y : E0) (v : V) :
-    PA1 y (v : A1) = imageV (δ := δ) (f' := f') (q' := q') (hf' := hf') (h0' := h0') (PA1 := PA1) t0 (q'.rangeRestrict y) v := by
+    PA1 y (v : A1) = imageV δ f' q' hf' h0' PA1 t0 (q'.rangeRestrict y) v := by
   obtain ⟨x, hx⟩ := v.property
   have hv : h (v : A1) = 0 := (h1 _).2 ⟨x, hx⟩
-  let z := (T0.split t0).symm y
-  have hz : (T0.split t0) z = y := (T0.split t0).apply_symm_apply y
-  have hqz : z.2 = q'.rangeRestrict y := T0.split_symm_snd t0 y
+  let z := ((T0).split t0).symm y
+  have hz : ((T0).split t0) z = y := ((T0).split t0).apply_symm_apply y
+  have hqz : z.2 = q'.rangeRestrict y := (T0).split_symm_snd t0 y
   conv_lhs => rw [← hz]
   change PA1 (f' z.1 + t0.val z.2) (v : A1) = _
   rw [map_add, LinearMap.add_apply, hhAdj, hv, map_zero, mul_zero, zero_add]
@@ -90,7 +93,7 @@ include hqAdj in
 /-- First square for the paired MIDDLE rows, with its exact connecting sign. -/
 theorem middle_first (w : W) (u : U) :
     PQ w (u : Q) = (-1 : ℂ)^εQ *
-      imageU (f := f) (q := q) (hf := hf) (h0 := h0) (δ' := δ') (PB0 := PB0) s0 (δ'.rangeRestrict w) u := by
+      imageU f q hf h0 δ' PB0 s0 (δ'.rangeRestrict w) u := by
   have hs : q (s0.val u) = (u : Q) := congrArg Subtype.val (LinearMap.congr_fun s0.property u)
   rw [← hs, hqAdj]
   rfl
@@ -100,17 +103,19 @@ include hδAdj in
 first/last arrow equation, not by a supplied image pairing compatibility. -/
 theorem middle_second (u : U') (x : Q) :
     PQ (u : W) x = (-1 : ℂ)^εδ *
-      imageV (δ := δ) (f' := f') (q' := q') (hf' := hf') (h0' := h0') (PA1 := PA1) t0 u (δ.rangeRestrict x) := by
+      imageV δ f' q' hf' h0' PA1 t0 u (δ.rangeRestrict x) := by
   have ht : q' (t0.val u) = (u : W) := congrArg Subtype.val (LinearMap.congr_fun t0.property u)
   rw [← ht, hδAdj]
   rfl
 
 /-- These are exactly the two outer original arrow equations. Their other
 squares are imageU_descends and imageV_descends above. -/
+include hfAdj in
 theorem first_first (y : D1) (x : A0) :
-    PB0 y (R0.i x) = (-1 : ℂ)^ε0 * PA0 (T1.q y) x := hfAdj y x
+    PB0 y ((R0).i x) = (-1 : ℂ)^ε0 * PA0 ((T1).q y) x := hfAdj y x
 
+include hhAdj in
 theorem last_second (y : D0) (x : A1) :
-    PA1 (T0.i y) x = (-1 : ℂ)^ε1 * PB1 y (R1.q x) := hhAdj y x
+    PA1 ((T0).i y) x = (-1 : ℂ)^ε1 * PB1 y ((R1).q x) := hhAdj y x
 
 end ArithCoh.Faltings.RiemannRochConstruction.OriginalAdjunctionImagePairings
