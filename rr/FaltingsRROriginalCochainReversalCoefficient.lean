@@ -17,7 +17,7 @@ no identification of different determinant degrees is postulated.
 -/
 noncomputable section
 set_option autoImplicit false
-open Module ArithCoh.FiniteHermitian
+open Module ArithCoh.FiniteHermitian ArithCoh.Archimedean.ComplexPointInsertion
 open ArithCoh.DRR.ComplexComparison
 open scoped Classical TensorProduct
 
