@@ -1,3 +1,4 @@
+import RequestProject.RelativeCanonical.LCIAtlasCore
 import RequestProject.SerreLambda.S3BSerreCechDifferential
 import RequestProject.SerreLambda.S3BSerreCechSingle
 
@@ -11,7 +12,7 @@ set_option autoImplicit false
 set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex Opposite NumberField
 open ArithCoh.Projective ArithCoh.PNSerre ArithCoh.PNCoh ArithCoh.SheafCoh ArithCoh.SheafCech
-open ArithCoh.CechSys ArithCoh.SerreLambda ArithCoh.Curves
+open ArithCoh.CechSys ArithCoh.SerreLambda ArithCoh.Curves ArithCoh.RelativeCanonical
 namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K) (a : Fin (C.dimension+1))
@@ -54,7 +55,7 @@ private theorem cartierTotalSingletonTerm_d
   apply ModuleCat.hom_ext
   ext x
   have h := serreCechTotal_d_projection_of_lower_zero R N J n
-    ⟨0, Nat.zero_lt_succ _⟩ x (by intro b hb; omega)
+    ⟨0, Nat.zero_lt_succ _⟩ x (fun b hb => absurd hb (Nat.not_lt_zero _))
   have h' := congrArg (fun z => z.val {a}) h
   simpa only [cartierTotalSingletonTerm,cartierSingletonExtract,
     serreCechComponentSheafDifferential,serreCechComponent,

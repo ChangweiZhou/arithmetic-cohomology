@@ -58,20 +58,24 @@ private theorem originalSupportedRetainedPointScalarExtension_comp :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply LinearEquiv.toLinearMap_injective
-  apply TensorProduct.AlgebraTensorModule.ext
-  intro z x
-  induction x using TensorProduct.induction_on with
+  apply LinearMap.ext
+  intro w
+  induction w using TensorProduct.induction_on with
   | zero => simp
-  | tmul k x =>
-      simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
-        LinearEquiv.baseChange_tmul, originalSupportedCanonicalPointScalarExtension,
-        originalSupportedRetainedPointScalarExtension,
-        TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
-      change arithmeticOriginalQuotientH0 C σ E N hN
-        ((LinearEquiv.baseChange (𝓞 K) ℂ _ _ (originalSupportedQuotientEquiv C E N).symm)
-          ((k • z) ⊗ₜ[𝓞 K] originalSupportedQuotientEquiv C E N x)) = _
-      rw [LinearEquiv.baseChange_tmul, LinearEquiv.symm_apply_apply]
-  | add x y hx hy => simpa only [map_add, TensorProduct.tmul_add] using congrArg₂ (· + ·) hx hy
+  | add u v hu hv => simp only [map_add, hu, hv]
+  | tmul z x =>
+      induction x using TensorProduct.induction_on with
+      | zero => simp
+      | tmul k x =>
+          simp only [LinearEquiv.coe_toLinearMap, LinearEquiv.trans_apply,
+            LinearEquiv.baseChange_tmul, originalSupportedCanonicalPointScalarExtension,
+            originalSupportedRetainedPointScalarExtension,
+            TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
+          change arithmeticOriginalQuotientH0 C σ E N hN
+            ((LinearEquiv.baseChange (𝓞 K) ℂ _ _ (originalSupportedQuotientEquiv C E N).symm)
+              ((k • z) ⊗ₜ[𝓞 K] originalSupportedQuotientEquiv C E N x)) = _
+          rw [LinearEquiv.baseChange_tmul, LinearEquiv.symm_apply_apply]
+      | add x y hx hy => simpa only [map_add, TensorProduct.tmul_add] using congrArg₂ (· + ·) hx hy
 
 /-- The retained numerator exterior vector is σ(c_N) times its SAME canonical
 complex vector. The finite-length reindexing contributes no permutation. -/
@@ -101,8 +105,10 @@ theorem originalSupportedRetainedPointVector_canonical :
       ((1 : ℂ) ⊗ₜ[K] (originalSupportedQDetData C E N hN).basis ((finCongr r).symm i))
     simpa only [LinearEquiv.trans_apply, LinearEquiv.baseChange_tmul] using hc
   have hd : b'.det a = σ (originalSupportedBasisChangeScalar C E N hN) := by
-    change ((c.baseChange ℂ).map f).det (fun i => f ((1 : ℂ) ⊗ₜ[K] e (b i))) = _
-    rw [imageDensity_det_baseChange_map]
+    have ha : (a : _ → _) = fun i => f ((1 : ℂ) ⊗ₜ[K] e (b i)) := by
+      funext i
+      simp only [a, Basis.map_apply, Basis.baseChange_apply]
+    rw [ha, imageDensity_det_baseChange_map]
     rfl
   have hv := frameVectorChange% a b'
   rw [hd, hb, topDetVector_reindex_finCongr] at hv
