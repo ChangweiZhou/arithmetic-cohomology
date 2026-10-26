@@ -50,14 +50,14 @@ noncomputable def originalRegularModel_verticalIdealTensorInclusion
     (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
     (hx : C.f x.1 = originalFiniteBasePrime v)
     (N : C.X.Modules) (hN : LocallyRankOne N) :
+    let I := (originalVerticalComponentImmersion C x v hx).ker
     let M := originalRegularModel_verticalPositiveTwist
       C hregular hdim x v hx N hN
-    sheafTensor (ArithCoh.RelativeCanonical.immersionIdealSheaf
-      (originalVerticalComponentImmersion C x v hx)) M ⟶ M := by
+    sheafTensor I.toModules M ⟶ M := by
+  let I := (originalVerticalComponentImmersion C x v hx).ker
   let M := originalRegularModel_verticalPositiveTwist
       C hregular hdim x v hx N hN
-  exact sheafTensorMap (ArithCoh.RelativeCanonical.immersionIdealInclusion
-      (originalVerticalComponentImmersion C x v hx)) (𝟙 M) ≫
+  exact sheafTensorMap I.toModulesι (𝟙 M) ≫
     (sheafTensorLeftUnitIso M).hom
 
 /-- The genuine positive vertical insertion N → N(C_v).
@@ -117,23 +117,20 @@ theorem originalRegularModel_verticalIdealTensorInclusion_section
     (hx : C.f x.1 = originalFiniteBasePrime v)
     (N : C.X.Modules) (hN : LocallyRankOne N)
     (W : C.X.Opens)
-    (a : Γ(ArithCoh.RelativeCanonical.immersionIdealSheaf
-      (originalVerticalComponentImmersion C x v hx), W))
+    (a : Γ((originalVerticalComponentImmersion C x v hx).ker.toModules,W))
     (b : Γ(originalRegularModel_verticalPositiveTwist
       C hregular hdim x v hx N hN,W)) :
-    let J := ArithCoh.RelativeCanonical.immersionIdealSheaf
-      (originalVerticalComponentImmersion C x v hx)
+    let I := (originalVerticalComponentImmersion C x v hx).ker
     let M := originalRegularModel_verticalPositiveTwist
       C hregular hdim x v hx N hN
     (originalRegularModel_verticalIdealTensorInclusion
       C hregular hdim x v hx N hN).app W
-        (ArithCoh.SerreLambda.sheafTensorSection J M W
+        (ArithCoh.SerreLambda.sheafTensorSection I.toModules M W
           (a ⊗ₜ[Γ(C.X,W)] b)) =
       (sheafTensorLeftUnitIso M).hom.app W
         (ArithCoh.SerreLambda.sheafTensorSection
           (SheafOfModules.unit C.X.ringCatSheaf) M W
-            ((ArithCoh.RelativeCanonical.immersionIdealInclusion
-              (originalVerticalComponentImmersion C x v hx)).app W a ⊗ₜ[Γ(C.X,W)] b)) := by
+            (I.toModulesι.app W a ⊗ₜ[Γ(C.X,W)] b)) := by
   dsimp only
   simp only [originalRegularModel_verticalIdealTensorInclusion,
     Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply]

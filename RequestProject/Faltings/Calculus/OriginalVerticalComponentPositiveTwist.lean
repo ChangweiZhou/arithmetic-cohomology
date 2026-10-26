@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Faltings.Calculus.OriginalVerticalComponentNativeLocalRankOne
 public import RequestProject.DRR.Divisor.PositiveTwistCommonFramesCore
+public import RequestProject.Archimedean.OriginalClosedImmersionIdealComparison
 
 /-!
 # Native vertical Cartier positive twist, reusing the DRR cocycle machinery
@@ -49,11 +50,15 @@ noncomputable def originalRegularModel_verticalCommonFrames
     (hx : C.f x.1 = originalFiniteBasePrime v)
     (N : C.X.Modules) (hN : LocallyRankOne N) :
     ArithCoh.DRR.Divisor.CommonFrames N
-      (ArithCoh.RelativeCanonical.immersionIdealSheaf (originalVerticalComponentImmersion C x v hx)) :=
+      ((originalVerticalComponentImmersion C x v hx).ker.toModules) :=
   ArithCoh.DRR.Divisor.commonFrames N
-    (ArithCoh.RelativeCanonical.immersionIdealSheaf (originalVerticalComponentImmersion C x v hx))
-    hN (originalRegularModel_componentImmersionIdeal_locallyRankOne
-      C hregular hdim x v hx)
+    ((originalVerticalComponentImmersion C x v hx).ker.toModules)
+    hN (letI := originalVerticalComponent_isClosedImmersion C x v hx
+      locallyRankOne_of_iso
+        (ArithCoh.Archimedean.originalClosedImmersion_idealModulesIso
+          (originalVerticalComponentImmersion C x v hx)).symm
+        (originalRegularModel_componentImmersionIdeal_locallyRankOne
+          C hregular hdim x v hx))
 
 /-- N(C_v) built by the existing inverse ideal-cocycle tensor recipe.
 The vertical component ideal is the original scheme-theoretic
@@ -99,7 +104,7 @@ noncomputable def originalRegularModel_verticalPositiveTwist_cancel
     (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
     (hx : C.f x.1 = originalFiniteBasePrime v)
     (N : C.X.Modules) (hN : LocallyRankOne N) :
-    sheafTensor (ArithCoh.RelativeCanonical.immersionIdealSheaf (originalVerticalComponentImmersion C x v hx))
+    sheafTensor ((originalVerticalComponentImmersion C x v hx).ker.toModules)
       (originalRegularModel_verticalPositiveTwist C hregular hdim x v hx N hN) ≅ N :=
   (originalRegularModel_verticalCommonFrames C hregular hdim x v hx N hN).tensorInvGFIso
 

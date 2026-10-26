@@ -1,6 +1,10 @@
-import RequestProject.Archimedean.OriginalStructureSheafComposition
-import RequestProject.Vasiu.IdealSheafModules
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+module
+
+public import RequestProject.Archimedean.OriginalStructureSheafComposition
+public import RequestProject.Vasiu.IdealSheafModules
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+
+@[expose] public section
 
 /-! Actual ideal-module/image comparison extracted from the original closed-section source. -/
 noncomputable section

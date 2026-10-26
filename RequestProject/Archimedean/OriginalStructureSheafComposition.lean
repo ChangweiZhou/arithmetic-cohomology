@@ -1,4 +1,8 @@
-import RequestProject.RelativeCanonical.ConormalSheaf
+module
+
+public import RequestProject.RelativeCanonical.ConormalSheaf
+
+@[expose] public section
 
 /-! Original structure-sheaf composition, extracted from the incoming incidence map source. -/
 noncomputable section
