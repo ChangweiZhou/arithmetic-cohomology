@@ -74,7 +74,8 @@ noncomputable def originalVerticalComponent_affineCycle_supportedH0SectionsEquiv
       ((Spec (CommRingCat.of (𝓞 K))).residueField (originalFiniteBasePrime v))
       Γ((Scheme.Modules.pullback a).obj L, ⊤) :=
     Module.compHom _ (baseHom g)
-  exact (restrictQuot_linearEquiv a p L 0).trans
+  exact LinearEquiv.trans (re₁₂ := RingHomInvPair.ids) (re₂₁ := RingHomInvPair.ids)
+    (restrictQuot_linearEquiv a p L 0)
     (originalDerivedH0_sectionsLinearEquiv (baseHom g)
       ((Scheme.Modules.pullback a).obj L))
 
@@ -153,6 +154,7 @@ theorem originalVerticalComponent_cartierAffineInsertion_euler_eq_degree
       (originalVerticalComponent_affineCycle_degree C x v hx Z a : ℤ) := by
   have h := originalVerticalComponent_cartierAffineInsertion_euler
     C x v hx Z a hI L hL
+  dsimp only at h
   rw [originalVerticalComponent_affineCycle_supportedH0_finrank_eq_degree
     C x v hx Z a L hL] at h
   exact h
