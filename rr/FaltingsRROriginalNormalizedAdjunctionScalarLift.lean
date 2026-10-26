@@ -166,7 +166,9 @@ theorem originalRRNormalizedScalarSource_generatorWedge
           conormalWedgeMap, nestedAmbientDegreeEquiv_wedge,
           scalarExtensionExteriorMap_tmul_wedge, one_smul,
           exteriorDegreeEquiv_wedge]
-        congr 2
+        simp only [TensorProduct.mk_apply, LinearEquiv.coe_coe, LinearMap.coe_mk,
+          AddHom.coe_mk, exteriorDegreeEquiv_wedge]
+        refine congrArg (fun v => _ ⊗ₜ[R] exteriorPower.ιMulti R C.dimension v) ?_
         funext d
         have hv : (fun u : Fin (C.codimension+1) =>
             (1:R) ⊗ₜ[T] (Fin.snoc

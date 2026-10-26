@@ -122,8 +122,15 @@ theorem originalComplexDualTerm_basis
       (1 ⊗ₜ[K] integralDualBasis p.basis i) (1 ⊗ₜ[K] p.basis j) = _
   rw [originalComplexDualTerm_outer_evaluation, integralDualBasis_evaluation]
   by_cases h : i = j
-  · simp [h, Module.Basis.repr_self, Finsupp.single_apply]
-  · simp [h, Ne.symm h, Module.Basis.repr_self, Finsupp.single_apply]
+  · subst h
+    have hr : p.basis.repr (p.basis i) i = 1 := by
+      rw [Module.Basis.repr_self, Finsupp.single_apply, if_pos rfl]
+    erw [hr]
+    simp
+  · have hr : p.basis.repr (p.basis j) i = 0 := by
+      rw [Module.Basis.repr_self, Finsupp.single_apply, if_neg (Ne.symm h)]
+    erw [hr]
+    simp [h]
 
 end Term
 

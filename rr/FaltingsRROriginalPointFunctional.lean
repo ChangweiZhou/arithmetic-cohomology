@@ -33,12 +33,11 @@ theorem originalRestrictionPullback_unit
   change f.app V r = (f.appIso (f ⁻¹ᵁ V)).hom
     (Y.presheaf.map (homOfLE (f.image_preimage_le V)).op r)
   simp only [Scheme.Hom.appIso_hom', Scheme.Hom.appLE]
-  rw [← ConcreteCategory.comp_apply, ← Category.assoc, ← Scheme.Hom.naturality,
+  rw [← ConcreteCategory.comp_apply, ← Category.assoc, Scheme.Hom.naturality,
     Category.assoc, ← Functor.map_comp]
-  rw [show (((TopologicalSpace.Opens.map f.base).map (homOfLE (f.image_preimage_le V)).op.unop).op ≫
-      (homOfLE (Scheme.Hom.preimage_mono f (f.image_preimage_le V))).op) = 𝟙 _ from
-    Subsingleton.elim _ _]
-  rw [CategoryTheory.Functor.map_id, Category.comp_id]
+  have hid : ∀ (h : Opposite.op (f ⁻¹ᵁ V) ⟶ Opposite.op (f ⁻¹ᵁ V)), X.presheaf.map h = 𝟙 _ :=
+    fun h => by rw [Subsingleton.elim h (𝟙 _), CategoryTheory.Functor.map_id]
+  erw [hid, Category.comp_id]
 
 
 /-- The local coefficient is measured through the same restriction/pullback

@@ -55,7 +55,7 @@ theorem originalArithmeticConormalChartBasis_projection
     rw [ht, Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply]
     erw [hn]
     rw [hr]
-    change tilde.toOpen (ModuleCat.of Q Q) ⊤ (if v = j then 1 else 0) = _
+    change tilde.toOpen (ModuleCat.of Q Q) ⊤ (if v = j then (1 : Q) else 0) = _
     rw [tilde_toOpen_self_top]
     split_ifs
     · exact map_one _
@@ -71,9 +71,9 @@ theorem originalArithmeticConormalChartBasis_projection
     change (q).app ⊤ ((t.hom ≫ freeSheafProjection (Spec Q).ringCatSheaf C.codimension j).app ⊤
       (tilde.toOpen M ⊤ (b v))) = _
     rw [hs]
-  rw [pullbackProjection_sectionTop_scalar q ((A).quotientConormalSheaf k)
+  refine (pullbackProjection_sectionTop_scalar q ((A).quotientConormalSheaf k)
     ((e).hom ≫ freeSheafProjection (V).toScheme.ringCatSheaf C.codimension j)
-      ⊤ (by simp) (tilde.toOpen M ⊤ (b v)) (if v = j then 1 else 0) hc]
+      ⊤ _ (tilde.toOpen M ⊤ (b v)) _ hc).trans ?_
   split_ifs
   · exact map_one _
   · exact map_zero _

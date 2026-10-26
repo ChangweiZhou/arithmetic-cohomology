@@ -119,8 +119,10 @@ def originalAdjunctionIntegralStabilized :
 There is no free comparison map or scalar in this equation. -/
 theorem originalAdjunctionIntegralStabilized_tmul
     (x : originalAdjunctionIdealLambda C E)
-    (b : originalAdjunctionScalarQuotientDet C E hO)
-    (w : originalAdjunctionDualQuotientDet C E) :
+    (b : ↥((originalAdjunctionScalarQuotientDet C E hO : (Submodule (𝓞 K) K)ˣ) :
+      Submodule (𝓞 K) K))
+    (w : ↥((originalAdjunctionDualQuotientDet C E : (Submodule (𝓞 K) K)ˣ) :
+      Submodule (𝓞 K) K)) :
     originalAdjunctionIntegralStabilized C E hO
       ((x ⊗ₜ[𝓞 K] b) ⊗ₜ[𝓞 K] w) =
     (SERRE_lambda C (originalAdjunctionIdealSheaf C E) E.cartier).symm
