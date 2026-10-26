@@ -219,7 +219,6 @@ attachment, not an appeal to degree-zero Ext source naturality. -/
   rw [Functor.map_comp, DerivedCategory.triangleOfSESδ]
   simp only [Category.assoc, IsIso.hom_inv_id_assoc]
   rw [← Functor.map_comp_assoc,
-    originalCartierDualSheafConeRight_boundary, Functor.map_comp]
-  rfl
+    originalCartierDualSheafConeRight_boundary, Functor.map_comp, Category.assoc]
 
 end ArithCoh.Faltings.RiemannRochConstruction
