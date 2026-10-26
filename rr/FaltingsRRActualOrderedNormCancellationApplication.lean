@@ -55,6 +55,8 @@ theorem actualRROrderedDownNorm_up
       ((cancelNorm% actualRROrderedUpNorm) C σ hSmooth P A hConnected E N hN cN η)
       (primeHorizontalOrderedPoints C E σ)
       ((cancelPoints% primeHorizontalOrderedPoints_nodup) C E σ)).val = η.val := by
+  letI : SmoothOfRelativeDimension 1 (complexFibreMap C σ) :=
+    complexFibreMap_smoothOfRelativeDimensionOne C σ hSmooth
   let ss := primeHorizontalOrderedPoints C E σ
   have hss := (cancelPoints% primeHorizontalOrderedPoints_nodup) C E σ
   let κ := fun i : Fin ss.length => coreNorm
@@ -66,12 +68,33 @@ theorem actualRROrderedDownNorm_up
         omega))
   let up := primeHorizontalOrderedUpNorm C E σ hSmooth N hN η.val η.property.1 κ
   let ηB := (cancelNorm% actualRROrderedUpNorm) C σ hSmooth P A hConnected E N hN cN η
+  have hmpN : ∀ (M M' : (complexFibre C σ).Modules) (e : M = M')
+      (r : (cancelNorm% actualRRNormPacket) C σ M),
+      HEq (Eq.mp (congrArg ((cancelNorm% actualRRNormPacket) C σ) e) r).val r.val := by
+    intro M M' e r
+    subst e
+    rfl
+  have hmpS : ∀ (M M' : (complexFibre C σ).Modules) (e : M = M')
+      (r : {ν : pointLambda C σ M → ℝ // ∀ (c : ℂ) a, ν (c • a) = ‖c‖ * ν a}),
+      HEq (Eq.mp (congrArg (fun M : (complexFibre C σ).Modules =>
+        {ν : pointLambda C σ M → ℝ // ∀ (c : ℂ) a, ν (c • a) = ‖c‖ * ν a}) e) r).val
+        r.val := by
+    intro M M' e r
+    subst e
+    rfl
   have hreverse : ∀ j : Fin (ss.length + 1),
       ((cancelNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected N hN cN
         ηB (ss.drop j.val) (hss.drop (i := j.val))).val = (up j).val := by
     refine Fin.reverseInduction ?_ (fun i ih => ?_)
-    · simp only [Fin.val_last, List.drop_length, cancelNormEq% actualRROrderedDownNorm,
-        ηB, cancelNormEq% actualRROrderedUpNorm, up, κ]
+    · have h1 : ∀ (L : List (ComplexRationalPoint C σ)) (hL : L = []) (h : L.Nodup),
+          HEq ((cancelNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected N hN cN
+            ηB L h).val ηB.val := by
+        intro L hL h
+        subst hL
+        rfl
+      apply eq_of_heq
+      refine HEq.trans (h1 _ List.drop_length _) ?_
+      exact hmpN _ _ _ _
     · let p := ss[i.val]
       let M := iteratedKernel (complexFibreMap C σ) N (ss.drop (i.val + 1))
       let hM := iteratedKernel_locallyRankOne (complexFibreMap C σ) N hN
@@ -83,17 +106,25 @@ theorem actualRROrderedDownNorm_up
       have hκ : ∀ x, x ≠ 0 → 0 < κ i x := ActualDoubleDownNorm.coreNorm_pos _
       have hd := congrArg
         (fun ν : pointLambda C σ M → ℝ => pointDownNorm C σ p M hM ν (κ i)) ih
+      have h2 : ∀ (L : List (ComplexRationalPoint C σ)) (hL : L = p :: ss.drop (i.val + 1))
+          (h : L.Nodup),
+          HEq ((cancelNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected N hN cN
+            ηB L h).val
+            (pointDownNorm C σ p M hM ((cancelNorm% actualRROrderedDownNorm) C σ hSmooth P A
+              hConnected N hN cN ηB (ss.drop (i.val + 1)) (hss.drop (i := i.val + 1))).val
+              (κ i)) := by
+        intro L hL h
+        subst hL
+        rfl
       simp only [up, primeHorizontalOrderedUpNorm, cancelOrderedEq% primeHorizontalListUpNorm,
         Fin.induction_succ, cancelOrderedEq% primeHorizontalListFinSuccessor,
         cancelOrderedEq% primeHorizontalListNormSuccessor,
-        cancelOrderedEq% primeHorizontalOrderedPointUpNorm_receiver] at hd
+        cancelOrderedEq% primeHorizontalOrderedPointUpNorm_receiver, id_eq] at hd
       rw [pointDownNorm_upNorm C σ p M hM _ (κ i) hκ] at hd
-      simpa only [Fin.val_castSucc, Fin.val_succ,
-        List.drop_eq_getElem_cons i.isLt, cancelNorm% actualRROrderedDownNorm,
-        cancelOrdered% primeHorizontalListInputNorm,
-        cancelOrdered% primeHorizontalListSuffix_eq,
-        cancelOrdered% primeHorizontalListSuffixLine,
-        cancelOrdered% primeHorizontalListSuffixPoint, κ, p, M, hM] using hd
+      apply eq_of_heq
+      refine HEq.trans (h2 _ (List.drop_eq_getElem_cons i.isLt) _) ?_
+      refine HEq.trans (heq_of_eq hd) ?_
+      exact hmpS _ _ _ _
   have hzero := hreverse 0
   simpa only [Fin.val_zero, List.drop_zero, up, primeHorizontalOrderedUpNorm,
     cancelOrdered% primeHorizontalListUpNorm, Fin.induction_zero,
