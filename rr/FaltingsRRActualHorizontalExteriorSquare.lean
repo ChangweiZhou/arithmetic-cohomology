@@ -1,0 +1,199 @@
+import FaltingsOriginalKappaLambdaAssembly
+import FaltingsPrimeHorizontalImageInsertion
+import RequestProject.Archimedean.ComplexPointInsertion.ExteriorFiveTermNaturality
+
+/-! SOURCE-ONLY COMPLETE APPLICATION CANDIDATE. Not compiled or accepted.
+This file applies the two existing original exterior-naturality producers.
+It does not declare the quotient Green norm comparison to be proved. No
+norm compatibility, IsIso κ, or independent norm family is a hypothesis. -/
+noncomputable section
+set_option autoImplicit false
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite NumberField
+open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.ClosedImmersion
+open ArithCoh.DRR.Divisor ArithCoh.SheafCoh ArithCoh.SerreLambda
+open ArithCoh.Archimedean ArithCoh.Archimedean.H1BaseChange
+open ArithCoh.Archimedean.OrderedFamily
+open ArithCoh.Archimedean.ComplexPointInsertion
+open ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology
+open ArithCoh.TwistGeneration ArithCoh.SheafCech
+open scoped TensorProduct nonZeroDivisors
+
+namespace ArithCoh.Faltings.RiemannRochConstruction
+local instance (Z : Type) [TopologicalSpace Z] :
+    HasSheafify (_root_.Opens.grothendieckTopology Z) AddCommGrpCat.{0} :=
+  CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover
+    (J := _root_.Opens.grothendieckTopology Z) (D := AddCommGrpCat.{0})
+local instance (Z : Type) [TopologicalSpace Z] :
+    HasWeakSheafify (_root_.Opens.grothendieckTopology Z) AddCommGrpCat.{0} :=
+  HasSheafify.isRightAdjoint
+local instance (Z : TopCat.{0}) : Abelian (Z.Sheaf AddCommGrpCat.{0}) :=
+  CategoryTheory.sheafIsAbelian (J := _root_.Opens.grothendieckTopology Z)
+    (D := AddCommGrpCat.{0})
+local instance (Z : TopCat.{0}) : HasExt.{0} (Z.Sheaf AddCommGrpCat.{0}) :=
+  inferInstanceAs (HasExt.{0} (CategoryTheory.Sheaf
+    (_root_.Opens.grothendieckTopology Z) AddCommGrpCat.{0}))
+
+/-- Instantiate the existing standard localization on the actual sheaf category,
+including the concrete carrier spelling produced by `abelianKernelSequence`. -/
+local instance (Z : Type) [TopologicalSpace Z] :
+    HasDerivedCategory.{1} (CategoryTheory.Sheaf
+      (_root_.Opens.grothendieckTopology Z) AddCommGrpCat.{0}) :=
+  HasDerivedCategory.standard _
+
+
+local macro "originalPointH0%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRiemannRochBaseChange
+    `ArithCoh.Faltings.RiemannRochConstruction.arithmeticPointH0)
+local macro "originalPointH1%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRiemannRochBaseChange
+    `ArithCoh.Faltings.RiemannRochConstruction.arithmeticPointH1)
+local macro "originalPointInclusion0%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualInsertionPointInclusions
+    `ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticPointH0_inclusion)
+local macro "originalPointInclusion1%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualInsertionPointInclusions
+    `ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticPointH1_inclusion)
+local macro "originalZeroSections%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRROriginalCechNaturality
+    `ArithCoh.SerreLambda.fullCechZeroHomologyEquiv_sections)
+local macro "originalZeroCycles%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRROriginalCechNaturality
+    `ArithCoh.SerreLambda.fullCechZeroHomologyCycles_π)
+local macro "originalFullCycle%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRROriginalCechNaturality
+    `ArithCoh.SerreLambda.fullCechOriginalCycle)
+local macro "originalH0Exact%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsOriginalImageGenericRows
+    `ArithCoh.Faltings.RiemannRochConstruction.originalImageH0_exact)
+local macro "originalH0Injective%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsOriginalImageGenericRows
+    `ArithCoh.Faltings.RiemannRochConstruction.originalImageH0_injective)
+local macro "originalQDeltaExact%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `RequestProject.Faltings.OriginalInsertionMiddleMixedImage
+    `ArithCoh.Faltings.RiemannRochConstruction.actualMiddle_restriction_connecting_exact)
+local macro "originalDeltaH1Exact%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `RequestProject.Faltings.OriginalInsertionLastKernel
+    `ArithCoh.Faltings.RiemannRochConstruction.originalLastH1_exact)
+local macro "originalH1Surjective%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `RequestProject.Faltings.OriginalInsertionLastKernel
+    `ArithCoh.Faltings.RiemannRochConstruction.originalLastH1_surjective)
+
+local macro "originalProjectionSquare%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsOriginalProjectionSquare
+    `ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalProjectionSquare)
+local macro "originalDeltaSquare_tmul%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsOriginalDeltaSquare
+    `ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_tmul)
+
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+
+local macro "originalConnectingSquare%" : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsOriginalKappaLambdaAssembly
+    `ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalConnectingSquare)
+
+/-- Literal exterior square for the original arithmetic five-term row after
+scalar extension. The original inclusion, restriction and Ext connecting
+maps are retained. All four squares are supplied by their actual producers;
+the only kernel equivalences are the original degree-zero/one bijections. -/
+def arithmeticOriginalFiveTermInsertion_naturality
+    (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+    (E : RelEffCartierDivisor C.f) (N : C.X.Modules) (hN : LocallyRankOne N) :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  letI : Module.Flat (𝓞 K) K := IsLocalization.flat K (𝓞 K)⁰
+  letI : Module.Flat (𝓞 K) ℂ := Module.Flat.trans (𝓞 K) K ℂ
+  letI : IsProper (complexFibreMap C σ) := complexFibreMap_isProper C σ
+  letI : SmoothOfRelativeDimension 1 (complexFibreMap C σ) :=
+    complexFibreMap_smoothOfRelativeDimensionOne C σ hSmooth
+  let A := twistDown E.ι N
+  let hA := locallyRankOne_twistDown E.ι N E.cartier hN
+  let φ := baseHom (complexFibreMap C σ)
+  let q := arithmeticComplexSupportInclusion C σ E
+  let M := complexLine C σ N
+  letI := closedImmersion_unit_epi q M (complexLine_locallyRankOne C σ N hN)
+  let S := insertionSequence q M
+  let hS : S.ShortExact := kernelSequence_shortExact _
+  letI : Subsingleton (HR φ S.X₃ 1) := arithmeticComplexQuotientH1_subsingleton C σ E N hN
+  let a0 := originalPointH0% C σ A hA
+  let a1 := originalPointH1% C σ A hA
+  let eB0 := originalPointH0% C σ N hN
+  let eB1 := originalPointH1% C σ N hN
+  let eQ := arithmeticOriginalQuotientH0 C σ E N hN
+  let κ := arithmeticOriginalKernelSheafMap C σ E N
+  let k0 := cohomologyLinearMap φ κ 0
+  let k1 := cohomologyLinearMap φ κ 1
+  let hκ := arithmeticOriginalKernelCohomology_bijective C σ E N hN
+  let eK0 := LinearEquiv.ofBijective k0 hκ.1
+  let eK1 := LinearEquiv.ofBijective k1 hκ.2
+  let eA0 := a0.trans eK0
+  let eA1 := a1.trans eK1
+  letI : FiniteDimensional ℂ (HR φ (complexLine C σ A) 0) :=
+    complexFibre_line_cohomology_finite C σ _ (complexLine_locallyRankOne C σ A hA) 0
+  letI : FiniteDimensional ℂ (HR φ (complexLine C σ A) 1) :=
+    complexFibre_line_cohomology_finite C σ _ (complexLine_locallyRankOne C σ A hA) 1
+  letI : FiniteDimensional ℂ (HR φ S.X₁ 0) :=
+    FiniteDimensional.of_injective eK0.symm.toLinearMap eK0.symm.injective
+  letI : FiniteDimensional ℂ (HR φ S.X₁ 1) :=
+    FiniteDimensional.of_injective eK1.symm.toLinearMap eK1.symm.injective
+  letI : FiniteDimensional ℂ (HR φ S.X₂ 0) :=
+    complexFibre_line_cohomology_finite C σ M (complexLine_locallyRankOne C σ N hN) 0
+  letI : FiniteDimensional ℂ (HR φ S.X₂ 1) :=
+    complexFibre_line_cohomology_finite C σ M (complexLine_locallyRankOne C σ N hN) 1
+  letI : FiniteDimensional ℂ (HR φ S.X₃ 0) :=
+    module_finite_of_exact (PointPair.seqG φ S 0) (PointPair.seqδ φ S hS)
+      (LinearMap.exact_iff.mp (PointPair.seqGδ_exact φ S hS)).symm
+  letI := FiniteDimensional.of_injective a0.toLinearMap a0.injective
+  letI := FiniteDimensional.of_injective a1.toLinearMap a1.injective
+  letI := FiniteDimensional.of_injective eB0.toLinearMap eB0.injective
+  letI := FiniteDimensional.of_injective eB1.toLinearMap eB1.injective
+  letI := FiniteDimensional.of_injective eQ.toLinearMap eQ.injective
+  let f0 := (originalImageInclusion C E N 0).baseChange ℂ
+  let fq := (originalImageRestriction C E N).baseChange ℂ
+  let fδ := (originalImageConnecting C E N hN).baseChange ℂ
+  let f1 := (originalImageInclusion C E N 1).baseChange ℂ
+  let g0 := PointPair.seqF φ S 0
+  let gq := PointPair.seqG φ S 0
+  let gδ := PointPair.seqδ φ S hS
+  let g1 := PointPair.seqF φ S 1
+  have sf : eB0.toLinearMap.comp f0 = g0.comp eA0.toLinearMap := by
+    change eB0.toLinearMap.comp f0 = g0.comp (k0.comp a0.toLinearMap)
+    simpa only [LinearMap.comp_assoc] using originalPointInclusion0% C σ E N hN
+  have sq : eQ.toLinearMap.comp fq = gq.comp eB0.toLinearMap :=
+    (originalProjectionSquare% C σ E N hN).symm
+  have sδ : eA1.toLinearMap.comp fδ = gδ.comp eQ.toLinearMap := by
+    change (k1.comp a1.toLinearMap).comp fδ = gδ.comp eQ.toLinearMap
+    exact (originalConnectingSquare% C σ E N hN).symm
+  have sh : eB1.toLinearMap.comp f1 = g1.comp eA1.toLinearMap := by
+    change eB1.toLinearMap.comp f1 = g1.comp (k1.comp a1.toLinearMap)
+    simpa only [LinearMap.comp_assoc] using originalPointInclusion1% C σ E N hN
+  have hf0 : Function.Exact f0 fq :=
+    Module.Flat.lTensor_exact ℂ (originalH0Exact% C E N hN)
+  have hfq : Function.Exact fq fδ :=
+    Module.Flat.lTensor_exact ℂ (originalQDeltaExact% C E N hN)
+  have hfδ : Function.Exact fδ f1 :=
+    Module.Flat.lTensor_exact ℂ (originalDeltaH1Exact% C E N hN)
+  have hf0inj : Function.Injective f0 :=
+    Module.Flat.lTensor_preserves_injective_linearMap (M := ℂ)
+      (originalImageInclusion C E N 0) (originalH0Injective% C E N hN)
+  have hf1surj : Function.Surjective f1 :=
+    LinearMap.lTensor_surjective ℂ (originalH1Surjective% C E N hN)
+  imageFiveTermInsertion_naturality f0 fq fδ f1 g0 gq gδ g1
+    hf0inj hf0 hfq hfδ hf1surj
+    (PointPair.seqF_zero_injective φ S hS) (PointPair.seqFG_exact φ S hS 0)
+    (PointPair.seqGδ_exact φ S hS) (PointPair.seqδF_exact φ S hS)
+    (PointPair.seqF_one_surjective φ S hS)
+    eA0 eB0 eQ eA1 eB1 sf sq sδ sh
+
+/-- The second square uses the actual ordered support and its original
+inclusion-normalized kernel/quotient isomorphisms. In particular the middle
+sheaf isomorphism is the identity, not a chosen determinant coordinate. -/
+def arithmeticOriginalOrderedInsertion_naturality
+    (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+    (E : RelEffCartierDivisor C.f) [IsIntegral E.D]
+    (N : C.X.Modules) (hN : LocallyRankOne N) :=
+  primeHorizontalOrderedImageInsertion_naturality C E σ hSmooth
+    (complexLine C σ N) (complexLine_locallyRankOne C σ N hN)
+
+end ArithCoh.Faltings.RiemannRochConstruction

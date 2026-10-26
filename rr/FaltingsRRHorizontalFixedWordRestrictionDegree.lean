@@ -1,0 +1,234 @@
+import FaltingsRRHorizontalNormTensorDegree
+import FaltingsRRHorizontalPrimeRestrictionDegree
+import FaltingsRRActualHorizontalHeadRelativeChi
+
+/-! SOURCE ONLY / UNCOMPILED. Exact finite06 signed power/list readback.
+The actual tensor point determinant and singleton restriction-degree owners
+now both have source bodies. No degree/readback premise replaces either
+application. The original list and intermediate head packets are retained;
+Lean elaboration and kernel validation remain deferred. -/
+noncomputable section
+set_option autoImplicit false
+open AlgebraicGeometry CategoryTheory NumberField Module
+open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
+open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SerreLambda ArithCoh.Archimedean
+open ArithCoh.Faltings.Calculus ArithCoh.DRR.HorizontalIteration
+open scoped Classical BigOperators
+local macro "wordLines%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "wordDatum%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualFiniteSignedPointGreenNorm
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+namespace ArithCoh.Faltings.RiemannRochConstruction
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+  (hregular : ∀ y : C.X,
+    ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+      ringKrullDim (C.X.presheaf.stalk y))
+  (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+local notation "Prime" => (wordLines% actualRRPrime) C
+local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
+local notation "hO" => locallyRankOne_unit C.X
+local instance (w : InfinitePlace K) : TopologicalSpace (ComplexRationalPoint C w.embedding) :=
+  complexRationalPointTopology C w.embedding
+variable
+  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C w.embedding hSmooth O)
+  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C w.embedding hSmooth O)
+  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint C w.embedding))
+local notation "Q[" q "]" => (wordLines% actualRRPrimePositive) C hregular hdim q
+local notation "I[" q "]" => (wordLines% actualRRPrimeNegative) C q
+local notation "hQ[" q "]" => (wordLines% actualRRPrimePositive_locallyRankOne) C hregular hdim q
+local notation "hI[" q "]" => (wordLines% actualRRPrimeNegative_locallyRankOne) C hregular hdim q
+local notation "dQ[" q "]" => fun w => (wordDatum% actualRRPrimePositivePointGreenDatum)
+  C hregular hdim w.embedding hSmooth (P w) (A w) (hConnected w) q
+local notation "dI[" q "]" => fun w => (wordDatum% actualRRPrimeNegativePointGreenDatum)
+  C hregular hdim w.embedding hSmooth (P w) (A w) (hConnected w) q
+local notation "Pow[" q "," s "," n "]" => (wordLines% actualRRPrimePower) C hregular hdim q s n
+local notation "hPow[" q "," s "," n "]" => (wordLines% actualRRPrimePower_locallyRankOne) C hregular hdim q s n
+local notation "dPow[" q "," s "," n "]" => fun w => (wordDatum% actualRRPrimePowerPointGreenDatum)
+  C hregular hdim w.embedding hSmooth (P w) (A w) (hConnected w) q s n
+local notation "Tail[" d "," ps "]" => (wordLines% actualRRFiniteSheafList) C hregular hdim d ps
+local notation "hTail[" d "," ps "]" => (wordLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps
+local notation "dTail[" d "," ps "]" => fun w => (wordDatum% actualRRFiniteSheafListPointGreenDatum)
+  C hregular hdim w.embedding hSmooth (P w) (A w) (hConnected w) d ps
+
+section AnyHorizontalRestriction
+variable (E : RelEffCartierDivisor C.f) [IsIntegral E.D]
+
+/-- Primitive positive degree is still the original independent restricted
+canonical norm line with its computed point metric. It is not an I-value input. -/
+def actualRRPrimitivePositiveRestrictionDegree (q : Prime) : ℝ :=
+  actualRRDatumRestrictionDegree C E Q[q] hQ[q] dQ[q]
+
+theorem actualRRPrimitiveNegativeRestrictionDegree (q : Prime) :
+    actualRRDatumRestrictionDegree C E I[q] hI[q] dI[q] =
+      -actualRRPrimitivePositiveRestrictionDegree C hregular hdim hSmooth P A hConnected E q := by
+  have ht := actualRRDatumRestrictionDegree_tensor C E I[q] Q[q] hI[q] hQ[q] dI[q] dQ[q]
+  have hi := actualRRDatumRestrictionDegree_iso C E (sheafTensor I[q] Q[q]) O
+    (sheafTensor_locallyRankOne I[q] Q[q] hI[q] hQ[q]) hO
+    ((wordLines% actualRRPrimeNegativePositiveIso) C hregular hdim q)
+    (fun w => (wordDatum% actualRRUnitPointGreenDatum) C w.embedding)
+  have hd : (fun w t => (wordDatum% actualRRTensorPointGreenDatum)
+      C w.embedding I[q] Q[q] hI[q] hQ[q] t (dI[q] w t) (dQ[q] w t)) =
+    (fun w => actualRRDatumPullback C
+      ((wordLines% actualRRPrimeNegativePositiveIso) C hregular hdim q) w.embedding
+      ((wordDatum% actualRRUnitPointGreenDatum) C w.embedding)) := by
+    funext w t
+    exact actualRRPrimeInverseDatum_evaluation C hregular hdim w.embedding hSmooth
+      (P w) (A w) (hConnected w) q t
+  rw [hd, hi, actualRRDatumRestrictionDegree_unit C E] at ht
+  change _ = -actualRRDatumRestrictionDegree C E Q[q] hQ[q] dQ[q]
+  linarith
+
+/-- Natural-number powers telescope along the original literal tensor fold. -/
+theorem actualRRPrimePowerRestrictionDegree (q : Prime) (positive : Bool) (n : ℕ) :
+    actualRRDatumRestrictionDegree C E Pow[q,positive,n] hPow[q,positive,n] dPow[q,positive,n] =
+      (if positive then (n : ℝ) else -(n : ℝ)) *
+        actualRRPrimitivePositiveRestrictionDegree C hregular hdim hSmooth P A hConnected E q := by
+  induction n with
+  | zero => simpa [wordLines% actualRRPrimePower, wordDatum% actualRRPrimePowerPointGreenDatum] using
+      actualRRDatumRestrictionDegree_unit C E
+  | succ n ih =>
+      cases positive with
+      | false =>
+          change actualRRDatumRestrictionDegree C E (sheafTensor I[q] Pow[q,false,n]) _
+            (fun w t => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding
+              I[q] Pow[q,false,n] hI[q] hPow[q,false,n] t (dI[q] w t) (dPow[q,false,n] w t)) = _
+          rw [actualRRDatumRestrictionDegree_tensor, actualRRPrimitiveNegativeRestrictionDegree,
+            ih]
+          push_cast
+          ring
+      | true =>
+          change actualRRDatumRestrictionDegree C E (sheafTensor Q[q] Pow[q,true,n]) _
+            (fun w t => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding
+              Q[q] Pow[q,true,n] hQ[q] hPow[q,true,n] t (dQ[q] w t) (dPow[q,true,n] w t)) = _
+          rw [actualRRDatumRestrictionDegree_tensor, ih]
+          change _ = ((n + 1 : ℕ) : ℝ) * actualRRDatumRestrictionDegree C E Q[q] hQ[q] dQ[q]
+          push_cast
+          ring
+
+theorem actualRRIntegerPrimeRestrictionDegree (q : Prime) (z : ℤ) :
+    actualRRDatumRestrictionDegree C E
+      ((wordLines% actualRRIntegerPrimeSheaf) C hregular hdim q z)
+      ((wordLines% actualRRIntegerPrimeSheaf_locallyRankOne) C hregular hdim q z)
+      (fun w => (wordDatum% actualRRIntegerPrimePointGreenDatum)
+        C hregular hdim w.embedding hSmooth (P w) (A w) (hConnected w) q z) =
+    (z : ℝ) * actualRRPrimitivePositiveRestrictionDegree C hregular hdim hSmooth P A hConnected E q := by
+  cases z with
+  | ofNat n => exact actualRRPrimePowerRestrictionDegree C hregular hdim hSmooth P A hConnected E q true n
+  | negSucc n => simpa only [Int.cast_negSucc, Nat.cast_add, Nat.cast_one] using
+      actualRRPrimePowerRestrictionDegree C hregular hdim hSmooth P A hConnected E q false (n+1)
+
+theorem actualRRFiniteWordRestrictionDegree (d : Prime →₀ ℤ) (ps : List Prime) :
+    actualRRDatumRestrictionDegree C E Tail[d,ps] hTail[d,ps] dTail[d,ps] =
+      (ps.map (fun q => (d q : ℝ) *
+        actualRRPrimitivePositiveRestrictionDegree C hregular hdim hSmooth P A hConnected E q)).sum := by
+  induction ps with
+  | nil => exact actualRRDatumRestrictionDegree_unit C E
+  | cons q ps ih =>
+      change actualRRDatumRestrictionDegree C E
+        (sheafTensor ((wordLines% actualRRIntegerPrimeSheaf) C hregular hdim q (d q)) Tail[d,ps]) _
+        (fun w t => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding _ _ _ _ t
+          ((wordDatum% actualRRIntegerPrimePointGreenDatum)
+            C hregular hdim w.embedding hSmooth (P w) (A w) (hConnected w) q (d q) t)
+          (dTail[d,ps] w t)) = _
+      rw [actualRRDatumRestrictionDegree_tensor, actualRRIntegerPrimeRestrictionDegree, ih]
+      rfl
+end AnyHorizontalRestriction
+
+section ActualIntersection
+variable (p : Prime) (hp : (C.f p.1).asIdeal = ⊥)
+local notation "E" => (wordLines% actualRRHorizontalCartier) C hregular hdim p hp
+local instance : IsIntegral E.D := (wordLines% actualRRPrimeClosure_isIntegral) C p
+local notation "κ" => actualRRPrimeIntersectionKernel C hregular hdim hSmooth P A hConnected
+
+/-- Singleton readback is attached to the primitive positive datum by the
+TWO literal unit factors, not by inferring metric equality from Pic. -/
+theorem actualRRPrimitivePositiveRestrictionDegree_eq_intersection (q : Prime) :
+    actualRRPrimitivePositiveRestrictionDegree C hregular hdim hSmooth P A hConnected E q = κ p q := by
+  let D := finitePrime Prime (InfinitePlace K) q
+  have hsingle := actualRRHorizontalPrimeRestriction_degree_eq_intersection
+    C hregular hdim hSmooth P A hConnected p hp q
+  have hread : (actualRRMetrizedHorizontalRestriction
+      C hregular hdim hSmooth P A hConnected D p hp).arakelovDegree =
+      actualRRDatumRestrictionDegree C E
+        ((wordLines% actualRRDivisorSheaf) C hregular hdim D)
+        ((wordLines% actualRRDivisorSheaf_locallyRankOne) C hregular hdim D)
+        (dTail[D.1,D.1.support.toList]) := by
+    unfold actualRRMetrizedHorizontalRestriction MetrizedFractionalLine.arakelovDegree
+      actualRRDatumRestrictionDegree actualRRRestrictionNormLogScale
+    simp only [D, finitePrime, includeFinite, Prod.snd, Pi.zero_apply]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro w _
+    rw [actualRRRestrictionCanonicalFrameNorm_eq_det]
+    rfl
+  rw [hread] at hsingle
+  have hword := actualRRFiniteWordRestrictionDegree C hregular hdim hSmooth P A hConnected E
+    D.1 D.1.support.toList
+  have hcollapse : (D.1.support.toList.map (fun r => (D.1 r : ℝ) *
+      actualRRPrimitivePositiveRestrictionDegree C hregular hdim hSmooth P A hConnected E r)).sum =
+      actualRRPrimitivePositiveRestrictionDegree C hregular hdim hSmooth P A hConnected E q := by
+    simp [D, finitePrime, includeFinite]
+  exact hcollapse.symm.trans (hword.symm.trans hsingle)
+
+/-- Exact numerical degree of the SAME literal finite list. -/
+theorem actualRRFiniteWordRestrictionDegree_eq_intersection (d : Prime →₀ ℤ) (ps : List Prime) :
+    actualRRDatumRestrictionDegree C E Tail[d,ps] hTail[d,ps] dTail[d,ps] =
+      (ps.map (fun q => (d q : ℝ) * κ p q)).sum := by
+  rw [actualRRFiniteWordRestrictionDegree]
+  simp_rw [actualRRPrimitivePositiveRestrictionDegree_eq_intersection C hregular hdim hSmooth P A hConnected p hp]
+
+/-- Final head receiver used by the original signed horizontal chi telescope.
+It retains the same finite06 packet; positive associator transport is exactly
+the arithmetic iso already composed into HeadUpperGreenDatum. -/
+theorem actualRRHorizontalHeadRestrictionLine_degree (positive : Bool)
+    (d : Prime →₀ ℤ) (ps : List Prime) (k : ℕ) :
+    (actualRRHorizontalHeadRestrictionLine C hregular hdim hSmooth P A hConnected
+      p hp positive d ps k).arakelovDegree =
+    (ps.map (fun q => (d q : ℝ) * κ p q)).sum +
+      (if positive then (k+1 : ℝ) else -(k : ℝ)) * κ p p := by
+  have hread : (actualRRHorizontalHeadRestrictionLine C hregular hdim hSmooth P A hConnected
+      p hp positive d ps k).arakelovDegree =
+    actualRRDatumRestrictionDegree C E
+      (actualRRHorizontalHeadUpperLine C hregular hdim p positive d ps k)
+      (actualRRHorizontalHeadUpperLine_rank C hregular hdim p positive d ps k)
+      (fun w => actualRRHorizontalHeadUpperGreenDatum C hregular hdim w.embedding
+        hSmooth (P w) (A w) (hConnected w) p positive d ps k) := by
+    unfold actualRRHorizontalHeadRestrictionLine MetrizedFractionalLine.arakelovDegree
+      actualRRDatumRestrictionDegree
+    congr 1
+    apply Finset.sum_congr rfl
+    intro w _
+    rw [actualRRHorizontalHeadRestrictionFrameNorm_eq_det]
+    rfl
+  rw [hread]
+  have htail := actualRRFiniteWordRestrictionDegree_eq_intersection C hregular hdim hSmooth
+    P A hConnected p hp d ps
+  have hpow (s : Bool) (n : ℕ) := actualRRPrimePowerRestrictionDegree C hregular hdim hSmooth
+    P A hConnected E p s n
+  simp_rw [actualRRPrimitivePositiveRestrictionDegree_eq_intersection C hregular hdim hSmooth P A hConnected p hp] at hpow
+  cases positive with
+  | false =>
+      change actualRRDatumRestrictionDegree C E (sheafTensor Pow[p,false,k] Tail[d,ps]) _
+        (fun w t => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding _ _ _ _ t
+          (dPow[p,false,k] w t) (dTail[d,ps] w t)) = _
+      rw [actualRRDatumRestrictionDegree_tensor, htail, hpow false k]
+      ring
+  | true =>
+      let J := tensorAssocLineIso Q[p] Pow[p,true,k] Tail[d,ps] hQ[p] hPow[p,true,k] hTail[d,ps]
+      change actualRRDatumRestrictionDegree C E _ _
+        (fun w => actualRRDatumPullback C J.symm w.embedding
+          ((wordDatum% actualRRPrimePowerTailPointGreenDatum) C hregular hdim w.embedding
+            hSmooth (P w) (A w) (hConnected w) p true (k+1) d ps)) = _
+      rw [actualRRDatumRestrictionDegree_iso]
+      change actualRRDatumRestrictionDegree C E (sheafTensor Pow[p,true,k+1] Tail[d,ps]) _
+        (fun w t => (wordDatum% actualRRTensorPointGreenDatum) C w.embedding _ _ _ _ t
+          (dPow[p,true,k+1] w t) (dTail[d,ps] w t)) = _
+      rw [actualRRDatumRestrictionDegree_tensor, htail, hpow true (k+1)]
+      push_cast
+      ring
+end ActualIntersection
+end ArithCoh.Faltings.RiemannRochConstruction

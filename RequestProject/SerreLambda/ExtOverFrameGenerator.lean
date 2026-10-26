@@ -1,5 +1,6 @@
 module
 public import RequestProject.RelativeCanonical.ModuleRankFrames
+public import RequestProject.RelativeCanonical.OriginalFreeFrameProjectionNaturality
 
 /-! Generator computation for the existing restriction-to-over frame. -/
 @[expose] public section
@@ -14,17 +15,6 @@ variable {C : Type} [Category.{0} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ RingCat.{0} AddCommGrpCat.{0})]
 local instance : HasFiniteBiproducts (SheafOfModules.{0} R) :=
   HasFiniteBiproducts.of_hasFiniteProducts
-
-lemma ιFree_freeSheafProjection (n : ℕ) (b j : Fin n) :
-    SheafOfModules.ιFree b ≫ freeSheafProjection R n j =
-      if b = j then 𝟙 (SheafOfModules.unit R) else 0 := by
-  classical
-  let f := fun _ : Fin n => SheafOfModules.unit R
-  change Sigma.ι f b ≫ ((biproduct.isoCoproduct f).inv ≫
-    (biproduct.isoProduct f).hom) ≫ Pi.π f j = _
-  simp only [biproduct.isoCoproduct_inv, biproduct.isoProduct_hom,
-    Category.assoc, Pi.lift_π, Sigma.ι_desc_assoc]
-  simpa using biproduct.ι_π f b j
 
 lemma freeSheafEvaluationIso_ιFree (n : ℕ) (b : Fin n) (Q : Cᵒᵖ) :
     (freeSheafEvaluationIso R n Q).hom

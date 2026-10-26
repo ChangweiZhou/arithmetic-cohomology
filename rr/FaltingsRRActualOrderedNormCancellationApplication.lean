@@ -1,0 +1,94 @@
+import FaltingsRRActualFiniteSignedNorm
+
+/-! SOURCE ONLY / UNCOMPILED. Apply the existing single-point inverse law to
+exactly the fin09 finite recursion used by finite06. No Green cancellation,
+point order invariant, or independent norm family is proved or assumed. -/
+noncomputable section
+set_option autoImplicit false
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
+open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
+open ArithCoh.DRR.Divisor ArithCoh.TwistGeneration ArithCoh.Archimedean
+open ArithCoh.Archimedean.OrderedFamily
+open ArithCoh.Archimedean.ComplexPointInsertion
+open scoped Classical
+local macro "cancelNorm%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualFiniteSignedNorm
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "cancelOrdered%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `RequestProject.Faltings.OriginalPrimeOrderedNormFamily
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "cancelPoints%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsPrimeHorizontalOrderedKernelIso
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+namespace ArithCoh.Faltings.RiemannRochConstruction
+variable {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+attribute [local instance] primeNormHasExt primeNormPointHasExt primeNormPointInjectives
+variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+local instance : IsProper (complexFibreMap C σ) := complexFibreMap_isProper C σ
+local instance : SmoothOfRelativeDimension 1 (complexFibreMap C σ) :=
+  complexFibreMap_smoothOfRelativeDimensionOne C σ hSmooth
+local instance : TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
+variable
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
+
+/-- The positive head packet, taken downward along the SAME original support,
+returns its actual lower packet. This is only backward Fin induction of
+`pointDownNorm_upNorm`; all fibre metrics and casts are those in finite06. -/
+theorem actualRROrderedDownNorm_up
+    (E : RelEffCartierDivisor C.f) [IsIntegral E.D]
+    (N : (complexFibre C σ).Modules) (hN : LocallyRankOne N)
+    (cN : ∀ q : ComplexRationalPoint C σ,
+      InnerProductSpace.Core ℂ (GeometricComplexPointFibre N q.val))
+    (η : (cancelNorm% actualRRNormPacket) C σ
+      (iteratedKernel (complexFibreMap C σ) N (primeHorizontalOrderedPoints C E σ))) :
+    ((cancelNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected N hN cN
+      ((cancelNorm% actualRROrderedUpNorm) C σ hSmooth P A hConnected E N hN cN η)
+      (primeHorizontalOrderedPoints C E σ)
+      ((cancelPoints% primeHorizontalOrderedPoints_nodup) C E σ)).val = η.val := by
+  let ss := primeHorizontalOrderedPoints C E σ
+  have hss := (cancelPoints% primeHorizontalOrderedPoints_nodup) C E σ
+  let κ := fun i : Fin ss.length => coreNorm
+    ((cancelNorm% actualRRDistinctSuffixPointCore) C σ hSmooth P A hConnected N cN
+      (ss.drop (i.val + 1)) ss[i.val] (by
+        intro hm
+        obtain ⟨j, hj, hji⟩ := List.mem_drop_iff_getElem.mp hm
+        have hij : i.val + 1 + j = i.val := (List.Nodup.getElem_inj_iff hss).mp hji
+        omega))
+  let up := primeHorizontalOrderedUpNorm C E σ hSmooth N hN η.val η.property.1 κ
+  let ηB := (cancelNorm% actualRROrderedUpNorm) C σ hSmooth P A hConnected E N hN cN η
+  have hreverse : ∀ j : Fin (ss.length + 1),
+      ((cancelNorm% actualRROrderedDownNorm) C σ hSmooth P A hConnected N hN cN
+        ηB (ss.drop j.val) (hss.drop j.val)).val = (up j).val := by
+    refine Fin.reverseInduction ?_ (fun i ih => ?_)
+    · simp only [Fin.val_last, List.drop_length, cancelNorm% actualRROrderedDownNorm,
+        ηB, cancelNorm% actualRROrderedUpNorm, up, κ]
+    · let p := ss[i.val]
+      let M := iteratedKernel (complexFibreMap C σ) N (ss.drop (i.val + 1))
+      let hM := iteratedKernel_locallyRankOne (complexFibreMap C σ) N hN
+        (ss.drop (i.val + 1))
+      letI : FiniteDimensional ℂ (pointH C σ M 0) :=
+        complexFibre_line_cohomology_finite C σ M hM 0
+      letI : FiniteDimensional ℂ (pointH C σ M 1) :=
+        complexFibre_line_cohomology_finite C σ M hM 1
+      have hκ : ∀ x, x ≠ 0 → 0 < κ i x := ActualDoubleDownNorm.coreNorm_pos _
+      have hd := congrArg
+        (fun ν : pointLambda C σ M → ℝ => pointDownNorm C σ p M hM ν (κ i)) ih
+      simp only [up, primeHorizontalOrderedUpNorm, cancelOrdered% primeHorizontalListUpNorm,
+        Fin.induction_succ, cancelOrdered% primeHorizontalListFinSuccessor,
+        cancelOrdered% primeHorizontalListNormSuccessor,
+        cancelOrdered% primeHorizontalOrderedPointUpNorm_receiver] at hd
+      rw [pointDownNorm_upNorm C σ p M hM _ (κ i) hκ] at hd
+      simpa only [Fin.val_castSucc, Fin.val_succ,
+        List.drop_eq_getElem_cons i.isLt, cancelNorm% actualRROrderedDownNorm,
+        cancelOrdered% primeHorizontalListInputNorm,
+        cancelOrdered% primeHorizontalListSuffix_eq,
+        cancelOrdered% primeHorizontalListSuffixLine,
+        cancelOrdered% primeHorizontalListSuffixPoint, κ, p, M, hM] using hd
+  have hzero := hreverse 0
+  simpa only [Fin.val_zero, List.drop_zero, up, primeHorizontalOrderedUpNorm,
+    cancelOrdered% primeHorizontalListUpNorm, Fin.induction_zero,
+    cancelOrdered% primeHorizontalListInitialNorm, ηB] using hzero
+end ArithCoh.Faltings.RiemannRochConstruction

@@ -2,6 +2,7 @@ module
 
 public import RequestProject.RelativeCanonical.RankFrameRestrictionIso
 public import RequestProject.RelativeCanonical.PullbackUnit
+public import RequestProject.RelativeCanonical.OriginalFreeFrameProjectionNaturality
 
 set_option maxHeartbeats 8000000
 set_option synthInstance.maxHeartbeats 400000
@@ -120,22 +121,6 @@ theorem sigmaComparisonIso_biproductProjection
     ← Category.assoc, inv_sigmaComparison_biproductProjection]
 
 end CoproductProjectionNormalization
-
-/-- The canonical free-sheaf pullback comparison preserves each original
-coordinate projection, with its actual structure-module comparison. -/
-theorem pullbackObjFreeIso_projection {T Y : Scheme.{0}}
-    (f : T ⟶ Y) (n : ℕ) (a : Fin n) :
-    (SheafOfModules.pullbackObjFreeIso f.toRingCatSheafHom (Fin n)).hom ≫
-        freeSheafProjection T.ringCatSheaf n a =
-      (Scheme.Modules.pullback f).map
-          (freeSheafProjection Y.ringCatSheaf n a) ≫
-        (pullbackUnitIso f).hom := by
-  letI : HasFiniteBiproducts Y.Modules := HasFiniteBiproducts.of_hasFiniteProducts
-  letI : HasFiniteBiproducts T.Modules := HasFiniteBiproducts.of_hasFiniteProducts
-  exact sigmaComparisonIso_biproductProjection (Scheme.Modules.pullback f)
-    (fun _ : Fin n => SheafOfModules.unit Y.ringCatSheaf)
-    (fun _ : Fin n => SheafOfModules.unit T.ringCatSheaf)
-    (fun _ => pullbackUnitIso f) a
 
 variable {X : Scheme.{0}} {F : X.Modules} {U : X.Opens} {n : ℕ}
 

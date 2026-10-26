@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalStalkComap
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import FaltingsRRActualMeetingQuotientDonorPrefix
 
 /-! Reuse the original two-ideal quotient comparison and actual meeting
 fibre stalk. Existing quotient maps are retained literally; the native
@@ -11,36 +12,6 @@ set_option autoImplicit false
 open AlgebraicGeometry NumberField CategoryTheory CategoryTheory.Limits
 open ArithCoh.Curves ArithCoh.DRR.Divisor
 namespace ArithCoh.Faltings.Calculus
-
-/-- An honest first+third isomorphism theorem:
-a quotient of a quotient by a second ideal equals the quotient by
-the sum of the original kernel and second ideal.
-
-The source ring map is SURJECTIVE, not an artificial statement
-that the desired intersection quotient is already equivalent. -/
-noncomputable def quotientKerSupEquivQuotientMap
-    {A B : Type*} [CommRing A] [CommRing B]
-    (f : A →+* B) (hf : Function.Surjective f)
-    (J : Ideal A) :
-    (A ⧸ (RingHom.ker f ⊔ J)) ≃+* (B ⧸ J.map f) := by
-  let e : A ⧸ RingHom.ker f ≃+* B :=
-    RingHom.quotientKerEquivOfSurjective hf
-  have hComp :
-      e.toRingHom.comp (Ideal.Quotient.mk (RingHom.ker f)) = f := by
-    ext a
-    exact RingHom.quotientKerEquivOfSurjective_apply_mk hf a
-  have hIdeal :
-      J.map f =
-        (J.map (Ideal.Quotient.mk (RingHom.ker f))).map
-          (e : (A ⧸ RingHom.ker f) →+* B) := by
-    rw [Ideal.map_map]
-    change J.map f = J.map (e.toRingHom.comp (Ideal.Quotient.mk (RingHom.ker f)))
-    exact congrArg (fun g : A →+* B => J.map g) hComp.symm
-  exact
-    (DoubleQuot.quotQuotEquivQuotSup (RingHom.ker f) J).symm.trans
-      (Ideal.quotientEquiv
-        (J.map (Ideal.Quotient.mk (RingHom.ker f)))
-        (J.map f) e hIdeal)
 
 variable {K : Type} [Field K] [NumberField K]
 

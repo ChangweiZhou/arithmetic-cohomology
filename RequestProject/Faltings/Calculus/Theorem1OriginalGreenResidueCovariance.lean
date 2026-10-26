@@ -1,5 +1,6 @@
 import RequestProject.Archimedean.ComplexFibreMultiplicativeGreen
 import RequestProject.Faltings.Calculus.M5ActualChartDiagonalGreen
+import RequestProject.Faltings.Calculus.OriginalGreenCanonicalResidueLogCore
 
 /-!
 # Faltings 1984, Theorem 1(iii): original Green residue chart covariance
@@ -50,12 +51,6 @@ variable (FP : ComplexFibreFiniteFramePartition C σ hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
   (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
   (q : ComplexRationalPoint C σ)
-
-/-- The source-created Green leading coefficient, in the ORIGINAL
-canonical local chart at q. This is a DEFINITION from the actual
-normalized logarithmic Green potential's computed regular part. -/
-noncomputable def originalGreenCanonicalResidueLog : ℝ :=
-  -((complexFibreLogRegularPart C σ hSmooth FP A hConnected q).val q).re
 
 /-- An arbitrary other genuine analytic frame chart through the pole.
 The only hypothesis is that the chosen point lies in BOTH chart

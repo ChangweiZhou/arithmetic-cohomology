@@ -1,11 +1,9 @@
 module
 
 public import RequestProject.SerreLambda.SerreEvaluationHomologyComparison
+public import RequestProject.PNCohomology.PNMain
 
 /-! The one-way evaluation comparison preserves the canonical homology
-class of each actual outgoing-kernel section. This is the precise link from
-the proved affine Ext square to the original sheaf homology square. -/
-
 @[expose] public section
 noncomputable section
 open CategoryTheory CategoryTheory.Limits HomologicalComplex

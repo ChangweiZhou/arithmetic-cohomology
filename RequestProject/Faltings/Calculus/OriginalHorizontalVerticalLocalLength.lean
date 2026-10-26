@@ -4,6 +4,7 @@ public import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalSurface
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 public import Mathlib.RingTheory.Artinian.Ring
 public import Mathlib.RingTheory.Length
+public import FaltingsRRActualMeetingQuotientDonorPrefix
 
 /-! The original finite local intersection length, attached to the actual
 meeting-fibre stalk. No surface Noetherianity or length value is assumed. -/
@@ -12,27 +13,6 @@ set_option autoImplicit false
 open AlgebraicGeometry NumberField CategoryTheory.Limits
 open ArithCoh.Curves ArithCoh.DRR.Divisor
 namespace ArithCoh.Faltings.Calculus
-
-/-- Actual locally Artinian scheme stalks are Artinian rings.
-Proof: an affine neighborhood of a point has Artinian coordinate
-ring, and its stalk is that ring localized at a prime.
-This is constructed from Mathlib geometry, not a supplied
-stalk-Artinian hypothesis. -/
-theorem originalLocallyArtinianScheme_stalk_isArtinian
-    (W : Scheme) [IsLocallyArtinian W] (z : W) :
-    IsArtinianRing (W.presheaf.stalk z) := by
-  obtain ⟨U, hU, hz, _⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := ⊤) (x := z) (by simp)
-  letI : Algebra Γ(W, U) (W.presheaf.stalk z) :=
-    W.presheaf.algebra_section_stalk ⟨z, hz⟩
-  letI : IsLocalization.AtPrime (W.presheaf.stalk z)
-      (hU.primeIdealOf ⟨z, hz⟩).asIdeal :=
-    hU.isLocalization_stalk ⟨z, hz⟩
-  letI : IsArtinianRing Γ(W, U) :=
-    IsLocallyArtinian.isArtinianRing_presheaf_obj ⟨U, hU⟩
-  exact IsArtinianRing.localization_artinian
-    (hU.primeIdealOf ⟨z, hz⟩).asIdeal.primeCompl
-    (W.presheaf.stalk z)
 
 variable {K : Type} [Field K] [NumberField K]
 

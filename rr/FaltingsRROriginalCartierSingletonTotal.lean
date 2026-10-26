@@ -1,0 +1,111 @@
+import RequestProject.SerreLambda.S3BSerreCechDifferential
+import RequestProject.SerreLambda.S3BSerreCechSingle
+
+/-! SOURCE ONLY / UNCOMPILED. The actual Cech-degree-zero singleton of the
+original sheaf total. This particular map is used before taking the germ at
+the chosen original Cartier point. It keeps the original cochain, including
+all higher Cech components, and discards those components only through the
+actual total projection. No new Cech model or trace map is introduced. -/
+noncomputable section
+set_option autoImplicit false
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits HomologicalComplex Opposite NumberField
+open ArithCoh.Projective ArithCoh.PNSerre ArithCoh.PNCoh ArithCoh.SheafCoh ArithCoh.SheafCech
+open ArithCoh.CechSys ArithCoh.SerreLambda ArithCoh.Curves
+namespace ArithCoh.Faltings.RiemannRochConstruction
+variable {K : Type} [Field K] [NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) (a : Fin (C.dimension+1))
+local notation "R" => 𝓞 K
+local notation "N" => C.dimension
+local notation "V" => stdInter R N {a}
+
+/-- Actual singleton section evaluation with its original base action. -/
+def originalCartierSingletonFunctor : (space R N).Modules ⥤ ModuleCat R where
+  obj M := ModuleCat.of R (RSec (baseAction (pnBase R N) M) V)
+  map {M M'} u := ModuleCat.ofHom
+    ((baseCechSystemMap (baseAction (pnBase R N) M) (pnSys R N)
+      (baseAction (pnBase R N) M') ((SheafOfModules.toSheaf _).map u)
+      (toSheaf_map_baseAct_comm _ u)).app {a})
+  map_id _ := by ext x; rfl
+  map_comp _ _ := by ext x; rfl
+instance : (originalCartierSingletonFunctor C a).Additive where
+  map_add := by intros; ext x; rfl
+
+private def cartierSingletonExtract (M : (space R N).Modules) :
+    ((serreSheafCechFunctor R N).obj M).X 0 ⟶
+      (originalCartierSingletonFunctor C a).obj M :=
+  ModuleCat.ofHom
+    { toFun := fun z => z.val {a}
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }
+
+private def cartierTotalSingletonTerm
+    (J : CochainComplex (space R N).Modules ℤ) (n : ℤ) :
+    (serreCechTotal R N J).X n ⟶ (originalCartierSingletonFunctor C a).obj (J.X n) :=
+  serreCechComponentProjection R N J n ⟨0, Nat.zero_lt_succ _⟩ ≫
+    eqToHom (congrArg (fun k : ℤ => ((serreSheafCechFunctor R N).obj (J.X k)).X 0)
+      (sub_zero n)) ≫ cartierSingletonExtract C a (J.X n)
+
+private theorem cartierTotalSingletonTerm_d
+    (J : CochainComplex (space R N).Modules ℤ) (n : ℤ) :
+    (serreCechTotal R N J).d n (n+1) ≫ cartierTotalSingletonTerm C a J (n+1) =
+      cartierTotalSingletonTerm C a J n ≫
+        (originalCartierSingletonFunctor C a).map (J.d n (n+1)) := by
+  apply ModuleCat.hom_ext
+  ext x
+  have h := serreCechTotal_d_projection_of_lower_zero R N J n
+    ⟨0, Nat.zero_lt_succ _⟩ x (by intro b hb; omega)
+  have h' := congrArg (fun z => z.val {a}) h
+  simpa only [cartierTotalSingletonTerm,cartierSingletonExtract,
+    serreCechComponentSheafDifferential,serreCechComponent,
+    originalCartierSingletonFunctor,serreSheafCechFunctor,ModuleCat.comp_apply,
+    eqToHom_refl,ModuleCat.id_apply,ModuleCat.ofHom_apply,Fin.val_zero,
+    Nat.cast_zero,sub_zero,Int.negOnePow_zero,one_smul] using h'
+
+/-- This is the literal projection to Cech degree zero and then the chosen
+original singleton. It is a chain map because no negative Cech degree feeds
+zero. The sheaf differential therefore occurs with sign +1. -/
+def originalCartierTotalSingleton
+    (J : CochainComplex (space R N).Modules ℤ) :
+    serreCechTotal R N J ⟶
+      ((originalCartierSingletonFunctor C a).mapHomologicalComplex (ComplexShape.up ℤ)).obj J where
+  f := cartierTotalSingletonTerm C a J
+  comm' i j hij := by
+    have hj : j = i+1 := hij.symm
+    subst j
+    exact cartierTotalSingletonTerm_d C a J i
+
+/-- Actual singleton extraction commutes with every original sheaf-chain
+map, including both truncation inclusions and both fixed quotient roofs. -/
+@[reassoc] theorem originalCartierTotalSingleton_natural
+    {J J' : CochainComplex (space R N).Modules ℤ} (f : J ⟶ J') :
+    serreCechTotalMap R N f ≫ originalCartierTotalSingleton C a J' =
+      originalCartierTotalSingleton C a J ≫
+        ((originalCartierSingletonFunctor C a).mapHomologicalComplex (ComplexShape.up ℤ)).map f := by
+  apply HomologicalComplex.hom_ext
+  intro n
+  have h := SerreCechTotalCoordinates.totalMap_projection
+    ((serreCechBicomplexFunctor R N).map f) n 0
+  apply ModuleCat.hom_ext
+  ext x
+  have h' := congrArg (fun v => v x) h
+  unfold originalCartierTotalSingleton cartierTotalSingletonTerm
+  simp only [HomologicalComplex.comp_f,ModuleCat.comp_apply]
+  simp only [serreCechComponentProjection,ModuleCat.comp_apply,← h',
+    SerreCechTotalCoordinates.componentMap,serreCechComponentIso,
+    serreCechBicomplexFunctor,serreSheafCechFunctorZ,Functor.comp_map,
+    SerreCechTotalCoordinates.extendMap_f_hom_assoc,cartierSingletonExtract,
+    originalCartierSingletonFunctor,serreSheafCechFunctor,ModuleCat.ofHom_apply,
+    sub_zero,eqToHom_refl,ModuleCat.id_apply]
+  rfl
+
+/-- The literal component readback; no cohomology-class representative is
+chosen by this map. -/
+theorem originalCartierTotalSingleton_apply
+    (J : CochainComplex (space R N).Modules ℤ) (n : ℤ)
+    (x : (serreCechTotal R N J).X n) :
+    (originalCartierTotalSingleton C a J).f n x =
+      (eqToHom (congrArg (fun k : ℤ => ((serreSheafCechFunctor R N).obj (J.X k)).X 0)
+        (sub_zero n))
+        ((serreCechComponentProjection R N J n ⟨0, Nat.zero_lt_succ _⟩).hom x)).val {a} := rfl
+
+end ArithCoh.Faltings.RiemannRochConstruction
