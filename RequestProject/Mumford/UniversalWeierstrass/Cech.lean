@@ -289,6 +289,12 @@ lemma resZ_injective : Function.Injective (resZ W) := by
   rw [repr_resZ, repr_resZ] at this
   exact (zBasis W).repr.injective (Finsupp.mapDomain_injective jZ_injective this)
 
+lemma resY_injective : Function.Injective (resY W) := by
+  intro a b h
+  have := congrArg (ovBasis W).repr h
+  rw [repr_resY, repr_resY] at this
+  exact (yBasis W).repr.injective (Finsupp.mapDomain_injective jY_injective this)
+
 lemma resZ_y_pow (n : ℕ) : resZ W (AdjoinRoot.of _ X ^ n) = ovY W n := by
   rw [map_pow, resZ_of, zBase_X, ovY_pow, mul_one]
 

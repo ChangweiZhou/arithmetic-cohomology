@@ -17,3 +17,10 @@ open ArithCoh.UniversalWeierstrass
 #print axioms range_cechD
 #print axioms ovRing_isLocalization
 #print axioms scale_eval₂_root
+#print axioms mumfordSection_shift
+#print axioms h1Shift_xi
+#print axioms h1BC_xi
+#print axioms h1Equiv_h1BC
+#print axioms Wuniv_map_classify
+#print axioms lambdaPow12Map_mumfordSection
+#print axioms h0Map_one0

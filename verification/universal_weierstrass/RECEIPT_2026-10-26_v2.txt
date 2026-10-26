@@ -1,0 +1,56 @@
+# Receipt: universal-Weierstrass MUM closing theorem
+date_utc: 2026-10-26T22:40:02Z
+host: Linux 6.18.44-fc-v165 x86_64, nproc=4
+git_head_before_commit: 1e23d785e5fcaea1cba535ca5803d3dabf4173f0 (sources below are the working-tree files hashed here)
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+lean-toolchain file: leanprover/lean4:v4.28.0
+mathlib rev (lake-manifest): "rev":"8f9d9cff6bd728b17a24e163c9402775d9e6a365"
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+toolchain origin: leanprover/lean4 v4.28.0 linux release tarball from github.com releases, unpacked locally; Mathlib built from source (no cache download).
+
+## sha256 of checked sources
+0601b7cbd66b3f5fc7aea1d810e3cc1364eb26c99824b7683d0df540065e6e6a  RequestProject/Mumford/UniversalWeierstrass/BaseChange.lean
+33455e22e8dd46b907550c5e6880488557afbafb17e4693ec98ce7afdde38a41  RequestProject/Mumford/UniversalWeierstrass/Cech.lean
+fc9af7a23259fed95017da7643a9c8d5f67fcf7abac75ec329f485f823da7c2c  RequestProject/Mumford/UniversalWeierstrass/Charts.lean
+3dfb9f38fa15bdacc070e1a1b2cc1998040f329845e075b0843f481f8f936e61  RequestProject/Mumford/UniversalWeierstrass/Closing.lean
+d19e68f37476a4b2eb75854f2a8d1e758aee8f73b84a97c48588ebefe5baf654  RequestProject/Mumford/UniversalWeierstrass/Lambda.lean
+eebf18ac9f13f411ed9901f7fa8901d588610fee31667c0389ebfb019e7c310a  RequestProject/Mumford/UniversalWeierstrass/Scaling.lean
+ac57a79505015627af561d030542d0f8326a67bbbc4d052996c5ba22a0477802  RequestProject/Mumford/UniversalWeierstrass/Translation.lean
+9daed9f6d7a979aa05e35cd854d88dd882465ff6cfd050229cd05e15c3f968dc  RequestProject/Mumford/UniversalWeierstrass/Transport.lean
+341cae2af673784a6da54278a72c7a9104a5603157826b1181f1c7a953368d5b  Verification/MumfordUniversalWeierstrassAudit.lean
+
+## command 1: lake build RequestProject.Mumford.UniversalWeierstrass.Closing (the packet's module oleans were deleted first, so every UniversalWeierstrass file is rebuilt)
+✔ [1814/1820] Built RequestProject.Mumford.UniversalWeierstrass.Cech (5.4s)
+✔ [1815/1820] Built RequestProject.Mumford.UniversalWeierstrass.Lambda (5.5s)
+✔ [1816/1820] Built RequestProject.Mumford.UniversalWeierstrass.Transport (9.7s)
+✔ [1817/1820] Built RequestProject.Mumford.UniversalWeierstrass.Translation (6.2s)
+✔ [1818/1820] Built RequestProject.Mumford.UniversalWeierstrass.Scaling (6.4s)
+✔ [1819/1820] Built RequestProject.Mumford.UniversalWeierstrass.BaseChange (5.2s)
+✔ [1820/1820] Built RequestProject.Mumford.UniversalWeierstrass.Closing (9.2s)
+Build completed successfully (1820 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/MumfordUniversalWeierstrassAudit.lean
+'ArithCoh.UniversalWeierstrass.universalWeierstrass_mumford' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mumford_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mumfordSection_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mumfordSection_univ_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mumfordSection_univ_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h1Scale_xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h1Equiv_xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h0Equiv_one0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.range_cechD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.ovRing_isLocalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.scale_eval₂_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mumfordSection_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h1Shift_xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h1BC_xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h1Equiv_h1BC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.Wuniv_map_classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.lambdaPow12Map_mumfordSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h0Map_one0' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

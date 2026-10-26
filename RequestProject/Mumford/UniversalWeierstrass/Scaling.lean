@@ -1,4 +1,4 @@
-import RequestProject.Mumford.UniversalWeierstrass.Cech
+import RequestProject.Mumford.UniversalWeierstrass.Transport
 
 /-!
 # The `𝔾ₘ`-action: scaling isomorphisms and the weight of `H¹(𝒪)`
@@ -185,19 +185,6 @@ lemma ovScale_resY (g : YRing W) :
     obtain ⟨f, hf⟩ := hx
     exact ⟨c • f, by rw [map_smul, map_smul, hf, map_smul]⟩
 
-lemma ovScale_range_le :
-    LinearMap.range (cechD W) ≤
-      (LinearMap.range (cechD (scaleCurve u W))).comap (ovScale W u).toLinearMap := by
-  rintro _ ⟨⟨f, g⟩, rfl⟩
-  obtain ⟨f', hf⟩ := ovScale_resZ W u f
-  obtain ⟨g', hg⟩ := ovScale_resY W u g
-  refine ⟨(f', g'), ?_⟩
-  simp only [cechD_apply, AlgHom.toLinearMap_apply, map_sub, hf, hg]
-
-/-- The map on `H¹(𝒪)` induced by the scaling isomorphism of Čech complexes. -/
-def h1Scale : H1 W →ₗ[k] H1 (scaleCurve u W) :=
-  (LinearMap.range (cechD W)).mapQ _ (ovScale W u).toLinearMap (ovScale_range_le W u)
-
 /-- The `x² y⁻¹`-coefficient has weight one: `x²/y ↦ u⁴x²/(u³y)`. -/
 lemma coeffXi_ovScale (v : OvRing W) :
     coeffXi (scaleCurve u W) (ovScale W u v) = (u : k) * coeffXi W v := by
@@ -213,17 +200,26 @@ lemma coeffXi_ovScale (v : OvRing W) :
     · simp [h]
   exact LinearMap.congr_fun this v
 
-/-- **Weight of `H¹(𝒪)`.** The scaling isomorphism acts on `H¹ ≅ k` as multiplication by `u`;
-in particular `xi W ↦ u • xi (scaleCurve u W)`. -/
-theorem h1Equiv_h1Scale (x : H1 W) :
-    h1Equiv (scaleCurve u W) (h1Scale W u x) = (u : k) * h1Equiv W x := by
-  induction x using Submodule.Quotient.induction_on with
-  | H v =>
-    rw [h1Scale, Submodule.mapQ_apply, h1Equiv_mk, h1Equiv_mk, AlgHom.toLinearMap_apply,
-      coeffXi_ovScale]
+/-- The map on `H¹(𝒪)` induced by the scaling isomorphism of Čech complexes. -/
+abbrev h1Scale : H1 W →ₗ[k] H1 (scaleCurve u W) :=
+  h1Map (ovScale W u) (ovScale_resZ W u) (ovScale_resY W u)
 
-theorem h1Scale_xi : h1Scale W u (xi W) = (u : k) • xi (scaleCurve u W) := by
-  apply (h1Equiv (scaleCurve u W)).injective
-  rw [h1Equiv_h1Scale, h1Equiv_xi, map_smul, h1Equiv_xi, smul_eq_mul]
+/-- **Weight of `H¹(𝒪)`.** The scaling isomorphism acts on `H¹ ≅ k` as multiplication by `u`. -/
+theorem h1Equiv_h1Scale (x : H1 W) :
+    h1Equiv (scaleCurve u W) (h1Scale W u x) = (u : k) * h1Equiv W x :=
+  h1Equiv_h1Map _ _ _ u (coeffXi_ovScale W u) x
+
+theorem h1Scale_xi : h1Scale W u (xi W) = (u : k) • xi (scaleCurve u W) :=
+  h1Map_xi _ _ _ u (coeffXi_ovScale W u)
+
+/-- The map on `λ(𝒪)^{⊗12}` induced by the scaling isomorphism. -/
+abbrev lambdaPow12Scale : lambdaPow12 W →ₗ[k] lambdaPow12 (scaleCurve u W) :=
+  lambdaPow12Map (ovScale W u) (ovScale_resZ W u) (ovScale_resY W u) u (coeffXi_ovScale W u)
+
+/-- **(MUM)(2), `𝔾ₘ`-equivariance.** The Mumford section is invariant under the scaling
+isomorphism: `ell ↦ u⁻¹ ell` (weight of `H¹` is `+1`) and `Δ_W = u¹² Δ_{scaleCurve u W}`. -/
+theorem mumfordSection_scale :
+    lambdaPow12Scale W u (mumfordSection W) = mumfordSection (scaleCurve u W) := by
+  rw [lambdaPow12Map_mumfordSection, mumfordSection, scale_Δ]
 
 end ArithCoh.UniversalWeierstrass

@@ -1,12 +1,38 @@
 # Mumford branch status
 
-Updated 2026-10-12 for `codex/mumford-branch`. Reviewed source snapshot:
+Updated 2026-10-26 for `codex/mumford-branch` (newest entry first; the 2026-10-12 snapshot below is unchanged). Reviewed source snapshot:
 [`e1f60e2f`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/e1f60e2fdc3fb9a2dc5c557792760e54d27316d8).
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 26: MUM for the universal Weierstrass family over ℤ[a₁,…,a₆] (route (iii), checked)
 
+**Checked**, with Lean 4.28.0 and Mathlib `8f9d9cff` built from source. Axioms: `propext`,
+`Classical.choice`, `Quot.sound` only. The receipt holds the source sha256s, the exact commands,
+the exit codes and the `#print axioms` output:
+`verification/universal_weierstrass/RECEIPT_2026-10-26_v2.txt`. The statement, its scope and the
+remaining interfaces are in `docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md`.
 
+- Closing theorem: `ArithCoh.UniversalWeierstrass.universalWeierstrass_mumford`
+  (`RequestProject/Mumford/UniversalWeierstrass/Closing.lean`). It imports only Mathlib and the
+  eight new `UniversalWeierstrass/*.lean` files, so none of the branch's known-broken modules is in
+  its closure.
+- Content:
+  - `λ(𝒪) = H⁰ ⊗ (H¹)^∨`, built from the actual Čech complex of the standard cover
+    `{D₊(Z), D₊(Y)}` of the projective cubic, with `H⁰ = k·1` and `H¹ = k·[x²/y]` computed exactly
+    over every ring;
+  - `λ^{⊗12} ≅ 𝒪(Δ)`, with the Mumford section `Δ·ell^{⊗12}` going to the canonical section;
+  - invariance of that section under scalings (the weight-12 identity) and translations `x ↦ x+r`,
+    through transport maps induced by actual ring isomorphisms that are proved to preserve the
+    cover;
+  - base-change compatibility of the `H¹` generator and of `Δ`, and the classifying map from `Wuniv`;
+  - uniqueness up to sign over `ℤ[a]`.
+- **Not claimed**: (MUM) in general, or DRR. Open interfaces: `⟨ω,ω⟩ ≅ 𝒪` (not constructed);
+  I2 `𝒪(Δ) = ⟨c₂(T_π)⟩`; Čech versus `Proj` sheaf cohomology; coordinate changes with `s`, `t`
+  (Čech independence of the cover); the base-change isomorphism `k' ⊗ λ ≅ λ'`; uniqueness from
+  equivariance alone (needs `Δ` prime in `ℤ[a]`).
+- Not reused: `MumfordPoweredData`, `weierstrass_mumford_trivialization`, `Moduli/*` (they carry
+  hypotheses equivalent to the conclusion or arbitrary `Δ`).
 
 ## October 12 original derived H1 and geometric Ext trace (seventh iteration)
 

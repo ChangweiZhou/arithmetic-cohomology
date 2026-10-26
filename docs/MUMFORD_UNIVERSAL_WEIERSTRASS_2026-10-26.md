@@ -10,8 +10,9 @@ available today are for explicit families). This is **not** MUM in general, and 
 `RequestProject/Mumford/UniversalWeierstrass/Closing.lean` is now **proved and checked** with the pinned
 Lean 4.28.0 / Mathlib 8f9d9cff, axioms `propext`, `Classical.choice`, `Quot.sound` only. The evidence
 (source sha256s, exact commands, exit codes, `#print axioms` output) is
-`verification/universal_weierstrass/RECEIPT_2026-10-26.txt`. A file whose sha256 differs from the
-receipt is not covered by it. "Proved" means the statement of §3, which is (MUM) for this family
+`verification/universal_weierstrass/RECEIPT_2026-10-26.txt` (first packet: Charts, Cech, Scaling,
+Closing) and `RECEIPT_2026-10-26_v2.txt` (current packet, all nine files including Lambda, Transport,
+Translation, BaseChange). A file whose sha256 differs from the receipt is not covered by it. "Proved" means the statement of §3, which is (MUM) for this family
 **modulo the interfaces of §4**; it is not (MUM) in general.
 
 ## 1. Family and base, and why
@@ -53,27 +54,46 @@ For any commutative ring `k` (nontrivial) and Weierstrass curve `W` over `k`
 
 ## 3. The closing theorem
 
+As first committed (ed9df6ad), the closing theorem had clauses (1), (2) and (3) below. The checked
+version (`Closing.lean`) adds clauses (2′) and (2″).
+
 ```lean
 theorem universalWeierstrass_mumford :
-    -- (1) λ(𝒪)^{⊗12} ≅ 𝒪(Δ_W), 𝒪(Δ_W) trivialised by the equation Δ_W; the Mumford section goes
-    --     to the canonical section Δ_W.
+    -- (1) λ(𝒪)^{⊗12} ≅ 𝒪(Δ_W), 𝒪(Δ_W) trivialised by the equation Δ_W; Mumford section ↦ Δ_W
     (∀ (k : Type) [CommRing k] [Nontrivial k] (W : WeierstrassCurve k),
       ∃ μ : TensorPower k 12 (lambdaO W) ≃ₗ[k] k, μ (mumfordSection W) = W.Δ) ∧
-    -- (2) 𝔾ₘ-equivariance: the Mumford section is invariant under the scaling isomorphism.
+    -- (2) 𝔾ₘ-equivariance (scalings (u,0,0,0))
     (∀ (k : Type) [CommRing k] [Nontrivial k] (W : WeierstrassCurve k) (u : kˣ),
       lambdaPow12Scale W u (mumfordSection W) = mumfordSection (scaleCurve u W)) ∧
-    -- (3) rigidity over ℤ[a]: the universal Mumford section is nonzero and unique up to sign
-    --     among elements generating the same submodule.
+    -- (2′) invariance under translations (1,r,0,0)
+    (∀ (k : Type) [CommRing k] [Nontrivial k] (W : WeierstrassCurve k) (r : k),
+      lambdaPow12Shift W r (mumfordSection W) = mumfordSection (shiftCurve r W)) ∧
+    -- (2″) base change: the H¹ generator and Δ are compatible with every f : k → k' ...
+    (∀ (k k' : Type) [CommRing k] [Nontrivial k] [CommRing k'] [Nontrivial k'] (f : k →+* k')
+        (W : WeierstrassCurve k),
+      h1BC f W (xi W) = xi (W.map f) ∧ (W.map f).Δ = f W.Δ) ∧
+    --      ... and every Weierstrass curve is a pullback of the universal one
+    (∀ (k : Type) [CommRing k] (W : WeierstrassCurve k), Wuniv.map (classify W) = W) ∧
+    -- (3) rigidity over ℤ[a₁,…,a₆]
     mumfordSection Wuniv ≠ 0 ∧
     (∀ τ : TensorPower RUniv 12 (lambdaO Wuniv),
       Submodule.span RUniv {τ} = Submodule.span RUniv {mumfordSection Wuniv} →
         τ = mumfordSection Wuniv ∨ τ = (-1 : RUniv) • mumfordSection Wuniv)
 ```
 
-Where the 12 comes from: `xi` has scaling weight `+1` (computed from the ring maps:
-`x²/y ↦ u⁴x²/(u³y)`), so `ell ↦ u^{-1} ell`, `ell^{⊗12} ↦ u^{-12} ell^{⊗12}`, and
-`Δ_W = u^{12} Δ_{scaleCurve u W}`. Invariance in (2) is exactly this weight identity; with any
-exponent other than 12 it fails.
+The transport maps `lambdaPow12Scale` and `lambdaPow12Shift` are built in `Transport.lean` from the
+actual overlap ring isomorphisms (`ovScale`: `x ↦ u²x, y ↦ u³y`; `ovShift`: `x ↦ x + r`). It is
+PROVED, not assumed, that these isomorphisms carry functions regular on each chart to functions
+regular on the same chart. Hence they extend uniquely over the charts (restrictions are
+injective), and the chart maps, the `H⁰` map, the `H¹` map, the map on `λ = H⁰ ⊗ (H¹)^∨` (with
+the contragredient on the dual factor) and the map on `⨂^{12}` are all induced.
+
+Where the 12 comes from: the induced map on `H¹` sends `xi ↦ u • xi`. This is computed from the
+ring map: `x²/y ↦ u⁴x²/(u³y)`, and the `x²y⁻¹`-coordinate of every other monomial vanishes. So
+`ell ↦ u⁻¹ ell`, `ell^{⊗12} ↦ u⁻¹² ell^{⊗12}`, and Mathlib's `variableChange_Δ` gives
+`Δ_W = u¹² Δ_{scaleCurve u W}`. Invariance in (2) is exactly this weight identity; with any other
+exponent it fails. For translations the coordinate is unchanged, because the correction terms
+`2r·x/y` and `r²/y` are regular on `D₊(Y)`, and `Δ` is invariant.
 
 ## 4. What this does NOT prove (explicit interfaces and remaining blockers)
 
@@ -86,10 +106,16 @@ exponent other than 12 it fails.
 3. **Čech versus derived pushforward.** `H0`, `H1` are the cohomology of the Čech complex of the
    actual standard affine cover; the comparison with Mathlib sheaf cohomology of `Proj` is not
    proved (Mathlib lacks it). That `OvRing` is the localisation of `ZRing` at `y` is proved.
-4. **Unipotent coordinate changes `(r,s,t)` and base change.** Only the `𝔾ₘ` part of the
-   coordinate-change group is treated. Translations move the cover `D₊(Y)`, so their action needs
-   Čech refinement. Base-change compatibility of the construction is by uniformity of definition,
-   not yet a proved map statement.
+4. **Coordinate changes `y ↦ y + s x + t`, and base change of `λ` itself.** Scalings and
+   translations `x ↦ x + r` preserve the standard cover and are done (clauses (2), (2′)). The
+   changes with `s` or `t` move the line `Y = 0`, hence `D₊(Y)`. Treating them needs Čech
+   independence of the cover (a refinement through `D₊(Y) ∩ D₊(Y + sX + tZ)`), which is not done.
+   Base change is proved for the `H¹` generator (an `f`-semilinear map of Čech complexes, clause
+   (2″)) and for `Δ`. The `k'`-linear base-change isomorphism `k' ⊗ λ(W) ≅ λ(W.map f)` is not
+   constructed.
 5. **Uniqueness from equivariance.** (3) uses "same divisor" (same generated submodule). The memo's
    stronger form (any equivariant isomorphism over `D(Δ)` is `±` this one) needs `Δ` prime in
    `ℤ[a]`, which is not proved.
+6. **Standing hypothesis.** All rings `k` are assumed nontrivial (`[Nontrivial k]`), which is used
+   to index the monomial bases by `Fin 3` (`natDegree = 3`). The zero ring is excluded, which loses
+   nothing.
