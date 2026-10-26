@@ -2,6 +2,9 @@ module
 
 public import RequestProject.DRR.Divisor.CurveCrossEffect
 public import RequestProject.RelativeCanonical.LineRepresentation
+public import RequestProject.DRR.Divisor.AffineCommonFramesCore
+public import RequestProject.DRR.Divisor.PositiveTwistCocycleCore
+public import RequestProject.DRR.Divisor.PositiveTwistCommonFramesCore
 
 /-!
 # CUBE-H6 (a): the positive twist `N(D)` and its insertion formula
@@ -37,105 +40,17 @@ section Cocycles
 
 variable {X : Scheme.{0}} {ι : Type} {U : ι → X.Opens}
 
-/-- **The inverse cocycle** `g⁻¹_{ij} = g_{ji}`. -/
-def cocycleInv (g : ChartCocycle U) : ChartCocycle U where
-  transition i j := resO (le_of_eq (inf_comm (U i) (U j))) (g.transition j i)
-  identity i W h := by
-    rw [resO_resO]
-    exact g.identity i W h
-  composition i j k W hi hj hk := by
-    rw [resO_resO, resO_resO, resO_resO, mul_comm]
-    exact g.composition k j i W hk hj hi
-
-/-- `g_{ij} · g⁻¹_{ij} = 1`. -/
-lemma cocycle_mul_inv_transition (g : ChartCocycle U) (i j : ι) :
-    g.transition i j * (cocycleInv g).transition i j = 1 := by
-  have h := g.composition i j i (U i ⊓ U j) inf_le_left inf_le_right inf_le_left
-  rw [resO_refl, g.identity i (U i ⊓ U j) inf_le_left] at h
-  rw [← h]
-  rfl
-
-/-- The tautological frame of `𝒪_X`. -/
-def unitFrame (V : X.Opens) : ModuleTrivialOn (SheafOfModules.unit X.ringCatSheaf) V where
-  e _ _ := LinearEquiv.refl _ _
-  res _ _ _ _ _ := rfl
-
-/-- The cocycle of the tautological frames is trivial. -/
-lemma unitFrameCocycle_transition (i j : ι) :
-    (lineFrameCocycle U (fun i => unitFrame (U i))).transition i j = 1 := rfl
-
 end Cocycles
 
 section Frames
 
 variable {X : Scheme.{0}}
 
-/-- **A common trivialising cover** for two line bundles. -/
-structure CommonFrames (F G : X.Modules) where
-  /-- The cover, indexed by the points of `X`. -/
-  U : X → X.Opens
-  mem : ∀ x, x ∈ U x
-  /-- Frames of `F`. -/
-  A : ∀ x, ModuleTrivialOn F (U x)
-  /-- Frames of `G`. -/
-  B : ∀ x, ModuleTrivialOn G (U x)
-
-/-- A common trivialising cover exists for two line bundles. -/
-def commonFrames (F G : X.Modules) (hF : LocallyRankOne F) (hG : LocallyRankOne G) :
-    CommonFrames F G :=
-  let hF' := ArithCoh.SerreLambda.localFrames_of_locallyRankOne F hF
-  let hG' := ArithCoh.SerreLambda.localFrames_of_locallyRankOne G hG
-  { U := fun x => (hF' x).choose ⊓ (hG' x).choose
-    mem := fun x => ⟨(hF' x).choose_spec.1, (hG' x).choose_spec.1⟩
-    A := fun x => (hF' x).choose_spec.2.some.mono inf_le_left
-    B := fun x => (hG' x).choose_spec.2.some.mono inf_le_right }
-
-lemma CommonFrames.iSup_eq_top {F G : X.Modules} (c : CommonFrames F G) : (⨆ x, c.U x) = ⊤ :=
-  top_unique fun x _ => Opens.mem_iSup.mpr ⟨x, c.mem x⟩
-
 end Frames
 
 section Twist
 
 variable {X : Scheme.{0}} {F G : X.Modules} (c : CommonFrames F G)
-
-/-- The cocycle of `F` on the common cover. -/
-abbrev CommonFrames.cocF : ChartCocycle c.U := lineFrameCocycle c.U c.A
-
-/-- The cocycle of `G` on the common cover. -/
-abbrev CommonFrames.cocG : ChartCocycle c.U := lineFrameCocycle c.U c.B
-
-/-- `G⁻¹`, the chart line bundle of the inverse cocycle of `G`. -/
-def CommonFrames.invG : X.Modules := chartModule c.U (cocycleInv c.cocG)
-
-/-- `G⁻¹ ⊗ F`, as the chart line bundle of `g⁻¹ · f`. -/
-def CommonFrames.invGF : X.Modules := chartModule c.U (productChartCocycle (cocycleInv c.cocG) c.cocF)
-
-lemma CommonFrames.invG_locallyRankOne : LocallyRankOne c.invG :=
-  chartModule_locallyRankOne _ c.iSup_eq_top
-
-lemma CommonFrames.invGF_locallyRankOne : LocallyRankOne c.invGF :=
-  chartModule_locallyRankOne _ c.iSup_eq_top
-
-/-- `G⁻¹ ⊗ F ≅ G⁻¹F`. -/
-def CommonFrames.invGTensorIso : sheafTensor c.invG F ≅ c.invGF :=
-  sheafTensorIso (Iso.refl _) (lineFrameIso c.U c.A c.iSup_eq_top).symm ≪≫
-    chartTensorIso (fun _ _ => rfl) c.iSup_eq_top
-
-/-- `G ⊗ G⁻¹F ≅ F`. -/
-def CommonFrames.tensorInvGFIso : sheafTensor G c.invGF ≅ F :=
-  sheafTensorIso (lineFrameIso c.U c.B c.iSup_eq_top).symm (Iso.refl _) ≪≫
-    chartTensorIso (g'' := c.cocF) (fun i j => by
-      change _ = c.cocG.transition i j * ((cocycleInv c.cocG).transition i j * c.cocF.transition i j)
-      rw [← mul_assoc, cocycle_mul_inv_transition c.cocG, one_mul]) c.iSup_eq_top ≪≫
-    lineFrameIso c.U c.A c.iSup_eq_top
-
-/-- `G ⊗ G⁻¹ ≅ 𝒪`. -/
-def CommonFrames.tensorInvGIso : sheafTensor G c.invG ≅ SheafOfModules.unit X.ringCatSheaf :=
-  sheafTensorIso (lineFrameIso c.U c.B c.iSup_eq_top).symm (Iso.refl _) ≪≫
-    chartTensorIso (g'' := lineFrameCocycle c.U (fun i => unitFrame (c.U i))) (fun i j => by
-      rw [unitFrameCocycle_transition, cocycle_mul_inv_transition c.cocG]) c.iSup_eq_top ≪≫
-    lineFrameIso c.U (fun i => unitFrame (c.U i)) c.iSup_eq_top
 
 end Twist
 

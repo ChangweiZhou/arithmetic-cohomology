@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Geometry.TwoChartGluing
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
+public import RequestProject.Projective.ModuleTrivialLocalizationCore
 
 /-!
 # Vanishing of Čech `H¹` of the structure sheaf on a standard affine cover
@@ -31,30 +32,6 @@ namespace ArithCoh.SheafCoh
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace ArithCoh.Geom
 
 variable {X : Scheme.{u}}
-
-/-- Extension from `V ∩ D(h)` to `V` after multiplying by a power of `h` (for `V` affine). -/
-lemma exists_extend_pow_mul {U V : X.Opens} (hV : IsAffineOpen V) (hVU : V ≤ U) (h : Γ(X, U))
-    (x : Γ(X, V ⊓ X.basicOpen h)) :
-    ∃ (n : ℕ) (y : Γ(X, V)),
-      resO inf_le_left y = resO (inf_le_right.trans (X.basicOpen_le h)) h ^ n * x := by
-  have hb : X.basicOpen (resO hVU h) = V ⊓ X.basicOpen h := X.basicOpen_res h (homOfLE hVU).op
-  obtain ⟨n, y, hy⟩ := exists_eq_pow_mul_of_isAffineOpen X V hV (resO hVU h)
-    (resO (le_of_eq hb) x)
-  refine ⟨n, y, ?_⟩
-  have := congrArg (resO (le_of_eq hb.symm)) hy
-  change resO _ (resO _ y) = resO _ (resO _ (resO hVU h) ^ n * resO _ x) at this
-  simp only [map_mul, map_pow, resO_resO, resO_refl] at this
-  exact this
-
-/-- `f`-torsion: a section on affine `V` vanishing on `V ∩ D(h)` is killed by a power of `h`. -/
-lemma exists_pow_mul_eq_zero_of_res {U V : X.Opens} (hV : IsAffineOpen V) (hVU : V ≤ U)
-    (h : Γ(X, U)) (x : Γ(X, V)) (hx : resO (inf_le_left : V ⊓ X.basicOpen h ≤ V) x = 0) :
-    ∃ n : ℕ, resO hVU h ^ n * x = 0 := by
-  have hb : X.basicOpen (resO hVU h) = V ⊓ X.basicOpen h := X.basicOpen_res h (homOfLE hVU).op
-  apply exists_pow_mul_eq_zero_of_res_basicOpen_eq_zero_of_isAffineOpen X hV
-  have := congrArg (resO (le_of_eq hb)) hx
-  simp only [resO_resO, map_zero] at this
-  exact this
 
 /-- **Čech `H¹` of `𝒪_X` vanishes on a standard affine cover.** -/
 theorem affine_cech_cocycle_is_coboundary {U : X.Opens} (hU : IsAffineOpen U) {ι : Type*}

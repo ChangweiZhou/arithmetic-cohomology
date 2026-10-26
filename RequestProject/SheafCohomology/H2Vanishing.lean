@@ -3,6 +3,7 @@ module
 public import RequestProject.SheafCohomology.SchemeCech
 public import RequestProject.SheafCohomology.AffineCech2
 public import RequestProject.SheafCohomology.Flasque
+public import RequestProject.SheafCohomology.ShortExactSectionsZeroCore
 
 /-!
 # `H²` vanishes on affine opens for sheaves locally isomorphic to `𝒪`
@@ -88,11 +89,6 @@ variable {S : ShortComplex (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{
 include hS
 
 omit hS in
-lemma sections_g_f {W : X.Opens} (x : S.X₁.val.obj (op W)) :
-    S.g.val.app (op W) (S.f.val.app (op W) x) = 0 := by
-  rw [← ConcreteCategory.comp_apply, ← NatTrans.comp_app, ← Sheaf.comp_val, S.zero]
-  rfl
-
 /-- **The quotient of an injective by a sheaf trivialised on an affine open is Čech-refinable.** -/
 theorem cechRefinable_quotient_of_trivialOn_affine [Injective S.X₂] {U : X.Opens}
     (hU : IsAffineOpen U) (t : TrivialOn S.X₁ U) : CechRefinable (X := X.toTopCat) S.X₃ U := by

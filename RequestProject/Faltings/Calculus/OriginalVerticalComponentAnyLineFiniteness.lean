@@ -4,6 +4,7 @@ public import RequestProject.Faltings.Calculus.OriginalVerticalComponentGeometry
 public import RequestProject.ClosedImmersion.ProjectivePushforward
 public import RequestProject.ProjectiveFiniteness.ProjectiveCohomology
 public import RequestProject.RelativeCanonical.LineCoordinates
+public import RequestProject.Faltings.Calculus.OriginalVerticalComponentProjectiveLineFP
 
 /-!
 # C7 for EVERY line bundle on the literal original vertical component
@@ -50,74 +51,6 @@ open ArithCoh.RelativeCanonical ArithCoh.SerreLambda
 namespace ArithCoh.Faltings.Calculus
 
 variable {K : Type} [Field K] [NumberField K]
-
-/-- Literal original C_v as a closed immersion into the exact
-projective space of the original arithmetic surface. -/
-noncomputable def originalVerticalComponent_projectiveEmbedding
-    (C : ProjectiveFlatRelativeCurve K)
-    (x : {x : C.X // ringKrullDim (C.X.presheaf.stalk x) = 1})
-    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
-    (hx : C.f x.1 = originalFiniteBasePrime v) :
-    originalVerticalComponentScheme C x v hx ⟶
-      space (𝓞 K) C.dimension :=
-  originalVerticalComponentImmersion C x v hx ≫ C.embedding
-
-/-- Closed immersion of the literal vertical component into the
-original projective ambient space, not into a synthetic chosen P^n. -/
-theorem originalVerticalComponent_projectiveEmbedding_isClosed
-    (C : ProjectiveFlatRelativeCurve K)
-    (x : {x : C.X // ringKrullDim (C.X.presheaf.stalk x) = 1})
-    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
-    (hx : C.f x.1 = originalFiniteBasePrime v) :
-    IsClosedImmersion
-      (originalVerticalComponent_projectiveEmbedding C x v hx) := by
-  letI : IsClosedImmersion
-      (originalVerticalComponentImmersion C x v hx) :=
-    originalVerticalComponent_isClosedImmersion C x v hx
-  letI : IsClosedImmersion C.embedding := C.closed
-  infer_instance
-
-/-- The ORIGINAL component is compact because its already
-constructed morphism to the TRUE finite residue field is proper. -/
-theorem originalVerticalComponent_compactSpace
-    (C : ProjectiveFlatRelativeCurve K)
-    (x : {x : C.X // ringKrullDim (C.X.presheaf.stalk x) = 1})
-    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
-    (hx : C.f x.1 = originalFiniteBasePrime v) :
-    CompactSpace (originalVerticalComponentScheme C x v hx) := by
-  letI : IsProper
-      (originalVerticalComponentToResidueField C x v hx) :=
-    originalVerticalComponentToResidueField_isProper C x v hx
-  exact QuasiCompact.compactSpace_of_compactSpace
-    (originalVerticalComponentToResidueField C x v hx)
-
-/-- Separatedness of the same original component from its
-literal projective closed immersion. -/
-theorem originalVerticalComponent_isSeparated
-    (C : ProjectiveFlatRelativeCurve K)
-    (x : {x : C.X // ringKrullDim (C.X.presheaf.stalk x) = 1})
-    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
-    (hx : C.f x.1 = originalFiniteBasePrime v) :
-    (originalVerticalComponentScheme C x v hx).IsSeparated := by
-  letI : IsProper
-      (originalVerticalComponentToResidueField C x v hx) :=
-    originalVerticalComponentToResidueField_isProper C x v hx
-  constructor
-  rw [← terminal.comp_from (originalVerticalComponentToResidueField C x v hx)]
-  infer_instance
-
-/-- The original component's projective embedding still lies over
-its ACTUAL arithmetic-base morphism, including bad reduction. -/
-theorem originalVerticalComponent_projectiveEmbedding_overBase
-    (C : ProjectiveFlatRelativeCurve K)
-    (x : {x : C.X // ringKrullDim (C.X.presheaf.stalk x) = 1})
-    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
-    (hx : C.f x.1 = originalFiniteBasePrime v) :
-    originalVerticalComponent_projectiveEmbedding C x v hx ≫
-      structureMap (𝓞 K) C.dimension =
-    originalVerticalComponentImmersion C x v hx ≫ C.f := by
-  simp only [originalVerticalComponent_projectiveEmbedding, Category.assoc,
-    C.overBase]
 
 /-- Genuine ALL-DEGREE finite O_K-cohomology for ANY locally
 rank-one sheaf L on the literal original proper vertical component.

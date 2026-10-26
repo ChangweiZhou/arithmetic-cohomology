@@ -3,6 +3,7 @@ module
 public import RequestProject.DRR.ComplexComparison.FiniteCone
 public import RequestProject.FiniteHermitian.CohomologyDeterminant
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
+public import RequestProject.DRR.ComplexComparison.TensorData
 
 /-!
 # S6 transport on the actual finite exterior determinant line
@@ -63,20 +64,10 @@ variable {R K : Type*} [CommRing R] [Field K] [Algebra R K] [Algebra K ℂ]
   (p0 : IntegralDeterminantData R K P0) (p1 : IntegralDeterminantData R K P1)
   (q0 : IntegralDeterminantData R K Q0) (q1 : IntegralDeterminantData R K Q1)
 
-/-- The actual complexified integral term, with its proved finite basis. -/
-abbrev complexTerm (M : Type*) [AddCommGroup M] [Module R M] :=
-  ℂ ⊗[K] (K ⊗[R] M)
-
 def complexTermBasis {M : Type*} [AddCommGroup M] [Module R M]
     (p : IntegralDeterminantData R K M) :
     Module.Basis (Fin p.rank) ℂ (complexTerm (R := R) (K := K) M) :=
   p.basis.baseChange ℂ
-
-/-- The finite differential is scalar extension of the actual integral differential. -/
-def complexDifferential {M N : Type*} [AddCommGroup M] [Module R M]
-    [AddCommGroup N] [Module R N] (d : M →ₗ[R] N) :
-    complexTerm (R := R) (K := K) M →ₗ[ℂ] complexTerm (R := R) (K := K) N :=
-  (d.baseChange K).baseChange ℂ
 
 /-- No exterior line or term realization is supplied as an equality hypothesis. -/
 def integralExteriorCoordinate :

@@ -2,6 +2,7 @@ module
 
 public import RequestProject.ProjectiveFiniteness.AffineQuasicoherent
 public import RequestProject.PNCohomology.PNCover
+public import RequestProject.ProjectiveFiniteness.QuasicoherentCechComparisonCore
 
 /-! The existing standard-cover Čech resolution computes the actual cohomology
 of every quasicoherent module on the canonical projective space. No new Čech
@@ -51,17 +52,6 @@ theorem projective_cechClass_surjective (m : ℕ) (x : (modAb F).H' (m + 1) ⊤)
       (hdc : (sys (modAb F) (pnSys R N)).d c = 0),
       projectiveCechClass F m c hc hdc = x :=
   cechClass_surjective (projective_acyclic F) m x
-
-/-- The generic Čech comparison identifies zero actual cohomology classes
-with coboundaries, now for any quasicoherent module on projective space. -/
-theorem projective_cechClass_eq_zero_iff (m : ℕ)
-    (c : (sys (modAb F) (pnSys R N)).Cochain)
-    (hc : (sys (modAb F) (pnSys R N)).Conc (m + 2) c)
-    (hdc : (sys (modAb F) (pnSys R N)).d c = 0) :
-    projectiveCechClass F m c hc hdc = 0 ↔
-      ∃ b, (sys (modAb F) (pnSys R N)).Conc (m + 1) b ∧
-        (sys (modAb F) (pnSys R N)).d b = c :=
-  cechClass_eq_zero_iff (projective_acyclic F) m c hc hdc
 
 /-- Exactness of the actual Čech cochains implies vanishing of actual derived
 cohomology, with the same comparison as the twist specialization. -/

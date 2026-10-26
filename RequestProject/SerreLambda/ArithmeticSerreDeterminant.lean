@@ -2,6 +2,7 @@ module
 
 public import RequestProject.SerreLambda.IntegralDualDeterminant
 public import RequestProject.SerreLambda.S3BSerreTwoTermInverse
+public import RequestProject.SerreLambda.ArithmeticLambdaLineData
 
 /-! Integral determinant transport of the actual chosen-embedding Serre map.
 This file constructs the line map on the chosen finite arithmetic models.
@@ -13,26 +14,8 @@ open AlgebraicGeometry CategoryTheory HomologicalComplex NumberField
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.PNSerre
 namespace ArithCoh.SerreLambda
 
-/-- Choose only the generic-fibre coordinates for an actual determinant lattice.
-No determinant-line comparison is supplied by the caller. -/
-def integralDeterminantData (R K M : Type*) [CommRing R] [IsDomain R]
-    [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
-    [AddCommGroup M] [Module R M] [Module.Finite R M] :
-    IntegralDeterminantData R K M := by
-  classical
-  exact IntegralDeterminantData.ofBasis R K M
-    ((DRR.canBasis R K M).reindex (Fintype.equivFin _))
-
 variable {K : Type} [Field K] [NumberField K]
   (C : LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules) (hL : LocallyRankOne L)
-
-/-- The actual chosen integral determinant line of the arithmetic finite model. -/
-abbrev arithmeticModelLambdaLine
-    (p0 : IntegralDeterminantData (𝓞 K) K
-      (commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P0)
-    (p1 : IntegralDeterminantData (𝓞 K) K
-      (commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P1) :=
-  LambdaLine p0.lattice p1.lattice
 
 /-- The actual Serre determinant isomorphism, using ordinary dual evaluation
 and the cone determinant of the proved inverse of the geometric trace map. -/
@@ -49,14 +32,6 @@ def arithmeticSerreLambdaChosenModels
     (twoTermDetTransport p1.dual p0.dual q0 q1
       (arithmeticS3BSerreTwoTermInverse C L hL)
       (arithmeticS3BSerreTwoTermInverse_isQuasiIso C L hL))
-
-/-- The tensor determinant line of the chosen actual arithmetic model. -/
-abbrev arithmeticLambdaLine :=
-  arithmeticModelLambdaLine C L hL
-    (integralDeterminantData (𝓞 K) K
-      (commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P0)
-    (integralDeterminantData (𝓞 K) K
-      (commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P1)
 
 /-- The actual integral Serre line isomorphism on the chosen models. The
 separate coherence obligations are required before calling this canonical. -/

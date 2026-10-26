@@ -3,6 +3,7 @@ module
 public import RequestProject.Mumford.SurfaceCartierIntersection
 public import Mathlib.RingTheory.Length
 public import Mathlib.RingTheory.Ideal.Span
+public import FaltingsRRActualIntersectionDonorPrefix
 
 /-!
 # Faltings 1984, §2: local finite intersection multiplicity of Cartier divisors
@@ -32,16 +33,6 @@ namespace ArithCoh.Faltings.Calculus
 open ArithCoh.Mumford.SurfaceCartierIntersection
 
 variable (A : Type*) [CommRing A]
-
-/-- The actual local two-Cartier intersection quotient, not an abstract
-intersection number. -/
-abbrev finiteCartierIntersectionAlgebra (f g : A) : Type _ :=
-  IntersectionRing A f g
-
-/-- The source-defined local multiplicity `length_A A/(f,g)`. The value
-may be `⊤` until the proper-intersection finite-length theorem is supplied. -/
-noncomputable def finiteCartierIntersectionLength (f g : A) : ℕ∞ :=
-  Module.length A (finiteCartierIntersectionAlgebra A f g)
 
 /-- The ideal of an actual two-Cartier intersection does not depend on the
 order of its defining equations. -/
@@ -202,12 +193,6 @@ theorem finiteCartierIntersectionLength_shear_right (f g c : A) :
       finiteCartierIntersectionLength A f g :=
   finiteCartierIntersectionLength_congr A
     (finiteCartierIntersectionIdeal_shear_right A f g c)
-
-/-- Apply the finite-place intersection construction at the *genuine stalk*
-of a given arithmetic surface, not to a synthetic intersection matrix. -/
-noncomputable def finiteCartierIntersectionAt
-    (X : Scheme) (x : X) (f g : X.presheaf.stalk x) : ℕ∞ :=
-  finiteCartierIntersectionLength (X.presheaf.stalk x) f g
 
 /-- The resulting genuine surface-stalk multiplicity is symmetric. -/
 theorem finiteCartierIntersectionAt_swap

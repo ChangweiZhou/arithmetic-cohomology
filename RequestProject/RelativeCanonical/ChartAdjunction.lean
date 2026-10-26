@@ -3,6 +3,7 @@ public import RequestProject.RelativeCanonical.LCIAtlas
 public import RequestProject.RelativeCanonical.DeterminantLocalFrame
 public import RequestProject.RelativeCanonical.SheafTensor
 public import RequestProject.RelativeCanonical.PullbackUnit
+public import RequestProject.RelativeCanonical.ConormalChartFrameCore
 
 /-!
 # Actual affine-chart adjunction sheaves
@@ -17,22 +18,6 @@ open AlgebraicGeometry CategoryTheory
 namespace ArithCoh.RelativeCanonical.RegularImmersionAtlas
 variable {X Y : Scheme.{0}} {i : X ⟶ Y} [IsClosedImmersion i] {c : ℕ}
   (A : RegularImmersionAtlas i c)
-
-abbrev quotientRing (j : A.ι) : CommRingCat.{0} :=
-  CommRingCat.of (Γ(Y, A.U j) ⧸ A.ideal j)
-
-def sourceChartMap (j : A.ι) :
-    (i ⁻¹ᵁ A.U j).toScheme ⟶ Spec (A.quotientRing j) :=
-  ((A.affine j).preimage i).isoSpec.hom ≫
-    Spec.map (CommRingCat.ofHom (A.quotientRingEquiv j).toRingHom)
-
-/-- The actual chart conormal sheaf is free on precisely the regular equations. -/
-def conormalSheafFreeIso (j : A.ι) :
-    A.conormalSheaf j ≅ SheafOfModules.free (R := (i ⁻¹ᵁ A.U j).toScheme.ringCatSheaf) (Fin c) :=
-  (Scheme.Modules.pullback (A.sourceChartMap j)).mapIso
-    ((tilde.functor (A.quotientRing j)).mapIso (A.conormalBasis j).repr.toModuleIso ≪≫
-      tildeFinsupp (R := A.quotientRing j) (Fin c)) ≪≫
-    SheafOfModules.pullbackObjFreeIso (A.sourceChartMap j).toRingCatSheafHom (Fin c)
 
 /-- The actual normal determinant module is the dual of the top conormal exterior power. -/
 def normalDetModule (j : A.ι) : ModuleCat.{0} (A.quotientRing j) :=

@@ -3,6 +3,9 @@ module
 public import RequestProject.BaseLinear.CechNaturality
 public import RequestProject.SheafCohomology.CoeffLinear
 public import RequestProject.Arith.TwoTermQuasiIso
+public import FaltingsRRSectionRestrictionCompatibility
+public import RequestProject.BaseLinear.SectionModuleCore
+public import RequestProject.SheafCohomology.SheafActionCohomologyCore
 
 /-!
 # Round 4D (II–III): base-ring actions on sections, Čech cochains and sheaf cohomology
@@ -48,9 +51,6 @@ variable {X : TopCat.{u}} {R : Type v} [CommRing R]
 
 /-! ### Sections -/
 
-/-- Sections `F(W)`, as an `R`-module through `ρ`. -/
-def RSec (_ρ : SheafRAction R F) (W : Opens X) : Type u := F.val.obj (op W)
-
 instance (W : Opens X) : AddCommGroup (RSec ρ W) :=
   inferInstanceAs (AddCommGroup (F.val.obj (op W)))
 
@@ -62,15 +62,6 @@ instance (W : Opens X) : Module R (RSec ρ W) where
   smul_add r x y := map_add (ρ.smul W r) x y
   add_smul r s x := ρ.smul_add W r s x
   zero_smul x := ρ.smul_zero' W x
-
-lemma RSec.smul_def {W : Opens X} (r : R) (x : RSec ρ W) :
-    r • x = (ρ.act r).val.app (op W) x := rfl
-
-/-- **(B1)** Restriction of sections is `R`-linear. -/
-def rres {W W' : Opens X} (h : W' ≤ W) : RSec ρ W →ₗ[R] RSec ρ W' where
-  toFun := sres F h
-  map_add' := map_add _
-  map_smul' r x := (ρ.smul_naturality h r x).symm
 
 @[simp] lemma rres_apply {W W' : Opens X} (h : W' ≤ W) (x : RSec ρ W) :
     rres ρ h x = sres F h x := rfl
@@ -126,17 +117,10 @@ theorem cechD0ZR_restrictScalars :
 
 variable [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
 
-/-- `H^q(U, F)` (Mathlib's derived-functor cohomology) with the `R`-module structure given by the
-action of `ρ` by sheaf endomorphisms. -/
-def RH (_ρ : SheafRAction R F) (q : ℕ) (U : Opens X) : Type u := F.H' q U
-
 instance (q : ℕ) (U : Opens X) : AddCommGroup (RH ρ q U) :=
   inferInstanceAs (AddCommGroup (F.H' q U))
 
 instance (q : ℕ) (U : Opens X) : Module R (RH ρ q U) := ρ.h'Module q U
-
-lemma RH.smul_def {q : ℕ} {U : Opens X} (r : R) (x : RH ρ q U) :
-    r • x = H'map (ρ.act r) q U x := rfl
 
 omit [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})] in
 lemma H'map_eq_cohomologyPresheafFunctor

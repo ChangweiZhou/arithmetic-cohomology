@@ -5,6 +5,7 @@ public import RequestProject.DRR.Divisor.TwistTensorCore
 public import RequestProject.DRR.Divisor.NormLine
 public import RequestProject.RelativeCanonical.TensorLocalFrames
 public import RequestProject.RelativeCanonical.IdealSections
+public import RequestProject.DRR.Divisor.TwistLocalFramesCore
 
 /-!
 # CUBE-H4: `N(-D) ≅ 𝒪(-D) ⊗ N`
@@ -61,12 +62,6 @@ noncomputable local instance : MonoidalCategory (PresheafOfModules.{0} X.ringCat
   PresheafOfModules.monoidalCategory (R := X.presheaf)
 
 variable (N : X.Modules)
-
-/-- **`N(-D)` is a line bundle** when `N` is and `D` is an effective Cartier divisor. -/
-theorem locallyRankOne_twistDown (hI : LocallyRankOne (immersionIdealSheaf ι))
-    (hN : LocallyRankOne N) : LocallyRankOne (twistDown ι N) :=
-  locallyRankOne_of_iso (twistDownIdealTensorIso ι N hN).symm
-    (sheafTensor_locallyRankOne _ _ hI hN)
 
 end TensorIso
 

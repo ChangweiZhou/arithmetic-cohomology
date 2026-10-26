@@ -6,6 +6,7 @@ public import RequestProject.SheafCohomology.H2Vanishing
 public import RequestProject.SheafCohomology.P1SheafCohomology
 public import RequestProject.Curves.ModuleAbSheaf
 public import RequestProject.RelativeCanonical.ModuleLineCoordinatesCore
+public import RequestProject.Curves.FiniteAffineCoverCore
 
 
 /-!
@@ -54,20 +55,6 @@ theorem isAffineOpen_inf_of_isSeparated {X : Scheme.{u}} [X.IsSeparated] {U V : 
 
 /-! ### Finite affine covers -/
 
-/-- **A finite affine open cover** of a scheme `X`: a finite index type `ι`, opens `U i`, each
-affine, whose union is `X`.  Nothing about cohomology is recorded here. -/
-structure FiniteAffineCover (X : Scheme.{u}) where
-  /-- The index type. -/
-  ι : Type u
-  /-- The index type is finite. -/
-  [finite : Finite ι]
-  /-- The opens of the cover. -/
-  U : ι → X.Opens
-  /-- Each open is affine. -/
-  isAffine : ∀ i, IsAffineOpen (U i)
-  /-- The opens cover `X`. -/
-  covers : iSup U = ⊤
-
 attribute [instance] FiniteAffineCover.finite
 
 namespace FiniteAffineCover
@@ -104,11 +91,6 @@ def toTrivialOn (t : ModuleTrivialOn L U) : TrivialOn (modAb L) U where
   res W W' hW h s := t.res W W' hW h s
 
 end ModuleTrivialOn
-
-/-- A **line-bundle atlas** of `L` on a finite affine cover: a trivialisation (local frame) of `L`
-on every member of the cover. -/
-abbrev LineBundleAtlas (L : X.Modules) (𝔘 : FiniteAffineCover X) : Type u :=
-  ∀ i, ModuleTrivialOn L (𝔘.U i)
 
 /-- **`Trivializes L 𝔘`**: the `𝒪_X`-module `L` is free of rank one on every member of `𝔘`. -/
 def Trivializes (L : X.Modules) (𝔘 : FiniteAffineCover X) : Prop :=
