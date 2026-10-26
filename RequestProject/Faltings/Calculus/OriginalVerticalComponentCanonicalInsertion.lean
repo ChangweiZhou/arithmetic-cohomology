@@ -75,7 +75,7 @@ noncomputable def originalRegularModel_verticalCanonicalInsertion
     (N : C.X.Modules) (hN : LocallyRankOne N) :
     N ⟶ originalRegularModel_verticalPositiveTwist
       C hregular hdim x v hx N hN :=
-  (originalRegularModel_verticalPositiveTwist_cancel
+  (originalRegularModel_verticalPositiveTwist_cancelNative
       C hregular hdim x v hx N hN).inv ≫
     originalRegularModel_verticalIdealTensorInclusion
       C hregular hdim x v hx N hN
@@ -93,7 +93,7 @@ theorem originalRegularModel_verticalCanonicalInsertion_normalization
     (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
     (hx : C.f x.1 = originalFiniteBasePrime v)
     (N : C.X.Modules) (hN : LocallyRankOne N) :
-    (originalRegularModel_verticalPositiveTwist_cancel
+    (originalRegularModel_verticalPositiveTwist_cancelNative
       C hregular hdim x v hx N hN).hom ≫
       originalRegularModel_verticalCanonicalInsertion
         C hregular hdim x v hx N hN =

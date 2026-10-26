@@ -69,7 +69,7 @@ noncomputable def originalRegularModel_verticalNativeNegativeTwistIso
     originalRegularModel_verticalPositiveTwist_locallyRankOne
       C hregular hdim x v hx N hN
   exact (ArithCoh.DRR.Divisor.twistDownIdealTensorIso j M hM).symm ≪≫
-    originalRegularModel_verticalPositiveTwist_cancel
+    originalRegularModel_verticalPositiveTwist_cancelNative
       C hregular hdim x v hx N hN
 
 /-- Actual native insertion N ⟶ N(C_v), the kernel inclusion of

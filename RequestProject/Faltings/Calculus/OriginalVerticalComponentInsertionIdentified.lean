@@ -58,7 +58,7 @@ theorem originalRegularModel_verticalCanonicalInsertion_eq_nativeKernelInsertion
   let j := I.subschemeι
   let M := originalRegularModel_verticalPositiveTwist
     C hregular hdim x v hx N hN
-  let c := originalRegularModel_verticalPositiveTwist_cancel
+  let c := originalRegularModel_verticalPositiveTwist_cancelNative
     C hregular hdim x v hx N hN
   have hM : LocallyRankOne M :=
     originalRegularModel_verticalPositiveTwist_locallyRankOne

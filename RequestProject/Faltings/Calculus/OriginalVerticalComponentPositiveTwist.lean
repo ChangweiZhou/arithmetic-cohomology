@@ -50,15 +50,11 @@ noncomputable def originalRegularModel_verticalCommonFrames
     (hx : C.f x.1 = originalFiniteBasePrime v)
     (N : C.X.Modules) (hN : LocallyRankOne N) :
     ArithCoh.DRR.Divisor.CommonFrames N
-      ((originalVerticalComponentImmersion C x v hx).ker.toModules) :=
+      (ArithCoh.RelativeCanonical.immersionIdealSheaf (originalVerticalComponentImmersion C x v hx)) :=
   ArithCoh.DRR.Divisor.commonFrames N
-    ((originalVerticalComponentImmersion C x v hx).ker.toModules)
-    hN (letI := originalVerticalComponent_isClosedImmersion C x v hx
-      locallyRankOne_of_iso
-        (ArithCoh.Archimedean.originalClosedImmersion_idealModulesIso
-          (originalVerticalComponentImmersion C x v hx)).symm
-        (originalRegularModel_componentImmersionIdeal_locallyRankOne
-          C hregular hdim x v hx))
+    (ArithCoh.RelativeCanonical.immersionIdealSheaf (originalVerticalComponentImmersion C x v hx))
+    hN (originalRegularModel_componentImmersionIdeal_locallyRankOne
+      C hregular hdim x v hx)
 
 /-- N(C_v) built by the existing inverse ideal-cocycle tensor recipe.
 The vertical component ideal is the original scheme-theoretic
@@ -104,8 +100,31 @@ noncomputable def originalRegularModel_verticalPositiveTwist_cancel
     (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
     (hx : C.f x.1 = originalFiniteBasePrime v)
     (N : C.X.Modules) (hN : LocallyRankOne N) :
-    sheafTensor ((originalVerticalComponentImmersion C x v hx).ker.toModules)
+    sheafTensor (ArithCoh.RelativeCanonical.immersionIdealSheaf (originalVerticalComponentImmersion C x v hx))
       (originalRegularModel_verticalPositiveTwist C hregular hdim x v hx N hN) ≅ N :=
   (originalRegularModel_verticalCommonFrames C hregular hdim x v hx N hN).tensorInvGFIso
+
+/-- The same cancellation read on the native ideal module `(ker i).toModules`
+(the ideal-data subscheme's ideal), through the canonical comparison
+`immersionIdealSheaf i ≅ (ker i).toModules`. Consumers written against the
+native subscheme use this form; the original cancellation above is unchanged. -/
+noncomputable def originalRegularModel_verticalPositiveTwist_cancelNative
+    (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
+    (hregular : ∀ y : C.X,
+      ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
+        ringKrullDim (C.X.presheaf.stalk y))
+    (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
+    (x : {x : C.X // ringKrullDim (C.X.presheaf.stalk x) = 1})
+    (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+    (hx : C.f x.1 = originalFiniteBasePrime v)
+    (N : C.X.Modules) (hN : LocallyRankOne N) :
+    sheafTensor (originalVerticalComponentImmersion C x v hx).ker.toModules
+      (originalRegularModel_verticalPositiveTwist C hregular hdim x v hx N hN) ≅ N :=
+  letI := originalVerticalComponent_isClosedImmersion C x v hx
+  sheafTensorIso
+      (ArithCoh.Archimedean.originalClosedImmersion_idealModulesIso
+        (originalVerticalComponentImmersion C x v hx)).symm
+      (Iso.refl _) ≪≫
+    originalRegularModel_verticalPositiveTwist_cancel C hregular hdim x v hx N hN
 
 end ArithCoh.Faltings.Calculus

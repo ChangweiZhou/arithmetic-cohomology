@@ -1,6 +1,8 @@
 import RequestProject.Faltings.Calculus.ArakelovInfiniteFibreExtension
 import RequestProject.Faltings.Calculus.ArakelovLocalKernelReverse
 
+set_option maxHeartbeats 8000000
+
 /-!
 # Faltings 1984 §2: identify two independent conditional pairing producers
 
@@ -39,6 +41,7 @@ noncomputable section
 namespace ArithCoh.Faltings.Calculus
 
 open ArithCoh.Faltings
+open NumberField
 open scoped BigOperators
 
 variable {K : Type*} [Field K] [NumberField K]
