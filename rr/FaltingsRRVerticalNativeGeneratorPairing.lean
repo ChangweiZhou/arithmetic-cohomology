@@ -1,17 +1,6 @@
-import FaltingsRRVerticalNativeGeneratorEvaluation
-import FaltingsRRVerticalNativeInverseEvaluationOnly
-import FaltingsRRVerticalNativeInverseCoordinates
-import FaltingsRRVerticalNativeInverseIso
-import FaltingsRRVerticalNativeSameFrameInverse
-import FaltingsRRActualPrimeInverseEvaluation
-import FaltingsRRVerticalNativeFixedIdealInclusion
-import RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveTwist
-import RequestProject.SerreLambda.LineInverseCoherence
-import Lean.Util.CollectAxioms
+import FaltingsRRVerticalNativeGeneratorPairingCoordinates
 
-/-! SOURCE ONLY. An actual pairingToInverseHom application, on the native
-common frames and the fixed prime frames. The only ideal map is the original
-inclusion-preserving map; no scalar, norm equality, or inverse is supplied. -/
+/- Exact293 cancellation/pasting successor. -/
 set_option stderrAsMessages false
 noncomputable section
 set_option autoImplicit false
@@ -29,6 +18,20 @@ local macro "primeInverse%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualPrimeInverseEvaluation
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId))
 namespace ArithCoh.Faltings.RiemannRochConstruction
+
+/-- The existing sheaf-isomorphism cancellation law, elaborated before the
+concrete native and fixed frames are substituted. -/
+private theorem generatorPairing_cancel {X : Scheme} {M N : X.Modules}
+    (e : M ≅ N) (W : X.Opens) (s : Γ(M, W)) :
+    e.inv.app W (e.hom.app W s) = s :=
+  congrArg (fun t => t.app W s) e.hom_inv_id
+
+/-- Paste the already-existing evaluation and coordinate equalities through
+an already-proved equality of sections. This supplies no new geometric premise. -/
+private theorem generatorPairing_paste {A B : Sort*} {f : A → B}
+    {s t : A} {a b : B} (hst : s = t) (ha : a = f s) (hb : f t = b) : a = b :=
+  ha.trans ((congrArg f hst).trans hb)
+
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
   (hregular : ∀ y : C.X,
@@ -41,40 +44,41 @@ variable {K : Type} [Field K] [NumberField K]
 variable (x : C.X) (W : C.X.Opens)
   (hWN : W ≤ ((nativePairing% cNative) C hregular hdim p hp N hN).U x)
   (hWF : W ≤ ((nativePairing% cFixed) C hregular hdim p).U x)
-/-- Readback in the original native pairing coordinate only. -/
-theorem verticalNativeGeneratorPairing_native :
-    let c := (nativePairing% cNative) C hregular hdim p hp N hN
-    let g := ((c.B x).e W hWN).symm 1
-    let q := (chartSections (cocycleInv c.cocG) x hWN).symm 1
-    (inverseLineSectionPairing c.U c.B c.iSup_eq_top).app W g
-      ((verticalNativeSameFrameInverseIso C hregular hdim p hp N hN).hom.app W q) = 1 := by
-  let c := (nativePairing% cNative) C hregular hdim p hp N hN
-  let g := ((c.B x).e W hWN).symm 1
-  let q := (chartSections (cocycleInv c.cocG) x hWN).symm 1
-  have hc := inverseLineSectionPairing_coordinates c.U c.B c.iSup_eq_top x W hWN g
-    ((verticalNativeSameFrameInverseIso C hregular hdim p hp N hN).hom.app W q)
-  have hq := verticalNativeSameFrameInverseIso_coordinates C hregular hdim p hp N hN
-    x W hWN q
-  change chartSections (inverseLineFrameCocycle c.U c.B) x hWN
-    ((verticalNativeSameFrameInverseIso C hregular hdim p hp N hN).hom.app W q) =
-    chartSections (cocycleInv c.cocG) x hWN q at hq
-  rw [hq] at hc
-  exact hc.trans (by simp only [g, q, LinearEquiv.apply_symm_apply, one_mul])
+#eval IO.eprintln "BEGIN verticalNativeFixedInverse_generator_pairing"
 
 /-- The same original fixed evaluation, now with its scalar read back. -/
-def verticalNativeFixedInverse_generator_pairing :=
+def verticalNativeFixedInverse_generator_pairing := by
   let c := (nativePairing% cNative) C hregular hdim p hp N hN
   let J := verticalNativeFixedIdealIso C p hp
   let g := ((c.B x).e W hWN).symm 1
   let q := (chartSections (cocycleInv c.cocG) x hWN).symm 1
-  let hJ : J.inv.app W (J.hom.app W g) = g :=
-    congrArg (fun f => f.app W g) J.hom_inv_id
-  (verticalNativeGeneratorEvaluation C hregular hdim p hp N hN x W hWN hWF).trans
-    ((congrArg (fun z => (inverseLineSectionPairing c.U c.B c.iSup_eq_top).app W z
-      ((verticalNativeSameFrameInverseIso C hregular hdim p hp N hN).hom.app W q)) hJ).trans
-      (verticalNativeGeneratorPairing_native C hregular hdim p hp N hN x W hWN))
+  have hJ := generatorPairing_cancel J W g
+  run_tac do
+    let err ← IO.getStderr
+    err.putStrLn "PAIRING: existing inverse cancellation bound"
+    err.flush
+  have hEval := verticalNativeGeneratorEvaluation C hregular hdim p hp N hN x W hWN hWF
+  run_tac do
+    let err ← IO.getStderr
+    err.putStrLn "PAIRING: original generator evaluation bound"
+    err.flush
+  have hNative := verticalNativeGeneratorPairing_native C hregular hdim p hp N hN x W hWN
+  run_tac do
+    let err ← IO.getStderr
+    err.putStrLn "PAIRING: accepted native coordinate equality bound"
+    err.flush
+  exact generatorPairing_paste
+    (f := fun z => (inverseLineSectionPairing c.U c.B c.iSup_eq_top).app W z
+      ((verticalNativeSameFrameInverseIso C hregular hdim p hp N hN).hom.app W q))
+    hJ hEval hNative
+
+
+#eval IO.eprintln "BODY COMPLETE verticalNativeFixedInverse_generator_pairing"
 
 end ArithCoh.Faltings.RiemannRochConstruction
+
+#check @ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedInverse_generator_pairing
+
 open Lean Elab Command
 run_cmd do
   for name in [``ArithCoh.Faltings.RiemannRochConstruction.verticalNativeGeneratorPairing_native,
@@ -83,3 +87,5 @@ run_cmd do
     logInfo m!"{name}: {axioms}"
     unless axioms.all (fun n => n == ``propext || n == ``Classical.choice || n == ``Quot.sound) do
       throwError "Unexpected axiom in {name}: {axioms}"
+
+#eval IO.eprintln "AUDIT COMPLETE FaltingsRRVerticalNativeGeneratorPairing"
