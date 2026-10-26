@@ -98,8 +98,8 @@ private theorem originalAdapted1_left
     (h : Basis (Fin a) ℂ (H1 d)) (k : Basis (Fin b) ℂ (B d)) (i : Fin a) :
     originalInsertionAdaptedBasis1 d h k (Fin.castAdd b i) = (h i : W) := by
   simp only [originalInsertionAdaptedBasis1, Basis.map_apply, orderedSumBasis_castAdd]
-  change (h i : W) + 0 = (h i : W)
-  exact add_zero _
+  change 0 + (h i : W) = (h i : W)
+  exact zero_add _
 private theorem originalAdapted1_right
     {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     [FiniteDimensional ℂ V] [NormedAddCommGroup W] [InnerProductSpace ℂ W]
@@ -107,8 +107,8 @@ private theorem originalAdapted1_right
     (h : Basis (Fin a) ℂ (H1 d)) (k : Basis (Fin b) ℂ (B d)) (i : Fin b) :
     originalInsertionAdaptedBasis1 d h k (Fin.natAdd a i) = (k i : W) := by
   simp only [originalInsertionAdaptedBasis1, Basis.map_apply, orderedSumBasis_natAdd]
-  change 0 + (k i : W) = (k i : W)
-  exact zero_add _
+  change (k i : W) + 0 = (k i : W)
+  exact add_zero _
 
 include hadj in
 /-- Exact degree-one cochain pairing, harmonic and boundary order retained. -/
@@ -163,8 +163,9 @@ theorem originalSerreImagePair_chain :
     (pB.sum_repr (dA dP (pA j)))
   simp only [Submodule.coe_sum, Submodule.coe_smul, map_sum, map_smul,
     LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul] at hD hP
-  change (∑ k, dB.repr (dA dD (dA0 i)) k * e1 (dB k) (pA j)) =
-    -(∑ k, e0 (dA0 i) (pB k) * pB.repr (dA dP (pA j)) k)
+  rw [Matrix.neg_apply, Matrix.mul_apply, Matrix.mul_apply]
+  simp only [Matrix.transpose_apply, LinearMap.toMatrix_apply, originalSerreImagePair0,
+    originalSerreImagePair1, LinearEquiv.coe_coe]
   rw [hD]
   have hP' : (∑ k, e0 (dA0 i) (pB k) * pB.repr (dA dP (pA j)) k) =
       e0 (dA0 i) (dP (pA j)) := by
