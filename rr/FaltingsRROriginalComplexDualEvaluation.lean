@@ -125,10 +125,12 @@ theorem originalComplexDualTerm_basis
   · subst h
     have hr : p.basis.repr (p.basis i) i = 1 := by
       rw [Module.Basis.repr_self, Finsupp.single_apply, if_pos rfl]
+    rw [Module.Basis.baseChange_repr_tmul]
     erw [hr]
     simp
   · have hr : p.basis.repr (p.basis j) i = 0 := by
       rw [Module.Basis.repr_self, Finsupp.single_apply, if_neg (Ne.symm h)]
+    rw [Module.Basis.baseChange_repr_tmul]
     erw [hr]
     simp [h]
 

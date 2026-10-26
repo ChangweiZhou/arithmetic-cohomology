@@ -171,10 +171,10 @@ theorem originalRRNormalizedScalarSource_generatorWedge
         refine congrArg (fun v => _ ⊗ₜ[R] exteriorPower.ιMulti R C.dimension v) ?_
         funext d
         have hv : (fun u : Fin (C.codimension+1) =>
-            (1:R) ⊗ₜ[T] (Fin.snoc
+            (1:R) ⊗ₜ[T] (Fin.snoc (α := fun _ => nestedAmbientModule C σ i f g)
               (fun j => nestedCotangentInjection C σ i f g
                 (nestedEquationBasis C σ i f g k a h j)) x u)) =
-          Fin.snoc
+          Fin.snoc (α := fun _ => R ⊗[T] nestedAmbientModule C σ i f g)
             (fun j => (nestedCotangentInjection C σ i f g).baseChange R
               ((nestedEquationBasis C σ i f g k a h).baseChange R j))
             ((1:R) ⊗ₜ[T] x) := by

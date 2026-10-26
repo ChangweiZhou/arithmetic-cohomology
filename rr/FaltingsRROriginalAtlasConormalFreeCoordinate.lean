@@ -58,8 +58,8 @@ theorem originalArithmeticConormalChartBasis_projection
     change tilde.toOpen (ModuleCat.of Q Q) ⊤ (if v = j then (1 : Q) else 0) = _
     rw [tilde_toOpen_self_top]
     split_ifs
-    · exact map_one _
-    · exact map_zero _
+    · exact map_one (Scheme.ΓSpecIso Q).inv.hom
+    · exact map_zero (Scheme.ΓSpecIso Q).inv.hom
   have hc : ((e).hom ≫ freeSheafProjection (V).toScheme.ringCatSheaf C.codimension j).app
       (q ⁻¹ᵁ ⊤)
       (((Scheme.Modules.pullbackPushforwardAdjunction q).unit.app
@@ -75,7 +75,7 @@ theorem originalArithmeticConormalChartBasis_projection
     ((e).hom ≫ freeSheafProjection (V).toScheme.ringCatSheaf C.codimension j)
       ⊤ _ (tilde.toOpen M ⊤ (b v)) _ hc).trans ?_
   split_ifs
-  · exact map_one _
-  · exact map_zero _
+  · exact map_one (Scheme.Hom.appLE q ⊤ ⊤ (by simp)).hom
+  · exact map_zero (Scheme.Hom.appLE q ⊤ ⊤ (by simp)).hom
 
 end ArithCoh.Faltings.RiemannRochConstruction
