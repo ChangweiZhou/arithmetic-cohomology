@@ -124,6 +124,7 @@ local instance : Algebra ℂ (ComplexFibreOpenSectionRing C σ U) :=
   affineSectionAlgebra (complexFibreMap C σ) U
 local instance : Algebra ℂ (ComplexFibreOpenSectionRing C σ W) :=
   affineSectionAlgebra (complexFibreMap C σ) W
+include hzeroU hzeroW
 
 /-- Both principal inverses include into the SAME original Green-chart
 inverse. The actual section restriction therefore has the same analytic germ. -/

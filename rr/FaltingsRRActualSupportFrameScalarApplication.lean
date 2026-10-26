@@ -27,26 +27,36 @@ namespace ArithCoh.Faltings.RiemannRochConstruction
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
   (N : C.X.Modules) (hN : LocallyRankOne N) (σ : K →+* ℂ)
-local instance : Algebra K ℂ := σ.toAlgebra
-local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-local instance : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-
 /-- The retained arithmetic supported-H0 frame, without changing it to canBasis. -/
 def originalSupportedRetainedPointScalarExtension :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
     (HR (baseHom C.f) (restrictQuot E.ι N) 0)).trans
       (arithmeticOriginalQuotientH0 C σ E N hN)
 
 def originalSupportedRetainedPointBasis :=
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+ 
   ((originalSupportedQDetData C E N hN).basis.baseChange ℂ).map
     (originalSupportedRetainedPointScalarExtension C E N hN σ)
 
 /-- Exact cancellation of the existing closed-immersion equivalence inside
 its scalar extension. This determines the frame scalar's orientation. -/
 private theorem originalSupportedRetainedPointScalarExtension_comp :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (LinearEquiv.baseChange K ℂ _ _ ((frameQuot% originalSupportedGenericEquiv) C E N)).trans
       (originalSupportedCanonicalPointScalarExtension C E N hN σ) =
         originalSupportedRetainedPointScalarExtension C E N hN σ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply LinearEquiv.toLinearMap_injective
   apply TensorProduct.AlgebraTensorModule.ext
   intro z x
@@ -66,9 +76,15 @@ private theorem originalSupportedRetainedPointScalarExtension_comp :
 /-- The retained numerator exterior vector is σ(c_N) times its SAME canonical
 complex vector. The finite-length reindexing contributes no permutation. -/
 theorem originalSupportedRetainedPointVector_canonical :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     topDetVector (originalSupportedRetainedPointBasis C E N hN σ) =
       σ (originalSupportedBasisChangeScalar C E N hN) •
         topDetVector (originalSupportedCanonicalPointBasis C E N hN σ) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let r := (frameQuot% originalSupported_rank) C E N hN
   let b := (originalSupportedQDetData C E N hN).basis.reindex (finCongr r)
   let e := (frameQuot% originalSupportedGenericEquiv) C E N
@@ -95,10 +111,16 @@ theorem originalSupportedRetainedPointVector_canonical :
 /-- The unit uses its own original restriction-H0 equivalence, not the
 numerator's canonical pullback-unit frame or a scalar set equal to one. -/
 private theorem originalSupportedUnitPointScalarExtension_comp :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     (LinearEquiv.baseChange K ℂ _ _ ((frameUnit% originalSupportedUnitGenericEquiv) C E)).trans
       (originalSupportedUnitPointScalarExtension C E σ) =
         originalSupportedRetainedPointScalarExtension C E (SheafOfModules.unit C.X.ringCatSheaf)
           ((frameUnit% originalSupportedUnitLine) C) σ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply LinearEquiv.toLinearMap_injective
   apply TensorProduct.AlgebraTensorModule.ext
   intro z x
@@ -117,10 +139,16 @@ private theorem originalSupportedUnitPointScalarExtension_comp :
   | add x y hx hy => simpa only [map_add, TensorProduct.tmul_add] using congrArg₂ (· + ·) hx hy
 
 theorem originalSupportedRetainedUnitPointVector_canonical :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     topDetVector (originalSupportedRetainedPointBasis C E (SheafOfModules.unit C.X.ringCatSheaf)
       ((frameUnit% originalSupportedUnitLine) C) σ) =
       σ (originalSupportedUnitBasisChangeScalar C E) •
         topDetVector (originalSupportedUnitPointBasis C E σ) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let r := (frameUnit% originalSupportedUnit_rank) C E
   let b := (originalSupportedUnitQDetData C E).basis.reindex (finCongr r)
   let e := (frameUnit% originalSupportedUnitGenericEquiv) C E

@@ -155,7 +155,7 @@ private theorem actualRRRestrictionSupportLocalSection_evaluation
       Scheme.Modules.Hom.id_app, AddCommGrpCat.id_apply]
   rw [hinv, ← hunit]
   rw [← AddCommGrpCat.comp_apply, ← Scheme.Modules.Hom.comp_app,
-    NatIso.hom_inv_id_app, Scheme.Modules.Hom.id_app, AddCommGrpCat.id_apply]
+    Iso.hom_inv_id_app, Scheme.Modules.Hom.id_app, AddCommGrpCat.id_apply]
 
 private theorem actualRRRestrictionSupportOpen_cover :
     (⊤ : (Dσ).Opens) ≤ ⨆ j : J, actualRRRestrictionSupportOpen C E σ j := by
@@ -166,7 +166,8 @@ private theorem actualRRRestrictionSupportOpen_cover :
   apply TopologicalSpace.Opens.mem_iSup.mpr
   refine ⟨j, u, trivial, ?_⟩
   change (eσ).hom (Sigma.ι (fun _ : J => Spec (CommRingCat.of ℂ)) j u) = z
-  rw [← AlgebraicGeometry.sigmaMk_mk, hu, hy]
+  rw [← AlgebraicGeometry.sigmaMk_mk, hu]
+  exact hy
 
 private theorem actualRRRestrictionSupportOpen_inf (j k : J) (hjk : j ≠ k) :
     actualRRRestrictionSupportOpen C E σ j ⊓ actualRRRestrictionSupportOpen C E σ k = ⊥ := by
@@ -195,7 +196,7 @@ private theorem actualRRRestrictionSupportSections_glue
       have hbot : U j ⊓ U k = ⊥ := actualRRRestrictionSupportOpen_inf C E σ j k hjk
       rw [hbot] at hz
       exact hz.elim
-  exact (modAb Fσ).existsUnique_gluing' U ⊤ (fun _ => homOfLE le_top)
+  exact TopCat.Sheaf.existsUnique_gluing' (modAb Fσ) U ⊤ (fun _ => homOfLE le_top)
     (actualRRRestrictionSupportOpen_cover C E σ) sf hcompat
 
 /-- Total ORIGINAL evaluation on H0, not a replacement evaluation. -/
