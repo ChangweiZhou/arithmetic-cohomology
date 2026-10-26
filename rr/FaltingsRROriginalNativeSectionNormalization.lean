@@ -40,7 +40,8 @@ theorem originalUnitMap_section {X : Scheme.{0}} (L : X.Modules)
     change (X.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op).hom 1 = 1
     exact map_one _
   rw [hn, h1]
-  have hs := (Scheme.Modules.Hom.app a W).hom.map_smul r (1 : Γ(X, W))
+  have hs := Scheme.Modules.Hom.app_smul a r
+    (show Γ(SheafOfModules.unit X.ringCatSheaf, W) from (1 : Γ(X, W)))
   have hr : (r • (1 : Γ(X, W)) : Γ(SheafOfModules.unit X.ringCatSheaf, W)) = r :=
     mul_one r
   rw [hr] at hs
@@ -83,15 +84,18 @@ private theorem originalNativeSectionKernelIso_coordinates
   let eL := lineFrameIso U.U A U.covers
   let eU := lineFrameIso U.U (fun i => unitFrame (U.U i)) U.covers
   let J := twistDownIdealTensorIso j L hL
-  have hJ := congrArg (fun f => f.app W
-      (sheafTensorSection I L W (t ⊗ₜ[Γ(X, W)] z))) J.hom_inv_id
-  change J.inv.app W (J.hom.app W _) = _ at hJ
+  have hJ : J.inv.app W (J.hom.app W (sheafTensorSection I L W (t ⊗ₜ[Γ(X, W)] z))) =
+      sheafTensorSection I L W (t ⊗ₜ[Γ(X, W)] z) := by
+    change ((J.hom ≫ J.inv).app W) _ = _
+    rw [J.hom_inv_id]
+    rfl
   change eU.hom.app W
       ((chartTensorIso (g'' := gU) (g := cocycleInv gA) (g' := gA) _ U.covers).hom.app W
         ((sheafTensorMap eI.inv eL.inv).app W (J.inv.app W (J.hom.app W _)))) = _
   rw [hJ, sheafTensorSection_map, chartTensorIso_section]
   change (unitFrame (U.U i)).e W hW (eU.hom.app W _) = _
-  rw [originalFrame_hom_coordinates]
+  refine (originalFrame_hom_coordinates U.U (fun i => unitFrame (U.U i)) U.covers
+    i W hW _).trans ?_
   simp only [chartSections_apply, chartSecMul_apply, map_mul]
   change chartSections (cocycleInv gA) i hW (eI.inv.app W t) *
     chartSections gA i hW (eL.inv.app W z) = _
@@ -124,8 +128,8 @@ theorem originalNativeSectionKernelIso_insertion :
     rw [LinearEquiv.apply_symm_apply, one_mul] at hi
     change ((J.hom ≫ (insertionSequence j L).f).app W)
       (sheafTensorSection I L W (t ⊗ₜ[Γ(X, W)] z)) = _
-    rw [twistDownIdealTensorIso_section_mul j L hL, hi,
-      originalUnitMap_section L a W r]
+    refine (twistDownIdealTensorIso_section_mul j L hL W t z).trans ?_
+    rw [hi, originalUnitMap_section L a W r]
     apply ((A i).e W hW).injective
     simp only [map_smul, z, LinearEquiv.apply_symm_apply, smul_eq_mul, mul_comm]
   apply Scheme.Modules.hom_ext
@@ -134,7 +138,10 @@ theorem originalNativeSectionKernelIso_insertion :
   refine TopCat.Sheaf.eq_of_locally_eq' ⟨L.presheaf, L.isSheaf⟩
     (fun i => W ⊓ U.U i) W (fun _ => homOfLE inf_le_left)
     (chartMap_cover U.U U.covers W) _ _ (fun i => ?_)
-  rw [moduleHom_res, moduleHom_res]
+  have h1 := moduleHom_res ((originalNativeSectionKernelIso L hL U A a ha).inv ≫
+    (insertionSequence j L).f) (inf_le_left : W ⊓ U.U i ≤ W) r
+  have h2 := moduleHom_res a (inf_le_left : W ⊓ U.U i ≤ W) r
+  refine h1.trans (Eq.trans ?_ h2.symm)
   exact hlocal i (W ⊓ U.U i) inf_le_right _
 end Native
 end ArithCoh.Faltings.RiemannRochConstruction
