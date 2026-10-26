@@ -4,6 +4,7 @@ public import RequestProject.TwistGeneration.AffineDenominators
 public import RequestProject.PNCohomology.AffineAcyclic
 public import RequestProject.SheafCohomology.P1SheafCohomology
 public import RequestProject.ProjectiveFiniteness.AffineQuasicoherentLocalization
+public import RequestProject.ProjectiveFiniteness.AffineQuasicoherentAcyclicCore
 
 
 /-! Genuine quasicoherent module sheaves localize on every affine open and
@@ -22,10 +23,5 @@ namespace ArithCoh.ProjectiveFiniteness
 
 variable {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
 
-/-- Actual sheaf cohomology of a quasicoherent module vanishes on any affine
-open in every positive degree, without finite-generation assumptions. -/
-theorem affine_Hq_subsingleton_of_isQuasicoherent {U : X.Opens} (hU : IsAffineOpen U)
-    (q : ℕ) (hq : 0 < q) : Subsingleton ((modAb F).H' q U) :=
-  affine_Hq_subsingleton_of_localizesOn hU (localizesOn_of_isQuasicoherent F hU) q hq
 
 end ArithCoh.ProjectiveFiniteness
