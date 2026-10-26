@@ -1,5 +1,9 @@
-import RequestProject.RelativeCanonical.ModuleRankFramesCore
-import RequestProject.RelativeCanonical.PullbackUnit
+module
+
+public import RequestProject.RelativeCanonical.ModuleRankFramesCore
+public import RequestProject.RelativeCanonical.PullbackUnit
+
+@[expose] public section
 
 /-!
 # Projection normalization for the original finite-free frames

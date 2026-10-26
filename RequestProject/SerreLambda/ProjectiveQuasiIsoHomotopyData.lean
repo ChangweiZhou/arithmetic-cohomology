@@ -1,4 +1,8 @@
-import RequestProject.Curves.PerfectModel
+module
+
+public import RequestProject.Curves.PerfectModel
+
+@[expose] public section
 
 set_option maxHeartbeats 8000000
 set_option synthInstance.maxHeartbeats 400000
