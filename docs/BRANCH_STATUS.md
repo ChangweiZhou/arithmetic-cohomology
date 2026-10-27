@@ -5,6 +5,19 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27: (A) `𝒪(n·O)` for all `n`, zero section Cartier, restriction sequences, norm pairing, VAR2 isomorphism (checked)
+
+**Checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_A_var2.txt`.
+Details: `docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md` §15.
+
+- `IO_cartier`, `mem_IO_pow_iff`, `IO_pow_smul_MtwY`: `O` is an effective Cartier divisor, and
+  `𝒪(n·O)` is invertible.
+- `Mtw_eq_Fil`, `range_dN_eq_top`, `h0Basis`: the cohomology of `𝒪(n·O)` for every `n`.
+- `restrictIso_gen`, `deltaEquiv_eq`, `mulIso_tprod`, `lamNormal`: the determinant isomorphisms of
+  the restriction sequences.
+- `normIso_smul`, `fibreIso_tmul`, `adjO_ηY`, `t₀_dual`: the norm pairing along `n·O`, and adjunction.
+- `var2Iso`, `var2Iso_gen`: VAR2 as an isomorphism `λ(L)^{⊗2} ≃ λ(𝒪)^{⊗2} ⊗ ⟨L, L⊗ω⁻¹⟩`.
+
 ## October 27: I3 and I4. VAR2 weight check (checked, scoped); Deligne symbols and localized `c₂` blocked
 
 **Checked (scoped).** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_I3weight.txt`.

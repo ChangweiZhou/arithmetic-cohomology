@@ -5,6 +5,7 @@ import RequestProject.Mumford.UniversalWeierstrass.Twist
 import RequestProject.Mumford.UniversalWeierstrass.Omega
 import RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals
 import RequestProject.Mumford.UniversalWeierstrass.Var2Weight
+import RequestProject.Mumford.UniversalWeierstrass.Adjunction
 
 /-! Axiom audit for the universal-Weierstrass MUM closing theorem
 (`docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md`). The receipt with the actual output is
@@ -89,3 +90,40 @@ open ArithCoh.UniversalWeierstrass
 #print axioms ovScale_twSec
 #print axioms twWeight_sum
 #print axioms var2_weight_balance
+
+-- (A) twists, restriction sequences, the zero section, the norm pairing, VAR2, adjunction
+#print axioms Mtw_eq_Fil
+#print axioms range_resY_eq
+#print axioms resY_mem_Fil_of_mem_IO_pow
+#print axioms range_dN_eq_top
+#print axioms h0Basis
+#print axioms finrank_H0N
+#print axioms qEquiv
+#print axioms restrictIso_gen
+#print axioms deltaEquiv_eq
+#print axioms restrictIsoZero_lamGen
+#print axioms mulIso_tprod
+#print axioms lamNormal
+#print axioms IO_eq_span
+#print axioms span_v_xp_zY
+#print axioms IO_cartier
+#print axioms zY_mem_IO_pow_three
+#print axioms mem_IO_pow_iff
+#print axioms IO_pow_smul_MtwY
+#print axioms norm_nODiv
+#print axioms restrict_generator
+#print axioms pairingN_generator
+#print axioms fibreO_generator
+#print axioms normIso_smul
+#print axioms fibreIso_tmul
+#print axioms pairingNormal_gen
+#print axioms lamNormal_gen
+#print axioms var2Iso
+#print axioms var2Iso_gen
+#print axioms derivO_cotangentComplex
+#print axioms adjO_gen
+#print axioms adjO_ηY
+#print axioms opair_mk
+#print axioms t₀_dual
+#print axioms ArithCoh.Infrastructure.subBasis
+#print axioms ArithCoh.Infrastructure.detCoker_gen
