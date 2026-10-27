@@ -1,0 +1,22 @@
+Complete-DVR infinite formal chain: effectivity, Picard classes, and the quadratic theta divisor
+
+Give a rigorous constructive proof of the following remaining formal-geometric identification. The base is a COMPLETE DVR R, uniformizer pi, fraction field K, residue FIELD k, and q=u*pi^m with u a unit and m>=1. Do not replace q by a uniformizer. Work with the pi-adic FORMAL scheme C obtained by gluing, for every i in Z,
+  U_i=Spf(R<x_i,y_i>/(x_i*y_i-q)),
+where brackets denote restricted power series. Glue formal D(x_i) to formal D(y_(i+1)) by y_(i+1)=x_i^(-1); then x_(i+1)=q*x_i and y_i=q*y_(i+1). Nonadjacent intersections and triple intersections are empty in the formal/special-fibre topology. Do not substitute ordinary generic-fibre Spec gluing.
+
+The irreducible special-fibre component C_i consists of the y_i-axis in U_i and the x_(i-1)-axis in U_(i-1), joined by y_i=1/x_(i-1); thus C_i=P1_k. Let T be the invertible sheaf with chart frames e_(i+1)=x_i*e_i. Use this exact orientation.
+
+Earlier work supplies the algebraic node normal-form/flatness and finite-thickening comparison, and the special-fibre normalization/Cech calculation. You may use these, identifying precisely the hypotheses when passing to adic completion. Do NOT spend the task reproving elementary path/cycle, scalar, or Laurent splitting kernels. The remaining issue is a complete proof for this non-quasi-compact formal scheme, including effectivity and compatible choices, not an assertion that inverse limits commute with Pic.
+
+1. Establish Gamma(C,O)=R and global units R^*. Establish Pic(C) isomorphic to the PRODUCT Z^Z by component degrees. At every finite thickening C_r=(C,O/pi^r), justify the additive and multiplicative sheaf exact sequences, the relevant H1/H2 vanishing, and lifting of classes. Then prove both existence and uniqueness on the formal limit: construct compatible local frames and transition units and prove their inverse limits glue to an invertible sheaf. Address non-quasi-compactness explicitly. In particular, do not invoke proper Grothendieck existence or silently ignore a lim^1 obstruction in trivializations. Explain exactly where surjectivity of (R/pi^(r+1))^* -> (R/pi^r)^* is used.
+
+2. Verify deg(T|C_i)=+1, not -1. Define the vertical divisor D with multiplicity m*i^2 along C_i. Its actual regular local equation is
+  f_i=q^(i^2)*y_i^(2i+1)                   if i>=0,
+  f_i=q^((i+1)^2)*x_i^(-2i-1)            if i<0.
+Prove Cartierness for the completed node charts, f_i=x_i^2*f_(i+1) on overlaps, and the marked identification O(D)=T^2, including its canonical divisor section. Deduce the identification with the class-defined constant-degree-two line from the Pic theorem. Keep the factor two.
+
+3. Fix the smooth R-section P0 in U_0 with x_0=1,y_0=q and the fibre basis e_0(P0). Prove that equal-degree invertible sheaves with specified fibre bases at P0 have a UNIQUE basis-preserving isomorphism, using the actual Gamma result. This is a fibre FRAME normalization: f_0(P0)=q is not a unit, so do not divide by the value of the divisor section or declare it one.
+
+4. Explain the exact marking obstruction for a given class-defined line L of constant degree one equipped with a fixed isomorphism L^N -> L_base pulled back under a toric power map. The explicit maps are q_M=q_N^(N/M), x_M,i=x_N,i^(N/M), y_M,i=y_N,i^(N/M), and the chart-frame map e_M,i -> e_N,i^(N/M). Their local compatibility and abstract sheaf gluing are already established elsewhere; do not reprove those helpers. Compare an independently FIXED power marking with this framed marking and identify its discrepancy as an actual global unit and its change under rescaling. Do not assume that a required Nth root lies in R. State precisely which original fixed-frame/root-field evidence is still needed.
+
+Deliver a proof with the finite-level and inverse-limit steps separated, and an explicit normalized line/divisor comparison. If a claim is false for this exact formal chain, exhibit the obstruction rather than adding an unstated hypothesis. Identification of P0 with a particular analytic common-zero mark is NOT supplied and must not be assumed. This task does not prove a tempered-cover identification or an arithmetic conclusion.

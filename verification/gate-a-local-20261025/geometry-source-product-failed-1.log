@@ -1,0 +1,25 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaSourceProduct.lean:33:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaSourceProduct.lean:47:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(u ^ (2 * N))
+in the target expression
+  -↑u ^ (2 * N) * T.theta (-u ^ (2 * N)) = -↑u ^ N * (↑(u ^ N) * T.theta (-u ^ (2 * N)))
+
+K : Type u_1
+inst✝² : NormedField K
+inst✝¹ : CompleteSpace K
+inst✝ : IsUltrametricDist K
+T : TateParameter K
+N : ℕ
+u : Kˣ
+hp : (u ^ N) ^ 2 = u ^ (2 * N)
+hv : ↑(u ^ (2 * N)) = ↑u ^ N * ↑u ^ N
+⊢ -↑u ^ (2 * N) * T.theta (-u ^ (2 * N)) = -↑u ^ N * (↑(u ^ N) * T.theta (-u ^ (2 * N)))
+'Iut.SourceFaithful.GateAFiniteThetaSourceProduct.actual_power_cusp_product' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaSourceProduct.analytic_cusp_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

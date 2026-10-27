@@ -1,0 +1,37 @@
+{
+  "archive_safety": "all member names and symlinks checked; only two whitelisted regular Lean files read",
+  "remote_source_sha256": "4186a39cd6f38aec7e6ba6f01ddf325bf3aa9083d813f3c45fc1828db4f9c067",
+  "forbidden_construct_scan": "clear",
+  "local_verification": {
+    "state": "pass",
+    "session_exit_code": 0,
+    "source": "Iut/SourceFaithful/Algebra/NodeActionKernel.lean",
+    "audit_count": 59,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "local-4.32.log"
+  },
+  "original_annulus_bridge": {
+    "state": "pass",
+    "module": "GateACanonicalActionKernelBridge",
+    "source_sha256": "b094e2cd6b6e48e4716497f3d519f33e10b80718dc63224c0da6b757d07ad1bf",
+    "scope": "K1 polynomial action restricts to original annulus; actual completed-node composition derived using original restricted-series uniqueness",
+    "global_chain_action": "not yet checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "E_hJoint": "open",
+  "global_chain_action": {
+    "state": "repair_saved_awaiting_next_grant",
+    "failure": "generic-chain-attempt1-failed.log",
+    "session_id": 80511,
+    "exit_code": 1,
+    "scope": "Generic dependent scalar rewrite and missing Spf namespace; original Group not reached. No module exports accepted; proof transport repair saved by actions."
+  }
+}

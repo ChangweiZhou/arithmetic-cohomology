@@ -1,0 +1,371 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:79:6: error: Type mismatch: After simplification, term
+  hx0
+ has type
+  φ x0 =
+    ψE ((algebraMap W.toAffine.CoordinateRing W.toAffine.FunctionField) ((Affine.CoordinateRing.mk W.toAffine) (C X)))
+but is expected to have type
+  φ ((GateAKernels.TateFraction.liftPoint W x0 y0 hR) ((Affine.CoordinateRing.mk W.toAffine) (C X))) =
+    ψE ((algebraMap W.toAffine.CoordinateRing W.toAffine.FunctionField) ((Affine.CoordinateRing.mk W.toAffine) (C X)))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:81:6: error: Type mismatch: After simplification, term
+  hy0
+ has type
+  φ y0 = ψE ((algebraMap W.toAffine.CoordinateRing W.toAffine.FunctionField) ((Affine.CoordinateRing.mk W.toAffine) X))
+but is expected to have type
+  φ ((GateAKernels.TateFraction.liftPoint W x0 y0 hR) ((Affine.CoordinateRing.mk W.toAffine) X)) =
+    ψE ((algebraMap W.toAffine.CoordinateRing W.toAffine.FunctionField) ((Affine.CoordinateRing.mk W.toAffine) X))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:52:30: warning: This simp argument is unused:
+  AlgHom.coe_toRingHom
+
+Hint: Omit it from the simp argument list.
+  simp only [̵ψ̵T̵,̵x̵,̵x̵F̵,̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵c̵o̵e̵_̵l̵i̵f̵t̵A̵l̵g̵H̵o̵m̵,̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵l̵i̵f̵t̵_̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵A̵l̵g̵H̵o̵m̵.̵t̵o̵R̵i̵n̵g̵H̵o̵m̵_̵e̵q̵_̵c̵o̵e̵,̵A̵l̵g̵H̵o̵m̵.̵c̵o̵e̵_̵t̵o̵R̵i̵n̵g̵H̵o̵m̵,̵R̵i̵n̵g̵H̵o̵m̵.̵c̵o̵e̵_̵c̵o̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵A̵l̵g̵H̵o̵m̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵I̵s̵S̵c̵a̵l̵a̵r̵T̵o̵w̵e̵r̵.̵t̵o̵A̵l̵g̵H̵o̵m̵_̵a̵p̵p̵l̵y̵,̵h̵x̵g̵T̵]̵[̲ψ̲T̲,̲ ̲x̲,̲ ̲x̲F̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲c̲o̲e̲_̲l̲i̲f̲t̲A̲l̲g̲H̲o̲m̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲l̲i̲f̲t̲_̲a̲l̲g̲e̲b̲r̲a̲M̲a̲p̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲A̲l̲g̲H̲o̲m̲.̲t̲o̲R̲i̲n̲g̲H̲o̲m̲_̲e̲q̲_̲c̲o̲e̲,̲ ̲R̲i̲n̲g̲H̲o̲m̲.̲c̲o̲e̲_̲c̲o̲e̲,̲ ̲A̲l̲g̲H̲o̲m̲.̲c̲o̲m̲p̲_̲a̲p̲p̲l̲y̲,̲ ̲I̲s̲S̲c̲a̲l̲a̲r̲T̲o̲w̲e̲r̲.̲t̲o̲A̲l̲g̲H̲o̲m̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲h̲x̲g̲T̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:53:24: warning: This simp argument is unused:
+  IsScalarTower.toAlgHom_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵ψ̵T̵,̵x̵,̵x̵F̵,̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵c̵o̵e̵_̵l̵i̵f̵t̵A̵l̵g̵H̵o̵m̵,̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵l̵i̵f̵t̵_̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵A̵l̵g̵H̵o̵m̵.̵t̵o̵R̵i̵n̵g̵H̵o̵m̵_̵e̵q̵_̵c̵o̵e̵,̵A̵l̵g̵H̵o̵m̵.̵c̵o̵e̵_̵t̵o̵R̵i̵n̵g̵H̵o̵m̵,̵R̵i̵n̵g̵H̵o̵m̵.̵c̵o̵e̵_̵c̵o̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵A̵l̵g̵H̵o̵m̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵I̵s̵S̵c̵a̵l̵a̵r̵T̵o̵w̵e̵r̵.̵t̵o̵A̵l̵g̵H̵o̵m̵_̵a̵p̵p̵l̵y̵,̵h̵x̵g̵T̵]̵[̲ψ̲T̲,̲ ̲x̲,̲ ̲x̲F̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲c̲o̲e̲_̲l̲i̲f̲t̲A̲l̲g̲H̲o̲m̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲l̲i̲f̲t̲_̲a̲l̲g̲e̲b̲r̲a̲M̲a̲p̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲A̲l̲g̲H̲o̲m̲.̲t̲o̲R̲i̲n̲g̲H̲o̲m̲_̲e̲q̲_̲c̲o̲e̲,̲ ̲A̲l̲g̲H̲o̲m̲.̲c̲o̲e̲_̲t̲o̲R̲i̲n̲g̲H̲o̲m̲,̲ ̲R̲i̲n̲g̲H̲o̲m̲.̲c̲o̲e̲_̲c̲o̲e̲,̲ ̲A̲l̲g̲H̲o̲m̲.̲c̲o̲m̲p̲_̲a̲p̲p̲l̲y̲,̲ ̲h̲x̲g̲T̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:56:30: warning: This simp argument is unused:
+  AlgHom.coe_toRingHom
+
+Hint: Omit it from the simp argument list.
+  simp only [̵ψ̵T̵,̵y̵,̵y̵F̵,̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵c̵o̵e̵_̵l̵i̵f̵t̵A̵l̵g̵H̵o̵m̵,̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵l̵i̵f̵t̵_̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵A̵l̵g̵H̵o̵m̵.̵t̵o̵R̵i̵n̵g̵H̵o̵m̵_̵e̵q̵_̵c̵o̵e̵,̵A̵l̵g̵H̵o̵m̵.̵c̵o̵e̵_̵t̵o̵R̵i̵n̵g̵H̵o̵m̵,̵R̵i̵n̵g̵H̵o̵m̵.̵c̵o̵e̵_̵c̵o̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵A̵l̵g̵H̵o̵m̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵I̵s̵S̵c̵a̵l̵a̵r̵T̵o̵w̵e̵r̵.̵t̵o̵A̵l̵g̵H̵o̵m̵_̵a̵p̵p̵l̵y̵,̵h̵y̵g̵T̵]̵[̲ψ̲T̲,̲ ̲y̲,̲ ̲y̲F̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲c̲o̲e̲_̲l̲i̲f̲t̲A̲l̲g̲H̲o̲m̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲l̲i̲f̲t̲_̲a̲l̲g̲e̲b̲r̲a̲M̲a̲p̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲A̲l̲g̲H̲o̲m̲.̲t̲o̲R̲i̲n̲g̲H̲o̲m̲_̲e̲q̲_̲c̲o̲e̲,̲ ̲R̲i̲n̲g̲H̲o̲m̲.̲c̲o̲e̲_̲c̲o̲e̲,̲ ̲A̲l̲g̲H̲o̲m̲.̲c̲o̲m̲p̲_̲a̲p̲p̲l̲y̲,̲ ̲I̲s̲S̲c̲a̲l̲a̲r̲T̲o̲w̲e̲r̲.̲t̲o̲A̲l̲g̲H̲o̲m̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲h̲y̲g̲T̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:57:24: warning: This simp argument is unused:
+  IsScalarTower.toAlgHom_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵ψ̵T̵,̵y̵,̵y̵F̵,̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵c̵o̵e̵_̵l̵i̵f̵t̵A̵l̵g̵H̵o̵m̵,̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵l̵i̵f̵t̵_̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵A̵l̵g̵H̵o̵m̵.̵t̵o̵R̵i̵n̵g̵H̵o̵m̵_̵e̵q̵_̵c̵o̵e̵,̵A̵l̵g̵H̵o̵m̵.̵c̵o̵e̵_̵t̵o̵R̵i̵n̵g̵H̵o̵m̵,̵R̵i̵n̵g̵H̵o̵m̵.̵c̵o̵e̵_̵c̵o̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵A̵l̵g̵H̵o̵m̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵I̵s̵S̵c̵a̵l̵a̵r̵T̵o̵w̵e̵r̵.̵t̵o̵A̵l̵g̵H̵o̵m̵_̵a̵p̵p̵l̵y̵,̵h̵y̵g̵T̵]̵[̲ψ̲T̲,̲ ̲y̲,̲ ̲y̲F̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲c̲o̲e̲_̲l̲i̲f̲t̲A̲l̲g̲H̲o̲m̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲l̲i̲f̲t̲_̲a̲l̲g̲e̲b̲r̲a̲M̲a̲p̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲A̲l̲g̲H̲o̲m̲.̲t̲o̲R̲i̲n̲g̲H̲o̲m̲_̲e̲q̲_̲c̲o̲e̲,̲ ̲A̲l̲g̲H̲o̲m̲.̲c̲o̲e̲_̲t̲o̲R̲i̲n̲g̲H̲o̲m̲,̲ ̲R̲i̲n̲g̲H̲o̲m̲.̲c̲o̲e̲_̲c̲o̲e̲,̲ ̲A̲l̲g̲H̲o̲m̲.̲c̲o̲m̲p̲_̲a̲p̲p̲l̲y̲,̲ ̲h̲y̲g̲T̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:110:50: warning: `AlgEquiv.toAlgHom_eq_coe` has been deprecated: Now a syntactic equality
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:110:50: warning: This simp argument is unused:
+  AlgEquiv.toAlgHom_eq_coe
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵o̵o̵r̵d̵i̵n̵a̵t̵e̵F̵i̵e̵l̵d̵M̵a̵p̵,̵A̵l̵g̵H̵o̵m̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵A̵l̵g̵E̵q̵u̵i̵v̵.̵t̵o̵A̵l̵g̵H̵o̵m̵_̵e̵q̵_̵c̵o̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵A̵l̵g̵E̵q̵u̵i̵v̵.̵c̵o̵e̵_̵t̵o̵A̵l̵g̵H̵o̵m̵,̵A̵l̵g̵E̵q̵u̵i̵v̵.̵s̵y̵m̵m̵_̵a̵p̵p̵l̵y̵_̵a̵p̵p̵l̵y̵,̵x̵F̵,̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵c̵o̵e̵_̵l̵i̵f̵t̵A̵l̵g̵H̵o̵m̵,̵
+  ̵ ̵ ̵ ̵ ̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵l̵i̵f̵t̵_̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵,̵A̵l̵g̵H̵o̵m̵.̵t̵o̵R̵i̵n̵g̵H̵o̵m̵_̵e̵q̵_̵c̵o̵e̵,̵A̵l̵g̵H̵o̵m̵.̵c̵o̵e̵_̵t̵o̵R̵i̵n̵g̵H̵o̵m̵,̵
+  ̵ ̵ ̵ ̵ ̵R̵i̵n̵g̵H̵o̵m̵.̵c̵o̵e̵_̵c̵o̵e̵,̵I̵s̵S̵c̵a̵l̵a̵r̵T̵o̵w̵e̵r̵.̵t̵o̵A̵l̵g̵H̵o̵m̵_̵a̵p̵p̵l̵y̵,̵h̵x̵g̵]̵[̲c̲o̲o̲r̲d̲i̲n̲a̲t̲e̲F̲i̲e̲l̲d̲M̲a̲p̲,̲ ̲A̲l̲g̲H̲o̲m̲.̲c̲o̲m̲p̲_̲a̲p̲p̲l̲y̲,̲ ̲A̲l̲g̲E̲q̲u̲i̲v̲.̲c̲o̲e̲_̲t̲o̲A̲l̲g̲H̲o̲m̲,̲
+  ̲ ̲ ̲ ̲ ̲A̲l̲g̲E̲q̲u̲i̲v̲.̲s̲y̲m̲m̲_̲a̲p̲p̲l̲y̲_̲a̲p̲p̲l̲y̲,̲ ̲x̲F̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲c̲o̲e̲_̲l̲i̲f̲t̲A̲l̲g̲H̲o̲m̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲l̲i̲f̲t̲_̲a̲l̲g̲e̲b̲r̲a̲M̲a̲p̲,̲
+  ̲ ̲ ̲ ̲ ̲A̲l̲g̲H̲o̲m̲.̲t̲o̲R̲i̲n̲g̲H̲o̲m̲_̲e̲q̲_̲c̲o̲e̲,̲ ̲A̲l̲g̲H̲o̲m̲.̲c̲o̲e̲_̲t̲o̲R̲i̲n̲g̲H̲o̲m̲,̲ ̲R̲i̲n̲g̲H̲o̲m̲.̲c̲o̲e̲_̲c̲o̲e̲,̲ ̲I̲s̲S̲c̲a̲l̲a̲r̲T̲o̲w̲e̲r̲.̲t̲o̲A̲l̲g̲H̲o̲m̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲h̲x̲g̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:112:59: warning: This simp argument is unused:
+  AlgHom.coe_toRingHom
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵o̵o̵r̵d̵i̵n̵a̵t̵e̵F̵i̵e̵l̵d̵M̵a̵p̵,̵A̵l̵g̵H̵o̵m̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵A̵l̵g̵E̵q̵u̵i̵v̵.̵t̵o̵A̵l̵g̵H̵o̵m̵_̵e̵q̵_̵c̵o̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵A̵l̵g̵E̵q̵u̵i̵v̵.̵c̵o̵e̵_̵t̵o̵A̵l̵g̵H̵o̵m̵,̵A̵l̵g̵E̵q̵u̵i̵v̵.̵s̵y̵m̵m̵_̵a̵p̵p̵l̵y̵_̵a̵p̵p̵l̵y̵,̵x̵F̵,̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵c̵o̵e̵_̵l̵i̵f̵t̵A̵l̵g̵H̵o̵m̵,̵
+  ̵ ̵ ̵ ̵ ̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵l̵i̵f̵t̵_̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵,̵A̵l̵g̵H̵o̵m̵.̵t̵o̵R̵i̵n̵g̵H̵o̵m̵_̵e̵q̵_̵c̵o̵e̵,̵A̵l̵g̵H̵o̵m̵.̵c̵o̵e̵_̵t̵o̵R̵i̵n̵g̵H̵o̵m̵,̵
+  ̵ ̵ ̵ ̵ ̵R̵i̵n̵g̵H̵o̵m̵.̵c̵o̵e̵_̵c̵o̵e̵,̵I̵s̵S̵c̵a̵l̵a̵r̵T̵o̵w̵e̵r̵.̵t̵o̵A̵l̵g̵H̵o̵m̵_̵a̵p̵p̵l̵y̵,̵h̵x̵g̵]̵[̲c̲o̲o̲r̲d̲i̲n̲a̲t̲e̲F̲i̲e̲l̲d̲M̲a̲p̲,̲ ̲A̲l̲g̲H̲o̲m̲.̲c̲o̲m̲p̲_̲a̲p̲p̲l̲y̲,̲ ̲A̲l̲g̲E̲q̲u̲i̲v̲.̲t̲o̲A̲l̲g̲H̲o̲m̲_̲e̲q̲_̲c̲o̲e̲,̲ ̲A̲l̲g̲E̲q̲u̲i̲v̲.̲c̲o̲e̲_̲t̲o̲A̲l̲g̲H̲o̲m̲,̲
+  ̲ ̲ ̲ ̲ ̲A̲l̲g̲E̲q̲u̲i̲v̲.̲s̲y̲m̲m̲_̲a̲p̲p̲l̲y̲_̲a̲p̲p̲l̲y̲,̲ ̲x̲F̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲c̲o̲e̲_̲l̲i̲f̲t̲A̲l̲g̲H̲o̲m̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲l̲i̲f̲t̲_̲a̲l̲g̲e̲b̲r̲a̲M̲a̲p̲,̲
+  ̲ ̲ ̲ ̲ ̲A̲l̲g̲H̲o̲m̲.̲t̲o̲R̲i̲n̲g̲H̲o̲m̲_̲e̲q̲_̲c̲o̲e̲,̲ ̲R̲i̲n̲g̲H̲o̲m̲.̲c̲o̲e̲_̲c̲o̲e̲,̲ ̲I̲s̲S̲c̲a̲l̲a̲r̲T̲o̲w̲e̲r̲.̲t̲o̲A̲l̲g̲H̲o̲m̲_̲a̲p̲p̲l̲y̲,̲ ̲h̲x̲g̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:123:50: warning: `AlgEquiv.toAlgHom_eq_coe` has been deprecated: Now a syntactic equality
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:123:50: warning: This simp argument is unused:
+  AlgEquiv.toAlgHom_eq_coe
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵o̵o̵r̵d̵i̵n̵a̵t̵e̵F̵i̵e̵l̵d̵M̵a̵p̵,̵A̵l̵g̵H̵o̵m̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵A̵l̵g̵E̵q̵u̵i̵v̵.̵t̵o̵A̵l̵g̵H̵o̵m̵_̵e̵q̵_̵c̵o̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵A̵l̵g̵E̵q̵u̵i̵v̵.̵c̵o̵e̵_̵t̵o̵A̵l̵g̵H̵o̵m̵,̵A̵l̵g̵E̵q̵u̵i̵v̵.̵s̵y̵m̵m̵_̵a̵p̵p̵l̵y̵_̵a̵p̵p̵l̵y̵,̵y̵F̵,̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵c̵o̵e̵_̵l̵i̵f̵t̵A̵l̵g̵H̵o̵m̵,̵
+  ̵ ̵ ̵ ̵ ̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵l̵i̵f̵t̵_̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵,̵A̵l̵g̵H̵o̵m̵.̵t̵o̵R̵i̵n̵g̵H̵o̵m̵_̵e̵q̵_̵c̵o̵e̵,̵A̵l̵g̵H̵o̵m̵.̵c̵o̵e̵_̵t̵o̵R̵i̵n̵g̵H̵o̵m̵,̵
+  ̵ ̵ ̵ ̵ ̵R̵i̵n̵g̵H̵o̵m̵.̵c̵o̵e̵_̵c̵o̵e̵,̵I̵s̵S̵c̵a̵l̵a̵r̵T̵o̵w̵e̵r̵.̵t̵o̵A̵l̵g̵H̵o̵m̵_̵a̵p̵p̵l̵y̵,̵h̵y̵g̵]̵[̲c̲o̲o̲r̲d̲i̲n̲a̲t̲e̲F̲i̲e̲l̲d̲M̲a̲p̲,̲ ̲A̲l̲g̲H̲o̲m̲.̲c̲o̲m̲p̲_̲a̲p̲p̲l̲y̲,̲ ̲A̲l̲g̲E̲q̲u̲i̲v̲.̲c̲o̲e̲_̲t̲o̲A̲l̲g̲H̲o̲m̲,̲
+  ̲ ̲ ̲ ̲ ̲A̲l̲g̲E̲q̲u̲i̲v̲.̲s̲y̲m̲m̲_̲a̲p̲p̲l̲y̲_̲a̲p̲p̲l̲y̲,̲ ̲y̲F̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲c̲o̲e̲_̲l̲i̲f̲t̲A̲l̲g̲H̲o̲m̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲l̲i̲f̲t̲_̲a̲l̲g̲e̲b̲r̲a̲M̲a̲p̲,̲
+  ̲ ̲ ̲ ̲ ̲A̲l̲g̲H̲o̲m̲.̲t̲o̲R̲i̲n̲g̲H̲o̲m̲_̲e̲q̲_̲c̲o̲e̲,̲ ̲A̲l̲g̲H̲o̲m̲.̲c̲o̲e̲_̲t̲o̲R̲i̲n̲g̲H̲o̲m̲,̲ ̲R̲i̲n̲g̲H̲o̲m̲.̲c̲o̲e̲_̲c̲o̲e̲,̲ ̲I̲s̲S̲c̲a̲l̲a̲r̲T̲o̲w̲e̲r̲.̲t̲o̲A̲l̲g̲H̲o̲m̲_̲a̲p̲p̲l̲y̲,̲
+  ̲ ̲ ̲ ̲ ̲h̲y̲g̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:125:59: warning: This simp argument is unused:
+  AlgHom.coe_toRingHom
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵o̵o̵r̵d̵i̵n̵a̵t̵e̵F̵i̵e̵l̵d̵M̵a̵p̵,̵A̵l̵g̵H̵o̵m̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵A̵l̵g̵E̵q̵u̵i̵v̵.̵t̵o̵A̵l̵g̵H̵o̵m̵_̵e̵q̵_̵c̵o̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵A̵l̵g̵E̵q̵u̵i̵v̵.̵c̵o̵e̵_̵t̵o̵A̵l̵g̵H̵o̵m̵,̵A̵l̵g̵E̵q̵u̵i̵v̵.̵s̵y̵m̵m̵_̵a̵p̵p̵l̵y̵_̵a̵p̵p̵l̵y̵,̵y̵F̵,̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵c̵o̵e̵_̵l̵i̵f̵t̵A̵l̵g̵H̵o̵m̵,̵
+  ̵ ̵ ̵ ̵ ̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵l̵i̵f̵t̵_̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵,̵A̵l̵g̵H̵o̵m̵.̵t̵o̵R̵i̵n̵g̵H̵o̵m̵_̵e̵q̵_̵c̵o̵e̵,̵A̵l̵g̵H̵o̵m̵.̵c̵o̵e̵_̵t̵o̵R̵i̵n̵g̵H̵o̵m̵,̵
+  ̵ ̵ ̵ ̵ ̵R̵i̵n̵g̵H̵o̵m̵.̵c̵o̵e̵_̵c̵o̵e̵,̵I̵s̵S̵c̵a̵l̵a̵r̵T̵o̵w̵e̵r̵.̵t̵o̵A̵l̵g̵H̵o̵m̵_̵a̵p̵p̵l̵y̵,̵h̵y̵g̵]̵[̲c̲o̲o̲r̲d̲i̲n̲a̲t̲e̲F̲i̲e̲l̲d̲M̲a̲p̲,̲ ̲A̲l̲g̲H̲o̲m̲.̲c̲o̲m̲p̲_̲a̲p̲p̲l̲y̲,̲ ̲A̲l̲g̲E̲q̲u̲i̲v̲.̲t̲o̲A̲l̲g̲H̲o̲m̲_̲e̲q̲_̲c̲o̲e̲,̲ ̲A̲l̲g̲E̲q̲u̲i̲v̲.̲c̲o̲e̲_̲t̲o̲A̲l̲g̲H̲o̲m̲,̲
+  ̲ ̲ ̲ ̲ ̲A̲l̲g̲E̲q̲u̲i̲v̲.̲s̲y̲m̲m̲_̲a̲p̲p̲l̲y̲_̲a̲p̲p̲l̲y̲,̲ ̲y̲F̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲c̲o̲e̲_̲l̲i̲f̲t̲A̲l̲g̲H̲o̲m̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲l̲i̲f̲t̲_̲a̲l̲g̲e̲b̲r̲a̲M̲a̲p̲,̲
+  ̲ ̲ ̲ ̲ ̲A̲l̲g̲H̲o̲m̲.̲t̲o̲R̲i̲n̲g̲H̲o̲m̲_̲e̲q̲_̲c̲o̲e̲,̲ ̲R̲i̲n̲g̲H̲o̲m̲.̲c̲o̲e̲_̲c̲o̲e̲,̲ ̲I̲s̲S̲c̲a̲l̲a̲r̲T̲o̲w̲e̲r̲.̲t̲o̲A̲l̲g̲H̲o̲m̲_̲a̲p̲p̲l̲y̲,̲ ̲h̲y̲g̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:235:2: error: unsolved goals
+case refine_1
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+htau : tau ^ 2 = -1
+T : TateParameter (localCompletion ((InitialThetaData.V D).sectFin w)) := (localTate h27 D w hw).t
+C : TateParameter (K h27 D w) := divisionSourceParameter h27 D htwo w hb
+hroot : C.q ^ (2 * 1) = T.q
+h12 : 12 ≠ 0
+A B d : (Curve C).CoordinateRing
+hd : ∀ (u : OffOrbit C), (evaluationAlg C h12) d u = T.theta (-↑u ^ (2 * 1)) ^ 2 / C.theta (-↑u) ^ (2 * 1 * 2)
+hvals :
+  ∀ (u : OffOrbit C),
+    (∀ (k : ℤ), ↑T.q ^ k * ↑(↑u ^ (2 * 1)) ≠ 1) →
+      (evaluationAlg C h12) d u ≠ 0 ∧
+        (evaluationAlg C h12) A u = T.X (↑u ^ (2 * 1)) * (evaluationAlg C h12) d u ∧
+          (evaluationAlg C h12) B u = T.Y (↑u ^ (2 * 1)) * (evaluationAlg C h12) d u ^ 2
+u0 : OffOrbit (divisionSourceParameter h27 D htwo w hb) := divisionWitness h27 D htwo w hw hb z tau htau 0
+hu0 :
+  ∀ (k : ℤ),
+    ↑T.q ^ k * ↑(GateANativeThetaOriginalMarkedCoordinate.fixedEllCoordinate h27 D htwo w z tau 0 ^ (2 * 1)) ≠ 1
+hD : d ≠ 0
+hc : GateAKernels.TateFraction.clearedRel T.tateCurve A B d = 0
+gT : T.tateCurve.toAffine.CoordinateRing →ₐ[localCompletion ((InitialThetaData.V D).sectFin w)]
+  GateAKernels.TateFraction.Loc C.tateCurve d :=
+  GateAKernels.TateFraction.fractionMap T.tateCurve C.tateCurve A B d hc hD
+hgT : Function.Injective ⇑gT
+this : IsDomain (Localization.Away d) := IsLocalization.Away.isDomain (Localization.Away d) hD
+g :
+  (localCurve h27 D w).E.toAffine.CoordinateRing →ₐ[localCompletion ((InitialThetaData.V D).sectFin w)]
+    GateAKernels.TateFraction.Loc C.tateCurve d
+hg : Function.Injective ⇑g
+hgx :
+  g (GateAKernels.TateFraction.xGen (localCurve h27 D w).E) =
+    (algebraMap (localCompletion ((InitialThetaData.V D).sectFin w)) (GateAKernels.TateFraction.Loc C.tateCurve d))
+          (↑(modelChange h27 D w hw).u ^ 2) *
+        gT (GateAKernels.TateFraction.xGen T.tateCurve) +
+      (algebraMap (localCompletion ((InitialThetaData.V D).sectFin w)) (GateAKernels.TateFraction.Loc C.tateCurve d))
+        (modelChange h27 D w hw).r
+hgy :
+  g (GateAKernels.TateFraction.yGen (localCurve h27 D w).E) =
+    (algebraMap (localCompletion ((InitialThetaData.V D).sectFin w)) (GateAKernels.TateFraction.Loc C.tateCurve d))
+            (↑(modelChange h27 D w hw).u ^ 3) *
+          gT (GateAKernels.TateFraction.yGen T.tateCurve) +
+        (algebraMap (localCompletion ((InitialThetaData.V D).sectFin w)) (GateAKernels.TateFraction.Loc C.tateCurve d))
+            (↑(modelChange h27 D w hw).u ^ 2 * (modelChange h27 D w hw).s) *
+          gT (GateAKernels.TateFraction.xGen T.tateCurve) +
+      (algebraMap (localCompletion ((InitialThetaData.V D).sectFin w)) (GateAKernels.TateFraction.Loc C.tateCurve d))
+        (modelChange h27 D w hw).t
+j : ℕ
+u : OffOrbit (divisionSourceParameter h27 D htwo w hb) := divisionWitness h27 D htwo w hw hb z tau htau j
+hu :
+  ∀ (k : ℤ),
+    ↑T.q ^ k * ↑(GateANativeThetaOriginalMarkedCoordinate.fixedEllCoordinate h27 D htwo w z tau j ^ (2 * 1)) ≠ 1
+v : OffOrbit T := ⟨↑u ^ 2, hu⟩
+hv : ↑v = evaluationUnit h27 D htwo w z j
+ev : Localization.Away d →ₐ[K h27 D w] K h27 D w := GateAFiniteThetaLocalizedEvaluation.localizedEvaluation C h12 d u ⋯
+hs :
+  (GateAFiniteThetaLocalizedEvaluation.localizedEvaluation C h12 d u ⋯).comp
+      (GateAKernels.TateFraction.fractionMap T.tateCurve C.tateCurve A B d hc hD) =
+    GateAFiniteThetaLocalizedEvaluation.pointEvaluation T h12 v
+hpx :
+  (GateAFiniteThetaLocalizedEvaluation.pointEvaluation T h12 v) (GateAKernels.TateFraction.xGen T.tateCurve) = T.X ↑v
+hpy :
+  (GateAFiniteThetaLocalizedEvaluation.pointEvaluation T h12 v) (GateAKernels.TateFraction.yGen T.tateCurve) = T.Y ↑v
+hx : ev (gT (GateAKernels.TateFraction.xGen T.tateCurve)) = T.X (evaluationUnit h27 D htwo w z j)
+hy : ev (gT (GateAKernels.TateFraction.yGen T.tateCurve)) = T.Y (evaluationUnit h27 D htwo w z j)
+⊢ ev
+            ((algebraMap (localCompletion ((InitialThetaData.V D).sectFin w))
+                (GateAKernels.TateFraction.Loc C.tateCurve d))
+              ↑(modelChange h27 D w hw).u) ^
+          2 *
+        ev (gT (GateAKernels.TateFraction.xGen T.tateCurve)) +
+      ev
+        ((algebraMap (localCompletion ((InitialThetaData.V D).sectFin w)) (GateAKernels.TateFraction.Loc C.tateCurve d))
+          (modelChange h27 D w hw).r) =
+    ↑(modelChange h27 D w hw).u ^ 2 * (localTate h27 D w hw).t.X (evaluationUnit h27 D htwo w z j) +
+      (modelChange h27 D w hw).r
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:237:2: error: unsolved goals
+case refine_2
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+htau : tau ^ 2 = -1
+T : TateParameter (localCompletion ((InitialThetaData.V D).sectFin w)) := (localTate h27 D w hw).t
+C : TateParameter (K h27 D w) := divisionSourceParameter h27 D htwo w hb
+hroot : C.q ^ (2 * 1) = T.q
+h12 : 12 ≠ 0
+A B d : (Curve C).CoordinateRing
+hd : ∀ (u : OffOrbit C), (evaluationAlg C h12) d u = T.theta (-↑u ^ (2 * 1)) ^ 2 / C.theta (-↑u) ^ (2 * 1 * 2)
+hvals :
+  ∀ (u : OffOrbit C),
+    (∀ (k : ℤ), ↑T.q ^ k * ↑(↑u ^ (2 * 1)) ≠ 1) →
+      (evaluationAlg C h12) d u ≠ 0 ∧
+        (evaluationAlg C h12) A u = T.X (↑u ^ (2 * 1)) * (evaluationAlg C h12) d u ∧
+          (evaluationAlg C h12) B u = T.Y (↑u ^ (2 * 1)) * (evaluationAlg C h12) d u ^ 2
+u0 : OffOrbit (divisionSourceParameter h27 D htwo w hb) := divisionWitness h27 D htwo w hw hb z tau htau 0
+hu0 :
+  ∀ (k : ℤ),
+    ↑T.q ^ k * ↑(GateANativeThetaOriginalMarkedCoordinate.fixedEllCoordinate h27 D htwo w z tau 0 ^ (2 * 1)) ≠ 1
+hD : d ≠ 0
+hc : GateAKernels.TateFraction.clearedRel T.tateCurve A B d = 0
+gT : T.tateCurve.toAffine.CoordinateRing →ₐ[localCompletion ((InitialThetaData.V D).sectFin w)]
+  GateAKernels.TateFraction.Loc C.tateCurve d :=
+  GateAKernels.TateFraction.fractionMap T.tateCurve C.tateCurve A B d hc hD
+hgT : Function.Injective ⇑gT
+this : IsDomain (Localization.Away d) := IsLocalization.Away.isDomain (Localization.Away d) hD
+g :
+  (localCurve h27 D w).E.toAffine.CoordinateRing →ₐ[localCompletion ((InitialThetaData.V D).sectFin w)]
+    GateAKernels.TateFraction.Loc C.tateCurve d
+hg : Function.Injective ⇑g
+hgx :
+  g (GateAKernels.TateFraction.xGen (localCurve h27 D w).E) =
+    (algebraMap (localCompletion ((InitialThetaData.V D).sectFin w)) (GateAKernels.TateFraction.Loc C.tateCurve d))
+          (↑(modelChange h27 D w hw).u ^ 2) *
+        gT (GateAKernels.TateFraction.xGen T.tateCurve) +
+      (algebraMap (localCompletion ((InitialThetaData.V D).sectFin w)) (GateAKernels.TateFraction.Loc C.tateCurve d))
+        (modelChange h27 D w hw).r
+hgy :
+  g (GateAKernels.TateFraction.yGen (localCurve h27 D w).E) =
+    (algebraMap (localCompletion ((InitialThetaData.V D).sectFin w)) (GateAKernels.TateFraction.Loc C.tateCurve d))
+            (↑(modelChange h27 D w hw).u ^ 3) *
+          gT (GateAKernels.TateFraction.yGen T.tateCurve) +
+        (algebraMap (localCompletion ((InitialThetaData.V D).sectFin w)) (GateAKernels.TateFraction.Loc C.tateCurve d))
+            (↑(modelChange h27 D w hw).u ^ 2 * (modelChange h27 D w hw).s) *
+          gT (GateAKernels.TateFraction.xGen T.tateCurve) +
+      (algebraMap (localCompletion ((InitialThetaData.V D).sectFin w)) (GateAKernels.TateFraction.Loc C.tateCurve d))
+        (modelChange h27 D w hw).t
+j : ℕ
+u : OffOrbit (divisionSourceParameter h27 D htwo w hb) := divisionWitness h27 D htwo w hw hb z tau htau j
+hu :
+  ∀ (k : ℤ),
+    ↑T.q ^ k * ↑(GateANativeThetaOriginalMarkedCoordinate.fixedEllCoordinate h27 D htwo w z tau j ^ (2 * 1)) ≠ 1
+v : OffOrbit T := ⟨↑u ^ 2, hu⟩
+hv : ↑v = evaluationUnit h27 D htwo w z j
+ev : Localization.Away d →ₐ[K h27 D w] K h27 D w := GateAFiniteThetaLocalizedEvaluation.localizedEvaluation C h12 d u ⋯
+hs :
+  (GateAFiniteThetaLocalizedEvaluation.localizedEvaluation C h12 d u ⋯).comp
+      (GateAKernels.TateFraction.fractionMap T.tateCurve C.tateCurve A B d hc hD) =
+    GateAFiniteThetaLocalizedEvaluation.pointEvaluation T h12 v
+hpx :
+  (GateAFiniteThetaLocalizedEvaluation.pointEvaluation T h12 v) (GateAKernels.TateFraction.xGen T.tateCurve) = T.X ↑v
+hpy :
+  (GateAFiniteThetaLocalizedEvaluation.pointEvaluation T h12 v) (GateAKernels.TateFraction.yGen T.tateCurve) = T.Y ↑v
+hx : ev (gT (GateAKernels.TateFraction.xGen T.tateCurve)) = T.X (evaluationUnit h27 D htwo w z j)
+hy : ev (gT (GateAKernels.TateFraction.yGen T.tateCurve)) = T.Y (evaluationUnit h27 D htwo w z j)
+⊢ ev
+              ((algebraMap (localCompletion ((InitialThetaData.V D).sectFin w))
+                  (GateAKernels.TateFraction.Loc C.tateCurve d))
+                ↑(modelChange h27 D w hw).u) ^
+            3 *
+          ev (gT (GateAKernels.TateFraction.yGen T.tateCurve)) +
+        ev
+                ((algebraMap (localCompletion ((InitialThetaData.V D).sectFin w))
+                    (GateAKernels.TateFraction.Loc C.tateCurve d))
+                  ↑(modelChange h27 D w hw).u) ^
+              2 *
+            ev
+              ((algebraMap (localCompletion ((InitialThetaData.V D).sectFin w))
+                  (GateAKernels.TateFraction.Loc C.tateCurve d))
+                (modelChange h27 D w hw).s) *
+          ev (gT (GateAKernels.TateFraction.xGen T.tateCurve)) +
+      ev
+        ((algebraMap (localCompletion ((InitialThetaData.V D).sectFin w)) (GateAKernels.TateFraction.Loc C.tateCurve d))
+          (modelChange h27 D w hw).t) =
+    ↑(modelChange h27 D w hw).u ^ 3 * (localTate h27 D w hw).t.Y (evaluationUnit h27 D htwo w z j) +
+        ↑(modelChange h27 D w hw).u ^ 2 * (modelChange h27 D w hw).s *
+          (localTate h27 D w hw).t.X (evaluationUnit h27 D htwo w z j) +
+      (modelChange h27 D w hw).t
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:236:31: warning: This simp argument is unused:
+  AlgHom.commutes
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵m̵u̵l̵,̵A̵l̵g̵H̵o̵m̵.̵c̵o̵m̵m̵u̵t̵e̵s̵,̵A̵l̵g̵e̵b̵r̵a̵.̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵_̵s̵e̵l̵f̵_̵a̵p̵p̵l̵y̵,̵h̵x̵,̵m̵a̵p̵_̵p̵o̵w̵]̵[̲m̲a̲p̲_̲a̲d̲d̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲A̲l̲g̲e̲b̲r̲a̲.̲a̲l̲g̲e̲b̲r̲a̲M̲a̲p̲_̲s̲e̲l̲f̲_̲a̲p̲p̲l̲y̲,̲ ̲h̲x̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:236:47: warning: This simp argument is unused:
+  Algebra.algebraMap_self_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵m̵u̵l̵,̵A̵l̵g̵H̵o̵m̵.̵c̵o̵m̵m̵u̵t̵e̵s̵,̵A̵l̵g̵e̵b̵r̵a̵.̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵_̵s̵e̵l̵f̵_̵a̵p̵p̵l̵y̵,̵h̵x̵,̵m̵a̵p̵_̵p̵o̵w̵]̵[̲m̲a̲p̲_̲a̲d̲d̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲A̲l̲g̲H̲o̲m̲.̲c̲o̲m̲m̲u̲t̲e̲s̲,̲ ̲h̲x̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:236:77: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  simp only [map_add, ̲map_mul, ̲AlgHom.commutes, ̲Algebra.algebraMap_self_apply,h̵x̵,̵ ̲map_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:238:31: warning: This simp argument is unused:
+  AlgHom.commutes
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵m̵u̵l̵,̵A̵l̵g̵H̵o̵m̵.̵c̵o̵m̵m̵u̵t̵e̵s̵,̵A̵l̵g̵e̵b̵r̵a̵.̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵_̵s̵e̵l̵f̵_̵a̵p̵p̵l̵y̵,̵h̵x̵,̵h̵y̵,̵m̵a̵p̵_̵p̵o̵w̵]̵[̲m̲a̲p̲_̲a̲d̲d̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲A̲l̲g̲e̲b̲r̲a̲.̲a̲l̲g̲e̲b̲r̲a̲M̲a̲p̲_̲s̲e̲l̲f̲_̲a̲p̲p̲l̲y̲,̲ ̲h̲x̲,̲ ̲h̲y̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:238:47: warning: This simp argument is unused:
+  Algebra.algebraMap_self_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵a̵p̵_̵a̵d̵d̵,̵m̵a̵p̵_̵m̵u̵l̵,̵A̵l̵g̵H̵o̵m̵.̵c̵o̵m̵m̵u̵t̵e̵s̵,̵A̵l̵g̵e̵b̵r̵a̵.̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵_̵s̵e̵l̵f̵_̵a̵p̵p̵l̵y̵,̵h̵x̵,̵h̵y̵,̵m̵a̵p̵_̵p̵o̵w̵]̵[̲m̲a̲p̲_̲a̲d̲d̲,̲ ̲m̲a̲p̲_̲m̲u̲l̲,̲ ̲A̲l̲g̲H̲o̲m̲.̲c̲o̲m̲m̲u̲t̲e̲s̲,̲ ̲h̲x̲,̲ ̲h̲y̲,̲ ̲m̲a̲p̲_̲p̲o̲w̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:238:77: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  simp only [map_add, ̲map_mul, ̲AlgHom.commutes, ̲Algebra.algebraMap_self_apply, ̲hx̵,̵h̵y, ̲map_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:238:80: warning: This simp argument is unused:
+  hy
+
+Hint: Omit it from the simp argument list.
+  simp only [map_add, ̲map_mul, ̲AlgHom.commutes, ̲Algebra.algebraMap_self_apply, ̲hx,h̵y̵,̵ ̲map_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:283:2: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'Iut.SourceFaithful.GateAFiniteThetaOriginalCoordinateAssembly.exists_modelCoordinateMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalCoordinateAssembly.exists_actualOriginalCoordinateMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalCoordinateAssembly.exists_actualNativeSourceOpen' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalCoordinateAssembly.coordinateFieldMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalCoordinateAssembly.coordinateFieldMap_x' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalCoordinateAssembly.coordinateFieldMap_y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalCoordinateAssembly.coordinateFieldMap_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalCoordinateAssembly.exists_actualNativeMarkedSourceOpen' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

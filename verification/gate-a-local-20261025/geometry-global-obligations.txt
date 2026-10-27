@@ -1,0 +1,144 @@
+Gate A: concrete global obligation map (source review, 2026-10-25)
+
+Final unchanged consumers
+-------------------------
+GateAJointAssembly.jointNativeAt_of requires exactly:
+  E : CompatibleCoverEtaSystem projA graphCharacter doubledH
+  hJoint : forall i : GaussianLabel D,
+    HasNativeThetaEvaluationAt ... (i.val+1) ... E tauScalar tauScalar.property
+with ORIGINAL residues, markedGamma, doubledPointLift and common label zero.
+There is no constructor of these missing results in this report.
+
+GateAEtaObjects.ThetaRootObjects.etaSystem constructs E from actual original
+TempObj objects Z N, their level morphisms and marked Mu_N fibre torsors.
+The structure alone does not identify the source class (its own warning
+explicitly excludes a split replacement tower). It must be filled using the
+same source theta root cover and the two original actions.
+
+1. SAME source formal root cover, puncture and signed section
+-----------------------------------------------------------
+Actual local objects (checked dependencies of the accepted TauRatio/RootOpen):
+  DoubledRootAlg R I rho hRho hN i = A_i[xi_i]/(xi_i^N-doubledCoeff_i)
+  doubledCoeff_i has degree-2N cusp section and original signed chart factor.
+  xi_i = T^2 xi_(i+1), tau_i = T^2 tau_(i+1).
+  RootOpen i = Localization.Away xi_i on that exact ring.
+  signedCoordinate i = tau_i/xi_i.
+The original generic fibre also inverts rho. Only there can tau's vertical
+monomial be a unit; tau is NOT assumed a unit on an entire formal node.
+
+First implemented global assembly bridge (UNVERIFIED source):
+  GateAThetaObjectSignedSection.backwardOpen :
+    RootOpen (i+1) ->+* OverlapOpen i
+  signedCoordinate_adjacent :
+    forwardOpen i (signedCoordinate i) =
+      backwardOpen i (signedCoordinate (i+1)).
+Backward root invertibility is derived from the actual T^2 relation. Ratio
+compatibility is derived from accepted signed_reciprocal_cross, with genuine
+localized root cancellation. It introduces no evaluation/action input.
+Dependency GateANativeThetaSheetOpenMaps is still unverified, so this new
+bridge is source-only, not a checked global section.
+
+Next actual construction: glue these compatible sections on the SAME doubled
+root chain off its cusp-root divisor, then pass to its genuine generic fibre
+(invert rho, not an arbitrary additional divisor). Prove the resulting signed
+section is a unit from the original vertical monomial and xi inverse.
+The existing generic/older root-cover sheaf definitions cannot automatically
+be identified with the all-N original doubled source or its marked sheets.
+
+Actual source parameter is rho^(2N)=q_X, with power map on components.
+Accepted SourcePower proves the literal root-parameter theta pullback.
+Accepted SourceProduct proves Cq*cusp=-u^N*thetaOdd_qX(u^N), and exact scalar
+boundary support. Evaluation worker is constructing the actual completed-node
+map. Until its adic correction/product equality is proved, these scalar
+results do NOT identify the formal source coefficient with the source germ.
+The accepted F_N rational expression on pi^(Nk) is not this source binding.
+
+2. Original tempered object, with ALL graph/finite sheets retained
+---------------------------------------------------------------
+Required actual type, for each N : Nat+:
+  Z N : TempObj (BaseValuation h27 D w) (Coordinate h27 D w) (Acting h27 D w)
+TempObj is not just a formal scheme. It requires:
+  Lv.L : FiniteLevel R A, i.e. a coded finite etale ORIGINAL R-algebra,
+    semilinear automorphism subgroup surjecting onto the SAME A;
+  Lv.c : ModelCode O, Lv.j : Spec Lv.L.B -> Lv.c.scheme,
+    original semilinear model action and j equivariance;
+  P : CoveringCode Lv.rho_s.
+The genuine finite root algebra must be proved finite etale on the ORIGINAL
+punctured source (including N invertibility and actual cusp support). A
+localization at arbitrary rational numerator/denominator is not a substitute.
+The formal inversion-chain root cover must be compared with this model's
+special-fibre covering, retaining the infinite graph lattice and the extra
+finite source sheets. Current local formal gluing is not by itself a TempObj.
+
+The first missing global premise here is a constructed source/model comparison
+from the same punctured doubled root chain to the original finite-level/model
+presentation, with original divisor/inertia and chart-index/lattice markings.
+This is NOT supplied by pointwise Tate uniformization or by scalar rationality.
+
+3. All-N maps and the actual fibre torsor identifying canonical eta
+----------------------------------------------------------------
+Required original category maps:
+  lvl N k : Z (N*k) -> Z N
+with TempObj.Hom fields phi,psi,psi_toSpec,j_psi,h,continuous_h,fst_h,h_act.
+Checked formal power maps and constants inclusions are necessary dependencies,
+but their descent into the SAME original TempObj/model remains to be proved.
+
+Required marked fibre data are exactly ThetaRootObjects.smul, free,
+semilinear, t, orbit, lvl_smul, lvl_t. In particular:
+  orbit N g : exists a : Mu_N, objAct (Z N) g (t N)=smul N a (t N).
+Do NOT assume H fixes extra finite source sheets just because H lies in the
+doubled graph subgroup. This must follow from the two actual actions/source
+comparison; their difference is the desired eta. Actions worker owns actual
+canonical Galois/action gluing. Geometry must supply the original sheet/model
+identification on which these maps act, with the graph factor intact.
+Only then apply ThetaRootObjects.etaSystem; do not choose arbitrary cocycles.
+
+4. SAME marked sheets give hJoint, with common zero
+-------------------------------------------------
+After source object/action comparison, construct at every original Gaussian
+label the root-open/germ map induced by that SAME original covering and path.
+Bind actual tau/xi (including sign, Euler/monomial normalization) to the native
+root germ. Use originalPointResidue, markedGamma and doubledPointLift already
+in GateAJointAssembly; preserve label zero as the common denominator/branch.
+
+Required theorem is HasNativeThetaEvaluationAt, whose essential conclusion is:
+  one a in standardInverseEllValues, shared by ALL N,
+  forall N, exists actual native r with r^N=nativeUnit(a), b in true Mu_N,
+  forall sigma, signedEvaluation_j(E.eta N)/signedEvaluation_0(E.eta N)
+    = galoisMu(sigma,b)/b * kummerValue(a,r,sigma).
+Accepted analytic unit nonvanishing and native root rescalings preserve the
+cocycle once the SAME global cover/mark comparison is supplied. They do not
+supply it. LocalSourceBindingEtThRootChart is explicitly superseded/unverified
+and cannot be used as a proved finite-level chart witness; use checked formal
+universal-property algebra with actual formal chart morphisms instead.
+
+Immediate sequence
+------------------
+A. Finish actual OpenMaps forward proof (evaluation owner), then check the
+   new backward/signed-coordinate adjacency bridge (geometry owner).
+B. Glue actual generic signed section, with only genuine generic-fibre rho
+   inversion and original cusp-root puncture; prove its unit property.
+C. In parallel finish actual node->native completed-integers map and correction
+   limit equality (evaluation + geometry product-limit work), identifying exact
+   source divisor/sign/normalization, not just numerical values.
+D. Construct original finite-level/model/cover comparison retaining source and
+   graph sheets; combine actual global actions (actions owner), derive all-N
+   marked fibre orbit/transition laws, then canonical E and hJoint.
+No gate closure or time estimate is inferred from component counts.
+
+Source preparation addendum (2026-10-25, not checked)
+----------------------------------------------------
+GateAThetaObjectGenericSection (8 declarations) now defines the exact original
+root-open localization at rhoOpen, the image of the SAME base parameter.
+nodeCoordinates_isUnit uses xy=rho and actual localization invertibility;
+tau_isUnit expands the ORIGINAL localEquation into rho and x/y powers;
+signedCoordinate_isUnit follows from (tau/xi)*xi=tau. This discharges no gate
+until checked, but introduces no additional divisor, unit/evaluation assumption
+or replacement source. It depends on the unverified SignedSection/OpenMaps.
+
+Vendored Andre.TateObject/TateObjectDouble source audit found usable concrete
+projective-model patterns, but their supplied TempObj constructions require
+Subsingleton A and the trivial semilinear level subgroup. The doubled example
+is specifically quadratic x-e, not the required all-N theta source. Direct
+reuse therefore does not establish the required original full Acting group,
+source finite-level model, or all graph/finite-sheet markings.

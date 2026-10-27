@@ -1,0 +1,41 @@
+UNSENT DRAFT: superseded by STANDALONE_ASSIGNMENT.txt after attachment upload was rejected.
+
+Continue the SAME project with the NEXT bounded, Mathlib-only Lean 4.28 task. The previous algebra assignment succeeded: both downloaded files matched your hashes and passed OUR local 4.32 compilation and all 21 axiom audits. Integrated sources are Iut/SourceFaithful/Algebra/{RescaledRoot,NormalizationQuotient}.lean, at commit 17335ea5. Do not redo those proofs or rely on access to GitHub. The unchanged production repository remains pinned to 4.32. Use the separate available 4.28 scratch environment deliberately; no migration, toolchain changes, dependency restoration or escalation is needed.
+
+NEXT SUBPROBLEMS: exact doubled-theta automorphy and its periodic normalization quotient. These are scalar analytic/algebraic identities supporting the proposed finite-level construction, NOT its algebraization or canonical-class proof. Return checked files, not a proposal or a new list of obligations. Complete the first file even if later work cannot be finished.
+
+1. MINIMAL EXACT SERIES AND DOUBLED AUTOMORPHY
+Namespace IutBridge428.ThetaAutomorphy, using ONLY Mathlib 4.28. Read the attached original library Basic.lean, Periodicity.lean and Inversion.lean as definition/reference text, NOT as imports requiring the 4.32 library. Extract the minimal literal series into the scratch namespace:
+ e(n : Int) := n*(n+1)/2;
+ naive(q u : K^units) := sum' n:Int, (q:K)^e(n) * (u:K)^n, over [NormedField K].
+These are exactly the existing thetaExp/theta definitions, with the irrelevant TateParameter wrapper removed. Do not change normalization, exponent, indexing or argument. Retain the full geometric u factor in doubled theta. No invented TateParameter, fake source cover or opaque hypothesis standing for the target theorem.
+Prove the needed integer exponent identities and naive(q,q^m*u) = ((q:K)^e(m)*(u:K)^m)^(-1)*naive(q,u) by actual tsum reindexing, as in the supplied Periodicity theorem. The supplied library proof says no summability assumptions are needed for this identity; verify this under 4.28 and report honestly if an extra analytic premise is genuinely required. Units ensure the scalar factor is nonzero. Backport only this small Mathlib-only proof, not the whole library.
+Define doubled(p u : K^units) := (u:K)*naive(p^2, -(u^2)). Here p is the HALF-PERIOD, and q=p^2 is the theta-series parameter. State and prove for every m:Int:
+ doubled(p,p^m*u) = (-1:K)^m * (p:K)^(-(m*m)) * (u:K)^(-2*m) * doubled(p,u).
+All signed exponents here are INTEGER powers. Preserve the minus in the theta argument. Also prove doubled(p,-u) = -doubled(p,u), and explicit m=0,1,2 checks. At m=1 the factor is -p^(-1)*u^(-2); at m=2 it is p^(-4)*u^(-4), matching the library's full-q shift. Negative m is required, not only natural induction. Give a direct coefficient-independent proof using the actual series automorphy, not an assumed law.
+Keep a transparent bridge note: for an actual TateParameter T, naive(T.q,u)=T.theta u by unfolding the identical series; if p^2=T.q then doubled(p,u)=T.thetaOdd u. We will implement/check that adapter locally against the 4.32 library. Your standalone result must not claim this local source adapter is already checked.
+
+2. ACTUAL SERIES QUOTIENT PERIODICITY (next priority)
+In a separate module importing file 1 and your prior NormalizationQuotient module, let N,k be positive natural numbers and define field-valued expressions at u:K^units:
+ F(p,N,u) := doubled(p,u) / doubled(p^N,u)^N;
+ lam(p,N,k,u) := doubled(p^(N*k),u)^k / doubled(p^N,u).
+Prove, with exact period conventions:
+ F(p,N,p^N*u)=F(p,N,u);
+ lam(p,N,k,p^(N*k)*u)=lam(p,N,k,u).
+Derive the automorphy multipliers on numerator and denominator from file 1 and prove they cancel. Do not assume periodicity, algebraicity or nonvanishing of theta. Lean's zero-division convention may allow the scalar equality without denominator assumptions; if so say explicitly that this does NOT establish the quotient is a geometric unit or regular function.
+Then instantiate the PREVIOUS generic quotient lemmas to prove:
+ F(p,N,u)=F(p,N*k,u)*lam(p,N,k,u)^N;
+ lam(p,N,k*j,u)=lam(p,N*k,j,u)^k*lam(p,N,k,u);
+ and the root-coordinate implication s^(N*k)=F(p,N*k,u) -> (s^k*lam(p,N,k,u))^N=F(p,N,u).
+For these multiplicative/cocycle statements supply explicit nonzero theta-value assumptions wherever division/cancellation requires them. Do not assume all theta values nonzero: cusps exist. Use units of K built from proven nonzero field values to reuse your earlier commutative-group theorems, or give the equivalent justified field instantiation. Do not merely copy the abstract algebra proofs without the actual doubled-series substitution.
+
+OPTIONAL ONLY IF BOTH ABOVE ARE FINISHED: prove the effect of replacing the theta family by c times that family, for a nonzero constant c. F becomes c^(1-N)*F in unit notation. Explain the resulting Kummer twist: inertia alone does not determine this constant, so this is not an excuse to ignore our common zero normalization. Do not start this instead of finishing the two requested files.
+
+SOURCE / SCOPE REQUIREMENTS
+- Separate scratch 4.28 project and namespace; leave original 4.32 repository untouched.
+- No sorry/admit, new unjustified axiom, unsafe/implemented_by or replacement definitions for ORIGINAL objects. The minimal scalar series is a transparent general lemma matching the literal original series, not a replacement tempered/theta model.
+- Compile the files under available Lean/Mathlib 4.28 and audit the principal automorphy, F-periodicity, lambda-periodicity, coefficient, cocycle and root-coordinate theorems using #print axioms. Return exact imports, ordinary version/check results, source files and SHA256 hashes. No confidential execution internals requested.
+- Do not import the production 4.32 worker chain, require a remote 4.32 compiler, or repeat the support/environment diagnosis. Prior 4.28 files may be reused as scratch imports; attached copies are provided if needed.
+- Do not conflate the analytic period pi^N with the theta parameter q^N=pi^(2N). Nothing here constructs a finite etale algebra, identifies the original TempObj object, selects canonical marked roots, proves source E/hJoint or closes Gate A. Preserve this boundary explicitly.
+- If an actual formula is wrong, exhibit the precise correction and prove it; do not fabricate a successful statement. Return the first fully checked deliverable even if the next consumes the remaining budget.
+Start now with the first Mathlib-only file and continue through quotient instantiation.

@@ -1,0 +1,80 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChainLaws.lean:17:8: warning: automatically included section variable(s) unused in theorem `_private.GateACanonicalActionChainLaws.0.Iut.SourceFaithful.GateACanonicalActionChainLaws.node_relation`:
+  [IsNoetherianRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsNoetherianRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChainLaws.lean:34:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    nodeMap I I (φ.comp ψ) ⋯ q q _a (φ ↑(ξ ^ (1 - i)) * ↑(ζ ^ (1 - i))) ⋯ =
+      nodeMap I I (φ.comp ψ) hχ q q ↑(ω ^ i) ↑(ω ^ (1 - i)) ⋯
+Error: Application type mismatch: The argument
+  GateAKernels.Task1.comp_rel (Eq.symm (node_relation q φ ζ hqφ i)) (Eq.symm (node_relation q ψ ξ hqψ i))
+has type
+  φ ↑(ξ ^ i) * ↑(ζ ^ i) * (φ ↑(ξ ^ (1 - i)) * ↑(ζ ^ (1 - i))) * q = (φ.comp ψ) q
+but is expected to have type
+  _a * (φ ↑(ξ ^ (1 - i)) * ↑(ζ ^ (1 - i))) * q = (φ.comp ψ) q
+in the application
+  Eq.symm (GateAKernels.Task1.comp_rel (Eq.symm (node_relation q φ ζ hqφ i)) (Eq.symm (node_relation q ψ ξ hqψ i)))
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case refl
+R : Type u
+inst✝¹ : CommRing R
+inst✝ : IsNoetherianRing R
+I : Ideal R
+q : R
+φ ψ : R →+* R
+hφ : Ideal.map φ I ≤ I
+hψ : Ideal.map ψ I ≤ I
+ζ ξ ω : Rˣ
+hqφ : φ q = ↑ζ * q
+hqψ : ψ q = ↑ξ * q
+hp : ∀ (j : ℤ), φ ↑(ξ ^ j) * ↑(ζ ^ j) = ↑(ω ^ j)
+i : ℤ
+hχ : Ideal.map (φ.comp ψ) I ≤ I
+hqχ : (φ.comp ψ) q = ↑ω * q
+⊢ nodeMap I I (φ.comp ψ) ⋯ q q (φ ↑(ξ ^ i) * ↑(ζ ^ i)) (φ ↑(ξ ^ (1 - i)) * ↑(ζ ^ (1 - i))) ⋯ =
+    nodeMap I I (φ.comp ψ) hχ q q ↑(ω ^ i) ↑(ω ^ (1 - i)) ⋯
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChainLaws.lean:51:6: error(lean.unknownIdentifier): Unknown identifier `spf_comp_eq`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChainLaws.lean:41:37: error: unsolved goals
+case e_a
+R : Type u
+inst✝¹ : CommRing R
+inst✝ : IsNoetherianRing R
+I : Ideal R
+q : R
+hqI : q ∈ I
+φ ψ χ : R →+* R
+hφ : Ideal.map φ I ≤ I
+hψ : Ideal.map ψ I ≤ I
+hχ : Ideal.map χ I ≤ I
+ζ ξ ω : Rˣ
+hqφ : φ q = ↑ζ * q
+hqψ : ψ q = ↑ξ * q
+hqχ : χ q = ↑ω * q
+hc : φ.comp ψ = χ
+hp : ∀ (j : ℤ), φ ↑(ξ ^ j) * ↑(ζ ^ j) = ↑(ω ^ j)
+i : (tateChainInvFormalGlueData R I q hqI ⋯).toLocallyRingedSpaceGlueData.J
+⊢ locallyRingedSpaceMap (annulusIdealOfDefinition R I q) (annulusIdealOfDefinition R I q)
+        (nodeMap I I ψ hψ q q ↑(ξ ^ i.down) ↑(ξ ^ (1 - i.down)) ⋯) ⋯ ≫
+      locallyRingedSpaceMap (annulusIdealOfDefinition R I q) (annulusIdealOfDefinition R I q)
+        (nodeMap I I φ hφ q q ↑(ζ ^ i.down) ↑(ζ ^ (1 - i.down)) ⋯) ⋯ =
+    locallyRingedSpaceMap (annulusIdealOfDefinition R I q) (annulusIdealOfDefinition R I q)
+      (nodeMap I I χ hχ q q ↑(ω ^ i.down) ↑(ω ^ (1 - i.down)) ⋯) ⋯
+'Iut.SourceFaithful.GateACanonicalActionChainLaws.node_comp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionChainLaws.chain_comp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionChainLaws.node_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionChainLaws.chain_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionChainLaws.chain_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

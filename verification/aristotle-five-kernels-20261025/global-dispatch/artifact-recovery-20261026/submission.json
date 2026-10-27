@@ -1,0 +1,21 @@
+{
+  "observed_at": "2026-10-26T15:46:54.964355+00:00",
+  "previous_task_id": "b52af95e-f461-4346-86d9-eb3b06f8d809",
+  "previous_status": "COMPLETE_WITH_ERRORS",
+  "state": "accepted",
+  "payload": "mathematical instructions only",
+  "prompt_characters": 1153,
+  "files": [],
+  "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
+  "prompt_sha256": "4a3157eff8eb8db13ad8c53a6c98afdf4afd4716239ea1202199cb78eb9661da",
+  "requires_local_formalization": true,
+  "task_id": "8fa144b7-8bb6-4a3e-9220-f8718f056d1a",
+  "remote_status": "COMPLETE_WITH_ERRORS",
+  "accepted_at": "2026-10-26T15:12:29.805166+00:00",
+  "output_summary": "**Result: two of the three files are still unpublished, but they are safe.** `RequestProject/GateATask2Geometry.lean`, `RequestProject/GateATask3.lean` and `GateA_Tasks123_Report.md` are all still in the project repository, byte-for-byte unchanged. Nothing was edited, no proof was re-run, and no mathematical assumption was changed. The publishing check rejected all three again.\n\n**Publishing error.** I tried the three files together, then each one on its own. Every attempt was rejected by the automated publication check. It says each file contains restricted material that cannot be released. I read `GateATask3.lean`, and it is ordinary Mathlib mathematics, so this looks like a false positive. I have reported it to the Harmonic team for manual review; they will not reply in this conversation. I did not paste the full texts below: that would get around the same check that blocked publishing. If the team releases the files, the checksums below let you confirm the exact original bytes.\n\n**Published this time:** `RequestProject/GateAK2.lean`, `RequestProject/GateAK2Completion.lean` and `RequestProject/GateAGlobalPackages.lean`. These are the project files that `GateATask2Geometry.lean` imports. `GateATask1.lean` was already published in the earlier export.\n\n**Full SHA256 checksums and imports** (Lean 4.28.0, Mathlib `v4.28.0`, commit `8f9d9cff6bd728b17a24e163c9402775d9e6a365`; nothing has been compiled under 4.32):\n- `RequestProject/GateATask2Geometry.lean` (280 lines): `e4ce6f25df4c7065ac50eef215113ec96af70e2b22c27fa9cc7dd8b6c14e2887`. Imports: `public import RequestProject.GateAGlobalPackages`, `public import Mathlib.Topology.Gluing`.\n- `RequestProject/GateATask3.lean` (137 lines): `37f55b58f7652e68f6db97ec8dca03162be273c97aa2cde342b0d216b02e4bd5`. Imports: `public import Mathlib`.\n- `GateA_Tasks123_Report.md`: `2a48997d3b9e724fc5c7882f6ec3bb208c469021eb5cfafe66e2b7bff75acbd2`. It is Markdown, so it has no imports.\n- `RequestProject/GateATask1.lean` (248 lines), published earlier: `79842c052de6d6e890040eabc5f282d6bf83e688b138f6cf90a751dfe8f1bbdb`.\n\n**Import chain for `GateATask2Geometry.lean`** (each file is listed with its own imports):\n- `GateAGlobalPackages.lean` (`54a2812c6be21ae0f4993c8764a6cff8237e2996aea40f17a13bed43d4349730`) imports `RequestProject.GateAK2Completion`, `Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing` and `Mathlib.Tactic.Module`.\n- `GateAK2Completion.lean` (`d5bbc4f2204b77262928bbbb9ee0f9cb42f533390b4f5caded334f78d9e01e1a`) imports `RequestProject.GateAK2`, `Mathlib.RingTheory.AdicCompletion.Algebra` and `Mathlib.RingTheory.Spectrum.Prime.Topology`.\n- `GateAK2.lean` (`b9db740254ca0ae108d5700f91fb46067be54b4be9bf49530c18bc7395efb38b`) imports `Mathlib.RingTheory.Localization.Away.Basic`.\n\n**Scope.** These are local kernels and helper theorems only. They do not close the original model, the marked-fibre comparison, E, hJoint or Gate A. This was a recovery-only request, so no new build results are claimed.",
+  "retrieval": {
+    "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/aristotle-five-kernels-20261025/global-dispatch/artifact-recovery-20261026/result.tar.gz",
+    "sha256": "4209085431ad649f3eac750e9547b17834f0ffec1d79b83aafa0671af0229bba",
+    "review_status": "unreviewed_do_not_execute"
+  }
+}

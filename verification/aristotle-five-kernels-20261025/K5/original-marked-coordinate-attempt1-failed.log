@@ -1,0 +1,138 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:30:48: error(lean.unknownIdentifier): Unknown identifier `htau`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:40:43: error(lean.unknownIdentifier): Unknown identifier `htau`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:56:38: error(lean.unknownIdentifier): Unknown identifier `hw`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:56:41: error(lean.unknownIdentifier): Unknown identifier `hb`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:58:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑↑z ^ (2 * InitialThetaData.ℓ D)
+in the target expression
+  ‖↑↑z ^ (2 * D.prime.ℓ)‖ = ‖qrootOf D ((InitialThetaData.V D).sectFin w) ^ (2 * D.prime.ℓ)‖
+
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+hz : ↑↑z ^ (2 * InitialThetaData.ℓ D) = ↑(localTate h27 D w ⋯).t.q
+⊢ ‖↑↑z ^ (2 * D.prime.ℓ)‖ = ‖qrootOf D ((InitialThetaData.V D).sectFin w) ^ (2 * D.prime.ℓ)‖
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:72:66: error(lean.unknownIdentifier): Unknown identifier `htau`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:75:13: error: Function expected at
+  markedRoot_norm h27 D htwo w z
+but this term has type
+  ‖↑↑z‖ = ‖qrootOf D ((InitialThetaData.V D).sectFin w)‖
+
+Note: Expected a function because this term is being applied to the argument
+  hw
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:68:46: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+j : ℕ
+ht : ‖↑tau‖ = 1
+⊢ ‖fixedChartX h27 D htwo w z tau j‖ = 1
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:90:65: error(lean.unknownIdentifier): Unknown identifier `htau`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:89:76: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+j : ℕ
+⊢ ‖qrootOf D ((InitialThetaData.V D).sectFin w)‖ / ‖fixedChartX h27 D htwo w z tau j‖ =
+    ‖qrootOf D ((InitialThetaData.V D).sectFin w)‖
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:97:44: error(lean.unknownIdentifier): Unknown identifier `htau`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:105:43: error: Application type mismatch: The argument
+  htau
+has type
+  tau ^ 2 = -1
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  fixedChartX_norm h27 D htwo w z tau htau
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:110:46: error: Application type mismatch: The argument
+  htau
+has type
+  tau ^ 2 = -1
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  fixedChartY_norm h27 D htwo w z tau htau
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:109:69: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+htau : tau ^ 2 = -1
+hw : w ∈ D.VBad
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+j : ℕ
+⊢ ‖fixedChartY h27 D htwo w z tau j‖ ≤ 1
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:115:42: error: Application type mismatch: The argument
+  htau
+has type
+  tau ^ 2 = -1
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  fixedChartIntegerX h27 D htwo w z tau htau
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:116:44: error: Application type mismatch: The argument
+  htau
+has type
+  tau ^ 2 = -1
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  fixedChartIntegerY h27 D htwo w z tau htau
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:119:34: error(lean.unknownIdentifier): Unknown identifier `z`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:119:36: error(lean.unknownIdentifier): Unknown identifier `tau`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:119:40: error(lean.unknownIdentifier): Unknown identifier `htau`
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedEllCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedEllCoordinate_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedEllCoordinate_ell' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.markedRoot_norm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedChartX' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedChartX_norm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedChartY' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedChartY_norm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedChartXY' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedChartIntegerX' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedChartIntegerY' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedChartIntegerXY' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

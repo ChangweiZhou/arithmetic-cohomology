@@ -1,0 +1,59 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineOverlapRestriction.lean:102:53: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsIso (LocallyRingedSpace.IsOpenImmersion.invApp (sourceOverlap D w htwo hw n i) ⊤)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineOverlapRestriction.lean:113:2: error: Tactic `rfl` failed: The left-hand side
+  (overlapSectionsEquiv D w htwo hw n i) a
+is not definitionally equal to the right-hand side
+  (CommRingCat.Hom.hom (PresheafedSpace.IsOpenImmersion.invApp (sourceOverlap D w htwo hw n i).toHom ⊤))
+    ((globalSectionsEquiv
+          (GateASourceEtaLevelLine.overlapIdeal ((T D w htwo hw).R n) ((T D w htwo hw).I n) ((T D w htwo hw).q n)
+            ⋯)).symm
+      a)
+
+D : InitialThetaData
+w : NumberField.FinitePlace D.Kt
+htwo : TwoTorsionRational D
+hw : IsBadK D w
+n : ℕ+
+i : ULift.{u, 0} ℤ
+a : GateARootChainGlue.Ax ((T D w htwo hw).R n) ((T D w htwo hw).I n) ((T D w htwo hw).q n)
+⊢ (overlapSectionsEquiv D w htwo hw n i) a =
+    (CommRingCat.Hom.hom (PresheafedSpace.IsOpenImmersion.invApp (sourceOverlap D w htwo hw n i).toHom ⊤))
+      ((globalSectionsEquiv
+            (GateASourceEtaLevelLine.overlapIdeal ((T D w htwo hw).R n) ((T D w htwo hw).I n) ((T D w htwo hw).q n)
+              ⋯)).symm
+        a)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineOverlapRestriction.lean:145:36: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineOverlapRestriction.lean:150:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineOverlapRestriction.lean:177:8: error: (kernel) unknown constant 'Iut.SourceFaithful.GateASourceLineOverlapRestriction.frameSections_quadraticTransition'
+'Iut.SourceFaithful.GateASourceLineOverlapRestriction.canonicalOverlapRestriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineOverlapRestriction.canonicalOverlapRestriction_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineOverlapRestriction.intrinsicSectionMap_framePower' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineOverlapRestriction.frameSections_quadraticTransition' does not depend on any axioms
+'Iut.SourceFaithful.GateASourceLineOverlapRestriction.intrinsicSectionMap_quadraticTransition' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ Iut.SourceFaithful.GateASourceLineOverlapRestriction.intrinsicSectionMap_quadraticTransition]
+'Iut.SourceFaithful.GateASourceLineOverlapRestriction.canonicalOverlapRestriction_fac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineOverlapRestriction.canonicalOverlapPullbackSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

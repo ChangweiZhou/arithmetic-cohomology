@@ -1,0 +1,130 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalPolynomialEvaluation.lean:50:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (annulusMk (↥(Integers D ((InitialThetaData.V D).sectFin w))) (maximalIdeal D ((InitialThetaData.V D).sectFin w))
+      (parameter D ((InitialThetaData.V D).sectFin w) htwo hb))
+    (annulusX (↥(Integers D ((InitialThetaData.V D).sectFin w))) (maximalIdeal D ((InitialThetaData.V D).sectFin w)))
+in the target expression
+  (originalNodeEval h27 D htwo w hw hb prime z tau htau j)
+      ((annulusMk (↥(Integers D ((InitialThetaData.V D).sectFin w))) (maximalIdeal D ((InitialThetaData.V D).sectFin w))
+          (parameter D ((InitialThetaData.V D).sectFin w) htwo hb))
+        (if ⟨0, ⋯⟩ = 0 then
+          annulusX (↥(Integers D ((InitialThetaData.V D).sectFin w)))
+            (maximalIdeal D ((InitialThetaData.V D).sectFin w))
+        else
+          annulusY (↥(Integers D ((InitialThetaData.V D).sectFin w)))
+            (maximalIdeal D ((InitialThetaData.V D).sectFin w)))) =
+    (originalIntegerMap D ((InitialThetaData.V D).sectFin w) prime)
+      (sourcePolynomialPoint h27 D htwo w hw hb z tau htau j ⟨0, ⋯⟩)
+
+case hX.«0»
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+prime : Nat.Primes
+inst✝ : Fact (residueChar ((InitialThetaData.V D).sectFin w) = ↑prime)
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+htau : tau ^ 2 = -1
+j : ℕ
+⊢ (originalNodeEval h27 D htwo w hw hb prime z tau htau j)
+      ((annulusMk (↥(Integers D ((InitialThetaData.V D).sectFin w))) (maximalIdeal D ((InitialThetaData.V D).sectFin w))
+          (parameter D ((InitialThetaData.V D).sectFin w) htwo hb))
+        (if ⟨0, ⋯⟩ = 0 then
+          annulusX (↥(Integers D ((InitialThetaData.V D).sectFin w)))
+            (maximalIdeal D ((InitialThetaData.V D).sectFin w))
+        else
+          annulusY (↥(Integers D ((InitialThetaData.V D).sectFin w)))
+            (maximalIdeal D ((InitialThetaData.V D).sectFin w)))) =
+    (originalIntegerMap D ((InitialThetaData.V D).sectFin w) prime)
+      (sourcePolynomialPoint h27 D htwo w hw hb z tau htau j ⟨0, ⋯⟩)
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    prime
+  has type
+    Nat.Primes
+  but is expected to have type
+    { p // Nat.Prime p }
+  in the application
+    ↑prime
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalPolynomialEvaluation.lean:58:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (annulusMk (↥(Integers D ((InitialThetaData.V D).sectFin w))) (maximalIdeal D ((InitialThetaData.V D).sectFin w))
+      (parameter D ((InitialThetaData.V D).sectFin w) htwo hb))
+    (annulusY (↥(Integers D ((InitialThetaData.V D).sectFin w))) (maximalIdeal D ((InitialThetaData.V D).sectFin w)))
+in the target expression
+  (originalNodeEval h27 D htwo w hw hb prime z tau htau j)
+      ((annulusMk (↥(Integers D ((InitialThetaData.V D).sectFin w))) (maximalIdeal D ((InitialThetaData.V D).sectFin w))
+          (parameter D ((InitialThetaData.V D).sectFin w) htwo hb))
+        (if ⟨1, ⋯⟩ = 0 then
+          annulusX (↥(Integers D ((InitialThetaData.V D).sectFin w)))
+            (maximalIdeal D ((InitialThetaData.V D).sectFin w))
+        else
+          annulusY (↥(Integers D ((InitialThetaData.V D).sectFin w)))
+            (maximalIdeal D ((InitialThetaData.V D).sectFin w)))) =
+    (originalIntegerMap D ((InitialThetaData.V D).sectFin w) prime)
+      (sourcePolynomialPoint h27 D htwo w hw hb z tau htau j ⟨1, ⋯⟩)
+
+case hX.«1»
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+prime : Nat.Primes
+inst✝ : Fact (residueChar ((InitialThetaData.V D).sectFin w) = ↑prime)
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+htau : tau ^ 2 = -1
+j : ℕ
+⊢ (originalNodeEval h27 D htwo w hw hb prime z tau htau j)
+      ((annulusMk (↥(Integers D ((InitialThetaData.V D).sectFin w))) (maximalIdeal D ((InitialThetaData.V D).sectFin w))
+          (parameter D ((InitialThetaData.V D).sectFin w) htwo hb))
+        (if ⟨1, ⋯⟩ = 0 then
+          annulusX (↥(Integers D ((InitialThetaData.V D).sectFin w)))
+            (maximalIdeal D ((InitialThetaData.V D).sectFin w))
+        else
+          annulusY (↥(Integers D ((InitialThetaData.V D).sectFin w)))
+            (maximalIdeal D ((InitialThetaData.V D).sectFin w)))) =
+    (originalIntegerMap D ((InitialThetaData.V D).sectFin w) prime)
+      (sourcePolynomialPoint h27 D htwo w hw hb z tau htau j ⟨1, ⋯⟩)
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    prime
+  has type
+    Nat.Primes
+  but is expected to have type
+    { p // Nat.Prime p }
+  in the application
+    ↑prime
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalPolynomialEvaluation.lean:49:34: warning: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  simp only [RingHom.comp_apply, nodePolynomialMap, sourcePolynomialEval,
+         ̵ ̵MvPolynomial.eval₂Hom_X',̵ ̵i̵t̵e̵_̵t̵r̵u̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalPolynomialEvaluation.lean:57:34: warning: This simp argument is unused:
+  if_neg (by decide : (1 : Fin 2) ≠ 0)
+
+Hint: Omit it from the simp argument list.
+  simp only [RingHom.comp_apply, nodePolynomialMap, sourcePolynomialEval,
+        M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵e̵v̵a̵l̵₂̵H̵o̵m̵_̵X̵'̵,̵ ̵i̵f̵_̵n̵e̵g̵ ̵(̵b̵y̵ ̵d̵e̵c̵i̵d̵e̵ ̵:̵ ̵(̵1̵ ̵:̵ ̵F̵i̵n̵ ̵2̵)̵ ̵≠̵ ̵0̵)̵]̵M̲v̲P̲o̲l̲y̲n̲o̲m̲i̲a̲l̲.̲e̲v̲a̲l̲₂̲H̲o̲m̲_̲X̲'̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.GateANativeThetaOriginalPolynomialEvaluation.sourcePolynomialPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalPolynomialEvaluation.sourcePolynomialEval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalPolynomialEvaluation.original_polynomial_commutes' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

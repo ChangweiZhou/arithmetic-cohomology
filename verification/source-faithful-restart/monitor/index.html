@@ -11,8 +11,8 @@
 <main>
   <header>
     <div class="eyebrow">MOCHIZUKI PROJECT <span> / </span> WORKSPACE MONITOR</div>
-    <div class="heading"><h1>Three proof workers.<br>Two verification lanes.</h1><div class="connection"><span id="connection" class="badge neutral">Connecting</span><p id="connection-time">Reading local worker files…</p></div></div>
-    <p class="intro">Follow the reconstruction toward Corollary 3.12. Worker activity, checked results and arithmetic proof obligations are tracked separately.</p>
+    <div class="heading"><h1>Three proof workers.<br>One compiler queue.</h1><div class="connection"><span id="connection" class="badge neutral">Connecting</span><p id="connection-time">Reading local worker files…</p></div></div>
+    <p class="intro">Track the original model, source markings and native comparison needed for canonical E and SAME-E hJoint.</p>
     <p id="worker-health" class="muted">Reading actual runtime observations…</p>
   </header>
 
@@ -20,6 +20,8 @@
     <span class="marker amber"></span><div><strong>Corollary 3.12 · unverified</strong><p id="proof-note">A completed worker pass does not mean the corresponding arithmetic step is proved.</p></div>
   </section>
 
+
+  <section class="proof-banner" aria-label="Current Aristotle verification"><div><strong>Aristotle · returned with errors</strong><p>Received source-polynomial helper: Lean 4.32 PASS · 13 axiom audits. Original span and convolution inputs still need integration. Gluing proof, isogeny proof and report remain blocked by the remote publication check.</p><p><strong>Canonical E: OPEN · SAME-E hJoint: OPEN</strong></p></div></section>
   <section class="overview" aria-label="Worker overview">
     <div><span id="running-count" class="number">—</span><span>active Lean checks</span></div>
     <div><span id="completed-count" class="number">—</span><span>draft batches ready</span></div>

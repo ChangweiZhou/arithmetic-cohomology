@@ -1,0 +1,44 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaMonomialFamilies.lean:26:2: error: unsolved goals
+case summable
+K : Type u_1
+inst✝² : NormedField K
+inst✝¹ : CompleteSpace K
+inst✝ : IsUltrametricDist K
+T : TateParameter K
+u : Kˣ
+⊢ Summable fun n => if n = 0 then ↑u ^ n else 0
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaMonomialFamilies.lean:31:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateAFiniteThetaMonomialFamilies.one_value`:
+  [CompleteSpace K]
+  [IsUltrametricDist K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace K] [IsUltrametricDist K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaMonomialFamilies.lean:41:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @TateParameter.IsWeightFamily K inst✝² T (d * n + d) (multiplier T ^ (d * n) * multiplier T ^ d) fun n_1 =>
+    ∑' (m : ℤ), powerCoeff c n (n_1 - m) * c m
+but is expected to have type
+  @TateParameter.IsWeightFamily K inst✝² T (d * n + d) (multiplier T ^ (d * n) * multiplier T ^ d)
+    (conv (powerCoeff c n) c)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaMonomialFamilies.lean:68:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @TateParameter.IsWeightFamily K inst✝² T (2 * i + (3 * e + m))
+    (multiplier T ^ (2 * i) * (multiplier T ^ (3 * e) * multiplier T ^ m)) fun n =>
+    ∑' (m_1 : ℤ),
+      powerCoeff T.XThetaSqCoeff i (n - m_1) *
+        ∑' (m_2 : ℤ), powerCoeff T.YThetaCubeCoeff e (m_1 - m_2) * powerCoeff (T.thetaBlock (-1)) m m_2
+but is expected to have type
+  @TateParameter.IsWeightFamily K inst✝² T (2 * i + (3 * e + m))
+    (multiplier T ^ (2 * i) * (multiplier T ^ (3 * e) * multiplier T ^ m))
+    (conv (powerCoeff T.XThetaSqCoeff i) (conv (powerCoeff T.YThetaCubeCoeff e) (powerCoeff (T.thetaBlock (-1)) m)))
+'Iut.SourceFaithful.GateAFiniteThetaMonomialFamilies.monomial_weight' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaMonomialFamilies.monomial_value' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

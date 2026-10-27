@@ -1,0 +1,31 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaCompletedProduct.lean:76:17: error(lean.unknownIdentifier): Unknown identifier `pow_le_pow_right_of_le_one₀`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaCompletedProduct.lean:74:84: error: Tactic `rfl` failed: The left-hand side
+  dist ↑(partialCorrection x y a M m) ↑(completedCorrection p a x y hpos hlt hM)
+is not definitionally equal to the right-hand side
+  ‖partialCorrection x y a M m - completedCorrection p a x y hpos hlt hM‖
+
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+a x y : ↥(CompletedIntegers p)
+hpos : 0 < ‖a‖
+hlt : ‖a‖ < 1
+M : ℕ
+hM : 0 < M
+this : IsAdicComplete (Ideal.span {a}) ↥(CompletedIntegers p) := principal_adicComplete p a hpos hlt
+ε : ℝ
+hε : ε > 0
+n : ℕ
+hn : ‖a‖ ^ n < ε
+m : ℕ
+hm : m ≥ n
+hmem : partialCorrection x y a M m - thetaCorrection (Ideal.span {a}) x y a ⋯ hM ∈ Ideal.span {a} ^ m
+hb : ‖partialCorrection x y a M m - completedCorrection p a x y hpos hlt hM‖ ≤ ‖a‖ ^ m
+⊢ dist ↑(partialCorrection x y a M m) ↑(completedCorrection p a x y hpos hlt hM) =
+    ‖partialCorrection x y a M m - completedCorrection p a x y hpos hlt hM‖
+'Iut.SourceFaithful.GateAFiniteThetaCompletedProduct.analyticPartial_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaCompletedProduct.completedCorrection_tendsto' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

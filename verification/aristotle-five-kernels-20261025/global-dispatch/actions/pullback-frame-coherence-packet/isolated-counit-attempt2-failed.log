@@ -1,0 +1,216 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:20:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:56:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:84:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:85:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:105:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:220:88: error: unsolved goals
+X Y : LocallyRingedSpace
+f : Y ⟶ X
+ι : Type
+U : ι → Opens ↑↑X.toPresheafedSpace
+c : ModCocycle U
+hU : ⨆ i, U i = ⊤
+N : SheafOfModules Y.ringSheaf
+V : Opens ↑↑X.toPresheafedSpace
+s : ↑((modTwist (modTwist ((SheafOfModules.pushforward (Hom.toRingSheafHom f)).obj N) c⁻¹) c).val.obj (op V))
+i : ι
+⊢ modRes (modTwistComp (modTwistComp s i) i) (V ⊓ U i) ⋯ =
+    modRes
+      ((ModuleCat.Hom.hom
+          (((PresheafOfModules.pushforward (Hom.toRingSheafHom f).hom).map (modTwistOneIso N ⋯).hom.val).app (op V)))
+        ((ModuleCat.Hom.hom
+            (((PresheafOfModules.pushforward (Hom.toRingSheafHom f).hom).map (modTwistCongrHom N ⋯).val).app (op V)))
+          ((ModuleCat.Hom.hom
+              (((PresheafOfModules.pushforward (Hom.toRingSheafHom f).hom).map
+                    (modTwistTwistHom (cocycleComap f c)⁻¹ (cocycleComap f c)).val).app
+                (op V)))
+            (modTwistMk
+              (fun i ↦
+                modTwistComp
+                  ((ModuleCat.Hom.hom
+                      ((modTwistMap c
+                              (modHomMk
+                                  (fun V ↦
+                                    { toFun := fun s ↦ modTwistMk (fun i ↦ modTwistComp s i) ⋯, map_zero' := ⋯,
+                                      map_add' := ⋯ })
+                                  ⋯ ⋯ ≫
+                                (SheafOfModules.pushforward (Hom.toRingSheafHom f)).map (modTwistCongrHom N ⋯))).val.app
+                        (op V)))
+                    s)
+                  i)
+              ⋯))))
+      (V ⊓ U i) ⋯
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:232:4: warning: This simp argument is unused:
+  modTwistFunctorCompIso
+
+Hint: Omit it from the simp argument list.
+  simp [negativePushforwardComparison, modTwistFunctorPushforwardIso, pushforwardModTwistIso,
+      pushforwardModTwistHom, pushforwardModTwistInv,
+  ̵  ̵ ̵ ̵modTwistFunctorCom̵p̵I̵s̵o̵,̵ ̵m̵o̵d̵T̵w̵i̵s̵t̵F̵u̵nc̵t̵o̵r̵C̵o̵n̵gr, modTwistFunctorOneIso,
+      twistOneHom_component, modTwistComp_modTwistMap_app,
+  ̵  ̵ ̵ ̵modTwistComp_modTwistTwistHom_app,
+  ̲  ̲ ̲ ̲modTwistComp_toModTwistOne_app]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:232:50: warning: This simp argument is unused:
+  modTwistFunctorOneIso
+
+Hint: Omit it from the simp argument list.
+  simp [negativePushforwardComparison, modTwistFunctorPushforwardIso, pushforwardModTwistIso,
+      pushforwardModTwistHom, pushforwardModTwistInv,
+  ̵  ̵ ̵ ̵modTwistFunctorCompIso, modTwistFunctorCongr, ̵m̵o̵d̵T̵w̵i̵s̵t̵F̵u̵n̵c̵t̵o̵r̵O̵n̵e̵I̵s̵o̵,̵
+      twistOneHom_component, modTwistComp_modTwistMap_app,
+  ̵  ̵ ̵ ̵modTwistComp_modTwistTwistHom_app,
+  ̲  ̲ ̲ ̲modTwistComp_toModTwistOne_app]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:233:4: warning: This simp argument is unused:
+  twistOneHom_component
+
+Hint: Omit it from the simp argument list.
+  simp [negativePushforwardComparison, modTwistFunctorPushforwardIso, pushforwardModTwistIso,
+      pushforwardModTwistHom, pushforwardModTwistInv,
+  ̵  ̵ ̵ ̵modTwistFunctorCompIso, modTwistFunctorCongr,
+  ̲  ̲ ̲ ̲modTwistFunctorOneIso,
+  ̵  ̵ ̵ ̵t̵w̵i̵s̵t̵O̵n̵e̵H̵o̵m_̵c̵om̵p̵o̵n̵e̵n̵t̵,̵ ̵m̵o̵dTwistComp_modTwistMap_app,
+  ̵  ̵ ̵ ̵modTwistComp_modTwistTwistHom_app,
+  ̲  ̲ ̲ ̲modTwistComp_toModTwistOne_app]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:233:27: warning: This simp argument is unused:
+  modTwistComp_modTwistMap_app
+
+Hint: Omit it from the simp argument list.
+  simp [negativePushforwardComparison, modTwistFunctorPushforwardIso, pushforwardModTwistIso,
+      pushforwardModTwistHom, pushforwardModTwistInv,
+  ̵  ̵ ̵ ̵modTwistFunctorCompIso, modTwistFunctorCongr,
+  ̲  ̲ ̲ ̲modTwistFunctorOneIso,
+  ̵  ̵ ̵ ̵twistOneHom_component, modTwistComp_modTwistM̵a̵p̵_̵a̵p̵p̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵o̵d̵TwistC̵o̵m̵p̵_̵m̵o̵d̵T̵w̵i̵s̵t̵T̵w̵i̵s̵t̵Hom_app,
+  ̲  ̲ ̲ ̲modTwistComp_toModTwistOne_app]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:234:39: warning: This simp argument is unused:
+  modTwistComp_toModTwistOne_app
+
+Hint: Omit it from the simp argument list.
+  simp [negativePushforwardComparison, modTwistFunctorPushforwardIso, pushforwardModTwistIso,
+      pushforwardModTwistHom, pushforwardModTwistInv,
+  ̵  ̵ ̵ ̵modTwistFunctorCompIso, modTwistFunctorCongr,
+  ̲  ̲ ̲ ̲modTwistFunctorOneIso,
+  ̵  ̵ ̵ ̵twistOneHom_component, modTwistComp_modTwistMap_app,
+      modTwistComp_modTwistTwistHom_app,̵ ̵m̵o̵d̵T̵w̵i̵s̵t̵C̵o̵m̵p̵_̵t̵o̵M̵o̵d̵T̵w̵i̵s̵t̵O̵n̵e̵_̵a̵p̵p̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:237:23: warning: This simp argument is unused:
+  PresheafOfModules.pushforward_map_app_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵P̵r̵e̵s̵h̵e̵a̵f̵O̵f̵M̵o̵d̵u̵l̵e̵s̵.̵p̵u̵s̵h̵f̵o̵r̵w̵a̵r̵d̵_̵m̵a̵p̵_̵a̵p̵p̵_̵a̵p̵p̵l̵y̵,̵
+  ̵ ̵ ̵ ̵ ̵t̵w̵i̵s̵t̵O̵n̵e̵H̵o̵m̵_̵c̵o̵m̵p̵o̵n̵e̵n̵t̵,̵[̲t̲w̲i̲s̲t̲O̲n̲e̲H̲o̲m̲_̲c̲o̲m̲p̲o̲n̲e̲n̲t̲,̲ twistCongr_component, modTwistComp_modTwistMk,
+      modTwistComp_modTwistMap_app, modTwistComp_modTwistTwistHom_app, modTwistSectionsEquiv_apply,
+  ̲  ̲ ̲ ̲modRes_res, modRes_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:238:4: warning: This simp argument is unused:
+  twistOneHom_component
+
+Hint: Omit it from the simp argument list.
+  simp only [PresheafOfModules.pushforward_map_app_apply,
+  ̵  ̵ ̵ ̵twistO̵n̵e̵H̵o̵m̵_̵c̵o̵m̵p̵o̵n̵e̵n̵t̵,̵ ̵t̵w̵i̵s̵t̵Congr_component,
+  ̲  ̲ ̲ ̲modTwistComp_modTwistMk,
+  ̵  ̵ ̵ ̵modTwistComp_modTwistMap_app, modTwistComp_modTwistTwistHom_app,
+      modTwistSectionsEquiv_apply, modRes_res, modRes_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:238:27: warning: This simp argument is unused:
+  twistCongr_component
+
+Hint: Omit it from the simp argument list.
+  simp only [PresheafOfModules.pushforward_map_app_apply, twistOneHom_component,
+  ̲  ̲ ̲ ̲t̵w̵i̵s̵t̵C̵o̵n̵g̵r̵_̵c̵o̵m̵p̵o̵n̵e̵n̵t̵,̵ ̵modTwistComp_modTwistMk, modTwistComp_modTwistMap_app, modTwistComp_modTwistTwistHom_app,
+      modTwistSectionsEquiv_apply, modRes_res, modRes_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:238:49: warning: This simp argument is unused:
+  modTwistComp_modTwistMk
+
+Hint: Omit it from the simp argument list.
+  simp only [PresheafOfModules.pushforward_map_app_apply,
+  ̵  ̵ ̵ ̵twistOneHom_component,
+  ̲  ̲ ̲ ̲twistCongr_component, modTwistComp_modTwistMk̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵o̵d̵T̵w̵i̵s̵t̵C̵o̵m̵p̵_̵m̵o̵d̵T̵w̵i̵s̵t̵M̵ap_app, modTwistComp_modTwistTwistHom_app,
+      modTwistSectionsEquiv_apply, modRes_res, modRes_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:239:4: warning: This simp argument is unused:
+  modTwistComp_modTwistMap_app
+
+Hint: Omit it from the simp argument list.
+  simp only [PresheafOfModules.pushforward_map_app_apply,
+  ̵  ̵ ̵ ̵twistOneHom_component,
+  ̲  ̲ ̲ ̲twistCongr_component, modTwistComp_modTwistMk,
+  ̵  ̵ ̵ ̵modTwistComp_modTwistM̵a̵p̵_̵a̵p̵p̵,̵ ̵m̵o̵d̵TwistC̵o̵m̵p̵_̵m̵o̵d̵T̵w̵i̵s̵t̵T̵w̵i̵s̵t̵Hom_app,
+      modTwistSectionsEquiv_apply, modRes_res, modRes_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:239:34: warning: This simp argument is unused:
+  modTwistComp_modTwistTwistHom_app
+
+Hint: Omit it from the simp argument list.
+  simp only [PresheafOfModules.pushforward_map_app_apply, twistOneHom_component,
+  ̲  ̲ ̲ ̲twistCongr_component, modTwistComp_modTwistMk, modTwistComp_modTwistMap_app,
+  ̲  ̲ ̲ ̲m̵o̵d̵T̵w̵i̵s̵t̵C̵o̵m̵p̵_̵m̵o̵d̵T̵w̵i̵s̵t̵T̵w̵i̵s̵t̵H̵o̵m̵_̵a̵p̵p̵,̵modTwistSectionsEquiv_apply, modRes_res, modRes_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:240:33: warning: This simp argument is unused:
+  modRes_res
+
+Hint: Omit it from the simp argument list.
+  simp only [PresheafOfModules.pushforward_map_app_apply,
+  ̵  ̵ ̵ ̵twistOneHom_component,
+  ̲  ̲ ̲ ̲twistCongr_component, modTwistComp_modTwistMk,
+  ̵  ̵ ̵ ̵modTwistComp_modTwistMap_app,
+  ̲  ̲ ̲ ̲modTwistComp_modTwistTwistHom_app,
+  ̵  ̵ ̵ ̵modTwistSectionsEquiv_apply, modRes_r̵e̵s,̵ ̵m̵o̵d̵R̵es̵_̵s̵e̵lf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:240:45: warning: This simp argument is unused:
+  modRes_self
+
+Hint: Omit it from the simp argument list.
+  simp only [PresheafOfModules.pushforward_map_app_apply,
+  ̵  ̵ ̵ ̵twistOneHom_component,
+  ̲  ̲ ̲ ̲twistCongr_component, modTwistComp_modTwistMk,
+  ̵  ̵ ̵ ̵modTwistComp_modTwistMap_app,
+  ̲  ̲ ̲ ̲modTwistComp_modTwistTwistHom_app,
+  ̵  ̵ ̵ ̵modTwistSectionsEquiv_apply, modRes_res,̵ ̵m̵o̵d̵R̵e̵s̵_̵s̵e̵l̵f̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.PullbackTwistCounitKernel.pushforward_map_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.PullbackTwistCounitKernel.twistCongr_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.PullbackTwistCounitKernel.twistOneInv_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.PullbackTwistCounitKernel.twistCounit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.PullbackTwistCounitKernel.twistOneHom_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.PullbackTwistCounitKernel.pushforward_counit_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,16 @@
+EXACT NEXT ORIGINAL MODEL-CHANGE CONSUMER (source design, not a theorem claim)
+
+Existing API is Iut.Cor312.ThetaData.VariableChangePoint:
+ Iut.Anabelian.vcX V x=(x−V.r)/V.u²,
+ vcY V x y=(y−V.t−V.s*(x−V.r))/V.u³,
+ vcX_of,vcY_of recover x=V.u²*X+V.r,
+ y=V.u³*Y+V.u²*V.s*X+V.t,
+ equation_vc V W x y : W.Equation x y ↔ (V•W).Equation (vcX V x)(vcY V x y).
+Actual retained V=modelChange h27 D w hw, with modelChange_smul: V•localCurve.E=localTate.t.tateCurve.
+
+Given actual power fractions X=A/D and Y=B/D² (now source construction target), transport to ORIGINAL Weierstrass model by literal source polynomials:
+ A0=V.u²*A+V.r*D;
+ B0=V.u³*B+V.u²*V.s*A*D+V.t*D².
+Then xOriginal=A0/D, yOriginal=B0/D². SAME denominator and exact original cusp open retained; no new graph/sheet/root choices. Derive cubic from actual scalar point equations via equation_vc and vcX_of/vcY_of, then accepted faithful punctured eval criterion. This avoids needing an unavailable ring-level VariableChange coordinate-equivalence API and proves actual original-model coordinate map, not just isomorphic-j/model naming.
+
+The next relation STILL does not identify nativeAffine.R with original affine E coordinate ring. Native ring is genuine Galois-data integral closure in geomField, preserving original level M and full Acting. Need actual orbifold pullback over invariant base plus all components/mark/action/source comparison. Do not set native ring equal to E ring or set Acting to constants/GK or trivial. NativeCoordinateEquiv is an existing cast, not this missing morphism.

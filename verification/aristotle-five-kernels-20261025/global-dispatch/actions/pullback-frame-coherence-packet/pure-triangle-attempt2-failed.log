@@ -1,0 +1,39 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/TwistComparisonTriangle.lean:25:6: error: Type mismatch: After simplification, term
+  congrArg (fun k ↦ k ≫ P.map ε) hn
+ has type
+  (T.map (P.map η) ≫ α.inv.app (e.inverse.obj (e.functor.obj M))) ≫ P.map ε =
+    (α.inv.app M ≫ P.map (e.functor.map η)) ≫ P.map ε
+but is expected to have type
+  T.map (P.map η) ≫ α.inv.app (e.inverse.obj (e.functor.obj M)) ≫ P.map ε =
+    α.inv.app M ≫ P.map (e.functor.map η) ≫ P.map ε
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/TwistComparisonTriangle.lean:27:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  P.map ?f ≫ P.map ?g
+in the target expression
+  α.inv.app M ≫ P.map (e.functor.map η) ≫ P.map ε = α.inv.app M
+
+C : Type u₁
+inst✝¹ : Category.{v₁, u₁} C
+D : Type u₂
+inst✝ : Category.{v₂, u₂} D
+P : C ⥤ D
+T : D ⥤ D
+e : C ≌ C
+α : e.functor ⋙ P ≅ P ⋙ T
+M : C
+η : M ⟶ e.inverse.obj (e.functor.obj M) := e.unit.app M
+ε : e.functor.obj (e.inverse.obj (e.functor.obj M)) ⟶ e.functor.obj M := e.counit.app (e.functor.obj M)
+hn : T.map (P.map η) ≫ α.inv.app (e.inverse.obj (e.functor.obj M)) = α.inv.app M ≫ P.map (e.functor.map η)
+ht : e.functor.map η ≫ ε = 𝟙 (e.functor.obj M)
+⊢ α.inv.app M ≫ P.map (e.functor.map η) ≫ P.map ε = α.inv.app M
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    P.map (e.functor.map η)
+  has type
+    @Quiver.Hom D inst✝.toQuiver (P.obj (e.functor.obj M)) (P.obj (e.functor.obj (e.inverse.obj (e.functor.obj M))))
+  but is expected to have type
+    @Quiver.Hom D inst✝.toQuiver ((e.functor ⋙ P).obj M) (P.obj (e.functor.obj (e.inverse.obj (e.functor.obj M))))
+  in the application
+    CategoryStruct.comp (P.map (e.functor.map η))
+'Iut.SourceFaithful.TwistComparisonTriangle.cancel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,84 @@
+{
+  "state": "remote-only-sequential-queue-active",
+  "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
+  "current_remote_task": "c7f5f696-b6e4-4357-8593-affbea1bea37",
+  "execution": "Sequential same-project instruction-only requests; wait terminal/export/scope review before each",
+  "local_compilation": "PAUSED",
+  "tasks": [
+    {
+      "id": "genus-one-normalization",
+      "title": "Construct genus-one invariant-field quotient and finite etale native normalization",
+      "prompt": "geometry/genus-one-normalization/ASSIGNMENT.txt",
+      "prompt_sha256": "f771e52baee8b625e17bc92fad871a1fbcd692a9640abef4bfbbbbabbf1308c2",
+      "prompt_characters": 5401,
+      "state": "accepted",
+      "depends_on": [],
+      "original_integration": "Local source instantiation/formal4.32 verification and original cover/mark comparison still required",
+      "reviewed_at": "2026-10-27T03:23:22.143125+00:00",
+      "task_id": "c7f5f696-b6e4-4357-8593-affbea1bea37"
+    },
+    {
+      "id": "tate-deck-binding",
+      "title": "Derive exact Tate isogeny/deck image and all pullback components",
+      "prompt": "geometry/tate-deck-binding/ASSIGNMENT.txt",
+      "prompt_sha256": "991059995f0a116f5e32e5c290c6611e4725334d1184437121754de1de61fb77",
+      "prompt_characters": 5231,
+      "state": "root-reviewed-ready",
+      "depends_on": [],
+      "original_integration": "Local source instantiation/formal4.32 verification and original cover/mark comparison still required",
+      "reviewed_at": "2026-10-27T03:23:22.143523+00:00"
+    },
+    {
+      "id": "formal-pic-marking",
+      "title": "Formal Picard effectivity and exact degree-two divisor/frame marking",
+      "prompt": "actions/01-formal-pic-marking.txt",
+      "prompt_sha256": "0a0551f9d451bbc1b4485fd0250bfa130d3447925bf671014349170378117de2",
+      "prompt_characters": 4232,
+      "state": "root-reviewed-ready",
+      "depends_on": [],
+      "original_integration": "Original tempered group/model/mark/commonzero bindings remain local; no E or hJoint closure inferred",
+      "reviewed_at": "2026-10-27T05:31:15.700151+00:00"
+    },
+    {
+      "id": "kummer-two-lifts",
+      "title": "Compatible marked Kummer covers, unit normalizations and two genuine lifts",
+      "prompt": "actions/02-kummer-normalization-two-lifts.txt",
+      "prompt_sha256": "cf21f02284f916a04ec42d9e3bb70c9d3e4ba1f9ab0b29436ab0c06f4a06a342",
+      "prompt_characters": 6411,
+      "state": "root-reviewed-ready",
+      "depends_on": [
+        "formal-pic-marking"
+      ],
+      "original_integration": "Original tempered group/model/mark/commonzero bindings remain local; no E or hJoint closure inferred",
+      "reviewed_at": "2026-10-27T05:31:15.700252+00:00"
+    },
+    {
+      "id": "theta-duplication",
+      "title": "Exact theta duplication and two-torsion divisor factorization",
+      "prompt": "evaluation/theta-duplication-assignment.txt",
+      "prompt_sha256": "828e68ede99d05fc44ba8738c5efd3b6d962fa9ec227da72d6fdbf15b4ed5420",
+      "prompt_characters": 1859,
+      "state": "root-reviewed-ready",
+      "depends_on": [],
+      "original_integration": "Local source instantiation/formal4.32 verification and original cover/mark comparison still required",
+      "reviewed_at": "2026-10-27T03:23:22.143694+00:00"
+    },
+    {
+      "id": "division-theta-multiplication",
+      "title": "Standard division polynomial theta multiplication with original factors",
+      "prompt": "evaluation/division-theta-multiplication-assignment.txt",
+      "prompt_sha256": "2074c9b109aced2074fd3460b30460ce9fed34e6bf851bb760364ab312d854fb",
+      "prompt_characters": 3183,
+      "state": "root-reviewed-ready",
+      "depends_on": [],
+      "original_integration": "Local source instantiation/formal4.32 verification and original cover/mark comparison still required",
+      "reviewed_at": "2026-10-27T03:23:22.143896+00:00"
+    }
+  ],
+  "root_action_amendments": [
+    "Require nonzero Cartier section for exact muN lift kernel",
+    "Specify coefficient/base G action and finite-field stability as base data; derive radical extension stability, no line action/splitting assumed"
+  ],
+  "reviewed_task_count": 6,
+  "updated_at": "2026-10-27T05:35:34.681969+00:00"
+}

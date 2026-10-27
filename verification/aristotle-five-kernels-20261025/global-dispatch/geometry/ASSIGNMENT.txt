@@ -1,0 +1,128 @@
+GATE A GLOBAL GEOMETRY — COMPLETED-OVERLAP RESTRICTION NATURALITY
+Delivery: instruction-only mathematical derivation, with optional self-contained Lean 4.28
+kernel. The actual formal-scheme library and original adapters require local Lean 4.32.
+Do not report a remote proof of a replacement kernel as the original global theorem.
+Do not submit a new job from this file: parent will review and submit one task.
+
+Single assigned objective
+-------------------------
+Derive the actual basic-open restriction/comap naturality theorem for formal
+spectra, then explain exactly how it turns the CHECKED original K2 tau/xi
+identity into agreement of signed formal-sheaf sections on the actual doubled
+root-chain overlaps. Prove the restriction identity; do not add it as a field,
+assume it, or identify ordinary localization with an adic formal open.
+Provide an exact finite-level/inverse-limit derivation suitable for local
+formalization if the 4.32 formal APIs cannot be loaded remotely.
+
+Existing generic formal API (all local pinned4.32)
+-------------------------------------------------
+Let A,B be commutative adic rings, I,J finitely generated ideals of definition,
+phi:A ->+* B with hphi:I <= J.comap phi. Let g:A.
+A_g=Localization.Away g; B_phig=Localization.Away(phi g).
+I_g=Ideal.map (algebraMap A A_g) I;
+J_phig=Ideal.map (algebraMap B B_phig) J.
+locPhi:A_g ->+* B_phig is the ACTUAL localization lift of phi.
+The ideal inclusion Ideal.map locPhi I_g <= J_phig must be derived from hphi.
+It induces AdicCompletion.mapCompletion locPhi ... (J_phig.FG).
+
+FormalSpectrum.sectionsBasicOpenEquiv I g identifies
+  Gamma(D(g), O_Spf(A,I))
+with AdicCompletion I_g A_g, NOT A_g.
+FormalSpectrum.map_preimage_basicOpen identifies the inverse image of D(g)
+under Spf(phi) with D(phi g). Transport the sheaf section along this equality
+of opens explicitly. FormalSpectrum.mapSheafHom I J phi hphi is the ACTUAL
+formal structure-sheaf comap, not an additional unspecified ring map.
+
+REQUIRED CONCLUSION (equality of ring homomorphisms):
+  sectionsBasicOpenEquiv J (phi g)
+    o [open-equality transport]
+    o (mapSheafHom I J phi hphi).app D(g)
+    o (sectionsBasicOpenEquiv I g).symm
+  = AdicCompletion.mapCompletion locPhi [DERIVED ideal bound] [derived FG].
+Do not change the source/target completed localization or their ideals.
+
+Suggested proof route, with existing lemma names
+------------------------------------------------
+1. Apply AdicCompletion.eval_a at every positive level n+1; justify joint
+   injectivity using the actual completion inverse limit/extensionality.
+2. Use FormalSpectrum.eval_sectionsBasicOpenEquiv (BasicOpenChartComponent).
+3. Use FormalSpectrum.mapSheafHom_hom_app_pi at U=D(g) to reduce the actual
+   formal comap to levelSheafHom, a genuine Spec quotient-sheaf comap.
+4. Handle restriction along the equality of opens with
+   FormalSpectrum.limit_pi_map_eqToHom (BasicOpenImmersionSheaf).
+5. Show both maps reduce to the same quotient/localization lift at level n+1,
+   using basicOpenLevelEquiv; derive this, do not posit a commuting square.
+6. Reassemble all positive levels. State any exact missing quotient-sheaf
+   naturality lemma with its proof, rather than assuming the requested result.
+
+Original source specialization, NOT an arbitrary new RootData
+-------------------------------------------------------------
+Use accepted GateANativeThetaRootKernelBridge.originalRootData D w htwo hw hN i.
+A0=OriginalRootRing ... i = actual doubled N-root algebra, coefficient degree2N.
+A1=OriginalRootRing ... (i+1).
+S=OriginalOverlapRoot ... i over the ACTUAL restricted Laurent completion.
+f=the actual doubledForward map; b=actual doubledBackward map.
+xi0,xi1=their literal AdjoinRoot.root; tau0,tau1=actual original vertical
+polynomial coefficients mapped by AdjoinRoot.of.
+I0,I1 are rootIdeal of the actual annulus ideal of definition.
+J_S=rootIdeal of RestrictedLaurentSeries.idealOfDefinition on S.
+Derive the ideal bounds of f,b from forward_map_le/backward_map_le and the
+checked forwardRoot_of/backwardRoot_of formulas. No boundedness field is added.
+
+The checked root relation is f(xi0)=T^2*b(xi1), with T the ACTUAL image of the
+Laurent monomial unit. K2 constructs L=S[(f(xi0))^-1], fOpen,bOpen and proves
+  fOpen(tau0/xi0) = bOpen(tau1/xi1).
+It also DERIVES backward root invertibility in L; do not assume it again.
+Prove equality of actual root basic-open loci using the ORIGINAL unit T.
+Then complete L in the extended ORIGINAL ideal J_S and apply the required
+naturality theorem to the actual maps. Conclude equality of the actual signed
+sections pulled back into the completed overlap sheaf. The sheaf restrictions
+must agree with these completed maps by the theorem, not by renaming them.
+
+Local geometry's exact intended consumers
+-----------------------------------------
+GateAThetaObjectFormalSection is an UNVERIFIED local draft defining
+completedSigned: image of ORIGINAL tau/xi under Away -> adic completed Away;
+signedSection: its inverse image under sectionsBasicOpenEquiv on D(xi).
+GateAThetaObjectGlobalRootOpen is an UNVERIFIED local draft taking the actual
+formal-chart open images D(xi_i) in the glued doubled formal cover, then their
+union over ALL integer charts. It transports each local signed section with
+the actual open immersion invApp. Once actual overlap agreement is proved,
+local geometry will invoke the sheaf gluing axiom on this union.
+Do not claim that these drafts already pass or that global gluing already exists.
+
+Same-source constraints and exact remaining GLOBAL gap
+-----------------------------------------------------
+The existing actual doubled formal root-chain construction HAS passed locally:
+GateANativeThetaSheetDoubleRoot.doubledRootChainData / doubledRootChainCover.
+It glues along ACTUAL ADIC inversion-chart overlaps and retains every integer
+chart and finite root sheet. Do not replace these by Spec of the completed
+Laurent ring and assert it is an ordinary open immersion.
+The concrete projection-to-chain extension draft still needs a namespace repair;
+this is separate from the restriction theorem assigned here.
+
+Formal cover existence is NOT the original algebraic finite-level model:
+Z N : TempObj (BaseValuation h27 D w) (Coordinate h27 D w) (Acting h27 D w)
+requires a finite-etale ORIGINAL Coordinate-algebra, a semilinear group mapping
+onto the FULL original Acting group, a projective ModelCode and equivariant
+Spec(B)->model map, and a special-fibre CoveringCode retaining the graph lattice
+AND ALL finite source sheets. The construction/comparison of that algebraic
+model with this exact formal root cover is still missing. No supplied model
+comparison, Subsingleton Acting/trivial tower, arbitrary smaller open or
+postulated source eta is permitted.
+All-N actualTower.q(2N) ring/ideal/completeness specialization remains explicit;
+a D,w base chart is not silently that all-N source. Fixed original ell and
+all-N Kummer levels are distinct. The original doubledPointLift is a subgroup-
+valued arithmetic section transported along markedPath/Gamma, NOT a scalar root
+v. Formal/model-to-marked-fibre comparison must produce the coordinate lift;
+choosing arbitrary scalar roots does not supply it. Keep common zero, original
+ell/constants, graph factor, original sheet labels and delta sign intact.
+
+Output requested
+----------------
+A precise derivation of the generic completed basic-open comap equality, then
+its specialization to these exact source f,b/tau/xi and the actual completed
+intersection. List any genuinely missing lemma with proof strategy and exact
+type. If only informal derivation is possible, label EVERY result informal and
+requiring local Lean4.32 formalization. No sorry/admit/new axioms, no target
+assumptions, no claim E/hJoint/GateA is closed, and no unrelated new research.

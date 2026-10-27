@@ -1,0 +1,94 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualTensorIso.lean:33:65: error: No contradiction found.
+
+Additional diagnostic information may be available using the `set_option trace.order true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualTensorIso.lean:42:22: error: unsolved goals
+Y : LocallyRingedSpace
+U V : ℤ → Opens ↑Y.toTopCat
+h : ∀ (i : ℤ), V i ≤ U i
+c : ModCocycle U
+W : Opens ↑↑Y.toPresheafedSpace
+s t : ↑((P c).val.obj (op W))
+i : ℤ
+⊢ ((modTwistComp s i + modTwistComp t i) |_ (W ⊓ V i)) ⋯ =
+    (modTwistComp s i |_ (W ⊓ V i)) ⋯ + (modTwistComp t i |_ (W ⊓ V i)) ⋯
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualTensorIso.lean:43:17: error: unsolved goals
+Y : LocallyRingedSpace
+U V : ℤ → Opens ↑Y.toTopCat
+h : ∀ (i : ℤ), V i ≤ U i
+c : ModCocycle U
+W : Opens ↑↑Y.toPresheafedSpace
+r : ↑(Y.presheaf.obj (op W))
+s : ↑((P c).val.obj (op W))
+i : ℤ
+⊢ ((r |_ (W ⊓ U i)) ⋯ |_ (W ⊓ V i)) ⋯ * (modTwistComp s i |_ (W ⊓ V i)) ⋯ =
+    (r |_ (W ⊓ V i)) ⋯ * (modTwistComp s i |_ (W ⊓ V i)) ⋯
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualTensorIso.lean:46:21: error: unsolved goals
+Y : LocallyRingedSpace
+U V : ℤ → Opens ↑Y.toTopCat
+h : ∀ (i : ℤ), V i ≤ U i
+c : ModCocycle U
+W W' : Opens ↑↑Y.toPresheafedSpace
+hW : W' ≤ W
+s : ↑((P c).val.obj (op W))
+i : ℤ
+⊢ (modRes (modTwistComp s i) (W' ⊓ U i) ⋯ |_ (W' ⊓ V i)) ⋯ = modRes ((modTwistComp s i |_ (W ⊓ V i)) ⋯) (W' ⊓ V i) ⋯
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualTensorIso.lean:42:45: warning: This simp argument is unused:
+  yres_add
+
+Hint: Omit it from the simp argument list.
+  simp [coeff,̵ ̵y̵r̵e̵s̵_̵a̵d̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualTensorIso.lean:48:37: warning: This simp argument is unused:
+  yres_res
+
+Hint: Omit it from the simp argument list.
+  simp [coeff, modTwistComp_res, y̵r̵e̵s̵_̵r̵e̵s̵,̵ ̵modRes_res]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualTensorIso.lean:48:47: warning: This simp argument is unused:
+  modRes_res
+
+Hint: Omit it from the simp argument list.
+  simp [coeff, modTwistComp_res, yres_res,̵ ̵m̵o̵d̵R̵e̵s̵_̵r̵e̵s̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualTensorIso.lean:56:44: error: unsolved goals
+Y : LocallyRingedSpace
+U V : ℤ → Opens ↑Y.toTopCat
+h : ∀ (i : ℤ), V i ≤ U i
+c : ModCocycle U
+W : Opens ↑Y.toTopCat
+s : ↑((P c).val.obj (op W))
+i : ℤ
+⊢ (modTwistComp s i |_ (W ⊓ V i)) ⋯ = modRes (modTwistComp s i) (W ⊓ V i) ⋯
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualTensorIso.lean:63:2: error: No goals to be solved
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualTensorIso.lean:93:2: error: Type mismatch: After simplification, term
+  ht
+ has type
+  modRes (modTwistComp t i) Z ⋯ = (c.g i j |_ Z) ⋯ • modRes (modTwistComp t j) Z ⋯
+but is expected to have type
+  (modTwistSectionsEquiv c i hi)
+      (modRes ((modTwistSectionsEquiv c i ⋯).symm (modTwistComp t i)) (W ⊓ V i ⊓ (W ⊓ V j)) ⋯) =
+    (c.g i j |_ Z) ⋯ •
+      (modTwistSectionsEquiv c j hj) (modRes ((modTwistSectionsEquiv c j ⋯).symm (modTwistComp t j)) Z ⋯)
+'Iut.SourceFaithful.GateASourceLineActualTensorIso.refinementIso' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineActualTensorIso.refinementHom_unique' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineActualTensorIso.actualTensorPullbackIso' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineActualTensorIso.actualNormalizedTensorIso_frame' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineActualTensorIso.actualNormalizedTensorIso_unique' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

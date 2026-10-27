@@ -1,0 +1,26 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChainLaws.lean:17:8: warning: automatically included section variable(s) unused in theorem `_private.GateACanonicalActionChainLaws.0.Iut.SourceFaithful.GateACanonicalActionChainLaws.node_relation`:
+  [IsNoetherianRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsNoetherianRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChainLaws.lean:63:2: error: Type mismatch
+  node_comp I q φ ψ χ hφ hψ hχ ζ ξ ω hqφ hqψ hqχ hc hp i.down
+has type
+  (nodeMap I I φ hφ q q ↑(ζ ^ i.down) ↑(ζ ^ (1 - i.down)) ⋯).comp
+      (nodeMap I I ψ hψ q q ↑(ξ ^ i.down) ↑(ξ ^ (1 - i.down)) ⋯) =
+    nodeMap I I χ hχ q q ↑(ω ^ i.down) ↑(ω ^ (1 - i.down)) ⋯
+but is expected to have type
+  (nodeMap I I ψ hψ q q ↑(ξ ^ i.down) ↑(ξ ^ (1 - i.down)) ⋯).comp
+      (nodeMap I I φ hφ q q ↑(ζ ^ i.down) ↑(ζ ^ (1 - i.down)) ⋯) =
+    nodeMap I I χ hχ q q ↑(ω ^ i.down) ↑(ω ^ (1 - i.down)) ⋯
+'Iut.SourceFaithful.GateACanonicalActionChainLaws.node_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionChainLaws.chain_comp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionChainLaws.node_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionChainLaws.chain_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionChainLaws.chain_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

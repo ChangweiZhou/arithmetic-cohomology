@@ -1,0 +1,71 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:36:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSMul ℕ (localCurve h27 D w).E.toAffine.Point ?m.61
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:39:39: error(lean.unknownIdentifier): Unknown identifier `h27`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:39:43: error(lean.unknownIdentifier): Unknown identifier `D`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:39:45: error(lean.unknownIdentifier): Unknown identifier `htwo`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:39:50: error(lean.unknownIdentifier): Unknown identifier `w`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:39:52: error(lean.unknownIdentifier): Unknown identifier `hw`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:39:55: error(lean.unknownIdentifier): Unknown identifier `hb`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:39:58: error(lean.unknownIdentifier): Unknown identifier `z`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:39:60: error(lean.unknownIdentifier): Unknown identifier `tau`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:39:64: error(lean.unknownIdentifier): Unknown identifier `htau`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:38:28: error: unsolved goals
+j : ℕ
+⊢ sorry
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:110:65: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a • 0
+in the target expression
+  InitialThetaData.ℓ D • 0 = 0
+
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+htau : tau ^ 2 = -1
+j : ℕ
+S : TateStructure (localCurve h27 D w).E := localTate h27 D w hw
+u : (K h27 D w)ˣ := evaluationUnit h27 D htwo w z j
+hu : ∀ (n : ℤ), ↑S.t.q ^ n * ↑u ≠ 1
+hz : evaluationPoint h27 D htwo w hw z j = 0
+⊢ InitialThetaData.ℓ D • 0 = 0
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:113:9: error(lean.unknownIdentifier): Unknown identifier `Iut.Anabelian.xCoord`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:143:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a • 0
+in the target expression
+  InitialThetaData.ℓ D • WeierstrassCurve.Affine.Point.zero = 0
+
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+j : ℕ
+hne : InitialThetaData.ℓ D • evaluationPoint h27 D htwo w hw z j ≠ 0
+hP : evaluationPoint h27 D htwo w hw z j = WeierstrassCurve.Affine.Point.zero
+⊢ InitialThetaData.ℓ D • WeierstrassCurve.Affine.Point.zero = 0
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:145:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSMul ℕ (localCurve h27 D w).E.toAffine.Point ?m.119
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'Iut.SourceFaithful.GateAFiniteThetaOriginalMarkedPower.divisionWitness_to_originalPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalMarkedPower.divisionWitness_over_original_commonBase' does not depend on any axioms
+'Iut.SourceFaithful.GateAFiniteThetaOriginalMarkedPower.exists_commonOriginalMarkedFractionMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalMarkedPower.original_evaluationPoint_modelCoordinates' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalMarkedPower.original_evaluationPoint_avoids_nativePsi' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

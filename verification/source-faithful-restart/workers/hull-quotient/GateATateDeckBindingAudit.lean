@@ -1,0 +1,47 @@
+import Iut.SourceFaithful.Algebra.TateDeckBinding
+
+/-! Pinned4.32 audit of returned abstract kernel; no original geometry assumed. -/
+#print axioms GateAKernels.TateDeckBinding.a_lattice
+#print axioms GateAKernels.TateDeckBinding.b_lattice
+#print axioms GateAKernels.TateDeckBinding.c_lattice
+#print axioms GateAKernels.TateDeckBinding.composite_formula
+#print axioms GateAKernels.TateDeckBinding.cb_eq_mul_l
+#print axioms GateAKernels.TateDeckBinding.composite_lattice
+#print axioms GateAKernels.TateDeckBinding.b_kernel
+#print axioms GateAKernels.TateDeckBinding.a_kernel
+#print axioms GateAKernels.TateDeckBinding.zpow_norm_eq_one
+#print axioms GateAKernels.TateDeckBinding.unit_class_is_root
+#print axioms GateAKernels.TateDeckBinding.roots_inject
+#print axioms GateAKernels.TateDeckBinding.marked_condition
+#print axioms GateAKernels.TateDeckBinding.marked_images_norm
+#print axioms GateAKernels.TateDeckBinding.subgroup_eq_rootsOfUnity
+#print axioms GateAKernels.TateDeckBinding.windingDeg
+#print axioms GateAKernels.TateDeckBinding.descends_of_winding
+#print axioms GateAKernels.TateDeckBinding.winding_a
+#print axioms GateAKernels.TateDeckBinding.winding_b
+#print axioms GateAKernels.TateDeckBinding.winding_c
+#print axioms GateAKernels.TateDeckBinding.winding_ba
+#print axioms GateAKernels.TateDeckBinding.winding_cba
+#print axioms GateAKernels.TateDeckBinding.winding_neg
+#print axioms GateAKernels.TateDeckBinding.pullbackSet
+#print axioms GateAKernels.TateDeckBinding.sheet
+#print axioms GateAKernels.TateDeckBinding.tau
+#print axioms GateAKernels.TateDeckBinding.srcDeck
+#print axioms GateAKernels.TateDeckBinding.pullbackSet_eq_iUnion
+#print axioms GateAKernels.TateDeckBinding.sheet_label_unique
+#print axioms GateAKernels.TateDeckBinding.sheet_isConnected
+#print axioms GateAKernels.TateDeckBinding.connectedComponentIn_eq_sheet
+#print axioms GateAKernels.TateDeckBinding.tau_sheet
+#print axioms GateAKernels.TateDeckBinding.tau_iterate
+#print axioms GateAKernels.TateDeckBinding.srcDeck_sheet
+#print axioms GateAKernels.TateDeckBinding.compLabel
+#print axioms GateAKernels.TateDeckBinding.compLabel_srcDeck
+#print axioms GateAKernels.TateDeckBinding.compLabel_tau
+#print axioms GateAKernels.TateDeckBinding.same_component_iff
+#print axioms GateAKernels.TateDeckBinding.tau_pow_stabilizes_iff
+#print axioms GateAKernels.TateDeckBinding.tau_transitive
+#print axioms GateAKernels.TateDeckBinding.monodromy_endpoint
+#print axioms GateAKernels.TateDeckBinding.fibre_over_base
+#print axioms GateAKernels.TateDeckBinding.lift_mem_sheet0
+#print axioms GateAKernels.TateDeckBinding.lift_turn
+#print axioms GateAKernels.TateDeckBinding.native_character

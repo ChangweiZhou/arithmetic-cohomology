@@ -1,0 +1,50 @@
+EXACT LOCAL PULLBACK-FRAME/COHERENCE PACKET (not a remote submission)
+
+Accepted input: GateASourceLineTwistPullback.pullbackModulesTwistIso f c hU,
+constructed as Adjunction.leftAdjointUniq using explicit pushforwardModTwistIso.
+Accepted original global consumer: actualTensorPullbackIso = actualPullbackQuadratic
+then actualNormalizedTensorIso. The normalized stage already has literal frame and
+fixed-frame uniqueness theorems; this does NOT by itself prove the first stage's
+frame behavior or all-level full-pullback coherence.
+
+New SOURCE-ONLY concrete map in GateASourceLinePullbackFrame:
+ unitTwistToPushforward f c =
+   (modTwistFunctor c).map (unitToPushforwardObjUnit f.toRingSheafHom)
+   >> (pushforwardModTwistIso f c (unit Y)).inv.
+Its coefficient-i formula is exactly sourceSection f applied to coefficient i.
+canonicalPullbackLineHom f c is its adjoint under f.pullbackModulesAdj. No desired
+compatibility or chosen marking is an input.
+
+FIRST MISSING EXACT THEOREM (generic LRS, before actualTower):
+Let P(f,c,hU) be
+ ((pullbackModulesTwistIso f c hU).app (unit X)) <<>>
+ (modTwistFunctor (cocycleComap f c)).mapIso f.pullbackModulesUnitIso.
+Prove P(f,c,hU).hom = canonicalPullbackLineHom f c.
+Equivalently, apply the actual adjunction homEquiv to the left side and prove it
+is the explicit unitTwistToPushforward map above. The comparison must use the
+ALREADY CONSTRUCTED P, not replace it with another assumed Iso.
+
+Proof APIs: Adjunction.homEquiv_leftAdjointUniq_hom_app,
+unit_leftAdjointUniq_hom_app, homEquiv_naturality_right; and
+SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit.
+The remaining twist/inverse-twist triangle maps and pushforward comparisons are
+explicit on coefficient families, so use modHom_ext/modTwistComp, not original
+field unfolding. No new limit or axiom is needed/proposed.
+
+IMMEDIATE ORIGINAL CONSUMER: specialize f=sourceLevel n m h, c=actual divisorCocycle_n,
+hU=checked original nodeOpen_cover. This gives frame behavior for the literal
+actualPullbackQuadratic already used in the verified global Iso.
+
+NEXT ALL-LEVEL THEOREM: after the exact original sourceLevel_comp/id checks, compare
+the direct n->p pullback comparison with the staged n->m->p comparison transported
+by Hom.pullbackModulesComp, cocycleComap composition, tensor-power associativity,
+and (p/m)*(m/n)=p/n. Both maps must have the actual coefficient1 normalization,
+then verified actualNormalizedTensorIso_unique proves the normalized component.
+For the adjunction component use the comparison above and/or
+Adjunction.leftAdjointUniq_trans[_app]. Do not assume full all-level equality from
+scalar exponent arithmetic alone. Identity is the same argument with sourceLevel_one.
+
+BOUNDARY: this concerns constructed quadratic lines on the SAME original coherent
+models. It does not identify EtTh prescribed L_n/Pic or fixed power markings, does
+not produce either prescribed source lift or a root-sheet/TempObj comparison,
+and does not construct E or hJoint. Those obligations remain separate.

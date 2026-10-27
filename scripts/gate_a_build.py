@@ -73,6 +73,39 @@ def package_options(root):
     return out
 
 
+def mirror_prebuilt_artifacts(packages, out, from_source):
+    """Retain complete pinned namespaces without re-resolving every link's ancestors."""
+    resolved_directories = {}
+    ensured_directories = set()
+    for package in packages:
+        for original in package.rglob('*'):
+            if not original.is_file() or not ('.olean' in original.name or original.suffix == '.ir'):
+                continue
+            relative = original.relative_to(package)
+            stem = str(relative).split('.olean', 1)[0] if '.olean' in original.name else str(relative.with_suffix(''))
+            module = stem.replace(os.sep, '.')
+            if module in from_source:
+                continue
+            if original.is_symlink():
+                target = original.resolve()
+            else:
+                if original.parent not in resolved_directories:
+                    resolved_directories[original.parent] = original.parent.resolve()
+                target = resolved_directories[original.parent] / original.name
+            link = out / relative
+            if link.parent not in ensured_directories:
+                link.parent.mkdir(parents=True, exist_ok=True)
+                ensured_directories.add(link.parent)
+            if link.is_symlink():
+                # Existing mirrors use absolute resolved targets. Reading that target
+                # avoids two full ancestor walks for every artifact on every check.
+                if link.readlink() == target or link.resolve() == target:
+                    continue
+                link.unlink()
+            if not link.exists():
+                link.symlink_to(target)
+
+
 def main():
     args = sys.argv[1:]
     jobs = 1
@@ -113,23 +146,7 @@ def main():
     # transitive imports of prebuilt modules. Mirror complete pinned package
     # artifact trees, retaining modules selected for compilation from source.
     from_source = {m for m in info if info[m][0] == 'src'}
-    for package in PREBUILT:
-        for original in package.rglob('*'):
-            if not original.is_file() or not ('.olean' in original.name or original.suffix == '.ir'):
-                continue
-            relative = original.relative_to(package)
-            stem = str(relative).split('.olean', 1)[0] if '.olean' in original.name else str(relative.with_suffix(''))
-            module = stem.replace(os.sep, '.')
-            if module in from_source:
-                continue
-            link = OUT / relative
-            link.parent.mkdir(parents=True, exist_ok=True)
-            if link.is_symlink():
-                if link.resolve() == original.resolve():
-                    continue
-                link.unlink()
-            if not link.exists():
-                link.symlink_to(original.resolve())
+    mirror_prebuilt_artifacts(PREBUILT, OUT, from_source)
     keys = {m: sha(info[m][1]) for m in done}
     context = [sha(lean), sha(ROOT / 'lean-toolchain'), sha(ROOT / 'lake-manifest.json')]
 

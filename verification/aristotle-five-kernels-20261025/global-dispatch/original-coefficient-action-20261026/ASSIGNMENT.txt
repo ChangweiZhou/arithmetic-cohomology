@@ -1,0 +1,18 @@
+GENERIC FINITE RADICAL COEFFICIENT ACTION (math-only)
+
+Let A be a commutative domain with fraction field K, let Omega be a field extension of K (an algebraic closure is allowed), and use the compatible A->K->Omega scalar tower. Fix q0 in A, q0 nonzero. Fix prescribed elements r_N in Omega for positive integers N, with r_N^N=q0 (via the structural map), and for N|M require r_M^(M/N)=r_N. Do not choose new roots. Define
+ F_N = K(r_N, {z in Omega | z^N=1}),
+ O_N = integralClosure(A,F_N),
+ J_N = radical(I*O_N) for a fixed arbitrary ideal I of A.
+G is the actual group Aut_K(Omega), not a supplied finite-level action.
+
+Construct and verify using only standard public algebra definitions:
+1. Every sigma in G preserves F_N. Derive this from the given root equation: sigma(r_N)/r_N is an Nth root of unity, and sigma preserves all such roots. The inverse restriction must be sigma^{-1}; prove identities and multiplication, not merely existence of some automorphism.
+2. Restrict this exact field action to the actual integral closure O_N. Prove its inclusion/underlying-value formula and that it fixes the original copy of A. Prove group law and identity.
+3. Prove J_N is invariant as an equality of mapped ideals under the integral-closure ring automorphism, using fixed original coefficients. No Noetherian, completeness, valuation-invariance, PID or finite-generation assumption on the integral closure may be inserted.
+4. Define the FORCED phase zeta_N(sigma)=sigma(r_N)/r_N in F_N. Prove zeta_N^N=1 and construct its literal unit in O_N using integrality of it AND its inverse. Derive sigma(r_N)=zeta_N*r_N and the actual semilinear multiplication formula zeta_N(sigma*tau)=sigma(zeta_N(tau))*zeta_N(sigma). Do not supply a character/cocycle as an input.
+5. For N|M, construct the natural inclusions F_N->F_M and O_N->O_M from the prescribed root compatibility and inclusion of roots of unity. Prove these exact inclusions commute with the actions and send zeta_N(sigma) to zeta_M(sigma)^(M/N). Retain the quotient M/N throughout.
+
+This task stops at coefficient rings, ideals and forced phases. The consumer already has generic completed-node/chain action constructions from exactly these inputs. Do NOT redo node automorphism formulas, gluing, line actions, Picard classification, source markings, graph/sheet coverings, tempered objects, analytic valuations or eta classes. There is no claim that a coefficient phase alone is a theta eta class.
+
+Formalize only this generic algebra in your supported Lean/Mathlib version, with no sorry, admit, new axioms or unsafe declarations. Provide explicit theorem statements, builds and axiom audits. No private project definitions or source attachments are needed. Clearly distinguish any informal statement from one actually checked. Local integration with the prescribed original source field and root system is handled separately.

@@ -1,0 +1,53 @@
+closure: 301 modules, 184 from source
+FAIL GateACanonicalActionKernelBridge 106.7s
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionKernelBridge.lean:19:5: error(lean.unknownIdentifier): Unknown identifier `overlapX_mul_overlapY`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionKernelBridge.lean:21:16: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionKernelBridge.lean:24:16: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionKernelBridge.lean:26:16: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionKernelBridge.lean:65:10: error(lean.unknownIdentifier): Unknown identifier `map_pow_mem`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionKernelBridge.lean:71:4: error: Type mismatch: After simplification, term
+  hx
+ has type
+  @Eq (annulusAlgebra R I q) (F (overlapX R I q)) (G (overlapX R I q))
+but is expected to have type
+  @Eq (annulusAlgebra R I q)
+    (F
+      ((Ideal.Quotient.mk (annulusIdeal R I q))
+        ((AdicCompletion.of (Ideal.map (algebraMap R (MvPolynomial (Fin 2) R)) I) (MvPolynomial (Fin 2) R))
+          (MvPolynomial.X ⟨0, ⋯⟩))))
+    (G
+      ((Ideal.Quotient.mk (annulusIdeal R I q))
+        ((AdicCompletion.of (Ideal.map (algebraMap R (MvPolynomial (Fin 2) R)) I) (MvPolynomial (Fin 2) R))
+          (MvPolynomial.X ⟨0, ⋯⟩))))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionKernelBridge.lean:73:4: error: Type mismatch: After simplification, term
+  hy
+ has type
+  @Eq (annulusAlgebra R I q) (F (overlapY R I q)) (G (overlapY R I q))
+but is expected to have type
+  @Eq (annulusAlgebra R I q)
+    (F
+      ((Ideal.Quotient.mk (annulusIdeal R I q))
+        ((AdicCompletion.of (Ideal.map (algebraMap R (MvPolynomial (Fin 2) R)) I) (MvPolynomial (Fin 2) R))
+          (MvPolynomial.X ⟨1, ⋯⟩))))
+    (G
+      ((Ideal.Quotient.mk (annulusIdeal R I q))
+        ((AdicCompletion.of (Ideal.map (algebraMap R (MvPolynomial (Fin 2) R)) I) (MvPolynomial (Fin 2) R))
+          (MvPolynomial.X ⟨1, ⋯⟩))))
+'Iut.SourceFaithful.GateACanonicalActionKernelBridge.toAnnulus' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionKernelBridge.nodeMap_restrict' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionKernelBridge.annulus_ext' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionKernelBridge.completed_nodeMap_comp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+failed: GateACanonicalActionKernelBridge

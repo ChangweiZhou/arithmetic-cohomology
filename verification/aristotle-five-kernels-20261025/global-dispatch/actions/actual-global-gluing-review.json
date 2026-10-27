@@ -1,0 +1,43 @@
+{
+  "verified_at": "2026-10-26T23:20:06.564776+00:00",
+  "status": "passed-pinned4.32",
+  "final_session": 31792,
+  "target": "Iut.SourceFaithful.GateASourceLineActualTensorIso.actualTensorPullbackIso",
+  "modules": {
+    "GateASourceLineActualForwardCompatibility": {
+      "source_sha256": "6b4ffa496972940978261b35fd3d1f9551b79961830c96cd74a2ffb77d76f939",
+      "olean_sha256": "10b3c4e532042b5b9385e1006e7a6e8cdf2cf9e597d359a58ca416507c46bff7",
+      "log_sha256": "79e65d807b8f238e053ff240c9e6742b70d8d356960672defcdf6190e13dabe1",
+      "audits": 2
+    },
+    "GateASourceLineActualCocycleCompatibility": {
+      "source_sha256": "29ff73613d943332fd7847a8be1ba5585f2f31215ca54bd5c4ba29596a497b2d",
+      "olean_sha256": "a8c36fb9df956ff34ce9c8f417e9adb0ae221d4b1c51795bb0cd48cea42c3997",
+      "log_sha256": "4b517e8fada17f63fedcbf246b4335bd7f6aceaa20fb039beeb7aa88b568bace",
+      "audits": 2
+    },
+    "GateASourceLineActualTensorIso": {
+      "source_sha256": "4bbda8f3929d007e3ef3619ca36283230a7057a310d61b8123df0a64e120096c",
+      "olean_sha256": "88d3e429dcdfea337a68c78b1976a26061377cb192e6aea6052558045e54aaec",
+      "log_sha256": "591c1be8f5783825e2d1abe8171aa826f990f6532452627bd7f5931dfb92e149",
+      "audits": 5
+    }
+  },
+  "scope": "Constructed original-coefficient formal chain: actual pulled-back quadratic line has a global isomorphism to the twist whose transitions are raised to m/n, for n dividing m. All self/forward/reverse/far overlaps derived; inverse, fixed-frame property and uniqueness checked.",
+  "compatibility_assumed": false,
+  "axioms": "Only propext/Classical.choice/Quot.sound or subsets",
+  "supporting_kernels": [
+    "SectionOpenTransport PASS1",
+    "RefinementGluingKernel PASS3",
+    "OriginalInvAppNaturality PASS4",
+    "TypedCoordinates PASS3"
+  ],
+  "remaining": [
+    "Prescribed EtTh line/Pic and fixed marking identification",
+    "Actual source-level identity/composition and genuine two source lifts",
+    "Original finite/native model and all-sheet marked-fibre comparison",
+    "Canonical original E and native hJoint for THAT SAME E on unchanged jointNativeAt_of"
+  ],
+  "E_closed": false,
+  "hJoint_closed": false
+}

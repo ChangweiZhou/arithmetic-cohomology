@@ -1,0 +1,34 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineTransitionTransport.lean:24:65: error: unsolved goals
+case refl.refl
+X Y : LocallyRingedSpace
+f : Y ⟶ X
+On : Opens ↑X.toTopCat
+Om : Opens ↑Y.toTopCat
+hle : Om ≤ (Opens.map f.base).obj On
+t : ↑(X.presheaf.obj (op On))
+hle' : Om ≤ (Opens.map f.base).obj On
+⊢ (CommRingCat.Hom.hom (Y.presheaf.map (𝟙 (op Om))))
+      ((CommRingCat.Hom.hom (Y.presheaf.map (homOfLE hle).op)) ((CommRingCat.Hom.hom (f.c.app (op On))) t)) =
+    (CommRingCat.Hom.hom (Y.presheaf.map (homOfLE hle').op))
+      ((CommRingCat.Hom.hom (f.c.app (op On))) ((CommRingCat.Hom.hom (X.presheaf.map (𝟙 (op On)))) t))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineTransitionTransport.lean:27:27: warning: This simp argument is unused:
+  Functor.map_id
+
+Hint: Omit it from the simp argument list.
+  simp only [eqToHom_refl, F̵u̵n̵c̵t̵o̵r̵.̵m̵a̵p̵_̵i̵d̵,̵ ̵CommRingCat.id_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineTransitionTransport.lean:27:43: warning: This simp argument is unused:
+  CommRingCat.id_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [eqToHom_refl, Functor.map_id,̵ ̵C̵o̵m̵m̵R̵i̵n̵g̵C̵a̵t̵.̵i̵d̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.GateASourceLineTransitionTransport.transport_direct_section' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineTransitionTransport.divisorCocycle_forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

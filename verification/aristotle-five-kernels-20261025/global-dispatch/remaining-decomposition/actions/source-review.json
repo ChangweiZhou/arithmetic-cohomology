@@ -1,0 +1,53 @@
+{
+  "updated_at": "2026-10-27T05:24:07.171554+00:00",
+  "math_only_prompts": true,
+  "no_code_or_private_paths_in_prompt": true,
+  "consulted_local_sources": [
+    {
+      "path": "references/EtTh.txt",
+      "sha256": "bd7c2a10647c380e36827d41c22a17af1a6f0bf594e45667882e483f6b60920d"
+    },
+    {
+      "path": "verification/source-faithful-restart/workers/hull-quotient/GateASourceEtaLevelLine.lean",
+      "sha256": "7dc18ebd5f76b17a20f8dd6f7028247560d21de352c30b3c8c946342dc7a9438"
+    },
+    {
+      "path": "verification/source-faithful-restart/workers/hull-quotient/GateAOriginalDegreeOneLine.lean",
+      "sha256": "4f252fbb9f44baceb934fd25496d550b1d8de21c43a926ffea63ec0afd156298"
+    },
+    {
+      "path": "verification/source-faithful-restart/workers/hull-quotient/ActualQuadraticThetaDivisor.lean",
+      "sha256": "af6fad1941567754c50795e68786ea84ef0a3ed1b81702f3169a57f56a4a8a0c"
+    },
+    {
+      "path": "verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionTauPolynomial.lean",
+      "sha256": "a2ac875358c703404a3593d29c4f28bb85d62aa684801616569c05447fdf92d8"
+    },
+    {
+      "path": "Iut/SourceFaithful/Algebra/NodeChartFlatness.lean",
+      "sha256": "dcf1897009fffc99620bb40677a2e95d736edfab830dfb166ab38f0dce870f13"
+    },
+    {
+      "path": "Iut/SourceFaithful/Algebra/NodalChainKernels.lean",
+      "sha256": "b5e009784378989d047d5e83fb566490d947586c3497c487df9f6bc589dee40e"
+    },
+    {
+      "path": "Iut/SourceFaithful/Algebra/FiniteThickening.lean",
+      "sha256": "75c1ee6e5d131122ae2baa3d0a388d2a8da1e78f1bdb9ed2190a277ea5861a19"
+    }
+  ],
+  "source_correspondence": {
+    "node_labels": "U_i joins C_i(y-axis) and C_(i+1)(x-axis); C_i uses U_i and U_(i-1).",
+    "overlap": "y_(i+1)=x_i^-1",
+    "degree_one_frame": "e_(i+1)=x_i*e_i",
+    "quadratic_divisor": "f_i=q^(i\u00b2)y_i^(2i+1) for i>=0; q^((i+1)\u00b2)x_i^(-2i-1) otherwise; f_i=x_i\u00b2 f_(i+1).",
+    "source_doubled_constants": "EtTh Kddot_N=K_(2N), Jddot_N=Kddot_N(all Nth roots); no assertion full radical union is Noetherian."
+  },
+  "review_limits": "Decomposition/source correspondence only; no new mathematical result or original identification is claimed verified.",
+  "final_clarifications": {
+    "doubled_line": "Lddot_N=O(D_N)=T_N^2, degree two; tau_N lies here",
+    "liftgroup": "Both actions and ratio on SAME genuine graded-cover liftgroup with semilinear projection; no splitting; original tempered comparison local",
+    "coefficient_stability": "Derive from specified base action or report obstruction",
+    "kummer_prompt_sha256": "5241761e3a1e60bdd65e7cca6aa4f812dce759ee24472daf90a6b3a981d1b908"
+  }
+}

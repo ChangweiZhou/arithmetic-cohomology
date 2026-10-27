@@ -1,0 +1,43 @@
+ACTIONS DISPATCH — DO NOT SUBMIT YET
+
+Intended exact consumer:
+For T=Actual.actualTower D w htwo hw, n|m and k=m/n, construct the actual
+marked sheaf isomorphism f_mn.pullbackModules.obj(L_n) ≅ L_m^(tensor k)
+on the SAME coherent original inversion chain, with e_(n,i)↦e_(m,i)^k
+and inverse-root coordinate t_(n,i)↦t_(m,i)^k. Retain original chart -j,
+original rts, constants, ell, graph labels and k; for m=2n obtain the
+prescribed doubled line L_(2n)^2 and its quadratic divisor comparison.
+The local frames and their identification with the ORIGINAL L_n must be
+constructed/verified, not assumed as a target-shaped witness.
+
+Then transport the inherited original s1-preserving Prop1.1 lift through
+the fixed power marking, separately from the distinct tau-preserving
+Lemma1.2 lift. Their marked constant ratio and all-N compatibility must
+come from those two actual lifts, not a chosen scalar or a same-action
+comparison. Actual original TempObj/orbit data are downstream consumers.
+
+Readiness decision: NOT READY for Aristotle submission.
+The actual formal/Oka sheaf API is pinned to Lean4.32; remote mathlib-only
+4.28 does not contain it. Current source has the accepted T→T^k overlap
+map and marked-base degreeOneLine/cocycle-square results, but the all-N
+actual sheaf/frame pullback constructor and original normalization/L_n
+marking adapter have not yet been built. A transparent 4.28 packet that
+only repeats powers/cocycles would duplicate checked work; one that
+assumes the desired line or fixed marking would bypass the missing proof.
+
+Local next step: complete ChainLaws/Group (kernel-backed bounded check
+attempt41457 failed on explicit Spf arrow order; repair saved, awaiting next grant), construct same-tower sheaf pullback comparison,
+then extract any genuinely remaining finite rank-one module/tensor
+naturality lemma with full transparent definitions for a remote task.
+Do not ask Aristotle to infer original sheaf/source identification from
+a numerical transition equality. No new agents or submissions were made.
+
+Hashes, exact dependency boundaries and compatibility are in readiness.json.
+
+CONCRETE LOCAL ADAPTER NOW DRAFTED (UNVERIFIED):
+GateASourceLineNodePullback derives the actualTower global/node chart square,
+uses the actual LRS pullbackModulesCommSqIso, gives canonical node unit-frame
+pullback and instantiates the square on the SAME quadratic sheaf. This removes
+no source premise: actual marked tensor-frame descent and prescribed L_n
+identification remain missing. It is pinned4.32/Oka and is not a ready4.28 packet.
+No new remote submission.

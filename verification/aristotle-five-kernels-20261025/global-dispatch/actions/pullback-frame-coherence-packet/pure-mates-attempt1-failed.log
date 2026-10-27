@@ -1,0 +1,26 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/AdjunctionTwistMates.lean:33:4: error(lean.unknownIdentifier): Unknown identifier `hS`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/AdjunctionTwistMates.lean:54:32: error(lean.invalidField): Invalid field `leftAdjointUniq`: The environment does not contain `CategoryTheory.Adjunction.leftAdjointUniq`, so it is not possible to project the field `leftAdjointUniq` from an expression
+  e.toAdjunction.comp a
+of type `e.functor ⋙ L ⊣ P ⋙ e.inverse`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/AdjunctionTwistMates.lean:58:50: error(lean.unknownIdentifier): Unknown identifier `ρ`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/AdjunctionTwistMates.lean:56:56: error: unsolved goals
+C : Type u₁
+inst✝¹ : Category.{v₁, u₁} C
+D : Type u₂
+inst✝ : Category.{v₂, u₂} D
+P : D ⥤ C
+e : C ≌ C
+d : D ≌ D
+φ : d.functor ⋙ P ≅ P ⋙ e.functor
+L : C ⥤ D
+a : L ⊣ P
+M : C
+N : D
+g : L.obj M ⟶ N
+a₁ : e.functor ⋙ L ⊣ P ⋙ e.inverse := e.toAdjunction.comp a
+⊢ (a.homEquiv (e.functor.obj M) (d.functor.obj N)) (sorry ≫ d.functor.map g) =
+    e.functor.map ((a.homEquiv M N) g) ≫ φ.inv.app N
+'Iut.SourceFaithful.AdjunctionTwistMates.homEquiv_comparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

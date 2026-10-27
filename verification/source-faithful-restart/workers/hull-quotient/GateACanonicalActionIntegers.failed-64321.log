@@ -1,0 +1,47 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionIntegers.lean:39:32: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f (?a / ?b)
+in the target expression
+  (fieldAction p K q r N hN hr σ) ((fieldAction p K q r N hN hr τ) (period p K r N)) / period p K r N =
+    (fieldAction p K q r N hN hr σ) ((fieldAction p K q r N hN hr τ) (period p K r N) / period p K r N) *
+      ((fieldAction p K q r N hN hr σ) (period p K r N) / period p K r N)
+
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+K : IntermediateField ℚ_[p] (PadicAlgCl p)
+q : (↥K)ˣ
+r : ℕ → PadicAlgCl p
+N : ℕ
+hN : 0 < N
+hr : r N ^ N = ↑↑q
+σ τ : GK p K
+he :
+  (fieldAction p K q r N hN hr (σ * τ)) (period p K r N) =
+    (fieldAction p K q r N hN hr σ) ((fieldAction p K q r N hN hr τ) (period p K r N))
+⊢ (fieldAction p K q r N hN hr σ) ((fieldAction p K q r N hN hr τ) (period p K r N)) / period p K r N =
+    (fieldAction p K q r N hN hr σ) ((fieldAction p K q r N hN hr τ) (period p K r N) / period p K r N) *
+      ((fieldAction p K q r N hN hr σ) (period p K r N) / period p K r N)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionIntegers.lean:51:2: error: Type mismatch
+  algebraMap_galRestrict'_apply A ?m.55 ?m.56 ?m.78 ?m.79
+has type
+  (algebraMap ?m.56 ?m.54) ((galRestrict' A ?m.55 ?m.56 ?m.78) ?m.79) = ?m.78 ((algebraMap ?m.55 ?m.53) ?m.79)
+but is expected to have type
+  ↑((integerMap p K q r N hN hr σ) x) = (fieldAction p K q r N hN hr σ) ↑x
+'Iut.SourceFaithful.GateACanonicalActionIntegers.integerAction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionIntegers.integerAction_ideal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionIntegers.integerAction_period' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionIntegers.fieldAction_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionIntegers.phase_mul' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

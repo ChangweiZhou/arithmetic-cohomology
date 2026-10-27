@@ -1,0 +1,35 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackCompositeMates.lean:34:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq (A ⟶ (SheafOfModules.pushforward (Hom.toRingSheafHom (g ≫ f))).obj C)
+    (((Hom.pullbackModulesAdj (g ≫ f)).homEquiv A C)
+      (((Hom.pullbackModulesAdj f).leftAdjointCompIso (Hom.pullbackModulesAdj g) (Hom.pullbackModulesAdj (g ≫ f))
+                (SheafOfModules.pushforwardComp (Hom.toRingSheafHom f) (Hom.toRingSheafHom g))).inv.app
+          A ≫
+        (Hom.pullbackModules g).map a ≫ b))
+    ((((Hom.pullbackModulesAdj f).homEquiv A B) a ≫
+        (SheafOfModules.pushforward (Hom.toRingSheafHom f)).map (((Hom.pullbackModulesAdj g).homEquiv B C) b)) ≫
+      (SheafOfModules.pushforwardComp (Hom.toRingSheafHom f) (Hom.toRingSheafHom g)).hom.app C)
+but is expected to have type
+  @Eq (A ⟶ (SheafOfModules.pushforward (Hom.toRingSheafHom (g ≫ f))).obj C)
+    (((Hom.pullbackModulesAdj (g ≫ f)).homEquiv A C)
+      (((Iso.refl (Hom.pullbackModules (g ≫ f))).app A).hom ≫
+        (((SheafOfModules.pullbackPushforwardAdjunction (Hom.toRingSheafHom f)).leftAdjointCompIso
+                  (SheafOfModules.pullbackPushforwardAdjunction (Hom.toRingSheafHom g))
+                  (SheafOfModules.pullbackPushforwardAdjunction
+                    (Hom.toRingSheafHom f ≫
+                      ((TopologicalSpace.Opens.map f.base).sheafPushforwardContinuous RingCat
+                            (Opens.grothendieckTopology ↑↑X.toPresheafedSpace)
+                            (Opens.grothendieckTopology ↑↑Y.toPresheafedSpace)).map
+                        (Hom.toRingSheafHom g)))
+                  (SheafOfModules.pushforwardComp (Hom.toRingSheafHom f) (Hom.toRingSheafHom g))).app
+              A).inv ≫
+          (Hom.pullbackModules g).map a ≫ b))
+    (((Hom.pullbackModulesAdj f).homEquiv A B) a ≫
+      (SheafOfModules.pushforward (Hom.toRingSheafHom f)).map (((Hom.pullbackModulesAdj g).homEquiv B C) b) ≫
+        (SheafOfModules.pushforwardComp (Hom.toRingSheafHom f) (Hom.toRingSheafHom g)).hom.app C ≫
+          𝟙 ((SheafOfModules.pushforward (Hom.toRingSheafHom (g ≫ f))).obj C))
+'Iut.SourceFaithful.PullbackCompositeMates.actual_comp_adjoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

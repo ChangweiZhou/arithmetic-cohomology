@@ -1,0 +1,58 @@
+PREPARED ONLY. DO NOT SUBMIT WHILE THE ORIGINAL SCALAR TASK IS ACTIVE.
+
+Small Mathlib-only Lean4.28 kernel. Local original-source integration remains
+under pinned Lean4.32. No private repository or Tate library is required.
+No sorry, admit, new axiom, norm-isometry hypothesis, assumed continuity, theta
+naturality hypothesis, source-field replacement or new root choice is permitted.
+
+Let K,L be NormedFields, f : K →+* L, and pi : K. Assume
+  hB : forall x : K, norm x <= 1 -> norm (f x) <= 1
+  hpi0 : 0 < norm pi
+  hpi1 : norm pi < 1
+  hfpi1 : norm (f pi) < 1.
+
+These are actual non-target hypotheses supplied by the local original-source
+unit-ball comparison and a genuine source DVR uniformizer. They DO NOT assert
+norm(f x)=norm x or a linear norm bound.
+
+Prove and explicitly audit:
+1. For every n : Nat and x : K,
+   norm x <= (norm pi)^n -> norm (f x) <= (norm (f pi))^n.
+   Derive this by x = (x/pi^n)*pi^n, hB and multiplicativity; do not assume it.
+2. Continuous f, explicitly using the source geometric-power neighborhood basis
+   and the target contracting-power basis. Reuse the existing
+   Metric.nhds_basis_closedBall_pow rather than adding or assuming a new basis.
+3. UniformContinuous f, if immediately obtained from additive-hom continuity.
+   Reuse the same core proof; do not introduce extra analytic assumptions.
+
+Source powers MUST form a neighborhood basis: justify that hpi0+hpi1 give
+Metric.nhds_basis_closedBall_pow at0 for radii norm(pi)^n. A contracting IMAGE
+alone with an arbitrary source element is not a substitute for this source
+basis. Derive f(pi) nonzero from ring-hom injectivity and hpi0, so the target
+power basis is legitimate. This task uses the actual norm topology, not a
+replacement valuation topology or an implicit normed-algebra instance.
+
+There is no assumption that K or L is complete, locally compact or ultrametric;
+these are unnecessary for the proposed geometric norm-ball proof. Add a
+necessary hypothesis only after identifying the exact failing mathematical step.
+
+Reuse existing Mathlib interfaces; see search.json for what was inspected.
+A global bound norm(f x)<=C*norm x is NOT an available premise, so simply invoking
+AddMonoidHomClass.continuous_of_bound under an unproved bound is disallowed.
+The existing valuation-equivalence results establish topology equivalences for
+two valued presentations of ONE ring; do not silently change the source topology
+or pretend f is an isometry to invoke them.
+
+Original local consumer (NOT delegated):
+GateANativeThetaOriginalEmbeddingBounds.baseFieldMap is exactly restriction of
+ONE retained originalClosureCompleted to the ORIGINAL Kw. Its unit-ball bound
+is derived from SourceIntegerMap.originalIntegerHom_norm. Its strict contraction
+is SourceIdeal.nativeBase_norm_lt composed with PadicComplex.norm_extends.
+Take pi to be an irreducible of the ORIGINAL Integers ring; the already checked
+ActualNativeTateBase.uniformizer_norm supplies hpi0+hpi1. No root is selected.
+
+The resulting local continuity will permit honest transport of the original
+convergent theta series into the SAME completed closure. The task does NOT
+assume or prove source-model/TempObj identification, markedGamma association,
+canonical E, global actions or hJoint. Do not duplicate the isometric native-GK
+completion-action kernel or K5 product-limit uniqueness.

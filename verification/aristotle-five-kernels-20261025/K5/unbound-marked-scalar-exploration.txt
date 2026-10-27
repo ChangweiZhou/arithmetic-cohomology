@@ -1,0 +1,48 @@
+REJECTED / UNBOUND SOURCE EXPLORATION. Not a Lean module or accepted dependency. No actual original covering-point association was constructed. Retained only to make the exploration reviewable; do not import or treat as progress.
+
+import GateANativeThetaSourceClosureMap
+import ActualOriginalThetaQEvaluationAnalytic
+
+/-!
+Source-only draft. Coherent scalar REPRESENTATIVES over the literal original
+marked doubleUnit, including the SAME zero. This does not identify a representative
+with the actual tempered marked path, a source-model fibre, or canonical E.
+The exponent N here belongs to the source power-cover coordinate, not a replacement
+for the fixed original ell in doubleUnit. No roots are chosen independently by level.
+-/
+noncomputable section
+namespace Iut.SourceFaithful.GateANativeThetaSourceMarkedRoots
+open NumberField Iut.LocalConstruct
+open ActualHolomorphicPrimeStrip ActualInitialThetaGaussianPilot
+open ActualOriginalThetaQEvaluationPoints ActualOriginalThetaQEvaluationAnalytic
+open GateASourceConstants GateASourceConstTower.Actual
+universe u
+variable (h27 : AffOrbicurve.CanLift27.{u})
+variable (D : Iut.SourceFaithful.ThetaData h27) (htwo : Iut.TwoTorsionRational D)
+  (w : Index h27 D)
+  (z : rootFiber D htwo (D.V.sectFin w)) (tau : (K h27 D w)ˣ)
+
+/-- Literal original marked unit mapped into the already fixed source closure. -/
+def markedUnit (j : ℕ) : Ωw D (D.V.sectFin w) :=
+  algebraMap (K h27 D w) (Ωw D (D.V.sectFin w))
+    (doubleUnit h27 D htwo w z tau j : K h27 D w)
+
+/-- One coherent system over that literal marked unit; no native replacement root. -/
+def markedRoot (j N : ℕ) : Ωw D (D.V.sectFin w) :=
+  qroot (markedUnit h27 D htwo w z tau j) 1 N
+
+theorem markedRoot_pow (j : ℕ) {N : ℕ} (hN : 0 < N) :
+    markedRoot h27 D htwo w z tau j N ^ N = markedUnit h27 D htwo w z tau j := by
+  simpa only [markedRoot, pow_one] using
+    qroot_pow (markedUnit h27 D htwo w z tau j) 1 hN
+
+theorem markedRoot_compat (j : ℕ) {N M : ℕ} (hN : 0 < N) (h : N ∣ M) (hM : 0 < M) :
+    markedRoot h27 D htwo w z tau j M ^ (M / N) =
+      markedRoot h27 D htwo w z tau j N := by
+  exact qroot_compat (markedUnit h27 D htwo w z tau j) 1 hN h hM
+
+end Iut.SourceFaithful.GateANativeThetaSourceMarkedRoots
+#print axioms Iut.SourceFaithful.GateANativeThetaSourceMarkedRoots.markedUnit
+#print axioms Iut.SourceFaithful.GateANativeThetaSourceMarkedRoots.markedRoot
+#print axioms Iut.SourceFaithful.GateANativeThetaSourceMarkedRoots.markedRoot_pow
+#print axioms Iut.SourceFaithful.GateANativeThetaSourceMarkedRoots.markedRoot_compat

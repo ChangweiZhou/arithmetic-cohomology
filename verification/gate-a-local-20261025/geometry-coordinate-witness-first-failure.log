@@ -1,0 +1,158 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:21:30: error: unsolved goals
+k : Type u_1
+R : Type u_2
+inst✝² : Field k
+inst✝¹ : CommRing R
+inst✝ : Algebra k R
+ev : R →ₐ[k] k
+V : VariableChange k
+x : R
+⊢ (algebraMap k k) (↑V.u ^ 2) * ev x + (algebraMap k k) V.r = ↑V.u ^ 2 * ev x + V.r
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:28:51: error: unsolved goals
+k : Type u_1
+R : Type u_2
+inst✝² : Field k
+inst✝¹ : CommRing R
+inst✝ : Algebra k R
+ev : R →ₐ[k] k
+V : VariableChange k
+x y : R
+⊢ (algebraMap k k) (↑V.u ^ 3) * ev y + (algebraMap k k) (↑V.u ^ 2) * (algebraMap k k) V.s * ev x +
+      (algebraMap k k) V.t =
+    ↑V.u ^ 3 * ev y + ↑V.u ^ 2 * V.s * ev x + V.t
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:43:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:66:9: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+htau : tau ^ 2 = -1
+T : TateParameter (localCompletion ((InitialThetaData.V D).sectFin w)) := (localTate h27 D w hw).t
+C : TateParameter (K h27 D w) := divisionSourceParameter h27 D htwo w hb
+hroot : C.q ^ (2 * 1) = T.q
+h12 : 12 ≠ 0
+x✝ :
+  ∃ A B D_1,
+    (∀ (u : OffOrbit C), (evaluationAlg C h12) D_1 u = T.theta (-↑u ^ (2 * 1)) ^ 2 / C.theta (-↑u) ^ (2 * 1 * 2)) ∧
+      ∀ (u : OffOrbit C),
+        (∀ (k : ℤ), ↑T.q ^ k * ↑(↑u ^ (2 * 1)) ≠ 1) →
+          (evaluationAlg C h12) D_1 u ≠ 0 ∧
+            (evaluationAlg C h12) A u = T.X (↑u ^ (2 * 1)) * (evaluationAlg C h12) D_1 u ∧
+              (evaluationAlg C h12) B u = T.Y (↑u ^ (2 * 1)) * (evaluationAlg C h12) D_1 u ^ 2
+⊢ OriginalCoordinateWitness h27 D htwo w hw hb z
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:149:11: error: Function expected at
+  actualOriginalCoordinateWitness h27 D htwo w hw hb z
+but this term has type
+  OriginalCoordinateWitness h27 D htwo w hw hb z
+
+Note: Expected a function because this term is being applied to the argument
+  tau
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:148:44: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+htau : tau ^ 2 = -1
+⊢ ∃ d,
+    d ≠ 0 ∧
+      ∃ g,
+        Function.Injective ⇑g ∧
+          ∀ (j : ℕ),
+            ∃ ev,
+              ev (g (GateAKernels.TateFraction.xGen (localCurve h27 D w).E)) =
+                  ↑(modelChange h27 D w hw).u ^ 2 * (localTate h27 D w hw).t.X (evaluationUnit h27 D htwo w z j) +
+                    (modelChange h27 D w hw).r ∧
+                ev (g (GateAKernels.TateFraction.yGen (localCurve h27 D w).E)) =
+                  ↑(modelChange h27 D w hw).u ^ 3 * (localTate h27 D w hw).t.Y (evaluationUnit h27 D htwo w z j) +
+                      ↑(modelChange h27 D w hw).u ^ 2 * (modelChange h27 D w hw).s *
+                        (localTate h27 D w hw).t.X (evaluationUnit h27 D htwo w z j) +
+                    (modelChange h27 D w hw).t
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:167:11: error: Function expected at
+  actualOriginalCoordinateWitness h27 D htwo w hw hb z
+but this term has type
+  OriginalCoordinateWitness h27 D htwo w hw hb z
+
+Note: Expected a function because this term is being applied to the argument
+  tau
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:166:34: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+htau : tau ^ 2 = -1
+⊢ ∃ d,
+    d ≠ 0 ∧
+      ∃ g,
+        Function.Injective ⇑g ∧
+          g (ActualOriginalThetaDivisionChartIso.sElem (localCurve h27 D w).E (localCurve h27 D w).level) ≠ 0 ∧
+            Nontrivial (SourcePuncturedRing (localCurve h27 D w).E (localCurve h27 D w).level g) ∧
+              ∃ f, Function.Injective ⇑f
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:201:11: error: Function expected at
+  actualOriginalCoordinateWitness h27 D htwo w hw hb z
+but this term has type
+  OriginalCoordinateWitness h27 D htwo w hw hb z
+
+Note: Expected a function because this term is being applied to the argument
+  tau
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalCoordinateAssembly.lean:200:61: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+htau : tau ^ 2 = -1
+⊢ ∃ d,
+    d ≠ 0 ∧
+      ∃ g,
+        Function.Injective ⇑g ∧
+          ∃ f,
+            Function.Injective ⇑f ∧
+              ∀ (j : ℕ),
+                ∃ e,
+                  e
+                        ((algebraMap (Localization.Away d)
+                            (SourcePuncturedRing (localCurve h27 D w).E (localCurve h27 D w).level g))
+                          (g (GateAKernels.TateFraction.xGen (localCurve h27 D w).E))) =
+                      ptX (evaluationPoint h27 D htwo w hw z j) ∧
+                    e
+                        ((algebraMap (Localization.Away d)
+                            (SourcePuncturedRing (localCurve h27 D w).E (localCurve h27 D w).level g))
+                          (g (GateAKernels.TateFraction.yGen (localCurve h27 D w).E))) =
+                      ptY (evaluationPoint h27 D htwo w hw z j)
+'Iut.SourceFaithful.GateAFiniteThetaOriginalCoordinateAssembly.exists_actualOriginalCoordinateMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalCoordinateAssembly.exists_actualNativeSourceOpen' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalCoordinateAssembly.exists_actualNativeMarkedSourceOpen' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalCoordinateAssembly.actualOriginalCoordinateWitness' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

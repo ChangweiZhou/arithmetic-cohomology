@@ -1,0 +1,31 @@
+The user assigns the NEXT small standalone Gate A subproblems for verification in the available Lean/Mathlib 4.28 scratch environment. We will integrate and recheck results locally under 4.32. The previous two algebra files passed our local 4.32 compilation and all 21 axiom audits. Do not redo that assignment, change the production project/toolchain, or investigate the remote environment again. This message contains the mathematical specification only; no repository files are attached.
+
+Priority 1: EXACT THETA SERIES AUTOMORPHY.
+Use namespace IutBridge428.ThetaAutomorphy and only Mathlib 4.28. For a normed field K and units q,u, define
+ e(n:Int) = n*(n+1)/2,
+ theta(q,u) = sum' n:Int, (q:K)^e(n)*(u:K)^n.
+Define doubled(p,u)=(u:K)*theta(p^2,-(u^2)), with p,u units. Here p is a half-period and q=p^2 is the series parameter. The geometric u factor and minus in the argument are essential.
+Prove the integer identities 2*e(n)=n*(n+1) and e(m+n)=e(m)+e(n)+m*n. Use actual tsum reindexing to prove
+ theta(q,q^m*u)=((q:K)^e(m)*(u:K)^m)^(-1)*theta(q,u)
+for every m:Int. There is a standard formal reindexing approach via Equiv.addRight and multiplication of tsum by a nonzero constant; use it and check its hypotheses under Mathlib 4.28. Do not assume the desired functional equation. If summability is genuinely required by the available proof, state and justify it precisely rather than silently weakening the theorem.
+Deduce for every m:Int:
+ doubled(p,p^m*u)=(-1:K)^m*(p:K)^(-(m*m))*(u:K)^(-2*m)*doubled(p,u).
+Powers with signed exponents here are integer powers. Prove doubled(p,-u)=-doubled(p,u) and explicit checks m=0,1,2. At m=1 the factor must be -p^(-1)*u^(-2); at m=2 it must be p^(-4)*u^(-4). Negative shifts are required. Produce a complete compiled file before proceeding to priority 2.
+
+Priority 2: PERIODIC NORMALIZATION QUOTIENTS OF THE ACTUAL SERIES.
+Define, for positive natural N,k and u a unit:
+ F(p,N,u)=doubled(p,u)/doubled(p^N,u)^N,
+ lam(p,N,k,u)=doubled(p^(N*k),u)^k/doubled(p^N,u).
+Prove from priority 1, not as assumptions:
+ F(p,N,p^N*u)=F(p,N,u),
+ lam(p,N,k,p^(N*k)*u)=lam(p,N,k,u).
+Show the automorphy factors of numerator and denominator cancel, keeping pi^N versus q^N=pi^(2N) distinct. Lean's zero-division convention may permit these scalar equalities even at zeros; if so state explicitly that this does not prove geometric regularity or a unit property.
+Then reuse your previous NormalizationQuotient lemmas, if accessible in the scratch project, to establish these actual series instantiations:
+ F(p,N,u)=F(p,N*k,u)*lam(p,N,k,u)^N;
+ lam(p,N,k*j,u)=lam(p,N*k,j,u)^k*lam(p,N,k,u);
+ s^(N*k)=F(p,N*k,u) implies (s^k*lam(p,N,k,u))^N=F(p,N,u).
+State every nonzero-theta-value hypothesis needed for these multiplicative/cocycle identities. Do not assert all theta values nonzero. An explicit field-to-units instantiation of the prior generic group lemmas is useful; copying generic lemmas without the actual series substitution is not the deliverable.
+
+Deliver two ordinary Lean files in the isolated 4.28 namespace with complete proofs and exact Mathlib imports, compilation results, SHA256 hashes and #print axioms for the principal statements. No sorry/admit, unjustified axiom, unsafe/implemented_by or opaque assumption standing for a requested theorem. Do not import or modify the original 4.32 dependency chain. If a formula is wrong, prove the corrected formula and explain the discrepancy. Return the first complete checked file even if the second needs another run.
+
+These are explicit scalar-series identities, not replacement geometric objects. Our local integration must still connect the transparent series definitions to the existing theta library and check that adapter under 4.32. Nothing here claims algebraicity of the quotient, an original tempered-cover construction, canonical global class identification, or closure of Gate A. Those remain separate obligations. Do not add another general eta interface, mathematical proposal-only report, or unrelated gate work. Start priority 1 now.

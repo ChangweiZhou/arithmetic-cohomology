@@ -1,0 +1,63 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2Division.lean:7:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2Division.lean:23:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2Division.lean:27:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2Division.lean:92:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2Division.lean:141:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2Division.lean:271:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2Division.lean:386:6: error: `dsimp` made no progress
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2Division.lean:479:4: error: `simp` made no progress
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2Division.lean:582:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+'GateAKernels.Round2.Division.xTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.yTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.s1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.Xq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.Yq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.slopeTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.xTerm_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.slopeTerm_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.norm_sub_eq_left_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.norm_one_sub_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.norm_one_sub_of_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.le_norm_one_sub_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.exists_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.norm_eq_on_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.summable_int_of_eventually_geom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GateAKernels.Round2.Division.eventually_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.Bx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.Bs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.summable_Bx_Bs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.hasDerivAt_Xq_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.mul_tsum_slopeTerm_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.hasDerivAt_Xq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.mul_deriv_Xq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.continuousAt_theta' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.DifferenceLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.Dmul_one_zero'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.psi2_D_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.psi2_H_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.diff_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.three_term_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.thetaOdd_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.multiplication_n_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.thetaOdd_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.Round2.Division.W3_formula' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

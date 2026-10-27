@@ -1,0 +1,66 @@
+{
+  "state": "prepared-unverified-pinned4.32",
+  "raw_sha256": "af0c417c43f5eb857faf82db1aadf7595a5cd0b5dd4d4b4b6fe74a0964d9af5a",
+  "adapted_sha256": "08e8a88da4cb2e759b199b2196b51d52b2a275754a90cee63dfa2c5d81137634",
+  "audit_count": 30,
+  "audit_names": [
+    "nodeChart_mul_eq_zero",
+    "xChartIdeal",
+    "XChart",
+    "xChartPoly",
+    "nodeChart_rel",
+    "xChartPoly_ideal_le",
+    "xChartToFine",
+    "xChartToFine_surjective",
+    "xChart_torsion_rel",
+    "xChartToFine_eq_zero_iff",
+    "xChartToFine_eq_zero_iff_pow",
+    "rChartIdeal",
+    "RChart",
+    "rChartPoly",
+    "rChartPoly_ideal_le",
+    "rChartToCoarse",
+    "rChartToCoarse_surjective",
+    "rChart_torsion_rel",
+    "rChartToCoarse_eq_zero_iff",
+    "rChartToCoarse_eq_zero_iff_pow",
+    "restrY",
+    "restrX",
+    "blockMap",
+    "blockMap_x",
+    "blockMap_y",
+    "nodeChart_algHom_ext",
+    "crossBlock_left",
+    "crossBlock_right",
+    "nodeIndex_descends_iff",
+    "nodeIndex_descends_unique"
+  ],
+  "adaptations": [
+    "remove module/public wrapper",
+    "reuse unchanged previously checked NodeChartFlatness dependency",
+    "add explicit declaration audits",
+    "Lean4.32 LaurentPolynomial.coeff API",
+    "explicit restrY aeval AlgHom target annotation"
+  ],
+  "scope": "Polynomial chart/torsion/overlap/index algebra ONLY. Completed/formal/gluing/properness/quotient arguments remain informal",
+  "coordinate_review": {
+    "at": "2026-10-27T02:08:46.565323+00:00",
+    "reviewer": "gate_a_evaluation",
+    "scope": "Remote block signs match original inverted index; j<ell fundamental block retained; arbitrary block uses scaled coordinates and boundary inversion",
+    "global_formal_status": "informal-unverified"
+  },
+  "attempts": [
+    {
+      "session": 87561,
+      "exit_code": 1,
+      "seconds": 69.6,
+      "errors": [
+        "LaurentPolynomial no longer coerces to coefficient function; use coeff",
+        "restrY aeval needs explicit AlgHom target annotation"
+      ],
+      "acceptance": false,
+      "note": "sorryAx in failed compiler recovery is not accepted; raw source contains no sorry/admit/newaxiom"
+    }
+  ],
+  "active_session": 18440
+}

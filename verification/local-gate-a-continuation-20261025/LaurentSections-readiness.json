@@ -1,0 +1,44 @@
+{
+  "state": "source-only-all-unverified",
+  "targets": [
+    {
+      "module": "GateANativeThetaLaurentIntegralBounds",
+      "audits": 4,
+      "source_sha256": "a4d4a55f6e54ed09d3e7157ef56aa4c3bcff60836a71e352756af6a19201c417"
+    },
+    {
+      "module": "GateANativeThetaLaurentFormalSection",
+      "audits": 8,
+      "source_sha256": "b0b950ca95314efed22f0846a7b1d42e108a38b2bc2d0d6ceb07cae747ea134c"
+    },
+    {
+      "module": "GateANativeThetaLaurentSectionEvaluation",
+      "audits": 4,
+      "source_sha256": "8289b8a5614293ab2838ecd0d178f2501187cce6bf8cbf99f03adedf9067a0a4"
+    },
+    {
+      "module": "GateANativeThetaOriginalLaurentFamilies",
+      "audits": 9,
+      "source_sha256": "038d55347a123e8bdd3ded583f65fe3b1b30500b99a5d5df5cca1a565ba9c547"
+    },
+    {
+      "module": "GateANativeThetaOriginalLaurentCoefficients",
+      "audits": 9,
+      "source_sha256": "fe7a429c4794929fd9f73e43f0d1c7ae174b779a63fb86fb0c37626fd165f0c8"
+    },
+    {
+      "module": "GateANativeThetaOriginalLaurentSections",
+      "audits": 8,
+      "source_sha256": "12ada6ca4c2b863326cfac53c580ca8c1204d52c5c955a1ccda6bcf9bc3114fc"
+    }
+  ],
+  "parameter_identity": "divisionSourceParameter.q is literally qrootUnit^ell; its K-value is (qrootOf)^ell, not merely some square root of qOriginal. No original model/deck binding inferred.",
+  "scope": "One actual integral scale independent of mark, exact positive/negative original coefficients, derived maximal-ideal decay, actual completed polynomial sections and coarse annulus quotient; no full radical completion.",
+  "missing": [
+    "Verification of each source target",
+    "Actual partial evaluation matches pinned scalar sums under same original coefficient map inclj0",
+    "Formal Weierstrass relation via Laurent injectivity/coefficient comparison",
+    "Original global model/frame/deck/native marked-fibre association"
+  ],
+  "updated_at": "2026-10-27T02:45:18.153218+00:00"
+}

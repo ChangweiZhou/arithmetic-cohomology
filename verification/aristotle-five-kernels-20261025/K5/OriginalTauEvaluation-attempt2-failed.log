@@ -1,0 +1,27 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalTauEvaluation.lean:108:2: error: Tactic `assumption` failed
+
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+j : ℕ
+⊢ qrootOf D ((InitialThetaData.V D).sectFin w) ^ (-↑j + 1) ^ 2 *
+      ↑(chartUnit (InitialThetaData.ℓ D) j (Units.mk0 (qrootOf D ((InitialThetaData.V D).sectFin w)) ⋯) (↑z) tau) ^
+        (-(2 * -↑j + 1)) =
+    ↑(Units.mk0 (qrootOf D ((InitialThetaData.V D).sectFin w)) ⋯) ^ (-↑j + 1) ^ 2 *
+      ↑(chartUnit (InitialThetaData.ℓ D) j (Units.mk0 (qrootOf D ((InitialThetaData.V D).sectFin w)) ⋯) (↑z) tau) ^
+        (-(2 * -↑j + 1))
+'Iut.SourceFaithful.GateANativeThetaOriginalTauEvaluation.original_polynomial_laurent_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalTauEvaluation.original_tau_laurent_value' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalTauEvaluation.native_tau_polynomial' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

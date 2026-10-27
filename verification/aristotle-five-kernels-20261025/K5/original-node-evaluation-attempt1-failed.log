@@ -1,0 +1,93 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:26:10: error: Function expected at
+  K
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  h27
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:42:8: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:45:4: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:61:18: error: Application type mismatch: The argument
+  h27
+has type
+  AffOrbicurve.CanLift27
+of sort `Prop` but is expected to have type
+  Nat.Primes
+of sort `Type` in the application
+  integerPoint h27
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:60:4: error: Application type mismatch: The argument
+  originalIdeal_image_le h27 D htwo w hb prime (originalLevel h27 D)
+has type
+  LE.le.{0}
+    (Ideal.map (originalIntegerMap D ((InitialThetaData.V D).sectFin w) prime)
+      (maximalIdeal D ((InitialThetaData.V D).sectFin w)))
+    (imageIdeal D ((InitialThetaData.V D).sectFin w) prime htwo hb (originalLevel h27 D))
+but is expected to have type
+  LE.le.{u}
+    (Ideal.map (algebraMap ↥(Integers D ((InitialThetaData.V D).sectFin w)) ?m.161)
+      (maximalIdeal D ((InitialThetaData.V D).sectFin w)))
+    ?m.176
+in the application
+  RestrictedPowerSeries.evalHom (↥(Integers D ((InitialThetaData.V D).sectFin w)))
+    (maximalIdeal D ((InitialThetaData.V D).sectFin w)) 2 ?m.176 ⋯
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:64:23: error: Application type mismatch: The argument
+  htwo
+has type
+  TwoTorsionRational D
+of sort `Prop` but is expected to have type
+  Index h27 D
+of sort `Type u` in the application
+  nodePolyEval h27 D htwo
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:66:21: error: Application type mismatch: The argument
+  h27
+has type
+  AffOrbicurve.CanLift27
+of sort `Prop` but is expected to have type
+  Nat.Primes
+of sort `Type` in the application
+  integerPoint h27
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:67:30: error(lean.unknownIdentifier): Unknown identifier `D`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:67:33: error(lean.unknownIdentifier): Unknown identifier `D.V.sectFin`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:67:48: error(lean.unknownIdentifier): Unknown identifier `prime`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:66:64: error: unsolved goals
+j : ℕ
+⊢ sorry = sorry
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:72:23: error: Application type mismatch: The argument
+  htwo
+has type
+  TwoTorsionRational D
+of sort `Prop` but is expected to have type
+  Index h27 D
+of sort `Type u` in the application
+  nodePolyEval h27 D htwo
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:74:21: error: Application type mismatch: The argument
+  h27
+has type
+  AffOrbicurve.CanLift27
+of sort `Prop` but is expected to have type
+  Nat.Primes
+of sort `Type` in the application
+  integerPoint h27
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:75:30: error(lean.unknownIdentifier): Unknown identifier `D`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:75:33: error(lean.unknownIdentifier): Unknown identifier `D.V.sectFin`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:75:48: error(lean.unknownIdentifier): Unknown identifier `prime`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:74:64: error: unsolved goals
+j : ℕ
+⊢ sorry = sorry
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:80:23: error: Application type mismatch: The argument
+  htwo
+has type
+  TwoTorsionRational D
+of sort `Prop` but is expected to have type
+  Index h27 D
+of sort `Type u` in the application
+  nodePolyEval h27 D htwo
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:84:58: error(lean.unknownIdentifier): Unknown identifier `htwo`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:84:63: error(lean.unknownIdentifier): Unknown identifier `hb`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:85:6: error: Failed to rewrite using equation theorems for `nodePolyEval`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:85:6: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:89:23: error: maximum number of errors (20; from option `maxErrors`) reached, exiting

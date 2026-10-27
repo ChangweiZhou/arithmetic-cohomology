@@ -1,0 +1,50 @@
+SOURCE ONLY — remaining cross-level sheaf map, October25
+
+Exact owned consumer:
+  f_mn.pullbackModules.obj (quadraticLine at n)
+    ≅ tensorLine at m (m/n).
+Here f_mn and all local maps are the actualTower maps, not supplied premises.
+GateASourceLineNodePullback supplies the derived actual chart square and
+unit-frame pullback. GateASourceLineTensorFrame now supplies the actual
+cocycle-twist tensor target, tensor successor SHEAF isomorphism, and canonical
+local O-linear frame. None is the EtTh prescribed line identification.
+
+First needed descent step (not an input hypothesis): the original m-node
+cover REFINES the inverse-image n-node cover; equality is unnecessary.
+GateASourceLineNodeRefinement now derives that inclusion and both overlap
+inclusions from accepted sourceNode_square (source-only, unverified).
+Use sourceNodePullbackSquare to transport local unit frames and compare
+their O-linear maps on each actual intersection, then glue across this refinement.
+The overlap coefficient comparison must consume existing original Laurent
+power-map identities, with exponent k=m/n unchanged. A scalar equality alone
+does not glue the pullback modules.
+
+Existing Oka pullbackModulesTwistIso, despite living in the LRS namespace,
+requires target X : Scheme. The original formal chain is an LRS, so it
+cannot be applied by pretending the target is a scheme. A direct LRS
+pullback-of-twist proof or local module-map descent is required. Do not
+invent an inverse-image node equality from set-level K-point transport.
+
+Even completion of this sheaf isomorphism identifies only the constructed
+quadratic divisor line. Source Pic-degree uniqueness and prescribed L_n
+power marking, original s1/inherited lift and DISTINCT tau-preserving lift
+remain obligations. No target marking is accepted as a premise.
+
+Exact transition transport route: originalOverlap_square gives the actual
+completed overlap morphism square. Conjugate its Gamma map by the original
+open-immersion invApp at top and globalSectionsEquiv. The existing
+globalSectionsMap_locallyRingedSpaceMap then recovers actual axLevel.
+Required remaining proof is invApp-conjugation = actual f.c restriction,
+using inv_naturality/app_invApp; this is not a scalar Laurent-power reproof.
+Retain k=m/n. Source-only overlap square/frame restriction are unverified.
+
+Actual local comparison implemented SOURCE ONLY in LocalTensorComparison:
+P=modTwist(unit,cocycleComap(original f,original c_n)); Q=tensorLine_m^(m/n).
+On each m-node, source frame comes from accepted node_refines_preimage;
+localTensorComparison=sourceFrameIso followed by targetFrameIso inverse.
+Exact next compatibility: for W inside Vi and Vj, the two maps
+targetFrame_i.inverse(sourceFrame_i(s)) and
+targetFrame_j.inverse(sourceFrame_j(s)) must agree for every section s of P(W).
+Derive via actual restricted transition equality, never supply it as a premise
+of a claimed source conclusion. The local maps already exist without that
+compatibility, but no global map is claimed until it is proved.

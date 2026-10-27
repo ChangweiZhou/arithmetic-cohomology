@@ -1,0 +1,79 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaNativeSourceOpen.lean:32:56: error: unsolved goals
+k : Type u_1
+R : Type u_2
+inst✝⁴ : Field k
+inst✝³ : CharZero k
+inst✝² : CommRing R
+inst✝¹ : Algebra k R
+E : WeierstrassCurve k
+inst✝ : E.IsElliptic
+n : ℕ
+g : E.toAffine.CoordinateRing →ₐ[k] R
+a : E.toAffine.CoordinateRing
+⊢ (algebraMap R (SourcePuncturedRing E n g)) (g.toRingHom a) = (algebraMap R (SourcePuncturedRing E n g)) (g a)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaNativeSourceOpen.lean:37:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateAFiniteThetaNativeSourceOpen.originalPunctureMap_injective`:
+  [CharZero k]
+  [E.IsElliptic]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero k] [E.IsElliptic] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaNativeSourceOpen.lean:43:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateAFiniteThetaNativeSourceOpen.coordinate_polynomial_value`:
+  [CharZero k]
+  [E.IsElliptic]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero k] [E.IsElliptic] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaNativeSourceOpen.lean:66:58: error: unsolved goals
+k : Type u_1
+R : Type u_2
+inst✝⁶ : Field k
+inst✝⁵ : CharZero k
+inst✝⁴ : CommRing R
+inst✝³ : Algebra k R
+E : WeierstrassCurve k
+inst✝² : E.IsElliptic
+n : ℕ
+L : Type u_3
+inst✝¹ : Field L
+inst✝ : Algebra k L
+g : E.toAffine.CoordinateRing →ₐ[k] R
+e : R →ₐ[k] L
+he : e (g (sElem E n)) ≠ 0
+a : R
+⊢ e.toRingHom a = e a
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaNativeSourceOpen.lean:113:2: error: `simp` made no progress
+'Iut.SourceFaithful.GateAFiniteThetaNativeSourceOpen.originalPunctureMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaNativeSourceOpen.originalPunctureMap_coordinate' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaNativeSourceOpen.originalPuncture_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaNativeSourceOpen.nativeSourceOpenMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaNativeSourceOpen.nativeSourceOpenMap_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaNativeSourceOpen.originalPunctureMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaNativeSourceOpen.nativeSourceOpenMap_injective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaNativeSourceOpen.coordinate_polynomial_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaNativeSourceOpen.sourcePunctureEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaNativeSourceOpen.sourcePunctureEvaluation_value' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

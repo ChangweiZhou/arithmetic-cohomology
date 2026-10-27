@@ -1,0 +1,64 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualForwardCompatibility.lean:22:6: error(lean.unknownIdentifier): Unknown identifier `GateASourceLineTwistPullback.cocycleComap`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualForwardCompatibility.lean:32:37: error(lean.unknownIdentifier): Unknown identifier `GateASourceLineTwistPullback.cocycleComap`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualForwardCompatibility.lean:33:6: error(lean.unknownIdentifier): Unknown identifier `GateASourceLineTwistPullback.sourceSection`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualForwardCompatibility.lean:29:59: error: unsolved goals
+D : InitialThetaData
+w : NumberField.FinitePlace D.Kt
+htwo : TwoTorsionRational D
+hw : IsBadK D w
+n m : ℕ+
+h : ↑n ∣ ↑m
+i : ℤ
+hp :
+  (CommRingCat.Hom.hom (originalDirectSectionMap D w htwo hw n m h { down := i }))
+      (GateASourceEtaLevelLine.quadraticTransition
+        ((Iut.SourceFaithful.GateASourceLineInvAppNaturality.T✝ D w htwo hw).R n)
+        ((Iut.SourceFaithful.GateASourceLineInvAppNaturality.T✝ D w htwo hw).I n)
+        ((Iut.SourceFaithful.GateASourceLineInvAppNaturality.T✝ D w htwo hw).q n) ⋯ { down := i }) =
+    GateASourceEtaLevelLine.quadraticTransition
+        ((Iut.SourceFaithful.GateASourceLineInvAppNaturality.T✝ D w htwo hw).R m)
+        ((Iut.SourceFaithful.GateASourceLineInvAppNaturality.T✝ D w htwo hw).I m)
+        ((Iut.SourceFaithful.GateASourceLineInvAppNaturality.T✝ D w htwo hw).q m) ⋯ { down := i } ^
+      (↑m / ↑n)
+⊢ (CommRingCat.Hom.hom ((sourceChain D w htwo hw m).presheaf.map (homOfLE ⋯).op)) (sorry ()) =
+      (CommRingCat.Hom.hom
+            ((GateASourceEtaLevelLine.chain ((T D w htwo hw).R m) ((T D w htwo hw).I m) ((T D w htwo hw).q m)
+                    ⋯).presheaf.map
+              (eqToHom ⋯)))
+          (GateASourceEtaLevelLine.quadraticTransition ((T D w htwo hw).R m) ((T D w htwo hw).I m) ((T D w htwo hw).q m)
+            ⋯ { down := i }) ^
+        (↑m / ↑n) ↔
+    (CommRingCat.Hom.hom ((sourceChain D w htwo hw m).presheaf.map (homOfLE ⋯).op))
+        ((CommRingCat.Hom.hom
+            ((sourceLevel D w htwo hw n m h).c.app
+              (op
+                (GateAOpenImmersionSectionKernel.imageTop
+                  (GateASourceEtaLevelLine.overlapMap
+                    ((Iut.SourceFaithful.GateASourceLineOverlapSquare.T✝ D w htwo hw).R n)
+                    ((Iut.SourceFaithful.GateASourceLineOverlapSquare.T✝ D w htwo hw).I n)
+                    ((Iut.SourceFaithful.GateASourceLineOverlapSquare.T✝ D w htwo hw).q n) ⋯ { down := i })))))
+          (GateASourceEtaLevelLine.quadraticTransition
+            ((Iut.SourceFaithful.GateASourceLineInvAppNaturality.T✝ D w htwo hw).R n)
+            ((Iut.SourceFaithful.GateASourceLineInvAppNaturality.T✝ D w htwo hw).I n)
+            ((Iut.SourceFaithful.GateASourceLineInvAppNaturality.T✝ D w htwo hw).q n) ⋯ { down := i })) =
+      GateASourceEtaLevelLine.quadraticTransition
+          ((Iut.SourceFaithful.GateASourceLineInvAppNaturality.T✝ D w htwo hw).R m)
+          ((Iut.SourceFaithful.GateASourceLineInvAppNaturality.T✝ D w htwo hw).I m)
+          ((Iut.SourceFaithful.GateASourceLineInvAppNaturality.T✝ D w htwo hw).q m) ⋯ { down := i } ^
+        (↑m / ↑n)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualForwardCompatibility.lean:32:10: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualForwardCompatibility.lean:36:54: warning: This simp argument is unused:
+  GateASourceEtaLevelLine.overlapOpen_eq
+
+Hint: Omit it from the simp argument list.
+  simp [pulledTransitionOnOverlap, GateASourceLineTwistPullback.cocycleComap,
+        GateASourceLineTwistPullback.sourceSection, originalDirectSectionMap, imageTop, sourceOverlap,
+  ̲  ̲ ̲ ̲ ̲ ̲C, GateASourceEtaLevelLine.divisorCocycle, GateASourceEtaLevelLine.transition,
+  ̲  ̲ ̲ ̲ ̲ ̲GateASourceEtaLevelLine.positiveTransition, GateASourceEtaLevelLine.intersectionTransition,
+  ̲  ̲ ̲ ̲ ̲ ̲G̵a̵t̵e̵A̵S̵o̵u̵r̵c̵e̵E̵t̵a̵L̵e̵v̵e̵l̵L̵i̵n̵e̵.̵o̵v̵e̵r̵l̵a̵p̵O̵p̵e̵n̵_̵e̵q̵,̵GateASourceLineNodeRefinement.nodeOpen]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.GateASourceLineActualForwardCompatibility.actualForwardCompatibility' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

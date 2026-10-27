@@ -1,0 +1,71 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:20:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:56:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:84:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:85:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:105:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:255:2: error: 'change' tactic failed, pattern
+  (modTwistSectionsEquiv c⁻¹ i ⋯) (modTwistComp s i) =
+    modRes ((ConcreteCategory.hom ((P.map κ₃).val.app (op V))) t₂) (V ⊓ U i) ⋯
+is not definitionally equal to target
+  modTwistComp
+      ((ConcreteCategory.hom
+          ((modTwistTwistHom c⁻¹ c ≫
+                  modTwistCongrHom ((SheafOfModules.pushforward (Hom.toRingSheafHom f)).obj N) ⋯ ≫
+                    (modTwistOneIso ((SheafOfModules.pushforward (Hom.toRingSheafHom f)).obj N) hU).hom ≫
+                      (modTwistOneIso (P.obj N) hU).inv).val.app
+            (op V)))
+        s)
+      i =
+    modTwistComp
+      ((ConcreteCategory.hom
+          (((modTwistFunctor c).map ((negativePushforwardComparison f c).inv.app N) ≫
+                  (pushforwardModTwistIso f c ((modTwistFunctor (cocycleComap f c)⁻¹).obj N)).inv ≫
+                    (SheafOfModules.pushforward (Hom.toRingSheafHom f)).map
+                        (modTwistTwistHom (cocycleComap f c)⁻¹ (cocycleComap f c)) ≫
+                      (SheafOfModules.pushforward (Hom.toRingSheafHom f)).map (modTwistCongrHom N ⋯) ≫
+                        (SheafOfModules.pushforward (Hom.toRingSheafHom f)).map (modTwistOneIso N ⋯).hom ≫
+                          (modTwistOneIso (P.obj N) hU).inv).val.app
+            (op V)))
+        s)
+      i
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:234:47: warning: This simp argument is unused:
+  Iso.hom_inv_id
+
+Hint: Omit it from the simp argument list.
+  simp only [Functor.map_comp, Category.assoc, I̵s̵o̵.̵h̵o̵m̵_̵i̵n̵v̵_̵i̵d̵,̵ ̵Category.comp_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistCounitKernel.lean:234:63: warning: This simp argument is unused:
+  Category.comp_id
+
+Hint: Omit it from the simp argument list.
+  simp only [Functor.map_comp, Category.assoc, Iso.hom_inv_id,̵ ̵C̵a̵t̵e̵g̵o̵r̵y̵.̵c̵o̵m̵p̵_̵i̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.PullbackTwistCounitKernel.pushforward_map_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.PullbackTwistCounitKernel.twistCongr_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.PullbackTwistCounitKernel.twistOneInv_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.PullbackTwistCounitKernel.twistCounit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.PullbackTwistCounitKernel.twistOneHom_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.PullbackTwistCounitKernel.pushforward_counit_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

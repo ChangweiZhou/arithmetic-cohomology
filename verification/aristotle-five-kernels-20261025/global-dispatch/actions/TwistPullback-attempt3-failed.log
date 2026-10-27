@@ -1,0 +1,28 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineTwistPullback.lean:38:4: error: Type mismatch: After simplification, term
+  hc
+ has type
+  @Eq (↑(Y.presheaf.obj (op (sourcePreimage f (U i) ⊓ sourcePreimage f (U j) ⊓ sourcePreimage f (U k)))))
+    ((sourceSection f (c.g i j) |_ (sourcePreimage f (U i) ⊓ sourcePreimage f (U j) ⊓ sourcePreimage f (U k))) ⋯ *
+      (sourceSection f (c.g j k) |_ (sourcePreimage f (U i) ⊓ sourcePreimage f (U j) ⊓ sourcePreimage f (U k))) ⋯)
+    ((sourceSection f (c.g i k) |_ (sourcePreimage f (U i) ⊓ sourcePreimage f (U j) ⊓ sourcePreimage f (U k))) ⋯)
+but is expected to have type
+  @Eq (ToType (Y.presheaf.obj (op (sourcePreimage f (U i) ⊓ sourcePreimage f (U j) ⊓ sourcePreimage f (U k)))))
+    ((sourceSection f (c.g i j) |_ (sourcePreimage f (U i) ⊓ sourcePreimage f (U j) ⊓ sourcePreimage f (U k))) ⋯ *
+      (sourceSection f (c.g j k) |_ (sourcePreimage f (U i) ⊓ sourcePreimage f (U j) ⊓ sourcePreimage f (U k))) ⋯)
+    ((sourceSection f (c.g i k) |_ (sourcePreimage f (U i) ⊓ sourcePreimage f (U j) ⊓ sourcePreimage f (U k))) ⋯)
+'Iut.SourceFaithful.GateASourceLineTwistPullback.cocycleComap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineTwistPullback.pushforwardModTwistIso' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineTwistPullback.pullbackModulesTwistIso' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineTwistPullback.actualPullbackQuadratic' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

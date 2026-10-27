@@ -1,0 +1,134 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:23:42: error: Type mismatch
+  Function.Injective.ne (RingHom.injective (algebraMap k F)) (Units.ne_zero u)
+has type
+  (algebraMap k F) ↑u ≠ (algebraMap k F) 0
+but is expected to have type
+  (algebraMap k F) ↑u ≠ 0
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:25:2: error: `simp` made no progress
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:43:4: error: Type mismatch: After simplification, term
+  GateAKernels.TateFraction.cubicAt_map T gT
+ has type
+  @Eq F
+    (GateAKernels.TateFraction.cubicAt T
+      ((ψ.comp (IsScalarTower.toAlgHom k T.toAffine.CoordinateRing T.toAffine.FunctionField))
+        ((AdjoinRoot.of T.toAffine.polynomial) X))
+      ((ψ.comp (IsScalarTower.toAlgHom k T.toAffine.CoordinateRing T.toAffine.FunctionField))
+        (AdjoinRoot.root T.toAffine.polynomial)))
+    0
+but is expected to have type
+  @Eq F
+    (GateAKernels.TateFraction.cubicAt T
+      (ψ
+        ((algebraMap T.toAffine.CoordinateRing T.toAffine.FunctionField) ((Affine.CoordinateRing.mk T.toAffine) (C X))))
+      (ψ ((algebraMap T.toAffine.CoordinateRing T.toAffine.FunctionField) ((Affine.CoordinateRing.mk T.toAffine) X))))
+    0
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:67:4: error: Type mismatch: After simplification, term
+  transcendental_originalX V.u V.r hx
+ has type
+  @Transcendental k F inst✝⁴.toCommRing inst✝².toDivisionRing.toRing inst✝¹
+    ((algebraMap k F) ↑V.u ^ 2 * x + (algebraMap k F) V.r)
+but is expected to have type
+  @Transcendental k F inst✝⁴.toCommRing inst✝².toDivisionRing.toRing inst✝¹
+    (↑(algebraMap k F) ↑V.u ^ 2 * x + (algebraMap k F) V.r)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:73:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra.IsIntegral k[X] W.toAffine.CoordinateRing
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:71:38: error: unsolved goals
+k : Type u_1
+F : Type u_2
+inst✝⁴ : Field k
+inst✝³ : CharZero k
+inst✝² : Field F
+inst✝¹ : Algebra k F
+W : WeierstrassCurve k
+inst✝ : W.IsElliptic
+V : VariableChange k
+T : WeierstrassCurve k
+hV : V • W = T
+ψ : T.toAffine.FunctionField →ₐ[k] F
+this : T.IsElliptic
+x : F := ⋯
+y : F := ⋯
+Vf : VariableChange F := ⋯
+Wf : WeierstrassCurve F := ⋯
+x0 : F := ⋯
+y0 : F := ⋯
+gT : T.toAffine.CoordinateRing →ₐ[k] F := ⋯
+hcT : GateAKernels.TateFraction.cubicAt T x y = 0
+he : Wf.toAffine.Equation x0 y0
+hc0 : GateAKernels.TateFraction.cubicAt W x0 y0 = 0
+g0 : W.toAffine.CoordinateRing →ₐ[k] F := ⋯
+hxF : Transcendental k (Genuine.xF T)
+hx : Transcendental k x
+hx0 : Transcendental k x0
+hgpoly : ∀ (p : k[X]), g0 ((algebraMap k[X] W.toAffine.CoordinateRing) p) = (aeval x0) p
+⊢ Algebra.IsIntegral k[X] W.toAffine.CoordinateRing
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:88:13: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:83:8: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:89:35: warning: This simp argument is unused:
+  AdjoinRoot.liftAlgHom_of
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵o̵d̵e̵l̵F̵u̵n̵c̵t̵i̵o̵n̵F̵i̵e̵l̵d̵M̵a̵p̵,̵G̵e̵n̵u̵i̵n̵e̵.̵x̵F̵,̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵c̵o̵e̵_̵l̵i̵f̵t̵A̵l̵g̵H̵o̵m̵,̵
+  ̵ ̵ ̵ ̵ ̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵l̵i̵f̵t̵_̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵,̵A̵d̵j̵o̵i̵n̵R̵o̵o̵t̵.̵l̵i̵f̵t̵A̵l̵g̵H̵o̵m̵_̵o̵f̵]̵[̲m̲o̲d̲e̲l̲F̲u̲n̲c̲t̲i̲o̲n̲F̲i̲e̲l̲d̲M̲a̲p̲,̲ ̲G̲e̲n̲u̲i̲n̲e̲.̲x̲F̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲c̲o̲e̲_̲l̲i̲f̲t̲A̲l̲g̲H̲o̲m̲,̲
+  ̲ ̲ ̲ ̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲l̲i̲f̲t̲_̲a̲l̲g̲e̲b̲r̲a̲M̲a̲p̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:90:2: warning: 'change
+  aeval ((V.map (algebraMap k F)).u.val ^ 2 * ψ (Genuine.xF T) + (V.map (algebraMap k F)).r) (Polynomial.X : k[X]) =
+    _' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:92:2: warning: 'rw [aeval_X]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:93:2: warning: 'simp only [VariableChange.map, Units.coe_map, map_pow]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:92:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:93:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:103:13: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:97:8: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:104:35: warning: This simp argument is unused:
+  AdjoinRoot.liftAlgHom_root
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵o̵d̵e̵l̵F̵u̵n̵c̵t̵i̵o̵n̵F̵i̵e̵l̵d̵M̵a̵p̵,̵G̵e̵n̵u̵i̵n̵e̵.̵y̵F̵,̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵c̵o̵e̵_̵l̵i̵f̵t̵A̵l̵g̵H̵o̵m̵,̵
+  ̵ ̵ ̵ ̵ ̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵l̵i̵f̵t̵_̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵,̵A̵d̵j̵o̵i̵n̵R̵o̵o̵t̵.̵l̵i̵f̵t̵A̵l̵g̵H̵o̵m̵_̵r̵o̵o̵t̵]̵[̲m̲o̲d̲e̲l̲F̲u̲n̲c̲t̲i̲o̲n̲F̲i̲e̲l̲d̲M̲a̲p̲,̲ ̲G̲e̲n̲u̲i̲n̲e̲.̲y̲F̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲c̲o̲e̲_̲l̲i̲f̲t̲A̲l̲g̲H̲o̲m̲,̲
+  ̲ ̲ ̲ ̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲l̲i̲f̲t̲_̲a̲l̲g̲e̲b̲r̲a̲M̲a̲p̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:105:2: warning: 'change
+  (V.map (algebraMap k F)).u.val ^ 3 * ψ (Genuine.yF T) +
+        (V.map (algebraMap k F)).u.val ^ 2 * (V.map (algebraMap k F)).s * ψ (Genuine.xF T) +
+      (V.map (algebraMap k F)).t =
+    _' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:108:2: warning: 'simp only [VariableChange.map, Units.coe_map, map_pow, map_mul]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:108:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'Iut.SourceFaithful.GateAFiniteThetaModelFunctionField.transcendental_originalX' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaModelFunctionField.modelFunctionFieldMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaModelFunctionField.modelFunctionFieldMap_xF' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaModelFunctionField.modelFunctionFieldMap_yF' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

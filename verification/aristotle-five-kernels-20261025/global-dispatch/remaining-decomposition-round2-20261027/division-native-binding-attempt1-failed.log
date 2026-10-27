@@ -1,0 +1,55 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:11:13: error: unexpected token ':='; expected command
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:15:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.Round2DivisionNativeBinding.R2.theta_library`:
+  [IsUltrametricDist K]
+  [CompleteSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsUltrametricDist K] [CompleteSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:18:24: error(lean.unknownIdentifier): Unknown identifier `R2.s1`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:19:13: error(lean.unknownIdentifier): Unknown identifier `R2.s1`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:18:60: error: unsolved goals
+K : Type u_1
+inst✝² : NontriviallyNormedField K
+inst✝¹ : IsUltrametricDist K
+inst✝ : CompleteSpace K
+T : TateParameter K
+⊢ sorry = ∑' (n : ℕ), ↑(n + 1) * ↑T.q ^ (n + 1) / (1 - ↑T.q ^ (n + 1))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:21:29: error(lean.unknownIdentifier): Unknown identifier `R2.Xq`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:22:9: error(lean.unknownIdentifier): Unknown identifier `R2.Xq`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:26:29: error(lean.unknownIdentifier): Unknown identifier `R2.Yq`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:27:9: error(lean.unknownIdentifier): Unknown identifier `R2.Yq`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:31:29: error(lean.unknownIdentifier): Unknown identifier `R2.DifferenceLemma`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:32:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+⊢ sorry
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:40:16: error(lean.unknownIdentifier): Unknown identifier `R2.Xq`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:43:4: error(lean.unknownIdentifier): Unknown identifier `R2.hasDerivAt_Xq`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:45:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.Round2DivisionNativeBinding.R2.psi_two_library`:
+  [IsUltrametricDist K]
+  [CompleteSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsUltrametricDist K] [CompleteSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:57:12: error(lean.unknownIdentifier): Unknown identifier `R2.psi2_D_identity`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:55:79: error: unsolved goals
+K : Type u_1
+inst✝² : NontriviallyNormedField K
+inst✝¹ : IsUltrametricDist K
+inst✝ : CompleteSpace K
+T : TateParameter K
+u : Kˣ
+hu : ∀ (m : ℤ), ↑T.q ^ m * ↑u ≠ 1
+⊢ (2 * T.Y u + T.X u) * GateAKernels.DivisionThetaMultiplication.Dmul ↑T.q ↑u ^ 4 =
+    -GateAKernels.ThetaTriple.euler ↑T.q ^ 9 * ↑u * GateAKernels.DivisionThetaMultiplication.Dmul (↑T.q) (↑u ^ 2)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:61:0: error: Invalid name after `end`: Expected `SourceFaithful.Round2DivisionNativeBinding.R2`, but found `Iut.SourceFaithful.Round2DivisionNativeBinding`
+
+Hint: If you meant to end the outer scope(s) `Iut.SourceFaithful.Round2DivisionNativeBinding`, you must end all the intervening scopes `Iut.SourceFaithful.Round2DivisionNativeBinding.R2`:
+  end Iut.SourceFaithful.Round2DivisionNativeBinding.̲R̲2̲
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:62:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.Round2DivisionNativeBinding.theta_library`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:63:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.Round2DivisionNativeBinding.eisenstein_s1`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:64:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.Round2DivisionNativeBinding.X_library`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:65:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.Round2DivisionNativeBinding.Y_library`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:66:14: error(lean.unknownIdentifier): Unknown constant `Iut.SourceFaithful.Round2DivisionNativeBinding.difference_library`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/Round2DivisionNativeBinding.lean:67:14: error: maximum number of errors (20; from option `maxErrors`) reached, exiting

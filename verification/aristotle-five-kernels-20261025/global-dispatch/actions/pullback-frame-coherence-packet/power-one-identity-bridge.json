@@ -1,0 +1,18 @@
+{
+  "state": "SOURCE_ONLY_UNVERIFIED",
+  "updated_at": "2026-10-27T02:37:35.124780+00:00",
+  "power_one": {
+    "module": "GateASourceLinePowerOneBinding",
+    "source_sha256": "46d4ade823257d2b0d49458f5a88d62848a0e825cd393076a66dc800e368ac09",
+    "audits": 4,
+    "statement": "actualTensorPullbackIso = pullback.mapIso(sourcePowerOneIso).symm \u226a\u226b actualPowerPullbackIso(r=1) \u226a\u226b targetPowerOneIso",
+    "inputs": "Only derived original/full power adjoint coefficient formulas; pow_one and mul_one congruence transports preserve all literal coefficients.",
+    "no_marking_premise": true
+  },
+  "identity": {
+    "exact_next_construction": "earlierTensorAdjoint(n,n) \u226b pushforwardCongr(sourceLevel_one).hom \u226b pushforwardId.hom, with target cocycle exponent n/n transported to1 and pow_one to original line.",
+    "proof_route": "Its coefficient on every node is sourceSection(identity)(s_i), restricted to the same open, hence s_i; use original sourceLevel_one, c.app identity, modRes_self and module Hom ext. Upgrade to canonical pullbackId Iso through actual adjunction mate, characterized by Mathlib conjugateEquiv_leftAdjointIdIso_hom.",
+    "not_assumed": "No Pic/global-units theorem, new line choice, marking choice, or trivial source action."
+  },
+  "frontier": "AllN source direct/staged theorem and this power1 binding are unverified; no canonical E or prescribed original line/mark/two-lift conclusion."
+}

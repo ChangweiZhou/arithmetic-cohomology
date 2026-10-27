@@ -1,0 +1,36 @@
+SOURCE ONLY; not checked. Generic counit square to replace adjusted-unit expansion.
+
+Set P=f.pushforward, T=modTwistFunctor c, S=modTwistFunctor(fc).
+Let R:S⁻¹⋙P ≅ P⋙T⁻¹ be EXACT right comparison already passed to ofNatIsoRight:
+  isoWhiskerRight (modTwistFunctorCongr(cocycleComap_inv f c).symm) P
+    ≪≫ modTwistFunctorPushforwardIso f c⁻¹.
+For N on Y the target coefficient identity is
+  E_c.counit.app(P.obj N) =
+    T.map(R.inv.app N) ≫ (pushforwardModTwistIso f c (S⁻¹.obj N)).inv
+      ≫ P.map(E_fc.counit.app N).
+This uses the same E_c/E_fc as accepted pullbackModulesTwistIso. No choice of a
+new adjunction or frame. Equivalence.mk leaves counit equal to the EXPLICIT
+contraction, while its unit is adjointified; no adjointifyη expansion needed.
+
+Proof plan:
+  Postcompose both maps with (modTwistOneIso (P.obj N) hU).inv, a MONO.
+  Apply modHom_ext, then modTwist_ext at i.
+  Reduce ONLY counit projection to contraction:
+    Equivalence.toAdjunction, Equivalence.counit,
+    modTwistEquivalence, Equivalence.mk
+  (reduce projections before coefficient proof, not globally all unit expressions).
+  The source contraction followed by toModTwistOne evaluates double twist at i,i.
+  RHS explicit right-comparison map/inverse and positive pushforward comparison
+  are identity on every retained component; the same diagonal i,i results.
+  Use modTwistComp_modTwistTwistHom_app plus pushforwardModTwistHom/Inv definitions;
+  congr-cocycle maps preserve components. No c.g i j power algebra remains.
+
+Then categorical route: use homEquiv_symm_apply rather than applying E.homEquiv
+forwards. Substitute this counit square and pullback/pushforward naturality;
+E_fc triangle cancels E_fc.unit against its explicit counit. Thus the adjusted
+unit cancels abstractly instead of evaluating its adjointifyη formula. The
+remaining unit of fAdj applied to f.pullbackModulesUnitIso is the existing
+SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit.
+
+Scope: generic coefficient/adjunction calculation only. It does not imply
+prescribed original Ln/Pic marks, distinct source lifts, actual sheets or E.

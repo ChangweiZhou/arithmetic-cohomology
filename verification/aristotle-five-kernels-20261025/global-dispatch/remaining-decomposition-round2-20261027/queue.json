@@ -1,0 +1,293 @@
+{
+  "round": "residual-round2-20261027",
+  "created_at": "2026-10-27T15:44:50.894576+00:00",
+  "authorization": "User: Decompose remaining work to Aristotle again.",
+  "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
+  "state": "terminal-reviewed-local-extras-parked",
+  "execution": "ONE decomposed submission with4 component outcomes; SDK INSTRUCT redirects running task, so do not dispatch multiple concurrent instructions.",
+  "local_compilation": "RESUMED by prior explicit user request; not changed by this remote handoff",
+  "current_remote_task": "f03543d0-5712-471c-be70-4aeea8e2af5e",
+  "tasks": [
+    {
+      "id": "gate-a-residual-round2-batch",
+      "state": "terminal-reviewed",
+      "title": "Four exact residual mathematical constructions, independently reported",
+      "prompt": "prompts/gate-a-residual-batch.txt",
+      "prompt_sha256": "34d50b71a90df3f2c0fe580f71d4f62d1e4fd7fc03bd624be0d98a242589efbb",
+      "prompt_characters": 10844,
+      "depends_on": [],
+      "components": [
+        "original-cover-formal-graph",
+        "literal-marked-section-descent",
+        "unsplit-two-lifts-full-deck",
+        "actual-higher-division"
+      ],
+      "prior_terminal_task_id": "3affccbc-1aac-4608-aee3-a16e7a7ea972",
+      "task_id": "8925060c-9599-4dc1-aa08-a8f5508da4a1",
+      "review_outcome": "partial/refused",
+      "review_file": "tasks/gate-a-residual-round2-batch/dispatch-review.json"
+    },
+    {
+      "id": "odd-division-finish-known-tate-law",
+      "title": "Finish psi3/psi4 and torsion-safe odddivision using locally proved Tate equation/group law",
+      "state": "terminal-reviewed",
+      "prompt": "prompts/odd-division-finish.txt",
+      "prompt_sha256": "92324c7aa9687ab222d52a7e0032ed40f2036c7da2f412b4994358c1893d9418",
+      "prompt_characters": 4104,
+      "depends_on": [
+        "round2-division-derivative-psi2-subresults"
+      ],
+      "continues_component": "actual-higher-division",
+      "components": [
+        "actual-higher-division"
+      ],
+      "task_id": "f03543d0-5712-471c-be70-4aeea8e2af5e",
+      "remote_status": "COMPLETE",
+      "review_outcome": "usable",
+      "review_file": "tasks/odd-division-finish-known-tate-law/dispatch-review.json",
+      "local_formal_acceptance": false,
+      "local_porting": "parked-critical-path-admission"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "original-cover-formal-graph",
+      "title": "1. CONSTRUCT THE ORIGINAL COVER/FORMAL/GRAPH COMPARISON (not another checklist).",
+      "prompt_section": "prompts/01-original-cover-formal-graph.txt",
+      "prompt_section_sha256": "5cddef2440e8192f3281ccf86044d01fa0032a54601db41ef860b2e8fa196e8b",
+      "state": "terminal-reviewed",
+      "depends_on": [],
+      "dependency_scope": "independent",
+      "local_formal_acceptance": false,
+      "task_id": "8925060c-9599-4dc1-aa08-a8f5508da4a1",
+      "receipt": "tasks/gate-a-residual-round2-batch/submission.json",
+      "accepted_at": "2026-10-27T15:45:44.258922+00:00",
+      "review_outcome": "partial/refused",
+      "scope": "Auxiliary ba-kernel/markedfibre norms and pullback graph components/stabilizers; written quotient/normalization/refinement discussion",
+      "reason": "Original model is identified with Mumford charts in prose without constructing the required original-object comparison. Formal model maps/descent and graded-cover/tempered fibre comparison remain unconstructed. Do not accept actual original deck/H identification.",
+      "corrections": [
+        "Uniform multiplicity-f claim after ramified descent is not justified: vertex denominators and component multiplicities can vary, including multiplicity1 at original vertices.",
+        "All points norm1 does not identify their unit phases or the original marked fibre."
+      ],
+      "reviewed_at": "2026-10-27T17:49:39.433896+00:00",
+      "local_formal_verification": "pending-pinned4.32",
+      "remote_build": "reported Lean4.28/Mathlib4.28; not independently executed"
+    },
+    {
+      "id": "literal-marked-section-descent",
+      "title": "2. SIMULTANEOUS MARKED SECTION NORMALIZATION IN THE LITERAL FIELDS.",
+      "prompt_section": "prompts/02-literal-marked-section-descent.txt",
+      "prompt_section_sha256": "bbcf229e17b62032072b48e40080a647fcfe5be5fabea4e380d5cf824226ed79",
+      "state": "terminal-reviewed",
+      "depends_on": [],
+      "dependency_scope": "independent",
+      "local_formal_acceptance": false,
+      "task_id": "8925060c-9599-4dc1-aa08-a8f5508da4a1",
+      "receipt": "tasks/gate-a-residual-round2-batch/submission.json",
+      "accepted_at": "2026-10-27T15:45:44.258922+00:00",
+      "review_outcome": "usable",
+      "scope": "Mathematically usable generic literal radical-field monotonicity, normalized-choice torsors, descent and factorial inverse-system construction; local-field finiteness and zero-divisor-to-unit step written only",
+      "reason": "Lean J_finiteDimensional assumes a finite set of power-class representatives; actual local-field theorem remains written. PullbackSystem.comp and BaseComparison are explicit hypotheses in the function-field kernel, not instantiated original sheaf/mark identities. No original compatible sections accepted.",
+      "corrections": [
+        "Function fields in the torsor kernel contain an algebraically closed constant field; descent to actual finite J_N and formal sections requires the stated original comparisons."
+      ],
+      "reviewed_at": "2026-10-27T17:49:39.433896+00:00",
+      "local_formal_verification": "pending-pinned4.32",
+      "remote_build": "reported Lean4.28/Mathlib4.28; not independently executed"
+    },
+    {
+      "id": "unsplit-two-lifts-full-deck",
+      "title": "3. TWO HONEST LIFTS ON THE SAME UNSPLIT GROUP, RETAINING GEOMETRIC DECK.",
+      "prompt_section": "prompts/03-unsplit-two-lifts-full-deck.txt",
+      "prompt_section_sha256": "2c7c5d9298316eb4cc4c0c26f32e9f28ddce4cb9183d1036a7f5182031ac567b",
+      "state": "terminal-reviewed",
+      "depends_on": [
+        "original-cover-formal-graph",
+        "literal-marked-section-descent"
+      ],
+      "dependency_scope": "Generic fixed-N liftgroup construction independent; original allN H binding requires Parts1+2",
+      "local_formal_acceptance": false,
+      "task_id": "8925060c-9599-4dc1-aa08-a8f5508da4a1",
+      "receipt": "tasks/gate-a-residual-round2-batch/submission.json",
+      "accepted_at": "2026-10-27T15:45:44.258922+00:00",
+      "review_outcome": "partial/refused",
+      "scope": "Trivialized graded-root-algebra liftgroup/kernel and generic zeta/delta factor, baseline and ratio algebra; nontrivial sheaf constructions written",
+      "reason": "ratio_power_law explicitly takes hcompat and h1 (a1=chi); original H comparison and genuine degree-one/doubled-line identification not constructed. Group/monomial gluing condition is not an actual original sheaf action. No two original fullH lifts or E accepted.",
+      "corrections": [
+        "Retain naive pulledback cyclic-algebra splitting obstruction; cannot substitute it for connected original cover.",
+        "Retain noncentral cyclotomic action and geometricdelta."
+      ],
+      "reviewed_at": "2026-10-27T17:49:39.433896+00:00",
+      "local_formal_verification": "pending-pinned4.32",
+      "remote_build": "reported Lean4.28/Mathlib4.28; not independently executed"
+    },
+    {
+      "id": "actual-higher-division",
+      "title": "4. ACTUAL HIGHER DIVISION-THETA MULTIPLICATION, INCLUDING COMMON ZERO.",
+      "prompt_section": "prompts/04-actual-higher-division.txt",
+      "prompt_section_sha256": "9c6250f7b3d726d837002a183356ed48660277d1ef0c12e3b40c56dab5b79968",
+      "state": "terminal-reviewed",
+      "depends_on": [],
+      "dependency_scope": "independent",
+      "local_formal_acceptance": false,
+      "task_id": "8925060c-9599-4dc1-aa08-a8f5508da4a1",
+      "receipt": "tasks/gate-a-residual-round2-batch/submission.json",
+      "accepted_at": "2026-10-27T15:45:44.258922+00:00",
+      "review_outcome": "partial/refused",
+      "scope": "Useful candidate derivative of actual rational Tate series, multiplied psi2/D/H identities and three-term recurrence; candidate local4.32 fasttrack",
+      "reason": "psi2 and recurrence use explicit DifferenceLemma, whose actual local counterpart is already verified but still needs exact binding. General oddn>=3 multiplication, W3/W4 initial-term identification and torsion-safe extension remain unproved. Weierstrass/group-law facts are absent remotely but available in local Tate library; bind locally rather than reproving.",
+      "corrections": [
+        "Remote psi2 expression is scalar 2Y+X; bind to actual standard algebraic psi2 and actual library coordinates.",
+        "W3_formula excludes u^4 in q^Z, so it does not directly cover original commonzero2torsion.",
+        "Density extension in prose still needs actual proof and curve/group-law/initial-value input."
+      ],
+      "reviewed_at": "2026-10-27T17:49:39.433896+00:00",
+      "local_formal_verification": "pending-pinned4.32",
+      "remote_build": "reported Lean4.28/Mathlib4.28; not independently executed"
+    }
+  ],
+  "component_reviews": {
+    "original-cover-formal-graph": {
+      "review_outcome": "partial/refused",
+      "scope": "Auxiliary ba-kernel/markedfibre norms and pullback graph components/stabilizers; written quotient/normalization/refinement discussion",
+      "reason": "Original model is identified with Mumford charts in prose without constructing the required original-object comparison. Formal model maps/descent and graded-cover/tempered fibre comparison remain unconstructed. Do not accept actual original deck/H identification.",
+      "corrections": [
+        "Uniform multiplicity-f claim after ramified descent is not justified: vertex denominators and component multiplicities can vary, including multiplicity1 at original vertices.",
+        "All points norm1 does not identify their unit phases or the original marked fibre."
+      ],
+      "state": "terminal-reviewed",
+      "reviewed_at": "2026-10-27T17:49:39.433896+00:00",
+      "local_formal_verification": "pending-pinned4.32",
+      "remote_build": "reported Lean4.28/Mathlib4.28; not independently executed"
+    },
+    "literal-marked-section-descent": {
+      "review_outcome": "usable",
+      "scope": "Mathematically usable generic literal radical-field monotonicity, normalized-choice torsors, descent and factorial inverse-system construction; local-field finiteness and zero-divisor-to-unit step written only",
+      "reason": "Lean J_finiteDimensional assumes a finite set of power-class representatives; actual local-field theorem remains written. PullbackSystem.comp and BaseComparison are explicit hypotheses in the function-field kernel, not instantiated original sheaf/mark identities. No original compatible sections accepted.",
+      "corrections": [
+        "Function fields in the torsor kernel contain an algebraically closed constant field; descent to actual finite J_N and formal sections requires the stated original comparisons."
+      ],
+      "state": "terminal-reviewed",
+      "reviewed_at": "2026-10-27T17:49:39.433896+00:00",
+      "local_formal_verification": "pending-pinned4.32",
+      "remote_build": "reported Lean4.28/Mathlib4.28; not independently executed"
+    },
+    "unsplit-two-lifts-full-deck": {
+      "review_outcome": "partial/refused",
+      "scope": "Trivialized graded-root-algebra liftgroup/kernel and generic zeta/delta factor, baseline and ratio algebra; nontrivial sheaf constructions written",
+      "reason": "ratio_power_law explicitly takes hcompat and h1 (a1=chi); original H comparison and genuine degree-one/doubled-line identification not constructed. Group/monomial gluing condition is not an actual original sheaf action. No two original fullH lifts or E accepted.",
+      "corrections": [
+        "Retain naive pulledback cyclic-algebra splitting obstruction; cannot substitute it for connected original cover.",
+        "Retain noncentral cyclotomic action and geometricdelta."
+      ],
+      "state": "terminal-reviewed",
+      "reviewed_at": "2026-10-27T17:49:39.433896+00:00",
+      "local_formal_verification": "pending-pinned4.32",
+      "remote_build": "reported Lean4.28/Mathlib4.28; not independently executed"
+    },
+    "actual-higher-division": {
+      "review_outcome": "partial/refused",
+      "scope": "Useful candidate derivative of actual rational Tate series, multiplied psi2/D/H identities and three-term recurrence; candidate local4.32 fasttrack",
+      "reason": "psi2 and recurrence use explicit DifferenceLemma, whose actual local counterpart is already verified but still needs exact binding. General oddn>=3 multiplication, W3/W4 initial-term identification and torsion-safe extension remain unproved. Weierstrass/group-law facts are absent remotely but available in local Tate library; bind locally rather than reproving.",
+      "corrections": [
+        "Remote psi2 expression is scalar 2Y+X; bind to actual standard algebraic psi2 and actual library coordinates.",
+        "W3_formula excludes u^4 in q^Z, so it does not directly cover original commonzero2torsion.",
+        "Density extension in prose still needs actual proof and curve/group-law/initial-value input."
+      ],
+      "state": "terminal-reviewed",
+      "reviewed_at": "2026-10-27T17:49:39.433896+00:00",
+      "local_formal_verification": "pending-pinned4.32",
+      "remote_build": "reported Lean4.28/Mathlib4.28; not independently executed"
+    },
+    "round2-division-derivative-psi2-subresults": {
+      "state": "terminal-reviewed",
+      "review_outcome": "usable",
+      "scope": "34returned kernel audits +8actualTate bindings PASS pinned4.32; difference premise discharged; higheroddtheorem remainsopen",
+      "local_reviews": [
+        "division-fasttrack-local-review.json",
+        "division-native-binding-local-review.json"
+      ]
+    }
+  },
+  "submission_job_count": 2,
+  "deliverable_count": 4,
+  "local_only_remaining": [
+    "Original source/typed-instance/cocycle representation repairs",
+    "Pinned4.32 verification and original object/mark integration of every returned result",
+    "Construct canonical E and native hJoint for THAT SAME E before unchanged closing theorem"
+  ],
+  "prohibitions": [
+    "No private files/code/paths/attachments",
+    "Same project only; instruction-only files=None",
+    "Intent before ask; accepted receipt immediately; unknown outcome forbids retry",
+    "No new project or redirect of active/unrelated work",
+    "No original E/hJoint closure from generic or conditional outputs",
+    "No new recurring monitor/server requested or created"
+  ],
+  "updated_at": "2026-10-27T18:27:50.687533+00:00",
+  "active_submission_jobs": 0,
+  "remaining_submission_jobs": 0,
+  "returned_deliverables": 4,
+  "last_remote_observation": {
+    "observed_at": "2026-10-27T18:26:04.239056+00:00",
+    "task_id": "f03543d0-5712-471c-be70-4aeea8e2af5e",
+    "remote_status": "COMPLETE",
+    "retrieval_sha256": "6e996f54579be9c5f16c2151cd366470ba1d8aafcedfb587e5e94ff081f2eea6",
+    "review": {
+      "reviewed_at": "2026-10-27T18:27:50.687533+00:00",
+      "task_id": "f03543d0-5712-471c-be70-4aeea8e2af5e",
+      "state": "terminal-reviewed",
+      "review_outcome": "usable",
+      "scope": "Reviewed conditional odd division multiplication theorem for standard Tate model, including common-zero two-torsion; exact source TateInputs parametrization/group-law/coordinate/difference fields remain local binding obligations.",
+      "archive_sha256": "6e996f54579be9c5f16c2151cd366470ba1d8aafcedfb587e5e94ff081f2eea6",
+      "source_sha256": "ac25e32f77c2e231b7c1436350d42c2e32a8859e67265b73f70f995c3bff1d56",
+      "source_audit": {
+        "sorry": false,
+        "admit": false,
+        "axiom": false,
+        "unsafe": false,
+        "implemented_by": false
+      },
+      "review_method": "Read new report, source inputs, final odd theorem and density proof, and original chart consumer; declaration scan. No remote scripts executed.",
+      "remote_verification": "Remote reports Lean4.28/Mathlib4.28 build and standard3 axioms; not independently rerun.",
+      "local_pinned432_verification": "not performed; deferred by critical-path admission rule",
+      "limitations": [
+        "TateInputs is an explicit hypothesis, not an instantiated original parametrization.",
+        "Tau-corrected consumer still assumes separately derived frame correction hcorr.",
+        "Even identity only generic.",
+        "No original cover, two lifts, canonical E, hJoint or 3.11 to 3.12 comparison proved."
+      ],
+      "priority": "Archive only; local porting parked absent exact transition dependency."
+    }
+  },
+  "local_speedup_verification": {
+    "at": "2026-10-27T18:04:31.018354+00:00",
+    "audits": 42,
+    "state": "PASS-pinned4.32-rootverified",
+    "targets": [
+      "Iut.SourceFaithful.Algebra.Round2Division",
+      "Iut.SourceFaithful.Algebra.Round2DivisionNativeBinding"
+    ],
+    "reviews": [
+      "division-fasttrack-local-review.json",
+      "division-native-binding-local-review.json"
+    ],
+    "scope": "Literal actualTate coordinate derivative and STANDARD algebraicpsi2 multiplied identity; DifferenceLemma derived from actualaddition. Commonzero2torsion allowed. Higheroddidentity, originalH, E/hJoint stillopen."
+  },
+  "critical_path_admission": {
+    "updated_at": "2026-10-27T18:21:31.534530+00:00",
+    "state": "critical-path-only",
+    "plan": "verification/source-faithful-restart/critical-path-311-to-312.json",
+    "immediate_target": "Identify the exact comparison used in the published transition and justify it from genuine 3.11 plus explicitly cited earlier results; map it to the formal target without assuming the desired conclusion.",
+    "admission_rule": {
+      "required": [
+        "Exact consuming declaration or numbered source inference",
+        "Exact missing premise discharged",
+        "Explanation why existing earlier result cannot already supply it"
+      ],
+      "otherwise": "Park the task; do not dispatch, port, compile or count it as critical-path progress."
+    },
+    "broad_reconstruction": "parked pending demonstrated transition dependency",
+    "proof_complete": false
+  }
+}

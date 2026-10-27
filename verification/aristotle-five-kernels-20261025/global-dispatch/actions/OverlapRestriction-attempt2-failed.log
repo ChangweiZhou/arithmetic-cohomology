@@ -1,0 +1,88 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineOverlapRestriction.lean:88:53: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsIso (PresheafedSpace.IsOpenImmersion.invApp (sourceOverlap D w htwo hw n i).toHom ⊤)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineOverlapRestriction.lean:96:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsAdicRing (GateARootChainGlue.Jx ((T D w htwo hw).R n) ((T D w htwo hw).I n) ((T D w htwo hw).q n))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineOverlapRestriction.lean:106:4: error(lean.unknownIdentifier): Unknown identifier `intrinsicSectionMap`
+
+Note: It is not possible to treat `intrinsicSectionMap` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineOverlapRestriction.lean:116:13: error(lean.unknownIdentifier): Unknown identifier `intrinsicSectionMap`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineOverlapRestriction.lean:146:2: error: 'change' tactic failed, pattern
+  (CommRingCat.Hom.hom (PresheafedSpace.IsOpenImmersion.invApp (sourceOverlap D w htwo hw n i).toHom ⊤))
+      ((globalSectionsEquiv
+            (GateASourceEtaLevelLine.overlapIdeal ((T D w htwo hw).R n) ((T D w htwo hw).I n) ((T D w htwo hw).q n)
+              ⋯)).symm
+        ((GateARootChainCuspCoeff.Φ ((T D w htwo hw).R n) ((T D w htwo hw).I n) ((T D w htwo hw).q n) ⋯).symm
+          (RestrictedLaurentSeries.X ((T D w htwo hw).R n) ((T D w htwo hw).I n) 1 ^ 2))) =
+    ?m.147
+is not definitionally equal to target
+  (overlapSectionsEquiv D w htwo hw n i)
+      ((GateARootChainCuspCoeff.Φ ((T D w htwo hw).R n) ((T D w htwo hw).I n) ((T D w htwo hw).q n) ⋯).symm
+        (RestrictedLaurentSeries.X ((T D w htwo hw).R n) ((T D w htwo hw).I n) 1 ^ 2)) =
+    GateASourceEtaLevelLine.quadraticTransition ((T D w htwo hw).R n) ((T D w htwo hw).I n) ((T D w htwo hw).q n) ⋯ i
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineOverlapRestriction.lean:161:4: error(lean.unknownIdentifier): Unknown identifier `intrinsicSectionMap`
+
+Note: It is not possible to treat `intrinsicSectionMap` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineOverlapRestriction.lean:169:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  GateASourceEtaLevelLine.quadraticTransition ((T D w htwo hw).R m) ((T D w htwo hw).I m) ((T D w htwo hw).q m) ⋯ i
+in the target expression
+  (overlapSectionsEquiv D w htwo hw m i)
+      ((GateARootChainCuspCoeff.Φ ((T D w htwo hw).R m) ((T D w htwo hw).I m) ((T D w htwo hw).q m) ⋯).symm
+        (RestrictedLaurentSeries.X ((T D w htwo hw).R m) ((T D w htwo hw).I m) 1 ^ (↑m / ↑n * 2))) =
+    (overlapSectionsEquiv D w htwo hw m i)
+        ((GateARootChainCuspCoeff.Φ ((T D w htwo hw).R m) ((T D w htwo hw).I m) ((T D w htwo hw).q m) ⋯).symm
+          (RestrictedLaurentSeries.X ((T D w htwo hw).R m) ((T D w htwo hw).I m) 1 ^ 2)) ^
+      (↑m / ↑n)
+
+D : InitialThetaData
+w : NumberField.FinitePlace D.Kt
+htwo : TwoTorsionRational D
+hw : IsBadK D w
+n m : ℕ+
+h : ↑n ∣ ↑m
+i : ULift.{u, 0} ℤ
+⊢ (overlapSectionsEquiv D w htwo hw m i)
+      ((GateARootChainCuspCoeff.Φ ((T D w htwo hw).R m) ((T D w htwo hw).I m) ((T D w htwo hw).q m) ⋯).symm
+        (RestrictedLaurentSeries.X ((T D w htwo hw).R m) ((T D w htwo hw).I m) 1 ^ (↑m / ↑n * 2))) =
+    (overlapSectionsEquiv D w htwo hw m i)
+        ((GateARootChainCuspCoeff.Φ ((T D w htwo hw).R m) ((T D w htwo hw).I m) ((T D w htwo hw).q m) ⋯).symm
+          (RestrictedLaurentSeries.X ((T D w htwo hw).R m) ((T D w htwo hw).I m) 1 ^ 2)) ^
+      (↑m / ↑n)
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (sourceChain D w htwo hw m).presheaf
+  has type
+    TopCat.Presheaf CommRingCat ↑(sourceChain D w htwo hw m).toPresheafedSpace
+  but is expected to have type
+    (TopologicalSpace.Opens ↑↑(sourceChain D w htwo hw m).toPresheafedSpace)ᵒᵖ ⥤ CommRingCat
+  in the application
+    (sourceChain D w htwo hw m).presheaf.obj
+'Iut.SourceFaithful.GateASourceLineOverlapRestriction.canonicalOverlapRestriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineOverlapRestriction.canonicalOverlapRestriction_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineOverlapRestriction.intrinsicSectionMap_framePower' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineOverlapRestriction.frameSections_quadraticTransition' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineOverlapRestriction.intrinsicSectionMap_quadraticTransition' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineOverlapRestriction.canonicalOverlapRestriction_fac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineOverlapRestriction.canonicalOverlapPullbackSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

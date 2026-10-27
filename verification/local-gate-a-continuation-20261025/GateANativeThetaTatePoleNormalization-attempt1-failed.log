@@ -1,0 +1,70 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaTatePoleNormalization.lean:16:8: warning: automatically included section variable(s) unused in theorem `_private.GateANativeThetaTatePoleNormalization.0.Iut.SourceFaithful.GateANativeThetaTatePoleNormalization.qsuccessor_tendsto`:
+  [CompleteSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaTatePoleNormalization.lean:42:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaTatePoleNormalization.lean:53:8: warning: automatically included section variable(s) unused in theorem `_private.GateANativeThetaTatePoleNormalization.0.Iut.SourceFaithful.GateANativeThetaTatePoleNormalization.kernel_theta_unit`:
+  [IsUltrametricDist K]
+  [CompleteSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsUltrametricDist K] [CompleteSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaTatePoleNormalization.lean:73:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  Tendsto (slope (Dmul ↑T.q) 1 ∘ fun n => ↑(T.sphereWitness n)) atTop (𝓝 (euler ↑T.q ^ 3))
+but is expected to have type
+  Tendsto (fun n => (↑(T.sphereWitness n) - 1)⁻¹ * Dmul ↑T.q ↑(T.sphereWitness n)) atTop (𝓝 (euler ↑T.q ^ 3))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaTatePoleNormalization.lean:82:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  GateAKernels.Task1.theta (↑T.q) (-↑(T.sphereWitness n))
+in the target expression
+  ((fun n =>
+          ↑(T.sphereWitness n) * GateAKernels.Task1.theta (↑T.q) (-↑(T.sphereWitness n)) / (↑(T.sphereWitness n) - 1)) /
+        fun n => ↑(T.sphereWitness n))
+      n =
+    T.theta (-T.sphereWitness n) / (↑(T.sphereWitness n) - 1)
+
+K : Type u_1
+inst✝² : NontriviallyNormedField K
+inst✝¹ : IsUltrametricDist K
+inst✝ : CompleteSpace K
+T : TateParameter K
+hne : ∀ (n : ℕ), ↑(T.sphereWitness n) ≠ 1
+hpunct : Tendsto (fun n => ↑(T.sphereWitness n)) atTop (𝓝[≠] 1)
+hD0 : Dmul (↑T.q) 1 = 0
+hD : Tendsto (fun n => Dmul ↑T.q ↑(T.sphereWitness n) / (↑(T.sphereWitness n) - 1)) atTop (𝓝 (euler ↑T.q ^ 3))
+h :
+  Tendsto ((fun n => Dmul ↑T.q ↑(T.sphereWitness n) / (↑(T.sphereWitness n) - 1)) / fun n => ↑(T.sphereWitness n)) atTop
+    (𝓝 (euler ↑T.q ^ 3))
+n : ℕ
+ht : GateAKernels.Task1.theta (↑T.q) (-↑(T.sphereWitness n)) = T.theta (-T.sphereWitness n)
+⊢ ((fun n =>
+          ↑(T.sphereWitness n) * GateAKernels.Task1.theta (↑T.q) (-↑(T.sphereWitness n)) / (↑(T.sphereWitness n) - 1)) /
+        fun n => ↑(T.sphereWitness n))
+      n =
+    T.theta (-T.sphereWitness n) / (↑(T.sphereWitness n) - 1)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaTatePoleNormalization.lean:100:6: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaTatePoleNormalization.lean:100:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'Iut.SourceFaithful.GateANativeThetaTatePoleNormalization.sphereWitness_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaTatePoleNormalization.X_doublePole_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaTatePoleNormalization.theta_identitySlope_tendsto' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaTatePoleNormalization.X_thetaSq_identity_tendsto' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

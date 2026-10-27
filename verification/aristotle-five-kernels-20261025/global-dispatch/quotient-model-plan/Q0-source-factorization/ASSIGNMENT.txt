@@ -1,0 +1,141 @@
+Q0 — ORIGINAL FINITE LEVEL / INFINITE GRAPH FACTORIZATION
+READY for instruction-only mathematical derivation. Actual local formalization is pinned4.32.
+No remote submission from this file; root reviews/submits. No new source objects may be assumed.
+
+PRIMARY QUESTION
+For the ORIGINAL doubled theta-root covering in EtTh Proposition1.1, identify a
+finite-etale ORIGINAL X-cover supporting a projective model, and the remaining
+INFINITE special-fibre graph cover. Give its exact deck subgroup/action and map
+to original graph character. Determine how (or whether) accepted coefficient
+period2N relates to this presentation. Do not projectivize the infinite Y_N.
+
+EXACT SOURCE DIAGRAM / DEFINITIONS
+Read local references/EtTh.txt, the quoted locations below, and retain the
+original K, q_X, ell, N, coherent roots, constants and cusp normalization.
+
+EtTh lines414-485:
+ K is finite over Q_p, O_K its integers; X^log is a singular split stable log
+ curve of type(1,1). A graph character Π_X^tp -> Z (up to sign) has kernel
+ Π_Y^tp and defines Y^log -> X^log. Special fibre of Y is an INFINITE Z-chain.
+ Z=Gal(Y/X), not a finite cyclic group.
+
+EtTh lines560-620:
+ K_N=K(ζ_N,q_X^(1/N)); cusp decomposition section yields a Galois cover Y_N->Y,
+ 1 -> (Δ_Y^tp)^ell tensor Z/N -> Gal(Y_N/Y) -> Gal(K_N/K) ->1.
+ The normalization model Y_N STILL has an infinite chain of P1 components,
+ each component mapping by Nth power on its G_m. The labels are the inherited
+ original graph Z, not automatically residues mod2N.
+
+EtTh lines629-699:
+ L_N is the line bundle of degree1 on EVERY component, with fixed
+ L_N^tensor N ≅ L_1|Y_N. J_N=K_N(a^(1/N))_(a in K_N), FINITE Galois because
+ K_N^× is topologically finitely generated (this finiteness must be carried,
+ not replaced by an infinite extension ring assumed noetherian).
+ Z_N->Y_N has exact sequence
+ 1 -> Δ_Theta tensor Z/N -> Gal(Z_N/Y_N) -> Gal(J_N/K_N) ->1.
+ Z_N normalized over Y is finite over Y, NOT asserted finite over X.
+ s_N is the Nth root of original s_1 in the fixed line marking.
+
+EtTh lines835-860:
+ Kddot_N=K_(2N); Jddot_N=Kddot_N(a^(1/N))_(a in Kddot_N), NOT J_(2N).
+ Yddot_N=Y_(2N) basechanged to Jddot_N.
+ Lddot_N=L_N|Yddot_N ≅ L_(2N)^tensor2 basechanged.
+ Zddot_N is the composite of Yddot_N and Z_N over Y_N.
+ Keep the composite degree/intersection explicitly: do not assert its finite
+ kernel is a direct product or blindly multiply degrees.
+
+The source diagram to resolve is therefore:
+ Zddot_N -----> Z_N -----> Y_N -----> Y -----> X
+     |                     ^          |
+     v                     |          | original graph Z
+ Yddot_N -----> Y_(2N) -----+----------+
+with specified constants and line-power markings. Supply the exact Cartesian/
+composite maps and deck-group maps, including which arrows are Galois and the
+finite geometric/arithmetic kernels. Do not replace this with an abstract
+cover for which a desired deck sequence is merely an input field.
+
+ORIGINAL LEAN CONSUMER TYPES
+Let R=LocalTemperedNativePoint.Coordinate h27 D w=(nativeAffine...).R,
+ A=LocalTemperedNativePoint.Acting h27 D w=(nativeAffine...).A,
+ O=BaseValuation=canonicalValuationSubring(localCompletion(D.V.sectFin w)).
+Wanted Z_N:TemperedFundamentalGroups.TempObj O R A is NOT one formal scheme:
+ FiniteLevel R A extends EtaleCode R (coded finite-etale algebra B_N), with
+ H_N<=SemilinearAut R A B_N and H_N->A SURJECTIVE;
+ Level adds projective ModelCode O (closed subscheme of P^m_O), j:Spec B_N->model
+ over O and FULL H_N model action preserving j;
+ TempObj adds H_N-equivariant CoveringCode of that model's SPECIAL FIBRE.
+This last cover carries the infinite graph part and ALL finite source sheets.
+FiniteLevel/ModelCode and CoveringCode are different data; do not discard one.
+
+Original graphCharacter is the NORMALIZED nontrivial native deckCharacter:
+ GateAGraphCharacter.graphCharacter / graphCharacter_ker.
+Its raw deck image may be nZ; normalization has a nonzero index and orientation
+that must be tracked. Accepted normalizing kernel equality is not a theorem
+that raw chart shift1 equals normalized graph generator1.
+Original doubledH and doubledPointLift remain as in GateAPointContainment.
+doubledPointLift is subgroup-valued arithmetic/path data, NOT a scalar v.
+
+CONCRETE FACTORIZATION TO INVESTIGATE / DERIVE (NOT ASSUME)
+1. Derive from the ACTUAL diagram that Γ_N=Gal(Zddot_N/X), or the exact normal
+   cover/deck group replacing that notation if necessary, fits an extension
+       1 -> Q_N (finite) -> Γ_N -> ORIGINAL graph Z ->1.
+   Determine Q_N as actual composite-cover kernel, including constants and
+   intersections. State clearly if basepoints/conjugation alter the diagram.
+2. A useful finite-by-Z construction, if applicable, is this: choose a lift t
+   of graph1; choose positive m with conjugation(t)^m=id on finite Q_N.
+   Prove t^m centralizes Q_N, the subgroup Λ=<t^m> is central infinite cyclic,
+   Γ_N/Λ finite, Λ∩Q_N=1, and compute the exact index m*|Q_N| when justified.
+   This is to be PROVED on the source extension, not supplied as an interface.
+   If this construction fails in the actual source, identify the exact reason.
+3. The induced finite monodromy quotient is a candidate finite-level
+   presentation. Identify the corresponding actual finite-etale X-cover B_N
+   and the remaining graph-cover subgroup Λ over that level. You must either
+   construct the algebraic cover from the original finite source/isogeny/root
+   data, or cite and verify the applicable ORIGINAL finite-etale comparison/
+   classification theorem. A finite quotient of an unbound abstract group does
+   NOT by itself supply EtaleCode R in this repository.
+4. An auxiliary finite-level presentation may depend on t,m; it need NOT be
+   canonical if actual comparison and source/action/mark maps are constructed.
+   Explain refinements/common multiples needed for all-N level compatibility.
+   Do not demand an unnecessary unique canonical finite-level presentation.
+5. Compare the resulting lattice with accepted chart shift i->i+2N*k. Decide
+   whether m=2N, m divides2N, 2N dividesm, or no such identification follows.
+   Derive the relation using the raw-versus-normalized graph character and
+   actual root/line action. Coefficient periodicity alone proves NONE of these.
+
+ACCEPTED LOCAL GEOMETRY IS AVAILABLE, WITH PRECISE LIMITS
+GateAThetaObjectPeriodCharts17 proves actual doubledCoeff_i periodic under
+2Nshift, root-chart cocycle, and BOTH original overlap squares; root stays xi.
+GlobalCover constructs actual infinite doubled formal root cover/projection;
+FormalSection produces actual local signed sheaf sections.
+Canonical geometric reindexing is NOT the distinct tau-preserving source lift:
+vertical tau_i is not periodic. Do not equate them or infer H-orbit/eta.
+No algebraic source model or source marked-fibre comparison is supplied by them.
+
+PROJECTIVITY / ALGEBRAIZATION: DO NOT SKIP THESE HYPOTHESES
+The infinite-chain normalization Y_N is not a proper/projective ModelCode.
+Only after the correct FINITE LEVEL is identified can a proper compactification
+and projective model be constructed. A formal quotient being a formal scheme
+(or locallyFG/free/proper-discontinuous) does not imply properness or effectivity.
+For a formal algebraization route, verify a legitimate complete noetherian base
+(or explicit finite stage), properness AND an appropriate ample invertible sheaf
+and effectivity theorem. Do not call Cp-integers/noetherian without proof.
+An alternative explicit route is normalization of an actual projective original
+curve model in a constructed finite algebraic function-field cover; then prove
+finiteness (e.g. verified excellence/finite stage), projectivity, equivariance
+and comparison of its COMPLETION with the SAME normalized source charts.
+Raw finite-free root charts need not already be normal, especially at special
+fibre characteristics dividing N; do not omit normalization/ramification.
+Explain which route is justified by actual available source data and which
+specific theorem/equations remain missing. No assumed algebraization premise.
+
+EXPECTED OUTPUT
+A precise source diagram and deck-sequence derivation; an explicit finite/
+infinite factorization and lattice comparison OR a precise obstruction; exact
+finite-level construction needed for B_N and the separate CoveringCode graph.
+Separate what is proved mathematically from what needs local formalization.
+Provide equations and construction steps, not just a list of TempObj fields.
+Instruction-only output is expected because original APIs require Lean4.32;
+optional self-contained group lemmas under4.28 are helpers, not source closure.
+No sorry/admit/new axioms, no replacement curve/trivial Acting/split tower,
+no new scalar root choices, no E/hJoint/GateA completion claim.

@@ -1,0 +1,54 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionTauRestriction.lean:45:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  PresheafedSpace.IsOpenImmersion.invApp (nodeChart R I q hq { down := i }).toHom ⊤ ≫
+      (tateChainInv R I q hq ⋯).presheaf.map
+          (𝟙 (op (GateAOpenImmersionSectionKernel.imageTop (nodeChart R I q hq { down := i })))) ≫
+        (tateChainInv R I q hq ⋯).presheaf.map (homOfLE ⋯).op =
+    LocallyRingedSpace.Γ.map (annulusOverlapChart R I q).op ≫
+      PresheafedSpace.IsOpenImmersion.invApp (overlapMap R I q hq { down := i }).toHom ⊤
+but is expected to have type
+  PresheafedSpace.IsOpenImmersion.invApp (nodeChart R I q hq { down := i }).toHom ⊤ ≫
+      (chain R I q hq).presheaf.map (homOfLE ⋯).op =
+    LocallyRingedSpace.Γ.map (annulusOverlapChart R I q).op ≫
+      PresheafedSpace.IsOpenImmersion.invApp (overlapMap R I q hq { down := i }).toHom ⊤
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionTauRestriction.lean:59:4: error: Type mismatch: After simplification, term
+  tateInv_chart_glue R I q hq (Ideal.fg_of_isNoetherianRing I) i
+ has type
+  @Eq
+    (locallyRingedSpaceObj (awayCompletionIdeal (annulusIdealOfDefinition R I q) (overlapX R I q)) ⟶
+      (tateChainInv R I q hq ⋯).toLocallyRingedSpace)
+    (annulusOverlapChart R I q ≫ ιT R I q hq ⋯ { down := i })
+    ((annulusChartTransitionInvSpf R I q ⋯).hom ≫ annulusOverlapChartY R I q ≫ ιT R I q hq ⋯ { down := i + 1 })
+but is expected to have type
+  @Eq (locallyRingedSpaceObj (awayCompletionIdeal (annulusIdealOfDefinition R I q) (overlapX R I q)) ⟶ chain R I q hq)
+    (overlapMap R I q hq { down := i })
+    ((annulusChartTransitionInvSpf R I q ⋯).hom ≫ annulusOverlapChartY R I q ≫ nodeChart R I q hq { down := i + 1 })
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionTauRestriction.lean:65:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  PresheafedSpace.IsOpenImmersion.invApp (nodeChart R I q hq { down := i + 1 }).toHom ⊤ ≫
+      (tateChainInv R I q hq ⋯).presheaf.map
+          (𝟙 (op (GateAOpenImmersionSectionKernel.imageTop (nodeChart R I q hq { down := i + 1 })))) ≫
+        (tateChainInv R I q hq ⋯).presheaf.map (homOfLE ⋯).op =
+    LocallyRingedSpace.Γ.map ((annulusChartTransitionInvSpf R I q ⋯).hom ≫ annulusOverlapChartY R I q).op ≫
+      PresheafedSpace.IsOpenImmersion.invApp (overlapMap R I q hq { down := i }).toHom ⊤
+but is expected to have type
+  PresheafedSpace.IsOpenImmersion.invApp (nodeChart R I q hq { down := i + 1 }).toHom ⊤ ≫
+      (chain R I q hq).presheaf.map (homOfLE ⋯).op =
+    LocallyRingedSpace.Γ.map ((annulusChartTransitionInvSpf R I q ⋯).hom ≫ annulusOverlapChartY R I q).op ≫
+      PresheafedSpace.IsOpenImmersion.invApp (overlapMap R I q hq { down := i }).toHom ⊤
+'Iut.SourceFaithful.GateACanonicalActionTauRestriction.overlap_le_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionTauRestriction.overlap_le_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionTauRestriction.node_restrict_left' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionTauRestriction.node_restrict_right' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

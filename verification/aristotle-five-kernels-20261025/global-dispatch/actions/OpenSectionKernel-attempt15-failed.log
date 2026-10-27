@@ -1,0 +1,60 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAOpenImmersionSectionKernel.lean:86:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (homOfLE ⋯).op ≫ (PresheafedSpace.IsOpenImmersion.opensFunctor a.toHom).op.map (eqToHom ⋯)
+in the target expression
+  PresheafedSpace.IsOpenImmersion.invApp b.toHom ⊤ ≫
+      f.c.app (op (imageTop b)) ≫
+        Y.presheaf.map ((homOfLE ⋯).op ≫ (PresheafedSpace.IsOpenImmersion.opensFunctor a.toHom).op.map (eqToHom ⋯)) =
+    g.c.app (op ⊤) ≫
+      ((TopCat.Presheaf.pushforward CommRingCat g.base).obj V.presheaf).map (eqToHom ⋯) ≫
+        V.presheaf.map (eqToHom ⋯) ≫
+          V.presheaf.map (eqToHom ⋯) ≫ PresheafedSpace.IsOpenImmersion.invApp a.toHom (unop (op ⊤))
+
+U V X Y : LocallyRingedSpace
+a : V ⟶ Y
+b : U ⟶ X
+f : Y ⟶ X
+g : V ⟶ U
+inst✝¹ : LocallyRingedSpace.IsOpenImmersion a
+inst✝ : LocallyRingedSpace.IsOpenImmersion b
+hs : a ≫ f = g ≫ b
+this : IsIso (PresheafedSpace.IsOpenImmersion.invApp b.toHom ⊤) := invApp_isIso b ⊤
+hc :
+  f.c.app (op (imageTop b)) ≫ a.c.app (op ((Opens.map f.base).obj (imageTop b))) =
+    (b.c.app (op (imageTop b)) ≫ g.c.app (op ((Opens.map b.base).obj (imageTop b)))) ≫ V.presheaf.map (eqToHom ⋯)
+ha : (Opens.map a.base).obj ((Opens.map f.base).obj (imageTop b)) = ⊤
+hb : (Opens.map b.base).obj (imageTop b) = ⊤
+hY : (homOfLE ⋯).op ≫ (PresheafedSpace.IsOpenImmersion.opensFunctor a.toHom).op.map (eqToHom ⋯) = (homOfLE ⋯).op
+hct :
+  PresheafedSpace.IsOpenImmersion.invApp b.toHom ⊤ ≫
+      f.c.app (op (imageTop b)) ≫
+        Y.presheaf.map ((homOfLE ⋯).op ≫ (PresheafedSpace.IsOpenImmersion.opensFunctor a.toHom).op.map (eqToHom ⋯)) =
+    g.c.app (op ⊤) ≫
+      ((TopCat.Presheaf.pushforward CommRingCat g.base).obj V.presheaf).map (eqToHom ⋯) ≫
+        V.presheaf.map (eqToHom ⋯) ≫
+          V.presheaf.map (eqToHom ⋯) ≫ PresheafedSpace.IsOpenImmersion.invApp a.toHom (unop (op ⊤))
+⊢ PresheafedSpace.IsOpenImmersion.invApp b.toHom ⊤ ≫ f.c.app (op (imageTop b)) ≫ Y.presheaf.map (homOfLE ⋯).op =
+    LocallyRingedSpace.Γ.map g.op ≫ PresheafedSpace.IsOpenImmersion.invApp a.toHom ⊤
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    U.presheaf
+  has type
+    TopCat.Presheaf CommRingCat ↑U.toPresheafedSpace
+  but is expected to have type
+    (Opens ↑↑U.toPresheafedSpace)ᵒᵖ ⥤ CommRingCat
+  in the application
+    U.presheaf.obj
+'Iut.SourceFaithful.GateAOpenImmersionSectionKernel.invApp_isIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAOpenImmersionSectionKernel.sectionRingEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAOpenImmersionSectionKernel.sectionRingEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAOpenImmersionSectionKernel.invApp_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,60 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/RefinementGluingKernel.lean:54:17: error: unsolved goals
+Y : LocallyRingedSpace
+U V : ℤ → Opens ↑Y.toTopCat
+h : ∀ (i : ℤ), V i ≤ U i
+c : ModCocycle U
+W : Opens ↑↑Y.toPresheafedSpace
+r : ↑(Y.presheaf.obj (op W))
+s : ↑((P c).val.obj (op W))
+i : ℤ
+⊢ modTwistComp ({ toFun := fun s ↦ modTwistMk (coeff h c s) ⋯, map_zero' := ⋯, map_add' := ⋯ } (r • s)) i =
+    (r |_ (W ⊓ V i)) ⋯ •
+      modTwistComp ({ toFun := fun s ↦ modTwistMk (coeff h c s) ⋯, map_zero' := ⋯, map_add' := ⋯ } s) i
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/RefinementGluingKernel.lean:56:17: warning: This simp argument is unused:
+  modTwistComp_modTwistMk
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵o̵d̵T̵w̵i̵s̵t̵C̵o̵m̵p̵_̵m̵o̵d̵T̵w̵i̵s̵t̵M̵k̵,̵ ̵c̵o̵e̵f̵f̵,̵[̲c̲o̲e̲f̲f̲,̲ modTwistComp_smul, modRes_smul, yres_res]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/RefinementGluingKernel.lean:56:42: warning: This simp argument is unused:
+  coeff
+
+Hint: Omit it from the simp argument list.
+  simp only [modTwistComp_modTwistMk, c̵o̵e̵f̵f̵,̵ ̵modTwistComp_smul,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵modRes_smul, yres_res]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/RefinementGluingKernel.lean:57:8: warning: This simp argument is unused:
+  modRes_smul
+
+Hint: Omit it from the simp argument list.
+  simp only [modTwistComp_modTwistMk, coeff, modTwistComp_smul, m̵o̵d̵R̵e̵s̵_̵s̵m̵u̵l̵,̵ ̵yres_res]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/RefinementGluingKernel.lean:57:21: warning: This simp argument is unused:
+  yres_res
+
+Hint: Omit it from the simp argument list.
+  simp only [modTwistComp_modTwistMk, coeff, modTwistComp_smul, m̵o̵d̵R̵e̵s̵_̵s̵m̵u̵l̵,̵ ̵y̵r̵e̵s̵_̵r̵e̵s̵]̵m̲o̲d̲R̲e̲s̲_̲s̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/RefinementGluingKernel.lean:60:37: warning: This simp argument is unused:
+  yres_res
+
+Hint: Omit it from the simp argument list.
+  simp [coeff, modTwistComp_res, y̵r̵e̵s̵_̵r̵e̵s̵,̵ ̵modRes_res]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.RefinementGluingKernel.refinementIso' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.RefinementGluingKernel.refinementHom_unique' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.RefinementGluingKernel.refinementIso_frame' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

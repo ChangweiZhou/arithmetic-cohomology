@@ -1,0 +1,110 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaPolynomialSections.lean:17:2: error: Type mismatch: After simplification, term
+  monomial_weight T i e (k - (2 * i + 3 * e))
+ has type
+  T.IsWeightFamily k (multiplier T ^ k) (monomialCoeff T i e (k - (2 * i + 3 * e)))
+but is expected to have type
+  monomialCoeff T i e (k - (2 * i + 3 * e)) ∈ Space T k
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaPolynomialSections.lean:51:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ?f ↑i
+in the target expression
+  ∑ i, p.coeff ↑i * T.X ↑u ^ ↑i = eval (T.X ↑u) p
+
+K : Type u_1
+inst✝² : NormedField K
+inst✝¹ : CompleteSpace K
+inst✝ : IsUltrametricDist K
+T : TateParameter K
+h12 : 12 ≠ 0
+r : (Curve T).CoordinateRing
+p q : K[X]
+hpq : p • 1 + q • (WeierstrassCurve.Affine.CoordinateRing.mk (Curve T)) X = r
+n : ℕ := p.natDegree + q.natDegree + 4
+hpdeg : ∀ (i : ↥p.support), 2 * ↑i + 3 * 0 ≤ 2 * n
+hqdeg : ∀ (i : ↥q.support), 2 * ↑i + 3 * 1 ≤ 2 * n
+fp : ↥(Space T (2 * n)) := ∑ i, p.coeff ↑i • monomialSection T (2 * n) (↑i) 0 ⋯
+fq : ↥(Space T (2 * n)) := ∑ i, q.coeff ↑i • monomialSection T (2 * n) (↑i) 1 ⋯
+u : OffOrbit T
+⊢ ∑ i, p.coeff ↑i * T.X ↑u ^ ↑i = eval (T.X ↑u) p
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaPolynomialSections.lean:54:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ?f ↑i
+in the target expression
+  ∑ i, q.coeff ↑i * T.X ↑u ^ ↑i = eval (T.X ↑u) q
+
+K : Type u_1
+inst✝² : NormedField K
+inst✝¹ : CompleteSpace K
+inst✝ : IsUltrametricDist K
+T : TateParameter K
+h12 : 12 ≠ 0
+r : (Curve T).CoordinateRing
+p q : K[X]
+hpq : p • 1 + q • (WeierstrassCurve.Affine.CoordinateRing.mk (Curve T)) X = r
+n : ℕ := p.natDegree + q.natDegree + 4
+hpdeg : ∀ (i : ↥p.support), 2 * ↑i + 3 * 0 ≤ 2 * n
+hqdeg : ∀ (i : ↥q.support), 2 * ↑i + 3 * 1 ≤ 2 * n
+fp : ↥(Space T (2 * n)) := ∑ i, p.coeff ↑i • monomialSection T (2 * n) (↑i) 0 ⋯
+fq : ↥(Space T (2 * n)) := ∑ i, q.coeff ↑i • monomialSection T (2 * n) (↑i) 1 ⋯
+u : OffOrbit T
+hPeval : ∑ i, p.coeff ↑i * T.X ↑u ^ ↑i = eval (T.X ↑u) p
+⊢ ∑ i, q.coeff ↑i * T.X ↑u ^ ↑i = eval (T.X ↑u) q
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaPolynomialSections.lean:59:30: error(lean.unknownIdentifier): Unknown identifier `Pi.sum_apply`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaPolynomialSections.lean:61:11: error: `simp` made no progress
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaPolynomialSections.lean:59:43: warning: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵o̵n̵l̵y̵ ̵[̵m̵a̵p̵_̵s̵u̵m̵,̵m̵a̵p̵_̵s̵m̵u̵l̵,̵P̵i̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵o̵r̵m̵a̵l̵i̵z̵e̵d̵_̵m̵o̵n̵o̵m̵i̵a̵l̵S̵e̵c̵t̵i̵o̵n̵,̵p̵o̵w̵_̵z̵e̵r̵o̵,̵m̵u̵l̵_̵o̵n̵e̵,̵p̵o̵w̵_̵o̵n̵e̵]̵s̲i̲m̲p̲ ̲o̲n̲l̲y̲ ̲[̲m̲a̲p̲_̲s̲u̲m̲,̲ ̲m̲a̲p̲_̲s̲m̲u̲l̲,̲ ̲P̲i̲.̲s̲u̲m̲_̲a̲p̲p̲l̲y̲,̲ ̲s̲m̲u̲l̲_̲e̲q̲_̲m̲u̲l̲,̲ ̲n̲o̲r̲m̲a̲l̲i̲z̲e̲d̲_̲m̲o̲n̲o̲m̲i̲a̲l̲S̲e̲c̲t̲i̲o̲n̲,̲ ̲p̲o̲w̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲m̲u̲l̲_̲o̲n̲e̲,̲ ̲p̲o̲w̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaPolynomialSections.lean:59:57: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵o̵n̵l̵y̵ ̵[̵m̵a̵p̵_̵s̵u̵m̵,̵m̵a̵p̵_̵s̵m̵u̵l̵,̵P̵i̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵o̵r̵m̵a̵l̵i̵z̵e̵d̵_̵m̵o̵n̵o̵m̵i̵a̵l̵S̵e̵c̵t̵i̵o̵n̵,̵p̵o̵w̵_̵z̵e̵r̵o̵,̵m̵u̵l̵_̵o̵n̵e̵,̵p̵o̵w̵_̵o̵n̵e̵]̵s̲i̲m̲p̲ ̲o̲n̲l̲y̲ ̲[̲m̲a̲p̲_̲s̲u̲m̲,̲ ̲m̲a̲p̲_̲s̲m̲u̲l̲,̲ ̲P̲i̲.̲s̲u̲m̲_̲a̲p̲p̲l̲y̲,̲ ̲P̲i̲.̲s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲ ̲n̲o̲r̲m̲a̲l̲i̲z̲e̲d̲_̲m̲o̲n̲o̲m̲i̲a̲l̲S̲e̲c̲t̲i̲o̲n̲,̲ ̲p̲o̲w̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲m̲u̲l̲_̲o̲n̲e̲,̲ ̲p̲o̲w̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaPolynomialSections.lean:60:4: warning: This simp argument is unused:
+  normalized_monomialSection
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵a̵p̵_̵s̵u̵m̵,̵m̵a̵p̵_̵s̵m̵u̵l̵,̵P̵i̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵o̵r̵m̵a̵l̵i̵z̵e̵d̵_̵m̵o̵n̵o̵m̵i̵a̵l̵S̵e̵c̵t̵i̵o̵n̵,̵p̵o̵w̵_̵z̵e̵r̵o̵,̵m̵u̵l̵_̵o̵n̵e̵,̵p̵o̵w̵_̵o̵n̵e̵]̵[̲m̲a̲p̲_̲s̲u̲m̲,̲ ̲m̲a̲p̲_̲s̲m̲u̲l̲,̲ ̲P̲i̲.̲s̲u̲m̲_̲a̲p̲p̲l̲y̲,̲ ̲P̲i̲.̲s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲,̲ ̲s̲m̲u̲l̲_̲e̲q̲_̲m̲u̲l̲,̲ ̲p̲o̲w̲_̲z̲e̲r̲o̲,̲ ̲m̲u̲l̲_̲o̲n̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲p̲o̲w̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaPolynomialSections.lean:60:31: warning: This simp argument is unused:
+  pow_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [map_sum, ̲map_smul, ̲Pi.sum_apply, ̲Pi.smul_apply, ̲smul_eq_mul,
+      normalized_monomialSection,p̵o̵w̵_̵z̵e̵r̵o̵,̵ ̲mul_one, ̲pow_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaPolynomialSections.lean:60:40: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [map_sum, ̲map_smul, ̲Pi.sum_apply, ̲Pi.smul_apply, ̲smul_eq_mul,
+      normalized_monomialSection, ̲pow_zero,m̵u̵l̵_̵o̵n̵e̵,̵ ̲pow_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaPolynomialSections.lean:60:48: warning: This simp argument is unused:
+  pow_one
+
+Hint: Omit it from the simp argument list.
+  simp only [map_sum, ̲map_smul, ̲Pi.sum_apply, ̲Pi.smul_apply, ̲smul_eq_mul,
+      normalized_monomialSection, ̲pow_zero, ̲mul_one,̵p̵o̵w̵_̵o̵n̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.GateAFiniteThetaPolynomialSections.normalized_monomialSection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaPolynomialSections.exists_even_polynomialSection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

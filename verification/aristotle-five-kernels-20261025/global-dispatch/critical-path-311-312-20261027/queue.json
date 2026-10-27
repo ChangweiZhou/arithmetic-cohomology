@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-10-27T18:27:50.687533+00:00",
+  "authorization": "User: Send the work assignments to Aristotle. Critical-path-only scope retained.",
+  "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
+  "state": "accepted",
+  "execution": "One focused instruction-only job, three sequential deliverables; no concurrent redirects",
+  "tasks": [
+    {
+      "id": "source-comparison-xi-e-to-f",
+      "title": "Exact 3.11 to 3.12 comparison: source trace, proof or obstruction, minimal justified kernel",
+      "state": "accepted",
+      "prompt": "prompts/step-xi-comparison.txt",
+      "prompt_sha256": "6ba7ec8b11ab70f8d79ae52c0a22dc4d226370fec71234fdcbbdaaf2efc04a9b",
+      "prompt_characters": 7057,
+      "depends_on": [],
+      "components": [
+        "source-inference-dependency",
+        "minimal-comparison-proof-or-obstruction",
+        "minimal-justified-formal-kernel"
+      ],
+      "critical_path_consumer": "Corollary3.12 Step(xi-f) input-volume membership/bound following Step(xi-e)",
+      "missing_premise": "Precise value-preserving realization or closure/approximation principle justified from genuine3.11 and cited IPL/SHE/APT",
+      "why_not_existing_inputs": "Current formal endpoint leaves the comparison as explicit Xi/Wall premise and has no proved identification with the published source; avoid assuming that premise.",
+      "task_id": "9e34e515-f799-4d3b-b0c5-510607def4b7"
+    }
+  ],
+  "component_reviews": {},
+  "prohibitions": [
+    "No private code, paths, files or attachments",
+    "No new project; same project only",
+    "No new auxiliary reconstruction work",
+    "Intent before ask; no blind retry after unknown outcome",
+    "No claim remote4.28 is local4.32 verification"
+  ],
+  "updated_at": "2026-10-27T18:28:22.995753+00:00",
+  "current_remote_task": "9e34e515-f799-4d3b-b0c5-510607def4b7",
+  "active_submission_jobs": 1,
+  "remaining_submission_jobs": 0,
+  "last_remote_observation": {
+    "observed_at": "2026-10-27T18:27:59.468543+00:00",
+    "state": "accepted",
+    "remote_status": "QUEUED",
+    "task_id": "9e34e515-f799-4d3b-b0c5-510607def4b7",
+    "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
+    "prompt_sha256": "6ba7ec8b11ab70f8d79ae52c0a22dc4d226370fec71234fdcbbdaaf2efc04a9b",
+    "submission_jobs": 1,
+    "deliverables": [
+      "A: exact public-source inference and minimal dependencies",
+      "B: comparison proof or precisely delimited obstruction",
+      "C: small formal kernel only if A/B justify it"
+    ],
+    "files_attached": false,
+    "scope": "3.11 to 3.12, Step(xi-e) to(xi-f); no foundation reconstruction",
+    "receipt": "verification/aristotle-five-kernels-20261025/global-dispatch/critical-path-311-312-20261027/tasks/source-comparison-xi-e-to-f/submission.json",
+    "local_compiler_started": false
+  }
+}

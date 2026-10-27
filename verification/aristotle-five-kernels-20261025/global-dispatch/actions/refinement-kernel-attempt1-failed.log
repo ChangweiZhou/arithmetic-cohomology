@@ -1,0 +1,52 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/RefinementGluingKernel.lean:52:19: error: unsolved goals
+Y : LocallyRingedSpace
+U V : ℤ → Opens ↑Y.toTopCat
+h : ∀ (i : ℤ), V i ≤ U i
+c : ModCocycle U
+W : Opens ↑↑Y.toPresheafedSpace
+i : ℤ
+⊢ modRes 0 (W ⊓ V i) ⋯ = 0
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/RefinementGluingKernel.lean:54:17: error: unsolved goals
+Y : LocallyRingedSpace
+U V : ℤ → Opens ↑Y.toTopCat
+h : ∀ (i : ℤ), V i ≤ U i
+c : ModCocycle U
+W : Opens ↑↑Y.toPresheafedSpace
+r : ↑(Y.presheaf.obj (op W))
+s : ↑((P c).val.obj (op W))
+i : ℤ
+⊢ modRes ((r |_ (W ⊓ U i)) ⋯ * modTwistComp s i) (W ⊓ V i) ⋯ =
+    (r |_ (W ⊓ V i)) ⋯ * modRes (modTwistComp s i) (W ⊓ V i) ⋯
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/RefinementGluingKernel.lean:56:38: warning: This simp argument is unused:
+  modRes_smul
+
+Hint: Omit it from the simp argument list.
+  simp [coeff, modTwistComp_smul, m̵o̵d̵R̵e̵s̵_̵s̵m̵u̵l̵,̵ ̵yres_res]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/RefinementGluingKernel.lean:56:51: warning: This simp argument is unused:
+  yres_res
+
+Hint: Omit it from the simp argument list.
+  simp [coeff, modTwistComp_smul, modRes_smul,̵ ̵y̵r̵e̵s̵_̵r̵e̵s̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/RefinementGluingKernel.lean:59:37: warning: This simp argument is unused:
+  yres_res
+
+Hint: Omit it from the simp argument list.
+  simp [coeff, modTwistComp_res, y̵r̵e̵s̵_̵r̵e̵s̵,̵ ̵modRes_res]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.RefinementGluingKernel.refinementIso' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.RefinementGluingKernel.refinementHom_unique' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.RefinementGluingKernel.refinementIso_frame' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

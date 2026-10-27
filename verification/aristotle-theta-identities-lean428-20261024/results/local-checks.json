@@ -1,0 +1,62 @@
+{
+  "compiler": "Lean (version 4.32.0, arm64-apple-darwin24.6.0, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)",
+  "checks": [
+    {
+      "module": "Iut.SourceFaithful.Algebra.ThetaAutomorphy",
+      "source_sha256": "7277033c834e84848ee13472f2566dd8a17cd28792d852de90caa0e65434c078",
+      "exit_code": 0,
+      "seconds": 11.056807333836332,
+      "command": [
+        "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.32.0/bin/lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project",
+        "-Dwarn.sorry=true",
+        "-DrelaxedAutoImplicit=false",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/ThetaAutomorphy.lean",
+        "-o",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.gate-build/Iut/SourceFaithful/Algebra/ThetaAutomorphy.olean"
+      ]
+    },
+    {
+      "module": "Iut.SourceFaithful.Algebra.ThetaPeriodicQuotient",
+      "source_sha256": "9b5524786b1aaff3812ba289104f4141e4afefb573fd43ec16d4c8570d2583a1",
+      "exit_code": 0,
+      "seconds": 1.2953018341213465,
+      "command": [
+        "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.32.0/bin/lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project",
+        "-Dwarn.sorry=true",
+        "-DrelaxedAutoImplicit=false",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/ThetaPeriodicQuotient.lean",
+        "-o",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.gate-build/Iut/SourceFaithful/Algebra/ThetaPeriodicQuotient.olean"
+      ]
+    },
+    {
+      "module": "Iut.SourceFaithful.Algebra.ThetaLibraryBridge",
+      "source_sha256": "e62a93eabdd2b98abe119cfd902beb841f3dd68d3aa1a0240264fc660d64c4a2",
+      "exit_code": 0,
+      "seconds": 14.611936917062849,
+      "command": [
+        "/Users/pencilbard/.elan/toolchains/leanprover--lean4---v4.32.0/bin/lean",
+        "--root=/Users/pencilbard/Documents/ChatGPT/Mochizuki project",
+        "-Dwarn.sorry=true",
+        "-DrelaxedAutoImplicit=false",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/ThetaLibraryBridge.lean",
+        "-o",
+        "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/.gate-build/Iut/SourceFaithful/Algebra/ThetaLibraryBridge.olean"
+      ]
+    }
+  ],
+  "scope": "Scalar theta identities and exact pinned-library adapter checked; no algebraicity, geometric cover or canonical class identification",
+  "gate_A_closed": false,
+  "axiom_audit": {
+    "exit_code": 0,
+    "declarations": 22,
+    "only_standard_axioms": true
+  },
+  "adaptations": [
+    "Module/public header removed; namespace and imports adapted",
+    "Two original theorem files otherwise unchanged",
+    "Five local bridge theorems tie the actual library series/odd theta and quotient to the standalone definitions"
+  ]
+}

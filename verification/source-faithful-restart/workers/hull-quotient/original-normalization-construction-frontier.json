@@ -1,0 +1,53 @@
+{
+  "updated_at": "2026-10-27T14:47:34.703863+00:00",
+  "compiler": "none; root owns Deck batch",
+  "actual_data": {
+    "W": "actualOriginalCoordinateWitness h27 D htwo w hw hb z tau htau (accepted internally constructed SAME common-zero witness)",
+    "S0": "Localization.Away W.denominator over coordinate ring of literal divisionSourceParameter.tateCurve",
+    "S": "SourcePuncturedRing (localCurve h27 D w).E (localCurve h27 D w).level W.coordinateMap",
+    "Ls": "FractionRing S0",
+    "beta": "nativeSourceOpenMap h27 D w W.coordinateMap",
+    "B": "integralClosure (nativeAffine h27 D w).R Ls under punctureFieldMap \u2218 beta"
+  },
+  "next_checks": [
+    {
+      "module": "GateAFiniteThetaNormalizationResidue",
+      "audits": 5
+    },
+    {
+      "module": "GateAFiniteThetaNormalizationPointSquare",
+      "audits": 3
+    },
+    {
+      "module": "GateAFiniteThetaNativeResidueSquare",
+      "audits": 2
+    },
+    {
+      "module": "GateAFiniteThetaSourceOpenNormal",
+      "audits": 3
+    },
+    {
+      "module": "GateAFiniteThetaSourceOpenField",
+      "audits": 4
+    }
+  ],
+  "derived_binding_to_implement": [
+    "Install SourceOpenField canonical S\u2192Ls algebra and IsFractionRing; its base-value theorem supplies S0\u2192S\u2192Ls scalar tower.",
+    "Install nativeR\u2192S algebra from SAME beta, nativeR\u2192Ls from composite; prove tower definitionally.",
+    "Use DERIVED SourceOpenNormal normality and checked EllipticCoverBridge.toS to construct ONE B\u2192S.",
+    "Restrict EACH actual marked evaluator e_j:S\u2192K along ONE B\u2192S. NativeResidueSquare derives e_j\u2218beta=the EXISTING original residue, not a marking premise."
+  ],
+  "next_genuine_construction": {
+    "field_finiteness": "Prove this exact Ls/nativeGeomField extension finite using existing source function-field transcendence-degree one and actual injective original field map; prove fraction-field extension agrees with beta before invoking finite integral closure.",
+    "normalization_finite": "Instantiate literal nativeR noetherian/normal/fraction field + characteristic-zero separability, then pinned IsIntegralClosure.finite. Does NOT require S integral/finite over nativeR.",
+    "remaining_original_cover": "Construct action on THIS normalization preserving all source conjugates, prove original punctured finite \u00e9tale cover and original semilinear presentation, then actual infinite graph CoveringCode/refinement and original marked fibre comparison. Numeric RH kernel does not supply curve morphism/RH theorem.",
+    "critical_missing_comparison": "No checked equivariant original TateObject.character\u2194constructed chain-shift map; r^(2ell)=q does not prove actual deck period or identify finite sheets. Original formal r-node contraction gives local scalar points, not that comparison."
+  },
+  "forbidden_inferences": [
+    "S finite/integral over nativeR from B\u2192S",
+    "finite free local charts imply original global finite \u00e9tale cover",
+    "same coordinates imply model/markedGamma equivalence",
+    "actual A subsingleton implies trivial doubledH action",
+    "chosen period=2ell solely from r^(2ell)=q"
+  ]
+}

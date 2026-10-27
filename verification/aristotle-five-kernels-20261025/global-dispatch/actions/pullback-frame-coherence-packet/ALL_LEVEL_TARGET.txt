@@ -1,0 +1,35 @@
+NEXT EXACT ORIGINAL ALL-LEVEL EQUATION (SOURCE-ONLY)
+
+New source file GateASourceLineAllLevelTransport constructs (without a frame assumption):
+1 actualPowerCompatibility from accepted actualCocycleCompatibility plus the monoid
+  maps of actual cocycle pullback/restriction. It retains (m/n)*r.
+2 actualPowerPullbackIso for the source power line c_n^r to c_m^((m/n)*r), using the
+  accepted actual pullback/refinement constructions and that derived equality.
+3 originalPullbackCompIso: f_np^* Q_n ~= f_mp^*(f_nm^*Q_n), using ACCEPTED sourceLevel_comp.
+4 stagedTensorComparison: this transport, then pullback(accepted beta_nm), then
+  actualPowerPullbackIso(m,p,m/n), then cocycle-index transport by div_mul_div.
+
+The next theorem must prove, with no hFrame or hCompatibility input:
+ (GateASourceLineActualTensorIso.actualTensorPullbackIso D w htwo hw n p (h1.trans h2)).hom
+   = (GateASourceLineAllLevelTransport.stagedTensorComparison D w htwo hw n m p h1 h2).hom.
+
+The theorem is NOT declared as a sorry stub and is not claimed proved. Its planned
+proof imports the canonical comparison theorem only AFTER that kernel and actual
+adapter pass. Transfer the staged morphism through the inverse of the accepted
+actualPullbackQuadratic(n,p) to the normalized inverse-image twist. Prove its fixed
+coefficient formula by the canonical pullback-frame adjunction result, naturality
+of Hom.pullbackModulesComp units, and actual sourceLevel_comp; compare with the
+already checked actualNormalizedTensorIso_frame and apply actualNormalizedTensorIso_unique.
+The direct and iterated coefficient maps coincide by the actual ringed-space
+composition law, not by scalar exponent arithmetic alone.
+
+Identity similarly uses accepted sourceLevel_one, c^1=c coefficient transport,
+and the canonical identity-pullback adjunction map. Need a typed LRS identity
+pullback Iso (from SheafOfModules.pullbackId plus identity-ringed-map transport)
+or state the equality with the canonical adjoint of the actual identity-section map.
+No arbitrary numeric marking is introduced.
+
+This remains a constructed-quadratic-line theorem. Prescribed EtTh L_n/Pic/power
+marking, two source lifts including actual xi/root-sheet data, and E/hJoint remain
+separate. No source parameter, half-period sign, lattice quotient or unit normalizer
+may be canceled to identify those remaining objects.

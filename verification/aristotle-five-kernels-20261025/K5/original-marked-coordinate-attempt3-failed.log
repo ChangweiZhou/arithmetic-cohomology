@@ -1,0 +1,49 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:32:10: error: typeclass instance problem is stuck
+  HasDistribNeg ?m.83
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and second type arguments to `HasDistribNeg` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalMarkedCoordinate.lean:55:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.markedRoot_norm`:
+  hw
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hw in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedEllCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedEllCoordinate_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedEllCoordinate_ell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.markedRoot_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedChartX' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedChartX_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedChartY' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedChartY_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedChartXY' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedChartIntegerX' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedChartIntegerY' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalMarkedCoordinate.fixedChartIntegerXY' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

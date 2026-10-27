@@ -1,0 +1,109 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionTauPolynomial.lean:39:12: error: don't know how to synthesize implicit argument `α`
+  @Eq (MvPolynomial ?m.103 S) (C ((↑ζ * q) ^ m)) (C (↑ζ ^ m) * C (q ^ m))
+context:
+S : Type u_2
+inst✝ : CommRing S
+ζ : Sˣ
+q : S
+a : ℤ
+m n : ℕ
+j : Fin 2
+⊢ Type (max u_2 ?u.100)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionTauPolynomial.lean:39:32: error: don't know how to synthesize implicit argument `self`
+  @HMul.hMul (MvPolynomial ?m.103 S) (MvPolynomial ?m.103 S) (MvPolynomial ?m.103 S) instHMul (C (↑ζ ^ m)) (C (q ^ m))
+context:
+S : Type u_2
+inst✝ : CommRing S
+ζ : Sˣ
+q : S
+a : ℤ
+m n : ℕ
+j : Fin 2
+⊢ HMul (MvPolynomial ?m.103 S) (MvPolynomial ?m.103 S) (MvPolynomial ?m.103 S)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionTauPolynomial.lean:39:32: error: don't know how to synthesize implicit argument `γ`
+  @HMul.hMul (MvPolynomial ?m.103 S) (MvPolynomial ?m.103 S) (MvPolynomial ?m.103 S) instHMul (C (↑ζ ^ m)) (C (q ^ m))
+context:
+S : Type u_2
+inst✝ : CommRing S
+ζ : Sˣ
+q : S
+a : ℤ
+m n : ℕ
+j : Fin 2
+⊢ Type (max u_2 ?u.100)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionTauPolynomial.lean:39:32: error: don't know how to synthesize implicit argument `β`
+  @HMul.hMul (MvPolynomial ?m.103 S) (MvPolynomial ?m.103 S) (MvPolynomial ?m.103 S) instHMul (C (↑ζ ^ m)) (C (q ^ m))
+context:
+S : Type u_2
+inst✝ : CommRing S
+ζ : Sˣ
+q : S
+a : ℤ
+m n : ℕ
+j : Fin 2
+⊢ Type (max u_2 ?u.100)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionTauPolynomial.lean:39:32: error: don't know how to synthesize implicit argument `α`
+  @HMul.hMul (MvPolynomial ?m.103 S) (MvPolynomial ?m.103 S) (MvPolynomial ?m.103 S) instHMul (C (↑ζ ^ m)) (C (q ^ m))
+context:
+S : Type u_2
+inst✝ : CommRing S
+ζ : Sˣ
+q : S
+a : ℤ
+m n : ℕ
+j : Fin 2
+⊢ Type (max u_2 ?u.100)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionTauPolynomial.lean:39:48: error: don't know how to synthesize implicit argument `σ`
+  @DFunLike.coe (S →+* MvPolynomial ?m.103 S) S (fun x => MvPolynomial ?m.103 S) RingHom.instFunLike C (q ^ m)
+context:
+S : Type u_2
+inst✝ : CommRing S
+ζ : Sˣ
+q : S
+a : ℤ
+m n : ℕ
+j : Fin 2
+⊢ Type ?u.100
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionTauPolynomial.lean:39:32: error: don't know how to synthesize implicit argument `σ`
+  @DFunLike.coe (S →+* MvPolynomial ?m.103 S) S (fun x => MvPolynomial ?m.103 S) RingHom.instFunLike C (↑ζ ^ m)
+context:
+S : Type u_2
+inst✝ : CommRing S
+ζ : Sˣ
+q : S
+a : ℤ
+m n : ℕ
+j : Fin 2
+⊢ Type ?u.100
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionTauPolynomial.lean:39:12: error: don't know how to synthesize implicit argument `σ`
+  @DFunLike.coe (S →+* MvPolynomial ?m.103 S) S (fun x => MvPolynomial ?m.103 S) RingHom.instFunLike C ((↑ζ * q) ^ m)
+context:
+S : Type u_2
+inst✝ : CommRing S
+ζ : Sˣ
+q : S
+a : ℤ
+m n : ℕ
+j : Fin 2
+⊢ Type ?u.100
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionTauPolynomial.lean:38:66: error: unsolved goals
+S : Type u_2
+inst✝ : CommRing S
+ζ : Sˣ
+q : S
+a : ℤ
+m n : ℕ
+j : Fin 2
+⊢ C ((↑ζ * q) ^ m) * (C ↑(ζ ^ a) * X j) ^ n = C ↑(ζ ^ (↑m + a * ↑n)) * (C (q ^ m) * X j ^ n)
+'Iut.SourceFaithful.GateACanonicalActionTauPolynomial.tau_scaling' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionTauPolynomial.tauPolynomial_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionTauPolynomial.tau_preserving_multiplier' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionTauPolynomial.adjacent_multiplier' depends on axioms: [propext]

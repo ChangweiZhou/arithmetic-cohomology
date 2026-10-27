@@ -1,0 +1,126 @@
+CHECKED REASSIGNMENT: THREE BOUNDED MATHEMATICAL PROOF TASKS
+No repository code, source snapshots, filesystem paths or files attached.
+All 31 exports of your last GlobalPackages file now PASS local Lean4.32 with
+standard axioms. This accepts helper scope only, NOT the original source
+construction. A separate local4.32 theorem verifies the ACTUAL source
+functional equation below. Your report's proposed counterexample used a
+different Jacobi convention and is not applicable without checking these data.
+
+Do all three tasks in order; return three clearly named deliverables, exact
+proofs and optional auditable Lean4.28 helpers. Do not return another broad
+list of unavailable objects. These problems have explicit mathematical data.
+Where a custom formal API is unavailable, return the exact commuting diagrams
+and derivation for local translation, and label draft code unverified locally.
+No desired conclusions as inputs, sorry/admit/new axioms or global E/hJoint claim.
+
+TASK 1: ACTUAL CONVENTION, SOURCE SQUARE AND POLYNOMIAL CONSTRUCTION
+K is a complete ultrametric normed field of characteristic0. c,q are nonzero
+contracting units with c^(2N)=q and N>0. The PINNED convention is
+ theta_q(v)=sum_(n in Z) q^(n(n+1)/2)*v^n,
+ thetaOdd_q(v)=v*theta_q(-v^2).
+In particular theta_q(q*v)=(q*v)^(-1)*theta_q(v). Do NOT use an odd Jacobi
+function satisfying a weight-one equation under q*v as a replacement.
+Put H(u)=thetaOdd_q(u^N), D(u)=theta_c(-u), u nonzero.
+The following equation has now been proved against our actual library:
+ H(c*u)=(-c^(-N))*u^(-2N)*H(u).
+Also D(c*u)=(-c^(-1))*u^(-1)*D(u).
+Thus the requested quotient is
+ P(u)=H(u)^2/(u^(2N)*D(u)^(4N)).
+
+1a. Recheck your previous claim that this P picks up c^(2N)*u^(6N), using
+THESE equations. Give the actual quotient multiplier and explicitly correct
+the report if needed. State the convention conversion; no new theta choice.
+1b. Here is the exact coefficient-level construction, not a rationality premise.
+A globally summable Laurent family a_j represents H and satisfies
+ A*a_(j+2N)=c^j*a_j, where A=-c^(-N).
+Its actual convolution d=a*a represents H^2, is globally summable, and has
+weight4N/multiplier A^2 (the convolution theorem is already checked locally).
+Construct e_j=d_(j+2N). Prove its global summability, exact value
+ sum_j e_j*u^j=u^(-2N)*H(u)^2,
+and recurrence c^(-4N)*e_(j+4N)=c^j*e_j. Do not assume this normalized family.
+1c. The following coordinate-span theorem is ALREADY CHECKED locally: for
+every globally summable weight-k family with multiplier ((-c)^(-1))^k,
+k>0, its value divided by D(u)^k equals evaluation of a polynomial in the
+actual Tate Weierstrass coordinates X_c(u),Y_c(u), on the original off-orbit
+domain u not in c^Z. Apply it to your CONSTRUCTED family e, giving an actual
+existential polynomial and exact evaluation formula for P. No new common
+denominator or excluded divisor is permitted. Do not reprove the span theorem.
+1d. State the exact remaining N-sheet/sign-line descent: a 2N-Kummer cover of
+P is only auxiliary. Do not select half its sheets, assume the source line
+trivial, or claim the prescribed root torsor/model from the polynomial alone.
+The residual q_original^j in the previously checked scalar identity is still
+retained, not normalized away by this task.
+
+TASK 2: FINISH THE GEOMETRIC OVERLAP/GLOBAL INSTANCE, NOT THE GENERIC LEMMA
+Your completed localization and chain_gluing helpers pass locally. Now give
+the explicit geometric derivation needed to apply them to the actual infinite
+chain. The data below are the construction, not an assumed compatibility result.
+
+Let R be complete noetherian adic, ideal I, r in I. Root node rings are
+ B_i=(completed annulus xy=r)[t_i]/(t_i^N-theta_i), i in Z,
+with extended original ideals I_i. Charts X_i=Spf(B_i,I_i) are glued along
+ACTUAL adic completed x/y principal-open charts. Write S_i,J_i for the
+actual completed Laurent root-overlap and f_i:B_i->S_i,
+b_i:B_(i+1)->S_i for the fixed coefficient/root maps. The construction gives
+open-immersion inclusions of these actual overlaps, inverse transitions, and
+disjoint x/y overlap loci inside every node; distinct triple overlaps are empty.
+Nonadjacent gluing pieces are empty, diagonal transitions are identities.
+The glued formal scheme X and its open chart inclusions j_i exist.
+
+The original unit T_i and local coefficients tau_i satisfy
+ f_i(t_i)=T_i^2*b_i(t_(i+1));
+in L_i=S_i[1/f_i(t_i)] the already-derived maps satisfy
+ fOpen_i(tau_i/t_i)=bOpen_i(tau_(i+1)/t_(i+1)).
+Coefficient maps carry original annulus ideals into J_i on the base and commute
+with the root coefficient inclusions. Derive the root ideal bounds by Ideal.map
+functoriality, not a new ideal-continuity hypothesis. Backward root invertibility
+comes from the unit T_i, not an input assumption.
+
+The ACTUAL sheaf equivalence Gamma(D(g),O_Spf(B,J))=completion(B[1/g],J*B[1/g])
+and its comap naturality are already proved in the local formal library.
+Use your checked completedAwayUnitEquiv to derive the unit-open transport
+D(s)=D(u*s) at positive quotient levels, with ideal image equality and correct
+restriction direction. Prove its equality with the actual sheaf restriction;
+do not identify ordinary localization with a formal open or silently conflate
+different implementations of completion maps.
+
+Let V_i=j_i(D(t_i)) and s_i be the actual transported tau_i/t_i section.
+Derive V_i intersection V_j from the quotient/gluing construction above: show
+that no additional nonadjacent identifications arise, using disjoint node
+overlap loci and empty distinct triples. Derive the restricted adjacent root
+overlap and both orientations, then PROVE s_i and s_j restrictions agree
+using the actual sheaf comap and original identity in L_i. Finally apply the
+checked chain_gluing lemma, construct the unique section on union_i V_i and
+prove its pullback at every original D(t_i) is exactly tau_i/t_i.
+Do not give a theorem taking adjacent agreement or hdisj as unexplained new
+source hypotheses. Their derivation from these explicit gluing data IS this
+task. This is an infinite chain, not a finite cycle. Preserve all root sheets.
+
+TASK 3: CONCRETE ALGEBRAIC POWER-ISOGENY STEP
+This supplies one missing model morphism without asking for undefined original
+orbifold objects. Let K be a finite extension of Q_p containing c with 0<|c|<1,
+m>0 and q=c^m. Let E_c,E_q be the standard Tate Weierstrass elliptic curves.
+Construct over K an algebraic isogeny phi:E_c->E_q whose analytification is
+ [u] mod c^Z -> [u^m] mod q^Z.
+Prove the actual kernel group scheme, degree and generic etaleness; do not call
+this the self-isogeny [m] or confuse it with its dual identity-on-u quotient.
+Give explicit rational coordinate pullbacks X_q(u^m),Y_q(u^m) in K(E_c),
+or a constructive finite invariant-field/Velu procedure with exact normalization
+and justified algebraicity. If root-of-unity splitting is used, exhibit the
+finite base extension and descend; do not replace the source field silently.
+Compute the inverse image of the original zero/cusp divisor and the finite
+etale map on its exact complement, without removing an arbitrary extra divisor.
+Then explain the base-change diagram needed when E_q is identified with the
+original local elliptic curve by a SPECIFIED algebraic model isomorphism.
+Do not assume that isomorphism is already available, or claim this alone
+identifies the genuine orbifold coordinate ring, source root cover, marked
+fibre or full semilinear action. State the precise next comparison remaining.
+
+OUTPUT
+Return completed proofs/constructive formulas for Tasks1-3, a separate list
+of exact local formalization obligations and a correction notice for any
+convention-dependent claim from your previous report. Original line-power
+marking, honest full original action lifting, N-sheet descent, model/marked-fibre
+comparison and SAME-E hJoint remain separate until actually constructed.
+Do not repeat generic group/continuity/finite-product kernels or claim global
+closure from these three bounded results.

@@ -1,0 +1,43 @@
+Exact normalization descent condition (source review; not Lean-verified)
+
+The literal-field descent worry is resolvable provided the SAME line power maps
+are coherent to level one. No enlargement of J_M is then required.
+
+Fix M|N, k=N/M. Let beta_NM identify L_N^k with pullback L_M. Require the
+DERIVED map identity beta_M1 o beta_NM^M = beta_N1, with its actual tensor
+associators. This is precisely the pending original all-level coherence consumer,
+not an independently supplied target compatibility.
+
+Let S_N denote sections t_N over literal J_N with divisor D_N and
+beta_N1(t_N^N)=t_1. Assume at least one exists at every level, using the actual
+unit discrepancy delta_N from an initial section over K_(2N), and an Nth root
+of delta_N in literal J_N. The divisor/line identification and Gamma(Y_N,O)=O_JN
+must be established before asserting this description of S_N.
+
+Take ANY t_N in S_N and ANY t_M in S_M. Coherence gives
+  ( beta_NM(t_N^k) / pullback(t_M) )^M = 1.
+The ratio is defined globally because both sections have the same Cartier
+divisor; it is a global unit after identifying their actual lines. Over the
+common algebraic closure it is an element of mu_M. Every Mth root of unity
+belongs to J_M by the definition using ALL Mth roots (apply it to 1).
+Hence beta_NM(t_N^k) is a scalar from J_M times t_M and DESCENDS to J_M.
+This proves a genuine transition S_N -> S_M, not just a map into sections
+over J_N. Descent does not follow from the Mth-power equation alone unless
+one also retains a smaller-level reference section and mu_M subset J_M.
+
+Each S_N is a torsor under mu_N. Under the above transition the group map is
+zeta -> zeta^k. It is surjective: any eta in mu_M has a kth root zeta in the
+common algebraic closure with zeta^N=eta^M=1; ALL mu_N are already in J_N.
+Thus the actual section transitions are surjective. Choose along factorial
+levels and descend by these maps; coherence makes the level-N choice independent
+of its factorial overlevel. This requires no compatible independently chosen
+Nth-root system in the smaller fields and no assertion about completeness or
+Noetherianity of their union.
+
+Potential genuine failure: if fixed beta_N1 and beta_M1 differ from the composite
+by an arbitrary unit c_NM, then the displayed ratio has Mth power c_NM (or its
+inverse according to orientation), not 1. Its root need not lie in J_M. This
+is exactly why the fixed original power marking cannot be reset or identified
+from component degrees alone. An action additionally requires equivariance of
+these SAME maps and compatible source-cover lifts; normalization descent does
+not supply the inherited action or the original tempered comparison.

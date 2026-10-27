@@ -1,0 +1,24 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineNodeRefinement.lean:25:4: error: Type mismatch: After simplification, term
+  hx
+ has type
+  x ∈ GateASourceEtaLevelLine.nodeOpen ((T D w htwo hw).R m) ((T D w htwo hw).I m) ((T D w htwo hw).q m) ⋯ i
+but is expected to have type
+  x ∈ Set.range ⇑(ConcreteCategory.hom (sourceChart D w htwo hw m { down := i }).base)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineNodeRefinement.lean:35:2: error: Type mismatch: After simplification, term
+  hmem
+ has type
+  (ConcreteCategory.hom (sourceLevel D w htwo hw n m h).base)
+      ((ConcreteCategory.hom (sourceChart D w htwo hw m { down := i }).base) a) ∈
+    Set.range ⇑(ConcreteCategory.hom (sourceChart D w htwo hw n { down := i }).base)
+but is expected to have type
+  (ConcreteCategory.hom (sourceLevel D w htwo hw n m h).base)
+      ((ConcreteCategory.hom (sourceChart D w htwo hw m { down := i }).base) a) ∈
+    GateASourceEtaLevelLine.nodeOpen ((T D w htwo hw).R n) ((T D w htwo hw).I n) ((T D w htwo hw).q n) ⋯ i
+'Iut.SourceFaithful.GateASourceLineNodeRefinement.node_refines_preimage' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineNodeRefinement.overlap_refines_preimage' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

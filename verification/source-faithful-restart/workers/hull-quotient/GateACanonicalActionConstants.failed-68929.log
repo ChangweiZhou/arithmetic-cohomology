@@ -1,0 +1,74 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionConstants.lean:38:14: error(lean.unknownIdentifier): Unknown identifier `hr`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionConstants.lean:42:13: error(lean.unknownIdentifier): Unknown identifier `q`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionConstants.lean:42:41: error(lean.unknownIdentifier): Unknown identifier `q`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionConstants.lean:45:33: error(lean.unknownIdentifier): Unknown identifier `q`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionConstants.lean:40:47: error: unsolved goals
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+K : IntermediateField ℚ_[p] (PadicAlgCl p)
+r : ℕ → PadicAlgCl p
+N : ℕ
+hz : period p K r N = 0
+hq : sorry ≠ 0
+⊢ (algebraMap ↥K ↥(Kfield (↥K) r N)) sorry = 0
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionConstants.lean:51:26: error: Application type mismatch: The argument
+  q
+has type
+  (↥K)ˣ
+but is expected to have type
+  ℕ → PadicAlgCl p
+in the application
+  period_ne_zero p K q
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionConstants.lean:51:60: error: Application type mismatch: The argument
+  q
+has type
+  (↥K)ˣ
+but is expected to have type
+  ℕ → PadicAlgCl p
+in the application
+  period_ne_zero p K q
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionConstants.lean:61:26: error: Function expected at
+  period_pow p K q r N
+but this term has type
+  period p K r N ^ N = (algebraMap ↥K ↥(Kfield (↥K) r N)) ↑q
+
+Note: Expected a function because this term is being applied to the argument
+  hr
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionConstants.lean:58:68: error: unsolved goals
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+K : IntermediateField ℚ_[p] (PadicAlgCl p)
+q : (↥K)ˣ
+r : ℕ → PadicAlgCl p
+N : ℕ
+hN : 0 < N
+hr : r N ^ N = ↑↑q
+σ : GK p K
+⊢ (fieldAction p K q r N hN hr σ) (period p K r N ^ N) / period p K r N ^ N = 1
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionConstants.lean:69:40: error: Application type mismatch: The argument
+  q
+has type
+  (↥K)ˣ
+but is expected to have type
+  ℕ → PadicAlgCl p
+in the application
+  period_ne_zero p K q
+'Iut.SourceFaithful.GateACanonicalActionConstants.fieldAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionConstants.phase_pow' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionConstants.integralPhase' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionConstants.node_factors' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionConstants.adjacent_factors' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

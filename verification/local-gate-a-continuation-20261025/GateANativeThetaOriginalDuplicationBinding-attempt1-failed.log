@@ -1,0 +1,71 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalDuplicationBinding.lean:15:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateANativeThetaOriginalDuplicationBinding.kernel_theta_library`:
+  [IsUltrametricDist K]
+  [CompleteSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsUltrametricDist K] [CompleteSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalDuplicationBinding.lean:18:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateANativeThetaOriginalDuplicationBinding.kernel_odd_library`:
+  [IsUltrametricDist K]
+  [CompleteSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsUltrametricDist K] [CompleteSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalDuplicationBinding.lean:23:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateANativeThetaOriginalDuplicationBinding.kernel_euler_library`:
+  [IsUltrametricDist K]
+  [CompleteSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsUltrametricDist K] [CompleteSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalDuplicationBinding.lean:63:55: error(lean.unknownIdentifier): Unknown identifier `z`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalDuplicationBinding.lean:63:58: error: Application type mismatch: The argument
+  u
+has type
+  @Units (K h27 D w)
+    (@Semiring.toMonoid (K h27 D w)
+      (@DivisionSemiring.toSemiring (K h27 D w)
+        (@Semifield.toDivisionSemiring (K h27 D w)
+          (@Field.toSemifield (K h27 D w)
+            (IsDedekindDomain.HeightOneSpectrum.adicCompletion.instField (InitialThetaData.Kt D)
+              ((InitialThetaData.V D).sectFin w).maximalIdeal)))))
+but is expected to have type
+  @Units ?m.88
+    (@Semiring.toMonoid ?m.88
+      (@DivisionSemiring.toSemiring ?m.88
+        (@Semifield.toDivisionSemiring ?m.88 (@Field.toSemifield ?m.88 NontriviallyNormedField.toNormedField.toField))))
+in the application
+  pinned_duplication ?m.97 ?m.98 ?m.99 u
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalDuplicationBinding.lean:80:4: error: Function expected at
+  original_raw_split h27 D htwo w hw hb ↑z
+but this term has type
+  (localTate h27 D w hw).t.thetaProdFactor (-↑(localTate h27 D w hw).t.q) *
+          (divisionSourceParameter h27 D htwo w hb).theta ↑z *
+        (divisionSourceParameter h27 D htwo w hb).theta (-↑z) *
+      ↑↑z =
+    (divisionSourceParameter h27 D htwo w hb).thetaProdFactor (-↑(divisionSourceParameter h27 D htwo w hb).q) ^ 2 *
+      rawTheta h27 D w hw ↑z
+
+Note: Expected a function because this term is being applied to the argument
+  ((originalChartUnit h27 D htwo w z tau j) ^ D.ℓ)
+'Iut.SourceFaithful.GateANativeThetaOriginalDuplicationBinding.kernel_theta_library' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalDuplicationBinding.kernel_odd_library' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalDuplicationBinding.kernel_euler_library' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalDuplicationBinding.pinned_duplication' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalDuplicationBinding.original_raw_split' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalDuplicationBinding.original_chart_raw_split' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,90 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaSourceIdeal.lean:43:6: error: failed to synthesize
+  IsLocalRing ↥(CompletedIntegers ↑prime)
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaSourceIdeal.lean:86:37: error: failed to synthesize
+  IsLocalRing ↥(CompletedIntegers ↑prime)
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaSourceIdeal.lean:120:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  @Eq ℂ_[↑prime]
+    ((algebraMap (PadicAlgCl ↑prime) ℂ_[↑prime])
+      ((completionEmbedding prime w).toRingHom ((algebraMap (↥(Integers D w)) (completionAt D.Kt w)) π)))
+    0
+but is expected to have type
+  @Eq ℂ_[↑prime] ((algebraMap (PadicAlgCl ↑prime) ℂ_[↑prime]) ((completionEmbedding prime w) ↑π)) 0
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaSourceIdeal.lean:122:48: error: Type mismatch: After simplification, term
+  hn
+ has type
+  @Eq (PadicAlgCl ↑prime) ((completionEmbedding prime w) ↑π) 0
+but is expected to have type
+  @Eq (PadicAlgCl ↑prime) ((completionEmbedding prime w).toRingHom ↑π) 0
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaSourceIdeal.lean:135:8: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaSourceIdeal.lean:146:2: warning: 'have hv :=
+  (Valuation.mem_maximalIdeal_iff (K := ℂ_[prime]) (v := NormedField.valuation (K := ℂ_[prime]))).mp
+    (imageIdeal_le_maximal D w prime htwo hw N hm)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaSourceIdeal.lean:149:2: warning: 'refine ⟨norm_pos_iff.mpr hne, ?_⟩' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaSourceIdeal.lean:150:2: warning: 'exact NNReal.coe_lt_coe.mpr hv' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaSourceIdeal.lean:149:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaSourceIdeal.lean:150:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'Iut.SourceFaithful.GateANativeThetaSourceIdeal.nativeBase_norm_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaSourceIdeal.originalMaximal_map_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaSourceIdeal.coefficientMap_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaSourceIdeal.imageIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaSourceIdeal.imageIdeal_fg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaSourceIdeal.imageIdeal_principal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaSourceIdeal.imageIdeal_le_maximal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaSourceIdeal.imageIdeal_ne_bot' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaSourceIdeal.imageGenerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaSourceIdeal.imageGenerator_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaSourceIdeal.imageGenerator_norm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaSourceIdeal.imageIdeal_adicComplete' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

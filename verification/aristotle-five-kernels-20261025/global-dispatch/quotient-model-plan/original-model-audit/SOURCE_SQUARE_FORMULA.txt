@@ -1,0 +1,16 @@
+CONCRETE SOURCE SQUARE ALGEBRAIZATION — DERIVATION, NOT YET LEAN CHECKED
+
+Use actual source root parameter C, original T and N>0, C.q^(2N)=T.q. Let H(u)=T.thetaOdd(u^N). Accepted SourcePower.actualSourcePower_weight gives literal pullbackCoeff c of weight2N and multiplier a=oddMultiplier(C.q^N)1=−C.q^(−N). This is NOT the old rational expression carrier C.q=p^(Nk); retain actual source root parameter.
+
+Take d=c.conv c (actual convolution, generic IsWeightFamily.conv). It is weight4N with multiplier a²=C.q^(−2N), and tsum d_j u^j=H(u)². Shift to e_j=d_(j+2N), i.e. multiply analytic value by u^(−2N). Its recursion is:
+ a²*d_(j+4N+2N)=C.q^(j+2N)*d_(j+2N).
+Therefore (a²*C.q^(−2N))*e_(j+4N)=C.q^j*e_j.
+The multiplier is C.q^(−4N)=((C.q*(−1))^(−1))^(4N), exactly canonical normalized weight4N. Summability and value follow by integer-translation reindexing, no new convergence premise. Since N>0, 4N>0, accepted CoordinateSpan.normalized_section_polynomial produces actual P in CoordinateRing(Curve C) with for every ORIGINAL OffOrbit C:
+ P(X_C(u),Y_C(u)) = H(u)² / (u^(2N)*C.theta(−u)^(4N)).
+Only original thetaC denominator occurs, known nonzero on OffOrbit C. No auxiliary commonBlock, no denominator cancellation through zeros, no arbitrary rationality/span input. Unit u is nonzero. Exact source theta product/Euler/sign normalization still required to bind H to source prescribed theta section; squaring does not remove that source obligation.
+
+This is a useful first direct source polynomial frontier: implement generic coefficient shift, square/shift multiplier normalization, and exact polynomial evaluation using accepted SourcePower and arbitrary CoordinateSpan. All are still SOURCE DERIVATION, not accepted Lean declarations. It does not by itself provide original Coordinate→B.
+
+Candidate auxiliary Kummer interpretation: if original theta root v has v^N=H(u), t=v/[u*thetaC(−u)²] obeys t^(2N)=P. But this is potentially a DOUBLE of desired N-sheet cover; the missing original degree-two line/sign descent singles out same-source component/torsor. Do NOT declare this auxiliary 2N root cover as the desired original Z_N, discard half its sheets arbitrarily, or assume split theta line. Need actual descent/line-root presentation preserving original graph and normalization. Etaleness over ORIGINAL punctures also needs divisor of P there and invertibility in appropriate source algebra, not a new localization at arbitrary P.
+
+Finally Curve C is actual source-root Tate curve, not definitionally native localCurve E or genuine DivisionRing. Need exact original power-isogeny/uniformization algebraic morphism (including original model change) and integral-closure transport to original nativeCoordinateEquiv. The latter equivalence is merely a cast into original genuine ring; it gives no map from Curve C by itself.

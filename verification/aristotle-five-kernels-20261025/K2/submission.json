@@ -1,0 +1,30 @@
+{
+  "kernel": "K2",
+  "state": "submitted",
+  "attempted_at": "2026-10-26T00:04:20.572309+00:00",
+  "prompt_sha256": "80d09f4c8102d768c459c673d9afb8f7f65303316dfbc58d9fba3146aefafef1",
+  "files": [],
+  "attempt_history": [
+    {
+      "kernel": "K2",
+      "state": "capacity_refused_not_submitted",
+      "started_at": "2026-10-25T23:53:59.218697+00:00",
+      "prompt_sha256": "d989b527952341fcee6bc727708653effb8ec277f5f4a424ca69d6ec71d37510",
+      "files": [],
+      "scope": "Standalone mathematical instructions only; no repository files attached",
+      "error": "AristotleAPIError: You have too many projects in progress. Cancel a running task or wait for one to complete before starting another."
+    }
+  ],
+  "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
+  "delivery_confirmed": true,
+  "task_id": "e5d05c5c-25c3-4197-894a-74b496fdf879",
+  "remote_status": "COMPLETE_WITH_ERRORS",
+  "observed_at": "2026-10-26T00:33:21.932249+00:00",
+  "output_summary": "**Versions:** Lean 4.28.0 (commit `7e01a1bf5c70`) and Mathlib at tag `v4.28.0`, commit `8f9d9cff6bd728b17a24e163c9402775d9e6a365`. This is the older release your prompt said was acceptable, not 4.32. I haven't compiled it against 4.32.\n\n**Result:** both milestones are proved, with no remaining goals. All of the code is in `RequestProject/GateAK2.lean` (262 lines, single import `Mathlib.RingTheory.Localization.Away.Basic`, namespace `GateAKernels.Task2`). It depends on nothing else in the project. SHA256: `b9db740254ca0ae108d5700f91fb46067be54b4be9bf49530c18bc7395efb38b`.\n\n**Compiler output:** `lake build RequestProject.GateAK2` printed `Build completed successfully (1309 jobs).` with no errors or warnings. The file contains no `sorry`, `admit`, `axiom`, `unsafe` or `implemented_by`. Every exported statement listed below gives `#print axioms \u2026 depends on axioms: [propext, Classical.choice, Quot.sound]`.\n\n**Setup.** The structure `RootData R0 R1 S` holds `f`, `b`, `xi0`, `tau0`, `xi1`, `tau1`, `T` and the two given identities, exactly as stated: `root : f xi0 = T^2 * b xi1` and `cross : f tau0 * b xi1 = b tau1 * f xi0`. `L` is `Localization.Away (f xi0)` and `ell` is its canonical map from `S`.\n\n**Milestone 1**\n- `isUnit_ell_b_xi1`: `ell (b xi1)` is a unit. This is derived from `root`: `ell (f xi0)` is a unit and equals `ell(T^2) * ell(b xi1)`. Invertibility of the backward root is not assumed.\n- `fOpen` and `bOpen` are built with `IsLocalization.Away.lift`.\n  - Value on base elements: `fOpen_algebraMap` and `bOpen_algebraMap`; in composed form, `fOpen_comp_algebraMap` and `bOpen_comp_algebraMap`.\n  - Uniqueness (the universal property): `fOpen_unique` and `bOpen_unique`.\n  - Value on the inverted generator: `fOpen_invSelf` and `bOpen_invSelf`, giving the inverse of the corresponding unit in `L`.\n- `signed0 = algebraMap tau0 * Away.invSelf xi0`, and `signed1` is defined the same way.\n  - `fOpen_signed0` and `bOpen_signed1` give their images in `L`.\n  - `fOpen_signed0_eq_bOpen_signed1` proves `fOpen signed0 = bOpen signed1` by cancelling units inside `L` only. There is no division in `S` and no domain or field assumption.\n- `signed_compat` is the same result with all inputs as explicit parameters: the unit statement together with the signed-coordinate equality.\n\n**Milestone 2 (naturality)**\n- `RootData.Hom D D'` is a commutative square: maps `p0`, `p1`, `q` with `D'.f \u2218 p0 = q \u2218 D.f` and `D'.b \u2218 p1 = q \u2218 D.b`, preserving `xi0`, `xi1`, `tau0`, `tau1` and `T`.\n- From it I build the induced maps `map0`, `map1` and `mapL`, with value lemmas `map0_algebraMap`, `map1_algebraMap`, `mapL_ell`, `map0_invSelf` and `map1_invSelf`.\n- `mapL_comp_fOpen : mapL \u2218 fOpen = fOpen' \u2218 map0` and `mapL_comp_bOpen` are proved by `IsLocalization.ringHom_ext`, not by assuming the two lifts are equal.\n- `map0_signed0`, `map1_signed1` and `mapL_fOpen_signed0` show the signed coordinates are carried to the signed coordinates.\n- The `map_T` field (preserving `T`) is part of what a morphism is, but none of these proofs uses it.\n\n**Scope:** these are local kernels only. Nothing here claims sheaf gluing, a global tempered object, canonical E/hJoint, or Gate A closure. I have not instantiated it with your actual forward/backward doubled-root overlap maps; that step is for your integration.\n\nThe published files are `RequestProject/GateAK2.lean` and the build configuration (`lean-toolchain`, `lakefile.toml`, `lake-manifest.json`).",
+  "retrieval": {
+    "path": "K2/result.tar.gz",
+    "sha256": "e95c37b2b5373683924b64e3a2ae505133d303d474dadc4c6737ffa0c986ce4e",
+    "retrieved_at": "2026-10-26T00:11:53.255395+00:00",
+    "review_status": "unreviewed_do_not_execute"
+  }
+}

@@ -1,0 +1,64 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalThetaTransport.lean:35:74: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+w : Index h27 D
+hw : w ∈ D.VBad
+prime : Nat.Primes
+inst✝ : Fact (residueChar ((InitialThetaData.V D).sectFin w) = ↑prime)
+u : (K h27 D w)ˣ
+hs :
+  HasSum (⇑(baseFieldMap D ((InitialThetaData.V D).sectFin w) prime) ∘ (localTate h27 D w hw).t.thetaTerm u)
+    ((baseFieldMap D ((InitialThetaData.V D).sectFin w) prime) (∑' (b : ℤ), (localTate h27 D w hw).t.thetaTerm u b))
+k : ℤ
+⊢ ↑(baseFieldMap D ((InitialThetaData.V D).sectFin w) prime) ↑(localTate h27 D w hw).t.q ^ thetaExp k *
+      ↑(baseFieldMap D ((InitialThetaData.V D).sectFin w) prime) ↑u ^ k =
+    (baseFieldMap D ((InitialThetaData.V D).sectFin w) prime) ↑(localTate h27 D w hw).t.q ^ thetaExp k *
+      (baseFieldMap D ((InitialThetaData.V D).sectFin w) prime) ↑u ^ k
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalThetaTransport.lean:49:87: error: unsolved goals
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+w : Index h27 D
+hw : w ∈ D.VBad
+prime : Nat.Primes
+inst✝ : Fact (residueChar ((InitialThetaData.V D).sectFin w) = ↑prime)
+u : (K h27 D w)ˣ
+⊢ ↑(baseFieldMap D ((InitialThetaData.V D).sectFin w) prime) (-↑u ^ 2) =
+    -↑(baseFieldMap D ((InitialThetaData.V D).sectFin w) prime) ↑u ^ 2
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalThetaTransport.lean:52:6: warning: This simp argument is unused:
+  map_neg
+
+Hint: Omit it from the simp argument list.
+  simp only [mappedUnit, Units.coe_map, Units.val_neg, Units.val_pow_eq_pow_val,
+  ̵  ̵ ̵ ̵ ̵ ̵map_n̵e̵g̵,̵ ̵m̵a̵p_̵p̵ow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalThetaTransport.lean:52:15: warning: This simp argument is unused:
+  map_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [mappedUnit, Units.coe_map, Units.val_neg, Units.val_pow_eq_pow_val,
+  ̵  ̵ ̵ ̵ ̵ ̵map_neg,̵ ̵m̵a̵p̵_̵p̵o̵w̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.GateANativeThetaOriginalThetaTransport.mappedTate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalThetaTransport.mappedUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalThetaTransport.map_theta' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalThetaTransport.map_thetaOdd' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalThetaTransport.map_rawTheta' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalThetaTransport.map_normalizedTheta' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,28 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectSheafNaturality.lean:94:85: error: unsolved goals
+case h
+R S : Type u
+inst✝¹ : CommRing R
+inst✝ : CommRing S
+I : Ideal R
+J : Ideal S
+φ : R →+* S
+hφ : I ≤ Ideal.comap φ J
+g : R
+n : ℕ
+x : awayCompletion I g
+hs :
+  (AdicCompletion.evalₐ (Ideal.map (algebraMap R (Localization.Away g)) I) (n + 1)) x =
+    (basicOpenLevelEquiv I g n)
+      ((CommRingCat.Hom.hom ((Limits.limit.π (structureSheafFunctor I) (op n)).hom.app (op (basicOpen I g))))
+        ((sectionsBasicOpenEquiv I g).symm x))
+⊢ (Opens.map (mapTop I J φ hφ)).obj (basicOpen I g) = basicOpen J (φ g)
+'Iut.SourceFaithful.GateAThetaObjectSheafNaturality.levelOpenComap_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAThetaObjectSheafNaturality.conjugatedLevelComap_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAThetaObjectSheafNaturality.completedOpenComap_level' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

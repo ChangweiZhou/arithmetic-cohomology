@@ -1,0 +1,91 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistFrameKernel.lean:89:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (modTwistEquivalence c hU).counit.app ((SheafOfModules.pushforward (Hom.toRingSheafHom f)).obj ?N)
+in the target expression
+  ((modTwistEquivalence c hU).functor.map
+          ((Hom.pullbackModulesAdj f).unit.app (SheafOfModules.unit X.ringSheaf) ≫
+            (SheafOfModules.pushforward (Hom.toRingSheafHom f)).map
+                ((modTwistEquivalence (cocycleComap f c) ⋯).unit.app
+                  ((Hom.pullbackModules f).obj (SheafOfModules.unit X.ringSheaf))) ≫
+              (negativePushforwardComparison f c).hom.app
+                ((modTwistFunctor (cocycleComap f c)).obj
+                  ((Hom.pullbackModules f).obj (SheafOfModules.unit X.ringSheaf)))) ≫
+        (modTwistEquivalence c hU).toAdjunction.counit.app
+          ((SheafOfModules.pushforward (Hom.toRingSheafHom f)).obj
+            ((Hom.pullbackModules f ⋙ modTwistFunctor (cocycleComap f c)).obj (SheafOfModules.unit X.ringSheaf)))) ≫
+      (SheafOfModules.pushforward (Hom.toRingSheafHom f)).map
+        ((modTwistFunctor (cocycleComap f c)).map (Hom.pullbackModulesUnitIso f).hom) =
+    unitTwistToPushforward f c
+
+X Y : LocallyRingedSpace
+f : Y ⟶ X
+ι : Type
+U : ι → Opens ↑X.toTopCat
+c : ModCocycle U
+hU : ⨆ i, U i = ⊤
+a₁ : (modTwistEquivalence c hU).functor ⋙ Hom.pullbackModules f ⊣
+  SheafOfModules.pushforward (Hom.toRingSheafHom f) ⋙ (modTwistEquivalence c hU).inverse :=
+  (modTwistEquivalence c hU).toAdjunction.comp (Hom.pullbackModulesAdj f)
+a₂ : Hom.pullbackModules f ⋙ (modTwistEquivalence (cocycleComap f c) ⋯).functor ⊣
+  SheafOfModules.pushforward (Hom.toRingSheafHom f) ⋙ modTwistFunctor c⁻¹ :=
+  ((Hom.pullbackModulesAdj f).comp (modTwistEquivalence (cocycleComap f c) ⋯).toAdjunction).ofNatIsoRight
+    (Functor.isoWhiskerRight (modTwistFunctorCongr ⋯) (SheafOfModules.pushforward (Hom.toRingSheafHom f)) ≪≫
+      modTwistFunctorPushforwardIso f c⁻¹)
+hbase :
+  (a₁.homEquiv (SheafOfModules.unit X.ringSheaf)
+        ((Hom.pullbackModules f ⋙ (modTwistEquivalence (cocycleComap f c) ⋯).functor).obj
+          (SheafOfModules.unit X.ringSheaf)))
+      ((a₁.leftAdjointUniq a₂).hom.app (SheafOfModules.unit X.ringSheaf)) =
+    a₂.unit.app (SheafOfModules.unit X.ringSheaf)
+hbase' :
+  ((modTwistEquivalence c hU).toAdjunction.homEquiv (SheafOfModules.unit X.ringSheaf)
+        ((SheafOfModules.pushforward (Hom.toRingSheafHom f)).obj
+          ((Hom.pullbackModules f ⋙ modTwistFunctor (cocycleComap f c)).obj (SheafOfModules.unit X.ringSheaf))))
+      (((Hom.pullbackModulesAdj f).homEquiv ((modTwistEquivalence c hU).functor.obj (SheafOfModules.unit X.ringSheaf))
+          ((Hom.pullbackModules f ⋙ modTwistFunctor (cocycleComap f c)).obj (SheafOfModules.unit X.ringSheaf)))
+        ((pullbackModulesTwistIso f c hU).hom.app (SheafOfModules.unit X.ringSheaf))) =
+    a₂.unit.app (SheafOfModules.unit X.ringSheaf)
+hb :
+  ((Hom.pullbackModulesAdj f).homEquiv ((modTwistEquivalence c hU).functor.obj (SheafOfModules.unit X.ringSheaf))
+        ((Hom.pullbackModules f ⋙ modTwistFunctor (cocycleComap f c)).obj (SheafOfModules.unit X.ringSheaf)))
+      ((pullbackModulesTwistIso f c hU).hom.app (SheafOfModules.unit X.ringSheaf)) =
+    ((modTwistEquivalence c hU).toAdjunction.homEquiv (SheafOfModules.unit X.ringSheaf)
+          ((SheafOfModules.pushforward (Hom.toRingSheafHom f)).obj
+            ((Hom.pullbackModules f ⋙ modTwistFunctor (cocycleComap f c)).obj (SheafOfModules.unit X.ringSheaf)))).symm
+      (a₂.unit.app (SheafOfModules.unit X.ringSheaf))
+hu :
+  a₂.unit.app (SheafOfModules.unit X.ringSheaf) =
+    (Hom.pullbackModulesAdj f).unit.app (SheafOfModules.unit X.ringSheaf) ≫
+      (SheafOfModules.pushforward (Hom.toRingSheafHom f)).map
+          ((modTwistEquivalence (cocycleComap f c) ⋯).unit.app
+            ((Hom.pullbackModules f).obj (SheafOfModules.unit X.ringSheaf))) ≫
+        (negativePushforwardComparison f c).hom.app
+          ((modTwistFunctor (cocycleComap f c)).obj ((Hom.pullbackModules f).obj (SheafOfModules.unit X.ringSheaf)))
+⊢ ((modTwistEquivalence c hU).functor.map
+          ((Hom.pullbackModulesAdj f).unit.app (SheafOfModules.unit X.ringSheaf) ≫
+            (SheafOfModules.pushforward (Hom.toRingSheafHom f)).map
+                ((modTwistEquivalence (cocycleComap f c) ⋯).unit.app
+                  ((Hom.pullbackModules f).obj (SheafOfModules.unit X.ringSheaf))) ≫
+              (negativePushforwardComparison f c).hom.app
+                ((modTwistFunctor (cocycleComap f c)).obj
+                  ((Hom.pullbackModules f).obj (SheafOfModules.unit X.ringSheaf)))) ≫
+        (modTwistEquivalence c hU).toAdjunction.counit.app
+          ((SheafOfModules.pushforward (Hom.toRingSheafHom f)).obj
+            ((Hom.pullbackModules f ⋙ modTwistFunctor (cocycleComap f c)).obj (SheafOfModules.unit X.ringSheaf)))) ≫
+      (SheafOfModules.pushforward (Hom.toRingSheafHom f)).map
+        ((modTwistFunctor (cocycleComap f c)).map (Hom.pullbackModulesUnitIso f).hom) =
+    unitTwistToPushforward f c
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    U
+  has type
+    ι → @Opens (↑X.toTopCat) X.toTopCat.str
+  but is expected to have type
+    ι → @Opens (↑↑X.toPresheafedSpace) X.instTopologicalSpaceCarrierCarrier
+  in the application
+    @modTwistFunctor X ι U
+'Iut.SourceFaithful.PullbackTwistFrameKernel.pullbackUnitComparison_hom_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

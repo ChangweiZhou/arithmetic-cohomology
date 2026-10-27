@@ -1,0 +1,73 @@
+{
+  "updated_at": "2026-10-27T05:24:07.171554+00:00",
+  "state": "DECOMPOSITION_SAVED_LOCAL_COMPILATION_PAUSED",
+  "remote_submission": false,
+  "existing_active_remote": "17262166 Laurent evaluation job: neither prompt duplicates it",
+  "prompts": [
+    {
+      "id": "A",
+      "file": "01-formal-pic-marking.txt",
+      "sha256": "0a0551f9d451bbc1b4485fd0250bfa130d3447925bf671014349170378117de2",
+      "readiness": "READY_STANDALONE_MATH",
+      "depends_on": [],
+      "scope": "Complete DVR/nonuniformizer infinite formal chain effectivity, Gamma/Pic and explicit quadratic Cartier divisor, framed marking obstruction.",
+      "new_beyond_old_reports": "Actual formal thickening sheaves, compatible local frames, non-quasi-compact inverse-limit effectivity and trivialization lim1 control; original quadratic j^2 divisor and fixed fibre frame. Earlier combinatorial Cech/path and flatness kernels not re-requested.",
+      "root_final_sha256": "0a0551f9d451bbc1b4485fd0250bfa130d3447925bf671014349170378117de2"
+    },
+    {
+      "id": "B",
+      "file": "02-kummer-normalization-two-lifts.txt",
+      "sha256": "5241761e3a1e60bdd65e7cca6aa4f812dce759ee24472daf90a6b3a981d1b908",
+      "readiness": "READY_DEPENDENT_MATH_AFTER_A",
+      "depends_on": [
+        "A formal Pic/Gamma and marked divisor realization"
+      ],
+      "scope": "Finite-level literal radical fields; marked cyclic-line root-cover lift construction; coherent allowed-unit choices; distinct inherited versus divisor-section-preserving lifts and mu2N/muN obstruction.",
+      "not_assumed": "No line action, splitting, compatible tau family or eta cocycle is supplied. Original tempered identification still must be supplied locally.",
+      "root_final_sha256": "cf21f02284f916a04ec42d9e3bb70c9d3e4ba1f9ab0b29436ab0c06f4a06a342"
+    }
+  ],
+  "local_only_or_blocked": [
+    {
+      "item": "AllN Lean source maps/adjoints/coherence checks",
+      "state": "LOCAL_ONLY_PAUSED",
+      "reason": "Exact source/API integration already drafted; do not remotely reprove checked categorical/gluing helpers."
+    },
+    {
+      "item": "Original R_N ring identified as the packet complete DVR with exact q_N and normalization",
+      "state": "ORIGINAL_BINDING_REQUIRED",
+      "reason": "Actual finite field/completeness, ideal and completed-chart comparison receipts must be assembled; no ring replacement."
+    },
+    {
+      "item": "Specified source Pic line and FIXED power marks, and analytic common-zero association",
+      "state": "ORIGINAL_BINDING_REQUIRED",
+      "reason": "Prompt A proves exact framed model and exposes units; the original chosen marks/point must be matched, not reset."
+    },
+    {
+      "item": "Original full tempered group and actual marked R_N/Z_N/TempObj with all graph/root sheets",
+      "state": "BLOCKED_ORIGINAL_IDENTIFICATION",
+      "reason": "The actual comparison to the explicitly constructed lift group is missing; coefficient Galois action alone cannot specify it."
+    },
+    {
+      "item": "Original global tau_N equals the Cartier section with allowed coherent units and correct half-period sign",
+      "state": "ORIGINAL_BINDING_REQUIRED",
+      "reason": "Local polynomial identities are known, but the same original global line/section and mark identification is not yet checked."
+    },
+    {
+      "item": "Canonical E/allN eta and hJoint",
+      "state": "DEPENDENT_NOT_READY_STANDALONE",
+      "reason": "Requires the above genuine source objects/actions and their original marked-fibre comparison. Do not assign an arbitrary cocycle or assume the desired identification."
+    }
+  ],
+  "final_clarifications": {
+    "doubled_line": "Lddot_N=O(D_N)=T_N^2, degree two; tau_N lies here",
+    "liftgroup": "Both actions and ratio on SAME genuine graded-cover liftgroup with semilinear projection; no splitting; original tempered comparison local",
+    "coefficient_stability": "Derive from specified base action or report obstruction",
+    "kummer_prompt_sha256": "5241761e3a1e60bdd65e7cca6aa4f812dce759ee24472daf90a6b3a981d1b908"
+  },
+  "root_reviewed_at": "2026-10-27T05:32:32.122087+00:00",
+  "root_amendments": [
+    "Require nonzero Cartier section for exact muN lift kernel",
+    "Specify coefficient/base G action and finite-field stability as base data; derive radical extension stability, no line action/splitting assumed"
+  ]
+}

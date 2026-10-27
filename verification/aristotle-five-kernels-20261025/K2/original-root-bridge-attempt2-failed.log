@@ -1,0 +1,47 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaRootKernelBridge.lean:21:6: error(lean.unknownIdentifier): Unknown identifier `backwardMap`
+
+Note: It is not possible to treat `backwardMap` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaRootKernelBridge.lean:34:24: error(lean.unknownIdentifier): Unknown identifier `GateANodeCuspRoot.overlapUnitT`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaRootKernelBridge.lean:38:11: error: unsolved goals
+R : Type u
+inst✝¹ : CommRing R
+inst✝ : IsNoetherianRing R
+I : Ideal R
+q : R
+hq : q ∈ I
+N : ℕ
+hN : 0 < N
+i : ℤ
+τ0 τ1 : annulusAlgebra R I q
+hτ : (overlapQuotHom R I q ⋯) τ0 = ↑(doubledOverlapUnit R I) * sorry
+⊢ (AdjoinRoot.of (Polynomial.X ^ N - Polynomial.C ((overlapQuotHom R I q ⋯) (doubledCoeff R I q hq hN i))))
+          ↑(doubledOverlapUnit R I) *
+        (AdjoinRoot.of (Polynomial.X ^ N - Polynomial.C ((overlapQuotHom R I q ⋯) (doubledCoeff R I q hq hN i))))
+          sorry *
+      (doubledBackward R I q hq hN i)
+        (AdjoinRoot.root (Polynomial.X ^ N - Polynomial.C (doubledCoeff R I q hq hN (i + 1)))) =
+    (AdjoinRoot.of (Polynomial.X ^ N - Polynomial.C ((overlapQuotHom R I q ⋯) (doubledCoeff R I q hq hN i))))
+          ↑(doubledOverlapUnit R I) *
+        (doubledBackward R I q hq hN i)
+          (AdjoinRoot.root (Polynomial.X ^ N - Polynomial.C (doubledCoeff R I q hq hN (i + 1)))) *
+      (AdjoinRoot.of (Polynomial.X ^ N - Polynomial.C ((overlapQuotHom R I q ⋯) (doubledCoeff R I q hq hN i))))
+        ((GateANodePolynomialBackward.backwardMap R I q ⋯) τ1)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaRootKernelBridge.lean:54:4: warning: declaration uses `sorry`
+'Iut.SourceFaithful.GateANativeThetaRootKernelBridge.originalRootData' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaRootKernelBridge.original_backwardRoot_isUnit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaRootKernelBridge.original_signedCoordinate_adjacent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

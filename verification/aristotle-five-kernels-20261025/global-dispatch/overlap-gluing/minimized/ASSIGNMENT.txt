@@ -1,0 +1,91 @@
+ORDERED MATHEMATICAL ASSIGNMENT: COMPLETED OVERLAP, THEN GLOBAL GLUING
+No repository code, private source snapshots, filesystem paths or attachments
+are supplied. Return a detailed mathematical derivation. Any optional Lean
+4.28 result must be labelled with its exact scope; translation into the actual
+local Lean4.32 formal-scheme APIs and verification remains local.
+
+Do not repeat generic completion algebra already proved. The remaining tasks
+concern the actual formal structure sheaf and its gluing. Do not assume the
+requested overlap equality, an unspecified comparison map, or the global section.
+
+DATA AND ALREADY PROVED INPUTS
+Let R be a complete noetherian adic ring with ideal I, q in I, and N>0.
+Consider an INFINITE integer-indexed annulus chain, with node rings A_i
+modeled on the completed annulus xy=q. Its genuine formal overlaps are the
+completed principal opens in adjacent nodes; nonadjacent patch overlaps are
+empty. No cyclic quotient is taken. Preserve all integer labels and root sheets.
+
+Let B_i=A_i[t_i]/(t_i^N-theta_i), with its extended original ideal I_i.
+The root charts are already glued as an actual formal scheme X. For adjacent
+i,i+1, let S_i be the actual completed Laurent root-overlap ring with ideal J_i,
+and f_i:B_i->S_i, b_i:B_(i+1)->S_i the actual chart overlap maps. The overlap
+transition is the given original adic isomorphism, not an ordinary Spec map.
+Their formulas on coefficient rings and on t are fixed, with
+ f_i(t_i)=T_i^2*b_i(t_(i+1)),
+where T_i is an actual unit from the Laurent monomial. There are coefficients
+tau_i in B_i. Put L_i=S_i[(f_i(t_i))^-1] and J_L=J_i*L_i.
+In ordinary L_i the existing localization maps fOpen_i,bOpen_i satisfy the
+already-proved identity
+ fOpen_i(tau_i/t_i)=bOpen_i(tau_(i+1)/t_(i+1)).
+Backward-root invertibility is derived from T_i, not an additional hypothesis.
+No division in S_i itself is presumed.
+
+The original coefficient overlap maps carry annulus ideals into Laurent ideals;
+their root extensions commute with coefficient inclusions. Derive bounds
+ I_i.map(f_i)<=J_i and I_(i+1).map(b_i)<=J_i by ideal-map functoriality.
+Do not impose a larger or smaller ideal or introduce a new boundedness field.
+
+The actual structure-sheaf equivalence
+ Gamma(D(g),O_Spf(B,J)) = completion_(J*B[1/g])(B[1/g])
+is available. A proved naturality theorem identifies the actual formal comap,
+including transport of the inverse-image open, with the induced inverse-limit
+completion map of the actual localization lift. It is not an identification
+with ordinary localization. The completion map's action on base elements,
+composition and determination by positive quotient levels are already proved.
+Do not assume that a differently named implementation of completion maps is
+definitionally equal: either avoid it or prove equality by those quotient levels.
+
+TASK A: SPECIALIZE TO THE ACTUAL ROOT OVERLAP
+1. Prove equality of root basic opens in Spf(S_i,J_i), using the original
+unit T_i and f_i(t_i)=T_i^2*b_i(t_(i+1)).
+2. Derive the unit-open transport lemma: restriction along D(s)=D(u*s),
+conjugated by the structure-sheaf equivalences above, equals the completion
+map of the canonical localization equivalence. Track the source/target
+extended ideals and the direction of open equality. Derive it at finite
+quotient levels and reassemble; do not posit the commuting square.
+3. Apply proved comap naturality to the actual f_i,b_i and the derived bounds.
+The local section sigma_i is defined as the inverse structure-sheaf image of
+the completion of tau_i/t_i on D(t_i). Prove that the two sigma sections pull
+back to the SAME section of the actual root-open in Spf(S_i,J_i), using the
+ordinary identity in L_i followed by its completion at exactly J_L.
+4. Relate this section comparison to the actual root-chain chart transition
+maps. State the precise geometric intersection/isomorphism facts used and
+derive them from the existing gluing construction, not an extra desired
+overlap-agreement assumption. If additional data are genuinely necessary,
+identify that exact missing fact rather than silently invent it.
+
+TASK B: GLOBAL SIGNED SECTION, AFTER TASK A
+Let j_i:Spf(B_i,I_i)->X be the actual open-immersion chart maps.
+Let V_i=j_i(D(t_i)), U=union_i V_i, and transport sigma_i to a section s_i
+on V_i using the open immersion's structure-sheaf isomorphism.
+1. Derive V_i intersection V_j from the actual chain gluing. Treat equal,
+adjacent (both orientations), and nonadjacent indices explicitly; restricting
+to D(t_i) must be handled. Empty overlaps follow from the genuine chain
+construction, not a newly assumed disjointness premise. This is an infinite
+chain: do not replace it by a finite cycle or merge two cyclic overlaps.
+2. Prove equality of restrictions of s_i,s_j on each actual intersection,
+using Task A and the derived intersection charts. Pairwise agreement is the
+conclusion requested, not an input assumption.
+3. Apply the actual sheaf condition to construct a UNIQUE section s on U,
+prove its restriction to every V_i equals s_i, and prove its pullback to
+each original root-open equals sigma_i. Include all transport/restriction
+maps needed in a formalization. No placeholder section or black-box
+compatibility field is permitted.
+
+Keep these conclusions separate from algebraic models, quotient lattice,
+marked-fibre comparison, line-power normalization, distinct group lifts,
+canonical E or hJoint. Those are separate unresolved constructions.
+No new roots, source curves, removed sheets or extra punctures; no sorry,
+admit, unjustified axioms or source-target assumptions. If only a derivation
+is returned, label it unverified locally rather than claiming the actual
+global Lean theorem has been checked remotely.

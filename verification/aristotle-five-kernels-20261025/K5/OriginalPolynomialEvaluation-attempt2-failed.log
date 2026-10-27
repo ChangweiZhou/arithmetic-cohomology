@@ -1,0 +1,36 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalPolynomialEvaluation.lean:48:6: error: 'change' tactic failed, pattern
+  (originalNodeEval h27 D htwo w hw hb prime z tau htau j)
+      (overlapX (↥(Integers D ((InitialThetaData.V D).sectFin w))) (maximalIdeal D ((InitialThetaData.V D).sectFin w))
+        (parameter D ((InitialThetaData.V D).sectFin w) htwo hb)) =
+    integerPoint h27 D htwo w hw hb prime z tau htau j 0
+is not definitionally equal to target
+  ((originalNodeEval h27 D htwo w hw hb prime z tau htau j).comp
+        (nodePolynomialMap (↥(Integers D ((InitialThetaData.V D).sectFin w)))
+          (maximalIdeal D ((InitialThetaData.V D).sectFin w)) (parameter D ((InitialThetaData.V D).sectFin w) htwo hb)))
+      (MvPolynomial.X ((fun i => i) ⟨0, ⋯⟩)) =
+    ((originalIntegerMap D ((InitialThetaData.V D).sectFin w) prime).comp
+        (sourcePolynomialEval h27 D htwo w hw hb z tau htau j))
+      (MvPolynomial.X ((fun i => i) ⟨0, ⋯⟩))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalPolynomialEvaluation.lean:53:6: error: 'change' tactic failed, pattern
+  (originalNodeEval h27 D htwo w hw hb prime z tau htau j)
+      (overlapY (↥(Integers D ((InitialThetaData.V D).sectFin w))) (maximalIdeal D ((InitialThetaData.V D).sectFin w))
+        (parameter D ((InitialThetaData.V D).sectFin w) htwo hb)) =
+    integerPoint h27 D htwo w hw hb prime z tau htau j 1
+is not definitionally equal to target
+  ((originalNodeEval h27 D htwo w hw hb prime z tau htau j).comp
+        (nodePolynomialMap (↥(Integers D ((InitialThetaData.V D).sectFin w)))
+          (maximalIdeal D ((InitialThetaData.V D).sectFin w)) (parameter D ((InitialThetaData.V D).sectFin w) htwo hb)))
+      (MvPolynomial.X ((fun i => i) ⟨1, ⋯⟩)) =
+    ((originalIntegerMap D ((InitialThetaData.V D).sectFin w) prime).comp
+        (sourcePolynomialEval h27 D htwo w hw hb z tau htau j))
+      (MvPolynomial.X ((fun i => i) ⟨1, ⋯⟩))
+'Iut.SourceFaithful.GateANativeThetaOriginalPolynomialEvaluation.sourcePolynomialPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalPolynomialEvaluation.sourcePolynomialEval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalPolynomialEvaluation.original_polynomial_commutes' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,40 @@
+{
+  "reviewed_at": "2026-10-27T02:47:09.773526+00:00",
+  "disposition": "Substantially sharper auxiliary mathematical derivation; no demonstrated counterexample to Parts A/B or characteristic-free quotient route found. NOT local formal geometry acceptance.",
+  "source_hashes": {
+    "verification/aristotle-five-kernels-20261025/global-dispatch/formal-contraction-global/correction/reviewed-source/GateA_FormalGeometrySharpening.md": "75bbd4a1749d7bf1fd7145e0ced1368336d0abbd03924ef598379abf5eb7ba5d",
+    "verification/aristotle-five-kernels-20261025/global-dispatch/formal-contraction-global/correction/reviewed-source/FormalGeometryKernels.lean": "9611eb1ad68de9fa5b05d4de5a94128bdd94fc4ec3dea1073437fb9ccfc84fa0"
+  },
+  "partA": {
+    "reference": "report149-235",
+    "assessment": "Explicit u-power saturation now justified by regularity of u on quotient, r-chart by r-torsionfree quotient; flat completion transports each kernel before taking r-adic completion. Completing polynomial blowup versus blowing completed base distinguished correctly.",
+    "local_formal_obligations": [
+      "Instantiate noetherian flat-completion/exact quotient theorem with r-adic ideal (not blowup ideal).",
+      "Formal Rees-chart saturation and actual completed chart equivalences/overlap restrictions still unformalized."
+    ]
+  },
+  "partB": {
+    "reference": "report252-358",
+    "assessment": "Replaces unconditional product-blowup slogan by invertible-factor lemma and reciprocal universal-property maps. Nonzerodivisor product hypothesis essential and retained. Symmetric Y-factors only needed for global ideal gluing.",
+    "local_formal_obligations": [
+      "Formal blowup universal property for adic morphisms and effective-Cartier image ideals.",
+      "Coherent-ideal stalk-to-neighbourhood step and compatibility of unique local maps on completed unit opens.",
+      "Formal target-local properness; infinite chains are only locally noetherian."
+    ]
+  },
+  "partC": {
+    "reference": "report398-637",
+    "assessment": "Full-formal invariant Cartier divisor g_k=h(Y_k)h*(X_k) and reciprocal overlap units explicitly constructed. Degree-two divisor replaces nonexistent chosen cubic roots. The pair Z+1 and Z^2+Z+1 covers in every characteristic; no dividing by2. Invariants/trace-one/free-involution route is mathematically appropriate for char2 and nilpotent bases.",
+    "specific_cautions": [
+      "C.1 says S2 suffices to deduce completed tensor-map surjectivity from reduction. Supply an actual complete-module lifting argument (or finite cokernel Nakayama); S2 alone is not that statement.",
+      "C.4 requires explicit inverse-limit effectivity and R/r^n=R_n argument, using compatibility/flat r-torsionfree thickenings, not merely a bare inverse-system assertion. The standard affine-formal criterion can provide it.",
+      "C.7 diagonal topologically closed must be upgraded to closed immersion using finite-type/immersion or finite-etale descent, when formalizing separatedness.",
+      "Trace-one and tensor coefficient identities in kernel do not themselves instantiate finite projectivity, faithful flatness, etaleness, or actual invariant formal quotient; all geometric actions/affine opens remain to be constructed."
+    ]
+  },
+  "corrections_accepted": [
+    "Twisted m-step multiplier corrected to u^m*r^m; differently twisted single m-step map distinguished.",
+    "General-base Pic product assertion withdrawn; base Picard data retained."
+  ],
+  "original_boundary": "No actual original period/deck generator, model/decomp/line/frame, infinite cover or all marked sheets identified. Input literal s^e/t remains auxiliary; never infer original m=2ell/d=2 from r^(2ell)=q. Local coefficient or scalar agreement is insufficient."
+}

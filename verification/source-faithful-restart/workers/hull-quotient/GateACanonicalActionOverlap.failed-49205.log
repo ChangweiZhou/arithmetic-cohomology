@@ -1,0 +1,77 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionOverlap.lean:20:61: error(lean.unknownIdentifier): Unknown identifier `overlapUnitT`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionOverlap.lean:32:2: error: Tactic `rfl` failed: The left-hand side
+  ↑(scaledT J a)
+is not definitionally equal to the right-hand side
+  (algebraMap S (RestrictedLaurentSeries S J)) ↑a * X S J 1
+
+R S : Type u
+inst✝² : CommRing R
+inst✝¹ : CommRing S
+inst✝ : IsNoetherianRing S
+I : Ideal R
+J : Ideal S
+φ : R →+* S
+hφ : Ideal.map φ I ≤ J
+a : Sˣ
+this : Algebra R (RestrictedLaurentSeries S J) := overlapAlgR J φ
+⊢ ↑(scaledT J a) = (algebraMap S (RestrictedLaurentSeries S J)) ↑a * X S J 1
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionOverlap.lean:45:6: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionOverlap.lean:41:8: warning: declaration uses `sorry`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionOverlap.lean:46:2: warning: 'change X S J (-1) * algebraMap S (RestrictedLaurentSeries S J) ((a⁻¹ : Sˣ) : S) = _' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionOverlap.lean:47:2: warning: 'exact mul_comm _ _' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionOverlap.lean:47:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionOverlap.lean:72:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (overlapMap ?I ?J ?φ ?hφ ?a) ((algebraMap ?m.287 (RestrictedLaurentSeries ?m.287 ?I)) ?c)
+in the target expression
+  (overlapMap I J φ hφ a) ((overlapQuotHom R I qR ⋯) ((algebraMap R (annulusAlgebra R I qR)) qR)) *
+      (overlapMap I J φ hφ a) ↑(overlapUnitT R I)⁻¹ =
+    (algebraMap S (RestrictedLaurentSeries S J)) ↑b *
+      ((overlapQuotHom S J qS ⋯) ((algebraMap S (annulusAlgebra S J qS)) qS) * ↑(overlapUnitT S J)⁻¹)
+
+case hy
+R S : Type u
+inst✝³ : CommRing R
+inst✝² : CommRing S
+inst✝¹ : IsNoetherianRing S
+I : Ideal R
+J : Ideal S
+φ : R →+* S
+hφ : Ideal.map φ I ≤ J
+inst✝ : IsNoetherianRing R
+qR : R
+qS : S
+a b : Sˣ
+hq : φ qR = ↑a * ↑b * qS
+⊢ (overlapMap I J φ hφ a) ((overlapQuotHom R I qR ⋯) ((algebraMap R (annulusAlgebra R I qR)) qR)) *
+      (overlapMap I J φ hφ a) ↑(overlapUnitT R I)⁻¹ =
+    (algebraMap S (RestrictedLaurentSeries S J)) ↑b *
+      ((overlapQuotHom S J qS ⋯) ((algebraMap S (annulusAlgebra S J qS)) qS) * ↑(overlapUnitT S J)⁻¹)
+'Iut.SourceFaithful.GateACanonicalActionOverlap.overlapMap_T' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionOverlap.originalOverlapMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionOverlap.forward_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionOverlap.backward_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionOverlap.original_adjacent_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionOverlap.original_forward_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

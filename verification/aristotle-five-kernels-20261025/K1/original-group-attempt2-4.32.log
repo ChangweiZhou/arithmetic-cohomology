@@ -1,0 +1,50 @@
+closure: 333 modules, 209 from source
+FAIL GateACanonicalActionGroup 79.3s
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionGroup.lean:107:23: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionGroup.lean:84:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionGroup.lean:137:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionGroup.lean:168:8: warning: automatically included section variable(s) unused in theorem `_private.GateACanonicalActionGroup.0.Iut.SourceFaithful.GateACanonicalActionGroup.original_phase_one`:
+  [IsDomain A]
+  [IsFractionRing A ↥K]
+  [IsIntegrallyClosed A]
+  [IsNoetherianRing A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDomain A] [IsFractionRing A ↥K] [IsIntegrallyClosed A] [IsNoetherianRing A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionGroup.lean:185:23: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionGroup.lean:224:8: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionGroup.lean:201:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionGroup.lean:238:4: error: (kernel) unknown constant 'Iut.SourceFaithful.GateACanonicalActionGroup.sourceChainMap_mul'
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionGroup.lean:238:4: error: (kernel) unknown constant 'Iut.SourceFaithful.GateACanonicalActionGroup.sourceChainMap_mul'
+'Iut.SourceFaithful.GateACanonicalActionGroup.sourceChainMap_mul' does not depend on any axioms
+'Iut.SourceFaithful.GateACanonicalActionGroup.sourceChainMap_one' does not depend on any axioms
+'Iut.SourceFaithful.GateACanonicalActionGroup.sourceChainIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Iut.SourceFaithful.GateACanonicalActionGroup.sourceChainIso._proof_4,
+ Iut.SourceFaithful.GateACanonicalActionGroup.sourceChainIso._proof_5]
+
+failed: GateACanonicalActionGroup

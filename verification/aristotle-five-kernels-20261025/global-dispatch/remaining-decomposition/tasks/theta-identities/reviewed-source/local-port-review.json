@@ -1,0 +1,181 @@
+{
+  "state": "prepared-not-compiled",
+  "imported_existing_task1": "Iut.SourceFaithful.Algebra.AristotleTask1",
+  "existing_task1_sha256": "009e09779c637a6461657af7057b4c887d1679bf0f365f7cb50623563963eedb",
+  "targets": [
+    {
+      "module": "Iut.SourceFaithful.Algebra.ThetaTripleProduct",
+      "source_sha256": "d90bd3bbed3d17fcfca2d3c5e270159dcc63f8c9d2ced108b4e6a0484623922a",
+      "upstream_sha256": "8bbe8d705477b5836d21ea3bdbadf48712dca73882db1d5dc334995816966c68",
+      "audits": 46,
+      "exports": [
+        "norm_sub_le_max_ultra",
+        "norm_one_add_of_norm_lt_one",
+        "norm_prod_one_add",
+        "norm_partialProd_sub",
+        "summable_norm_of_le_geom",
+        "multipliable_one_add_of_le_geom",
+        "tendsto_partialProd",
+        "norm_tprod_sub_partialProd",
+        "norm_tprod_one_add",
+        "eulerPart",
+        "qbinom",
+        "qbinom_zero_right",
+        "qbinom_succ_succ",
+        "qbinom_eq_zero_of_lt",
+        "qbinom_self",
+        "eulerPart_succ",
+        "qbinom_mul_eulerPart",
+        "qbinomial_theorem",
+        "tri",
+        "tri_mul_two",
+        "choose_two_mul_two",
+        "tri_sub_eq",
+        "term_identity",
+        "prod_reflect_split",
+        "finite_triple_product",
+        "euler",
+        "norm_neg_pow_le",
+        "eulerPart_eq",
+        "euler_eq",
+        "norm_eulerPart",
+        "norm_euler",
+        "euler_ne_zero",
+        "norm_euler_sub_eulerPart",
+        "tendsto_eulerPart",
+        "norm_qbinom_le",
+        "norm_qbinom_sub_inv_euler",
+        "summable_norm_theta_terms",
+        "tendsto_qbinom_sum",
+        "tripleFactor",
+        "multipliable_tripleFactor",
+        "theta_eq_tsum_tri",
+        "jacobi_triple_product",
+        "hasProd_eq_zero_of_factor",
+        "norm_tprod_eq_one",
+        "multipliable_pair",
+        "norm_pair_eq_one"
+      ],
+      "status": "PASS-pinned4.32",
+      "direct_imports": [
+        "Mathlib.Analysis.Normed.Field.Ultra",
+        "Mathlib.Analysis.Normed.Ring.InfiniteProd",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+        "Mathlib.Order.Filter.AtTopBot.Interval",
+        "Iut.SourceFaithful.Algebra.AristotleTask1"
+      ],
+      "receipt_sha256": "da6c726d52641b7fe5eb0ef350757694615ad64534e3f854468591ae355aebe6",
+      "olean_sha256": "4b7424465e6a4c96fdbf3dfcf15269d21c54e8a1161c6a0449b397d4d0ea7ef7",
+      "log_sha256": "1dfe7f3ba657d166d18e7cf974d3fee1b2e678faf439004bacacef9a32bd17a0"
+    },
+    {
+      "module": "Iut.SourceFaithful.Algebra.ThetaDuplication",
+      "source_sha256": "0a12a26e91e5b5ed40c318e5d0dc7cffa939af6ece9f18aec315dd6e3480613c",
+      "upstream_sha256": "3ae7e794fb32c1b2611d2bda3889c7a7b8738e4330bb36aff2db300689d83973",
+      "audits": 13,
+      "exports": [
+        "Dsig",
+        "norm_sq_lt_one",
+        "tripleFactor_mul_neg",
+        "theta_duplication",
+        "H_D_relation",
+        "theta_zpow_mul_eq_zero_iff",
+        "theta_neg_one",
+        "theta_annulus_factor",
+        "norm_theta_annulus",
+        "theta_eq_zero_iff_of_annulus",
+        "theta_eq_zero_iff",
+        "theta_dup_eq_zero_iff",
+        "H_eq_zero_iff"
+      ],
+      "status": "PASS-pinned4.32",
+      "direct_imports": [
+        "Iut.SourceFaithful.Algebra.AristotleTask1",
+        "Iut.SourceFaithful.Algebra.ThetaTripleProduct"
+      ],
+      "receipt_sha256": "7723c7c406bbfa15f8888360649768e7c89b1d6ddc7bedecaf4d9c3133f8f322",
+      "olean_sha256": "82b126aa5019ab3c755a43adb50c4882c16cf96978c680b45661683e04ffdfe0",
+      "log_sha256": "ac23510b2c26335d06ab8dadcad0d73d2a4fcea796987defb6f4d198e826509d"
+    },
+    {
+      "module": "Iut.SourceFaithful.Algebra.DivisionThetaMultiplication",
+      "source_sha256": "8c2da8076ac90210a360890d176c5c621d051f4fa59378c25f4d53dafeb6d694",
+      "upstream_sha256": "a6f57d8e1a520cfb93d20d874e7007ea5a95ea301496030a68ac8464d95eb7a1",
+      "audits": 24,
+      "exports": [
+        "Dmul",
+        "sigmaProd",
+        "multipliable_one_sub_geom",
+        "theta_neg_eq",
+        "H_eq_sigma",
+        "D_eq_sigma",
+        "sigmaProd_one",
+        "norm_sigma_factor_sub_one",
+        "continuousAt_sigmaProd_one",
+        "hasDerivAt_D_one",
+        "D_shift",
+        "H_div_p",
+        "H_div_p_pow",
+        "chart_automorphy",
+        "chart_prefactor",
+        "chart_automorphy_simplified",
+        "chart_value_of_multiplication",
+        "halfPeriod_sign_sq",
+        "chart_value_tau_corrected",
+        "chart_point_affine",
+        "psi_two_eval",
+        "psi_odd_eval_on_curve",
+        "leadingCoeff_pre\u03a8_odd",
+        "natDegree_pre\u03a8_odd"
+      ],
+      "status": "PASS-pinned4.32",
+      "direct_imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Slope",
+        "Mathlib.Topology.UniformSpace.UniformConvergence",
+        "Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree",
+        "Iut.SourceFaithful.Algebra.AristotleTask1",
+        "Iut.SourceFaithful.Algebra.ThetaTripleProduct"
+      ],
+      "receipt_sha256": "209037a5892e7e6659ef8fa3d7acb4b5a18e092797e07af41331839e8acda21e",
+      "olean_sha256": "552450aa8cfc993761bbeace36cb6fe62b59bd34a1e90b6794bfb9e436c75ada",
+      "log_sha256": "46579ece8eae243e57654b82e8e2c5058ac8d708928014ab489a51a853b40bd6"
+    }
+  ],
+  "changes": "Module headers/import redirection/audits; wholesale Mathlib imports now replaced by direct normed-field, product/sum/interval, derivative/uniform convergence and division-polynomial APIs. Statements/proofs unchanged; accepted Task1 unchanged.",
+  "division_scope": "Main odd division-multiplication identity NOT proved. chart_value_of_multiplication/chart_value_tau_corrected retain explicit hMult premise; no original native theta identity inferred.",
+  "updated_at": "2026-10-27T14:38:35.916100+00:00",
+  "preflight": {
+    "targets": [
+      "Iut.SourceFaithful.Algebra.ThetaTripleProduct",
+      "Iut.SourceFaithful.Algebra.ThetaDuplication",
+      "Iut.SourceFaithful.Algebra.DivisionThetaMultiplication"
+    ],
+    "closure": 15,
+    "source": 4,
+    "missing": [
+      "Iut.SourceFaithful.Algebra.ThetaTripleProduct",
+      "Iut.SourceFaithful.Algebra.ThetaDuplication",
+      "Iut.SourceFaithful.Algebra.DivisionThetaMultiplication"
+    ],
+    "existingTask1_cached": true
+  },
+  "actual_original_consumer": {
+    "module": "GateANativeThetaOriginalDuplicationBinding",
+    "source_sha256": "1e028d727293ad0c0553d8b3ec117eb2774b7e5aa40209836c27f305b4f1dda2",
+    "audits": 6,
+    "state": "failed-unaccepted-binder-repaired-source-only",
+    "preflight": {
+      "closure": 494,
+      "source": 314,
+      "missing": [
+        "Iut.SourceFaithful.Algebra.ThetaTripleProduct",
+        "Iut.SourceFaithful.Algebra.ThetaDuplication",
+        "GateANativeThetaOriginalDuplicationBinding"
+      ]
+    },
+    "scope": "Actual pinned theta/Euler duplication binding to same originalT and divisionSourceParameter; raw source chart argument retained, no standardpsi multiplication/native E premise.",
+    "failure": "missing z proofbinder, repaired with include z; no retry granted"
+  },
+  "hMult_API_audit": "No pinned TateCurve \u03c8/theta multiplication or sigma-addition theorem found. Algebraic division recurrences and analytic Abel/group law are separate. hMult requires a genuine new analytic/algebraic comparison proof."
+}

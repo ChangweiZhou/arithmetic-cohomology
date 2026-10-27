@@ -1,0 +1,27 @@
+Mathematical derivation request: global contraction of a subdivided formal nodal chain.
+
+Local chart maps and their interior-overlap agreement are being formalized locally. Do not repeat those elementary ring computations. We need the global formal-geometric construction and its precise hypotheses, including the boundary between blocks, properness and equivariance. An informal derivation with exact statements is useful; distinguish it from a machine-checked theorem.
+
+Fully specified auxiliary setting. Let A be a noetherian ring, complete and separated for the principal ideal (r), with r a nonzero nonzerodivisor, and let e>=2. Do NOT require r to be a uniformizer or A to be a DVR. All restricted power series and formal spectra below are (r)-adic. State any additional hypothesis actually needed; do not silently assume normality or regularity.
+
+For every i in Z let U_i=Spf A<x_i,y_i>/(x_i*y_i-r). Glue the formal unit-open y_i invertible in U_i to the unit-open x_(i+1) invertible in U_(i+1), using
+  x_(i+1)=y_i^(-1), y_(i+1)=r*y_i.
+Equivalently on this overlap x_(i+1)=x_i/r in the generic torus, so choose and retain this convention throughout. Let F_r be the resulting infinite formal chain. No finite quotient is implicit.
+
+Let V_k=Spf A<X_k,Y_k>/(X_k*Y_k-r^e), k in Z, with the same convention Y_k invertible identified with X_(k+1) invertible by X_(k+1)=Y_k^(-1),Y_(k+1)=r^e*Y_k. Call this coarse infinite chain F_(r^e).
+
+For i=e*k+j, 0<=j<e, define the local map U_i -> V_k contravariantly by
+  X_k |-> r^j*x_i,
+  Y_k |-> r^(e-j-1)*y_i.
+On the interior fine overlaps these have the same coarse-coordinate values. At j=e-1 to j=0 of the next block, they must be compared using the coarse transition; do not impose equality of coordinate rings from different coarse charts. All unit-open localizations are completed in the actual adic topology. Ordinary polynomial Localization.Away is not automatically the adic unit-open ring.
+
+Important convention safeguard: The equations above specify a complete self-contained auxiliary theorem. If a source implementation uses the opposite indexing (x_(i+1)=r*x_i), reindex i -> -i and derive the transported block formulas explicitly; do not combine one convention's formula with the other's overlap.
+
+Tasks:
+1. Construct a global adic morphism f:F_r -> F_(r^e) from the stated maps, including the cross-block overlap and all nonadjacent/intersection/cocycle checks. Identify the inverse image of each coarse chart: it is a block of fine charts with the appropriate boundary unit-opens, not merely one fine chart.
+2. Prove or refute that f is a proper admissible formal modification, an isomorphism on the appropriate generic fibres, and contracts exactly e-1 intervening components above each coarse node. Give an explicit finite sequence of admissible formal blowups/strict transforms over each V_k, with their completed chart rings. Explain cancellation of r-torsion and all hypotheses needed for this claim when r is not a uniformizer. Do not conclude that either total formal space is regular over a nonregular base. Describe special fibres over A/(r); if reducedness/component terminology requires extra assumptions, make that explicit.
+3. Define the literal shifts s:U_i -> U_(i+1) and t:V_k -> V_(k+1), identity on their displayed coefficient and chart generators. Establish f composed with s^e equals t composed with f. More generally explain exactly which fine lattice shifts descend. Do not replace s^e by s or claim period e without a given period marking.
+4. Suppose an ACTUAL specified source deck generator acts as s^m with m=e*d, d>=1, and the specified target generator is t^d. Give the precise equivariant formal quotient/descent theorem, including the existence, separatedness and properness hypotheses of the quotients; handle d=1, where a cyclic chart meets itself through both boundary branches. Explain why an arbitrary finite cyclic quotient or a quotient of the infinite covering graph is not interchangeable with the original infinite-chain covering object.
+5. Identify what additional data are indispensable to compare this constructed morphism to a separately prescribed formal model and marked covering fibre. An isomorphism of generic function fields or agreement of one scalar point does not identify a formal model, its line/frame, its graph/deck marking, or all covering sheets.
+
+Original application boundary. There is a retained root r with r^(2e)=q, and a fixed source scalar point v_j with original fine-chart coordinates x=v_j/r^j,y=r/x at chart index -j in the implementation's opposite convention. The corresponding coarse point has coordinates v_j,r^e/v_j. Local ring maps, ideal bounds and their interior-overlap formulas are owned locally. The coarse parameter is r^e, not r, and the source graph lattice is not known merely from these equations to be e*Z or 2e*Z. The all-level covering object includes an infinite graph covering separate from its finite algebraic cover. Hence tasks 1-3 are fully specified and may be proved now; task4 is an equivariant theorem under its explicitly supplied actual lattice action, NOT a proof that the original source has that action. State this missing original deck/model binding exactly. Do not invent finite monodromy, a split/trivial covering, an original-model equivalence, or the desired marked-fibre comparison.

@@ -1,0 +1,64 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOddFamilies.lean:24:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateAFiniteThetaOddFamilies.oddCoeff_at`:
+  [CompleteSpace K]
+  [IsUltrametricDist K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace K] [IsUltrametricDist K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOddFamilies.lean:32:2: error: unsolved goals
+case pos
+K : Type u_1
+inst✝² : NormedField K
+inst✝¹ : CompleteSpace K
+inst✝ : IsUltrametricDist K
+T : TateParameter K
+u : Kˣ
+r : ℤ
+⊢ ↑u * ((-1) ^ r * ((↑u ^ 2) ^ r * ↑T.q ^ thetaExp r)) = ↑u * ((-1) ^ r * ((↑u ^ 2) ^ r * ↑T.q ^ thetaExp r))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOddFamilies.lean:38:16: warning: This simp argument is unused:
+  zpow_natCast
+
+Hint: Omit it from the simp argument list.
+  simp only [oddEmbedding, zpow_add₀ (Units.ne_zero u), zpow_one, z̵p̵o̵w̵_̵m̵u̵l̵,̵ ̵z̵p̵o̵w̵_̵n̵a̵t̵C̵a̵s̵t̵]̵z̲p̲o̲w̲_̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOddFamilies.lean:64:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateAFiniteThetaOddFamilies.oddUnit_step`:
+  [CompleteSpace K]
+  [IsUltrametricDist K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace K] [IsUltrametricDist K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOddFamilies.lean:89:17: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵u̵l̵_̵a̵s̵s̵o̵c̵,̵ ̵m̵u̵l̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵[̲m̲u̲l̲_̲l̲e̲f̲t̲_̲c̲o̲m̲m̲,̲ mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOddFamilies.lean:134:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateAFiniteThetaOddFamilies.oddMultiplier_power`:
+  [CompleteSpace K]
+  [IsUltrametricDist K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace K] [IsUltrametricDist K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOddFamilies.lean:182:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateAFiniteThetaOddFamilies.oddMultiplier_power_level`:
+  [CompleteSpace K]
+  [IsUltrametricDist K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace K] [IsUltrametricDist K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Iut.SourceFaithful.GateAFiniteThetaOddFamilies.oddCoeff_weight' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOddFamilies.denominator_weight_level' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOddFamilies.actual_F_as_coefficients_level' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

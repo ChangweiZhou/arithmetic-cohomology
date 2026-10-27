@@ -1,0 +1,83 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:18:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateAFiniteThetaModelFunctionField.transcendental_originalX`:
+  [CharZero k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:101:2: error: 'change' tactic failed, pattern
+  (aeval (↑(V.map (algebraMap k F)).u ^ 2 * ψ (Genuine.xF T) + (V.map (algebraMap k F)).r)) X = ?m.114
+is not definitionally equal to target
+  (AdjoinRoot.liftAlgHom W.toAffine.polynomial
+          (aeval
+            (↑(V.map (algebraMap k F)).u ^ 2 *
+                ψ
+                  ((algebraMap T.toAffine.CoordinateRing T.toAffine.FunctionField)
+                    ((Affine.CoordinateRing.mk T.toAffine) (C X))) +
+              (V.map (algebraMap k F)).r))
+          (↑(V.map (algebraMap k F)).u ^ 3 * ψ (Genuine.yF T) +
+              ↑(V.map (algebraMap k F)).u ^ 2 * (V.map (algebraMap k F)).s *
+                ψ
+                  ((algebraMap T.toAffine.CoordinateRing T.toAffine.FunctionField)
+                    ((Affine.CoordinateRing.mk T.toAffine) (C X))) +
+            (V.map (algebraMap k F)).t)
+          ⋯).toRingHom
+      ((Affine.CoordinateRing.mk W.toAffine) (C X)) =
+    (algebraMap k F) (↑V.u ^ 2) *
+        ψ
+          ((algebraMap T.toAffine.CoordinateRing T.toAffine.FunctionField)
+            ((Affine.CoordinateRing.mk T.toAffine) (C X))) +
+      (algebraMap k F) V.r
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:100:35: warning: This simp argument is unused:
+  AdjoinRoot.liftAlgHom_of
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵o̵d̵e̵l̵F̵u̵n̵c̵t̵i̵o̵n̵F̵i̵e̵l̵d̵M̵a̵p̵,̵G̵e̵n̵u̵i̵n̵e̵.̵x̵F̵,̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵c̵o̵e̵_̵l̵i̵f̵t̵A̵l̵g̵H̵o̵m̵,̵
+  ̵ ̵ ̵ ̵ ̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵l̵i̵f̵t̵_̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵,̵A̵d̵j̵o̵i̵n̵R̵o̵o̵t̵.̵l̵i̵f̵t̵A̵l̵g̵H̵o̵m̵_̵o̵f̵]̵[̲m̲o̲d̲e̲l̲F̲u̲n̲c̲t̲i̲o̲n̲F̲i̲e̲l̲d̲M̲a̲p̲,̲ ̲G̲e̲n̲u̲i̲n̲e̲.̲x̲F̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲c̲o̲e̲_̲l̲i̲f̲t̲A̲l̲g̲H̲o̲m̲,̲
+  ̲ ̲ ̲ ̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲l̲i̲f̲t̲_̲a̲l̲g̲e̲b̲r̲a̲M̲a̲p̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:118:2: error: 'change' tactic failed, pattern
+  ↑(V.map (algebraMap k F)).u ^ 3 * ψ (Genuine.yF T) +
+        ↑(V.map (algebraMap k F)).u ^ 2 * (V.map (algebraMap k F)).s * ψ (Genuine.xF T) +
+      (V.map (algebraMap k F)).t =
+    ?m.152
+is not definitionally equal to target
+  (AdjoinRoot.liftAlgHom W.toAffine.polynomial
+          (aeval (↑(V.map (algebraMap k F)).u ^ 2 * ψ (Genuine.xF T) + (V.map (algebraMap k F)).r))
+          (↑(V.map (algebraMap k F)).u ^ 3 *
+                ψ
+                  ((algebraMap T.toAffine.CoordinateRing T.toAffine.FunctionField)
+                    ((Affine.CoordinateRing.mk T.toAffine) X)) +
+              ↑(V.map (algebraMap k F)).u ^ 2 * (V.map (algebraMap k F)).s * ψ (Genuine.xF T) +
+            (V.map (algebraMap k F)).t)
+          ⋯).toRingHom
+      ((Affine.CoordinateRing.mk W.toAffine) X) =
+    (algebraMap k F) (↑V.u ^ 3) *
+          ψ
+            ((algebraMap T.toAffine.CoordinateRing T.toAffine.FunctionField)
+              ((Affine.CoordinateRing.mk T.toAffine) X)) +
+        (algebraMap k F) (↑V.u ^ 2 * V.s) * ψ (Genuine.xF T) +
+      (algebraMap k F) V.t
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:117:35: warning: This simp argument is unused:
+  AdjoinRoot.liftAlgHom_root
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵o̵d̵e̵l̵F̵u̵n̵c̵t̵i̵o̵n̵F̵i̵e̵l̵d̵M̵a̵p̵,̵G̵e̵n̵u̵i̵n̵e̵.̵y̵F̵,̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵c̵o̵e̵_̵l̵i̵f̵t̵A̵l̵g̵H̵o̵m̵,̵
+  ̵ ̵ ̵ ̵ ̵I̵s̵F̵r̵a̵c̵t̵i̵o̵n̵R̵i̵n̵g̵.̵l̵i̵f̵t̵_̵a̵l̵g̵e̵b̵r̵a̵M̵a̵p̵,̵A̵d̵j̵o̵i̵n̵R̵o̵o̵t̵.̵l̵i̵f̵t̵A̵l̵g̵H̵o̵m̵_̵r̵o̵o̵t̵]̵[̲m̲o̲d̲e̲l̲F̲u̲n̲c̲t̲i̲o̲n̲F̲i̲e̲l̲d̲M̲a̲p̲,̲ ̲G̲e̲n̲u̲i̲n̲e̲.̲y̲F̲,̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲c̲o̲e̲_̲l̲i̲f̲t̲A̲l̲g̲H̲o̲m̲,̲
+  ̲ ̲ ̲ ̲ ̲I̲s̲F̲r̲a̲c̲t̲i̲o̲n̲R̲i̲n̲g̲.̲l̲i̲f̲t̲_̲a̲l̲g̲e̲b̲r̲a̲M̲a̲p̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.GateAFiniteThetaModelFunctionField.transcendental_originalX' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaModelFunctionField.modelFunctionFieldMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaModelFunctionField.modelFunctionFieldMap_xF' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaModelFunctionField.modelFunctionFieldMap_yF' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

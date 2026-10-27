@@ -1,0 +1,45 @@
+{
+  "state": "mathematical-packet-ready-for-review-not-submitted",
+  "updated_at": "2026-10-27T02:24:54.738498+00:00",
+  "purpose": "Concrete analytic-to-formal coarse-annulus section construction; not a formal-model equivalence or native marking premise. Do not submit while correction4f863149 active.",
+  "original_consumer": "Q=(qrootOf D w)^ell on actual original integer ring R; original fine chart-j contracts to coarse node xy=Q with actual point (v_j,Q/v_j),0<=j<ell. Need generic coarse-annulus map into pinned Tate/Weierstrass model at ALL marks including commonzero j0.",
+  "pinned_inputs": [
+    "TateParameter.XThetaSqCoeff : Z\u2192K and YThetaCubeCoeff : Z\u2192K in Theta/PuncturedProduct",
+    "summable_XThetaSqCoeff_mul_zpow u and summable_YThetaCubeCoeff_mul_zpow u for EVERY unit u, including orbit units1,Q",
+    "hasSum_XThetaSqCoeff hu and hasSum_YThetaCubeCoeff hu identify pole-cleared X/Y values for exact off-orbit condition forall n,Q^n*u!=1, without strict-annulus bound",
+    "analytic_cusp_product: C_Q*formalCuspValue(u)=-u*theta_Q(-u), C_Q=thetaProdFactor(-Q) nonzero. Euler/monomial factors must remain explicit."
+  ],
+  "abstract_setting": {
+    "field": "Complete nonarchimedean normed field K; R is its literal valuation integer ring (norm<=1), no norm-isometry extension premise.",
+    "parameter": "r in R, nonzero, norm(r)<1, r in original ideal I; Q=r^ell,ell>0. A=R{x,y}/(xy-Q), using actual I-adic completion. R/I^n completeness available from original source; do not assume full radical J integers complete/Noetherian.",
+    "family": "b:Z\u2192K with Summable(n\u21a6b(n)) and Summable(n\u21a6b(n)*Q^n); no desired formal section/evaluation is assumed."
+  },
+  "requested_construction": [
+    "Derive ONE m>=0 such that c_plus(n)=r^m*b(n) and c_minus(n)=r^m*b(-n)/Q^n lie in R for all n>=0/positive n. Bounds follow from boundedness of both summable families, not coefficient-integrality assumption.",
+    "Prove both coefficient sequences tend to0 in I-adic sense: for each k, eventually norms <=norm(r)^k; dividing by r^k shows membership in (r)^k subset I^k. No uniformizer or norm-isometry assertion required.",
+    "Use actual completion of polynomials to construct S_b as limit of finite sums c_plus(n)*x^n + c_minus(n)*y^n (negative branch n>=1, count b0 exactly once).",
+    "For actual continuous coefficient/evaluation maps into a complete nonarchimedean target and actual integral coordinates x0,y0 with x0*y0=image(Q), prove evaluation equals image(r)^m * sum_Z image(b_n)*x0^n whenever x0 is nonzero. Derive this by same finite partial sums/limits, no supplied equality hypothesis. Preserve same retained field embedding."
+  ],
+  "source_specialization": [
+    "Apply to the TWO pinned global pole-cleared families bX=XThetaSqCoeff and bY=YThetaCubeCoeff with common scaling m=max(mX,mY) if required.",
+    "Resulting formal sections evaluate to r^m*X_Q(u)*theta_Q(-u)^2 and r^m*Y_Q(u)*theta_Q(-u)^3 at every actual off-orbit coarse point, INCLUDING||u||=1 commonzero.",
+    "Only invert r generically and the exact original identity-divisor section (theta_Q(-u), or explicitly normalized actual cusp with Euler/monomial factors). No extra puncture or arbitrary denominator allowed.",
+    "Derive the pinned Weierstrass relation using actual sections/curve equation before constructing the generic algebra map; then coordinate/model-change and existing native residue square can be applied. This does not itself supply global frame/graph/deck/marked-cover association."
+  ],
+  "j0_warning": "Bare CoordinateAnnulusLaurent HasSum requires strict1<||u||<||Q||^-1. Original commonzero has||v0||=1, so that route alone is insufficient. Global pole-cleared PuncturedProduct families remove strict-annulus limitation.",
+  "scope_exclusions": [
+    "No duplicate abstract global contraction/properness task",
+    "No fresh roots or all-N v^N hypotheses",
+    "No supplied model equivalence or nativeE/hJoint identity",
+    "No full-J integer-ring completion/Noetherian assumption",
+    "No cancellation of mandatory qOriginal^j, Euler, chart monomial or delta sign"
+  ],
+  "relation_boundary": "First portable kernel scope should stop at actual formal-section construction/evaluation. A Weierstrass relation in the generic formal ring additionally requires formal Laurent-injectivity/coefficient comparison (or a proved jointly-injective family of evaluations); scalar equations at the selected marks alone do NOT prove a ring relation. Keep this separate rather than hiding it inside a model-map hypothesis.",
+  "explicit_estimates": {
+    "bound": "Summability gives B>=1 with ||b_n||<=B and ||b_n*Q^n||<=B for every integer n. Choose m by geometric decay so ||r||^m*B<=1. Then all cplus(n)=r^m*b_n and cminus(n)=r^m*b_-n/Q^n have norm<=1.",
+    "tails": "Both natural tails tend0. Given k, eventually coefficient norm<=||r||^k. Divide by nonzero r^k in K; resulting quotient has norm<=1, hence coefficient is literally r^k times an R-element and belongs(span{r})^k subset I^k.",
+    "partial_polynomial": "P_M=sum(n=0..M)cplus(n)X^n + sum(n=1..M)cminus(n)Y^n. For M,L sufficiently large, P_M-P_L belongs I^k extended to R[X,Y], without requiring X,Y topologically nilpotent. The actual I-adic completion supplies its limit; quotient to annulus preserves it.",
+    "two_families": "For bX,bY choose one common scale m=max(mX,mY), and derive added scaling integrality/decay; do not assume two unrelated line frames.",
+    "generic_only": "Do not invert r in the formal source. Only after constructing actual sections may pass to generic A[1/r]; xy=Q then makes x and y units. Recover theta from actual formal cusp with exact -x/Cq factor; preserve Eulerconstant and monomial."
+  }
+}

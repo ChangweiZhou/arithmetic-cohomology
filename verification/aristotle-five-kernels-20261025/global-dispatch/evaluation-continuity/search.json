@@ -1,0 +1,35 @@
+{
+  "checked_paths": [
+    "Mathlib/Analysis/Normed/Group/Uniform.lean",
+    "Mathlib/Topology/MetricSpace/Pseudo/Defs.lean",
+    "Mathlib/Topology/Algebra/Valued/WithVal.lean",
+    "Mathlib/RingTheory/Valuation/Basic.lean",
+    "Mathlib/RingTheory/Valuation/ValuationSubring.lean",
+    "Mathlib/Topology/Algebra/Nonarchimedean/AdicTopology.lean"
+  ],
+  "existing_results": [
+    {
+      "name": "AddMonoidHomClass.continuous_of_bound",
+      "location": "Analysis/Normed/Group/Uniform.lean (to_additive of MonoidHomClass.continuous_of_bound)",
+      "limitation": "Requires a global linear norm bound, not supplied by original-vs-spectral unit-ball equivalence; asserting it would introduce an unjustified stronger premise."
+    },
+    {
+      "name": "Metric.nhds_basis_closedBall_pow",
+      "location": "Topology/MetricSpace/Pseudo/Defs.lean:832",
+      "reuse": "Directly gives required actual source and target power-ball bases from positive radius<1."
+    },
+    {
+      "name": "Valuation.isEquiv_iff_val_le_one / isEquiv_iff_valuationSubring",
+      "limitation": "Equal valuation integer rings can identify two valuations on same ring; not by itself a packaged continuity theorem for original source\u2192distinct completed target with actual norm instances."
+    },
+    {
+      "name": "Valuation.IsEquiv.uniformContinuous / WithVal congr",
+      "limitation": "Compares two valued uniform-space presentations of the same ring; applying to original source field map still requires exact topology/valuation transports. No norm-isometry or automatic continuous f conclusion follows as a one-line specialization."
+    },
+    {
+      "name": "AdicTopology.uniformContinuous_of_map_le",
+      "limitation": "Applies to adic ring topologies; full source field and target Cp are not the original integer adic rings. Existing integer-map use does not automatically give full-field continuity."
+    }
+  ],
+  "search_result": "No theorem directly matching unit-ball preservation + actual source/target contracting uniformizer norms was found. Existing power-basis and additive-hom continuity machinery should be reused for a short nonduplicate kernel."
+}

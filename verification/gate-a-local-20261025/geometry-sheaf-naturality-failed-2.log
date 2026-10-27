@@ -1,0 +1,60 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectSheafNaturality.lean:102:46: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (CommRingCat.Hom.hom
+      ((Limits.limit.π (structureSheafFunctor ?J) (op ?n)).hom.app (op ((Opens.map (mapTop ?I ?J ?φ ?hφ)).obj ?U))))
+    ((CommRingCat.Hom.hom ((mapSheafHom ?I ?J ?φ ?hφ).hom.app (op ?U))) ?s)
+in the target expression
+  (basicOpenLevelEquiv J (φ g) n)
+      ((CommRingCat.Hom.hom ((thickeningSheaf J n).presheaf.map (eqToHom ⋯)))
+        ((CommRingCat.Hom.hom
+            ((Limits.limit.π (structureSheafFunctor J) (op n)).hom.app
+              (op ((Opens.map (mapTop I J φ hφ)).obj (basicOpen I g)))))
+          ((CommRingCat.Hom.hom ((mapSheafHom I J φ hφ).hom.app (op (basicOpen I g))))
+            ((sectionsBasicOpenEquiv I g).symm x)))) =
+    (conjugatedLevelComap I J φ hφ g n)
+      ((AdicCompletion.evalₐ (Ideal.map (algebraMap R (Localization.Away g)) I) (n + 1)) x)
+
+R S : Type u
+inst✝¹ : CommRing R
+inst✝ : CommRing S
+I : Ideal R
+J : Ideal S
+φ : R →+* S
+hφ : I ≤ Ideal.comap φ J
+g : R
+n : ℕ
+x : awayCompletion I g
+hs :
+  (AdicCompletion.evalₐ (Ideal.map (algebraMap R (Localization.Away g)) I) (n + 1)) x =
+    (basicOpenLevelEquiv I g n)
+      ((CommRingCat.Hom.hom ((Limits.limit.π (structureSheafFunctor I) (op n)).hom.app (op (basicOpen I g))))
+        ((sectionsBasicOpenEquiv I g).symm x))
+⊢ (basicOpenLevelEquiv J (φ g) n)
+      ((CommRingCat.Hom.hom ((thickeningSheaf J n).presheaf.map (eqToHom ⋯)))
+        ((CommRingCat.Hom.hom
+            ((Limits.limit.π (structureSheafFunctor J) (op n)).hom.app
+              (op ((Opens.map (mapTop I J φ hφ)).obj (basicOpen I g)))))
+          ((CommRingCat.Hom.hom ((mapSheafHom I J φ hφ).hom.app (op (basicOpen I g))))
+            ((sectionsBasicOpenEquiv I g).symm x)))) =
+    (conjugatedLevelComap I J φ hφ g n)
+      ((AdicCompletion.evalₐ (Ideal.map (algebraMap R (Localization.Away g)) I) (n + 1)) x)
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (thickeningSheaf J n).presheaf
+  has type
+    TopCat.Presheaf CommRingCat (TopCat.of (FormalSpectrum J))
+  but is expected to have type
+    (Opens ↑(TopCat.of (FormalSpectrum J)))ᵒᵖ ⥤ CommRingCat
+  in the application
+    (thickeningSheaf J n).presheaf.obj
+'Iut.SourceFaithful.GateAThetaObjectSheafNaturality.levelOpenComap_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAThetaObjectSheafNaturality.conjugatedLevelComap_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAThetaObjectSheafNaturality.completedOpenComap_level' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

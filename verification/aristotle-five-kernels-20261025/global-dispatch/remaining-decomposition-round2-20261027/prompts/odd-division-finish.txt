@@ -1,0 +1,21 @@
+FOCUSED CONTINUATION OF PART 4 ONLY: FINISH ODD DIVISION MULTIPLICATION.
+
+Do not repeat the four-part batch, graph/Pic/lift work, derivative proof, or Tate uniformization construction. Reuse the allowed Round2Division, GateATask1, ThetaTripleProduct, ThetaDuplication and DivisionThetaMultiplication outputs. No attachments or private source are supplied. Save NEW RequestProject/Round2OddDivisionFinish.lean and Round2_OddDivisionFinish_Report.md; preserve all passing files and toolchain. Report exact assumptions, actual versions/build/axioms/hashes; distinguish written proof from formal kernels. No sorry/admit/new axioms or target multiplication premise.
+
+K is complete, nontrivially normed, ultrametric, characteristic0; q!=0, |q|<1. Use EXACT theta_q(z)=sum q^(m(m+1)/2)*z^m, C_q=product(1-q^k), H_q(u)=u*theta_q(-u^2), and the literal X_q,Y_q series of Round2Division. The standard Tate model is W:y^2+xy=x^3+a4(q)x+a6(q). Standard algebraic psi_1=1, psi_2=2Y+X; never define psi by a theta quotient.
+
+IMPORTANT NEW AVAILABLE FACTS: the LOCAL pinned Tate library ALREADY proves the Weierstrass equation for these literal X,Y, the group law P(st)=P(s)+P(t), P(1)=0, kernel(P)=q^Z, and the usual coordinate description of P(t) for t outside q^Z. It also supplies continuity of the coordinate parametrization away from q^Z. Treat these as available mathematical lemmas; DO NOT spend this run reproving them or refuse because a remote Tate library is absent. A generic Lean theorem parameterized by exactly these equation/point-map facts is useful if necessary: expose each such input for local binding, and do not turn it into a desired-division-identity hypothesis. The earlier missing equation/group-law input is already discharged locally.
+
+Your derivative, multiplied psi2/D/H and three-term H kernels have now passed local Lean4.32. The supplied DifferenceLemma has also been BOUND to the actual local Tate coordinates using the separately verified addition formula. You may reuse these facts. In particular, including psi2=0,
+ C_q^9*H_q(u^2)=-psi_2(P(u^2))*H_q(u)^4.
+No psi2 nonzero condition is allowed in the FINAL theorem.
+
+Finish the missing initial-term identification and recurrence proof. For generic u set P_u=P(u^2) and W_n(u)=C_q^(3(n^2-1))*H_q(u^n)/H_q(u)^(n^2).
+1. Use P(u^4)=2P_u and the STANDARD Weierstrass doubling coordinates to derive psi_3(P_u)=psi_2(P_u)^2*(X_q(u^2)-X_q(u^4)). Combine with the proved W3_formula, not a new assumed W3 identity.
+2. Algebraically W_4(u)=W_2(u^2)*W_2(u)^4. Derive the corresponding standard psi4 doubling identity by clearing denominators in the Weierstrass formulas. Keep W_2=-psi2, W_3=psi3, W_4=-psi4. Equivalently compare with psi_n(-P_u); do not silently reset the even sign.
+3. Derive the normalized odd/even division-polynomial recurrences for W from the three-term H relation, and prove uniqueness from initial terms1,2,3,4 on the generic domain. Use the literal standard algebraic psi_n of W; an arbitrary sequence given the target values is insufficient.
+4. Remove generic restrictions by a PROVED density/continuity extension of the MULTIPLIED identity. The bad set u^(2k) in q^Z (k>0) is countable: each equation u^(2k)=q^m has finitely many roots, then take a countable union. A complete nontrivially normed field has uncountable nonempty open sets (prove/use Baire or a convergent Cantor construction). The off-identity domain is open. Both sides of the multiplied identity are continuous there. Alternatively supply an actual finite-avoidance witness proof. Do not merely assume density, non-torsion, or psi2!=0 at the final specialization.
+
+FINAL: for EVERY odd n>=1 and u^2 outside q^Z prove
+ C_q^(3(n^2-1))*H_q(u^n)=psi_n(X_q(u^2),Y_q(u^2))*H_q(u)^(n^2).
+Include norm1, nP=0 and u^2=-1 (the original nonzero2torsion common-zero point). No short-model substitution a1=a3=0. Keep the original consumer r^(2ell)=z^(2ell)=q, tau^2=-1, v_j=tau^ell*z^j, x_j=v_j/r^j and actual P_j=P(v_j^2): no r=z, no P(x_j)=P_j, no deleted residual q^j or half-period sign. No original E or hJoint closure is implied by this analytic identity.

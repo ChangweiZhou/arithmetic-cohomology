@@ -1,0 +1,8 @@
+import Iut.SourceFaithful.Algebra.UnitBallContinuityKernel
+
+#print axioms GateAKernels.UnitBallContinuity.map_ne_zero_of_norm_pos
+#print axioms GateAKernels.UnitBallContinuity.norm_map_pos
+#print axioms GateAKernels.UnitBallContinuity.norm_map_le_pow
+#print axioms GateAKernels.UnitBallContinuity.continuousAt_zero_of_unitBall_bound
+#print axioms GateAKernels.UnitBallContinuity.continuous_of_unitBall_bound
+#print axioms GateAKernels.UnitBallContinuity.uniformContinuous_of_unitBall_bound

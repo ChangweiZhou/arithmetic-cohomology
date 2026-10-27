@@ -1,0 +1,39 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/TwistComparisonTriangle.lean:22:6: error: Type mismatch: After simplification, term
+  congrArg (fun k ↦ k ≫ P.map (e.counit.app (e.functor.obj M))) hn
+ has type
+  (T.map (P.map (e.unit.app M)) ≫ α.inv.app ((e.functor ⋙ e.inverse).obj M)) ≫ P.map (e.counit.app (e.functor.obj M)) =
+    (α.inv.app M ≫ P.map (e.functor.map (e.unit.app M))) ≫ P.map (e.counit.app (e.functor.obj M))
+but is expected to have type
+  T.map (P.map (e.unit.app M)) ≫ α.inv.app (e.inverse.obj (e.functor.obj M)) ≫ P.map (e.counit.app (e.functor.obj M)) =
+    α.inv.app M ≫ P.map (e.functor.map (e.unit.app M)) ≫ P.map (e.counit.app (e.functor.obj M))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/TwistComparisonTriangle.lean:25:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  P.map ?f ≫ P.map ?g
+in the target expression
+  α.inv.app M ≫ P.map (e.functor.map (e.unit.app M)) ≫ P.map (e.counit.app (e.functor.obj M)) = α.inv.app M
+
+C : Type u₁
+inst✝¹ : Category.{v₁, u₁} C
+D : Type u₂
+inst✝ : Category.{v₂, u₂} D
+P : C ⥤ D
+T : D ⥤ D
+e : C ≌ C
+α : e.functor ⋙ P ≅ P ⋙ T
+M : C
+hn :
+  T.map (P.map (e.unit.app M)) ≫ α.inv.app ((e.functor ⋙ e.inverse).obj M) =
+    α.inv.app M ≫ P.map (e.functor.map (e.unit.app M))
+ht : e.functor.map (e.unit.app M) ≫ e.counit.app (e.functor.obj M) = 𝟙 (e.functor.obj M)
+⊢ α.inv.app M ≫ P.map (e.functor.map (e.unit.app M)) ≫ P.map (e.counit.app (e.functor.obj M)) = α.inv.app M
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    e.unit.app M
+  has type
+    @Quiver.Hom C inst✝¹.toQuiver ((𝟭 C).obj M) ((e.functor ⋙ e.inverse).obj M)
+  but is expected to have type
+    @Quiver.Hom C inst✝¹.toQuiver M ((e.functor ⋙ e.inverse).obj M)
+  in the application
+    e.functor.map (e.unit.app M)
+'Iut.SourceFaithful.TwistComparisonTriangle.cancel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

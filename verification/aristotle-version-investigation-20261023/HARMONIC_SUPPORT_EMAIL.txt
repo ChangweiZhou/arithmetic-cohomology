@@ -1,0 +1,34 @@
+To: aristotle@harmonic.fun
+Subject: Aristotle workspace/export mismatch after sandbox migration; pinned Lean 4.32 unavailable
+
+Hello Harmonic team,
+
+Please investigate a workspace-loading and toolchain problem affecting my Mochizuki IUT project. This is an operational support request, not a request to prove a theorem.
+
+Current project: 12dbbc08-5329-45e2-b185-6fa4c05f23fc
+Affected task: 28144fd4-b6de-48ba-a43d-48985247f853 (2026-10-23, 22:07–22:12 UTC)
+
+This task reports that its entire project contains only ARISTOTLE_SUMMARY.md, an imports-only RequestProject/Main.lean, lakefile.toml, lake-manifest.json and lean-toolchain, pinned to Lean/Mathlib 4.28. It says the migration files, Gate A modules and EtTh reference text are absent.
+
+However, downloading the same project's result through the official CLI after this task returned 2,815 files, a root lean-toolchain pin of leanprover/lean4:v4.32.0, 244 hull-quotient Lean modules and no RequestProject paths. The export includes MIGRATION_README.txt, RESTORE_DEPENDENCIES.py, GATE_A_CONTINUATION.txt and the required project sources. We verified that GateADoubleCover.lean, GateAEtaObjects.lean, GateAJointAssembly.lean and the uploaded EtTh.txt match our local files byte for byte. EtTh.txt is present at both the archive root and references/EtTh.txt. The new next-instructions.txt attachment also matches exactly. Thus successful file delivery/export storage appears inconsistent with the task's account of its active workspace.
+
+Export SHA256: 2a3ad4dbd63335f6191ee39c395082e1f9049705eb5319ea98f9f90551079847
+
+The preceding sequence may help locate the regression:
+- Original project 0bbbb861-29d6-44c4-9e44-475a30eb8618 refused continuation with HTTP409: "This project predates the sandbox security update and can no longer run. Please start a new project."
+- Migrated project 40f36b25-0ac7-438a-898e-bf94a64a7cf8, task 05291918-8008-4e3f-99bd-6ce79ee1a919, reported successful targeted compilation on Oct23. Its project also subsequently refused continuation with HTTP409 requiring another new project.
+- In the current project, task 9512ace8-9d6b-4344-8a46-52f414eacc45 (19:53–19:58 UTC Oct23) reported restoring all 3,173 dependency sources but having no usable Lean 4.32 compiler or matching Mathlib, and no outbound access to obtain them; it reported only 4.28 availability.
+- Task 73165320-823f-46f8-8e8b-3176cdb66546 later produced an unverified proposal. The subsequent task 28144fd4 reports seeing the unrelated starter tree instead of those sources.
+
+Our repository and inspected source exports consistently pin Lean/Mathlib 4.32. We did not upgrade the project between these runs. The handoff is source-only and relies on the service for the compiler and matching Mathlib/standard packages; it does not contain compiler binaries or Mathlib build caches. Our local Lean 4.32 environment works. The public summaries do not let us independently establish the exact compiler used in earlier remote runs, so we are not claiming a confirmed backend cause.
+
+Please:
+1. Reconcile the active execution workspace for task 28144fd4 with the project's exported files. Confirm whether the task ran against the correct uploaded project or a fallback starter project.
+2. Restore access to the actual uploaded project and confirm the expected source hashes can be read inside the execution workspace.
+3. Provide or restore Lean 4.32.0 with matching Mathlib and standard dependencies, or explain the supported way to run this pinned project. Please do not silently downgrade or rewrite our project/toolchain.
+4. Explain whether the sandbox security migrations changed workspace persistence, file mounting or available toolchains, and how to resume reliably without repeatedly migrating projects.
+
+We have retained the exported archive and source-hash comparison locally and can supply selected evidence if needed. No API keys or private runtime internals are included in this report.
+
+Thank you,
+Changwei Zhou

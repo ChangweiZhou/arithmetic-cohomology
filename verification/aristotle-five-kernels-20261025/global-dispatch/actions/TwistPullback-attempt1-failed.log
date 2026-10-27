@@ -1,0 +1,109 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineTwistPullback.lean:24:6: error: Type mismatch
+  (pbSec f x |_ preimOpen ?m.48 W) ?m.61
+has type
+  ToType (((TopCat.Presheaf.pushforward CommRingCat f.base).obj Y.presheaf).obj (op (preimOpen ?m.48 W)))
+but is expected to have type
+  ↑(((TopCat.Presheaf.pushforward CommRingCat f.base).obj Y.presheaf).obj (op W))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineTwistPullback.lean:25:8: error: Application type mismatch: The argument
+  Functor.monotone (Opens.map f.base) h
+has type
+  (Opens.map f.base).obj W ≤ (Opens.map f.base).obj V
+but is expected to have type
+  autoParam (preimOpen ?m.48 W ≤ V) TopCat.Presheaf.restrictOpen._auto_1
+in the application
+  (pbSec f x |_ preimOpen ?m.48 W) ⋯
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineTwistPullback.lean:35:4: error: Type mismatch: After simplification, term
+  hc
+ has type
+  (CommRingCat.Hom.hom (f.c.app (op (U i ⊓ U j ⊓ U k)))) ((c.g i j |_ (U i ⊓ U j ⊓ U k)) ⋯) *
+      (CommRingCat.Hom.hom (f.c.app (op (U i ⊓ U j ⊓ U k)))) ((c.g j k |_ (U i ⊓ U j ⊓ U k)) ⋯) =
+    pbSec f ((c.g i k |_ (U i ⊓ U j ⊓ U k)) ⋯)
+but is expected to have type
+  (pbSec f (c.g i j) |_ (preimOpen f (U i) ⊓ preimOpen f (U j) ⊓ preimOpen f (U k))) ⋯ *
+      (pbSec f (c.g j k) |_ (preimOpen f (U i) ⊓ preimOpen f (U j) ⊓ preimOpen f (U k))) ⋯ =
+    (pbSec f (c.g i k) |_ (preimOpen f (U i) ⊓ preimOpen f (U j) ⊓ preimOpen f (U k))) ⋯
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineTwistPullback.lean:39:27: error: Type mismatch
+  pbSec_res ?m.30 ?m.33 ?m.37
+has type
+  LocallyRingedSpace.pbSec ?m.30 ((?m.37 |_ ?m.32) ?m.33) =
+    (LocallyRingedSpace.pbSec ?m.30 ?m.37 |_ LocallyRingedSpace.preimOpen ?m.30 ?m.32) ⋯
+but is expected to have type
+  (cocycleComap f c⁻¹).g i j = (cocycleComap f c)⁻¹.g i j
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineTwistPullback.lean:57:74: error: Application type mismatch: The argument
+  c.g i j
+has type
+  ↑(X.presheaf.obj (op (U i ⊓ U j)))
+but is expected to have type
+  ↑Γ(?m.154, ?m.156)
+in the application
+  pbSec_res ?m.155 ?m.170 (c.g i j)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineTwistPullback.lean:61:14: error: No contradiction found.
+
+Additional diagnostic information may be available using the `set_option trace.order true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineTwistPullback.lean:61:54: error: Application type mismatch: The argument
+  f
+has type
+  Y ⟶ X
+but is expected to have type
+  X ⟶ X
+in the application
+  preimOpen f
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineTwistPullback.lean:83:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  LocallyRingedSpace.pbSec ?f ((?x |_ ?W) ?h)
+in the target expression
+  pbSec f ((c.g i j |_ (V ⊓ (U i ⊓ U j))) ⋯) •
+      modRes (modTwistComp s j) (preimOpen f V ⊓ (preimOpen f (U i) ⊓ preimOpen f (U j))) ⋯ =
+    ((cocycleComap f c).g i j |_ (preimOpen f V ⊓ (preimOpen f (U i) ⊓ preimOpen f (U j)))) ⋯ •
+      modRes (modTwistComp s j) (preimOpen f V ⊓ (preimOpen f (U i) ⊓ preimOpen f (U j))) ⋯
+
+X Y : LocallyRingedSpace
+f : Y ⟶ X
+ι : Type
+U : ι → Opens ↑↑X.toPresheafedSpace
+c : ModCocycle U
+N : SheafOfModules Y.ringSheaf
+V : Opens ↑↑X.toPresheafedSpace
+s : ↑((modTwist ((SheafOfModules.pushforward (Hom.toRingSheafHom f)).obj N) c).val.obj (op V))
+i j : ι
+⊢ pbSec f ((c.g i j |_ (V ⊓ (U i ⊓ U j))) ⋯) •
+      modRes (modTwistComp s j) (preimOpen f V ⊓ (preimOpen f (U i) ⊓ preimOpen f (U j))) ⋯ =
+    ((cocycleComap f c).g i j |_ (preimOpen f V ⊓ (preimOpen f (U i) ⊓ preimOpen f (U j)))) ⋯ •
+      modRes (modTwistComp s j) (preimOpen f V ⊓ (preimOpen f (U i) ⊓ preimOpen f (U j))) ⋯
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Y.presheaf
+  has type
+    TopCat.Presheaf CommRingCat ↑Y.toPresheafedSpace
+  but is expected to have type
+    (Opens ↑↑Y.toPresheafedSpace)ᵒᵖ ⥤ CommRingCat
+  in the application
+    Y.presheaf.obj
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineTwistPullback.lean:91:9: error: No contradiction found.
+
+Additional diagnostic information may be available using the `set_option trace.order true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceLineTwistPullback.lean:91:49: error: Application type mismatch: The argument
+  f
+has type
+  Y ⟶ X
+but is expected to have type
+  X ⟶ X
+in the application
+  preimOpen f
+'Iut.SourceFaithful.GateASourceLineTwistPullback.cocycleComap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineTwistPullback.pushforwardModTwistIso' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineTwistPullback.pullbackModulesTwistIso' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceLineTwistPullback.actualPullbackQuadratic' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

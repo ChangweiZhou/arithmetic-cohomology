@@ -1,0 +1,80 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalRadicalCoefficientMap.lean:23:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra ℚ_[↑prime] (completionAt D.Kt w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalRadicalCoefficientMap.lean:28:4: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  nativeAlgebra D w prime
+inferred
+  GateANativeThetaSourceClosureMap.nativeAlgebra D w prime
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalRadicalCoefficientMap.lean:45:2: error: Type mismatch
+  Iff.rfl
+has type
+  ?m.17 ↔ ?m.17
+but is expected to have type
+  a ∈ fullDoubleSourceField D w prime htwo N ↔
+    (originalClosureEmbedding D w prime) a ∈ originalDoubleRadicalField D htwo prime w N
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalRadicalCoefficientMap.lean:54:2: error: 'change' tactic failed, pattern
+  Membership.mem.{0, 0} (originalDoubleRadicalField D htwo prime w N) ((originalClosureEmbedding D w prime) x)
+is not definitionally equal to target
+  Membership.mem.{u, u} (fullDoubleSourceField D w prime htwo N) x
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalRadicalCoefficientMap.lean:110:10: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  nativeAlgebra D w prime
+inferred
+  GateANativeThetaSourceClosureMap.nativeAlgebra D w prime
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalRadicalCoefficientMap.lean:123:4: error: 'change' tactic failed, pattern
+  Membership.mem.{0, 0} (originalDoubleRadicalField D htwo prime w ↑N) (transportedRoot D w prime htwo hb (2 * ↑N))
+is not definitionally equal to target
+  Membership.mem.{u, u} (↑(fullDoubleSourceField D w prime htwo ↑N))
+    (rts (parameter D w htwo hb) (2 * D.ℓ) (Ωw D w) (2 * ↑N))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalRadicalCoefficientMap.lean:130:4: error: 'change' tactic failed, pattern
+  Membership.mem.{0, 0} (originalDoubleRadicalField D htwo prime w ↑N) ((originalClosureEmbedding D w prime) x)
+is not definitionally equal to target
+  Membership.mem.{u, u} (↑(fullDoubleSourceField D w prime htwo ↑N)) x
+'Iut.SourceFaithful.GateANativeThetaOriginalRadicalCoefficientMap.fullDoubleSourceField' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalRadicalCoefficientMap.fullDoubleSourceField_mem' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalRadicalCoefficientMap.fullDoubleSourceField_native_surjective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalRadicalCoefficientMap.fullCoefficientHom' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalRadicalCoefficientMap.fullCoefficientHom_mem' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalRadicalCoefficientMap.fullCoefficientMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalRadicalCoefficientMap.fullCoefficientMap_val' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalRadicalCoefficientMap.fullCoefficientMap_base' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalRadicalCoefficientMap.transportedRoot_native_power' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalRadicalCoefficientMap.finiteField_le_full' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalRadicalCoefficientMap.finiteIntegerMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalRadicalCoefficientMap.finiteIntegerMap_coefficient' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

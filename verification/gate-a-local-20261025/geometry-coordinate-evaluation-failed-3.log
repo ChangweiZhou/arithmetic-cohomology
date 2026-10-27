@@ -1,0 +1,52 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaCoordinateEvaluation.lean:32:55: error: unsolved goals
+K : Type u_1
+inst✝² : NormedField K
+inst✝¹ : CompleteSpace K
+inst✝ : IsUltrametricDist K
+T : TateParameter K
+h12 : 12 ≠ 0
+p q : K[X]
+u : OffOrbit T
+⊢ (QuotientAddGroup.lift (Submodule.toAddSubgroup (Ideal.span {T.tateCurve.toAffine.polynomial}))
+          ↑(eval₂RingHom (evalRingHom (T.X ↑u)) (T.Y ↑u)) ⋯)
+        ((AdjoinRoot.of (Curve T).polynomial) p) +
+      (QuotientAddGroup.lift (Submodule.toAddSubgroup (Ideal.span {T.tateCurve.toAffine.polynomial}))
+            ↑(eval₂RingHom (evalRingHom (T.X ↑u)) (T.Y ↑u)) ⋯)
+          ((AdjoinRoot.of (Curve T).polynomial) q) *
+        (QuotientAddGroup.lift (Submodule.toAddSubgroup (Ideal.span {T.tateCurve.toAffine.polynomial}))
+            ↑(eval₂RingHom (evalRingHom (T.X ↑u)) (T.Y ↑u)) ⋯)
+          (AdjoinRoot.root (Curve T).polynomial) =
+    eval (T.X ↑u) p + eval (T.X ↑u) q * T.Y ↑u
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaCoordinateEvaluation.lean:37:27: warning: This simp argument is unused:
+  AdjoinRoot.evalEval_mk
+
+Hint: Omit it from the simp argument list.
+  simp [CoordinateRing.mk, A̵d̵j̵o̵i̵n̵R̵o̵o̵t̵.̵e̵v̵a̵l̵E̵v̵a̵l̵_̵m̵k̵,̵ ̵Polynomial.evalEval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaCoordinateEvaluation.lean:37:51: warning: This simp argument is unused:
+  Polynomial.evalEval
+
+Hint: Omit it from the simp argument list.
+  simp [CoordinateRing.mk, AdjoinRoot.evalEval_mk,̵ ̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵e̵v̵a̵l̵E̵v̵a̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaCoordinateEvaluation.lean:58:35: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  simp only [Curve, eval_sub, eval_pow, eval_mul, eval_add, eval_X, eval_C,
+        TateParameter.tateCurve_a₁, TateParameter.tateCurve_a₂,
+  ̵  ̵ ̵ ̵ ̵ ̵TateParameter.tateCurve_a₃,
+  ̲  ̲ ̲ ̲ ̲ ̲TateParameter.tateCurve_a₄, TateParameter.tateCurve_a₆,
+  ̵  ̵ ̵ ̵ ̵ ̵one_mul, zero_mul, add_zero,̵ ̵z̵e̵r̵o̵_̵a̵d̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.GateAFiniteThetaCoordinateEvaluation.evaluation_injective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaCoordinateEvaluation.coordinate_monomials_independent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

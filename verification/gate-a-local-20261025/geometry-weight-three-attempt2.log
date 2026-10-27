@@ -1,0 +1,27 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaWeightThree.lean:47:37: error: unsolved goals
+K : Type u_1
+inst✝² : NormedField K
+inst✝¹ : CompleteSpace K
+inst✝ : IsUltrametricDist K
+T : TateParameter K
+h12 : 12 ≠ 0
+a b : K
+hline : ∀ (u : Kˣ), (∀ (n : ℤ), ↑T.q ^ n * ↑u ≠ 1) → T.Y u = a * T.X u + b
+P : K[X] := -X ^ 3 + C (a ^ 2 + a) * X ^ 2 + C (2 * a * b + b - T.a₄) * X + C (b ^ 2 - T.a₆)
+hroot : ∀ (n : ℕ), P.IsRoot (T.X (T.sphereWitness n))
+hpzero : P = 0
+hc : P.coeff 3 = coeff 0 3
+⊢ ((((-if True then 1 else 0) + if False then a ^ 2 + a else 0) + if False then 2 * a * b + b - T.a₄ else 0) +
+      if False then b ^ 2 - T.a₆ else 0) =
+    -1
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaWeightThree.lean:114:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Iut.SourceFaithful.GateAFiniteThetaWeightThree.coordinateBasis' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaWeightThree.normalized_weightThree_is_affine' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

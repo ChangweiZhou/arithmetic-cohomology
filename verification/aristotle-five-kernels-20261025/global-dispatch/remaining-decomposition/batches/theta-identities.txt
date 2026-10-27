@@ -1,0 +1,46 @@
+BATCHED INDEPENDENT MATHEMATICAL DELIVERABLES. This combines already reviewed instruction-only tasks to reduce sequential handoff latency. Preserve each part's OWN hypotheses, coordinate orientation, normalizations and scope boundaries. Neither part may assume the other's desired conclusion. If your runtime supports independent work concurrently, use it; do not claim concurrency otherwise. Produce a separate result/remaining-obligations section and separately named kernel/report for EACH part, so a usable result is preserved even if the other is incomplete. No repository access, files or attachments are supplied.
+
+===== PART 1: theta-duplication =====
+
+INDEPENDENT EXACT THETA DUPLICATION / COARSE IDENTITY-DIVISOR FACTORIZATION.
+
+Let K be a complete nonarchimedean field of characteristic0. Let Q in K be nonzero with |Q|<1 and q=Q^2. Use the EXACT bilateral normalization
+ theta_t(z)=sum(n in Z) t^(n(n+1)/2)*z^n,
+and Euler C_t=product(m>=1)(1-t^m). For units u define H_q(u)=u*theta_q(-u^2), D_Q(u)=u*theta_Q(-u).
+
+Prove the multiplied identity, valid ALSO at its zeros:
+ C_q * theta_Q(u) * theta_Q(-u) = C_Q^2 * theta_q(-u^2).
+Equivalently derive the exact relation between H_q(u) and D_Q(u)D_Q(-u), retaining EVERY Euler factor, monomial u and sign. Do not normalize Euler factors away or divide through a possible theta zero. Use the actual convergent products (pairing +/- factors), justify rearrangements and prove the required Euler constants nonzero.
+
+Derive the exact pullback zero-divisor under u->u^2: zeros occur at u in Q^Z OR u in -Q^Z (and track multiplicities if you establish them). This is the coarse identity divisor plus its actual nonzero two-torsion translate; it is NOT just the coarse identity divisor.
+
+Application boundary: the retained source parameters are r^(2ell)=q and Q=r^ell, not arbitrarily chosen square roots. This result is an analytic/scalar divisor comparison only. It must not assert an original source line/section equals the coarse identity-divisor frame, nor identify a deck action, original cover, canonical E or marked fibre. It is independent of the active formal Laurent normal-form/injectivity/Weierstrass-ring-relation task; do not duplicate that task or local integral-section completion/evaluation work.
+
+If coding, use only existing public theta definitions/theorems, no replacement axioms or opaque desired-value premise. Report mathematical proof separately from machine-checked version, exact axioms and any unformalized steps. No sorry/admit/new axioms.
+
+
+===== PART 2: division-theta-multiplication =====
+
+INDEPENDENT ODD DIVISION-POLYNOMIAL / EXACT TATE THETA MULTIPLICATION.
+
+Let K be a complete nonarchimedean field of characteristic0, q nonzero with |q|<1, and n>=1 odd. Use the EXACT normalization
+ theta_q(z)=sum(m in Z) q^(m(m+1)/2)*z^m,
+ H_q(u)=u*theta_q(-u^2), C_q=product(k>=1)(1-q^k).
+Let E_q be the PINNED Tate Weierstrass curve y^2+xy=x^3+a4(q)x+a6(q), with its actual Tate coordinates X_q(t),Y_q(t). For u a unit with u^2 not in q^Z, let P(u)=(X_q(u^2),Y_q(u^2)). Let psi_n be the STANDARD ALGEBRAIC Weierstrass division polynomial (not a theta quotient chosen to force the identity), normalized by psi_1=1, psi_2=2Y+X and the usual algebraic recurrences; equivalently its usual divisor and leading Laurent coefficient (-1)^(n-1)*n at t=-X/Y. Prove compatibility with the literal standard polynomial normalization if that API exists.
+
+Prove or correct with a fully justified exact normalization the proposed identity:
+ C_q^(3*(n^2-1)) * H_q(u^n)
+   = psi_n(P(u)) * H_q(u)^(n^2).
+The formula must cover nP(u)=0 by a multiplied equality (psi_n and left theta both vanish); do not divide through them. The only excluded u are those for which P(u) is the identity and affine coordinates are undefined. It must include norm1 u. One route is the normalized multiplicative sigma function D_q(t)=t*theta_q(-t), whose derivative at1 is C_q^3, its divisor and precise automorphy; prove normalization, not just equality up to unspecified constant. No analytic normal-form/Weierstrass ring map or finite-model equivalence is required here.
+
+ORIGINAL CHART CONSUMER (do not erase factors). Let ell be odd, r^(2ell)=q, z^(2ell)=q, tau^2=-1; r and z remain distinct allowed root choices. Define p=r^ell, v_j=tau^ell*z^j, x_j=v_j/r^j, and the actual marked point P_j=P(v_j). The following exact automorphy identity is available and may be reused rather than reproved:
+ H_q(x_j^ell)=(-1)^j*p^(-j^2)*(v_j^ell)^(2j)*H_q(v_j^ell).
+Specialize the multiplication theorem at n=ell,u=v_j and combine it with this identity to express the ORIGINAL chart value H_q(x_j^ell) by the STANDARD psi_ell(P_j), H_q(v_j)^(ell^2), and ALL displayed Euler/sign/p/monomial factors. Do not replace P(x_j) by P_j; their scalar representatives differ by genuine torsion translation. Relative values must use SAME zero label j0=0 and same r,z,tau.
+
+A separate already-derived original tau-frame correction may later multiply relative values:
+ (-1)^j*(tauAt_0/tauAt_j)^ell = q^j*z^(-ell*j^2).
+Do not silently delete its residual q^j, set r=z, or identify the two half periods by +1. If applying this correction, keep its exact factor and any remaining divisor factors visible. Do not assume the desired native theta/Kummer comparison.
+
+This is independent of the active formal Laurent injectivity/ring-Weierstrass-relation task and of local integral-section bounds/completion/evaluation. Do not duplicate those. It does NOT prove an original canonical source action, cover/model/frame identification, all-N class E or hJoint; those require their actual maps. Report mathematical proof, actual machine-checked scope/version/axioms and remaining APIs separately. No sorry/admit/new axioms or target identity as premise.
+
+

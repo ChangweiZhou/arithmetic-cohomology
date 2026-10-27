@@ -1,0 +1,32 @@
+{
+  "verdict": "no_detected_mathematical_cocycle_obstruction_not_a_verified_global_iso",
+  "conventions_checked": [
+    "s_i=c_ij*s_j implies e_j=c_ij*e_i",
+    "root dual convention t_i=T*t_j agrees",
+    "f_mn pulls Q_n to C_m; chart pullback functor order correct",
+    "V_mi refines f^-1U_ni, equality/cartesianness not needed",
+    "original Laurent T orientation/k=m/n retained",
+    "theta halfperiod sign not used or canceled in this line-only calculation"
+  ],
+  "definite_draft_bug_repaired": "SheafGluing.inf_cover corrected to \u2190inf_iSup_eq, then hV; source-only unverified",
+  "missing_actual_proofs": [
+    "raw f.c/invApp actual transition naturality",
+    "all original forward/reverse/self/far restrictions and actual local tensor-map overlap equality",
+    "global morphism+inverse and both composition identities",
+    "fixed-frame uniqueness/identity/alllevel coherence instantiated on actual source objects"
+  ],
+  "not_needed_for_constructed_Q_gluing": [
+    "source Pic classification",
+    "global units theorem",
+    "constant ratio of two source lifts"
+  ],
+  "separate_source_binding": "EtTh fixes allowed Ln powermark, not absolute canonical numeric scalar; prove allowed-choice equivalence/session normalization without changing roots/sign/delta. Original Pic/Ln/s1/cusp/Rn/lifts binding remains unproved.",
+  "source_hashes": {
+    "verification/source-faithful-restart/workers/hull-quotient/GateASourceLineOverlapRestriction.lean": "3d54f9aa8c001ccf76772cbf2eb8d6f66a7dc6eba8893530c4170c354b578104",
+    "verification/source-faithful-restart/workers/hull-quotient/GateASourceLineInvAppNaturality.lean": "3b3c4a96a2e5616bb8d4da7126d9d03f59135ed4cd7264c66b9f452073a19f53",
+    "verification/source-faithful-restart/workers/hull-quotient/GateASourceLineActualForwardCompatibility.lean": "4e2051888b1c04857fb4a55324a0313f1e0b483177ac6a5187a39409c4d4d3cb",
+    "verification/source-faithful-restart/workers/hull-quotient/GateASourceLineLocalTensorComparison.lean": "a3ee7a0813c3f426a9596db0edae43783c2ed0274223a7d686afab0a6ed93e71",
+    "verification/source-faithful-restart/workers/hull-quotient/GateASourceLineSheafGluing.lean": "df62206b7bff8bd6b3ecee744def9b2b0ea64cd46503acfa1500ee37675ca09f"
+  },
+  "checked_at": "2026-10-26T19:32:55.648894+00:00"
+}

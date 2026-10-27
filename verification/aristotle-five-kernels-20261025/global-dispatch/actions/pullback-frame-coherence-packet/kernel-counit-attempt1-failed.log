@@ -1,0 +1,152 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistFrameKernel.lean:20:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistFrameKernel.lean:56:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistFrameKernel.lean:84:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistFrameKernel.lean:85:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistFrameKernel.lean:105:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistFrameKernel.lean:175:88: error: unsolved goals
+X Y : LocallyRingedSpace
+f : Y ⟶ X
+ι : Type
+U : ι → Opens ↑↑X.toPresheafedSpace
+c : ModCocycle U
+hU : ⨆ i, U i = ⊤
+N : SheafOfModules Y.ringSheaf
+V : Opens ↑↑X.toPresheafedSpace
+s :
+  ↑((((modTwistEquivalence c hU).inverse ⋙ (modTwistEquivalence c hU).functor).obj
+            ((SheafOfModules.pushforward (Hom.toRingSheafHom f)).obj N)).val.obj
+      (op V))
+i : ι
+⊢ modRes
+      ((ModuleCat.Hom.hom
+          (((CategoryTheory.Equivalence.mk (modTwistFunctor c) (modTwistFunctor c⁻¹)
+                          ((NatIso.ofComponents (fun N ↦ (modIsoOfBijective (toModTwistOne N) ⋯).symm) ⋯).symm ≪≫
+                            NatIso.ofComponents (fun N ↦ modIsoMk (modTwistCongrHom N ⋯) (modTwistCongrHom N ⋯) ⋯ ⋯)
+                                ⋯ ≪≫
+                              (NatIso.ofComponents (fun N ↦ modIsoOfBijective (modTwistTwistHom c c⁻¹) ⋯) ⋯).symm)
+                          (NatIso.ofComponents (fun N ↦ modIsoOfBijective (modTwistTwistHom c⁻¹ c) ⋯) ⋯ ≪≫
+                            NatIso.ofComponents (fun N ↦ modIsoMk (modTwistCongrHom N ⋯) (modTwistCongrHom N ⋯) ⋯ ⋯)
+                                ⋯ ≪≫
+                              NatIso.ofComponents (fun N ↦ (modIsoOfBijective (toModTwistOne N) ⋯).symm)
+                                ⋯)).counitIso.hom.app
+                  ((SheafOfModules.pushforward (Hom.toRingSheafHom f)).obj N)).val.app
+            (op V)))
+        s)
+      (V ⊓ U i) ⋯ =
+    modRes
+      ((ModuleCat.Hom.hom
+          (((PresheafOfModules.pushforward (Hom.toRingSheafHom f).hom).map
+                ((CategoryTheory.Equivalence.mk (modTwistFunctor (cocycleComap f c))
+                            (modTwistFunctor (cocycleComap f c)⁻¹)
+                            ((NatIso.ofComponents (fun N ↦ (modIsoOfBijective (toModTwistOne N) ⋯).symm) ⋯).symm ≪≫
+                              NatIso.ofComponents (fun N ↦ modIsoMk (modTwistCongrHom N ⋯) (modTwistCongrHom N ⋯) ⋯ ⋯)
+                                  ⋯ ≪≫
+                                (NatIso.ofComponents
+                                    (fun N ↦
+                                      modIsoOfBijective (modTwistTwistHom (cocycleComap f c) (cocycleComap f c)⁻¹) ⋯)
+                                    ⋯).symm)
+                            (NatIso.ofComponents
+                                (fun N ↦ modIsoOfBijective (modTwistTwistHom (cocycleComap f c)⁻¹ (cocycleComap f c)) ⋯)
+                                ⋯ ≪≫
+                              NatIso.ofComponents (fun N ↦ modIsoMk (modTwistCongrHom N ⋯) (modTwistCongrHom N ⋯) ⋯ ⋯)
+                                  ⋯ ≪≫
+                                NatIso.ofComponents (fun N ↦ (modIsoOfBijective (toModTwistOne N) ⋯).symm)
+                                  ⋯)).counitIso.hom.app
+                    N).val).app
+            (op V)))
+        (modTwistMk
+          (fun i ↦
+            modTwistComp
+              ((ModuleCat.Hom.hom
+                  ((modTwistMap c
+                          (modHomMk
+                              (fun V ↦
+                                { toFun := fun s ↦ modTwistMk (fun i ↦ modTwistComp s i) ⋯, map_zero' := ⋯,
+                                  map_add' := ⋯ })
+                              ⋯ ⋯ ≫
+                            (SheafOfModules.pushforward (Hom.toRingSheafHom f)).map (modTwistCongrHom N ⋯))).val.app
+                    (op V)))
+                s)
+              i)
+          ⋯))
+      (V ⊓ U i) ⋯
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistFrameKernel.lean:184:4: warning: This simp argument is unused:
+  Equivalence.mk
+
+Hint: Omit it from the simp argument list.
+  simp [negativePushforwardComparison, Equivalence.counit, modTwistEquivalence,
+      E̵q̵u̵i̵v̵a̵l̵e̵n̵c̵e̵.̵mk̵,̵ ̵m̵odTwistFunctorPushforwardIso, pushforwardModTwistIso,
+  ̵  ̵ ̵ ̵pushforwardModTwistHom,
+  ̲  ̲ ̲ ̲pushforwardModTwistInv,
+  ̵  ̵ ̵ ̵modTwistFunctorCompIso, modTwistFunctorCongr, modTwistFunctorOneIso,
+      modTwistOneIso, modTwistComp_modTwistMap_app,
+  ̵  ̵ ̵ ̵modTwistComp_modTwistTwistHom_app,
+  ̲  ̲ ̲ ̲modTwistComp_toModTwistOne_app]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistFrameKernel.lean:187:20: warning: This simp argument is unused:
+  modTwistComp_modTwistMap_app
+
+Hint: Omit it from the simp argument list.
+  simp [negativePushforwardComparison, Equivalence.counit, modTwistEquivalence,
+  ̵  ̵ ̵ ̵Equivalence.mk,
+  ̲  ̲ ̲ ̲modTwistFunctorPushforwardIso, pushforwardModTwistIso,
+  ̵  ̵ ̵ ̵pushforwardModTwistHom,
+  ̲  ̲ ̲ ̲pushforwardModTwistInv,
+  ̵  ̵ ̵ ̵modTwistFunctorCompIso, modTwistFunctorCongr, modTwistFunctorOneIso,
+      modTwistOneIso, modTwistComp_modTwistM̵a̵p̵_̵a̵p̵p̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵o̵d̵TwistC̵o̵m̵p̵_̵m̵o̵d̵T̵w̵i̵s̵t̵T̵w̵i̵s̵t̵Hom_app, modTwistComp_toModTwistOne_app]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistFrameKernel.lean:188:4: warning: This simp argument is unused:
+  modTwistComp_modTwistTwistHom_app
+
+Hint: Omit it from the simp argument list.
+  simp [negativePushforwardComparison, Equivalence.counit, modTwistEquivalence,
+  ̵  ̵ ̵ ̵Equivalence.mk,
+  ̲  ̲ ̲ ̲modTwistFunctorPushforwardIso, pushforwardModTwistIso,
+  ̵  ̵ ̵ ̵pushforwardModTwistHom,
+  ̲  ̲ ̲ ̲pushforwardModTwistInv,
+  ̵  ̵ ̵ ̵modTwistFunctorCompIso, modTwistFunctorCongr, modTwistFunctorOneIso,
+      modTwistOneIso, modTwistComp_modTwistMap_app,
+  ̵  ̵ ̵ ̵modTwistComp_m̵o̵d̵T̵w̵i̵s̵tT̵w̵i̵s̵t̵H̵om̵_̵a̵p̵p̵,̵ ̵m̵o̵d̵T̵w̵i̵s̵t̵C̵o̵m̵p̵_̵t̵o̵ModTwistOne_app]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/PullbackTwistFrameKernel.lean:213:85: error: Application type mismatch: The argument
+  hbase'
+has type
+  ((modTwistEquivalence c hU).toAdjunction.homEquiv (SheafOfModules.unit X.ringSheaf)
+        ((SheafOfModules.pushforward (Hom.toRingSheafHom f)).obj
+          ((Hom.pullbackModules f ⋙ modTwistFunctor (cocycleComap f c)).obj (SheafOfModules.unit X.ringSheaf))))
+      (((Hom.pullbackModulesAdj f).homEquiv ((modTwistEquivalence c hU).functor.obj (SheafOfModules.unit X.ringSheaf))
+          ((Hom.pullbackModules f ⋙ modTwistFunctor (cocycleComap f c)).obj (SheafOfModules.unit X.ringSheaf)))
+        ((pullbackModulesTwistIso f c hU).hom.app (SheafOfModules.unit X.ringSheaf))) =
+    a₂.unit.app (SheafOfModules.unit X.ringSheaf)
+but is expected to have type
+  ?m.274 = ((modTwistEquivalence c hU).toAdjunction.homEquiv ?m.269 ?m.270).symm ?m.273
+in the application
+  (Equiv.eq_symm_apply ((modTwistEquivalence c hU).toAdjunction.homEquiv ?m.269 ?m.270)).mp hbase'
+'Iut.SourceFaithful.PullbackTwistFrameKernel.unitTwistToPushforward_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.PullbackTwistFrameKernel.canonicalPullbackLineHom_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.PullbackTwistFrameKernel.pullbackUnitComparison_hom_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.PullbackTwistFrameKernel.pushforward_counit_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

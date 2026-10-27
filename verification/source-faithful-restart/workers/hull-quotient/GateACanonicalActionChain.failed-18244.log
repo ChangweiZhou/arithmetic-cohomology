@@ -1,0 +1,61 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:22:8: warning: automatically included section variable(s) unused in theorem `_private.GateACanonicalActionChain.0.Iut.SourceFaithful.GateACanonicalActionChain.relation`:
+  [IsNoetherianRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsNoetherianRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:95:6: error: Application type mismatch: The argument
+  Eq.le (map_awayCompletionHom (J R I q) (overlapX R I q))
+has type
+  Ideal.map (awayCompletionHom (J R I q) (overlapX R I q)) (J R I q) ≤ awayCompletionIdeal (J R I q) (overlapX R I q)
+but is expected to have type
+  Ideal.map (jx R I q) (annulusIdealOfDefinition R I q) ≤ Ideal.map (jx R I q) (J R I q)
+in the application
+  LE.le.trans
+    (Ideal.map_mono
+      (GateACanonicalActionNode.nodeMap_ideal I I φ hφ q q (↑(ζ ^ i)) (↑(ζ ^ (1 - i))) (relation q φ ζ hq i)))
+    (Eq.le (map_awayCompletionHom (J R I q) (overlapX R I q)))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:109:6: error: Application type mismatch: The argument
+  Eq.le (map_awayCompletionHom (J R I q) (overlapY R I q))
+has type
+  Ideal.map (awayCompletionHom (J R I q) (overlapY R I q)) (J R I q) ≤ awayCompletionIdeal (J R I q) (overlapY R I q)
+but is expected to have type
+  Ideal.map (jy R I q) (annulusIdealOfDefinition R I q) ≤ Ideal.map (jy R I q) (J R I q)
+in the application
+  LE.le.trans
+    (Ideal.map_mono
+      (GateACanonicalActionNode.nodeMap_ideal I I φ hφ q q (↑(ζ ^ i)) (↑(ζ ^ (1 - i))) (relation q φ ζ hq i)))
+    (Eq.le (map_awayCompletionHom (J R I q) (overlapY R I q)))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:131:21: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:137:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (annulusChartTransitionInvSpf ?R ?I ?q ?hI).hom
+in the target expression
+  xSpf I q φ hφ ζ hq i ≫ locallyRingedSpaceMap (Jy R I q) (Jx R I q) (chainτ R I q ⋯) ⋯ =
+    locallyRingedSpaceMap (Jy R I q) (Jx R I q) (chainτ R I q ⋯) ⋯ ≫ ySpf I q φ hφ ζ hq (i + 1)
+
+R : Type u
+inst✝¹ : CommRing R
+inst✝ : IsNoetherianRing R
+I : Ideal R
+q : R
+φ : R →+* R
+hφ : Ideal.map φ I ≤ I
+ζ : Rˣ
+hq : φ q = ↑ζ * q
+i : ℤ
+⊢ xSpf I q φ hφ ζ hq i ≫ locallyRingedSpaceMap (Jy R I q) (Jx R I q) (chainτ R I q ⋯) ⋯ =
+    locallyRingedSpaceMap (Jy R I q) (Jx R I q) (chainτ R I q ⋯) ⋯ ≫ ySpf I q φ hφ ζ hq (i + 1)
+'Iut.SourceFaithful.GateACanonicalActionChain.chainMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionChain.sourceChainMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionChain.chainMap_node' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

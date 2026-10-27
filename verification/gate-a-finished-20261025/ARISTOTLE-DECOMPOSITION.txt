@@ -1,0 +1,210 @@
+Gate A: Aristotle task decomposition, 2026-10-25
+================================================
+Status: planning only. No jobs submitted, workers resumed, or compiler started.
+Baseline: pushed checkpoint 449f0a5237c5d26511e1d07eac3dc7d6d13fb0a1.
+Read with accepted-results.json. Drafts below are NOT accepted results.
+
+Goal and boundary
+-----------------
+Construct canonical E and native hJoint for that SAME E, and apply them to
+unchanged GateAJointAssembly.jointNativeAt_of. Existing conditional assembly,
+scalar theta identities, and generic torsor interfaces are not this result.
+
+The useful decomposition has two kinds of job:
+  K: small standalone algebra/analysis kernels suitable for isolated Aristotle.
+  S: exact source instantiations/global constructions requiring repository APIs.
+A K result counts as progress only when its named S consumer is checked.
+Do not send Aristotle another open-ended "prove E/hJoint" assignment.
+
+Environment
+-----------
+Repository is pinned to Lean/Mathlib 4.32. Last saved service observation is
+4.28, not a fresh service capability check. Before dispatch, confirm version.
+If only 4.28 is available, send K tasks with minimal transparent definitions,
+then adapt/check locally under 4.32. Do not downgrade production or send the
+entire 4.32 import closure to an incompatible compiler. S jobs need a matching
+environment or a deliberately extracted, checked API slice. No extraction has
+yet been compiled for these new jobs.
+
+Each submission must include: one precise theorem family; exact imports;
+transparent definitions; names/types of existing usable lemmas; prohibited
+shortcuts; one source consumer; and a bounded stopping rule. Generic jobs may
+assume algebraic relations in their kernel specification, but their S adapter
+must derive those relations from the original source. Never assume a missing
+action, evaluation, source/model equivalence, orbit condition, or target class.
+
+FIRST WAVE: five independent kernel packets
+-------------------------------------------
+K1. Semilinear completed-node composition and extensionality.
+Input: the definitions behind GateACanonicalActionNode.nodeMap; adic ideal
+control; node relation xy=q; coefficient maps phi,psi; coordinate factors.
+Prove equality of continuous/ideal-controlled maps from their coefficient,
+x,y values. Prove composition, identity and inverse by these values. For
+F_phi(x)=a*x, F_phi(y)=b*y and F_psi(x)=c*x, F_psi(y)=d*y,
+(F_phi.comp F_psi)(x)=phi(c)*a*x and similarly phi(d)*b*y; keep
+phi(psi(q)) and the source/target node relations correctly typed.
+Return a generic lemma first, not a concrete closure normalization by simp.
+Consumer S1: GateACanonicalActionGroup.original_node_mul, then
+sourceChainMap_mul/one/sourceChainIso. Current draft failed compilation.
+Source coefficient and integral phase cocycles must be instantiated explicitly.
+Geometric morphism order is contravariant; preserve the existing signature.
+Do not infer that this one action is already the required pair of actions.
+
+K2. Root localization and compatible signed coordinates.
+Input: actual algebra maps f:R_i->S and b:R_(i+1)->S; roots xi_i;
+root transition f(xi_i)=T^2*b(xi_(i+1)); and cross identity
+f(tau_i)*b(xi_(i+1))=b(tau_(i+1))*f(xi_i).
+Localize S at f(xi_i). Derive backward-root invertibility from the product
+relation. Construct both principal-open lifts by their universal properties,
+prove their values on base elements and roots, and prove equality of tau/xi.
+Consumer S2: GateANativeThetaSheetOpenMaps.forwardSource_xi/forwardOpen_base
+and GateAThetaObjectSignedSection.backwardOpen/signedCoordinate_adjacent.
+Use exact doubledForward/doubledBackward and accepted signed_reciprocal_cross.
+No division cancellation until the relevant root has been made a unit.
+
+K3. Generic-node units and local Kummer algebra.
+Input: a commutative ring with xy=rho, an explicit vertical monomial tau,
+and B=R[X]/(X^N-c), N>0. First localize only at rho and the prescribed root.
+Prove x,y,tau,tau/xi units when their stated monomial expressions permit it.
+Separately prove B finite free of rank N; when N and c are units, prove
+finite etaleness from the polynomial and derivative. Distinguish the finite
+algebra B from B[1/xi]; show equality when c is already a unit, rather than
+silently claiming arbitrary localization of a finite algebra is finite.
+Consumer S3: GateAThetaObjectGenericSection plus the actual root algebra on
+the ORIGINAL punctured generic source. Derive c's unit property and N's
+invertibility there; do not assume global tau invertible on a formal node.
+This proves local algebra only, not an original TempObj or model comparison.
+
+K4. Image-ideal completeness in the native valuation integers.
+Input: finitely generated ideal I and the actual coefficient ring map into
+Cp valuation integers; mapped generators have norm<1 and one nonzero image.
+Prove the image ideal finitely generated and principal, choose a nonzero
+generator a with norm<1, and derive completeness for powers of that ideal
+from the accepted principal-ideal adic-completeness theorem.
+Consumer S4: GateANativeThetaSourceIdeal.imageIdeal_* and
+imageIdeal_adicComplete using actualTower.I and sourceNoetherian.
+The bounds/nonzero witness must come from the original coefficient map,
+spectral-norm comparison and rho. Do not use residue-cardinality norm as an
+isometry, assume a fixed p-power containment, or replace the ideal by Cp's
+nondiscrete maximal ideal.
+
+K5. Finite correction products and uniqueness of their limit.
+Input: exact partialCorrection/thetaFactor definitions from
+GateACuspThetaLimit, and accepted CompletedProduct limit theorem signatures.
+Prove the finite identity for every n,M over a field:
+ partialCorrection x (a/x) a M n =
+ product k in range n,
+   (1-(a^M)^(k+1)*x^M)*(1-(a^M)^(k+2)/x^M).
+Check x=0 using Lean's division convention; no nonzero assumption is needed
+for this finite identity. Then prove a limit-identification lemma using
+actual equality of these finite products and uniqueness in a Hausdorff target.
+Consumer S5: GateAFiniteThetaChartPartial.partialCorrection_chart at
+a=rho, M=2*N, chartX=v/rho^j and chartY=rho/chartX, followed by the actual
+continuous completed-node map. Existing convergence results are reused.
+Do not re-prove scalar theta automorphy or assert a geometric unit at a zero.
+
+SECOND WAVE: concrete source adapters and global work
+----------------------------------------------------
+S1. Actual chain group action (after K1).
+Finish integralPhase coercions without changing the phase, derive node laws,
+then use the existing glued chain's hom_ext and chainMap_node to derive global
+multiplication/identity/inverse. Return the exact existing declarations in
+GateACanonicalActionGroup. This closes a specific failed draft, not E.
+
+S2/S3. Actual signed section and its domain (after K2/K3).
+Check forward/backward maps, the signed-coordinate adjacency, and generic
+unit proof on the actual charts. Then construct the corresponding geometric
+principal-open maps and glue on the same inversion chain. Raw Away rings are
+not themselves a formal-scheme gluing theorem. Show the restriction is exactly
+the source cusp-root complement with genuine generic rho inversion.
+Deliverable: a named global section/unit with restriction equations to the
+original tau/xi charts, and a theorem specifying its precise domain.
+
+S4/S5/S6. Actual marked completed-node evaluation (after K4/K5).
+S6a: derive original marked chart coordinates, nonzero rho, xy=rho, integral
+and topological bounds, and the original marked power relation. Use ONE saved
+closure embedding and chart index -j. Retain the possible half-period sign
+delta with delta^2=1; do not identify arbitrary marked z with qrootOf.
+S6b: construct the continuous map from the original completed node using the
+coefficient map, image-ideal completeness and these coordinates. Prove its
+generator values; a supplied evaluation hom is not the deliverable.
+S6c: specialize the finite products via that map and use the two actual limits
+to identify the formal source correction with the native analytic expression.
+Retain Euler factor, monomial, sign and common zero; no cancellation at zeros.
+Consumers: SourceChartCoordinates, SourceIdeal and ChartPartial drafts, then
+accepted SourceProduct/CompletedProduct. No native hJoint claim at this stage.
+
+S7. Original source line and TWO distinct actions (after S1/S2).
+Identify the prescribed original source line L with the constructed divisor
+line using explicit local trivializations and exact transition functions.
+Construct/compare its inherited Prop1.1 action and the distinct tau-preserving
+Lemma1.2 lift. Derive their ratio and all-N naturality from those formulas.
+Consumer: GateASourceEtaLevelLineOriginal and canonical source action pair.
+An abstract isomorphism or choosing the two actions equal is unacceptable.
+Break a first submission at the concrete local line isomorphism; submit action
+intertwining next. Do not bundle the entire global comparison into one search.
+
+S8. Original finite-level model and tempered cover (after S3/S7).
+This is the least specified and largest mathematical construction. It needs a
+source-reviewed blueprint before it is a bounded proof-search submission.
+S8a: original finite etale root cover and actual source coefficient/base field.
+S8b: explicit model and generic inclusion j, semilinear group surjecting onto
+the unchanged Acting group, action laws and equivariance of j.
+S8c: special-fibre covering code with actual graph lattice and ALL finite
+sheets; compare it with the inversion-chain root cover by explicit maps.
+S8d: assemble Z N : original TempObj for every positive N.
+Pin each structure's full field types from the repository before dispatch;
+prove one structure field family per job. Never postulate the comparison as
+an interface and count its consumer as success. Vendored Subsingleton/trivial
+acting-group Tate models do not meet this assignment.
+
+S9. All-N marked fibre tower and canonical E (after S7/S8).
+Construct lvl N k : Z(N*k)->Z N, including every TempObj.Hom field. Derive
+smul, free, semilinear, t, orbit, lvl_smul and lvl_t for the ORIGINAL marked
+fibres. Derive orbit only after accounting for extra finite sheets.
+Consumer: fill GateAEtaObjects.ThetaRootObjects and apply etaSystem.
+Separate submissions: level maps; marked fibre laws; source action comparison.
+Keep graph nZ factor, ell and tensor powers. No arbitrary cocycle/torsor.
+
+S10. SAME-E native comparison and final application (after S6/S9).
+Identify the actual signed section on the same marked sheets and paths with
+the native evaluation at every Gaussian label. First derive action naturality;
+then descend the marked-fibre quotient and compare each label with common0.
+Prove the existing HasNativeThetaEvaluationAt conclusion with one
+a in standardInverseEllValues shared by all N, actual native roots and true
+Mu_N coboundaries. Preserve original residues, gamma, lifts and normalization.
+Finally instantiate unchanged jointNativeAt_of with this E and this hJoint.
+No replacement E, assumed evaluation comparison, or independent root choice
+per label/level is allowed.
+
+Dependency graph / dispatch order
+---------------------------------
+K1 -> S1 ----------------------------> S7 --+
+K2 -> S2 --+-------------------------> S7   |
+K3 -> S3 --+--> source/model S8 <-----------+ -> S9 -> E
+K4 -> S4 --+
+K5 -> S5 --+--> S6a/b/c --------------------------+ 
+                    SAME cover/action S9 --------+ -> S10 -> hJoint
+                                                      -> jointNativeAt_of
+S6a coordinate derivations can be prepared independently of K4/K5.
+Priority: K1, K2, K4, K5; then K3; promptly integrate each result rather than
+accumulate generic lemmas. In parallel planning, specify S7/S8 source maps:
+they are the critical global dependency, not a consequence of five kernels.
+This is a proposed order, not authorization to resume paused workers/jobs.
+
+Acceptance / stop rules
+-----------------------
+For each task: ordinary Lean source, exact imports, compile exit0, toolchain
+and dependency versions, source SHA256 and #print axioms on all exports.
+No sorry/admit, sorryAx, unjustified axioms or unsafe proof substitutions.
+Allow only the existing standard axiom baseline. On failure return exact
+remaining goal and minimal reproducer; do not enlarge assumptions to the goal.
+Version-4.28 passes remain external kernel results until checked on 4.32 AND
+applied in the named S adapter. Freeze accepted artifacts; do not rebuild the
+passing whole project. At most one new local Lean process globally when work
+is resumed, coordinated by the existing compiler queue.
+
+Completion measures are concrete: S1 checked; S2/S3 checked; S6 completed;
+S7 completed; S8 original TempObj completed; S9 canonical E; S10 hJoint and
+unchanged final application. Do not turn packet counts into a percentage or
+time estimate. Five kernel passes leave S7/S8/S9/S10 genuinely open.

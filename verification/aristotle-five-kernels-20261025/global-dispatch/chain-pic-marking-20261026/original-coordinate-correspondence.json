@@ -1,0 +1,27 @@
+{
+  "task_id": "81e39824",
+  "state": "accepted_remote_pic_degree_task_no_duplicate_local_classification",
+  "correspondence": {
+    "remote_prompt_y_i": "ORIGINAL x_i = t = forward Laurent T",
+    "remote_prompt_x_i": "ORIGINAL y_i",
+    "remote_prompt_x_next": "ORIGINAL y_(i+1) = t^(-1)",
+    "remote_prompt_y_next": "ORIGINAL x_(i+1) = q*t",
+    "coefficient_convention": "a_i=T*a_(i+1), so e_(i+1)=t*e_i",
+    "degree_orientation": "e_i=s*e_(i+1) near infinity, s=t^(-1); degree+1 for literalT, degree+2 for T\u00b2"
+  },
+  "source_evidence": [
+    "forward x_i\u2192T,y_i\u2192q*T^-1",
+    "backwardMap_y:y_(i+1)\u2192T^-1",
+    "backwardMap_x:x_(i+1)\u2192q*T"
+  ],
+  "source_sha256": {
+    "verification/source-faithful-restart/workers/hull-quotient/GateANodePolynomialBackward.lean": "089b5b1f1555337d70401f7d4fe3bba37edefc13092965df3ee0bff9a3c42270",
+    "verification/source-faithful-restart/workers/hull-quotient/GateANodePolynomialForward.lean": "b5796262de8d74c2d0fc5259bbbc4c3bcb4bdfd0e768fc7c66d5c93e86a0706a",
+    "verification/source-faithful-restart/workers/hull-quotient/GateASourceEtaLevelLine.lean": "7dc18ebd5f76b17a20f8dd6f7028247560d21de352c30b3c8c946342dc7a9438",
+    "verification/source-faithful-restart/workers/hull-quotient/GateASourceAllLevelTLine.lean": "1608fec3d0ea1abb202ef6e39c0d1c5ba581cb342dc8381c00ceed5a17c1450e",
+    "verification/aristotle-five-kernels-20261025/global-dispatch/chain-pic-marking-20261026/ASSIGNMENT.txt": "46b2329704e816328b3d642bcd31a426e571f7b73e25202895c7141607e6f40b"
+  },
+  "local_scope": "Concrete original model/L_n/power marking binding and actual sheaf-gluing integration; remote owns abstract split-chain degree/Pic/globalunit/formal-lift derivation whileactive",
+  "updated_at": "2026-10-26T19:15:20.438080+00:00",
+  "parameter_scope_warning": "Remote prompt node xy=uniformizer pi; original actualTower only establishes q_n\u2208I_n, not that q_n generates I_n. Original node xy=q_n may have thickness>1. Coordinate orientation/reduced components match; formal model binding requires arbitrary nonzero topologically nilpotent q_n or proof it is a uniformizer. Never replace original q_n by pi."
+}

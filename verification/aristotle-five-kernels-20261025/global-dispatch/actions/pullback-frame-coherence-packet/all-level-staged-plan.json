@@ -1,0 +1,85 @@
+{
+  "state": "SOURCE_ONLY_UNVERIFIED",
+  "compiler_launched": false,
+  "updated_at": "2026-10-27T02:27:47.001190+00:00",
+  "stages": [
+    {
+      "order": 1,
+      "target": "Iut.SourceFaithful.Algebra.PullbackCompositeMates",
+      "scope": "Generic composition bridges only; no original D or actual allN theorem.",
+      "audits": 7,
+      "modules": [
+        {
+          "module": "Iut.SourceFaithful.Algebra.AdjunctionCompositeMates",
+          "audits": 2,
+          "path": "Iut/SourceFaithful/Algebra/AdjunctionCompositeMates.lean",
+          "source_sha256": "f0604b24d90c4a55fe8704ed6bd7f74ab7519feed0329c53b2dc77366e422de9"
+        },
+        {
+          "module": "Iut.SourceFaithful.Algebra.SourceSectionComposition",
+          "audits": 2,
+          "path": "Iut/SourceFaithful/Algebra/SourceSectionComposition.lean",
+          "source_sha256": "59258ad0092de55397438ce906c644b1c646ca69325151ef3697711db408c5b4"
+        },
+        {
+          "module": "Iut.SourceFaithful.Algebra.TwistCoefficientComposition",
+          "audits": 2,
+          "path": "Iut/SourceFaithful/Algebra/TwistCoefficientComposition.lean",
+          "source_sha256": "fc00fbe712db38066e3ebfe6024b35ab3cced3334c27f7cda9941020bd520796"
+        },
+        {
+          "module": "Iut.SourceFaithful.Algebra.PullbackCompositeMates",
+          "audits": 1,
+          "path": "Iut/SourceFaithful/Algebra/PullbackCompositeMates.lean",
+          "source_sha256": "232590c442ff64e7b80705350d8064b189562e77e40b783abab8239086609095"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "requires": "All stage1 modules clean pass; preserve their exact caches and obtain parent grant.",
+      "target": "GateASourceLineAllLevelCoherence",
+      "scope": "Original power comparisons, derived adjoints, coefficient coherence, then direct-versus-staged actual line Iso.",
+      "audits": 9,
+      "modules": [
+        {
+          "module": "GateASourceLineAllLevelTransport",
+          "audits": 3,
+          "path": "verification/source-faithful-restart/workers/hull-quotient/GateASourceLineAllLevelTransport.lean",
+          "source_sha256": "2340b614a6a60c81f431874557321bd3a5609b4c9d3bae0d4e4aab98bc75f344"
+        },
+        {
+          "module": "GateASourceLineAllLevelAdjoints",
+          "audits": 3,
+          "path": "verification/source-faithful-restart/workers/hull-quotient/GateASourceLineAllLevelAdjoints.lean",
+          "source_sha256": "8851ee009e3bee6ddb0172e5f32adc622f42b8570d7c57d5dc3f05e02aee61a4"
+        },
+        {
+          "module": "GateASourceLineAllLevelCoefficientCoherence",
+          "audits": 2,
+          "path": "verification/source-faithful-restart/workers/hull-quotient/GateASourceLineAllLevelCoefficientCoherence.lean",
+          "source_sha256": "0400bec3bbdcdc417c48e0cd58b9dc7ef881ae3a6c011fccce42647aab7edc15"
+        },
+        {
+          "module": "GateASourceLineAllLevelCoherence",
+          "audits": 1,
+          "path": "verification/source-faithful-restart/workers/hull-quotient/GateASourceLineAllLevelCoherence.lean",
+          "source_sha256": "c3e7ca07f48e2293bbb1884e3f3568d655d65e12e841130d16efbe45369e0a5e"
+        }
+      ]
+    }
+  ],
+  "frozen_inputs": [
+    "GateASourceLinePullbackFrame2",
+    "GateASourceLineActualTensorIso5",
+    "GateASourceLineActualCocycleCompatibility2",
+    "GateASourceLineLevelCoherence3",
+    "PullbackTwistFrameKernel1",
+    "PullbackTwistCounitKernel6",
+    "AdjunctionTwistMates1",
+    "TwistComparisonTriangle1",
+    "AdjunctionUnitTransport1"
+  ],
+  "remaining_after_target": "Specialize power1 to earlier named actualTensorPullbackIso with explicit pow_one transports; prescribed original Pic/power marking and two genuine source lifts, graph/sheet comparison and E remain separate.",
+  "no_target_compatibility_premise": true
+}

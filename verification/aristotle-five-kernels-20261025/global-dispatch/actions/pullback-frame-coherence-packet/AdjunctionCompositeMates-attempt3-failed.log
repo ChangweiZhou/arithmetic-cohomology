@@ -1,0 +1,44 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/AdjunctionCompositeMates.lean:35:4: error: Type mismatch: After simplification, term
+  Eq.symm hu
+ has type
+  @Eq (X ⟶ R.obj ((L ⋙ M).obj X)) (c.unit.app X ≫ R.map ((a.leftAdjointCompIso b c ρ).inv.app X))
+    ((a.comp b).unit.app X ≫ ρ.hom.app ((L ⋙ M).obj X))
+but is expected to have type
+  @Eq (X ⟶ R.obj ((L ⋙ M).obj X)) (c.unit.app X ≫ R.map ((a.leftAdjointCompIso b c ρ).inv.app X))
+    ((a.comp b).unit.app X ≫ ρ.hom.app (M.obj (L.obj X)))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/AdjunctionCompositeMates.lean:39:64: error: unsolved goals
+C₀ : Type u₀
+inst✝² : Category.{v₀, u₀} C₀
+C₁ : Type u₁
+inst✝¹ : Category.{v₁, u₁} C₁
+C₂ : Type u₂
+inst✝ : Category.{v₂, u₂} C₂
+L : C₀ ⥤ C₁
+P : C₁ ⥤ C₀
+M : C₁ ⥤ C₂
+Q : C₂ ⥤ C₁
+H : C₀ ⥤ C₂
+R : C₂ ⥤ C₀
+a : L ⊣ P
+b : M ⊣ Q
+c : H ⊣ R
+ρ : Q ⋙ P ≅ R
+X : C₀
+Z : C₂
+h : M.obj (L.obj X) ⟶ Z
+compIso : L ⋙ M ≅ H := a.leftAdjointCompIso b c ρ
+hu :
+  (a.comp b).unit.app X ≫ ((conjugateEquiv (a.comp b) c) compIso.inv).app ((L ⋙ M).obj X) =
+    c.unit.app X ≫ R.map (compIso.inv.app X)
+ht : (conjugateEquiv (a.comp b) c) (a.leftAdjointCompIso b c ρ).inv = ρ.hom
+hu' : c.unit.app X ≫ R.map (compIso.inv.app X) = (a.comp b).unit.app X ≫ ρ.hom.app (M.obj (L.obj X))
+hn : P.map (Q.map h) ≫ ρ.hom.app Z = ρ.hom.app (M.obj (L.obj X)) ≫ R.map h
+⊢ c.unit.app X ≫ R.map ((a.leftAdjointCompIso b c ρ).inv.app X) ≫ R.map h =
+    c.unit.app X ≫ R.map (compIso.inv.app X) ≫ R.map h
+'Iut.SourceFaithful.AdjunctionCompositeMates.comp_homEquiv_maps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.AdjunctionCompositeMates.compIso_inv_adjoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

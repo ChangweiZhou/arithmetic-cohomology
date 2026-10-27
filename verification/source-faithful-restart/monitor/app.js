@@ -106,7 +106,7 @@ function tick() {
     const health = latest.health || {};
     const overdue = health.enabled && (!health.checked_at ||
       !Number.isFinite(Date.parse(health.checked_at)) ||
-      Date.now() - Date.parse(health.checked_at) > 360000);
+      Date.now() - Date.parse(health.checked_at) > 660000);
     if (health.mode === "worker_progress_and_live_compilers") {
       $("worker-health").textContent = "Live compiler processes checked each refresh. Proof workers publish their own progress on transitions; each card shows the report age. An overdue report is unconfirmed, not an idle or healthy worker claim.";
       $("worker-health").classList.remove("old");
@@ -117,8 +117,8 @@ function tick() {
     } else {
     $("worker-health").textContent = !health.enabled ? "Automatic worker recovery is not enabled."
       : overdue ? "Worker health check overdue · live runtime is unconfirmed"
-      : "Automatic health checks every 2 minutes · checked " + age(health.checked_at) +
-        " · at most 2 retries per failure";
+      : "Worker runtime snapshot · checked " + age(health.checked_at) +
+        " · page refresh does not restart workers";
     $("worker-health").classList.toggle("old", overdue);
     }
     for (const worker of latest.workers) {

@@ -1,0 +1,20 @@
+{
+  "project_id": "38d67ac5-a89c-43ad-9f1a-aa1283c612af",
+  "state": "accepted",
+  "started_at": "2026-10-26T01:55:32.332984+00:00",
+  "prompt_sha256": "634364434e9062ea371dc441c6c3033015e9ac61bedf528f371e55c7c801823c",
+  "previous_task_id": "5bfb2c4b-c99f-4d03-8025-86987e6ea561",
+  "files": [],
+  "delivery_mode": "instruction-only formal continuity proof",
+  "requires_local_formalization": false,
+  "task_id": "0376ea04-608c-40e7-95d6-e1181f9c9555",
+  "remote_status": "COMPLETE",
+  "accepted_at": "2026-10-26T01:55:33.710439+00:00",
+  "observed_at": "2026-10-26T02:02:46.494169+00:00",
+  "output_summary": "I proved all three items in Lean. Nothing uses `sorry`, `admit`, `unsafe` or `implemented_by`, no axioms were added, and every exported theorem depends only on `[propext, Classical.choice, Quot.sound]`. No extra hypothesis was needed.\n\n**Versions:** Lean 4.28.0 with Mathlib at commit `8f9d9cff6bd728b17a24e163c9402775d9e6a365`. This is not 4.32, so recheck the file in your pinned project. The only import is `public import Mathlib`.\n\n**Files** (new; the earlier K4 files are unchanged):\n- `RequestProject/GateAUnitBallContinuity.lean`, namespace `GateAKernels.UnitBallContinuity`. SHA256 `5491a320e56125036bbe36f236ca849cfb314ad92310a58819a4afb9973029fd`\n- `RequestProject/GateAUnitBallContinuityAxioms.lean`, which holds the `#print axioms` checks. SHA256 `c0f52b70020e1c398224ad5a4a203ad9d7402f92b0066f3941dd96da7a947d71`\n\n**Build:** `lake build RequestProject.GateAUnitBallContinuity RequestProject.GateAUnitBallContinuityAxioms` finished with \"Build completed successfully\" and no warnings or errors. A search for `sorry`, `admit`, `axiom`, `unsafe` and `implemented_by` in these files found nothing.\n\n**Assumptions:** `K` and `L` are any `NormedField`s, and `f : K \u2192+* L`. The only hypotheses are `hB`, `hpi0`, `hpi1` and `hfpi1`, used only where each is needed. Nothing assumes completeness, local compactness, the ultrametric inequality, an isometry, a linear bound `\u2016f x\u2016 \u2264 C\u2016x\u2016`, a normed-algebra instance, or a separate valuation topology.\n\n**What each theorem shows:**\n- **`map_ne_zero_of_norm_pos` and `norm_map_pos`:** `f pi \u2260 0`, because `0 < \u2016pi\u2016` gives `pi \u2260 0` and `f.injective` does the rest. So `0 < \u2016f pi\u2016`, which makes the target power basis legitimate.\n- **`norm_map_le_pow` (item 1):** `\u2016x\u2016 \u2264 \u2016pi\u2016^n \u2192 \u2016f x\u2016 \u2264 \u2016f pi\u2016^n`. Write `x = (x / pi^n) * pi^n`. Then `\u2016x / pi^n\u2016 \u2264 1`, so `hB` gives `\u2016f (x / pi^n)\u2016 \u2264 1`, and multiplicativity (`map_mul`, `map_pow`, `norm_mul`, `norm_pow`) finishes the bound. This step uses only `hB` and `hpi0`.\n- **`continuousAt_zero_of_unitBall_bound` (shared core):** two uses of Mathlib's existing `Metric.nhds_basis_closedBall_pow` supply the bases:\n  - at `0 : K` with radius `\u2016pi\u2016`, from `hpi0` and `hpi1` (the source basis);\n  - at `0 : L` with radius `\u2016f pi\u2016`, from `norm_map_pos` and `hfpi1` (the target basis).\n  \n  `Filter.HasBasis.tendsto_iff` then reduces continuity at 0 to item 1, with the same `n` on both sides.\n- **`continuous_of_unitBall_bound` (item 2):** applies Mathlib's `continuous_of_continuousAt_zero` to that core.\n- **`uniformContinuous_of_unitBall_bound` (item 3):** applies Mathlib's `uniformContinuous_of_continuousAt_zero` to the same core. No extra analytic assumption is used.\n\n`AddMonoidHomClass.continuous_of_bound` is not used. The original consumer (`baseFieldMap`, the original `Kw` and its uniformizer) was left to you, as you asked. These are local kernels only and make no claim about TempObj, markedGamma, canonical E, hJoint or closing Gate A.",
+  "retrieval": {
+    "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/aristotle-five-kernels-20261025/global-dispatch/evaluation-continuity/result.tar.gz",
+    "sha256": "6bfd5f93edb0f651cfcdcedaad82e55467741396778c5d94c67f0476d05bdec6",
+    "review_status": "unreviewed_do_not_execute"
+  }
+}

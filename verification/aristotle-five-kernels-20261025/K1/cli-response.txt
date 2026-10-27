@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/Users/pencilbard/.local/bin/aristotle", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/aristotlelib/cli/controller.py", line 171, in main
+    return args.func(args)
+           ^^^^^^^^^^^^^^^
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/aristotlelib/cli/api_action.py", line 84, in run
+    asyncio.run(self.run_action(args))
+  File "/Users/pencilbard/anaconda3/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/pencilbard/anaconda3/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pencilbard/anaconda3/lib/python3.11/asyncio/base_events.py", line 653, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/pencilbard/.local/share/uv/tools/aristotlelib/lib/python3.11/site-packages/aristotlelib/cli/command/submit.py", line 57, in run_action
+    if prompt_as_path.is_dir() or prompt_as_path.is_file():
+       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/pencilbard/anaconda3/lib/python3.11/pathlib.py", line 1250, in is_dir
+    return S_ISDIR(self.stat().st_mode)
+                   ^^^^^^^^^^^
+  File "/Users/pencilbard/anaconda3/lib/python3.11/pathlib.py", line 1013, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 63] File name too long: "This is one of five user-authorized independent bounded algebra tasks for integration into a pinned Lean/Mathlib 4.32 project. Work in an isolated namespace GateAKernels.Task1 with the available Lean/Mathlib environment (4.28 is acceptable for the isolated kernel). Report the actual compiler and Mathlib version first. Do not change or depend on any uploaded original project. No repository files are attached; this prompt is self-contained. Return ordinary Lean source with exact imports, successful compiler transcript, SHA256 and #print axioms for exported statements. No sorry/admit, sorryAx, new axioms, unsafe proofs, opaque hypotheses standing for a requested conclusion, or assumption weakening. Use only standard axioms. If a requested formula is false, give an explicit counterexample and corrected precise theorem before attempting a proof. Finish a compiled first milestone even if later milestones remain open. Report remaining goals honestly. Do not redo theta-series automorphy or generic eta/torsor interfaces. These are local kernels, not claims of canonical E/hJoint or Gate A closure.\n\nTASK K1: semilinear maps of node rings and their adic completions.\nOver a commutative ring R and q:R define the polynomial node algebra B_q=R[X,Y]/(XY-q), using MvPolynomial (Fin 2) R and quotient by the singleton ideal. Let c:R->+*B_q be its coefficient map and x,y its generators. For phi:R->+*R and a,b:R with a*b*q=phi(q), construct the ring endomorphism F(phi,a,b) by c(r)->c(phi(r)), x->c(a)*x, y->c(b)*y. Derive all equations from the quotient universal property. Prove ringHom extensionality from agreement on all coefficients,x,y.\nFIRST MILESTONE: exact composition, identity and inverse at the polynomial quotient. If F_phi has factors a,b and F_psi has factors d,e, prove F_phi.comp F_psi has coefficient phi.comp psi and factors phi(d)*a, phi(e)*b, deriving its relation from the two given relations. F(id,1,1)=id. If phi is an automorphism and a,b units, derive inverse factors phi.symm(a^-1),phi.symm(b^-1), with both inverse equations. Keep composition order explicit.\nSECOND MILESTONE: for ideal I:R, extend these actual maps to completion along the image ideal J of I in B_q, under phi(I)<=I and corresponding conditions for other maps. Use Mathlib adic completion if possible; do not merely postulate a completed map. Prove completed maps' coefficient,x,y values and composition/identity/inverse by a genuine uniqueness/density or adic extensionality theorem. Completed extensionality requires continuity/ideal control and separated target: do not assume arbitrary ring homs from a completion are determined by generators. Do not assume Noetherianity/completeness where unnecessary; state exactly what the API needs. If the completion API is unavailable, return milestone one compiled and exact missing API goal, not a replacement proof axiom.\nIntegration consumer: actual restricted-series completed-node maps followed by a glued-chain action. We will check the bridge between your polynomial-node completion and our existing annulus algebra locally. No claim of that equivalence may be made here without constructing it.\n"

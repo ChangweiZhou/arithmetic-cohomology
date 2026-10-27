@@ -1,0 +1,224 @@
+{
+  "state": "all-authorized-submissions-terminal-reviewed",
+  "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
+  "current_remote_task": null,
+  "execution": "Sequential same-project instruction-only requests; wait terminal/export/scope review before each",
+  "local_compilation": "PAUSED",
+  "tasks": [
+    {
+      "id": "genus-one-normalization",
+      "title": "Construct genus-one invariant-field quotient and finite etale native normalization",
+      "prompt": "geometry/genus-one-normalization/ASSIGNMENT.txt",
+      "prompt_sha256": "f771e52baee8b625e17bc92fad871a1fbcd692a9640abef4bfbbbbabbf1308c2",
+      "prompt_characters": 5401,
+      "state": "terminal-reviewed",
+      "depends_on": [],
+      "original_integration": "Local source instantiation/formal4.32 verification and original cover/mark comparison still required",
+      "reviewed_at": "2026-10-27T05:46:56.990691+00:00",
+      "task_id": "c7f5f696-b6e4-4357-8593-affbea1bea37",
+      "review_outcome": "usable",
+      "review_file": "tasks/genus-one-normalization/dispatch-review.json",
+      "local_formal_verification": "paused-pending"
+    },
+    {
+      "id": "deck-and-pic",
+      "title": "Independent exact deck/components and formal Pic/frame calculations",
+      "prompt": "batches/deck-and-pic.txt",
+      "prompt_sha256": "3f9be19f9575d213f41ba0e84227b25c7279e3a390848018b0a362a8a4179e4d",
+      "prompt_characters": 10168,
+      "state": "terminal-reviewed",
+      "depends_on": [],
+      "components": [
+        "tate-deck-binding",
+        "formal-pic-marking"
+      ],
+      "reviewed_at": "2026-10-27T06:18:57.784326+00:00",
+      "scope": "Exact existing mathematical prompts batched; no new hypotheses or original identification assumed",
+      "task_id": "fe8dff40-e697-4574-8821-6919518a8a51",
+      "review_outcome": "partial/refused",
+      "review_file": "tasks/deck-and-pic/dispatch-review.json",
+      "reason": "Deck original binding incomplete; Pic component independently usable for Kummer mathematical assignment.",
+      "local_formal_verification": "paused-pending"
+    },
+    {
+      "id": "kummer-two-lifts",
+      "title": "Compatible marked Kummer covers, unit normalizations and two genuine lifts",
+      "prompt": "actions/02-kummer-normalization-two-lifts.txt",
+      "prompt_sha256": "cf21f02284f916a04ec42d9e3bb70c9d3e4ba1f9ab0b29436ab0c06f4a06a342",
+      "prompt_characters": 6411,
+      "state": "terminal-reviewed",
+      "depends_on": [
+        "formal-pic-marking"
+      ],
+      "original_integration": "Original tempered group/model/mark/commonzero bindings remain local; no E or hJoint closure inferred",
+      "reviewed_at": "2026-10-27T07:25:22.000023+00:00",
+      "task_id": "e38817be-58c2-4aa6-8aaf-7e87a4992c95",
+      "review_outcome": "partial/refused",
+      "reason": "Remote task failed with null output summary. No newly named task-specific report/kernel exists in returned archive versus prior export. No Kummer/two-lift construction or proof accepted; failure cause unspecified.",
+      "review_file": "tasks/kummer-two-lifts/dispatch-review.json"
+    },
+    {
+      "id": "theta-identities",
+      "title": "Independent exact theta duplication and division-polynomial multiplication",
+      "prompt": "batches/theta-identities.txt",
+      "prompt_sha256": "cd3b890a18c2d299800f84304b97cb15d42a902f0e3556059a55b0bf06546639",
+      "prompt_characters": 5758,
+      "state": "terminal-reviewed",
+      "depends_on": [],
+      "components": [
+        "theta-duplication",
+        "division-theta-multiplication"
+      ],
+      "reviewed_at": "2026-10-27T08:35:16.652405+00:00",
+      "scope": "Exact existing mathematical prompts batched; no new hypotheses or original identification assumed",
+      "task_id": "3affccbc-1aac-4608-aee3-a16e7a7ea972",
+      "review_outcome": "usable",
+      "reason": "Duplication mathematical/formal-source usable; division theorem written only, formal consumer conditional on hMult.",
+      "review_file": "tasks/theta-identities/dispatch-review.json",
+      "local_formal_verification": "paused-pending"
+    }
+  ],
+  "root_action_amendments": [
+    "Require nonzero Cartier section for exact muN lift kernel",
+    "Specify coefficient/base G action and finite-field stability as base data; derive radical extension stability, no line action/splitting assumed"
+  ],
+  "reviewed_task_count": 6,
+  "updated_at": "2026-10-27T08:35:16.652405+00:00",
+  "original_deliverables": [
+    {
+      "id": "genus-one-normalization",
+      "title": "Construct genus-one invariant-field quotient and finite etale native normalization",
+      "prompt": "geometry/genus-one-normalization/ASSIGNMENT.txt",
+      "prompt_sha256": "f771e52baee8b625e17bc92fad871a1fbcd692a9640abef4bfbbbbabbf1308c2",
+      "prompt_characters": 5401,
+      "depends_on": [],
+      "original_integration": "Local source instantiation/formal4.32 verification and original cover/mark comparison still required",
+      "reviewed_at": "2026-10-27T03:23:22.143125+00:00",
+      "task_id": "c7f5f696-b6e4-4357-8593-affbea1bea37"
+    },
+    {
+      "id": "tate-deck-binding",
+      "title": "Derive exact Tate isogeny/deck image and all pullback components",
+      "prompt": "geometry/tate-deck-binding/ASSIGNMENT.txt",
+      "prompt_sha256": "991059995f0a116f5e32e5c290c6611e4725334d1184437121754de1de61fb77",
+      "prompt_characters": 5231,
+      "depends_on": [],
+      "original_integration": "Local source instantiation/formal4.32 verification and original cover/mark comparison still required",
+      "reviewed_at": "2026-10-27T03:23:22.143523+00:00"
+    },
+    {
+      "id": "formal-pic-marking",
+      "title": "Formal Picard effectivity and exact degree-two divisor/frame marking",
+      "prompt": "actions/01-formal-pic-marking.txt",
+      "prompt_sha256": "0a0551f9d451bbc1b4485fd0250bfa130d3447925bf671014349170378117de2",
+      "prompt_characters": 4232,
+      "depends_on": [],
+      "original_integration": "Original tempered group/model/mark/commonzero bindings remain local; no E or hJoint closure inferred",
+      "reviewed_at": "2026-10-27T05:31:15.700151+00:00"
+    },
+    {
+      "id": "kummer-two-lifts",
+      "title": "Compatible marked Kummer covers, unit normalizations and two genuine lifts",
+      "prompt": "actions/02-kummer-normalization-two-lifts.txt",
+      "prompt_sha256": "cf21f02284f916a04ec42d9e3bb70c9d3e4ba1f9ab0b29436ab0c06f4a06a342",
+      "prompt_characters": 6411,
+      "depends_on": [
+        "formal-pic-marking"
+      ],
+      "original_integration": "Original tempered group/model/mark/commonzero bindings remain local; no E or hJoint closure inferred",
+      "reviewed_at": "2026-10-27T05:31:15.700252+00:00"
+    },
+    {
+      "id": "theta-duplication",
+      "title": "Exact theta duplication and two-torsion divisor factorization",
+      "prompt": "evaluation/theta-duplication-assignment.txt",
+      "prompt_sha256": "828e68ede99d05fc44ba8738c5efd3b6d962fa9ec227da72d6fdbf15b4ed5420",
+      "prompt_characters": 1859,
+      "depends_on": [],
+      "original_integration": "Local source instantiation/formal4.32 verification and original cover/mark comparison still required",
+      "reviewed_at": "2026-10-27T03:23:22.143694+00:00"
+    },
+    {
+      "id": "division-theta-multiplication",
+      "title": "Standard division polynomial theta multiplication with original factors",
+      "prompt": "evaluation/division-theta-multiplication-assignment.txt",
+      "prompt_sha256": "2074c9b109aced2074fd3460b30460ce9fed34e6bf851bb760364ab312d854fb",
+      "prompt_characters": 3183,
+      "depends_on": [],
+      "original_integration": "Local source instantiation/formal4.32 verification and original cover/mark comparison still required",
+      "reviewed_at": "2026-10-27T03:23:22.143896+00:00"
+    }
+  ],
+  "component_reviews": {
+    "tate-deck-binding": {
+      "state": "terminal-reviewed",
+      "review_outcome": "partial/refused",
+      "reviewed_at": "2026-10-27T06:18:57.784326+00:00",
+      "scope": "Useful auxiliary Tate isogeny lattice/winding/full-sheet calculation, with geometric uniformization and quotient arguments written only.",
+      "reason": "Actual original-model chart/retraction/deck/marked-fibre comparison requested in item4 is explicitly NOT constructed; a conditional comparison checklist does not fulfill that assignment.",
+      "usable_subresults": [
+        "M=mu_d with d dividing ell, no d=ell inference.",
+        "c and composite winding ell, ell pullback components, cyclic deck permutation and stabilizer ellZ, retaining all sheets and orientation."
+      ],
+      "open": [
+        "Actual original model and deck orientation/sheet0 binding.",
+        "Native model morphism may require value-group extension: v(p)/(ell/d) in v(K*) for finite split model map.",
+        "Topological quotient-component identification and Tate analytic geometry remain written proofs; no original character image accepted."
+      ]
+    },
+    "formal-pic-marking": {
+      "state": "terminal-reviewed",
+      "review_outcome": "usable",
+      "reviewed_at": "2026-10-27T06:18:57.784326+00:00",
+      "scope": "Usable mathematical Picard/divisor/frame construction on the specified complete-DVR bi-infinite formal chain; formal geometry is written proof, abstract algebra kernels remote4.28 only.",
+      "reason": "Chartwise completeness/effectivity and product Cech cochains address the non-quasicompact limit. Explicit degree-one T and degree-two O(D)=T^2, global units R*, exact discrepancy obstruction retained. Sufficient companion construction for the reviewed Kummer prompt, which must derive radical-field root normalization rather than assume fixed marks.",
+      "open": [
+        "Actual completed-node normal-form/completion-ring comparisons remain to be formally instantiated; earlier Laurent linear kernel alone is insufficient.",
+        "Formal scheme/sheaf/Leray/Picard theorem not machine checked here.",
+        "Original fixed power marks require actual frame or allowed radical-field root/descent evidence; Z3 minus-one counterexample retained.",
+        "P0 is a smooth integral section; no analytic commonzero/original mark identification."
+      ]
+    },
+    "theta-duplication": {
+      "state": "terminal-reviewed",
+      "review_outcome": "usable",
+      "reviewed_at": "2026-10-27T08:35:16.652405+00:00",
+      "scope": "Exact multiplied duplication and H/D relation, Jacobi triple product/Euler nonzero, full zero set and annular norm estimate; reported remote4.28 proofs with no desired-identity premise in inspected declarations.",
+      "reason": "Actual theta definition reused; source core derives product from finite q-binomial identity and convergent limits; signs/Euler factors/zeros retained. Usable mathematical result; all remote formal verification remains pending pinned4.32.",
+      "limits": [
+        "Order-of-vanishing multiplicities not formalized.",
+        "Nonzero two-torsion translate interpretation requires characteristic not2; original setting characteristic0 retained.",
+        "No original line/frame/model/action/E/hJoint binding."
+      ]
+    },
+    "division-theta-multiplication": {
+      "state": "terminal-reviewed",
+      "review_outcome": "usable",
+      "reviewed_at": "2026-10-27T08:35:16.652405+00:00",
+      "scope": "Written odd standard-division-polynomial multiplication proof with exact normalization; remote4.28 product/derivative/automorphy/standard polynomial leading-term kernels and CONDITIONAL scalar consumer.",
+      "reason": "Divisor comparison on Tate uniformization and leading coefficient n give the proposed multiplied equality; norm1 and nP=O retained. This is usable written mathematics, NOT a machine-checked multiplication theorem.",
+      "formal_gap": "chart_value_of_multiplication and chart_value_tau_corrected explicitly assume hMult with arbitrary psiVal. hMult is the main unproved formal multiplication identity at v_j, not an original-source proof; hcorr also remains a named input.",
+      "retained_factors": "Prefactor p^(j^2), tau correction q^j*epsilon^(j^2)=q^j*epsilon^j, epsilon=r^ell/z^ell with epsilon^2=1; no r=z/P(x_j)=P_j substitution.",
+      "limits": [
+        "Tate curve/coordinates/uniformization/group law not constructed in returned formal file.",
+        "Division-polynomial divisor, local expansions, analytic constancy and multiplicities remain written inputs.",
+        "Generic scalar psiVal must be bound to actual standard psi_ell(P_j); original tau-frame/commonzero/prescribed mark bindings remain local."
+      ]
+    }
+  },
+  "submission_job_count": 4,
+  "remaining_submission_jobs": 0,
+  "reviewed_deliverable_count": 6,
+  "speedup_change": {
+    "at": "2026-10-27T05:37:42.314065+00:00",
+    "before": "one active plus five sequential submissions",
+    "after": "one active plus three reviewed batched submissions",
+    "reason": "User requested faster execution; independent mathematical parts grouped without changing project/dependencies or disturbing active job"
+  },
+  "last_remote_observation": {
+    "observed_at": "2026-10-27T08:31:35.835500+00:00",
+    "task_id": "3affccbc-1aac-4608-aee3-a16e7a7ea972",
+    "status": "IN_PROGRESS",
+    "scope": "One actual current-task SDK check; final theta batch remains IN_PROGRESS, no returned result/new dispatch/local verification"
+  }
+}

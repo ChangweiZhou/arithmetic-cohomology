@@ -1,0 +1,316 @@
+{
+  "state": "remote_complete_local_verification_in_progress",
+  "authorization": "User requested five Aristotle submissions and local verification/integration",
+  "repository_toolchain": "4.32.0",
+  "attachments": [],
+  "tasks": [
+    {
+      "kernel": "K1",
+      "prompt_sha256": "f89659316ea21bba8f59d49b59aeb7b89e5174c190d4229e8874bcf693d049a3"
+    },
+    {
+      "kernel": "K2",
+      "prompt_sha256": "80d09f4c8102d768c459c673d9afb8f7f65303316dfbc58d9fba3146aefafef1"
+    },
+    {
+      "kernel": "K3",
+      "prompt_sha256": "8163ce84968dc34654dd1d750cade76cb771aed65cafd8542e89044927e1db6c"
+    },
+    {
+      "kernel": "K4",
+      "prompt_sha256": "e6c898d26fb35e22698b0b5c7203d356ba59e7cd37f3f99a440513826c3747d1"
+    },
+    {
+      "kernel": "K5",
+      "prompt_sha256": "f9318aa1e67431f80831c5b5486905bcf09f07143cf02fb7d0c189e08bc19e48"
+    }
+  ],
+  "canonical_E_proved": false,
+  "hJoint_proved": false,
+  "submissions": [
+    {
+      "kernel": "K1",
+      "state": "submitted",
+      "started_at": "2026-10-25T23:53:58.740236+00:00",
+      "prompt_sha256": "f89659316ea21bba8f59d49b59aeb7b89e5174c190d4229e8874bcf693d049a3",
+      "files": [],
+      "scope": "Standalone mathematical instructions only; no repository files attached",
+      "project_id": "dfcf5f64-e13d-4c7e-b6f8-b7a4d512281d",
+      "delivery_confirmed": true,
+      "task_id": "9b024872-4946-4038-9c6e-0c93e02fbda6",
+      "remote_status": "COMPLETE",
+      "output_summary": "**Versions:** Lean 4.28.0 (commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b), with Mathlib at commit 8f9d9cff6bd728b17a24e163c9402775d9e6a365 (tag v4.28.0). This is not 4.32. The file has not been checked against your pinned 4.32 project, and some names may need adjusting there.\n\n**Result:** Both milestones are done and compile. The code is in `RequestProject/GateAKernelsTask1.lean` (476 lines, namespace `GateAKernels.Task1`). Its SHA256 is `4186a39cd6f38aec7e6ba6f01ddf325bf3aa9083d813f3c45fc1828db4f9c067`. The imports are:\n- `Mathlib.Algebra.MvPolynomial.CommRing`\n- `Mathlib.RingTheory.Ideal.Quotient.Operations`\n- `Mathlib.RingTheory.AdicCompletion.Algebra`\n\nThe file contains no `sorry`, `admit`, axioms, `implemented_by` or `unsafe`, and it builds with no errors or warnings.\n\n**Axioms:** `RequestProject/GateAKernelsTask1Axioms.lean` runs `#print axioms` on all 34 exported names. 32 depend on `[propext, Classical.choice, Quot.sound]` and the other 2 on `[propext, Quot.sound]`. Nothing else appears. The transcript itself isn't included: below is only my summary of it.\n\n**Milestone 1: the polynomial node ring**\n- **Definitions:** \\(B_q\\) is `NodeRing q := MvPolynomial (Fin 2) R \u29f8 Ideal.span {X 0 * X 1 - C q}`. The coefficient map is `coeff`, the generators are `nx` and `ny`, and `nx_mul_ny` proves \\(xy = c(q)\\).\n- **Universal property:** `lift g u v (h : u*v = g q)` is built with `Ideal.Quotient.lift` and `eval\u2082Hom`. Its values on coefficients, \\(x\\) and \\(y\\) are proved as simp lemmas.\n- **Extensionality:** `ringHom_ext` proves that two ring maps out of \\(B_q\\) are equal if they agree on all coefficients, on \\(x\\) and on \\(y\\).\n- **The map:** `nodeMap q \u03c6 a b (h : a*b*q = \u03c6 q)` is defined with `lift`. Lemmas `nodeMap_coeff`, `nodeMap_nx` and `nodeMap_ny` give its values.\n- **Composition (`nodeMap_comp`):** \\(F(\\varphi,a,b) \\circ F(\\psi,d,e) = F(\\varphi\\circ\\psi,\\ \\varphi(d)a,\\ \\varphi(e)b)\\). The left map is applied after the right one. The relation for the new factors is derived from the two given relations in `comp_rel`.\n- **Identity (`nodeMap_id`):** \\(F(\\mathrm{id},1,1) = \\mathrm{id}\\).\n- **Inverse:** for `\u03c6 : R \u2243+* R` and units `a b : R\u02e3`, the inverse factors are \\(\\varphi^{-1}(a^{-1})\\) and \\(\\varphi^{-1}(b^{-1})\\). Their relation is derived in `inv_rel`, and both equations are proved (`nodeMap_comp_inv`, `nodeMap_inv_comp`).\n\n**Milestone 2: adic completions (Mathlib's `AdicCompletion`)**\n- **General construction:** for any `f : S \u2192+* S` with `J \u2264 J.comap f`, `complMap J f hf` is built with Mathlib's `AdicCompletion.liftRingHom` from the level maps \\(\\hat S \\to S/J^n \\to S/J^n\\). No completed map is assumed.\n- **Proved facts about it:** `eval\u2090_complMap` (its value at each level), `complMap_algebraMap` (it extends `f`), `complMap_adicContinuous`, `complMap_comp` and `complMap_id`.\n- **Continuity condition:** `AdicContinuous` says that for every \\(n\\) there is an \\(m\\) such that anything zero at level \\(m\\) maps to something zero at level \\(n\\).\n- **Uniqueness, completion target (`adic_ringHom_ext`):** two continuous ring maps into an adic completion that agree on the image of `S` are equal. The proof uses density at each level.\n- **Uniqueness, separated target (`adic_ringHom_ext_of_isHausdorff`):** the target is any ring `T` that is a module over `A` with `[IsHausdorff K T]`. Both maps must send elements that vanish at a high enough level into `K^n \u2022 \u22a4`.\n- **What the API needs:** neither uniqueness theorem assumes arbitrary ring maps out of the completion are determined by generators. Nothing assumes Noetherianity, finite generation or completeness of `R`.\n- **Node case:** `nodeIdeal q I := I.map (coeff q)` and `CompletedNode q I` is its adic completion. For `I \u2264 I.comap \u03c6`, `complNodeMap \u03c6 a b h hI` is the completed map.\n- **Proved for the node case:**\n  - its values on the images of coefficients, \\(x\\) and \\(y\\);\n  - extensionality from coefficients, \\(x\\) and \\(y\\), in both versions (`completedNode_ringHom_ext`, `completedNode_ringHom_ext_of_isHausdorff`);\n  - `complNodeMap_comp`, which needs \\(\\varphi(I)\\subseteq I\\) and \\(\\psi(I)\\subseteq I\\);\n  - `complNodeMap_id`;\n  - `complNodeMap_comp_inv` and `complNodeMap_inv_comp`, which need \\(I \\le \\varphi^{-1}(I)\\) and \\(I \\le \\varphi(I)\\);\n  - the resulting ring isomorphism `complNodeEquiv`.\n\n**Nothing remains open, but note the limits:** no requested formula turned out to be false. Nothing here builds or claims a link to your annulus or restricted-series algebra, to canonical E/hJoint, or to Gate A closure.\n\nAll work is committed. The published files are the Lean file, the axiom-check file and the build configuration.",
+      "observed_at": "2026-10-26T00:33:21.497420+00:00",
+      "retrieval": {
+        "path": "K1/result.tar.gz",
+        "sha256": "564c521dff02cab3b4c27e532c6b2d29a501c423c802bae0973224df1c952a10",
+        "retrieved_at": "2026-10-26T00:04:20.571678+00:00",
+        "review_status": "unreviewed_do_not_execute"
+      }
+    },
+    {
+      "kernel": "K2",
+      "state": "submitted",
+      "attempted_at": "2026-10-26T00:04:20.572309+00:00",
+      "prompt_sha256": "80d09f4c8102d768c459c673d9afb8f7f65303316dfbc58d9fba3146aefafef1",
+      "files": [],
+      "attempt_history": [
+        {
+          "kernel": "K2",
+          "state": "capacity_refused_not_submitted",
+          "started_at": "2026-10-25T23:53:59.218697+00:00",
+          "prompt_sha256": "d989b527952341fcee6bc727708653effb8ec277f5f4a424ca69d6ec71d37510",
+          "files": [],
+          "scope": "Standalone mathematical instructions only; no repository files attached",
+          "error": "AristotleAPIError: You have too many projects in progress. Cancel a running task or wait for one to complete before starting another."
+        }
+      ],
+      "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
+      "delivery_confirmed": true,
+      "task_id": "e5d05c5c-25c3-4197-894a-74b496fdf879",
+      "remote_status": "COMPLETE_WITH_ERRORS",
+      "observed_at": "2026-10-26T00:33:21.932249+00:00",
+      "output_summary": "**Versions:** Lean 4.28.0 (commit `7e01a1bf5c70`) and Mathlib at tag `v4.28.0`, commit `8f9d9cff6bd728b17a24e163c9402775d9e6a365`. This is the older release your prompt said was acceptable, not 4.32. I haven't compiled it against 4.32.\n\n**Result:** both milestones are proved, with no remaining goals. All of the code is in `RequestProject/GateAK2.lean` (262 lines, single import `Mathlib.RingTheory.Localization.Away.Basic`, namespace `GateAKernels.Task2`). It depends on nothing else in the project. SHA256: `b9db740254ca0ae108d5700f91fb46067be54b4be9bf49530c18bc7395efb38b`.\n\n**Compiler output:** `lake build RequestProject.GateAK2` printed `Build completed successfully (1309 jobs).` with no errors or warnings. The file contains no `sorry`, `admit`, `axiom`, `unsafe` or `implemented_by`. Every exported statement listed below gives `#print axioms \u2026 depends on axioms: [propext, Classical.choice, Quot.sound]`.\n\n**Setup.** The structure `RootData R0 R1 S` holds `f`, `b`, `xi0`, `tau0`, `xi1`, `tau1`, `T` and the two given identities, exactly as stated: `root : f xi0 = T^2 * b xi1` and `cross : f tau0 * b xi1 = b tau1 * f xi0`. `L` is `Localization.Away (f xi0)` and `ell` is its canonical map from `S`.\n\n**Milestone 1**\n- `isUnit_ell_b_xi1`: `ell (b xi1)` is a unit. This is derived from `root`: `ell (f xi0)` is a unit and equals `ell(T^2) * ell(b xi1)`. Invertibility of the backward root is not assumed.\n- `fOpen` and `bOpen` are built with `IsLocalization.Away.lift`.\n  - Value on base elements: `fOpen_algebraMap` and `bOpen_algebraMap`; in composed form, `fOpen_comp_algebraMap` and `bOpen_comp_algebraMap`.\n  - Uniqueness (the universal property): `fOpen_unique` and `bOpen_unique`.\n  - Value on the inverted generator: `fOpen_invSelf` and `bOpen_invSelf`, giving the inverse of the corresponding unit in `L`.\n- `signed0 = algebraMap tau0 * Away.invSelf xi0`, and `signed1` is defined the same way.\n  - `fOpen_signed0` and `bOpen_signed1` give their images in `L`.\n  - `fOpen_signed0_eq_bOpen_signed1` proves `fOpen signed0 = bOpen signed1` by cancelling units inside `L` only. There is no division in `S` and no domain or field assumption.\n- `signed_compat` is the same result with all inputs as explicit parameters: the unit statement together with the signed-coordinate equality.\n\n**Milestone 2 (naturality)**\n- `RootData.Hom D D'` is a commutative square: maps `p0`, `p1`, `q` with `D'.f \u2218 p0 = q \u2218 D.f` and `D'.b \u2218 p1 = q \u2218 D.b`, preserving `xi0`, `xi1`, `tau0`, `tau1` and `T`.\n- From it I build the induced maps `map0`, `map1` and `mapL`, with value lemmas `map0_algebraMap`, `map1_algebraMap`, `mapL_ell`, `map0_invSelf` and `map1_invSelf`.\n- `mapL_comp_fOpen : mapL \u2218 fOpen = fOpen' \u2218 map0` and `mapL_comp_bOpen` are proved by `IsLocalization.ringHom_ext`, not by assuming the two lifts are equal.\n- `map0_signed0`, `map1_signed1` and `mapL_fOpen_signed0` show the signed coordinates are carried to the signed coordinates.\n- The `map_T` field (preserving `T`) is part of what a morphism is, but none of these proofs uses it.\n\n**Scope:** these are local kernels only. Nothing here claims sheaf gluing, a global tempered object, canonical E/hJoint, or Gate A closure. I have not instantiated it with your actual forward/backward doubled-root overlap maps; that step is for your integration.\n\nThe published files are `RequestProject/GateAK2.lean` and the build configuration (`lean-toolchain`, `lakefile.toml`, `lake-manifest.json`).",
+      "retrieval": {
+        "path": "K2/result.tar.gz",
+        "sha256": "e95c37b2b5373683924b64e3a2ae505133d303d474dadc4c6737ffa0c986ce4e",
+        "retrieved_at": "2026-10-26T00:11:53.255395+00:00",
+        "review_status": "unreviewed_do_not_execute"
+      }
+    },
+    {
+      "kernel": "K3",
+      "state": "submitted",
+      "attempted_at": "2026-10-26T00:11:53.256561+00:00",
+      "prompt_sha256": "8163ce84968dc34654dd1d750cade76cb771aed65cafd8542e89044927e1db6c",
+      "files": [],
+      "attempt_history": [],
+      "project_id": "0d9bbe84-fc78-4a79-b06f-5cf004c0b4f8",
+      "delivery_confirmed": true,
+      "task_id": "cc8ba6ed-8681-4b26-b4ad-c8a40d0ead6d",
+      "remote_status": "COMPLETE",
+      "observed_at": "2026-10-26T00:33:22.386955+00:00",
+      "output_summary": "**Versions:** Lean 4.28.0 (commit 7e01a1bf5c70), with Mathlib pinned at tag `v4.28.0` (manifest commit `8f9d9cff6bd7\u2026`). This is not Lean/Mathlib 4.32. You said 4.28 is acceptable for the isolated kernel, but the file has not been compiled against 4.32.\n\n**Deliverable:** `RequestProject/GateAK3.lean`, imports `import Mathlib` only, everything in namespace `GateAKernels.Task3`. SHA256: `0642dff681942fb7340e42c8398cad889a28701ffbcc0da173ce3acd4e03975d`. Building module `RequestProject.GateAK3` finished with \"Build completed successfully\" and no errors or warnings. The file contains no `sorry`, `admit`, `axiom` or `unsafe`. I ran `#print axioms` on all 21 exported declarations below; every one depends only on `[propext, Classical.choice, Quot.sound]`.\n\nBoth milestones are complete. I found no false formula, so no counterexample was needed.\n\n**Milestone 1** (\\(R[1/\\rho]\\) is `Localization.Away \u03c1`; inverses come from the universal property via `IsLocalization.Away.invSelf`; no other open subset is used):\n- `isUnit_algebraMap_left` / `isUnit_algebraMap_right`: if `x*y = \u03c1`, the images of `x` and `y` are units.\n- `isUnit_algebraMap_monomial`: if `x*y = \u03c1` and `IsUnit u`, the image of `u*\u03c1^a*x^b*y^c` is a unit, for any natural `a b c`.\n- `awayDiv \u03c4 \u03be := algebraMap \u03c4 * invSelf \u03be` in `Localization.Away \u03be`. `awayDiv_mul` proves `awayDiv \u03c4 \u03be * algebraMap \u03be = algebraMap \u03c4`. `isUnit_awayDiv` proves it is a unit when the image of `\u03c4` is a unit.\n\n**Milestone 2** (`B := KummerAlg R N c := AdjoinRoot (X^N - C c)`, with `\u03be := kummerRoot N c`):\n- `kummer_free` and `kummer_finite` (instances, for `[NeZero N]`): `B` is free and finite over `R`.\n- `kummerBasis` with `kummerBasis_apply`: an explicit basis indexed by `Fin N` whose `i`-th element is `\u03be^i`.\n- `exists_kummerBasis`: the same basis exists for every commutative ring, including the zero ring.\n- `kummer_finrank`: `finrank R B = N`.\n- `kummerRoot_pow`: `\u03be^N = c`. `isUnit_kummerRoot`: `\u03be` is a unit when `c` is (needs `N > 0`).\n- `kummerEtalePair` builds the standard \u00e9tale pair with `f = X^N - c` and `g = 1`, using the explicit identity \\(f'\\cdot(N^{-1}c^{-1}X) + f\\cdot(-c^{-1}) = 1\\). This shows \\(f'\\) is invertible modulo the monic \\(f\\).\n- `kummerEquivStandardEtale` gives `B \u2243\u2090[R]` the standard \u00e9tale algebra of that pair. From this, `kummer_etale` proves `Algebra.Etale R B` when `N > 0`, `IsUnit (N:R)` and `IsUnit c`. No \u00e9taleness hypothesis is supplied.\n- `kummerAwayRootEquiv`: `Localization.Away \u03be \u2243\u2090[B] B` when `c` is a unit (uses only `N > 0` and `IsUnit c`, not `IsUnit N`). `kummerAwayRootEquivR` is the same map as an `R`-algebra isomorphism.\n- `kummerAwayRootEquiv_algebraMap` and `kummer_algebraMap_away_bijective`: this isomorphism inverts the canonical map, and the canonical map `B \u2192 B[1/\u03be]` is bijective.\n\n**Extra assumptions and caveats:**\n- `R` is never assumed to be a field or a domain.\n- The only extra assumption is `[Nontrivial R]`, and only for `kummerBasis` and `kummer_finrank`. It is needed because over the zero ring `natDegree (X^N - c) = 0` and `finrank` is 0. `exists_kummerBasis` covers the zero ring without it.\n- I make no claim that localizations of finite algebras are finite in general. The only localization statement is `B[1/\u03be] \u2245 B`, which uses that `\u03be` is a unit.\n- Nothing here identifies formal models, covers, sheets or actions.\n\nAll work is committed and pushed. The file and build configuration are published.",
+      "retrieval": {
+        "path": "K3/result.tar.gz",
+        "sha256": "ff9d1c7e874e262f8ae84f576f2c775499b5c92e2607ef2d3f4fb520bb86c9dc",
+        "retrieved_at": "2026-10-26T00:18:54.716181+00:00",
+        "review_status": "unreviewed_do_not_execute"
+      }
+    },
+    {
+      "kernel": "K4",
+      "state": "submitted",
+      "attempted_at": "2026-10-26T00:18:54.716957+00:00",
+      "prompt_sha256": "e6c898d26fb35e22698b0b5c7203d356ba59e7cd37f3f99a440513826c3747d1",
+      "files": [],
+      "attempt_history": [],
+      "project_id": "38d67ac5-a89c-43ad-9f1a-aa1283c612af",
+      "delivery_confirmed": true,
+      "task_id": "5bfb2c4b-c99f-4d03-8025-86987e6ea561",
+      "remote_status": "COMPLETE",
+      "observed_at": "2026-10-26T00:33:22.828023+00:00",
+      "output_summary": "Both K4 milestones are proved in Lean, with no `sorry` and only the standard axioms. The statements as given were true, so nothing needed a counterexample or correction.\n\n**Versions:** Lean 4.28.0 (commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b) and Mathlib at commit `8f9d9cff6bd728b17a24e163c9402775d9e6a365`. This is not 4.32, so recheck the file in your pinned project.\n\n**Files:**\n- `RequestProject/GateAK4.lean`: the only import is `public import Mathlib`. Everything is in the namespace `GateAKernels.Task4`. SHA256: `f525ab791c22199c7a733139efe08949669e7051436df8f5cdd8ca4c7dbc614d`\n- `RequestProject/GateAK4Axioms.lean`: the `#print axioms` checks.\n\n**Build:** `lake build RequestProject.GateAK4 RequestProject.GateAK4Axioms` finished with \"Build completed successfully\" and no warnings or errors. A search for `sorry`, `admit`, `axiom`, `unsafe` and `implemented_by` found nothing. Every exported theorem depends only on `[propext, Classical.choice, Quot.sound]`.\n\n**How it is built.** The core proofs work for any normed field `K` with an ultrametric norm. Here `\ud835\udcaa K` means `(NormedField.valuation (K := K)).integer`. The results are then specialised to `\u2102_[p]`. Nothing uses discreteness, a fixed bound in powers of \\(p\\), completeness for the whole maximal ideal, or any unrelated norm.\n\n*Milestone 1*\n- **Principal generation (`exists_eq_span_singleton_of_fg`):** every finitely generated ideal of `\ud835\udcaa K` is principal. Among a finite set of generators, one of largest norm generates the ideal, because \\(\\|x\\| \\le \\|y\\|\\) implies \\(x \\in (y)\\) (`mem_span_singleton_iff_norm_le`). Principality is proved this way, not assumed.\n- **Strict contraction (`norm_lt_one_of_mem_map`):** I build by hand the ideal `normLtOneIdeal` of elements with norm < 1, using the ultrametric inequality. `Ideal.map_le_iff_le_comap` then shows the whole ideal `I.map f` lies inside it, so contraction is proved for every finite `\ud835\udcaa`-linear combination of images, not just for the image set.\n- **Generic result (`milestone1`):** `J = I.map f` is finitely generated, `J \u2260 \u22a5`, and `J = Ideal.span {a}` with `a \u2260 0` and \\(\\|a\\| < 1\\).\n\n*Milestone 2*\n- **Powers are closed balls:** `mem_span_singleton_pow_iff` and `coe_image_span_singleton_pow` show the image of \\((a)^n\\) in `K` is exactly the closed ball of radius \\(\\|a\\|^n\\).\n- **Completeness of \ud835\udcaa:** `\ud835\udcaa K` is closed in `K` (`isClosed_\ud835\udcaa`), so it is complete when `K` is (`completeSpace_\ud835\udcaa`).\n- **Principal kernel (`isAdicComplete_span_singleton`):** if `K` is complete, `a \u2260 0` and \\(\\|a\\| < 1\\), then `IsAdicComplete (Ideal.span {a}) (\ud835\udcaa K)`. Separatedness holds because \\(\\|x\\| \\le \\|a\\|^n \\to 0\\). For precompleteness, an adic-Cauchy sequence is Cauchy in `K`; its limit lies in `\ud835\udcaa`, and the bound \\(\\|g_n - L\\| \\le \\|a\\|^n\\) passes to the limit because the ball is closed.\n- **Assembly lemma (`isAdicComplete_map_of_principal`):** takes any separately proved principal-adic-completeness theorem and gives `IsAdicComplete (I.map f) (\ud835\udcaa K)`. `isAdicComplete_map` applies it to the principal kernel above.\n\n*Specialisation to \u2102_[p]*\n- `padic_milestone1`, `padic_isAdicComplete_span_singleton` and `padic_isAdicComplete_map` restate the results with `O = (NormedField.valuation (K := \u2102_[p])).integer` and the default `\u2016\u00b7\u2016` notation.\n\n**Norm mismatch on \u2102_[p].** In this Mathlib, `\u2016\u00b7\u2016` on `\u2102_[p]` can mean two different instances:\n- the completion norm, which is what plain notation picks by default;\n- the norm from `PadicComplex.instNormedField`, which is the one `NormedField.valuation` uses.\n\nThey are not definitionally equal. `padic_norm_eq` proves they agree at every point, and the \u2102_[p] theorems use it to accept hypotheses in the default notation. Watch for the same issue when you port to 4.32.\n\nAs you asked, these are local kernels only. They make no claim about canonical E/hJoint or about closing Gate A.",
+      "retrieval": {
+        "path": "K4/result.tar.gz",
+        "sha256": "8ba6656f65899382b929f83461ded28d7eec2e3372ea765bde51561428da7661",
+        "retrieved_at": "2026-10-26T00:28:23.526576+00:00",
+        "review_status": "unreviewed_do_not_execute"
+      }
+    },
+    {
+      "kernel": "K5",
+      "state": "submitted",
+      "attempted_at": "2026-10-26T00:28:23.527178+00:00",
+      "prompt_sha256": "f9318aa1e67431f80831c5b5486905bcf09f07143cf02fb7d0c189e08bc19e48",
+      "files": [],
+      "attempt_history": [],
+      "project_id": "03cf0974-f1f0-4701-b809-a2561fb89594",
+      "delivery_confirmed": true,
+      "task_id": "4fd6fa2d-5a4c-43fc-b3c1-49a75c98f9b1",
+      "remote_status": "COMPLETE",
+      "observed_at": "2026-10-26T00:33:23.264348+00:00",
+      "output_summary": "I proved both K5 milestones in Lean. The formula holds exactly as you stated it, so no counterexample or correction was needed. Nothing is left open.\n\n**Versions:** Lean 4.28.0 (commit `7e01a1bf5c70fc6167d49c345d3bf80596e9a79b`) and Mathlib at commit `8f9d9cff6bd728b17a24e163c9402775d9e6a365` (`v4.28.0`). I have not compiled it under 4.32. The only import is `Mathlib`.\n\n**File:** `RequestProject/GateAK5.lean`, namespace `GateAKernels.Task5`. SHA256: `b19799e0ed42f00ee9bd2da42aedfb1a994833f6de0dcbd7b9c8215fc8a1c826`. It does not depend on any other project file.\n\n**Compiler result:** building `RequestProject.GateAK5` succeeded with no errors or warnings. The file contains no `sorry`, `admit` or `axiom`. Each of the 13 exported theorems listed below reports only `[propext, Classical.choice, Quot.sound]` under `#print axioms`.\n\n**Definitions.** `thetaFactor` and `partialCorrection` are defined over any commutative ring, not just a field. This lets the same definition be used on the source ring `A` and pushed to `K`. `explicitProduct` names the right-hand side of milestone one. Two supporting results, `map_thetaFactor` and `map_partialCorrection`, show that a ring hom passes through both definitions; they are proved with `map_mul`, `map_sub`, `map_pow` and `map_prod`.\n\n**Milestone one**\n- `thetaFactor_succ_div`: the identity for a single factor. It uses the exponent arithmetic `a^((k+1)M) = (a^M)^(k+1)` and `a^((k+1)M)\u00b7a^M = (a^M)^(k+2)`.\n- `partialCorrection_div`: the requested equality for all `M n : \u2115` and all `x a : K`, with no `x \u2260 0` and no `M \u2260 0` assumption. `partialCorrection_div_eq_explicitProduct` restates it using `explicitProduct`.\n- Edge cases under Lean's convention that dividing by zero gives zero:\n  - `partialCorrection_div_zero`: at `x = 0` with `M \u2260 0`, both sides equal `1`.\n  - `partialCorrection_div_M_zero`: at `M = 0`, both sides equal `0^n`, because every factor is `(1-1)(1-1) = 0`.\n- `map_partialCorrection_eq`: specialization along any `f : A \u2192+* K` with `f y = f a / f x`. It pushes the product through `f` using `map_prod`/`map_pow`, then applies milestone one. The specialized identity itself is not assumed.\n\n**Milestone two.** These need only a Hausdorff topology on `K` (which covers any Hausdorff topological field); no topological-ring structure is used.\n- `specialized_limit_unique`: if `f(partialCorrection x y a M n) \u2192 f L` and the explicit products tend to `C`, then `f L = C`. It rewrites the first sequence term by term with milestone one and then applies uniqueness of limits (`tendsto_nhds_unique`).\n- `specialized_limit_unique_of_continuous`: the same conclusion when the first convergence instead comes from `partialCorrection x y a M n \u2192 L` in `A` together with continuity of `f`.\n\nNo infinite product value is assumed, and no theta functional equation is re-proved.\n\n**Helpers for your integration step**\n- `partialCorrection_sign`: if `\u03b4^2 = 1`, the sign `\u03b4` on both `x` and `y` drops out at level `M = 2N`.\n- `partialCorrection_chart`: the case `x = v/\u03c1^j`, `y = \u03c1/x`, `a = \u03c1`, `M = 2N`.\n- `partialCorrection_chart_sign`: the same with `x = \u03b4\u00b7v/\u03c1^j` and `\u03b4^2 = 1`. The sign survives inside `y = \u03c1/(\u03b4\u00b7v/\u03c1^j)` and only disappears after raising to the even power `2N`.\n\nNo common theta factors are cancelled anywhere. These are local kernels only; they make no claim about canonical E/hJoint or about closing Gate A.\n\nI published the file together with `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`.",
+      "retrieval": {
+        "path": "K5/result.tar.gz",
+        "sha256": "ba9e07f7a2399761a2b836d87daf0684ebadc4ba1037df75778b1bd96ebbbd8b",
+        "retrieved_at": "2026-10-26T00:33:23.937446+00:00",
+        "review_status": "unreviewed_do_not_execute"
+      }
+    }
+  ],
+  "observed_at": "2026-10-26T00:33:23.942177+00:00",
+  "submitted_count": 5,
+  "terminal_count": 5,
+  "last_events": [
+    "K5: IN_PROGRESS -> COMPLETE",
+    "K5: terminal export retrieved; local review and verification required"
+  ],
+  "local_review_updated_at": "2026-10-27T18:28:22.951455+00:00",
+  "local_reviews": {
+    "K1": {
+      "archive_safety": "all member names and symlinks checked; only two whitelisted regular Lean files read",
+      "remote_source_sha256": "4186a39cd6f38aec7e6ba6f01ddf325bf3aa9083d813f3c45fc1828db4f9c067",
+      "forbidden_construct_scan": "clear",
+      "local_verification": {
+        "state": "pass",
+        "session_exit_code": 0,
+        "source": "Iut/SourceFaithful/Algebra/NodeActionKernel.lean",
+        "audit_count": 59,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "log": "local-4.32.log"
+      },
+      "original_annulus_bridge": {
+        "state": "pass",
+        "module": "GateACanonicalActionKernelBridge",
+        "source_sha256": "b094e2cd6b6e48e4716497f3d519f33e10b80718dc63224c0da6b757d07ad1bf",
+        "scope": "K1 polynomial action restricts to original annulus; actual completed-node composition derived using original restricted-series uniqueness",
+        "global_chain_action": "not yet checked",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "E_hJoint": "open",
+      "global_chain_action": {
+        "state": "repair_saved_awaiting_next_grant",
+        "failure": "generic-chain-attempt1-failed.log",
+        "session_id": 80511,
+        "exit_code": 1,
+        "scope": "Generic dependent scalar rewrite and missing Spf namespace; original Group not reached. No module exports accepted; proof transport repair saved by actions."
+      }
+    },
+    "K2": {
+      "remote_status": "COMPLETE_WITH_ERRORS",
+      "remote_summary": "Claims both milestones compile; raw status retained, local check required",
+      "source_sha256": "b9db740254ca0ae108d5700f91fb46067be54b4be9bf49530c18bc7395efb38b",
+      "archive_safety": "checked all names/links; only whitelisted regular file read",
+      "forbidden_construct_scan": "clear",
+      "local_verification": {
+        "state": "pass",
+        "exit_code": 0,
+        "audit_count": 37,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "log": "local-4.32.log"
+      },
+      "original_adapter": {
+        "state": "pass",
+        "module": "GateANativeThetaRootKernelBridge",
+        "source_sha256": "8ac7d6795dd740782b8a55f512930c6bf961f81616088c8ded5cd5b349912c24",
+        "scope": "Original doubled forward/backward root maps and original tau transition instantiate K2; backward root invertibility and exact original signed tau/xi adjacency derived on original forward-root localization",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "global_sheaf_gluing": "not constructed",
+        "TempObj": "not constructed"
+      }
+    },
+    "K3": {
+      "source_sha256": "0642dff681942fb7340e42c8398cad889a28701ffbcc0da173ce3acd4e03975d",
+      "archive_safety": "member names and links checked; one regular Lean file whitelisted",
+      "scope": "Local finite free Kummer algebra/etaleness and generic units, no original cover identification",
+      "forbidden_construct_scan": "clear",
+      "audit_count": 26,
+      "local_verification": {
+        "state": "pass",
+        "exit_code": 0,
+        "audit_count": 26,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "source_sha256": "da9a8af10f142e100c0e47c4beadcdb63ff671feb578403bed70ab9151d03aea",
+        "log": "attempt2-4.32.log",
+        "adapters": "narrow imports; explicit evaluation and unit-of-one rewrites only"
+      },
+      "original_adapter": {
+        "state": "pass",
+        "module": "GateANativeThetaKummerKernelBridge",
+        "source_sha256": "d9cd9376d4b5b05dc27d8dcbd63b97f85f50daf03b171de1e9a92a4c16bca130",
+        "scope": "Original doubled-root algebra finite/free with actual N-element root-power basis; original node coordinates units after inverting only original rho",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "global_original_finite_etale_cover": "not constructed",
+        "TempObj": "not constructed"
+      }
+    },
+    "K4": {
+      "source_sha256": "f525ab791c22199c7a733139efe08949669e7051436df8f5cdd8ca4c7dbc614d",
+      "archive_safety": "member names and links checked; one regular Lean file whitelisted",
+      "scope": "Contracting finite generated image ideal, derived principality and adic completeness; original source bounds not assumed proved",
+      "forbidden_construct_scan": "clear",
+      "audit_count": 24,
+      "local_verification": {
+        "state": "pass",
+        "exit_code": 0,
+        "audit_count": 24,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "log": "attempt3-4.32.log",
+        "source_sha256": "d597b473453fc38e1413dbf58674f5f9c03c8ccc4ac44d0a51ce9a1095fc3b27",
+        "adapters": "narrow imports; explicit empty ideal-span typing; 4.32 normedField name and redundant tactic repair"
+      },
+      "local_adapter": "narrow Mathlib imports, proofs unchanged",
+      "original_adapter": {
+        "state": "unverified_repair_saved",
+        "module": "GateANativeThetaSourceIdeal",
+        "failure": "original-ideal-attempt1-failed.log",
+        "blocker": "Valuation-integer local-ring synthesis and literal originalIntegerHom coercion/injectivity; explicit repairs saved, no checker retry yet",
+        "owner": "gate_a_evaluation"
+      }
+    },
+    "K5": {
+      "source_sha256": "b19799e0ed42f00ee9bd2da42aedfb1a994833f6de0dcbd7b9c8215fc8a1c826",
+      "archive_safety": "all member names/links checked; only whitelisted regular Lean file read",
+      "scope": "Finite product specialization and uniqueness of two established limits; no original evaluation hom assumed constructed",
+      "forbidden_construct_scan": "clear",
+      "audit_count": 16,
+      "local_verification": {
+        "state": "pass",
+        "exit_code": 0,
+        "audit_count": 16,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "log": "local-4.32.log",
+        "source_sha256": "b1e5c7ae0f4be7c3b4ab354f6bcb28b76d1f7436608515beb125b250e8168e25",
+        "adapters": "narrow imports only"
+      },
+      "local_adapter": "narrow imports only",
+      "original_adapter": {
+        "state": "pass",
+        "module": "GateAFiniteThetaChartPartial",
+        "source_sha256": "cc223fdc496adeb5f7a266d3c8d5f25afdbf529bfe2a443bea52c61012d998d6",
+        "declaration_count": 3,
+        "theorem_audit_count": 2,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "scope": "Exact finite correction-product specialization at saved original rho/chartX/chartY coordinate expressions, chart -j; no marked scalar point or actual completed-node evaluation map constructed",
+        "log": "original-chart-pass-4.32.log"
+      }
+    }
+  }
+}

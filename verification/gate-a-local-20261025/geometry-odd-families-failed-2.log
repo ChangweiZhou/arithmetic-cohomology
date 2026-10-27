@@ -1,0 +1,57 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOddFamilies.lean:24:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateAFiniteThetaOddFamilies.oddCoeff_at`:
+  [CompleteSpace K]
+  [IsUltrametricDist K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace K] [IsUltrametricDist K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOddFamilies.lean:34:4: error: failed to synthesize
+  HasDistribNeg Kˣ
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOddFamilies.lean:87:6: error: Tactic `rfl` failed: equality lhs
+  (p ^ N) ^ (1 + r * 2) * (p ^ (thetaExp r * 2) * (-1) ^ r)
+is not definitionally equal to rhs
+  p ^ (thetaExp r * 2) * ((-1) ^ r * (p ^ N) ^ (1 + r * 2))
+
+K : Type u_1
+inst✝² : NormedField K
+inst✝¹ : CompleteSpace K
+inst✝ : IsUltrametricDist K
+T : TateParameter K
+p : Kˣ
+hp : p ^ 2 = T.q
+N : ℕ
+r : ℤ
+hq : ∀ (s : ℤ), T.q ^ thetaExp s = p ^ (2 * thetaExp s)
+he : -(↑N * ↑N) + 2 * thetaExp (r + ↑N) = ↑N * (2 * r + 1) + 2 * thetaExp r
+⊢ (p ^ N) ^ (1 + r * 2) * (p ^ (thetaExp r * 2) * (-1) ^ r) = p ^ (thetaExp r * 2) * ((-1) ^ r * (p ^ N) ^ (1 + r * 2))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOddFamilies.lean:132:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateAFiniteThetaOddFamilies.oddMultiplier_power`:
+  [CompleteSpace K]
+  [IsUltrametricDist K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace K] [IsUltrametricDist K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOddFamilies.lean:180:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateAFiniteThetaOddFamilies.oddMultiplier_power_level`:
+  [CompleteSpace K]
+  [IsUltrametricDist K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace K] [IsUltrametricDist K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Iut.SourceFaithful.GateAFiniteThetaOddFamilies.oddCoeff_weight' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOddFamilies.denominator_weight_level' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOddFamilies.actual_F_as_coefficients_level' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

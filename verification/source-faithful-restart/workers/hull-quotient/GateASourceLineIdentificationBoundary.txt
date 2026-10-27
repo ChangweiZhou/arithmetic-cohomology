@@ -1,0 +1,70 @@
+EXACT ORIGINAL SOURCE-LINE COMPARISON BOUNDARY (source-only review)
+
+Read: EtTh.txt pp12-14,17-18; GateASourceConstTower; GateALevelRootCover;
+GateASourceEtaLevelLine; GateAOriginalDegreeOneLine; GateACuspThetaPowerLine.
+No new proof premise/interface/line replacement is introduced by this note.
+
+1. SAME models and precise frames
+Let T = GateASourceConstTower.Actual.actualTower D w htwo hw.
+C_n is tateChainInv(T.R n,T.I n,T.q n,T.q_mem n).
+For n|m put k=m/n; the actual accepted base map C_m→C_n sends
+x_n↦x_m^k, y_n↦y_m^k, T_n↦T_m^k, with the SAME original rts.
+Use GateALevelNodeMap.overlapLevelMap_T_pow and
+GateALevelRootCover.axLevel_cuspMult, not a fresh cocycle.
+
+The source degree-one frame e_(n,i) has adjacent transition T_n.
+The exact required marking is f_mn^*(e_(n,i))↦e_(m,i)^(tensor k).
+Its inverse-root coordinate is t_(n,i)=e_(n,i)^(-1), so the induced
+root-algebra map is t_(n,i)↦t_(m,i)^k. This is precisely the accepted
+original power-lift convention, not its inverse. KEEP k=m/n.
+For m=2n this gives the prescribed doubled line Ldd_n=L_(2n)^2;
+its transition is T_(2n)^2, the quadratic divisor cocycle.
+The original evaluation v/rho^j is on chart -j. Do not replace i by+j.
+
+2. Concrete sheaf comparison to construct next
+On the SAME coherent C_n, use the existing degree-one T cocycle and
+its tensor power, without re-proving cocycle identities. Construct
+f_mn.pullbackModules.obj(line_n) ≅ line_m^(tensor k), with local
+coefficient map EXACTLY the marked frame map above. This must be an
+isomorphism of actual sheaves, not equality of numerical transition
+values. Existing scheme-only pullback-twist APIs do not automatically
+apply to these LocallyRingedSpaces; direct modTwistMk chart descent
+with the already checked global map is the concrete implementation route.
+
+3. First missing ORIGINAL identification (not assumed)
+The accepted C_n construction has not yet been identified, as a marked
+normalization over the original Y, with EtTh's Y_n. Geometry's next
+formal-cover→original Coordinate-algebra/projective ModelCode realization
+is the corresponding source-cover boundary. The needed comparison must
+retain component labels/cusps and the actual f_mn maps. Merely matching
+T transitions on a different chain cannot supply it.
+
+EtTh defines L_n by the degree function identically1 under
+Pic(Y_n)≅Z^Z, then FIXES L_n^n≅L_1|Y_n. The existing
+GateAOriginalDegreeOneLine proves a literal T representative and its
+quadratic square, but explicitly DOES NOT prove the Pic identification
+or prescribed all-N pullback marking. Therefore it cannot yet be used
+as an equality with the inherited original L_n. A valid bridge must either
+transport the actual prescribed frames under the marked normalization
+comparison, or prove the degree-one representative and its fixed
+power identification realize that SAME prescribed source class/marking.
+Do not add such an identification as an input hypothesis to claim closure.
+
+4. TWO actions — why the base GK action is insufficient
+The inherited Prop1.1 lift comes from the actual s1-preserving action on
+L1, its fixed L_n^n≅pullback(L1), and the ORIGINAL root s_n over J_n.
+Its local multiplier must be extracted from those retained root sections.
+It is not determined solely by the period phase sigma(q_n)/q_n.
+The DISTINCT tau-preserving lift is controlled on the SAME doubled line
+by the already checked tau polynomial factor zeta^(1+i-i^2), hence local
+inverse multiplier zeta^(i^2-i-1). Gluing that lift does not identify the
+inherited one; choosing it twice would force a spurious trivial eta.
+
+5. Actual consumer and non-closure
+After actual sheaf/mark comparison, compare these two lifts on constant
+multiples of tau_n; prove the resulting ratio lies in the SAME original
+mu_n (or mu_(2n) in the stated larger action), and derive all-N power laws
+from the retained marked frame/root maps, not independent root choices.
+Then consume Geometry's actual original TempObj, all finite/graph sheets,
+marked fibre orbit and semilinearity to construct ThetaRootObjects and E.
+None of the currently accepted local/formal passes closes E or hJoint.

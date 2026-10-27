@@ -1,0 +1,30 @@
+SOURCE-ONLY replacement final proof, pending root review and CoordinateBridge2 check.
+Frozen failed InvApp source is not edited here.
+
+Required import: GateASourceLineCoordinateBridge
+Required open: GateASourceLineCoordinateBridge
+
+Proof plan for originalDirectSectionMap_eq_intrinsic:
+1. Keep explicit originalInvAppIso n/m proofs.
+2. rw [originalDirectSectionMap_eq, intrinsicSectionMap_coordinates].
+3. simp only [overlapSectionsEquiv_coordinates].
+4. Instantiate categorical_coordinate_cancellation with BOTH coordinate equivalences
+   globalSectionsEquiv (GateARootChainGlue.Jx
+     ((actualTower D w htwo hw).R level)
+     ((actualTower D w htwo hw).I level)
+     ((actualTower D w htwo hw).q level)).
+   These are EXACTLY the public typed coordinates in step2, with no overlapIdeal
+   or private T abbreviation remaining in the target expression.
+5. The isos are @asIso CommRingCat _ _ _ (LRS.invApp (sourceOverlap ... level i) top)
+   (originalInvAppIso ... level i); the morphism is Gamma.map of the SAME
+   canonicalOverlapRestriction.op.
+6. simpa only [GateAOpenImmersionSectionKernel.sectionRingEquiv,
+   LocallyRingedSpace.Gamma_map_op, LocallyRingedSpace.IsOpenImmersion.invApp]
+   using that generic equality. (Use the actual Lean Unicode Γ_map_op name.)
+
+The new bridge exposes BOTH overlap-section coordinates and the entire intrinsic
+ring-hom formula as public typed equalities, independently of imported private T.
+Both bridge proofs are source-only rfl drafts, not accepted yet. No private tower
+unfolding, adic-instance choice, target compatibility premise or limit increase
+is proposed. If residual carrier equality persists, normalize only public imageTop/
+opensFunctor wrapper definitions in a generic lemma before source specialization.

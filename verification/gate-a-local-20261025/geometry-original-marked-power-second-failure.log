@@ -1,0 +1,40 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:120:35: error: Application type mismatch: The argument
+  h
+has type
+  evaluationPoint h27 D htwo w hw z j = WeierstrassCurve.Affine.Point.some a b ha
+but is expected to have type
+  WeierstrassCurve.Affine.Point.some a b ha = WeierstrassCurve.Affine.Point.some a b ha
+in the application
+  Exists.intro ha h
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaOriginalMarkedPower.lean:144:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?n • 0
+in the target expression
+  InitialThetaData.ℓ D • WeierstrassCurve.Affine.Point.zero = 0
+
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+j : ℕ
+hne : InitialThetaData.ℓ D • evaluationPoint h27 D htwo w hw z j ≠ 0
+hP : evaluationPoint h27 D htwo w hw z j = WeierstrassCurve.Affine.Point.zero
+⊢ InitialThetaData.ℓ D • WeierstrassCurve.Affine.Point.zero = 0
+'Iut.SourceFaithful.GateAFiniteThetaOriginalMarkedPower.divisionWitness_to_originalPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalMarkedPower.divisionWitness_over_original_commonBase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalMarkedPower.exists_commonOriginalMarkedFractionMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalMarkedPower.original_evaluationPoint_modelCoordinates' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaOriginalMarkedPower.original_evaluationPoint_avoids_nativePsi' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

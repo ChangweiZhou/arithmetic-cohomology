@@ -1,0 +1,48 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/TwistCoefficientComposition.lean:63:2: error: Type mismatch: After simplification, term
+  ht
+ has type
+  @Eq (↑((SheafOfModules.unit Z.ringSheaf).val.obj (op (sourcePreimage g (sourcePreimage f A) ⊓ W i))))
+    ((sourceSection g (modTwistComp ((ConcreteCategory.hom (Φ.val.app (op A))) s) i) |_
+        (sourcePreimage g (sourcePreimage f A) ⊓ W i))
+      ⋯)
+    ((sourceSection g (sourceSection f (modTwistComp s i)) |_ (sourcePreimage g (sourcePreimage f A) ⊓ W i)) ⋯)
+but is expected to have type
+  @Eq (↑((SheafOfModules.unit Z.ringSheaf).val.obj (op ((Opens.map g.base).obj (sourcePreimage f A) ⊓ W i))))
+    ((sourceSection g (modTwistComp t i) |_ (sourcePreimage g (sourcePreimage f A) ⊓ W i)) ⋯)
+    ((sourceSection g (sourceSection f (modTwistComp s i)) |_ (sourcePreimage (g ≫ f) A ⊓ W i)) ⋯)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/TwistCoefficientComposition.lean:93:2: error: Type mismatch: After simplification, term
+  coefficientHom_comp f g hV hW a b c Φ Ψ Θ hΦ hΨ hΘ
+ has type
+  @Eq
+    (modTwist (SheafOfModules.unit X.ringSheaf) a ⟶
+      (SheafOfModules.pushforward
+            (Hom.toRingSheafHom f ≫
+              ((Opens.map f.base).sheafPushforwardContinuous RingCat (Opens.grothendieckTopology ↑↑X.toPresheafedSpace)
+                    (Opens.grothendieckTopology ↑↑Y.toPresheafedSpace)).map
+                (Hom.toRingSheafHom g))).obj
+        (modTwist (SheafOfModules.unit Z.ringSheaf) c))
+    (Φ ≫
+      (SheafOfModules.pushforward (Hom.toRingSheafHom f)).map Ψ ≫
+        (SheafOfModules.pushforwardComp (Hom.toRingSheafHom f) (Hom.toRingSheafHom g)).hom.app
+          (modTwist (SheafOfModules.unit Z.ringSheaf) c))
+    Θ
+but is expected to have type
+  @Eq
+    (modTwist (SheafOfModules.unit X.ringSheaf) a ⟶
+      (SheafOfModules.pushforward (Hom.toRingSheafHom (g ≫ f))).obj (modTwist (SheafOfModules.unit Z.ringSheaf) c))
+    (Φ ≫
+      (SheafOfModules.pushforward (Hom.toRingSheafHom f)).map Ψ ≫
+        (SheafOfModules.pushforwardComp (Hom.toRingSheafHom f) (Hom.toRingSheafHom g)).hom.app
+            (modTwist (SheafOfModules.unit Z.ringSheaf) c) ≫
+          𝟙
+            ((SheafOfModules.pushforward (Hom.toRingSheafHom (g ≫ f))).obj
+              (modTwist (SheafOfModules.unit Z.ringSheaf) c)))
+    Θ
+'Iut.SourceFaithful.TwistCoefficientComposition.coefficientHom_comp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.TwistCoefficientComposition.coefficientHom_comp_of_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

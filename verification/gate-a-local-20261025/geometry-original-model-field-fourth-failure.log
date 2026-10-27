@@ -1,0 +1,59 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:18:0: warning: automatically included section variable(s) unused in theorem `Iut.SourceFaithful.GateAFiniteThetaModelFunctionField.transcendental_originalX`:
+  [CharZero k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaModelFunctionField.lean:101:50: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (aeval ?x) X
+in the target expression
+  ↑(aeval
+          (↑(V.map (algebraMap k F)).u ^ 2 *
+              ψ
+                ((algebraMap T.toAffine.CoordinateRing T.toAffine.FunctionField)
+                  ((Affine.CoordinateRing.mk T.toAffine) (C X))) +
+            (V.map (algebraMap k F)).r))
+      X =
+    (algebraMap k F) (↑V.u ^ 2) *
+        ψ
+          ((algebraMap T.toAffine.CoordinateRing T.toAffine.FunctionField)
+            ((Affine.CoordinateRing.mk T.toAffine) (C X))) +
+      (algebraMap k F) V.r
+
+k : Type u_1
+F : Type u_2
+inst✝⁴ : Field k
+inst✝³ : CharZero k
+inst✝² : Field F
+inst✝¹ : Algebra k F
+W : WeierstrassCurve k
+inst✝ : W.IsElliptic
+V : VariableChange k
+T : WeierstrassCurve k
+hV : V • W = T
+ψ : T.toAffine.FunctionField →ₐ[k] F
+⊢ ↑(aeval
+          (↑(V.map (algebraMap k F)).u ^ 2 *
+              ψ
+                ((algebraMap T.toAffine.CoordinateRing T.toAffine.FunctionField)
+                  ((Affine.CoordinateRing.mk T.toAffine) (C X))) +
+            (V.map (algebraMap k F)).r))
+      X =
+    (algebraMap k F) (↑V.u ^ 2) *
+        ψ
+          ((algebraMap T.toAffine.CoordinateRing T.toAffine.FunctionField)
+            ((Affine.CoordinateRing.mk T.toAffine) (C X))) +
+      (algebraMap k F) V.r
+'Iut.SourceFaithful.GateAFiniteThetaModelFunctionField.transcendental_originalX' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaModelFunctionField.modelFunctionFieldMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaModelFunctionField.modelFunctionFieldMap_xF' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaModelFunctionField.modelFunctionFieldMap_yF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

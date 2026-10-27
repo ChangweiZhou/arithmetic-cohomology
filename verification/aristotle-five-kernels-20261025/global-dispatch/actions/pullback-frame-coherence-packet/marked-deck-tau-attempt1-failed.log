@@ -1,0 +1,185 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:15:54: error: unsolved goals
+S : Type u_2
+inst✝ : CommRing S
+δ : Sˣ
+q : S
+m n : ℕ
+⊢ C (q ^ m) * (eval₂Hom C ![C ↑δ * X 0, C ↑δ⁻¹ * X 1]) (X 0 ^ n) = C (q ^ m) * X 0 ^ n * C (↑δ ^ n)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:16:40: warning: This simp argument is unused:
+  map_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [deckSubstitution, map_mul, m̵a̵p̵_̵p̵o̵w̵,̵ ̵eval₂Hom_C, eval₂Hom_X',
+  ̵  ̵ ̵ ̵Matrix.cons_val_zero, mul_pow,
+  ̲  ̲ ̲ ̲← map_pow, zpow_natCast, Units.val_pow_eq_pow_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:16:61: warning: This simp argument is unused:
+  eval₂Hom_X'
+
+Hint: Omit it from the simp argument list.
+  simp only [deckSubstitution, map_mul, map_pow, eval₂Hom_C, e̵v̵a̵l̵₂̵H̵o̵m̵_̵X̵'̵,̵Matrix.cons_val_zero, mul_pow,
+  ̲  ̲ ̲ ̲← map_pow, zpow_natCast, Units.val_pow_eq_pow_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:17:4: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [deckSubstitution, map_mul, map_pow, eval₂Hom_C, eval₂Hom_X', M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵ ̵mul_pow, ← map_pow,
+  ̲  ̲ ̲ ̲zpow_natCast, Units.val_pow_eq_pow_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:17:26: warning: This simp argument is unused:
+  mul_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [deckSubstitution, map_mul, map_pow, eval₂Hom_C, eval₂Hom_X',
+  ̵  ̵ ̵ ̵Matrix.cons_val_zero,
+  ̲ m̵u̵l̵_̵p̵o̵w̵,̵  ̲ ̲← map_pow, zpow_natCast, Units.val_pow_eq_pow_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:17:35: warning: This simp argument is unused:
+  ← map_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [deckSubstitution, map_mul, map_pow, eval₂Hom_C, eval₂Hom_X',
+  ̵  ̵ ̵ ̵Matrix.cons_val_zero,
+  ̲  ̲ ̲ ̲mul_pow, ←̵ ̵m̵a̵p̵_̵p̵o̵w̵,̵ ̵zpow_natCast, Units.val_pow_eq_pow_val]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:22:57: error: unsolved goals
+S : Type u_2
+inst✝ : CommRing S
+δ : Sˣ
+q : S
+m n : ℕ
+⊢ C (q ^ m) * (eval₂Hom C ![C ↑δ * X 0, C ↑δ⁻¹ * X 1]) (X 1 ^ n) = C (q ^ m) * X 1 ^ n * C ↑(δ ^ n)⁻¹
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:23:40: warning: This simp argument is unused:
+  map_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [deckSubstitution, map_mul, m̵a̵p̵_̵p̵o̵w̵,̵ ̵eval₂Hom_C, eval₂Hom_X',
+  ̵  ̵ ̵ ̵Matrix.cons_val_one,
+  ̲  ̲ ̲ ̲Matrix.cons_val_zero, mul_pow, ← map_pow,
+  ̵  ̵ ̵ ̵zpow_neg, zpow_natCast, Units.val_pow_eq_pow_val,
+  ̲  ̲ ̲ ̲inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:23:61: warning: This simp argument is unused:
+  eval₂Hom_X'
+
+Hint: Omit it from the simp argument list.
+  simp only [deckSubstitution, map_mul, map_pow, eval₂Hom_C, e̵v̵a̵l̵₂̵H̵o̵m̵_̵X̵'̵,̵
+  ̵ ̵ ̵ ̵ ̵Matrix.cons_val_one,
+  ̲  ̲ ̲ ̲Matrix.cons_val_zero, mul_pow, ← map_pow,
+  ̵  ̵ ̵ ̵zpow_neg, zpow_natCast, Units.val_pow_eq_pow_val,
+  ̲  ̲ ̲ ̲inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:24:4: warning: This simp argument is unused:
+  Matrix.cons_val_one
+
+Hint: Omit it from the simp argument list.
+  simp only [deckSubstitution, map_mul, map_pow, eval₂Hom_C, eval₂Hom_X', M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵ ̵Matrix.cons_val_zero,
+  ̲  ̲ ̲ ̲mul_pow, ← map_pow, zpow_neg, zpow_natCast, Units.val_pow_eq_pow_val, inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:24:25: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [deckSubstitution, map_mul, map_pow, eval₂Hom_C, eval₂Hom_X', Matrix.cons_val_one,
+  ̲  ̲ ̲ ̲M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵ ̵mul_pow, ← map_pow, zpow_neg, zpow_natCast, Units.val_pow_eq_pow_val, inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:24:47: warning: This simp argument is unused:
+  mul_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [deckSubstitution, map_mul, map_pow, eval₂Hom_C, eval₂Hom_X', Matrix.cons_val_one,
+  ̲  ̲ ̲ ̲Matrix.cons_val_zero, m̵u̵l̵_̵p̵o̵w̵,̵ ̵← map_pow, zpow_neg, zpow_natCast, Units.val_pow_eq_pow_val, inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:24:56: warning: This simp argument is unused:
+  ← map_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [deckSubstitution, map_mul, map_pow, eval₂Hom_C, eval₂Hom_X',
+  ̵  ̵ ̵ ̵Matrix.cons_val_one,
+  ̲  ̲ ̲ ̲Matrix.cons_val_zero, mul_pow, ←̵ ̵m̵a̵p̵_̵p̵o̵w̵,̵
+  ̵ ̵ ̵ ̵ ̵zpow_neg, zpow_natCast, Units.val_pow_eq_pow_val, inv_pow]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:25:28: warning: This simp argument is unused:
+  Units.val_pow_eq_pow_val
+
+Hint: Omit it from the simp argument list.
+  simp only [deckSubstitution, map_mul, map_pow, eval₂Hom_C, eval₂Hom_X', Matrix.cons_val_one,
+  ̲  ̲ ̲ ̲Matrix.cons_val_zero, mul_pow, ← map_pow, zpow_neg, zpow_natCast, U̵n̵i̵t̵s̵.̵v̵a̵l̵_̵p̵o̵w̵_̵e̵q̵_̵p̵o̵w̵_̵v̵a̵l̵,̵ ̵inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:25:54: warning: This simp argument is unused:
+  inv_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [deckSubstitution, map_mul, map_pow, eval₂Hom_C, eval₂Hom_X',
+  ̵  ̵ ̵ ̵Matrix.cons_val_one,
+  ̲  ̲ ̲ ̲Matrix.cons_val_zero, mul_pow, ← map_pow,
+  ̵  ̵ ̵ ̵zpow_neg, zpow_natCast, Units.val_pow_eq_pow_val,̵ ̵i̵n̵v̵_̵p̵o̵w̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:32:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Type ?u.42) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type ?u.42
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:33:2: error: invalid occurrence of `·` notation, it must be surrounded by parentheses (e.g. `(· + 1)`)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:31:57: error: unsolved goals
+case pos
+S : Type u_2
+inst✝ : CommRing S
+δ : Sˣ
+q : S
+i : ℤ
+hi : sorry
+⊢ (deckSubstitution δ) (tauPolynomial q i) = C ↑(δ ^ (-(2 * i + 1))) * tauPolynomial q i
+
+case neg
+S : Type u_2
+inst✝ : CommRing S
+δ : Sˣ
+q : S
+i : ℤ
+hi : ¬sorry
+⊢ (deckSubstitution δ) (tauPolynomial q i) = C ↑(δ ^ (-(2 * i + 1))) * tauPolynomial q i
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:33:4: error: unexpected token 'have'; expected command
+'Iut.SourceFaithful.GateACanonicalActionMarkedDeckTau.deck_tau' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionMarkedDeckTau.marked_tau_scaling' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionMarkedDeckTau.markedFrameFactor' depends on axioms: [propext]
+'Iut.SourceFaithful.GateACanonicalActionMarkedDeckTau.markedFrame_adjacent' depends on axioms: [propext, Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionMarkedDeckTau.baseline_sign' depends on axioms: [propext]

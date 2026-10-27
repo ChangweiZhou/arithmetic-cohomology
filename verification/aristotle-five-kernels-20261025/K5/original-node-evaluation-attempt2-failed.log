@@ -1,0 +1,105 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:100:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (MvPolynomial.aeval ?f) (MvPolynomial.C ?r)
+in the target expression
+  (originalIntegerMap D ((InitialThetaData.V D).sectFin w) prime)
+      ((MvPolynomial.aeval (integerSourcePoint h27 D htwo w hw hb z tau htau j))
+        ((algebraMap (↥(Integers D ((InitialThetaData.V D).sectFin w)))
+            (MvPolynomial (Fin 2) ↥(Integers D ((InitialThetaData.V D).sectFin w))))
+          a)) =
+    (originalIntegerMap D ((InitialThetaData.V D).sectFin w) prime) a
+
+h27 : AffOrbicurve.CanLift27
+D : ThetaData h27
+htwo : TwoTorsionRational D
+w : Index h27 D
+hw : w ∈ D.VBad
+hb : IsBadK D ((InitialThetaData.V D).sectFin w)
+prime : Nat.Primes
+inst✝ : Fact (residueChar ((InitialThetaData.V D).sectFin w) = ↑prime)
+z : ↑(rootFiber D htwo ((InitialThetaData.V D).sectFin w))
+tau : (K h27 D w)ˣ
+htau : tau ^ 2 = -1
+j : ℕ
+a : ↥(Integers D ((InitialThetaData.V D).sectFin w))
+⊢ (originalIntegerMap D ((InitialThetaData.V D).sectFin w) prime)
+      ((MvPolynomial.aeval (integerSourcePoint h27 D htwo w hw hb z tau htau j))
+        ((algebraMap (↥(Integers D ((InitialThetaData.V D).sectFin w)))
+            (MvPolynomial (Fin 2) ↥(Integers D ((InitialThetaData.V D).sectFin w))))
+          a)) =
+    (originalIntegerMap D ((InitialThetaData.V D).sectFin w) prime) a
+
+Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    prime
+  has type
+    Nat.Primes
+  but is expected to have type
+    { p // Nat.Prime p }
+  in the application
+    ↑prime
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:124:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:133:8: error: (kernel) unknown constant 'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.originalNodeEval_mk'
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:158:8: error: (kernel) unknown constant 'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.originalNodeEval_mk'
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateANativeThetaOriginalNodeEvaluation.lean:165:8: error: (kernel) unknown constant 'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.originalNodeEval_mk'
+'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.originalLevel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.originalIdeal_image_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.integerPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.nodePolyEval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.nodePolyEval_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.nodePolyEval_Y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.nodePolyEval_base' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.nodePolyEval_rel' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.originalNodeEval' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.originalNodeEval_mk' does not depend on any axioms
+'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.originalNodeEval_base' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.originalNodeEval_base]
+'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.originalNodeEval_ideal_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.originalNodeEval_base]
+'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.originalNodeEval_X' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.originalNodeEval_X]
+'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.originalNodeEval_Y' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.originalNodeEval_Y]
+'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.integerSourcePoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateANativeThetaOriginalNodeEvaluation.nodeSourcePolyEval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

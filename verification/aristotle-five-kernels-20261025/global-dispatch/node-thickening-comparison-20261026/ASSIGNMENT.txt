@@ -1,0 +1,17 @@
+FINITE-THICKENING COMPARISON AND NATURALITY (math-only, nonduplicating)
+
+Let R be a Noetherian commutative ring, I an ideal, q in I. Put S=R[X,Y], J=I*S, f=XY-q. Let S_hat be the J-adic completion, f_hat the image of f, C=S_hat/(f_hat), and K=I*C. No assumption that I is principal or q is a uniformizer is permitted. For DVR specialization q may be a unit times pi^e for arbitrary e>=1.
+
+For every integer r>=1 construct the canonical R-algebra isomorphism
+ C/K^r  ~=  (R/I^r)[X,Y]/(XY-q_bar).
+Require explicit formulas on R, X and Y, and characterize the isomorphism uniquely by these canonical maps (taking account of completion reduction). Prove the comparison is compatible with all reduction maps r>=s>=1.
+
+Prove naturality for coefficient/power maps: another Noetherian commutative ring Rprime, an ideal Iprime, and a ring map phi:R->Rprime carrying I into Iprime, an integer k>=1, qprime in Iprime, and phi(q)=qprime^k. The polynomial map sends X to Xprime^k and Y to Yprime^k. Show it extends continuously to the appropriate adic completions, descends to C->Cprime, and that the displayed finite-thickening isomorphisms intertwine this map with the polynomial quotient map at every r. The defining relation descends by divisibility of (Xprime*Yprime)^k-qprime^k by Xprime*Yprime-qprime; do not assume k=1 or cancel k.
+
+Suggested proof route: finite-generation gives S_hat/(J*S_hat)^r ~= S/J^r. Identify K^r with the image of (J*S_hat)^r, then use quotient-by-sum to descend the relation. Identify S/J^r with (R/I^r)[X,Y]. Carefully prove ideal powers/maps and structural-map compatibility, rather than asserting polynomial/completed rings are equal.
+
+The consumer is an actual coherent finite-level formal node chart: finite thickenings must coincide with polynomial thickenings and commute with all level maps. At r=1 this gives (R/I)[X,Y]/(XY). Only if I is maximal is R/I a residue field kappa; in that case the special fibre is kappa[X,Y]/(XY).
+
+Scope exclusions: do not prove flatness (being handled independently by local tensor base change), sheaf gluing, Picard classification, H1 vanishing, inverse-limit effectivity, original line marking, or a completed-node quotient equivalence. Do not infer any of those from this ring comparison. Supply a proof with no sorry/admit/new axioms; identify clearly any informal step not formalized. Use only public standard algebra/adic-completion definitions compatible with your Lean environment; no private repository code is needed.
+
+Record your exact Lean/Mathlib version. Production verification will use pinned Lean/Mathlib 4.32; do not presume a remote 4.28 pass is locally verified. Export the proof sources and a short scope/axiom report. If a needed completion API cannot be formalized, state that precisely and provide the mathematical derivation explicitly labeled informal.

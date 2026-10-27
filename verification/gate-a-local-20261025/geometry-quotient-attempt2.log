@@ -1,0 +1,23 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaQuotient.lean:47:41: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun x => (p ^ N) ^ x) n
+in the target expression
+  a⁻¹ * b * a = (p ^ N) ^ n * a
+
+K : Type u_1
+inst✝ : NormedField K
+T : TateParameter K
+p : Kˣ
+N : ℕ
+hp : T.q = p ^ N
+a b : Kˣ
+n : ℤ
+hn : (fun x => (p ^ N) ^ x) n = a⁻¹ * b
+⊢ a⁻¹ * b * a = (p ^ N) ^ n * a
+'Iut.SourceFaithful.GateAFiniteThetaQuotient.onQuotient' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaQuotient.onTatePoints_tatePoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

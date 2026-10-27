@@ -1,0 +1,73 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/AdjunctionCompositeMates.lean:16:53: error: unsolved goals
+C₀ : Type u₀
+inst✝² : Category.{v₀, u₀} C₀
+C₁ : Type u₁
+inst✝¹ : Category.{v₁, u₁} C₁
+C₂ : Type u₂
+inst✝ : Category.{v₂, u₂} C₂
+L : C₀ ⥤ C₁
+P : C₁ ⥤ C₀
+M : C₁ ⥤ C₂
+Q : C₂ ⥤ C₁
+a : L ⊣ P
+b : M ⊣ Q
+X : C₀
+Y : C₁
+Z : C₂
+u : L.obj X ⟶ Y
+v : M.obj Y ⟶ Z
+⊢ ((b.homEquiv (L.obj X) Z).trans (a.homEquiv X (Q.obj Z))) (M.map u ≫ v) =
+    (a.homEquiv X Y) u ≫ P.map ((b.homEquiv Y Z) v)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/AdjunctionCompositeMates.lean:17:39: warning: This simp argument is unused:
+  Equiv.trans_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [Adjunction.comp_homEquiv, E̵q̵u̵i̵v̵.̵t̵r̵a̵n̵s̵_̵a̵p̵p̵l̵y̵,̵
+  ̵ ̵ ̵ ̵ ̵b.homEquiv_naturality_left, a.homEquiv_naturality_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/AdjunctionCompositeMates.lean:18:4: warning: This simp argument is unused:
+  b.homEquiv_naturality_left
+
+Hint: Omit it from the simp argument list.
+  simp only [Adjunction.comp_homEquiv, Equiv.trans_apply, b̵.̵h̵o̵m̵E̵q̵u̵i̵v̵_̵n̵a̵t̵u̵r̵a̵l̵i̵t̵y̵_̵l̵e̵f̵t̵,̵ ̵a.homEquiv_naturality_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/AdjunctionCompositeMates.lean:18:32: warning: This simp argument is unused:
+  a.homEquiv_naturality_right
+
+Hint: Omit it from the simp argument list.
+  simp only [Adjunction.comp_homEquiv, Equiv.trans_apply, b̵.̵h̵o̵m̵E̵q̵u̵i̵v̵_̵n̵a̵t̵u̵r̵a̵l̵i̵t̵y̵_̵l̵e̵f̵t̵,̵ ̵a̵.̵h̵o̵m̵E̵q̵u̵i̵v̵_̵n̵a̵t̵u̵r̵a̵l̵i̵t̵y̵_̵r̵i̵g̵h̵t̵]̵b̲.̲h̲o̲m̲E̲q̲u̲i̲v̲_̲n̲a̲t̲u̲r̲a̲l̲i̲t̲y̲_̲l̲e̲f̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/AdjunctionCompositeMates.lean:27:6: error: unexpected token 'λ'; expected '(', ':=', '[', '{', '|', '⦃' or term
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/AdjunctionCompositeMates.lean:27:6: error: Missing cases:
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/AdjunctionCompositeMates.lean:26:49: error: unsolved goals
+C₀ : Type u₀
+inst✝² : Category.{v₀, u₀} C₀
+C₁ : Type u₁
+inst✝¹ : Category.{v₁, u₁} C₁
+C₂ : Type u₂
+inst✝ : Category.{v₂, u₂} C₂
+L : C₀ ⥤ C₁
+P : C₁ ⥤ C₀
+M : C₁ ⥤ C₂
+Q : C₂ ⥤ C₁
+H : C₀ ⥤ C₂
+R : C₂ ⥤ C₀
+a : L ⊣ P
+b : M ⊣ Q
+c : H ⊣ R
+ρ : Q ⋙ P ≅ R
+X : C₀
+Z : C₂
+h : M.obj (L.obj X) ⟶ Z
+⊢ (c.homEquiv X Z) ((a.leftAdjointCompIso b c ρ).inv.app X ≫ h) = ((a.comp b).homEquiv X Z) h ≫ ρ.hom.app Z
+'Iut.SourceFaithful.AdjunctionCompositeMates.comp_homEquiv_maps' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.AdjunctionCompositeMates.compIso_inv_adjoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

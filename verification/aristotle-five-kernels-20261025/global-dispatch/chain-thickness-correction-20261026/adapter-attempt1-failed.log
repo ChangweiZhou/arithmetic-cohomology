@@ -1,0 +1,66 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/NodeChartFlatness.lean:47:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/NodeChartFlatness.lean:93:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/NodeChartFlatness.lean:120:4: error: Function expected at
+  (nodeToLaurent q) (nf f g)
+but this term has type
+  R[T;T⁻¹]
+
+Note: Expected a function because this term is being applied to the argument
+  m
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/NodeChartFlatness.lean:123:32: error: Function expected at
+  LaurentPolynomial.C c * T n
+but this term has type
+  R[T;T⁻¹]
+
+Note: Expected a function because this term is being applied to the argument
+  m
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/NodeChartFlatness.lean:163:44: error: Function expected at
+  F
+but this term has type
+  R[T;T⁻¹]
+
+Note: Expected a function because this term is being applied to the argument
+  (k : ℤ)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/NodeChartFlatness.lean:172:44: error: Function expected at
+  F
+but this term has type
+  R[T;T⁻¹]
+
+Note: Expected a function because this term is being applied to the argument
+  (-((k : ℤ) + 1))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/NodeChartFlatness.lean:206:40: error: Function expected at
+  F
+but this term has type
+  R[T;T⁻¹]
+
+Note: Expected a function because this term is being applied to the argument
+  m
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/NodeChartFlatness.lean:200:49: error: unsolved goals
+R : Type u_1
+inst✝¹ : CommRing R
+q : R
+inst✝ : IsDomain R
+hq : q ≠ 0
+r : R
+hr : r ≠ 0
+a : NodeChart q
+h : r • a = 0
+hq' : q ∈ nonZeroDivisors R
+h2 : r • (nodeChartToLaurent q) a = 0
+m : ℤ
+⊢ ((nodeChartToLaurent q) a).coeff m = (AddMonoidAlgebra.coeff 0) m
+'GateAKernels.NodeThickness.nodeToLaurent_ker' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GateAKernels.NodeThickness.nodeChart_injective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GateAKernels.NodeThickness.nodeChart_smul_eq_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GateAKernels.NodeThickness.nodeChart_flat' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GateAKernels.NodeThickness.layer_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GateAKernels.NodeThickness.isUnit_of_map_isUnit_of_ker_le_jacobson' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GateAKernels.NodeThickness.units_map_surjective_of_ker_le_jacobson' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,86 @@
+LOCAL CONSTRUCTION NOTE — NO SECOND REMOTE DISPATCH
+
+The constructed doubled formal root cover is over an infinite integer-indexed
+inversion chain. Local finite-free root charts alone do not supply an ORIGINAL
+finite-level projective model or its marked fibre.
+
+Exact retained coefficient and candidate lattice ingredient
+----------------------------------------------------------
+doubledCoeff_i = sgn(i) * nodeCuspTheta_(2N), root exponent N.
+Hence doubledCoeff_(i+2N)=doubledCoeff_i (Even(2N)); the root multiplier is the
+same index-independent cuspMult^2. This gives a candidate shift-by-2N on the
+root glue datum using the identity map on node rings with the coefficient
+identity explicitly transported. It is not yet proved to be the ORIGINAL
+source lattice generator. The original graph/source marking must identify the
+correct shift; do not infer that from the integer formula alone.
+
+Reusable base quotient APIs discovered by read-only inspection
+--------------------------------------------------------------
+The primary .lake/packages/formal-schemes tree contains:
+  FormalSchemes/TateShiftInv.lean
+  FormalSchemes/TateQuotientMap.lean
+  FormalSchemes/TateQuotientColimit.lean
+  FormalSchemes/FreeActionQuotientFormalScheme.lean
+These are NOT currently in the corrected vendored module resolver. They cannot
+silently be imported or treated as checked under the present corrected closure.
+Their primary package source requires review/adaptation to the corrected
+inversion-chain library before reuse.
+TateQuotientMap handles the two-patch parity quotient by shift^2, INCLUDING
+disconnected forward/backward overlaps between the same pair of patches.
+This resolves the base finite-cycle two-overlap presentation issue in principle.
+The general formal-scheme quotient theorem requires an ACTUAL free properly
+discontinuous action; a categorical locally-ringed-space coequalizer alone does
+not prove the quotient is a formal scheme.
+
+Next root-specific construction (not duplicating active Aristotle restriction task)
+-----------------------------------------------------------------------------------
+1. Prove the explicit coefficient periodicity; construct the root-cover shift
+   by actual formal gluing, with all chart and finite-sheet restrictions.
+2. Prove inverse/group law by actual chart restrictions. Prove projection
+   equivariance to the corresponding base chain shift, with integer index and
+   root-sheet maps stated; do not supply equivariance as a structure field.
+3. After reviewing base quotient APIs, derive root action freeness and proper
+   discontinuity from the original base action plus equivariant projection.
+4. Construct formal quotient and induced map to actual base formal quotient;
+   verify the quotient retains all finite root sheets and original graph factor.
+5. STILL MISSING: identify the correct ORIGINAL source period/line/marking and
+   construct the algebraic finite-etale original Coordinate-algebra with
+   projective ModelCode. A formal quotient is not algebraization. No new
+   model-comparison hypothesis, trivial Acting group or smaller open is allowed.
+
+Concrete original marked-fibre boundary
+--------------------------------------
+Original doubledPointLift is a subgroup-valued arithmetic section transported
+along original markedPath/Gamma. It is NOT a scalar coordinate. Evaluation has
+a concrete fixed-ell scalar candidate v_j=tau^ell*z^j (no new root choices), but
+its original model/cover-point association remains to be proved. The graph
+quotient/model comparison must bind this scalar point to the same original
+covering fibre/path. Fixed ell and the separate all-N Kummer tower are not
+interchangeable; retain all roots/constants, delta sign and common zero.
+
+STATUS
+------
+Source-review derivation packet only. Not submitted to Aristotle. Do not submit
+while active completed-overlap restriction task b20ba4e2 is in progress.
+Local geometry owns actual implementation and subsequent pinned4.32 checks.
+
+Exact generic quotient signature found in primary source:
+LocallyRingedSpace.freeActionQuotientFormalScheme
+  (hX : X.LocallyFG) (h : IsActionQuotient a pi)
+  (hfpd : IsFreeProperlyDiscontinuous a) : FormalScheme.
+Thus locally-FG must ALSO be derived on the actual doubled cover; it is not
+removed by the mere existence of the LRS coequalizer. No use/import/check of
+this primary-package theorem has occurred in the corrected vendored closure.
+
+Concrete free/proper-discontinuous derivation once the actual shift is glued
+-------------------------------------------------------------------------
+If p:Xroot->Xbase is the ACTUAL equivariant formal projection and aroot,abase
+are the constructed same-group period actions, take a base separating open U
+around p(x). Its continuous preimage p^-1(U) is an open neighborhood of x.
+If aroot(g)(y) and y' both lie in this preimage with aroot(g)(y)=y', actual
+projection equivariance puts abase(g)(p(y))=p(y') in abase(g)(U) intersection U,
+forcing g=1 by the base separating-open theorem. Thus no finiteness or
+injectivity of p is needed for freeness/proper discontinuity of the lifted
+root action. This is an INFORMAL proof awaiting the actual constructed action
+and exact source lattice marking; neither is supplied as a new assumption.
+Primary ActionDiscontinuous defines precisely this separating-open condition.

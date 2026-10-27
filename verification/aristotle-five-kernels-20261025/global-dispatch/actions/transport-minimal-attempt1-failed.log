@@ -1,0 +1,17 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/SectionOpenTransport.lean:19:65: error: unsolved goals
+case refl.refl
+X Y : LocallyRingedSpace
+f : Y ⟶ X
+On : Opens ↑X.toTopCat
+Om : Opens ↑Y.toTopCat
+hle : Om ≤ (Opens.map f.base).obj On
+t : ↑(X.presheaf.obj (op On))
+hle' : Om ≤ (Opens.map f.base).obj On
+⊢ (CommRingCat.Hom.hom (𝟙 (Y.presheaf.obj (op Om))))
+      ((CommRingCat.Hom.hom (Y.presheaf.map (homOfLE hle).op)) ((CommRingCat.Hom.hom (f.c.app (op On))) t)) =
+    (CommRingCat.Hom.hom (Y.presheaf.map (homOfLE hle').op))
+      ((CommRingCat.Hom.hom (f.c.app (op On))) ((CommRingCat.Hom.hom (𝟙 (X.presheaf.obj (op On)))) t))
+'Iut.SourceFaithful.SectionOpenTransport.transport_direct_section' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

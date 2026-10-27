@@ -1,0 +1,26 @@
+{
+  "reviewed_at": "2026-10-27T18:27:50.687533+00:00",
+  "task_id": "f03543d0-5712-471c-be70-4aeea8e2af5e",
+  "state": "terminal-reviewed",
+  "review_outcome": "usable",
+  "scope": "Reviewed conditional odd division multiplication theorem for standard Tate model, including common-zero two-torsion; exact source TateInputs parametrization/group-law/coordinate/difference fields remain local binding obligations.",
+  "archive_sha256": "6e996f54579be9c5f16c2151cd366470ba1d8aafcedfb587e5e94ff081f2eea6",
+  "source_sha256": "ac25e32f77c2e231b7c1436350d42c2e32a8859e67265b73f70f995c3bff1d56",
+  "source_audit": {
+    "sorry": false,
+    "admit": false,
+    "axiom": false,
+    "unsafe": false,
+    "implemented_by": false
+  },
+  "review_method": "Read new report, source inputs, final odd theorem and density proof, and original chart consumer; declaration scan. No remote scripts executed.",
+  "remote_verification": "Remote reports Lean4.28/Mathlib4.28 build and standard3 axioms; not independently rerun.",
+  "local_pinned432_verification": "not performed; deferred by critical-path admission rule",
+  "limitations": [
+    "TateInputs is an explicit hypothesis, not an instantiated original parametrization.",
+    "Tau-corrected consumer still assumes separately derived frame correction hcorr.",
+    "Even identity only generic.",
+    "No original cover, two lifts, canonical E, hJoint or 3.11 to 3.12 comparison proved."
+  ],
+  "priority": "Archive only; local porting parked absent exact transition dependency."
+}

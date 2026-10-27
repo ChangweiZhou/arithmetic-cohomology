@@ -1,0 +1,43 @@
+closure: 3 modules, 2 from source
+FAIL Iut.SourceFaithful.Algebra.KummerEtaleKernel 76.0s
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/KummerEtaleKernel.lean:131:23: error: Application type mismatch: The argument
+  h
+has type
+  eval₂ (AdjoinRoot.of (X ^ N - C c)) (AdjoinRoot.root (X ^ N - C c)) (X ^ N - C c) = 0
+but is expected to have type
+  kummerRoot N c ^ N - (algebraMap R (KummerAlg R N c)) c = 0
+in the application
+  sub_eq_zero.mp h
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/KummerEtaleKernel.lean:130:25: warning: This simp argument is unused:
+  eval₂_sub
+
+Hint: Omit it from the simp argument list.
+  simp only [kummerPoly, eval₂_s̵u̵b̵,̵ ̵e̵v̵a̵l̵₂̵_̵X_pow, eval₂_C] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/KummerEtaleKernel.lean:130:36: warning: This simp argument is unused:
+  eval₂_X_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [kummerPoly, eval₂_sub, eval₂_X̵_̵p̵o̵w̵,̵ ̵e̵v̵a̵l̵₂̵_̵C] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/KummerEtaleKernel.lean:130:49: warning: This simp argument is unused:
+  eval₂_C
+
+Hint: Omit it from the simp argument list.
+  simp only [kummerPoly, eval₂_sub, eval₂_X_pow,̵ ̵e̵v̵a̵l̵₂̵_̵C̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/Iut/SourceFaithful/Algebra/KummerEtaleKernel.lean:161:91: error: unsolved goals
+R : Type u_1
+inst✝ : CommRing R
+N : ℕ
+hN : 0 < N
+c : R
+hNu : IsUnit ↑N
+hc : IsUnit c
+P : StandardEtalePair R := kummerEtalePair hN hNu hc
+⊢ IsUnit ((AdjoinRoot.mk (kummerPoly R N c)) 1)
+
+failed: Iut.SourceFaithful.Algebra.KummerEtaleKernel

@@ -1,0 +1,52 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:23:57: error: unsolved goals
+S : Type u_2
+inst✝ : CommRing S
+δ : Sˣ
+q : S
+m n : ℕ
+⊢ C (q ^ m) * C (↑δ⁻¹ ^ n) * X 1 ^ n = C (q ^ m) * X 1 ^ n * C ↑(δ ^ n)⁻¹
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:26:28: warning: This simp argument is unused:
+  Units.val_pow_eq_pow_val
+
+Hint: Omit it from the simp argument list.
+  simp only [deckSubstitution, map_mul, map_pow, eval₂Hom_C, eval₂Hom_X', Matrix.cons_val_one,
+  ̲  ̲ ̲ ̲Matrix.cons_val_zero, mul_pow, zpow_neg, zpow_natCast, U̵n̵i̵t̵s̵.̵v̵a̵l̵_̵p̵o̵w̵_̵e̵q̵_̵p̵o̵w̵_̵v̵a̵l̵,̵ ̵inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:26:54: warning: This simp argument is unused:
+  inv_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [deckSubstitution, map_mul, map_pow, eval₂Hom_C, eval₂Hom_X',
+  ̵  ̵ ̵ ̵Matrix.cons_val_one,
+  ̲  ̲ ̲ ̲Matrix.cons_val_zero, mul_pow,
+  ̵  ̵ ̵ ̵zpow_neg, zpow_natCast, Units.val_pow_eq_pow_val,̵ ̵i̵n̵v̵_̵p̵o̵w̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:39:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionMarkedDeckTau.lean:40:26: error: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'Iut.SourceFaithful.GateACanonicalActionMarkedDeckTau.deck_tau' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionMarkedDeckTau.marked_tau_scaling' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionMarkedDeckTau.markedFrameFactor' depends on axioms: [propext]
+'Iut.SourceFaithful.GateACanonicalActionMarkedDeckTau.markedFrame_adjacent' depends on axioms: [propext, Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionMarkedDeckTau.baseline_sign' depends on axioms: [propext]

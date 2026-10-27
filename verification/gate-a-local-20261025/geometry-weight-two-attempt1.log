@@ -1,0 +1,19 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaWeightTwo.lean:65:22: error(lean.unknownIdentifier): Unknown identifier `Basis`
+
+Note: It is not possible to treat `Basis` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaWeightTwo.lean:73:6: error: failed to infer `let` declaration type
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaWeightTwo.lean:72:82: error: unsolved goals
+K : Type u_1
+inst✝² : NormedField K
+inst✝¹ : CompleteSpace K
+inst✝ : IsUltrametricDist K
+T : TateParameter K
+c : ↥(W T)
+⊢ ∃ a b,
+    ∀ (u : Kˣ),
+      (∀ (n : ℤ), ↑T.q ^ n * ↑u ≠ 1) →
+        (TateParameter.evalAt u 2 ((T.q * -1)⁻¹ ^ 2)) c / T.theta (-u) ^ 2 = a * T.X u + b
+'Iut.SourceFaithful.GateAFiniteThetaWeightTwo.normalized_weightTwo_is_linear' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

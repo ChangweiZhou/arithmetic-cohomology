@@ -1,0 +1,65 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaCoordinateEvaluation.lean:33:29: error: don't know how to synthesize placeholder for argument `h`
+context:
+K : Type u_1
+inst✝² : NormedField K
+inst✝¹ : CompleteSpace K
+inst✝ : IsUltrametricDist K
+T : TateParameter K
+Y : K[X][X]
+h12 : 12 ≠ 0
+p q : K[X]
+u : OffOrbit T
+⊢ evalEval (T.X ↑u) (T.Y ↑u) (Curve T).polynomial = 0
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaCoordinateEvaluation.lean:32:55: error: unsolved goals
+K : Type u_1
+inst✝² : NormedField K
+inst✝¹ : CompleteSpace K
+inst✝ : IsUltrametricDist K
+T : TateParameter K
+Y : K[X][X]
+h12 : 12 ≠ 0
+p q : K[X]
+u : OffOrbit T
+⊢ (evaluation T h12) (p • 1 + q • (CoordinateRing.mk (Curve T)) Y) u = eval (T.X ↑u) p + eval (T.X ↑u) q * T.Y ↑u
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaCoordinateEvaluation.lean:58:35: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  simp only [Curve, eval_sub, eval_pow, eval_mul, eval_add, eval_X, eval_C,
+        TateParameter.tateCurve_a₁, TateParameter.tateCurve_a₂,
+  ̵  ̵ ̵ ̵ ̵ ̵TateParameter.tateCurve_a₃,
+  ̲  ̲ ̲ ̲ ̲ ̲TateParameter.tateCurve_a₄, TateParameter.tateCurve_a₆,
+  ̵  ̵ ̵ ̵ ̵ ̵one_mul, zero_mul, add_zero,̵ ̵z̵e̵r̵o̵_̵a̵d̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaCoordinateEvaluation.lean:70:12: error: don't know how to synthesize implicit argument `Y`
+  @evaluation_basis K inst✝² inst✝¹ inst✝ T ?m.31 h12 (C a) 0 u
+context:
+K : Type u_1
+inst✝² : NormedField K
+inst✝¹ : CompleteSpace K
+inst✝ : IsUltrametricDist K
+T : TateParameter K
+h12 : 12 ≠ 0
+a : K
+u : OffOrbit T
+⊢ K[X][X]
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaCoordinateEvaluation.lean:70:7: error: failed to infer `have` declaration type
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaCoordinateEvaluation.lean:69:98: error: unsolved goals
+K : Type u_1
+inst✝² : NormedField K
+inst✝¹ : CompleteSpace K
+inst✝ : IsUltrametricDist K
+T : TateParameter K
+h12 : 12 ≠ 0
+a : K
+u : OffOrbit T
+⊢ (evaluation T h12) ((algebraMap K (Curve T).CoordinateRing) a) u = a
+'Iut.SourceFaithful.GateAFiniteThetaCoordinateEvaluation.evaluation_injective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaCoordinateEvaluation.coordinate_monomials_independent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

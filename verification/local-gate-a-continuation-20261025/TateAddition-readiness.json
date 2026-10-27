@@ -1,0 +1,43 @@
+{
+  "state": "unverified-first2-failed-api-repairs-source-only",
+  "scope": "Actual normalized addition derived from concrete pinned weight-space factorization/pole/shifted limits; no assumed addition identity. hMult not yet derived.",
+  "targets": [
+    {
+      "module": "GateANativeThetaTateAdditionFactor",
+      "audits": 1,
+      "source_sha256": "15366338150a812e25a50a7160d1bb45fc986f718dc91b9802d93223a537c2bf",
+      "status": "PASS-pinned4.32-frozen"
+    },
+    {
+      "module": "GateANativeThetaTatePoleNormalization",
+      "audits": 4,
+      "source_sha256": "bb067f0047ec2be922e4d2ab840e54a05b642922a0781dcfa57c2187bd7d31e8",
+      "status": "PASS-pinned4.32-frozen"
+    },
+    {
+      "module": "GateANativeThetaTateShiftedLimit",
+      "audits": 1,
+      "source_sha256": "debe2eae1250531eea40879fa09f4e4e6dea8d9d85c1ffc53002a58a2dcdd2ea",
+      "status": "PASS-pinned4.32-frozen"
+    },
+    {
+      "module": "GateANativeThetaTateAddition",
+      "audits": 3,
+      "source_sha256": "2cf5ec3214b17b7dfa03fdebe5ba19cb198f6310c7a9822a3b078e21adb9f5b8",
+      "status": "failed-unaccepted-mechanical-repairs-source-only"
+    }
+  ],
+  "preflight": {
+    "closure": 22,
+    "source": 7,
+    "missing": 4,
+    "cached": 18
+  },
+  "normalization": "v*(X(v)-X(u))*theta(-u)^2*theta(-v)^2 = Cq^6*theta(-(uv))*theta(-(u/v)); exact commonzero/orbit-zero handling retained.",
+  "compiler": "No grant/no process",
+  "updated_at": "2026-10-27T15:17:01.360725+00:00",
+  "last_failed_session": 24410,
+  "repairs": "Pole explicit funext slope_def_field equality removes opaquecomposition; named mul_div_mul_left unitcancellation replaces field_simp. No mathematical statement changes; no retry.",
+  "pole_pass": "Root95793PASS12.4s/4standard audits independently verified; source frozen",
+  "shift_repair": "Root saved Or.inl c.ne_zero for Tendsto.zpow\u2080, no mathematical statementchange"
+}

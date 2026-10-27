@@ -1,0 +1,190 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:46:2: error: Function expected at
+  AdjoinRoot.algEquivOfEq_root ?m.26 ?m.27 ?m.28
+but this term has type
+  (AdjoinRoot.algEquivOfEq ?m.21 ?m.26 ?m.27 ?m.28) (AdjoinRoot.root ?m.26) = AdjoinRoot.root ?m.27
+
+Note: Expected a function because this term is being applied to the argument
+  _
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:70:9: error: Function expected at
+  AdjoinRoot.algEquivOfEq_root ?m.100 ?m.101 ?m.102
+but this term has type
+  (AdjoinRoot.algEquivOfEq ?m.95 ?m.100 ?m.101 ?m.102) (AdjoinRoot.root ?m.100) = AdjoinRoot.root ?m.101
+
+Note: Expected a function because this term is being applied to the argument
+  _
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:83:2: error: Function expected at
+  AdjoinRoot.algEquivOfEq_root ?m.26 ?m.27 ?m.28
+but this term has type
+  (AdjoinRoot.algEquivOfEq ?m.21 ?m.26 ?m.27 ?m.28) (AdjoinRoot.root ?m.26) = AdjoinRoot.root ?m.27
+
+Note: Expected a function because this term is being applied to the argument
+  _
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:96:2: error: unsolved goals
+case hAlg
+R : Type u
+inst✝¹ : CommRing R
+inst✝ : IsNoetherianRing R
+I : Ideal R
+q : R
+hq : q ∈ I
+N : ℕ
+hN : 0 < N
+i k : ℤ
+a : annulusRing R I
+⊢ (overlapPeriodEquiv R I q hq hN i k).toRingEquiv.toRingHom
+      ((AdjoinRoot.of
+          (Polynomial.X ^ N - Polynomial.C ((overlapQuotHom R I q ⋯) (doubledCoeff R I q hq hN (shiftIndex N i k)))))
+        ((overlapQuotHom R I q ⋯) ((Ideal.Quotient.mk (annulusIdeal R I q)) a))) =
+    (forwardRoot (overlapQuotHom R I q ⋯) (doubledCoeff R I q hq hN i) N)
+      ((periodRootEquiv R I q hq hN i k).toRingEquiv.toRingHom
+        ((AdjoinRoot.of (Polynomial.X ^ N - Polynomial.C (doubledCoeff R I q hq hN (shiftIndex N i k))))
+          ((Ideal.Quotient.mk (annulusIdeal R I q)) a)))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:99:2: error: unsolved goals
+case hRoot
+R : Type u
+inst✝¹ : CommRing R
+inst✝ : IsNoetherianRing R
+I : Ideal R
+q : R
+hq : q ∈ I
+N : ℕ
+hN : 0 < N
+i k : ℤ
+⊢ (overlapPeriodEquiv R I q hq hN i k).toRingEquiv.toRingHom
+      (AdjoinRoot.root
+        (Polynomial.X ^ N - Polynomial.C ((overlapQuotHom R I q ⋯) (doubledCoeff R I q hq hN (shiftIndex N i k))))) =
+    (forwardRoot (overlapQuotHom R I q ⋯) (doubledCoeff R I q hq hN i) N)
+      ((periodRootEquiv R I q hq hN i k).toRingEquiv.toRingHom
+        (AdjoinRoot.root (Polynomial.X ^ N - Polynomial.C (doubledCoeff R I q hq hN (shiftIndex N i k)))))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:98:6: warning: This simp argument is unused:
+  overlapPeriodEquiv_of
+
+Hint: Omit it from the simp argument list.
+  simp only [RingHom.comp_apply, doubledForward, forwardRoot_of, o̵v̵e̵r̵l̵a̵p̵P̵e̵r̵i̵o̵d̵E̵q̵u̵i̵v̵_̵o̵f̵,̵ ̵periodRootEquiv_of]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:98:29: warning: This simp argument is unused:
+  periodRootEquiv_of
+
+Hint: Omit it from the simp argument list.
+  simp only [RingHom.comp_apply, doubledForward, forwardRoot_of, o̵v̵e̵r̵l̵a̵p̵P̵e̵r̵i̵o̵d̵E̵q̵u̵i̵v̵_̵o̵f̵,̵ ̵p̵e̵r̵i̵o̵d̵R̵o̵o̵t̵E̵q̵u̵i̵v̵_̵o̵f̵]̵o̲v̲e̲r̲l̲a̲p̲P̲e̲r̲i̲o̲d̲E̲q̲u̲i̲v̲_̲o̲f̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:100:6: warning: This simp argument is unused:
+  overlapPeriodEquiv_root
+
+Hint: Omit it from the simp argument list.
+  simp only [RingHom.comp_apply, doubledForward, forwardRoot_root, o̵v̵e̵r̵l̵a̵p̵P̵e̵r̵i̵o̵d̵E̵q̵u̵i̵v̵_̵r̵o̵o̵t̵,̵ ̵periodRootEquiv_root]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:100:31: warning: This simp argument is unused:
+  periodRootEquiv_root
+
+Hint: Omit it from the simp argument list.
+  simp only [RingHom.comp_apply, doubledForward, forwardRoot_root, o̵v̵e̵r̵l̵a̵p̵P̵e̵r̵i̵o̵d̵E̵q̵u̵i̵v̵_̵r̵o̵o̵t̵,̵ ̵p̵e̵r̵i̵o̵d̵R̵o̵o̵t̵E̵q̵u̵i̵v̵_̵r̵o̵o̵t̵]̵o̲v̲e̲r̲l̲a̲p̲P̲e̲r̲i̲o̲d̲E̲q̲u̲i̲v̲_̲r̲o̲o̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:118:2: error: Function expected at
+  AdjoinRoot.algEquivOfEq_root ?m.26 ?m.27 ?m.28
+but this term has type
+  (AdjoinRoot.algEquivOfEq ?m.21 ?m.26 ?m.27 ?m.28) (AdjoinRoot.root ?m.26) = AdjoinRoot.root ?m.27
+
+Note: Expected a function because this term is being applied to the argument
+  _
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:131:2: error: unsolved goals
+case hAlg
+R : Type u
+inst✝¹ : CommRing R
+inst✝ : IsNoetherianRing R
+I : Ideal R
+q : R
+hq : q ∈ I
+N : ℕ
+hN : 0 < N
+i k : ℤ
+a : annulusRing R I
+⊢ (overlapPeriodEquiv R I q hq hN i k).toRingEquiv.toRingHom
+      ((AdjoinRoot.of
+          (Polynomial.X ^ N - Polynomial.C ((overlapQuotHom R I q ⋯) (doubledCoeff R I q hq hN (shiftIndex N i k)))))
+        ((backwardMap R I q ⋯) ((Ideal.Quotient.mk (annulusIdeal R I q)) a))) =
+    (backwardRoot ⋯)
+      ((neighborPeriodEquiv R I q hq hN i k).toRingEquiv.toRingHom
+        ((AdjoinRoot.of (Polynomial.X ^ N - Polynomial.C (doubledCoeff R I q hq hN (shiftIndex N i k + 1))))
+          ((Ideal.Quotient.mk (annulusIdeal R I q)) a)))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:135:54: error(lean.unknownIdentifier): Unknown constant `AlgEquiv.toRingHom_eq_coe`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:134:2: error: unsolved goals
+case hRoot
+R : Type u
+inst✝¹ : CommRing R
+inst✝ : IsNoetherianRing R
+I : Ideal R
+q : R
+hq : q ∈ I
+N : ℕ
+hN : 0 < N
+i k : ℤ
+⊢ (overlapPeriodEquiv R I q hq hN i k).toRingEquiv.toRingHom
+        ((AdjoinRoot.of
+            (Polynomial.X ^ N - Polynomial.C ((overlapQuotHom R I q ⋯) (doubledCoeff R I q hq hN (shiftIndex N i k)))))
+          ↑(doubledOverlapUnit R I)⁻¹) *
+      (overlapPeriodEquiv R I q hq hN i k).toRingEquiv.toRingHom
+        (AdjoinRoot.root
+          (Polynomial.X ^ N - Polynomial.C ((overlapQuotHom R I q ⋯) (doubledCoeff R I q hq hN (shiftIndex N i k))))) =
+    (backwardRoot ⋯)
+      ((neighborPeriodEquiv R I q hq hN i k).toRingEquiv.toRingHom
+        (AdjoinRoot.root (Polynomial.X ^ N - Polynomial.C (doubledCoeff R I q hq hN (shiftIndex N i k + 1)))))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:133:6: warning: This simp argument is unused:
+  overlapPeriodEquiv_of
+
+Hint: Omit it from the simp argument list.
+  simp only [RingHom.comp_apply, doubledBackward, backwardRoot_of, o̵v̵e̵r̵l̵a̵p̵P̵e̵r̵i̵o̵d̵E̵q̵u̵i̵v̵_̵o̵f̵,̵ ̵neighborPeriodEquiv_of]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:133:29: warning: This simp argument is unused:
+  neighborPeriodEquiv_of
+
+Hint: Omit it from the simp argument list.
+  simp only [RingHom.comp_apply, doubledBackward, backwardRoot_of, o̵v̵e̵r̵l̵a̵p̵P̵e̵r̵i̵o̵d̵E̵q̵u̵i̵v̵_̵o̵f̵,̵ ̵n̵e̵i̵g̵h̵b̵o̵r̵P̵e̵r̵i̵o̵d̵E̵q̵u̵i̵v̵_̵o̵f̵]̵o̲v̲e̲r̲l̲a̲p̲P̲e̲r̲i̲o̲d̲E̲q̲u̲i̲v̲_̲o̲f̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:135:6: warning: This simp argument is unused:
+  overlapPeriodEquiv_of
+
+Hint: Omit it from the simp argument list.
+  simp only [RingHom.comp_apply, doubledBackward, backwardRoot_root, map_mul,
+       ̵ ̵overlapPeriodEquiv_o̵f̵,̵ ̵o̵v̵e̵rl̵a̵p̵P̵e̵r̵i̵od̵E̵q̵u̵i̵v̵_̵r̵oo̵t, AlgEquiv.toRingHom_eq_coe,
+  ̵  ̵ ̵ ̵ ̵ ̵neighborPeriodEquiv_root]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:135:29: warning: This simp argument is unused:
+  overlapPeriodEquiv_root
+
+Hint: Omit it from the simp argument list.
+  simp only [RingHom.comp_apply, doubledBackward, backwardRoot_root, map_mul,
+      overlapPeriodEquiv_of, o̵v̵e̵r̵l̵a̵p̵P̵e̵r̵i̵o̵d̵E̵q̵u̵i̵v̵_̵r̵o̵o̵t̵,̵ ̵AlgEquiv.toRingHom_eq_coe, neighborPeriodEquiv_root]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAThetaObjectPeriodCharts.lean:136:6: warning: This simp argument is unused:
+  neighborPeriodEquiv_root
+
+Hint: Omit it from the simp argument list.
+  simp only [RingHom.comp_apply, doubledBackward, backwardRoot_root, map_mul,
+      overlapPeriodEquiv_of, overlapPeriodEquiv_root, A̵l̵g̵E̵q̵u̵i̵v̵.̵t̵o̵R̵i̵n̵g̵H̵o̵m̵_̵e̵q̵_̵c̵o̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵n̵e̵i̵g̵h̵b̵o̵r̵P̵e̵r̵i̵o̵d̵E̵q̵u̵i̵v̵_̵r̵o̵o̵t̵]̵A̲l̲g̲E̲q̲u̲i̲v̲.̲t̲o̲R̲i̲n̲g̲H̲o̲m̲_̲e̲q̲_̲c̲o̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.GateAThetaObjectPeriodCharts.doubledCoeff_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAThetaObjectPeriodCharts.periodRootEquiv_cocycle' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAThetaObjectPeriodCharts.period_forward_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAThetaObjectPeriodCharts.period_backward_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

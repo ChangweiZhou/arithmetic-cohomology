@@ -1,0 +1,158 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:22:8: warning: automatically included section variable(s) unused in theorem `_private.GateACanonicalActionChain.0.Iut.SourceFaithful.GateACanonicalActionChain.relation`:
+  [IsNoetherianRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsNoetherianRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:67:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Φ ?R ?I ?q ?hI) ((chainτ ?R ?I ?q ?hI) ((jy ?R ?I ?q) ?a))
+in the target expression
+  (overlapMap I I φ hφ (ζ ^ (i - 1))) ((Φ R I q ⋯) ((chainTransitionEquiv R I q ⋯) ((jy R I q) a))) =
+    (Φ R I q ⋯) ((chainTransitionEquiv R I q ⋯) ((jy R I q) ((nodeRing I q φ hφ ζ hq i) a)))
+
+R : Type u
+inst✝¹ : CommRing R
+inst✝ : IsNoetherianRing R
+I : Ideal R
+q : R
+φ : R →+* R
+hφ : Ideal.map φ I ≤ I
+ζ : Rˣ
+hq : φ q = ↑ζ * q
+i : ℤ
+a : annulusAlgebra R I q
+hs :
+  (axRing I q φ hφ ζ (i - 1)) ((chainτ R I q ⋯) ((jy R I q) a)) =
+    (chainτ R I q ⋯) ((ayRing I q φ hφ ζ i) ((jy R I q) a))
+⊢ (overlapMap I I φ hφ (ζ ^ (i - 1))) ((Φ R I q ⋯) ((chainTransitionEquiv R I q ⋯) ((jy R I q) a))) =
+    (Φ R I q ⋯) ((chainTransitionEquiv R I q ⋯) ((jy R I q) ((nodeRing I q φ hφ ζ hq i) a)))
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:81:43: error(lean.unknownIdentifier): Unknown identifier `hq`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:81:82: error(lean.unknownIdentifier): Unknown identifier `hq`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:82:39: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => Ideal.map (axRing I q φ hφ ζ i) (Ideal.map (jx R I q) (J R I q)) ≤ Ideal.map (jx R I q) (J R I q)
+Error: Application type mismatch: The argument
+  AdicCompletion.instCommRing _a
+has type
+  CommRing (AdicCompletion _a (Localization.Away (overlapX R I q)))
+but is expected to have type
+  CommRing (Ax R I q)
+in the application
+  @CommRing.toCommSemiring (Ax R I q) (AdicCompletion.instCommRing _a)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+R : Type u
+inst✝¹ : CommRing R
+inst✝ : IsNoetherianRing R
+I : Ideal R
+q : R
+φ : R →+* R
+hφ : Ideal.map φ I ≤ I
+ζ : Rˣ
+i : ℤ
+h1 : Jx R I q = Ideal.map (jx R I q) (J R I q)
+hc : (axRing I q φ hφ ζ i).comp (jx R I q) = (jx R I q).comp (nodeRing I q φ hφ ζ ⋯ i)
+⊢ Ideal.map (axRing I q φ hφ ζ i) (Ideal.map (jx R I q) (J R I q)) ≤ Ideal.map (jx R I q) (J R I q)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:92:43: error(lean.unknownIdentifier): Unknown identifier `hq`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:92:82: error(lean.unknownIdentifier): Unknown identifier `hq`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:93:39: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => Ideal.map (ayRing I q φ hφ ζ i) (Ideal.map (jy R I q) (J R I q)) ≤ Ideal.map (jy R I q) (J R I q)
+Error: Application type mismatch: The argument
+  AdicCompletion.instCommRing _a
+has type
+  CommRing (AdicCompletion _a (Localization.Away (overlapY R I q)))
+but is expected to have type
+  CommRing (Ay R I q)
+in the application
+  @CommRing.toCommSemiring (Ay R I q) (AdicCompletion.instCommRing _a)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+R : Type u
+inst✝¹ : CommRing R
+inst✝ : IsNoetherianRing R
+I : Ideal R
+q : R
+φ : R →+* R
+hφ : Ideal.map φ I ≤ I
+ζ : Rˣ
+i : ℤ
+h1 : Jy R I q = Ideal.map (jy R I q) (J R I q)
+hc : (ayRing I q φ hφ ζ i).comp (jy R I q) = (jy R I q).comp (nodeRing I q φ hφ ζ ⋯ i)
+⊢ Ideal.map (ayRing I q φ hφ ζ i) (Ideal.map (jy R I q) (J R I q)) ≤ Ideal.map (jy R I q) (J R I q)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:101:97: error: Application type mismatch: The argument
+  hq
+has type
+  φ q = ↑ζ * q
+of sort `Prop` but is expected to have type
+  ℤ
+of sort `Type` in the application
+  ax_ideal I q φ hφ ζ hq
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:102:97: error: Application type mismatch: The argument
+  hq
+has type
+  φ q = ↑ζ * q
+of sort `Prop` but is expected to have type
+  ℤ
+of sort `Type` in the application
+  ay_ideal I q φ hφ ζ hq
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:106:6: error(lean.unknownIdentifier): Unknown identifier `xSpf`
+
+Note: It is not possible to treat `xSpf` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:107:52: error(lean.unknownIdentifier): Unknown identifier `xSpf`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:114:6: error(lean.unknownIdentifier): Unknown identifier `ySpf`
+
+Note: It is not possible to treat `ySpf` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:115:53: error(lean.unknownIdentifier): Unknown identifier `ySpf`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:121:4: error(lean.unknownIdentifier): Unknown identifier `xSpf`
+
+Note: It is not possible to treat `xSpf` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:123:8: error(lean.unknownIdentifier): Unknown identifier `ySpf`
+
+Note: It is not possible to treat `ySpf` as an implicitly bound variable here because it has multiple characters while the `relaxedAutoImplicit` option is set to `false`.
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:142:24: error(lean.unknownIdentifier): Unknown identifier `ySpf`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateACanonicalActionChain.lean:136:73: error: unsolved goals
+R : Type u
+inst✝¹ : CommRing R
+inst✝ : IsNoetherianRing R
+I : Ideal R
+q : R
+hqI : q ∈ I
+φ : R →+* R
+hφ : Ideal.map φ I ≤ I
+ζ : Rˣ
+hq : φ q = ↑ζ * q
+i : ℤ
+⊢ (annulusChartTransitionInvSpf R I q ⋯).hom ≫ sorry ≫ annulusOverlapChartY R I q ≫ ιT R I q hqI ⋯ { down := i + 1 } =
+    (annulusChartTransitionInvSpf R I q ⋯).hom ≫
+      annulusOverlapChartY R I q ≫ nodeSpf I q φ hφ ζ hq (i + 1) ≫ ιT R I q hqI ⋯ { down := i + 1 }
+
+case i
+R : Type u
+inst✝¹ : CommRing R
+inst✝ : IsNoetherianRing R
+I : Ideal R
+q : R
+hqI : q ∈ I
+φ : R →+* R
+hφ : Ideal.map φ I ≤ I
+ζ : Rˣ
+hq : φ q = ↑ζ * q
+i : ℤ
+⊢ ℤ
+'Iut.SourceFaithful.GateACanonicalActionChain.chainMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionChain.sourceChainMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateACanonicalActionChain.chainMap_node' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

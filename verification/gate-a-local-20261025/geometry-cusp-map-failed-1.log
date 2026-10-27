@@ -1,0 +1,24 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaCuspMap.lean:19:26: error(lean.unknownIdentifier): Unknown identifier `hφ`
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaCuspMap.lean:34:12: error: Function expected at
+  map_mem_power J L φ ?m.78
+but this term has type
+  φ ?m.77 ∈ L ^ ?m.76
+
+Note: Expected a function because this term is being applied to the argument
+  (thetaCorrection_spec J x y ρ hρ hM n)
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaCuspMap.lean:34:32: error: Application type mismatch: The argument
+  hφ
+has type
+  Ideal.map φ J ≤ L
+but is expected to have type
+  ?m.77 ∈ J ^ ?m.76
+in the application
+  map_mem_power J L φ hφ
+'Iut.SourceFaithful.GateAFiniteThetaCuspMap.map_thetaCorrection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaCuspMap.map_cuspTheta' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

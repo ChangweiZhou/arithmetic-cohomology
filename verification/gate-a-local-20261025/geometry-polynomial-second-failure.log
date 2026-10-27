@@ -1,0 +1,32 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateAFiniteThetaPolynomialSections.lean:67:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, p.coeff ↑i * T.X ↑u ^ ↑i
+in the target expression
+  ∑ x ∈ p.support.attach, p.coeff ↑x * T.X ↑u ^ ↑x + (∑ i ∈ q.support.attach, q.coeff ↑i * T.X ↑u ^ ↑i) * T.Y ↑u =
+    (evaluationAlg T h12) r u
+
+K : Type u_1
+inst✝² : NormedField K
+inst✝¹ : CompleteSpace K
+inst✝ : IsUltrametricDist K
+T : TateParameter K
+h12 : 12 ≠ 0
+r : (Curve T).CoordinateRing
+p q : K[X]
+hpq : p • 1 + q • (WeierstrassCurve.Affine.CoordinateRing.mk (Curve T)) X = r
+n : ℕ := p.natDegree + q.natDegree + 4
+hpdeg : ∀ (i : ↥p.support), 2 * ↑i + 3 * 0 ≤ 2 * n
+hqdeg : ∀ (i : ↥q.support), 2 * ↑i + 3 * 1 ≤ 2 * n
+fp : ↥(Space T (2 * n)) := ∑ i, p.coeff ↑i • monomialSection T (2 * n) (↑i) 0 ⋯
+fq : ↥(Space T (2 * n)) := ∑ i, q.coeff ↑i • monomialSection T (2 * n) (↑i) 1 ⋯
+u : OffOrbit T
+hPeval : ∑ i, p.coeff ↑i * T.X ↑u ^ ↑i = eval (T.X ↑u) p
+hQeval : ∑ i, q.coeff ↑i * T.X ↑u ^ ↑i = eval (T.X ↑u) q
+⊢ ∑ x ∈ p.support.attach, p.coeff ↑x * T.X ↑u ^ ↑x + (∑ i ∈ q.support.attach, q.coeff ↑i * T.X ↑u ^ ↑i) * T.Y ↑u =
+    (evaluationAlg T h12) r u
+'Iut.SourceFaithful.GateAFiniteThetaPolynomialSections.normalized_monomialSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateAFiniteThetaPolynomialSections.exists_even_polynomialSection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

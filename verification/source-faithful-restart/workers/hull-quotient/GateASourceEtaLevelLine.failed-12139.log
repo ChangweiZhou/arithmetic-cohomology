@@ -1,0 +1,35 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceEtaLevelLine.lean:259:2: error: 'change' tactic failed, pattern
+  chartRange R I r hr { down := i } ∩ chartRange R I r hr { down := j } ∩ chartRange R I r hr { down := k } = ∅
+is not definitionally equal to target
+  ↑(nodeOpen R I r hr i ⊓ nodeOpen R I r hr j ⊓ nodeOpen R I r hr k) = ↑⊥
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceEtaLevelLine.lean:314:50: error: unsolved goals
+R : Type u
+inst✝¹ : CommRing R
+inst✝ : IsNoetherianRing R
+I : Ideal R
+r : R
+hr : r ∈ I
+i j : ℤ
+hij : ¬i = j
+hjk : ¬j = i
+⊢ (if True then 1
+    else
+      if i < i then ↑(positiveTransition R I r hr i i)
+      else (restrict R I r hr ⋯) ↑(positiveTransition R I r hr i i)⁻¹) =
+    1
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceEtaLevelLine.lean:314:76: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [transition,̵ ̵i̵f̵_̵p̵o̵s̵ ̵r̵f̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Iut.SourceFaithful.GateASourceEtaLevelLine.divisorCocycle' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceEtaLevelLine.actualBaseMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Iut.SourceFaithful.GateASourceEtaLevelLine.actualDoubledLine' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

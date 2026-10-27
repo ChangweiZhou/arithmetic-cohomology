@@ -1,0 +1,18 @@
+/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/source-faithful-restart/workers/hull-quotient/GateASourceNodeThicknessBridge.lean:21:2: error: Type mismatch: After simplification, term
+  sub_eq_zero.mpr (annulus_coord_mul R I q)
+ has type
+  @Eq (annulusAlgebra R I q)
+    ((annulusMk R I q) (annulusX R I) * (annulusMk R I q) (annulusY R I) - (algebraMap R (annulusAlgebra R I q)) q) 0
+but is expected to have type
+  @Eq (annulusAlgebra R I q)
+    ((annulusMk R I q) (if True then annulusX R I else annulusY R I) * (annulusMk R I q) (annulusY R I) -
+      (algebraMap R (annulusAlgebra R I q)) q)
+    0
+'Iut.SourceFaithful.GateASourceNodeThicknessBridge.nodeToOriginalAnnulus' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Iut.SourceFaithful.GateASourceNodeThicknessBridge.nodeToOriginalAnnulus_mk' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

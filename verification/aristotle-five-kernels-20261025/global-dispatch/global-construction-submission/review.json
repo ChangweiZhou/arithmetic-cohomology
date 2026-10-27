@@ -1,0 +1,35 @@
+{
+  "reviewed_at": "2026-10-26T13:59:27.220304+00:00",
+  "archive_safety": "All paths/links checked; only whitelisted regular Lean/report read; no supplied scripts executed",
+  "kernel_verification": {
+    "state": "pass",
+    "toolchain": "leanprover/lean4:v4.32.0",
+    "audit_count": 31,
+    "axiom_free_count": 1,
+    "source_sha256": "32550f4b00cbcb306dde329482588114f3b3a8977fda0bf5e1165ac32f9d590e",
+    "log": ".gate-build/logs/Iut.SourceFaithful.Algebra.GlobalConstructionKernelsAudit.log",
+    "log_sha256": "e4cb174deaecc6e16a89046eab4723a1ad9057772ac6085abdf1ac680928bd9a",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "adaptation": "module/public syntax and imports only; proofs unchanged"
+  },
+  "actual_convention_check": {
+    "state": "pass",
+    "audit_count": 1,
+    "source": "verification/aristotle-five-kernels-20261025/global-dispatch/global-construction-submission/ActualConventionCheck.lean",
+    "source_sha256": "118045176fa7896f9110e2f1c28dee472b3868d1244915ae81f0a4441cc870d5",
+    "log": ".gate-build/logs/verification.aristotle-five-kernels-20261025.global-dispatch.global-construction-submission.ActualConventionCheck.log",
+    "scope": "Actual source half-period pullback has shift c and weight2N under pinned convention"
+  },
+  "report_corrections": [
+    "Report uses a different odd Jacobi convention; its hand-derived counterexample to proposed source polynomial does not apply to pinned thetaOdd=u*theta(-u^2)",
+    "Even-ell counterexample is outside actual original odd-ell hypotheses",
+    "chain_gluing remains a helper requiring actual intersection/adjacent-section instantiation, not global source closure"
+  ],
+  "remaining_global": "Original source/model/line/marks/full action/E/hJoint unconstructed",
+  "canonical_E_proved": false,
+  "hJoint_proved": false
+}

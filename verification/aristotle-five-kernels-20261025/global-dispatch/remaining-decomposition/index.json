@@ -1,0 +1,197 @@
+{
+  "at": "2026-10-27T08:35:16.652405+00:00",
+  "state": "all-authorized-submissions-terminal-reviewed",
+  "queue": "queue.json",
+  "active_submission": {
+    "state": "terminal-reviewed",
+    "observed_at": "2026-10-27T08:33:35.348851+00:00",
+    "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
+    "previous_task_id": "e38817be-58c2-4aa6-8aaf-7e87a4992c95",
+    "queue_key": "theta-identities",
+    "receipt_path": "remaining-decomposition/tasks/theta-identities/submission.json",
+    "payload": "mathematical instructions only",
+    "files": [],
+    "prompt_characters": 5758,
+    "prompt_sha256": "cd3b890a18c2d299800f84304b97cb15d42a902f0e3556059a55b0bf06546639",
+    "requires_local_formalization": true,
+    "task_id": "3affccbc-1aac-4608-aee3-a16e7a7ea972",
+    "remote_status": "COMPLETE_WITH_ERRORS",
+    "accepted_at": "2026-10-27T07:25:25.742750+00:00",
+    "output_summary": "Part 1 is fully proved in Lean. Part 2's proposed identity is correct as stated for odd n, and I give a written proof, but the identity itself is not machine-checked: Mathlib has no Tate curve. Everything around it in Part 2 is checked. The parts were done one after the other, not in parallel.\n\n**Versions and audit.** Lean 4.28.0 and Mathlib `v4.28.0` (commit `8f9d9cff\u2026`); nothing was checked under your 4.32 pin. The three modules below build with no errors or warnings. They contain no `sorry`, `admit`, axioms or `unsafe`, and `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. Each report gives the full SHA256 and the per-theorem axiom list. The pinned theta is reused from `RequestProject/GateATask1.lean`, not redefined. Note: the default project build currently fails in `RequestProject/KummerNormalization.lean`, a file from an earlier run that I did not change; the three modules here build independently of it.\n\n**Shared core \u2014 `RequestProject/ThetaTripleProduct.lean`.** This proves the Jacobi triple product \\(\\theta_t(z)=C_t\\prod_{m\\ge0}(1+t^{m+1}z)(1+t^mz^{-1})\\) for any complete ultrametric field. It also proves \\(\\|C_t\\|=1\\), so the Euler constant is nonzero. Both parts use it.\n\n## Part 1 \u2014 theta-duplication\nKernel `RequestProject/ThetaDuplication.lean`, report `GateA_ThetaDuplication_Report.md`.\n- **Duplication:** \\(C_q\\,\\theta_Q(u)\\,\\theta_Q(-u)=C_Q^2\\,\\theta_q(-u^2)\\) with \\(q=Q^2\\), for every unit \\(u\\). This is your formula unchanged. It is a multiplied form, so it holds at the zeros too.\n- **Relation for H and D:** \\(C_q\\,D_Q(u)\\,D_Q(-u)=-C_Q^2\\,u\\,H_q(u)\\), with every Euler factor, the monomial \\(u\\) and the sign kept.\n- **Zeros of \\(\\theta_Q\\):** \\(\\theta_Q(v)=0\\iff v\\in -Q^{\\mathbb Z}\\).\n- **Pullback divisor:** \\(\\theta_q(-u^2)=0\\) (and likewise \\(H_q(u)=0\\)) iff \\(u\\in Q^{\\mathbb Z}\\cup -Q^{\\mathbb Z}\\).\n- **Multiplicities:** only a norm statement is proved, \\(\\|\\theta_Q(w)\\|=\\|1+w^{-1}\\|\\) for \\(\\|Q\\|<\\|w\\|\\le1\\). An order-of-vanishing statement is not formalized.\n- Characteristic 0 turned out not to be needed and is not assumed.\n\n## Part 2 \u2014 division-theta-multiplication\nKernel `RequestProject/DivisionThetaMultiplication.lean`, report `GateA_DivisionThetaMultiplication_Report.md`.\n\n**Checked in Lean:**\n- \\(H_q(u)=C_q(u-u^{-1})\\Pi_q(u^2)\\), with \\(\\Pi_q(1)=C_q^2\\).\n- \\(D_q'(1)=C_q^3\\), as a genuine derivative statement.\n- The automorphy \\(H_q(u/p^j)=(-1)^jp^{-j^2}u^{2j}H_q(u)\\) is proved, not assumed.\n- Against Mathlib's standard division polynomial: \\(\\psi_2=2Y+a_1X+a_3\\). At any point on the curve, odd \\(\\psi_n\\) equals a polynomial in \\(x\\) with leading coefficient \\(n\\) and degree \\((n^2-1)/2\\).\n- The marked points \\(P_j\\) are never the identity.\n- **Chart consumer:** \\(C_q^{3(\\ell^2-1)}H_q(x_j^\\ell)=(-1)^jp^{-j^2}(v_j^\\ell)^{2j}\\psi_\\ell(P_j)H_q(v_j)^{\\ell^2}=p^{j^2}\\psi_\\ell(P_j)H_q(v_j)^{\\ell^2}\\).\n  - This is an implication: it takes the multiplication identity at the single point \\(v_j\\) as a named hypothesis.\n  - \\(P(x_j)\\) is never substituted for \\(P_j\\).\n- **With the tau correction:** the relative value is \\(q^j\\varepsilon^{j}\\psi_\\ell(P_j)H_q(v_j)^{\\ell^2}\\), where \\(\\varepsilon=r^\\ell/z^\\ell\\) and \\(\\varepsilon^2=1\\). The residual \\(q^j\\) is kept, \\(\\varepsilon\\) is not set to \\(+1\\), and \\(r=z\\) is not assumed.\n\n**Written proof only \u2014 the main theorem.** The proof runs in four steps:\n1. The ratio \\(C_q^{3(n^2-1)}H_q(u^n)/H_q(u)^{n^2}\\) is invariant under \\(u\\mapsto -u\\) and \\(u\\mapsto pu\\), so it is a function on \\(E_q\\).\n2. It has the same divisor as \\(\\psi_n\\).\n3. A zero-free, \\(q\\)-periodic analytic function is constant.\n4. The constant is 1, by comparing leading terms at \\(t=1\\).\n\nThese inputs are not formalized: Tate's uniformization, the divisor of \\(\\psi_n\\), the constancy step, and the local expansions of \\(X_q,Y_q\\).\n\n**Not claimed:** no original source action, cover or frame identification, no canonical E or hJoint.\n\nAll results are in the Properties table, and the Lean files, both reports and the build configuration are published.",
+    "retrieval": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/aristotle-five-kernels-20261025/global-dispatch/remaining-decomposition/tasks/theta-identities/result.tar.gz",
+      "sha256": "264a9cb5f1ebebf766dc770af5d39b99fe45737b63402934750961562db9e073",
+      "review_status": "safe-allowlisted-components-scope-reviewed-local4.32-pending"
+    },
+    "export_allowlist": [
+      "RequestProject/ThetaTripleProduct.lean",
+      "RequestProject/ThetaDuplication.lean",
+      "RequestProject/DivisionThetaMultiplication.lean",
+      "GateA_ThetaDuplication_Report.md",
+      "GateA_DivisionThetaMultiplication_Report.md",
+      "RequestProject/GateATask1.lean"
+    ],
+    "dispatch_review_complete": true,
+    "dispatch_review_file": "remaining-decomposition/tasks/theta-identities/dispatch-review.json",
+    "reviewed_at": "2026-10-27T08:35:16.652405+00:00"
+  },
+  "new_task_count": 6,
+  "dependency": "kummer-two-lifts requires reviewed usable formal-pic-marking result; all original integration remains local",
+  "tasks": [
+    {
+      "id": "genus-one-normalization",
+      "title": "Construct genus-one invariant-field quotient and finite etale native normalization",
+      "prompt": "geometry/genus-one-normalization/ASSIGNMENT.txt",
+      "prompt_sha256": "f771e52baee8b625e17bc92fad871a1fbcd692a9640abef4bfbbbbabbf1308c2",
+      "prompt_characters": 5401,
+      "state": "terminal-reviewed",
+      "depends_on": [],
+      "original_integration": "Local source instantiation/formal4.32 verification and original cover/mark comparison still required",
+      "reviewed_at": "2026-10-27T05:46:56.990691+00:00",
+      "task_id": "c7f5f696-b6e4-4357-8593-affbea1bea37",
+      "review_outcome": "usable",
+      "review_file": "tasks/genus-one-normalization/dispatch-review.json",
+      "local_formal_verification": "paused-pending"
+    },
+    {
+      "id": "deck-and-pic",
+      "title": "Independent exact deck/components and formal Pic/frame calculations",
+      "prompt": "batches/deck-and-pic.txt",
+      "prompt_sha256": "3f9be19f9575d213f41ba0e84227b25c7279e3a390848018b0a362a8a4179e4d",
+      "prompt_characters": 10168,
+      "state": "terminal-reviewed",
+      "depends_on": [],
+      "components": [
+        "tate-deck-binding",
+        "formal-pic-marking"
+      ],
+      "reviewed_at": "2026-10-27T06:18:57.784326+00:00",
+      "scope": "Exact existing mathematical prompts batched; no new hypotheses or original identification assumed",
+      "task_id": "fe8dff40-e697-4574-8821-6919518a8a51",
+      "review_outcome": "partial/refused",
+      "review_file": "tasks/deck-and-pic/dispatch-review.json",
+      "reason": "Deck original binding incomplete; Pic component independently usable for Kummer mathematical assignment.",
+      "local_formal_verification": "paused-pending"
+    },
+    {
+      "id": "kummer-two-lifts",
+      "title": "Compatible marked Kummer covers, unit normalizations and two genuine lifts",
+      "prompt": "actions/02-kummer-normalization-two-lifts.txt",
+      "prompt_sha256": "cf21f02284f916a04ec42d9e3bb70c9d3e4ba1f9ab0b29436ab0c06f4a06a342",
+      "prompt_characters": 6411,
+      "state": "terminal-reviewed",
+      "depends_on": [
+        "formal-pic-marking"
+      ],
+      "original_integration": "Original tempered group/model/mark/commonzero bindings remain local; no E or hJoint closure inferred",
+      "reviewed_at": "2026-10-27T07:25:22.000023+00:00",
+      "task_id": "e38817be-58c2-4aa6-8aaf-7e87a4992c95",
+      "review_outcome": "partial/refused",
+      "reason": "Remote task failed with null output summary. No newly named task-specific report/kernel exists in returned archive versus prior export. No Kummer/two-lift construction or proof accepted; failure cause unspecified.",
+      "review_file": "tasks/kummer-two-lifts/dispatch-review.json"
+    },
+    {
+      "id": "theta-identities",
+      "title": "Independent exact theta duplication and division-polynomial multiplication",
+      "prompt": "batches/theta-identities.txt",
+      "prompt_sha256": "cd3b890a18c2d299800f84304b97cb15d42a902f0e3556059a55b0bf06546639",
+      "prompt_characters": 5758,
+      "state": "terminal-reviewed",
+      "depends_on": [],
+      "components": [
+        "theta-duplication",
+        "division-theta-multiplication"
+      ],
+      "reviewed_at": "2026-10-27T08:35:16.652405+00:00",
+      "scope": "Exact existing mathematical prompts batched; no new hypotheses or original identification assumed",
+      "task_id": "3affccbc-1aac-4608-aee3-a16e7a7ea972",
+      "review_outcome": "usable",
+      "reason": "Duplication mathematical/formal-source usable; division theorem written only, formal consumer conditional on hMult.",
+      "review_file": "tasks/theta-identities/dispatch-review.json",
+      "local_formal_verification": "paused-pending"
+    }
+  ],
+  "remote_monitor": "Existing original-construction-workers ACTIVE REMOTE-ONLY, no worker resumption/compiler; stops after queue reviewed or blocked",
+  "local_work": "Paused by user; decomposition workers completed bounded packet preparation",
+  "local_bindings_not_assumed": [
+    "Original formal/finite cover and all-sheet graph/deck comparison",
+    "Prescribed line/power mark/commonzero identification",
+    "Original tempered group to genuine graded-cover liftgroup comparison",
+    "Actual canonical E and native hJoint for THAT SAME E under unchanged jointNativeAt_of"
+  ],
+  "submission_jobs": 4,
+  "remaining_submission_jobs": 0,
+  "mathematical_deliverables": 6,
+  "speedup": {
+    "at": "2026-10-27T05:37:42.314065+00:00",
+    "before": "one active plus five sequential submissions",
+    "after": "one active plus three reviewed batched submissions",
+    "reason": "User requested faster execution; independent mathematical parts grouped without changing project/dependencies or disturbing active job"
+  },
+  "component_reviews": {
+    "tate-deck-binding": {
+      "state": "terminal-reviewed",
+      "review_outcome": "partial/refused",
+      "reviewed_at": "2026-10-27T06:18:57.784326+00:00",
+      "scope": "Useful auxiliary Tate isogeny lattice/winding/full-sheet calculation, with geometric uniformization and quotient arguments written only.",
+      "reason": "Actual original-model chart/retraction/deck/marked-fibre comparison requested in item4 is explicitly NOT constructed; a conditional comparison checklist does not fulfill that assignment.",
+      "usable_subresults": [
+        "M=mu_d with d dividing ell, no d=ell inference.",
+        "c and composite winding ell, ell pullback components, cyclic deck permutation and stabilizer ellZ, retaining all sheets and orientation."
+      ],
+      "open": [
+        "Actual original model and deck orientation/sheet0 binding.",
+        "Native model morphism may require value-group extension: v(p)/(ell/d) in v(K*) for finite split model map.",
+        "Topological quotient-component identification and Tate analytic geometry remain written proofs; no original character image accepted."
+      ]
+    },
+    "formal-pic-marking": {
+      "state": "terminal-reviewed",
+      "review_outcome": "usable",
+      "reviewed_at": "2026-10-27T06:18:57.784326+00:00",
+      "scope": "Usable mathematical Picard/divisor/frame construction on the specified complete-DVR bi-infinite formal chain; formal geometry is written proof, abstract algebra kernels remote4.28 only.",
+      "reason": "Chartwise completeness/effectivity and product Cech cochains address the non-quasicompact limit. Explicit degree-one T and degree-two O(D)=T^2, global units R*, exact discrepancy obstruction retained. Sufficient companion construction for the reviewed Kummer prompt, which must derive radical-field root normalization rather than assume fixed marks.",
+      "open": [
+        "Actual completed-node normal-form/completion-ring comparisons remain to be formally instantiated; earlier Laurent linear kernel alone is insufficient.",
+        "Formal scheme/sheaf/Leray/Picard theorem not machine checked here.",
+        "Original fixed power marks require actual frame or allowed radical-field root/descent evidence; Z3 minus-one counterexample retained.",
+        "P0 is a smooth integral section; no analytic commonzero/original mark identification."
+      ]
+    },
+    "theta-duplication": {
+      "state": "terminal-reviewed",
+      "review_outcome": "usable",
+      "reviewed_at": "2026-10-27T08:35:16.652405+00:00",
+      "scope": "Exact multiplied duplication and H/D relation, Jacobi triple product/Euler nonzero, full zero set and annular norm estimate; reported remote4.28 proofs with no desired-identity premise in inspected declarations.",
+      "reason": "Actual theta definition reused; source core derives product from finite q-binomial identity and convergent limits; signs/Euler factors/zeros retained. Usable mathematical result; all remote formal verification remains pending pinned4.32.",
+      "limits": [
+        "Order-of-vanishing multiplicities not formalized.",
+        "Nonzero two-torsion translate interpretation requires characteristic not2; original setting characteristic0 retained.",
+        "No original line/frame/model/action/E/hJoint binding."
+      ]
+    },
+    "division-theta-multiplication": {
+      "state": "terminal-reviewed",
+      "review_outcome": "usable",
+      "reviewed_at": "2026-10-27T08:35:16.652405+00:00",
+      "scope": "Written odd standard-division-polynomial multiplication proof with exact normalization; remote4.28 product/derivative/automorphy/standard polynomial leading-term kernels and CONDITIONAL scalar consumer.",
+      "reason": "Divisor comparison on Tate uniformization and leading coefficient n give the proposed multiplied equality; norm1 and nP=O retained. This is usable written mathematics, NOT a machine-checked multiplication theorem.",
+      "formal_gap": "chart_value_of_multiplication and chart_value_tau_corrected explicitly assume hMult with arbitrary psiVal. hMult is the main unproved formal multiplication identity at v_j, not an original-source proof; hcorr also remains a named input.",
+      "retained_factors": "Prefactor p^(j^2), tau correction q^j*epsilon^(j^2)=q^j*epsilon^j, epsilon=r^ell/z^ell with epsilon^2=1; no r=z/P(x_j)=P_j substitution.",
+      "limits": [
+        "Tate curve/coordinates/uniformization/group law not constructed in returned formal file.",
+        "Division-polynomial divisor, local expansions, analytic constancy and multiplicities remain written inputs.",
+        "Generic scalar psiVal must be bound to actual standard psi_ell(P_j); original tau-frame/commonzero/prescribed mark bindings remain local."
+      ]
+    }
+  },
+  "results": "results.json",
+  "remote_queue_completion_monitor": {
+    "at": "2026-10-27T08:35:36.460902+00:00",
+    "automation_id": "original-construction-workers",
+    "state": "deleted",
+    "evidence": "automation_update returned deleteStatus=deleted",
+    "local_work": "Still PAUSED; explicit user resume required",
+    "server": "Existing localhost8765 left unchanged"
+  }
+}

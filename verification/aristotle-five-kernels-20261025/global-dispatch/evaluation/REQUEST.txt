@@ -1,0 +1,54 @@
+REVIEW-READY SMALL SCALAR TASK; DO NOT CLAIM GATE A OR hJoint.
+
+Environment: an independent Mathlib Lean4.28 project is sufficient. The local
+repository integrations will be checked under pinned Lean4.32. Do not change
+project pins or ask to access the private repository. SourceScalarDefinitions.lean
+contains only definitions; repair import/API names narrowly if4.28 requires it.
+No sorry, admit, new axiom, conclusion-as-hypothesis, source curve replacement,
+root-system choice or model/marked-fibre assumption is permitted.
+
+Exact remaining theorem, in the namespace of the definitions:
+For F a field; ell,j natural numbers; r,z,tau : Fˣ; hell : Odd ell;
+htau : tau^2 = -1; hz : z^(2*ell) = r^(2*ell), prove
+
+  ((-1 : Fˣ) ^ j) *
+    (tauAt ell 0 r z tau / tauAt ell j r z tau) ^ ell
+    = (r ^ (2*ell)) ^ j * originalGaussian ell j z.
+
+IMPORTANT: retain the factor (r^(2*ell))^j on the RIGHT. Do NOT silently drop
+it to force an unproved desired Gaussian equality. The equation is a scalar
+calculation of the actual original localEquation normalization. It is not a
+native Kummer theorem, and it identifies the exact monomial correction still
+needed from the original global/source-sheet normalization.
+
+Please also prove the denominator-free cross-multiplied form, obtained by
+multiplying by (tauAt ell j r z tau)^ell, and a version explicitly writing
+x_j = tau^ell*z^j/r^j (same units). Reuse one core proof. Do NOT repeat K5's
+finite products or Hausdorff-limit uniqueness, and do not introduce a new
+conditional eta/hJoint interface. Audit each exported theorem's axioms.
+
+Why these are the ORIGINAL definitions:
+1. Local r is qrootOf from the original fixed2ell chart; qOriginal=r^(2ell).
+2. z is the user's original2ell root mark; only z^(2ell)=r^(2ell) is known.
+   delta=z^ell/r^ell has delta²=1. Never assume delta=1 or z=r.
+3. tau is the actual original fourth-root mark, tau²=-1.
+4. v_j=tau^ell*z^j has v_j²=original evaluationUnit=-z^(2j), and
+   v_j^ell=original doubleUnit=tau*z^(ell*j), because ell is odd.
+   Original marked-coordinate module constructs this locally; no roots chosen.
+5. Actual chain coordinates in chart i=-j are x_j=v_j/r^j and y_j=r/x_j.
+6. Existing ActualQuadraticThetaDivisor.forward_localEquation proves the ORIGINAL
+   localEquation evaluates to r^((i+1)^2)*x^(-(2*i+1)); that is tauLaurent.
+7. Signed cusp coefficient is (-1)^i times cuspTheta. Under actual node maps,
+   the checked K5 product specialization/limits and x_j^(2ell)=-1 make its
+   relative common scalar factor (-1)^j. The common Euler factor cancels in
+   the relative coefficient; it is NOT set to1. Proving that analytic/source
+   specialization stays local and is not part of this small task.
+
+Exact local consumers:
+- GateANativeThetaOriginalMarkedCoordinate (fixed original ell, local ownership)
+- GateANativeThetaOriginalNodeEvaluation (actual completed-node map, local)
+- ActualQuadraticThetaDivisor.forward_localEquation / tauCoeff(-j)
+- Accepted GateAFiniteThetaCuspMap + CompletedProduct + K5 kernels
+- Later SAME original global source-sheet normalization, then E/hJoint.
+The model→TempObj markedGamma association and action naturality are OPEN and
+must not be assumed or claimed closed by this scalar theorem.

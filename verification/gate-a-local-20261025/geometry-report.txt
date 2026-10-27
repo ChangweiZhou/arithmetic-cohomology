@@ -1,0 +1,313 @@
+Gate A geometry audit — 2026-10-25
+
+Exact unresolved construction:
+GateAEtaObjects.ThetaRootObjects requires original TempObj objects, not a
+pointwise theta identity or an abstract fibre tower. In particular its Z field
+needs a coded finite etale original-coordinate-ring algebra and a compatible
+special-fibre covering code. No inhabitant is supplied by this work.
+
+The unverified Aristotle proposal's T1 is NOT available from the named upstream
+TateUniformization theorem: that file constructs only the K-point GROUP
+isomorphism K-units/q^Z -> E_q(K). It contains neither a theorem algebraizing
+periodic meromorphic functions nor a regular-functions/rational-functions
+comparison for Tate uniformization. Periodicity alone supplies a set function.
+
+Parameter correction:
+Writing q=pi^2, F_N has period pi^N, and its denominator is the odd theta with
+series parameter q^N=pi^(2N). The curve Gm/pi^(N Z) has Tate parameter pi^N,
+not q^N. The proposal conflates these in its label for E'_N. Any future
+algebraic isogeny/rationality proof must retain both parameters explicitly.
+The existing scalar quotient identities do not rely on that label and survive.
+
+Checked GateAFiniteThetaQuotient supplies the first honest descent map:
+- integer-lattice invariance of the literal checked theta quotient;
+- a set function on the actual library Tate quotient with T.q=pi^N explicit;
+- transport to the actual Weierstrass Tate curve K-points and exact pullback.
+It does not assert analytic regularity, invertibility on the cusp complement,
+algebraicity, a finite etale ring, a source TempObj, H-orbit stability or E.
+Zero denominators still use Lean totalized division; no unit claim is made.
+
+Remaining original geometry route:
+1. Construct the algebraic finite isogeny with analytic coordinate U=U-double^2
+   from the curve parameter pi^N to the original curve parameter pi^2.
+2. Algebraize F_N, identify its divisor at every cusp (including multiplicities),
+   and prove it is a unit on the punctured finite cover. The theta-library zero
+   criterion only describes pointwise zeros, not the missing rational function.
+3. Apply existing GateACuspRootEtale/Spec to its Nth-root algebra, then code
+   its composite finite etale ring over the original coordinate ring.
+4. Identify its special-fibre covering/sheets with the original graph code,
+   retaining lattice index and orientation. Prove marked H-orbit stability.
+5. Identify the resulting class with source graded-line RN, original constants
+   and common normalization before claiming canonical E or hJoint.
+
+EtTh source alternative (references/EtTh.txt 785ff): RN is the finite scheme
+of the direct sum L_N^(-j), multiplication by source cusp section s1.
+The existing formal root-chain construction implements local versions, but no
+formal-to-original-algebraic/tempered comparison theorem may be assumed.
+
+More concrete route found in pinned upstream code:
+Theta/WeightSpace.lean proves weightSpace k A has dimension k, convolution
+with theta blocks, exact division on a zero class, and coefficient uniqueness.
+TateCurve/AbelStep.lean supplies weight-2 X*theta(-u)^2 and weight-3
+Y*theta(-u)^3 coefficient families and explicit blowup of X near the identity.
+A constructive replacement for a full rigid-GAGA library is to prove that
+coordinate monomials X^i and Y*X^j, multiplied by the requisite theta power,
+form a basis of normalized positive-weight spaces. Then a theta section with
+controlled poles is expressed by a rational function of X,Y. This basis and
+the required finite-level divisor bookkeeping are NOT currently proved here.
+Useful exact declarations: finrank_weightSpace, exists_convBlock_eq',
+isWeightFamily_XThetaSq, isWeightFamily_YThetaCube,
+hasSum_XThetaSqCoeff, hasSum_YThetaCubeCoeff, norm_X_sphereWitness.
+The generic onTatePoints transport retains the library's explicit hmem
+and h12. The checked canonical onTateCurve wrapper discharges hmem with
+the pinned tatePoint_mem' theorem from h12.2; quotient descent itself uses
+neither hypothesis. This is still point-set transport, not algebraic descent.
+
+Checked target GateAFiniteThetaWeightTwo.lean (local Lean4.32 PASS):
+- thetaSqFam and XThetaSqCoeff are independent, by their true series evaluations
+  and the two explicit norm-distinct sphereWitness coordinates;
+- finrank_weightSpace=2 makes them a basis;
+- every normalized weight-two section is a*X+b off the true zero orbit.
+This first coordinate-span theorem needs no hmem, h12, fake finite curve, or
+assumed rationality. It is not an all-N algebraization theorem.
+
+CHECKED RESULTS (supersede draft/unverified labels above):
+GateAFiniteThetaQuotient: PASS under local Lean4.32, 139.7 seconds.
+GateAFiniteThetaWeightTwo: PASS under local Lean4.32, 38.8 seconds.
+Accepted quotient core and weight-two closing theorem axiom prints contain
+only propext, Classical.choice and Quot.sound. Failed attempt logs with
+elaboration-generated sorryAx are preserved separately and are not accepted.
+Canonical onTateCurve_parameter also compiles: its hmem is discharged by the
+actual pinned TatePointOnCurve.tatePoint_mem' from h12.2. Thus no missing
+point-membership input is being claimed for that wrapper.
+Exact source/output hashes are in geometry-checks.json.
+
+Next substantive target after weight two:
+Construct the higher-weight coordinate families by convolution of the exact
+pinned XThetaSqCoeff (weight2), YThetaCubeCoeff (weight3), and thetaBlock(-1).
+The stronger independence route now pursued uses faithful coordinate-ring
+evaluation (norm polynomial + infinitely many X witnesses), then the exact
+coordinate-ring {1,Y} basis over K[X] and polynomial coefficient extraction.
+The k appropriate monomials then span weight k by finrank_weightSpace=k.
+Distinct pole growth is an alternative, not an extra required input. Divisor/zero-class divisions must still tie the
+particular F_N to such a coefficient family; the all-N rationality theorem
+is not obtained by simply naming an arbitrary member of that space.
+
+Prepared next concrete targets (UNVERIFIED; queued for compiler):
+GateAFiniteThetaWeightThree: actual weight-three coordinate basis and normalized
+value a*Y+b*X+d. Independence uses a nonzero cubic from the proved Weierstrass
+equation, which cannot vanish at infinitely many distinct X(sphereWitness n).
+GateAFiniteThetaCoordinateEvaluation: ring hom from the actual affine Tate
+coordinate ring to functions on off-q-orbit representatives; injective by
+CoordinateRing.norm_smul_basis and Algebra.norm_eq_zero_iff_of_basis. This is
+an all-degree polynomial-independence input, NOT a proof that F_N is rational.
+Both retain exactly the explicit (12 : K) != 0 needed by the equation theorem; the parameter T remains exactly the
+one supplied, with no silent pi^N vs pi^(2N) replacement.
+
+Weight-three attempt1 failed on API/elaboration issues and is preserved separately.
+Static corrections saved; neither weight-three nor coordinate-evaluation target
+is accepted until its next check passes. The hypothesis is now the actual
+minimal (12 : K) != 0, not the unnecessarily stronger full TameResidueChar.
+
+Weight-three attempt2 exited with only an unreduced True/False conditional
+in the explicit coefficient-3 computation (14.7sec); all other earlier API
+issues were resolved. Log preserved. Controlled coefficient simplification
+followed by norm_num is now saved for the next bounded check. No weight-three
+or coordinate-evaluation output is accepted yet.
+Monomial-family draft builds all-degree padded coordinate Laurent families
+by convolution; it has not been checked and is excluded from current grants.
+
+General-span proof plan using actual existing APIs:
+- Index k families by j:Fin k, pole degree d=0 for j=0 and d=j+1 otherwise.
+  Then e=d%2, i=(d-3e)/2, padding=k-d. Arithmetic proves 2i+3e+padding=k
+  and j -> (i, (e:Fin 2)) is injective.
+- monomialCoeff supplies each actual normalized weight-k section, with value
+  X^i Y^e theta(-u)^k (the current monomial-family source is unverified).
+- An actual K-basis for the coordinate ring is
+  (Polynomial.basisMonomials K).smulTower (CoordinateRing.basis W),
+  indexed by Nat x Fin 2 (Mathlib/RingTheory/AlgebraTower.lean).
+  Restrict its linear independence along that injective exponent pair.
+- Build K-linear coordinate evaluation by proving it fixes constants (use
+  evaluation_basis with p=C a, q=0, and IsScalarTower.algebraMap_smul).
+  evaluation_injective makes the coordinate monomial images independent.
+- Normalize the weight-space evaluation by theta(-u)^k on the actual off-orbit
+  representatives. monomial_value identifies these images with the coordinate
+  monomial images, so LinearIndependent.of_comp proves section independence.
+- Fintype.card(Fin k)=k and finrank_weightSpace=k yield the coordinate basis.
+
+Parameter/multiplier caveat for actual F_N:
+Carrier curve parameter is pi^N. The odd numerator and denominator have
+weight 2N but multiplier B=(-1)^N*pi^(-N^2), not the standard
+A^(2N), where A=(pi^N*(-1))^-1. To apply normalized span, append the SAME
+block theta(e*u) to both, choosing e=qcarrier^-1*B*(A^(2N+1))^-1.
+Then (qcarrier*e)^-1*B=A^(2N+1). Do not cancel that block at its zeros
+using totalized division: first compare on the common open, then prove the
+meromorphic/divisor extension. Zero-orbit criteria alone do not prove simple
+zero multiplicities needed for source cusp inertia/class identification.
+
+NEW ACCEPTED RESULT: GateAFiniteThetaWeightThree PASS45.9sec under Lean4.32.
+Both coordinateBasis and normalized_weightThree_is_affine audit with only
+propext, Classical.choice, Quot.sound. Exactly (12 : K) != 0 is retained.
+The dependent coordinate-evaluation attempt1 failed because its explicit
+Affine.Point import/coordinate-ring naming was missing. Those source API
+repairs are saved and awaiting the next bounded check; it is not accepted.
+
+Coordinate target source extension (still UNVERIFIED): evaluation_algebraMap,
+evaluationAlg, coordinateBasis and coordinate_monomials_independent expose
+constant compatibility and all-degree evaluated coordinate-ring monomial
+independence via the actual polynomial/coordinate smulTower basis. They use
+only (12:K)!=0 for actual X,Y equations. They do not assert rationality of an
+arbitrary meromorphic function, F_N, finite-cover objects, E or hJoint.
+No passed weight-three source was changed for this extension.
+
+Coordinate attempt2 (14.3sec) correctly rejected an unscoped `Y` identifier:
+Lean had auto-bound it as an arbitrary polynomial, not the original second
+coordinate generator. Source now uses explicit outer Polynomial.X everywhere,
+and evaluation_basis supplies the exact pinned curve-equation proof rather
+than an uninferred placeholder. No theorem from that failed target is accepted.
+Passed weight-two/three cache keys remained exact in read-only preflight.
+
+Coordinate attempt3 (session99622,30.0sec) rejected sole remaining evaluation_basis
+goal: broad simp unfolded evalEval before reducing coefficient embeddings/root.
+Saved exact failure in geometry-coordinate-evaluation-failed-3.log. The failed
+audits contain sorryAx as elaboration fallout, not accepted proof. Static repair
+now gives explicit mk(C a)/mk(X) equations and applies evalEval_mk before simp.
+No retry yet and no accepted coordinate target. Compiler released immediately.
+
+Additional UNVERIFIED constructive drafts: GateAFiniteThetaMonomialFamilies
+builds actual padded X^i Y^e theta coefficient families by convolution;
+GateAFiniteThetaCoordinateSpan supplies the k sections with pole degrees
+0,2,...,k, proves independence via faithful coordinate evaluation and the exact
+weight-space dimension, and attempts normalized_section_polynomial. Neither
+was checked or included in the coordinate-only grant. This route does not
+assume the desired span; it still needs the actual F_N coefficient families,
+same-weight adjustment and original divisor/finite-cover identification.
+
+Coordinate attempt4 (session28254,16.8sec) rejected the final rw of already
+elaborated local hof/hroot identities because CoordinateRing.mk/of and affine
+Equation/polynomial.evalEval are semireducible aliases. Explicit mk proofs now
+elaborate; only final matching failed. Saved erw transparency repair, unverified.
+Failure log geometry-coordinate-evaluation-failed-4.log preserved; no coordinate
+result accepted, compiler released. All prior passed geometry modules frozen.
+
+ACCEPTED: CoordinateEvaluation session93489 PASS43.6sec. Exact seven declarations
+checked; evaluation_injective and coordinate_monomials_independent audit only
+propext/Classical.choice/Quot.sound. Literal K-algebra coordinate evaluation is
+faithful using actual norm and infinite X witnesses. h12 retained. No F_N
+algebraicity or original cover claim. Failed logs remain historical; final
+explicit erw evaluator repair accepted and source/cache now frozen.
+
+Monomial/span first check session56945 exit1/released32.3sec. MonomialFamilies
+had three mechanical membership goals: singleton summability and two conv
+aliases not reduced by simp. Explicit singleton equality and change-unfolded
+families saved as source repair; no retry or accepted monomial target yet.
+CoordinateSpan was blocked by that dependency, not checked. First4accepted
+geometry modules and stamps frozen. Failure preserved geometry-monomial-failed-1.log.
+
+OddFamilies remains a separate UNVERIFIED source draft: actual odd-exponent
+embedding/convergence/value, actual weight2N recurrence on carrier p^N,
+matched denominator convolution and exact actual_F_as_coefficients identity.
+It is excluded from all grants so far. No all-N rationality/finite-cover claim.
+
+ACCEPTED MonomialFamilies: session14771 PASS26.5sec, monomial_weight and
+monomial_value standard-axiom audits. Constructs actual X^i Y^e theta(-u)^(2i+3e+m)
+coefficient families by pinned convolution. Source/olean hashes recorded/frozen.
+Same session Span failed6.7sec on three API/transparency goals; explicit space
+membership, RingHom.id scalar simplification and smulTower_apply repairs saved.
+Span unaccepted. Compiler released. No passing monomial rebuild needed.
+
+ACCEPTED CoordinateSpan: session83870 PASS16.0sec, coordinateSectionBasis and
+normalized_section_polynomial audit propext/Classical.choice/Quot.sound only.
+For actual positive-weight k space with multiplier ((q*(-1))^-1)^k and h12,
+constructs actual curve coordinate polynomial matching normalized evaluation
+on all offorbit representatives. Basis constructed by monomial families,
+faithful coordinate evaluation and exact dimension; span is not a hypothesis.
+Six accepted geometry modules frozen. F_N coefficients/source cover remain separate.
+
+OddFamilies first check session36758 exit1/released30.6sec: four mechanics,
+namely two oddEmbedding aliases before coefficient rewrite, numeric cast2 in
+unit exponent and reversed zpow_mul. Source repairs saved; no accepted Odd
+result. Convergence/multiplier/denominator/value declarations elaborate modulo
+failed dependencies, so audits still rejected sorryAx fallout. Failure log
+geometry-odd-families-failed-1.log preserved. Six prior accepted modules frozen.
+
+OddFamilies second check35986 exit1/released33.4sec: prior embedding/cast/step
+issues repaired. Remaining broad scalar-neg rewrite attempted HasDistribNeg
+on units, and final unit-product permutation did not close via ac_rfl. Source
+now reduces coercions first and applies explicit scalar-only neg equality;
+commutative product simp saved. No Odd result accepted; failed2log preserved.
+Six prior accepted geometry modules remain frozen.
+
+OddFamilies third check64626 exit1/released28.4sec. Sole remaining goal is
+scalar commutative product permutation in oddCoeff_eval_extend; ring did not
+close through current normalization, so explicit commutative simp saved (same
+repair already accepted for unit product). Unit recurrence, matched carriers,
+denominator powers and other proof mechanics now elaborate modulo this one
+lemma. No Odd accepted; failed3log retained; prior six geometry passes frozen.
+
+OddFamilies fourth check78036 exit1/released14.2sec. Sole evaluator goal printed
+identical scalar normal forms after commutative simp; explicit full-unfolding
+reflexivity now saved, with scoped pp.all diagnostic output if it persists.
+No Odd result accepted; failed4evidence preserved. Six accepted modules frozen.
+
+OddFamilies fifth check20718 exit1/released16.1sec. Full diagnostics exposed
+nondefinitional scalar zpow parent paths: DivisionRing.toDivInvMonoid versus
+Field.toSemifield.toCommGroupWithZero. Full-unfolding reflexivity therefore
+cannot justify equality. New source splits integer r and applies zpow_ofNat /
+zpow_negSucc so both powers normalize propositionally to natural powers and
+inverses, then commutative laws. No assumed coherence/new instance axiom. No
+Odd result accepted; failed5full diagnostic evidence retained.
+
+ACCEPTED OddFamilies20: session12551 PASS20.6sec. Integer-constructor zpow
+normalization resolves the actual parent-instance diamond propositionally.
+Three closing audits only propext/Classical.choice/Quot.sound. Literal odd
+coefficient embedding/global convergence/value, actual numerator weight2Nk,
+matched original N-fold denominator and exact F coefficient ratio now checked.
+Source-compatible carrier pi^(Nk): k2=q^N, k4=doubled q^(2N), no lattice map
+assumed. Seven geometry passes frozen. RationalExpression/finite cover separate.
+
+RationalExpression first check66413 exit1/released17.9sec: sole failure was
+commonBlock_multiplier B*A*B^-1=A because group tactic does not commute.
+Explicit q*e=B*A^-1 and commutation/cancellation repair saved. Actual numerator
+and denominator sections, values and final common-open ratio proof elaborate
+modulo that lemma; field_simp closed actual ratio. No target accepted yet.
+Failed1evidence retained; seven accepted geometry modules frozen.
+
+ACCEPTED RationalExpression7: session18951 PASS31.0sec. Closing actual F_N
+coordinate-ratio theorem standard axioms only. Actual source-compatible carrier
+C.q=pi^(Nk) including doubled k4=q^(2N), h12 retained. Constructs r,s in ACTUAL
+carrier coordinate ring from actual odd families/common theta block and checked
+coordinate span; eval(s) nonzero and F_N=eval(r)/eval(s) on explicit common open.
+Common-block and denominator nonzero conditions preserved. No rationality or
+span hypothesis, no total-division cancellation at zeros. Eight geometry
+passes frozen. Original divisor/open, finite etale TempObj, E/hJoint still open.
+
+SOURCE IDENTIFICATION CORRECTION: accepted F_N ratio explicitly assumes
+C.q=pi^(Nk), but does NOT identify this power-period carrier with EtTh Y_2N.
+Original formal doubled chain has ROOT parameter rho^(2N)=q_X and power map
+u↦u^(2N). Earlier 'source-compatible carrier' shorthand must not be read as
+actual source identification. All accepted explicit-parameter theorems remain
+true; original algebraization/cover gate remains open.
+
+UNVERIFIED SourcePower11 now targets actual root parameter with sparse
+pullback thetaOdd_qX(u^N)=u^N theta_qX(-u^(2N)), weight2N and exact multiplier.
+UNVERIFIED SourceProduct5 isolates scalar normalization: Cq*cusp=-u^N*raw
+pullback, Cq=thetaProdFactor(-qX), and original cusp support v=qX^j. The first
+remaining original formal bridge is evaluating adic thetaCorrection to that
+analytic product on actual node x=u,y=rho/u, with chart sign retained. No
+hypothetical evaluation-map input or TempObj/source conclusion added.
+
+ACCEPTED SourcePower11: session34302 PASS13.1sec, pullbackCoeff_value and
+actualSourcePower_weight standard axioms only. Exact C.q^(2N)=T.q; literal
+power pullback thetaOdd_T(u^N)=u^N theta_T(-u^(2N)), convergent sparse coefficients
+and actual weight2N on ROOT parameter checked. Does NOT bind C to original
+chosen constants/source or identify adic formal cusp section. Nine geometry
+passes frozen. Scalar SourceProduct5 and actual completed-node evaluation remain.
+
+ACCEPTED SourceProduct5: session21402 PASS14.2sec. actual_power_cusp_product
+and analytic_cusp_zero_iff standard axioms only. Exact scalar multiplied
+normalization Cq*cusp=-u^N*thetaOdd_qX(u^N) holds including at cusp zeros;
+Cq=thetaProdFactor(-qX) nonzero. Scalar cusp support exactly v=qX^j, no smaller
+arbitrary open. This does NOT evaluate actual completed-node thetaCorrection
+or bind analytic variables to original source. Ten geometry passes frozen.
+CuspMap4 remains unverified, actual evaluation map under worker investigation.

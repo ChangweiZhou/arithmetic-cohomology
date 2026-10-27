@@ -172,7 +172,7 @@ class Monitor:
                 elif runtime == "running":
                     state = "completed" if (report or {}).get("state") == "completed" else "queued" if (report or {}).get("state") in {"queued", "waiting"} else "running"
                 elif runtime == "completed":
-                    state = "completed" if (report or {}).get("state") == "completed" else "unknown"
+                    state = "completed" if (report or {}).get("state") == "completed" else "queued" if (report or {}).get("state") in {"queued", "waiting"} else "unknown"
                     if state == "unknown":
                         reason += "; finished agent turn needs assignment-scope review"
             entries = [r for r in evidence.get("components", []) if r["folder"] == item.get("folder", key)]
