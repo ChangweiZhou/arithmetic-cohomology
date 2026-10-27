@@ -74,21 +74,20 @@ theorem actualRRSuffixGreenAbsolute
     (cN : ∀ q : Pt, InnerProductSpace.Core ℂ (GeometricComplexPointFibre N q.val))
     (ss : List Pt) (q : Pt) (hq : q ∉ ss)
     (x : GeometricComplexPointFibre (iteratedKernel f N ss) q.val) :
-    coreNorm ((suffixNorm% actualRRDistinctSuffixPointCore)
+    coreNorm (FiniteSignedSuffixPointCore.actualRRDistinctSuffixPointCore
         C σ hSmooth P A hConnected N cN ss q hq) x =
       coreNorm (cN q) (actualRRSuffixFibreInclusion C σ N ss q x) *
         ((ss.map (fun p => complexFibreMultiplicativeGreen C σ hSmooth P A hConnected p q)).prod)⁻¹ := by
   induction ss with
   | nil =>
-      simp only [suffixNorm% actualRRDistinctSuffixPointCore, actualRRSuffixFibreInclusion_nil,
-        List.map_nil, List.prod_nil, inv_one, mul_one]
+      rw [FiniteSignedSuffixPointCore.actualRRDistinctSuffixPointCore.eq_1]
+      erw [actualRRSuffixFibreInclusion_nil]
+      simp only [List.map_nil, List.prod_nil, inv_one, mul_one]
   | cons p ss ih =>
       have ht : q ∉ ss := fun h => hq (List.mem_cons_of_mem p h)
-      let x' := ActualCrossFibreCompatibility.fibreCrossMap C σ q p (iteratedKernel f N ss) x
-      have h := ih ht x'
-      simp only [suffixNorm% actualRRDistinctSuffixPointCore,
-        ActualOffSupportFibreTensor.twistGreenCore_norm, actualRRSuffixFibreInclusion_cons,
-        List.map_cons, List.prod_cons, mul_inv_rev]
-      rw [h]
+      have h := ih ht (ActualCrossFibreCompatibility.fibreCrossMap C σ q p (iteratedKernel f N ss) x)
+      rw [FiniteSignedSuffixPointCore.actualRRDistinctSuffixPointCore.eq_2, ActualOffSupportFibreTensor.twistGreenCore_norm,
+        actualRRSuffixFibreInclusion_cons, h]
+      simp only [List.map_cons, List.prod_cons, mul_inv_rev]
       ring
 end ArithCoh.Faltings.RiemannRochConstruction
