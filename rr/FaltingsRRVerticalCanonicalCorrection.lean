@@ -31,7 +31,7 @@ variable {K : Type} [Field K] [NumberField K]
 
 abbrev nativeCanonicalOriginalQuotientH (q : ℕ) :=
   verticalCartierQ C.toProjectiveFlatRelativeCurve hregular hdim x v hx
-    (nativeCanonicalUnit C) (locallyRankOne_unit C.X) q
+    (nativeCanonicalUnit C) (ArithCoh.DRR.Divisor.locallyRankOne_unit C.X) q
 abbrev nativeCanonicalDualQuotientH (q : ℕ) :=
   verticalCartierQ C.toProjectiveFlatRelativeCurve hregular hdim x v hx
     (nativeCanonicalDualLine C hregular hdim x v hx)
@@ -46,7 +46,7 @@ theorem nativeCanonicalCartier_card_product :
         Nat.card (nativeCanonicalOriginalQuotientH C hregular hdim x v hx 1) := by
   let C0 := C.toProjectiveFlatRelativeCurve
   let O := nativeCanonicalUnit C
-  let hO := locallyRankOne_unit C.X
+  let hO := ArithCoh.DRR.Divisor.locallyRankOne_unit C.X
   let S := nativeCanonicalDualLine C hregular hdim x v hx
   let hS := arithmeticSerreTarget_locallyRankOne C _
     (nativeCanonicalIdeal_rankOne C hregular hdim x v hx)
@@ -85,7 +85,8 @@ theorem nativeCanonicalCartier_card_product :
       _ = _ := by ring
   have he := Nat.eq_of_mul_eq_mul_left (Nat.mul_pos hA htI) hc
   change qD0 * qO0 = qD1 * qO1
-  simpa only [Nat.mul_comm] using he.symm
+  rw [Nat.mul_comm qD0 qO0, Nat.mul_comm qD1 qO1]
+  exact he.symm
 
 /-- The actual supported canonical quotient has the negative log Euler of
 O_V; this is deduced from finite positive cardinalities, not postulated. -/
@@ -96,7 +97,7 @@ theorem nativeCanonicalCartier_logEuler_neg :
         Real.log (Nat.card (nativeCanonicalOriginalQuotientH C hregular hdim x v hx 1) : ℝ)) := by
   have hO (q : ℕ) : (Nat.card (nativeCanonicalOriginalQuotientH C hregular hdim x v hx q) : ℝ) ≠ 0 := by
     letI := verticalCartier_Q_finite C.toProjectiveFlatRelativeCurve hregular hdim x v hx
-      (nativeCanonicalUnit C) (locallyRankOne_unit C.X) q
+      (nativeCanonicalUnit C) (ArithCoh.DRR.Divisor.locallyRankOne_unit C.X) q
     exact_mod_cast (Nat.card_pos.ne' : Nat.card
       (nativeCanonicalOriginalQuotientH C hregular hdim x v hx q) ≠ 0)
   have hD (q : ℕ) : (Nat.card (nativeCanonicalDualQuotientH C hregular hdim x v hx q) : ℝ) ≠ 0 := by
