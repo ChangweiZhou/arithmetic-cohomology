@@ -1,0 +1,37 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-27T15:24:46Z
+git_head_before_commit: ef357dab1ab94303438384408cc0970dfec15f8c
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+eb2f381972c5d68772261e930b5b4f7c4c80957092989c6a64e72e4f5745faa6  RequestProject/Infrastructure/TwoChartQS.lean
+f09adac742d2bd2774dd504dbbf19441cad5dd62422d18f36c4ad512c8ab7347  RequestProject/Mumford/UniversalWeierstrass/ZeroSectionIdeal.lean
+0607ac41b0461f37456ae889dc78739d3bc58d282067aa1e5c46dea4175a0c0a  Verification/ZeroSectionIdealAudit.lean
+
+## command 1: lake build RequestProject.Infrastructure.TwoChartQS RequestProject.Mumford.UniversalWeierstrass.ZeroSectionIdeal
+⚠ [2470/2545] Replayed RequestProject.Mumford.UniversalWeierstrass.Weight
+⚠ [2509/2545] Replayed RequestProject.Infrastructure.DetLine
+⚠ [2512/2545] Replayed RequestProject.Infrastructure.DetLineBC
+⚠ [2513/2545] Replayed RequestProject.Infrastructure.CotangentDet
+⚠ [2529/2545] Replayed RequestProject.Infrastructure.CotangentLocalization
+⚠ [2530/2545] Replayed RequestProject.Infrastructure.CotangentDetMap
+⚠ [2531/2545] Replayed RequestProject.Infrastructure.DetCompute
+⚠ [2532/2545] Replayed RequestProject.Mumford.UniversalWeierstrass.Omega
+✔ [2544/2545] Built RequestProject.Infrastructure.TwoChartQS (3.8s)
+✔ [2545/2545] Built RequestProject.Mumford.UniversalWeierstrass.ZeroSectionIdeal (4.5s)
+Build completed successfully (2545 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/ZeroSectionIdealAudit.lean
+'ArithCoh.Infrastructure.quasiSeparatedSpace_of_two_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.quasiSeparatedSpace_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.zeroSection_ker_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.zeroSection_preimage_UZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.zeroSection_ker_UZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.zeroSection_ker_UY' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

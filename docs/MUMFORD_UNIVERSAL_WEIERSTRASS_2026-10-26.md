@@ -899,3 +899,27 @@ of `ω`, `ωωAgree l : ⟨𝒪(div l), ω⟩ ≃ ωωLine`, the `η`-based `⟨
   that disjoint sections exist over an arbitrary base.
 - `dTrans_frame` covers frames that differ by constants. Frames that differ by a non-constant unit
   of `O(D₊Z)` are not treated; over a reduced base there are none.
+
+## 25. (R4) `curve W` is quasi-separated; the zero section as a Mathlib ideal sheaf (2026-10-27)
+
+**Status: checked.** Receipt:
+`verification/universal_weierstrass/RECEIPT_2026-10-27_R4_zeroSectionIdeal.txt`. Files:
+`ZeroSectionIdeal.lean`, `Infrastructure/TwoChartQS.lean`.
+
+- `quasiSeparatedSpace_of_two_affine` (Infrastructure): a scheme that is the union of two affine
+  opens with affine intersection is quasi-separated.
+- `quasiSeparatedSpace_curve` (instance): `curve W` is quasi-separated, since `D₊Z ∩ D₊Y = UO` is
+  affine.
+- `σO W : Spec k ⟶ curve W` is the zero section `Spec k → D₊Y → E_W`, built from
+  `σ_O : O(D₊Y) → k`. It is quasi-compact, so `(σO W).ker` is computed on affine opens by Mathlib's
+  `Scheme.Hom.ker_apply`.
+  - `zeroSection_ker_support`: the support is the closure of the image of `σ_O`.
+  - `zeroSection_preimage_UZ`: `σ_O⁻¹(D₊Z) = ∅`. If `O` were in `D₊Z`, it would lie in the
+    overlap, where `z` is a unit; but `z(O) = 0`.
+  - `zeroSection_ker_UZ`: on `D₊Z` the ideal is `⊤`.
+  - `zeroSection_ker_UY`: on `D₊Y`, pulled back along
+    `O(D₊Y) ≅ Γ(Spec O(D₊Y), ⊤) ≅ Γ(E_W, D₊Y)`, the ideal is `I_O = ker σ_O`. This is the ideal used
+    by `nODiv`, `pairingN` and VAR2. The proof uses Mathlib's
+    `ker_ideal_of_isPullback_of_isOpenImmersion` and `ΓSpecIso_naturality`.
+- So the divisor `O` used in the chart computations is the closed subscheme `V((σO W).ker)` of the
+  Mathlib scheme. Its powers `I_O^n` are not compared with the Mathlib ideal-sheaf powers here.

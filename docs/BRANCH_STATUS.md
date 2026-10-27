@@ -5,6 +5,15 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27 (resumed): R4. `curve W` quasi-separated; zero section ideal sheaf (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_R4_zeroSectionIdeal.txt` (6 reports,
+standard). Details: write-up §25.
+- `quasiSeparatedSpace_curve`: the glued curve is quasi-separated (two affine charts with affine
+  overlap; general lemma in `Infrastructure/TwoChartQS.lean`).
+- `(σO W).ker` (Mathlib `Scheme.Hom.ker`) is the ideal sheaf of the zero section. It is `⊤` on
+  `D₊Z` (`zeroSection_ker_UZ`) and `I_O` on `D₊Y` (`zeroSection_ker_UY`).
+
 ## October 27 (resumed): R3. Deligne pairing with an arbitrary first slot (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_R3_deligneSymbols.txt` (17 reports,
