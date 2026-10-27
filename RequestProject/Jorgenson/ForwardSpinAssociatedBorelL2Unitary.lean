@@ -148,7 +148,8 @@ theorem originalSpinBorelTwoSheetL2_intertwines_deck
         h (E p) := hL
     _ = f (D (E p)) := hD'
     _ = f (E (F p)) := by
-          rw [originalSpinBorelBoolFlip_conjugates_deck]
+          rw [show E (F p) = D (E p) from
+            originalSpinBorelBoolFlip_conjugates_deck c a b hb p]
     _ = g (F p) := hU.symm
     _ = (originalSpinBorelBoolFlipL2Equiv c a b hb g) p := hR.symm
 
@@ -213,7 +214,9 @@ theorem originalSpinTwoSheetUnitary_inv_maps_associated
   have h := originalSpinBorelTwoSheetL2_intertwines_deck
     c a b hb (U.symm g.val)
   rw [U.apply_symm_apply,g.property] at h
-  simpa using h
+  show U (originalSpinPhysicalDeckDirectL2Equiv c a b hb (U.symm g.val)) =
+    U (-(U.symm g.val))
+  rw [h, map_neg, U.apply_symm_apply]
 
 /-- GENUINE COMPLEX-LINEAR ISOMETRIC EQUIVALENCE
 from actual physical-cover deck-odd L2 to the

@@ -63,6 +63,14 @@ def OriginalSpinAssociatedLocalTotal
     originalSpinAssociatedProjection c a b hb t ∈
       originalSpinCoverFrameBase c a b hb y}
 
+instance originalSpinAssociatedLocalTotalTopology
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b)
+    (y : OriginalSpinGeometricBase a b hb) :
+    TopologicalSpace (OriginalSpinAssociatedLocalTotal c a b hb y) :=
+  inferInstanceAs (TopologicalSpace {t : OriginalSpinAssociatedTotal c a b hb //
+    originalSpinAssociatedProjection c a b hb t ∈
+      originalSpinCoverFrameBase c a b hb y})
+
 /-- The source-local geometric sign frame has target in the
 actual associated total space over its original base open set. -/
 def originalSpinAssociatedLocalFrameInto
@@ -95,8 +103,7 @@ theorem originalSpinAssociatedLocalFrameInto_isOpenMap
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b)
     (y : OriginalSpinGeometricBase a b hb) :
     IsOpenMap (originalSpinAssociatedLocalFrameInto c a b hb y) :=
-  (originalSpinAssociatedLocalFrame_isOpenMap c a b hb y).
-    subtype_mk (by
+  (originalSpinAssociatedLocalFrame_isOpenMap c a b hb y).subtype_mk (by
       intro p
       exact (originalSpinAssociatedLocalFrame_over c a b hb y
         p.1 p.2) ▸ p.1.property)
@@ -165,8 +172,7 @@ noncomputable def originalSpinAssociatedLocalFrameHomeomorph
   (Equiv.ofBijective
     (originalSpinAssociatedLocalFrameInto c a b hb y)
     ⟨originalSpinAssociatedLocalFrameInto_injective c a b hb y,
-      originalSpinAssociatedLocalFrameInto_surjective c a b hb y⟩).
-    toHomeomorphOfContinuousOpen
+      originalSpinAssociatedLocalFrameInto_surjective c a b hb y⟩).toHomeomorphOfContinuousOpen
       (originalSpinAssociatedLocalFrameInto_continuous c a b hb y)
       (originalSpinAssociatedLocalFrameInto_isOpenMap c a b hb y)
 
