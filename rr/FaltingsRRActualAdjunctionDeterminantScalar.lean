@@ -21,13 +21,14 @@ abbrev originalAdjunctionProductLattice : (Submodule R K)ˣ :=
 /-- Multiplication is the original coordinate of the tensor of fractional
 lattices. The only following map is the already constructed theta. -/
 def originalAdjunctionIntegralProductCoordinate :
-    originalAdjunctionProductLattice C E hO ≃ₗ[R] R :=
+    ↥((originalAdjunctionProductLattice C E hO : (Submodule R K)ˣ) : Submodule R K) ≃ₗ[R] R :=
   (Submodule.tensorEquivMul (originalAdjunctionScalarQuotientDet C E hO)
     (originalAdjunctionDualQuotientDet C E)).symm.trans
       (originalAdjunctionIntegralPairing C E hO)
 
 /-- The preimage of 1 under the ACTUAL original map, not a chosen basis. -/
-def originalAdjunctionIntegralProductGenerator : originalAdjunctionProductLattice C E hO :=
+def originalAdjunctionIntegralProductGenerator :
+    ↥((originalAdjunctionProductLattice C E hO : (Submodule R K)ˣ) : Submodule R K) :=
   (originalAdjunctionIntegralProductCoordinate C E hO).symm 1
 
 theorem originalAdjunctionIntegralProductGenerator_ne_zero :
@@ -35,8 +36,9 @@ theorem originalAdjunctionIntegralProductGenerator_ne_zero :
   intro h
   have hsub : originalAdjunctionIntegralProductGenerator C E hO = 0 := Subtype.ext h
   have hz := congrArg (originalAdjunctionIntegralProductCoordinate C E hO) hsub
-  simpa only [originalAdjunctionIntegralProductGenerator,
-    LinearEquiv.apply_symm_apply, map_zero] using hz
+  simp only [originalAdjunctionIntegralProductGenerator,
+    LinearEquiv.apply_symm_apply, map_zero] at hz
+  exact one_ne_zero hz
 
 /-- The canonical generic coordinate scalar of theta in its original
 quotient determinant frames. No generic generator needs to be selected. -/
@@ -49,7 +51,7 @@ theorem originalAdjunctionGenericScalar_ne_zero :
 
 /-- Literal original-map multiplication formula on every integral element. -/
 theorem originalAdjunctionGenericScalar_coordinate
-    (z : originalAdjunctionProductLattice C E hO) :
+    (z : ↥((originalAdjunctionProductLattice C E hO : (Submodule R K)ˣ) : Submodule R K)) :
     algebraMap R K (originalAdjunctionIntegralProductCoordinate C E hO z) =
       originalAdjunctionGenericScalar C E hO * (z : K) := by
   let e := originalAdjunctionIntegralProductCoordinate C E hO
@@ -57,7 +59,7 @@ theorem originalAdjunctionGenericScalar_coordinate
     apply e.injective
     simp only [map_smul, originalAdjunctionIntegralProductGenerator,
       e, LinearEquiv.apply_symm_apply, smul_eq_mul, mul_one]
-  have hzK := congrArg (fun z : originalAdjunctionProductLattice C E hO => (z : K)) hz
+  have hzK := congrArg (fun z : ↥((originalAdjunctionProductLattice C E hO : (Submodule R K)ˣ) : Submodule R K) => (z : K)) hz
   change (z : K) = algebraMap R K (e z) *
     (originalAdjunctionIntegralProductGenerator C E hO : K) at hzK
   change algebraMap R K (e z) =

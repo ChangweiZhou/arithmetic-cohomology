@@ -29,8 +29,9 @@ local notation "Pt" => ComplexRationalPoint C σ
     (N : (complexFibre C σ).Modules) (q : Pt)
     (x : GeometricComplexPointFibre N q.val) :
     actualRRSuffixFibreInclusion C σ N [] q x = x := by
-  simp only [actualRRSuffixFibreInclusion, iteratedInclusion_nil,
-    Functor.map_id, ModuleCat.hom_id, LinearMap.id_apply]
+  simp only [actualRRSuffixFibreInclusion, iteratedInclusion_nil]
+  erw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id]
+  rfl
 
 /-- No tensor-coordinate comparison is involved: this is just functoriality
 of the ORIGINAL composite inclusion, evaluated on the SAME point fibre. -/
@@ -42,8 +43,9 @@ of the ORIGINAL composite inclusion, evaluated on the SAME point fibre. -/
         (ActualCrossFibreCompatibility.fibreCrossMap C σ q p
           (iteratedKernel f N ss) x) := by
   simp only [actualRRSuffixFibreInclusion, iteratedInclusion_cons,
-    ActualCrossFibreCompatibility.fibreCrossMap, Functor.map_comp,
+    ActualCrossFibreCompatibility.fibreCrossMap, CategoryTheory.Functor.map_comp,
     ModuleCat.hom_comp, LinearMap.comp_apply]
+  rfl
 
 variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
 local instance : IsProper f := complexFibreMap_isProper C σ
@@ -66,29 +68,24 @@ theorem actualRRSuffixGreenRatio
     (ss : List Pt) (q : Pt) (hq : q ∉ ss)
     (x : GeometricComplexPointFibre (iteratedKernel f N ss) q.val)
     (y : GeometricComplexPointFibre (iteratedKernel f M ss) q.val) :
-    coreNorm ((suffixNorm% actualRRDistinctSuffixPointCore)
+    coreNorm (FiniteSignedSuffixPointCore.actualRRDistinctSuffixPointCore
         C σ hSmooth P A hConnected N cN ss q hq) x *
       coreNorm (cM q) (actualRRSuffixFibreInclusion C σ M ss q y) =
-    coreNorm ((suffixNorm% actualRRDistinctSuffixPointCore)
+    coreNorm (FiniteSignedSuffixPointCore.actualRRDistinctSuffixPointCore
         C σ hSmooth P A hConnected M cM ss q hq) y *
       coreNorm (cN q) (actualRRSuffixFibreInclusion C σ N ss q x) := by
   induction ss with
   | nil =>
-      simp only [suffixNorm% actualRRDistinctSuffixPointCore,
-        actualRRSuffixFibreInclusion_nil]
+      rw [FiniteSignedSuffixPointCore.actualRRDistinctSuffixPointCore.eq_1, FiniteSignedSuffixPointCore.actualRRDistinctSuffixPointCore.eq_1]
+      erw [actualRRSuffixFibreInclusion_nil, actualRRSuffixFibreInclusion_nil]
       exact mul_comm _ _
   | cons p ps ih =>
       have htail : q ∉ ps := fun h => hq (List.mem_cons_of_mem p h)
-      let x' := ActualCrossFibreCompatibility.fibreCrossMap C σ q p
-        (iteratedKernel f N ps) x
-      let y' := ActualCrossFibreCompatibility.fibreCrossMap C σ q p
-        (iteratedKernel f M ps) y
-      have h := ih htail x' y'
-      simp only [suffixNorm% actualRRDistinctSuffixPointCore,
-        ActualOffSupportFibreTensor.twistGreenCore_norm,
-        actualRRSuffixFibreInclusion_cons]
-      simpa only [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using
-        congrArg (fun z : ℝ =>
-          z / complexFibreMultiplicativeGreen C σ hSmooth P A hConnected p q) h
+      have h := ih htail
+        (ActualCrossFibreCompatibility.fibreCrossMap C σ q p (iteratedKernel f N ps) x)
+        (ActualCrossFibreCompatibility.fibreCrossMap C σ q p (iteratedKernel f M ps) y)
+      rw [FiniteSignedSuffixPointCore.actualRRDistinctSuffixPointCore.eq_2, FiniteSignedSuffixPointCore.actualRRDistinctSuffixPointCore.eq_2, ActualOffSupportFibreTensor.twistGreenCore_norm,
+        ActualOffSupportFibreTensor.twistGreenCore_norm, actualRRSuffixFibreInclusion_cons,
+        actualRRSuffixFibreInclusion_cons, div_mul_eq_mul_div, div_mul_eq_mul_div, h]
 
 end ArithCoh.Faltings.RiemannRochConstruction
