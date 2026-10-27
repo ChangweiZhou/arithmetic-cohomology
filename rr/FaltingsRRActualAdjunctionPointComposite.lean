@@ -192,11 +192,7 @@ theorem originalAdjunctionPointStabilized_frame
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    let zI :=
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  topLineVector bI0 bI1
+    let zI := topLineVector bI0 bI1
     let zO := topLineVector bO0 bO1
     let zSO := topLineVector bSO0 bSO1
     let α := topLineCoordinate bO0 bO1

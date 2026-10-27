@@ -56,11 +56,7 @@ theorem actualRRRetainedSupportEvaluation
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    let L :=
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  fun p => actualRRWeightedPointCoordinate C σ p (c p) (w p)
+    let L := fun p => actualRRWeightedPointCoordinate C σ p (c p) (w p)
     let cJ := fun j => c (primeHorizontalOriginalPoint C E σ j)
     let wJ := fun j => w (primeHorizontalOriginalPoint C E σ j)
     let hwJ := fun j => hw (primeHorizontalOriginalPoint C E σ j)
@@ -92,11 +88,7 @@ theorem actualRRRetainedUnitSupportEvaluation
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    let U :=
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  SheafOfModules.unit C.X.ringCatSheaf
+    let U := SheafOfModules.unit C.X.ringCatSheaf
     let hU := (evalUnitRank% originalSupportedUnitLine) C
     let a := (evalGreen% actualRRUnitPointGreenDatum) C σ
     let L := fun p => actualRRWeightedPointCoordinate C σ p (a p).coordinate (a p).coefficient

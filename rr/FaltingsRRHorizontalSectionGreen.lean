@@ -94,11 +94,7 @@ theorem actualRRDistinctHorizontalPrimePoints_ne
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    let E :=
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  (sectionGreenLines% actualRRHorizontalCartier) C hregular hdim p hp
+    let E := (sectionGreenLines% actualRRHorizontalCartier) C hregular hdim p hp
     let F := (sectionGreenLines% actualRRHorizontalCartier) C hregular hdim q hq
     letI : IsIntegral E.D := (sectionGreenLines% actualRRPrimeClosure_isIntegral) C p
     letI : IsIntegral F.D := (sectionGreenLines% actualRRPrimeClosure_isIntegral) C q

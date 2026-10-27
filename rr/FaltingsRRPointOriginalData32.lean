@@ -555,11 +555,7 @@ private theorem originalDifferential_localization (k : J) (n : ℕ)
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    let i :=
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  originalPointChart C E σ k
+    let i := originalPointChart C E σ k
     let d := (originalDegree C (n+1) : ℤ) - originalDegree C n
     ArithCoh.PN.secToLoc (coordinate_mem (𝓞 K) C.dimension i) one_pos
         (originalDifferentialChartCoefficient C E σ k n b a) *
@@ -602,11 +598,7 @@ private theorem originalDifferential_dehom (k : J) (n : ℕ)
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    let i :=
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  originalPointChart C E σ k
+    let i := originalPointChart C E σ k
     projectiveDehomogenize (𝓞 K) C.dimension i
       (basicSectionRingEquiv (𝓞 K) C.dimension (MvPolynomial.X i)
         (coordinate_mem (𝓞 K) C.dimension i) one_pos
