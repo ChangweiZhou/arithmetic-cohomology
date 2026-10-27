@@ -5,6 +5,16 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27 (round S): S4. Gluing data; `I_O^n` = powers of the Mathlib ideal sheaf (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_S4_glue.txt` (9 reports, standard).
+Details: write-up §30.
+- `(σO W).ker ^ n` is `I_O^n` on `D₊Y` and `⊤` on `D₊Z`.
+- Gluing data for `𝒪(n·O)` (localization at `z`) and `𝒪(n·O) ⊗ ω⁻¹`.
+- The Čech `H⁰` is `H⁰` of the glued sheaf. The `hglue` hypotheses are the gluing condition.
+- The frames are dual to the global `η`.
+- Not done: conversion to a Mathlib `SheafOfModules`.
+
 ## October 27 (round S): S3. Symbols without disjointness (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_S3_effectiveSymbols.txt` (6 reports,

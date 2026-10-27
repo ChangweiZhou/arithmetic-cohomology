@@ -1056,3 +1056,34 @@ removed:
 - First-slot divisors `V(f) + c·O` with both parts nonzero.
 - Rational second-slot test sections whose denominators meet `div l`. These are not elements of
   `M`, so a symbol for them needs the denominator to be invertible.
+
+## 30. (S4) Gluing the chart modules; `I_O^n` against the Mathlib ideal sheaf (2026-10-27)
+
+**Status: checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_S4_glue.txt`
+(9 reports, standard). Files: `ChartGlue.lean`, `ZeroSectionPow.lean`,
+`Infrastructure/IdealComapPow.lean`.
+
+**Ideal powers.** Let `𝓘 = (σO W).ker` be the Mathlib ideal sheaf of the zero section (§25).
+- `zeroSection_ker_pow_UY`: `𝓘^n` (power in Mathlib's `IdealSheafData` semiring), pulled back
+  along `O(D₊Y) ≅ Γ(E_W, D₊Y)`, is `I_O^n`. This is the ideal of `nODiv`, `pairingN` and VAR2.
+- `zeroSection_ker_pow_UZ`: on `D₊Z`, `𝓘^n = ⊤`.
+- The general lemma is `comap_pow_of_bijective`.
+
+**Gluing data.** On the two-chart curve, a quasi-coherent sheaf is two chart modules with an
+isomorphism over the overlap ring. There is no triple overlap.
+- `𝒪(n·O)`:
+  - `isLocalizedModule_MtwY`: `I_O^{-n} → O_ov` is the localization at `z`.
+  - `ovMtwEquiv`: `O_ov ⊗ I_O^{-n} ≅ O_ov`.
+  - `glueN` is the transition, and `mem_glueN_iff` describes its sections.
+  - `glueN_H0N`: the Čech `H0N` is exactly `H⁰` of the glued sheaf.
+- `𝒪(n·O) ⊗ ω⁻¹`:
+  - `glueM` identifies the frames `1_n ⊗ η^∨`, `τM 1` on `D₊Z` and `1 ⊗ θ^∨` on `D₊Y`.
+  - `glueM_frames_dual`: these frames are dual to the global `η = (−η_Z, η_Y)` of
+    `omega_trivialization`. So `glueM` is the twisted dual of the transition of `ω`.
+  - `mem_glueM_iff`: `(τM h, g_Y ⊗ θ^∨)` glue iff `resZ h = g_Y`. This is exactly the hypothesis
+    `hglue` of `effCmp_symbol` and `cmpN_symbol`.
+
+**Not done.**
+- Converting the gluing datum into a Mathlib `SheafOfModules` on `curve W`.
+- The direct construction of the dual of the `ω` transition through base change of duals. The
+  frames are used instead, with `glueM_frames_dual`.

@@ -1,0 +1,53 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-27T16:58:28Z
+git_head_before_commit: 69c4eaed009540dc6cb4b31be150de80edfc19aa
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+90b0371830cafafdae02bfbc1a9b1d0785c0d374c86fd460831f4170ecab9dda  RequestProject/Infrastructure/IdealComapPow.lean
+d443cc5ce9286ab4797e3df5f5537a146fe6d3c41b91e2a933dfc2ca406e2b43  RequestProject/Mumford/UniversalWeierstrass/ZeroSectionPow.lean
+9eda2881f67b0a1f4bfb096221884e9e4161c688d0d7ca4f8279c04f46e1b3c9  RequestProject/Mumford/UniversalWeierstrass/ChartGlue.lean
+908b7232b9863bda0c0bf500cd91df51a32fb1cc58068105f22d56d9b3fd40da  Verification/ChartGlueAudit.lean
+
+## command 1: lake build RequestProject.Infrastructure.IdealComapPow RequestProject.Mumford.UniversalWeierstrass.ZeroSectionPow RequestProject.Mumford.UniversalWeierstrass.ChartGlue
+⚠ [2465/2603] Replayed RequestProject.Mumford.UniversalWeierstrass.Weight
+⚠ [2504/2603] Replayed RequestProject.Infrastructure.DetLine
+⚠ [2507/2603] Replayed RequestProject.Infrastructure.DetLineBC
+⚠ [2508/2603] Replayed RequestProject.Infrastructure.CotangentDet
+⚠ [2524/2603] Replayed RequestProject.Infrastructure.CotangentLocalization
+⚠ [2525/2603] Replayed RequestProject.Infrastructure.CotangentDetMap
+⚠ [2526/2603] Replayed RequestProject.Infrastructure.DetCompute
+⚠ [2527/2603] Replayed RequestProject.Mumford.UniversalWeierstrass.Omega
+⚠ [2546/2603] Replayed RequestProject.Infrastructure.SubBasis
+⚠ [2547/2603] Replayed RequestProject.Mumford.UniversalWeierstrass.TwistN
+⚠ [2549/2603] Replayed RequestProject.Mumford.UniversalWeierstrass.LambdaVar
+⚠ [2552/2603] Replayed RequestProject.Mumford.UniversalWeierstrass.PairingN
+⚠ [2553/2603] Replayed RequestProject.Mumford.UniversalWeierstrass.Var2
+⚠ [2554/2603] Replayed RequestProject.Mumford.UniversalWeierstrass.C2Weights
+⚠ [2556/2603] Replayed RequestProject.Infrastructure.Fitting
+⚠ [2557/2603] Replayed RequestProject.Infrastructure.SingularLocus
+⚠ [2565/2603] Replayed RequestProject.Mumford.UniversalWeierstrass.Group
+⚠ [2577/2603] Replayed RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals
+⚠ [2597/2603] Replayed RequestProject.Mumford.UniversalWeierstrass.WeilReciprocity
+✔ [2601/2603] Built RequestProject.Infrastructure.IdealComapPow (3.1s)
+✔ [2602/2603] Built RequestProject.Mumford.UniversalWeierstrass.ZeroSectionPow (3.7s)
+✔ [2603/2603] Built RequestProject.Mumford.UniversalWeierstrass.ChartGlue (21s)
+Build completed successfully (2603 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/ChartGlueAudit.lean
+'ArithCoh.Infrastructure.comap_pow_of_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.zeroSection_ker_pow_UY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.zeroSection_ker_pow_UZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.isLocalizedModule_MtwY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.ovMtwEquiv_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mem_glueN_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.glueN_H0N' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mem_glueM_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.glueM_frames_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
