@@ -40,12 +40,11 @@ variable {K : Type} [Field K] [NumberField K]
     ((IsLocalRing.maximalIdeal (C.X.presheaf.stalk y)).spanFinrank : WithBot ℕ∞) =
       ringKrullDim (C.X.presheaf.stalk y))
   (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
-local notation "Prime" => (verticalIntersectionLines% actualRRPrime) C
 
 /-- Off-diagonal application to the actual I04 finite local-length sum.
 All intermediate objects and scalar maps are the original ones. -/
 theorem actualRRVerticalPrimeRestrictionDegree_finiteIntersection
-    (p : Prime) (hp : (C.f p.1).asIdeal ≠ ⊥) (q : Prime) (hpq : p ≠ q) :
+    (p : ((verticalIntersectionLines% actualRRPrime) C)) (hp : (C.f p.1).asIdeal ≠ ⊥) (q : ((verticalIntersectionLines% actualRRPrime) C)) (hpq : p ≠ q) :
     (actualRRNativePrimeRestrictionDegree C p hp hregular hdim q : ℝ) *
       Real.log (Ideal.absNorm
         ((verticalIntersectionDegree% actualRRVerticalPlace) C p hp).asIdeal : ℝ) =
@@ -82,7 +81,7 @@ variable
 /-- Complete prime receiver, including the actual native self restriction.
 There is no free diagonal, and the Green term is literally zero for vertical p. -/
 theorem actualRRVerticalPrimeRestrictionDegree_intersection
-    (p : Prime) (hp : (C.f p.1).asIdeal ≠ ⊥) (q : Prime) :
+    (p : ((verticalIntersectionLines% actualRRPrime) C)) (hp : (C.f p.1).asIdeal ≠ ⊥) (q : ((verticalIntersectionLines% actualRRPrime) C)) :
     (actualRRNativePrimeRestrictionDegree C p hp hregular hdim q : ℝ) *
       Real.log (Ideal.absNorm
         ((verticalIntersectionDegree% actualRRVerticalPlace) C p hp).asIdeal : ℝ) =
@@ -96,16 +95,13 @@ theorem actualRRVerticalPrimeRestrictionDegree_intersection
       Finset.sum_const_zero, add_zero]
     exact actualRRVerticalPrimeRestrictionDegree_finiteIntersection C hregular hdim p hp q hpq
 
-variable (p : Prime) (hp : (C.f p.1).asIdeal ≠ ⊥)
-local notation "logNv" => Real.log (Ideal.absNorm
-  ((verticalIntersectionDegree% actualRRVerticalPlace) C p hp).asIdeal : ℝ)
-local notation "Iₚ" => actualRRPrimeIntersectionKernel C hregular hdim hSmooth P A hConnected p
+variable (p : ((verticalIntersectionLines% actualRRPrime) C)) (hp : (C.f p.1).asIdeal ≠ ⊥)
 
 private theorem verticalPrimeDegree_weighted_list
-    (d : Prime →₀ ℤ) (ps : List Prime) :
+    (d : ((verticalIntersectionLines% actualRRPrime) C) →₀ ℤ) (ps : List ((verticalIntersectionLines% actualRRPrime) C)) :
     (((ps.map (fun q => d q * actualRRNativePrimeRestrictionDegree
-        C p hp hregular hdim q)).sum : ℤ) : ℝ) * logNv =
-      (ps.map (fun q => (d q : ℝ) * Iₚ q)).sum := by
+        C p hp hregular hdim q)).sum : ℤ) : ℝ) * (Real.log (Ideal.absNorm ((verticalIntersectionDegree% actualRRVerticalPlace) C p hp).asIdeal : ℝ)) =
+      (ps.map (fun q => (d q : ℝ) * (actualRRPrimeIntersectionKernel C hregular hdim hSmooth P A hConnected p) q)).sum := by
   induction ps with
   | nil => simp only [List.map_nil, List.sum_nil, Int.cast_zero, zero_mul]
   | cons q qs ih =>
@@ -117,12 +113,12 @@ private theorem verticalPrimeDegree_weighted_list
 /-- The literal repeated signed prime/list word, without support reordering.
 This is the actual independent restriction degree used by the fixed norm fold. -/
 theorem actualRRVerticalFiniteWordRestrictionDegree_intersection
-    (d : Prime →₀ ℤ) (ps : List Prime) :
+    (d : ((verticalIntersectionLines% actualRRPrime) C) →₀ ℤ) (ps : List ((verticalIntersectionLines% actualRRPrime) C)) :
     (actualRRNativeRestrictionDegree C p hp
       ((verticalIntersectionLines% actualRRFiniteSheafList) C hregular hdim d ps)
       ((verticalIntersectionLines% actualRRFiniteSheafList_locallyRankOne)
-        C hregular hdim d ps) : ℝ) * logNv =
-      (ps.map (fun q => (d q : ℝ) * Iₚ q)).sum := by
+        C hregular hdim d ps) : ℝ) * (Real.log (Ideal.absNorm ((verticalIntersectionDegree% actualRRVerticalPlace) C p hp).asIdeal : ℝ)) =
+      (ps.map (fun q => (d q : ℝ) * (actualRRPrimeIntersectionKernel C hregular hdim hSmooth P A hConnected p) q)).sum := by
   rw [actualRRNativeFiniteWordRestrictionDegree]
   exact verticalPrimeDegree_weighted_list C hregular hdim hSmooth P A hConnected p hp d ps
 
@@ -131,8 +127,8 @@ word. Its finite coefficients are the actual original support.toList word. -/
 theorem actualRRVerticalDivisorRestrictionDegree_intersection
     (D : (verticalIntersectionLines% actualRRDivisor) C) :
     ((verticalIntersectionRestriction% actualRRNativeDivisorRestrictionDegree)
-      C hregular hdim D p hp : ℝ) * logNv =
-      (D.1.support.toList.map (fun q => (D.1 q : ℝ) * Iₚ q)).sum := by
+      C hregular hdim D p hp : ℝ) * (Real.log (Ideal.absNorm ((verticalIntersectionDegree% actualRRVerticalPlace) C p hp).asIdeal : ℝ)) =
+      (D.1.support.toList.map (fun q => (D.1 q : ℝ) * (actualRRPrimeIntersectionKernel C hregular hdim hSmooth P A hConnected p) q)).sum := by
   rw [actualRRNativeDivisorRestrictionDegree_word]
   exact verticalPrimeDegree_weighted_list C hregular hdim hSmooth P A hConnected
     p hp D.1 D.1.support.toList
