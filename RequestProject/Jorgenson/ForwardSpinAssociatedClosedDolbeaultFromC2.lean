@@ -116,18 +116,15 @@ theorem originalSpinAssociatedClosedDolbeaultSubmodule_coe
   · intro hp
     refine ⟨originalSpinSectionL2PairToPhysical c a b hb p, hp, ?_⟩
     apply Prod.ext
-    · exact (originalSpinGeometricSectionL2Unitary c a b hb).
-        apply_symm_apply p.1
-    · exact (originalSpinGeometricSectionL2Unitary c a b hb).
-        apply_symm_apply p.2
+    · exact (originalSpinGeometricSectionL2Unitary c a b hb).apply_symm_apply p.1
+    · exact (originalSpinGeometricSectionL2Unitary c a b hb).apply_symm_apply p.2
   · rintro ⟨q,hq,himage⟩
     have hq' :
         originalSpinSectionL2PairToPhysical c a b hb
           (originalSpinGeometricL2GraphHomeomorph c a b hb q) = q := by
       rcases q with ⟨f,g⟩
       apply Prod.ext <;>
-        exact (originalSpinGeometricSectionL2Unitary c a b hb).
-          symm_apply_apply _
+        exact (originalSpinGeometricSectionL2Unitary c a b hb).symm_apply_apply _
     change originalSpinSectionL2PairToPhysical c a b hb p ∈
       (originalCoverPhysicalOddDolbeaultFourierOperator c a b hb).graph
     rw [← himage, hq']

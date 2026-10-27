@@ -84,13 +84,11 @@ noncomputable def originalSpinGeometricL2GraphHomeomorph
   left_inv := by
     rintro ⟨f,g⟩
     apply Prod.ext <;>
-      exact (originalSpinGeometricSectionL2Unitary c a b hb).
-        symm_apply_apply _
+      exact (originalSpinGeometricSectionL2Unitary c a b hb).symm_apply_apply _
   right_inv := by
     rintro ⟨f,g⟩
     apply Prod.ext <;>
-      exact (originalSpinGeometricSectionL2Unitary c a b hb).
-        apply_symm_apply _
+      exact (originalSpinGeometricSectionL2Unitary c a b hb).apply_symm_apply _
   continuous_toFun :=
     ((originalSpinGeometricSectionL2Unitary c a b hb).continuous.comp
       continuous_fst).prodMk
@@ -145,8 +143,7 @@ theorem originalSpinAssociatedTransportedClosedGraph_isClosed
     IsClosed (originalSpinAssociatedTransportedClosedDolbeaultGraph
       c a b hb) := by
   unfold originalSpinAssociatedTransportedClosedDolbeaultGraph
-  exact (originalSpinGeometricL2GraphHomeomorph c a b hb).
-    isClosedMap _ (originalCoverPhysicalOddDolbeaultFourierOperator_isClosed
+  exact (originalSpinGeometricL2GraphHomeomorph c a b hb).isClosedMap _ (originalCoverPhysicalOddDolbeaultFourierOperator_isClosed
       c a b hb)
 
 /-- Exact pointwise graph transport, which is independent of any
