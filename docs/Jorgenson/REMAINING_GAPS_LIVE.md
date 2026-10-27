@@ -11,6 +11,23 @@ This is the authoritative current register; earlier “current”, “next” an
 - General-period quadratic/shifted heat summability, Gaussian/Poisson interchange, the two-stage Poisson and reciprocal theta equation, actual spectral control, the HeatTwoTerm O(t) remainder, WeakFEPair and auxiliary theta Mellin receiver are checked and published. See [ForwardEllipticAreaOneThetaPoissonCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaPoissonCore.lean) and [ForwardEllipticAreaOneThetaMellinCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaMellinCore.lean). Lambda is meromorphic; Lambda-zero is the entire regular part. The checked HasMellin statement is on Re(s)>1.
 - Previously completed square/row/eta and source-bound recovery packets are included in baseline `7c524e8a`. Their specific checked scope does not establish the general arbitrary-period endpoint below.
 
+## Newly checked Arakelov normalization of the torus determinant (convention note §3.4): 2026-10-27
+
+Receipt: `verification/jorgenson-elliptic-arakelov-determinant-20261027/receipt.json`.
+Audit: `Verification/JorgensonEllipticArakelovDeterminantAudit.lean`, with 7 axiom reports. All use
+only the standard three axioms.
+
+**Module** `ForwardEllipticArakelovScalarDeterminant.lean`. It proves:
+
+- ζ_raw(0) = −1, read off the heat-zeta definition. The rescaling theorem no longer takes this as a
+  hypothesis.
+- The Arakelov area-one Laplacian b·Δ_raw has the Dirichlet series Σ(bλ_k)^{−s} on Re s > 1.
+- Det*Δ_Ar = b|η(τ)|⁴ = (b^{1/4}|η(τ)|)⁴ = ‖η‖⁴.
+- λ(M) := Det*Δ_Ar/(A(M)·det Im Ω) = |η(τ)|⁴ in genus one, with A(M) = 1.
+
+This closes the "small, Lean" action of `docs/DRR_JORGENSON_CONVENTION_RECONCILIATION_2026-10-27.md`
+§3.4. The Dolbeault factor 2, the L² 1/2π and the Quillen comparison remain separate.
+
 ## Newly checked genus-zero sphere zeta continuation and ζ′(0) (J16 scalar): 2026-10-27
 
 Same environment and limits as gaps 1–3. Receipt:
