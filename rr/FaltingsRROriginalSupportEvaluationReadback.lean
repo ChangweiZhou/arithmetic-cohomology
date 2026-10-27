@@ -45,9 +45,9 @@ private theorem originalSupportCompositeMap_unit {A D X : Scheme.{0}}
     (Scheme.Modules.pullbackPushforwardAdjunction (r ≫ i)) e.inv N
   rw [Scheme.Modules.conjugateEquiv_pullbackComp_inv] at h
   have hh := congrArg (fun a => a ≫ P.map (e.hom.app N)) h
-  simpa only [originalSupportCompositeMap, Adjunction.comp_unit_app,
-    Category.assoc, ← Functor.map_comp, NatIso.inv_hom_id_app,
-    Functor.map_id, Category.comp_id] using hh
+  simp only [P, e, Functor.comp_obj, Category.assoc, ← CategoryTheory.Functor.map_comp,
+    Iso.inv_hom_id_app, CategoryTheory.Functor.map_id, Category.comp_id] at hh
+  simpa only [originalSupportCompositeMap, Adjunction.comp_unit_app, Category.assoc] using hh
 
 private def originalSupportComponentMap {A D X : Scheme.{0}}
     (i : D ⟶ X) (r : A ⟶ D) (p : A ⟶ X) (h : r ≫ i = p)
@@ -100,33 +100,38 @@ variable {K : Type} [Field K] [NumberField K]
   [IsIntegral E.D] (σ : K →+* ℂ)
 attribute [local instance] coordinateAlgebra primeNormHasExt primeNormPointHasExt
   primeNormPointInjectives
-local instance : Algebra K ℂ := σ.toAlgebra
 local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
 local instance : FiniteDimensional K (primeHorizontalGenericField C E) :=
   primeHorizontalGenericField_finite C E
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) :=
   primeHorizontalGenericField_separable C E
-local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C E)
+local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
+  primeHorizontalPointIndex K (primeHorizontalGenericField C E))
 local notation "i" => arithmeticComplexSupportInclusion C σ E
 local notation "r[" j "]" => actualRRRestrictionSupportPoint C E σ j
 local notation "p[" j "]" => primeHorizontalOriginalPoint C E σ j
 
 private theorem originalSupportComponent_eq (j : J) : r[j] ≫ i = (p[j]).val := by
+  letI : Algebra K ℂ := σ.toAlgebra
   simpa only [actualRRRestrictionSupportPoint, Category.assoc] using
     primeHorizontalActualSupport_component C E σ j
 
 /-- Literal original-support component projection. -/
 def actualRROriginalSupportComponentMap (N : (complexFibre C σ).Modules) (j : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
     restrictQuot i N ⟶ restrictQuot (p[j]).val N :=
+  letI : Algebra K ℂ := σ.toAlgebra
   originalSupportComponentMap i r[j] (p[j]).val (originalSupportComponent_eq C E σ j) N
 
 /-- The original ordered quotient map preserves its actual component projections. -/
 theorem actualRROriginalSupportComponentMap_ordered
     (N : (complexFibre C σ).Modules) (j : J) :
+    letI : Algebra K ℂ := σ.toAlgebra
     primeHorizontalOrderedQuotientMap C E σ N ≫
       actualRROriginalSupportComponentMap C E σ N j =
       actualRRSuffixPointQuotientMap C σ N (primeHorizontalOrderedPoints C E σ)
         (p[j]) ((originalMember%) C E σ j) := by
+  letI : Algebra K ℂ := σ.toAlgebra
   apply (cancel_epi (cokernel.π (iteratedInclusion (complexFibreMap C σ) N
     (primeHorizontalOrderedPoints C E σ)))).1
   rw [← Category.assoc, primeHorizontalOrderedQuotientMap_projection,
@@ -136,23 +141,45 @@ theorem actualRROriginalSupportComponentMap_ordered
 
 private theorem actualRROriginalSupportSections_apply (N : C.X.Modules)
     (x : HR (baseHom (complexFibreMap C σ)) (restrictQuot i (complexLine C σ N)) 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
     (originalSections% arithmeticComplexQuotientH0Sections) C σ E N x =
       ArithCoh.ClosedImmersion.globalSectionsEquiv i
         ((Scheme.Modules.pullback i).obj (complexLine C σ N))
           (H0AddEquiv (modAb (restrictQuot i (complexLine C σ N))) ⊤ x) := by
-  dsimp only [originalSections% arithmeticComplexQuotientH0Sections]
+  letI : Algebra K ℂ := σ.toAlgebra
+  rw [(originalSections% arithmeticComplexQuotientH0Sections.eq_1)]
+  dsimp only [id]
   rw [originalSupportSections_transport_apply]
   rfl
 
+/-- The support evaluation identity over abstract morphisms. -/
+private theorem originalSupportEvaluation_generic {D X : Scheme.{0}} (ι₀ : D ⟶ X)
+    (r : Spec (CommRingCat.of ℂ) ⟶ D) (p : Spec (CommRingCat.of ℂ) ⟶ X) (h : r ≫ ι₀ = p)
+    (M : X.Modules)
+    (s : Γ((Scheme.Modules.pushforward ι₀).obj ((Scheme.Modules.pullback ι₀).obj M), ⊤)) :
+    ((Scheme.Modules.pullbackCongr h).hom.app M).app ⊤
+      (((Scheme.Modules.pullbackComp r ι₀).hom.app M).app ⊤
+        (((Scheme.Modules.pullbackPushforwardAdjunction r).unit.app
+          ((Scheme.Modules.pullback ι₀).obj M)).app ⊤ s)) =
+    ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso ((Scheme.Modules.pullbackComp r ι₀).app M ≪≫
+      (Scheme.Modules.pullbackCongr h).app M)).hom
+      (((Scheme.Modules.pullbackPushforwardAdjunction r).unit.app
+          ((Scheme.Modules.pullback ι₀).obj M)).app ⊤
+        (ArithCoh.ClosedImmersion.globalSectionsEquiv ι₀ ((Scheme.Modules.pullback ι₀).obj M) s)) :=
+  rfl
+
+set_option maxHeartbeats 2000000 in
 /-- The component H0 map is exactly the retained support evaluation, with its
 original pullbackComp and pullbackCongr normalization. -/
 theorem actualRROriginalSupportComponentMap_evaluation (N : C.X.Modules) (j : J)
     (x : HR (baseHom (complexFibreMap C σ)) (restrictQuot i (complexLine C σ N)) 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
     supportedH0PointFibre (complexFibreMap C σ) (p[j]).val (p[j]).property
         (complexLine C σ N)
       (cohomologyLinearMap (baseHom (complexFibreMap C σ))
         (actualRROriginalSupportComponentMap C E σ (complexLine C σ N) j) 0 x) =
       actualRRRestrictionPointEvaluation C E σ N j x := by
+  letI : Algebra K ℂ := σ.toAlgebra
   rw [show supportedH0PointFibre (complexFibreMap C σ) (p[j]).val (p[j]).property
       (complexLine C σ N)
         (cohomologyLinearMap (baseHom (complexFibreMap C σ))
@@ -166,6 +193,8 @@ theorem actualRROriginalSupportComponentMap_evaluation (N : C.X.Modules) (j : J)
   change _ = actualRRRestrictionPointEvaluation C E σ N j x
   unfold actualRRRestrictionPointEvaluation
   rw [actualRROriginalSupportSections_apply C E σ N x]
+  rw [originalSupportEvaluation_generic i r[j] (p[j]).val (originalSupportComponent_eq C E σ j)
+    (complexLine C σ N)]
   rfl
 
 /-- Full-list endpoint of the suffix readbacks. This is the SAME evaluation
@@ -175,11 +204,13 @@ theorem actualRRSuffixPointEvaluation_full_original (N : C.X.Modules) (j : J)
     (x : HR (baseHom (complexFibreMap C σ))
       (cokernel (iteratedInclusion (complexFibreMap C σ) (complexLine C σ N)
         (primeHorizontalOrderedPoints C E σ))) 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
     actualRRSuffixPointEvaluation C σ (complexLine C σ N)
       (primeHorizontalOrderedPoints C E σ) (p[j]) ((originalMember%) C E σ j) x =
       actualRRRestrictionPointEvaluation C E σ N j
         (cohomologyLinearMap (baseHom (complexFibreMap C σ))
           (primeHorizontalOrderedQuotientMap C E σ (complexLine C σ N)) 0 x) := by
+  letI : Algebra K ℂ := σ.toAlgebra
   rw [← actualRROriginalSupportComponentMap_evaluation C E σ N j]
   change _ = supportedH0PointFibre (complexFibreMap C σ) (p[j]).val (p[j]).property
     (complexLine C σ N) (((cohomologyLinearMap (baseHom (complexFibreMap C σ)) _ 0).comp
