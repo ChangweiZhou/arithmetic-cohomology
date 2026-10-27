@@ -9,6 +9,9 @@ import RequestProject.Mumford.UniversalWeierstrass.Adjunction
 import RequestProject.Mumford.UniversalWeierstrass.DRR
 import RequestProject.Mumford.UniversalWeierstrass.EtaChange
 import RequestProject.Infrastructure.Node
+import RequestProject.Mumford.UniversalWeierstrass.SingY
+import RequestProject.Mumford.UniversalWeierstrass.DivisorZ
+import RequestProject.Infrastructure.NormFunctor
 
 /-! Axiom audit for the universal-Weierstrass MUM closing theorem
 (`docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md`). The receipt with the actual output is
@@ -163,3 +166,16 @@ open ArithCoh.UniversalWeierstrass
 #print axioms σ_Fmv
 #print axioms PC_ker
 #print axioms eta_change
+-- the singular locus lies in D₊(Z)
+#print axioms singIdealY_sup_z
+-- (A) norm functor, divisors of functions, Deligne symbol
+#print axioms ArithCoh.Infrastructure.normMap_normOf
+#print axioms ArithCoh.Infrastructure.normMap_trans
+#print axioms ArithCoh.Infrastructure.normTensor_normOf
+#print axioms ArithCoh.Infrastructure.pairingMap_pairingOf
+#print axioms ArithCoh.Infrastructure.pairingMap_trans
+#print axioms decompF
+#print axioms indepF
+#print axioms quotEquivF
+#print axioms zeroDivisor
+#print axioms symbolOf_mul_right

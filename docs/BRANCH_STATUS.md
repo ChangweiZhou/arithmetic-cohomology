@@ -5,6 +5,21 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27: (A) norm functor, divisors of functions, Deligne symbol; `Sing ⊂ D₊(Z)` (checked, scoped)
+
+**Checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_A_divisors.txt`.
+Details: `docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md` §§20–21.
+
+- `normMap`, `normTensor_normOf`, `pairingMap_pairingOf`: the norm along a finite flat divisor
+  as a functor, multiplicative on invertible modules.
+- `decompF`, `indepF`, `zeroDivisor`: for `f` with monic polar part of order `w`, `V(f)` is finite
+  free of rank `w`, so `div f = V(f) − w·O`. `symbolOf f g = N_{V(f)}(g)`.
+- `singIdealY_sup_z`: the singular locus does not meet `V(z)`, so §16 computes the global `c₂`.
+- **Not proved:**
+  - Weil reciprocity, with a proof plan in §21;
+  - the general-first-slot Deligne pairing, which needs reciprocity;
+  - the zero section as an ideal sheaf on the Mathlib scheme, which needs quasi-separatedness.
+
 ## October 27: (C) localisation square and base change of `canonicalIso` (checked)
 
 **Checked.** Receipt: `verification/infrastructure/RECEIPT_2026-10-27_C_naturality.txt` (55 axiom

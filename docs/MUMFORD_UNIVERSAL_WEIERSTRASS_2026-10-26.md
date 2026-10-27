@@ -639,7 +639,7 @@ This supersedes the blocker of §14.
 
 **Scope.**
 - `Fitt₀` is taken on the affine chart `D₊(Z)`. The singular locus does not meet `O`, since
-  `∂G/∂z(O) = −1`. That this places `Sing` inside `D₊(Z)` is proved in §19.
+  `∂G/∂z(O) = −1`. That this places `Sing` inside `D₊(Z)` is proved in §20.
 
 ## 17. DRR for `L = 𝒪(n·O)` on the universal Weierstrass family (2026-10-27)
 
@@ -739,3 +739,59 @@ of §§10–11, except the scope note on base change below.
   `φ₁` and `φ₂`. Deriving the first from the other two is not done.
 
 With §18 (`eta_change`), this completes item C of the 2026-10-27 request.
+
+## 20. The singular locus lies in `D₊(Z)` (2026-10-27)
+
+**Status: checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_A_divisors.txt`.
+File: `SingY.lean`.
+
+- `singIdealY := Fitt₁(Ω_{O(D₊Y)/k})` is the singular locus of the chart at infinity.
+- **`singIdealY_sup_z`**: `Fitt₁ Ω + (z) = (1)` on `D₊(Y)`. So `Sing ∩ V(z) = ∅` and
+  `Sing ⊂ D₊(Y) ∩ D₊(Z) ⊂ D₊(Z)`. The localized `c₂` of §16, computed on `D₊(Z)`, is therefore
+  the global one.
+- Proof: `G_z = −1 + w + z·c` with `w = x'(a₂x' − a₁)`, and `w³ ∈ (z)` since `x'³ = z·v`.
+
+## 21. (A) The norm functor, divisors of functions, the Deligne symbol; what remains (2026-10-27)
+
+**Status: checked** (for the items listed as proved). Receipt:
+`verification/universal_weierstrass/RECEIPT_2026-10-27_A_divisors.txt`.
+
+**Proved.**
+- **Norm functor** (`Infrastructure/NormFunctor.lean`):
+  - `normMap e : N_{B/k}(L) ≃ N_{B/k}(L')` for `e : L ≃ L'`, with `normMap_normOf`
+    (`N(m) ↦ N(e m)`), `normMap_refl` and `normMap_trans`;
+  - `normTensor : N(L) ⊗ N(L') ≃ N(L ⊗_B L')` for invertible `L`, `L'`. By `normTensor_normOf` it
+    sends `N(m) ⊗ N(m') ↦ N(m ⊗ m')` for every pair, so it is independent of the generators;
+  - along a finite divisor: `pairingMap`, `pairingMap_pairingOf`, `pairingMap_trans`.
+- **Divisors of functions** (`DivisorZ.lean`):
+  - For `f ∈ O(D₊Z)` with pole order `w ≥ 2` at `O` and leading coefficient one (`MonicPolar`),
+    `decompF` and `indepF` give `O(D₊Z) = ⊕_{j<w} k·m_{s(j)} ⊕ f·O(D₊Z)`, with
+    `s(j) ∈ {0, 2, …, w−1, w+1}`.
+  - `zeroDivisor f`: `V(f)` is finite free of rank `w`, so `div f = V(f) − w·O` is a relative
+    divisor of degree zero with finite flat parts.
+  - `symbolOf f g = N_{V(f)}(g)`: the norm-convention symbol `⟨div f, g⟩` on the affine part.
+    `symbolOf_mul_right` is the norm rule in `g`.
+- Already available from §15: the zero section is Cartier on `D₊(Y)` and absent from `D₊(Z)`
+  (`IO_cartier`); twists `𝒪(n·O)` for all `n`; the restriction sequences with their determinant
+  isomorphisms; VAR2 as an isomorphism; DRR for `L = 𝒪(n·O)` (§17).
+
+**Not proved (remaining lemmas, stated precisely).**
+1. **Weil reciprocity.** For `f, g` with `MonicPolar f w`, `MonicPolar g w'`:
+   `Nm_{V(f)}(g) = (−1)^{w w'} · Nm_{V(g)}(f)`.
+   - The contribution of `O` is trivial for monic polar parts.
+   - Checked by hand for `(x − c, y − d)`, `(x − c, x − c')`, `(y − d, y − d')`.
+   - Proof plan:
+     - (a) Transitivity of norms along `x : E → 𝔸¹` gives `Nm_{V(h(x))}(f) = Res(h, N(f))`,
+       with `N = Nm_{A/k[x]}`.
+     - (b) The characteristic polynomial of `x` on `A/f` is `N(f)`. This needs the identity
+       `Nm_{(k[x]/h)/k}(q) = Res(h, q)` (not in Mathlib at this pin), and gives reciprocity for
+       `(h(x), f)` via `resultant_comm`.
+     - (c) For general `f = f₀ + f₁y`, `g = g₀ + g₁y` with `Res(N f, f₁)` invertible, use
+       `A/f ≅ k[x]/(N f)` and the resultant identities `f₁² N(g) ≡ g₁² N(f) mod (g₀f₁ − g₁f₀)`.
+     - (d) Extend to all `f`, `g` by specialisation from the universal coefficient ring, a domain,
+       where `Res(N f, f₁) ≠ 0`.
+2. **The Deligne pairing with an arbitrary first slot.** Define `⟨L, M⟩ := N_{div s}(M)` for a
+   rational section `s` of `L` with finite flat divisor. Independence of `s` is item 1.
+3. **The zero section as an ideal sheaf on the Mathlib scheme `curve W`.** The ideal is
+   `(zeroSection).ker`, via `Scheme.Hom.ker`. Identifying it with `IO` on `UY` and with `⊤` on `UZ`
+   needs `QuasiCompact` of the section, i.e. quasi-separatedness of `curve W`. That is not proved.
