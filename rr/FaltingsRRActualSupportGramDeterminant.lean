@@ -116,8 +116,8 @@ def actualRRSupportFrameMetricMatrix :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simp only [actualRRSupportFrameMetricMatrix, LinearMap.toMatrix_apply,
-    Basis.repr_reindex_apply, Pi.basisFun_repr, Equiv.symm_symm,
-    actualRRSupportWeightedEvaluation_apply]
+    Basis.repr_reindex_apply, Pi.basisFun_repr, Equiv.symm_symm, LinearEquiv.coe_coe]
+  exact actualRRSupportWeightedEvaluation_apply C E σ N c w hw (b k) _
 
 /-- Literal Gram matrix on the retained original numerator basis. -/
 def actualRRSupportFrameCoordinateGram :
@@ -129,8 +129,7 @@ def actualRRSupportFrameCoordinateGram :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   fun k l =>
-  ∑ j, inner ℂ
-    (c j (actualRRRestrictionPointEvaluation C E σ N j (b k)) / (w j : ℂ))
+  ∑ j, star (c j (actualRRRestrictionPointEvaluation C E σ N j (b k)) / (w j : ℂ)) *
     (c j (actualRRRestrictionPointEvaluation C E σ N j (b l)) / (w j : ℂ))
 
 theorem actualRRSupportFrameCoordinateGram_eq :
@@ -144,7 +143,7 @@ theorem actualRRSupportFrameCoordinateGram_eq :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   ext k l
-  simp only [actualRRSupportFrameCoordinateGram, RCLike.inner_apply',
+  simp only [actualRRSupportFrameCoordinateGram,
     Matrix.mul_apply, Matrix.conjTranspose_apply, actualRRSupportFrameMetricMatrix_apply]
   exact (Equiv.sum_comp (actualRRSupportFramePointIndex C E σ N hN c w hw)
     (fun j => star
@@ -164,8 +163,10 @@ theorem actualRRSupportFrameCoordinateNorm_eq_det :
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [actualRRSupportFrameCoordinateGram_eq C E σ N hN c w hw,
     Matrix.det_mul, Matrix.det_conjTranspose]
-  change Real.sqrt ((star _ * _).re) = _
-  rw [Complex.conj_mul', Complex.ofReal_re, Real.sqrt_sq (norm_nonneg _)]
+  have h (d : ℂ) : (star d * d).re = ‖d‖ ^ 2 := by
+    rw [show star d = (starRingEnd ℂ) d from rfl, Complex.conj_mul', ← Complex.ofReal_pow,
+      Complex.ofReal_re]
+  rw [h, Real.sqrt_sq (norm_nonneg _)]
 
 theorem actualRRSupportFrameMetricMatrix_det_ne_zero :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -179,6 +180,7 @@ theorem actualRRSupportFrameMetricMatrix_det_ne_zero :
   (LinearEquiv.isUnit_det (actualRRSupportWeightedEvaluation C E σ N c w hw) b
     ((Pi.basisFun ℂ J).reindex (actualRRSupportFramePointIndex C E σ N hN c w hw).symm)).ne_zero
 
+include hw in
 theorem actualRRSupportFrameCoordinateNorm_pos :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
