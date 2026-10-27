@@ -312,9 +312,14 @@ Neither was attempted in this run.
   - the Čech/`λ` machinery (§§2, 5, 6).
 - What extending to VAR2 for `L = 𝒪(nO)` needs:
   1. `ω|_D`. This needs §7(2), or the hand-built gluing.
-  2. `λ(𝒪(3nO))`. The Čech computation with the chart module `z^{-n}·O(D₊Y)` gives `H¹ = 0` and
-     `H⁰` free of rank `3n`, with basis `x^i y^j`, `0 ≤ j ≤ n − i`, `i < 3`. This is the same
-     basis-level argument as `Cech.lean`. It was not formalised.
+  2. `λ(𝒪(3NO))`. **Formalised and checked** in `Twist.lean` (receipt
+     `RECEIPT_2026-10-27_M5input.txt`), as `universalWeierstrass_twist`:
+     - the Čech differential `(f,g) ↦ f| − y^N·g|` (chart module `z^{-N}·O(D₊Y)`);
+     - `H¹ = 0` for `N ≥ 1` (`cechTw_range_eq_top`);
+     - `H⁰` free with basis `x^i y^m`, `m + i ≤ N`, `i < 3` (`h0TwBasis`);
+     - `3N` elements (`h0Tw_card`).
+
+     Not included: comparison with `Ext` cohomology (the analogue of M2) and transport maps.
   3. The isomorphism itself, for a general `n`, not only `n = 3m`. It needs the restriction
      sequences `0 → L(−O) → L → L|_O → 0` and their determinant isomorphisms, and the norm rule
      for `⟨𝒪(O), −⟩`.

@@ -22,7 +22,11 @@ Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_M3.txt`. Details
   is the presentation-independent determinant of the cotangent complex of an lci algebra (§7).
 - **M4 blocked.** There are no Chern classes, and no localised `⟨c₂⟩` line, in Mathlib or the
   project (§8).
-- **M5 not started.** VAR2 involves `ω`, and the milestones are ordered (§9).
+- **M5: VAR2 not proved.** VAR2 involves `ω`, and the milestones are ordered (§9).
+  - Checked input (receipt `RECEIPT_2026-10-27_M5input.txt`): `Twist.lean`,
+    `universalWeierstrass_twist`.
+  - For `N ≥ 1`: `H¹(𝒪(3N·O)) = 0`, and Čech `H⁰` is free with basis `x^i y^m`, `m+i ≤ N`
+    (`3N` elements).
 - DRR is not claimed.
 
 ## October 27: M2. Čech model versus Mathlib's sheaf cohomology of the glued Weierstrass curve (checked)
