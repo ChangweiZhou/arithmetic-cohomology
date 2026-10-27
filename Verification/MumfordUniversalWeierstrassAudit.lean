@@ -1,4 +1,5 @@
 import RequestProject.Mumford.UniversalWeierstrass.Closing
+import RequestProject.Mumford.UniversalWeierstrass.SchemeCohomology
 
 /-! Axiom audit for the universal-Weierstrass MUM closing theorem
 (`docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md`). The receipt with the actual output is
@@ -36,3 +37,14 @@ open ArithCoh.UniversalWeierstrass
 #print axioms lambdaBCIso_tmul
 #print axioms dualBC_unique
 #print axioms h0BC_chart
+-- M2 (2026-10-27)
+#print axioms universalWeierstrass_M2
+#print axioms H1_curve_equiv
+#print axioms H0_curve_equiv
+#print axioms H1_curve_equiv_apply
+#print axioms UZ_sup_UY
+#print axioms UZ_inf_UY
+#print axioms sq_Z
+#print axioms sq_Y
+#print axioms H1_UZ_subsingleton
+#print axioms ovRing_isLocalizationY

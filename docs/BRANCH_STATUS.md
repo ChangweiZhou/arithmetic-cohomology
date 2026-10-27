@@ -5,6 +5,19 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27: M2. Čech model versus Mathlib's sheaf cohomology of the glued Weierstrass curve (checked)
+
+**Checked.** Axioms `propext`, `Classical.choice`, `Quot.sound` only. Receipt:
+`verification/universal_weierstrass/RECEIPT_2026-10-27_M2.txt`. Details:
+`docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md` §6.
+
+- `universalWeierstrass_M2`: for every Weierstrass curve over every nontrivial ring,
+  `H¹(E_W, 𝒪) ≃+ H1 W` and `H⁰(E_W, 𝒪) ≃+ H0 W`. Here `E_W` is the actual scheme glued as a pushout of
+  open immersions, and the cohomology is Mathlib's `Ext`-based sheaf cohomology.
+- Repair found: `RequestProject/SheafCohomology/AffineCech.lean` does not compile at this pin
+  (missing imports). It is used through an attributed copy with the imports added. The original is
+  untouched.
+
 ## October 27: M1. Universal-Weierstrass MUM under the whole change-of-variables group, and base change of `λ` (checked)
 
 **Checked.** Lean 4.28.0, Mathlib `8f9d9cff`, axioms `propext`, `Classical.choice`, `Quot.sound` only.

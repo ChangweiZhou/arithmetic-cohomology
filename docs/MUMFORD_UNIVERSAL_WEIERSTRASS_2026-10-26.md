@@ -103,9 +103,8 @@ exponent it fails. For translations the coordinate is unchanged, because the cor
 2. **I2: `𝒪(Δ) = ⟨c₂(T_π)⟩`.** The constitution defines `𝒪(Δ_π) := ⟨c₂(T_π)⟩`. Here `𝒪(Δ)` is
    `𝒪(div Δ_W)` of the Weierstrass discriminant, trivialised by `Δ_W`. Their identification is a
    separate open local theorem.
-3. **Čech versus derived pushforward.** `H0`, `H1` are the cohomology of the Čech complex of the
-   actual standard affine cover; the comparison with Mathlib sheaf cohomology of `Proj` is not
-   proved (Mathlib lacks it). That `OvRing` is the localisation of `ZRing` at `y` is proved.
+3. **CLOSED on 2026-10-27 by M2** for the glued curve and Mathlib's derived-functor (`Ext`) sheaf
+   cohomology in degrees 0 and 1 (see §6). Gap 3 was: Čech versus derived pushforward.
 4. **CLOSED on 2026-10-27 by M1** (see §5). Gap 4 was: coordinate changes `y ↦ y + s x + t`, and
    base change of `λ` itself.
 5. **Uniqueness from equivariance.** (3) uses "same divisor" (same generated submodule). The memo's
@@ -171,3 +170,42 @@ theorem universalWeierstrass_mumford_M1 :
 **Engineering note.** A first version of `changeTransport` unfolded `abbrev`-level transports and
 hit a kernel deterministic timeout. It was replaced by opaque `def` steps with their own lemmas;
 there is no `rfl` across large terms.
+
+## 6. M2 (2026-10-27): Čech versus Mathlib's sheaf cohomology of the actual curve
+
+Checked. Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_M2.txt`. File
+`RequestProject/Mumford/UniversalWeierstrass/SchemeCohomology.lean`:
+
+```lean
+theorem universalWeierstrass_M2 (W : WeierstrassCurve k) :
+    Nonempty ((OAb W).H' 1 ⊤ ≃+ H1 W) ∧ Nonempty ((OAb W).H' 0 ⊤ ≃+ H0 W) ∧
+      Nonempty ((OAb W).H' 1 ⊤ ≃+ k)
+```
+
+with the explicit equivalences `H1_curve_equiv`, `H0_curve_equiv` and the characterisation
+`H1_curve_equiv_apply`: the Mayer–Vietoris class of a section `v` over `D₊Z ∩ D₊Y` goes to the Čech
+class of `v`.
+
+- **The scheme.** `curve W` (`SchemeModel.lean`) is the pushout in Mathlib's category of schemes of
+  `Spec(O(D₊Y∩D₊Z)) → Spec(O(D₊Z))` and `Spec(O(D₊Y∩D₊Z)) → Spec(O(D₊Y))`.
+  - Both maps are open immersions: they are localisations at `y` and at `z` (`ovRing_isLocalization`,
+    `ovRing_isLocalizationY`).
+  - Mathlib provides these pushouts (`IsLocallyDirected` gluing).
+  - Proved: the charts cover (`UZ_sup_UY`), they meet in the image of the overlap (`UZ_inf_UY`), and
+    the section isomorphisms are compatible with restriction (`sq_Z`, `sq_Y`).
+- **Cohomology.** `OAb W` is `𝒪_{E_W}` as an abelian sheaf, and `(OAb W).H' n U` is Mathlib's
+  `Ext`-based sheaf cohomology.
+  - Affine vanishing of `H¹` on the two charts comes from the project's `SchemeCech`.
+  - The two-open comparison comes from the project's `MayerVietorisSections`, built on Mathlib's
+    Mayer–Vietoris sequence.
+- **Reuse and repairs.**
+  - Four reused project files import facades that pull in all of `Mathlib`. They are used as
+    attributed verbatim copies in `RequestProject/Mumford/UniversalWeierstrass/Reuse/`, with narrow
+    imports and namespace `ArithCoh.UWReuse`.
+  - The branch's `RequestProject/SheafCohomology/AffineCech.lean` **does not compile** at this pin
+    (three missing imports). The copy adds those imports only.
+  - One `rw` in the `MayerVietorisSections` copy is replaced by an `erw`.
+  - No other changes, and no original file is edited. The receipt hashes the copies and the
+    unmodified project files they import.
+- **Not covered.** Nothing here constructs `Rπ_*` as an object over the base, or proves compatibility
+  of these equivalences with the transport maps of §5. Both are additive comparisons over a fixed `k`.
