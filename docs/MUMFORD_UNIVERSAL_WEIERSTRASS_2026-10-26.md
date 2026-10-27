@@ -1025,3 +1025,34 @@ compared.
 **Not formalized.**
 - `𝒪(P − O) ≅ 𝒪(O − Q)` for `P = −Q`, via `x − x₀`.
 - Sections `Q` with `y₀ ≠ 0`, which meet both charts.
+
+## 29. (S3) Symbols without disjointness; a first-slot divisor through `O` (2026-10-27)
+
+**Status: checked.** Receipt:
+`verification/universal_weierstrass/RECEIPT_2026-10-27_S3_effectiveSymbols.txt` (6 reports,
+standard). File: `EffectiveSymbols.lean`.
+
+**No moving lemma, by design.** Over `ℤ[a₁, …, a₆]` the units are `±1`. So disjointness means
+that a resultant equals `±1`, which is rare. A moving lemma in the classical form is therefore not
+the right tool over this base, and none is proved. Instead the disjointness hypotheses are
+removed:
+- For an effective first slot `D`, the symbol `⟨𝒪(D), m⟩ = N_D(m)` is an element of `N_D(M)` for
+  every `m`.
+- Weil reciprocity holds without disjointness (§23).
+
+**Results.**
+- `effTrans_symbol`: for `V(f)`, `V(f')` of the same degree, the canonical transport satisfies
+  `Nm_{V(g)}(f') · effTrans(N_{V(f)}(m)) = Nm_{V(g)}(f) · N_{V(f')}(m)` for **every** `m = g·τ1`,
+  with no unit hypothesis. `effTrans_trans`, `effTrans_refl`: the cocycle condition.
+- `dTrans_eq_conj`: the rational-section identification `dTrans` of §24 is conjugation by the
+  effective transports of numerator and denominator. So it is pinned down without disjointness.
+- **Through `O`.** `effCmp hf : N_{nO}(M) ≃ N_{V(f)}(M)` for `M = 𝒪(n·O) ⊗ ω⁻¹` and `f` monic polar
+  of order `n`.
+  - `effCmp_symbol`: `N_{V(f)}(m) = Nm_{V(h)}(f) · effCmp(N_{nO}(m))` for every global section
+    `m = h·(1_n ⊗ η^∨)`, with `h` monic polar of order `n`. Here `n·O` is a first-slot divisor
+    through `O`, and no disjointness is assumed. The tame sign is `(−1)^n`.
+
+**Not done.**
+- First-slot divisors `V(f) + c·O` with both parts nonzero.
+- Rational second-slot test sections whose denominators meet `div l`. These are not elements of
+  `M`, so a symbol for them needs the denominator to be invertible.

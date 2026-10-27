@@ -5,6 +5,17 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27 (round S): S3. Symbols without disjointness (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_S3_effectiveSymbols.txt` (6 reports,
+standard). Details: write-up §29.
+- For effective first slots, Deligne's relations hold for every `m`, with no unit hypotheses
+  (`effTrans_symbol`).
+- Rational identifications are conjugations of effective ones (`dTrans_eq_conj`).
+- `n·O` against `V(f)` (`effCmp_symbol`), with no disjointness.
+- No classical moving lemma: over `ℤ[a]` the units are `±1`, so disjoint pairs are rare. The
+  disjointness hypotheses are removed instead.
+
 ## October 27 (round S): S2. `𝒪(O − Q)` for a section `Q = (x₀, 0)` (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_S2_pointBundle.txt` (8 reports,
