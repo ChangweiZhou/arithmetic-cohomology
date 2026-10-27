@@ -38,7 +38,10 @@ namespace ArithCoh.Jorgenson.ForwardHyperelliptic
 the limiting parameter, with no placeholder period constant. -/
 theorem centralCycleThetaWeight_at_zero (theta : ℝ) :
     centralCycleThetaWeight 0 theta = 1 / 2 := by
-  norm_num [centralCycleThetaWeight, ellipticQuarticReal]
+  have h4 : Real.sqrt 4 = 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num]
+    exact Real.sqrt_sq (by norm_num)
+  norm_num [centralCycleThetaWeight, ellipticQuarticReal, h4]
 
 /-- Exact half-period magnitude on the central fibre as a literal
 interval integral of a constant function. -/
@@ -47,6 +50,7 @@ theorem centralCycleMagnitude_at_zero :
   unfold centralCycleMagnitude
   simp_rw [centralCycleThetaWeight_at_zero]
   simp only [intervalIntegral.integral_const]
+  rw [smul_eq_mul]
   ring
 
 /-- In the true chosen branch orientation of the existing A-integral
@@ -69,7 +73,7 @@ is zero as required for an honest differential of the third kind. -/
 theorem normalizedCentralThirdKind_minus_residue :
     -(1 / (2 * centralA0 0)) =
       -(1 : ℂ) / (2 * (Real.pi : ℂ) * Complex.I) := by
-  rw [normalizedCentralThirdKind_plus_residue]
+  rw [normalizedCentralThirdKind_plus_residue, neg_div]
 
 theorem normalizedCentralThirdKind_residues_sum_zero :
     (1 / (2 * centralA0 0) : ℂ) +

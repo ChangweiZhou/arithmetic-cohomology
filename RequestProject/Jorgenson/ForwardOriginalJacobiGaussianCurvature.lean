@@ -48,7 +48,9 @@ theorem originalJacobiLogGaussian_hasDerivAt
     HasDerivAt (originalJacobiLogGaussian b)
       (-4 * Real.pi * y / b) y := by
   have h0 : HasDerivAt (fun y : ℝ => y ^ 2) (2 * y) y := by
-    convert (hasDerivAt_id y).pow 2 using 1 <;> ring
+    convert hasDerivAt_pow 2 y using 1
+    push_cast
+    ring
   have h := ((h0.const_mul (-2 * Real.pi)).div_const b)
   convert h using 1 <;> simp [originalJacobiLogGaussian] <;> ring
 
@@ -83,7 +85,6 @@ theorem originalJacobiGaussian_chern_density
       (4 * Real.pi) = 1 / b := by
   rw [originalJacobiLogGaussian_secondDeriv b y hb.ne']
   field_simp [hb.ne', Real.pi_ne_zero]
-  ring
 
 /-- The period parallelogram has Euclidean area b; the actual Chern
 density 1/b consequently has integral/topological degree one.

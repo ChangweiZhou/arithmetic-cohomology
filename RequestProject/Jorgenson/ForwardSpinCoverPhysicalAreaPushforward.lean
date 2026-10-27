@@ -46,6 +46,7 @@ this module. Uncompiled Lean source candidates; no Lean/Lake/CI.
 @[expose] public noncomputable section
 
 open MeasureTheory
+open scoped ENNReal
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
 local instance originalSpinAreaCircleMeasure : MeasureSpace UnitAddCircle :=
@@ -62,14 +63,19 @@ local instance originalSpinAreaPhysicalBorel
   ⟨rfl⟩
 
 local instance originalSpinAreaBaseMeasurable
-    (a b : ℝ) (hb : 0 < b) :
-    MeasurableSpace (OriginalSpinGeometricBase a b hb) :=
+    (a b : ℝ) (hb : b ≠ 0) :
+    MeasurableSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) :=
   borel _
 
 local instance originalSpinAreaBaseBorel
-    (a b : ℝ) (hb : 0 < b) :
-    BorelSpace (OriginalSpinGeometricBase a b hb) :=
+    (a b : ℝ) (hb : b ≠ 0) :
+    BorelSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) :=
   ⟨rfl⟩
+
+local instance originalSpinAreaTorusHaar :
+    (volume : Measure (UnitAddTorus (Fin 2))).IsAddHaarMeasure := by
+  change (Measure.pi fun _ : Fin 2 => (AddCircle.haarAddCircle : Measure UnitAddCircle)).IsAddHaarMeasure
+  infer_instance
 
 /-- Continuity of the actual x/y/diagonal integer period matrix on
 the compact two-torus, derived from the genuine group operations. -/
@@ -78,20 +84,20 @@ theorem originalCoverToBaseTorusHom_continuous
     Continuous (originalCoverToBaseTorusHom c) := by
   cases c with
   | x =>
+      change Continuous (fun z : UnitAddTorus (Fin 2) => ![2 • z 0, z 1])
       apply continuous_pi
       intro i
-      fin_cases i <;>
-        simp only [originalCoverToBaseTorusHom] <;> fun_prop
+      fin_cases i <;> simp <;> fun_prop
   | y =>
+      change Continuous (fun z : UnitAddTorus (Fin 2) => ![z 0, 2 • z 1])
       apply continuous_pi
       intro i
-      fin_cases i <;>
-        simp only [originalCoverToBaseTorusHom] <;> fun_prop
+      fin_cases i <;> simp <;> fun_prop
   | diagonal =>
+      change Continuous (fun z : UnitAddTorus (Fin 2) => ![2 • z 0 + z 1, z 1])
       apply continuous_pi
       intro i
-      fin_cases i <;>
-        simp only [originalCoverToBaseTorusHom] <;> fun_prop
+      fin_cases i <;> simp <;> fun_prop
 
 /-- A continuous surjective additive homomorphism of the
 compact two-dimensional Haar torus preserves its probability

@@ -65,8 +65,7 @@ theorem originalEllipticLattice_continuous_locally_constant
       f ⁻¹' Metric.ball (f x) (originalEllipticPeriodGap b) ∈ 𝓝 x :=
     hf.continuousAt.preimage_mem_nhds
       (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hgap))
-  apply Filter.Eventually.of_mem hnbhd
-  intro y hy
+  filter_upwards [hnbhd] with y hy
   have hd : f y - f x ∈ flatComplexPeriodLattice a b hb.ne' :=
     (flatComplexPeriodLattice a b hb.ne').sub_mem (hL y) (hL x)
   by_contra hne
@@ -93,7 +92,7 @@ theorem originalEllipticDiskChartImage_isOpen
 
 /-- Actual simultaneous overlap of TWO complex-disk
 charts on the same original elliptic quotient. -/
-def OriginalEllipticChartOverlap
+abbrev OriginalEllipticChartOverlap
     (a b : ℝ) (hb : 0 < b) (z₁ z₂ : ℂ) :=
   {y : ℂ ⧸ flatComplexPeriodLattice a b hb.ne' //
     y ∈ originalEllipticDiskChartImage a b hb z₁ ∩
@@ -126,8 +125,7 @@ theorem originalEllipticOverlapFirst_quotient
       (originalEllipticOverlapFirstCoordinate a b hb z₁ z₂ p) :
         ℂ ⧸ flatComplexPeriodLattice a b hb.ne') = p.val := by
   have h :=
-    (originalEllipticDiskHomeomorph a b hb z₁).
-      apply_symm_apply ⟨p.val,p.property.1⟩
+    (originalEllipticDiskHomeomorph a b hb z₁).apply_symm_apply ⟨p.val,p.property.1⟩
   exact congrArg Subtype.val h
 
 theorem originalEllipticOverlapSecond_quotient
@@ -137,8 +135,7 @@ theorem originalEllipticOverlapSecond_quotient
       (originalEllipticOverlapSecondCoordinate a b hb z₁ z₂ p) :
         ℂ ⧸ flatComplexPeriodLattice a b hb.ne') = p.val := by
   have h :=
-    (originalEllipticDiskHomeomorph a b hb z₂).
-      apply_symm_apply ⟨p.val,p.property.2⟩
+    (originalEllipticDiskHomeomorph a b hb z₂).apply_symm_apply ⟨p.val,p.property.2⟩
   exact congrArg Subtype.val h
 
 /-- The original first complex lift varies CONTINUOUSLY on
@@ -195,7 +192,6 @@ theorem originalEllipticOverlap_coordinate_difference_locallyConstant
   · exact (originalEllipticOverlapFirst_continuous a b hb z₁ z₂).sub
       (originalEllipticOverlapSecond_continuous a b hb z₁ z₂)
   · exact originalEllipticOverlap_coordinate_difference_mem_lattice a b hb z₁ z₂
-  · exact p
 
 /-- Derivatives in ANY complex local parametrization of
 an actual original elliptic quotient chart overlap are
@@ -241,8 +237,14 @@ theorem originalEllipticOverlap_derivative_transfer
     change
       originalEllipticOverlapSecondCoordinate a b hb z₁ z₂ (φ w) =
         originalEllipticOverlapFirstCoordinate a b hb z₁ z₂ (φ w) -
-          period
-    rw [← hw]
+          (originalEllipticOverlapFirstCoordinate a b hb z₁ z₂ (φ t) -
+            originalEllipticOverlapSecondCoordinate a b hb z₁ z₂ (φ t))
+    have hw' :
+        originalEllipticOverlapFirstCoordinate a b hb z₁ z₂ (φ w) -
+          originalEllipticOverlapSecondCoordinate a b hb z₁ z₂ (φ w) =
+        originalEllipticOverlapFirstCoordinate a b hb z₁ z₂ (φ t) -
+          originalEllipticOverlapSecondCoordinate a b hb z₁ z₂ (φ t) := hw
+    rw [← hw']
     abel
   exact (h₁.sub_const period).congr_of_eventuallyEq hevent
 

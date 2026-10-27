@@ -48,7 +48,6 @@ theorem canonical0_infinity_transition (u w : ℂ)
         infinityCanonical0 u w := by
   unfold affineCanonical0 infinityCanonical0
   field_simp [hu, hw]
-  ring
 
 /-- Pullback of x dx/y under the same actual overlap map. -/
 theorem canonical1_infinity_transition (u w : ℂ)
@@ -58,7 +57,6 @@ theorem canonical1_infinity_transition (u w : ℂ)
         infinityCanonical1 u w := by
   unfold affineCanonical1 infinityCanonical1
   field_simp [hu, hw]
-  ring
 
 /-- The first basis form has a zero at both compactifying points. -/
 theorem canonical0_at_infinity_plus : infinityCanonical0 0 1 = 0 := by
@@ -103,7 +101,6 @@ theorem genusTwo_affine_chart_transition (t u w : ℂ) (hu : u ≠ 0) :
   unfold genusTwoInfinityEquation genusTwoInfinitySextic
     genusTwoEquation genusTwoSextic ellipticQuartic
   field_simp [hu]
-  ring
 
 theorem genusTwo_affine_on_infinity_curve (t u w : ℂ)
     (hu : u ≠ 0) (hcurve : genusTwoInfinityEquation t u w = 0) :

@@ -33,8 +33,8 @@ theorem pinchingOuter_split_zero (B c w : ℂ) (a d κ : ℝ)
     pinchingSlice_outer_summable B c w a d κ hB hc hw ha hκ
   have hp_inj : Function.Injective (fun j : ℕ => ((j + 1 : ℕ) : ℤ)) := by
     intro i j hij
-    have hnat : i + 1 = j + 1 := by exact_mod_cast hij
-    exact Nat.add_right_cancel hnat
+    have h' : ((i + 1 : ℕ) : ℤ) = ((j + 1 : ℕ) : ℤ) := hij
+    omega
   have hn_inj : Function.Injective (fun j : ℕ => -((j + 1 : ℕ) : ℤ)) := by
     intro i j hij
     apply hp_inj

@@ -32,14 +32,14 @@ def latticeGaussianSecond (t : ℝ) (n : ℤ) : ℝ :=
 theorem latticeGaussian_summable (t : ℝ) (ht : 0 < t) :
     Summable (latticeGaussian t) := by
   have h := HurwitzKernelBounds.summable_f_int 0 0 ht
-  convert h using 1 with n
+  refine h.congr (fun n => ?_)
   simp [HurwitzKernelBounds.f_int, latticeGaussian]
 
 /-- Actual second-moment summability from Mathlib's k=2 theorem. -/
 theorem latticeGaussianSecond_summable (t : ℝ) (ht : 0 < t) :
     Summable (latticeGaussianSecond t) := by
   have h := HurwitzKernelBounds.summable_f_int 2 0 ht
-  convert h using 1 with n
+  refine h.congr (fun n => ?_)
   simp [HurwitzKernelBounds.f_int, latticeGaussianSecond, latticeGaussian, sq_abs]
 
 /-- The second-moment Gaussian is everywhere nonnegative. -/

@@ -33,8 +33,8 @@ theorem markedTheta_hasDerivAt (τ P z : ℂ) (hτ : 0 < τ.im) :
       ((hasDerivAt_id (x := z)).sub_const P).sub_const (halfPeriod τ)
   have htheta :=
     (hasDerivAt_jacobiTheta₂_fst (z - P - halfPeriod τ) hτ).comp z hlin
-  simpa only [one_mul, markedTheta, markedThetaPrime, Function.comp_def]
-    using htheta
+  rw [mul_one] at htheta
+  exact htheta
 
 /-- The logarithmic slope is invariant under the A-cycle translation. -/
 theorem markedLogSlope_add_one (τ P z : ℂ) :
@@ -52,7 +52,6 @@ theorem markedLogSlope_add_tau (τ P z : ℂ)
   have hexp : Complex.exp (-(Real.pi : ℂ) * Complex.I *
       (τ + 2 * (z - P - halfPeriod τ))) ≠ 0 := Complex.exp_ne_zero _
   field_simp [h, hexp]
-  ring
 
 /-- Coefficient of the meromorphic third-kind differential with two
 marked points. Its residues are +1 and -1 mathematically, once the

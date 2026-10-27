@@ -40,7 +40,6 @@ theorem expCollarPath_regular_power_integral (L0 L1 : ℂ) (k : ℕ) :
     have hdiv := h.div_const ((k + 1 : ℕ) : ℂ)
     convert hdiv using 1
     dsimp [F, f']
-    simp only [Nat.add_sub_cancel_right]
     field_simp [hden]
     <;> ring
   have hContinuous : ContinuousOn f' (Set.uIcc (0 : ℝ) 1) := by
@@ -56,7 +55,7 @@ theorem expCollarPath_regular_power_integral (L0 L1 : ℂ) (k : ℕ) :
     dsimp [f']
     rw [(expCollarPath_hasDerivAt L0 L1 t).deriv]
   simp_rw [hEq] at hFTC
-  simpa [F, expCollarPath] using hFTC
+  simpa [F, expCollarPath, sub_div] using hFTC
 
 /-- Every regular monomial has zero period on the vanishing A-cycle.
 This is the local reason why only dz/z can contribute to its period. -/
