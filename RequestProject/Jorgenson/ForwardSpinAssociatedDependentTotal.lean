@@ -48,6 +48,13 @@ open Topology Bundle
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
+instance originalSpinAssociatedFiberTopology
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b)
+    (y : OriginalSpinGeometricBase a b hb) :
+    TopologicalSpace (OriginalSpinAssociatedFiber c a b hb y) :=
+  inferInstanceAs (TopologicalSpace {t : OriginalSpinAssociatedTotal c a b hb //
+    originalSpinAssociatedProjection c a b hb t = y})
+
 /-- The ORIGINAL dependent total space over B with actual
 sign-associated geometric fibres, not a trivial `B × ℂ`
 replacement. -/
@@ -99,8 +106,7 @@ noncomputable def originalSpinDependentTotalHomeomorph
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
     OriginalSpinDependentTotal c a b hb ≃ₜ
       OriginalSpinAssociatedTotal c a b hb :=
-  (originalSpinDependentTotalEquiv c a b hb).
-    toHomeomorphOfIsInducing
+  (originalSpinDependentTotalEquiv c a b hb).toHomeomorphOfIsInducing
       (IsInducing.induced
         (originalSpinDependentTotalToAssociated c a b hb))
 
@@ -114,6 +120,7 @@ theorem originalSpinDependentTotal_projection
       (originalSpinDependentTotalHomeomorph c a b hb p) =
         Bundle.TotalSpace.proj p := by
   rcases p with ⟨y,⟨t,ht⟩⟩
+  change originalSpinAssociatedProjection c a b hb t = y
   exact ht
 
 /-- For each fixed ORIGINAL base point, insertion of its
@@ -148,8 +155,7 @@ theorem originalSpinDependentTotal_projection_continuous
       (Bundle.TotalSpace.proj :
         OriginalSpinDependentTotal c a b hb →
         OriginalSpinGeometricBase a b hb) := by
-  have h := (originalSpinAssociatedProjection_continuous c a b hb).
-    comp (originalSpinDependentTotalHomeomorph c a b hb).continuous
+  have h := (originalSpinAssociatedProjection_continuous c a b hb).comp (originalSpinDependentTotalHomeomorph c a b hb).continuous
   simpa only [Function.comp_def, originalSpinDependentTotal_projection] using h
 
 end ArithCoh.Jorgenson.ForwardFlatTorus
