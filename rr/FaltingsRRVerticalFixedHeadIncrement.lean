@@ -201,6 +201,7 @@ theorem actualRRFixedVerticalHeadNorm_readback (w : InfinitePlace K) (t) :
           C hregular hdim w.embedding d p hp ps) t) := by
   simp only [(headFiniteNorm% actualRRFiniteSignedNormList.eq_2), dif_neg hp,
     (headFiniteNorm% actualRRPullNorm.eq_1)]
+  rfl
 
 /-- The native presentation of the exact positive unit head. The map is the
 specific native→fixed→tensor→positive-unit→left-unit map, never a supplied U. -/
