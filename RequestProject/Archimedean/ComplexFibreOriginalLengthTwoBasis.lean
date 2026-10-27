@@ -84,6 +84,7 @@ theorem complexFibreOriginalPrincipalCoordinate_derivative :
   rw [complexFibrePrincipalChartKaehlerEvaluation_D] at h
   exact h
 
+include hz hw in
 /-- TRUE divided difference of the original algebraic affine coordinate
 equals 1 at EVERY pair of points, including the derivative at collision. -/
 theorem complexFibreOriginalPrincipalCoordinate_dslope :
@@ -91,7 +92,7 @@ theorem complexFibreOriginalPrincipalCoordinate_dslope :
       (fun v : ℂ => complexFibrePrincipalChartEvaluationAlgHom
         C σ hSmooth p W i a hW r v
         (complexFibreOriginalPrincipalCoordinate
-          C σ hSmooth p W i a hW r)) z w = 1 := by
+          C σ hSmooth p W i)) z w = 1 := by
   by_cases heq : w = z
   · subst w
     rw [dslope_same]
@@ -102,14 +103,10 @@ theorem complexFibreOriginalPrincipalCoordinate_dslope :
         C σ hSmooth p W i a hW r w hw,
       complexFibreOriginalPrincipalCoordinate_evaluation
         C σ hSmooth p W i a hW r z hz]
-    have hc := sectionEvaluation (complexFibreMap C σ)
-      (complexFibreChosenChart C σ hSmooth p).center
-      (complexFibreChosenChart C σ hSmooth p).coordinate
-    have heval :
-        (w + hc) - (z + hc) = w-z := by ring
-    rw [heval]
+    rw [add_sub_add_right_eq_sub]
     exact div_self (sub_ne_zero.mpr heq)
 
+include hw in
 /-- The TRUE original affine coordinate and the constant section
 supply a determinant-one frame in the length-two geometric quotient. -/
 theorem complexFibreOriginalLengthTwoEvaluation_coordinate :
@@ -123,6 +120,7 @@ theorem complexFibreOriginalLengthTwoEvaluation_coordinate :
     complexFibreOriginalPrincipalCoordinate_dslope
       C σ hSmooth p W i a hW r z w hz hw]
 
+include hw in
 /-- An explicit original section represents EVERY vector in the
 true double-point quotient: b maps to the value, c to the divided
 difference. No regular Cartier equation t or point-ideal generator
@@ -138,7 +136,7 @@ theorem complexFibreOriginalLengthTwoEvaluation_surjective_coordinate :
     C σ hSmooth p W i a hW r z x
   have h1 : T (1 : ComplexFibreOpenSectionRing C σ W) = (1,0) :=
     complexFibreOriginalLengthTwoEvaluation_one
-      C σ hSmooth p W i a hW r z w hz hw
+      C σ hSmooth p W i a hW r z w hz
   have hx : T x = (q,1) :=
     complexFibreOriginalLengthTwoEvaluation_coordinate
       C σ hSmooth p W i a hW r z w hz hw
@@ -151,6 +149,7 @@ theorem complexFibreOriginalLengthTwoEvaluation_surjective_coordinate :
   · change (b-c*q)*0 + c*1 = c
     ring
 
+include hw in
 /-- The two original sections (1,x) have determinant exactly ONE
 in EVERY length-two quotient, including at the diagonal where
 two ordinary evaluations would be linearly dependent. -/
@@ -160,10 +159,12 @@ theorem complexFibreOriginalLengthTwoEvaluation_basis_determinant :
     let x := complexFibreOriginalPrincipalCoordinate C σ hSmooth p W i
     (T (1 : ComplexFibreOpenSectionRing C σ W)).1 * (T x).2 -
       (T x).1 * (T (1 : ComplexFibreOpenSectionRing C σ W)).2 = 1 := by
-  rw [complexFibreOriginalLengthTwoEvaluation_one
-    C σ hSmooth p W i a hW r z w hz hw,
-    complexFibreOriginalLengthTwoEvaluation_coordinate
-    C σ hSmooth p W i a hW r z w hz hw]
+  intro T x
+  have h1 : T 1 = (1,0) :=
+    complexFibreOriginalLengthTwoEvaluation_one C σ hSmooth p W i a hW r z w hz
+  have hx := complexFibreOriginalLengthTwoEvaluation_coordinate
+    C σ hSmooth p W i a hW r z w hz hw
+  rw [h1, hx]
   ring
 
 end ArithCoh.Archimedean
