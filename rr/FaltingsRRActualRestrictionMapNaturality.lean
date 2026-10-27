@@ -2,6 +2,7 @@ import FaltingsRRActualRestrictionGreenFrame
 import FaltingsRROriginalQuotientH0TmulOriginal07Check
 import FaltingsRROriginalQuotientH0ExplicitCoercionNoAuditCheck
 import RequestProject.ClosedImmersion.DerivedTransport
+import RequestProject.ClosedImmersion.ModuleCohomologyNaturality
 import RequestProject.Archimedean.OriginalTensorPullbackNormalization
 
 /-! SOURCE ONLY / UNCOMPILED. Naturality for an arbitrary actual E-sheaf
@@ -39,6 +40,17 @@ private theorem actualRRModulesIso_hom_inv_app {X : Scheme} {F G : X.Modules}
     (e : F ≅ G) (U : X.Opens) (y : Γ(F, U)) : e.inv.app U (e.hom.app U y) = y := by
   rw [← ConcreteCategory.comp_apply, ← Scheme.Modules.Hom.comp_app, e.hom_inv_id]
   rfl
+
+/-- Conjugating a sheaf map by isomorphisms, evaluated on a scalar multiple. -/
+private theorem actualRRModulesIso_conj_smul {X : Scheme} {A A' B B' : X.Modules}
+    (eA : A ≅ A') (eB : B ≅ B') (f : A ⟶ B) (c : Γ(X, ⊤)) (u : Γ(A, ⊤)) :
+    (eA.inv ≫ f ≫ eB.hom).app ⊤ (eA.hom.app ⊤ (c • u)) = eB.hom.app ⊤ (c • f.app ⊤ u) := by
+  rw [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply,
+    ConcreteCategory.comp_apply, actualRRModulesIso_hom_inv_app, Scheme.Modules.Hom.app_smul]
+
+private theorem actualRRModules_pushforward_app_top {X Y : Scheme} (f : X ⟶ Y)
+    {A B : X.Modules} (g : A ⟶ B) (y : Γ(A, ⊤)) :
+    ((Scheme.Modules.pushforward f).map g).app ⊤ y = g.app ⊤ y := rfl
 
 section OriginalRestriction
 variable {K : Type} [Field K] [NumberField K]
@@ -101,9 +113,9 @@ def actualRRRestrictionComplexH0Map (a : R[N] ⟶ R[M]) :
   cohomologyLinearMap φσ ((Scheme.Modules.pushforward i).map
     (actualRRRestrictionComplexSheafMap C E σ N M a)) 0
 
+include σ in
 /-- Naturality of the existing derived closed-immersion equivalence. This
 avoids replacing that equivalence by an unproved degree-zero surrogate. -/
-include σ in
 theorem actualRRRestrictionClosedH0_natural (a : R[N] ⟶ R[M])
     (x : HR (baseHom C.f) Q[N] 0) :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -115,11 +127,12 @@ theorem actualRRRestrictionClosedH0_natural (a : R[N] ⟶ R[M])
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  exact closedEmbedding_sheafH'_equiv_naturality E.ι.base E.ι.isClosedEmbedding
-    ((moduleSheafToAb E.D).map a) 0 ⊤ x
+  unfold originalSupportedQuotientEquiv
+  simpa only [closedImmersion_sheafH_overBase_linearEquiv, baseHom_comp] using
+    closedImmersion_sheafH_linearEquiv_naturality E.ι a 0 (baseHom C.f) x
 
-/-- The inverse square used by the ORIGINAL canonical restriction frame. -/
 include σ in
+/-- The inverse square used by the ORIGINAL canonical restriction frame. -/
 theorem actualRRRestrictionClosedH0_symm_natural (a : R[N] ⟶ R[M])
     (x : HR φ R[N] 0) :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -133,7 +146,7 @@ theorem actualRRRestrictionClosedH0_symm_natural (a : R[N] ⟶ R[M])
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   apply (originalSupportedQuotientEquiv C E M).injective
-  rw [LinearEquiv.apply_symm_apply, actualRRRestrictionClosedH0_natural,
+  rw [LinearEquiv.apply_symm_apply, actualRRRestrictionClosedH0_natural C E σ N M,
     LinearEquiv.apply_symm_apply]
 
 /-- The complex quotient-H0 section map is natural for every support map. -/
@@ -149,10 +162,48 @@ theorem actualRRRestrictionComplexH0Map_sections (a : R[N] ⟶ R[M])
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  rw [actualMapSectionsApply%, actualMapSectionsApply%]
-  exact actualRRH0Map_sections φσ
-    ((Scheme.Modules.pushforward i).map
-      (actualRRRestrictionComplexSheafMap C E σ N M a)) x
+  exact ((actualMapSectionsApply%) C σ E M _).trans
+    ((actualRRH0Map_sections φσ
+      ((Scheme.Modules.pushforward i).map
+        (actualRRRestrictionComplexSheafMap C E σ N M a)) x).trans
+      (congrArg ((actualRRRestrictionComplexSheafMap C E σ N M a).app ⊤)
+        ((actualMapSectionsApply%) C σ E N x).symm))
+
+private theorem actualRRRestrictionQuotientBaseChange_tmul (a : R[N] ⟶ R[M]) (z : ℂ)
+    (x : HR (baseHom C.f) Q[N] 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    actualRRRestrictionComplexH0Map C E σ N M a
+        (arithmeticOriginalQuotientH0 C σ E N hN (z ⊗ₜ x)) =
+      arithmeticOriginalQuotientH0 C σ E M hM
+        ((cohomologyLinearMap (baseHom C.f)
+          ((Scheme.Modules.pushforward E.ι).map a) 0).baseChange ℂ (z ⊗ₜ x)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have key : H0AddEquiv (modAb Qσ[M]) ⊤
+        (actualRRRestrictionComplexH0Map C E σ N M a
+          (arithmeticOriginalQuotientH0 C σ E N hN (z ⊗ₜ x))) =
+      H0AddEquiv (modAb Qσ[M]) ⊤ (arithmeticOriginalQuotientH0 C σ E M hM
+        ((cohomologyLinearMap (baseHom C.f)
+          ((Scheme.Modules.pushforward E.ι).map a) 0).baseChange ℂ (z ⊗ₜ x))) := by
+    rw [actualRRRestrictionComplexH0Map, actualRRH0Map_sections]
+    rw [arithmeticOriginalQuotientH0_tmul, LinearMap.baseChange_tmul,
+      arithmeticOriginalQuotientH0_tmul, actualRRH0Map_sections]
+    have hn : ((Scheme.Modules.pullback p).map a).app (p ⁻¹ᵁ ⊤)
+          (((Scheme.Modules.pullbackPushforwardAdjunction p).unit.app R[N]).app ⊤
+            (H0AddEquiv (modAb (restrictQuot E.ι N)) ⊤ x)) =
+        ((Scheme.Modules.pullbackPushforwardAdjunction p).unit.app R[M]).app ⊤
+          (((Scheme.Modules.pushforward E.ι).map a).app ⊤
+            (H0AddEquiv (modAb ((Scheme.Modules.pushforward E.ι).obj R[N])) ⊤ x)) :=
+      pullbackUnit_naturality p a ⊤ (H0AddEquiv (modAb (restrictQuot E.ι N)) ⊤ x)
+    dsimp only
+    rw [← hn]
+    rw [actualRRModules_pushforward_app_top]
+    exact actualRRModulesIso_conj_smul (arithmeticComplexSupportCoefficientIso C σ E N)
+      (arithmeticComplexSupportCoefficientIso C σ E M) ((Scheme.Modules.pullback p).map a) _ _
+  exact (H0AddEquiv (modAb Qσ[M]) ⊤).injective key
 
 /-- Original quotient base change is natural for arbitrary E-only maps.
 The pure-tensor normalization already established for the original map is
@@ -173,26 +224,8 @@ theorem actualRRRestrictionQuotientBaseChange_natural (a : R[N] ⟶ R[M]) :
   intro x
   induction x using TensorProduct.induction_on with
   | zero => simp only [map_zero]
-  | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy
-  | tmul z x =>
-      apply (H0AddEquiv (modAb Qσ[M]) ⊤).injective
-      rw [actualRRRestrictionComplexH0Map, actualRRH0Map_sections,
-        arithmeticOriginalQuotientH0_tmul,
-        LinearMap.baseChange_tmul, arithmeticOriginalQuotientH0_tmul,
-        actualRRH0Map_sections]
-      change (actualRRRestrictionComplexSheafMap C E σ N M a).app ⊤
-          ((arithmeticComplexSupportCoefficientIso C σ E N).hom.app ⊤
-            (baseHom (arithmeticComplexSupportMap C σ E) z •
-              (((Scheme.Modules.pullbackPushforwardAdjunction p).unit.app R[N]).app ⊤
-                (H0AddEquiv (modAb Q[N]) ⊤ x)))) =
-        (arithmeticComplexSupportCoefficientIso C σ E M).hom.app ⊤
-          (baseHom (arithmeticComplexSupportMap C σ E) z •
-            (((Scheme.Modules.pullbackPushforwardAdjunction p).unit.app R[M]).app ⊤
-              (a.app ⊤ (H0AddEquiv (modAb Q[N]) ⊤ x))))
-      simp only [actualRRRestrictionComplexSheafMap, Scheme.Modules.Hom.comp_app,
-        ConcreteCategory.comp_apply]
-      rw [actualRRModulesIso_hom_inv_app]
-      rw [Scheme.Modules.Hom.app_smul, pullbackUnit_naturality]
+  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
+  | tmul z x => exact actualRRRestrictionQuotientBaseChange_tmul C E σ N M hN hM a z x
 
 /-- The scalar-extended ORIGINAL canonical restriction-H0 map, including
 both scalar-extension stages and the retained closed-immersion comparison. -/
@@ -211,12 +244,12 @@ theorem actualRRRestrictionCanonicalScalarExtension_natural (a : R[N] ⟶ R[M]) 
   intro x
   induction x using TensorProduct.induction_on with
   | zero => simp only [map_zero]
-  | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy
+  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
   | tmul z x =>
       induction x using TensorProduct.induction_on with
       | zero => simp only [TensorProduct.tmul_zero, map_zero]
       | add x y hx hy =>
-          simpa only [TensorProduct.tmul_add, map_add] using congrArg₂ (· + ·) hx hy
+          rw [TensorProduct.tmul_add, map_add, map_add, hx, hy, map_add, map_add]
       | tmul k x =>
           simp only [originalSupportedCanonicalPointScalarExtension,
             LinearEquiv.trans_apply, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul,
@@ -257,9 +290,7 @@ def actualRRRestrictionPointComparison (N : C.X.Modules) (j : J) :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   (Scheme.Modules.pullbackComp r[j] i).app (complexLine C σ N) ≪≫
-    (Scheme.Modules.pullbackCongr (show r[j] ≫ i = q[j] from by
-      simpa only [actualRRRestrictionSupportPoint, Category.assoc] using
-        primeHorizontalActualSupport_component C E σ j)).app (complexLine C σ N)
+    (Scheme.Modules.pullbackCongr (actualRRRestrictionPointEvaluation._proof_5 C E σ j)).app (complexLine C σ N)
 
 /-- The literal map between original geometric point fibres induced by an
 E-only sheaf morphism. The point and coefficient comparisons are fixed. -/
@@ -294,9 +325,7 @@ theorem actualRRRestrictionPointMap_ambient
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let e := Scheme.Modules.pullbackComp r[j] i ≪≫
-    Scheme.Modules.pullbackCongr (show r[j] ≫ i = q[j] from by
-      simpa only [actualRRRestrictionSupportPoint, Category.assoc] using
-        primeHorizontalActualSupport_component C E σ j)
+    Scheme.Modules.pullbackCongr (actualRRRestrictionPointEvaluation._proof_5 C E σ j)
   have hn := e.hom.naturality ((Scheme.Modules.pullback (complexFibreι C σ)).map a)
   change (Scheme.Modules.pullback r[j]).map
       ((Scheme.Modules.pullback i).map
