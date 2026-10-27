@@ -24,3 +24,15 @@ open ArithCoh.UniversalWeierstrass
 #print axioms Wuniv_map_classify
 #print axioms lambdaPow12Map_mumfordSection
 #print axioms h0Map_one0
+-- M1 (2026-10-27)
+#print axioms universalWeierstrass_mumford_M1
+#print axioms mumfordSection_change
+#print axioms mumfordSection_shear
+#print axioms coeffXi_eq_of_rel
+#print axioms h1Shear_unique
+#print axioms glue_two
+#print axioms lambdaPow12BCIso_mumfordSection
+#print axioms lambdaPow12BCIso_tprod
+#print axioms lambdaBCIso_tmul
+#print axioms dualBC_unique
+#print axioms h0BC_chart

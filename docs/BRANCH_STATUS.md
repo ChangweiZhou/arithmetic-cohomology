@@ -1,9 +1,22 @@
 # Mumford branch status
 
-Updated 2026-10-26 for `codex/mumford-branch` (newest entry first; the 2026-10-12 snapshot below is unchanged). Reviewed source snapshot:
+Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-12 snapshot below is unchanged). Reviewed source snapshot:
 [`e1f60e2f`](https://github.com/ChangweiZhou/arithmetic-cohomology/commit/e1f60e2fdc3fb9a2dc5c557792760e54d27316d8).
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
+
+## October 27: M1. Universal-Weierstrass MUM under the whole change-of-variables group, and base change of `λ` (checked)
+
+**Checked.** Lean 4.28.0, Mathlib `8f9d9cff`, axioms `propext`, `Classical.choice`, `Quot.sound` only.
+Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_M1.txt`. Details:
+`docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md` §5.
+
+- Closing theorem: `universalWeierstrass_mumford_M1`. The Mumford section is invariant under every
+  `C = (u,r,s,t)` (`mumfordSection_change`) and compatible with arbitrary base change through the
+  isomorphism `k' ⊗ λ^{⊗12}(W) ≅ λ^{⊗12}(W_{k'})` (`lambdaPow12BCIso_mumfordSection`).
+- Cover independence for the cover-moving shears: the refinement comparison (`Glue.lean`,
+  `Shear.lean`), with the unique compatible map (`h1Shear_unique`).
+- Closes gap 4. Gaps 1–3 (⟨ω,ω⟩, I2, Čech versus `Proj`) remain open; see M2–M4.
 
 ## October 26: MUM for the universal Weierstrass family over ℤ[a₁,…,a₆] (route (iii), checked)
 

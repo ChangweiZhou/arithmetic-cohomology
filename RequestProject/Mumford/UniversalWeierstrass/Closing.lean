@@ -1,6 +1,8 @@
 import RequestProject.Mumford.UniversalWeierstrass.Scaling
 import RequestProject.Mumford.UniversalWeierstrass.Translation
 import RequestProject.Mumford.UniversalWeierstrass.BaseChange
+import RequestProject.Mumford.UniversalWeierstrass.Group
+import RequestProject.Mumford.UniversalWeierstrass.BaseChangeIso
 import Mathlib.Algebra.MvPolynomial.Nilpotent
 import Mathlib.Algebra.Group.Int.Units
 
@@ -128,6 +130,37 @@ theorem universalWeierstrass_mumford :
    fun _ _ _ W u => mumfordSection_scale W u,
    fun _ _ _ W r => mumfordSection_shift W r,
    fun _ _ _ _ _ _ f W => ⟨h1BC_xi f W, W.map_Δ f⟩,
+   fun _ _ W => Wuniv_map_classify W,
+   mumfordSection_univ_ne_zero,
+   mumfordSection_univ_unique⟩
+
+/-- **M1 closing theorem: (MUM) for the universal Weierstrass family, invariant under the whole
+change-of-variables group and compatible with arbitrary base change.**
+
+* (1) `λ(𝒪)^{⊗12} ≅ 𝒪(Δ_W)` with Mumford section ↦ `Δ_W`;
+* (G) invariance under every `C = (u, r, s, t)`; the cover-changing part is the refinement
+  comparison of `Shear.lean`;
+* (B) the base-change isomorphism `k' ⊗ λ^{⊗12}(W) ≅ λ^{⊗12}(W_{k'})` carries `1 ⊗ σ_W` to
+  `σ_{W_{k'}}`; it is the twelfth tensor power of the map induced on `H⁰ ⊗ (H¹)^∨` by the
+  base-change maps of Čech complexes (`lambdaPow12BCIso_tprod`, `lambdaBCIso_tmul`);
+* (U) every curve is a pullback of `Wuniv`; rigidity over `ℤ[a]`. -/
+theorem universalWeierstrass_mumford_M1 :
+    (∀ (k : Type) [CommRing k] [Nontrivial k] (W : WeierstrassCurve k),
+      ∃ μ : TensorPower k 12 (lambdaO W) ≃ₗ[k] k, μ (mumfordSection W) = W.Δ) ∧
+    (∀ (k : Type) [CommRing k] [Nontrivial k] (W : WeierstrassCurve k)
+        (C : WeierstrassCurve.VariableChange k),
+      changeTransport C W (mumfordSection W) = mumfordSection (C • W)) ∧
+    (∀ (k k' : Type) [CommRing k] [Nontrivial k] [CommRing k'] [Nontrivial k'] [Algebra k k']
+        (W : WeierstrassCurve k),
+      lambdaPow12BCIso (k' := k') W (1 ⊗ₜ mumfordSection W) = mumfordSection (W.baseChange k')) ∧
+    (∀ (k : Type) [CommRing k] (W : WeierstrassCurve k), Wuniv.map (classify W) = W) ∧
+    mumfordSection Wuniv ≠ 0 ∧
+    (∀ τ : TensorPower RUniv 12 (lambdaO Wuniv),
+      Submodule.span RUniv {τ} = Submodule.span RUniv {mumfordSection Wuniv} →
+        τ = mumfordSection Wuniv ∨ τ = (-1 : RUniv) • mumfordSection Wuniv) :=
+  ⟨fun _ _ _ W => ⟨lambdaPow12Equiv W, mumford_iso W⟩,
+   fun _ _ _ W C => mumfordSection_change C W,
+   fun _ _ _ _ _ _ _ W => lambdaPow12BCIso_mumfordSection W,
    fun _ _ W => Wuniv_map_classify W,
    mumfordSection_univ_ne_zero,
    mumfordSection_univ_unique⟩

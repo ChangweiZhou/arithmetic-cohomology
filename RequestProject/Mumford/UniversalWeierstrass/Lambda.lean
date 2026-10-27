@@ -87,4 +87,49 @@ goes to the canonical section `Δ_W`. -/
 theorem mumford_iso : lambdaPow12Equiv W (mumfordSection W) = W.Δ := by
   rw [mumfordSection, map_smul, lambdaPow12Equiv_ellPow12, smul_eq_mul, mul_one]
 
+
+/-! ### Transport of `λ` along given isomorphisms of `H⁰` and `H¹`
+
+Used where the map on `H¹` is obtained by a refinement-of-covers comparison (`Shear.lean`),
+rather than directly by one map of Čech complexes (`Transport.lean`). -/
+
+section OfEquivs
+
+variable {W} {W' : WeierstrassCurve k}
+
+/-- The map on `λ = H⁰ ⊗ (H¹)^∨` induced by isomorphisms of `H⁰` and `H¹` (contragredient on
+the dual factor). -/
+def lambdaMapOfEquivs (e0 : H0 W ≃ₗ[k] H0 W') (e1 : H1 W ≃ₗ[k] H1 W') :
+    lambdaO W →ₗ[k] lambdaO W' :=
+  TensorProduct.map e0.toLinearMap e1.symm.dualMap.toLinearMap
+
+lemma lambdaMapOfEquivs_ell (e0 : H0 W ≃ₗ[k] H0 W') (e1 : H1 W ≃ₗ[k] H1 W')
+    (h0 : e0 (one0 W) = one0 W') (c : kˣ) (h1 : ∀ x, h1Equiv W' (e1 x) = (c : k) * h1Equiv W x) :
+    lambdaMapOfEquivs e0 e1 (ell W) = ((c⁻¹ : kˣ) : k) • ell W' := by
+  rw [lambdaMapOfEquivs, ell, TensorProduct.map_tmul, ell, ← TensorProduct.tmul_smul]
+  congr 1
+  refine LinearMap.ext fun x => ?_
+  simp only [LinearEquiv.coe_coe, LinearEquiv.dualMap_apply, LinearMap.smul_apply, xiDual,
+    smul_eq_mul]
+  set y := e1.symm x
+  have hy : e1 y = x := e1.apply_symm_apply x
+  rw [← hy, h1, ← mul_assoc, Units.inv_mul, one_mul]
+
+/-- The induced map on `λ^{⊗12}`. -/
+def lambdaPow12MapOfEquivs (e0 : H0 W ≃ₗ[k] H0 W') (e1 : H1 W ≃ₗ[k] H1 W') :
+    lambdaPow12 W →ₗ[k] lambdaPow12 W' :=
+  PiTensorProduct.map (fun _ : Fin 12 => lambdaMapOfEquivs e0 e1)
+
+theorem lambdaPow12MapOfEquivs_mumfordSection (e0 : H0 W ≃ₗ[k] H0 W') (e1 : H1 W ≃ₗ[k] H1 W')
+    (h0 : e0 (one0 W) = one0 W') (c : kˣ) (h1 : ∀ x, h1Equiv W' (e1 x) = (c : k) * h1Equiv W x) :
+    lambdaPow12MapOfEquivs e0 e1 (mumfordSection W) =
+      (((c⁻¹ : kˣ) : k) ^ 12 * W.Δ) • ellPow12 W' := by
+  rw [mumfordSection, map_smul, lambdaPow12MapOfEquivs, ellPow12, PiTensorProduct.map_tprod]
+  simp only [lambdaMapOfEquivs_ell e0 e1 h0 c h1]
+  rw [MultilinearMap.map_smul_univ, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
+    smul_smul, mul_comm]
+  rfl
+
+end OfEquivs
+
 end ArithCoh.UniversalWeierstrass

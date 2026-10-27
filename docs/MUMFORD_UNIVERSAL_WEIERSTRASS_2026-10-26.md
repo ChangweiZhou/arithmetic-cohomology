@@ -106,16 +106,68 @@ exponent it fails. For translations the coordinate is unchanged, because the cor
 3. **Čech versus derived pushforward.** `H0`, `H1` are the cohomology of the Čech complex of the
    actual standard affine cover; the comparison with Mathlib sheaf cohomology of `Proj` is not
    proved (Mathlib lacks it). That `OvRing` is the localisation of `ZRing` at `y` is proved.
-4. **Coordinate changes `y ↦ y + s x + t`, and base change of `λ` itself.** Scalings and
-   translations `x ↦ x + r` preserve the standard cover and are done (clauses (2), (2′)). The
-   changes with `s` or `t` move the line `Y = 0`, hence `D₊(Y)`. Treating them needs Čech
-   independence of the cover (a refinement through `D₊(Y) ∩ D₊(Y + sX + tZ)`), which is not done.
-   Base change is proved for the `H¹` generator (an `f`-semilinear map of Čech complexes, clause
-   (2″)) and for `Δ`. The `k'`-linear base-change isomorphism `k' ⊗ λ(W) ≅ λ(W.map f)` is not
-   constructed.
+4. **CLOSED on 2026-10-27 by M1** (see §5). Gap 4 was: coordinate changes `y ↦ y + s x + t`, and
+   base change of `λ` itself.
 5. **Uniqueness from equivariance.** (3) uses "same divisor" (same generated submodule). The memo's
    stronger form (any equivariant isomorphism over `D(Δ)` is `±` this one) needs `Δ` prime in
    `ℤ[a]`, which is not proved.
 6. **Standing hypothesis.** All rings `k` are assumed nontrivial (`[Nontrivial k]`), which is used
    to index the monomial bases by `Fin 3` (`natDegree = 3`). The zero ring is excluded, which loses
    nothing.
+
+## 5. M1 (2026-10-27): the whole change-of-variables group, and base change of `λ`
+
+Checked. Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_M1.txt`. Closing theorem
+`universalWeierstrass_mumford_M1` (`Closing.lean`):
+
+```lean
+theorem universalWeierstrass_mumford_M1 :
+    (∀ (k : Type) [CommRing k] [Nontrivial k] (W : WeierstrassCurve k),
+      ∃ μ : TensorPower k 12 (lambdaO W) ≃ₗ[k] k, μ (mumfordSection W) = W.Δ) ∧
+    (∀ (k : Type) [CommRing k] [Nontrivial k] (W : WeierstrassCurve k)
+        (C : WeierstrassCurve.VariableChange k),
+      changeTransport C W (mumfordSection W) = mumfordSection (C • W)) ∧
+    (∀ (k k' : Type) [CommRing k] [Nontrivial k] [CommRing k'] [Nontrivial k'] [Algebra k k']
+        (W : WeierstrassCurve k),
+      lambdaPow12BCIso (k' := k') W (1 ⊗ₜ mumfordSection W) = mumfordSection (W.baseChange k')) ∧
+    (∀ (k : Type) [CommRing k] (W : WeierstrassCurve k), Wuniv.map (classify W) = W) ∧
+    mumfordSection Wuniv ≠ 0 ∧
+    (∀ τ : TensorPower RUniv 12 (lambdaO Wuniv),
+      Submodule.span RUniv {τ} = Submodule.span RUniv {mumfordSection Wuniv} →
+        τ = mumfordSection Wuniv ∨ τ = (-1 : RUniv) • mumfordSection Wuniv)
+```
+
+**Cover independence (`Glue.lean`, `Shear.lean`).**
+- A shear `y ↦ y + sx + t` moves `D₊(Y)`. The two Čech models are compared through the refinement
+  `T = O(D₊Z ∩ D₊Y ∩ D₊Y'') = B[1/(z g)]`, where `B = O(D₊Y)` and `g = Y''/Y = 1 − s x' − t z`.
+- Ingredients:
+  - `IsCoprime z g` (`D(z) ∪ D(g) = Spec B`), proved from `x'³ = z q`;
+  - the sheaf condition of `Spec B` for `{D(z), D(g)}` (`glue_two`, proved here);
+  - the actual ring maps `jz`, `jpp`, `jg`, the coordinate map `psi` of the common chart, and the
+    infinity chart `beta` of the sheared curve on `D₊Y ∩ D₊Y''`, together with all compatibility
+    squares;
+  - `x²/y'' − x²/y = (s q + t x'²)/g`, which is regular on `D₊Y ∩ D₊Y''`.
+- Results:
+  - `coeffXi_eq_of_rel`: classes that agree on the refinement have equal `H¹` coordinates;
+  - `exists_rel`: every class has a partner on the sheared cover;
+  - `h1Shear_mk_of_rel` and `h1Shear_unique`: the comparison `h1Shear` is THE unique linear map
+    compatible with the refinement.
+
+**Whole group (`Group.lean`).**
+- Factorisation: `C = shear(s u⁻¹, t u⁻³) * shift(r u⁻²) * scale(u)` (`change_decomp`).
+- `changeTransport C W` is the composite of the three induced maps.
+- Mathlib's `variableChange_Δ` supplies the weight of `Δ`.
+
+**Base change (`BaseChangeIso.lean`).**
+- Maps: `zBC` (chart base change), `h0BC` (induced on `H⁰`, `h0BC_chart`), and `dualBC` (the unique
+  functional restricting to `φ` along `h1BC`: `dualBC_spec`, `dualBC_unique`).
+- `lambdaBCIso : k' ⊗[k] λ(W) ≃ₗ[k'] λ(W_{k'})`, characterised by
+  `1 ⊗ (h ⊗ φ) ↦ h0BC h ⊗ dualBC φ` (`lambdaBCIso_tmul`).
+- `lambdaPow12BCIso` is its twelfth tensor power (`lambdaPow12BCIso_tprod`) and sends
+  `1 ⊗ σ_W ↦ σ_{W_{k'}}`.
+- These isomorphisms are constructed from the bases. The theorems above characterise them as the
+  maps induced by the base-change maps of Čech complexes.
+
+**Engineering note.** A first version of `changeTransport` unfolded `abbrev`-level transports and
+hit a kernel deterministic timeout. It was replaced by opaque `def` steps with their own lemmas;
+there is no `rfl` across large terms.
