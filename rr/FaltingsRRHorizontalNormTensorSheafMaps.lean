@@ -202,6 +202,7 @@ theorem actualRRNormTensorRightSheafMap_H0 :
     actualRRNormTensorRightSectionMap]
   rfl
 
+set_option maxHeartbeats 1000000 in
 /-- Equality with the retained finite P-tensored map. Bijectivity of the
 actual chartMul is used only to reduce global sections to finite sums of
 actual pure tensors; no tensor sheafification surjectivity is assumed. -/
