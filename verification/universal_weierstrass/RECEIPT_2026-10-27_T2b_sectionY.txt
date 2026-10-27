@@ -1,0 +1,91 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-27T23:19:41Z
+git_head_before_commit: e7f45aaeba4a8fa9d445715beecfd6928484ceb7
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+6aebb3f7ca44e6ffcd58e5414e9a2accf2c7d72b1dafea2bccf9ec7184b6cba7  RequestProject/Mumford/UniversalWeierstrass/PointGeneral.lean
+84059c669c4ced8c48afa0d3609919bd40acf7c87b2ac4da1c2ecc93b3fd5cbe  RequestProject/Mumford/UniversalWeierstrass/AdjunctionQY.lean
+de8f72044a85427ff40c6d89bdf0ada6971d52e7c0811dbde688824e7d19df27  RequestProject/Mumford/UniversalWeierstrass/PairQY.lean
+6fe1341d8c7b3422cbde7256004ec54bf7522ee49050329d964132024050fa2e  RequestProject/Mumford/UniversalWeierstrass/NormMap.lean
+f37686be546b4a6c77e3f41a485d279a4d34b31970802a464a7dee93445604fa  RequestProject/Infrastructure/BaseChangeIncl.lean
+688227e91187c9372abbd28793e6b18de48a7d99129e77a89072f1697d74c211  RequestProject/Mumford/UniversalWeierstrass/TwistGen.lean
+0d63d93630d1cd56f71ff0b6b047a7d75a24b491b6ae9c36ce526d0afccdc5ff  RequestProject/Mumford/UniversalWeierstrass/TwistQY.lean
+a6e8b835401d76a6659c12c8dc0b9ff7ed0de355d285340b051fa98264b0267f  RequestProject/Mumford/UniversalWeierstrass/CmpQY.lean
+0641dde4177356a2bd35b518945e1821839730851211434b5a58940b7511a1df  RequestProject/Mumford/UniversalWeierstrass/DRRUniformY.lean
+ef753a504b235e04212bea333984b8972173ef01787edd162a3a994eff3ec259  Verification/DRRUniformYAudit.lean
+
+## command 1: lake build RequestProject.Mumford.UniversalWeierstrass.PointGeneral RequestProject.Mumford.UniversalWeierstrass.AdjunctionQY RequestProject.Mumford.UniversalWeierstrass.PairQY RequestProject.Mumford.UniversalWeierstrass.NormMap RequestProject.Infrastructure.BaseChangeIncl RequestProject.Mumford.UniversalWeierstrass.TwistGen RequestProject.Mumford.UniversalWeierstrass.TwistQY RequestProject.Mumford.UniversalWeierstrass.CmpQY RequestProject.Mumford.UniversalWeierstrass.DRRUniformY
+⚠ [1849/1969] Replayed RequestProject.Mumford.UniversalWeierstrass.Weight
+⚠ [1850/1969] Replayed RequestProject.Infrastructure.SubBasis
+⚠ [1851/1969] Replayed RequestProject.Mumford.UniversalWeierstrass.TwistN
+⚠ [1866/1969] Replayed RequestProject.Infrastructure.DetLine
+⚠ [2510/2553] Replayed RequestProject.Infrastructure.DetLineBC
+⚠ [2511/2553] Replayed RequestProject.Infrastructure.CotangentDet
+⚠ [2527/2553] Replayed RequestProject.Infrastructure.CotangentLocalization
+⚠ [2528/2553] Replayed RequestProject.Infrastructure.CotangentDetMap
+⚠ [2529/2553] Replayed RequestProject.Infrastructure.DetCompute
+⚠ [2530/2553] Replayed RequestProject.Mumford.UniversalWeierstrass.Omega
+⚠ [2531/2553] Replayed RequestProject.Mumford.UniversalWeierstrass.C2Weights
+⚠ [2535/2553] Replayed RequestProject.Mumford.UniversalWeierstrass.LambdaVar
+⚠ [2536/2553] Replayed RequestProject.Mumford.UniversalWeierstrass.PairingN
+⚠ [2537/2553] Replayed RequestProject.Mumford.UniversalWeierstrass.Var2
+⚠ [2538/2553] Replayed RequestProject.Infrastructure.DetSES
+⚠ [2539/2553] Replayed RequestProject.Mumford.UniversalWeierstrass.Adjunction
+⚠ [2546/2607] Replayed RequestProject.Infrastructure.Fitting
+⚠ [2547/2607] Replayed RequestProject.Infrastructure.SingularLocus
+⚠ [2555/2607] Replayed RequestProject.Mumford.UniversalWeierstrass.Group
+⚠ [2567/2607] Replayed RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals
+⚠ [2586/2607] Replayed RequestProject.Mumford.UniversalWeierstrass.WeilReciprocity
+⚠ [2591/2607] Replayed RequestProject.Mumford.UniversalWeierstrass.DRRPoint
+⚠ [2593/2607] Replayed RequestProject.Mumford.UniversalWeierstrass.RestrictNeg
+⚠ [2595/2607] Replayed RequestProject.Infrastructure.DetStep
+⚠ [2596/2607] Replayed RequestProject.Infrastructure.PointStepBases
+✔ [2600/2616] Built RequestProject.Infrastructure.BaseChangeIncl (7.1s)
+✔ [2609/2616] Built RequestProject.Mumford.UniversalWeierstrass.NormMap (9.0s)
+✔ [2610/2616] Built RequestProject.Mumford.UniversalWeierstrass.PointGeneral (9.4s)
+✔ [2611/2616] Built RequestProject.Mumford.UniversalWeierstrass.TwistGen (30s)
+⚠ [2612/2616] Built RequestProject.Mumford.UniversalWeierstrass.AdjunctionQY (46s)
+✔ [2613/2616] Built RequestProject.Mumford.UniversalWeierstrass.TwistQY (44s)
+⚠ [2614/2616] Built RequestProject.Mumford.UniversalWeierstrass.PairQY (31s)
+✔ [2615/2616] Built RequestProject.Mumford.UniversalWeierstrass.CmpQY (151s)
+Build completed successfully (2616 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DRRUniformYAudit.lean
+'ArithCoh.UniversalWeierstrass.PtY.y_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.PtY.mQ_eq_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.PtY.derivQ_cotangentComplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.PtY.adjQ_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.PtY.adjQ_ηZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.PtY.ψQ_eq_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.PtY.pairQ_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.PtY.valueQ_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.PtY.kToDual_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.normMap_normOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.pairingMap_pairingOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.baseChange_bijective_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.evOv_resZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.stepPY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.stepNY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.gR_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.gRN_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.rPY_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.rNY_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h1Map_liftNY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.ιQY_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.cmpPY_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.cmpNY_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.vPY_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.vNY_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.drrPY_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.drrNY_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.universalWeierstrass_drr_twistQY' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

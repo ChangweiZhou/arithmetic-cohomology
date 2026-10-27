@@ -5,6 +5,16 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27 (round T): T2b. Sections with `y₀` a unit; `𝒪(n·O − Q)` for all `n ∈ ℤ` (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_T2b_sectionY.txt` (28 reports, standard). Details: write-up §36.
+- Adjunction and `⟨𝒪(Q), M⟩` at a general smooth affine section `Q = (x₀, y₀)`.
+- Overlap evaluation, Čech complexes and restriction sequences for `y₀` a unit.
+- The near-`O` comparison is the functoriality map of `L(−Q) ⊂ L`.
+- VAR2 by `var2Down`; DRR `drrPY`, `drrNY`, and the universal instance
+  `universalWeierstrass_drr_twistQY`.
+- Also adds the reference `docs/references/deligne_determinant_cohomology_en.tex`.
+
 ## October 27 (round T): T2/T3. `𝒪(n·O − Q)` for all `n ∈ ℤ`; a uniform VAR2 and DRR from it (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_T23_uniform.txt` (42 reports,

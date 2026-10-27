@@ -1314,3 +1314,48 @@ Universal instances:
   regrouping itself is on generators.
 - `qM0` identifies three canonically trivial lines on their generators.
 - Only one section `Q`, with `y₀ = 0`, is covered here.
+
+## 36. Sections `Q = (x₀, y₀)` with `y₀` a unit; `𝒪(n·O − Q)` for every `n ∈ ℤ` (2026-10-27, round T, item 2b)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_T2b_sectionY.txt` (28 axiom reports, all `[propext, Classical.choice, Quot.sound]`).
+
+**The section on `D₊Z`** (namespace `PtY`; files `PointGeneral.lean`, `AdjunctionQY.lean`,
+`PairQY.lean`). These generalize §28–§31 from `y₀ = 0` to arbitrary `y₀`, with
+`u = −F_y(Q) = 2y₀ + a₁x₀ + a₃` a unit.
+- `m_Q = (x − x₀, y − y₀)`.
+- Adjunction at `Q`: `adjQ_ηZ : η_Z|_Q ↦ u⁻¹[x − x₀]`, with `adjQ_gen` showing it does not
+  depend on the adapted bases.
+- The tangent vector is `y ↦ y₀ + u⁻¹F_x(Q)ε`.
+- `pairQ = N_Q(m_Q ⊗ ω_Z⁻¹)` is free of rank one. Its functional `φQ` is the adjunction pairing
+  (`valueQ_adj`).
+
+**The bundle.** Since `y₀` is a unit, `Q` lies in the overlap.
+- `TwistQY.lean`: `evOv` is evaluation at `Q` on `O(D₊Y ∩ D₊Z)`, and `evOv_resZ` says it extends
+  `evQ`. `𝒪(n·O − Q)` is `m_Q` on `D₊Z`, `𝒪(n·O)(D₊Y) ∩ ker evOv` on `D₊Y`, and `ker evOv` on the
+  overlap. `stepPY` and `stepNY` are the restriction sequences.
+- `TwistGen.lean` reuses the §34 constructions for any point step. It gives `rPY_gen` and
+  `rNY_gen`.
+
+**Near `O`** (`CmpQY.lean`). `gY = 1 − (y₀z)^{j+1}` vanishes at `Q` and is `≡ 1 mod I_O^j`.
+- `baseChange_bijective_mod` (`Infrastructure/BaseChangeIncl.lean`) shows that `L(−Q) ⊂ L`
+  becomes an isomorphism on `j·O`.
+- `cmpPY_eq` and `cmpNY_eq`: the resulting comparison of norms is the functoriality map
+  `pairingMap` (`NormMap.lean`).
+
+**VAR2 and DRR** (`DRRUniformY.lean`). The pairing is in the norm convention:
+- `pairPY n = N_{nO}(L(−Q) ⊗ ω⁻¹) ⊗ pairQ^∨`;
+- `pairNY m = N_{(m+1)O}(…)^∨ ⊗ pairQ^∨`.
+
+`vPY` and `vNY` are `var2Down` steps from the uniform `vP` and `vM`. `drrPY` and `drrNY` come with
+section theorems. `universalWeierstrass_drr_twistQY` is over `ℤ[a₁, a₂, a₄, x₀]` with `Q = (x₀, 1)`
+(`a₃ = −1 − a₁x₀`); the specialization `y² − y = x³ − x` has `Δ = 37`.
+
+**Coverage after round T.** DRR with canonical sections holds for:
+- `𝒪(n·O)`, `n ∈ ℤ`;
+- `𝒪(n·O − Q)`, `n ∈ ℤ`, for one smooth affine section `Q` with `y₀ = 0` or `y₀` a unit;
+- `𝒪(D)` for divisors of rational sections of `𝒪(n·O)`, `n ≥ 0` (§26).
+
+Not covered:
+- several distinct sections;
+- positive coefficients at sections other than `O`;
+- sections whose `y₀` is neither `0` nor a unit.

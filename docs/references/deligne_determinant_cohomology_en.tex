@@ -1,0 +1,4243 @@
+\documentclass[11pt,oneside]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[letterpaper,margin=1.08in,marginparwidth=0.72in,marginparsep=0.16in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{tikz-cd}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{csquotes}
+\usepackage{catchfilebetweentags}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\definecolor{linkblue}{RGB}{24,74,125}
+\hypersetup{
+  hypertexnames=false,
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={The Determinant of Cohomology: An English Translation},
+  pdfauthor={Pierre Deligne}
+}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.15em}
+\allowdisplaybreaks
+\raggedbottom
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small P.~Deligne}
+\fancyhead[R]{\small The Determinant of Cohomology}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\A}{\mathbb{A}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Gm}{\mathbb{G}_{m}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Coker}{\operatorname{Coker}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Td}{\operatorname{Td}}
+\newcommand{\IC}{\operatorname{IC}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\ddc}{\frac{1}{2\pi i}\,d'd''}
+\newcommand{\ddbar}{d'd''}
+\newcommand{\origpage}[1]{\marginpar{\raggedright\scriptsize\color{gray}Original p.~#1}}
+\newcommand{\transnote}[1]{\footnote{\textit{Translator's note.} #1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\Huge The Determinant of Cohomology\\[0.7em]
+  \Large An English Translation with a Retrospective Appendix}
+\author{Pierre Deligne}
+\date{\small Original article: \emph{Contemporary Mathematics} \textbf{67} (1987), 93--177\\
+\medskip Unofficial English translation, July 2026}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{Translator's Note}
+\addcontentsline{toc}{chapter}{Translator's Note}
+
+This is an unofficial English translation of Pierre Deligne's
+\enquote{Le déterminant de la cohomologie}, published in
+\emph{Current Trends in Arithmetical Algebraic Geometry},
+\emph{Contemporary Mathematics} \textbf{67} (1987), pp.~93--177,
+\href{https://doi.org/10.1090/conm/067/902592}{doi:10.1090/conm/067/902592}.
+The source used for this translation is the author's 85-page scan made
+available by the Institute for Advanced Study.
+
+The translation preserves Deligne's section, paragraph, equation, and
+bibliographic numbering.  Gray marginal markers record the original printed
+page.  Mathematical notation has been modernized only typographically:
+for example, tensor products and derived images are spaced consistently, but
+their meaning has not been changed.  A phrase placed in quotation marks by
+Deligne remains in quotation marks here.  Obvious typographical slips are
+silently corrected only when the intended formula is unambiguous; anything
+requiring interpretation is identified in a translator's note.
+
+The retrospective appendix is editorial material, not part of Deligne's
+article.  It addresses only questions and programmatic gaps stated in the
+1987 manuscript, using later work of Eriksson--Freixas i Montplet,
+Freixas i Montplet--Wentworth, Wentworth, and Jorgenson--Kramer.  It does not
+attempt a general history of determinants, analytic torsion, or Arakelov
+geometry.
+
+\tableofcontents
+
+\mainmatter
+
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+
+\chapter*{The Determinant of Cohomology}
+\addcontentsline{toc}{chapter}{The Determinant of Cohomology}
+\origpage{93}
+
+The present article originated in a letter to D.~Quillen dated June 20,
+1985.  In that letter I used Arakelov's philosophy to \enquote{calculate} the
+analytic torsion of a metrized vector bundle on a Riemann surface (with
+metric) in terms of integrals of elementary quantities---at least in the
+easier case of virtual bundles of dimension zero.  A description of the
+resulting statement is given in \S1.
+
+While trying to understand the proof, as were G.~Faltings~[5],
+H.~Gillet, and C.~Soulé~[7], I realized that the letter established fragments
+of a program perhaps more interesting than the theorem whose proof it
+illuminates.  This program is set out in \S2.  If \(f\colon X\to Y\) is a
+projective relative complete-intersection morphism, the Riemann--Roch formula
+gives information about the direct image
+\[
+ f_!\colon K_0(X)\longrightarrow K_0(Y).
+\]
+In particular, for a vector bundle \(E\) on \(X\), it gives a formula for
+\[
+ c^1(Rf_*E)=c^1(\det Rf_*E).
+\]
+A line bundle is known once it is known locally (up to unique isomorphism).
+If one can \enquote{refine} the Riemann--Roch formula for
+\(c^1(\det Rf_*E)\) into a canonical isomorphism between \(\det Rf_*E\)
+(or a fixed tensor power of \(\det Rf_*E\)) and another line bundle, then
+constructing that isomorphism is a local problem.  One thereby earns the
+right to localize on \(Y\), at the cost of working with objects up to unique
+isomorphism rather than merely up to isomorphism.  The more precise results
+so obtained also cost a profusion of commutative diagrams and nightmares
+about signs.  They apply only to the first Chern class.  To interpret
+Riemann--Roch in the same way for \(\ch^n Rf_*\), one would no doubt have to
+struggle with \(n\)-stacks.  I shrink from that idea, but hope that
+Grothendieck's philosophy~[9] and the case \(n=1\) may serve as a useful
+heuristic guide.  Likewise, in \(K\)-theory the language of infinite loop
+spaces is more efficient than that of the commutative Picard
+\(n\)-categories envisaged by Grothendieck, but a categorical variant of the
+first two stages of the Postnikov tower of \(BQ\cA\) (\S4) can help us
+understand what is happening.
+
+\origpage{94}
+Section~2 explains these ideas and an Arakelov-style analogue involving
+metrics.
+
+In the analogy between a \enquote{Hermitian metric on a vector bundle} and an
+\enquote{integral structure}, I insist---unlike S.~Arakelov~[1,2] and
+G.~Faltings~[5]---on being able to work with arbitrary Hermitian structures.
+Section~3 advocates this point of view.
+
+Section~4 studies the category \(V(\cA)\) of virtual objects of an exact
+category \(\cA\).  This category is an avatar of the first two stages of the
+Postnikov tower of \(BQ\cA\).  Its introduction will allow us to conceal many
+signs.  In \S5 we introduce an Arakelov-style analogue for metrized bundles
+on a complex analytic space \(X\).  This category embodies a theory of
+secondary Chern classes in the sense of Bott--Chern~[4] and provides maps
+\[
+ R_p\colon K_p(\text{holomorphic vector bundles on }X)
+ \longrightarrow
+ \frac{\{\ddbar\text{-closed }(p-1,p-1)\text{-forms}\}}
+      {\{d'\text{-exact or }d''\text{-exact forms}\}}.
+\]
+
+Finally, \S\S6--11 prove the theorem described in \S1, along the lines
+indicated in \S2, with a few digressions.
+
+Presenting the heuristics of \S\S2 and~3 is my excuse for giving incomplete
+results, proofs that are sometimes only sketches, and a level of generality
+that is not always optimal.
+
+The present text owes much to the influence of many mathematicians.  I am
+especially conscious of that of A.~Grothendieck and D.~Quillen (\S4 and old
+conversations at Bures), D.~Quillen~[13], C.~Soulé (\S5), and S.~Arakelov
+(\S3).  I ask those whom I have forgotten to forgive me.  In the letter to
+D.~Quillen I used only D.~Quillen~[13].  The proof given here is simplified
+and made more natural by using the stronger results of J.~Bismut and
+D.~Freed~[3] and D.~Freed~[6] (1.22).
+
+\origpage{95}
+\begin{center}
+\begin{tabular}{@{}rlr@{}}
+\toprule
+1. & Description of the main theorem & 96\\
+2. & Program & 100\\
+3. & Analogies & 108\\
+4. & Virtual objects & 113\\
+5. & Metrized virtual bundles & 126\\
+6. & Integral of a product of first Chern classes & 141\\
+7. & \(\langle L,M\rangle\) and cohomology & 146\\
+8. & Integral of a product of first Chern classes: general case (sketch) & 152\\
+9. & \(\IC^2\) and the Riemann--Roch isomorphism & 155\\
+10. & Metrizing \(\IC^2\) & 171\\
+11. & The theorem & 174\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Description of the Main Theorem}
+\origpage{96}
+
+\subsection{Review: determinants \texorpdfstring{[10]}{[10]}}
+
+For a vector space \(V\), put
+\[
+ \det V:=\bigwedge\nolimits^{\dim V}V.
+\]
+For a \(\Z/2\Z\)-graded vector space \(V^\bullet\), put
+\[
+ \det(V^\bullet):=(\det V^+)\otimes(\det V^-)^{-1}.
+\]
+We apply the same rule to \(\Z\)-graded vector spaces by setting
+\[
+ V^+=\bigoplus_i V^{2i},
+ \qquad
+ V^-=\bigoplus_i V^{2i+1}.
+\]
+It will be convenient to write \(L^{\otimes(-1)}\) for the dual of a
+one-dimensional vector space.  With this convention,
+\[
+ \det V^\bullet=\bigotimes_i(\det V^i)^{\otimes(-1)^i}.
+\]
+
+To avoid sign problems, it is preferable to define \(\det V\) as the graded
+vector space \(\bigwedge^{\dim V}V\), placed in degree \(\dim V\), and to
+define the symmetry isomorphism
+\[
+ L_1\otimes L_2 \xrightarrow{\sim} L_2\otimes L_1
+\]
+by the Koszul rule (the naive isomorphism multiplied by
+\((-1)^{d_1d_2}\) when \(L_i\) has degree \(d_i\)).  The isomorphism
+\[
+\begin{aligned}
+ \det(V)\otimes\det(W)&\xrightarrow{\sim}\det(V\oplus W),\\
+ (e_1\wedge\cdots\wedge e_n)\otimes(f_1\wedge\cdots\wedge f_m)
+ &\longmapsto e_1\wedge\cdots\wedge e_n\wedge
+ f_1\wedge\cdots\wedge f_m
+\end{aligned}
+\]
+then gives a commutative diagram
+\[
+\begin{tikzcd}[column sep=large]
+V\oplus W \arrow[d,"\sim"'] \arrow[r] & \det(V\oplus W)
+  \arrow[d,"\sim"] \arrow[r,"\sim"] & \det(V)\otimes\det(W)
+  \arrow[d,"\sim"]\\
+W\oplus V \arrow[r] & \det(W\oplus V)
+  \arrow[r,"\sim"] & \det(W)\otimes\det(V).
+\end{tikzcd}
+\]
+
+Write \(1\) for the trivial graded vector space of rank one and degree zero.
+Define \(L^{-1}\) as a graded vector space of rank one supplied with an
+isomorphism \(L\otimes L^{-1}\simeq1\).  This determines \(L^{-1}\) up to
+unique isomorphism.  The isomorphism
+\[
+ L^{-1}\otimes L \simeq L\otimes L^{-1}\simeq1
+\]
+makes \(L\) the inverse \((L^{-1})^{-1}\) of \(L^{-1}\).  See 4.1 for more
+details.  For a complex \(K\), the definition and properties of the
+isomorphism
+\[
+ \det K\xrightarrow{\sim}\det H^\bullet K
+\]
+produce, under these conventions, no nightmares about signs.
+
+\subsection{Review: analytic torsion \texorpdfstring{[14]}{[14]}}
+\origpage{97}
+
+Let \(X\) be a compact Riemann surface with Hermitian metric \(g\), and let
+\(V\) be a holomorphic vector bundle on \(X\) with Hermitian structure \(h\).
+Write \(\Omega_X^1\) for the line bundle of local holomorphic sections of the
+holomorphic one-forms, and \(\Omega^{0,q}(V)\) for the sheaf of smooth
+\((0,q)\)-forms with values in \(V\).  We normalize as follows the
+pre-Hilbert structure on \(\Gamma(X,\Omega^{0,q}(V))\) defined by \(g\) and
+\(h\).
+
+\begin{enumerate}[label=(\alph*)]
+\item Regard \(g\) as the datum of a Hermitian structure on \(\Omega_X^1\).
+\item The inner product is the integral of a density on \(X\).
+\item Locally, if \(\alpha\) is a smooth unit-length section of
+  \(\Omega_X^1\), and \(v_i\) is a section of \(\Omega^{0,0}(V)\)
+  (respectively \(\beta_i=\bar\alpha v_i\) is a section of
+  \(\Omega^{0,1}(V)\)), this density is
+  \[
+  \begin{aligned}
+   \text{for }\langle v_1,v_2\rangle:\quad&
+   \frac{-1}{2\pi i}\,\langle v_1,v_2\rangle_h\,
+      \alpha\wedge\bar\alpha,\\
+   \text{for }\langle\beta_1,\beta_2\rangle:\quad&
+   \frac{-1}{2\pi i}\,\langle v_1,v_2\rangle_h\,
+      \bar\alpha\wedge\alpha.
+  \end{aligned}
+  \]
+\end{enumerate}
+Recall that for \(z=x+iy\),
+\[
+ \frac{-1}{2\pi i}\,dz\wedge d\bar z
+ =\frac1\pi\,dx\wedge dy.
+\]
+
+The cohomology groups of \(V\) are those of its \(\bar\partial\)-complex
+\[
+ \bar\partial\colon
+ \Gamma(X,\Omega^{0,0}(V))
+ \longrightarrow
+ \Gamma(X,\Omega^{0,1}(V)).
+\]
+The pre-Hilbert structures on \(\Gamma(X,\Omega^{0,q}(V))\) induce Hermitian
+structures on
+\[
+ H^0(X,V)\simeq\Ker(\bar\partial),
+ \qquad
+ H^1(X,V)\simeq\Coker(\bar\partial)
+ \simeq\operatorname{Im}(\bar\partial)^\perp
+ =\Ker(\bar\partial^*).
+\]
+They therefore induce a Hermitian structure \(\langle\, ,\,\rangle_0\) on
+\(\det H^\bullet(X,V)\).  Let \(\lambda_i\) be the nonzero eigenvalues of
+\(\bar\partial^*\bar\partial\), counted with multiplicity, and put
+\[
+ \det{}'(\bar\partial^*\bar\partial):=\prod_i\lambda_i
+ :=\exp\bigl(-\zeta'(0)\bigr),
+\]
+where \(\zeta(s)\) is the analytic continuation of
+\(\sum_i\lambda_i^{-s}\).  The \emph{analytic-torsion metric} on
+\(\det H^\bullet(X,V)\) is
+\[
+ \langle\, ,\,\rangle_{\mathrm{a.t.}}
+ :=\det{}'(\bar\partial^*\bar\partial)\,
+   \langle\, ,\,\rangle_0.
+\]
+We wish to calculate it.
+
+A factor \(\pi\) was inserted into the definition of the pre-Hilbert
+structure on \(\Gamma(X,\Omega^{0,q}(V))\) in order to ensure the following
+lemma.
+
+\paragraph{Lemma 1.3.}
+The analytic torsion is compatible with Serre duality.
+
+\smallskip
+Put \(V':=\Hom(V,\Omega_X^1)\).  Serre duality is a duality between
+\(H^q(X,V)\) and \(H^{1-q}(X,V')\).  It induces an isomorphism
+\begin{equation}
+\det H^\bullet(X,V)\xrightarrow{\sim}\det H^\bullet(X,V')
+\tag{1.3.1}
+\end{equation}
+which we wish to prove is an isometry.
+
+\origpage{98}
+The map
+\[
+ H^q(X,V)\otimes H^{1-q}(X,V')\longrightarrow\C
+\]
+is the composite of the cup product and the trace map
+\[
+ H^q(X,V)\otimes H^{1-q}(X,V')
+ \longrightarrow H^1(X,V\otimes V')
+ \longrightarrow H^1(X,\Omega_X^1)
+ \xrightarrow{\Tr}\C.
+\]
+If \(H^\bullet(X,\Omega_X^1)\) is calculated by the \(\bar\partial\)-complex,
+\(\Tr\) is \(\frac1{2\pi i}\) times integration over \(X\) (up to a sign,
+depending on conventions and irrelevant to 1.3).  Thus Serre duality is
+induced by the duality
+\[
+ \frac1{2\pi i}\int_X\alpha\wedge\beta
+\]
+between the \(\bar\partial\)-complexes for \(V\) and \(V'\), and 1.3 follows.
+
+\subsection{Calculating \texorpdfstring{\(\det H^\bullet(X,L)\)}{det H(X,L)}}
+
+The following rule associates a one-dimensional vector space
+\(\langle L,M\rangle\) with two line bundles \(L\) and \(M\) on \(X\).
+\begin{enumerate}[label=(\alph*)]
+\item Two meromorphic sections \(\ell\) and \(m\) of \(L\) and \(M\), with
+  disjoint divisors, define a nonzero element
+  \(\langle\ell,m\rangle\) of \(\langle L,M\rangle\).
+\item If \(\ell\) or \(m\) is changed, then
+  \begin{equation}
+  \begin{aligned}
+   \langle f\ell,m\rangle&=f(\operatorname{div}m)\langle\ell,m\rangle,\\
+   \langle \ell,fm\rangle&=f(\operatorname{div}\ell)\langle\ell,m\rangle.
+  \end{aligned}
+  \tag{1.4.1}
+  \end{equation}
+\end{enumerate}
+If \(v_P(\ell)\) is the valuation of \(\ell\) at \(P\) (the order of its
+zero, or the negative of the order of its pole), write
+\[
+ \operatorname{div}\ell:=\sum_Pv_P(\ell)\,P,
+ \qquad
+ f\Bigl(\sum_Pn_PP\Bigr):=\prod_Pf(P)^{n_P}.
+\]
+The consistency of rules (a) and (b) is equivalent to A.~Weil's theorem that
+for two meromorphic functions with disjoint divisors,
+\[
+ f(\operatorname{div}g)=g(\operatorname{div}f).
+\]
+
+For a line bundle \(L\) on \(X\), put
+\[
+ \det H^\bullet(X,L-\cO)
+ :=\det H^\bullet(X,L)\otimes\det H^\bullet(X,\cO)^{-1}.
+\]
+Purely algebraically, one defines an isomorphism
+\begin{equation}
+ \bigl(\det H^\bullet(X,L-\cO)\bigr)^{\otimes2}
+ \xrightarrow{\sim}
+ \langle L,L\otimes(\Omega_X^1)^{-1}\rangle.
+\tag{1.4.2}
+\end{equation}
+These constructions are valid over an arbitrary base field, and indeed over
+an arbitrary base.
+
+\subsection{Calculating analytic torsion}
+
+If the line bundles \(L\) and \(M\) on \(X\) carry Hermitian metrics, define
+a Hermitian structure on \(\langle L,M\rangle\) as follows.  Write
+\(\lVert\,\cdot\,\rVert\) for squared length and set
+\[
+ f\Bigl(\sum_Pn_PP\Bigr):=\prod_Pf(P)^{n_P}.
+\]
+For meromorphic sections \(\ell,m\) as in 1.4, define
+\origpage{99}
+\begin{equation}
+\begin{split}
+ \log\lVert\langle\ell,m\rangle\rVert
+ ={}&\int_X\frac1{2\pi i}\,
+ d'd''\log\lVert\ell\rVert\cdot\log\lVert m\rVert\\
+ &+\log\lVert\ell\rVert[\operatorname{div}m]
+  +\log\lVert m\rVert[\operatorname{div}\ell],
+\end{split}
+\tag{1.5.1}
+\end{equation}
+where \(d'd''\) is understood in the sense of distributions.
+
+Suppose that \(X\) and \(L\) carry Hermitian metrics \(g\) and \(h\), as in
+1.2.  Give \(\cO\) the trivial Hermitian structure
+\(\langle1,1\rangle=1\).  The metrics on
+\(\det H^\bullet(X,L)\) and \(\det H^\bullet(X,\cO)\) induce an
+\enquote{analytic-torsion} Hermitian structure on
+\[
+ \bigl(\det H^\bullet(X,L-\cO)\bigr)^{\otimes2}.
+\]
+
+Our principal result says that (1.4.2) is an isometry when its left-hand side
+is given the analytic-torsion Hermitian structure and its right-hand side is
+given the structure (1.5.1).  Recall that a metric on \(X\) is viewed as a
+Hermitian structure on \(\Omega_X^1\).
+
+Concretely, this means that a purely algebraic construction associates with
+meromorphic sections \(\ell\) and \(m\), having disjoint divisors, of \(L\)
+and \(L\otimes(\Omega_X^1)^{-1}\), respectively, a nonzero element
+\(\langle\ell,m\rangle\) of
+\[
+ \bigl(\det H^\bullet(X,L-\cO)\bigr)^{\otimes2},
+\]
+varying as in (1.4.1), and that its squared length for the analytic-torsion
+metric is given by (1.5.1).
+
+\subsection{}
+To prove 1.5, we use D.~Quillen's~[13] and D.~Freed's~[6] calculation of
+second logarithmic derivatives of analytic torsion with respect to
+parameters.  When \(L\) is a deformation of \(\cO\), that is, has degree
+zero, a direct argument not requiring the normalization in 1.2 is possible.
+
+To handle bundles of nonzero degree, we must prove a more complicated
+analogue of 1.4 and 1.5 for vector bundles of arbitrary dimension.  A
+discrete-invariant vector bundle has its dimension and its degree.  These
+invariants are additive under direct sum.  Treating vector bundles proves
+1.5 up to a factor
+\[
+ A(X,g)^{\deg L},
+\]
+where \(A(X,g)\) depends only on the Riemann surface \(X\) and its metric
+\(g\).  Compatibility with Serre duality gives \(A(X,g)=1\).
+
+\section{Program}
+\origpage{100}
+
+\subsection{Realizing an integral of Chern classes}
+
+Let \(f\colon X\to S\) be a proper, flat morphism of schemes, purely of
+relative dimension \(N\).  Let \(I\) be a finite index set, let
+\(C_i^p\) (\(p>0,\ i\in I\)) be indeterminates, with \(C_i^p\) of weight
+\(p\), and let \(P\) be an isobaric polynomial of weight \(N+1\) in the
+\(C_i^p\), with integer coefficients.  Let \(V_i\) be vector bundles on
+\(X\), with Chern classes
+\[
+ c_i^p:=c^p(V_i),
+\]
+and integrate along the fibers of \(f\) the polynomial \(P(c_i^p)\) in the
+Chern classes of the \(V_i\), obtaining on \(S\)
+\begin{equation}
+ c:=\int_{X/S}P\bigl(c^p(V_i)\bigr).
+\tag{2.1.1}
+\end{equation}
+
+Definition (2.1.1) makes sense in various contexts.  In \(\ell\)-adic
+cohomology (\(\ell\) invertible on \(S\)),
+\[
+ c\in H^2(S,\Z_\ell(1)).
+\]
+For \(S\) separated and of finite type over \(\C\), and in mixed Hodge
+theory, \(c\) is an integral cohomology class purely of type \((1,1)\).
+\emph{Warning:} I have no proof in the stated generality.  That
+\(P(c^p(V_i))\) is purely of type \((N+1,N+1)\) follows from
+P.~Deligne, \emph{Théorie de Hodge III}, Publ.\ Math.\ IHÉS \textbf{44}
+(1974), pp.~5--78, 9.1.1 and 9.1.2.  It remains to see that the Gysin map
+\(\int_{X/S}\) is a morphism of mixed Hodge structures
+\[
+ H^{2n+k}(X,\Z(n))\longrightarrow H^k(S,\Z).
+\]
+When \(X\) and \(S\) are smooth, Poincaré duality reduces the properties of
+\(\int_{X/S}\) to the known properties of inverse image.
+
+When \(X\) and \(S\) are smooth and quasi-projective over an algebraically
+closed field, one can work in Chow rings.  In that case \(c\) is a linear
+equivalence class of divisors.
+
+In every case, \(c\) is a candidate for the first Chern class of a line
+bundle on \(S\).  When one can work in Chow rings, \(c\) is already the
+isomorphism class of a line bundle.
+
+\paragraph{Problem 2.1.2.}
+In the situation of 2.1, construct \enquote{functorially} an invertible sheaf
+\[
+ I_{X/S}P(V_i,\ i\in I)
+\]
+on \(S\), having \(c\) as its first Chern class.
+
+Because of the sign difficulties caused by this problem, I would prefer to
+assume that \(I\) is totally ordered.  The desired functorialities include
+the following.
+
+\origpage{101}
+\paragraph{(2.1.3)}
+Let \((\operatorname{Vect\,is})_X\) be the category of vector bundles on
+\(X\) and vector-bundle isomorphisms.  Then \(I_{X/S}P\) is a functor from
+\((\operatorname{Vect\,is})_X^I\) to the category \(\Pic(S)\) of invertible
+sheaves on \(S\) and their isomorphisms.  It is compatible with base change
+\(S'\to S\).
+
+\paragraph{(2.1.4)}
+For \(j\in I\), let \(P_j\) be the weight-\(N\) polynomial
+\[
+ P_j:=\sum_{p\geq1}
+  (\rk V_j-p+1)C_j^{p-1}\frac{\partial P}{\partial C_j^p},
+\]
+which is locally constant on \(X\), and let \(n_j\) be the integer, locally
+constant on \(S\),
+\[
+ n_j:=\int_{X/S}P_j\bigl(c^p(V_i)\bigr).
+\]
+For invertible sheaves \(L_i\) on \(S\),
+\[
+\begin{split}
+ P\bigl(c^p(V_i\otimes f^*L_i)\bigr)
+ ={}&P\bigl(c^p(V_i)\bigr)\\
+ &+\sum_jP_j\bigl(c^p(V_i)\bigr)\,f^*c^1(L_j)
+\end{split}
+\]
+modulo the square of the ideal generated by the \(f^*c^1(L_j)\).  Hence
+\[
+ \int_{X/S}P\bigl(c^p(V_i\otimes f^*L_i)\bigr)
+ =
+ \int_{X/S}P\bigl(c^p(V_i)\bigr)+\sum_jn_jc^1(L_j).
+\]
+For \(\lambda\) a section of \(\cO_S^*\), this leads us to require that the
+automorphism of \(V_j\) given by multiplication by \(\lambda\) act on
+\(I_{X/S}P(V_i)\) by \(\lambda^{n_j}\).
+
+\paragraph{(2.1.5) Additivity in \(P\).}
+For \(P=P'+P''\), we want a canonical isomorphism
+\[
+ I_{X/S}P\simeq I_{X/S}P'\otimes I_{X/S}P''.
+\]
+
+\paragraph{(2.1.6) Additivity for exact sequences.}
+To state it, it is convenient to put \(C_i^0=1\).  For \(a\in I\), let
+\(I_1\) be obtained from \(I\) by splitting \(a\) into \(a'\) and \(a''\).
+Let \(P_1\) be the polynomial in the \(C_i^p\) (\(i\in I_1\)) obtained by
+replacing each \(C_a^p\) in \(P\) by
+\[
+ \sum_{r+s=p}C_{a'}^rC_{a''}^s.
+\]
+Finally, let
+\[
+ 0\longrightarrow V_a'\longrightarrow V_a\longrightarrow V_a''
+ \longrightarrow0
+\]
+be an exact sequence and put \(V_{a'}:=V_a'\), \(V_{a''}:=V_a''\).  We want
+a canonical isomorphism between
+\[
+ I_{X/S}P(V_i,\ i\in I)
+ \quad\text{and}\quad
+ I_{X/S}P_1(V_i,\ i\in I_1).
+\]
+
+In the cases one knows how to treat, defining this isomorphism raises sign
+problems.  They disappear in the following weakened version, relative to a
+single functor \(I_{X/S}P\).
+
+\paragraph{(2.1.7) Invariance under semisimplification.}
+Given exact sequences
+\[
+ 0\longrightarrow V_i'\longrightarrow V_i\longrightarrow V_i''
+ \longrightarrow0
+\]
+and \(sV_i:=V_i'\oplus V_i''\), we want a canonical isomorphism
+\[
+ I_{X/S}P(V_i,\ i\in I)
+ \xrightarrow{\sim}
+ I_{X/S}P(sV_i,\ i\in I).
+\]
+
+\origpage{102}
+More precisely, in \S4 we shall define the category of virtual bundles.  Each
+bundle \(V\) defines a virtual bundle \([V]\), each short exact sequence
+\(V'\to V\to V''\) defines an isomorphism
+\[
+ [V]\simeq[V'\oplus V''],
+\]
+and we want the functor \(I_{X/S}P\) to factor through a functor
+\(\widetilde I_{X/S}P\) defined on the category of virtual bundles:
+\[
+ I_{X/S}P(V_i)=\widetilde I_{X/S}P([V_i]).
+\]
+
+\paragraph{(2.1.8) Identities among Chern classes.}
+The requirement of \enquote{additivity for exact sequences} combines
+invariance under semisimplification with a formula for \(I_{X/S}P\) applied
+to \(V_i\)'s one of which is a direct sum.  This formula lifts the formula
+for the Chern classes of a direct sum.  In the same way, the formulas for the
+Chern classes of a tensor product, a dual, or an exterior power ought to lift
+to canonical isomorphisms.  For such a formalism to be useful, one would also
+have to determine the commutative diagrams to which these isomorphisms give
+rise.
+
+\subsection{Realizing the degree-two component of Riemann--Roch}
+
+Let \(f\colon X\to S\) be a proper smooth morphism, purely of relative
+dimension \(N\), let \(V\) be a vector bundle on \(X\), and let \(T_{X/S}\)
+be the relative tangent bundle.  The Riemann--Roch formula reads
+\begin{equation}
+ \ch Rf_*V=\int_{X/S}\ch(V)\,\Td(T_{X/S}).
+\tag{2.2.1}
+\end{equation}
+The degree-two component of the left-hand side is the first Chern class of
+the invertible sheaf \(\det Rf_*V\) on \(S\).  Let \(RR_{N+1}\) be the
+degree-\(2(N+1)\) component of \(\ch(V)\Td(T_{X/S})\).  It is a universal
+polynomial of weight \(N+1\) with rational coefficients in the Chern
+classes of \(V\) and \(T_{X/S}\).  If Problem~2.1.2 were solved, one could
+pose the following problem.
+
+\paragraph{Problem 2.2.2.}
+Find an integer \(M\) such that \(M\,RR_{N+1}\) is a polynomial with integer
+coefficients in the Chern classes of \(V\) and \(T_{X/S}\), and construct a
+canonical isomorphism of line bundles on \(S\)
+\begin{equation}
+ (\det Rf_*V)^{\otimes M}
+ \xrightarrow{\sim}
+ I_{X/S}(M\,RR_{N+1})(V,T_{X/S}).
+\tag{2.2.2.1}
+\end{equation}
+Such an isomorphism would refine the degree-two component of (2.2.1).
+
+For \(V=V'\oplus V''\), additivity (2.1.6) must give, for the right-hand
+side \(\Pi(V)\) of (2.2.2.1),
+\[
+ \Pi(V)\simeq\Pi(V')\otimes\Pi(V'').
+\]
+
+\origpage{103}
+We require
+\paragraph{(2.2.3)}
+that this additivity be compatible with that of the left-hand side of
+(2.2.2.1).
+
+One need not await the solution of Problem~2.1.2 before considering special
+cases of 2.2.2.  Moreover, when \(V\) has a particular form, Question~2.2.2
+can be made meaningful for an integer \(M\) such that \(M\,RR_{N+1}\) does
+not have integer coefficients.  Here are examples.
+
+\paragraph{2.2.3.}
+Let \(V_i\) (\(1\leq i\leq N+2\)) be virtual bundles of dimension zero:
+\[
+ V_i=V_i'-V_i'',
+ \qquad
+ \rk V_i'=\rk V_i''.
+\]
+Then \(\ch^0(V_i)=0\), and
+\[
+ \ch\Bigl(\bigotimes_iV_i\Bigr)=\prod_i\ch(V_i)
+\]
+is a polynomial of weights at least \(N+2\) in the Chern classes of the
+\(V_i'\) and \(V_i''\).  As a polynomial of weight \(N+1\) in the Chern
+classes of the \(V_i'\), \(V_i''\), and \(T_{X/S}\), the
+degree-\(2(N+1)\) component of
+\[
+ \ch\Bigl(\bigotimes_iV_i\Bigr)\Td(T_{X/S})
+\]
+is identically zero.  This leads us to desire a canonical trivialization of
+\[
+ \det Rf_*\Bigl(\bigotimes_iV_i\Bigr).
+\]
+
+In other words, without mentioning virtual bundles, for
+\(P\subset\{1,\ldots,N+2\}\), let \(\mathscr D_P\) be the line bundle
+\[
+ \mathscr D_P:=
+ \det Rf_*\left(
+    \bigotimes_{i\in P}V_i'\otimes
+    \bigotimes_{i\notin P}V_i''
+ \right).
+\]
+
+\CatchFileBetweenTags\SectionTwoMetrics{\jobname}{sec-two-metrics}[
+  \catcode`\&=4
+]
+\SectionTwoMetrics
+
+\section{Analogies}
+\origpage{108}
+
+\subsection{}
+Arakelov theory is based on the analogy between
+\begin{enumerate}[label=(\alph*)]
+\item \(\C\), equipped with its absolute value \(\lVert z\rVert=z\bar z\);
+  and
+\item a complete, nondiscrete non-Archimedean valued field \(K\).
+\end{enumerate}
+Write \(A\) for the valuation ring of \(K\), that is, the set of
+\(x\in K\) such that \(\lVert x\rVert\leq1\).  Suppose the valuation \(v\)
+is discrete with value group \(\Z\), write \(t\) for a uniformizer
+(\(v(t)=1\)), and define \(q\) by
+\[
+ \lVert x\rVert=q^{-v(x)}.
+\]
+The analogy matches \(v(x)\) with the quantity \(\log\lVert z\rVert\).
+Sometimes the residue field must be assumed finite, with \(q\) elements.
+We wish to fill the question mark in the table
+\[
+\begin{array}{p{0.42\textwidth}p{0.42\textwidth}}
+\toprule
+A scheme over \(\C\), possibly equipped with auxiliary data
+(a vector bundle, \ldots).&
+A scheme over \(K\), possibly equipped with the same auxiliary data.\\[0.6em]
+\centering ?&
+A scheme over \(\Spec(A)\) extending the preceding one.\\
+\bottomrule
+\end{array}
+\]
+The special case \(K=\C((t))\) suggests a third column: an analytic family of
+schemes parametrized by a small punctured disk \(D^*\), and an extension of
+this family over the disk \(D\).
+
+Below, in the form of a text in two columns, we explain how the question mark
+can sometimes be filled.  In the first (respectively second) column the base
+field is \(\C\) (respectively \(K\)).
+
+\subsection{}
+Let \(V\) be a finite-dimensional vector space.
+
+\begin{center}
+\begin{minipage}[t]{0.43\textwidth}
+Suppose \(V\) carries a Hermitian structure.  Put
+\[
+ \lVert v\rVert=\langle v,v\rangle.
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\textwidth}
+Suppose \(V\) carries an \(A\)-structure: a free \(A\)-module
+\(V_A\subset V\) with \(V_A\otimes_AK\xrightarrow{\sim}V\).  Put
+\[
+ \lVert v\rVert
+ =\inf\{\lVert\lambda\rVert:v\in\lambda V_A\}.
+\]
+\end{minipage}
+\end{center}
+In both cases
+\[
+ \lVert\lambda v\rVert=\lVert\lambda\rVert\,\lVert v\rVert.
+\]
+
+An arbitrary ultrametric norm \(\lVert v\rVert\) should sometimes be regarded
+as the analogue of a Hermitian structure.  In a suitable basis and for
+suitable real numbers \(a_i>0\), such a norm has the form
+\origpage{109}
+\[
+ \lVert v\rVert=\sup_i\bigl(a_i\lVert v_i\rVert\bigr).
+\]
+It corresponds to an \(A\)-structure if and only if it takes values in
+\(\lVert K\rVert\subset\R\).  If \(K'/K\) is a finite Galois extension,
+restriction to \(V\) is a bijection from the
+\(\operatorname{Gal}(K'/K)\)-invariant ultrametric norms on
+\(V':=V\otimes_KK'\) to the ultrametric norms on \(V\).  Thus an ultrametric
+norm on \(V\) for which
+\[
+ \log\lVert v\rVert\in\Q\log q
+\quad\text{for every }v\in V
+\]
+can be interpreted as the datum, for \(K'\) sufficiently large, of a
+\(\operatorname{Gal}(K'/K)\)-invariant \(A'\)-structure on \(V'\).
+
+\subsection{}
+Let \(X\) be a proper smooth scheme over \(\C\) (respectively \(K\)).
+
+\begin{center}
+\begin{minipage}[t]{0.43\textwidth}
+A Hermitian structure on the tangent bundle of \(X\) makes \(X\) a
+Riemannian manifold and defines a distance \(d(x,y)\).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\textwidth}
+A proper scheme \(X_A\) over \(\Spec(A)\) with generic fiber \(X\) defines a
+distance \(d\) on \(X(K)\): if \(x\) and \(y\) do not have the same reduction
+modulo \(t\), then \(d(x,y)=1\).  If they have the same reduction, take their
+distance in an affine chart \(Y\subset\mathbb A^n\) containing them.
+\end{minipage}
+\end{center}
+
+On the right, an \(A\)-structure supplies one after every finite extension
+\(K'/K\), hence a metric on \(X(\overline K)\).  When \(X\) is a curve and
+\(X_A\) is normal, what matters is not this metric but the (fractional)
+intersection number of two sections; see Mumford, Publ.\ Math.\ IHÉS
+\textbf{9} (1961), pp.~5--22, II(b), p.~17.
+
+A normal \(A\)-structure \(X_A\) defines one after every finite extension of
+scalars (normalize \(X_A\otimes_AA'\)).  For
+\[
+ s_1,s_2\in X(K')=X_{A'}(A'),
+\]
+put
+\[
+ (s_1,s_2)_K:=\frac1{[K':K]}(s_1,s_2).
+\]
+This number is independent of \(K'\), once \(K'\) is large enough that the
+\(s_i\) belong to \(X(K')\), and defines \((s_1,s_2)_K\) for
+\(s_i\in X(\overline K)\).  We have \((s_1,s_2)_K\geq0\), with strict
+inequality exactly when the \(s_i\) have the same reduction.
+
+\subsection{}
+Let \(E\) be a vector bundle on \(X\).
+
+\begin{center}
+\begin{minipage}[t]{0.43\textwidth}
+A Hermitian structure on \(E\) defines, for every \(x\in X\), a Hermitian
+structure on the fiber \(E_x\).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\textwidth}
+Let \(X_A\) be proper over \(\Spec(A)\), extending \(X\), and let \(E_A\) be
+a vector bundle on \(X_A\) extending \(E\).  If \(x\in X(K)\), then \(x\) is
+the image of \(x_A\in X_A(A)\simeq X(K)\), and \(x_A^*E_A\) is an
+\(A\)-structure on \(E_x\).
+\end{minipage}
+\end{center}
+
+\origpage{110}
+The same applies to \(x\in X(K')\), for \(K'/K\) a finite extension.  If an
+extension \(X_A'\) dominates \(X_A\) and \(E_A'\) is the inverse image of
+\(E_A\), then \((X_A,E_A)\) and \((X_A',E_A')\) define the same integral
+structures on the \(E_x\), whether \(x\) lies in \(X(K)\), \(X(K')\), or
+\(X(\overline K)\).  Let \(I\) be the filtered ordered set of proper
+extensions of \(X\) over \(\Spec(A)\), and let \(\operatorname{Ent}(E,i)\)
+be the set of extensions of \(E\) over \(i\), taken up to an isomorphism
+which is the identity on \(E\).  Define an \(A\)-structure on \(E\) to be an
+element of the direct limit
+\[
+ \operatorname{Ent}(E):=\varinjlim_i\operatorname{Ent}(E,i).
+\]
+This is the analogue of a smooth Hermitian structure.
+
+Let \(I^*\) be the set of normal proper extensions.  Call an open subset
+\(U\) of \(X_A\in I^*\) \emph{large} if it contains \(X\) and the generic
+points of the special fiber.  If \(X_A'\) and \(X_A\) lie in \(I^*\) and
+\(X_A'\) dominates \(X_A\), there is a large open \(U_A\subset X_A\) such
+that \(\varphi\colon X_A'\to X_A\) induces an isomorphism of
+\(\varphi^{-1}(U_A)\) with \(U_A\).  Let
+\(\operatorname{Ent}^*(E,i)\) be the set of germs of extensions of \(E\) on
+a large open subset of \(i\in I^*\), the germ being taken with respect to
+the filter of large opens.  If \(X_A'\) dominates \(X_A\) and \(U_A'\) is a
+large open of \(X_A'\), there is a large open \(U_A\) of \(X_A\) such that
+\[
+ U_A'\supset\varphi^{-1}(U_A)\xrightarrow{\sim}U_A,
+\]
+and restriction defines
+\[
+ \operatorname{Ent}^*(E,X_A')\longrightarrow
+ \operatorname{Ent}^*(E,X_A).
+\]
+Certain singular Hermitian metrics have as analogues elements of the inverse
+limit \(\operatorname{Ent}^*(E)\) of the \(\operatorname{Ent}^*(E,i)\).
+
+When \(X\) is connected, let \(X^{(1)}\) be the set of discrete valuation
+rings \(B\) of the rational function field of \(X\) which occur as the local
+ring of a proper normal \(X_A\) at a generic point of the special fiber.
+An element of \(\operatorname{Ent}^*(E)\) is equivalent to the datum, for
+each \(B\in X^{(1)}\), of a \(B\)-structure on the generic fiber \(E_\eta\)
+of \(E/X\).
+
+\paragraph{Example 3.4.1.}
+Let \(D\) be a divisor on \(X\).
+
+\begin{center}
+\begin{minipage}[t]{0.43\textwidth}
+On \(\cO(D)\), define a singular Hermitian structure by
+\[
+ \lVert1\rVert=1.
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\textwidth}
+Extend \(\cO(D)\) from \(X\) to \(X\cup(X_A-D)\) by gluing \(\cO(D)\) on
+\(X\) to \(\cO\) on \(X_A-D\); they agree as \(\cO\) on the intersection
+\(X-D\).  These extensions define an element of
+\(\operatorname{Ent}^*(\cO(D))\).
+\end{minipage}
+\end{center}
+
+An element \(\mathcal E\in\operatorname{Ent}^*(E)\) is said to be
+\emph{regular} on an open \(U\subset X_A\) containing \(X\) if there exists
+an extension \(E_U\) of \(E\) on \(U\) such that, for every
+\(\varphi\colon X_A'\to X_A\) dominating \(X_A\), \(\mathcal E\) and
+\(\varphi^*E_U\) coincide on the intersection of \(\varphi^{-1}U\) with a
+large open.  The element of \(\operatorname{Ent}^*(\cO(D))\) above is
+regular on \(X_A-D\).
+
+\subsection{}
+For the remainder of this section, \(X\) is a proper smooth curve.  Let
+\(L\) be an invertible sheaf on \(X\).
+
+\origpage{111}
+\begin{center}
+\begin{minipage}[t]{0.43\textwidth}
+Suppose \(L\) carries a Hermitian structure \(h\).  Its Chern form
+\(F_{L,h}\), or \(F_h\), or simply \(F\), is locally
+\[
+ F:=\frac1{2\pi i}d'd''\log\lVert s\rVert
+\]
+for a nowhere-vanishing local holomorphic section \(s\).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\textwidth}
+Let \(L_A\) be an extension of \(L\) to \(X_A\), proper and flat over
+\(\Spec(A)\) and extending \(X\), assumed normal.  Let \(\mathcal C\) be the
+set of irreducible components of the reduced special fiber, and for
+\(D\in\mathcal C\) let \(n(D)\) be the multiplicity of \(D\) in the special
+fiber.  Let \(F_L\), or simply \(F\), be the function
+\[
+ D\longmapsto n(D)\deg_D(L|_D)
+\]
+on \(\mathcal C\).
+\end{minipage}
+\end{center}
+We have, respectively,
+\[
+ \deg L=\int_XF,
+ \qquad
+ \deg L=\sum_{D\in\mathcal C}F(D).
+\]
+For simplicity, henceforth assume \(X_A\) regular.
+
+\begin{center}
+\begin{minipage}[t]{0.43\textwidth}
+Giving a Hermitian structure on the trivial line bundle \(\cO\) amounts to
+giving the real function
+\[
+ L:=-\log\lVert1\rVert
+\]
+on \(X\).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\textwidth}
+Extensions of \(\cO\) to \(X_A\) are identified, by
+\(E\mapsto\cO(E)\), with divisors concentrated on the special fiber.  For
+\(E=\sum m(D)D\), write \(L_E\) for the function on \(\mathcal C\)
+\[
+ L_E(D)=\frac{m(D)}{n(D)}.
+\]
+The constant function \(L=1\) corresponds to the divisor
+\enquote{special fiber}.
+\end{minipage}
+\end{center}
+
+By analogy, over \(\C\) we shall also call a metric \(h_E\) on \(\cO\), or
+its associated function \(L_E\), a \emph{divisor \(E\) concentrated on the
+special fiber}; a \emph{multiple of the fiber} is a constant metric on
+\(\cO\).
+
+\subsection{}
+Let \(E\) and \(F\) be two divisors concentrated on the special fiber.  Their
+\emph{intersection number} is, in the two settings,
+\[
+\begin{aligned}
+(E,F)&:=-\frac1{2\pi i}\int_X
+ \log\lVert1\rVert_E\,d'd''\log\lVert1\rVert_F
+ \;=\int_XL_EF_F
+ &&\text{(Archimedean)},\\
+(E,F)&:=\sum_{i,j}(-1)^{i+j}
+\operatorname{length}_A\operatorname{Tor}_j^i(\cO_E,\cO_F)\\
+&=\chi(\cO_E\otimes\cO_F)
+=\chi(\cO_E)-\chi(\cO_E\otimes\cO(-F))\\
+&=\sum_{D\in\mathcal C}L_E(D)F_{\cO(F)}(D)
+&&\text{(non-Archimedean)}.
+\end{aligned}
+\]
+Integrating by parts in the first column, and in the second choosing a total
+order \(<\) on \(\mathcal C\) and putting, for \(D'\neq D''\),
+\[
+ c(D',D''):=\bigl(n(D')D',n(D'')D''\bigr)\geq0,
+\]
+one obtains
+\origpage{112}
+\[
+\begin{aligned}
+(E,F)&=\frac1{2\pi i}\int_Xd'L_E\,d''L_F
+&&\text{(Archimedean)},\\
+(E,F)&=-\sum_{i<j}c(i,j)
+\bigl(L_E(i)-L_E(j)\bigr)
+\bigl(L_F(i)-L_F(j)\bigr)
+&&\text{(non-Archimedean)}.
+\end{aligned}
+\]
+Here one uses the fact that \(F_{\cO(F)}\) vanishes when \(F\) is a multiple
+of the fiber.  It follows that the form \((\, ,\,)\) is symmetric and
+negative semidefinite and, when \(X\) is connected, its kernel consists
+precisely of the multiples of the special fiber.
+
+\subsection{}
+\begin{center}
+\begin{minipage}[t]{0.43\textwidth}
+\raggedright
+A \emph{compactified divisor} \(E\) consists of a divisor \(E_\C\) on \(X\)
+and a Hermitian structure on \(\cO(E_\C)\).  Again put
+\[
+ L_E:=-\log\lVert1\rVert.
+\]
+Two compactified divisors \(E\) and \(F\) are \emph{disjoint} if \(L_E\)
+and \(L_F\) have disjoint supports.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\textwidth}
+\raggedright
+The construction
+\[
+ E\longmapsto
+ \bigl(E_X,\ \cO(E)\text{ extending }\cO(E_X)\bigr)
+\]
+identifies a divisor on \(X_A\) with a divisor \(E_X\) on \(X\) together
+with an extension to \(X_A\) of the invertible sheaf \(\cO(E_X)\) on \(X\).
+\end{minipage}
+\end{center}
+
+If \(E_\C=\sum n_iP_i\), the real function \(L_E\) is smooth away from the
+\(P_i\), with a singularity \(n_i\log z\bar z\) at each \(P_i\).  When
+\(d'd''\) is taken in the sense of distributions, the Chern form \(F_E\) of
+\(\cO(E_\C)\) is
+\[
+ F_E=-\frac1{2\pi i}d'd''L_E+\sum_i n_i\delta_{P_i}.
+\]
+
+If \(E\) and \(F\) are compactified divisors with \(E_\C\) and \(F_\C\)
+disjoint, define their \emph{intersection number} by
+\[
+\begin{split}
+ (E,F)
+ &:=-\frac1{2\pi i}\int_Xd'd''L_E\cdot L_F
+   +L_E[F_\C]+L_F[E_\C]\\
+ &=\int_XF_{\cO(E)}\,L_F+L_E[F_\C].
+\end{split}
+\]
+The bracket notation is that of (1.5.1).  This intersection product is
+characterized by its symmetry, its additivity, the fact that it is given by
+\(\int_XF_E L_F\) when \(F\) is supported in the special fiber, and the fact
+that \((E,F)=0\) for disjoint \(E\) and \(F\).
+
+\paragraph{Analogue.}
+If divisors \(E\) and \(F\) on \(X_A\) meet only on the special fiber, their
+intersection number \((E,F)\) is still defined.  If \(F\) is supported on
+the special fiber, then
+\[
+ (E,F)=\sum_{C\in\mathcal C}F_{\cO(E)}(C)\,L_F(C).
+\]
+
+\section{Virtual Objects}
+\origpage{113}
+
+In this section we show how to attach to every exact category
+\(\cA\) ([12], p.~91) the category \(V(\cA)\) of its virtual objects.  In
+Grothendieck's sense~[9], this category is an avatar of the first two stages
+of the Postnikov tower of the infinite loop space whose homotopy groups are
+Quillen's \(K_i(\cA)\).
+
+\subsection{}
+Recall that a \emph{Picard category} is a nonempty category \(\cP\), every
+arrow of which is an isomorphism, equipped with a functor
+\[
+ +\colon\cP\times\cP\longrightarrow\cP
+\]
+and an associativity constraint for \(+\) (Saavedra~[15], I.1.1;
+Mac Lane~[11]), such that for each object \(P\) the functors
+\(X\mapsto P+X\) and \(X\mapsto X+P\) are autoequivalences of \(\cP\).
+These axioms imply the existence of a unit object \(0\) (Saavedra~[15],
+I.1.3), unique up to unique isomorphism, and that every object \(X\) admits
+an opposite: an object \(-X\) supplied with an isomorphism
+\[
+ X+(-X)\xrightarrow{\sim}0.
+\]
+Such an object is unique up to unique isomorphism.
+
+A \emph{commutative Picard category} is a Picard category equipped with a
+commutativity constraint compatible with the associativity constraint
+(Saavedra~[15], I.1.2; Mac Lane~[11]).  In such a category one can define
+the \enquote{sum} of a finite family \((X_i)_{i\in I}\) of objects, with the
+usual properties.  Warning: when \(X=Y\), the symmetry isomorphism
+\[
+ X+Y\xrightarrow{\sim}Y+X
+\]
+is not generally the identity.  This is no cause for alarm: the same thing
+happens for the direct sum of vector spaces.
+
+The functor \(X\mapsto-X\) is supplied with the following compatibility
+datum for \(+\): the isomorphism
+\[
+ (X+Y)+((-X)+(-Y))
+ \simeq(X+(-X))+(Y+(-Y))
+ \simeq0+0\simeq0
+\]
+makes \((-X)+(-Y)\) an opposite of \(X+Y\).  This datum is compatible with
+associativity and commutativity.  The functor \(X\mapsto-X\) is involutive:
+by symmetry of \(+\), the isomorphism \(X+(-X)\simeq0\) defines an
+isomorphism \((-X)+X\simeq0\) which makes \(X\) the opposite of \(-X\):
+\[
+ X\xrightarrow{\sim}-(-X).
+\]
+
+Warning: the diagram
+\begin{equation}
+\begin{tikzcd}[column sep=huge]
+((-X)+X)+(-X)\arrow[r,"\sim"]\arrow[d,"\sim"']
+ &(-X)+(X+(-X))\arrow[d,"\sim"]\\
+0+(-X)\arrow[r,"\sim"]&(-X)+0
+\end{tikzcd}
+\tag{4.1.1}
+\end{equation}
+is not generally commutative.  Because of (4.1.1), one must be careful when
+writing an isomorphism as an equality sign and then subjecting that sign to
+the rules of algebraic calculation.
+
+\origpage{114}
+Put \(A-B:=A+(-B)\).  From an isomorphism \(\varphi_1\) between \(A\) and
+\(B+X\), written \(A=B+X\), adding \(-X\) to both sides gives an
+isomorphism
+\[
+ A-X=B+X-X=B.
+\]
+Adding \(X\) back gives an isomorphism \(\varphi_2\colon A=B+X\) which
+generally differs from the original one.  In what follows, as a matter of
+principle, we shall attach to an isomorphism \(A-X=B\) the isomorphism
+\(A=B+X\) from which it arose by addition of \(-X\).
+
+Let \(\cP\) be a commutative Picard category.  Write \(\pi_0(\cP)\)
+(respectively \(\pi_1(\cP)\)) for the commutative group of isomorphism
+classes of objects of \(\cP\) (respectively the commutative group of
+automorphisms of \(0\)).  Evaluation at \(Y=0\) of the functor
+\(Y\mapsto X+Y\) identifies \(\pi_1(\cP)\) with the automorphism group of
+any object \(X\) of \(\cP\).  In particular, every object \(X\) defines
+\[
+ \varepsilon(X)\in\pi_1(\cP):
+\]
+the symmetry automorphism of \(X+X\).  One checks that
+\[
+ \varepsilon\colon\pi_0(\cP)\longrightarrow\pi_1(\cP)
+\]
+is additive.  The obstruction to commutativity of diagram (4.1.1) is
+\(\varepsilon(X)\), and the isomorphisms \(\varphi_1\) and \(\varphi_2\)
+above differ by \(\varepsilon(X)\).  From the viewpoint of~[9], \(\cP\)
+corresponds to an infinite loop space having only two consecutive nonzero
+homotopy groups, and \(\varepsilon\) is the action of the generator of the
+stable homotopy group
+\[
+ \pi_{n+1}(S^n)=\Z/2\Z.
+\]
+
+\paragraph{Example.}
+Let \(\cP\) be the category of graded line bundles on a scheme \(S\), with
+the commutativity constraint given by the Koszul rule.  Its objects are
+pairs \((a,L)\), where \(a\) is an integer locally constant on \(S\)
+(\(a\in\Gamma(S,\Z)\)) and \(L\) is an invertible sheaf.  We have
+\[
+ (a,L)+(b,M)=(a+b,L\otimes M),
+\]
+and the symmetry map is
+\[
+ \ell\otimes m\longmapsto(-1)^{ab}m\otimes\ell.
+\]
+Moreover,
+\[
+ \pi_0=\Gamma(S,\Z)\times\Pic(S),
+ \qquad
+ \pi_1=\Gamma(S,\cO^*),
+ \qquad
+ \varepsilon((a,L))=(-1)^a.
+\]
+The object \(0\) is \((0,\cO)\).  Denote the opposite of \(A\) in \(\cP\)
+by \(A^{-1}\).  For \(A=(a,L)\), identify it with \((-a,L^\vee)\) by the
+isomorphism
+\[
+ (-a,L^\vee)+(a,L)=(0,L^\vee\otimes L)\xrightarrow{\sim}(0,\cO);
+\]
+that is, use \((-1)^a\) times the evident isomorphism
+\[
+ (a,L)\otimes(-a,L^\vee)\longrightarrow(0,\cO).
+\]
+
+\subsection{}
+Let \(\cA\) be an exact category.  To define the groups \(K_i\cA\),
+Quillen~[12] constructs a category \(Q\cA\) having the same objects as
+\(\cA\).  In terms of the geometric realization \(BQ\cA\) of \(Q\cA\)
+([12], \S1), based at the point \(0\) defined by a zero object of \(\cA\),
+the category \(V(\cA)\) of virtual objects of \(\cA\) admits the following
+description:
+\origpage{115}
+\begin{enumerate}[label=(\alph*)]
+\item an object of \(V(\cA)\) is a loop in \(BQ\cA\) based at \(0\);
+\item an arrow from \(\gamma_1\) to \(\gamma_2\) is a homotopy class of
+  homotopies from \(\gamma_1\) to \(\gamma_2\), relative to the base point.
+\end{enumerate}
+Composition of loops makes \(V(\cA)\) a Picard category.  Direct sum in
+\(\cA\) induces an operation \(\oplus\) in \(Q\cA\), and
+\[
+ \oplus\colon BQ\cA\times BQ\cA\longrightarrow BQ\cA
+\]
+makes \(BQ\cA\) an associative and commutative \(H\)-space.  Hence a
+commutativity constraint for \(+\): if \(0\) denotes the trivial loop, then
+in \(V(\cA)\)
+\begin{equation}
+\gamma_1\oplus\gamma_2
+=(\gamma_1+0)\oplus(0+\gamma_2)
+=(\gamma_1\oplus0)+(0\oplus\gamma_2)
+=\gamma_1+\gamma_2,
+\tag{4.2.1}
+\end{equation}
+and commutativity of \(\oplus\) supplies the constraint
+\begin{equation}
+\gamma_1+\gamma_2
+=\gamma_1\oplus\gamma_2
+=\gamma_2\oplus\gamma_1
+=\gamma_2+\gamma_1.
+\tag{4.2.2}
+\end{equation}
+This makes \(V(\cA)\) a commutative Picard category, with
+\[
+ \pi_i(V(\cA))=K_i(\cA),\qquad i=0,1.
+\]
+
+\subsection{}
+Here is a more algebraic description of \(V(\cA)\).  Let
+\((\cA,\mathrm{is})\) be the category whose objects are those of \(\cA\) and
+whose arrows are the isomorphisms of \(\cA\).  For a Picard category
+\(\cP\), consider functors
+\[
+ [\,\,]\colon(\cA,\mathrm{is})\longrightarrow\cP
+\]
+supplied with the data (a), (b) below, subject to axioms (c), (d).
+
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Additivity datum.}  For every short exact sequence
+\(\Sigma\colon A'\rightarrowtail A\twoheadrightarrow A''\), an isomorphism
+\[
+ \{\Sigma\}\colon[A]\xrightarrow{\sim}[A']+[A'']
+\]
+is given, functorially for isomorphisms of exact sequences.
+\item For the zero objects of \(\cA\), an isomorphism \([0]\xrightarrow{\sim}0\).
+\item If \(\varphi\colon A\to B\) is an isomorphism, and \(\Sigma\) is the
+exact sequence \(0\to A\to B\) (respectively \(A\to B\to0\)), then
+\([\varphi]\) (respectively \([\varphi]^{-1}\)) is the composite
+\[
+ [A]\xrightarrow{\{\Sigma\}}[0]+[B]\xrightarrow{\sim}[B]
+ \quad
+ \left(\text{respectively }\;
+ [B]\xrightarrow{\{\Sigma\}}[A]+[0]\xrightarrow{\sim}[A]\right).
+\]
+\item \emph{Associativity.}  If \(C\) carries an admissible three-step
+filtration \(C\supset B\supset A\supset0\), the diagram
+\[
+\begin{tikzcd}[column sep=huge]
+{[C]}\arrow[r]\arrow[d]&{[A]+[C/A]}\arrow[d]\\
+{[B]+[C/B]}\arrow[r]&{[A]+[B/A]+[C/B]}
+\end{tikzcd}
+\]
+of isomorphisms from (a) is commutative.
+\end{enumerate}
+
+\origpage{116}
+Notice that (c) uniquely determines datum (b).  It will often be convenient
+to omit (b) and replace (c) by:
+
+\begin{enumerate}[label=(c\('\))]
+\item \emph{Compatibility with zero objects.}  There exists a datum (b)
+satisfying (c).
+\end{enumerate}
+
+If \(\cP\) is commutative, we call an additivity datum (a) commutative, or
+compatible with commutativity, if for \(A=A'\oplus A''\) the short exact
+sequences
+\[
+\Sigma\colon A'\to A\to A'',
+\qquad
+\Sigma'\colon A''\to A\to A'
+\]
+give a commutative triangle
+\begin{equation}
+\begin{tikzcd}
+{[A']+[A'']}\arrow[rr,"\sim"]&&{[A'']+[A']}\\
+&{[A'\oplus A'']}\arrow[ul,"\{\Sigma\}"]\arrow[ur,"\{\Sigma'\}"']&
+\end{tikzcd}
+\tag{4.3.1}
+\end{equation}
+
+For each Picard category \(\cP\), the functors
+\([\,\,]\colon(\cA,\mathrm{is})\to\cP\) equipped with an additivity datum
+satisfying (c\('\)) and (d) form a category.  A standard argument shows that
+there exists a universal system
+\[
+ (\cP^{\mathrm{un}},[\,\,],\{\,\,\})
+\]
+such that, for every \(\cP\), this category of functors is equivalent to the
+category of additive functors \(\cP^{\mathrm{un}}\to\cP\).  We shall sketch
+the verification that the universal category \(\cP^{\mathrm{un}}\) is
+\(V(\cA)\).  The commutativity datum of \(V(\cA)\) will be characterized by
+the compatibility of \([\,\,]\) with commutativity.
+
+\subsection{Sketch}
+By a \emph{Picard groupoid indexed by a set \(I\)} mean the following data:
+\begin{enumerate}[label=(\alph*)]
+\item for \(x,y\in I\), a category \(\cP_{y,x}\) every arrow of which is an
+isomorphism;
+\item for \(x,y,z\in I\), a composition
+\[
+ \circ\colon\cP_{z,y}\times\cP_{y,x}\longrightarrow\cP_{z,x}
+\]
+such that, for every \(P\in\cP_{z,y}\) (respectively
+\(P\in\cP_{y,x}\)), the functor \(X\mapsto P\circ X\) (respectively
+\(X\mapsto X\circ P\)) is an equivalence;
+\item an associativity datum for \(\circ\), satisfying the pentagon axiom.
+\end{enumerate}
+
+Let \(Q\) be a category.  Consider Picard groupoids \(\cP\) indexed by
+\(\operatorname{Ob}(Q)\), equipped with: (e), for every arrow
+\(\varphi\colon x\to y\), an object
+\([\varphi]\in\cP_{y,x}\); and (f), for every composable pair
+\(\Sigma=(\varphi_1,\varphi_2)\), an isomorphism
+\[
+ \{\Sigma\}\colon[\varphi_2\circ\varphi_1]
+ \xrightarrow{\sim}[\varphi_2]\circ[\varphi_1].
+\]
+For three composable arrows, require commutativity of the diagram comparing
+\[
+ [\varphi_3\circ\varphi_2\circ\varphi_1]
+ \simeq[\varphi_3\circ\varphi_2]\circ[\varphi_1]
+\]
+and
+\origpage{117}
+\[
+ [\varphi_3]\circ[\varphi_2\circ\varphi_1]
+ \simeq[\varphi_3]\circ[\varphi_2]\circ[\varphi_1],
+\]
+that is, compatibility of the associativities.
+
+For a Picard groupoid \(\cP\) over \(\operatorname{Ob}(Q)\), data (e)
+satisfying (f) form a category.  A standard argument assures the existence
+of a universal \((\cP^{\mathrm{un}},[\,\,],\{\,\,\})\): for every \(\cP\),
+composition with \([\,\,]\) gives an equivalence between the category of
+functors \(T\colon\cP^{\mathrm{un}}\to\cP\) compatible with \(\circ\) and
+the category of data (e) satisfying (f).  Denote this universal Picard
+groupoid by \(\Pi\).
+
+The simplicial descriptions of \(\pi_1\) and \(\pi_2\) show that, for every
+object \(q\) of \(Q\), \(\Pi_{q,q}\) is the Picard category of loops in
+\(BQ\) based at \(q\), with homotopy classes of homotopies between loops.
+
+Suppose an object \(q\) of \(Q\) is given and, for every object \(x\), an
+arrow \(\alpha_x\colon q\to x\).  For every system
+\((\cP,[\,\,],\{\,\,\})\), the functors
+\[
+ [\alpha_y]^{-1}\circ(\,\cdot\,)\circ[\alpha_x]
+\]
+identify the \(\cP_{y,x}\) with \(\cP_{q,q}\).  Thus, up to equivalence of
+2-categories, to give such a system is the same as to give a system of the
+following kind: a Picard category \(\cP\), supplied with
+\begin{enumerate}[label=(\roman*)]
+\item for every \(\varphi\colon x\to y\), an object \([\varphi]\) of \(\cP\);
+\item for every composable pair
+\(\Sigma=(\varphi_1,\varphi_2)\), an isomorphism
+\[
+ \{\Sigma\}\colon[\varphi_2\circ\varphi_1]
+ \xrightarrow{\sim}[\varphi_2]\circ[\varphi_1],
+\]
+compatible with associativity;
+\item isomorphisms \([\alpha_x]\xrightarrow{\sim}0\).
+\end{enumerate}
+
+Let \(\cA\) be an exact category and \(Q=Q(\cA)\).  For every admissible
+monomorphism \(i\colon A\to B\) (respectively admissible epimorphism
+\(j\colon B\to A\)), write, as in~[12], \(i_!\) (respectively \(j^!\)) for
+the corresponding arrow from \(A\) to \(B\) in \(Q(\cA)\).  For an
+isomorphism \(\varphi\), simply write
+\[
+ \varphi:=\varphi_!=(\varphi^{-1})^!.
+\]
+Fix a zero object \(0\), and write \(z_A\) and \(z^A\) for the arrows
+\(A\to0\) and \(0\to A\).  It remains to verify that, when
+\(Q=Q(\cA)\), \(q=0\), and \(\alpha_x=z^x\), data
+\((\cP,\text{(i)--(iii)})\) as above are equivalent to data
+\((\cP,\text{(a)--(d)})\) as in 4.3.  Strictly speaking, \enquote{verify}
+means \enquote{construct an equivalence of 2-categories}.
+
+\subsection{}
+Let \((\cP,\text{(i)--(iii)})\) be given.  For every object \(A\) of
+\(\cA\), put
+\[
+ [A]=[z_A^!].
+\]
+For every isomorphism \(\varphi\colon A\to B\), we have
+\(\varphi z_A^!=z_B^!\) and \(\varphi z^A=z^B\).  The first equality gives,
+by (ii), an isomorphism \([\varphi][z_A^!]\simeq[z_B^!]\), and (iii) gives
+an isomorphism \([\varphi]\simeq0\).  The second equality then gives, by
+(ii), an isomorphism, again denoted \(\varphi\), from \([A]\) to \([B]\).
+One checks that this construction defines a functor
+\((\cA,\mathrm{is})\to\cP\).
+
+\origpage{118}
+Let \(u\colon A\to B\) be an arrow in \(Q(\cA)\), that is, an isomorphism of
+\(A\) with a subquotient \(B_2/B_1\) of \(B\).  If \(i\) denotes the
+inclusion of \(B_1\) in \(B\), the commutative square in \(Q(\cA)\)
+\[
+\begin{tikzcd}
+A\arrow[r,"u"]&B\\
+0\arrow[u,"z_A^!"']\arrow[r,"z_{B_1}^!"']&B_1\arrow[u,"i_!"']
+\end{tikzcd}
+\]
+provides in \(BQ\cA\) a homotopy of the loop
+\((z_{B_1}^!)^{-1}uz_A^!\) with
+\((z_{B_1}^!)^{-1}z_B^!\), hence an isomorphism
+\[
+ [u]\simeq[B_1].
+\]
+If \((B_1,i)\) is replaced by \((B_1',i')\), representing the same subobject
+of \(B\), and \(\varphi\colon B_1\to B_1'\) is the unique isomorphism with
+\(i'\varphi=i\), the resulting triangle between
+\([u]\), \([B_1]\), and \([B_1']\) is commutative.  Thus the construction
+\(u\mapsto[u]\) is determined up to unique isomorphism by the functor
+\([\,\,]\colon(\cA,\mathrm{is})\to\cP\).  For
+\(u=z_B^!\colon0\to B\), one has \(B_1=0\), and the isomorphisms (iii) arise
+from an isomorphism \([0]\simeq0\).
+
+Let
+\[
+ \Sigma\colon A\xrightarrow{i}B\xrightarrow{j}C
+\]
+be an admissible short exact sequence in \(\cA\).  It defines a commutative
+square in \(Q\cA\), and hence a homotopy in \(BQ\cA\) between the relevant
+loops, that is, an isomorphism
+\[
+ \{\Sigma\}\colon[B]\xrightarrow{\sim}[A]+[C].
+\]
+One checks that \(\cP\), the functor \(A\mapsto[A]\), and the isomorphisms
+\(\{\Sigma\}\) satisfy conditions (c\('\)) and (d) of 4.3.
+
+Conversely, let \((\cP,[\,\,],\{\,\,\})\) be as in 4.3.  If
+\(u\colon A\to B\) is an arrow in \(Q(\cA)\), represented by an
+isomorphism of \(A\) with a subquotient \(B_2/B_1\) of \(B\), put
+\[
+ [u]:=[B_1].
+\]
+We have an isomorphism \([z_1^A]=[0]\simeq0\).
+
+\origpage{119}
+Consider a composite
+\[
+ A\xrightarrow{u}B\xrightarrow{v}C.
+\]
+The arrows \(u\) and \(v\) identify \(A\) and \(B\) with subquotients
+\(B_2/B_1\) and \(C_3/C_0\) of \(B\) and \(C\), respectively.  Let \(C_1\)
+be the inverse image in \(C_3\subset C\) of \(B_1\subset
+B\simeq C_3/C_0\).  Then \(vu\) identifies
+\[
+ A\simeq B_2/B_1\simeq C_2/C_1.
+\]
+We have
+\[
+ [u]=[B_1],\qquad[v]=[C_0],\qquad[vu]=[C_1],
+\]
+and the short exact sequence
+\[
+ 0\longrightarrow C_0\longrightarrow C_1\longrightarrow B_1
+\longrightarrow0
+\]
+gives an isomorphism
+\[
+ [vu]=[C_1]\simeq[C_0][B_1]=[v][u].
+\]
+Conditions (i)--(iii) are satisfied, and this construction is inverse to
+the preceding one.
+
+\subsection{Variant}
+One may also define \(V(\cA)\) by the following universal problem, a variant
+of that considered in 4.3.  We seek a Picard category equipped with
+\begin{enumerate}[label=(\alph*\('\))]
+\item for every object \(A\) of \(\cA\), an object \([A]\) of \(\cP\);
+\item for every admissible short exact sequence
+\(\Sigma\colon A'\rightarrowtail A\twoheadrightarrow A''\), an isomorphism
+\[
+ \{\Sigma\}\colon[A]\xrightarrow{\sim}[A']+[A''];
+\]
+\item for every commutative \(3\times3\) diagram in which
+\[
+ (A,B,C'),\quad(B,C,A'),\quad(A,C,B'),\quad(C',B',A')
+\]
+are admissible short exact sequences, the diagram
+\[
+\begin{tikzcd}[column sep=huge]
+{[C]}\arrow[r]\arrow[d]&{[A]+[B']}\arrow[d]\\
+{[B]+[A']}\arrow[r]&{[A]+[C']+[A']}
+\end{tikzcd}
+\]
+is commutative.
+\end{enumerate}
+
+This appears simpler than 4.3, but it is dangerous not to impose
+functoriality for isomorphisms in advance.  With this definition it would not
+be immediately obvious that equivalent categories yield equivalent
+categories of virtual objects.  Nor could one apply \([\,\,]\) to an object
+defined only up to unique isomorphism.  This is why \(C'\), rather than
+\(B/A,\ldots\), appears in (c\('\)).  Nevertheless, one checks that
+(a\('\))--(c\('\)) are equivalent to (a)--(d):
+\origpage{120}
+for a zero object \(Z\), reconstruct (b), \([Z]\simeq0\), by considering the
+short exact sequence \(Z\to Z\to Z\); and for an isomorphism
+\(\varphi\colon A\to B\), reconstruct \([\varphi]\) by considering the exact
+sequence \(Z\to A\to B\).  One then verifies (a)--(d).
+
+\subsection{}
+If \(X\) carries a finite admissible filtration \(F\), iterated use of
+4.3(a) supplies an isomorphism in \(V(\cA)\)
+\[
+ [X]\xrightarrow{\sim}\sum_i[\operatorname{Gr}_F^i(X)].
+\]
+If \(X\) carries an admissible bifiltration, the diagram
+\[
+\begin{tikzcd}[column sep=large]
+\sum_j[\operatorname{Gr}_G^j(X)]&
+{[X]}\arrow[l,"\sim"']\arrow[r,"\sim"]&
+\sum_i[\operatorname{Gr}_F^i(X)]\\
+\sum_{i,j}[\operatorname{Gr}_F^i\operatorname{Gr}_G^j(X)]
+\arrow[u]&
+&
+\sum_{i,j}[\operatorname{Gr}_G^j\operatorname{Gr}_F^i(X)]
+\arrow[u]
+\arrow[ll,"\sim"]
+\end{tikzcd}
+\]
+is commutative.  This follows by induction on the lengths of the filtrations
+from the next lemma.
+
+\paragraph{Lemma 4.8.}
+Given a commutative \(3\times3\) diagram whose rows and columns are
+admissible short exact sequences, the corresponding diagram
+\[
+\begin{tikzcd}[column sep=huge]
+\sum_j[X^j]\arrow[r]&{[X]}\arrow[r]&\sum_i[X_i]\\
+\sum_{i,j}[X_i^j]\arrow[u]\arrow[rr,equal]&&
+\sum_{i,j}[X_i^j]\arrow[u]
+\end{tikzcd}
+\]
+is commutative.
+
+\paragraph{Proof.}
+If \(X_1^2=X_2^1=0\), then \(X=X_2^2\oplus X_1^1\), and the lemma reduces
+to (4.3.1).  In general one compares the isomorphisms from \([X]\) to the
+sum of the \([X_i^j]\) defined by the two filtrations whose successive
+quotients are the \(X_i^j\).  These filtrations both begin with
+\origpage{121}
+\[
+ X_1^1=X^1\cap X_1
+\]
+and end with \(X^1+X_1\).  The question therefore reduces to the same
+question for
+\[
+ (X^1+X_1)/(X^1\cap X_1),
+\]
+that is, to the case \(X_1^2=X_2^1=0\).
+
+\subsection{}
+For \(A\in\cA\), let \(u\) be the diagonal map from \(A\) to \(A\oplus A\),
+and let \(v\colon(a,b)\mapsto a-b\) from \(A\oplus A\) to \(A\).  The
+sequence
+\[
+ 0\longrightarrow A\xrightarrow{u}A\oplus A\xrightarrow{v}A
+\longrightarrow0
+\]
+is admissible exact, and the symmetry automorphism of \(A\oplus A\) induces
+the identity (respectively \(-1\)) on the subobject (respectively quotient)
+\(A\) of \(A\oplus A\).  It follows that \(\varepsilon(A)\) is the
+automorphism of \([A]\) induced by \(-1\).
+
+\subsection{}
+The derived category \(D^b(\cA)\) is the quotient of the triangulated
+category \(K^b(\cA)\) of bounded complexes up to homotopy by the thick
+subcategory of acyclic complexes.  If \(\cP\) is a commutative Picard
+category equipped with
+\[
+ [\,\,]\colon(\cA,\mathrm{is})\longrightarrow\cP
+\]
+satisfying 4.3(a)--(d) and (4.3.1), the arguments of~[10] provide an
+extension, still denoted \([\,\,]\), from \(D^b(\cA)\) to \(\cP\).
+The universal case provides
+\[
+ [\,\,]\colon(D^b(\cA),\mathrm{is})\longrightarrow V(\cA).
+\]
+
+\subsection{}
+An exact functor \(T\colon\cA\to\cB\) induces \(T\colon Q\cA\to Q\cB\).
+The topological definition of \(V(\cA)\) in 4.2 therefore supplies
+\[
+ T\colon V(\cA)\longrightarrow V(\cB).
+\]
+In categorical terms, \([\,\,]\circ T\colon(\cA,\mathrm{is})\to V(\cB)\)
+carries data 4.3(a)--(d), and hence defines a morphism of Picard categories
+\(V(\cA)\to V(\cB)\).  This morphism induces the maps defined by \(T\),
+\[
+ K_i(\cA)=\pi_i(V(\cA))
+ \longrightarrow K_i(\cB)=\pi_i(V(\cB)),
+ \qquad i=0,1.
+\]
+In particular, if \(T\) induces isomorphisms \(K_i(\cA)\to K_i(\cB)\) for
+\(i=0,1\), it induces an equivalence \(V(\cA)\to V(\cB)\).
+
+An exact category and its dual have the same \(Q\)-category, and hence the
+same categories of virtual objects.  Categorically, a contravariant exact
+functor \(T\colon\cA\to\cB\) again defines
+\[
+ T\colon(\cA,\mathrm{is})\longrightarrow V(\cB)
+\]
+with data 4.3(c)--(f), and hence again \(T\colon V(\cA)\to V(\cB)\).  If
+\(u\colon X\to Y\) is an isomorphism, then
+\[
+ Tu\colon[TX]\longrightarrow[TY]
+\]
+is \([Tu^{-1}]\).
+
+A biexact functor
+\[
+ \otimes\colon\cA\times\cB\longrightarrow\cC
+\]
+defines
+\[
+ V(\cA)\times V(\cB)\longrightarrow V(\cC),
+\]
+distributive with respect to \(+\).  Beware the following trap.
+
+\begin{enumerate}[label=(\alph*)]
+\item Let \(\otimes\colon\cP_1\times\cP_2\to\cP_0\) be a functor between
+commutative Picard categories, distributive with respect to \(+\).  By
+definition, this means that, with \(X\) or \(Y\) fixed,
+\origpage{122}
+\(X\otimes Y\) is a morphism of commutative Picard categories and every
+diagram expressing compatibility of
+\[
+ \Bigl(\sum_iX_i\Bigr)\otimes\Bigl(\sum_jY_j\Bigr)
+\quad\text{with}\quad
+\sum_{i,j}X_i\otimes Y_j
+\]
+is commutative.
+
+If \(-Y\) is the opposite of \(Y\), the isomorphism
+\[
+ X\otimes Y+X\otimes(-Y)
+ =X\otimes(Y+(-Y))=X\otimes0=0
+\]
+makes \(X\otimes(-Y)\) the opposite of \(X\otimes Y\):
+\[
+ X\otimes(-Y)\xrightarrow{\sim}-(X\otimes Y).
+\]
+Likewise \((-X)\otimes Y\xrightarrow{\sim}-(X\otimes Y)\).
+
+\item The diagram
+\[
+\begin{tikzcd}[column sep=huge]
+(-X)\otimes(-Y)\arrow[r,"\sim"]\arrow[d,"\sim"']
+ &-((-X)\otimes Y)\arrow[d,"\sim"]\\
+-(X\otimes(-Y))\arrow[r,"\sim"]&-(X\otimes Y)=X\otimes Y
+\end{tikzcd}
+\]
+is not generally commutative.  Its obstruction to commutativity is
+\(\varepsilon(X\otimes Y)\).  Verification is left to the reader.
+\end{enumerate}
+
+\subsection{}
+As illustrated by 4.11, known functorialities for the \(K_i\) generally
+provide, by the same construction, functoriality for categories of virtual
+objects.
+
+For a scheme \(S\), let \(\operatorname{Vect}(S)\) be the exact category of
+vector bundles on \(S\).  For \(S\) noetherian, let
+\(\operatorname{Coh}(S)\) be the abelian category of coherent sheaves on
+\(S\).  Put
+\[
+ \underline K(S)=V(\operatorname{Vect}(S)),
+ \qquad
+ \underline K'(S)=V(\operatorname{Coh}(S)).
+\]
+The analogous result for the \(K_i\) ([12], 7.1) shows that
+\(\underline K(S)\to\underline K'(S)\) is an equivalence when \(S\) is
+regular (and separated).  Likewise, if \(f\colon X\to S\) is smooth, or
+merely has regular fibers, and \(X\) is quasi-projective, the category of
+coherent sheaves on \(X\) flat over \(S\) (or merely of finite
+Tor-dimension over \(S\)) gives rise to the same \(K\)-groups and the same
+virtual objects as \(\operatorname{Vect}(X)\).\transnote{The scan appears to
+read \(\operatorname{Vect}(S)\) at this point; the resolution statement and
+the following paragraph require \(\operatorname{Vect}(X)\).}
+
+A morphism of schemes \(f\colon X\to S\) defines
+\[
+ f^*\colon\underline K(S)\longrightarrow\underline K(X).
+\]
+If \(f\) is proper and flat and \(X\) quasi-projective, it also defines
+\[
+ f_*\colon\underline K(X)\longrightarrow\underline K(S).
+\]
+If \(\operatorname{Vect}'(X)\) is the exact category of vector bundles on
+\(X\) for which \(R^if_*V=0\) for \(i>0\),
+\origpage{123}
+the dual of [12], \S4, Corollary~3 gives
+\[
+ K_i(\operatorname{Vect}'(X))
+ \xrightarrow{\sim}
+ K_i(\operatorname{Vect}(X)).
+\]
+The functor \(f_*\) induces an exact functor from
+\(\operatorname{Vect}'(X)\) to \(\operatorname{Vect}(S)\), and one defines
+\[
+\underline K(X)=V(\operatorname{Vect}(X))
+\xleftarrow{\sim}V(\operatorname{Vect}'(X))
+\xrightarrow{f_*}V(\operatorname{Vect}(S))
+=\underline K(S)
+\]
+(see [12], 7.2.7).
+
+\subsection{Example}
+Let \(X\) be a scheme.  The rank \(\rk(V)\) of a vector bundle \(V\) on
+\(X\) is an integer locally constant on \(X\), that is, a section of
+\(\Gamma(X,\Z)\).  The determinant \(\det(V)\) of \(V\) is the graded line
+bundle given by the top exterior power of \(V\), in degree \(\rk(V)\):
+\[
+ \det(V):=\left(\rk(V),\bigwedge\nolimits^{\rk V}V\right).
+\]
+For every short exact sequence
+\[
+ V'\rightarrowtail V\twoheadrightarrow V'',
+\]
+there is an isomorphism
+\[
+ \det(V')\otimes\det(V'')\xrightarrow{\sim}\det(V).
+\]
+Locally, if \((e_i')_{1\leq i\leq n}\) is a basis of \(V'\) and
+\((e_i'')_{1\leq i\leq m}\) a basis of \(V''\), with \(e_i''\) lifted to
+\(\widetilde e_i''\) in \(V\), it sends
+\[
+ (e_1'\wedge\cdots\wedge e_n')
+ \otimes(e_1''\wedge\cdots\wedge e_m'')
+ \longmapsto
+ e_1'\wedge\cdots\wedge e_n'
+ \wedge\widetilde e_1''\wedge\cdots\wedge\widetilde e_m''.
+\]
+The conditions of 4.3 are satisfied.  The universal property of
+\(\underline K(X)=V(\operatorname{Vect}(X))\) therefore factors \(\det\)
+through a functor, again denoted \(\det\), from \(\underline K(X)\) to the
+Picard category \(\cP\) of graded line bundles.
+
+If \(V=V'\oplus V''\), the two exact sequences obtained by projecting first
+to \(V''\) and first to \(V'\) give a commutative triangle
+\[
+\begin{tikzcd}
+\det(V')\otimes\det(V'')\arrow[rr,"\mathrm{Koszul}"]&&
+\det(V'')\otimes\det(V')\\
+&\det(V)\arrow[ul]\arrow[ur]&
+\end{tikzcd}
+\]
+Thus \(\det\) is compatible with commutativity.  This justifies defining the
+commutativity constraint of \(\cP\) by the Koszul rule.
+
+If \(X=\Spec(A)\) for a local ring \(A\), then
+\[
+ K_0(A)=\Z,\qquad K_1(A)=A^*.
+\]
+It follows that in this case
+\[
+ \det\colon\underline K(X)\longrightarrow\cP
+\]
+is an equivalence.
+
+If \(X\) is regular, \(\underline K(X)\to\underline K'(X)\) is an
+equivalence (4.12).  Hence there is an extension of \(\det\) from
+\(\operatorname{Vect}(X)\) to \(\operatorname{Coh}(X)\):
+\origpage{124}
+\[
+ \operatorname{Coh}(X)\longrightarrow
+ \underline K'(X)\xleftarrow{\sim}\underline K(X)
+ \xrightarrow{\det}\cP.
+\]
+More generally, for arbitrary \(X\), there is~[10] an extension of \(\det\)
+to the subcategory \(D^b_{\mathrm{perf}}(X)\) of the derived category
+\(D(X,\cO)\): bounded complexes of finite Tor-dimension and finite
+presentation (equivalently, on noetherian \(X\), with coherent cohomology).
+
+\subsection{}
+The Picard category \(\cP\) of graded line bundles is a quotient of the
+Picard category of virtual bundles, and the tensor and dual functors pass to
+the quotient.  For the dual, define
+\[
+ \operatorname{dual}(n,L)=(n,L^\vee),
+\]
+with the evident compatibility with addition
+\[
+ \operatorname{dual}(A+B)
+ \simeq\operatorname{dual}(A)+\operatorname{dual}(B).
+\]
+For a vector bundle \(V\), the isomorphism
+\[
+ \det(V^\vee)\xrightarrow{\sim}\operatorname{dual}(\det V)
+\]
+is defined by requiring dual local bases \(e_1,\ldots,e_n\) and
+\(e_1^\vee,\ldots,e_n^\vee\) of \(V\) and \(V^\vee\) to define dual bases
+\[
+ e_1\wedge\cdots\wedge e_n,\qquad
+ e_1^\vee\wedge\cdots\wedge e_n^\vee
+\]
+of \(\bigwedge^nV\) and \(\bigwedge^nV^\vee\).  For every exact sequence
+\(V'\to V\to V''\), with transposed exact sequence
+\((V'')^\vee\to V^\vee\to(V')^\vee\), the diagram comparing
+\[
+ \det(V^\vee),\quad
+ \det((V'')^\vee)\otimes\det((V')^\vee),\quad
+ \operatorname{dual}(\det V),\quad
+ \operatorname{dual}(\det V')\otimes\operatorname{dual}(\det V'')
+\]
+is commutative (the Koszul symmetry occurs in the top row).
+
+For tensor product, put
+\[
+ (a,L)\otimes(b,M):=
+ \bigl(ab,L^{\otimes b}\otimes M^{\otimes a}\bigr).
+\]
+Define
+\[
+ \det(V)\otimes\det(W)\xrightarrow{\sim}\det(V\otimes W)
+\]
+by
+\[
+ (e_1\wedge\cdots\wedge e_a)^{\otimes b}
+ \otimes(f_1\wedge\cdots\wedge f_b)^{\otimes a}
+ \longmapsto
+ \bigwedge_{(i,j)\text{ lexicographic}}(e_i\otimes f_j).
+\]
+One must then define
+\[
+ A\otimes(B+C)\simeq A\otimes B+A\otimes C
+\]
+by the evident isomorphism, and
+\[
+ (A+B)\otimes C\simeq A\otimes C+B\otimes C
+\]
+\origpage{125}
+with the sign \((-1)^N\), where
+\[
+ N=ab\,\frac{c(c-1)}2.
+\]
+The symmetry
+\[
+ A\otimes B\xrightarrow{\sim}B\otimes A
+\]
+is given the sign \((-1)^N\), where now
+\[
+ N=\frac{a(a-1)}2\,\frac{b(b-1)}2.
+\]
+
+The exterior-power functors \(\bigwedge^i\) also pass to the quotient.
+
+For \(K\) in the derived category, of finite Tor-dimension and with dual
+\(K^\vee\), one still has
+\[
+ \det(K^\vee)=\operatorname{dual}(\det K).
+\]
+We want a canonical isomorphism between the tensor product of the
+\(\mathscr D_P\) for \(\#P\) even and the tensor product of the
+\(\mathscr D_P\) for \(\#P\) odd.
+
+In the same spirit, suppose \(I=I_0\amalg I_1\amalg I_2\) is a finite index
+set; \(V_i=V_i'-V_i''\) are virtual vector bundles on \(X\) (\(i\in I\));
+\(\rk V_i'=\rk V_i''\) for \(i\in I_1\cup I_2\); and an isomorphism
+\[
+ \alpha_i\colon\det V_i'\xrightarrow{\sim}\det V_i''
+\]
+is given for \(i\in I_2\).  We desire a canonical trivialization of
+\[
+ \det Rf_*\Bigl(\bigotimes_iV_i\Bigr)
+\qquad\text{as soon as}\qquad
+ \#I_1+2\#I_2>N+1.
+\]
+Indeed, \(\ch^0(V_i)=\ch^1(V_i)=0\) for \(i\in I_2\).
+
+Beware that defining \(\det Rf_*V\) raises sign problems; the desired
+compatibilities for the canonical isomorphisms conjectured above raise still
+worse ones.
+
+\iffalse
+%<*sec-two-metrics>
+\subsection{Metrizing}
+
+If \(V\) is a vector space over \(\Q_p\), the simplest way to give a norm on
+\(V\) is to give a free \(\Z_p\)-module \(V_0\subset V\) such that
+\[
+ \Q_p\otimes_{\Z_p}V_0\xrightarrow{\sim}V.
+\]
+\origpage{104}
+Set
+\[
+ \lVert v\rVert:=\inf\bigl\{|\lambda|_p:\lambda^{-1}v\in V_0\bigr\}.
+\]
+Geometrically, \(V\) is a vector bundle on \(\Spec(\Q_p)\), and \(V_0\) is
+an extension of this bundle over the scheme \(\Spec(\Z_p)\).
+
+According to Arakelov, if \(V\) is a complex vector space, one should by
+analogy regard a Hermitian structure on \(V\) as an extension of \(V\), a
+vector bundle on \(\Spec(\C)\), to an object which costs nothing to call
+\(\Spec(\overline\C)\).  If \(S\) is a smooth scheme over \(\C\), a Kähler
+metric on \(S\) is to be viewed as an extension \(\overline S\) of \(S\) over
+\(\Spec(\overline\C)\).  If \(V\) is a vector bundle on \(S\), a Hermitian
+structure on \(V\) is to be viewed as an extension of \(V\) from \(S\) to
+\(\overline S\).  I omit several grains of salt.
+
+Let us apply this philosophy to 2.1 and 2.2.
+
+\subsection{}
+Let \(f\colon X\to S\) be a proper smooth morphism between smooth schemes
+over \(\C\), purely of relative dimension \(N\).  Let \(I\) and \(P\) be as
+in 2.1.  If Problem~2.1.2 is solved, we have a functor \(I_{X/S}P\)
+associating with a family of vector bundles \(V_i\) on \(X\) a line bundle
+\[
+ I_{X/S}P(V_i,\ i\in I)
+\]
+on \(S\).
+
+\paragraph{Problem 2.4.1.}
+If the \(V_i\) carry Hermitian metrics \(g_i\), define a Hermitian metric on
+the line bundle \(I_{X/S}P(V_i,\ i\in I)\).
+
+Let \(V\) be a holomorphic vector bundle.  For a Hermitian structure \(g\) on
+\(V\), the Chern forms \(c^p(V,g)\) are \((p,p)\)-forms representing in
+cohomology the Chern classes \(c^p(V)\).  The examples that can be treated
+lead to the following requirement.
+
+\paragraph{Requirement 2.4.2.}
+The metric of 2.4.1 satisfies
+\[
+ c^1 I_{X/S}P(V_i,\ i\in I)
+ =
+ \int_{X/S}P\bigl(c^p(V_i,g_i)\bigr).
+\]
+
+Notice that \(X\) and \(S\) have not been assumed to carry metrics.  To
+define a metric on \(I_{X/S}P(V_i,\ i\in I)\), only metrics on the \(V_i\)
+should matter.
+
+\paragraph{Remark 2.4.3.}
+We of course require formation of the metric in 2.4.1 to be compatible with
+every base change \(S'\to S\).  Taking \(S'\) to be a point shows that the
+essential case is that of a base reduced to a point.  Write \(I_X\), or
+simply \(I\), for \(I_{X/\Spec(\C)}\).
+
+\origpage{105}
+For \(X\) proper and smooth of dimension \(N\), and \(V_i\) vector bundles on
+\(X\), \(IP(V_i,\ i\in I)\) is a one-dimensional complex vector space
+canonically attached to the \(V_i\).  The problem is to associate with
+Hermitian structures on the \(V_i\) a Hermitian structure on this vector
+space.  We restrict ourselves to this case \(S=\Spec(\C)\) for the rest of
+2.4.
+
+\paragraph{Remark 2.4.4.}
+Take \(S\) to be a point and fix \(X\) and the \(V_i\).  Requirement~2.4.2
+determines how the metric on \(IP(V_i,\ i\in I)\) changes when the Hermitian
+structures on the \(V_i\) are changed.  Indeed, suppose Hermitian structures
+\(g_i(t)\) on the \(V_i\) depend on a parameter \(t\in\R\).  Fix
+\(e\neq0\) in \(IP(V_i,\ i\in I)\), and let \(h(t)=\lVert e\rVert^2\) be the
+squared length of \(e\) for the metric defined by the Hermitian structures
+\(g_i(t)\) on the \(V_i\).  Let \(A\) be the standard affine line with
+coordinate \(z\), and over \(A\) let \(X_A:=X\times A\) be the trivial
+bundle with fiber \(X\).  Let \(V_{i,A}\) be the pullback of \(V_i\) to
+\(X_A\).  Give \(V_{i,A}\) the metric whose value over \(z\in A\) is
+\(g_i(z\bar z)\).  Applying 2.4.2 to this family gives a formula for
+\(\partial\bar\partial\log h(z\bar z)\).  We have
+\[
+ \left.\partial\bar\partial\log h(z\bar z)\right|_{z=0}
+ =
+ \left.\partial_t\log h(t)\right|_{t=0},
+\]
+so 2.4.2 determines the derivative of \(\log h\) at \(t=0\).  Translating in
+\(t\) gives the derivative of \(\log h\) at every point.  Integration
+determines the ratio \(h(1)/h(0)\).  One checks that the number obtained is
+independent of the paths \(g_i(t)\) joining \(g_i(0)\) to \(g_i(1)\).
+
+\paragraph{Remark 2.4.5.}
+Let \(a\in I\) and suppose \(V_a\) is an extension
+\[
+ 0\longrightarrow V_a'\longrightarrow V_a\longrightarrow V_a''
+ \longrightarrow0.
+\]
+A Hermitian structure \(g\) on \(V_a\) induces on \(V_a'\) the structure
+\(g'\), and on \(V_a''\) the quotient structure \(g''\).  There is no reason
+to regard
+\[
+ (V_a',g'),\quad(V_a,g_a),\quad(V_a'',g'')
+\]
+as an exact sequence \enquote{on \(\overline X\) over
+\(\Spec(\overline\C)\)} in Arakelov's sense.  Model: if \(\overline S\) is a
+scheme over \(\Spec(\Z_p)\), with generic fiber \(S\) over \(\Q_p\), a
+sequence of vector bundles on \(\overline S\),
+\[
+ 0\longrightarrow V'\longrightarrow V\longrightarrow V''\longrightarrow0,
+\]
+can be exact over \(S\) without being exact over \(\overline S\), even when
+it is exact at the generic points of the special fiber.
+
+If the \(V_i\) carry metrics and \(sV_i:=V_i\) for \(i\neq a\), while
+\(sV_a:=V_a'\oplus V_a''\), there is no reason to expect the isomorphism
+(2.1.7) between \(IP(V_i,\ i\in I)\) and \(IP(sV_i,\ i\in I)\) to be an
+isometry when \(sV_a\) carries the metric \(g_a'\oplus g_a''\).
+
+\origpage{106}
+Requirements (2.1.3)--(2.1.6) and (2.4.2) uniquely determine the ratio
+between the metrics on \(IP(V_i,\ i\in I)\) and \(IP(sV_i,\ i\in I)\).
+Indeed, fix \(a\in I\) and consider the algebraic family of extensions of
+\(V_a''\) by \(V_a'\) obtained from \(V_a\) by pullback along
+\(\lambda\colon V_a''\to V_a''\) (\(\lambda\in\C\)):
+\[
+ 0\longrightarrow V_a'\longrightarrow V_a\longrightarrow V_a''
+ \longrightarrow0,
+ \qquad
+ 0\longrightarrow V_a'\longrightarrow V_a[\lambda]\longrightarrow V_a''
+ \longrightarrow0,
+\]
+with the identity on \(V_a'\), the map
+\(\varphi[\lambda]\colon V_a[\lambda]\to V_a\) in the middle, and
+multiplication by \(\lambda\) on \(V_a''\).
+By 2.1.7, \(IP(V_i,\ i\in I)=IP(sV_i,\ i\in I)\) does not change when
+\(V_a\) is replaced by \(V_a[\lambda]\).  For \(\lambda\neq0\),
+\(\varphi[\lambda]\) is an isomorphism of \(V_a[\lambda]\) with \(V_a\).
+The corresponding automorphism of \(IP(V_i,\ i\in I)\) is calculated by
+2.1.6 and 2.1.4.  If \(g_a[\lambda]\) is a metric on \(V_a[\lambda]\),
+2.4.4 then calculates how the corresponding metric on \(IP(V_i,\ i\in I)\)
+varies with \(\lambda\), as long as \(\lambda\neq0\).  The case
+\(\lambda=0\) is recovered by passage to the limit, and
+\[
+ V_a[0]=V_a'\oplus V_a''.
+\]
+
+\subsection{}
+Let \(f\colon X\to S\) be a proper smooth morphism between smooth schemes
+over \(\C\), purely of relative dimension \(N\), let \(V\) be a vector
+bundle on \(X\), and let \(T_{X/S}\) be the relative tangent bundle.  Suppose
+\(V\) and \(T_{X/S}\) carry Hermitian structures.
+
+It may be necessary to suppose that the Hermitian structure on \(T_{X/S}\)
+provides a Kähler structure on every fiber \(X_s:=f^{-1}(s)\) of \(f\).
+The answer to 2.5.2 below will dictate the correct hypothesis.
+
+Under these hypotheses, one has~[14] a metric (the
+\enquote{analytic torsion}) on the line bundle \(\det Rf_*V\).  Its
+formation is compatible with every base change.  We suppose it correctly
+normalized; see 1.2 and 1.3.
+
+Assuming Problems~2.1, 2.2, and 2.4 solved, one can pose:
+
+\paragraph{Problem 2.5.1.}
+Is the isomorphism 2.2.2 an isometry?
+
+For this problem, the exponent \(M\) of 2.2.2 is immaterial.  Replacing
+\(M\) by \(2M\) frees 2.5.1 from the sign questions haunting 2.1 and 2.2.
+
+Let \(c^i(V)\) and \(c^i(T_{X/S})\) denote the Chern forms of \(V\) and
+\(T_{X/S}\) defined by the given metrics.  With the notation of 2.2.2, a
+positive answer to 2.5.1 implies, by 2.4.2, a positive answer to:
+
+\paragraph{Question 2.5.2.}
+Do we have
+\[
+ c^1\det Rf_*V
+ =
+ \int_{X/S}
+ RR_{N+1}\bigl(c^\bullet(V),c^\bullet(T_{X/S})\bigr)?
+\]
+
+\origpage{107}
+If I have understood correctly, 2.5.2 was proved by J.-M.~Bismut and
+D.-S.~Freed when \(N=1\) ([3], [6]), that is, when \(X\) is a family of
+curves parametrized by \(S\).  They obtained analogous results in every
+dimension (and in non-holomorphic situations), but I do not know whether
+their results cover 2.5.2.
+
+Conversely, if equality 2.5.2 holds universally (for fixed \(N\)), the
+argument of 2.4.4 shows that the validity of 2.5.1 is independent of the
+metrics on \(V\) and \(T_{X/S}\): the logarithm of the similarity ratio of
+isomorphism 2.2.2 is a function \(F\) on \(S\), independent of the metrics
+on \(V\) and \(T_{X/S}\), whose formation is compatible with every base
+change.  Still under hypothesis 2.5.2,
+\begin{itemize}
+\item \(d'd''F=0\) (so \(F\) is constant if \(S\) is compact and connected,
+  or if \(S\), assumed algebraic, is connected and one can prove \(F\)
+  bounded);
+\item if \(V\) is an extension
+  \(0\to V'\to V\to V''\to0\), then \(F\) for \(V\) is the sum of \(F\)
+  for \(V'\) and \(V''\) (see 2.4.5).
+\end{itemize}
+Compatibility with Serre duality will ensure that, when \(X\) is connected
+of dimension \(N\) and
+\[
+ V':=\Hom(V,\Omega_X^N)
+\]
+is the Serre dual of \(V\),
+\[
+ F(X,V)=(-1)^{N+1}F(X,V').
+\]
+For curves (\(N=1\)), these properties suffice to ensure that \(F\) has the
+form
+\[
+ F(X,V)=\rk(V)\,G(X),
+\]
+and hence vanishes on virtual bundles of rank zero, as announced in 1.5.
+
+\subsection{}
+Soulé tells me that 2.5.1 is too optimistic.  He hopes only for the existence
+of a correction characteristic class
+\[
+ \operatorname{correction}(T_{X/S})
+\]
+of \(T_{X/S}\), such that the ratio of the metrics is locally constant on
+\(S\), given by
+\[
+ \exp\left(
+ \int_{X/S}\operatorname{correction}(T_{X/S})\cdot\ch(V)
+ \right).
+\]
+%</sec-two-metrics>
+\fi
+
+\section{Metrized Virtual Vector Bundles}
+
+\subsection{}
+Let \(X\) be a smooth scheme of finite type over \(\C\).  In this section,
+a \emph{metric} means a Hermitian structure.  We describe a category
+\(KM(X)\) of metrized virtual vector bundles.  Let \(K(X)\) be the category
+of virtual vector bundles, and put
+\[
+ M(X)=\bigoplus_p M^p(X),\qquad
+ M^p(X):=
+ \frac{\{\text{real \((p-1,p-1)\)-forms on \(X\)}\}}
+ {\{\text{forms in }\operatorname{Im}(d')+\operatorname{Im}(d'')\}}.
+\]
+For a Picard category \(\mathscr P\), recall that a fiber of a functor
+\(\mathscr P\to\mathscr Q\) is naturally a torsor under the kernel.  The
+category \(KM(X)\) has the following properties.
+
+\begin{enumerate}[label=(\roman*)]
+\item There is a faithful forgetful functor
+\[
+ \omega\colon KM(X)\longrightarrow K(X),
+\]
+surjective on isomorphism classes, whose fiber is \(M(X)\), viewed as a
+Picard category with only identity arrows.  Equivalently, there is a
+morphism
+\[
+ \mu\colon K(X)\longrightarrow
+ \{\text{Picard category of \(M(X)\)-torsors}\}.
+\]
+For \(x\in K(X)\), the elements of the torsor \(\mu(x)\) are the metrics
+on \(x\).
+
+\item A metrized vector bundle \((V,g)\) defines an object \([V,g]\) of
+\(KM(X)\), and orthogonal direct sum is carried to addition:
+\[
+ [V'\mathbin{\widehat\oplus}V'',g'\oplus g'']
+ =[V',g']+[V'',g''].
+\]
+
+\item There is a Chern form
+\[
+ \ch(v)\in\bigoplus_p A^{p,p}(X)_\R
+\]
+such that
+\[
+ \ch([V,g])=\ch(V,g),\qquad \ch(v+w)=\ch(v)+\ch(w),
+\]
+and, if \(v\) lies above \(0\) and is represented by
+\(\alpha\in M(X)\), then
+\[
+ \ch(v)=\frac1{2\pi i}d'd''\alpha.
+\]
+\end{enumerate}
+
+\origpage{127}
+\subsection{Secondary Bott--Chern classes}
+For two metrics \(g,h\) on \(V\), define
+\[
+ \delta(g;h)\in M(X)
+\]
+by
+\[
+ [V,g]=[V,h]+\delta(g;h).
+\]
+For an exact sequence
+\[
+ 0\longrightarrow V'\longrightarrow V\longrightarrow V''
+ \longrightarrow0
+\]
+with metrics \(g,g',g''\), define
+\[
+ \delta(g;g',g'')\in M(X)
+\]
+by
+\[
+ [V,g]=[V',g']+[V'',g'']+\delta(g;g',g'').
+\]
+These classes satisfy
+\begin{align}
+ \delta(g_1;g_2)+\delta(g_2;g_3)
+   &=\delta(g_1;g_3), \tag{5.2.3}\\
+ \delta(g_1;g_1',g_1'')-\delta(g_2;g_2',g_2'')
+   &=\delta(g_1;g_2)-\delta(g_1';g_2')
+     -\delta(g_1'';g_2''). \tag{5.2.4}
+\end{align}
+For a filtration
+\[
+ V=V_0\supset V_1\supset V_2\supset V_3=0
+\]
+and metrics \(g(i,j)\) on \(V_i/V_j\), one has
+\begin{align}
+ &\delta(g(0,3);g(0,2),g(2,3))
+ +\delta(g(0,2);g(0,1),g(1,2)) \notag\\
+ &\qquad =
+ \delta(g(0,3);g(0,1),g(1,3))
+ +\delta(g(1,3);g(1,2),g(2,3)). \tag{5.2.5}
+\end{align}
+Both sides express the same virtual difference.  Moreover,
+\begin{align}
+ \delta(g'\oplus g'';g',g'')&=0, \tag{5.2.6}\\
+ \ch(V,g)&=\ch(V,h)+\frac1{2\pi i}d'd''\delta(g;h), \tag{5.2.7}\\
+ \ch(V,g)&=\ch(V',g')+\ch(V'',g'')
+   +\frac1{2\pi i}d'd''\delta(g;g',g''). \tag{5.2.8}
+\end{align}
+
+\origpage{128}
+Conversely, these formulas construct the torsor \(\mu(V)\): begin with the
+free \(M(X)\)-torsor on all metrics on \(V\), and impose the relation
+\(g=h+\delta(g;h)\).  For every exact sequence the preceding formula gives
+an isomorphism
+\[
+ \mu(V)\xrightarrow{\sim}\mu(V')+\mu(V''),
+\]
+and (5.2.5) gives compatibility with filtrations.  Equivalently, \(KM_0(X)\)
+is generated by symbols \([V,g]\) and \(M(X)\), subject to these relations.
+
+\subsection{}
+The component \(M^1(X)\) is the space of real-valued functions on \(X\).
+Modulo the sum of the components \(M^p(X)\), for \(p>1\), the object
+\(\mu(x)\) becomes the torsor of metrics on the line bundle \(\det x\).
+Our convention is that, for a metric \(h\) and \(a\in M^1(X)\),
+\[
+ \lVert s\rVert_{h+a}=\lVert s\rVert_h\,e^a
+\]
+for squared lengths.  Thus
+\begin{align}
+ \frac{\lVert\cdot\rVert_{\det g}}
+      {\lVert\cdot\rVert_{\det h}}
+   &=\exp\bigl(\delta^1(g;h)\bigr), \tag{5.3.1}\\
+ \delta^1(g;g',g'')&=0 \tag{5.3.2}
+\end{align}
+when \(g'\) is induced by \(g\) and \(g''\) is the quotient metric.
+Consequently a virtual metric induces a metric on the determinant, and
+its first Chern form is the degree-two component of the Chern character.
+
+\subsection{Remark}
+There is an exact sequence
+\[
+ 0\longrightarrow KM_1(X)\longrightarrow K_1(X)
+ \xrightarrow{\partial}M(X)\longrightarrow KM_0(X)
+ \longrightarrow K_0(X)\longrightarrow0. \tag{5.4.1}
+\]
+An automorphism \(u\) changes a virtual metric \(\gamma\) into
+\(\gamma+\partial u\).  Compatibility with the Chern character implies
+that \(\partial u\) lies in the kernel of \(d'd''\).
+
+This suggests that \(KM\) is the truncation of a spectrum
+\(\widetilde{KM}\).  Let \(A^p\) be the complex whose component \(A_k^p\)
+consists of real forms of degree \(2p-k-2\), modulo
+\(F^p+\overline{F^p}\), with differential \(d\), and put
+\[
+ M_k(X)=\bigoplus_p H_k(A^p).
+\]
+One expects a long exact sequence
+\[
+ \cdots\longrightarrow M_i(X)\longrightarrow\widetilde{KM}_i(X)
+ \longrightarrow K_i(X)\longrightarrow M_{i-1}(X)\longrightarrow\cdots .
+ \tag{5.4.2}
+\]
+
+\origpage{130}
+\subsection{}
+The required theory is contained in Bott--Chern~[4]; the following
+normalization is a variant communicated by Soulé.  For a Hermitian
+holomorphic vector bundle \((V,g)\), let
+\(\nabla=\nabla'+\nabla''\) be its metric connection, with
+\(\nabla''=d''\), and let \(K=\nabla^2\) be its curvature.  Then
+\[
+ \ch(V,g)=\Tr\exp\left(-\frac{K}{2\pi i}\right).
+\]
+For a family of metrics parametrized by a manifold \(T\), decompose the
+de Rham differential as \(d=d'+d''+d_T\).  We shall construct real forms
+\(A^p\) of tridegree \((p-1,p-1,1)\) such that
+\[
+ d_T\ch^p(V,g)=\frac1{2\pi i}d'd''A^p,
+\]
+and forms \(B^p\) of tridegree \((p-2,p-1,2)\) such that
+\[
+ d_TA^p=d'B^p+\overline{d'B^p}.
+\]
+Along a path from \(g(0)\) to \(g(1)\), set
+\[
+ \delta^p(g(1);g(0)):=\int_{\text{path}}A^p. \tag{5.5.1}
+\]
+Two paths differ by the boundary of a homotopy \(H\), and their integrals
+differ by
+\[
+ \int_Hd'B^p+\overline{d'B^p}.
+\]
+Since the space of metrics is contractible, (5.5.1) is well defined in
+\(M^p(X)\).
+
+\subsection{Construction}
+Use the connection in the \(X\)-directions together with the trivial
+connection \(d_1\) in the parameter direction and its metric-dual
+connection \(d_2\).  Put \(L=d_2-d_1\), an
+\(\End(V)\)-valued form of tridegree \((0,0,1)\).  In graded-commutator
+notation,
+\[
+ (\nabla')^2=(\nabla'')^2=d_1^2=d_2^2
+ =[\nabla'',d_1]=[\nabla',d_2]=0.
+\]
+Let \(\mathfrak l_0\) be the free \(\Z/2\)-graded Lie algebra on the four
+odd generators \(\nabla',\nabla'',d_1,d_2\), subject to these relations,
+and let
+\[
+ \mathfrak l_0\longrightarrow\langle d',d'',d_T\rangle
+\]
+be the homomorphism to the abelian trigraded Lie algebra.  Its kernel
+\(\mathfrak l\) maps naturally to
+\(\Omega^{\bullet,\bullet,\bullet}(\End V)\).
+
+For an invariant polynomial \(P\) of degree \(k\) on
+\(\mathfrak{gl}_n\), write \(\ell_P\) for the associated form on
+\(\Sym^k\mathfrak{gl}_n\), \(P(x)=\ell_P(x^k)\).  Composition gives a map
+\[
+ c(P,\cdot)\colon\Sym^k(\mathfrak l)\longrightarrow
+ \Omega^{\bullet,\bullet,\bullet},
+\]
+which vanishes on \([\mathfrak l,\Sym(\mathfrak l)]\) and is a morphism
+of tricomplexes.
+
+\origpage{132}
+Put \(\nabla=\nabla'+\nabla''\),
+\[
+ K=\nabla^2=[\nabla',\nabla''],\qquad
+ d_0=\tfrac12(d_1+d_2).
+\]
+Then
+\[
+ [d_0,L]=0,\qquad
+ [d_0,K]
+ =\tfrac12\bigl(-[\nabla',[\nabla'',L]]
+                  +[\nabla'',[\nabla',L]]\bigr).
+\]
+Modulo commutators,
+\begin{align*}
+ d_Te^K=[d_0,e^K]
+ &=e^K[d_0,K]\\
+ &=\tfrac12\bigl(-\ad\nabla'\,\ad\nabla''
+                 +\ad\nabla''\,\ad\nabla'\bigr)(e^K L)
+ =-d'd''(e^K L),
+\end{align*}
+and similarly
+\[
+ d_T(e^K L)=\frac12\left\{
+ -d'\bigl(e^K[\nabla'',L]L\bigr)
+ +d''\bigl(e^K[\nabla',L]L\bigr)\right\}.
+\]
+For \(P_k(x)=\Tr(x^k)\),
+\[
+ c\!\left(P_k,\sum_{j\ge0}\frac{K^j}{j!}\right)
+ =(-2\pi i)^k\ch^k(V,g).
+\]
+It follows that
+\[
+ d_T\ch^k(V,g)=\frac1{2\pi i}d'd''
+ c\!\left(P_k,e^{-K/(2\pi i)}L\right),
+\]
+while the \(d_T\)-differential of the last transgression form is
+\[
+ \frac12\frac1{2\pi i}d'
+ c\!\left(P_k,e^{-K/(2\pi i)}[\nabla'',L]L\right)
+ +\text{its complex conjugate}.
+\]
+This gives the forms \(A^p\) and \(B^p\) required above.
+
+\subsection{Remark}
+The same construction works for every invariant polynomial \(P\).  Write
+\[
+ c_P(V,g)=P\left(-\frac{K}{2\pi i}\right)
+\]
+and denote the secondary class by \(\delta_P(g;h)\).  Then
+\[
+ c_P(V,g)-c_P(V,h)=\frac1{2\pi i}d'd''\delta_P(g;h),
+\qquad
+ \delta_{P+Q}=\delta_P+\delta_Q,
+\]
+and
+\begin{align}
+ \delta_{PQ}(g;h)
+ &=c_P(V,h)\delta_Q(g;h)+\delta_P(g;h)c_Q(V,g), \tag{5.7.1}\\
+ \delta_P(g;h)\frac1{2\pi i}d'd''\delta_Q(g;h)
+ &=\frac1{2\pi i}d'd''\delta_P(g;h)\,\delta_Q(g;h)
+ \quad\text{in }M(X). \tag{5.7.2}
+\end{align}
+For the Chern character, the transgression is
+\[
+ \Tr\left(e^{-K/(2\pi i)}L\right).
+\]
+
+\subsection{}
+These constructions are functorial under pullback.
+
+\subsection{Remark}
+They are additive for direct sums:
+\[
+ \delta(g_1\oplus g_2;h_1\oplus h_2)
+ =\delta(g_1;h_1)+\delta(g_2;h_2). \tag{5.9.1}
+\]
+For tensor products,
+\[
+ \ch(V_1\otimes V_2,g_1\otimes g_2)
+ =\ch(V_1,g_1)\ch(V_2,g_2),
+\]
+and
+\[
+ \delta(g_1\otimes g_2;h_1\otimes h_2)
+ =\ch(V_1,h_1)\delta(g_2;h_2)
+ +\delta(g_1;h_1)\ch(V_2,g_2). \tag{5.9.2}
+\]
+For the trivial line with squared norm \(u\),
+\[
+ \delta(u\cdot1;1)=\log u, \tag{5.9.3}
+\]
+and therefore
+\[
+ \delta(ug;g)=\ch(V,g)\log u. \tag{5.9.4}
+\]
+
+\subsection{Remark}
+Properties (5.2.3), (5.2.7), (5.2.9), and the normalizations above
+characterize the construction uniquely.
+
+\subsection{}
+It remains to define \(\delta(g;g',g'')\) for an extension.  By (5.2.4),
+we may first reduce to the case where \(g'\) and \(g''\) are the induced
+and quotient metrics.  Pull the extension back by multiplication by
+\(\lambda\) on \(V''\):
+\[
+\begin{tikzcd}
+0\arrow[r]&V'\arrow[r]\arrow[d,equal]&V_\lambda\arrow[r]\arrow[d,"\sigma(\lambda)"']
+ &V''\arrow[r]\arrow[d,"\lambda"]&0\\
+0\arrow[r]&V'\arrow[r]&V\arrow[r]&V''\arrow[r]&0.
+\end{tikzcd}
+\]
+The fiber at \(\lambda=0\) is split.  Give \(V_\lambda\) the metric
+\(g_\lambda\) for which \(V'\) and the orthogonal quotient have metrics
+\(g'\) and \(g''\).  For \(\lambda\ne0\), transport \(g_\lambda\) to a
+metric \(g(\lambda)\) on \(V\).  The desired class is suggested by
+\[
+ \delta(g)=\lim_{\lambda\to0}
+ \left\{\delta(g;g(\lambda))
+ -\log\lVert\lambda\rVert\,\ch(V'',g'')\right\}. \tag{5.11.1}
+\]
+Here \(\lVert\lambda\rVert=\lambda\bar\lambda\).
+
+Choose a smooth splitting.  Then
+\[
+ g(\lambda)=g'\oplus\lVert\lambda\rVert^{-1}g'',\qquad
+ L=-d\log\lVert\lambda\rVert\,\pr'',
+\]
+and the connection and curvature have block forms
+\[
+ \nabla_\lambda''=
+ \begin{pmatrix}\nabla_{V'}''&\lambda\alpha\\0&\nabla_{V''}''\end{pmatrix},
+\qquad
+ \nabla_\lambda'=
+ \begin{pmatrix}\nabla_{V'}'&0\\-\bar\lambda\alpha^*&\nabla_{V''}'\end{pmatrix},
+\]
+\[
+ K_\lambda=
+ \begin{pmatrix}
+ K'-\lVert\lambda\rVert\alpha\alpha^*&
+ \lambda\nabla'(\alpha)\\
+ -\bar\lambda\nabla''(\alpha^*)&
+ K''-\lVert\lambda\rVert\alpha^*\alpha
+ \end{pmatrix}.
+\]
+Thus the transgression from \(1\) to \(\lambda\) is
+\[
+ -\Tr\left(e^{-K_\lambda/(2\pi i)}\pr''\right)
+ d\log\lVert\lambda\rVert.
+\]
+Its coefficient is a polynomial in \(\lVert\lambda\rVert\), whose constant
+term is \(-\Tr(e^{-K''/(2\pi i)})\).  The integral therefore has exactly
+the logarithmic divergence displayed in (5.11.1), and the finite part is
+\[
+ \delta(g)=
+ \int_0^1
+ \Tr\left\{
+ e^{-K_t/(2\pi i)}\pr''-e^{-K''/(2\pi i)}
+ \right\}\,d\log t. \tag{5.11.3}
+\]
+More precisely, we take (5.11.3) as the definition: \(M(X)\), being a
+quotient, need not be separated, so the limiting description is only
+heuristic.
+
+\origpage{136}
+\subsection{}
+For checking the properties in 5.2, another construction suggested by
+Soulé is more convenient.  Homotopy invariance of algebraic \(K\)-theory
+makes
+\[
+ \pr_1^*\colon K(X)\longrightarrow K(X\times\A^1)
+\]
+an equivalence.  Consequently, pullback along any two sections of
+\(X\times\A^1\to X\) gives naturally isomorphic functors.
+
+Let \(V\) be a vector bundle on \(X\times\P^1\), and let \(V_0,V_1\) be
+its restrictions over \(0,1\).  If \(g\) is a metric restricting to
+\(g_0,g_1\), Soulé's formula for the virtual difference is
+\[
+ D(g_0;g_1):=
+ -\int_{X\times\P^1/X}
+ \ch(V,g)\log\frac{\lVert z\rVert}{\lVert z-1\rVert}. \tag{5.12.1}
+\]
+The Poincaré--Lelong identity
+\[
+ \frac1{2\pi i}d'd''\log
+ \frac{\lVert z\rVert}{\lVert z-1\rVert}
+ =\delta_0-\delta_1
+\]
+implies
+\[
+ \ch(V_1,g_1)-\ch(V_0,g_0)
+ =\frac1{2\pi i}d'd''D(g_0;g_1). \tag{5.12.2}
+\]
+For \(V=\pr_1^*W\) and a metric interpolating between \(g_0,g_1\) on
+\(W\), this gives
+\[
+ \delta(g_0;g_1)=
+ -\int_{X\times\P^1/X}
+ \ch(W,g)\log\frac{\lVert z\rVert}{\lVert z-1\rVert}. \tag{5.12.3}
+\]
+
+For an extension \(0\to W'\to W\to W''\to0\), use on
+\(X\times\A^1\) the family interpolating between
+\(W'\oplus W''\) and \(W\), and extend it over \(\P^1\).  If \(g\)
+restricts to the prescribed metrics, put
+\[
+ D(g;g',g''):=
+ -\int_{X\times\P^1/X}
+ \ch(V,g)\log\frac{\lVert z\rVert}{\lVert z-1\rVert}. \tag{5.12.4}
+\]
+Equations (5.2.7) and (5.2.8) follow from (5.12.2).  Changing the
+interpolating metric changes the Chern form by \(d'd''a\), where \(a\)
+vanishes over \(0\) and \(1\).  Integration by parts shows that
+(5.12.1), (5.12.3), and (5.12.4) are therefore unambiguous in \(M(X)\).
+
+\subsection{}
+We compare 5.6 with (5.12.3).  Decompose, according to type in the
+\(\P^1\)-direction,
+\[
+ c_P(\pr_1^*V,g)=c+A+B+D
+\]
+for an invariant polynomial \(P\) of degree \(p\).  Closedness gives
+\begin{align}
+ d_{\P^1}'c+d'A&=0,&d_{\P^1}''c+d''B&=0, \tag{5.13.1}\\
+ d_{\P^1}'B+d_{\P^1}''A+d'D+d''D&=0. \tag{5.13.2}
+\end{align}
+The construction of 5.6 gives a form \(E\) of degree
+\((p-1,p-1,1)\) and forms \(F_1,F_2\) with
+\[
+ d_{\P^1}c=\frac1{2\pi i}d'd''E,\qquad
+ d_{\P^1}E=d''F_1+d'F_2. \tag{5.13.3--4}
+\]
+Writing \(E=E'+E''\) by type along \(\P^1\), one verifies
+\[
+ 2\pi i\,A=-d_{\P^1}'E,\qquad
+ 2\pi i\,B=d_{\P^1}''E,\qquad
+ 2\pi i\,D=d_{\P^1}'E''-d'F_2
+ =-d_{\P^1}''E'+d''F_1. \tag{5.13.5}
+\]
+After a change of variables this identifies the Soulé integral with the
+average, over radial paths, of the transgression classes of 5.6.
+
+\subsection{}
+We sketch the verification of (5.2).  For (5.2.3), choose on
+\(X\times\P^1\) a metric taking the three prescribed values and use
+\[
+ \log\frac{\lVert z-i\rVert}{\lVert z-j\rVert}
+ +\log\frac{\lVert z-j\rVert}{\lVert z-k\rVert}
+ =\log\frac{\lVert z-i\rVert}{\lVert z-k\rVert}.
+\]
+For (5.2.4), use over \(X\times\P^1\times\P^1\) the extension family
+of 5.11 and a metric with the four prescribed corner values.  The two
+expressions differ by integration by parts against the Green functions
+on the two factors.
+
+For (5.2.5), apply the same argument to the subsheaf of the pullback of
+\(V_0\) on \(X\times\P^1\times\P^1\) whose image in
+\(V_0/V_1\) is divisible by \(z\) and whose image in \(V_0/V_2\) is
+divisible by \(zt\).  Its restrictions to the boundary give the four
+extension families appearing in (5.2.5).
+
+For (5.2.6), the relevant bundle is
+\[
+ \pr_1^*V'\oplus\pr_1^*V''(-X\times\{0\});
+\]
+choose the metric invariant under \(z\mapsto1-z\).  The Green function
+is anti-invariant, so the integral vanishes.  Finally, (5.2.7) and
+(5.2.8) are (5.12.2).  The heuristic argument of 5.11 should compare
+(5.11.3) and (5.12.4).
+
+\subsection{}
+We conclude by sketching why (5.12.1) is the correct foundation for the
+preceding formulas.  The natural isomorphism between the two restriction
+functors
+\[
+ i_0^*,i_1^*\colon K(X\times\P^1)\longrightarrow K(X)
+\]
+is characterized by being evident on \(\pr_1^*V\) and on
+\(\pr_1^*V\otimes\mathcal O(-X\times\{\infty\})\).  It trivializes the
+\(M(X)\)-torsor \(\mu(i_1^*x)-\mu(i_0^*x)\).  This trivialization is
+characterized by additivity, the preceding normalization, and
+compatibility with short exact sequences.  Formula (5.12.1) has exactly
+these properties: compatibility with exact sequences follows by the
+two-parameter integration-by-parts argument used for (5.2.4), while the
+normalization follows from the anti-symmetry of the Green function under
+\(z\mapsto1-z\).
+
+\section{The Integral of a Product of First Chern Classes}
+
+\subsection{}
+Let \(f\colon X\to S\) be proper, flat, and purely of relative dimension
+\(N\).  For \(P=t_0\cdots t_N\), the program of 2.1 asks for a functor
+\[
+ I_{X/S}P(V_0,\ldots,V_N)
+\]
+from \(N+1\) vector bundles on \(X\) to a line bundle on \(S\).  Since in
+all usual settings \(c^1(V)\) depends only on \(\det V\), it is enough to
+treat line bundles and then set
+\[
+ I_{X/S}P(V_0,\ldots,V_N)
+ :=
+ I_{X/S}P(\det V_0,\ldots,\det V_N). \tag{6.1.1}
+\]
+For the main theorem \(N=1\), and \(X\) is a smooth family of curves.  The
+required functor was constructed in SGA~4, XVIII, 1.3; following that
+source we write it as \(\langle L,M\rangle\).
+
+When \(S=\Spec k\), the one-dimensional \(k\)-vector space
+\(\langle L,M\rangle\) is generated by symbols
+\(\langle\ell,m\rangle\), where \(\ell,m\) are rational sections with
+disjoint divisors, subject to
+\begin{align}
+ \langle\ell,fm\rangle&=f(\Div\ell)\langle\ell,m\rangle, \tag{6.1.2a}\\
+ \langle f\ell,m\rangle&=f(\Div m)\langle\ell,m\rangle. \tag{6.1.2b}
+\end{align}
+The consistency of these relations is Weil reciprocity:
+\[
+ f(\Div g)=g(\Div f).
+\]
+Over a general base the same description works étale-locally, interpreting
+\(f(D)\) as the norm \(N_{D/S}(f)\) for a relative Cartier divisor \(D\).
+In particular,
+\[
+ \langle\mathcal O(D),M\rangle\xrightarrow{\sim}N_{D/S}(M),
+\qquad
+ \langle1,m\rangle\longmapsto N_{D/S}(m). \tag{6.1.3}
+\]
+Section~8 sketches the analogous construction in higher relative
+dimension.
+
+\subsection{}
+The definition gives canonical biadditivity isomorphisms
+\[
+ \langle L_1\otimes L_2,M\rangle
+ \simeq\langle L_1,M\rangle\otimes\langle L_2,M\rangle,
+\]
+\[
+ \langle L,M_1\otimes M_2\rangle
+ \simeq\langle L,M_1\rangle\otimes\langle L,M_2\rangle,
+\]
+and symmetry
+\[
+ \langle L,M\rangle\simeq\langle M,L\rangle.
+\]
+For \(L=M\), the symmetry automorphism is multiplication by
+\((-1)^{\deg L}\).
+
+\subsection{}
+Over \(\C\), give \(L\) and \(M\) Hermitian metrics.  Define a metric on
+\(\langle L,M\rangle\) by
+\begin{align}
+ \log\lVert\langle\ell,m\rangle\rVert
+ &=
+ \frac1{2\pi i}\int_X
+ d'd''\log\lVert\ell\rVert\,
+ \log\lVert m\rVert \notag\\
+ &\qquad
+ +\log\lVert m\rVert[\Div(\ell)]
+ +\log\lVert\ell\rVert[\Div(m)]. \tag{6.3.1}
+\end{align}
+Here \(d'd''\) is taken in the sense of currents and brackets mean
+evaluation on a divisor, as in 1.5.  Equivalently,
+\[
+ \log\lVert\langle\ell,m\rangle\rVert
+ =
+ \int_X c^1(L)\log\lVert m\rVert
+ +\log\lVert\ell\rVert[\Div(m)]. \tag{6.3.2}
+\]
+The latter form hides symmetry but makes the relations (6.1.2) immediate.
+
+\subsection{}
+This definition is justified by the analogy of Section~3.  In its
+non-Archimedean column, the valuation of \(\langle\ell,m\rangle\) is the
+intersection number of \(\Div\ell\) and \(\Div m\).  In the Archimedean
+column, \(-\log\lVert\langle\ell,m\rangle\rVert\) is likewise the
+intersection number of the compactified divisors defined in 3.7.
+
+\subsection{}
+Choose smooth functions \(\varphi,\psi\) with
+\(\varphi+\psi=1\), such that \(\varphi\) vanishes near
+\(\Div\ell\) and \(\psi\) near \(\Div m\).  Integration by parts rewrites
+(6.3.1) as
+\begin{align}
+ -\log\lVert\langle\ell,m\rangle\rVert
+ &=
+ -\log\lVert m\rVert[\Div\ell]
+ -\log\lVert\ell\rVert[\Div m] \notag\\
+ &\quad+
+ \frac1{2\pi i}\int_X
+ \bigl(d'\varphi\,d''\log\lVert m\rVert\log\lVert\ell\rVert
+     -d''\psi\,d'\log\lVert\ell\rVert\log\lVert m\rVert\bigr).
+ \tag{6.5.1}
+\end{align}
+This formula, due to Gabber, shows that singular metrics are allowed when
+their singular loci are disjoint.  A singular metric means that every
+invertible local section \(s\) is assigned a distribution
+\(\log\lVert s\rVert\), with
+\(\log\lVert fs\rVert=\log\lVert s\rVert+\log|f|\); the value
+\(\lVert s\rVert\) itself need not exist.
+
+Formula (6.3.1) is equivalently characterized by biadditivity, symmetry,
+and the two rules:
+\begin{enumerate}[label=(\roman*)]
+\item if \(\mathcal O(D)\) has the singular metric
+\(\lVert1\rVert=1\), then (6.1.3) is an isometry;
+\item for trivial bundles with \(\lVert1\rVert=g\) and
+\(\lVert1\rVert=h\), the number \(-\log\lVert1\rVert\) on their pairing
+is the intersection number of the two fiber-supported divisors of
+3.5--3.6.
+\end{enumerate}
+
+\subsection{}
+The construction extends immediately to a smooth finite-type complex base
+\(S\).  Its crucial property is:
+
+\begin{proposition}
+For metrized line bundles \(L,M\) on \(X\),
+\[
+ c^1\bigl(\langle L,M\rangle\bigr)
+ =\int_{X/S}c^1(L)c^1(M). \tag{6.6.1}
+\]
+\end{proposition}
+
+Recall that for an invertible local section \(\ell\),
+\[
+ c^1(L)=\frac1{2\pi i}d'd''\log\lVert\ell\rVert.
+\]
+The formula remains meaningful for singular metrics with disjoint
+singular loci.  By additivity it is enough to treat two cases.  If
+\(L=\mathcal O(D)\), with \(D\) étale over \(S\) and
+\(\lVert1\rVert=1\), then \(c^1(L)\) is the current of integration over
+\(D\), and the assertion reduces to the norm description (6.1.3).  If
+both bundles are trivial, with norms \(g,h\), then
+\[
+ \log\lVert1\rVert=
+ \frac1{2\pi i}\int_{X/S}d'd''\log g\,\log h,
+\]
+and one more application of \(d'd''\) gives (6.6.1).
+
+\origpage{144}
+\subsection{}
+Arakelov and Faltings fix on \(X\) a positive density \(\mu\) of total
+mass \(1\), and call a metric on a line bundle \emph{admissible} when its
+curvature is proportional to \(\mu\).  Up to a constant factor, every line
+bundle has a unique admissible metric.  On \(\mathcal O(D)\) there is
+therefore a unique admissible metric normalized by
+\[
+ \int_X\log\lVert1\rVert\,\mu=0.
+\]
+If \(\mathcal O(D)\) and \(L\) have these admissible metrics, then
+\[
+ \langle\mathcal O(D),L\rangle\xrightarrow{\sim}N_{D/S}(L)
+\]
+is an isometry.  Indeed, for a rational section \(\ell\) of \(L\) invertible
+along \(D\),
+\[
+ \log\lVert\langle1,\ell\rangle\rVert
+ =\int_Xc^1(L)\log\lVert1\rVert+\log\lVert\ell\rVert[D],
+\]
+and the first term vanishes by normalization.
+
+\section{\texorpdfstring{\(\langle L,M\rangle\)}{The pairing} and Cohomology}
+
+\subsection{Norms}
+For a finite flat map \(g\colon S'\to S\), the norm homomorphism on
+functions induces a norm functor
+\[
+ N_{S'/S}\colon\Pic(S')\longrightarrow\Pic(S).
+\]
+For a line bundle \(L\) on \(S'\), its norm is a line bundle \(N\) with a
+map on invertible sections satisfying
+\[
+ N_{S'/S}(u\ell)=N_{S'/S}(u)N_{S'/S}(\ell).
+\]
+If \(F_0,F_1\) are vector bundles of equal rank on \(S'\), there is a
+canonical isomorphism
+\[
+ \det(g_*F_0-g_*F_1)
+ =N_{S'/S}\bigl(\det F_0\otimes(\det F_1)^{-1}\bigr). \tag{7.1.1}
+\]
+It is characterized locally by compatibility with the trivializations
+induced by an isomorphism \(F_1\simeq F_0\).
+
+More generally, for \(g\colon X\to S\) and an \(S\)-flat sheaf \(F\) with
+support finite over \(S\), define
+\[
+ N_{\operatorname{supp}F/S}(u):=\det(u,g_*F).
+\]
+Then
+\[
+ \det\bigl(g_*F\otimes(F_0-F_1)\bigr)
+ =N_{\operatorname{supp}F/S}\bigl(\det(F_0-F_1)\bigr). \tag{7.1.2}
+\]
+
+Define a norm of graded lines by
+\[
+ \operatorname{Ner}(a,L)
+ :=
+ \left(g_*a,\;
+ \det(g_*\mathcal O_{S'})^{-a}\otimes N_{S'/S}(L)\right).
+\]
+The evident additivity constraint is compatible with associativity and
+commutativity.  Hence
+\[
+ \det g_*v\simeq\operatorname{Ner}(\det v) \tag{7.1.4}
+\]
+for every virtual bundle \(v\); when \(v\) has rank zero this is (7.1.3).
+Likewise,
+\[
+ \det g_*(F\otimes v)=N_{\operatorname{supp}F/S}(\det v) \tag{7.1.5}
+\]
+for rank-zero \(v\).
+
+If \(g\) is flat of relative dimension one and \(F\) is locally the
+cokernel of \(u\colon\mathcal O^n\to\mathcal O^n\), with \(\det u\) not a
+zero divisor on any fiber, then \(\det u\) defines a relative Cartier
+divisor \(\Div(F)\), and the preceding norm is \(N_{\Div(F)/S}\).
+Consequently, for a relative Cartier divisor \(D\),
+\[
+ \langle\mathcal O(D),M\rangle\xrightarrow{\sim}N_{D/S}(M),
+\]
+as in (6.1.3).
+
+\subsection{Construction}
+Let \(f\colon X\to S\) be proper, flat, and purely one-dimensional, and
+let \(E_0,E_1\) and \(F_0,F_1\) be pairs of vector bundles of equal ranks.
+There is a canonical isomorphism
+\[
+ \left\langle\det(E_0-E_1),\det(F_0-F_1)\right\rangle
+ \xrightarrow{\sim}
+ \det Rf_*\bigl((E_0-E_1)\otimes(F_0-F_1)\bigr). \tag{7.2.1}
+\]
+The language of virtual bundles keeps the proof from drowning in signs.
+
+Choose \(u\colon E_1\to E_0\).  If \(u\) is injective with cokernel
+\(\mathcal E\), then
+\[
+ \det\mathcal E=\det(E_0-E_1), \tag{7.2.2}
+\]
+compatibly with the natural trivializations off \(\operatorname{supp}
+\mathcal E\).  If \(v\colon F_1\to F_0\) has analogous properties and the
+two divisors are disjoint, then
+\[
+ (E_0-E_1)\otimes(F_0-F_1)
+ \simeq \mathcal E\otimes\mathcal F\simeq0, \tag{7.2.3}
+\]
+and comparison of this trivialization with
+\(\langle\det u,\det v\rangle\) defines (7.2.1).
+
+If only \(u\) is given, (7.1.5) identifies both sides with
+\[
+ N_{\Div(\mathcal E)/S}\det(F_0-F_1),
+\]
+giving an isomorphism \(\alpha(u)\).  Additivity for composites and
+étale localization extend \(\alpha(u)\) to rational maps which are
+isomorphisms on a fiberwise dense open containing the non-Cohen--Macaulay
+points.  Symmetrically one obtains \(\alpha(v)\).  After moving the two
+divisors apart,
+\[
+ \alpha(u)=\alpha(u,v)=\alpha(v),
+\]
+so the result is independent of the auxiliary maps.  This is (7.2.1).
+
+\subsection{Variant}
+The preceding isomorphism is biadditive and functorial in rank-zero virtual
+bundles:
+\[
+ \langle\det u,\det v\rangle
+ \xrightarrow{\sim}\det Rf_*(u\otimes v). \tag{7.3.1}
+\]
+Functoriality follows by reducing to (7.1.4)--(7.1.5).
+
+\subsection{}
+For rank-zero virtual bundles \(u,v\), \(\det(u\otimes v)\) is canonically
+trivial: locally either \(u\) or \(v\) may be trivialized.  Hence, for
+rank-zero \(u,v,w\),
+\[
+ \det Rf_*(u\otimes v\otimes w)
+ =\langle\det u,\det(v\otimes w)\rangle\simeq\mathcal O. \tag{7.4.1}
+\]
+Although this definition singles out \(u\), the resulting trivialization
+is symmetric in \(u,v,w\).  After choosing maps with pairwise disjoint
+divisors, it is the trivialization induced by
+\[
+ \operatorname{coker}(a)\otimes\operatorname{coker}(b)
+ \otimes\operatorname{coker}(c)=0.
+\]
+
+\subsection{Construction}
+Suppose now that \(f\colon X\to S\) is a proper flat relative complete-
+intersection curve, with relative dualizing sheaf \(\omega\).  Then
+\[
+ \bigl(\det Rf_*(L-\mathcal O)\bigr)^2
+ \xrightarrow{\sim}\langle L,L\otimes\omega^{-1}\rangle. \tag{7.5.1}
+\]
+Indeed, Serre duality identifies the underlying lines of
+\(\det Rf_*F\) and
+\(\det Rf_*\Hom(F,\omega)\); applying this to \(L-\mathcal O\), followed
+by (7.2.1), yields (7.5.1).
+
+\subsection{}
+The two sides \(M(L)\) of (7.5.1) admit canonical isomorphisms
+\begin{align}
+ M(L\otimes N)&\simeq M(L)\otimes M(N)\otimes\langle L,N\rangle,
+ \tag{7.6.1}\\
+ M(L^{-1}\otimes\omega)&\simeq M(L), \tag{7.6.2}
+\end{align}
+the second by Serre duality.  The isomorphism (7.5.1) respects both
+structures.  In the application in 7.11, compatibility up to sign will
+suffice.
+
+\section{The Integral of a Product of First Chern Classes: General Case (Sketch)}
+
+\subsection{}
+With the notation of 6.1, assume \(X\) projective over \(S\).  We seek a
+line
+\[
+ \langle L_0,\ldots,L_N\rangle
+\]
+on \(S\).  Over a field it is generated by
+\(\langle\ell_0,\ldots,\ell_N\rangle\), for meromorphic sections whose
+divisors have empty total intersection.  If the divisors of all
+\(\ell_j\), \(j\ne i\), meet properly in a zero-cycle \(Z_i\), impose
+\[
+ \langle\ell_0,\ldots,f\ell_i,\ldots,\ell_N\rangle
+ =f(Z_i)\langle\ell_0,\ldots,\ell_N\rangle. \tag{8.1.1}
+\]
+Any two symbols may be joined by changing one entry at a time.  Weil
+reciprocity on the curve cut out by \(N-1\) of the divisors shows that
+the ratio is independent of the chain; the cocycle identity follows by
+the same argument.
+
+\subsection{}
+To make this precise, choose a very ample line bundle \(A\) such that
+each \(L_i\otimes A\) is very ample, and replace a meromorphic section
+\(\ell_i\) by a quotient \(\ell_i'/\ell_i''\) of regular sections of
+\(L_i\otimes A\) and \(A\).  General auxiliary sections avoid forbidden
+intersections.  If the base field is finite, Galois descent replaces the
+generic-choice argument.
+
+Require also that every \(\ell_i'\) or \(\ell_i''\) be a non-zero divisor
+on every intersection of the other divisors.  Then the intersection
+appearing in (8.1.1) is a virtual finite flat cover of \(S\), and
+\(f(Z_i)\) is interpreted as its norm.  The argument works étale-locally
+on \(S\).
+
+\subsection{}
+Assume \(S=\Spec\C\), \(X\) smooth, and the \(L_i\) metrized.  Write
+\(\ell_i=\ell_i'/\ell_i''\), let \(D_i=D_i'-D_i''\) be the corresponding
+smooth divisors in general position, and for
+\(J\subset\{0,\ldots,N\}\) let \(D(J)\) be their signed intersection.
+Define
+\[
+ \log\lVert\langle\ell_0,\ldots,\ell_N\rangle\rVert
+ =
+ \sum_{\substack{J\subset\{0,\ldots,N\}\\J\ne\{0,\ldots,N\}}}
+ \int_{D(J)}\alpha_J, \tag{8.3.1}
+\]
+where, choosing any \(j(J)\notin J\),
+\(\alpha_J\) is the product of the forms
+\((2\pi i)^{-1}d'd''\log\lVert\ell_i\rVert\) for
+\(i\notin J\cup\{j(J)\}\), followed by
+\(\log\lVert\ell_{j(J)}\rVert\).  Its integral is independent of
+\(j(J)\).  Equivalently,
+\[
+ \log\lVert\langle\ell_0,\ldots,\ell_N\rangle\rVert
+ =
+ \sum_{i=0}^N
+ \int_{D_0\cdots D_{i-1}}
+ c^1(L_{i+1})\cdots c^1(L_N)\log\lVert\ell_i\rVert. \tag{8.3.2}
+\]
+The same construction works for a smooth projective family over a smooth
+finite-type complex base.
+
+\subsection{}
+The construction is symmetric in the \(L_i\).  Every permutation
+\(\sigma\) gives an isomorphism
+\[
+ \alpha(\sigma)\colon
+ \langle L_0,\ldots,L_N\rangle
+ \xrightarrow{\sim}
+ \langle L_{\sigma(0)},\ldots,L_{\sigma(N)}\rangle.
+\]
+If \(L_i=L_j\) and \(\sigma\) interchanges \(i,j\), then
+\(\alpha(\sigma)=(-1)^n\), where
+\[
+ n=\frac12\int_{X/S}
+ c^1(L_i)^2\prod_{k\ne i,j}c^1(L_k)
+\frac12\int_{X/S}
+ c^1(L_i)\prod_{k\ne i,j}c^1(L_k).
+\]
+
+\begin{proposition}
+If \(X\) is smooth over a smooth finite-type complex scheme \(S\), then
+\[
+ c^1\langle L_0,\ldots,L_N\rangle
+ =\int_{X/S}\prod_{i=0}^N c^1(L_i). \tag{8.5.1}
+\]
+\end{proposition}
+As in 6.6, additivity reduces the proof either to
+\(\mathcal O(D)\) with the singular metric \(\lVert1\rVert=1\), in which
+case one restricts to \(D\), or to trivial line bundles, when the assertion
+is a direct integration-by-parts calculation.
+
+\section{\texorpdfstring{\(\IC^2\)}{IC2} and the Riemann--Roch Isomorphism}
+
+\subsection{}
+Let \(f\colon X\to S\) be proper, flat, and purely one-dimensional.  For
+the polynomial \(c^2\), 2.1 asks for a functor \(I_{X/S}c^2\) from vector
+bundles on \(X\) to line bundles on \(S\).  Since
+\begin{align}
+ c^2(E)&=0 &&\text{if \(E\) has rank \(1\)}, \tag{9.1.1}\\
+ c^2(E)&=c^2(E')+c^2(E'')+c^1(E')c^1(E'') \tag{9.1.2}
+\end{align}
+for an extension of \(E''\) by \(E'\), we seek canonical isomorphisms
+\begin{align}
+ I_{X/S}c^2(E)&\simeq\mathcal O
+ &&\text{for \(E\) of rank \(1\)}, \tag{9.1.3}\\
+ I_{X/S}c^2(E)&\simeq I_{X/S}c^2(E')\otimes
+ I_{X/S}c^2(E'')\otimes
+ \langle\det E',\det E''\rangle. \tag{9.1.4}
+\end{align}
+
+\subsection{}
+Consider the following commutative Picard category.  Its objects are
+triples
+\[
+ (n,L,M),
+\]
+where \(n\in\Gamma(X,\Z)\), \(L\) is a line bundle on \(X\), and \(M\)
+is a line bundle on \(S\); arrows are isomorphisms.  Addition is
+\[
+ (n',L',M')+(n'',L'',M'')
+ :=
+ \bigl(n'+n'',\,L'\otimes L'',\,
+ M'\otimes M''\otimes\langle L',L''\rangle\bigr).
+\]
+Associativity uses biadditivity of the Deligne pairing.  Commutativity
+interchanges \(L'\) and \(L''\), interchanges \(M'\) and \(M''\), and
+multiplies the third component by
+\[
+ (-1)^N,\qquad
+ N=\int_{X/S}n'n''\bigl(c^1(L')+c^1(L'')\bigr). \tag{9.2.1}
+\]
+
+\begin{lemma}
+These associativity and commutativity constraints are compatible.
+\end{lemma}
+
+\begin{proof}
+For \(A_i=(n_i,L_i,M_i)\), calculate the image of a local section
+\[
+ m_1m_2m_3
+ \langle\ell_1,\ell_2\rangle
+ \langle\ell_1,\ell_3\rangle
+ \langle\ell_2,\ell_3\rangle.
+\]
+The only issue is the parity of the sign.  Before integration from \(X\)
+to \(S\), the required congruence is
+\begin{align*}
+ n_1(n_2+n_3)(c_1+c_2+c_3)
+ &\equiv n_1n_2(c_1+c_2)+n_1n_3c_2\\
+ &\quad+n_1n_3(c_1+c_3)+n_1n_2c_3\pmod2,
+\end{align*}
+which is immediate.  The second component reduces to the corresponding
+compatibility for graded line bundles.  The remaining Picard-category
+axioms are easier and are left to the reader.
+\end{proof}
+
+\subsection{}
+A precise form of (9.1.4) asks that
+\[
+ E\longmapsto\bigl(\rk E,\det E,I_{X/S}c^2(E)\bigr)
+\]
+factor through a morphism from the commutative Picard category \(K(X)\)
+to the category just defined, compatible with every base change.  If
+\(f\) is smooth, a coherent sheaf \(Q\) of finite Tor-dimension over
+\(S\) defines \([Q]\in K(X)\) étale-locally; write
+\(\IC^2(Q):=\IC^2([Q])\).
+
+\subsection{}
+\begin{proposition}
+Suppose \(f\) is smooth.  Up to unique isomorphism there is a unique
+functor \(\IC^2\), compatible with every base change, with the following
+data.
+\begin{enumerate}[label=(\roman*)]
+\item For every short exact sequence \(E'\to E\to E''\), the functor
+\[
+ T(E):=(\rk E,\det E,\IC^2(E))
+\]
+has an isomorphism \(T(E)\simeq T(E')+T(E'')\), extending the usual
+one for \((\rk E,\det E)\), compatible with associativity and
+commutativity.
+\item For every line bundle \(L\), the line \(\IC^2(L)\) is trivialized.
+\item Let \(s\) be a section of \(X/S\), let \(Q'\) be a line bundle on
+\(S\), and put \(Q=s_*Q'\).  If \(L\) extends \(Q'\), the sequence
+\[
+ 0\longrightarrow L(-s(S))\longrightarrow L\longrightarrow Q
+ \longrightarrow0
+\]
+induces
+\[
+ \IC^2(Q)\simeq (s^*Q)^{-1}\otimes s^*\mathcal O(s(S)), \tag{9.4.1}
+\]
+and this isomorphism is required to be independent of \(L\).
+\end{enumerate}
+\end{proposition}
+
+\noindent
+Condition (iii) is not a consequence of (i)--(ii): modifying the
+trivializations in (ii) by a degree-dependent factor need not preserve it.
+Its formulation uses the extension of \(T\) to \(K(X)\).  If two line
+bundles \(L_1,L_2\) extend the same \(Q'\), the \(3\times3\)-diagram of
+4.8 shows that the two presentations of (9.4.1) agree.  We first prove the
+proposition when \(S\) is the spectrum of an algebraically closed field and
+\(X\) is connected.  In general one replaces ``point'' by ``section'' and
+works étale-locally.  A second existence proof below avoids this
+simplifying hypothesis.
+
+\subsection{Proof of uniqueness}
+Every vector bundle \(E\) has a filtration
+\[
+ 0\subset F_1\subset\cdots\subset F_d=E
+\]
+by subbundles whose successive quotients are line bundles.  Inductively,
+choose a sufficiently negative line bundle \(L\) so that
+\(E\otimes L^{-1}\) is generated by global sections; a general section
+gives a nowhere-vanishing map \(L\to E\), and continue with the quotient.
+
+Two such filtrations \(F,G\) may be chosen in general position.  Away from
+a finite set \(\Sigma\), they are opposite.  At each \(s\in\Sigma\), there
+is one index \(a(s)\) at which they fail to be opposite, and the resulting
+cokernel \(Q_s\) is a length-one skyscraper.  Write
+\[
+ L_i=F_i\cap G_{d-i+1},\qquad
+ 0\longrightarrow E'\longrightarrow E\longrightarrow
+ \bigoplus_{s\in\Sigma}Q_s\longrightarrow0. \tag{9.5.1}
+\]
+
+For a line bundle \(L\), put \(T(L)=(1,L,\mathcal O)\).  For a length-one
+skyscraper \(Q\) at \(s\), put
+\[
+ T(Q)=\left(0,\mathcal O(s),(s^*Q)^{-1}\otimes T_sX\right).
+\]
+For \(0\to L(-s)\to L\to Q\to0\), define
+\[
+ T(L(-s))+T(Q)\xrightarrow{\sim}T(L) \tag{9.5.2}
+\]
+by the evident identification on determinants and by
+\[
+ (s^*Q)^{-1}\otimes T_sX\otimes
+ \langle L(-s),\mathcal O(s)\rangle\simeq\mathcal O
+\]
+on the third component.
+
+Let \(T_1,T_2\) satisfy 9.4.  Their trivializations on line bundles give
+an isomorphism \(T_1(L)\simeq T_2(L)\); condition (iii) extends this
+uniquely to \(T_1(Q)\simeq T_2(Q)\), independently of the presentation
+of \(Q\).  A filtration \(F\) then gives an isomorphism
+\[
+ \varphi(F)\colon
+ T_1(E)\xrightarrow{\sim}\sum_iT_1(\operatorname{gr}_i^FE)
+ \xrightarrow{\sim}\sum_iT_2(\operatorname{gr}_i^FE)
+ \xrightarrow{\sim}T_2(E).
+\]
+If \(E'\subset E\) has a length-one quotient, the filtration diagram of
+4.7 shows that \(\varphi(F)\) is compatible with the corresponding
+isomorphisms (9.5.2).  Apply this successively to (9.5.1).  The question
+reduces to the direct sum \(\bigoplus_iL_i\) with its two opposite
+filtrations, where independence follows from commutativity.  Thus
+\(\varphi(F)\) is independent of \(F\), and the resulting isomorphism
+\(T_1\simeq T_2\) respects short exact sequences.  This proves uniqueness.
+
+\subsection{Proof of existence}
+For a filtered bundle \((E,F)\), set
+\[
+ T(E,F):=\sum_iT(\operatorname{gr}_i^FE).
+\]
+If \(E_1\subset E\) has length-one quotient \(Q\), the induced filtration
+gives
+\[
+ T(E,F)\xrightarrow{\sim}T(E_1,F)+T(Q). \tag{9.6.1}
+\]
+For a line bundle \(L\) and distinct points \(s,t\), the square obtained
+by applying (9.5.2) first at \(s\) and then at \(t\), or in the reverse
+order, is commutative:
+\[
+\begin{tikzcd}[column sep=large]
+T(L)\arrow[r]\arrow[d]&T(L(-s))+T(Q_s)\arrow[d]\\
+T(L(-t))+T(Q_t)\arrow[r]&
+T(L(-s-t))+T(Q_s)+T(Q_t).
+\end{tikzcd} \tag{9.6.2}
+\]
+Consequently, for two length-one quotients with distinct supports, the
+corresponding square of (9.6.1) is commutative:
+\[
+\begin{tikzcd}[column sep=large]
+T(E,F)\arrow[r]\arrow[d]&T(E_1,F)+T(Q_1)\arrow[d]\\
+T(E_2,F)+T(Q_2)\arrow[r]&T(E',F)+T(Q_1)+T(Q_2).
+\end{tikzcd} \tag{9.6.3}
+\]
+If the exceptional graded pieces differ, this is just compatibility of
+the Picard constraints; if they coincide, it is (9.6.2).
+
+For filtrations \(F,G\) in general position, iterate (9.6.1) through
+(9.5.1).  Equation (9.6.3) makes the result independent of the ordering
+of \(\Sigma\), and the common terminal expression
+\[
+ \sum_iT(L_i)+\sum_{s\in\Sigma}T(Q_s)
+\]
+gives an isomorphism
+\[
+ T(E,F)\xrightarrow{\sim}T(E,G). \tag{9.6.4}
+\]
+If \(F,G\) are \emph{adjacent}, meaning that they agree except on a
+two-step quotient where the induced filtrations are in general position,
+(9.6.4) on that quotient gives
+\[
+ T(E,F)\xrightarrow{\sim}T(E,G). \tag{9.6.5}
+\]
+
+The constructions (9.6.1), (9.6.4), and (9.6.5) are compatible whenever
+both sides are defined:
+\[
+\begin{tikzcd}[column sep=large]
+T(E,F)\arrow[r]\arrow[d]&T(E_1,F)+T(Q)\arrow[d]\\
+T(E,G)\arrow[r]&T(E_1,G)+T(Q).
+\end{tikzcd} \tag{9.6.6}
+\]
+There are three cases for filtrations in general position, according as
+the support of \(Q\) is outside \(\Sigma\), lies in \(\Sigma\) but affects
+one of the two exceptional steps, or is itself the exceptional quotient;
+and four analogous cases for adjacent filtrations.  The first follows
+from (9.6.3), the exceptional case is the definition of (9.6.4), and the
+remaining cases reduce to these.  In the only nonformal rank-two case,
+the diagram says that the symmetry of \(T(Q)+T(Q)\) is the identity,
+which follows from the sign prescribed in 9.2.
+
+Every permutation of the graded line bundles gives a filtration.  A
+permutation can be decomposed into adjacent transpositions, so \(F\) and
+\(G\) can be joined by adjacent filtrations.  One has:
+\[
+ \text{the isomorphism (9.6.4) is the composite of the
+ isomorphisms (9.6.5).} \tag{9.6.7}
+\]
+Indeed, use (9.6.6) to remove the exceptional quotients one at a time,
+reducing to the evident statement for a direct sum.
+
+For three filtrations in suitable general position, the triangle formed
+by (9.6.4) is commutative:
+\[
+\begin{tikzcd}
+&T(E,F)\arrow[dl]\arrow[dr]&\\
+T(E,G)\arrow[rr]&&T(E,H).
+\end{tikzcd} \tag{9.6.8}
+\]
+In rank two, the filtrations are sections of \(\P(E)\).  Elementary
+modifications separate their intersections and, by (9.6.6), reduce to
+\[
+ E=L\oplus L,\qquad
+ F_1=L\oplus0,\quad G_1=0\oplus L,\quad
+ H_1=\text{diagonal}(L).
+\]
+For rational sections \(a,b\) with disjoint divisors, the triangle asserts
+\[
+ \langle a,b\rangle=\langle b,-a\rangle,
+\]
+which follows from the symmetry rule
+\(\langle b,-a\rangle=(-1)^{\deg L}\langle b,a\rangle\) and Weil
+reciprocity.  In higher rank, factor (9.6.4) into adjacent steps.  The
+needed local statement is:
+\[
+ \text{for adjacent \(F,G\) and \(H\) in general position,
+ the corresponding triangle commutes.} \tag{9.6.9}
+\]
+Successive elementary modifications reduce it to the rank-two case.
+
+For arbitrary \(F,G\), choose \(H\) in general position with both and
+define
+\[
+ T(E,F)\longrightarrow T(E,G)
+\]
+as \(T(E,F)\to T(E,H)\to T(E,G)\).  Equation (9.6.8) makes this independent
+of \(H\), transitive, and equal to (9.6.4) or (9.6.5) when those are
+defined.  Let \(T(E)\) be the common value.  A filtration compatible with
+a short exact sequence gives
+\[
+ T(E)\simeq T(E')+T(E''),
+\]
+independently of the filtration.  For a line bundle the unique filtration
+gives \(T(L)=(1,L,\mathcal O)\), and (9.5.2) is precisely condition (iii).
+The third component of \(T\) is the desired functor \(\IC^2\).
+
+\subsection{Another proof of existence}
+If \(v\) is a virtual bundle of rank zero and trivial determinant, then
+\[
+ \ch^0(v)=\ch^1(v)=0,\qquad \ch^2(v)=-c^2(v).
+\]
+For any \(v\), put
+\[
+ R(v):=(v-\mathcal O^{\rk v})-(\det v-\mathcal O).
+\]
+Thus
+\[
+ v\simeq\mathcal O^{\rk v}+(\det v-\mathcal O)+R(v), \tag{9.7.1}
+\]
+\[
+ \ch^0R(v)=\ch^1R(v)=0,\qquad \ch^2R(v)=-c^2(v).
+\]
+This suggests
+\[
+ I_{X/S}c^2(v):=\det Rf_*(-R(v))
+ =\det Rf_*\bigl((\det v-\mathcal O)-(v-\mathcal O^{\rk v})\bigr).
+ \tag{9.7.2}
+\]
+
+For integers \(n,m\), fix the isomorphism
+\[
+ \mathcal O^n\oplus\mathcal O^m\xrightarrow{\sim}\mathcal O^{n+m}
+ \tag{9.7.3}
+\]
+by concatenating the standard bases.  It is associative, but its
+commutativity defect is \((-1)^{nm}\).  For line bundles \(L,M\), choose
+the canonical isomorphism
+\[
+ (L\otimes M-\mathcal O)
+ \simeq(L-\mathcal O)+(M-\mathcal O)
+ +(L-\mathcal O)\otimes(M-\mathcal O), \tag{9.7.4}
+\]
+normalized so that for \(L=\mathcal O(D)\), \(M=\mathcal O(E)\) with
+disjoint \(D,E\), it is induced by the standard exact sequences and the
+vanishing of
+\(\mathcal O_D(D)\otimes\mathcal O_E(E)\).  It has the expected
+associativity constraint
+\[
+ (LM)N-\mathcal O=L(MN)-\mathcal O, \tag{9.7.5}
+\]
+and, under interchange of \(L,M\), the expected symmetry constraint
+\[
+ LM-\mathcal O=ML-\mathcal O. \tag{9.7.6}
+\]
+
+Applying (9.7.4) to \(\det(v+w)=\det v\otimes\det w\) gives
+\[
+ \det(v+w)-\mathcal O
+ =(\det v-\mathcal O)+(\det w-\mathcal O)
+ +(\det v-\mathcal O)(\det w-\mathcal O). \tag{9.7.7}
+\]
+Combining (9.7.1), (9.7.3), and (9.7.7), one obtains
+\[
+ R(v+w)=R(v)+R(w)
+ -(\det v-\mathcal O)(\det w-\mathcal O), \tag{9.7.8}
+\]
+compatible with associativity.  Its commutativity defect is represented
+by the automorphism
+\((-1)^{\rk(v)\rk(w)}\) of \(\det v\otimes\det w-\mathcal O\).
+
+The virtual bundle \(R(v)\) has fiberwise rank and degree zero, so
+\(\det Rf_*R(v)\) is an ungraded line.  Applying \(\det Rf_*\), duality,
+and (7.3.1) to (9.7.8) gives
+\[
+ I_{X/S}c^2(v+w)
+ \simeq I_{X/S}c^2(v)\otimes I_{X/S}c^2(w)
+ \otimes\langle\det v,\det w\rangle. \tag{9.7.9}
+\]
+The commutativity defect is
+\[
+ (-1)^N,\qquad
+ N=\int_{X/S}\rk(v)\rk(w)\bigl(c^1(v)+c^1(w)\bigr),
+\]
+exactly the sign built into 9.2.  Hence
+\[
+ v\longmapsto\bigl(\rk v,\det v,I_{X/S}c^2(v)\bigr)
+\]
+is a morphism of commutative Picard categories.  For a line bundle,
+\(R(v)\) is canonically trivial, giving (ii); direct inspection gives
+(iii).  This completes the second existence proof.
+
+\subsection{}
+Applying \(\det Rf_*\) to (9.7.1) gives
+\[
+ \det Rf_*v
+ =(\det Rf_*\mathcal O)^{\rk v}
+ \otimes\det Rf_*(\det v-\mathcal O)
+ \otimes I_{X/S}c^2(v)^{-1}. \tag{9.8.1}
+\]
+By 7.5, the second factor is a square root of
+\(\langle\det v,\det v\otimes\omega^{-1}\rangle\).  By Mumford~[17,
+\S5], \(\det Rf_*\mathcal O\) is a twelfth root of
+\(\langle\omega,\omega\rangle\).  We obtain:
+
+\subsection{}
+\begin{theorem}
+Let \(X\) be proper and smooth over \(S\), with geometrically connected
+fibers.  For \(v\in K(X)\) there are canonical Riemann--Roch
+isomorphisms:
+\begin{enumerate}[label=(\roman*)]
+\item if \(\rk v=0\) and \(\det v\) is trivialized,
+\[
+ \det Rf_*v\simeq I_{X/S}c^2(v)^{-1};
+\]
+\item if \(\rk v=0\),
+\[
+ (\det Rf_*v)^2
+ \simeq
+ \langle\det v,\det v\otimes\omega^{-1}\rangle
+ \otimes I_{X/S}c^2(v)^{-2};
+\]
+\item in general,
+\[
+ (\det Rf_*v)^{12}
+ \simeq
+ \langle\omega,\omega\rangle^{\rk v}
+ \otimes
+ \langle\det v,\det v\otimes\omega^{-1}\rangle^6
+ \otimes I_{X/S}c^2(v)^{-12}.
+ \tag{9.9.1}
+\]
+\end{enumerate}
+\end{theorem}
+
+\section{Metrizing \texorpdfstring{\(\IC^2\)}{IC2}}
+
+\subsection{}
+Let \(X\) be a complex analytic variety and
+\[
+ 0\longrightarrow E'\longrightarrow E\longrightarrow E''
+ \longrightarrow0
+\]
+a short exact sequence.  Let \(h\) be a metric on \(E\), and \(h',h''\)
+the induced and quotient metrics.  Section~5 recalled a correction term
+\[
+ \delta(h):=\delta(h;h',h'')\in M(X)
+\]
+such that
+\[
+ \ch(E,h)=\ch(E',h')+\ch(E'',h'')
+ +\frac1{2\pi i}d'd''\delta(h).
+\]
+Since
+\[
+ c^2=-\ch^2+\tfrac12(\ch^1)^2,
+\]
+one gets
+\[
+ c^2(E,h)
+ =c^2(E',h')+c^2(E'',h'')
+ +c^1(E',h')c^1(E'',h'')
+ -\frac1{2\pi i}d'd''\delta^2(h).
+\]
+With the notation of 5.11,
+\[
+ \delta^2(h)=
+ \int_0^1
+ \Tr\left(
+ e^{-K_t/(2\pi i)}\pr''-e^{-K''/(2\pi i)}
+ \right)^{[2]}\,d\log t
+ =
+ \frac1{2\pi i}\int_0^1\Tr(\alpha^*\alpha)\,dt. \tag{10.1.1}
+\]
+For a curve only the final scalar integral is needed.
+
+\subsection{}
+\begin{theorem}
+Let \(X\) be a nonsingular projective curve.  There is a unique way to
+assign to every metrized vector bundle \((E,h)\) a metric on the
+one-dimensional space \(\IC^2(E)\) such that:
+\begin{enumerate}[label=(\roman*)]
+\item if \(E\) has rank one, the canonical trivialization
+\(\IC^2(E)\simeq\C\) has norm \(1\);
+\item for every short exact sequence as above, under the canonical
+isomorphism
+\[
+ \IC^2(E)\simeq
+ \IC^2(E')\otimes\IC^2(E'')
+ \otimes\langle\det E',\det E''\rangle,
+\]
+corresponding elements \(x,y\) satisfy
+\[
+ \lVert x\rVert^2=\lVert y\rVert^2e^a,\qquad
+ a=\frac1{2\pi i}\int_X\delta^2(h)
+ =\frac1{2\pi i}\int_X\int_0^1\Tr(\alpha^*\alpha)\,dt.
+ \tag{10.2.1}
+\]
+\end{enumerate}
+\end{theorem}
+
+\subsection{Uniqueness}
+Let \(F\) be a filtration of \(E\) by subbundles with line-bundle
+quotients.  The definition of \(\IC^2\) gives
+\[
+ \IC^2(E)\simeq
+ \bigotimes_{i<j}
+ \left\langle\operatorname{gr}_i^FE,\operatorname{gr}_j^FE\right\rangle.
+\]
+Repeated use of 10.2(i)--(ii) determines the ratio between the required
+metric on the left and the product metric on the right.  If \(h_i\) is
+the metric induced on \(\operatorname{gr}_i^FE\), then the virtual metric
+\([h]\) differs from \(\sum_i[h_i]\) by a correction \(\delta_F\), and
+the ratio is
+\[
+ \exp(a_F),\qquad
+ a_F=-\frac1{2\pi i}\int_X\delta_F^2.
+\]
+This proves uniqueness.
+
+For a smooth projective family \(f\colon X\to S\), a metrized bundle
+\((E,h)\), and a filtration \(F\), the same construction gives a metric
+\(g^F\) on \(I_{X/S}c^2(E)\).
+
+\subsection{}
+\begin{lemma}
+Its Chern form is
+\[
+ c^1\bigl(I_{X/S}c^2(E),g^F\bigr)
+ =\int_{X/S}c^2(E,h).
+ \tag{10.4.1}
+\]
+\end{lemma}
+
+\subsection{Existence}
+We must show that \(g^F\) is independent of \(F\).  For two filtrations
+\(F,G\) and any family \(h(z)\) of metrics, 10.4 gives
+\[
+ d'd''\log\frac{g^F(z)}{g^G(z)}=0.
+\]
+As in 2.4.4, the quantity
+\[
+ u(F,G):=\log(g^F/g^G)
+\]
+is independent of the metric.  It is additive in triples of filtrations,
+so it is enough to treat filtrations in general position.  By 9.6.7 this
+reduces to adjacent filtrations and hence to rank two.
+
+For rank two, a filtration is a line subbundle \(L\subset E\).  If
+\(L,M\) define filtrations in general position, there is a reduced divisor
+\(D\) and an identification of \(L|_D\) with \(M|_D\) such that
+\[
+ L\oplus M\subset E\subset L(D)\oplus M(D),
+\]
+and local sections of \(E\) are pairs \((\ell,m)\) with equal polar
+parts along \(D\).  The two exact sequences give isomorphisms
+\begin{align}
+ \IC^2(L)\otimes\IC^2(M(D))\otimes\langle L,M(D)\rangle
+ &\xrightarrow{\sim}\IC^2(E), \tag{10.5.1}\\
+ \IC^2(M)\otimes\IC^2(L(D))\otimes\langle M,L(D)\rangle
+ &\xrightarrow{\sim}\IC^2(E). \tag{10.5.2}
+\end{align}
+
+\subsection{}
+\begin{lemma}
+Let \(\ell,m\) be sections of \(L,M\) nonvanishing on \(D\).  If their
+restrictions correspond under the chosen identification, then, up to
+sign, \(\langle\ell,m\rangle\) and \(\langle m,\ell\rangle\) define the
+same element of \(\IC^2(E)\).
+\end{lemma}
+
+The norm of the first element for the metric \(g^F\) is the sum of:
+the integral in the definition of the Deligne-pairing norm, its point
+terms, and the integral defining the correction term.  Choose a cover
+\(X=U\cup V\), with \(U\) disjoint from the zeros of \(\ell,m\) and
+\(V\) disjoint from \(D\), and choose a metric on \(E\) which on \(U\)
+is invariant under interchange of \(\ell,m\), which splits
+\(E=L\oplus M\) on \(V\), and for which locally either
+\(\lVert\ell\rVert=1\) or \(\lVert m\rVert=1\), with both norms \(1\) on
+\(D\).  Then the point terms vanish, the two integrands vanish, and
+symmetry gives equal norms.  Hence \(u(F,G)=0\), completing the proof of
+existence and of Theorem~10.2.
+
+\section{The Theorem}
+
+\subsection{}
+Let \(X\) be a smooth projective curve over \(\C\), and let \(E\) be a
+vector bundle on \(X\).  Give \(\omega\) and \(E\) metrics \(h\) and
+\(g\).  Both sides of the Riemann--Roch isomorphism 9.9
+\[
+ (\det R\Gamma(X,E))^{12}
+ \xrightarrow{\sim}
+ \langle\omega,\omega\rangle^{\rk E}
+ \otimes\langle\det E,\det E\otimes\omega^{-1}\rangle^6
+ \otimes\IC^2(E)^{-12} \tag{11.1.1}
+\]
+are metrized: on the left by analytic torsion, normalized as in 1.2, and
+on the right by the metrics of 6.3 and 10.2.  If \(x\) corresponds to
+\(y\), put
+\[
+ \Phi(X,E,h,g):=\log\frac{\lVert x\rVert}{\lVert y\rVert}.
+\]
+
+If \(X\) and \(E\) vary in a family \(f\colon X\to S\), the curvature of
+the analytic-torsion metric, calculated in~[3] and~[6], is the
+Riemann--Roch form.  By (6.6.1) and (10.4.1), it equals the curvature of
+the right-hand side.  Therefore
+\[
+ d'd''\Phi=0. \tag{11.1.2}
+\]
+For an orthogonal direct sum \(E=E'\oplus E''\), compatibility of the
+isomorphism and the metrics with additivity gives
+\[
+ \Phi(X,E,h,g)
+ =\Phi(X,E',h,g')+\Phi(X,E'',h,g''). \tag{11.1.3}
+\]
+Finally, compatibility with Serre duality for line bundles gives
+\[
+ \Phi(X,L,h,g)
+ =\Phi(X,L^{-1}\otimes\omega,h,h\otimes g^{-1}). \tag{11.1.4}
+\]
+
+\subsection{}
+As explained in 2.4.4, (11.1.2) implies that \(\Phi\) is independent of
+the metrics \(g,h\).  Write it as \(\Phi(X,E)\).  If \(E\) is an extension
+of \(E''\) by \(E'\), the orthogonal direct sum is a limit of bundles
+isomorphic to \(E\); hence (11.1.3) gives
+\[
+ \Phi(X,E)=\Phi(X,E')+\Phi(X,E'').
+\]
+Since
+\[
+ K^0(X)=\Pic(X)\times\Z
+\]
+for a smooth projective curve, \(\Phi\) factors through
+\(\Pic(X)\times\Z\).  Additivity forces
+\[
+ \Phi(X,E)=a(X)\rk(E)+b(X)\deg(E).
+\]
+The functions \(a,b\) are pluriharmonic on the moduli space of curves,
+and Serre duality (11.1.4) gives \(b(X)=0\).
+
+\subsection{}
+In genus \(g\ne1,2\), every real pluriharmonic function on the moduli
+space is constant.  Indeed, in every genus
+\[
+ H^1(\mathcal M_g,\R)=0,
+\]
+so a real pluriharmonic function is the real part of a holomorphic
+function.  For \(g\ne1,2\), \(\mathcal M_g\) admits a normal
+compactification whose boundary has codimension at least two; the
+holomorphic function extends and is therefore constant.
+
+\subsection{}
+\begin{theorem}
+Up to the factor
+\[
+ \exp\bigl(a(X)\rk(E)\bigr),
+\]
+the Riemann--Roch isomorphism (11.1.1) is an isometry.  One has
+\[
+ d'd''a=0,
+\]
+and, in genus \(g\ne1,2\), \(a(X)\) depends only on the genus of \(X\).
+\end{theorem}
+
+\subsection{Remark}
+In genus \(1\), one checks that \(\Phi=0\).  This suggests that, for a
+universal constant \(c\),
+\[
+ a(X)=c\,\chi(X).
+\]
+
+\clearpage
+\chapter*{Bibliography of the Original Paper}
+\addcontentsline{toc}{chapter}{Bibliography of the Original Paper}
+
+\begin{thebibliography}{17}
+\bibitem{Arakelov1}
+S.~Arakelov, \emph{Intersection theory of divisors on an arithmetic
+surface}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{38} (1974),
+1167--1180.
+
+\bibitem{Arakelov2}
+S.~Arakelov, \emph{Theory of intersections on the arithmetic surface},
+Proceedings of the International Congress of Mathematicians (Vancouver,
+1974), 405--408.
+
+\bibitem{BismutFreed}
+J.-M.~Bismut and D.~S.~Freed, \emph{Anomalies and determinants},
+preprint, 1985.
+
+\bibitem{BottChern}
+R.~Bott and S.-S.~Chern, \emph{Hermitian vector bundles and the
+equidistribution of the zeroes of their holomorphic sections}, Acta Math.\
+\textbf{114} (1965), 71--112.
+
+\bibitem{FaltingsCalculus}
+G.~Faltings, \emph{Calculus on arithmetic surfaces}, Ann.\ of Math.\
+\textbf{119} (1984), 387--424.
+
+\bibitem{Freed}
+D.~S.~Freed, \emph{Determinants, torsion and strings}, preprint, 1986.
+
+\bibitem{GilletSouleIntersections}
+H.~Gillet and C.~Soulé, \emph{Intersections sur les variétés
+d'Arakelov}, C.\ R.\ Acad.\ Sci.\ Paris Sér.\ I Math.\ \textbf{299}
+(1984), no.~12, 563--566.
+
+\bibitem{GilletSouleClasses}
+H.~Gillet and C.~Soulé, \emph{Classes caractéristiques en théorie
+d'Arakelov}, C.\ R.\ Acad.\ Sci.\ Paris Sér.\ I Math.
+
+\bibitem{GrothendieckChamps}
+A.~Grothendieck, \emph{À la poursuite des champs}, preprint.
+
+\bibitem{KnudsenMumford}
+F.~Knudsen and D.~Mumford, \emph{The projectivity of the moduli space of
+stable curves, I: Preliminaries on ``det'' and ``Div''}, Math.\ Scand.\
+\textbf{39} (1976), no.~1, 19--55.
+
+\bibitem{MacLane}
+S.~Mac Lane, \emph{Natural associativity and commutativity}, Rice Univ.\
+Studies \textbf{49} (1963), 28--46.
+
+\bibitem{QuillenK}
+D.~Quillen, \emph{Higher algebraic \(K\)-theory I}, in
+\emph{Algebraic \(K\)-Theory I: Higher \(K\)-Theories}, Lecture Notes in
+Math.\ 341, Springer, 1973, 85--147.
+
+\bibitem{QuillenDet}
+D.~Quillen, \emph{Determinants of Cauchy--Riemann operators over a
+Riemann surface}, Funct.\ Anal.\ Appl.\ \textbf{19} (1985), no.~1,
+31--34.
+
+\bibitem{RaySinger}
+D.~B.~Ray and I.~M.~Singer, \emph{Analytic torsion}, Ann.\ of Math.\
+\textbf{98} (1973), no.~1, 154--177.
+
+\bibitem{Saavedra}
+N.~Saavedra Rivano, \emph{Catégories tannakiennes}, Lecture Notes in
+Math.\ 265, Springer, 1972.
+
+\bibitem{Serre}
+J.-P.~Serre, \emph{Groupes algébriques et corps de classes}, Actualités
+Scientifiques et Industrielles 1264, Hermann, 1959.
+
+\bibitem{MumfordStability}
+D.~Mumford, \emph{Stability of projective varieties}, Enseign.\ Math.\
+\textbf{23} (1977), nos.~1--2, 39--110.
+\end{thebibliography}
+
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\appendix
+\chapter{Retrospective: Which Questions Were Later Settled?}
+
+\section{Scope and conventions}
+This appendix is editorial and is not part of Deligne's 1987 text.  It is
+deliberately narrow: it records only later results that answer, sharpen, or
+extend questions explicitly posed in the manuscript.  Results in the supplied
+source collection concerning Bogomolov bounds, hyperelliptic discriminants, or
+the global geometry of moduli are omitted unless they bear directly on one of
+those questions.
+
+The phrase \emph{settled} below is qualified by hypotheses.  Deligne often
+formulated his program for a broad class of proper flat morphisms, whereas
+analytic-torsion theorems naturally assume smooth proper holomorphic Kähler
+families, and the newest geometric construction is stated for projective local
+complete-intersection morphisms (with a formalism allowing wider variants).
+
+\section{The algebraic Deligne--Riemann--Roch program}
+Problems~2.1 and~2.2 ask for line bundles representing fiber integrals of
+characteristic classes and for a canonical, base-change compatible
+Riemann--Roch isomorphism, rather than merely equality of first Chern classes.
+Sections~6--10 solve the curve case and Section~8 sketches higher-dimensional
+intersection bundles.
+
+Eriksson and Freixas i Montplet constructed a functorial relative intersection
+theory with values in line bundles, extending Deligne--Elkik intersection
+bundles and retaining the operations needed to categorify the terms of
+Grothendieck--Riemann--Roch.  Their subsequent Deligne--Riemann--Roch theorem
+constructs a canonical isomorphism
+\[
+ \lambda_f(E)=\det Rf_*E
+ \xrightarrow{\sim}
+ \left\langle\mathfrak{ch}(E)\,\mathfrak{td}(T_f)\right\rangle_{X/S}
+ \]
+with the expected base-change, exact-sequence, composition, projection-formula,
+and duality compatibilities.  In their terminology, this resolves the
+\emph{geometric} aspect of Deligne's program.  Thus the conceptual gap between
+Deligne's higher-dimensional sketch in 2.1/2.2 and the curve construction in
+Sections~6--10 has now been filled, subject to the hypotheses of that theory.
+
+It is useful to distinguish this from the analytic question.  The 2025
+construction produces the canonical algebraic isomorphism; its compatibility
+with Quillen metrics and analytic torsion is explicitly left to subsequent
+work.  Therefore it settles Problems~2.1--2.2, but by itself does not settle
+Problem~2.5.1.
+
+\section{Curvature, anomaly, and the metric question}
+Question~2.5.2 asks whether
+\[
+ c^1(\det Rf_*V,\lVert\cdot\rVert_Q)
+ =
+ \left[\int_{X/S}\ch(V)\Td(T_{X/S})\right]^{(2)}.
+ \tag{A.3.1}
+\]
+For smooth proper holomorphic Kähler families, the local family index theorem
+of Bismut--Gillet--Soulé proves exactly this curvature formula for the Quillen
+metric.  Their anomaly formulas also compute the change of the metric when the
+Hermitian metrics on \(V\) and \(T_{X/S}\) vary.  In the language of
+Sections~5 and~10, the correction is expressed by Bott--Chern secondary
+classes.  Hence Question~2.5.2 is settled in that setting, and Soulé's warning
+in 2.6 is vindicated: the natural functorial statement includes a universal
+secondary correction rather than an unqualified assertion that every
+Riemann--Roch isomorphism is automatically an isometry.
+
+Gillet and Soulé's arithmetic characteristic-class theory gives an algebraic
+home for precisely the metrized virtual-bundle and Bott--Chern formalism
+sketched in Section~5.  Their arithmetic Riemann--Roch theorem then promotes
+the curvature and anomaly formulas to an equality of arithmetic characteristic
+classes.  This is the mature form of the ``metrizing'' program of 2.4--2.6.
+
+\section{The constant left in the curve theorem}
+Theorem~11.4 determines the metric comparison up to
+\[
+ \exp\bigl(a(X)\rk E\bigr),
+\]
+and Remark~11.5 suggests \(a(X)=c\,\chi(X)\).  In bosonization formulas the
+same ambiguity appears as a genus- and degree-dependent constant comparing
+zeta-regularized determinants (the Quillen side) with theta, Green-function,
+and admissible-metric expressions (the Faltings side).
+
+Wentworth computed all of these constants.  With his normalization,
+\[
+ B_{g,d}=(2\pi)^{2g-2-d}B_{g,2g-2},
+\qquad
+ B_{g,2g-2}=4\pi^2\exp(c_g/4),
+\]
+where
+\[
+ c_g=(1-g)c_0+gc_1,\quad
+ c_1=-8\log(2\pi),\quad
+ c_0=-24\zeta'(-1)+1-6\log(2\pi)-2\log2.
+\]
+Thus, in the line-bundle bosonization realization of Deligne's comparison,
+the unspecified scalar is no longer unspecified.  Translating this formula
+into \(a(X)\) requires keeping Deligne's, Quillen's, Faltings', and
+Wentworth's conventions for squared norms and determinant powers aligned;
+the invariant content is that the factor depends only on the topological
+data and is explicit, as Deligne anticipated.
+
+Freixas i Montplet and Wentworth extend the curve-level comparison in another
+direction that is already latent in Deligne's functorial formulation.  For
+families of rank-one local systems they construct a canonical intersection
+connection on the Deligne pairing and relate it to the holomorphic extension
+of analytic torsion.  For flat, not necessarily unitary, line bundles they
+replace the Quillen norm by a complex logarithm and the analytic torsion by
+Cappell--Miller torsion, obtaining a functorial Riemann--Roch theorem.  These
+works do not alter Deligne's Hermitian theorem; they answer its natural
+``connection-level'' extension for rank-one flat bundles.
+
+\section{The boundedness input in 2.5}
+Deligne observes after Question~2.5.2 that the logarithm \(F\) of the ratio of
+two candidate metrics is pluriharmonic and hence constant on a connected
+algebraic base if it is bounded.  Jorgenson and Kramer supply concrete
+spectral bounds in important arithmetic families:
+\begin{itemize}
+\item they bound the regularized value of the Selberg zeta function at
+\(s=1\) in terms of volume, small eigenvalues, and short geodesics, with
+uniform forms in towers of coverings;
+\item they prove an optimal sup-norm comparison between the canonical
+(Arakelov) and hyperbolic metric forms in towers.
+\end{itemize}
+These results are not a second proof of the universal isometry conjecture.
+Their precise relevance is that they provide the analytic boundedness and
+metric-comparison estimates Deligne identified as the missing step in turning
+pluriharmonicity into constancy in concrete families.
+
+\section{Status table}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.20\textwidth}
+                  >{\raggedright\arraybackslash}p{0.28\textwidth}
+                  >{\raggedright\arraybackslash}p{0.42\textwidth}}
+\toprule
+Original item & Later result & Status and qualification\\
+\midrule
+\endfirsthead
+\toprule
+Original item & Later result & Status and qualification\\
+\midrule
+\endhead
+Problems 2.1--2.2 &
+Eriksson--Freixas i Montplet, intersection distributions and
+Deligne--Riemann--Roch &
+Geometric/algebraic program resolved under their projective
+local-complete-intersection hypotheses; canonical and functorial, not merely
+an equality in \(\Pic\otimes\Q\).\\
+\addlinespace
+Problem 2.4 and Section 5 &
+Gillet--Soulé arithmetic characteristic classes and arithmetic
+Riemann--Roch &
+The metrized virtual-bundle and Bott--Chern correction formalism is made into
+arithmetic intersection theory.\\
+\addlinespace
+Question 2.5.2 &
+Bismut--Gillet--Soulé local family index theorem &
+Curvature formula proved for smooth proper holomorphic Kähler families.\\
+\addlinespace
+Problem 2.5.1 / 2.6 &
+Bismut--Gillet--Soulé anomaly formula &
+The metric defect is a universal secondary characteristic expression; a
+literal isometry requires the corrected normalization.\\
+\addlinespace
+Theorem 11.4 and Remark 11.5 &
+Wentworth's precise bosonization constants &
+The scalar in the Quillen--Faltings comparison is explicit in the
+bosonization setting.\\
+\addlinespace
+Functorial curve comparison beyond unitary metrics &
+Freixas i Montplet--Wentworth &
+Canonical intersection connections and a Riemann--Roch theorem for flat
+rank-one bundles/Cappell--Miller torsion.\\
+\addlinespace
+Boundedness step following 2.5.2 &
+Jorgenson--Kramer bounds &
+Supplies uniform spectral and canonical/hyperbolic metric control in towers;
+quantitative special case, not a universal DRR theorem.\\
+\bottomrule
+\end{longtable}
+
+\chapter{From the 1985 Letter to the Published Manuscript}
+
+\section{The primary source}
+Deligne's handwritten \emph{Letter to Quillen}, dated
+20 June 1985 at Bures-sur-Yvette, is the immediate precursor of the paper.
+The scan is preserved on Deligne's official Institute for Advanced Study
+publications page.  The opening explains both the occasion and the method:
+Quillen had calculated the curvature of analytic torsion, while Deligne sought
+the Riemann--Roch isomorphism whose metric would have that curvature.  He says
+that, once the statement is constructed, the proof should essentially be a
+uniqueness proof for a metric on the determinant of cohomology, compatible
+with direct sum and Quillen's curvature property.
+
+The letter is not merely a short announcement.  Its contents list already
+contains the backbone of the published argument:
+\[
+\begin{array}{rll}
+1&\text{Motivation},&6\text{ Generalization to dimension }n,\\
+2&\text{Analogies},&7\text{ Riemann--Roch for line bundles},\\
+3&\langle L,M\rangle,&8\text{ Construction of }\int c_2,\\
+4&\text{Metric on }\langle L,M\rangle,&
+9\text{ Metric on }\int c_2(E),\\
+5&\text{Curvature of }\langle L,M\rangle,&10\text{ The theorem}.
+\end{array}
+\]
+Three letter appendices treat signs for \(\int c_2\), hoped-for signs in
+dimension \(n\), and the discriminant of a curve.
+
+\section{What the manuscript adds}
+The published paper turns the letter's construction into a reusable
+categorical framework.  The following comparison is schematic but exact at
+the level of mathematical architecture.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}
+                  >{\raggedright\arraybackslash}p{0.31\textwidth}
+                  >{\raggedright\arraybackslash}p{0.34\textwidth}}
+\toprule
+Theme & 1985 letter & 1987 manuscript\\
+\midrule
+\endfirsthead
+\toprule
+Theme & 1985 letter & 1987 manuscript\\
+\midrule
+\endhead
+Starting point &
+Quillen's curvature formula and the search for its Riemann--Roch
+isomorphism. &
+The determinant and analytic torsion are reviewed first; the theorem is
+stated before the machinery.\\
+\addlinespace
+Program &
+The curve formula is the organizing goal; higher dimension appears as a
+short prospective generalization. &
+Problems 2.1--2.5 isolate the full higher-dimensional, functorial,
+base-change compatible program.\\
+\addlinespace
+Signs and additivity &
+Handled in an appendix devoted to the signs of \(\int c_2\); the
+higher-dimensional sign appendix is marked as hoped for. &
+Sections 4 and 9 develop commutative Picard categories, virtual objects, and
+coherence constraints, absorbing the sign appendix into the main proof.\\
+\addlinespace
+Metrics &
+The metric is constructed directly from the Deligne pairing and a
+correction for \(\int c_2(E)\). &
+Section 5 first builds a general category of metrized virtual bundles and
+Bott--Chern transgression; Section 10 then applies it to \(\IC^2\).\\
+\addlinespace
+Intersection bundles &
+\(\langle L,M\rangle\), its metric, and its curvature are presented in
+successive sections. &
+The same material becomes Sections 6--8, with norms, determinant of
+cohomology, and a higher-dimensional sketch separated out.\\
+\addlinespace
+Riemann--Roch isomorphism &
+Constructed for curves, with the metric comparison as the final target. &
+Two existence proofs for \(\IC^2\) are given; the final isomorphism is
+embedded in a more explicit determinant/virtual-category formalism.\\
+\addlinespace
+Boundary and discriminant &
+Appendix 3 studies the discriminant of a curve, anticipating degeneration
+questions. &
+The discriminant appendix is omitted; the published theorem stays with
+smooth projective curves and only gestures toward broader arithmetic
+applications.\\
+\bottomrule
+\end{longtable}
+
+\section{A change of emphasis}
+The letter is analytic in motivation and constructive in style: Quillen's
+curvature calculation tells Deligne what metric should exist, and the
+algebraic formula is built to receive it.  The paper reverses the expository
+weight.  It first treats the determinant and its categorical behavior, then
+formulates a general algebraic program, and only later returns to metrics.
+This is why the published article can serve as the canonical source for the
+Deligne--Riemann--Roch program even though its complete proof is confined to
+curves.
+
+The most consequential addition is the theory of virtual objects.  In the
+letter, signs are a difficult appendix; in the paper, signs become structural
+data of a commutative Picard category.  Likewise, the correction metric for
+\(\int c_2\) is no longer an isolated formula: it is an instance of a general
+Bott--Chern calculus on metrized virtual bundles.  These two changes explain
+why later work on intersection distributions and canonical
+Deligne--Riemann--Roch isomorphisms starts from the published manuscript
+rather than directly from the letter.
+
+\section{What the letter contains that the paper drops}
+The letter's third appendix, on the discriminant of a curve, is absent from
+the published paper.  Its presence makes clear that degeneration and boundary
+terms were part of Deligne's initial horizon, even though the final theorem is
+formulated for smooth curves.  Later analyses of degenerating Arakelov metrics,
+Green functions, delta invariants, and Quillen metrics belong to this branch
+of the letter's agenda.  They should not, however, be read back as answers to
+a numbered problem in the published manuscript.  The distinction matters:
+the manuscript's core open problem is the canonical functorial
+Riemann--Roch isomorphism; the letter also records an intended extension to
+singular and boundary geometry.
+
+\chapter*{Supplementary References}
+\addcontentsline{toc}{chapter}{Supplementary References}
+\begin{thebibliography}{99}
+\bibitem{DeligneLetter}
+P.~Deligne, \emph{Letter to Quillen}, handwritten letter dated
+20 June 1985, Bures-sur-Yvette; scan in the Institute for Advanced Study,
+\url{https://publications.ias.edu/deligne/paper/2614}.
+
+\bibitem{BGS1}
+J.-M.~Bismut, H.~Gillet, and C.~Soulé,
+\emph{Analytic torsion and holomorphic determinant bundles I:
+Bott--Chern forms and analytic torsion},
+Comm.\ Math.\ Phys.\ \textbf{115} (1988), 49--78.
+
+\bibitem{BGS2}
+J.-M.~Bismut, H.~Gillet, and C.~Soulé,
+\emph{Analytic torsion and holomorphic determinant bundles II:
+Direct images and Bott--Chern forms},
+Comm.\ Math.\ Phys.\ \textbf{115} (1988), 79--126.
+
+\bibitem{BGS3}
+J.-M.~Bismut, H.~Gillet, and C.~Soulé,
+\emph{Analytic torsion and holomorphic determinant bundles III:
+Quillen metrics on holomorphic determinants},
+Comm.\ Math.\ Phys.\ \textbf{115} (1988), 301--351.
+
+\bibitem{GilletSoule1990}
+H.~Gillet and C.~Soulé,
+\emph{Characteristic classes for algebraic vector bundles with Hermitian
+metric, I--II},
+Ann.\ of Math.\ \textbf{131} (1990), 163--203 and 205--238.
+
+\bibitem{GilletSouleARR}
+H.~Gillet and C.~Soulé,
+\emph{An arithmetic Riemann--Roch theorem},
+Invent.\ Math.\ \textbf{110} (1992), 473--543.
+
+\bibitem{ErikssonFreixas2024}
+D.~Eriksson and G.~Freixas i Montplet,
+\emph{Deligne--Riemann--Roch and intersection bundles},
+J.\ Éc.\ polytech.\ Math.\ \textbf{11} (2024), 247--361,
+\url{https://doi.org/10.5802/jep.254}.
+
+\bibitem{ErikssonFreixas2025}
+D.~Eriksson and G.~Freixas i Montplet,
+\emph{The Deligne--Riemann--Roch isomorphism},
+preprint, 2025, arXiv:2509.05077.
+
+\bibitem{FreixasWentworth2020}
+G.~Freixas i Montplet and R.~A.~Wentworth,
+\emph{Deligne pairings and families of rank one local systems on algebraic
+curves},
+J.\ Differential Geom.\ \textbf{115} (2020), 475--528.
+
+\bibitem{FreixasWentworth2019}
+G.~Freixas i Montplet and R.~A.~Wentworth,
+\emph{Flat line bundles and the Cappell--Miller torsion in Arakelov
+geometry},
+Ann.\ Sci.\ Éc.\ Norm.\ Supér.\ \textbf{52} (2019), 1265--1303.
+
+\bibitem{WentworthConstants}
+R.~A.~Wentworth,
+\emph{Precise constants in bosonization formulas on Riemann surfaces II},
+preprint dated 8 September 2010.
+
+\bibitem{JorgensonKramer2001}
+J.~Jorgenson and J.~Kramer,
+\emph{Bounds for special values of Selberg zeta functions of Riemann
+surfaces},
+J.\ reine angew.\ Math.\ \textbf{541} (2001), 1--28.
+
+\bibitem{JorgensonKramer2004}
+J.~Jorgenson and J.~Kramer,
+\emph{Bounding the sup-norm of automorphic forms},
+Geom.\ Funct.\ Anal.\ \textbf{14} (2004), 1267--1277.
+
+\bibitem{JorgensonKramer2006}
+J.~Jorgenson and J.~Kramer,
+\emph{Non-completeness of the Arakelov-induced metric on moduli space of
+curves},
+Manuscripta Math.\ \textbf{119} (2006), 453--463.
+\end{thebibliography}
+
+\end{document}
