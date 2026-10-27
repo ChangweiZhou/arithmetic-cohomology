@@ -73,8 +73,16 @@ theorem originalIdealAffinePullbackSection_comp (ε : B ⟶ A)
     ((ModuleCat.extendScalars δ.hom).obj J) z
   rw [hz] at ht
   simp only [Scheme.Modules.Hom.comp_app,ConcreteCategory.comp_apply] at hcomp
-  rw [hn,ht] at hcomp
-  rw [← hp, Iso.inv_hom_id_app_assoc, hg] at hcomp
+  rw [hn] at hcomp
+  replace hcomp := ht.symm.trans hcomp
+  have hinv : ∀ x, ((Scheme.Modules.pullbackComp (Spec.map ε)
+      (Spec.map δ ≫ hU.fromSpec)).hom.app I).app ⊤
+      (((Scheme.Modules.pullbackComp (Spec.map ε) (Spec.map δ ≫ hU.fromSpec)).inv.app I).app ⊤
+        x) = x := by
+    intro x
+    rw [← ConcreteCategory.comp_apply, ← Scheme.Modules.Hom.comp_app, Iso.inv_hom_id_app]
+    rfl
+  rw [← hp, hinv, hg] at hcomp
   have hm := congrArg
     (fun m => m (originalIdealAffinePullbackSection i U hU (δ ≫ ε) V hV' s))
     (tilde.toOpen_map_app
@@ -103,7 +111,7 @@ theorem originalPullbackSectionTop_restrict
       pullbackSectionTop p M V hV s := by
   unfold pullbackSectionTop
   rw [pullbackUnit_restrict]
-  rw [← Functor.map_comp]
-  congr 2
+  rw [← ConcreteCategory.comp_apply, ← CategoryTheory.Functor.map_comp]
+  rfl
 
 end ArithCoh.Faltings.RiemannRochConstruction
