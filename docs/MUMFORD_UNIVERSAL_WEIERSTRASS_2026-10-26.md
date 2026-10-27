@@ -1109,3 +1109,50 @@ isomorphism over the overlap ring. There is no triple overlap.
 - Converting the gluing datum into a Mathlib `SheafOfModules` on `curve W`.
 - The direct construction of the dual of the `ω` transition through base change of duals. The
   frames are used instead, with `glueM_frames_dual`.
+
+## 31. (S5) Adjunction at a smooth section `Q`; DRR for `L = 𝒪(O − Q)` (2026-10-27)
+
+**Status: checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_S5_drrPoint.txt`
+(18 reports, standard). Files: `AdjunctionQ.lean`, `DRRPoint.lean`.
+
+**Hypotheses.** `Q = (x₀, 0)` is an affine section and `u = a₁x₀ + a₃` is a unit, so `Q` is smooth
+on every fibre (§28, S2b).
+
+**Adjunction at `Q`** (`AdjunctionQ.lean`).
+- `derivQ` is the derivative at `Q`. `derivQ_cotangentComplex`: it kills `d[F]`, by the explicit
+  identity `Fx_Fy_identity`.
+- `adjQ : O_Q ⊗ ω → m_Q/m_Q²` is the base change of `det` followed by the determinant of the conormal
+  sequence. `adjQ_gen`: it does not depend on the adapted bases.
+- `adjQ_ηZ`: `adjQ(η_Z|_Q) = u⁻¹ [x − x₀]`.
+- `tanQ : O(D₊Z) → k[ε]` is the tangent vector at `Q`, and `ψcoordQ` is the induced coordinate.
+  `ψQ_eq_smul` with `ψcoordQ_xCot`: `m_Q/m_Q²` is free of rank one on `[x − x₀]`.
+
+**The pairing** (`DRRPoint.lean`). With `M = L ⊗ ω⁻¹`:
+- `pairL = ⟨𝒪(O), M⟩ ⊗ ⟨𝒪(Q), M⟩^∨`, the norm convention for the first-slot divisor `O − Q`.
+- `⟨𝒪(O), M⟩ = pairingN W 1`: near `O` the bundle `L` is `𝒪(O)`.
+- `pairQ = N_Q(M|_Q)` with `M|_{D₊Z} = m_Q ⊗ ω_Z⁻¹`. `pairQ_generator`: it is free of rank one.
+  This uses `eq_smul_gQ0` and `mulBy_gQ0_bijective`.
+- `valueQ_adj`: `valueQ(1 ⊗ (h ⊗ ψ)) = ψ(w)` for every `w` with `adjQ w = [h]`. So `valueQ` is the
+  pairing through adjunction.
+- `φQ` is the functional induced by `valueQ` (`φQ_pairingOf`), and `kToDual_one` shows it generates
+  the dual of `pairQ`.
+
+**λ.**
+- `lamLQ : λ(L) ≃ λ(𝒪(O))`, with `lamLQ_gen`: the canonical generator `det(∅)` maps to
+  `lamGen 0`.
+- `evH0_h0b`: the section defining `lamGen 0` evaluates to `1` at `Q`. So `lamLQ` is the
+  determinant of `0 → L → 𝒪(O) → k_Q → 0`.
+
+**DRR.**
+- **`drrIsoQ hΔ : λ(L)^{⊗12} ≃ (𝒪(Δ) ⊗ ⟨ω, ω⟩) ⊗ ⟨L, L ⊗ ω⁻¹⟩^{⊗6}`**.
+- **`drrIsoQ_section`**: `Δ • det(∅)^{⊗12} ↦ (c₂-section ⊗ ⟨η, η⟩) ⊗ (N_O(e₁ ⊗ θ^∨) ⊗ φQ)^{⊗6}`.
+- **`universalWeierstrass_drr_point`**: the statement over the universal curve with a smooth
+  section, `ℤ[a₁, a₂, a₄, x₀]` with `a₃ = 1 − a₁x₀` and `a₆ = −(x₀³ + a₂x₀² + a₄x₀)`.
+  `WQ_Δ_ne_zero` holds because the specialisation `y² + y = x³ − x` has `Δ = 37`.
+
+**Limits.**
+- Only sections `Q` with `y₀ = 0` (so that `Q ∉ D₊Y`) and `u` a unit.
+- The isomorphism is assembled from DRR for `𝒪(O)` and the canonical comparisons above. It is not
+  derived from a general VAR2 for `L`.
+- The identification `⟨𝒪(O − Q), M⟩ = ⟨𝒪(O), M⟩ ⊗ ⟨𝒪(Q), M⟩^∨` is the norm-convention definition
+  for the divisor `O − Q`.

@@ -1,0 +1,64 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-27T17:57:41Z
+git_head_before_commit: 033dfeacfb448297b43596e4d823a97d37dd7d5d
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+956e61d02afd49df0d335d94ad62a3ee8d98a8d1591e514a789f0f22e7f9b4f0  RequestProject/Mumford/UniversalWeierstrass/AdjunctionQ.lean
+150646b651ce7b017808ef235855c70ea1cc260aa9281f4469f30eeb14c68076  RequestProject/Mumford/UniversalWeierstrass/DRRPoint.lean
+3f094d4b8bd3dd87e2e00cd46d05fea329ed340ae2f6f8f47d6d599f537cf066  Verification/DRRPointAudit.lean
+
+## command 1: lake build RequestProject.Mumford.UniversalWeierstrass.AdjunctionQ RequestProject.Mumford.UniversalWeierstrass.DRRPoint
+⚠ [1849/2006] Replayed RequestProject.Mumford.UniversalWeierstrass.Weight
+⚠ [2504/2592] Replayed RequestProject.Infrastructure.DetLine
+⚠ [2507/2592] Replayed RequestProject.Infrastructure.DetLineBC
+⚠ [2508/2592] Replayed RequestProject.Infrastructure.CotangentDet
+⚠ [2524/2592] Replayed RequestProject.Infrastructure.CotangentLocalization
+⚠ [2525/2592] Replayed RequestProject.Infrastructure.CotangentDetMap
+⚠ [2526/2592] Replayed RequestProject.Infrastructure.DetCompute
+⚠ [2527/2592] Replayed RequestProject.Mumford.UniversalWeierstrass.Omega
+⚠ [2529/2592] Replayed RequestProject.Infrastructure.SubBasis
+⚠ [2530/2592] Replayed RequestProject.Mumford.UniversalWeierstrass.TwistN
+⚠ [2532/2592] Replayed RequestProject.Mumford.UniversalWeierstrass.LambdaVar
+⚠ [2533/2592] Replayed RequestProject.Mumford.UniversalWeierstrass.PairingN
+⚠ [2534/2592] Replayed RequestProject.Mumford.UniversalWeierstrass.Var2
+⚠ [2535/2592] Replayed RequestProject.Infrastructure.DetSES
+⚠ [2536/2592] Replayed RequestProject.Mumford.UniversalWeierstrass.Adjunction
+⚠ [2538/2592] Replayed RequestProject.Mumford.UniversalWeierstrass.C2Weights
+⚠ [2546/2592] Replayed RequestProject.Infrastructure.Fitting
+⚠ [2547/2592] Replayed RequestProject.Infrastructure.SingularLocus
+⚠ [2555/2592] Replayed RequestProject.Mumford.UniversalWeierstrass.Group
+⚠ [2567/2592] Replayed RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals
+⚠ [2586/2592] Replayed RequestProject.Mumford.UniversalWeierstrass.WeilReciprocity
+✔ [2591/2592] Built RequestProject.Mumford.UniversalWeierstrass.AdjunctionQ (50s)
+⚠ [2592/2592] Built RequestProject.Mumford.UniversalWeierstrass.DRRPoint (234s)
+Build completed successfully (2592 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DRRPointAudit.lean
+'ArithCoh.UniversalWeierstrass.derivQ_cotangentComplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.adjQ_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.adjQ_ηZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.ψcoordQ_xCot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.ψQ_eq_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.eq_smul_gQ0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mulBy_gQ0_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.valueQ_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.pairQ_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.φQ_pairingOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.kToDual_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.toPairL_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.lamLQ_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.evH0_h0b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.drrIsoQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.drrIsoQ_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.WQ_Δ_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.universalWeierstrass_drr_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

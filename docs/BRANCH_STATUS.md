@@ -5,6 +5,17 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27 (round S): S5. DRR for `L = 𝒪(O − Q)`, `Q` a smooth section (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_S5_drrPoint.txt` (18 reports,
+standard). Details: write-up §31.
+- Adjunction at `Q`: `adjQ(η_Z|_Q) = u⁻¹[x − x₀]`, independent of the adapted bases.
+  `m_Q/m_Q²` is free on `[x − x₀]` (via the tangent vector).
+- `⟨𝒪(Q), M⟩` is trivialized by the adjunction pairing (`valueQ_adj`, `φQ`).
+- `λ(𝒪(O − Q)) ≅ λ(𝒪(O))` by restriction to `Q`.
+- `drrIsoQ` and `drrIsoQ_section`, and the universal instance `universalWeierstrass_drr_point`
+  over `ℤ[a₁, a₂, a₄, x₀]`.
+
 ## October 27 (round S): S4. Gluing data; `I_O^n` = powers of the Mathlib ideal sheaf (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_S4_glue.txt` (9 reports, standard).
