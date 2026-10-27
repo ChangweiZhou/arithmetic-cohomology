@@ -24,7 +24,7 @@ open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.ClosedImmersion
 open ArithCoh.Projective ArithCoh.PNCoh ArithCoh.SheafCech ArithCoh.PNSerre
 open ArithCoh.Archimedean ArithCoh.Archimedean.H1BaseChange
 open ArithCoh.SheafCoh ArithCoh.SerreLambda ArithCoh.ProjectiveFiniteness
-open ArithCoh.DRR.Divisor ArithCoh.TwistGeneration
+open ArithCoh.DRR.Divisor ArithCoh.TwistGeneration ArithCoh.Faltings.Calculus
 open ArithCoh.Archimedean.ComplexPointInsertion
 open ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology
 open scoped TensorProduct
@@ -218,7 +218,7 @@ private theorem verticalHeadEmbeddingH0_naturality :
       _ = (F.map eA.inv ≫ bA.hom ≫ rA.hom) ≫ r := by
         simp only [Category.assoc]
         rw [hr]
-  exact congrArg (fun v => v x) hh
+  exact congrArg (fun t => t x) hh
 
 /-- The fixed original scalar iso on pure tensors, followed by the preceding
 literal embedding square; no scalar representative is changed. -/
@@ -226,7 +226,7 @@ private theorem verticalHeadComplexH0_naturality_tmul (z : ℂ)
     (x : HR (baseHom C.f) A 0) :
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     arithmeticComplexH0 C σ M hM
-      (z ⊗ₜ[𝓞 K] fA 0 x) =
+      (z ⊗ₜ[𝓞 K] (fA 0) x) =
     H'map ((SheafOfModules.toSheaf _).map uσ) 0 ⊤
       (arithmeticComplexH0 C σ A hA (z ⊗ₜ[𝓞 K] x)) := by
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -245,7 +245,7 @@ theorem verticalHeadPointH0_naturality :
   ext x
   induction x using TensorProduct.induction_on with
   | zero => simp only [LinearMap.comp_apply, map_zero]
-  | add x y hx hy => simp only [LinearMap.comp_apply, map_add, hx, hy]
+  | add x y ihx ihy => simp only [LinearMap.comp_apply, map_add, ihx, ihy]
   | tmul z x =>
     have hc := verticalHeadComplexH0_naturality_tmul C hregular hdim p hp N hN σ z x
     have hd := originalVerticalHaarDirectH_naturality C hregular hdim p v hx N hN σ 0
@@ -301,7 +301,7 @@ private theorem verticalHeadEmbeddingH1_naturality :
       _ = (F.map eA.inv ≫ bA.hom ≫ rA.hom) ≫ r := by
         simp only [Category.assoc]
         rw [hr]
-  exact congrArg (fun v => v x) hh
+  exact congrArg (fun t => t x) hh
 
 /-- The fixed original scalar iso on pure tensors, followed by the preceding
 literal embedding square; no scalar representative is changed. -/
@@ -309,7 +309,7 @@ private theorem verticalHeadComplexH1_naturality_tmul (z : ℂ)
     (x : HR (baseHom C.f) A 1) :
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     arithmeticComplexH1 C σ M hM
-      (z ⊗ₜ[𝓞 K] fA 1 x) =
+      (z ⊗ₜ[𝓞 K] (fA 1) x) =
     H'map ((SheafOfModules.toSheaf _).map uσ) 1 ⊤
       (arithmeticComplexH1 C σ A hA (z ⊗ₜ[𝓞 K] x)) := by
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -328,7 +328,7 @@ theorem verticalHeadPointH1_naturality :
   ext x
   induction x using TensorProduct.induction_on with
   | zero => simp only [LinearMap.comp_apply, map_zero]
-  | add x y hx hy => simp only [LinearMap.comp_apply, map_add, hx, hy]
+  | add x y ihx ihy => simp only [LinearMap.comp_apply, map_add, ihx, ihy]
   | tmul z x =>
     have hc := verticalHeadComplexH1_naturality_tmul C hregular hdim p hp N hN σ z x
     have hd := originalVerticalHaarDirectH_naturality C hregular hdim p v hx N hN σ 1
@@ -343,6 +343,7 @@ local instance (q : ℕ) : FiniteDimensional ℂ (pointH C σ (complexLine C σ 
   complexFibre_line_cohomology_finite C σ (complexLine C σ M)
     (pullback_locallyRankOne (complexFibreι C σ) M hM) q
 
+set_option maxHeartbeats 1000000 in
 /-- The actual double scalar extension used by the Haar frame, not a newly
 chosen base-change comparison. -/
 private theorem verticalHeadScalarExtension_naturality (q : Fin 2) :
@@ -367,7 +368,8 @@ private theorem verticalHeadScalarExtension_naturality (q : Fin 2) :
           (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
             (HR (baseHom C.f) N 0) x))
     rw [LinearMap.baseChange_baseChange]
-    simp only [LinearMap.comp_apply, LinearEquiv.apply_symm_apply]
+    simp only [LinearMap.comp_apply]
+    erw [LinearEquiv.apply_symm_apply]
     exact congrArg (fun f => f
       (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
         (HR (baseHom C.f) N 0) x))
@@ -380,7 +382,8 @@ private theorem verticalHeadScalarExtension_naturality (q : Fin 2) :
           (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
             (HR (baseHom C.f) N 1) x))
     rw [LinearMap.baseChange_baseChange]
-    simp only [LinearMap.comp_apply, LinearEquiv.apply_symm_apply]
+    simp only [LinearMap.comp_apply]
+    erw [LinearEquiv.apply_symm_apply]
     exact congrArg (fun f => f
       (TensorProduct.AlgebraTensorModule.cancelBaseChange (𝓞 K) K ℂ ℂ
         (HR (baseHom C.f) N 1) x))
@@ -438,6 +441,7 @@ private theorem verticalHeadCohomologyTransport_symm
     LinearEquiv.dualMap_symm, verticalHeadTopTransport_symm,
     LinearEquiv.symm_symm]
 
+set_option maxHeartbeats 1000000 in
 /-- The requested SAME native-to-fixed tensor/unit map is exactly inverse
 to the original Haar determinant arrow, including inverse-dual H1. -/
 theorem verticalHeadHaarPointLambda_inverse_unit :
@@ -460,9 +464,7 @@ theorem verticalHeadHaarPointLambda_inverse_unit :
     apply LinearEquiv.toLinearMap_injective
     rw [verticalHeadHaarPointMap_eq C hregular hdim p hp N hN σ q, hu]
     rfl
-  change (cohomologyExteriorTransport
-    (originalVerticalHaarPointMap C hregular hdim p v hx N hN σ 0)
-    (originalVerticalHaarPointMap C hregular hdim p v hx N hN σ 1)).symm = _
+  dsimp only [originalVerticalHaarPointLambda]
   rw [he 0, he 1, verticalHeadCohomologyTransport_symm,
     LinearEquiv.symm_symm, LinearEquiv.symm_symm]
   exact cohomologyExteriorTransport_eq_determinantEquiv φσ U
@@ -500,8 +502,10 @@ private abbrev verticalHeadTailPacket (w : InfinitePlace K) :=
     (P w) (A w) (hConnected w) hregular hdim (ν0 w) (hν0Hom w) (hν0Pos w) d ps
 local notation "Tail" => (headLines% actualRRFiniteSheafList) C hregular hdim d ps
 local notation "hTail" => (headLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps
-local notation "νTail" => fun w : InfinitePlace K =>
+private abbrev verticalHeadTailNorm (w : InfinitePlace K) :=
   (verticalHeadTailPacket C hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos d ps w).val
+local notation "νTail" =>
+  verticalHeadTailNorm C hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos d ps
 
 variable (p : Prime) (hp : (C.f p.1).asIdeal ≠ ⊥)
 local notation "v" => (headLines% actualRRVerticalPlace) C p hp
@@ -520,8 +524,8 @@ theorem actualRRFixedVerticalHeadNorm_readback (w : InfinitePlace K) (t) :
       νTail w (determinantEquiv (baseHom (complexFibreMap C w.embedding))
         ((headUnit% actualRRFiniteSheafList_vertical_consPullbackIso)
           C hregular hdim w.embedding d p hp ps) t) := by
-  simp only [(headFiniteNorm% actualRRFiniteSignedNormList), dif_neg hp,
-    (headFiniteNorm% actualRRPullNorm)]
+  simp only [(headFiniteNorm% actualRRFiniteSignedNormList.eq_1), dif_neg hp,
+    (headFiniteNorm% actualRRPullNorm.eq_1)]
 
 /-- The native presentation of the exact positive unit head. The map is the
 specific native→fixed→tensor→positive-unit→left-unit map, never a supplied U. -/

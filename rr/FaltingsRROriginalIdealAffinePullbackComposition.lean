@@ -18,7 +18,8 @@ private theorem originalPullbackComp_congr_left
       (Scheme.Modules.pullbackComp p' q).inv.app M := by
   subst p'
   simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom,
-    NatTrans.id_app, Category.id_comp, Category.comp_id]
+    NatTrans.id_app, Category.id_comp]
+  exact Category.comp_id _
 
 /-- The original ideal receiver after two prescribed scalar maps is its
 single composite receiver followed by the canonical tensor associator. -/
@@ -42,29 +43,32 @@ theorem originalIdealAffinePullbackIso_comp
       (tilde.functor A).map
         ((ModuleCat.extendScalarsComp δ.hom ε.hom).hom.app
           (ModuleCat.of Γ(Y,U) (RingHom.ker (i.app U).hom))) := by
-  let I := immersionIdealSheaf i
-  let J := ModuleCat.of Γ(Y,U) (RingHom.ker (i.app U).hom)
-  let e := (Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).symm.app I ≪≫
-    originalIdealAffineTildeIso i U hU
-  let p := Spec.map ε
-  let q := Spec.map δ
-  let q' := Spec.map (δ ≫ ε)
-  have hpq : p ≫ q = q' := (Spec.map_comp δ ε).symm
-  have hn := (Scheme.Modules.pullbackComp p q).hom.naturality e.hom
-  have hc := (Scheme.Modules.pullbackCongr hpq).hom.naturality e.hom
-  have ha := originalPullbackComp_assoc_inv p q hU.fromSpec I
-  have hg := originalPullbackComp_congr_left hpq hU.fromSpec I
+  have hpq : Spec.map ε ≫ Spec.map δ = Spec.map (δ ≫ ε) := (Spec.map_comp δ ε).symm
+  have n1 : ∀ {A B : (Spec Γ(Y, U)).Modules} (m : A ⟶ B),
+      (Scheme.Modules.pullback (Spec.map ε)).map ((Scheme.Modules.pullback (Spec.map δ)).map m) ≫
+        (Scheme.Modules.pullbackComp (Spec.map ε) (Spec.map δ)).hom.app B =
+      (Scheme.Modules.pullbackComp (Spec.map ε) (Spec.map δ)).hom.app A ≫
+        (Scheme.Modules.pullback (Spec.map ε ≫ Spec.map δ)).map m :=
+    fun m => (Scheme.Modules.pullbackComp (Spec.map ε) (Spec.map δ)).hom.naturality m
+  have n2 : ∀ {A B : (Spec Γ(Y, U)).Modules} (m : A ⟶ B),
+      (Scheme.Modules.pullback (Spec.map ε ≫ Spec.map δ)).map m ≫
+        (Scheme.Modules.pullbackCongr hpq).hom.app B =
+      (Scheme.Modules.pullbackCongr hpq).hom.app A ≫
+        (Scheme.Modules.pullback (Spec.map (δ ≫ ε))).map m :=
+    fun m => (Scheme.Modules.pullbackCongr hpq).hom.naturality m
+  have ha := originalPullbackComp_assoc_inv (Spec.map ε) (Spec.map δ) hU.fromSpec
+    (immersionIdealSheaf i)
+  have hg := originalPullbackComp_congr_left hpq hU.fromSpec (immersionIdealSheaf i)
   dsimp only [originalIdealAffinePullbackIso, Iso.trans_hom, Iso.symm_hom,
-    Functor.mapIso_hom]
+    Functor.mapIso_hom, Iso.app_hom, Iso.app_inv]
   simp only [Functor.map_comp, Category.assoc]
   rw [affineTildePullbackIso_comp]
-  simp only [Category.assoc]
-  rw [reassoc_of% hn]
-  rw [← reassoc_of% ha]
-  simp only [Category.assoc]
-  rw [reassoc_of% hc]
-  rw [reassoc_of% hg]
-  simp only [Category.assoc]
-  rfl
+  rw [reassoc_of% (n1 (B := (tilde.functor Γ(Y, U)).obj (ModuleCat.of Γ(Y, U) (RingHom.ker (i.app U).hom))) (originalIdealAffineTildeIso i U hU).hom),
+    reassoc_of% (n1 ((Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).inv.app
+      (immersionIdealSheaf i))),
+    reassoc_of% (n2 (B := (tilde.functor Γ(Y, U)).obj (ModuleCat.of Γ(Y, U) (RingHom.ker (i.app U).hom))) (originalIdealAffineTildeIso i U hU).hom),
+    reassoc_of% (n2 ((Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).inv.app
+      (immersionIdealSheaf i))),
+    ← reassoc_of% ha, reassoc_of% hg]
 
 end ArithCoh.Faltings.RiemannRochConstruction
