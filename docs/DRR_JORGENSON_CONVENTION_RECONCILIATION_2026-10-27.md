@@ -37,8 +37,13 @@ formula, for compatibility with `codex/faltings-branch`. That branch pins the fo
    Freixas–Pippich/BGS normalization and the constant $C(g)$. They must either be restated in
    Faltings' normalization, or derived from it as a corollary via the conversions below.
    **(action, paper)**
-2. **Deligne's constant $a(g)$ only enters through the Quillen-to-Faltings comparison.**
-   - Use Wentworth's normalization for it: Arakelov metric, $\square = 2\bar\partial^*\bar\partial$,
+2. **Where Deligne's $a(g)$ lives** (corrected; see §0.1). $a(g)$ is the defect of Deligne's
+   Riemann–Roch isomorphism between the analytic-torsion (Quillen) metric and the Deligne-pairing
+   (Arakelov) metrics. In Lean this is `DeligneUniversalComparison`
+   (`lamQuillen` → `rhsArakelov`). The Faltings-normalized Noether constant is $a(g)$ *plus* the
+   Arakelov-to-Faltings correction. An earlier version of this note said that $a(g)$ "only enters
+   through the Quillen-to-Faltings comparison". That was incorrect.
+   - Use Wentworth's normalization for $a(g)$: Arakelov metric, $\square = 2\bar\partial^*\bar\partial$,
      no $1/2\pi$ in $L^2$, canonical metric $\tfrac i2\int\omega\wedge\bar\omega$. In this
      normalization [Add] proves Prop. 3.3, $a_W(g) + c_g + 4(g+1)L = 0$, directly against
      Faltings' $\delta$ (proof of Prop. 3.3, via eq. (2): $\delta = c_g - 6\log(\lambda(M)\det\operatorname{Im}\Omega)$).
@@ -51,6 +56,53 @@ formula, for compatibility with `codex/faltings-branch`. That branch pins the fo
    $$a_W(g) + c_g + 4L = -4gL,$$
    which is Noether's constant. What is wrong is the *justification* of the $4L$ (§3.1), not the
    number.
+
+### 0.1 Deligne's definition of $a(X)$ (reference added)
+
+Source: Deligne, *Le déterminant de la cohomologie* (Contemp. Math. 67, 1987, pp. 93–177). An
+English translation is now in the repository as
+`docs/references/deligne_determinant_cohomology_en.tex`. Its §11, "The Theorem", is
+original p. 174 ff.
+
+- **The isomorphism (11.1.1).** For a smooth projective curve $X$ and a vector bundle $E$,
+  $$
+  (\det R\Gamma(X,E))^{12} \xrightarrow{\sim} \langle\omega,\omega\rangle^{\operatorname{rk}E}
+  \otimes\langle\det E,\det E\otimes\omega^{-1}\rangle^{6}\otimes IC^2(E)^{-12}.
+  $$
+  - The left side carries the analytic-torsion metric, normalized as in §1.2:
+    $\langle\,,\rangle_{\mathrm{a.t.}} = \det{}'(\bar\partial^*\bar\partial)\,\langle\,,\rangle_0$.
+    This is a *metric*, i.e. a squared norm. The pre-Hilbert structure has density
+    $\frac{-1}{2\pi i}\langle v_1,v_2\rangle\,\alpha\wedge\bar\alpha$, which for $\alpha = dz$ is
+    $\frac1\pi\,dx\,dy$.
+  - The right side carries the Deligne-pairing metrics (§6.3) and the $IC^2$ metric (§10.2).
+- **The defect $\Phi$ (11.1).** $\Phi(X,E) := \log(\lVert x\rVert/\lVert y\rVert)$ for $x \mapsto y$.
+  - It is pluriharmonic (11.1.2) and additive (11.1.3).
+  - Hence $\Phi = a(X)\operatorname{rk}E + b(X)\deg E$ (11.2), and Serre duality (11.1.4) gives
+    $b = 0$.
+- **Theorem 11.4.** The isomorphism (11.1.1) is an isometry up to $\exp(a(X)\operatorname{rk}E)$.
+  Moreover $d'd''a = 0$, and **for $g \ne 1, 2$** the number $a(X)$ depends only on the genus. The
+  argument (11.3) is that $H^1(\mathcal M_g,\mathbb R) = 0$ together with a compactification whose
+  boundary has codimension $\ge 2$.
+- **Remark 11.5.** In genus 1, $\Phi = 0$. Deligne suggests $a(X) = c\,\chi(X)$.
+
+**Consequences for this project.**
+1. **`DeligneUniversalComparison` is literally Theorem 11.4 for $E = O$ ($\operatorname{rk} = 1$).**
+   The rank-one restriction of the DRR interface is the case $\operatorname{rk}E = 1$ of Deligne's
+   statement.
+2. **Two normalization factors must be tracked when converting Deligne's normalization to
+   Faltings'.**
+   - Deligne's $L^2$ density is $\frac1\pi$ times Faltings' $\tfrac i2\int\alpha\wedge\bar\alpha$.
+   - Deligne's Laplacian is $\bar\partial^*\bar\partial$, i.e. BGS's, which is half of Wentworth's.
+
+   [Add] §4 records the analogous factors for BGS.
+3. **Theorem 11.4 does not give genus-independence for $g = 1, 2$.**
+   - In genus 1, Deligne's Remark 11.5 gives $\Phi = 0$, i.e. $a(1) = 0$. This is the input
+     Jorgenson uses as Thm 8.2, and the Jorgenson branch keeps it as an open, non-derivable item
+     (J10). It now has a precise source: Deligne, Remark 11.5, stated there without proof.
+   - Genus 2 is excluded by Deligne. So any use of "$a(2)$ is a constant", for example in
+     Jorgenson's genus-two degeneration, needs its own justification. Jorgenson's
+     $a(g) = (1-g)a(0)$ asserts this, but it cannot be quoted from Deligne.
+4. **The sign question of §3.2 can now be checked against the source** (see §3.2).
 
 The rest of this note is read under this decision. Where §2 below recommended the BGS
 convention, that recommendation is superseded.
@@ -162,23 +214,35 @@ The existing record is:
 These were flagged as an unresolved sign in `CHECKED_SQUARE_SPECTRAL_INTEGRATION_20261012.md`
 and `DELIGNE_CONVENTION_TRANSPORT_20261012.md`.
 
-Reading with [Add]: [Add] defines Deligne's constant in Deligne's/Wentworth's sign (Def. 3.2).
-Before quoting [Jorgenson, Thm 1.2] it notes that "there is a different sign convention".
-If the $a(g)$ in Jorgenson's (9.1), which quotes Deligne's Quillen-metric computation [D, p. 175],
-is Deligne's $a_W$, then in Jorgenson's sign
-$$
-+2r\,a_W = -2r\,a_J ,
-$$
-which is exactly `quillen_id` with `a := a_J`. Under this reading:
-- Theorem 9.2 closes ($-2r + 2 = 2(1-r)$, `riemann_roch_exact_isometry`);
-- Definition 9.1 and Theorem 9.3 keep Jorgenson's sign.
+**Reading with Deligne's Theorem 11.4 (§0.1).**
 
-The opposite reading ($+2r\,a_J$) makes Theorem 9.2 false for every $r \ne 0$. So the Lean sign
-is the only consistent one, and the printed (9.1) mixes Deligne's sign with Jorgenson's.
+Jorgenson's (9.1) quotes Deligne's theorem. Deligne's statement is
+$\Phi = \log(\lVert x\rVert/\lVert y\rVert) = a_D\operatorname{rk}E$ on the twelfth power, with
+$x$ on the analytic-torsion side. In terms of metrics $H = \lVert\cdot\rVert^2$ this reads
+$$
+\log H_{\mathrm{a.t.}}(x) = \log H_{\mathrm{RHS}}(y) + 2r\,a_D .
+$$
+So **the printed $+2r\,a(g)$ is exactly Theorem 11.4, with $a = a_D$ in Deligne's sign**,
+provided Jorgenson's $H_Q$ is Deligne's $\langle\,,\rangle_{\mathrm{a.t.}}$.
 
-**Status:** a consistent reading, supported by [Add], but not verified against [D, p. 175].
-**(action)** Record in `DeligneQuillenData` that `a` is $a_J$ and that (9.1) is Deligne's
-statement in Deligne's sign. Check [D, p. 175] once.
+The Lean `quillen_id` uses $-2r\,a$ with `a := a_J`, as in Definition 9.1 and Theorem 9.3.
+That agrees with (9.1) if and only if $a_J = -a_D$. Two things make this consistent:
+- [Add] names its constant (Def. 3.2) "Deligne's constant", so $a_W = a_D$, and states
+  $a_J = -a_W$;
+- Theorem 9.2 closes only with this sign ($-2r + 2 = 2(1-r)$, `riemann_roch_exact_isometry`);
+  with $+2r\,a_J$ it fails for every $r \ne 0$.
+
+**Status:** reduced to one checkable point.
+- Deligne's metric multiplies the *metric* by $\det{}'(\bar\partial^*\bar\partial)$ on
+  $\det H^\bullet$.
+- The paper's Quillen convention divides the *norm* by $T = (\det{}'\Delta)^{1/2}$.
+- These agree, or differ by an inversion, depending on whether $\det H^\bullet$ is
+  $\det H^0\otimes(\det H^1)^{-1}$ or its inverse; Deligne §1.1 fixes his convention.
+
+The equation $a_J = -a_D$ holds as stated only if Jorgenson's $H_Q$ uses Deligne's orientation.
+**(action)** Compare Deligne §1.1–1.2 (now in `docs/references/`) with Jorgenson §9 and the
+paper's eq. (`quillen-metric`). Then record in `DeligneQuillenData` that `a` is $a_J = -a_D$,
+with that orientation.
 
 ### 3.3 $\zeta'(-1)$ is a free real number
 
@@ -253,6 +317,9 @@ consumer, including Jorgenson-branch producers, import it.
   surfaces*, Comm. Anal. Geom. 20 (2012).
 - [J] J. Jorgenson, *Degenerating hyperbolic Riemann surfaces and an evaluation of the constant in
   Deligne's arithmetic Riemann–Roch theorem* (manuscript; 2019 version used in the repository).
-- [D] P. Deligne, *Le déterminant de la cohomologie* (1987).
+- [D] P. Deligne, *Le déterminant de la cohomologie*, in *Current Trends in Arithmetical Algebraic
+  Geometry*, Contemp. Math. 67 (1987), 93–177. English translation with an editorial appendix:
+  `docs/references/deligne_determinant_cohomology_en.tex` (§11, Theorem 11.4 and Remark 11.5,
+  define $a(X)$).
 - [GS] H. Gillet, C. Soulé, *Analytic torsion and the arithmetic Todd genus*, Topology 30 (1991).
 - [FP] G. Freixas i Montplet, A.-M. von Pippich, cited in the paper for F.03, §4.2.1, (4.3).
