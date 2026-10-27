@@ -13,6 +13,39 @@ open ArithCoh ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh
 open ArithCoh.SerreLambda ArithCoh.Faltings.ActualRR ArithCoh.TwistGeneration
 namespace ArithCoh.Faltings.RiemannRochConstruction
 
+section TwoTermHomotopyApply
+variable {R : Type*} [CommRing R]
+  {P0 P1 Q0 Q1 S0 S1 T0 T1 : Type*} [AddCommGroup P0] [AddCommGroup P1] [AddCommGroup Q0]
+  [AddCommGroup Q1] [AddCommGroup S0] [AddCommGroup S1] [AddCommGroup T0] [AddCommGroup T1]
+  [Module R P0] [Module R P1] [Module R Q0] [Module R Q1] [Module R S0] [Module R S1]
+  [Module R T0] [Module R T1]
+  {dP : P0 →ₗ[R] P1} {dQ : Q0 →ₗ[R] Q1} {dS : S0 →ₗ[R] S1} {dT : T0 →ₗ[R] T1}
+
+theorem twoTermHomotopy_H0map_apply {g : TwoTermHom dQ dS} {a : TwoTermHom dP dQ}
+    {v : TwoTermHom dT dS} {u : TwoTermHom dP dT} (H : TwoTermHomotopy (g.comp a) (v.comp u))
+    (x : TwoTermH0 dP) : g.H0map (a.H0map x) = v.H0map (u.H0map x) := by
+  have h := LinearMap.congr_fun (H0map_eq_of_homotopy H) x
+  rwa [TwoTermHom.H0map_comp, TwoTermHom.H0map_comp] at h
+
+theorem twoTermHomotopy_H1map_apply {g : TwoTermHom dQ dS} {a : TwoTermHom dP dQ}
+    {v : TwoTermHom dT dS} {u : TwoTermHom dP dT} (H : TwoTermHomotopy (g.comp a) (v.comp u))
+    (x : TwoTermH1 dP) : g.H1map (a.H1map x) = v.H1map (u.H1map x) := by
+  have h := LinearMap.congr_fun (H1map_eq_of_homotopy H) x
+  rwa [TwoTermHom.H1map_comp, TwoTermHom.H1map_comp] at h
+
+theorem actualTorsionFreeEquiv_square {M' N' P' Q' : Type*} [AddCommGroup M'] [Module R M']
+    [AddCommGroup N'] [Module R N'] [AddCommGroup P'] [Module R P'] [AddCommGroup Q']
+    [Module R Q'] (a : M' →ₗ[R] N') (b : P' →ₗ[R] Q') (eA : M' ≃ₗ[R] P') (eB : N' ≃ₗ[R] Q')
+    (h : ∀ x, eB (a x) = b (eA x)) (y : M' ⧸ Submodule.torsion R M') :
+    actualTorsionFreeEquiv eB (actualTorsionFreeMap a y) =
+      actualTorsionFreeMap b (actualTorsionFreeEquiv eA y) := by
+  induction y using Submodule.Quotient.induction_on with
+  | _ x =>
+    change (Submodule.torsion R Q').mkQ (eB (a x)) = (Submodule.torsion R Q').mkQ (b (eA x))
+    rw [h]
+
+end TwoTermHomotopyApply
+
 section ActualAugmentation
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) {L L' : C.X.Modules}
@@ -20,31 +53,37 @@ variable {K : Type} [Field K] [NumberField K]
   (M : FiniteProjectiveModel (𝓞 K) (commonCechTruncation C L))
   (N : FiniteProjectiveModel (𝓞 K) (commonCechTruncation C L'))
 
+theorem actualCanonicalModelH0_apply {L : C.X.Modules}
+    (M : FiniteProjectiveModel (𝓞 K) (commonCechTruncation C L)) (x : TwoTermH0 M.d) :
+    actualCanonicalModelH0 C M x = commonCechTruncationH0 C L (M.toC.H0map x) := rfl
+
+theorem actualCanonicalModelH1_apply {L : C.X.Modules} (hL : LocallyRankOne L)
+    (M : FiniteProjectiveModel (𝓞 K) (commonCechTruncation C L)) (x : TwoTermH1 M.d) :
+    actualCanonicalModelH1 C hL M x = commonCechTruncationH1 C L hL (M.toC.H1map x) := rfl
+
 theorem actualCanonicalModelH0_naturality (x : TwoTermH0 M.d) :
     actualCanonicalModelH0 C N ((commonCechSourceModelMap C f M N).H0map x) =
       cohomologyLinearMap (baseHom C.f) f 0 (actualCanonicalModelH0 C M x) := by
-  have h := H0map_eq_of_homotopy
-    (modelComparisonAlong_homotopy M N (commonCechTruncationMap C f))
-  have hx := LinearMap.congr_fun h x
-  change N.toC.H0map ((commonCechSourceModelMap C f M N).H0map x) =
-    (commonCechTruncationMap C f).H0map (M.toC.H0map x) at hx
-  change commonCechTruncationH0 C L'
-      (N.toC.H0map ((commonCechSourceModelMap C f M N).H0map x)) = _
-  rw [hx]
-  exact commonCechTruncationH0_naturality C f (M.toC.H0map x)
+  have hx : N.toC.H0map ((commonCechSourceModelMap C f M N).H0map x) =
+      (commonCechTruncationMap C f).H0map (M.toC.H0map x) :=
+    twoTermHomotopy_H0map_apply
+      (modelComparisonAlong_homotopy M N (commonCechTruncationMap C f)) x
+  exact (actualCanonicalModelH0_apply C N _).trans ((congrArg (commonCechTruncationH0 C L') hx).trans
+    ((commonCechTruncationH0_naturality C f (M.toC.H0map x)).trans
+      (congrArg (cohomologyLinearMap (baseHom C.f) f 0) (actualCanonicalModelH0_apply C M x).symm)))
 
 theorem actualCanonicalModelH1_naturality (x : TwoTermH1 M.d) :
     actualCanonicalModelH1 C hL' N ((commonCechSourceModelMap C f M N).H1map x) =
       cohomologyLinearMap (baseHom C.f) f 1 (actualCanonicalModelH1 C hL M x) := by
-  have h := H1map_eq_of_homotopy
-    (modelComparisonAlong_homotopy M N (commonCechTruncationMap C f))
-  have hx := LinearMap.congr_fun h x
-  change N.toC.H1map ((commonCechSourceModelMap C f M N).H1map x) =
-    (commonCechTruncationMap C f).H1map (M.toC.H1map x) at hx
-  change commonCechTruncationH1 C L' hL'
-      (N.toC.H1map ((commonCechSourceModelMap C f M N).H1map x)) = _
-  rw [hx]
-  exact commonCechTruncationH1_naturality C f hL hL' (M.toC.H1map x)
+  have hx : N.toC.H1map ((commonCechSourceModelMap C f M N).H1map x) =
+      (commonCechTruncationMap C f).H1map (M.toC.H1map x) :=
+    twoTermHomotopy_H1map_apply
+      (modelComparisonAlong_homotopy M N (commonCechTruncationMap C f)) x
+  exact (actualCanonicalModelH1_apply C hL' N _).trans
+    ((congrArg (commonCechTruncationH1 C L' hL') hx).trans
+    ((commonCechTruncationH1_naturality C f hL hL' (M.toC.H1map x)).trans
+      (congrArg (cohomologyLinearMap (baseHom C.f) f 1)
+        (actualCanonicalModelH1_apply C hL M x).symm)))
 
 def actualCanonicalModelH1Free := actualTorsionFreeEquiv (actualCanonicalModelH1 C hL M)
 
@@ -53,12 +92,7 @@ theorem actualCanonicalModelH1Free_naturality (x : integralH1Free M.d) :
         (actualTorsionFreeMap (commonCechSourceModelMap C f M N).H1map x) =
       actualTorsionFreeMap (cohomologyLinearMap (baseHom C.f) f 1)
         (actualCanonicalModelH1Free C hL M x) := by
-  induction x using Submodule.Quotient.induction_on with
-  | _ x =>
-    change (Submodule.torsion (𝓞 K) (HR (baseHom C.f) L' 1)).mkQ
-        (actualCanonicalModelH1 C hL' N ((commonCechSourceModelMap C f M N).H1map x)) = _
-    rw [actualCanonicalModelH1_naturality C hL hL' f M N]
-    rfl
+  exact actualTorsionFreeEquiv_square _ _ _ _ (actualCanonicalModelH1_naturality C hL hL' f M N) x
 
 def actualCanonicalModelH0CokernelEquiv :
     (TwoTermH0 N.d ⧸ LinearMap.range (commonCechSourceModelMap C f M N).H0map) ≃ₗ[𝓞 K]
@@ -73,6 +107,27 @@ def actualCanonicalModelH1FreeCokernelEquiv :
         LinearMap.range (actualTorsionFreeMap (cohomologyLinearMap (baseHom C.f) f 1)) :=
   actualCokernelEquivOfSquare _ _ (actualCanonicalModelH1Free C hL M)
     (actualCanonicalModelH1Free C hL' N) (actualCanonicalModelH1Free_naturality C hL hL' f M N)
+
+theorem actualCanonicalModel_H0map_injective
+    (hf0 : Function.Injective (cohomologyLinearMap (baseHom C.f) f 0)) :
+    Function.Injective (commonCechSourceModelMap C f M N).H0map := by
+  intro x y h
+  apply (actualCanonicalModelH0 C M).injective
+  apply hf0
+  exact (actualCanonicalModelH0_naturality C f M N x).symm.trans
+    ((congrArg (actualCanonicalModelH0 C N) h).trans
+      (actualCanonicalModelH0_naturality C f M N y))
+
+include hL hL' in
+theorem actualCanonicalModel_H1Free_injective
+    (hf1 : Function.Injective (actualTorsionFreeMap (cohomologyLinearMap (baseHom C.f) f 1))) :
+    Function.Injective (actualTorsionFreeMap (commonCechSourceModelMap C f M N).H1map) := by
+  intro x y h
+  apply (actualCanonicalModelH1Free C hL M).injective
+  apply hf1
+  exact (actualCanonicalModelH1Free_naturality C hL hL' f M N x).symm.trans
+    ((congrArg (actualCanonicalModelH1Free C hL' N) h).trans
+      (actualCanonicalModelH1Free_naturality C hL hL' f M N y))
 
 end ActualAugmentation
 
@@ -125,18 +180,8 @@ theorem actualArithmeticSerre_image_indices
     Finite.of_injective eF0 eF0.injective
   letI : Finite (integralH1Free M'.d ⧸ LinearMap.range (actualTorsionFreeMap F.H1map)) :=
     Finite.of_injective eF1 eF1.injective
-  have hF0 : Function.Injective F.H0map := by
-    intro x y h
-    apply (actualCanonicalModelH0 C0 M).injective
-    apply hf0
-    rw [← actualCanonicalModelH0_naturality C0 f M M' x,
-      ← actualCanonicalModelH0_naturality C0 f M M' y, h]
-  have hF1 : Function.Injective (actualTorsionFreeMap F.H1map) := by
-    intro x y h
-    apply (actualCanonicalModelH1Free C0 hL M).injective
-    apply hf1
-    rw [← actualCanonicalModelH1Free_naturality C0 hL hL' f M M' x,
-      ← actualCanonicalModelH1Free_naturality C0 hL hL' f M M' y, h]
+  have hF0 := actualCanonicalModel_H0map_injective C0 f M M' hf0
+  have hF1 := actualCanonicalModel_H1Free_injective C0 hL hL' f M M' hf1
   constructor
   · exact (Nat.card_congr eG0.toEquiv).symm.trans
       ((actualTraceH0_index_eq_H1Free F G a b ha hb H hF1).trans
