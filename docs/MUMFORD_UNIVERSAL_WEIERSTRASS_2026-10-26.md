@@ -372,5 +372,20 @@ rings: `R → S`, with `S` nontrivial.
 - **Hypotheses.** `I/I²` is finite free (a relative complete intersection presentation), and the
   presentations have finitely many variables. No injectivity of `I/I² → Ω ⊗ S` is needed for
   these isomorphisms. (The comparison only uses the explicit complements.)
-- **Still open in I1:** compatibility with localisation and base change (a ring change `S → S'`);
-  the gluing of `ω` on the Weierstrass charts; the trivialisation by the invariant differential.
+- **Part b (checked; receipt `RECEIPT_2026-10-27_I1b.txt`): change of rings and localisation.**
+  - `DetLineBC.lean`: `SplitBC` / `ComplementBC` over a ring map `B → B'`. Here the `B'`-span of
+    `u(E)` is free on the images of `B`-bases.
+  - `iotaBC` (semilinear) with `iotaBC_gen`, and the base-change isomorphism of determinant lines
+    `iotaBCEquiv : B' ⊗[B] DetLine E F ≃ DetLine E' F'` with `iotaBCEquiv_tmul`. Both hold for
+    every complement.
+  - `CotangentLocalization.lean`: for `T = S[1/g]` and Mathlib's localised presentation
+    `locPres T g P = (localizationAway T g).comp P`, `locComplement` is built from:
+    - Mathlib's splitting `J/J² ≃ T ⊗ I/I² × K/K²`;
+    - the `F`-coordinate `g⁻¹ · (dY-coordinate)`.
+  - This gives **`locIso : T ⊗[S] cotangentDetLine P ≃ cotangentDetLine (locPres T g P)`**, with
+    `locIso_tmul`.
+- **Still open in I1:**
+  - the naturality square `locIso ∘ (T ⊗ canonicalIso) = canonicalIso ∘ locIso`;
+  - base change along `R → R'`;
+  - the gluing of `ω` on the Weierstrass charts;
+  - the trivialisation by the invariant differential.

@@ -1,5 +1,7 @@
 import RequestProject.Infrastructure.DetLine
 import RequestProject.Infrastructure.CotangentDet
+import RequestProject.Infrastructure.DetLineBC
+import RequestProject.Infrastructure.CotangentLocalization
 
 /-! Axiom audit for `RequestProject/Infrastructure/` (general determinant-line and
 cotangent-complex infrastructure). Receipts: `verification/infrastructure/`. -/
@@ -22,3 +24,10 @@ open ArithCoh.Infrastructure
 #print axioms canonicalIso_trans
 #print axioms canonicalIso_self
 #print axioms cotangent_free_of_incl
+-- ring change and localisation
+#print axioms ComplementBC.gen_top
+#print axioms iotaBC_gen
+#print axioms iotaBCEquiv_tmul
+#print axioms locComplement
+#print axioms locIso
+#print axioms locIso_tmul

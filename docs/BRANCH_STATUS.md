@@ -16,7 +16,11 @@ dated reports remain historical evidence.
   finite presentations with free `I/I²`. It goes through the joint presentation and is independent
   of all choices (`iota_gen`, `inclIso_gen`).
 - Cocycle condition: `canonicalIso_trans`.
-- Still to do in I1: localisation and base change, and `ω` for the Weierstrass family.
+- Part b (checked, receipt `RECEIPT_2026-10-27_I1b.txt`): change of rings (`DetLineBC.lean`) and
+  localisation, giving `locIso : T ⊗[S] cotangentDetLine P ≃ cotangentDetLine (locPres T g P)`
+  (`CotangentLocalization.lean`).
+- Still to do in I1: the naturality square for localisation, base change along `R → R'`, and `ω`
+  for the Weierstrass family.
 
 ## October 27: M3 (Deligne pairing for finite divisors) checked; ⟨ω,ω⟩, M4 and M5 blocked
 
