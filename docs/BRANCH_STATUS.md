@@ -5,6 +5,17 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27: (C) localisation square and base change of `canonicalIso` (checked)
+
+**Checked.** Receipt: `verification/infrastructure/RECEIPT_2026-10-27_C_naturality.txt` (55 axiom
+reports, all standard). Details: `docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md` §19.
+
+- `locIso_canonicalIso`: the localisation naturality square for the presentation-independent
+  determinant of the cotangent complex. The proof goes through `iotaBC_compLeft`,
+  `iotaBC_compRight` and `inclIso_aut`.
+- `bcIso_canonicalIso`: base change of `canonicalIso` along any morphism of presentations over a
+  change of rings. It assumes the conormal complements for `φ₁`, `φ₂` and the joint morphism.
+
 ## October 27: (B) localized `c₂`, DRR for `L = 𝒪(n·O)`, and (C) equivariance of `η` (checked)
 
 **Checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_B_DRR.txt` (136 axiom

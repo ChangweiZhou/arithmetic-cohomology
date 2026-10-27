@@ -695,3 +695,47 @@ Let `C = (u, r, s, t)` and `W' = C • W`. Mathlib's convention is `x = u²x' + 
 - `eta_change`: **`canonicalIso (PC C W) (PZ W') ηC = u⁻¹ • ηZ W'`**. The proof applies
   `canonicalIso_map` to `σ`. On `I/I²` the determinant is `u⁶`, and the Jacobian is `u⁵`. So `η`
   has weight one.
+
+## 19. (C) Naturality of the cotangent determinant: localisation square and base change (2026-10-27)
+
+**Status: checked.** Receipt: `verification/infrastructure/RECEIPT_2026-10-27_C_naturality.txt`
+(55 axiom reports, all `[propext, Classical.choice, Quot.sound]`). This closes the open I1 items
+of §§10–11, except the scope note on base change below.
+
+**Composition over a change of rings (`DetLineBCComp.lean`).**
+- `Complement.compBC`: a complement over `B` followed by one over `B → B'`.
+- `ComplementBC.compRight`: a complement over `B → B'` followed by one over `B'`.
+- The adapted bases compose (`Split.top_compBC`, `SplitBC.top_compRight`). This gives
+  `iotaBC_compLeft` (`iotaBC ∘ iota`) and `iotaBC_compRight` (`iota ∘ iotaBC`).
+
+**Embedding independence (`InclAut.lean`).**
+- `Complement.map` and `Split.top_map`: transport of complements along isomorphisms.
+- `gen_mapBasis_aut`: an automorphism `σ` of a presentation (bijective on `I/I²` and `Ω ⊗ S`) acts
+  trivially on the determinant line. The proof uses `canonicalIso_map` and `canonicalIso_self`.
+- `inclIso_aut`: two inclusions of presentations related by such an automorphism give the same
+  comparison isomorphism.
+
+**The localisation naturality square (`CotangentNaturality.lean`).**
+- `locIso_incl`: localisation commutes with inclusions of presentations. Both composites are
+  `iotaBC` of composite complements. Their maps of cotangent complexes come from equal morphisms
+  of presentations (`loc_incl_u`, `loc_incl_v`).
+- **`locIso_canonicalIso`**:
+  `locIso P₂ ∘ (T ⊗ canonicalIso P₁ P₂) = canonicalIso (locPres P₁) (locPres P₂) ∘ locIso P₁`,
+  for any two presentations with finite free conormal modules and any `T = S[1/g]`.
+  - The joint presentation of the two localisations has two variables `Y₁`, `Y₂` with value
+    `g⁻¹`. The embeddings `Y ↦ Y₁` and `Y ↦ Y₂` are related by the swap automorphism
+    (`swapHom`), so they give the same comparison map (`inclIso_aut`).
+
+**Change of rings (`CotangentBaseChange.lean`).**
+- `bcIso φ : S' ⊗ det(P) ≃ det(Q)` for a morphism of presentations `φ : P → Q` over
+  `(R → S) → (R' → S')` whose map of naive cotangent complexes has a complement over `S → S'`.
+  For a base change `R → R'` with `Q` the base-changed presentation, this condition says the
+  conormal module base-changes (true for flat `R → R'`, or for hypersurfaces whose equation
+  stays a non-zero-divisor).
+- `bcIso_incl`: change of rings commutes with inclusions.
+- **`bcIso_canonicalIso`**: `bcIso φ₂ ∘ (S' ⊗ canonicalIso P₁ P₂) = canonicalIso Q₁ Q₂ ∘ bcIso φ₁`,
+  where the joint presentations are compared by `jointHom φ₁ φ₂`.
+- **Scope.** The statement assumes the complement condition for `jointHom φ₁ φ₂` as well as for
+  `φ₁` and `φ₂`. Deriving the first from the other two is not done.
+
+With §18 (`eta_change`), this completes item C of the 2026-10-27 request.

@@ -1,0 +1,111 @@
+# Receipt: RequestProject/Infrastructure
+date_utc: 2026-10-27T09:59:25Z
+host: Linux 6.18.44-fc-v165 x86_64, nproc=4
+git_head_before_commit: 22c862d89b67c14e998d5136e05177700ea4223b (sources below are the working-tree files hashed here)
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+lean-toolchain file: leanprover/lean4:v4.28.0
+mathlib rev (lake-manifest): "rev":"8f9d9cff6bd728b17a24e163c9402775d9e6a365"
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+toolchain origin: leanprover/lean4 v4.28.0 linux release tarball, unpacked locally; Mathlib built from source (no cache download).
+
+## sha256 of checked sources
+056c6aae9cbdefa4b6a015787e9aecfee5a748e5d83bba8182e430e98ddf9573  RequestProject/Infrastructure/AdjoinRootPres.lean
+01da2baf845ef2df72aa679aff34a18c98157f8da89cdd766b7f727fd024cfa9  RequestProject/Infrastructure/AdjoinRootQuot.lean
+03c5dafcc1d44a230dfd4f0464672d1cda6d517174038b78f58d6c4f52b587c9  RequestProject/Infrastructure/CotangentBaseChange.lean
+cd9abdc954b2dd0d45f34f73fceb06b1a506583cdcf1b7476ee2564ca9562166  RequestProject/Infrastructure/CotangentDet.lean
+cca0dd6c62b311cbb85a2a3ec7f8d7f2e89466d134acabce8c08fe17bc73ee83  RequestProject/Infrastructure/CotangentDetMap.lean
+3805eda57c40d3cb1b15135b91be57108b825a0747dc7337d33331a1f8f7a9a0  RequestProject/Infrastructure/CotangentLocalization.lean
+e099e3cfd49d289eac450a46c6d0c0c6dcb39851ec9ca3b07b98cca63244c520  RequestProject/Infrastructure/CotangentNaturality.lean
+a39a2bb79c10421399a68cdcd891c99e055bf8d3b872cecaf5318e2ccad0028c  RequestProject/Infrastructure/DetCompute.lean
+0233c76f3a0c48c34f0a1241f618de7190fedd3e741d8e42edfc4bb2d3c30d99  RequestProject/Infrastructure/DetLine.lean
+ef23befd52e349d66f087f7fe3c8940dacf993405688441627a7d70593435566  RequestProject/Infrastructure/DetLineBC.lean
+72d541ec99b7aab32bd53395944a70b7630a00df41380c465ee6b24e6937626b  RequestProject/Infrastructure/DetLineBCComp.lean
+b8563e00694820901c0f0b043cd6582de92fefe181ac576f51ff9401c512fc3e  RequestProject/Infrastructure/DetSES.lean
+ef3b57c550faf95b39628f54384f27231a92010d3ef5385643b9d58b96b3dc1d  RequestProject/Infrastructure/Fitting.lean
+432d03110edfcd8f18a93abe719a6962afc87d5a91b67b1b0f5f8b4b848ea311  RequestProject/Infrastructure/Hypersurface.lean
+578c16483b8ef103a61d8e366c233f4e843cc9d8ead0fd251b4a9d7981181431  RequestProject/Infrastructure/InclAut.lean
+5dd20e54ab49d60f0b1f47cfba88d06021e43c4ac65a10b18c8966da91104459  RequestProject/Infrastructure/LinePowers.lean
+60c15789838b48e17dfb167943c6ee5d003fd8d0fa2364ef11562f2d257549d2  RequestProject/Infrastructure/Node.lean
+78cdc6173ba7141d366ccf54c626bc6a16a269a6b77b56aa84859a2c405c75a1  RequestProject/Infrastructure/RankOneDet.lean
+a8dac2414c0de15c9d1279b9d1d7ffa9aa82c88e37139006fd224f11f091cd67  RequestProject/Infrastructure/SingularLocus.lean
+2ced80827e509176ef3784e2997681a70181d976e534fa387e25cf5fee751d26  RequestProject/Infrastructure/SubBasis.lean
+316e627d435f0f5a43ed8ae4baade6fac81bbdbac4a680848d7a60fb48799fca  Verification/InfrastructureAudit.lean
+
+## command 1: lake build RequestProject.Infrastructure.CotangentBaseChange RequestProject.Infrastructure.CotangentNaturality RequestProject.Infrastructure.InclAut RequestProject.Infrastructure.DetLineBCComp RequestProject.Infrastructure.DetLine RequestProject.Infrastructure.CotangentDet RequestProject.Infrastructure.DetLineBC RequestProject.Infrastructure.CotangentLocalization RequestProject.Infrastructure.CotangentDetMap RequestProject.Infrastructure.Hypersurface RequestProject.Infrastructure.AdjoinRootPres RequestProject.Infrastructure.DetCompute RequestProject.Infrastructure.AdjoinRootQuot (the Infrastructure oleans were deleted first)
+✔ [1924/1936] Built RequestProject.Infrastructure.AdjoinRootQuot (5.8s)
+✔ [1925/1936] Built RequestProject.Infrastructure.Hypersurface (7.1s)
+⚠ [1926/1936] Built RequestProject.Infrastructure.DetCompute (8.8s)
+✔ [1927/1936] Built RequestProject.Infrastructure.AdjoinRootPres (3.9s)
+⚠ [1928/1936] Built RequestProject.Infrastructure.DetLine (17s)
+⚠ [1929/1936] Built RequestProject.Infrastructure.DetLineBC (15s)
+⚠ [1930/1936] Built RequestProject.Infrastructure.CotangentDet (16s)
+⚠ [1931/1936] Built RequestProject.Infrastructure.DetLineBCComp (16s)
+⚠ [1932/1936] Built RequestProject.Infrastructure.CotangentLocalization (23s)
+⚠ [1933/1936] Built RequestProject.Infrastructure.CotangentDetMap (61s)
+⚠ [1934/1936] Built RequestProject.Infrastructure.InclAut (8.6s)
+⚠ [1935/1936] Built RequestProject.Infrastructure.CotangentNaturality (48s)
+⚠ [1936/1936] Built RequestProject.Infrastructure.CotangentBaseChange (24s)
+Build completed successfully (1936 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/InfrastructureAudit.lean
+'ArithCoh.Infrastructure.gen_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.eq_smul_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.genBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.Split.det_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.Complement.gen_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.iota_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.iotaEquiv_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.iota_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.inclComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.inclIso_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.inclIso_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.canonicalIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.canonicalIso_eq_via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.canonicalIso_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.canonicalIso_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.cotangent_free_of_incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.ComplementBC.gen_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.iotaBC_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.iotaBCEquiv_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.locComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.locIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.locIso_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.inclComplementOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.Split.det_append_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.C₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.canonicalIso_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.hypersurfaceBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.adjoinRootPres_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.eqnMv_mem_nonZeroDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.adjoinRootPresBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.det_two_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.det_three_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.SplitBC.top_castAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.mk_mem_map_of_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.mk_mem_map_ker_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.of_mem_nonZeroDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.Split.compBC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.SplitBC.compRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.Complement.compBC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.ComplementBC.compRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.Split.top_compBC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.SplitBC.top_compRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.iotaBC_compLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.iotaBC_compRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.Complement.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.Split.top_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.gen_mapBasis_aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.inclIso_aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.iotaBCEquiv_tmul'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.locIso_incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.swapHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.locIso_canonicalIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.bcIso_incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.jointHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.bcIso_canonicalIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
