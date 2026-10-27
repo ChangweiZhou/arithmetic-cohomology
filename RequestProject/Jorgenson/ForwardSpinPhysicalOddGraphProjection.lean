@@ -182,7 +182,7 @@ def originalSpinPhysicalOddPairProjectionLinear
   map_smul' := by
     intro r q
     apply Prod.ext <;>
-      simp only [Prod.smul_fst,Prod.smul_snd,map_smul]
+      simp only [Prod.smul_fst,Prod.smul_snd,map_smul,RingHom.id_apply]
 
 theorem originalSpinPhysicalOddPairProjectionLinear_continuous
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
