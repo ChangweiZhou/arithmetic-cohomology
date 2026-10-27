@@ -11,6 +11,27 @@ This is the authoritative current register; earlier “current”, “next” an
 - General-period quadratic/shifted heat summability, Gaussian/Poisson interchange, the two-stage Poisson and reciprocal theta equation, actual spectral control, the HeatTwoTerm O(t) remainder, WeakFEPair and auxiliary theta Mellin receiver are checked and published. See [ForwardEllipticAreaOneThetaPoissonCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaPoissonCore.lean) and [ForwardEllipticAreaOneThetaMellinCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaMellinCore.lean). Lambda is meromorphic; Lambda-zero is the entire regular part. The checked HasMellin statement is on Re(s)>1.
 - Previously completed square/row/eta and source-bound recovery packets are included in baseline `7c524e8a`. Their specific checked scope does not establish the general arbitrary-period endpoint below.
 
+## Newly checked Jacobi triple product (input to J10): 2026-10-27
+
+Receipt: `verification/jorgenson-jacobi-triple-product-20261027/receipt.json`.
+Audit: `Verification/JorgensonJacobiTripleProductAudit.lean`, with 9 axiom reports. All use only
+the standard three axioms.
+
+**Endpoint** `jacobi_triple_product` (`ForwardJacobiTripleProduct.lean`). For Im τ > 0 and every z,
+Mathlib's `jacobiTheta₂ z τ` equals ∏(1−x^{n+1}) · ∏_{m≥0}(1+q^{2m+1}w)(1+q^{2m+1}w⁻¹), where:
+
+- q = e^{πiτ}, x = q² and w = e^{2πiz};
+- the Euler factor is Mathlib's eta product `∏'(1 − eta_q n τ)`, which is nonzero.
+
+**Proof route.**
+
+- Gaussian binomials (`ForwardJacobiQBinomial`): the q-Pascal recursion, Rothe's identity, the closed
+  form [a+b,a](x;x)_a(x;x)_b = (x;x)_{a+b}, the norm domination and the uniform real bound.
+- The finite triple product, obtained from Rothe with x = q², t = q^{1−2N}w.
+- [2N, N+n] → 1/(x;x)_∞, then Tannery's theorem.
+
+This is the theta-side input for the genus-one Deligne constant a(1) = 0 (J10).
+
 ## Newly checked Arakelov normalization of the torus determinant (convention note §3.4): 2026-10-27
 
 Receipt: `verification/jorgenson-elliptic-arakelov-determinant-20261027/receipt.json`.
