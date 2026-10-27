@@ -74,8 +74,10 @@ private theorem actualRRSupportFrame_rank_card :
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  simpa using (Module.finrank_eq_card_basis
-    ((b).map (actualRRSupportWeightedEvaluation C E σ N c w hw))).symm
+  have h1 := Module.finrank_eq_card_basis
+    ((b).map (actualRRSupportWeightedEvaluation C E σ N c w hw))
+  rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at h1
+  exact h1.symm
 
 /-- The original support order, not a choice of a new arithmetic basis. -/
 def actualRRSupportFramePointIndex :
@@ -143,12 +145,12 @@ theorem actualRRSupportFrameCoordinateGram_eq :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   ext k l
-  simp only [actualRRSupportFrameCoordinateGram,
-    Matrix.mul_apply, Matrix.conjTranspose_apply, actualRRSupportFrameMetricMatrix_apply]
-  exact (Equiv.sum_comp (actualRRSupportFramePointIndex C E σ N hN c w hw)
-    (fun j => star
-      (c j (actualRRRestrictionPointEvaluation C E σ N j (b k)) / (w j : ℂ)) *
-      (c j (actualRRRestrictionPointEvaluation C E σ N j (b l)) / (w j : ℂ)))).symm
+  rw [Matrix.mul_apply]
+  unfold actualRRSupportFrameCoordinateGram
+  rw [← Equiv.sum_comp (actualRRSupportFramePointIndex C E σ N hN c w hw)]
+  refine Finset.sum_congr rfl (fun x _ => ?_)
+  rw [Matrix.conjTranspose_apply, actualRRSupportFrameMetricMatrix_apply,
+    actualRRSupportFrameMetricMatrix_apply]
 
 /-- Determinant metric readback; this is the same tiny proof for numerator and
 unit and does not assume a global norm equation. -/
@@ -168,16 +170,17 @@ theorem actualRRSupportFrameCoordinateNorm_eq_det :
       Complex.ofReal_re]
   rw [h, Real.sqrt_sq (norm_nonneg _)]
 
+set_option maxHeartbeats 2000000 in
 theorem actualRRSupportFrameMetricMatrix_det_ne_zero :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    (actualRRSupportFrameMetricMatrix C E σ N hN c w hw).det ≠ 0 :=
+    (actualRRSupportFrameMetricMatrix C E σ N hN c w hw).det ≠ 0 := by
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
- 
-  (LinearEquiv.isUnit_det (actualRRSupportWeightedEvaluation C E σ N c w hw) b
+  unfold actualRRSupportFrameMetricMatrix
+  exact (LinearEquiv.isUnit_det (actualRRSupportWeightedEvaluation C E σ N c w hw) b
     ((Pi.basisFun ℂ J).reindex (actualRRSupportFramePointIndex C E σ N hN c w hw).symm)).ne_zero
 
 include hw in
