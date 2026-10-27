@@ -2,11 +2,11 @@ module
 
 public import RequestProject.Jorgenson.ForwardOriginalSpinCoverRemainderDirectSumCore
 
-/- Compatibility facade: this entire module is explicitly uncompiled.
-The moved declarations are reexported from narrow cores whose validation
-belongs to separate source-bound receipts. Original imports and all unmoved
-bytes are preserved; retained historical commentary and remaining proof
-bodies are not newly validated here. -/
+/- Compatibility facade. The moved declarations are reexported from narrow
+cores whose validation belongs to separate source-bound receipts. Original
+imports are preserved. As of 2026-10-27 this module and its remaining
+declarations compile and are audited
+(`verification/jorgenson-original-cover-mellin-direct-sum-20261027`). -/
 
 public import RequestProject.Jorgenson.ForwardOriginalEllipticScalarZetaDefinitionsCore
 
@@ -99,10 +99,9 @@ theorem originalCoverMellinRemainder_differentiableAt
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b)
     {s : ℂ} (hs : -1 < s.re) :
     DifferentiableAt ℂ (originalCoverMellinRemainder c a b hb) s := by
-  exact (spinDoubleCoverSpectralControl c a b hb).
-    twoTermHeatRemainder_mellin_differentiableAt
+  exact (spinDoubleCoverSpectralControl c a b hb).twoTermHeatRemainder_mellin_differentiableAt
       (spinDoubleCoverTwoTermExpansion c a b hb)
-      (a := (1 : ℝ)) (by norm_num) (by norm_num)
+      (a := (1 : ℝ)) (by norm_num) (le_of_eq rfl)
       (s := s) (by simpa using hs)
 
 /-- Analytic identity for the independently constructed genuine
@@ -119,14 +118,12 @@ theorem originalCoverMellinRemainder_eq_scalar_add_spin
   let ES := originalSpinTwoTermExpansion a b hb false false
   let ET := originalSpinTwoTermExpansion a b hb
       (spinCoverEpsilon c) (spinCoverDelta c)
-  have hScalar := (originalSpinSpectralControl a b hb false false).
-    twoTermHeatRemainder_mellinConvergent ES
-      (a := (1 : ℝ)) (by norm_num) (by norm_num)
+  have hScalar := (originalSpinSpectralControl a b hb false false).twoTermHeatRemainder_mellinConvergent ES
+      (a := (1 : ℝ)) (by norm_num) (le_of_eq rfl)
       (s := s) (by simpa only [ES] using hs)
   have hSpin := (originalSpinSpectralControl a b hb
-      (spinCoverEpsilon c) (spinCoverDelta c)).
-    twoTermHeatRemainder_mellinConvergent ET
-      (a := (1 : ℝ)) (by norm_num) (by norm_num)
+      (spinCoverEpsilon c) (spinCoverDelta c)).twoTermHeatRemainder_mellinConvergent ET
+      (a := (1 : ℝ)) (by norm_num) (le_of_eq rfl)
       (s := s) (by simpa only [ET] using hs)
   have hAdd := (hasMellin_add hScalar hSpin).2
   have hFunc : mellin (twoTermHeatRemainder
@@ -141,6 +138,7 @@ theorem originalCoverMellinRemainder_eq_scalar_add_spin
     unfold mellin
     apply setIntegral_congr_fun measurableSet_Ioi
     intro t ht
+    dsimp only
     rw [originalCoverHeatRemainder_eq_scalar_add_spin
       c a b t hb ht]
   unfold originalCoverMellinRemainder originalSpinMellinRemainder

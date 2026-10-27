@@ -91,16 +91,22 @@ theorem originalSpinZeta_deriv_zero
     apply DifferentiableAt.add
       (originalSpinMellinRemainder_differentiableAt a b hb ε δ
         (by norm_num : (-1 : ℝ) < (0 : ℂ).re))
-    exact differentiableAt_const.div
+    exact (differentiableAt_const _).div
       (differentiableAt_id.sub_const 1) (by norm_num)
   have hnum : HasDerivAt (fun s : ℂ => s * H s) (H 0) 0 := by
     convert (hasDerivAt_id (0 : ℂ)).mul hH.hasDerivAt
       using 1 <;> simp
   have hinv : DifferentiableAt ℂ
-      (fun s : ℂ => (Complex.Gamma (s+1))⁻¹) 0 :=
-    (Complex.differentiable_one_div_Gamma.comp
-      (differentiableAt_id.add_const 1)) 0
-  have h := hnum.mul hinv.hasDerivAt
+      (fun s : ℂ => (Complex.Gamma (s+1))⁻¹) 0 := by
+    have h1 := (Complex.differentiable_one_div_Gamma
+      ((0 : ℂ) + 1)).comp (0 : ℂ)
+      ((differentiableAt_id).add_const (1 : ℂ))
+    simpa [Function.comp_def, one_div] using h1
+  have h : HasDerivAt
+      (fun s : ℂ => s * H s * (Complex.Gamma (s+1))⁻¹)
+      (H 0 * (Complex.Gamma (0+1))⁻¹ +
+        0 * H 0 * deriv (fun s : ℂ => (Complex.Gamma (s+1))⁻¹) 0) 0 :=
+    hnum.mul hinv.hasDerivAt
   have heq :
       (fun s : ℂ => s * H s * (Complex.Gamma (s+1))⁻¹) =
         originalSpinZeta a b hb ε δ htwist := by
@@ -110,7 +116,7 @@ theorem originalSpinZeta_deriv_zero
   have hd := h.deriv
   simp only [Complex.Gamma_one,inv_one,mul_one,zero_mul,
     add_zero] at hd
-  simpa [H] using hd
+  simpa [H, div_neg, sub_eq_add_neg] using hd
 
 /-- The actual nontrivial spin regularized determinant is obtained
 from the ORIGINAL computed zeta derivative, not assigned an eta value. -/

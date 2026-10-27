@@ -11,6 +11,33 @@ This is the authoritative current register; earlier “current”, “next” an
 - General-period quadratic/shifted heat summability, Gaussian/Poisson interchange, the two-stage Poisson and reciprocal theta equation, actual spectral control, the HeatTwoTerm O(t) remainder, WeakFEPair and auxiliary theta Mellin receiver are checked and published. See [ForwardEllipticAreaOneThetaPoissonCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaPoissonCore.lean) and [ForwardEllipticAreaOneThetaMellinCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaMellinCore.lean). Lambda is meromorphic; Lambda-zero is the entire regular part. The checked HasMellin statement is on Re(s)>1.
 - Previously completed square/row/eta and source-bound recovery packets are included in baseline `7c524e8a`. Their specific checked scope does not establish the general arbitrary-period endpoint below.
 
+## Newly checked cover Mellin direct sum (gap 2): 2026-10-27
+
+Same environment and limits as gap 1 below. Receipt:
+`verification/jorgenson-original-cover-mellin-direct-sum-20261027/receipt.json`. Audit:
+`Verification/JorgensonOriginalCoverMellinDirectSumAudit.lean`, with 11 axiom reports. All of
+them use only propext, Classical.choice and Quot.sound, and `check_source.py` reports no findings.
+
+**Now compiling and audited**, in `ForwardSpinCoverMellinDirectSum.lean`:
+- `originalCoverMellinRemainder_differentiableAt`: the cover Mellin remainder is holomorphic on
+  Re(s) > −1.
+- `originalCoverMellinRemainder_eq_scalar_add_spin`: additivity of the Mellin remainders.
+- `originalCoverZeta_eq_scalar_add_spin`: the analytic direct sum
+  **Z_cover(s) = Z_scalar(s) + Z_spin(s) for Re(s) > −1**.
+- `originalEllipticScalarZeta_zero` and `originalEllipticCoverZeta_zero`: both are −1 at s = 0.
+
+**On its import path**, proof-only repairs made these compile:
+- `ForwardSpinEllipticZetaZero`: Z_spin(0) = 0, and Z_spin′(0) = M_R(0) − b/4π.
+- `ForwardSpinEllipticZetaDirichlet`: Z_spin is the positive Dirichlet series on Re(s) > 1.
+- `ForwardFlatTorusZeroMode`.
+
+The repairs consisted of Mathlib API renames, line breaks after field-access dots, and
+`1 ≤ E.time` goals proved by `rfl`. No statement changed.
+
+**Next (gap 3):** the cover determinant and the three spin η-determinants
+(`originalCoverDeterminant_eq_eta_general`, `ForwardSpinCoverThreeTwistedEta`). These need
+M_R(0) evaluated as a theta-characteristic logarithmic norm.
+
 ## Newly checked cover summability and spectral control (gap 1): 2026-10-27
 
 Built and audited locally under Lean 4.28.0 with Mathlib `v4.28.0`. Mathlib was compiled from

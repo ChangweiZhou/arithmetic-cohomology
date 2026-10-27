@@ -57,5 +57,5 @@ theorem flatTorusClosedLaplacian_zero_graph_iff (a b : ℝ) (hb : b ≠ 0)
       simp [flatTorusEigenvalue]
     · simp [hk]
 
-/-- Exact zero multiplicity of the computed complete spectral enumeration. -/
+/- (moved) Exact zero multiplicity of the computed complete spectral enumeration. -/
 end ArithCoh.Jorgenson.ForwardFlatTorus

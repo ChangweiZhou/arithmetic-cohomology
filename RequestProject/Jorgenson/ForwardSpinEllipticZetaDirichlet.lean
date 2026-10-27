@@ -73,7 +73,7 @@ private theorem spinOriginalCutoff_hasMellin
     · simp [spinOriginalCutoff,indicator_of_notMem hu]
   rw [hEq]
   convert hC using 1
-  · rw [hp.2]
+  · rw [hp.2, smul_eq_mul]
     ring
 
 /-- Original positive heat equals the genuine remainder plus the
@@ -116,7 +116,7 @@ theorem originalSpinPositiveMellin_eq_regularized
   let S := originalSpinSpectralControl a b hb ε δ
   let E := originalSpinTwoTermExpansion a b hb ε δ
   have hR := S.twoTermHeatRemainder_mellinConvergent
-    E (a := (1 : ℝ)) (by norm_num) (by norm_num)
+    E (a := (1 : ℝ)) (by norm_num) (le_of_eq rfl)
     (s := s) (by
       simpa only [E] using
         (show -(1 : ℝ) < s.re by linarith))
@@ -147,8 +147,8 @@ theorem originalSpinZeta_eq_positiveDirichlet
     Complex.Gamma_ne_zero_of_re_pos (by linarith)
   have hM := originalSpinPositiveMellin_eq_regularized
     a b hb ε δ htwist hs
-  have hD := (originalSpinSpectralControl a b hb ε δ).
-    positive_dirichlet_tsum hs
+  have hD := (originalSpinSpectralControl a b hb ε δ).positive_dirichlet_tsum
+    hs
   unfold originalSpinZeta
   rw [← hM]
   rw [Complex.Gamma_add_one s hs0]
