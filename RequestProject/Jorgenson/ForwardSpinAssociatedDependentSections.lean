@@ -75,8 +75,7 @@ noncomputable def originalSpinDependentSectionOfAssociated
   over y := by
     have h := originalSpinDependentTotal_projection c a b hb
       ((originalSpinDependentTotalHomeomorph c a b hb).symm (s.toFun y))
-    rw [(originalSpinDependentTotalHomeomorph c a b hb).
-      apply_symm_apply] at h
+    rw [(originalSpinDependentTotalHomeomorph c a b hb).apply_symm_apply] at h
     exact h.symm.trans (s.over y)
 
 /-- Conversely, any original dependent continuous spin-line
@@ -91,9 +90,8 @@ noncomputable def originalSpinAssociatedSectionOfDependent
         (s.toFun y),
       (originalSpinDependentTotalHomeomorph c a b hb).continuous.comp
         s.toFun.continuous⟩
-  over y := by
-    rw [originalSpinDependentTotal_projection c a b hb]
-    exact s.over y
+  over y :=
+    (originalSpinDependentTotal_projection c a b hb (s.toFun y)).trans (s.over y)
 
 /-- The TWO actual geometric continuous-section translations
 are inverse. Neither direction chooses a global continuous
@@ -109,20 +107,19 @@ noncomputable def originalSpinContinuousSectionsEquiv
     intro s
     cases s with
     | mk f hf =>
+        unfold originalSpinAssociatedSectionOfDependent
+          originalSpinDependentSectionOfAssociated
         congr 1
         apply ContinuousMap.ext
         intro y
-        exact (originalSpinDependentTotalHomeomorph c a b hb).
-          symm_apply_apply (f y)
+        exact (originalSpinDependentTotalHomeomorph c a b hb).symm_apply_apply (f y)
   right_inv := by
     intro s
     cases s with
     | mk f hf =>
+        unfold originalSpinAssociatedSectionOfDependent
+          originalSpinDependentSectionOfAssociated
         congr 1
-        apply ContinuousMap.ext
-        intro y
-        exact (originalSpinDependentTotalHomeomorph c a b hb).
-          apply_symm_apply (f y)
 
 /-- The fibrewise Hermitian metric of the ACTUAL sign-associated
 spin bundle descends to the dependent Mathlib total space,
