@@ -1,0 +1,24 @@
+import RequestProject.Jorgenson.ForwardSphereZetaContinuationCore
+
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphere_exp_even_remainder_four
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphere_exp_even_remainder_two
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphere_log_one_add_taylor
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphere_log_sq_vs_product
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereRemainderTerm_eq
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphere_bracket_norm_le
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereRemainderTerm_norm_le
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereRemainder_differentiableOn
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereRemainder_norm_le_sq
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereRemainder_hasDerivAt_zero
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphere_hasSum_weighted_average
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphere_hasSum_modes
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereZetaRegularPart_differentiable
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereClearedPole_eq
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereClearedPole_hasDerivAt_zero
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereSpectralZeta_eq_continued
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphere_hasSum_modes_continued
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereZetaContinued_differentiableOn
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereZetaContinued_zero
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereZetaContinued_hasDerivAt_zero
+#print axioms ArithCoh.Jorgenson.ForwardSphere.originalSphereScalarPositiveZeta_eq_continued
+#print axioms ArithCoh.Jorgenson.ForwardSphere.originalSphereZeta_continuation_package

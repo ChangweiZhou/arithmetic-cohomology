@@ -11,6 +11,40 @@ This is the authoritative current register; earlier “current”, “next” an
 - General-period quadratic/shifted heat summability, Gaussian/Poisson interchange, the two-stage Poisson and reciprocal theta equation, actual spectral control, the HeatTwoTerm O(t) remainder, WeakFEPair and auxiliary theta Mellin receiver are checked and published. See [ForwardEllipticAreaOneThetaPoissonCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaPoissonCore.lean) and [ForwardEllipticAreaOneThetaMellinCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaMellinCore.lean). Lambda is meromorphic; Lambda-zero is the entire regular part. The checked HasMellin statement is on Re(s)>1.
 - Previously completed square/row/eta and source-bound recovery packets are included in baseline `7c524e8a`. Their specific checked scope does not establish the general arbitrary-period endpoint below.
 
+## Newly checked genus-zero sphere zeta continuation and ζ′(0) (J16 scalar): 2026-10-27
+
+Same environment and limits as gaps 1–3. Receipt:
+`verification/jorgenson-sphere-zeta-continuation-20261027/receipt.json`. Audit:
+`Verification/JorgensonSphereZetaContinuationAudit.lean`, with 22 axiom reports. All use only
+propext, Classical.choice and Quot.sound, and `check_source.py` reports no findings.
+
+**Endpoint** `originalSphereZeta_continuation_package` (`ForwardSphereZetaContinuationCore.lean`).
+The original round-unit-sphere positive spectrum l(l+1) with multiplicity 2l+1
+(`ForwardSphereScalarSpectralInputs`) has spectral zeta
+ζ_S²(s) = Σ_{l≥1} (2l+1)(l(l+1))^{-s}. The packet proves:
+
+- **Identity.** For Re s > 1, ζ_S²(s) = 2ζ(2s−1) − 1/2 − (s²/2)(2ζ(2s+1) − 1/2) + G(s).
+  - ζ is Mathlib's `riemannZeta`.
+  - G = Σ g_l is an explicit remainder with ‖g_l(s)‖ ≤ 6‖s‖²K(‖s‖)/l² for Re s ≥ −1/2.
+- **Continuation.** The pole of ζ(2s+1) at s = 0 is cleared using Mathlib's entire regular part
+  ζ(w) − 1/((w−1)Γℝ(w)). The continued function is holomorphic on {Re s > −1/2, s ≠ 1}.
+  - It agrees with the original real Dirichlet series `originalSphereScalarPositiveZeta` for real σ > 1.
+- **Values.** ζ_S²(0) = −2/3 and ζ_S²′(0) = 4ζ′(−1) − 1/2.
+  - Hence log det′Δ_S² = 1/2 − 4ζ′(−1) for the round unit sphere.
+  - ζ′(−1) is `deriv riemannZeta (-1)`; no Glaisher constant or sphere determinant is assumed.
+
+**Modules.**
+
+- `ForwardSphereZetaElementaryBounds`: even exp Taylor remainders and the |x²/(1+x) − log(1+x)²| ≤ 8x⁴ comparison.
+- `ForwardSphereZetaRemainder`: the remainder G, its holomorphy, and ‖G(s)‖ ≤ C‖s‖², which gives G(0) = G′(0) = 0.
+- `ForwardSphereZetaContinuationCore`: the Dirichlet identity, pole clearing, continuation, value and derivative.
+
+**Still open.**
+
+- The identification of the harmonic-polynomial count with the actual P¹ Laplace eigenspaces.
+- The Arakelov/Faltings metric rescaling of the sphere, and the spin (Dirac) sphere spectrum.
+- The genus-zero anchor in the Faltings normalization.
+
 ## Newly checked genus-one spin determinants in eta form (gap 3): 2026-10-27
 
 Same environment and limits as gaps 1–2. Receipt:
