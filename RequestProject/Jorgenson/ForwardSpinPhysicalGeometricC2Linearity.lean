@@ -194,9 +194,7 @@ theorem OriginalSpinPhysicalC2Data.dolbeault_add
   ext x
   dsimp [OriginalSpinPhysicalC2Data.dolbeault,
     OriginalSpinPhysicalC2Data.add]
-  simp only [ContinuousMap.comp_apply,ContinuousMap.add_apply,
-    ContinuousMap.smul_apply]
-  module
+  ring
 
 /-- The same genuine physical C² Wirtinger differential commutes
 with ANY COMPLEX scalar, including the sign -1 of the original
@@ -208,8 +206,6 @@ theorem OriginalSpinPhysicalC2Data.dolbeault_smul
   ext x
   dsimp [OriginalSpinPhysicalC2Data.dolbeault,
     OriginalSpinPhysicalC2Data.smul]
-  simp only [ContinuousMap.comp_apply,ContinuousMap.smul_apply,
-    smul_eq_mul]
   ring
 
 theorem OriginalSpinPhysicalC2Data.dolbeault_zero
