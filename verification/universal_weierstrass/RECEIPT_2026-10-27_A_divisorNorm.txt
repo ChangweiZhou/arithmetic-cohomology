@@ -1,0 +1,27 @@
+# Receipt: DivisorNorm (targeted; its imports are covered by RECEIPT_2026-10-27_A_divisors.txt)
+date_utc: 2026-10-27T10:54:32Z
+git_head_before_commit: 19d422c57b93113fc279b0ccebddb7956a8ec039
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+96be1a1a4391dae5bd70350122ba8fcd98617010d8dcb7baaaa3911986955f25  RequestProject/Mumford/UniversalWeierstrass/DivisorNorm.lean
+9f4cca7eb4dc02f01422952bbab8bf96c67b5087454b8b524a80246c909306af  RequestProject/Mumford/UniversalWeierstrass/DivisorZ.lean
+e2a1d3fe1393e27776e0d9d215797ef2ee58e372af2cab52692fc1c35b08de64  Verification/DivisorNormAudit.lean
+
+## command 1: lake build RequestProject.Mumford.UniversalWeierstrass.DivisorNorm (its olean deleted first)
+✔ [2532/2532] Built RequestProject.Mumford.UniversalWeierstrass.DivisorNorm (12s)
+Build completed successfully (2532 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DivisorNormAudit.lean
+'ArithCoh.UniversalWeierstrass.MonicPolar.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.MonicPolar.mul_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mulFMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.ker_projF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.norm_mul_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide
+(no matches)

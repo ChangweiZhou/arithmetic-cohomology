@@ -771,6 +771,10 @@ File: `SingY.lean`.
     divisor of degree zero with finite flat parts.
   - `symbolOf f g = N_{V(f)}(g)`: the norm-convention symbol `⟨div f, g⟩` on the affine part.
     `symbolOf_mul_right` is the norm rule in `g`.
+  - `norm_mul_divisor` (`DivisorNorm.lean`, targeted receipt
+    `RECEIPT_2026-10-27_A_divisorNorm.txt`): `Nm_{V(fg)}(h) = Nm_{V(f)}(h)·Nm_{V(g)}(h)`. It comes
+    from `0 → O/(g) --f--> O/(fg) → O/(f) → 0` and `LinearMap.det_eq_det_mul_det`. With the
+    previous item, the symbol is multiplicative in both slots.
 - Already available from §15: the zero section is Cartier on `D₊(Y)` and absent from `D₊(Z)`
   (`IO_cartier`); twists `𝒪(n·O)` for all `n`; the restriction sequences with their determinant
   isomorphisms; VAR2 as an isomorphism; DRR for `L = 𝒪(n·O)` (§17).
