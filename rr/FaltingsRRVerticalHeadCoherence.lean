@@ -82,7 +82,7 @@ theorem verticalAssoc_section {X : Scheme.{0}}
     change tensorLineCoordinate V AF AG hV t W hWV'
       (sheafTensorSection F G W (x ⊗ₜ[Γ(X,W)] y)) *
         chartSections d t hWV' ((lineFrameIso V D hV).inv.app W z) = _
-    rw [tensorLineCoordinate_tmul, lineFrameIso_inv_coordinates]
+    rw [tensorLineCoordinate_tmul, ArithCoh.RelativeCanonical.lineFrameIso_inv_coordinates]
   have hright : chartSections abd t hWV' (right.hom.app W r) =
       (AF t).e W hWV' x * ((AG t).e W hWV' y * (D t).e W hWV' z) := by
     change chartSections abd t hWV'
@@ -96,7 +96,7 @@ theorem verticalAssoc_section {X : Scheme.{0}}
     change chartSections a t hWV' ((lineFrameIso V AF hV).inv.app W x) *
       tensorLineCoordinate V AG D hV t W hWV'
         (sheafTensorSection G H W (y ⊗ₜ[Γ(X,W)] z)) = _
-    rw [tensorLineCoordinate_tmul, lineFrameIso_inv_coordinates]
+    rw [tensorLineCoordinate_tmul, ArithCoh.RelativeCanonical.lineFrameIso_inv_coordinates]
   have hAssoc :
       (ArithCoh.DRR.HorizontalIteration.tensorAssocLineIso
         F G H hF hG hH).inv.app W r = l := by
@@ -178,13 +178,17 @@ private theorem verticalTensorUnitTail_section {X Y : Scheme.{0}} (f : Y ⟶ X)
         (sheafTensorSection F G W (x ⊗ₜ[Γ(X,W)] y))) =
       (show Γ(Y,f ⁻¹ᵁ W) from eF.hom.app (f ⁻¹ᵁ W)
         (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).app W x)) •
-      (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app G).app W y) := by
-  let c := commonFrames F G hF hG
-  change (sheafTensorLeftUnitIso _).hom.app _
-    ((sheafTensorMap eF.hom (𝟙 _)).app _
-      ((originalTensorPullbackIso f c.U c.A c.B c.iSup_eq_top).hom.app _ _)) = _
-  rw [originalTensorPullbackIso_unit_tmul f c.U c.A c.B c.iSup_eq_top i W hW,
-    sheafTensorSection_map, leftUnit_section]
+      (show Γ((Scheme.Modules.pullback f).obj G, f ⁻¹ᵁ W) from
+        ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app G).app W y) := by
+  rw [show verticalTensorUnitTail f F G hF hG eF =
+      originalTensorPullbackIso f (commonFrames F G hF hG).U (commonFrames F G hF hG).A
+        (commonFrames F G hF hG).B (commonFrames F G hF hG).iSup_eq_top ≪≫
+      sheafTensorIso eF (Iso.refl _) ≪≫ sheafTensorLeftUnitIso _ from rfl]
+  rw [Iso.trans_hom, Iso.trans_hom, Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.comp_app,
+    ConcreteCategory.comp_apply, ConcreteCategory.comp_apply,
+    originalTensorPullbackIso_unit_tmul f _ _ _ _ i W hW]
+  rw [show (sheafTensorIso eF (Iso.refl ((Scheme.Modules.pullback f).obj G))).hom =
+      sheafTensorMap eF.hom (𝟙 _) from rfl, sheafTensorSection_map, leftUnit_section]
   rfl
 
 /-- Naturality of the original left unit, checked on the original tensor
@@ -210,12 +214,18 @@ private theorem verticalTensorUnit_product {X Y : Scheme.{0}} (f : Y ⟶ X)
      originalTensorPullbackIso f c.U c.A c.B c.iSup_eq_top ≪≫
        sheafTensorIso eF eG ≪≫ sheafTensorLeftUnitIso _) =
       verticalTensorUnitTail f F G hF hG eF ≪≫ eG := by
+  let Q := originalTensorPullbackIso f (commonFrames F G hF hG).U (commonFrames F G hF hG).A
+    (commonFrames F G hF hG).B (commonFrames F G hF hG).iSup_eq_top
   apply Iso.ext
-  dsimp [verticalTensorUnitTail]
+  change Q.hom ≫ sheafTensorMap eF.hom eG.hom ≫
+      (sheafTensorLeftUnitIso (SheafOfModules.unit Y.ringCatSheaf)).hom =
+    (Q.hom ≫ sheafTensorMap eF.hom (𝟙 _) ≫
+      (sheafTensorLeftUnitIso ((Scheme.Modules.pullback f).obj G)).hom) ≫ eG.hom
   rw [show sheafTensorMap eF.hom eG.hom =
     sheafTensorMap eF.hom (𝟙 _) ≫ sheafTensorMap (𝟙 _) eG.hom by
-      rw [← sheafTensorMap_comp]; simp]
-  simp only [Category.assoc, verticalLeftUnit_naturality]
+      rw [← sheafTensorMap_comp]; simp only [Category.id_comp, Category.comp_id]]
+  simp only [Category.assoc]
+  rw [verticalLeftUnit_naturality]
 
 /-- Exact associator compatibility needed by one finite06 vertical successor.
 The proof retains the actual common-frame maps on all four tensor nodes. -/
@@ -239,13 +249,13 @@ theorem verticalTensorUnitTail_assoc {X Y : Scheme.{0}} (f : Y ⟶ X)
     (sheafTensor_locallyRankOne G H hG hH)
   let R : X → X.Opens := fun i =>
     cFG.U i ⊓ cGH.U i ⊓ cL.U i ⊓ cR.U i ⊓ verticalAssocCover F G H hF hG hH i
-  have hFG (i) : R i ≤ cFG.U i := by dsimp [R]; exact inf_le_left.trans
-    (inf_le_left.trans (inf_le_left.trans inf_le_left))
-  have hGH (i) : R i ≤ cGH.U i := by dsimp [R]; exact inf_le_left.trans
-    (inf_le_left.trans (inf_le_left.trans inf_le_right))
-  have hL (i) : R i ≤ cL.U i := by dsimp [R]; exact inf_le_left.trans (inf_le_left.trans inf_le_right)
-  have hR' (i) : R i ≤ cR.U i := by dsimp [R]; exact inf_le_left.trans inf_le_right
-  have hAs (i) : R i ≤ verticalAssocCover F G H hF hG hH i := inf_le_right
+  have hFG : ∀ i, R i ≤ cFG.U i := fun i =>
+    inf_le_left.trans (inf_le_left.trans (inf_le_left.trans inf_le_left))
+  have hGH : ∀ i, R i ≤ cGH.U i := fun i =>
+    inf_le_left.trans (inf_le_left.trans (inf_le_left.trans inf_le_right))
+  have hL : ∀ i, R i ≤ cL.U i := fun i => inf_le_left.trans (inf_le_left.trans inf_le_right)
+  have hR' : ∀ i, R i ≤ cR.U i := fun i => inf_le_left.trans inf_le_right
+  have hAs : ∀ i, R i ≤ verticalAssocCover F G H hF hG hH i := fun _ => inf_le_right
   have hR : (⨆ i, R i) = ⊤ := by
     apply top_unique
     intro i _
@@ -288,13 +298,15 @@ private theorem verticalPullbackUnit_section {X Y : Scheme.{0}} (f : Y ⟶ X)
     (pullbackUnitIso f).hom.app (f ⁻¹ᵁ W)
       (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
         (SheafOfModules.unit X.ringCatSheaf)).app W r) = f.app W r := by
-  have h := congrArg
-    (fun t : SheafOfModules.unit X.ringCatSheaf ⟶
-      (Scheme.Modules.pushforward f).obj (SheafOfModules.unit Y.ringCatSheaf) => t.app W r)
-    (SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit
-      f.toRingCatSheafHom)
-  rw [Adjunction.homEquiv_unit] at h
-  exact h
+  have h : (Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+      (SheafOfModules.unit X.ringCatSheaf) ≫
+      (Scheme.Modules.pushforward f).map (pullbackUnitIso f).hom =
+      SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom := by
+    change (Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _
+      (pullbackUnitIso f).hom = _
+    exact SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit
+      f.toRingCatSheafHom
+  exact congrArg (fun q => q.app W r) h
 
 /-- Zero-power removal is the pullback of the SAME arithmetic left unit. -/
 theorem verticalTensorUnitTail_unit {X Y : Scheme.{0}} (f : Y ⟶ X)
@@ -308,7 +320,7 @@ theorem verticalTensorUnitTail_unit {X Y : Scheme.{0}} (f : Y ⟶ X)
   apply verticalTensorPullback_hom_ext f O H c.U c.A c.B c.iSup_eq_top _
   intro i r x
   rw [verticalTensorUnitTail_section f O H _ _ _ i (c.U i) le_rfl,
-    verticalPullbackUnit_section, pullbackUnit_naturality, leftUnit_section]
+    verticalPullbackUnit_section, Functor.mapIso_hom, pullbackUnit_naturality, leftUnit_section]
   exact (Scheme.Modules.Hom.app_smul
     ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app H) r x).symm
 
@@ -424,11 +436,22 @@ theorem actualRRVerticalPowerTailComplexIso_succ (positive : Bool) (n : ℕ) :
       actualRRVerticalSignedFactorTailIso C hregular hdim p hp σ (sheafTensor G N)
         (sheafTensor_locallyRankOne G N hG hN) positive ≪≫
       actualRRVerticalPowerTailComplexIso C hregular hdim p hp σ N hN positive n := by
-  dsimp only
-  unfold actualRRVerticalPowerTailComplexIso actualRRVerticalSignedFactorTailIso
-  conv_lhs => dsimp only [(coherenceFactors% actualRRVerticalPrimePowerComplexUnitIso)]
-  rw [verticalTensorUnit_product]
-  exact verticalTensorUnitTail_assoc (complexFibreι C σ) _ _ N _ _ hN _ _
+  intro F hF G hG
+  have key : (coherenceFactors% actualRRVerticalPrimePowerComplexUnitIso)
+      C hregular hdim p hp σ positive (n+1) =
+      verticalTensorUnitTail (complexFibreι C σ) F G hF hG
+        (actualRRVerticalSignedFactorComplexUnitIso C hregular hdim p hp σ positive) ≪≫
+      (coherenceFactors% actualRRVerticalPrimePowerComplexUnitIso)
+        C hregular hdim p hp σ positive n := by
+    rw [← verticalTensorUnit_product]
+    rw [(coherenceFactors% actualRRVerticalPrimePowerComplexUnitIso.eq_2)]
+    cases positive <;> rfl
+  show verticalTensorUnitTail (complexFibreι C σ) (sheafTensor F G) N
+    (sheafTensor_locallyRankOne F G hF hG) hN
+    ((coherenceFactors% actualRRVerticalPrimePowerComplexUnitIso)
+      C hregular hdim p hp σ positive (n+1)) = _
+  rw [key]
+  exact verticalTensorUnitTail_assoc (complexFibreι C σ) F G N hF hG hN _ _
 
 /-- Literal fixed-list head is this same integer-power removal, not an
 independently trivialized carrier. -/
@@ -444,10 +467,12 @@ theorem actualRRVerticalConsPullbackIso_eq_power
         ((coherenceLines% actualRRFiniteSheafList_locallyRankOne) C hregular hdim d ps)
         ((coherenceFactors% actualRRVerticalIntegerPrimeComplexUnitIso)
           C hregular hdim p hp σ (d p)) := by
-  dsimp only [(coherenceHead% actualRRFiniteSheafList_vertical_consPullbackIso),
-    (coherenceHead% actualRRComplexFiniteSheafList_vertical_consIso)]
-  conv_lhs => dsimp only [(coherenceFold% actualRRFiniteSheafList_complexPullbackIso)]
-  exact verticalTensorUnitTail_suffix (complexFibreι C σ) _ _ _ _ _ _ _
+  rw [(coherenceHead% actualRRFiniteSheafList_vertical_consPullbackIso.eq_1),
+    (coherenceHead% actualRRComplexFiniteSheafList_vertical_consIso.eq_1),
+    (coherenceFold% actualRRFiniteSheafList_complexPullbackIso.eq_2)]
+  rw [← verticalTensorUnitTail_suffix (complexFibreι C σ) _ _ _ _ _ _
+    ((coherenceFold% actualRRFiniteSheafList_complexPullbackIso) C hregular hdim σ d ps)]
+  simp only [Iso.trans_assoc]
 end ActualPower
 
 private theorem verticalTensorUnitTail_arithmeticIso {X Y : Scheme.{0}} (f : Y ⟶ X)
@@ -499,7 +524,8 @@ theorem verticalComm_section {X : Scheme.{0}}
   rw [show R.hom.app W (R.inv.app W (L.hom.app W
     (sheafTensorSection F G W (x ⊗ₜ[Γ(X,W)] y)))) =
     L.hom.app W (sheafTensorSection F G W (x ⊗ₜ[Γ(X,W)] y)) from
-      congrArg (fun k => k.app W _) R.inv_hom_id]
+      congrArg (fun k : chartModule c.U p ⟶ chartModule c.U p => k.app W
+        (L.hom.app W (sheafTensorSection F G W (x ⊗ₜ[Γ(X,W)] y)))) R.inv_hom_id]
   apply (chartSections p i hW).injective
   change tensorLineCoordinate c.U c.A c.B c.iSup_eq_top i W hW
     (sheafTensorSection F G W (x ⊗ₜ[Γ(X,W)] y)) = _
@@ -513,7 +539,8 @@ theorem verticalComm_section {X : Scheme.{0}}
   simp only [chartSections_apply, chartSecMul_apply, map_mul]
   change _ = chartSections c.cocG i hW (g.inv.app W y) *
     chartSections c.cocF i hW (f.inv.app W x)
-  rw [lineFrameIso_inv_coordinates, lineFrameIso_inv_coordinates, mul_comm]
+  rw [ArithCoh.RelativeCanonical.lineFrameIso_inv_coordinates,
+    ArithCoh.RelativeCanonical.lineFrameIso_inv_coordinates, mul_comm]
 
 private theorem verticalTensorUnit_commProduct {X Y : Scheme.{0}} (f : Y ⟶ X)
     (F G : X.Modules) (hF : LocallyRankOne F) (hG : LocallyRankOne G)
@@ -538,7 +565,7 @@ private theorem verticalTensorUnit_commProduct {X Y : Scheme.{0}} (f : Y ⟶ X)
     verticalTensorUnitTail_section f G F hG hF eG i (U i) inf_le_right,
     verticalTensorUnitTail_section f F G hF hG eF i (U i) inf_le_left,
     Scheme.Modules.Hom.app_smul, Scheme.Modules.Hom.app_smul]
-  exact mul_comm _ _
+  exact mul_comm (G := Γ(Y, f ⁻¹ᵁ U i)) _ _
 
 section ActualCancellation
 variable {K : Type} [Field K] [NumberField K]

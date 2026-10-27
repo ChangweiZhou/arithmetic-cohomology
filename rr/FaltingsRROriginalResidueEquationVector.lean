@@ -181,7 +181,8 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C.toProjecti
 /-- The actual idempotent-supported equation vector, on exactly the quotient
 carrier used by arithmeticOriginalQuotientH0. No arithmetic lift is selected. -/
 def primeHorizontalOriginalResidueEquationSection
-    (j : primeHorizontalPointIndex K (primeHorizontalGenericField C.toProjectiveFlatRelativeCurve E))
+    (j : letI : Algebra K ℂ := σ.toAlgebra
+      primeHorizontalPointIndex K (primeHorizontalGenericField C.toProjectiveFlatRelativeCurve E))
     (pT : Spec (CommRingCat.of ℂ) ⟶ Spec T)
     (hpT : pT ≫ H =
       (primeHorizontalOriginalPoint C.toProjectiveFlatRelativeCurve E σ j).val) :
@@ -203,7 +204,8 @@ connecting map. It need not be a pure tensor or descend to a section over O_K.
 The pending original quotient-unit square is still required to identify its
 boundary with the complex geometric row's boundary. -/
 def primeHorizontalOriginalResidueTensorH0
-    (j : primeHorizontalPointIndex K (primeHorizontalGenericField C.toProjectiveFlatRelativeCurve E))
+    (j : letI : Algebra K ℂ := σ.toAlgebra
+      primeHorizontalPointIndex K (primeHorizontalGenericField C.toProjectiveFlatRelativeCurve E))
     (pT : Spec (CommRingCat.of ℂ) ⟶ Spec T)
     (hpT : pT ≫ H =
       (primeHorizontalOriginalPoint C.toProjectiveFlatRelativeCurve E σ j).val) :

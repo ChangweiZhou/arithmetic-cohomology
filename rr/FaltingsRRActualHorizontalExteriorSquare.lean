@@ -88,6 +88,16 @@ local macro "originalConnectingSquare%" : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsOriginalKappaLambdaAssembly
     `ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalConnectingSquare)
 
+/-- Generic: an equivalence followed by `ofBijective k` is `k` after it. -/
+private theorem actualRRTransOfBijective_toLinearMap {M₁ M₂ M₃ : Type*}
+    [AddCommGroup M₁] [Module ℂ M₁] [AddCommGroup M₂] [Module ℂ M₂]
+    [AddCommGroup M₃] [Module ℂ M₃] (a : M₁ ≃ₗ[ℂ] M₂) (k : M₂ →ₗ[ℂ] M₃)
+    (hk : Function.Bijective k) :
+    (a.trans (LinearEquiv.ofBijective k hk)).toLinearMap = k.comp a.toLinearMap := by
+  ext x
+  rfl
+
+set_option maxHeartbeats 1000000 in
 /-- Literal exterior square for the original arithmetic five-term row after
 scalar extension. The original inclusion, restriction and Ext connecting
 maps are retained. All four squares are supplied by their actual producers;
@@ -160,17 +170,21 @@ def arithmeticOriginalFiveTermInsertion_naturality
   let gq := PointPair.seqG φ S 0
   let gδ := PointPair.seqδ φ S hS
   let g1 := PointPair.seqF φ S 1
+  have hA0 : eA0.toLinearMap = k0.comp a0.toLinearMap :=
+    actualRRTransOfBijective_toLinearMap a0 k0 hκ.1
+  have hA1 : eA1.toLinearMap = k1.comp a1.toLinearMap :=
+    actualRRTransOfBijective_toLinearMap a1 k1 hκ.2
   have sf : eB0.toLinearMap.comp f0 = g0.comp eA0.toLinearMap := by
-    change eB0.toLinearMap.comp f0 = g0.comp (k0.comp a0.toLinearMap)
-    simpa only [LinearMap.comp_assoc] using originalPointInclusion0% C σ E N hN
+    rw [hA0]
+    exact (originalPointInclusion0% C σ E N hN).trans (LinearMap.comp_assoc _ _ _)
   have sq : eQ.toLinearMap.comp fq = gq.comp eB0.toLinearMap :=
     (originalProjectionSquare% C σ E N hN).symm
   have sδ : eA1.toLinearMap.comp fδ = gδ.comp eQ.toLinearMap := by
-    change (k1.comp a1.toLinearMap).comp fδ = gδ.comp eQ.toLinearMap
+    rw [hA1]
     exact (originalConnectingSquare% C σ E N hN).symm
   have sh : eB1.toLinearMap.comp f1 = g1.comp eA1.toLinearMap := by
-    change eB1.toLinearMap.comp f1 = g1.comp (k1.comp a1.toLinearMap)
-    simpa only [LinearMap.comp_assoc] using originalPointInclusion1% C σ E N hN
+    rw [hA1]
+    exact (originalPointInclusion1% C σ E N hN).trans (LinearMap.comp_assoc _ _ _)
   let hf0 : Function.Exact f0 fq :=
     Module.Flat.lTensor_exact ℂ (originalH0Exact% C E N hN)
   let hfq : Function.Exact fq fδ :=

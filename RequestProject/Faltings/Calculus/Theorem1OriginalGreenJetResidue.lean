@@ -45,6 +45,12 @@ namespace ArithCoh.Faltings.Calculus
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+
+local instance originalGreenJetResiduePointTopology :
+    TopologicalSpace (ComplexRationalPoint C σ) :=
+  complexRationalPointTopology C σ
+
+variable
   (FP : ComplexFibreFiniteFramePartition C σ hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
   (A : ComplexFibreSmoothAreaDensity C σ hSmooth

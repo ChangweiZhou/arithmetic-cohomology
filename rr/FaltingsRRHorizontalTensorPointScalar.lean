@@ -71,6 +71,21 @@ theorem actualRRRestrictionPointMap_fibreComparison
     actualRRRestrictionFibreComparison, Iso.trans_hom, Iso.trans_inv,
     Functor.mapIso_hom, Functor.mapIso_inv, Functor.map_comp, Category.assoc]
 
+/-- Applied form of `actualRRRestrictionPointMap_fibreComparison`. -/
+theorem actualRRRestrictionPointMap_apply
+    (N M : C.X.Modules) (a : R[N] ⟶ R[M]) (j : J) (y : F[N,j]) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    actualRRRestrictionPointMap C E σ N M a j y =
+      (G).map (η[N,j].inv ≫ (Scheme.Modules.pullback r[j]).map
+        ((Scheme.Modules.pullback p).map a) ≫ η[M,j].hom) y := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  rw [actualRRRestrictionPointMap_fibreComparison]
+  rfl
+
 private theorem actualRRPullbackCongr_unit {X Z : Scheme.{0}} {k k' : Z ⟶ X} (h : k = k') :
     (Scheme.Modules.pullbackCongr h).hom.app (SheafOfModules.unit X.ringCatSheaf) ≫
       (pullbackUnitIso k').hom = (pullbackUnitIso k).hom := by
@@ -219,6 +234,100 @@ theorem actualRRRestrictionFibreComparison_unitCoordinate (j : J)
   rw [Functor.map_comp, ConcreteCategory.comp_apply] at hx
   exact hx
 
+/-- Unfolding of the literal scalar receiver at one vector; generic, so the
+definitional unfolding is cheap. -/
+private theorem actualRRReceiver_apply_generic {X Y : Scheme.{0}} (f : Y ⟶ X)
+    (q : Spec (CommRingCat.of ℂ) ⟶ Y)
+    (M N : X.Modules) (hM : LocallyRankOne M) (hN : LocallyRankOne N)
+    (eM : GeometricComplexPointFibre ((Scheme.Modules.pullback f).obj M) q ≃ₗ[ℂ] ℂ)
+    (eN : GeometricComplexPointFibre ((Scheme.Modules.pullback f).obj N) q ≃ₗ[ℂ] ℂ)
+    [IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ)
+      ((Scheme.Modules.pullback q).obj ((Scheme.Modules.pullback f).obj M)))]
+    [IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ)
+      ((Scheme.Modules.pullback q).obj ((Scheme.Modules.pullback f).obj N)))]
+    (z : GeometricComplexPointFibre ((Scheme.Modules.pullback f).obj (sheafTensor M N)) q) :
+    (pointScalarReceiver% actualRRLiteralTensorPointCoordinates_receiver) f q M N hM hN eM eN z =
+      TensorProduct.lid ℂ ℂ (TensorProduct.congr eM eN
+        ((specGammaTensorIso _ _ eM eN).hom
+          ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).map
+            (actualRRDoubleTensorPullbackIso f q M N hM hN).hom z))) := rfl
+
+/-- Generic form of the tensor coordinate comparison: every scheme, morphism,
+line and comparison iso is a variable. -/
+private theorem actualRRTensorCoordinate_compare_generic
+    {X D Y Y' : Scheme.{0}} (ι : D ⟶ X) (f : Y ⟶ D) (q : Spec (CommRingCat.of ℂ) ⟶ Y)
+    (f' : Y' ⟶ X) (q' : Spec (CommRingCat.of ℂ) ⟶ Y')
+    (L M : X.Modules) (hL : LocallyRankOne L) (hM : LocallyRankOne M)
+    (ηL : (Scheme.Modules.pullback q).obj ((Scheme.Modules.pullback f).obj
+        ((Scheme.Modules.pullback ι).obj L)) ≅
+      (Scheme.Modules.pullback q').obj ((Scheme.Modules.pullback f').obj L))
+    (ηM : (Scheme.Modules.pullback q).obj ((Scheme.Modules.pullback f).obj
+        ((Scheme.Modules.pullback ι).obj M)) ≅
+      (Scheme.Modules.pullback q').obj ((Scheme.Modules.pullback f').obj M))
+    (ηT : (Scheme.Modules.pullback q).obj ((Scheme.Modules.pullback f).obj
+        ((Scheme.Modules.pullback ι).obj (sheafTensor L M))) ≅
+      (Scheme.Modules.pullback q').obj ((Scheme.Modules.pullback f').obj (sheafTensor L M)))
+    (hT : ηT.hom ≫ (actualRRDoubleTensorPullbackIso f' q' L M hL hM).hom =
+      (Scheme.Modules.pullback q).map
+          ((Scheme.Modules.pullback f).map (lineTensorPullbackIso ι L M hL hM).hom) ≫
+        (actualRRDoubleTensorPullbackIso f q ((Scheme.Modules.pullback ι).obj L)
+          ((Scheme.Modules.pullback ι).obj M)
+          (pullback_locallyRankOne ι L hL) (pullback_locallyRankOne ι M hM)).hom ≫
+        sheafTensorMap ηL.hom ηM.hom)
+    (eL : GeometricComplexPointFibre ((Scheme.Modules.pullback f').obj L) q' ≃ₗ[ℂ] ℂ)
+    (eM : GeometricComplexPointFibre ((Scheme.Modules.pullback f').obj M) q' ≃ₗ[ℂ] ℂ)
+    (z : GeometricComplexPointFibre ((Scheme.Modules.pullback f).obj
+      ((Scheme.Modules.pullback ι).obj (sheafTensor L M))) q) :
+    (pointScalarReceiver% actualRRLiteralTensorPointCoordinates_receiver)
+      f q ((Scheme.Modules.pullback ι).obj L) ((Scheme.Modules.pullback ι).obj M)
+        (pullback_locallyRankOne ι L hL) (pullback_locallyRankOne ι M hM)
+        (((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso ηL).toLinearEquiv.trans eL)
+        (((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso ηM).toLinearEquiv.trans eM)
+        ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).map ((Scheme.Modules.pullback q).map
+          ((Scheme.Modules.pullback f).map (lineTensorPullbackIso ι L M hL hM).hom)) z) =
+    (pointScalarReceiver% actualRRLiteralTensorPointCoordinates_receiver)
+      f' q' L M hL hM eL eM ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).map ηT.hom z) := by
+  haveI : IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ)
+      ((Scheme.Modules.pullback q).obj ((Scheme.Modules.pullback f).obj
+        ((Scheme.Modules.pullback ι).obj L)))) :=
+    (pointScalarReceiver% actualRRLocallyRankOneCounit_receiver) _
+      (pullback_locallyRankOne q _ (pullback_locallyRankOne f _
+        (pullback_locallyRankOne ι L hL)))
+  haveI : IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ)
+      ((Scheme.Modules.pullback q).obj ((Scheme.Modules.pullback f).obj
+        ((Scheme.Modules.pullback ι).obj M)))) :=
+    (pointScalarReceiver% actualRRLocallyRankOneCounit_receiver) _
+      (pullback_locallyRankOne q _ (pullback_locallyRankOne f _
+        (pullback_locallyRankOne ι M hM)))
+  haveI : IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ)
+      ((Scheme.Modules.pullback q').obj ((Scheme.Modules.pullback f').obj L))) :=
+    (pointScalarReceiver% actualRRLocallyRankOneCounit_receiver) _
+      (pullback_locallyRankOne q' _ (pullback_locallyRankOne f' L hL))
+  haveI : IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ)
+      ((Scheme.Modules.pullback q').obj ((Scheme.Modules.pullback f').obj M))) :=
+    (pointScalarReceiver% actualRRLocallyRankOneCounit_receiver) _
+      (pullback_locallyRankOne q' _ (pullback_locallyRankOne f' M hM))
+  rw [actualRRReceiver_apply_generic, actualRRReceiver_apply_generic]
+  have hc := congrArg (fun a => (moduleSpecΓFunctor (R := CommRingCat.of ℂ)).map a z) hT
+  simp only [Functor.map_comp, ConcreteCategory.comp_apply] at hc
+  rw [hc, actualRRSpecGammaTensor_natural _ _ _ _
+    (((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso ηL).toLinearEquiv.trans eL)
+    (((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso ηM).toLinearEquiv.trans eM)
+    eL eM ηL.hom ηM.hom]
+  congr 1
+  have ht : ∀ w, (TensorProduct.congr
+      (((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso ηL).toLinearEquiv.trans eL)
+      (((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso ηM).toLinearEquiv.trans eM)) w =
+      (TensorProduct.congr eL eM)
+        (TensorProduct.map ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).map ηL.hom).hom
+          ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).map ηM.hom).hom w) := by
+    intro w
+    induction w using TensorProduct.induction_on with
+    | zero => simp only [map_zero]
+    | tmul x y => rfl
+    | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy
+  exact ht _
+
 /-- The tensor coordinate computed on E is literally the stored arithmetic
 point tensor coordinate, through the proved support tensor pasting square. -/
 theorem actualRRRestrictionTensorPointCoordinate_compare
@@ -240,55 +349,17 @@ theorem actualRRRestrictionTensorPointCoordinate_compare
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  let A := (Scheme.Modules.pullback r[j]).obj ((Scheme.Modules.pullback p).obj R[L])
-  let B := (Scheme.Modules.pullback r[j]).obj ((Scheme.Modules.pullback p).obj R[M])
-  let A' := (Scheme.Modules.pullback q[j].val).obj ((Scheme.Modules.pullback t).obj L)
-  let B' := (Scheme.Modules.pullback q[j].val).obj ((Scheme.Modules.pullback t).obj M)
-  letI : IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ) A) := (pointScalarReceiver% actualRRLocallyRankOneCounit_receiver) A
-    (pullback_locallyRankOne r[j] _ (pullback_locallyRankOne p _
-      (pullback_locallyRankOne E.ι L hL)))
-  letI : IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ) B) := (pointScalarReceiver% actualRRLocallyRankOneCounit_receiver) B
-    (pullback_locallyRankOne r[j] _ (pullback_locallyRankOne p _
-      (pullback_locallyRankOne E.ι M hM)))
-  letI : IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ) A') := (pointScalarReceiver% actualRRLocallyRankOneCounit_receiver) A'
-    (pullback_locallyRankOne q[j].val _ (pullback_locallyRankOne t L hL))
-  letI : IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ) B') := (pointScalarReceiver% actualRRLocallyRankOneCounit_receiver) B'
-    (pullback_locallyRankOne q[j].val _ (pullback_locallyRankOne t M hM))
-  let eA := actualRRRestrictionEPointCoordinate C E σ L j eL
-  let eB := actualRRRestrictionEPointCoordinate C E σ M j eM
-  let v := (G).map ((Scheme.Modules.pullback r[j]).map
-      ((Scheme.Modules.pullback p).map (lineTensorPullbackIso E.ι L M hL hM).hom) ≫
-    (actualRRDoubleTensorPullbackIso p r[j] R[L] R[M]
-      (pullback_locallyRankOne E.ι L hL) (pullback_locallyRankOne E.ι M hM)).hom) z
-  have h := actualRRSpecGammaTensor_natural A B A' B' eA eB eL eM
-    η[L,j].hom η[M,j].hom v
-  have hc := congrArg (fun a => (G).map a z)
-    (actualRRRestrictionFibreComparison_tensor C E σ L M hL hM j)
-  simp only [Functor.map_comp, ConcreteCategory.comp_apply] at hc
-  change (TensorProduct.lid ℂ ℂ) ((TensorProduct.congr eA eB)
-      ((specGammaTensorIso A B eA eB).hom v)) = _
-  rw [show (pointScalarTensor% actualRRArithmeticTensorPointCoordinates)
-      C σ q[j] L M hL hM eL eM ((G).map η[sheafTensor L M,j].hom z) =
-    (TensorProduct.lid ℂ ℂ) ((TensorProduct.congr eL eM)
-      ((specGammaTensorIso A' B' eL eM).hom
-        ((G).map (sheafTensorMap η[L,j].hom η[M,j].hom) v))) from by
-      simp only [v, Functor.map_comp, ConcreteCategory.comp_apply]
-      rw [← hc]
-      rfl]
-  rw [h]
-  congr 1
-  change (TensorProduct.congr eA eB) _ =
-    (TensorProduct.congr eL eM)
-      (TensorProduct.map ((G).map η[L,j].hom).hom ((G).map η[M,j].hom).hom _)
-  have ht : ∀ w, (TensorProduct.congr eA eB) w =
-      (TensorProduct.congr eL eM)
-        (TensorProduct.map ((G).map η[L,j].hom).hom ((G).map η[M,j].hom).hom w) := by
-    intro w
-    induction w using TensorProduct.induction_on with
-    | zero => simp only [map_zero]
-    | tmul x y => rfl
-    | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy
-  exact ht _
+  have hA : actualRRRestrictionEPointCoordinate C E σ L j eL =
+      ((G).mapIso η[L,j]).toLinearEquiv.trans eL := rfl
+  have hB : actualRRRestrictionEPointCoordinate C E σ M j eM =
+      ((G).mapIso η[M,j]).toLinearEquiv.trans eM := rfl
+  have hR : (pointScalarTensor% actualRRArithmeticTensorPointCoordinates) C σ q[j] L M hL hM
+      eL eM = (pointScalarReceiver% actualRRLiteralTensorPointCoordinates_receiver)
+        t q[j].val L M hL hM eL eM := rfl
+  rw [hA, hB, hR]
+  exact actualRRTensorCoordinate_compare_generic E.ι p r[j] t q[j].val L M hL hM
+    η[L,j] η[M,j] η[sheafTensor L M,j]
+    (actualRRRestrictionFibreComparison_tensor C E σ L M hL hM j) eL eM z
 
 /-- Exact scalar of the SAME chosen ideal map in the original point coordinate. -/
 def actualRRNormTensorPointScalar
@@ -353,10 +424,13 @@ theorem actualRRNormTensorRightPoint_scalar
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  rw [actualRRRestrictionPointMap_fibreComparison]
-  simp only [Functor.map_comp, ModuleCat.hom_comp, LinearMap.comp_apply]
-  erw [actualRRRestrictionFibreComparison_unitCoordinate]
-  exact actualRRNormTensorRightEPoint_scalar C E σ L M hL hM j eM y
+  refine Eq.trans ?_ ((actualRRRestrictionFibreComparison_unitCoordinate C E σ j
+    ((G).map ((Scheme.Modules.pullback r[j]).map ((Scheme.Modules.pullback p).map
+      (actualRRNormTensorRightSheafMap C E L M hL hM))) (((G).mapIso η[M,j]).inv y))).trans
+    (actualRRNormTensorRightEPoint_scalar C E σ L M hL hM j eM y))
+  refine congrArg (actualRRDoublePullbackUnitCoordinate t q[j].val) ?_
+  rw [actualRRRestrictionPointMap_apply]
+  simp only [Functor.map_comp, ConcreteCategory.comp_apply, Functor.mapIso_inv]
 
 /-- The product-map point equation, on the actual original geometric fibre.
 The right side is exactly the coordinate stored by finite06 tensor recursion. -/
@@ -384,10 +458,15 @@ theorem actualRRNormTensorProductPoint_scalar
     (actualRRRestrictionEPointCoordinate C E σ M j eM)
     (actualRRNormTensorRightSheafMap C E L M hL hM) zT
   have hc := actualRRRestrictionTensorPointCoordinate_compare C E σ L M hL hM j eL eM zE
-  rw [hc] at hs
-  simpa only [actualRRNormTensorPointScalar, actualRRRestrictionEPointCoordinate,
-    actualRRRestrictionPointMap_fibreComparison, actualRRNormTensorProductSheafMap,
-    zE, zT, LinearEquiv.trans_apply, Functor.map_comp, Functor.mapIso_hom,
-    Functor.mapIso_inv, ConcreteCategory.comp_apply, ModuleCat.comp_apply,
-    Iso.inv_hom_id_apply, Iso.hom_inv_id_apply, Category.assoc] using hs
+  have hz : (G).map η[sheafTensor L M,j].hom zE = z :=
+    Iso.inv_hom_id_apply ((G).mapIso η[sheafTensor L M,j]) z
+  rw [hc, hz] at hs
+  refine Eq.trans ?_ hs
+  have hA : actualRRRestrictionEPointCoordinate C E σ L j eL =
+      ((G).mapIso η[L,j]).toLinearEquiv.trans eL := rfl
+  rw [hA, LinearEquiv.trans_apply]
+  refine congrArg eL ?_
+  rw [actualRRRestrictionPointMap_apply, Iso.toLinearEquiv_apply]
+  simp only [actualRRNormTensorProductSheafMap, zT, zE, Functor.map_comp,
+    ConcreteCategory.comp_apply, Functor.mapIso_inv, Functor.mapIso_hom]
 end ArithCoh.Faltings.RiemannRochConstruction
