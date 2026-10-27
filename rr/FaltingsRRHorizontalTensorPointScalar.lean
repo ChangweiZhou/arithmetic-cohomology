@@ -71,35 +71,54 @@ theorem actualRRRestrictionPointMap_fibreComparison
     actualRRRestrictionFibreComparison, Iso.trans_hom, Iso.trans_inv,
     Functor.mapIso_hom, Functor.mapIso_inv, Functor.map_comp, Category.assoc]
 
+private theorem actualRRPullbackCongr_unit {X Z : Scheme.{0}} {k k' : Z ⟶ X} (h : k = k') :
+    (Scheme.Modules.pullbackCongr h).hom.app (SheafOfModules.unit X.ringCatSheaf) ≫
+      (pullbackUnitIso k').hom = (pullbackUnitIso k).hom := by
+  subst h
+  simp [Scheme.Modules.pullbackCongr]
+
 /-- Pasting a proved scheme square preserves the actual unit pullbacks. -/
 private theorem actualRRDoublePullback_unit_square
     {X Y Y' Z : Scheme.{0}} (f : Y ⟶ X) (g : Z ⟶ Y)
     (f' : Y' ⟶ X) (g' : Z ⟶ Y') (h : g ≫ f = g' ≫ f') :
-    letI : Algebra K ℂ := σ.toAlgebra
-    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    let η :=
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
-  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  Scheme.Modules.pullbackComp g f ≪≫ Scheme.Modules.pullbackCongr h ≪≫
-      (Scheme.Modules.pullbackComp g' f').symm
-    η.hom.app (SheafOfModules.unit X.ringCatSheaf) ≫
+    (Scheme.Modules.pullbackComp g f ≪≫ Scheme.Modules.pullbackCongr h ≪≫
+      (Scheme.Modules.pullbackComp g' f').symm).hom.app
+        (SheafOfModules.unit X.ringCatSheaf) ≫
       (Scheme.Modules.pullback g').map (pullbackUnitIso f').hom ≫
       (pullbackUnitIso g').hom =
     (Scheme.Modules.pullback g).map (pullbackUnitIso f).hom ≫
       (pullbackUnitIso g).hom := by
-  have hh : (Scheme.Modules.pullbackCongr h).hom.app (SheafOfModules.unit X.ringCatSheaf) ≫
-      (pullbackUnitIso (g' ≫ f')).hom = (pullbackUnitIso (g ≫ f)).hom := by
-    generalize hk : g ≫ f = k at h ⊢
-    generalize hk' : g' ≫ f' = k' at h ⊢
-    subst k'
-    simp [Scheme.Modules.pullbackCongr]
-  dsimp only
-  rw [← originalPullbackUnitIso_comp g' f']
-  simp only [NatIso.trans_hom, NatTrans.comp_app, NatIso.symm_hom,
-    Category.assoc, Iso.inv_hom_id_assoc]
-  rw [hh, originalPullbackUnitIso_comp]
+  rw [← originalPullbackUnitIso_comp g' f', Iso.trans_hom, Iso.trans_hom, Iso.symm_hom]
+  simp only [NatTrans.comp_app, Category.assoc, Iso.inv_hom_id_app_assoc]
+  rw [actualRRPullbackCongr_unit h, originalPullbackUnitIso_comp]
+
+/-- Abstract form of the support-fibre unit normalization: every scheme,
+morphism and coefficient object is a variable, so nothing is unfolded. -/
+private theorem actualRRSupportFibre_unit_generic
+    {X D Xc S P : Scheme.{0}} (ιD : D ⟶ X) (pD : S ⟶ D) (iS : S ⟶ Xc)
+    (W : Xc.Modules) (φW : W ⟶ SheafOfModules.unit Xc.ringCatSheaf)
+    (α : (Scheme.Modules.pullback pD).obj
+        ((Scheme.Modules.pullback ιD).obj (SheafOfModules.unit X.ringCatSheaf)) ≅
+      (Scheme.Modules.pullback iS).obj W)
+    (hα : α.hom ≫ (Scheme.Modules.pullback iS).map φW ≫ (pullbackUnitIso iS).hom =
+      (Scheme.Modules.pullback pD).map (pullbackUnitIso ιD).hom ≫ (pullbackUnitIso pD).hom)
+    (rP : P ⟶ S) (qP : P ⟶ Xc) (hrP : rP ≫ iS = qP) :
+    ((Scheme.Modules.pullback rP).mapIso α ≪≫
+      (Scheme.Modules.pullbackComp rP iS).app W ≪≫
+      (Scheme.Modules.pullbackCongr hrP).app W).hom ≫
+      (Scheme.Modules.pullback qP).map φW ≫ (pullbackUnitIso qP).hom =
+    (Scheme.Modules.pullback rP).map
+      ((Scheme.Modules.pullback pD).map (pullbackUnitIso ιD).hom) ≫
+      (Scheme.Modules.pullback rP).map (pullbackUnitIso pD).hom ≫
+      (pullbackUnitIso rP).hom := by
+  have e1 := (Scheme.Modules.pullbackCongr hrP).hom.naturality φW
+  have e2 := (Scheme.Modules.pullbackComp rP iS).hom.naturality φW
+  simp only [Functor.comp_map] at e2
+  simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom, Category.assoc]
+  rw [← reassoc_of% e1, actualRRPullbackCongr_unit hrP, ← reassoc_of% e2,
+    originalPullbackUnitIso_comp]
+  simp only [← Functor.map_comp_assoc, Category.assoc]
+  rw [hα]
 
 /-- The exact support-fibre comparison preserves the original arithmetic
 unit coordinate. This includes the E unit comparison, not an ambient basis. -/
@@ -117,40 +136,32 @@ theorem actualRRRestrictionFibreComparison_unit (j : J) :
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  let i := arithmeticComplexSupportInclusion C σ E
-  have hr : r[j] ≫ i = q[j].val := by
+  have hr : r[j] ≫ arithmeticComplexSupportInclusion C σ E = q[j].val := by
     simpa only [actualRRRestrictionSupportPoint, Category.assoc] using
       primeHorizontalActualSupport_component C E σ j
-  let ε := Scheme.Modules.pullbackComp r[j] i ≪≫ Scheme.Modules.pullbackCongr hr
-  have hn := ε.hom.naturality (pullbackUnitIso t).hom
-  have hc := actualRRDoublePullback_unit_square E.ι p t i
+  have hη : η[(SheafOfModules.unit C.X.ringCatSheaf),j] =
+      (Scheme.Modules.pullback r[j]).mapIso (arithmeticComplexSupportCoefficientIso C σ E (SheafOfModules.unit C.X.ringCatSheaf)) ≪≫
+      (Scheme.Modules.pullbackComp r[j] (arithmeticComplexSupportInclusion C σ E)).app
+          (complexLine C σ (SheafOfModules.unit C.X.ringCatSheaf)) ≪≫
+        (Scheme.Modules.pullbackCongr hr).app (complexLine C σ (SheafOfModules.unit C.X.ringCatSheaf)) := rfl
+  rw [hη]
+  have hcoef : arithmeticComplexSupportCoefficientIso C σ E (SheafOfModules.unit C.X.ringCatSheaf) =
+    ((Scheme.Modules.pullbackComp p E.ι ≪≫
+      Scheme.Modules.pullbackCongr (arithmeticComplexSupportInclusion_first C σ E).symm ≪≫
+      (Scheme.Modules.pullbackComp (arithmeticComplexSupportInclusion C σ E) t).symm).app
+        (SheafOfModules.unit C.X.ringCatSheaf)) := rfl
+  rw [hcoef]
+  unfold complexLine
+  have hc := actualRRDoublePullback_unit_square E.ι p t
+    (arithmeticComplexSupportInclusion C σ E)
     (arithmeticComplexSupportInclusion_first C σ E).symm
-  change (arithmeticComplexSupportCoefficientIso C σ E
-      (SheafOfModules.unit C.X.ringCatSheaf)).hom ≫
-      (Scheme.Modules.pullback i).map (pullbackUnitIso t).hom ≫
-      (pullbackUnitIso i).hom = _ at hc
-  have hu : ε.hom.app (SheafOfModules.unit (complexFibre C σ).ringCatSheaf) ≫
-      (pullbackUnitIso q[j].val).hom =
-    (Scheme.Modules.pullback r[j]).map (pullbackUnitIso i).hom ≫
-      (pullbackUnitIso r[j]).hom := by
-    have hh : (Scheme.Modules.pullbackCongr hr).hom.app
-        (SheafOfModules.unit (complexFibre C σ).ringCatSheaf) ≫
-        (pullbackUnitIso q[j].val).hom = (pullbackUnitIso (r[j] ≫ i)).hom := by
-      generalize hk : r[j] ≫ i = k at hr ⊢
-      generalize hk' : q[j].val = k' at hr ⊢
-      subst k'
-      simp [Scheme.Modules.pullbackCongr]
-    change (Scheme.Modules.pullbackComp r[j] i).hom.app _ ≫ _ = _
-    rw [Category.assoc, hh, originalPullbackUnitIso_comp]
-  change (Scheme.Modules.pullback r[j]).map
-      (arithmeticComplexSupportCoefficientIso C σ E _).hom ≫
-    ε.hom.app ((Scheme.Modules.pullback t).obj _) ≫
-      (Scheme.Modules.pullback q[j].val).map (pullbackUnitIso t).hom ≫
-      (pullbackUnitIso q[j].val).hom = _
-  have hc' := congrArg ((Scheme.Modules.pullback r[j]).map) hc
-  simp only [Functor.map_comp, Category.assoc] at hc'
-  simp only [Category.assoc]
-  rw [← reassoc_of% hn, hu, reassoc_of% hc']
+  exact actualRRSupportFibre_unit_generic E.ι p (arithmeticComplexSupportInclusion C σ E)
+    ((Scheme.Modules.pullback t).obj (SheafOfModules.unit C.X.ringCatSheaf)) (pullbackUnitIso t).hom
+    ((Scheme.Modules.pullbackComp p E.ι ≪≫
+      Scheme.Modules.pullbackCongr (arithmeticComplexSupportInclusion_first C σ E).symm ≪≫
+      (Scheme.Modules.pullbackComp (arithmeticComplexSupportInclusion C σ E) t).symm).app
+        (SheafOfModules.unit C.X.ringCatSheaf))
+    hc r[j] q[j].val hr
 
 /-- Coordinate form of that unit normalization on the literal E unit fibre. -/
 theorem actualRRRestrictionFibreComparison_unitCoordinate (j : J)
@@ -176,8 +187,8 @@ theorem actualRRRestrictionFibreComparison_unitCoordinate (j : J)
     (Scheme.Modules.pullback r[j]).map (pullbackUnitIso p).hom ≫
       (pullbackUnitIso r[j]).hom := by
     rw [hu]
-    simp only [← Category.assoc, ← Functor.map_comp, Iso.inv_hom_id,
-      Functor.map_id, Category.id_comp]
+    simp only [← Category.assoc, ← Functor.map_comp, Iso.inv_hom_id]
+    erw [CategoryTheory.Functor.map_id, Category.id_comp]
   have hx := congrArg (fun a => geometricComplexUnitFibreIso.hom ((G).map a z)) h
   simpa only [actualRRDoublePullbackUnitCoordinate, Iso.trans_hom,
     Functor.mapIso_hom, Functor.map_comp, ConcreteCategory.comp_apply] using hx
