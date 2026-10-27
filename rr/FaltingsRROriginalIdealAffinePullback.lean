@@ -50,7 +50,8 @@ theorem originalIdealAffinePullbackIso_scalar :
   let O := SheafOfModules.unit Y.ringCatSheaf
   let e := (Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).symm.app I ≪≫
     originalIdealAffineTildeIso i U hU
-  have he : e.hom ≫
+  have he : ((Scheme.Modules.restrictFunctorIsoPullback hU.fromSpec).inv.app
+        (immersionIdealSheaf i) ≫ (originalIdealAffineTildeIso i U hU).hom) ≫
       (tilde.functor Γ(Y,U)).map
         (ModuleCat.ofHom (RingHom.ker (i.app U).hom).subtype) ≫
       (tildeSelf (R := Γ(Y,U))).hom =
@@ -58,18 +59,23 @@ theorem originalIdealAffinePullbackIso_scalar :
         (pullbackUnitIso hU.fromSpec).hom := by
     rw [← originalIdealAffineTildeIso_inclusion_scalar i U hU]
     simp only [e,Iso.trans_hom,Iso.symm_hom,Category.assoc,
-      Iso.hom_inv_id_assoc,Iso.inv_hom_id_app_assoc]
+      Iso.hom_inv_id_assoc,Iso.inv_hom_id_app_assoc,Iso.app_hom,I]
   dsimp only [originalIdealAffinePullbackIso,originalIdealAffinePullbackScalar,
-    Iso.trans_hom,Iso.symm_hom,Functor.mapIso_hom]
+    Iso.trans_hom,Iso.symm_hom,Functor.mapIso_hom,Iso.app_hom]
   simp only [Category.assoc]
   rw [affineTildePullbackIso_scalarCoordinateHom]
   rw [← Functor.map_comp_assoc,he]
   simp only [Functor.map_comp,Category.assoc]
   rw [← originalPullbackUnitIso_comp (Spec.map δ) hU.fromSpec]
-  have hn := (Scheme.Modules.pullbackComp (Spec.map δ) hU.fromSpec).hom.naturality
-    (immersionIdealInclusion i)
-  rw [← Category.assoc,← hn]
-  simp only [Category.assoc,Iso.inv_hom_id_app_assoc]
+  have hn : (Scheme.Modules.pullback (Spec.map δ)).map
+        ((Scheme.Modules.pullback hU.fromSpec).map (immersionIdealInclusion i)) ≫
+        (Scheme.Modules.pullbackComp (Spec.map δ) hU.fromSpec).hom.app
+          (SheafOfModules.unit Y.ringCatSheaf) =
+      (Scheme.Modules.pullbackComp (Spec.map δ) hU.fromSpec).hom.app (immersionIdealSheaf i) ≫
+        (Scheme.Modules.pullback (Spec.map δ ≫ hU.fromSpec)).map (immersionIdealInclusion i) :=
+    (Scheme.Modules.pullbackComp (Spec.map δ) hU.fromSpec).hom.naturality
+      (immersionIdealInclusion i)
+  rw [reassoc_of% hn, Iso.inv_hom_id_app_assoc]
 
 /-- Actual section version, valid on any original open through which the
 prescribed affine/stalk map factors. The target is its original appLE scalar. -/
