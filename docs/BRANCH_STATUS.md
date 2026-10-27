@@ -5,6 +5,21 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27: I3 and I4. VAR2 weight check (checked, scoped); Deligne symbols and localized `c₂` blocked
+
+**Checked (scoped).** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_I3weight.txt`.
+Details: `docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md` §§13–14.
+
+- `ovScale_twSec`: the scaling acts on `x^i y^m ∈ H⁰(𝒪(3N·O))` with weight `3m+2i`.
+- `twWeight_sum`: `2·w(λ(𝒪(3N·O))) = 9N²+3N−2`.
+- `var2_weight_balance`: the integer identity that VAR2 would force. It is **not VAR2**: the
+  pairing weight is taken as the classical value, and no isomorphism is constructed.
+- **Blocked:**
+  - I3 general: rational sections, `div`, and norms of line bundles on the glued curve; Weil
+    reciprocity; the zero section as a global Cartier divisor; intermediate twists.
+  - I4: the determinant of the non-split two-term cotangent complex at a node.
+  - DRR assembly: not proved.
+
 ## October 27: I2. Divisor ideals, Cartier property, `⟨ω,ω⟩ ≅ 𝒪` (checked, scoped)
 
 **Checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_I2.txt`. Details:

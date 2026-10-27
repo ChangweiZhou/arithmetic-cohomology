@@ -465,3 +465,70 @@ rings: `R → S`, with `S` nontrivial.
     empty divisor is trivial; this is `deg ω = 0`.
   - **Scope:** this is the norm-convention pairing evaluated on the divisor of the
     trivialisation. It is not Deligne's pairing for an arbitrary representative of `ω`; that is I3.
+
+## 13. I3 (2026-10-27): Deligne pairing with an arbitrary first slot, and VAR2. Blocked; one scoped weight check
+
+**Status.**
+- The general construction is **blocked**.
+- VAR2 is **not proved**.
+- One scoped statement is **checked**, with receipt
+  `verification/universal_weierstrass/RECEIPT_2026-10-27_I3weight.txt` (71 axiom reports, all
+  `[propext, Classical.choice, Quot.sound]`) and file `Var2Weight.lean`.
+
+**What is checked.**
+- `ovScale_twSec`: the scaling `x ↦ u²x`, `y ↦ u³y` acts on the basis `x^i y^m` of
+  `H⁰(E_W, 𝒪(3N·O))` (`twSec`, from `Twist.lean`) diagonally with weight `3m + 2i`. This is
+  computed on the overlap, where sections of `H⁰` are determined by their `D₊(Z)` component.
+- `twWeight_sum`: `2·Σ_p (3m+2i) = 9N² + 3N − 2` for `N ≥ 1`. This is the `𝔾_m`-weight of
+  `λ(𝒪(3N·O)) = det H⁰` (here `H¹ = 0`).
+- `var2_weight_balance`: `12·w(λ(L)) = 12·(−1) + 6·n(n+1)` with `n = 3N`. This is only the
+  integer identity of weights that VAR2 would force, with `w(λ(𝒪)) = −1` and
+  `w(⟨L, L⊗ω⁻¹⟩) = n(n+1)` taken as the classical values. **Neither weight on the right-hand side
+  is formalized**, and no isomorphism is constructed. It is a consistency check of the
+  cohomological side only.
+
+**Exact missing lemmas.**
+1. *Deligne symbols in relative dimension one.* We would need a line `⟨L, M⟩` for an arbitrary
+   line bundle `L` on the glued curve over a general base, built from symbols `⟨f, g⟩` and divisor
+   representatives. The key lemma is **Weil reciprocity for a smooth proper relative curve**:
+   `N_{div f / S}(g) = N_{div g / S}(f)` for rational functions `f, g` with disjoint divisors
+   finite flat over `S`.
+   - Missing ingredients (neither in Mathlib nor here): rational functions or meromorphic
+     sections on the glued scheme; the divisor map `f ↦ div f` as a relative Cartier divisor;
+     and the norm along a finite flat Cartier divisor as a functor on line bundles, not just on
+     the chart modules `R/J` of M3.
+2. *The pairing for `L = 𝒪(nO)` in the norm convention.* This needs `𝒪(O)` to be Cartier
+   **globally**. §12 shows only that `V(z^{m+1}) = 3(m+1)O` is Cartier on `D₊(Y)`. The zero
+   section `O = V(x', z)` is only locally principal; making it principal needs the explicit
+   unit `1 + a₁x' + a₃z − a₂x'² − a₄zx' − a₆z²`. That is not done.
+3. *The restriction sequences* `0 → L(−O) → L → L|_O → 0` as exact sequences of Čech complexes
+   with determinant compatibility. `Twist.lean` computes `H⁰`/`H¹` for `N ≥ 1` only at multiples
+   of `3·O`. The intermediate twists `𝒪(nO)` with `3 ∤ n` are not modelled.
+
+## 14. I4 (2026-10-27): the localized second Chern class at a node. Blocked
+
+**Status: not started in Lean.** The honest definition needs inputs that do not exist here:
+- the cotangent complex of the *family* at a node (the morphism `E → S` is not smooth there);
+- its determinant as a perfect complex with support on the singular locus, with a
+  localized-class (Bloch / Deligne "discriminant") construction;
+- at minimum, the local computation at `xy = π`: `L_{B/A}` is `[ (xy−π) ] → B dx ⊕ B dy`, with
+  cokernel `Ω` and torsion supported at the node, giving the line `(π)`, with multiplicity 1.
+
+I1 builds `DetLine` only for presentations whose `Ω_P ⊗ B` and `I/I²` are free and which fit in a
+*split* exact sequence with free `Ω_B`, that is, the smooth case. The node is exactly where
+`Ω_B` is not projective, so the determinant of the two-term complex (not of the module `Ω_B`) is
+needed. That is the missing lemma:
+
+> **Missing lemma (I4).** Let `0 → I/I² → Ω_P ⊗ B → Ω_B → 0` hold with `Ω_P ⊗ B`, `I/I²` free of
+> ranks `n, n−1`, and with `Ω_B` of rank one away from a closed subset `Z` of codimension ≥ 2 in
+> the total space. Then the determinant `det(I/I²)^∨ ⊗ det(Ω_P⊗B)` compared with `det Ω_B^{**}`
+> defines an ideal (the localized `c₂`) supported on `Z`. For `B = A[x,y]/(xy−π)` with `A` a DVR
+> or `π` a non-zero-divisor, this ideal is `(π)` on the base.
+
+Until that exists, `𝒪(Δ)` cannot be defined independently of `Δ`. The DRR assembly
+`λ(L)^{12} ≃ 𝒪(Δ) ⊗ ⟨ω,ω⟩ ⊗ ⟨L, L⊗ω⁻¹⟩^6` is therefore **not proved**, for any `L`. The available
+pieces are:
+- MUM for `L = 𝒪` (§§1–6), whose `Δ` is the Weierstrass discriminant used as the *target*, not as
+  a `c₂`;
+- `⟨ω,ω⟩ ≅ 𝒪` (§12);
+- the weight check for `L = 𝒪(3N·O)` (§13).

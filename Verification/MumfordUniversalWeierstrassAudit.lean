@@ -4,6 +4,7 @@ import RequestProject.Mumford.UniversalWeierstrass.Deligne
 import RequestProject.Mumford.UniversalWeierstrass.Twist
 import RequestProject.Mumford.UniversalWeierstrass.Omega
 import RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals
+import RequestProject.Mumford.UniversalWeierstrass.Var2Weight
 
 /-! Axiom audit for the universal-Weierstrass MUM closing theorem
 (`docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md`). The receipt with the actual output is
@@ -85,3 +86,6 @@ open ArithCoh.UniversalWeierstrass
 #print axioms pairingOf_empty
 #print axioms pairing_empty_generator
 #print axioms omega_omega_trivial
+#print axioms ovScale_twSec
+#print axioms twWeight_sum
+#print axioms var2_weight_balance
