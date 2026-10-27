@@ -1,0 +1,170 @@
+ArithCoh.Jorgenson.ForwardElliptic.originalThreeSpinFourierDeterminants_eq_eta : ∀ (a b : ℝ) (hb : 0 < b),
+  ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZetaDeterminant a b hb
+        (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverEpsilon ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind.x)
+        (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverDelta ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind.x)
+        ⋯ =
+      ↑(‖ModularForm.eta (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau (a / 2) (b / 2))‖ ^ 4 /
+          ‖ModularForm.eta (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau a b)‖ ^ 4) ∧
+    ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZetaDeterminant a b hb
+          (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverEpsilon
+            ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind.y)
+          (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverDelta ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind.y)
+          ⋯ =
+        ↑(4 * ‖ModularForm.eta (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau (2 * a) (2 * b))‖ ^ 4 /
+            ‖ModularForm.eta (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau a b)‖ ^ 4) ∧
+      ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZetaDeterminant a b hb
+          (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverEpsilon
+            ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind.diagonal)
+          (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverDelta
+            ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind.diagonal)
+          ⋯ =
+        ↑(‖ModularForm.eta (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau ((a + 1) / 2) (b / 2))‖ ^ 4 /
+            ‖ModularForm.eta (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau a b)‖ ^ 4)
+ArithCoh.Jorgenson.ForwardElliptic.originalCoverDeterminant_eq_eta_general : ∀
+  (c : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b),
+  ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticCoverDeterminant c a b hb =
+    ↑(ArithCoh.Jorgenson.ForwardElliptic.originalCoverLengthSquare c *
+          ArithCoh.Jorgenson.ForwardElliptic.originalCoverReducedB c b ^ 2 *
+        ‖ModularForm.eta
+              (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau
+                (ArithCoh.Jorgenson.ForwardElliptic.originalCoverReducedA c a)
+                (ArithCoh.Jorgenson.ForwardElliptic.originalCoverReducedB c b))‖ ^
+          4)
+'ArithCoh.Jorgenson.ForwardElliptic.originalSpinZetaDeterminant_eq_coverEtaRatio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalXSpinFourierDeterminant_eq_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalYSpinFourierDeterminant_eq_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalDiagonalSpinFourierDeterminant_eq_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalThreeSpinFourierDeterminants_eq_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalCoverLengthPower_hasDerivAt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalCoverZeta_deriv_zero_from_reducedRaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalCoverDeterminant_eq_scaledReducedRaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalCoverDeterminant_eq_eta_general' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalXCoverDeterminant_eq_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalYCoverDeterminant_eq_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalDiagonalCoverDeterminant_eq_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalCoverPoleCleared_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalCoverPoleCleared_differentiableOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalReducedScalarPoleCleared_scaled_differentiableOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalCoverPoleCleared_eq_scaledReduced_onDirichlet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalCoverPoleCleared_eq_scaledReduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalCoverZeta_eventuallyEq_scaledReducedAtZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalReducedScalarZeta_eq_puncturedFourier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalCoverZeta_eq_puncturedFourier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalReducedScalarFrequency_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalCoverMode_complexCpow_eq_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalEllipticCoverZeta_eq_reducedScalar_onDirichlet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticScalarZeta_differentiableAt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta_differentiableAt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverZeta_deriv_zero_eq_scalar_add_spin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticCoverDeterminant_eq_scalar_mul_spin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticScalarDeterminant_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZetaDeterminant_eq_cover_div_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticCoverZeta_eq_positiveDirichlet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.actualPositiveShiftedHalf_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalRealIntegerShiftRow_eq_fractional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalRealIntegerShiftRow_eq_fract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalRealIntegerShiftRow_uniform_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRowResidual_eq_fractional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder_tendsto_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.actualFractionalShiftedHalf_sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.actualFractionalShiftedRow_uniform_integral_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.actualFractionalShiftedRow_uniform_power_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.rotateQuarterTurn_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.ellipticAreaOneBasis_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.ellipticDualBasis_pairings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.ellipticDualBasis2_eq_rotated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.ellipticDualBasis1_eq_neg_rotated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalDualLattice_eq_rotated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalDualGaussianQuadratic_eq_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

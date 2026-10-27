@@ -91,9 +91,10 @@ theorem originalCoverPoleCleared_differentiableOn
       ((differentiableAt_id.mul hM).sub_const 1)).add
         (differentiableAt_id.mul_const _))
   have hG : DifferentiableAt ℂ
-      (fun z : ℂ => (Complex.Gamma (z+1))⁻¹) s :=
-    (Complex.differentiable_one_div_Gamma.comp
-      (differentiableAt_id.add_const 1)) s
+      (fun z : ℂ => (Complex.Gamma (z+1))⁻¹) s := by
+    have h1 := (Complex.differentiable_one_div_Gamma (s + 1)).comp s
+      ((differentiableAt_id (x := s)).add_const (1 : ℂ))
+    simpa [Function.comp_def, one_div] using h1
   simpa only [originalCoverPoleCleared,div_eq_mul_inv] using
     (hN.mul hG).differentiableWithinAt
 

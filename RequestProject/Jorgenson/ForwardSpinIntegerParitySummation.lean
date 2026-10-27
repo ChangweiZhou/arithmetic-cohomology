@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Algebra.Ring.Int.Parity
 public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
-public import Mathlib.Tactic.Omega
 
 /-!
 # Exact integer parity splitting for the index-two elliptic spin covers

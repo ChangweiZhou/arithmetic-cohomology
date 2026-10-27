@@ -1,0 +1,132 @@
+{
+  "scope": "Gap 3: the cover scalar determinant (primitive-period rescaling, originalCoverDeterminant_eq_eta_general) and the three nontrivial genus-one spin determinants in eta form (originalThreeSpinFourierDeterminants_eq_eta), with proof-only repairs along the full import closure. The closure includes the previously never-compiled Lambert/Epstein facade chain, which now compiles.",
+  "endpoint": {
+    "x": "|eta(tau/2)|^4/|eta(tau)|^4",
+    "y": "4|eta(2 tau)|^4/|eta(tau)|^4",
+    "diagonal": "|eta((tau+1)/2)|^4/|eta(tau)|^4",
+    "convention": "raw Fourier spectrum 4pi^2/b^2 |m tau - n|^2 of the original flat torus of area b; zeta-regularized det = exp(-Z'(0)); no Arakelov/area-one rescaling applied (see convention note section 3.4)."
+  },
+  "source_pin": {
+    "base_commit": "a698f92faff1a97571fe1403fc5f92f0b3ecb3d2",
+    "files": {
+      "RequestProject/Jorgenson/ForwardEllipticComplexLambert.lean": "0aa61b0b00f79266f7a526d8d7683a6798a4d7b8ede30197e212be4dc1b48ff5",
+      "RequestProject/Jorgenson/ForwardEllipticAreaOneDualLattice.lean": "fdc85d3e6a6a8e5cf9bc2322c61f88e286ad6bb8af222ebd7643958af01433be",
+      "RequestProject/Jorgenson/ForwardEllipticFractionalShiftBound.lean": "6af33051c32c62177e39ce3bcbadc1ea5b9f16278ff7eee59843dc171b704433",
+      "RequestProject/Jorgenson/ForwardEllipticOriginalIntegerShift.lean": "fb5b55cb35c2d530ed9dc969a5abd61cbf49b2bd0d8631f57ce67e1a0388851a",
+      "RequestProject/Jorgenson/ForwardSpinCoverOriginalDirichlet.lean": "119487bc20ed2cd435653b3c0776673bde4fd85377ce4eaa35a06c38db63a1fd",
+      "RequestProject/Jorgenson/ForwardSpinCoverDeterminantRatio.lean": "5a5fce7ca1f6180044a32a71a5c571986504144b18af2ca10ff75d57b313b846",
+      "RequestProject/Jorgenson/ForwardSpinCoverReducedDirichlet.lean": "6653cfef0fb215285a8098b7e1564ea2ca822306198bdefc14d78c37dadcc222",
+      "RequestProject/Jorgenson/ForwardSpinCoverReducedPoleClear.lean": "f2b2d99f165e92164a625ec9eb97fc625c94e52b8729071dc2b056a07f328859",
+      "RequestProject/Jorgenson/ForwardSpinCoverRawScalarDeterminantEta.lean": "8164e3e1370ddac5ba72b328329cfa192e338cedcb23d7eefd4da6464cf968de",
+      "RequestProject/Jorgenson/ForwardSpinCoverThreeTwistedEta.lean": "13d98cb499c9e2cba7d8dd2c86b33fcac48df5aeb86d7ec30b20388436d589a2",
+      "Verification/JorgensonSpinCoverThreeTwistedEtaAudit.lean": "d05efbd8e8709c57530a13ca328fb6844aa67d2a15109c6929f929a42148f153"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_provenance": "Mathlib v4.28.0 built from source in this environment; no cache.",
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "terminal_records": [
+    {
+      "name": "build-ForwardEllipticComplexLambert",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardEllipticComplexLambert:leanArts",
+      "exit_code": 0,
+      "log_sha256": "640fc74ad7e5d8e7a903704b833641e823e57cb18920ac3ca6f21685f429ec72"
+    },
+    {
+      "name": "build-ForwardEllipticAreaOneDualLattice",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardEllipticAreaOneDualLattice:leanArts",
+      "exit_code": 0,
+      "log_sha256": "19fd1299b761fd9bc3cbce2e57432905c2555788dce3c0792a94c7c6016f53bb"
+    },
+    {
+      "name": "build-ForwardEllipticFractionalShiftBound",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardEllipticFractionalShiftBound:leanArts",
+      "exit_code": 0,
+      "log_sha256": "d7df736047986afdee6e0d10d8bddcade48048759f4da2c21c4a57e20b37d69c"
+    },
+    {
+      "name": "build-ForwardEllipticOriginalIntegerShift",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardEllipticOriginalIntegerShift:leanArts",
+      "exit_code": 0,
+      "log_sha256": "a8c1ffcb85795c164381b982c3d31db54725dbc519b86dc347877db14783f120"
+    },
+    {
+      "name": "build-ForwardSpinCoverOriginalDirichlet",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardSpinCoverOriginalDirichlet:leanArts",
+      "exit_code": 0,
+      "log_sha256": "ae4bbdf01bf7bda4c863db19c9ba6d71748cfa5307157acfe583ad6e10a5d6c0"
+    },
+    {
+      "name": "build-ForwardSpinCoverDeterminantRatio",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardSpinCoverDeterminantRatio:leanArts",
+      "exit_code": 0,
+      "log_sha256": "1b94d987d0df1e57472b200783a9ee8ccfd53119ece82ca0fdff3ba707db2362"
+    },
+    {
+      "name": "build-ForwardSpinCoverReducedDirichlet",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardSpinCoverReducedDirichlet:leanArts",
+      "exit_code": 0,
+      "log_sha256": "2f9619c4cd3c1f0f780650c2a7adcdfefa3aae340feaf6a8963d4f0b9fcba975"
+    },
+    {
+      "name": "build-ForwardSpinCoverReducedPoleClear",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardSpinCoverReducedPoleClear:leanArts",
+      "exit_code": 0,
+      "log_sha256": "01f622da096839ed39796c5af726926bae7518aa8ace605a7c04cf5ce1894d22"
+    },
+    {
+      "name": "build-ForwardSpinCoverRawScalarDeterminantEta",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardSpinCoverRawScalarDeterminantEta:leanArts",
+      "exit_code": 0,
+      "log_sha256": "2dc779997e2deb1b76d121c66ffc831631a45e0c663fe79e34dd8f6e0fb769a8"
+    },
+    {
+      "name": "build-ForwardSpinCoverThreeTwistedEta",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardSpinCoverThreeTwistedEta:leanArts",
+      "exit_code": 0,
+      "log_sha256": "9f59a1fbadce0c3b32e4e300b8c51600dd89764de88602bbaafc03e0cbadbbea"
+    },
+    {
+      "name": "audit",
+      "command": "lake env lean -j1 --setup setup.json Verification/JorgensonSpinCoverThreeTwistedEtaAudit.lean",
+      "exit_code": 0,
+      "log_sha256": "ca03d9486531b6a9357ef25c9bd12c20bebc617002ab137c9fa1a7359046e672"
+    }
+  ],
+  "audit_reports": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 46,
+    "observed_count": 46,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": "scripts/check_source.py: no findings",
+  "statements_preserved": true,
+  "proof_changes": {
+    "ForwardEllipticComplexLambert": "removed dead import Mathlib.Tactic.Omega (omega is in core); unblocks the Lambert/Epstein chain",
+    "ForwardEllipticAreaOneDualLattice": "simp normal-form drift (try ring), rfl replaced by ext/simp, neg_div",
+    "ForwardEllipticFractionalShiftBound": "body of actualFractionalShiftedRow_uniform_integral_bound replaced by the checked _pos theorem of ForwardOriginalFractionalRowResidualBoundCore (the original cited nonexistent AntitoneOn.tsum_add_one_le_integral/integral_le_tsum); rpow API updates",
+    "ForwardEllipticOriginalIntegerShift": "binder type annotations",
+    "ForwardSpinCoverOriginalDirichlet": "1 <= E.time by rfl; final algebra by push_cast/ring",
+    "ForwardSpinCoverDeterminantRatio": "differentiableAt_const and Gamma composition API updates",
+    "ForwardSpinCoverReducedDirichlet": "iff direction for subtype properties; reserved token h\u03bb; div_cpow via mul_cpow_ofReal_nonneg and inv_cpow",
+    "ForwardSpinCoverReducedPoleClear": "one_div_Gamma composition API update",
+    "ForwardSpinCoverRawScalarDeterminantEta": "Pi.mul form of HasDerivAt.mul"
+  },
+  "not_claimed": "No intrinsic spin geometry (J09), no a(1) anchor, no Quillen/Faltings normalization; endpoint is in raw flat-torus normalization.",
+  "created_utc": "2026-10-27T22:43:58.899624+00:00"
+}

@@ -67,6 +67,7 @@ theorem ellipticAreaOneBasis_det (a b : ℝ) (hb : 0 < b) :
   unfold ellipticAreaOneBasis1 ellipticAreaOneBasis2
   have hs : Real.sqrt b ≠ 0 := (Real.sqrt_pos.mpr hb).ne'
   field_simp [hs]
+  try ring
 
 /-- Exact Kronecker-delta dual pairing of the original normalized
 elliptic lattice and its independently constructed dual. -/
@@ -81,22 +82,24 @@ theorem ellipticDualBasis_pairings (a b : ℝ) (hb : 0 < b) :
     ellipticDualBasis1 ellipticDualBasis2
   constructor
   · field_simp [hs]
+    try ring
   constructor
   · ring
   constructor
   · field_simp [hs]
-    ring
+    try ring
   · field_simp [hs]
+    try ring
 
 theorem ellipticDualBasis2_eq_rotated (b : ℝ) :
-    ellipticDualBasis2 b = rotateQuarterTurn (ellipticAreaOneBasis1 b) :=
-  rfl
+    ellipticDualBasis2 b = rotateQuarterTurn (ellipticAreaOneBasis1 b) := by
+  ext <;> simp [ellipticDualBasis2, rotateQuarterTurn, ellipticAreaOneBasis1]
 
 theorem ellipticDualBasis1_eq_neg_rotated (a b : ℝ) :
     ellipticDualBasis1 a b =
       -(rotateQuarterTurn (ellipticAreaOneBasis2 a b)) := by
   ext <;> simp [ellipticDualBasis1, ellipticAreaOneBasis2,
-    rotateQuarterTurn]
+    rotateQuarterTurn, neg_div]
 
 def originalAreaOneLatticeVector (a b : ℝ) (m n : ℤ) : ℝ × ℝ :=
   ((m : ℝ) * (ellipticAreaOneBasis1 b).1 +

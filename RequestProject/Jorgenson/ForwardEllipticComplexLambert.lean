@@ -11,7 +11,6 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 public import Mathlib.Analysis.Normed.Ring.InfiniteSum
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Analysis.Complex.Basic
-public import Mathlib.Tactic.Omega
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 

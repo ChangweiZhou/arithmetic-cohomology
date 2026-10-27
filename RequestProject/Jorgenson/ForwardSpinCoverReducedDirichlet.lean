@@ -53,13 +53,13 @@ def originalCoverPositiveIndexPairEquiv
     PositiveIndex (spinDoubleCoverIndexEigenvalue c a b) ≃
       {p : ℤ × ℤ // p ≠ (0,0)} where
   toFun k :=
-    ⟨k.val,
-      (spinDoubleCoverEigenvalue_zero_iff c a b hb.ne' k.val).mp
-        k.property⟩
+    ⟨k.val, fun h =>
+      k.property
+        ((spinDoubleCoverEigenvalue_zero_iff c a b hb.ne' k.val).mpr h)⟩
   invFun p :=
-    ⟨p.val,
-      (spinDoubleCoverEigenvalue_zero_iff c a b hb.ne' p.val).mpr
-        p.property⟩
+    ⟨p.val, fun h =>
+      p.property
+        ((spinDoubleCoverEigenvalue_zero_iff c a b hb.ne' p.val).mp h)⟩
   left_inv k := Subtype.ext rfl
   right_inv p := Subtype.ext rfl
 
@@ -144,13 +144,22 @@ theorem originalCoverMode_complexCpow_eq_reduced
           (originalCoverReducedA c a)
           (originalCoverReducedB c b)
           (p.val.1 : ℝ) (p.val.2 : ℝ) : ℂ)^(-s) := by
-  have hλ := originalReducedScalarFrequency_pos c a b hb p
+  have hlam := originalReducedScalarFrequency_pos c a b hb p
   have hL := originalCoverLengthSquare_pos c
   rw [originalCoverIndexEigenvalue_eq_reducedRaw_div c a b hb p.val]
   push_cast
-  rw [Complex.div_cpow_ofReal_nonneg hλ.le hL.le (-s),
-    Complex.cpow_neg (originalCoverLengthSquare c : ℂ) s]
-  rw [div_inv_eq_mul]
+  generalize flatTorusEigenvalue (originalCoverReducedA c a)
+    (originalCoverReducedB c b) ((p.val).1 : ℝ) ((p.val).2 : ℝ) = x at hlam ⊢
+  generalize originalCoverLengthSquare c = L at hL ⊢
+  have hdiv : (x : ℂ) / (L : ℂ) = (x : ℂ) * ((L⁻¹ : ℝ) : ℂ) := by
+    push_cast
+    ring
+  have hinv : ((L⁻¹ : ℝ) : ℂ) ^ (-s) = (L : ℂ) ^ s := by
+    rw [Complex.ofReal_inv, Complex.inv_cpow _ _
+      (by rw [Complex.arg_ofReal_of_nonneg hL.le]; exact Real.pi_pos.ne),
+      Complex.cpow_neg, inv_inv]
+  rw [hdiv, Complex.mul_cpow_ofReal_nonneg hlam.le (inv_nonneg.mpr hL.le) (-s),
+    hinv]
   ring
 
 /-- MAIN first J09 bridge on the original complex convergence

@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Analysis.PSeries
-public import Mathlib.Tactic.Omega
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Linarith

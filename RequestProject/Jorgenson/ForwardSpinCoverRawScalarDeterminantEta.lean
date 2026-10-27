@@ -75,6 +75,7 @@ theorem originalCoverZeta_deriv_zero_from_reducedRaw
     (originalCoverReducedB_pos c b hb)).hasDerivAt
   have hScale := originalCoverLengthPower_hasDerivAt_zero c
   have hd := (hScale.mul hRaw).deriv
+  simp only [Pi.mul_def] at hd
   have hEq := Filter.EventuallyEq.deriv_eq hevent
   rw [hEq,hd,
     originalEllipticScalarZeta_zero

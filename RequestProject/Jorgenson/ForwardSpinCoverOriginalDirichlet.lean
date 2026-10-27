@@ -79,12 +79,12 @@ theorem originalEllipticCoverZeta_eq_positiveDirichlet
   have h := originalTwoTermRegularizedZeta_eq_Dirichlet
     (spinDoubleCoverSpectralControl c a b hb)
     (spinDoubleCoverTwoTermExpansion c a b hb)
-    (by norm_num) hs
+    (le_of_eq rfl) hs
   rw [spinDoubleCoverZeroIndex_card_one c a b hb.ne'] at h
-  simpa only [originalEllipticCoverZeta,
-    originalCoverMellinRemainder,
-    spinDoubleCoverTwoTermExpansion, sub_zero,
-    zero_sub, Nat.cast_one, Complex.ofReal_neg,
-    Complex.ofReal_one] using h
+  rw [← h]
+  simp only [originalEllipticCoverZeta, originalCoverMellinRemainder,
+    spinDoubleCoverTwoTermExpansion]
+  push_cast
+  ring
 
 end ArithCoh.Jorgenson.ForwardFlatTorus

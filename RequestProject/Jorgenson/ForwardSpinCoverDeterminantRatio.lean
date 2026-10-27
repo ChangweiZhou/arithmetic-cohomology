@@ -66,7 +66,7 @@ theorem originalEllipticScalarZeta_differentiableAt_zero
     a b hb false false (by norm_num : (-1 : ℝ) < (0 : ℂ).re)
   have hP : DifferentiableAt ℂ
       (fun s : ℂ => (((b/(4*Real.pi) : ℝ) : ℂ))/(s-1)) 0 :=
-    differentiableAt_const.div
+    (differentiableAt_const _).div
       (differentiableAt_id.sub_const 1) (by norm_num)
   have hN : DifferentiableAt ℂ
       (fun s : ℂ => s*(originalSpinMellinRemainder
@@ -74,9 +74,12 @@ theorem originalEllipticScalarZeta_differentiableAt_zero
           (((b/(4*Real.pi) : ℝ) : ℂ))/(s-1))-1) 0 :=
     (differentiableAt_id.mul (hM.add hP)).sub_const 1
   have hG : DifferentiableAt ℂ (fun s : ℂ =>
-      Complex.Gamma (s+1)) 0 :=
-    Complex.differentiableAt_Gamma_one.comp 0
-      (differentiableAt_id.add_const 1)
+      Complex.Gamma (s+1)) 0 := by
+    have h1 : DifferentiableAt ℂ Complex.Gamma ((fun s : ℂ => s + 1) 0) := by
+      simpa using Complex.differentiableAt_Gamma_one
+    have h := DifferentiableAt.comp (0 : ℂ) h1
+      ((differentiableAt_id (x := (0 : ℂ))).add_const (1 : ℂ))
+    simpa [Function.comp_def] using h
   exact hN.div hG (by simp [Complex.Gamma_one])
 
 /-- The original nontrivial spin zeta is genuinely holomorphic
@@ -90,7 +93,7 @@ theorem originalSpinZeta_differentiableAt_zero
     a b hb ε δ (by norm_num : (-1 : ℝ) < (0 : ℂ).re)
   have hP : DifferentiableAt ℂ
       (fun s : ℂ => (((b/(4*Real.pi) : ℝ) : ℂ))/(s-1)) 0 :=
-    differentiableAt_const.div
+    (differentiableAt_const _).div
       (differentiableAt_id.sub_const 1) (by norm_num)
   have hN : DifferentiableAt ℂ
       (fun s : ℂ => s*(originalSpinMellinRemainder
@@ -98,9 +101,12 @@ theorem originalSpinZeta_differentiableAt_zero
           (((b/(4*Real.pi) : ℝ) : ℂ))/(s-1))) 0 :=
     differentiableAt_id.mul (hM.add hP)
   have hG : DifferentiableAt ℂ (fun s : ℂ =>
-      Complex.Gamma (s+1)) 0 :=
-    Complex.differentiableAt_Gamma_one.comp 0
-      (differentiableAt_id.add_const 1)
+      Complex.Gamma (s+1)) 0 := by
+    have h1 : DifferentiableAt ℂ Complex.Gamma ((fun s : ℂ => s + 1) 0) := by
+      simpa using Complex.differentiableAt_Gamma_one
+    have h := DifferentiableAt.comp (0 : ℂ) h1
+      ((differentiableAt_id (x := (0 : ℂ))).add_const (1 : ℂ))
+    simpa [Function.comp_def] using h
   exact hN.div hG (by simp [Complex.Gamma_one])
 
 /-- The actual covering zeta equality holds on a GENUINE complex

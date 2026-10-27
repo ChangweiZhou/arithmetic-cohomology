@@ -11,6 +11,49 @@ This is the authoritative current register; earlier “current”, “next” an
 - General-period quadratic/shifted heat summability, Gaussian/Poisson interchange, the two-stage Poisson and reciprocal theta equation, actual spectral control, the HeatTwoTerm O(t) remainder, WeakFEPair and auxiliary theta Mellin receiver are checked and published. See [ForwardEllipticAreaOneThetaPoissonCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaPoissonCore.lean) and [ForwardEllipticAreaOneThetaMellinCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaMellinCore.lean). Lambda is meromorphic; Lambda-zero is the entire regular part. The checked HasMellin statement is on Re(s)>1.
 - Previously completed square/row/eta and source-bound recovery packets are included in baseline `7c524e8a`. Their specific checked scope does not establish the general arbitrary-period endpoint below.
 
+## Newly checked genus-one spin determinants in eta form (gap 3): 2026-10-27
+
+Same environment and limits as gaps 1–2. Receipt:
+`verification/jorgenson-spin-cover-three-twisted-eta-20261027/receipt.json`. Audit:
+`Verification/JorgensonSpinCoverThreeTwistedEtaAudit.lean`, with 46 axiom reports. All use only
+propext, Classical.choice and Quot.sound, and `check_source.py` reports no findings.
+
+**Endpoint** `originalThreeSpinFourierDeterminants_eq_eta` (`ForwardSpinCoverThreeTwistedEta.lean`).
+For real a and b > 0, with τ = a + ib, the zeta-regularized determinants of the three nontrivial
+half-spin characters of the flat torus are:
+
+| Character | Determinant |
+|---|---|
+| x | \|η(τ/2)\|⁴ / \|η(τ)\|⁴ |
+| y | 4·\|η(2τ)\|⁴ / \|η(τ)\|⁴ |
+| diagonal | \|η((τ+1)/2)\|⁴ / \|η(τ)\|⁴ |
+
+Supporting results:
+- the cover determinant with primitive-period rescaling, `originalCoverDeterminant_eq_eta_general`;
+- the cover factorization det_cover = det_scalar · det_spin;
+- the reduced-modulus Dirichlet and pole-clearing identities.
+
+The normalization is the raw Fourier spectrum 4π²/b²·|mτ − n|² on the torus of area b, with
+zero modes dropped. The conversion to the Arakelov/Faltings normalization is item 3.4 of
+`docs/DRR_JORGENSON_CONVENTION_RECONCILIATION_2026-10-27.md`; it is not applied here.
+
+**Repairs along the import closure** (proof-only; no statement changed). The closure includes the
+Lambert/Epstein facade chain, which had never compiled because of a dead
+`import Mathlib.Tactic.Omega`; with that import removed it now compiles.
+- `ForwardEllipticFractionalShiftBound`: its row bound cited
+  `AntitoneOn.tsum_add_one_le_integral` and `AntitoneOn.integral_le_tsum`, which do not exist in
+  Mathlib. It is now derived from the already checked
+  `actualFractionalShiftedRow_uniform_integral_bound_pos`.
+- The remaining fixes are Mathlib API updates (Gamma composition, `HasDerivAt.mul` form, complex
+  powers) and a reserved-token rename.
+
+**Still not compiling, outside this closure.** `ForwardSphereScalarSpectralInputs` and
+`ForwardSpinIntegerParitySummation` have had their dead import removed but still fail. The sphere
+module is part of the genus-zero track (gap 6).
+
+**Next.** Intrinsic spin geometry (J09) and the genus-one anchor in the Faltings normalization
+(J10), and in parallel the genus-zero sphere zeta (gap 6).
+
 ## Newly checked cover Mellin direct sum (gap 2): 2026-10-27
 
 Same environment and limits as gap 1 below. Receipt:

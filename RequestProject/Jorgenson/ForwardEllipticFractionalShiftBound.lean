@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Jorgenson.ForwardOriginalFractionalRowSandwichCore
+public import RequestProject.Jorgenson.ForwardOriginalFractionalRowResidualBoundCore
 
 public import RequestProject.Jorgenson.ForwardKroneckerActualRowDomination
 public import RequestProject.Jorgenson.ForwardKroneckerRowSeriesDomination
@@ -106,40 +107,13 @@ theorem actualFractionalShiftedRow_uniform_integral_bound
     (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1) :
     |actualFractionalShiftedRow r p θ -
         2 * (∫ x : ℝ in Ioi 0, actualRealRowKernel r p x)| ≤
-      2 * (1 / r ^ 2) ^ p := by
-  let f := actualRealRowKernel r p
-  let T : ℝ := ∑' n : ℕ, f ((n : ℝ) + 1)
-  let U : ℝ := ∑' n : ℕ, f (n : ℝ)
-  let J : ℝ := ∫ x : ℝ in Ioi 0, f x
-  let A : ℝ := ∑' n : ℕ, f ((n : ℝ) + θ)
-  let B : ℝ := ∑' n : ℕ, f ((n : ℝ) + (1 - θ))
-  have ha : AntitoneOn f (Ici 0) := actualRow_halfAntitone r p hr hp
-  have hi : IntegrableOn f (Ioi 0) :=
-    (actualRealRowKernel_integrable r p hr hp).integrableOn
-  have hn : ∀ x ∈ Ioi (0 : ℝ), 0 ≤ f x :=
-    fun x hx => actualRealRowKernel_nonneg r p x
-  have hs : Summable (fun n : ℕ => f (n : ℝ)) :=
-    actualRealRowKernel_summable r p hr hp
-  have hTJ : T ≤ J := ha.tsum_add_one_le_integral hi hn
-  have hJU : J ≤ U := ha.integral_le_tsum hs hn
-  have hUT : U = f 0 + T := by
-    simpa only [U,T] using hs.tsum_eq_zero_add
-  obtain ⟨hTA,hAU⟩ :=
-    actualFractionalShiftedHalf_sandwich r p θ hr hp hθ0 hθ1
-  have hc0 : 0 ≤ 1-θ := by linarith
-  have hc1 : 1-θ ≤ 1 := by linarith
-  obtain ⟨hTB,hBU⟩ :=
-    actualFractionalShiftedHalf_sandwich r p (1-θ)
-      hr hp hc0 hc1
-  change T ≤ A at hTA
-  change A ≤ U at hAU
-  change T ≤ B at hTB
-  change B ≤ U at hBU
-  have hbound : |(A+B)-2*J| ≤ 2*f 0 := by
-    apply abs_le.mpr
-    constructor <;> linarith
-  simpa only [actualFractionalShiftedRow,
-    f, actualRealRowKernel, zero_pow, add_zero] using hbound
+      2 * (1 / r ^ 2) ^ p :=
+  -- The original body used `AntitoneOn.tsum_add_one_le_integral` and
+  -- `AntitoneOn.integral_le_tsum`, which do not exist in Mathlib. The same
+  -- statement for every r > 0 is checked in
+  -- `ForwardOriginalFractionalRowResidualBoundCore`; specialize it to r ≥ 1.
+  actualFractionalShiftedRow_uniform_integral_bound_pos r p θ
+    (lt_of_lt_of_le zero_lt_one hr) hp hθ0 hθ1
 
 /-- A uniform shifted Fourier row estimate with r^-3/2 decay
 throughout p>=3/4. In particular the error is summable over
@@ -154,9 +128,7 @@ theorem actualFractionalShiftedRow_uniform_power_majorant
   have hbasic := actualFractionalShiftedRow_uniform_integral_bound
     r p θ hr (by linarith) hθ0 hθ1
   have hr0 : 0 < r := lt_of_lt_of_le zero_lt_one hr
-  have hr2 : (1 : ℝ) ≤ r ^ 2 := by
-    nlinarith [mul_nonneg (sub_nonneg.mpr hr)
-      (add_nonneg hr (by norm_num : (0 : ℝ) ≤ 1))]
+  have hr2 : (1 : ℝ) ≤ r ^ 2 := one_le_pow₀ hr
   have hq0 : 0 < 1 / r ^ 2 := by positivity
   have hq1 : 1 / r ^ 2 ≤ (1 : ℝ) := by
     apply (div_le_iff₀ (by positivity : 0 < r ^ 2)).mpr
@@ -172,14 +144,13 @@ theorem actualFractionalShiftedRow_uniform_power_majorant
           (r ^ 2) ^ (-((3 : ℝ) / 4)) := by
             rw [one_div, Real.rpow_neg_eq_inv_rpow]
       _ = (r ^ (2 : ℝ)) ^ (-((3 : ℝ) / 4)) := by
-            rw [Real.rpow_natCast]
+            rw [Real.rpow_two]
       _ = r ^ (-((3 : ℝ) / 2)) := by
             rw [← Real.rpow_mul hr0.le]
             congr 1
             ring
       _ = 1 / r ^ ((3 : ℝ) / 2) := by
-            rw [Real.rpow_neg hr0.le]
-            rfl
+            rw [Real.rpow_neg hr0.le, one_div]
   calc
     _ ≤ 2*(1/r^2)^p := hbasic
     _ ≤ 2*(1/r^2)^((3:ℝ)/4) :=

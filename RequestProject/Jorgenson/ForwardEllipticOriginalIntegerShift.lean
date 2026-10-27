@@ -74,8 +74,8 @@ theorem actualPositiveShiftedHalf_summable
     (by linarith : 0 ≤ p)
   have hf := actualRealRowKernel_summable r p hr hp
   apply Summable.of_nonneg_of_le
-    (fun n => actualRealRowKernel_nonneg r p ((n : ℝ) + θ))
-    (fun n => by
+    (fun n : ℕ => actualRealRowKernel_nonneg r p ((n : ℝ) + θ))
+    (fun n : ℕ => by
       apply ha
       · exact Set.mem_Ici.mpr (Nat.cast_nonneg n)
       · exact Set.mem_Ici.mpr (add_nonneg (Nat.cast_nonneg n) hθ)
