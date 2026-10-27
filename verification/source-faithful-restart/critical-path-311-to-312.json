@@ -1,0 +1,60 @@
+{
+  "updated_at": "2026-10-27T18:21:31.534530+00:00",
+  "authorization": "User: Fix this issue. We work on the critical path only. No need to formalize extra stuff.",
+  "objective": "Establish the source-faithful implication from IUT III Theorem 3.11 to Corollary 3.12, using earlier results as explicit inputs rather than reconstructing their proofs.",
+  "state": "transition_dependency_audit",
+  "proof_complete": false,
+  "immediate_target": "Identify the exact comparison used in the published transition and justify it from genuine 3.11 plus explicitly cited earlier results; map it to the formal target without assuming the desired conclusion.",
+  "observed_formal_chain": [
+    {
+      "file": "Iut/LogLink/Thm311.lean",
+      "declaration": "model_volCompat_of_thm311",
+      "role": "Model Thm311 supplies volume compatibility."
+    },
+    {
+      "file": "Iut/LogLink/Thm311.lean",
+      "declaration": "XiPrinciple",
+      "role": "Additional explicit WallOn comparison; currently not derived from Thm311."
+    },
+    {
+      "file": "Iut/Wall/MultiContainer.lean",
+      "declaration": "variant_of_wallOn_of_volCompat",
+      "role": "Already written conditional endpoint: volume compatibility plus comparison yields Corollary312Variant."
+    },
+    {
+      "file": "Iut/Cor312/Statement.lean",
+      "role": "Variant explicitly not identified with published Corollary 3.12; source correspondence remains to audit."
+    }
+  ],
+  "ordered_work": [
+    "Extract the precise hypotheses and output of genuine 3.11 and the precise 3.12 comparison, with source citations.",
+    "Give a minimal dependency table for that comparison, separating earlier theorem inputs from new transition claims.",
+    "Prove only the missing transition claims and indispensable adapters; reuse the existing conditional endpoint.",
+    "Verify the changed dependency closure under pinned Lean 4.32, then report the exact conditional/source-faithful scope."
+  ],
+  "admission_rule": {
+    "required": [
+      "Exact consuming declaration or numbered source inference",
+      "Exact missing premise discharged",
+      "Explanation why existing earlier result cannot already supply it"
+    ],
+    "otherwise": "Park the task; do not dispatch, port, compile or count it as critical-path progress."
+  },
+  "parked_unless_admitted": [
+    "Full original finite/formal/tempered model reconstruction",
+    "Full cover, sheet and marked-fibre reconstruction",
+    "Independent two-lift, coherent E and hJoint reconstruction",
+    "Higher division identities and generic algebra helpers beyond an identified transition consumer"
+  ],
+  "boundaries": [
+    "Do not assume XiPrinciple, hJoint, the desired evaluation or inequality under another name.",
+    "Do not identify the model Thm311 or Corollary312Variant with the published results without a source comparison.",
+    "Earlier results are explicit mathematical inputs; unformalized inputs must be labelled, never introduced as concealed axioms.",
+    "Preserve all existing proof files, receipts and historical results. No proof-completion claim follows from this scope change."
+  ],
+  "remote_task_disposition": {
+    "task_id": "f03543d0-5712-471c-be70-4aeea8e2af5e",
+    "action": "Leave already accepted task undisturbed; no new remote observation this turn. Review returned scope when available; local porting deferred until admitted by dependency rule."
+  },
+  "local_execution": "No compiler started; no workers resumed; broad backlog parked."
+}
