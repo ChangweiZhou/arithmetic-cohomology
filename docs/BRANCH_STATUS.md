@@ -5,6 +5,12 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27 (resumed): R1. Norm = resultant (checked)
+
+Receipt `verification/infrastructure/RECEIPT_2026-10-27_R1_normResultant.txt`. Details: write-up §22.
+- `norm_mk_eq_resultant : Nm_{(R[X]/h)/R}(q) = Res(h, q)` for monic `h`, over any nontrivial
+  commutative ring.
+
 ## October 27: (A) norm functor, divisors of functions, Deligne symbol; `Sing ⊂ D₊(Z)` (checked, scoped)
 
 **Checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_A_divisors.txt`.

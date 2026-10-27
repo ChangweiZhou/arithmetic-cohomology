@@ -1,0 +1,27 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-27T14:22:00Z
+git_head_before_commit: ce6afcc50041d0f5e069a6fb472f403f7cd52a67
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+42f31798378ada1a84f4561513f04d690f9e30c6dc1437ccb2a014332e5cda83  RequestProject/Infrastructure/NormResultant.lean
+d37a02e7a0d8449b2bad70c7656e3ab14e151056677f70399e1e71c68190f9f2  Verification/NormResultantAudit.lean
+
+## command 1: lake build RequestProject.Infrastructure.NormResultant
+⚠ [1856/1856] Built RequestProject.Infrastructure.NormResultant (11s)
+Build completed successfully (1856 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/NormResultantAudit.lean
+'ArithCoh.Infrastructure.tMap_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.det_tMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.eMap_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.det_eMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.det_mulMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.norm_mk_eq_resultant' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

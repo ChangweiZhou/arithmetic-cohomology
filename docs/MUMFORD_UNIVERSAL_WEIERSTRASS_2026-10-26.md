@@ -799,3 +799,16 @@ File: `SingY.lean`.
 3. **The zero section as an ideal sheaf on the Mathlib scheme `curve W`.** The ideal is
    `(zeroSection).ker`, via `Scheme.Hom.ker`. Identifying it with `IO` on `UY` and with `⊤` on `UZ`
    needs `QuasiCompact` of the section, i.e. quasi-separatedness of `curve W`. That is not proved.
+
+## 22. (R1) Norm = resultant (2026-10-27, resumed round)
+
+**Status: checked.** Receipt: `verification/infrastructure/RECEIPT_2026-10-27_R1_normResultant.txt`.
+File: `Infrastructure/NormResultant.lean`.
+
+- **`norm_mk_eq_resultant`**: for a commutative nontrivial ring `R`, monic `h` and `deg q ≤ n`,
+  `Algebra.norm R (AdjoinRoot.mk h q) = Polynomial.resultant h q h.natDegree n`, using Mathlib's
+  Sylvester-matrix resultant.
+- Proof: the Sylvester map factors as `T ∘ E`.
+  - `T(a, b) = a + h b`; its matrix is upper unitriangular (`det_tMap`).
+  - `E` is block-triangular, with the identity on `0 × R[X]_n` (`eMap_inr`). On the quotient it is
+    multiplication by `q` on `R[X]_m ≅ R[X]/(h)` (`eMap_fst`, `det_eMap`, `det_mulMod`).
