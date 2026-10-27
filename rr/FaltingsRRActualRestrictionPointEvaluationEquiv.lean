@@ -58,9 +58,8 @@ private def actualRRRestrictionSupportFibreIso (j : J) :
     (Scheme.Modules.pullback (actualRRRestrictionSupportPoint C E σ j)).obj Fσ ≅
       (Scheme.Modules.pullback (pσ j).val).obj Wσ :=
   (Scheme.Modules.pullbackComp (actualRRRestrictionSupportPoint C E σ j) iσ).app Wσ ≪≫
-    (Scheme.Modules.pullbackCongr (by
-      simpa only [actualRRRestrictionSupportPoint, Category.assoc] using
-        primeHorizontalActualSupport_component C E σ j)).app Wσ
+    (Scheme.Modules.pullbackCongr
+      (actualRRRestrictionPointEvaluation._proof_5 C E σ j)).app Wσ
 
 private def actualRRRestrictionSupportLocalSection (j : J)
     (v : GeometricComplexPointFibre Wσ (pσ j).val) :
@@ -196,17 +195,34 @@ private theorem actualRRRestrictionSupportSections_glue
   exact TopCat.Sheaf.existsUnique_gluing' (modAb Fσ) U ⊤ (fun _ => homOfLE le_top)
     (actualRRRestrictionSupportOpen_cover C E σ) sf hcompat
 
+/-- The underlying function of the sections evaluation. -/
+private def actualRRRestrictionSectionsPointFun (j : J) (s : Γ(Fσ, ⊤)) :
+    GeometricComplexPointFibre Wσ (pσ j).val :=
+  ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).mapIso
+      (actualRRRestrictionSupportFibreIso C E σ N j)).hom
+    (((Scheme.Modules.pullbackPushforwardAdjunction
+        (actualRRRestrictionSupportPoint C E σ j)).unit.app Fσ).app ⊤ s)
+
+private theorem actualRRRestrictionSectionsPointEvaluation_fun (j : J) (s : Γ(Fσ, ⊤)) :
+    actualRRRestrictionSectionsPointEvaluation C E σ N j s =
+      actualRRRestrictionSectionsPointFun C E σ N j s := rfl
+
 /-- The literal readback of the fixed GreenFrame point evaluation through the
-original section comparison. Its kernel check unfolds both constructions;
-it is performed exactly once here. -/
-set_option maxHeartbeats 0 in
+original section comparison; both sides use the same support-component proof. -/
+private theorem actualRRRestrictionPointEvaluation_fun (j : J)
+    (x : HR (baseHom (complexFibreMap C σ)) (restrictQuot iσ Wσ) 0) :
+    actualRRRestrictionPointEvaluation C E σ N j x =
+      actualRRRestrictionSectionsPointFun C E σ N j ((restrictionSections%) C σ E N x) := by
+  unfold actualRRRestrictionPointEvaluation actualRRRestrictionSectionsPointFun
+    actualRRRestrictionSupportFibreIso
+  rfl
+
 private theorem actualRRRestrictionPointEvaluation_sections (j : J)
     (x : HR (baseHom (complexFibreMap C σ)) (restrictQuot iσ Wσ) 0) :
     actualRRRestrictionPointEvaluation C E σ N j x =
       actualRRRestrictionSectionsPointEvaluation C E σ N j ((restrictionSections%) C σ E N x) := by
-  unfold actualRRRestrictionPointEvaluation actualRRRestrictionSectionsPointEvaluation
-    actualRRRestrictionSupportFibreIso
-  rfl
+  rw [actualRRRestrictionSectionsPointEvaluation_fun]
+  exact actualRRRestrictionPointEvaluation_fun C E σ N j x
 
 /-- Total ORIGINAL evaluation on H0, not a replacement evaluation. -/
 def actualRRRestrictionTotalEvaluation :
@@ -215,11 +231,19 @@ def actualRRRestrictionTotalEvaluation :
   (LinearMap.pi (actualRRRestrictionSectionsPointEvaluation C E σ N)).comp
     ((restrictionSections%) C σ E N).toLinearMap
 
+private theorem actualRRRestrictionTotalEvaluation_sections
+    (x : HR (baseHom (complexFibreMap C σ)) (restrictQuot iσ Wσ) 0) (j : J) :
+    actualRRRestrictionTotalEvaluation C E σ N x j =
+      actualRRRestrictionSectionsPointEvaluation C E σ N j ((restrictionSections%) C σ E N x) := by
+  unfold actualRRRestrictionTotalEvaluation
+  rw [LinearMap.comp_apply, LinearMap.pi_apply]
+  rfl
+
 @[simp] theorem actualRRRestrictionTotalEvaluation_apply
     (x : HR (baseHom (complexFibreMap C σ)) (restrictQuot iσ Wσ) 0) (j : J) :
     actualRRRestrictionTotalEvaluation C E σ N x j =
-      actualRRRestrictionPointEvaluation C E σ N j x :=
-  (actualRRRestrictionPointEvaluation_sections C E σ N j x).symm
+      actualRRRestrictionPointEvaluation C E σ N j x := by
+  rw [actualRRRestrictionPointEvaluation_sections, actualRRRestrictionTotalEvaluation_sections]
 
 /-- The inverse is the ORIGINAL disjoint-component sheaf gluing. -/
 def actualRRRestrictionPointEvaluationEquiv :
@@ -234,28 +258,35 @@ def actualRRRestrictionPointEvaluationEquiv :
     have hx : ((restrictionSections%) C σ E N) x = s := by
       apply huniq
       intro j
+      change _ = actualRRRestrictionSupportLocalSection C E σ N j
+        (actualRRRestrictionTotalEvaluation C E σ N x j)
+      rw [actualRRRestrictionTotalEvaluation_sections]
       exact (actualRRRestrictionSupportLocalSection_evaluation C E σ N j _).symm
     have hy : ((restrictionSections%) C σ E N) y = s := by
       apply huniq
       intro j
       rw [← actualRRRestrictionSupportLocalSection_evaluation C E σ N j]
-      exact congrArg (actualRRRestrictionSupportLocalSection C E σ N j)
-        (congrFun hxy.symm j)
+      have hj := congrFun hxy.symm j
+      rw [actualRRRestrictionTotalEvaluation_sections,
+        actualRRRestrictionTotalEvaluation_sections] at hj
+      change _ = actualRRRestrictionSupportLocalSection C E σ N j
+        (actualRRRestrictionTotalEvaluation C E σ N x j)
+      rw [actualRRRestrictionTotalEvaluation_sections]
+      exact congrArg (actualRRRestrictionSupportLocalSection C E σ N j) hj
     exact hx.trans hy.symm
   · intro v
     obtain ⟨s, hs, _⟩ := actualRRRestrictionSupportSections_glue C E σ N v
     refine ⟨((restrictionSections%) C σ E N).symm s, ?_⟩
     funext j
     apply actualRRRestrictionSupportLocalSection_injective C E σ N j
-    change actualRRRestrictionSupportLocalSection C E σ N j
-      (actualRRRestrictionSectionsPointEvaluation C E σ N j
-        (((restrictionSections%) C σ E N) (((restrictionSections%) C σ E N).symm s))) = _
-    rw [LinearEquiv.apply_symm_apply, actualRRRestrictionSupportLocalSection_evaluation]
+    rw [actualRRRestrictionTotalEvaluation_sections, LinearEquiv.apply_symm_apply,
+      actualRRRestrictionSupportLocalSection_evaluation]
     exact hs j
 
 @[simp] theorem actualRRRestrictionPointEvaluationEquiv_apply
     (x : HR (baseHom (complexFibreMap C σ)) (restrictQuot iσ Wσ) 0) (j : J) :
     actualRRRestrictionPointEvaluationEquiv C E σ N x j =
-      actualRRRestrictionPointEvaluation C E σ N j x :=
-  (actualRRRestrictionPointEvaluation_sections C E σ N j x).symm
+      actualRRRestrictionPointEvaluation C E σ N j x := by
+  unfold actualRRRestrictionPointEvaluationEquiv
+  rw [LinearEquiv.ofBijective_apply, actualRRRestrictionTotalEvaluation_apply]
 end ArithCoh.Faltings.RiemannRochConstruction
