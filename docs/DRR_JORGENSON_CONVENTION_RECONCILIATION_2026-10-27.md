@@ -17,6 +17,46 @@ Throughout, $L := \log 2\pi$ and $\zeta' := \zeta'(-1)$.
 
 ---
 
+## 0. Decision (project owner, 27 October 2026): Faltings' Noether normalization
+
+All DRR and Jorgenson statements are to be aligned with the normalization of Faltings' Noether
+formula, for compatibility with `codex/faltings-branch`. That branch pins the following:
+
+| Ingredient | Faltings normalization | Where pinned on `codex/faltings-branch` |
+|---|---|---|
+| Metric on $\lambda(\omega) = \det H^0(\omega)$ | Faltings' $L^2$ metric $\lVert\alpha\rVert^2 = \tfrac i2\int\alpha\wedge\bar\alpha$ (no Quillen factor) | `Archimedean/M5DeltaDefect.lean` ("decision A": $L^2$ metric on $\lambda$, no Quillen metric) |
+| Metric on $\langle\omega,\omega\rangle$ | Arakelov metric | same file |
+| Discriminant | $O(\Delta)$ with canonical section of norm 1 | `DRR/Noether/*` |
+| $\delta$ | $\delta_F$ := archimedean norm defect of the Mumford isomorphism $\mu:\lambda^{12}\simeq\langle\omega,\omega\rangle\otimes O(\Delta)$. That it equals Faltings' $\delta$ is a single named input (Faltings 1984; Moret-Bailly 1989) | `M5DeltaDefect.lean` |
+| Constant | $-4g\log 2\pi$ per embedding: $12\,\widehat{\deg}\,\lambda(\omega) = \bar\omega^2 + \sum_\sigma\delta_F(X_\sigma) + \deg\Delta - 4g\,d\log 2\pi$ | `DRR/ArithmeticDRRIsometry_Lemma5.lean` (`noether_shape_of_isometry`, `rhsDegree = W + Dthick − 4g·log 2π`); the same file is on `main` |
+
+**Consequences.**
+
+1. **The DRR target statement is Noether's formula in this form**, with no $\zeta'(-1)$ in the
+   constant. F.03/R.06 in the paper are currently stated with the Quillen metric in the
+   Freixas–Pippich/BGS normalization and the constant $C(g)$. They must either be restated in
+   Faltings' normalization, or derived from it as a corollary via the conversions below.
+   **(action, paper)**
+2. **Deligne's constant $a(g)$ only enters through the Quillen-to-Faltings comparison.**
+   - Use Wentworth's normalization for it: Arakelov metric, $\square = 2\bar\partial^*\bar\partial$,
+     no $1/2\pi$ in $L^2$, canonical metric $\tfrac i2\int\omega\wedge\bar\omega$. In this
+     normalization [Add] proves Prop. 3.3, $a_W(g) + c_g + 4(g+1)L = 0$, directly against
+     Faltings' $\delta$ (proof of Prop. 3.3, via eq. (2): $\delta = c_g - 6\log(\lambda(M)\det\operatorname{Im}\Omega)$).
+   - Its canonical-bundle metric coincides with Faltings' $L^2$ metric. That is item (iii) of
+     [Add] §4, the point where BGS differ by a factor 2.
+   - So `NormalizationConstants.ofWentworth` is the right constructor. The BGS value $\tilde a(g)$
+     is needed only to compare with the paper's present F.03.
+3. **The current DRR total is already Faltings-normalized.** The assembled Quillen-to-Faltings
+   defect of `totalDefect_constants` with `ofWentworth` is
+   $$a_W(g) + c_g + 4L = -4gL,$$
+   which is Noether's constant. What is wrong is the *justification* of the $4L$ (§3.1), not the
+   number.
+
+The rest of this note is read under this decision. Where §2 below recommended the BGS
+convention, that recommendation is superseded.
+
+---
+
 ## 1. What [Add] fixes
 
 | Item | Statement in [Add] | Already in Lean on `main` |
@@ -56,15 +96,12 @@ the *Wentworth-normalized* Quillen line. That means:
 
 The paper's eq. (`quillen-metric`), by contrast, declares the Freixas–Pippich (BGS) convention.
 
-**(action, recommended)** Use one convention end to end: **the paper's BGS/Freixas–Pippich
-convention**, with constant $\tilde a(g) = \log C(g)$. Concretely:
-- in `MetrizedDRRInput`, build `NC` from $\tilde a$ (`gilletSouleAg`) rather than from
-  `ofWentworth`;
-- import Wentworth/Jorgenson analytic results only through the explicit conversion (§4 of [Add],
-  already `gillet_soule_reconciliation` and `bgs_shift_sum`).
-
-The alternative is to keep `ofWentworth` and state, in the type of `lamQuillen`, that it is the
-Wentworth-normalized Quillen metric. In that case R.06 needs the converted constant.
+**(action; superseded by §0)** Keep `ofWentworth`. State, in the type or documentation of
+`lamQuillen`, that it is the Wentworth-normalized Quillen metric, whose canonical-bundle metric
+is Faltings' $L^2$ metric. Express the end statement in Faltings' Noether form (§0).
+- The BGS constant $\tilde a(g) = \log C(g)$ is used only to translate the paper's present F.03,
+  via `gillet_soule_reconciliation` and `bgs_shift_sum`.
+- Earlier drafts of this note recommended BGS throughout. That is withdrawn.
 
 ## 3. Points where the existing Lean contradicts or misuses [Add]
 
@@ -100,12 +137,20 @@ depend on $\zeta'(-1)$. So the *assembled* number may well be right, but for a r
 does not record.
 
 **(action)**
-1. Replace the justification of `faltingsCorrection_cg`. The correct source is the definition of
-   Faltings' metric on $\lambda(\omega)$ (Faltings 1984; Moret-Bailly), via the relation
-   $\delta(M) = c_g - 6\log(\lambda(M)\det\operatorname{Im}\Omega)$ (eq. (2) of [Add]).
+1. Under the decision of §0, restate the target so that the $4L$ is not a free field. The
+   composite Quillen-to-Faltings defect equals $-4gL$, i.e. Noether's constant as pinned in
+   `noether_shape_of_isometry`. This follows from:
+   - `DeligneUniversalComparison` (= $a_W(g)$);
+   - the Arakelov-to-Faltings correction derived from Faltings' metric and eq. (2) of [Add],
+     $\delta(M) = c_g - 6\log(\lambda(M)\det\operatorname{Im}\Omega)$;
+   - Prop. 3.3.
+
    It should not come from `bose_a0_vs_jorgenson`.
 2. Mark `boseA0`, `bose_a0_vs_jorgenson`, `conv_bose_*` and `shift_reconciliation` as recording
    a retracted claim. Remove them from any consumer path.
+   - The same retracted "Remark 1.5: $a_0 = c_0 - c_1$" is also recorded on `codex/faltings-branch`
+     (`Archimedean/ConstantLedger.lean`, `Remark15`). Flag it there too, so that the two branches
+     do not agree on a wrong lemma.
 
 ### 3.2 The sign of (9.1) is not a free choice
 
@@ -187,9 +232,13 @@ consumer, including Jorgenson-branch producers, import it.
    Jorgenson's genus-two degeneration (Thms 3.11–3.13). The analytic content moves to the value
    $c_g = (1-g)c_0 + g c_1$ of [W08, Thm 1.3]. Whether that proof is cheaper to formalize than
    the degeneration route must be checked before Phase D is committed to.
-3. **Before any producer for `DeligneUniversalComparison` is written, two things must happen:**
-   - §2 must be decided (BGS or Wentworth);
-   - §3.1 must be repaired.
+3. **The convention is now decided (§0: Faltings' normalization, with Wentworth's normalization
+   for $a(g)$).**
+   - Before any producer for `DeligneUniversalComparison` is written, §3.1 must be repaired.
+   - Jorgenson's Theorems 7.3/7.4 (Faltings $\delta$ and Faltings-versus-Quillen norms) become the
+     Jorgenson results that the Faltings branch consumes directly. Their 2π factors must be
+     converted into the §0 table: $\Delta_d = 2\Delta_{\bar\partial}$, $\Delta^c = \Delta/2\pi$,
+     and $\det{}^*$ with zero modes dropped.
 4. **Do not derive `a1_eq_zero` from the genus law.** $a(1) = 0$ is immediate from
    $a(g) = (1-g)a(0)$, but in Jorgenson's proof it is an *input* (Thm 8.2). Using it as output
    would be circular.
