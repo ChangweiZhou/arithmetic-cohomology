@@ -11,6 +11,40 @@ This is the authoritative current register; earlier “current”, “next” an
 - General-period quadratic/shifted heat summability, Gaussian/Poisson interchange, the two-stage Poisson and reciprocal theta equation, actual spectral control, the HeatTwoTerm O(t) remainder, WeakFEPair and auxiliary theta Mellin receiver are checked and published. See [ForwardEllipticAreaOneThetaPoissonCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaPoissonCore.lean) and [ForwardEllipticAreaOneThetaMellinCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaMellinCore.lean). Lambda is meromorphic; Lambda-zero is the entire regular part. The checked HasMellin statement is on Re(s)>1.
 - Previously completed square/row/eta and source-bound recovery packets are included in baseline `7c524e8a`. Their specific checked scope does not establish the general arbitrary-period endpoint below.
 
+## Newly checked J10: genus-one Deligne constant a(1) = 0: 2026-10-27
+
+Receipt: `verification/jorgenson-genus-one-deligne-constant-20261027/receipt.json`.
+Audit: `Verification/JorgensonGenusOneDeligneConstantAudit.lean`, with 13 axiom reports. All use
+only the standard three axioms.
+
+**Endpoint** `genusOneDeligneConstant_package` (`ForwardGenusOneDeligneConstant.lean`). Wentworth's
+addendum, Definition 3.2, reads
+
+  −a/4 = log T(χ⊗Δ) + ½ log λ(M) − log ‖ϑ‖²(χ).
+
+Evaluated in genus one, it gives **a(1) = 0** for each of the three nontrivial spin characters
+(χ = 1/2, τ/2, 0, with Δ = (1+τ)/2). The inputs are:
+
+- **The theta-null/eta identities** (`ForwardJacobiThetaNullEta`), derived from the Jacobi triple
+  product:
+  - θ(½,τ)η(τ) = η(τ/2)²;
+  - e^{πiτ/4}θ(τ/2,τ)η(τ) = 2η(2τ)²;
+  - e^{πi/12}θ(0,τ)η(τ) = η((τ+1)/2)².
+- **The checked spin determinants** (gap 3) and λ(M) = |η|⁴ (Arakelov packet). Together they give
+  T·λ^{1/2} = ‖ϑ‖²_Fay(χ).
+- **ζ_spin(0) = 0.** Hence T is unchanged by any constant rescaling of the operator, which covers the
+  area-one Arakelov metric and the Dolbeault factor.
+
+This removes J10 from the open queue. It is Deligne's Remark 11.5 in Wentworth's normalization, and
+it is consistent with Prop. 3.3: a(1) + c₁ + 8 log 2π = 0.
+
+**Normalization caveats.**
+
+- ‖ϑ‖ uses Fay's normalization e^{−2π(Im z)²/Im τ}|θ|², with no (det Im Ω)^{1/2} factor. This is the
+  normalization in which Definition 3.2 is modular invariant.
+- The labelling χ ↔ spin character is the standard Jacobian dictionary, recorded in
+  `genusOneSpinPoint`.
+
 ## Newly checked Jacobi triple product (input to J10): 2026-10-27
 
 Receipt: `verification/jorgenson-jacobi-triple-product-20261027/receipt.json`.
@@ -422,7 +456,7 @@ All four exact-move compatibility facades preserve original imports and 14 unmov
 2. **Actual completed-Mellin eta finite part now checked:** the independently constructed entire regular-part value Lambda0(1)-1 equals EulerGamma-log(4*pi)-logb-4*log(norm eta(a+i*b)), for all real a and b>0. Limit uniqueness joins the actual complex finite-part limit to the independently checked real first Kronecker limit, with the true Gamma scale and pole coefficient one. The general auxiliary-zeta derivative, actual raw derivative transfer and raw determinant are now checked in entry 3.
 3. **Actual raw scalar eta determinant now checked:** for all real a and b>0, the independently heat-defined raw zeta has derivative -2*logb-4*log(norm eta(a+i*b)) at zero, and its original determinant exp(-deriv at zero) equals b²|eta(a+i*b)|⁴. The auxiliary derivative follows from its actual entire Mellin functional equation, independently identified finite part and Gamma derivative; the retained genuine complex-neighborhood b^s identity contributes the second -logb. No geometric area-one metric, L² zero-mode norm or spin/Quillen frame is supplied.
 4. Continue the cover/spin analytic and geometric joins. The full signed heat identity, cover/spin zero counts, actual covering expansion and cutoff-remainder direct sum are now checked above. Cover summability/SpectralControl and Mellin convergence, analytic Mellin/zeta direct sum and determinant ratio still require separate gates. Finish the actual spin geometry: elliptic periods and sign-associated holomorphic lines, cover/quotient L² disintegration, intrinsic C¹/C²/Sobolev Dolbeault operator/domain and Hilbert-adjoint comparison, scalar-versus-4 dbar†dbar scale, canonical Serre/Quillen determinant frame, zero-mode norm and exact 2π factors. Existing authored spin graph/adjoint candidates remain unvalidated except for specifically accepted subresults.
-5. Construct the actual elliptic a(1)=0 anchor in the Jorgenson/Faltings/Quillen convention. Scalar eta alone does not establish its canonical frame or metric.
+5. **Closed (2026-10-27):** the elliptic a(1)=0 anchor, via Wentworth's Definition 3.2 with Fay's theta norm (see the J10 entry above). The canonical determinant-line frame comparison with Faltings' metric remains part of J15.
 
 **Normalization invariant:** the raw spectrum remains 4π²/b²*((n−a*m)²+(b*m)²). Probability-normalized quotient L² measure does not rescale this differential operator. “Area-one” theta names here describe an auxiliary analytic normalization only.
 
