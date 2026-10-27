@@ -34,6 +34,12 @@ theorem actualRRH0Map_sections
       a.app ⊤ (H0AddEquiv (modAb F) ⊤ x) :=
   H0AddEquiv_comp_mk₀ ⊤ x ((moduleSheafToAb X).map a)
 
+/-- An inverse section map after the forward section map of the SAME iso. -/
+private theorem actualRRModulesIso_hom_inv_app {X : Scheme} {F G : X.Modules}
+    (e : F ≅ G) (U : X.Opens) (y : Γ(F, U)) : e.inv.app U (e.hom.app U y) = y := by
+  rw [← ConcreteCategory.comp_apply, ← Scheme.Modules.Hom.comp_app, e.hom_inv_id]
+  rfl
+
 section OriginalRestriction
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
@@ -97,6 +103,7 @@ def actualRRRestrictionComplexH0Map (a : R[N] ⟶ R[M]) :
 
 /-- Naturality of the existing derived closed-immersion equivalence. This
 avoids replacing that equivalence by an unproved degree-zero surrogate. -/
+include σ in
 theorem actualRRRestrictionClosedH0_natural (a : R[N] ⟶ R[M])
     (x : HR (baseHom C.f) Q[N] 0) :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -112,6 +119,7 @@ theorem actualRRRestrictionClosedH0_natural (a : R[N] ⟶ R[M])
     ((moduleSheafToAb E.D).map a) 0 ⊤ x
 
 /-- The inverse square used by the ORIGINAL canonical restriction frame. -/
+include σ in
 theorem actualRRRestrictionClosedH0_symm_natural (a : R[N] ⟶ R[M])
     (x : HR φ R[N] 0) :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -168,7 +176,8 @@ theorem actualRRRestrictionQuotientBaseChange_natural (a : R[N] ⟶ R[M]) :
   | add x y hx hy => simpa only [map_add] using congrArg₂ (· + ·) hx hy
   | tmul z x =>
       apply (H0AddEquiv (modAb Qσ[M]) ⊤).injective
-      rw [actualRRH0Map_sections, arithmeticOriginalQuotientH0_tmul,
+      rw [actualRRRestrictionComplexH0Map, actualRRH0Map_sections,
+        arithmeticOriginalQuotientH0_tmul,
         LinearMap.baseChange_tmul, arithmeticOriginalQuotientH0_tmul,
         actualRRH0Map_sections]
       change (actualRRRestrictionComplexSheafMap C E σ N M a).app ⊤
@@ -182,9 +191,7 @@ theorem actualRRRestrictionQuotientBaseChange_natural (a : R[N] ⟶ R[M]) :
               (a.app ⊤ (H0AddEquiv (modAb Q[N]) ⊤ x))))
       simp only [actualRRRestrictionComplexSheafMap, Scheme.Modules.Hom.comp_app,
         ConcreteCategory.comp_apply]
-      rw [show (arithmeticComplexSupportCoefficientIso C σ E N).inv.app ⊤
-          ((arithmeticComplexSupportCoefficientIso C σ E N).hom.app ⊤ _) = _ from
-          congrArg (fun t => t.app ⊤ _) (arithmeticComplexSupportCoefficientIso C σ E N).hom_inv_id]
+      rw [actualRRModulesIso_hom_inv_app]
       rw [Scheme.Modules.Hom.app_smul, pullbackUnit_naturality]
 
 /-- The scalar-extended ORIGINAL canonical restriction-H0 map, including
@@ -329,19 +336,18 @@ theorem actualRRRestrictionPointEvaluation_natural
       (actualRRRestrictionComplexSheafMap C E σ N M a)).app ⊤
       ((actualRRRestrictionPointComparison C E σ N j).inv.app ⊤
         ((actualRRRestrictionPointComparison C E σ N j).hom.app ⊤ _)))
-  rw [show (actualRRRestrictionPointComparison C E σ N j).inv.app ⊤
-      ((actualRRRestrictionPointComparison C E σ N j).hom.app ⊤ _) = _ from
-    congrArg (fun t => t.app ⊤ _) (actualRRRestrictionPointComparison C E σ N j).hom_inv_id]
+  rw [actualRRModulesIso_hom_inv_app]
 
 /-- The requested scalar-extension/evaluation square for an arbitrary actual
 E-map, in the canonical arithmetic H0 carriers and original complex fibres. -/
 theorem actualRRRestrictionCanonicalPoint_natural
     (N M : C.X.Modules) (hN : LocallyRankOne N) (hM : LocallyRankOne M)
     (a : R[N] ⟶ R[M]) (j : J)
-    (x : ℂ ⊗[K] (K ⊗[𝓞 K] HR φ R[N] 0)) :
+    :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ∀ (x : ℂ ⊗[K] (K ⊗[𝓞 K] HR φ R[N] 0)),
     actualRRRestrictionPointEvaluation C E σ M j
       (originalSupportedCanonicalPointScalarExtension C E M hM σ
         (((cohomologyLinearMap φ a 0).baseChange K).baseChange ℂ x)) =
@@ -351,6 +357,7 @@ theorem actualRRRestrictionCanonicalPoint_natural
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  intro x
   rw [← actualRRRestrictionCanonicalScalarExtension_natural C E σ N M hN hM a x]
   exact actualRRRestrictionPointEvaluation_natural C E σ N M a j _
 /-- Ambient specialization requested for actual arithmetic isomorphism
@@ -359,10 +366,11 @@ left for the caller to supply. -/
 theorem actualRRRestrictionCanonicalPoint_ambient
     (N M : C.X.Modules) (hN : LocallyRankOne N) (hM : LocallyRankOne M)
     (a : N ⟶ M) (j : J)
-    (x : ℂ ⊗[K] (K ⊗[𝓞 K] HR φ R[N] 0)) :
+    :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    ∀ (x : ℂ ⊗[K] (K ⊗[𝓞 K] HR φ R[N] 0)),
     actualRRRestrictionPointEvaluation C E σ M j
       (originalSupportedCanonicalPointScalarExtension C E M hM σ
         (((cohomologyLinearMap φ ((Scheme.Modules.pullback E.ι).map a) 0).baseChange K).baseChange ℂ x)) =
@@ -374,6 +382,7 @@ theorem actualRRRestrictionCanonicalPoint_ambient
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  intro x
   rw [actualRRRestrictionCanonicalPoint_natural,
     actualRRRestrictionPointMap_ambient]
 
