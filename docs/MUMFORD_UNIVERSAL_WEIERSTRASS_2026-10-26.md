@@ -991,3 +991,37 @@ first-slot divisors through `O` other than `n·O` are not treated.
 
 **Not included.** The restriction sequences for negative degrees, and the VAR2 / DRR
 isomorphisms for `n < 0`. See §31 for what is assembled.
+
+## 28. (S2) A bundle not of the form `𝒪(n·O)`: `𝒪(O − Q)` for a section `Q = (x₀, 0)` (2026-10-27)
+
+**Status: checked.** Receipt:
+`verification/universal_weierstrass/RECEIPT_2026-10-27_S2_pointBundle.txt` (8 reports, standard).
+File: `PointBundle.lean`.
+
+**The section and its ideal.**
+- `evQ : O(D₊Z) → k` is evaluation at an affine section `Q = (x₀, y₀)`.
+- Its kernel `mQ` is the ideal of `Q`.
+
+**The case `y₀ = 0`.** Then `Q` does not meet `D₊Y`:
+- `mQ_overlap`: `mQ` generates the unit ideal on the overlap;
+- `not_mem_UY`: `y` is a unit there.
+
+**The bundle `𝒪(O − Q) ⊂ 𝒪(O)`.**
+- It is `mQ` on `D₊Z` and `𝒪(O) = Fil 1` on `D₊Y`.
+- Its Čech differential is `dQ`.
+
+**Results.**
+- `H0Q_trivial`: `H⁰ = 0`; `range_dQ_eq_top`: `H¹ = 0`.
+- `lamQ` is free of rank one on the canonical `lamQGen`.
+- `evH0_bijective`: `H⁰(𝒪(O)) ≅ k_Q`. This is the long exact sequence of
+  `0 → 𝒪(O − Q) → 𝒪(O) → k_Q → 0`.
+- `WQ` gives a base with such a `Q`: the universal curve over `ℤ[a₁, a₂, a₃, a₄, x₀]` with
+  `a₆ = −(x₀³ + a₂x₀² + a₄x₀)`. `WQ_cohomology` states the vanishing there.
+
+**Comparison with `𝒪(n·O)`.** `χ = 0` and `H⁰ = 0`, while `H⁰(𝒪) = k`. So the cohomology is not
+that of any `𝒪(n·O)`. Bundle isomorphisms are not defined in the chart model, so only cohomology is
+compared.
+
+**Not formalized.**
+- `𝒪(P − O) ≅ 𝒪(O − Q)` for `P = −Q`, via `x − x₀`.
+- Sections `Q` with `y₀ ≠ 0`, which meet both charts.

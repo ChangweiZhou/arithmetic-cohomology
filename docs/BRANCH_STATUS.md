@@ -5,6 +5,15 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27 (round S): S2. `𝒪(O − Q)` for a section `Q = (x₀, 0)` (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_S2_pointBundle.txt` (8 reports,
+standard). Details: write-up §28.
+- `H⁰ = H¹ = 0`; `λ(𝒪(O − Q))` is canonically trivial.
+- `H⁰(𝒪(O)) ≅ k_Q`.
+- A universal base with such a `Q` (`WQ`).
+- Not formalized: `𝒪(P − O) ≅ 𝒪(O − Q)` for `P = −Q`; sections with `y₀ ≠ 0`.
+
 ## October 27 (round S): S1. `λ(𝒪(−m·O))` (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_S1_lambdaNeg.txt` (8 reports,

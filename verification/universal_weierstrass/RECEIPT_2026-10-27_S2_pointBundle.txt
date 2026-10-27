@@ -1,0 +1,33 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-27T16:48:02Z
+git_head_before_commit: ff4f3ebfd018e2dcf8a04b58c8c180e05849fb9c
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+ae5cca11443cc06c840ccad25ec6499f0e5c645e606429a8190f5fd8a1aeba37  RequestProject/Mumford/UniversalWeierstrass/PointBundle.lean
+92edd084fe1fd4f99bf25648a4d3177bff0c852c36a43a43bbb3e7e753d9b9b9  Verification/PointBundleAudit.lean
+
+## command 1: lake build RequestProject.Mumford.UniversalWeierstrass.PointBundle
+⚠ [1850/1869] Replayed RequestProject.Mumford.UniversalWeierstrass.Weight
+⚠ [1851/1869] Replayed RequestProject.Infrastructure.SubBasis
+⚠ [1852/1869] Replayed RequestProject.Mumford.UniversalWeierstrass.TwistN
+⚠ [1867/1869] Replayed RequestProject.Infrastructure.DetLine
+✔ [1869/1869] Built RequestProject.Mumford.UniversalWeierstrass.PointBundle (9.0s)
+Build completed successfully (1869 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/PointBundleAudit.lean
+'ArithCoh.UniversalWeierstrass.mQ_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.not_mem_UY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.eq_const_of_Fil_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.H0Q_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.range_dQ_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.lamQBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.evH0_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.WQ_cohomology' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
