@@ -599,3 +599,99 @@ This supersedes the blockers listed in §13, items 2 and 3, and the weight-only 
 - For the `N = 0` restriction step, only the coordinate formula is proved, not an every-basis
   statement.
 - Equivariance under the change-of-variables group is not proved here.
+
+## 16. (B) The localized second Chern class `𝒪(Δ) = ⟨c₂(T_π)⟩` (I4) (2026-10-27)
+
+**Status: checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_B_DRR.txt`.
+This supersedes the blocker of §14.
+
+**General infrastructure.**
+- `Infrastructure/Fitting.lean`: Fitting ideals, defined intrinsically.
+  - For a surjection `p : F → N` from a finite free module, `fitt j p` is the ideal of all minors
+    `det[φ_a(v_b)]` of size `rank F − j`, where `v_b ∈ ker p` and `φ_a ∈ F^∨`.
+  - **Fitting's lemma** `fitt_eq_of_surjective`: `fitt j p = fitt j q` for any two presentations.
+    So `FittingIdeal R N j` is well defined (`FittingIdeal_eq`).
+  - `minorIdeal_range_mulVec`: for a square matrix `P`, the top minor ideal of `range P` is
+    `(det P)`.
+- `Infrastructure/SingularLocus.lean`. The cotangent complex `I/I² → Ω_P ⊗ S` need not split, and
+  `Ω_{S/R}` need not be projective; this replaces the determinant of I1.
+  - `singIdeal R S n := Fitt_{n−1}(Ω_{S/R})`, a Fitting ideal of the cokernel of the two-term
+    complex. It is independent of the presentation.
+  - `singIdeal_eq`: for a hypersurface presentation in `n ≥ 1` variables with equation `f`, it is
+    the Jacobian ideal `(∂f/∂X_i)`.
+- `Infrastructure/Node.lean`: the node `B = A[x, y]/(xy − π)`.
+  - `node_singIdeal`: `Fitt₁ Ω_{B/A} = (x, y)`.
+  - `node_c2`: **`Fitt₀^A(B/Fitt₁ Ω) = (π)`**. A node contributes `(π)`, with multiplicity one.
+
+**The Weierstrass family** (`C2Weights.lean`, `C2Data.lean`, `C2Det.lean`, `C2.lean`).
+- `singIdealZ := Fitt₁(Ω)` on `D₊(Z)`. `singIdealZ_eq`: it equals `J = (F_x, F_y)`.
+- `decompZ`, `indepZ`: `O(D₊Z) = ⊕_j k·m_j ⊕ H·O(D₊Z)`, where `m = (1, x, x², y, xy, x²y)` and
+  `H = x³ − a₄x + a₃y − 2a₆`. The proof is a pole-order argument at `O`. `H_mem_JZ`: `H ∈ J`.
+- `MxZ_eq`, `MyZ_eq`, `PmZ_eq`: multiplication by `F_x`, `F_y` on the basis `m`, and a `6 × 6`
+  matrix `P` with `range P = J ∩ ⊕ k m_j`. The entries were found with Macaulay2. Every identity
+  is checked in Lean; nothing is assumed from the computer algebra.
+- `mem_JZ_iff`: `π_* O_Z` has the square presentation `0 → k⁶ --P--> k⁶ → O_Z → 0`.
+- `PmZ_det`: **`det P = −Δ`**, by iterated Laplace expansion along sparse rows (22 explicit minors).
+- `c2Ideal := Fitt₀^k(π_* O_Z)`. `c2Ideal_eq`: **`c2Ideal = (Δ)`**.
+- `c2Line := c2Ideal^∨`, with canonical section the inclusion (`c2Section`). Both are defined with
+  no reference to the discriminant.
+- `c2LineEquiv_section`: `⟨c₂(T_π)⟩ = 𝒪(div Δ)`, compatibly with the canonical sections.
+
+**Scope.**
+- `Fitt₀` is taken on the affine chart `D₊(Z)`. The singular locus does not meet `O`, since
+  `∂G/∂z(O) = −1`. That this places `Sing` inside `D₊(Z)` is proved in §19.
+
+## 17. DRR for `L = 𝒪(n·O)` on the universal Weierstrass family (2026-10-27)
+
+**Status: checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_B_DRR.txt`.
+
+**Files:** `LambdaCompare.lean`, `DRRIso.lean`, `DRR.lean`; `Infrastructure/RankOneDet.lean`,
+`Infrastructure/LinePowers.lean`.
+
+**Comparison of the two models of `λ(𝒪)` (`LambdaCompare.lean`).**
+- `rankOneIso`: the canonical `DetLine E F = det F ⊗ (det E)^∨ ≅ F ⊗ E^∨` for rank-one `E`, `F`.
+  `rankOneIso_gen` shows it is independent of all bases.
+- `lam0Equiv : lam W 0 ≃ λ(𝒪) = H⁰ ⊗ (H¹)^∨` is `rankOneIso` followed by the Čech identifications
+  of §15. `lam0Equiv_gen` is basis independence.
+- `lam0Equiv_lamGen0`: `lamGen0 ↦ ell`. `lam0Pow12_mumford`: `Δ • lamGen0^{⊗12}` is the Mumford
+  section of §3.
+
+**The isomorphism (`DRRIso.lean`).**
+- `mumC2`: `λ(𝒪)^{⊗12} ≃ c2Line`. It is the Mumford isomorphism `λ(𝒪)^{⊗12} ≅ 𝒪(div Δ)` (§3,
+  `mumford_iso`), followed by `c2LineEquiv`. It needs `Δ` to be a non-zero-divisor, so that
+  `𝒪(div Δ)` is a line.
+  - `mumC2_section`: the Mumford section goes to the canonical section of `⟨c₂(T_π)⟩`.
+- `⟨ω, ω⟩ := N_∅(ω|_∅)` with generator `⟨η, η⟩` (`ωωLine`, `ωωGen`; §12). This uses
+  `ω = 𝒪(div η)` with `div η = ∅`.
+- `drrIso n : λ(𝒪(n·O))^{⊗12} ≃ (𝒪(Δ) ⊗ ⟨ω,ω⟩) ⊗ ⟨𝒪(n·O), 𝒪(n·O) ⊗ ω⁻¹⟩^{⊗6}`, for every `n ≥ 0`:
+  - `n ≥ 1`: VAR2 (`var2Iso`, §15) raised to the sixth power, then `mumC2`;
+  - `n = 0`: `mumC2` and the trivial pairing along `0·O`.
+
+  The regrouping of tensor powers of lines is `drrAssemble` (`Infrastructure/LinePowers.lean`).
+
+**The theorems (`DRR.lean`).**
+- `drrIso_section n`: **`Δ • det(𝒪(n·O))^{⊗12} ↦ (c₂-section ⊗ ⟨η,η⟩) ⊗ N_{nO}(e_n ⊗ θ^∨)^{⊗6}`**.
+- `universalWeierstrass_drr n`: the same for the universal curve over `ℤ[a₁, a₂, a₃, a₄, a₆]`,
+  with `Δ` a non-zero-divisor (`Wuniv_Δ_mem`).
+
+**Scope.**
+- `L` ranges over `𝒪(n·O)`, `n ≥ 0`. For general `L` the general Deligne pairing is needed (§20).
+- `⟨ω, ω⟩` is the norm along `div η = ∅`, not Deligne's pairing of two arbitrary representatives.
+- The isomorphism is assembled from the canonical pieces above. The lines are free of rank one,
+  so the content is the identification of canonical sections.
+
+## 18. (C) Equivariance of `η` under changes of variables (2026-10-27)
+
+**Status: checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_B_DRR.txt`.
+File: `EtaChange.lean`.
+
+Let `C = (u, r, s, t)` and `W' = C • W`. Mathlib's convention is `x = u²x' + r`,
+`y = u³y' + u²s x' + t`.
+- `σEquiv`: the substitution as an automorphism of `k[x, y]`.
+- `σ_Fmv`: **`σ(F_W) = u⁶ F_{W'}`**.
+- `PC C W`: the presentation of `O(D₊Z)_{W'}` by the coordinates `(x, y)` of `W`.
+  `PC_ker`: its kernel is exactly `(F_W)`.
+- `ηC = dx ∧ dy ⊗ F_W^∨`: the generator of `ω` written in the coordinates of `W`.
+- `eta_change`: **`canonicalIso (PC C W) (PZ W') ηC = u⁻¹ • ηZ W'`**. The proof applies
+  `canonicalIso_map` to `σ`. On `I/I²` the determinant is `u⁶`, and the Jacobian is `u⁵`. So `η`
+  has weight one.

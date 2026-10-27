@@ -6,6 +6,9 @@ import RequestProject.Mumford.UniversalWeierstrass.Omega
 import RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals
 import RequestProject.Mumford.UniversalWeierstrass.Var2Weight
 import RequestProject.Mumford.UniversalWeierstrass.Adjunction
+import RequestProject.Mumford.UniversalWeierstrass.DRR
+import RequestProject.Mumford.UniversalWeierstrass.EtaChange
+import RequestProject.Infrastructure.Node
 
 /-! Axiom audit for the universal-Weierstrass MUM closing theorem
 (`docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md`). The receipt with the actual output is
@@ -127,3 +130,36 @@ open ArithCoh.UniversalWeierstrass
 #print axioms t₀_dual
 #print axioms ArithCoh.Infrastructure.subBasis
 #print axioms ArithCoh.Infrastructure.detCoker_gen
+-- B: the localized c₂
+#print axioms ArithCoh.Infrastructure.fitt_eq_of_surjective
+#print axioms ArithCoh.Infrastructure.FittingIdeal_eq
+#print axioms ArithCoh.Infrastructure.minorIdeal_range_mulVec
+#print axioms ArithCoh.Infrastructure.singIdeal_eq
+#print axioms ArithCoh.Infrastructure.node_singIdeal
+#print axioms ArithCoh.Infrastructure.node_c2
+#print axioms decompZ
+#print axioms indepZ
+#print axioms PmZ_eq
+#print axioms MxZ_eq
+#print axioms MyZ_eq
+#print axioms PmZ_det
+#print axioms mem_JZ_iff
+#print axioms singIdealZ_eq
+#print axioms c2Ideal_eq
+#print axioms c2LineEquiv_section
+-- DRR assembly
+#print axioms ArithCoh.Infrastructure.rankOneIso_gen
+#print axioms ArithCoh.Infrastructure.drrAssemble_apply
+#print axioms ArithCoh.Infrastructure.drrAssembleZero_apply
+#print axioms lam0Equiv_gen
+#print axioms lam0Equiv_lamGen0
+#print axioms lam0Pow12_mumford
+#print axioms mumC2_section
+#print axioms ωωLine_generator
+#print axioms drrIso
+#print axioms drrIso_section
+#print axioms universalWeierstrass_drr
+-- C3: equivariance of η
+#print axioms σ_Fmv
+#print axioms PC_ker
+#print axioms eta_change

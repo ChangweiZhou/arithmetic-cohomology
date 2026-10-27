@@ -5,6 +5,30 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27: (B) localized `c₂`, DRR for `L = 𝒪(n·O)`, and (C) equivariance of `η` (checked)
+
+**Checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_B_DRR.txt` (136 axiom
+reports, all `[propext, Classical.choice, Quot.sound]`; no `sorry` in the source scan). Details:
+`docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md` §§16–18.
+
+- **(B) Localized `c₂`** (`Infrastructure/Fitting.lean`, `SingularLocus.lean`, `Node.lean`;
+  `C2*.lean`).
+  - Fitting's lemma `fitt_eq_of_surjective`. `singIdeal = Fitt_{n−1}(Ω)`, the Fitting ideal of the
+    non-split two-term cotangent complex. `singIdeal_eq`: it is the Jacobian ideal.
+  - `node_c2`: a node `xy = π` gives `Fitt₀(O_Sing) = (π)`.
+  - Weierstrass: `PmZ_det : det P = −Δ` and `c2Ideal_eq : Fitt₀(π_* O_Sing) = (Δ)`. `c2Line` is
+    defined with no reference to `Δ`. `c2LineEquiv_section` matches the canonical sections.
+- **DRR.**
+  - `drrIso n : λ(𝒪(n·O))^{⊗12} ≃ (𝒪(Δ) ⊗ ⟨ω,ω⟩) ⊗ ⟨𝒪(n·O), 𝒪(n·O)⊗ω⁻¹⟩^{⊗6}` for all `n ≥ 0`.
+  - `drrIso_section`: `Δ·det^{⊗12} ↦ (c₂-section ⊗ ⟨η,η⟩) ⊗ N_{nO}(e_n⊗θ^∨)^{⊗6}`.
+  - `universalWeierstrass_drr`: the statement over `ℤ[a₁,…,a₆]`.
+  - Built from VAR2 (`var2Iso`) and the Mumford isomorphism (`mumC2`, via `lam0Equiv`).
+- **(C) `eta_change`**: under `canonicalIso`, `η_W ↦ u⁻¹ η_{C•W}` for every change of variables.
+- **Scope.**
+  - `⟨ω,ω⟩` is `N_∅` along `div η = ∅`.
+  - Not yet done: the general-`L` Deligne pairing, Weil reciprocity, and the remaining I1 items
+    (base change of `canonicalIso`, the localisation square).
+
 ## October 27: (A) `𝒪(n·O)` for all `n`, zero section Cartier, restriction sequences, norm pairing, VAR2 isomorphism (checked)
 
 **Checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_A_var2.txt`.
