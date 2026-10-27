@@ -35,8 +35,8 @@ local notation "hO" => locallyRankOne_unit C.X
 local instance (w : InfinitePlace K) : TopologicalSpace (ComplexRationalPoint C w.embedding) :=
   complexRationalPointTopology C w.embedding
 variable
-  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C w.embedding hSmooth O)
-  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C w.embedding hSmooth O)
+  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
   (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint C w.embedding))
 local notation "Q[" q "]" => (wordLines% actualRRPrimePositive) C hregular hdim q
 local notation "I[" q "]" => (wordLines% actualRRPrimeNegative) C q
@@ -140,7 +140,7 @@ theorem actualRRFiniteWordRestrictionDegree (d : Prime →₀ ℤ) (ps : List Pr
 end AnyHorizontalRestriction
 
 section ActualIntersection
-variable (p : Prime) (hp : (C.f p.1).asIdeal = ⊥)
+variable (p : ((wordLines% actualRRPrime) C)) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (wordLines% actualRRHorizontalCartier) C hregular hdim p hp
 local instance : IsIntegral E.D := (wordLines% actualRRPrimeClosure_isIntegral) C p
 local notation "κ" => actualRRPrimeIntersectionKernel C hregular hdim hSmooth P A hConnected

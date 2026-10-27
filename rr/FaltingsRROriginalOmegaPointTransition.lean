@@ -218,10 +218,10 @@ variable {K : Type} [Field K] [NumberField K]
   (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
   (w : InfinitePlace K)
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
-variable (p : (omegaLines% actualRRPrime) C₀) (hp : (C.f p.1).asIdeal = ⊥)
+variable (p : (omegaLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (omegaLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
 local instance : IsIntegral E.D := (omegaLines% actualRRPrimeClosure_isIntegral) C₀ p
-variable (j : Fin (primeHorizontalOrderedPoints C₀ E w.embedding).length)
+variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((omegaLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "q" => (omegaOrdered% actualRRHorizontalOrderedPoint)
   C₀ hregular hdim p hp w.embedding j
 local notation "Xσ" => complexFibre C₀ w.embedding
@@ -246,16 +246,17 @@ local notation "i₀" => (omegaPoint% originalPointChart) C E w.embedding j₀
 
 open ArithCoh.Archimedean.ComplexFibreExtendedConormal
 open ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction
-variable (i : Fin (C.dimension+1)) (a : chartRing C₀ w.embedding i)
+variable (i : Fin (C.dimension+1)) (a : chartRing (C.toProjectiveFlatRelativeCurve) w.embedding i)
   (r : principalRing C w.embedding i a) (k : C.regularImmersion.ι)
   (b : Spec (localizedRing C w.embedding i a r) ⟶ (conormalCover C k).toScheme)
-  (h : refinedChartMap C₀ w.embedding i
+  (h : refinedChartMap (C.toProjectiveFlatRelativeCurve) w.embedding i
     (principalRestriction C w.embedding i a ≫ localizationMap C w.embedding i a r) ≫
-      complexFibreι C₀ w.embedding = b ≫ (conormalCover C k).ι)
-  (W : Xσ.Opens)
-  (hRange : W ≤ (refinedChartMap C₀ w.embedding i
+      complexFibreι (C.toProjectiveFlatRelativeCurve) w.embedding = b ≫ (conormalCover C k).ι)
+  (W : (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).Opens)
+  (hRange : W ≤ (refinedChartMap (C.toProjectiveFlatRelativeCurve) w.embedding i
     (principalRestriction C w.embedding i a ≫ localizationMap C w.embedding i a r)).opensRange)
-  (hqW : Set.range q.val ⊆ (W : Set Xσ))
+  (hqW : Set.range ((omegaOrdered% actualRRHorizontalOrderedPoint)
+      (C.toProjectiveFlatRelativeCurve) hregular hdim p hp w.embedding j).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 local notation "hk" => actualRRFrozenPacketAtlas_mem
   C hregular hdim w p hp j i a r k b h W hRange hqW
 local notation "Vi" => originalTensorCover C (k,i)

@@ -53,7 +53,7 @@ local instance : FiniteDimensional K (primeHorizontalGenericField C₀ E) :=
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_separable C₀ E
 local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)
-variable (j : J)
+variable (j : (primeHorizontalPointIndex K (primeHorizontalGenericField (C.toProjectiveFlatRelativeCurve) E)))
 local notation "r" => actualRRRestrictionSupportPoint C₀ E σ j
 local notation "q" => (primeHorizontalOriginalPoint C₀ E σ j).val
 local notation "g" => r ≫ fσ

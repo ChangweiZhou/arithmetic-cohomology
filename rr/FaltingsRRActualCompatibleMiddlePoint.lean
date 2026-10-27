@@ -36,7 +36,7 @@ local instance : Module.Finite (𝓞 K) Q₀ := curveInsertionQuotientH0_finite 
 local instance : Subsingleton (TwoTermH1 (commonCechTruncation C₀ (restrictQuot E.ι N))) :=
   curveInsertionQuotientH1_subsingleton C₀ E N hN
 variable (p1 : IntegralDeterminantData (𝓞 K) K M.P1)
-  (b0 : IntegralDeterminantData (𝓞 K) K (M.P0 × Q₀))
+  (b0 : IntegralDeterminantData (𝓞 K) K (M.P0 × (TwoTermH0 (commonCechTruncation (C.toProjectiveFlatRelativeCurve) (restrictQuot E.ι N)))))
 local notation "p₀" => integralDeterminantData (𝓞 K) K M.P0
 local notation "c₀" => curveInsertionQuotientData C₀ E N hN
 local notation "V₀" => complexTerm (R := 𝓞 K) (K := K) M.P0

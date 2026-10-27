@@ -110,9 +110,9 @@ local notation "F" => ModuleCat.extendScalars (algebraMap R ℂ)
 local notation "BC" => F.mapHomologicalComplex (ComplexShape.up ℤ)
 local instance : PreservesFiniteLimits F :=
   ModuleCat.preservesFiniteLimits_extendScalars_of_flat (RingHom.flat_algebraMap_iff.mpr inferInstance)
-variable {V W : Type} [AddCommGroup V] [Module R V]
-  [AddCommGroup W] [Module R W] {d : V →ₗ[R] W}
-  (M : FiniteProjectiveModel R d) (c : ℤ)
+variable {V W : Type} [AddCommGroup V] [Module (𝓞 K) V]
+  [AddCommGroup W] [Module (𝓞 K) W] {d : V →ₗ[(𝓞 K)] W}
+  (M : FiniteProjectiveModel (𝓞 K) d) (c : ℤ)
 local notation "B" => BC.obj (serreTranslatedFiniteModel M c)
 
 private def cartierFiniteH0Data :

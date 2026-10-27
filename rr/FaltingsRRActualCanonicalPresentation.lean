@@ -46,18 +46,18 @@ variable (w : InfinitePlace K)
 local instance : TopologicalSpace (ComplexRationalPoint C₀ w.embedding) :=
   complexRationalPointTopology C₀ w.embedding
 variable
-  (P : ComplexFibreFiniteFramePartition C₀ w.embedding hSmooth
+  (P : ComplexFibreFiniteFramePartition (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (A : ComplexFibreSmoothAreaDensity C₀ w.embedding hSmooth
+  (A : ComplexFibreSmoothAreaDensity (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : PreconnectedSpace (ComplexRationalPoint C₀ w.embedding))
-  (omega_rel : (canonicalLines% actualRRDivisor) C₀)
-  (eOmega : (canonicalLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel ≅ omegaAdj C)
+  (hConnected : PreconnectedSpace (ComplexRationalPoint (C.toProjectiveFlatRelativeCurve) w.embedding))
+  (omega_rel : (canonicalLines% actualRRDivisor) (C.toProjectiveFlatRelativeCurve))
+  (eOmega : (canonicalLines% actualRRDivisorSheaf) (C.toProjectiveFlatRelativeCurve) hregular hdim omega_rel ≅ omegaAdj C)
   (i : Fin (C.dimension + 1))
 local instance : Algebra ℂ (chartRing C₀ w.embedding i) :=
   affineSectionAlgebra (complexFibreMap C₀ w.embedding)
     (complexFibreCurveChartOpen C₀ w.embedding i)
-variable (a : chartRing C₀ w.embedding i)
+variable (a : chartRing (C.toProjectiveFlatRelativeCurve) w.embedding i)
 local instance : Algebra ℂ (principalRing C w.embedding i a) :=
   affineSectionAlgebra (complexFibreMap C₀ w.embedding) _
 variable (r : principalRing C w.embedding i a)
@@ -67,27 +67,27 @@ local instance : Algebra ℂ (localizedRing C w.embedding i a r) :=
 variable
   (k : C.regularImmersion.ι)
   (b : Spec (localizedRing C w.embedding i a r) ⟶ (conormalCover C k).toScheme)
-  (h : refinedChartMap C₀ w.embedding i
+  (h : refinedChartMap (C.toProjectiveFlatRelativeCurve) w.embedding i
       (principalRestriction C w.embedding i a ≫ localizationMap C w.embedding i a r) ≫
-    complexFibreι C₀ w.embedding = b ≫ (conormalCover C k).ι)
+    complexFibreι (C.toProjectiveFlatRelativeCurve) w.embedding = b ≫ (conormalCover C k).ι)
   (q : Module.Basis (Fin 1) (localizedRing C w.embedding i a r)
     (nestedKaehlerModule C w.embedding i (principalRestriction C w.embedding i a)
       (localizationMap C w.embedding i a r)))
-  (W : (complexFibre C₀ w.embedding).Opens) (hW : IsAffineOpen W)
-  (hRange : W ≤ (refinedChartMap C₀ w.embedding i
+  (W : (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).Opens) (hW : IsAffineOpen W)
+  (hRange : W ≤ (refinedChartMap (C.toProjectiveFlatRelativeCurve) w.embedding i
     (principalRestriction C w.embedding i a ≫
       localizationMap C w.embedding i a r)).opensRange)
 local instance : Algebra ℂ (ComplexFibreOpenSectionRing C₀ w.embedding W) :=
   affineSectionAlgebra (complexFibreMap C₀ w.embedding) W
 variable
-  (p : ComplexRationalPoint C₀ w.embedding)
-  (j : W ≤ (complexFibreChosenChart C₀ w.embedding hSmooth p).affineOpen)
-  (t : ComplexFibreChartSectionRing C₀ w.embedding hSmooth p)
-  (hPrincipal : W = (complexFibre C₀ w.embedding).basicOpen t)
-  (x0 : ComplexFibreAffinePoint C₀ w.embedding W)
+  (p : ComplexRationalPoint (C.toProjectiveFlatRelativeCurve) w.embedding)
+  (j : W ≤ (complexFibreChosenChart (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth p).affineOpen)
+  (t : ComplexFibreChartSectionRing (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth p)
+  (hPrincipal : W = (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).basicOpen t)
+  (x0 : ComplexFibreAffinePoint (C.toProjectiveFlatRelativeCurve) w.embedding W)
   (hzero : (0 : ℂ) ∈
-    (complexFibrePrincipalChart C₀ w.embedding hSmooth p W j t hPrincipal x0).target)
-  (hp : Set.range p.val ⊆ (W : Set (complexFibre C₀ w.embedding)))
+    (complexFibrePrincipalChart (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth p W j t hPrincipal x0).target)
+  (hp : Set.range p.val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 
 /-- The local canonical differential is not a chosen normalized vector:
 it is the inverse image of the ACTUAL universal differential of f under

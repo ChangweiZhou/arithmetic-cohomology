@@ -47,8 +47,8 @@ def actualRRSuffixH0Row :
     ((suffixFirstExact%) C σ hSmooth N hN p ss)
     ((suffixSecondExact%) C σ N ss))
 local notation "R" => actualRRSuffixH0Row C σ hSmooth N hN p ss
-variable (a : Module.Basis (Fin 1) ℂ (HR φ (restrictQuot p.val M) 0))
-  (b : Module.Basis (Fin ss.length) ℂ (HR φ (cokernel (iteratedInclusion f N ss)) 0))
+variable (a : Module.Basis (Fin 1) ℂ (HR (baseHom (complexFibreMap C σ)) (restrictQuot p.val (iteratedKernel (complexFibreMap C σ) N ss)) 0))
+  (b : Module.Basis (Fin ss.length) ℂ (HR (baseHom (complexFibreMap C σ)) (cokernel (iteratedInclusion (complexFibreMap C σ) N ss)) 0))
   (c₀ : GeometricComplexPointFibre N p.val →ₗ[ℂ] ℂ)
   (c : ∀ j : Fin ss.length, GeometricComplexPointFibre N (ss[j.val]).val →ₗ[ℂ] ℂ)
 local notation "s" => R.chooseSection

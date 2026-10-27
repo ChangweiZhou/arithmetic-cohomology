@@ -215,14 +215,14 @@ section ActualFourArrows
 variable
   [NormedAddCommGroup (complexTerm (R := 𝓞 K) (K := K) M.P0)]
   [NormedAddCommGroup (complexTerm (R := 𝓞 K) (K := K) M.P1)]
-  [NormedAddCommGroup (complexTerm (R := 𝓞 K) (K := K) Q₀)]
+  [NormedAddCommGroup (complexTerm (R := 𝓞 K) (K := K) (TwoTermH0 (commonCechTruncation (C.toProjectiveFlatRelativeCurve) (restrictQuot E.ι N))))]
   [InnerProductSpace ℂ (complexTerm (R := 𝓞 K) (K := K) M.P0)]
   [InnerProductSpace ℂ (complexTerm (R := 𝓞 K) (K := K) M.P1)]
-  [InnerProductSpace ℂ (complexTerm (R := 𝓞 K) (K := K) Q₀)]
+  [InnerProductSpace ℂ (complexTerm (R := 𝓞 K) (K := K) (TwoTermH0 (commonCechTruncation (C.toProjectiveFlatRelativeCurve) (restrictQuot E.ι N))))]
   [FiniteDimensional ℂ (complexTerm (R := 𝓞 K) (K := K) M.P0)]
   [FiniteDimensional ℂ (complexTerm (R := 𝓞 K) (K := K) M.P1)]
-  [FiniteDimensional ℂ (complexTerm (R := 𝓞 K) (K := K) Q₀)]
-  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C₀))
+  [FiniteDimensional ℂ (complexTerm (R := 𝓞 K) (K := K) (TwoTermH0 (commonCechTruncation (C.toProjectiveFlatRelativeCurve) (restrictQuot E.ι N))))]
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap (C.toProjectiveFlatRelativeCurve)))
 
 include hSmooth in
  theorem originalCompatiblePoint_inclusion0 (x : H0 d) :

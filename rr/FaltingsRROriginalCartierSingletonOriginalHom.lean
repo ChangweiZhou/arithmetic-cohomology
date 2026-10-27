@@ -52,7 +52,7 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
 local instance (n q : ℕ) : Fintype ((originalHomPoint% PointIndex) n q) :=
   (originalHomPoint% pointIndexFintype) n q
 local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)
-variable (k : J)
+variable (k : (primeHorizontalPointIndex K (primeHorizontalGenericField (C.toProjectiveFlatRelativeCurve) E)))
 local notation "i" => (originalHomData% originalPointChart) C E σ k
 local notation "T" => (originalHomData% originalPointAffineRing) C
 local notation "d₀" => (originalHomData% originalPointAffineDehom) C E σ k

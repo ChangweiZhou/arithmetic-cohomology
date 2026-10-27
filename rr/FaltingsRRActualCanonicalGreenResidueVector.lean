@@ -68,12 +68,12 @@ local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local instance : TopologicalSpace (ComplexRationalPoint C₀ w.embedding) :=
   complexRationalPointTopology C₀ w.embedding
 variable
-  (P : ComplexFibreFiniteFramePartition C₀ w.embedding hSmooth
+  (P : ComplexFibreFiniteFramePartition (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (A : ComplexFibreSmoothAreaDensity C₀ w.embedding hSmooth
+  (A : ComplexFibreSmoothAreaDensity (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : PreconnectedSpace (ComplexRationalPoint C₀ w.embedding))
-  (p : (greenResidueLines% actualRRPrime) C₀)
+  (hConnected : PreconnectedSpace (ComplexRationalPoint (C.toProjectiveFlatRelativeCurve) w.embedding))
+  (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
 local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
@@ -226,8 +226,8 @@ theorem actualRRCanonicalGreenIdealVector_original_section
   rw [LinearEquiv.apply_symm_apply]
   exact (cartierGeometricPointCoordinates_section _ _ _ _ _ _ _).symm
 
-variable (omega_rel : (greenResidueLines% actualRRDivisor) C₀)
-  (eOmega : (greenResidueLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel ≅ omegaAdj C)
+variable (omega_rel : (greenResidueLines% actualRRDivisor) (C.toProjectiveFlatRelativeCurve))
+  (eOmega : (greenResidueLines% actualRRDivisorSheaf) (C.toProjectiveFlatRelativeCurve) hregular hdim omega_rel ≅ omegaAdj C)
 local notation "Lω" => (greenResidueLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel
 local notation "hLω" => (greenResidueLines% actualRRDivisorSheaf_locallyRankOne) C₀ hregular hdim omega_rel
 local notation "dω[" q "]" => (greenResidueDatum% actualRRFiniteSheafListPointGreenDatum)
@@ -322,7 +322,7 @@ theorem actualRRHorizontalDirectGreenResidueVector_pointNorm
   rw [actualRRHorizontalDirectGreenResidueVector_to_frozen]
 
 section FrozenDifferential
-variable (j : Fin (primeHorizontalOrderedPoints C₀ E w.embedding).length)
+variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((greenResidueLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "dG" => (greenResiduePoint% actualRRHorizontalPointOriginalGreenData)
   (C := C₀) (hregular := hregular) (hdim := hdim) (p := p) (hp := hp)
   (σ := w.embedding) (j := j) (hSmooth := hSmooth) (P := P) (A := A)
@@ -332,7 +332,7 @@ variable (i : Fin (C.dimension + 1))
 local instance : Algebra ℂ (chartRing C₀ w.embedding i) :=
   affineSectionAlgebra (complexFibreMap C₀ w.embedding)
     (complexFibreCurveChartOpen C₀ w.embedding i)
-variable (a : chartRing C₀ w.embedding i)
+variable (a : chartRing (C.toProjectiveFlatRelativeCurve) w.embedding i)
 local instance : Algebra ℂ (principalRing C w.embedding i a) :=
   affineSectionAlgebra (complexFibreMap C₀ w.embedding) _
 variable (r : principalRing C w.embedding i a)
@@ -341,17 +341,20 @@ local instance : Algebra ℂ (localizedRing C w.embedding i a r) :=
     (algebraMap ℂ (principalRing C w.embedding i a))).toAlgebra
 variable (k : C.regularImmersion.ι)
   (b : Spec (localizedRing C w.embedding i a r) ⟶ (conormalCover C k).toScheme)
-  (h : refinedChartMap C₀ w.embedding i
+  (h : refinedChartMap (C.toProjectiveFlatRelativeCurve) w.embedding i
       (principalRestriction C w.embedding i a ≫ localizationMap C w.embedding i a r) ≫
-    complexFibreι C₀ w.embedding = b ≫ (conormalCover C k).ι)
+    complexFibreι (C.toProjectiveFlatRelativeCurve) w.embedding = b ≫ (conormalCover C k).ι)
   (qB : Module.Basis (Fin 1) (localizedRing C w.embedding i a r)
     (nestedKaehlerModule C w.embedding i (principalRestriction C w.embedding i a)
       (localizationMap C w.embedding i a r)))
-  (W : (complexFibre C₀ w.embedding).Opens) (hW : IsAffineOpen W)
-  (hWG : W ≤ UG)
-  (hRange : W ≤ (refinedChartMap C₀ w.embedding i
+  (W : (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).Opens) (hW : IsAffineOpen W)
+  (hWG : W ≤ ((complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).basicOpen (((greenResiduePoint% actualRRHorizontalPointOriginalGreenData)
+      (C := (C.toProjectiveFlatRelativeCurve)) (hregular := hregular) (hdim := hdim) (p := p) (hp := hp)
+      (σ := w.embedding) (j := j) (hSmooth := hSmooth) (P := P) (A := A)
+      (hConnected := hConnected))).1))
+  (hRange : W ≤ (refinedChartMap (C.toProjectiveFlatRelativeCurve) w.embedding i
     (principalRestriction C w.embedding i a ≫ localizationMap C w.embedding i a r)).opensRange)
-  (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre C₀ w.embedding)))
+  (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 local instance : Algebra ℂ (ComplexFibreOpenSectionRing C₀ w.embedding W) :=
   affineSectionAlgebra (complexFibreMap C₀ w.embedding) W
 

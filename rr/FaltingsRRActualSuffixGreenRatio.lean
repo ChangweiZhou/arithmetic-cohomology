@@ -53,7 +53,7 @@ local instance : TopologicalSpace Pt := complexRationalPointTopology C σ
 variable
   (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
   (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : PreconnectedSpace Pt)
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
 
 /-- The common off-support Green factors cancel directly. In the horizontal
 head application M is the unit line, N is the actual power/tail head, and the

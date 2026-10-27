@@ -46,7 +46,7 @@ local instance : FiniteDimensional K (primeHorizontalGenericField C₀ E) :=
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_separable C₀ E
 local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)
-variable (k : J)
+variable (k : (primeHorizontalPointIndex K (primeHorizontalGenericField (C.toProjectiveFlatRelativeCurve) E)))
 local notation "i" => (singletonData% originalPointChart) C E σ k
 local notation "hcoord" => (singletonData% originalPointHomogeneousCoordinates) C E σ k
 local notation "PolyR" => MvPolynomial (Fin (N+1)) R

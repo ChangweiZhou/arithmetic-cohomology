@@ -34,14 +34,14 @@ local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local instance : TopologicalSpace (ComplexRationalPoint C₀ w.embedding) :=
   complexRationalPointTopology C₀ w.embedding
 variable
-  (P : ComplexFibreFiniteFramePartition C₀ w.embedding hSmooth
+  (P : ComplexFibreFiniteFramePartition (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (A : ComplexFibreSmoothAreaDensity C₀ w.embedding hSmooth
+  (A : ComplexFibreSmoothAreaDensity (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : PreconnectedSpace (ComplexRationalPoint C₀ w.embedding))
-  (p : (resFrameLines% actualRRPrime) C₀) (hp : (C.f p.1).asIdeal = ⊥)
-  (omega_rel : (resFrameLines% actualRRDivisor) C₀)
-  (eOmega : (resFrameLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel ≅ omegaAdj C)
+  (hConnected : PreconnectedSpace (ComplexRationalPoint (C.toProjectiveFlatRelativeCurve) w.embedding))
+  (p : (resFrameLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) (hp : (C.f p.1).asIdeal = ⊥)
+  (omega_rel : (resFrameLines% actualRRDivisor) (C.toProjectiveFlatRelativeCurve))
+  (eOmega : (resFrameLines% actualRRDivisorSheaf) (C.toProjectiveFlatRelativeCurve) hregular hdim omega_rel ≅ omegaAdj C)
 local notation "E" => (resFrameLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
 local instance : IsIntegral E.D := (resFrameLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier

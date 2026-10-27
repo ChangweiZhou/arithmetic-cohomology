@@ -46,7 +46,8 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_separable C₀ E
 local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
   primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E))
-variable (k : J)
+variable (k : ((letI : Algebra K ℂ := σ.toAlgebra
+      primeHorizontalPointIndex K (primeHorizontalGenericField (C.toProjectiveFlatRelativeCurve) E))))
 local notation "i" => (unitStalkData% originalPointChart) C E σ k
 local notation "T" => (unitStalkData% originalPointAffineRing) C
 local notation "PR" => s3bPolyData R N GX C.dimension_pos
@@ -169,7 +170,8 @@ local notation "yj" => iσ xj
 local notation "B" => Pσ.presheaf.stalk yj
 
 variable (k : C.regularImmersion.ι)
-  (hk : πσ yj ∈ C.regularImmersion.U k)
+  (hk : (complexProjectiveAmbientProjection (C.toProjectiveFlatRelativeCurve) w.embedding) ((complexFibreProjectiveEmbedding (C.toProjectiveFlatRelativeCurve) w.embedding) (((atlasStalkOrdered% actualRRHorizontalOrderedPoint)
+      (C.toProjectiveFlatRelativeCurve) hregular hdim p hp w.embedding j).val (IsLocalRing.closedPoint (CommRingCat.of ℂ)))) ∈ C.regularImmersion.U k)
 local notation "ac" => (⟨k,hk⟩ : {a : C.regularImmersion.ι // πσ yj ∈ C.regularImmersion.U a})
 
 local notation "U" => C.regularImmersion.U ac.1

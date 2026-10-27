@@ -189,7 +189,7 @@ variable
     (SheafOfModules.unit C.X.ringCatSheaf)) → ℝ)
   (hν0 : ∀ w (c : ℂ) x, ν0 w (c • x) = ‖c‖ * ν0 w x)
   (hν0pos : ∀ w x, x ≠ 0 → 0 < ν0 w x)
-  (d : Prime →₀ ℤ) (ps : List Prime) (p : Prime) (hp : (C.f p.1).asIdeal ≠ ⊥)
+  (d : ((powerChiLines% actualRRPrime) C) →₀ ℤ) (ps : List ((powerChiLines% actualRRPrime) C)) (p : ((powerChiLines% actualRRPrime) C)) (hp : (C.f p.1).asIdeal ≠ ⊥)
 
 /-- Same finite06 packet, exposed only as an abbreviation for the fixed chain. -/
 abbrev actualRRFixedListNormPacket (qs : List Prime) (w : InfinitePlace K) :=
@@ -245,22 +245,22 @@ variable {K : Type} [Field K] [NumberField K]
   (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "Prime" => (powerChiLines% actualRRPrime) (C₀)
-variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap (C₀)))
+variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap ((C.toProjectiveFlatRelativeCurve))))
 local instance (w : InfinitePlace K) : TopologicalSpace (ComplexRationalPoint (C₀) w.embedding) :=
   complexRationalPointTopology (C₀) w.embedding
 variable
-  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition (C₀) w.embedding hSmooth
+  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition ((C.toProjectiveFlatRelativeCurve)) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity (C₀) w.embedding hSmooth
+  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity ((C.toProjectiveFlatRelativeCurve)) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint (C₀) w.embedding))
-  (ν0 : ∀ w : InfinitePlace K, pointLambda (C₀) w.embedding (complexLine (C₀) w.embedding
+  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint ((C.toProjectiveFlatRelativeCurve)) w.embedding))
+  (ν0 : ∀ w : InfinitePlace K, pointLambda ((C.toProjectiveFlatRelativeCurve)) w.embedding (complexLine ((C.toProjectiveFlatRelativeCurve)) w.embedding
     (SheafOfModules.unit C.X.ringCatSheaf)) → ℝ)
   (hν0 : ∀ w (c : ℂ) x, ν0 w (c • x) = ‖c‖ * ν0 w x)
   (hν0pos : ∀ w x, x ≠ 0 → 0 < ν0 w x)
-  (omega_rel : (powerChiLines% actualRRDivisor) (C₀))
-  (eOmega : (powerChiLines% actualRRDivisorSheaf) (C₀) hregular hdim omega_rel ≅ omegaAdj C)
-  (d : Prime →₀ ℤ) (ps : List Prime) (p : Prime) (hp : (C.f p.1).asIdeal ≠ ⊥)
+  (omega_rel : (powerChiLines% actualRRDivisor) ((C.toProjectiveFlatRelativeCurve)))
+  (eOmega : (powerChiLines% actualRRDivisorSheaf) ((C.toProjectiveFlatRelativeCurve)) hregular hdim omega_rel ≅ omegaAdj C)
+  (d : ((powerChiLines% actualRRPrime) ((C.toProjectiveFlatRelativeCurve))) →₀ ℤ) (ps : List ((powerChiLines% actualRRPrime) ((C.toProjectiveFlatRelativeCurve)))) (p : ((powerChiLines% actualRRPrime) ((C.toProjectiveFlatRelativeCurve)))) (hp : (C.f p.1).asIdeal ≠ ⊥)
 local notation "χList" qs:arg => actualRRFixedListHaarChi (C₀) hregular hdim hSmooth P A hConnected ν0 hν0 hν0pos d qs
 local notation "v" => (powerChiLines% actualRRVerticalPlace) (C₀) p hp
 local notation "Tail" => (powerChiLines% actualRRFiniteSheafList) (C₀) hregular hdim d ps

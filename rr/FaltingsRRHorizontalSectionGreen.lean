@@ -146,7 +146,7 @@ theorem actualRRDistinctHorizontalPrimePoints_ne
 
 
 section CanonicalContraction
-variable (q : Prime)
+variable (q : ((sectionGreenLines% actualRRPrime) C))
 local notation "Iq" => (sectionGreenLines% actualRRPrimeNegative) C q
 local notation "Pq" => (sectionGreenLines% actualRRPrimePositive) C hregular hdim q
 local notation "hIq" => (sectionGreenLines% actualRRPrimeNegative_locallyRankOne)
@@ -221,7 +221,7 @@ end CanonicalContraction
 
 
 section OriginalIdealFunctional
-variable (q : Prime) (σ : K →+* ℂ) (x : ComplexRationalPoint C σ)
+variable (q : ((sectionGreenLines% actualRRPrime) C)) (σ : K →+* ℂ) (x : ComplexRationalPoint C σ)
 local notation "Iq" => (sectionGreenLines% actualRRPrimeNegative) C q
 local notation "iq" => (sectionGreenLines% actualRRPrimeImmersion) C q
 local notation "PB" => Scheme.Modules.pullback (complexFibreι C σ)
@@ -241,7 +241,7 @@ def actualRRPrimeIdealPointFunctional :
       ((Scheme.Modules.pullback x.val).map ((PB).map (immersionIdealInclusion iq)))).hom
 
 variable (U : C.X.Opens) (hU : IsAffineOpen U)
-  (e : Iq.restrict U.ι ≅ SheafOfModules.unit U.toScheme.ringCatSheaf)
+  (e : ((sectionGreenLines% actualRRPrimeNegative) C q).restrict U.ι ≅ SheafOfModules.unit U.toScheme.ringCatSheaf)
 
 /-- The retained native ideal basis was obtained from THIS arithmetic frame.
 Its scalar is therefore the literal inclusion of the original frame vector. -/
@@ -348,7 +348,7 @@ end OriginalIdealFunctional
 
 
 section CanonicalPositivePoint
-variable (q : Prime) (σ : K →+* ℂ) (x : ComplexRationalPoint C σ)
+variable (q : ((sectionGreenLines% actualRRPrime) C)) (σ : K →+* ℂ) (x : ComplexRationalPoint C σ)
 local notation "Iq" => (sectionGreenLines% actualRRPrimeNegative) C q
 local notation "Pq" => (sectionGreenLines% actualRRPrimePositive) C hregular hdim q
 local notation "hIq" => (sectionGreenLines% actualRRPrimeNegative_locallyRankOne) C hregular hdim q
@@ -412,7 +412,7 @@ private theorem actualRRPrimePositiveSection_coordinate
 end CanonicalPositivePoint
 
 section ActualHorizontalSection
-variable (p q : Prime) (hp : (C.f p.1).asIdeal = ⊥) (hpq : p ≠ q) (σ : K →+* ℂ)
+variable (p q : ((sectionGreenLines% actualRRPrime) C)) (hp : (C.f p.1).asIdeal = ⊥) (hpq : p ≠ q) (σ : K →+* ℂ)
 local notation "E" => (sectionGreenLines% actualRRHorizontalCartier) C hregular hdim p hp
 local instance : IsIntegral E.D := (sectionGreenLines% actualRRPrimeClosure_isIntegral) C p
 local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
@@ -423,8 +423,8 @@ local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
 local notation "x[" j "]" => primeHorizontalOriginalPoint C E σ j
 variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
 local instance : TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
-variable (P : ComplexFibreFiniteFramePartition C σ hSmooth One)
-  (A : ComplexFibreSmoothAreaDensity C σ hSmooth One)
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
   (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
 local notation "dI[" j "]" => (sectionGreenMetric% actualRRPrimeNegativePointGreenDatum)
   C hregular hdim σ hSmooth P A hConnected q x[j]
@@ -538,10 +538,10 @@ section GreenLogReadback
 variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
 local instance (w : InfinitePlace K) : TopologicalSpace (ComplexRationalPoint C w.embedding) :=
   complexRationalPointTopology C w.embedding
-variable (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C w.embedding hSmooth One)
-  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C w.embedding hSmooth One)
+variable (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
   (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint C w.embedding))
-  (p q : Prime) (hp : (C.f p.1).asIdeal = ⊥) (hpq : p ≠ q)
+  (p q : ((sectionGreenLines% actualRRPrime) C)) (hp : (C.f p.1).asIdeal = ⊥) (hpq : p ≠ q)
 local notation "E" => (sectionGreenLines% actualRRHorizontalCartier) C hregular hdim p hp
 local instance : IsIntegral E.D := (sectionGreenLines% actualRRPrimeClosure_isIntegral) C p
 local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E

@@ -40,11 +40,11 @@ local notation "Divisor" => (horizontalQuadraticLines% actualRRDivisor) C₀
 local instance (w : InfinitePlace K) : TopologicalSpace (ComplexRationalPoint C₀ w.embedding) :=
   complexRationalPointTopology C₀ w.embedding
 variable
-  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C₀ w.embedding hSmooth
+  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C₀ w.embedding hSmooth
+  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint C₀ w.embedding))
+  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint (C.toProjectiveFlatRelativeCurve) w.embedding))
 local notation "I" => actualRRIntersection C₀ hregular hdim hSmooth P A hConnected
 local notation "κ" => actualRRPrimeIntersectionKernel C₀ hregular hdim hSmooth P A hConnected
 
@@ -81,15 +81,15 @@ private theorem horizontalSingle_pair_multiple (p : Prime) (z : ℤ) (D : Diviso
   simp only [Int.cast_one, one_mul]
 
 variable
-  (ν0 : ∀ w : InfinitePlace K, pointLambda C₀ w.embedding (complexLine C₀ w.embedding
+  (ν0 : ∀ w : InfinitePlace K, pointLambda (C.toProjectiveFlatRelativeCurve) w.embedding (complexLine (C.toProjectiveFlatRelativeCurve) w.embedding
     (SheafOfModules.unit C.X.ringCatSheaf)) → ℝ)
   (hν0Hom : ∀ w (c : ℂ) x, ν0 w (c • x) = ‖c‖ * ν0 w x)
   (hν0Pos : ∀ w x, x ≠ 0 → 0 < ν0 w x)
-  (omega_rel : Divisor)
-  (eOmega : (horizontalQuadraticLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel ≅ omegaAdj C)
+  (omega_rel : ((horizontalQuadraticLines% actualRRDivisor) (C.toProjectiveFlatRelativeCurve)))
+  (eOmega : (horizontalQuadraticLines% actualRRDivisorSheaf) (C.toProjectiveFlatRelativeCurve) hregular hdim omega_rel ≅ omegaAdj C)
   (hcanonical : actualRRCanonicalDivisorPresentation C hregular hdim hSmooth
     P A hConnected omega_rel eOmega)
-  (d : Prime →₀ ℤ) (ps : List Prime) (p : Prime) (hp : (C.f p.1).asIdeal = ⊥)
+  (d : ((horizontalQuadraticLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) →₀ ℤ) (ps : List ((horizontalQuadraticLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))) (p : ((horizontalQuadraticLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "tailK" => (ps.map (fun q => (d q : ℝ) * κ p q)).sum
 local notation "omegaK" => I.pair (finitePrime Prime (InfinitePlace K) p) omega_rel
 local notation "bE" => actualRRHorizontalConstant C₀ hregular hdim hSmooth P A hConnected p hp

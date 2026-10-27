@@ -57,12 +57,12 @@ local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local instance : TopologicalSpace (ComplexRationalPoint C₀ w.embedding) :=
   complexRationalPointTopology C₀ w.embedding
 variable
-  (P : ComplexFibreFiniteFramePartition C₀ w.embedding hSmooth
+  (P : ComplexFibreFiniteFramePartition (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (A : ComplexFibreSmoothAreaDensity C₀ w.embedding hSmooth
+  (A : ComplexFibreSmoothAreaDensity (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : PreconnectedSpace (ComplexRationalPoint C₀ w.embedding))
-  (p : (greenResidueLines% actualRRPrime) C₀)
+  (hConnected : PreconnectedSpace (ComplexRationalPoint (C.toProjectiveFlatRelativeCurve) w.embedding))
+  (p : (greenResidueLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (greenResidueLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
 local instance : IsIntegral E.D := (greenResidueLines% actualRRPrimeClosure_isIntegral) C₀ p
@@ -78,7 +78,7 @@ local notation "q[" j "]" => (greenResidueOrdered% actualRRHorizontalOrderedPoin
   C₀ hregular hdim p hp w.embedding j
 
 
-variable (j : Fin (primeHorizontalOrderedPoints C₀ E w.embedding).length)
+variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((greenResidueLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "dG" => (greenResiduePoint% actualRRHorizontalPointOriginalGreenData)
   (C := C₀) (hregular := hregular) (hdim := hdim) (p := p) (hp := hp)
   (σ := w.embedding) (j := j) (hSmooth := hSmooth) (P := P) (A := A)
@@ -90,8 +90,11 @@ local notation "iσ" => complexFibreProjectiveEmbedding C₀ w.embedding
 local instance frozenGreenEmbeddingClosed : IsClosedImmersion iσ :=
   complexFibreProjectiveEmbedding_isClosedImmersion C₀ w.embedding
 local notation "xj" => (q[j]).val (IsLocalRing.closedPoint (CommRingCat.of ℂ))
-variable (W : Xσ.Opens) (hWG : W ≤ UG)
-  (hqW : Set.range (q[j]).val ⊆ (W : Set Xσ))
+variable (W : (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).Opens) (hWG : W ≤ ((complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).basicOpen (((greenResiduePoint% actualRRHorizontalPointOriginalGreenData)
+      (C := (C.toProjectiveFlatRelativeCurve)) (hregular := hregular) (hdim := hdim) (p := p) (hp := hp)
+      (σ := w.embedding) (j := j) (hSmooth := hSmooth) (P := P) (A := A)
+      (hConnected := hConnected))).1))
+  (hqW : Set.range (q[j]).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 
 
 local notation "B" => Pσ.presheaf.stalk (iσ xj)

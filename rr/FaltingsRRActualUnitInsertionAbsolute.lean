@@ -39,7 +39,7 @@ local instance : TopologicalSpace Pt := complexRationalPointTopology C σ
 variable
   (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
   (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : PreconnectedSpace Pt)
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
 
 /-- Absolute original insertion on the same recursively adapted generator. -/
 theorem actualRRSuffixInsertion_absolute_basis

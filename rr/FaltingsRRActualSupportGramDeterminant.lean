@@ -29,9 +29,11 @@ local notation "H" => HR (baseHom (complexFibreMap C σ))
 local notation "n" => (originalSupportedCanonicalDetData C E N hN).rank
 local notation "b" => originalSupportedCanonicalPointBasis C E N hN σ
 variable
-  (c : ∀ j : J, GeometricComplexPointFibre (complexLine C σ N)
+  (c : ∀ j : ((letI : Algebra K ℂ := σ.toAlgebra
+      primeHorizontalPointIndex K (primeHorizontalGenericField C E))), GeometricComplexPointFibre (complexLine C σ N)
     (primeHorizontalOriginalPoint C E σ j).val ≃ₗ[ℂ] ℂ)
-  (w : J → ℝ) (hw : ∀ j, 0 < w j)
+  (w : ((letI : Algebra K ℂ := σ.toAlgebra
+      primeHorizontalPointIndex K (primeHorizontalGenericField C E))) → ℝ) (hw : ∀ j, 0 < w j)
 
 /-- These are the actual original evaluations followed by the caller's stored
 coordinate/scaling datum; no new evaluation is introduced. -/
@@ -58,10 +60,12 @@ def actualRRSupportWeightedEvaluation :
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  simp only [actualRRSupportWeightedEvaluation, LinearEquiv.trans_apply,
-    LinearEquiv.piCongrRight_apply, actualRRRestrictionPointEvaluationEquiv_apply,
-    LinearEquiv.smulOfNeZero_apply, smul_eq_mul, div_eq_mul_inv, mul_comm]
+  unfold actualRRSupportWeightedEvaluation
+  rw [LinearEquiv.trans_apply, LinearEquiv.piCongrRight_apply, LinearEquiv.trans_apply,
+    LinearEquiv.smulOfNeZero_apply, actualRRRestrictionPointEvaluationEquiv_apply,
+    smul_eq_mul, div_eq_mul_inv, mul_comm]
 
+include c w hw in
 private theorem actualRRSupportFrame_rank_card :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
@@ -71,7 +75,7 @@ private theorem actualRRSupportFrame_rank_card :
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   simpa using (Module.finrank_eq_card_basis
-    (b.map (actualRRSupportWeightedEvaluation C E σ N c w hw))).symm
+    ((b).map (actualRRSupportWeightedEvaluation C E σ N c w hw))).symm
 
 /-- The original support order, not a choice of a new arithmetic basis. -/
 def actualRRSupportFramePointIndex :

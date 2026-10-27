@@ -33,7 +33,7 @@ local instance : FiniteDimensional K (primeHorizontalGenericField C₀ E) :=
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_separable C₀ E
 local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E)
-variable (k : J)
+variable (k : (primeHorizontalPointIndex K (primeHorizontalGenericField (C.toProjectiveFlatRelativeCurve) E)))
 local notation "i₀" => (singletonComplex36% originalPointChart) C E σ k
 local notation "U" => standardOpen R C.dimension i₀
 local notation "B" => (singletonComplex36% originalPointAmbientStalk) C E σ k

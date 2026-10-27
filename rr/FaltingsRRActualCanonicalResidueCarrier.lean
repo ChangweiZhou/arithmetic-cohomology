@@ -145,8 +145,8 @@ theorem actualRRHorizontalInverseFixedPositiveIso_original_evaluation
     actualRRHorizontalSameFrameInverse_coordinate C hregular hdim p hp i W hW] at h
   exact h
 
-variable (omega_rel : (resCarrierLines% actualRRDivisor) C₀)
-  (eOmega : (resCarrierLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel ≅ omegaAdj C)
+variable (omega_rel : (resCarrierLines% actualRRDivisor) (C.toProjectiveFlatRelativeCurve))
+  (eOmega : (resCarrierLines% actualRRDivisorSheaf) (C.toProjectiveFlatRelativeCurve) hregular hdim omega_rel ≅ omegaAdj C)
 local notation "Lω" => (resCarrierLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel
 local notation "S" => arithmeticSerreTarget C I E.cartier
 
@@ -154,15 +154,15 @@ local notation "S" => arithmeticSerreTarget C I E.cartier
 def actualRRHorizontalSerreWordPositiveIso : S ≅ sheafTensor Lω Pp :=
   sheafTensorIso eOmega.symm (actualRRHorizontalInverseFixedPositiveIso C hregular hdim p hp)
 
-variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C₀)) (w : InfinitePlace K)
+variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap (C.toProjectiveFlatRelativeCurve))) (w : InfinitePlace K)
 local instance : TopologicalSpace (ComplexRationalPoint C₀ w.embedding) :=
   complexRationalPointTopology C₀ w.embedding
 variable
-  (FP : ComplexFibreFiniteFramePartition C₀ w.embedding hSmooth
+  (FP : ComplexFibreFiniteFramePartition (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (A : ComplexFibreSmoothAreaDensity C₀ w.embedding hSmooth
+  (A : ComplexFibreSmoothAreaDensity (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : PreconnectedSpace (ComplexRationalPoint C₀ w.embedding))
+  (hConnected : PreconnectedSpace (ComplexRationalPoint (C.toProjectiveFlatRelativeCurve) w.embedding))
 
 /-- No separately supplied supported norm: this is the exact canonical word
 and fixed-prime metric evaluated after their original sheaf map. -/

@@ -37,7 +37,8 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) :=
   primeHorizontalGenericField_separable C₀ E
 local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
   primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E))
-variable (k : J)
+variable (k : ((letI : Algebra K ℂ := σ.toAlgebra
+      primeHorizontalPointIndex K (primeHorizontalGenericField (C.toProjectiveFlatRelativeCurve) E))))
 local notation "N" => C.dimension
 local notation "KP" => (pointTotalData% originalPointEquationPolyData) C E σ k
 local notation "P" => (pointTotalData% originalPointPolyData) C σ

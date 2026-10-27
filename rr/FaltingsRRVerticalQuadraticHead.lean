@@ -50,15 +50,15 @@ variable {K : Type} [Field K] [NumberField K]
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
 local notation "Prime" => (verticalQuadraticLines% actualRRPrime) (C₀)
 local notation "Divisor" => (verticalQuadraticLines% actualRRDivisor) (C₀)
-variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap (C₀)))
+variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap ((C.toProjectiveFlatRelativeCurve))))
 local instance (w : InfinitePlace K) : TopologicalSpace (ComplexRationalPoint (C₀) w.embedding) :=
   complexRationalPointTopology (C₀) w.embedding
 variable
-  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition (C₀) w.embedding hSmooth
+  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition ((C.toProjectiveFlatRelativeCurve)) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity (C₀) w.embedding hSmooth
+  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity ((C.toProjectiveFlatRelativeCurve)) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint (C₀) w.embedding))
+  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint ((C.toProjectiveFlatRelativeCurve)) w.embedding))
 local notation "I" => actualRRIntersection (C₀) hregular hdim hSmooth P A hConnected
 local notation "κ" => actualRRPrimeIntersectionKernel (C₀) hregular hdim hSmooth P A hConnected
 
@@ -116,14 +116,14 @@ private theorem verticalSingle_pair_word
 
 variable
   (ν0 : ∀ w : InfinitePlace K,
-    pointLambda (C₀) w.embedding (complexLine (C₀) w.embedding
+    pointLambda ((C.toProjectiveFlatRelativeCurve)) w.embedding (complexLine ((C.toProjectiveFlatRelativeCurve)) w.embedding
       (SheafOfModules.unit C.X.ringCatSheaf)) → ℝ)
   (hν0Hom : ∀ w (c : ℂ) x, ν0 w (c • x) = ‖c‖ * ν0 w x)
   (hν0Pos : ∀ w x, x ≠ 0 → 0 < ν0 w x)
-  (omega_rel : Divisor)
-  (eOmega : (verticalQuadraticLines% actualRRDivisorSheaf) (C₀)
+  (omega_rel : ((verticalQuadraticLines% actualRRDivisor) ((C.toProjectiveFlatRelativeCurve))))
+  (eOmega : (verticalQuadraticLines% actualRRDivisorSheaf) ((C.toProjectiveFlatRelativeCurve))
     hregular hdim omega_rel ≅ omegaAdj C)
-  (d : Prime →₀ ℤ) (ps : List Prime) (p : Prime) (hp : (C.f p.1).asIdeal ≠ ⊥)
+  (d : ((verticalQuadraticLines% actualRRPrime) ((C.toProjectiveFlatRelativeCurve))) →₀ ℤ) (ps : List ((verticalQuadraticLines% actualRRPrime) ((C.toProjectiveFlatRelativeCurve)))) (p : ((verticalQuadraticLines% actualRRPrime) ((C.toProjectiveFlatRelativeCurve)))) (hp : (C.f p.1).asIdeal ≠ ⊥)
 local notation "χWord" qs:arg => actualRRFixedWordChi C hregular hdim hSmooth
   P A hConnected ν0 hν0Hom hν0Pos d qs
 local notation "χ" => actualRRGreenHaarChi (C₀) hregular hdim hSmooth

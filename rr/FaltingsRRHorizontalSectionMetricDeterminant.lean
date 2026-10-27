@@ -47,8 +47,8 @@ local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) := prim
 local notation "J" => primeHorizontalPointIndex K (primeHorizontalGenericField C E)
 local instance : Fintype J := Fintype.ofFinite _
 local instance : TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
-variable (P : ComplexFibreFiniteFramePartition C σ hSmooth One)
-  (A : ComplexFibreSmoothAreaDensity C σ hSmooth One)
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
   (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
 
 /-- The retained canonical section determinant and the actual pointwise

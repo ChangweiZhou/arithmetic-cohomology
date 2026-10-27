@@ -35,11 +35,11 @@ variable {K : Type} [Field K] [NumberField K]
   (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
   (w : InfinitePlace K)
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
-variable (p : (packetLines% actualRRPrime) C₀)
+variable (p : (packetLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))
   (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (packetLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
 local instance : IsIntegral E.D := (packetLines% actualRRPrimeClosure_isIntegral) C₀ p
-variable (j : Fin (primeHorizontalOrderedPoints C₀ E w.embedding).length)
+variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((packetLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "qj" => (packetOrdered% actualRRHorizontalOrderedPoint)
   C₀ hregular hdim p hp w.embedding j
 local notation "Xσ" => complexFibre C₀ w.embedding
@@ -52,13 +52,14 @@ local notation "Poly" => MvPolynomial (Fin C.dimension) ℂ
 
 open ArithCoh.Archimedean.ComplexFibreExtendedConormal
 open ArithCoh.Archimedean.ComplexFibreOriginalPrincipalAdjunction
-variable (i : Fin (C.dimension + 1)) (a : chartRing C₀ w.embedding i)
+variable (i : Fin (C.dimension + 1)) (a : chartRing (C.toProjectiveFlatRelativeCurve) w.embedding i)
   (r : principalRing C w.embedding i a)
-  (W : Xσ.Opens)
-  (hRange : W ≤ (refinedChartMap C₀ w.embedding i
+  (W : (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding).Opens)
+  (hRange : W ≤ (refinedChartMap (C.toProjectiveFlatRelativeCurve) w.embedding i
     (principalRestriction C w.embedding i a ≫
       localizationMap C w.embedding i a r)).opensRange)
-  (hqW : Set.range (qj).val ⊆ (W : Set Xσ))
+  (hqW : Set.range (((packetOrdered% actualRRHorizontalOrderedPoint)
+      (C.toProjectiveFlatRelativeCurve) hregular hdim p hp w.embedding j)).val ⊆ (W : Set (complexFibre (C.toProjectiveFlatRelativeCurve) w.embedding)))
 local notation "U" => complexProjectiveAmbientChartOpen C₀ w.embedding i
 local notation "hU" => complexProjectiveAmbientChart_isAffine C₀ w.embedding i
 local notation "ePoly" => complexProjectiveAmbientPolynomialAlgEquiv C₀ w.embedding i

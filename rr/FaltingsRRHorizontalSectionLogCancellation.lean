@@ -27,7 +27,7 @@ local notation "Prime" => (sectionLogLines% actualRRPrime) C
 local notation "One" => SheafOfModules.unit C.X.ringCatSheaf
 
 section OnePlace
-variable (p q : Prime) (hp : (C.f p.1).asIdeal = ⊥) (σ : K →+* ℂ)
+variable (p q : ((sectionLogLines% actualRRPrime) C)) (hp : (C.f p.1).asIdeal = ⊥) (σ : K →+* ℂ)
   (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
 local notation "E" => (sectionLogLines% actualRRHorizontalCartier) C hregular hdim p hp
 local notation "Dq" => finitePrime Prime (InfinitePlace K) q
@@ -40,8 +40,8 @@ local notation "J" => (letI : Algebra K ℂ := σ.toAlgebra
   primeHorizontalPointIndex K (primeHorizontalGenericField C E))
 local instance : Fintype J := Fintype.ofFinite _
 local instance : TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
-variable (P : ComplexFibreFiniteFramePartition C σ hSmooth One)
-  (A : ComplexFibreSmoothAreaDensity C σ hSmooth One)
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
   (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
 local notation "a[" j "]" => actualRRFiniteSheafListPointNorm C hregular hdim σ hSmooth P A hConnected
   Dq.1 Dq.1.support.toList (primeHorizontalOriginalPoint C E σ j)
@@ -101,10 +101,10 @@ variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
 local instance (w : InfinitePlace K) : TopologicalSpace (ComplexRationalPoint C w.embedding) :=
   complexRationalPointTopology C w.embedding
 variable
-  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C w.embedding hSmooth One)
-  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C w.embedding hSmooth One)
+  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
   (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint C w.embedding))
-  (p q : Prime) (hp : (C.f p.1).asIdeal = ⊥) (hpq : p ≠ q)
+  (p q : ((sectionLogLines% actualRRPrime) C)) (hp : (C.f p.1).asIdeal = ⊥) (hpq : p ≠ q)
 local notation "E" => (sectionLogLines% actualRRHorizontalCartier) C hregular hdim p hp
 local notation "Dq" => finitePrime Prime (InfinitePlace K) q
 local notation "Nq" => (sectionLogLines% actualRRDivisorSheaf) C hregular hdim Dq

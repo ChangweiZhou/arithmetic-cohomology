@@ -40,7 +40,7 @@ local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlg
 local instance : Field (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_field C₀ E
 local instance : FiniteDimensional K (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_finite C₀ E
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_separable C₀ E
-variable (k : J)
+variable (k : (primeHorizontalPointIndex K (primeHorizontalGenericField (C.toProjectiveFlatRelativeCurve) E)))
 local notation "q" => primeHorizontalOriginalPoint C₀ E σ k
 local notation "Xσ" => complexFibre C₀ σ
 local notation "Pσ" => complexProjectiveAmbient C₀ σ

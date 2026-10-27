@@ -50,7 +50,8 @@ local instance : Algebra ℂ T :=
   ((algebraMap (principalRing C σ i a) (Localization.Away r)).comp
     (algebraMap ℂ (principalRing C σ i a))).toAlgebra
 variable (kI : C.X) (U : C.X.Opens)
-  (hU : U ≤ lineInverseCover I E.cartier kI) (hTop : ⊤ ≤ f ⁻¹ᵁ U)
+  (hU : U ≤ lineInverseCover (immersionIdealSheaf E.ι) E.cartier kI) (hTop : ⊤ ≤ ((refinedChartMap C.toProjectiveFlatRelativeCurve σ i
+      (principalRestriction C σ i a ≫ localizationMap C σ i a r)) ≫ (complexFibreι C.toProjectiveFlatRelativeCurve σ)) ⁻¹ᵁ U)
 
 private abbrev residueOriginalIdealGenerator :
     letI : Algebra K ℂ := σ.toAlgebra
@@ -130,7 +131,8 @@ def residueOriginalEquationVector :
         (residueOriginalInverseGenerator C E kI U hU)))
 
 variable (p : ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ)
-  (pT : Spec (CommRingCat.of ℂ) ⟶ Spec T) (hpT : pT ≫ H = p.val)
+  (pT : Spec (CommRingCat.of ℂ) ⟶ Spec (localizedRing C σ i a r)) (hpT : pT ≫ (refinedChartMap C.toProjectiveFlatRelativeCurve σ i
+      (principalRestriction C σ i a ≫ localizationMap C σ i a r)) = p.val)
 
 /-- Canonical composition/restriction comparison, retaining the exact actual
 point identity. This is not an arbitrary identification of fibre lines. -/

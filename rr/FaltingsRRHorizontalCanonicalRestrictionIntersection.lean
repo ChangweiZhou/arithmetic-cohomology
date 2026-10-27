@@ -61,9 +61,9 @@ local notation "One" => SheafOfModules.unit C.X.ringCatSheaf
 local instance (w : InfinitePlace K) : TopologicalSpace (ComplexRationalPoint C₀ w.embedding) :=
   complexRationalPointTopology C₀ w.embedding
 variable
-  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C₀ w.embedding hSmooth One)
-  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C₀ w.embedding hSmooth One)
-  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint C₀ w.embedding))
+  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint (C.toProjectiveFlatRelativeCurve) w.embedding))
 local notation "I" => actualRRIntersection C₀ hregular hdim hSmooth P A hConnected
 local notation "κ" => actualRRPrimeIntersectionKernel C₀ hregular hdim hSmooth P A hConnected
 local notation "deg" => (canonRestrictionEuler% actualRRPrimeGenericDegree) C₀ hregular hdim
@@ -80,11 +80,11 @@ theorem actualRRSinglePrime_pair (p : Prime) (z : ℤ) (D : Divisor) :
     add_zero]
   ring
 
-variable (omega_rel : Divisor)
-  (eOmega : (canonRestrictionLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel ≅ omegaAdj C)
+variable (omega_rel : ((canonRestrictionLines% actualRRDivisor) (C.toProjectiveFlatRelativeCurve)))
+  (eOmega : (canonRestrictionLines% actualRRDivisorSheaf) (C.toProjectiveFlatRelativeCurve) hregular hdim omega_rel ≅ omegaAdj C)
   (hcanonical : actualRRCanonicalDivisorPresentation C hregular hdim hSmooth
     P A hConnected omega_rel eOmega)
-  (p : Prime) (hp : (C.f p.1).asIdeal = ⊥)
+  (p : ((canonRestrictionLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve))) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (canonRestrictionLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
 local instance : IsIntegral E.D := (canonRestrictionLines% actualRRPrimeClosure_isIntegral) C₀ p
 local notation "S" => arithmeticSerreTarget C (immersionIdealSheaf E.ι) E.cartier

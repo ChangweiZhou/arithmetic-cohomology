@@ -30,7 +30,7 @@ local instance : TopologicalSpace Pt := complexRationalPointTopology C σ
 variable
   (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
   (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : PreconnectedSpace Pt)
+  (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
 
 /-- Exactly the inverse off-support Green factors encountered in the original
 ordered insertion, with the original list order left unchanged. -/

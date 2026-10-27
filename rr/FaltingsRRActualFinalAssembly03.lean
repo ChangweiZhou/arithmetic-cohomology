@@ -48,18 +48,18 @@ local instance (w : InfinitePlace K) :
     TopologicalSpace (ComplexRationalPoint C₀ w.embedding) :=
   complexRationalPointTopology C₀ w.embedding
 variable
-  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition C₀ w.embedding hSmooth
+  (P : ∀ w : InfinitePlace K, ComplexFibreFiniteFramePartition (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity C₀ w.embedding hSmooth
+  (A : ∀ w : InfinitePlace K, ComplexFibreSmoothAreaDensity (C.toProjectiveFlatRelativeCurve) w.embedding hSmooth
     (SheafOfModules.unit C.X.ringCatSheaf))
-  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint C₀ w.embedding))
+  (hConnected : ∀ w : InfinitePlace K, PreconnectedSpace (ComplexRationalPoint (C.toProjectiveFlatRelativeCurve) w.embedding))
   (ν0 : ∀ w : InfinitePlace K,
-    pointLambda C₀ w.embedding (complexLine C₀ w.embedding
+    pointLambda (C.toProjectiveFlatRelativeCurve) w.embedding (complexLine (C.toProjectiveFlatRelativeCurve) w.embedding
       (SheafOfModules.unit C.X.ringCatSheaf)) → ℝ)
   (hν0Hom : ∀ w (c : ℂ) x, ν0 w (c • x) = ‖c‖ * ν0 w x)
   (hν0Pos : ∀ w x, x ≠ 0 → 0 < ν0 w x)
-  (omega_rel : Divisor)
-  (eOmega : (finalLines% actualRRDivisorSheaf) C₀ hregular hdim omega_rel ≅ omegaAdj C)
+  (omega_rel : ((finalLines% actualRRDivisor) (C.toProjectiveFlatRelativeCurve)))
+  (eOmega : (finalLines% actualRRDivisorSheaf) (C.toProjectiveFlatRelativeCurve) hregular hdim omega_rel ≅ omegaAdj C)
   (hcanonical : actualRRCanonicalDivisorPresentation C hregular hdim hSmooth
     P A hConnected omega_rel eOmega)
 local notation "I" => actualRRIntersection C₀ hregular hdim hSmooth P A hConnected
@@ -105,7 +105,7 @@ theorem actualRRGreenHaarChi_finite_riemannRoch (d : Prime →₀ ℤ) :
       ν0 hν0Hom hν0Pos d] at h
   exact h
 
-variable (σ : K →+* ℂ) (hGI : GeometricallyIrreducible (genericFibreMap C₀))
+variable (σ : K →+* ℂ) (hGI : GeometricallyIrreducible (genericFibreMap (C.toProjectiveFlatRelativeCurve)))
 
 /-- Actual divisor-family RR endpoint in the source-connected draft.
 The whole selected dependency closure and this theorem remain unvalidated.

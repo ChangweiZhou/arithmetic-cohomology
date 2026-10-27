@@ -46,7 +46,7 @@ local instance : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlg
 local instance : Field (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_field C₀ E
 local instance : FiniteDimensional K (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_finite C₀ E
 local instance : Algebra.IsSeparable K (primeHorizontalGenericField C₀ E) := primeHorizontalGenericField_separable C₀ E
-variable (k : primeHorizontalPointIndex K (primeHorizontalGenericField C₀ E))
+variable (k : primeHorizontalPointIndex K (primeHorizontalGenericField (C.toProjectiveFlatRelativeCurve) E))
 local notation "q" => primeHorizontalOriginalPoint C₀ E σ k
 local notation "Xσ" => complexFibre C₀ σ
 local notation "ι" => complexFibreι C₀ σ
@@ -142,10 +142,10 @@ variable {K : Type} [Field K] [NumberField K]
   (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
   (w : InfinitePlace K)
 local notation "C₀" => C.toProjectiveFlatRelativeCurve
-variable (p : (unitLines% actualRRPrime) C₀) (hp : (C.f p.1).asIdeal = ⊥)
+variable (p : (unitLines% actualRRPrime) (C.toProjectiveFlatRelativeCurve)) (hp : (C.f p.1).asIdeal = ⊥)
 local notation "E" => (unitLines% actualRRHorizontalCartier) C₀ hregular hdim p hp
 local instance : IsIntegral E.D := (unitLines% actualRRPrimeClosure_isIntegral) C₀ p
-variable (j : Fin (primeHorizontalOrderedPoints C₀ E w.embedding).length)
+variable (j : Fin (primeHorizontalOrderedPoints (C.toProjectiveFlatRelativeCurve) ((unitLines% actualRRHorizontalCartier) (C.toProjectiveFlatRelativeCurve) hregular hdim p hp) w.embedding).length)
 local notation "q" => (unitOrdered% actualRRHorizontalOrderedPoint) C₀ hregular hdim p hp w.embedding j
 local notation "Xσ" => complexFibre C₀ w.embedding
 local notation "Pσ" => complexProjectiveAmbient C₀ w.embedding

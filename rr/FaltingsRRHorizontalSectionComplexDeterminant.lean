@@ -228,8 +228,8 @@ theorem actualRRHorizontalPrimeSectionComplexEquiv_fibre
 variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
 local instance : TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
 variable
-  (P : ComplexFibreFiniteFramePartition C σ hSmooth One)
-  (A : ComplexFibreSmoothAreaDensity C σ hSmooth One)
+  (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
   (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
 local notation "Dq" => finitePrime ((sectionComplexLines% actualRRPrime) C) (InfinitePlace K) q
 local notation "dN[" j "]" => (sectionComplexGreen% actualRRFiniteSheafListPointGreenDatum)

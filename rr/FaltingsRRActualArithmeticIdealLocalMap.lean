@@ -195,8 +195,8 @@ local notation "t" => ((idealLocalGenerator% actualRRHorizontalAffine_originalNa
 local notation "Y" => complexFibre C σ
 local notation "F" => (Scheme.Modules.pullback (complexFibreι C σ)).obj I
 local notation "q[" j "]" => (primeHorizontalOrderedPoints C E σ)[j.val]
-variable (j : Fin (primeHorizontalOrderedPoints C E σ).length)
-  (W : (Spec (CommRingCat.of (ℂ ⊗[𝓞 K] S))).affineOpens)
+variable (j : Fin (primeHorizontalOrderedPoints C ((idealLocalLines% actualRRHorizontalCartier) C hregular hdim p hp) σ).length)
+  (W : (Spec (CommRingCat.of (ℂ ⊗[𝓞 K] (U.toScheme.presheaf.obj (op ⊤))))).affineOpens)
 local notation "V" => (u ''ᵁ W.1)
 local notation "VA" => (show Y.affineOpens from ⟨V, W.2.image_of_isOpenImmersion u⟩)
 local notation "tA" => (u.appIso W.1).inv
@@ -322,11 +322,14 @@ private theorem actualRRHorizontalAffine_arithmeticLocalFrame_one :
     Category.id_comp, Category.comp_id] using hb
 
 variable
-  (hAway : ∀ b : primeHorizontalPointIndex K (primeHorizontalGenericField C E),
-    primeHorizontalOriginalPoint C E σ b ≠ q[j] →
-      (primeHorizontalOriginalPoint C E σ b).val default ∉ V)
-  (hqW : Set.range (q[j]).val ⊆ (V : Set Y))
-  (htA : tA ∈ nonZeroDivisors Γ(Y, V))
+  (hAway : ∀ b : primeHorizontalPointIndex K (primeHorizontalGenericField C ((idealLocalLines% actualRRHorizontalCartier) C hregular hdim p hp)),
+    primeHorizontalOriginalPoint C ((idealLocalLines% actualRRHorizontalCartier) C hregular hdim p hp) σ b ≠ q[j] →
+      (primeHorizontalOriginalPoint C ((idealLocalLines% actualRRHorizontalCartier) C hregular hdim p hp) σ b).val default ∉ ((((idealLocalChart% actualRRHorizontalAffine_originalTensorChart) C U hU σ) ''ᵁ W.1)))
+  (hqW : Set.range (q[j]).val ⊆ (((((idealLocalChart% actualRRHorizontalAffine_originalTensorChart) C U hU σ) ''ᵁ W.1)) : Set (complexFibre C σ)))
+  (htA : ((((idealLocalChart% actualRRHorizontalAffine_originalTensorChart) C U hU σ).appIso W.1).inv
+      (((Spec (CommRingCat.of (ℂ ⊗[𝓞 K] (U.toScheme.presheaf.obj (op ⊤))))).presheaf.map
+      (homOfLE (le_top : W.1 ≤ ⊤)).op)
+      ((Scheme.ΓSpecIso (CommRingCat.of (ℂ ⊗[𝓞 K] (U.toScheme.presheaf.obj (op ⊤))))).inv (((Algebra.TensorProduct.includeRight.toRingHom : (U.toScheme.presheaf.obj (op ⊤)) →+* ℂ ⊗[𝓞 K] (U.toScheme.presheaf.obj (op ⊤)))) (((idealLocalGenerator% actualRRHorizontalAffine_originalNativeBasis) C p U e ()).val))))) ∈ nonZeroDivisors Γ((complexFibre C σ), ((((idealLocalChart% actualRRHorizontalAffine_originalTensorChart) C U hU σ) ''ᵁ W.1))))
 local notation "hspan" => (idealLocalFibre% actualRRHorizontalAffine_originalOrderedPoint_span)
   (C := C) (p := p) (U := U) (e := e) (hdim := hdim) (hp := hp) (hU := hU)
   (σ := σ) (hregular := hregular) j W hAway

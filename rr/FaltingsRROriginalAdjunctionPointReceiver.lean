@@ -256,8 +256,8 @@ local instance : (L.restrict hW.fromSpec).IsQuasicoherent :=
     (originalRRAdjunctionAffinePresentation C σ i a r k b h W hW hRange).symm
     inferInstance
 
-variable (p : Spec (CommRingCat.of ℂ) ⟶ X)
-  (hp : Set.range p ⊆ (W : Set X))
+variable (p : Spec (CommRingCat.of ℂ) ⟶ (complexFibre C.toProjectiveFlatRelativeCurve σ))
+  (hp : Set.range p ⊆ (W : Set (complexFibre C.toProjectiveFlatRelativeCurve σ)))
 local instance : Algebra U ℂ := (originalRRPointSectionScalarMap p W hp).hom.toAlgebra
 
 /-- Canonical SAME omegaAdj section fibre, independently of Ψ. Inverting
