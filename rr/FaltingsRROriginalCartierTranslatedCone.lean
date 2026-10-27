@@ -29,26 +29,21 @@ local notation "I" => immersionIdealSheaf i
 local notation "O" => SheafOfModules.unit C.X.ringCatSheaf
 local notation "f" => immersionIdealInclusion i
 local notation "c" => (C.codimension : ℤ)
-local notation "S" => originalCartierDualAmbientRow C i hI hO
-local notation "T" => originalCartierDualTranslatedRow C i hI hO
 local instance : IsClosedImmersion C.embedding := C.closed
-local instance : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation :=
-  s3bArithmeticSource_isFinitePresentation C I hI
-local instance : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation :=
-  s3bArithmeticSource_isFinitePresentation C O hO
-local instance : ((Scheme.Modules.pushforward C.embedding).obj
-    (arithmeticSerreTarget C O hO)).IsFinitePresentation :=
-  s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)
-    (arithmeticSerreTarget_locallyRankOne C O hO)
-local instance : S.X₁.IsQuasicoherent := by
-  change ((Scheme.Modules.pushforward C.embedding).obj
-    (arithmeticSerreTarget C O hO)).IsQuasicoherent
-  infer_instance
 
 /-- Actual degreewise exactness of the unchanged translated original row.
 Only the original kernel quasicoherence is used for local quotient lifts. -/
-theorem originalCartierDualTranslatedRow_shortExact : T.ShortExact := by
-  let A := S.map (serreSheafCechFunctor R C.dimension)
+theorem originalCartierDualTranslatedRow_shortExact :
+    letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+    letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+    letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+    letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
+    (originalCartierDualTranslatedRow C i hI hO).ShortExact := by
+  letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+  letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+  letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+  letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
+  let A := (originalCartierDualAmbientRow C i hI hO).map (serreSheafCechFunctor R C.dimension)
   have hS := originalCartierDualAmbientRow_shortExact C i hI hO
   have hA : A.ShortExact := by
     apply HomologicalComplex.shortExact_of_degreewise_shortExact
@@ -56,11 +51,11 @@ theorem originalCartierDualTranslatedRow_shortExact : T.ShortExact := by
     refine { exact := ?_, mono_f := ?_, epi_g := ?_ }
     · apply (ShortComplex.exact_iff_of_hasForget _).2
       intro x hx
-      exact (cochain_exact S hS q x).mp hx
+      exact (cochain_exact (originalCartierDualAmbientRow C i hI hO) hS q x).mp hx
     · apply (ModuleCat.mono_iff_injective _).2
-      exact cochain_injective S hS q
+      exact cochain_injective (originalCartierDualAmbientRow C i hI hO) hS q
     · apply (ModuleCat.epi_iff_surjective _).2
-      exact cochain_surjective S hS q
+      exact cochain_surjective (originalCartierDualAmbientRow C i hI hO) hS q
   let e := ComplexShape.embeddingUpIntGE c
   let Z := A.map (e.extendFunctor (ModuleCat R))
   change Z.ShortExact
@@ -98,14 +93,28 @@ theorem originalCartierDualTranslatedRow_shortExact : T.ShortExact := by
 
 /-- The SAME original truncation arrow, now in the original Cech totals. -/
 abbrev originalCartierDualTotalTruncationArrow :=
+  letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+  letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+  letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+  letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
+ 
   serreCechTotalMap R C.dimension (originalCartierDualSheafTruncationArrow C i hI hO)
 
 /-- Exactly the strict right roof of the original total cone. This is the
 same construction as originalCartierConeGeometricRoof, with its target
 spelled as the actual translated Cartier row to avoid trace-owner imports. -/
 def originalCartierDualTranslatedConeRoof :
-    mappingCone (originalCartierDualTotalTruncationArrow C i hI hO) ⟶ mappingCone T.f :=
-  mappingCone.map (originalCartierDualTotalTruncationArrow C i hI hO) T.f
+    letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+    letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+    letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+    letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
+    mappingCone (originalCartierDualTotalTruncationArrow C i hI hO) ⟶ mappingCone (originalCartierDualTranslatedRow C i hI hO).f :=
+  letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+  letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+  letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+  letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
+ 
+  mappingCone.map (originalCartierDualTotalTruncationArrow C i hI hO) (originalCartierDualTranslatedRow C i hI hO).f
     (s3bSerreGeometricRoofRight C O hO)
     (arithmeticCommonTwistSerreRoofRight C I O hI hO f)
     (arithmeticCommonTwistSerreRoofRight_right C I O hI hO f)
@@ -113,23 +122,49 @@ def originalCartierDualTranslatedConeRoof :
 /-- Direct actual quotient to the ORIGINAL translated supported sheaf.
 No free homology isomorphism or trace functional occurs in this map. -/
 def originalCartierDualTranslatedConeQuotient :
-    mappingCone (originalCartierDualTotalTruncationArrow C i hI hO) ⟶ T.X₃ :=
-  originalCartierDualTranslatedConeRoof C i hI hO ≫ mappingCone.descShortComplex T
+    letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+    letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+    letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+    letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
+    mappingCone (originalCartierDualTotalTruncationArrow C i hI hO) ⟶ (originalCartierDualTranslatedRow C i hI hO).X₃ :=
+  letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+  letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+  letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+  letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
+ 
+  originalCartierDualTranslatedConeRoof C i hI hO ≫ mappingCone.descShortComplex (originalCartierDualTranslatedRow C i hI hO)
 
 /-- The original projection normalization, as a strict chain equality. -/
 @[reassoc] theorem originalCartierDualTranslatedConeQuotient_inr :
+    letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+    letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+    letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+    letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
     mappingCone.inr (originalCartierDualTotalTruncationArrow C i hI hO) ≫
       originalCartierDualTranslatedConeQuotient C i hI hO =
-    arithmeticCommonTwistSerreRoofRight C I O hI hO f ≫ T.g := by
+    arithmeticCommonTwistSerreRoofRight C I O hI hO f ≫ (originalCartierDualTranslatedRow C i hI hO).g := by
+  letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+  letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+  letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+  letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
   simp only [originalCartierDualTranslatedConeQuotient,
     originalCartierDualTranslatedConeRoof, mappingCone.map, Category.assoc,
     mappingCone.inr_desc, mappingCone.inr_descShortComplex]
+  rw [mappingCone.inr_desc_assoc, Category.assoc, mappingCone.inr_descShortComplex]
 
 /-- The first cone summand is killed before taking cohomology. -/
 theorem originalCartierDualTranslatedConeQuotient_inl (n : ℤ) :
+    letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+    letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+    letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+    letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
     (mappingCone.inl (originalCartierDualTotalTruncationArrow C i hI hO)).v
       (n + 1) n (by omega) ≫
         (originalCartierDualTranslatedConeQuotient C i hI hO).f n = 0 := by
+  letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+  letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+  letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+  letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
   simp [originalCartierDualTranslatedConeQuotient,
     originalCartierDualTranslatedConeRoof, mappingCone.map, Category.assoc,
     HomComplex.Cochain.zero_cochain_comp_v]
@@ -137,60 +172,92 @@ theorem originalCartierDualTranslatedConeQuotient_inl (n : ℤ) :
 /-- The supported target is a genuine quotient model of the translated
 row cone, by actual original degreewise exactness. -/
 theorem originalCartierDualTranslatedDesc_quasiIso :
-    QuasiIso (mappingCone.descShortComplex T) :=
+    letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+    letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+    letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+    letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
+    QuasiIso (mappingCone.descShortComplex (originalCartierDualTranslatedRow C i hI hO)) :=
+  letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+  letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+  letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+  letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
+ 
   mappingCone.quasiIso_descShortComplex
     (originalCartierDualTranslatedRow_shortExact C i hI hO)
 
 /-- Both strict roofs preserve the actual minus-first-projection boundary.
 The cochain shift is retained, not replaced by unsigned translation. -/
 @[reassoc] theorem originalCartierDualTranslatedConeRoof_boundary :
+    letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+    letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+    letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+    letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
     originalCartierDualTranslatedConeRoof C i hI hO ≫
-      (mappingCone.triangle T.f).mor₃ =
+      (mappingCone.triangle (originalCartierDualTranslatedRow C i hI hO).f).mor₃ =
     (mappingCone.triangle (originalCartierDualTotalTruncationArrow C i hI hO)).mor₃ ≫
       (s3bSerreGeometricRoofRight C O hO)⟦(1 : ℤ)⟧' := by
+  letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+  letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+  letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+  letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
   exact (mappingCone.triangleMap
-    (originalCartierDualTotalTruncationArrow C i hI hO) T.f
+    (originalCartierDualTotalTruncationArrow C i hI hO) (originalCartierDualTranslatedRow C i hI hO).f
     (s3bSerreGeometricRoofRight C O hO)
     (arithmeticCommonTwistSerreRoofRight C I O hI hO f)
-    (arithmeticCommonTwistSerreRoofRight_right C I O hI hO f)).comm₃
+    (arithmeticCommonTwistSerreRoofRight_right C I O hI hO f)).comm₃.symm
 
 /-- Derived comparison with the ORIGINAL translated SES connecting arrow.
 All Q/shift commutation isomorphisms remain in their original order. -/
 @[reassoc] theorem originalCartierDualTranslatedConeQuotient_derived_boundary
     [HasDerivedCategory (ModuleCat R)] :
+    letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+    letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+    letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+    letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
     DerivedCategory.Q.map (originalCartierDualTranslatedConeQuotient C i hI hO) ≫
       DerivedCategory.triangleOfSESδ
         (originalCartierDualTranslatedRow_shortExact C i hI hO) =
     DerivedCategory.Q.map
       (mappingCone.triangle (originalCartierDualTotalTruncationArrow C i hI hO)).mor₃ ≫
       DerivedCategory.Q.map ((s3bSerreGeometricRoofRight C O hO)⟦(1 : ℤ)⟧') ≫
-      (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app T.X₁ := by
-  haveI : QuasiIso (mappingCone.descShortComplex T) :=
+      (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app (originalCartierDualTranslatedRow C i hI hO).X₁ := by
+  letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+  letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+  letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+  letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
+  haveI : QuasiIso (mappingCone.descShortComplex (originalCartierDualTranslatedRow C i hI hO)) :=
     originalCartierDualTranslatedDesc_quasiIso C i hI hO
   unfold originalCartierDualTranslatedConeQuotient
   rw [Functor.map_comp, DerivedCategory.triangleOfSESδ]
   simp only [Category.assoc, IsIso.hom_inv_id_assoc]
   rw [← Functor.map_comp_assoc, originalCartierDualTranslatedConeRoof_boundary,
-    Functor.map_comp]
-  rfl
+    Functor.map_comp, Category.assoc]
 
 /-- In retained degree c, the direct quotient is exactly the original
 Cech degree-zero restriction, not a chosen supported functional. -/
 theorem originalCartierDualTranslatedConeQuotient_inr_zero :
+    letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+    letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+    letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+    letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
     (mappingCone.inr (originalCartierDualTotalTruncationArrow C i hI hO)).f (c + (0 : ℤ)) ≫
       (originalCartierDualTranslatedConeQuotient C i hI hO).f (c + (0 : ℤ)) ≫
-      (((serreSheafCechFunctor R C.dimension).obj S.X₃).extendXIso
+      (((serreSheafCechFunctor R C.dimension).obj (originalCartierDualAmbientRow C i hI hO).X₃).extendXIso
         (ComplexShape.embeddingUpIntGE c) (i := 0) rfl).hom =
     (arithmeticCommonTwistSerreRoofRight C I O hI hO f).f (c + (0 : ℤ)) ≫
-      (((serreSheafCechFunctor R C.dimension).obj S.X₂).extendXIso
+      (((serreSheafCechFunctor R C.dimension).obj (originalCartierDualAmbientRow C i hI hO).X₂).extendXIso
         (ComplexShape.embeddingUpIntGE c) (i := 0) rfl).hom ≫
-      ((serreSheafCechFunctor R C.dimension).map S.g).f 0 := by
+      ((serreSheafCechFunctor R C.dimension).map (originalCartierDualAmbientRow C i hI hO).g).f 0 := by
+  letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+  letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+  letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+  letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
   have h := congrArg (fun u => u.f (c + (0 : ℤ)))
     (originalCartierDualTranslatedConeQuotient_inr C i hI hO)
   simp only [HomologicalComplex.comp_f] at h
   rw [← Category.assoc, h]
   change _ ≫ (HomologicalComplex.extendMap
-    ((serreSheafCechFunctor R C.dimension).map S.g)
+    ((serreSheafCechFunctor R C.dimension).map (originalCartierDualAmbientRow C i hI hO).g)
     (ComplexShape.embeddingUpIntGE c)).f (c + (0 : ℤ)) ≫ _ = _
   rw [HomologicalComplex.extendMap_f _ _
     (show (ComplexShape.embeddingUpIntGE c).f 0 = c + (0 : ℤ) from rfl)]
@@ -201,19 +268,27 @@ cone(total) quotient agree on their SHARED second-summand input, after the
 actual original supported single-row iso. This strict equality requires no
 cone/total isomorphism and discards no first-summand shift sign. -/
 @[reassoc] theorem originalCartierDualTranslatedConeQuotient_shared_inr :
+    letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+    letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+    letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+    letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
     serreCechTotalMap R C.dimension
       (mappingCone.inr (originalCartierDualSheafTruncationArrow C i hI hO)) ≫
       originalCartierDualSheafConeQuotientTotal C i hI hO ≫
-      (serreCechSingleIso R C.dimension S.X₃ c).hom =
+      (serreCechSingleIso R C.dimension (originalCartierDualAmbientRow C i hI hO).X₃ c).hom =
     mappingCone.inr (originalCartierDualTotalTruncationArrow C i hI hO) ≫
       originalCartierDualTranslatedConeQuotient C i hI hO := by
+  letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C I hI
+  letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C O hO
+  letI : ((Scheme.Modules.pushforward C.embedding).obj   (arithmeticSerreTarget C O hO)).IsFinitePresentation := s3bArithmeticSource_isFinitePresentation C (arithmeticSerreTarget C O hO)   (arithmeticSerreTarget_locallyRankOne C O hO)
+  letI : (originalCartierDualAmbientRow C i hI hO).X₁.IsQuasicoherent := inferInstanceAs (((Scheme.Modules.pushforward C.embedding).obj (arithmeticSerreTarget C O hO)).IsQuasicoherent)
   rw [← Category.assoc, originalCartierDualSheafConeQuotientTotal_inr,
     originalCartierDualTranslatedConeQuotient_inr]
   change (serreCechTotalMap R C.dimension
       (arithmeticCommonTwistSerreToSingle C I O hI hO f) ≫
       serreCechTotalMap R C.dimension
-        ((HomologicalComplex.single _ (ComplexShape.up ℤ) c).map S.g)) ≫
-      (serreCechSingleIso R C.dimension S.X₃ c).hom = _
+        ((HomologicalComplex.single _ (ComplexShape.up ℤ) c).map (originalCartierDualAmbientRow C i hI hO).g)) ≫
+      (serreCechSingleIso R C.dimension (originalCartierDualAmbientRow C i hI hO).X₃ c).hom = _
   rw [Category.assoc, serreCechSingleIso_naturality]
   rfl
 
