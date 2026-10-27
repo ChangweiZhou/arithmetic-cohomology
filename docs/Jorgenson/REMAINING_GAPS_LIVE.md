@@ -11,6 +11,21 @@ This is the authoritative current register; earlier “current”, “next” an
 - General-period quadratic/shifted heat summability, Gaussian/Poisson interchange, the two-stage Poisson and reciprocal theta equation, actual spectral control, the HeatTwoTerm O(t) remainder, WeakFEPair and auxiliary theta Mellin receiver are checked and published. See [ForwardEllipticAreaOneThetaPoissonCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaPoissonCore.lean) and [ForwardEllipticAreaOneThetaMellinCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaMellinCore.lean). Lambda is meromorphic; Lambda-zero is the entire regular part. The checked HasMellin statement is on Re(s)>1.
 - Previously completed square/row/eta and source-bound recovery packets are included in baseline `7c524e8a`. Their specific checked scope does not establish the general arbitrary-period endpoint below.
 
+## Newly checked genus-one consistency of Wentworth's constants: 2026-10-27
+
+Receipt: `verification/jorgenson-genus-one-wentworth-consistency-20261027/receipt.json`.
+Audit: 3 axiom reports, using only the standard three axioms.
+
+`ForwardGenusOneWentworthConsistency.lean` proves two things:
+
+- **Prop. 3.3 at g = 1.** a(1) + c₁ + 8 log 2π = 0, with the spectral a(1) = 0.
+- **Eq. (2) at g = 1.** δ = c₁ − 6 log(λ(M) det Im Ω), with λ(M) det Im Ω = Det*Δ_Ar = b|η|⁴ taken
+  from the checked Arakelov determinant.
+
+Faltings' explicit genus-one value δ(E) = −log((Im τ)⁶|η|²⁴) − 8 log 2π enters as a **named input**
+(Faltings 1984). It is not derived from Faltings' Green-function definition; that derivation belongs
+to J15.
+
 ## Newly checked ζ′(−1) anchor and genus-zero constants (convention note §3.3): 2026-10-27
 
 Receipt: `verification/jorgenson-zeta-prime-neg-one-anchor-20261027/receipt.json`.

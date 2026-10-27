@@ -1,0 +1,58 @@
+{
+  "scope": "Genus-one consistency of Wentworth's addendum with the spectral side: Prop. 3.3 at g = 1 with the proved a(1) = 0, and eq. (2) delta = c_1 - 6 log(lambda(M) det Im Omega) with lambda(M) det Im Omega = Det* Delta_Ar from the checked Arakelov determinant.",
+  "endpoint": {
+    "prop33": "a(1) + c_1 + 8 log 2pi = 0",
+    "eq2": "delta_F(E) = -8 log 2pi - 6 log(Det* Delta_Ar), Det* Delta_Ar = b|eta|^4",
+    "named_input": "Faltings' explicit genus-one delta(E) = -log((Im tau)^6 |eta|^24) - 8 log 2pi (Faltings 1984), used as the definition of faltingsDeltaGenusOne."
+  },
+  "source_pin": {
+    "base_commit": "290938072bdde7452d659bd7073a13fe7d0af0f0",
+    "files": {
+      "RequestProject/Jorgenson/ForwardGenusOneWentworthConsistency.lean": "dd2cf4f562a412418435d3cfe85783def81f60dab9c2ad47f3d7c654d41c4a69",
+      "Verification/JorgensonGenusOneWentworthConsistencyAudit.lean": "e883f34a066044f9479aaa00429fbd9a848f54345a5d33ec70544dbb2b38e692"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_provenance": "Mathlib v4.28.0 built from source in this environment; no cache.",
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "terminal_records": [
+    {
+      "name": "build-ForwardGenusOneWentworthConsistency",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardGenusOneWentworthConsistency:leanArts",
+      "exit_code": 0,
+      "log_sha256": "a71cbaa5884b863737dd43d5a17d8d26e7e5507a3ac8c2a87f70bd840c7be94f"
+    },
+    {
+      "name": "audit",
+      "command": "lake env lean -j1 --setup verification/jorgenson-genus-one-wentworth-consistency-20261027/setup.json Verification/JorgensonGenusOneWentworthConsistencyAudit.lean",
+      "exit_code": 0,
+      "log_sha256": "854aa927bc40845ac832b227b839e5e5f83efc79062162d53dac368cea37ae8a"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 3,
+    "observed_count": 3,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "command": "python3 scripts/check_source.py",
+    "exit_code": 0
+  },
+  "passed": true
+}
