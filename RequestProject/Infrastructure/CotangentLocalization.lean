@@ -102,7 +102,7 @@ section Localization
 
 variable {R S : Type*} (T : Type*) {ι : Type*} [CommRing R] [CommRing S] [Algebra R S]
   [CommRing T] [Algebra R T] [Algebra S T] [IsScalarTower R S T] (g : S)
-  [IsLocalization.Away g T] (P : Generators R S ι)
+  [IsLocalization.Away g T] (P : Generators R S ι) (f : P.Ring) (hf : aeval P.val f = g)
 
 /-- **The localised presentation** of `T = S[1/g]`: Mathlib's `(localizationAway T g).comp P`. -/
 abbrev locPres : Generators R T (Unit ⊕ ι) := (Generators.localizationAway T g).comp P
@@ -114,52 +114,58 @@ abbrev locV :=
   Extension.CotangentSpace.map ((Generators.localizationAway T g).toComp P).toExtensionHom
 
 /-- The new relation `g̃ Y − 1`. -/
-def locRel : (locPres T g P).Ring := rename Sum.inr (P.σ g) * X (Sum.inl ()) - 1
+def locRel : (locPres T g P).Ring := rename Sum.inr f * X (Sum.inl ()) - 1
 
-lemma locRel_mem : locRel T g P ∈ (locPres T g P).toExtension.ker := by
+include hf in
+lemma locRel_mem : locRel T g P f ∈ (locPres T g P).toExtension.ker := by
   rw [Extension.ker, RingHom.mem_ker, locRel]
   simp only [Generators.toExtension_Ring, Generators.algebraMap_eq]
   change aeval (locPres T g P).val _ = 0
   simp only [map_sub, map_mul, aeval_rename, aeval_X, map_one, Generators.comp_val,
     Sum.elim_inl]
-  rw [show (locPres T g P).val ∘ Sum.inr = algebraMap S T ∘ P.val from rfl, show aeval (algebraMap S T ∘ P.val) (P.σ g) = algebraMap S T g by
-    conv_rhs => rw [← P.aeval_val_σ g]
+  rw [show (locPres T g P).val ∘ Sum.inr = algebraMap S T ∘ P.val from rfl, show aeval (algebraMap S T ∘ P.val) f = algebraMap S T g by
+    conv_rhs => rw [← hf]
     rw [map_aeval, aeval_def, coe_eval₂Hom, ← IsScalarTower.algebraMap_eq, Function.comp_def]]
   rw [Generators.localizationAway_val, IsLocalization.Away.mul_invSelf, sub_self]
 
 /-- The class `[g̃ Y − 1] ∈ J/J²`. -/
 def locCls : (locPres T g P).toExtension.Cotangent :=
-  Extension.Cotangent.mk ⟨locRel T g P, locRel_mem T g P⟩
+  Extension.Cotangent.mk ⟨locRel T g P f, locRel_mem T g P f hf⟩
 
 lemma map_ofComp_locCls :
     Extension.Cotangent.map ((Generators.localizationAway T g).ofComp P).toExtensionHom
-      (locCls T g P) = Generators.cMulXSubOneCotangent T g := by
+      (locCls T g P f hf) = Generators.cMulXSubOneCotangent T g := by
   rw [locCls, Extension.Cotangent.map_mk]
   congr 2
-  exact Generators.toAlgHom_ofComp_localizationAway (T := T) P g
+  simp only [locRel]
+  rw [Generators.Hom.toExtensionHom_toAlgHom_apply, map_sub, map_mul,
+    Generators.toAlgHom_ofComp_rename, Generators.Hom.toAlgHom_X, map_one]
+  simp only [Generators.ofComp_val, Sum.elim_inl]
+  rw [Generators.algebraMap_eq]
+  exact congrArg (fun a => C a * X () - 1) hf
 
 variable [Finite ι]
 
 /-- Mathlib's splitting `J/J² ≃ T ⊗ I/I² × K/K²`. -/
-abbrev locEquiv := Generators.cotangentCompLocalizationAwayEquiv g P (map_ofComp_locCls T g P)
+abbrev locEquiv := Generators.cotangentCompLocalizationAwayEquiv g P (map_ofComp_locCls T g P f hf)
 
 /-- The `[g̃Y − 1]`-coordinate on `J/J²`. -/
 def locCoordE : (locPres T g P).toExtension.Cotangent →ₗ[T] (Fin 1 → T) :=
   LinearMap.pi fun _ => (Generators.basisCotangentAway T g).coord () ∘ₗ
-    LinearMap.snd T _ _ ∘ₗ (locEquiv T g P).toLinearMap
+    LinearMap.snd T _ _ ∘ₗ (locEquiv T g P f hf).toLinearMap
 
 lemma locEquiv_locU (y : P.toExtension.Cotangent) :
-    locEquiv T g P (locU T g P y) = (1 ⊗ₜ y, 0) := by
-  have : locU T g P y = (locEquiv T g P).symm (1 ⊗ₜ y, 0) := by
+    locEquiv T g P f hf (locU T g P y) = (1 ⊗ₜ y, 0) := by
+  have : locU T g P y = (locEquiv T g P f hf).symm (1 ⊗ₜ y, 0) := by
     rw [Generators.cotangentCompLocalizationAwayEquiv_symm_inl, LinearMap.liftBaseChange_tmul,
       one_smul]
   rw [this, LinearEquiv.apply_symm_apply]
 
-lemma locCoordE_locU (y : P.toExtension.Cotangent) : locCoordE T g P (locU T g P y) = 0 := by
+lemma locCoordE_locU (y : P.toExtension.Cotangent) : locCoordE T g P f hf (locU T g P y) = 0 := by
   funext j
   simp [locCoordE, locEquiv_locU]
 
-lemma locCoordE_locCls : locCoordE T g P (locCls T g P) = Pi.single 0 1 := by
+lemma locCoordE_locCls : locCoordE T g P f hf (locCls T g P f hf) = Pi.single 0 1 := by
   funext j
   rw [Subsingleton.elim j 0]
   simp only [locCoordE, LinearMap.pi_apply, LinearMap.coe_comp, Function.comp_apply,
@@ -167,25 +173,25 @@ lemma locCoordE_locCls : locCoordE T g P (locCls T g P) = Pi.single 0 1 := by
     map_ofComp_locCls, ← Generators.basisCotangentAway_apply (S := T) (r := g) (), Basis.coord_apply,
     Basis.repr_self, Finsupp.single_eq_same, Pi.single_eq_same]
 
-lemma ker_locCoordE (x : (locPres T g P).toExtension.Cotangent) (hx : locCoordE T g P x = 0) :
+lemma ker_locCoordE (x : (locPres T g P).toExtension.Cotangent) (hx : locCoordE T g P f hf x = 0) :
     x ∈ Submodule.span T (Set.range (locU T g P)) := by
-  have h2 : (locEquiv T g P x).2 = 0 := by
+  have h2 : (locEquiv T g P f hf x).2 = 0 := by
     refine (Generators.basisCotangentAway T g).ext_elem fun i => ?_
     have := congrFun hx 0
     simpa [locCoordE, Subsingleton.elim i ()] using this
-  have : x = (locEquiv T g P).symm ((locEquiv T g P x).1, 0) := by
-    conv_lhs => rw [← (locEquiv T g P).symm_apply_apply x]
-    rw [show locEquiv T g P x = ((locEquiv T g P x).1, 0) from Prod.ext rfl h2]
+  have : x = (locEquiv T g P f hf).symm ((locEquiv T g P f hf x).1, 0) := by
+    conv_lhs => rw [← (locEquiv T g P f hf).symm_apply_apply x]
+    rw [show locEquiv T g P f hf x = ((locEquiv T g P f hf x).1, 0) from Prod.ext rfl h2]
   rw [this, Generators.cotangentCompLocalizationAwayEquiv_symm_inl]
   exact range_liftBaseChange_le _ ⟨_, rfl⟩
 
 /-- The `E`-side splitting. -/
 def locSplitE : SplitBC T (locU T g P) 1 where
-  ℓ := fun _ => locCls T g P
-  π := locCoordE T g P
-  π_u := locCoordE_locU T g P
-  π_ℓ := fun j => by rw [Subsingleton.elim j 0]; exact locCoordE_locCls T g P
-  ker := ker_locCoordE T g P
+  ℓ := fun _ => locCls T g P f hf
+  π := locCoordE T g P f hf
+  π_u := locCoordE_locU T g P f hf
+  π_ℓ := fun j => by rw [Subsingleton.elim j 0]; exact locCoordE_locCls T g P f hf
+  ker := ker_locCoordE T g P f hf
   indep := linearIndependent_of_liftBaseChange_injective _
     (Generators.liftBaseChange_injective_of_isLocalizationAway (T := T) g P)
 
@@ -226,21 +232,21 @@ lemma locCoordF_locV (z : P.toExtension.CotangentSpace) : locCoordF T g P (locV 
   funext j; simp [repr_locV_inl]
 
 lemma locCoordF_d_locCls :
-    locCoordF T g P ((locPres T g P).toExtension.cotangentComplex (locCls T g P)) =
+    locCoordF T g P ((locPres T g P).toExtension.cotangentComplex (locCls T g P f hf)) =
       Pi.single 0 1 := by
   classical
   funext j
   rw [Subsingleton.elim j 0, Pi.single_eq_same, locCoordF_apply, locCls,
     Extension.cotangentComplex_mk, Generators.cotangentSpaceBasis_repr_one_tmul]
   simp only [locRel, map_sub, map_mul, Derivation.leibniz, pderiv_X, Pi.single_eq_same,
-    pderiv_rename_out (Sum.inr : ι → Unit ⊕ ι) (P.σ g) (Sum.inl ())
+    pderiv_rename_out (Sum.inr : ι → Unit ⊕ ι) f (Sum.inl ())
       (by rintro ⟨i, h⟩; exact Sum.inr_ne_inl h), smul_zero,
     add_zero, mul_zero,
     smul_eq_mul, mul_one, map_one, Derivation.map_one_eq_zero, sub_zero]
   rw [aeval_rename]
   rw [show (locPres T g P).val ∘ Sum.inr = algebraMap S T ∘ P.val from rfl]
-  rw [show aeval (algebraMap S T ∘ P.val) (P.σ g) = algebraMap S T g by
-    conv_rhs => rw [← P.aeval_val_σ g]
+  rw [show aeval (algebraMap S T ∘ P.val) f = algebraMap S T g by
+    conv_rhs => rw [← hf]
     rw [map_aeval, aeval_def, coe_eval₂Hom, ← IsScalarTower.algebraMap_eq, Function.comp_def]]
   rw [mul_comm, IsLocalization.Away.mul_invSelf]
 
@@ -269,22 +275,22 @@ lemma locV_liftBaseChange_injective : Function.Injective ((locV T g P).liftBaseC
 
 /-- The `F`-side splitting. -/
 def locSplitF : SplitBC T (locV T g P) 1 where
-  ℓ := fun _ => (locPres T g P).toExtension.cotangentComplex (locCls T g P)
+  ℓ := fun _ => (locPres T g P).toExtension.cotangentComplex (locCls T g P f hf)
   π := locCoordF T g P
   π_u := locCoordF_locV T g P
-  π_ℓ := fun j => by rw [Subsingleton.elim j 0]; exact locCoordF_d_locCls T g P
+  π_ℓ := fun j => by rw [Subsingleton.elim j 0]; exact locCoordF_d_locCls T g P f hf
   ker := ker_locCoordF T g P
   indep := linearIndependent_of_liftBaseChange_injective _ (locV_liftBaseChange_injective T g P)
 
 /-- **The complement of the localisation of a presentation.** -/
 def locComplement : ComplementBC (locU T g P) (locV T g P)
     (locPres T g P).toExtension.cotangentComplex 1 where
-  sE := locSplitE T g P
-  sF := locSplitF T g P
+  sE := locSplitE T g P f hf
+  sF := locSplitF T g P f hf
   ℓ_eq _ := rfl
   π_d x := by
     show locCoordF T g P _ = _
-    have := (locSplitE T g P).eq_of_vanish
+    have := (locSplitE T g P f hf).eq_of_vanish
       (locCoordF T g P ∘ₗ (locPres T g P).toExtension.cotangentComplex)
       (fun y => by simp [locV_comm, locCoordF_locV]) x
     rw [LinearMap.comp_apply] at this
@@ -292,8 +298,8 @@ def locComplement : ComplementBC (locU T g P) (locV T g P)
     funext j
     rw [Subsingleton.elim j 0]
     simp only [Fin.sum_univ_one, LinearMap.coe_comp, Function.comp_apply]
-    change (locSplitE T g P).π x 0 • locCoordF T g P
-        ((locPres T g P).toExtension.cotangentComplex (locCls T g P)) 0 = _
+    change (locSplitE T g P f hf).π x 0 • locCoordF T g P
+        ((locPres T g P).toExtension.cotangentComplex (locCls T g P f hf)) 0 = _
     rw [locCoordF_d_locCls, Pi.single_eq_same, smul_eq_mul, mul_one]
 
 /-- **Localisation of the determinant of the cotangent complex**:
@@ -301,7 +307,8 @@ def locComplement : ComplementBC (locU T g P) (locV T g P)
 def locIso [Nontrivial S] [Nontrivial T] [Module.Free S P.toExtension.Cotangent]
     [Module.Finite S P.toExtension.Cotangent] :
     T ⊗[S] cotangentDetLine P ≃ₗ[T] cotangentDetLine (locPres T g P) :=
-  iotaBCEquiv (u := locU T g P) (v := locV T g P) ⟨1, ⟨locComplement T g P⟩⟩
+  iotaBCEquiv (u := locU T g P) (v := locV T g P)
+    ⟨1, ⟨locComplement T g P (P.σ g) (P.aeval_val_σ g)⟩⟩
 
 theorem locIso_tmul [Nontrivial S] [Nontrivial T] [Module.Free S P.toExtension.Cotangent]
     [Module.Finite S P.toExtension.Cotangent] {m : ℕ}

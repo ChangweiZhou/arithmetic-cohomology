@@ -19,6 +19,9 @@ dated reports remain historical evidence.
 - Part b (checked, receipt `RECEIPT_2026-10-27_I1b.txt`): change of rings (`DetLineBC.lean`) and
   localisation, giving `locIso : T ⊗[S] cotangentDetLine P ≃ cotangentDetLine (locPres T g P)`
   (`CotangentLocalization.lean`).
+- Part c (checked, receipt `RECEIPT_2026-10-27_I1c.txt`): `canonicalIso_map`. The canonical
+  isomorphism is induced by any morphism of presentations that is bijective on `I/I²` and on
+  `Ω ⊗ S`.
 - Still to do in I1: the naturality square for localisation, base change along `R → R'`, and `ω`
   for the Weierstrass family.
 

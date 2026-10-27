@@ -161,6 +161,22 @@ section Complement
 variable {ι κ : Type*} (P : Generators R S ι) (Q : Generators R S κ) {e : ι → κ}
   (hval : ∀ i, Q.val (e i) = P.val i) (he : Function.Injective e) [Finite κ]
 
+/-- **The data of the new variables** of an inclusion `e : ι ↪ κ` of presentations: an
+enumeration `idx` of `κ ∖ e(ι)` and, for each new variable, a lift `lift j ∈ R[X_ι]` of its
+value. The comparison isomorphism does not depend on this datum (`inclIso_gen`); it is a
+parameter so that explicit computations may choose convenient lifts. -/
+structure NewVars (e : ι → κ) where
+  /-- The number of new variables. -/
+  m : ℕ
+  /-- Their enumeration. -/
+  idx : Fin m → κ
+  out : ∀ j, idx j ∉ Set.range e
+  inj : Function.Injective idx
+  surj : ∀ t, t ∉ Set.range e → ∃ j, idx j = t
+  /-- Lifts of the values of the new variables to the old polynomial ring. -/
+  lift : Fin m → P.Ring
+  lift_val : ∀ j, aeval P.val (lift j) = Q.val (idx j)
+
 /-- The number of new variables. -/
 abbrev nNew (e : ι → κ) : ℕ := Nat.card {t : κ // t ∉ Set.range e}
 
@@ -177,13 +193,25 @@ lemma newIdx_injective : Function.Injective (newIdx e) := fun a b h =>
 lemma exists_newIdx (t : κ) (ht : t ∉ Set.range e) : ∃ j, newIdx e j = t :=
   ⟨Finite.equivFin {t : κ // t ∉ Set.range e} ⟨t, ht⟩, by simp [newIdx]⟩
 
-/-- The new relation `X_t − s_t`, with `s_t` a lift of `Q.val t` in the old variables. -/
-def newRel (j : Fin (nNew e)) : Q.Ring :=
-  X (newIdx e j) - (inclHom P Q hval).toAlgHom (P.σ (Q.val (newIdx e j)))
+/-- The default datum: Mathlib's enumeration and the section `P.σ`. -/
+def defaultNewVars : NewVars P Q e where
+  m := nNew e
+  idx := newIdx e
+  out := newIdx_out
+  inj := newIdx_injective
+  surj := exists_newIdx
+  lift j := P.σ (Q.val (newIdx e j))
+  lift_val j := P.aeval_val_σ _
 
-lemma newRel_mem (j : Fin (nNew e)) : newRel P Q hval j ∈ Q.toExtension.ker := by
-  have h1 := (inclHom P Q hval).algebraMap_toAlgHom (P.σ (Q.val (newIdx e j)))
-  rw [P.aeval_val_σ] at h1
+variable (D : NewVars P Q e)
+
+/-- The new relation `X_t − s_t`. -/
+def newRel (j : Fin D.m) : Q.Ring :=
+  X (D.idx j) - (inclHom P Q hval).toAlgHom (D.lift j)
+
+lemma newRel_mem (j : Fin D.m) : newRel P Q hval D j ∈ Q.toExtension.ker := by
+  have h1 := (inclHom P Q hval).algebraMap_toAlgHom (D.lift j)
+  rw [D.lift_val] at h1
   rw [Extension.ker, RingHom.mem_ker, newRel, map_sub]
   simp only [Generators.toExtension_Ring, Generators.algebraMap_eq]
   change aeval Q.val (X _) - aeval Q.val _ = 0
@@ -191,36 +219,77 @@ lemma newRel_mem (j : Fin (nNew e)) : newRel P Q hval j ∈ Q.toExtension.ker :=
   simp
 
 /-- The classes `[X_t − s_t] ∈ I_Q/I_Q²`. -/
-def newCls (j : Fin (nNew e)) : Q.toExtension.Cotangent :=
-  Extension.Cotangent.mk ⟨newRel P Q hval j, newRel_mem P Q hval j⟩
+def newCls (j : Fin D.m) : Q.toExtension.Cotangent :=
+  Extension.Cotangent.mk ⟨newRel P Q hval D j, newRel_mem P Q hval D j⟩
 
 /-- The `dX_t`-coordinates for the new variables. -/
-def newCoordF : Q.toExtension.CotangentSpace →ₗ[S] (Fin (nNew e) → S) :=
-  LinearMap.pi fun j => Finsupp.lapply (newIdx e j) ∘ₗ Q.cotangentSpaceBasis.repr.toLinearMap
+def newCoordF : Q.toExtension.CotangentSpace →ₗ[S] (Fin D.m → S) :=
+  LinearMap.pi fun j => Finsupp.lapply (D.idx j) ∘ₗ Q.cotangentSpaceBasis.repr.toLinearMap
 
-@[simp] lemma newCoordF_apply (y : Q.toExtension.CotangentSpace) (j : Fin (nNew e)) :
-    newCoordF Q (e := e) y j = Q.cotangentSpaceBasis.repr y (newIdx e j) := rfl
+@[simp] lemma newCoordF_apply (y : Q.toExtension.CotangentSpace) (j : Fin D.m) :
+    newCoordF P Q D y j = Q.cotangentSpaceBasis.repr y (D.idx j) := rfl
 
 lemma newCoordF_inclV (z : P.toExtension.CotangentSpace) :
-    newCoordF Q (e := e) (inclV P Q hval z) = 0 := by
+    newCoordF P Q D (inclV P Q hval z) = 0 := by
   classical
   funext j
-  exact repr_inclV_out P Q hval z _ (newIdx_out j)
+  exact repr_inclV_out P Q hval z _ (D.out j)
 
-lemma newCoordF_newCls (j : Fin (nNew e)) :
-    newCoordF Q (e := e) (Q.toExtension.cotangentComplex (newCls P Q hval j)) = Pi.single j 1 := by
+lemma newCoordF_newCls (j : Fin D.m) :
+    newCoordF P Q D (Q.toExtension.cotangentComplex (newCls P Q hval D j)) = Pi.single j 1 := by
   classical
   funext j'
   rw [newCoordF_apply, newCls, Extension.cotangentComplex_mk,
     Generators.cotangentSpaceBasis_repr_one_tmul]
   simp only [newRel, map_sub]
-  rw [pderiv_inclHom_out P Q hval _ _ (newIdx_out j'), map_zero, sub_zero, pderiv_X, Pi.single_apply,
+  rw [pderiv_inclHom_out P Q hval _ _ (D.out j'), map_zero, sub_zero, pderiv_X, Pi.single_apply,
     Pi.single_apply]
   by_cases h : j' = j
   · subst h; simp
-  · rw [if_neg (fun h' => h (newIdx_injective h').symm), if_neg h, map_zero]
+  · rw [if_neg (fun h' => h (D.inj h').symm), if_neg h, map_zero]
+
+/-- The lift of an arbitrary variable: `X_{e i} ↦ X_i`-compatible, `X_{idx j} ↦ lift j`. -/
+def liftOf (t : κ) : P.Ring := by
+  classical
+  exact if h : ∃ j, D.idx j = t then D.lift h.choose else P.σ (Q.val t)
+
+lemma liftOf_val (t : κ) : aeval P.val (liftOf P Q D t) = Q.val t := by
+  classical
+  simp only [liftOf]
+  split_ifs with h
+  · rw [D.lift_val, h.choose_spec]
+  · exact P.aeval_val_σ _
+
+lemma liftOf_idx (j : Fin D.m) : liftOf P Q D (D.idx j) = D.lift j := by
+  classical
+  simp only [liftOf]
+  rw [dif_pos ⟨j, rfl⟩]
+  congr 1
+  exact D.inj (Exists.choose_spec (⟨j, rfl⟩ : ∃ j', D.idx j' = D.idx j))
+
+/-- The retraction `Q → P` attached to the datum. -/
+def retrD : Q.Hom P := by
+  classical
+  exact ⟨fun t => if h : t ∈ Set.range e then X h.choose else liftOf P Q D t,
+    fun t => by
+      dsimp only
+      by_cases h : t ∈ Set.range e
+      · rw [dif_pos h, aeval_X, ← hval, h.choose_spec]; rfl
+      · rw [dif_neg h, liftOf_val]; rfl⟩
 
 include he
+
+lemma retrD_val_e (i : ι) : (retrD P Q hval D).val (e i) = X i := by
+  classical
+  simp only [retrD]
+  rw [dif_pos ⟨i, rfl⟩]
+  congr 1
+  exact he (Exists.choose_spec (⟨i, rfl⟩ : e i ∈ Set.range e))
+
+lemma retrD_val_idx (j : Fin D.m) : (retrD P Q hval D).val (D.idx j) = D.lift j := by
+  classical
+  simp only [retrD]
+  rw [dif_neg (D.out j), liftOf_idx]
 
 lemma inclV_injective : Function.Injective (inclV P Q hval) := by
   classical
@@ -228,7 +297,7 @@ lemma inclV_injective : Function.Injective (inclV P Q hval) := by
   refine P.cotangentSpaceBasis.ext_elem fun i => ?_
   rw [← repr_inclV_e P Q hval he, ← repr_inclV_e P Q hval he, h]
 
-lemma ker_newCoordF (y : Q.toExtension.CotangentSpace) (hy : newCoordF Q (e := e) y = 0) :
+lemma ker_newCoordF (y : Q.toExtension.CotangentSpace) (hy : newCoordF P Q D y = 0) :
     ∃ z, inclV P Q hval z = y := by
   classical
   have : Finite ι := Finite.of_injective e he
@@ -240,12 +309,13 @@ lemma ker_newCoordF (y : Q.toExtension.CotangentSpace) (hy : newCoordF Q (e := e
     rw [repr_inclV_e P Q hval he]
     simp [Finsupp.single_apply]
   · rw [repr_inclV_out P Q hval _ _ ht]
-    obtain ⟨j, rfl⟩ := exists_newIdx t ht
+    obtain ⟨j, rfl⟩ := D.surj t ht
     exact (congrFun hy j).symm
 
-lemma retr_mem_ker (q : Q.Ring) (hq : q ∈ Q.toExtension.ker) :
-    (retrHom P Q hval).toAlgHom q ∈ P.toExtension.ker := by
-  have h1 := (retrHom P Q hval).algebraMap_toAlgHom q
+omit he in
+lemma retrD_mem_ker (q : Q.Ring) (hq : q ∈ Q.toExtension.ker) :
+    (retrD P Q hval D).toAlgHom q ∈ P.toExtension.ker := by
+  have h1 := (retrD P Q hval D).algebraMap_toAlgHom q
   rw [Extension.ker, RingHom.mem_ker] at hq ⊢
   simp only [Generators.toExtension_Ring, Generators.algebraMap_eq] at hq ⊢
   change aeval P.val _ = 0
@@ -256,18 +326,19 @@ lemma retr_mem_ker (q : Q.Ring) (hq : q ∈ Q.toExtension.ker) :
 
 /-- The congruence `q ≡ f(ρ(q))` modulo the new relations. -/
 lemma sub_mem_span_newRel (q : Q.Ring) :
-    q - (inclHom P Q hval).toAlgHom ((retrHom P Q hval).toAlgHom q) ∈
-      Ideal.span (Set.range (newRel P Q hval)) := by
-  set J := Ideal.span (Set.range (newRel P Q hval))
+    q - (inclHom P Q hval).toAlgHom ((retrD P Q hval D).toAlgHom q) ∈
+      Ideal.span (Set.range (newRel P Q hval D)) := by
+  set J := Ideal.span (Set.range (newRel P Q hval D))
   have hAlg : ((Ideal.Quotient.mkₐ R J).comp
-      ((inclHom P Q hval).toAlgHom.comp (retrHom P Q hval).toAlgHom)) = Ideal.Quotient.mkₐ R J := by
+      ((inclHom P Q hval).toAlgHom.comp (retrD P Q hval D).toAlgHom)) =
+        Ideal.Quotient.mkₐ R J := by
     refine MvPolynomial.algHom_ext fun t => ?_
     simp only [AlgHom.comp_apply, Generators.Hom.toAlgHom_X, Ideal.Quotient.mkₐ_eq_mk]
     by_cases ht : t ∈ Set.range e
     · obtain ⟨i, rfl⟩ := ht
-      rw [retrHom_val_e P Q hval he, inclHom_toAlgHom_X]
-    · rw [retrHom_val_out P Q hval he t ht]
-      obtain ⟨j, rfl⟩ := exists_newIdx t ht
+      rw [retrD_val_e P Q hval he D, inclHom_toAlgHom_X]
+    · obtain ⟨j, rfl⟩ := D.surj t ht
+      rw [retrD_val_idx P Q hval he D]
       refine Ideal.Quotient.eq.mpr ?_
       rw [← neg_sub]
       exact J.neg_mem (Ideal.subset_span ⟨j, rfl⟩)
@@ -276,25 +347,26 @@ lemma sub_mem_span_newRel (q : Q.Ring) :
   exact Ideal.Quotient.eq.mp this.symm
 
 lemma ker_newCoordE (x : Q.toExtension.Cotangent)
-    (hx : newCoordF Q (e := e) (Q.toExtension.cotangentComplex x) = 0) :
+    (hx : newCoordF P Q D (Q.toExtension.cotangentComplex x) = 0) :
     ∃ w, inclU P Q hval w = x := by
   obtain ⟨⟨q, hq⟩, rfl⟩ := Extension.Cotangent.mk_surjective x
-  obtain ⟨a, ha⟩ := Ideal.mem_span_range_iff_exists_fun.mp (sub_mem_span_newRel P Q hval he q)
-  set fρq := (inclHom P Q hval).toAlgHom ((retrHom P Q hval).toAlgHom q)
+  obtain ⟨a, ha⟩ := Ideal.mem_span_range_iff_exists_fun.mp (sub_mem_span_newRel P Q hval he D q)
+  set fρq := (inclHom P Q hval).toAlgHom ((retrD P Q hval D).toAlgHom q)
   have hf : fρq ∈ Q.toExtension.ker := by
-    have e1 : fρq = (show Q.Ring from q) - ∑ j, a j * newRel P Q hval j := by rw [ha]; ring
+    have e1 : fρq = (show Q.Ring from q) - ∑ j, a j * newRel P Q hval D j := by rw [ha]; ring
     rw [e1]
     exact Q.toExtension.ker.sub_mem hq
-      (Q.toExtension.ker.sum_mem fun j _ => Q.toExtension.ker.mul_mem_left _ (newRel_mem P Q hval j))
+      (Q.toExtension.ker.sum_mem fun j _ =>
+        Q.toExtension.ker.mul_mem_left _ (newRel_mem P Q hval D j))
   set w : P.toExtension.Cotangent :=
-    Extension.Cotangent.mk ⟨(retrHom P Q hval).toAlgHom q, retr_mem_ker P Q hval he q hq⟩
+    Extension.Cotangent.mk ⟨(retrD P Q hval D).toAlgHom q, retrD_mem_ker P Q hval D q hq⟩
   have h1 : inclU P Q hval w = Extension.Cotangent.mk ⟨fρq, hf⟩ := by
     rw [inclU, Extension.Cotangent.map_mk]; rfl
   have h2 : Extension.Cotangent.mk ⟨q, hq⟩ =
-      inclU P Q hval w + ∑ j, algebraMap Q.Ring S (a j) • newCls P Q hval j := by
+      inclU P Q hval w + ∑ j, algebraMap Q.Ring S (a j) • newCls P Q hval D j := by
     rw [h1, ← sub_eq_iff_eq_add', ← map_sub]
     have : (⟨q, hq⟩ - ⟨fρq, hf⟩ : Q.toExtension.ker) =
-        ∑ j, a j • (⟨newRel P Q hval j, newRel_mem P Q hval j⟩ : Q.toExtension.ker) := by
+        ∑ j, a j • (⟨newRel P Q hval D j, newRel_mem P Q hval D j⟩ : Q.toExtension.ker) := by
       apply Subtype.ext
       simp only [Submodule.coe_sub, Submodule.coe_sum, Submodule.coe_smul, smul_eq_mul]
       exact ha.symm
@@ -304,7 +376,7 @@ lemma ker_newCoordE (x : Q.toExtension.Cotangent)
     rfl
   have h3 : ∀ j, algebraMap Q.Ring S (a j) = 0 := by
     intro j
-    have := congrFun (congrArg (fun y => newCoordF Q (e := e) (Q.toExtension.cotangentComplex y)) h2) j
+    have := congrFun (congrArg (fun y => newCoordF P Q D (Q.toExtension.cotangentComplex y)) h2) j
     simp only [map_add, map_sum, map_smul, inclV_comm, newCoordF_inclV, newCoordF_newCls] at this
     rw [hx] at this
     simpa [Pi.single_apply] using this.symm
@@ -312,28 +384,32 @@ lemma ker_newCoordE (x : Q.toExtension.Cotangent)
   rw [h2]
   simp [h3]
 
-
-/-- **The complement of an inclusion of presentations.** -/
-def inclComplement : Complement (inclU P Q hval) (inclV P Q hval)
-    Q.toExtension.cotangentComplex (nNew e) where
+/-- **The complement of an inclusion of presentations**, attached to a datum of new variables. -/
+def inclComplementOf : Complement (inclU P Q hval) (inclV P Q hval)
+    Q.toExtension.cotangentComplex D.m where
   sE :=
-    { ℓ := newCls P Q hval
-      π := newCoordF Q ∘ₗ Q.toExtension.cotangentComplex
+    { ℓ := newCls P Q hval D
+      π := newCoordF P Q D ∘ₗ Q.toExtension.cotangentComplex
       π_u := fun x => by
         simp only [LinearMap.coe_comp, Function.comp_apply, inclV_comm, newCoordF_inclV]
-      π_ℓ := newCoordF_newCls P Q hval
-      ker := ker_newCoordE P Q hval he
+      π_ℓ := newCoordF_newCls P Q hval D
+      ker := ker_newCoordE P Q hval he D
       inj := inclU_injective P Q hval he }
   sF :=
-    { ℓ := fun j => Q.toExtension.cotangentComplex (newCls P Q hval j)
-      π := newCoordF Q
-      π_u := newCoordF_inclV P Q hval
-      π_ℓ := newCoordF_newCls P Q hval
-      ker := ker_newCoordF P Q hval he
+    { ℓ := fun j => Q.toExtension.cotangentComplex (newCls P Q hval D j)
+      π := newCoordF P Q D
+      π_u := newCoordF_inclV P Q hval D
+      π_ℓ := newCoordF_newCls P Q hval D
+      ker := ker_newCoordF P Q hval he D
       inj := inclV_injective P Q hval he }
   ℓ_eq _ := rfl
   π_d _ := rfl
 
+omit D in
+/-- The complement attached to the default datum. -/
+abbrev inclComplement := inclComplementOf P Q hval he (defaultNewVars P Q (e := e))
+
+omit D in
 theorem hasComplement_incl :
     HasComplement (inclU P Q hval) (inclV P Q hval) Q.toExtension.cotangentComplex :=
   ⟨_, ⟨inclComplement P Q hval he⟩⟩

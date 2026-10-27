@@ -384,6 +384,16 @@ rings: `R → S`, with `S` nontrivial.
     - the `F`-coordinate `g⁻¹ · (dY-coordinate)`.
   - This gives **`locIso : T ⊗[S] cotangentDetLine P ≃ cotangentDetLine (locPres T g P)`**, with
     `locIso_tmul`.
+- **Part c (checked; receipt `RECEIPT_2026-10-27_I1c.txt`): morphisms of presentations.**
+  - `CotangentDetMap.lean`, **`canonicalIso_map`**: if `φ : P → P'` is a morphism of
+    presentations whose maps on `I/I²` and on `Ω ⊗ S` are bijective, then
+    `canonicalIso P P' (gen eb fb) = gen (φ eb) (φ fb)`.
+  - Proof: compare two complements of `P ↪ P.extend P'.val`, both with vectors
+    `[X_i − φ(X_i)]`. Mathlib's homotopy formulas `Hom.sub`, `Cotangent.map_sub_map` and
+    `CotangentSpace.map_sub_map` make the two adapted bases differ by unitriangular matrices
+    (`Split.det_append_add`).
+  - Inclusions now accept any datum of lifts (`NewVars`, `inclComplementOf`), and `locComplement`
+    any lift `f` of `g`. Explicit computations can therefore choose convenient lifts.
 - **Still open in I1:**
   - the naturality square `locIso ∘ (T ⊗ canonicalIso) = canonicalIso ∘ locIso`;
   - base change along `R → R'`;
