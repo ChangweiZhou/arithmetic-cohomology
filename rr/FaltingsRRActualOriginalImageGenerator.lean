@@ -118,7 +118,7 @@ def arithmeticOriginalComplexInsertion_retainedGenerator := by
     congr 1
     apply LinearEquiv.ext
     intro x
-    simp only [eJs, eJ, arithmeticOriginalComplexJSatEquiv,
+    simp only [eJs, eJ, cJs, cJ, arithmeticOriginalComplexJSatEquiv,
       arithmeticOriginalComplexBoundaryEquiv, LinearEquiv.trans_apply,
       LinearEquiv.symm_trans_apply, LinearEquiv.symm_symm,
       LinearEquiv.symm_apply_apply, LinearEquiv.baseChange_symm]
@@ -132,7 +132,7 @@ def arithmeticOriginalComplexInsertion_retainedGenerator := by
     congr 1
     apply LinearEquiv.ext
     intro x
-    simp only [eS, eV, arithmeticOriginalComplexLastSEquiv,
+    simp only [eS, eV, cS, cV, arithmeticOriginalComplexLastSEquiv,
       arithmeticOriginalComplexLastSameImageEquiv, LinearEquiv.trans_apply,
       LinearEquiv.symm_trans_apply, LinearEquiv.symm_symm,
       LinearEquiv.apply_symm_apply, LinearEquiv.symm_apply_apply]
@@ -144,9 +144,10 @@ def arithmeticOriginalComplexInsertion_retainedGenerator := by
     congr 1
     apply LinearEquiv.ext
     intro x
-    simp only [eAf, arithmeticOriginalComplexH1FreeEquiv, LinearEquiv.trans_apply,
+    simp only [eAf, cAf, cA1, arithmeticOriginalComplexH1FreeEquiv, LinearEquiv.trans_apply,
       LinearEquiv.symm_trans_apply, LinearEquiv.symm_symm,
       LinearEquiv.apply_symm_apply, LinearEquiv.symm_apply_apply]
+    erw [LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
   have hBf : imageDensityBaseChangedBasis ((retainedLast% originalLastBfbasis) C N hN) eBf = bB1 := by
     change imageDensityBaseChangedBasis
       (((retainedCoord% originalHRBasis) C N hN 1).map (originalH1FreeGenericEquiv C N)) eBf = _
@@ -155,9 +156,10 @@ def arithmeticOriginalComplexInsertion_retainedGenerator := by
     congr 1
     apply LinearEquiv.ext
     intro x
-    simp only [eBf, arithmeticOriginalComplexH1FreeEquiv, LinearEquiv.trans_apply,
+    simp only [eBf, cBf, cB1, arithmeticOriginalComplexH1FreeEquiv, LinearEquiv.trans_apply,
       LinearEquiv.symm_trans_apply, LinearEquiv.symm_symm,
       LinearEquiv.apply_symm_apply, LinearEquiv.symm_apply_apply]
+    erw [LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
   have hFirst := arithmeticOriginalFirstRowScalar_baseChange C E N hN σ
   have hMiddle := arithmeticOriginalMiddleImageRowScalar_baseChange C E N σ hN
   have hLast := arithmeticOriginalLastImageRowScalar_baseChange C E N hN σ

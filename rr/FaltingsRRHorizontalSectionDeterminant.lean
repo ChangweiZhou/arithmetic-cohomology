@@ -34,7 +34,7 @@ def originalFiniteCokernelGenericEquiv
     (K ⊗[𝓞 K] M) ≃ₗ[K] (K ⊗[𝓞 K] N) := by
   let Q := N ⧸ LinearMap.range f
   let n := Nat.card Q
-  have hn : n ≠ 0 := Nat.card_ne_zero
+  have hn : n ≠ 0 := Nat.card_ne_zero.mpr ⟨⟨0⟩, inferInstance⟩
   have hnK : (n : K) ≠ 0 := Nat.cast_ne_zero.mpr hn
   have lift (y : N) : ∃ x : M, f x = (n : 𝓞 K) • y := by
     apply (Submodule.Quotient.mk_eq_zero (p := LinearMap.range f)).mp
@@ -87,10 +87,11 @@ theorem originalActualMap_card_times_norm
   have hc := ActualBoundaryFlag.actualMap_card_coker_eq_norm_ratio bM bI f (by
     intro x
     change (bM.map e).repr (e ((1 : K) ⊗ₜ[𝓞 K] x)) = bM.repr ((1 : K) ⊗ₜ[𝓞 K] x)
-    simp only [Basis.map_repr, LinearEquiv.symm_apply_apply])
+    simp only [Basis.map_repr, LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply])
   have hI : (pN.lattice : Submodule (𝓞 K) K) =
       Submodule.span (𝓞 K) {d} * (pI.lattice : Submodule (𝓞 K) K) := by
-    rw [pN.lattice_eq, pI.lattice_eq, detIdeal_basis_change bI bN]
+    rw [pN.lattice_eq, pI.lattice_eq]
+    erw [detIdeal_basis_change bI bN]
     rfl
   have hfrac : (ActualRR.fractionalCoordinates pN.lattice : FractionalIdeal (𝓞 K)⁰ K) =
       FractionalIdeal.spanSingleton (𝓞 K)⁰ d *
@@ -112,6 +113,8 @@ theorem originalActualMap_card_times_norm
   rw [ActualBoundaryFlag.latticeNorm_mul, ActualBoundaryFlag.latticeNorm_inv, hc, hnorm]
   field_simp [ActualBoundaryFlag.latticeNorm_ne_zero pM.lattice,
     ActualBoundaryFlag.latticeNorm_ne_zero pI.lattice]
+  simp only [pM, pI, d, e]
+  rw [mul_div_assoc, div_self (ActualBoundaryFlag.latticeNorm_ne_zero _), mul_one]
 
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) [IsIntegral C.X]
@@ -121,34 +124,34 @@ variable {K : Type} [Field K] [NumberField K]
   (hdim : ∀ y : C.X, ringKrullDim (C.X.presheaf.stalk y) ≤ 2)
   (p q : (sectionDetLines% actualRRPrime) C)
   (hp : (C.f p.1).asIdeal = ⊥) (hpq : p ≠ q)
-local notation "E" => (sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp
 local notation "Nq" => (sectionDetLines% actualRRDivisorSheaf) C hregular hdim
   (finitePrime ((sectionDetLines% actualRRPrime) C) (InfinitePlace K) q)
 local notation "hNq" => (sectionDetLines% actualRRDivisorSheaf_locallyRankOne)
   C hregular hdim (finitePrime ((sectionDetLines% actualRRPrime) C) (InfinitePlace K) q)
-local notation "L" => (Scheme.Modules.pullback E.ι).obj Nq
-local notation "hL" => pullback_locallyRankOne E.ι Nq hNq
-local notation "φ" => baseHom (E.ι ≫ C.f)
-local notation "M₀" => HR φ (SheafOfModules.unit E.D.ringCatSheaf) 0
+local notation "L" => (Scheme.Modules.pullback ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp).ι).obj Nq
+local notation "hL" => pullback_locallyRankOne ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp).ι Nq hNq
+local notation "φ" => baseHom (((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp).ι ≫ C.f)
+local notation "M₀" => HR φ (SheafOfModules.unit ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp).D.ringCatSheaf) 0
 local notation "M₁" => HR φ L 0
 local notation "f" => (sectionDetOriginal% actualRRHorizontalRestrictionSectionH0)
   C hregular hdim p q hp
-local notation "pU" => originalSupportedUnitDetData C E
-local notation "pN" => originalSupportedCanonicalDetData C E Nq hNq
-local instance : IsIntegral E.D := (sectionDetLines% actualRRPrimeClosure_isIntegral) C p
-local instance : IsAffine E.D := isAffine_of_isAffineHom (E.ι ≫ C.f)
-local instance : Module.Finite (𝓞 K) M₀ := originalSupportedUnitH0_finite C E
-local instance : Module.Finite (𝓞 K) M₁ := curve_restrict_H0_finite C E Nq hNq
-local instance : Module.Projective (𝓞 K) M₀ := H0_projective E _ (locallyRankOne_unit E.D)
-local instance : Module.Projective (𝓞 K) M₁ := H0_projective E L hL
-local instance : Finite (M₁ ⧸ LinearMap.range f) := by
+local instance : IsIntegral ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp).D := (sectionDetLines% actualRRPrimeClosure_isIntegral) C p
+local instance : IsAffine ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp).D := isAffine_of_isAffineHom (((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp).ι ≫ C.f)
+local instance : Module.Finite (𝓞 K) M₀ := originalSupportedUnitH0_finite C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp)
+local instance : Module.Finite (𝓞 K) M₁ := curve_restrict_H0_finite C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp) Nq hNq
+local instance : Module.Projective (𝓞 K) M₀ := H0_projective ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp) _ (locallyRankOne_unit ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp).D)
+local instance : Module.Projective (𝓞 K) M₁ := H0_projective ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp) L hL
+include hpq in
+private theorem actualRRHorizontalPrimeSection_finiteCokernel :
+    Finite (M₁ ⧸ LinearMap.range f) := by
   letI := actualRRHorizontalPrimeMeeting_sectionsFinite C hregular hdim p q hp hpq
   exact Finite.of_equiv _
     (actualRRHorizontalPrimeSectionCokernelEquivMeeting C hregular hdim p q hp hpq).symm.toEquiv
 
+include hpq in
 /-- Actual H0 injectivity, using the normalized original kernel map. -/
 theorem actualRRHorizontalPrimeSectionH0_injective : Function.Injective f := by
-  let a := (pullbackUnitIso E.ι).inv ≫ (Scheme.Modules.pullback E.ι).map
+  let a := (pullbackUnitIso ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp).ι).inv ≫ (Scheme.Modules.pullback ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp).ι).map
     ((sectionDetOriginal% actualRRPrimeSingletonCanonicalSection) C hregular hdim q)
   obtain ⟨U, ⟨A⟩⟩ := ArithCoh.ClosedImmersion.exists_finiteAffineAtlas L
     (localFrames_of_locallyRankOne L hL)
@@ -156,24 +159,27 @@ theorem actualRRHorizontalPrimeSectionH0_injective : Function.Injective f := by
   letI : Mono a := by
     rw [← originalNativeSectionKernelIso_insertion L hL U A a hs]
     infer_instance
-  exact Abelian.Ext.postcomp_mk₀_injective_of_mono _ ((moduleSheafToAb E.D).map a)
+  exact Abelian.Ext.postcomp_mk₀_injective_of_mono _ ((moduleSheafToAb ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp).D).map a)
 
 /-- The actual generic section map, not an arbitrarily supplied equivalence. -/
 def actualRRHorizontalPrimeSectionGenericEquiv : (K ⊗[𝓞 K] M₀) ≃ₗ[K] (K ⊗[𝓞 K] M₁) :=
+  letI := actualRRHorizontalPrimeSection_finiteCokernel C hregular hdim p q hp hpq
   originalFiniteCokernelGenericEquiv f
     (actualRRHorizontalPrimeSectionH0_injective C hregular hdim p q hp hpq)
 
-private theorem actualRRHorizontalPrimeSection_rank : pU.rank = pN.rank := by
-  have h := Fintype.card_congr ((pU.basis.map
-    (actualRRHorizontalPrimeSectionGenericEquiv C hregular hdim p q hp hpq)).indexEquiv pN.basis)
+include hpq in
+private theorem actualRRHorizontalPrimeSection_rank : (originalSupportedUnitDetData C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp)).rank = (originalSupportedCanonicalDetData C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp) Nq hNq).rank := by
+  have h := Fintype.card_congr (((originalSupportedUnitDetData C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp)).basis.map
+    (actualRRHorizontalPrimeSectionGenericEquiv C hregular hdim p q hp hpq)).indexEquiv (originalSupportedCanonicalDetData C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp) Nq hNq).basis)
   simpa only [Fintype.card_fin] using h
 
 /-- Determinant in the retained canonical arithmetic unit/numerator bases. -/
 def actualRRHorizontalPrimeSectionDeterminant : K :=
   determinantScalar
-    (pU.basis.reindex (finCongr (actualRRHorizontalPrimeSection_rank C hregular hdim p q hp hpq)))
-    pN.basis (actualRRHorizontalPrimeSectionGenericEquiv C hregular hdim p q hp hpq)
+    ((originalSupportedUnitDetData C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp)).basis.reindex (finCongr (actualRRHorizontalPrimeSection_rank C hregular hdim p q hp hpq)))
+    (originalSupportedCanonicalDetData C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp) Nq hNq).basis (actualRRHorizontalPrimeSectionGenericEquiv C hregular hdim p q hp hpq)
 
+include hpq in
 theorem actualRRHorizontalPrimeSectionDeterminant_ne_zero :
     actualRRHorizontalPrimeSectionDeterminant C hregular hdim p q hp hpq ≠ 0 :=
   determinantScalar_ne_zero _ _ _
@@ -182,36 +188,38 @@ theorem actualRRHorizontalPrimeSectionDeterminant_ne_zero :
 section determinant. The archimedean companion cancels this determinant. -/
 theorem actualRRHorizontalPrimeSection_finite_degree :
     -Real.log (ActualBoundaryFlag.latticeNorm
-      (originalSupportedNormLineCanonicalLattice C E Nq hNq)) =
+      (originalSupportedNormLineCanonicalLattice C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp) Nq hNq)) =
       actualRRDistinctPrimeFiniteIntersection C hdim p q hpq -
         ∑ w : InfinitePlace K, (w.mult : ℝ) *
           Real.log (w (actualRRHorizontalPrimeSectionDeterminant C hregular hdim p q hp hpq)) := by
-  let bU := pU.basis.reindex
+  letI := actualRRHorizontalPrimeSection_finiteCokernel C hregular hdim p q hp hpq
+  let bU := (originalSupportedUnitDetData C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp)).basis.reindex
     (finCongr (actualRRHorizontalPrimeSection_rank C hregular hdim p q hp hpq))
-  have hu : (IntegralDeterminantData.ofBasis (𝓞 K) K M₀ bU).lattice = pU.lattice := by
+  have hu : (IntegralDeterminantData.ofBasis (𝓞 K) K M₀ bU).lattice = (originalSupportedUnitDetData C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp)).lattice := by
     apply Units.ext
-    rw [(IntegralDeterminantData.ofBasis (𝓞 K) K M₀ bU).lattice_eq,
-      detIdeal_reindex, ← pU.lattice_eq]
-  have hn := ActualBoundaryFlag.ofBasis_lattice_eq M₁ pN
-  have h := originalActualMap_card_times_norm bU pN.basis f
+    rw [(IntegralDeterminantData.ofBasis (𝓞 K) K M₀ bU).lattice_eq]
+    erw [detIdeal_reindex]
+    rw [ ← (originalSupportedUnitDetData C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp)).lattice_eq]
+  have hn := ActualBoundaryFlag.ofBasis_lattice_eq M₁ (originalSupportedCanonicalDetData C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp) Nq hNq)
+  have h := originalActualMap_card_times_norm bU (originalSupportedCanonicalDetData C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp) Nq hNq).basis f
     (actualRRHorizontalPrimeSectionH0_injective C hregular hdim p q hp hpq)
   change (Nat.card (M₁ ⧸ LinearMap.range f) : ℝ) *
       ActualBoundaryFlag.latticeNorm
-        ((IntegralDeterminantData.ofBasis (𝓞 K) K M₁ pN.basis).lattice *
+        ((IntegralDeterminantData.ofBasis (𝓞 K) K M₁ (originalSupportedCanonicalDetData C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp) Nq hNq).basis).lattice *
           (IntegralDeterminantData.ofBasis (𝓞 K) K M₀ bU).lattice⁻¹) =
     ∏ w : InfinitePlace K,
       (w (actualRRHorizontalPrimeSectionDeterminant C hregular hdim p q hp hpq)) ^ w.mult at h
   rw [hu, hn] at h
   have hc : (Nat.card (M₁ ⧸ LinearMap.range f) : ℝ) ≠ 0 :=
-    Nat.cast_ne_zero.mpr Nat.card_ne_zero
+    Nat.cast_ne_zero.mpr (Nat.card_ne_zero.mpr ⟨⟨0⟩, inferInstance⟩)
   have hd (w : InfinitePlace K) :
       w (actualRRHorizontalPrimeSectionDeterminant C hregular hdim p q hp hpq) ≠ 0 :=
-    map_ne_zero (actualRRHorizontalPrimeSectionDeterminant_ne_zero C hregular hdim p q hp hpq)
+    (map_ne_zero w).mpr (actualRRHorizontalPrimeSectionDeterminant_ne_zero C hregular hdim p q hp hpq)
   have hl := congrArg Real.log h
   rw [Real.log_mul hc (ActualBoundaryFlag.latticeNorm_ne_zero _), Real.log_prod
     (fun w _ => pow_ne_zero _ (hd w))] at hl
   simp only [Real.log_pow] at hl
-  rw [actualRRHorizontalPrimeSectionCokernel_log_card C hregular hdim p q hp hpq] at hl
-  change -Real.log (ActualBoundaryFlag.latticeNorm (pN.lattice * pU.lattice⁻¹)) = _
+  erw [actualRRHorizontalPrimeSectionCokernel_log_card C hregular hdim p q hp hpq] at hl
+  change -Real.log (ActualBoundaryFlag.latticeNorm ((originalSupportedCanonicalDetData C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp) Nq hNq).lattice * (originalSupportedUnitDetData C ((sectionDetLines% actualRRHorizontalCartier) C hregular hdim p hp)).lattice⁻¹)) = _
   linarith
 end ArithCoh.Faltings.RiemannRochConstruction
