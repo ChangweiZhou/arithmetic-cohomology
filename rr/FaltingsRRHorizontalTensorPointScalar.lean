@@ -207,15 +207,15 @@ theorem actualRRRestrictionTensorPointCoordinate_compare
   let B := (Scheme.Modules.pullback r[j]).obj ((Scheme.Modules.pullback p).obj R[M])
   let A' := (Scheme.Modules.pullback q[j].val).obj ((Scheme.Modules.pullback t).obj L)
   let B' := (Scheme.Modules.pullback q[j].val).obj ((Scheme.Modules.pullback t).obj M)
-  letI : IsIso A.fromTildeΓ := (pointScalarReceiver% actualRRLocallyRankOneCounit_receiver) A
+  letI : IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ) A) := (pointScalarReceiver% actualRRLocallyRankOneCounit_receiver) A
     (pullback_locallyRankOne r[j] _ (pullback_locallyRankOne p _
       (pullback_locallyRankOne E.ι L hL)))
-  letI : IsIso B.fromTildeΓ := (pointScalarReceiver% actualRRLocallyRankOneCounit_receiver) B
+  letI : IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ) B) := (pointScalarReceiver% actualRRLocallyRankOneCounit_receiver) B
     (pullback_locallyRankOne r[j] _ (pullback_locallyRankOne p _
       (pullback_locallyRankOne E.ι M hM)))
-  letI : IsIso A'.fromTildeΓ := (pointScalarReceiver% actualRRLocallyRankOneCounit_receiver) A'
+  letI : IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ) A') := (pointScalarReceiver% actualRRLocallyRankOneCounit_receiver) A'
     (pullback_locallyRankOne q[j].val _ (pullback_locallyRankOne t L hL))
-  letI : IsIso B'.fromTildeΓ := (pointScalarReceiver% actualRRLocallyRankOneCounit_receiver) B'
+  letI : IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ) B') := (pointScalarReceiver% actualRRLocallyRankOneCounit_receiver) B'
     (pullback_locallyRankOne q[j].val _ (pullback_locallyRankOne t M hM))
   let eA := actualRRRestrictionEPointCoordinate C E σ L j eL
   let eB := actualRRRestrictionEPointCoordinate C E σ M j eM

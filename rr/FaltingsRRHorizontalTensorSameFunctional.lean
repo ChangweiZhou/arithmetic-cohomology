@@ -1,13 +1,13 @@
 import FaltingsRROriginalPointUnitNormalization
 import FaltingsRRHorizontalTensorPasting
 
-/-! SOURCE ONLY / UNCOMPILED. The actual two-pullback point tensor map and its
+/-! The actual two-pullback point tensor map and its
 right-unit contraction use precisely the same scalar as the original map
 Q -> O. No map is assumed to arise from an ambient scheme. -/
 noncomputable section
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory
-open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda
+open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.DRR.Divisor
 open ArithCoh.Archimedean.ThetaFamily
 open scoped TensorProduct
 local macro "sameFunctionalScalar%" n:ident : term =>
@@ -56,13 +56,13 @@ theorem actualRRDoublePullbackTensor_sameFunctional
   let A := QB.obj (PB.obj P)
   let B := QB.obj (PB.obj Q)
   let D := QB.obj (PB.obj U)
-  letI : IsIso A.fromTildeΓ :=
+  letI : IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ) A) :=
     (sameFunctionalScalar% actualRRLocallyRankOneCounit_receiver) A
       (pullback_locallyRankOne q _ (pullback_locallyRankOne f P hP))
-  letI : IsIso B.fromTildeΓ :=
+  letI : IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ) B) :=
     (sameFunctionalScalar% actualRRLocallyRankOneCounit_receiver) B
       (pullback_locallyRankOne q _ (pullback_locallyRankOne f Q hQ))
-  letI : IsIso D.fromTildeΓ :=
+  letI : IsIso (Scheme.Modules.fromTildeΓ (R := CommRingCat.of ℂ) D) :=
     (sameFunctionalScalar% actualRRLocallyRankOneCounit_receiver) D
       (pullback_locallyRankOne q _ (pullback_locallyRankOne f U (locallyRankOne_unit X)))
   let eU := actualRRDoublePullbackUnitCoordinate f q
@@ -78,12 +78,12 @@ theorem actualRRDoublePullbackTensor_sameFunctional
       sheafTensorMap (𝟙 A) (QB.map (PB.map j)) := by
     simp only [actualRRDoubleTensorPullbackIso, Iso.trans_hom, Functor.mapIso_hom]
     rw [← Category.assoc, ← Functor.map_comp, h₁, Functor.map_comp]
-    simp only [Functor.map_id, Category.assoc]
-    rw [h₂]
+    simp only [CategoryTheory.Functor.map_id, Category.assoc]
+    rw [h₂, CategoryTheory.Functor.map_id]
   have hu := actualRRLiteralTensorPointCoordinates_rightUnit f q P hP eP
     (Γ.map (QB.map (PB.map (sheafTensorMap (𝟙 P) j))) z)
-  simp only [← ConcreteCategory.comp_apply, ← Functor.map_comp] at hu
-  rw [← hu]
+  rw [Functor.map_comp, Functor.map_comp, Functor.map_comp, ConcreteCategory.comp_apply]
+  erw [← hu]
   change actualRRSpecTensorProductCoordinate A D eP eU
     (Γ.map ((QB.map (PB.map (sheafTensorMap (𝟙 P) j))) ≫
       (actualRRDoubleTensorPullbackIso f q P U hP (locallyRankOne_unit X)).hom) z) = _
