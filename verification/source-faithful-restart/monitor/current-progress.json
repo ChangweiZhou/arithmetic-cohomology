@@ -45,7 +45,7 @@
       "agent": "/root",
       "runtime_state": "running",
       "phase": "Coordinating original assembly and one compiler",
-      "summary": "Pinned4.32 returned NormalForm30+TateRing19 and geometryElliptic28/Pic31 accepted/rootverified; Completion37 and repairedDeck44 pending; canonical E and SAME-E hJoint remain open.",
+      "summary": "Accepted actual-indeterminacy/quotient continuation with corrections. No local compiler/workers resumed.; canonical E and SAME-E hJoint remain open.",
       "remaining": "Review exact closing application and source fidelity",
       "runtime_checked_at": "2026-10-27T05:35:34.681969+00:00"
     }
@@ -122,7 +122,7 @@
     "canonical_E_proved": false,
     "hJoint_proved": false,
     "old_worker_assignments": "remain paused; monitor resumed only for this batch",
-    "observed_at": "2026-10-27T18:28:22.951455+00:00",
+    "observed_at": "2026-10-27T19:54:42.283672+00:00",
     "terminal_count": 5,
     "local_reviews": {
       "K1": {
@@ -561,7 +561,7 @@
     "canonical_E_proved": false,
     "hJoint_proved": false
   },
-  "proof_note": "Critical-path Step(xi-e)->(xi-f) comparison dispatched; no local proof progress claimed from acceptance. Broad reconstruction parked; E/hJoint and source-corollary implication not proved.",
+  "proof_note": "FrdII pilot localization-to-restricted-class question accepted remotely. Source3.11->3.12 comparison remains unproved; no new local verification or broad reconstruction started.",
   "latest_remote_verification": {
     "state": "pass",
     "audit_count": 26,
@@ -1723,8 +1723,8 @@
     }
   ],
   "critical_path": {
-    "updated_at": "2026-10-27T18:28:22.995753+00:00",
-    "state": "comparison-dispatched",
+    "updated_at": "2026-10-27T19:54:42.319674+00:00",
+    "state": "frdii-return-partial-source-map-binding-open",
     "plan": "verification/source-faithful-restart/critical-path-311-to-312.json",
     "immediate_target": "Identify the exact comparison used in the published transition and justify it from genuine 3.11 plus explicitly cited earlier results; map it to the formal target without assuming the desired conclusion.",
     "admission_rule": {
@@ -1739,22 +1739,20 @@
     "proof_complete": false
   },
   "critical_path_remote_dispatch": {
-    "observed_at": "2026-10-27T18:27:59.468543+00:00",
+    "observed_at": "2026-10-27T19:54:13.870426+00:00",
+    "task_id": "966e880c-c806-4052-b4aa-b2e5bcd80d75",
     "state": "accepted",
     "remote_status": "QUEUED",
-    "task_id": "9e34e515-f799-4d3b-b0c5-510607def4b7",
     "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
-    "prompt_sha256": "6ba7ec8b11ab70f8d79ae52c0a22dc4d226370fec71234fdcbbdaaf2efc04a9b",
-    "submission_jobs": 1,
-    "deliverables": [
-      "A: exact public-source inference and minimal dependencies",
-      "B: comparison proof or precisely delimited obstruction",
-      "C: small formal kernel only if A/B justify it"
-    ],
+    "receipt": "verification/aristotle-five-kernels-20261025/global-dispatch/critical-path-311-312-20261027/tasks/frdii-pilot-class-comparison/submission.json",
+    "prompt_sha256": "4a9428914ec3e81c6bd6756ee3763f4e1ac0d88a6be77e825f76ce64c3f1cd54",
+    "prompt_characters": 32068,
+    "source_provenance": "verification/aristotle-five-kernels-20261025/global-dispatch/critical-path-311-312-20261027/frdii-source-provenance.json",
+    "source_payload": "FrdII5.6(iii)-(iv) mathematical digest with exact displayed functors; prose paraphrased; direct IUTIII Ob5-Ob6/lc-gl/closed-loop/target context. Not a full verbatim FrdII excerpt.",
+    "scope": "Determine whether actual q-pilot localizations belong to restricted determinant-of-hull collection, rather than merely ambient local Frobenioids. Exact3.12(xi-f) consumer.",
     "files_attached": false,
-    "scope": "3.11 to 3.12, Step(xi-e) to(xi-f); no foundation reconstruction",
-    "receipt": "verification/aristotle-five-kernels-20261025/global-dispatch/critical-path-311-312-20261027/tasks/source-comparison-xi-e-to-f/submission.json",
-    "local_compiler_started": false
+    "local_compiler_started": false,
+    "proof_complete": false
   },
   "theorem311_scope_audit": {
     "observed_at": "2026-10-27T18:35:40.017020+00:00",
@@ -1763,5 +1761,15 @@
     "recent_verified_declaration_audits": 333,
     "source_assembly": "R_LGP output, same-source vertical logKummer and horizontal projective evaluation compatibilities remain unassembled",
     "policy": "Audit only; no broad reconstruction resumed. Use explicitly cited earlier results as inputs."
+  },
+  "critical_path_remote_result": {
+    "observed_at": "2026-10-27T20:03:56.323098+00:00",
+    "task_id": "966e880c-c806-4052-b4aa-b2e5bcd80d75",
+    "remote_status": "COMPLETE_WITH_ERRORS",
+    "review_outcome": "partial/refused",
+    "result": "Report only; no actual pilot class construction, comparison proof, code or new formal verification.",
+    "root_review": "Do not accept blanket negative/circularity conclusions or unverified scaling/essential-image/category identifications.",
+    "new_local_verified_declarations": 0,
+    "remote_active": false
   }
 }

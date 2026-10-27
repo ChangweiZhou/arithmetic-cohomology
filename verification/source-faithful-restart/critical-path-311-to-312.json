@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-10-27T18:28:22.995753+00:00",
+  "updated_at": "2026-10-27T20:05:31.818443+00:00",
   "authorization": "User: Fix this issue. We work on the critical path only. No need to formalize extra stuff.",
   "objective": "Establish the source-faithful implication from IUT III Theorem 3.11 to Corollary 3.12, using earlier results as explicit inputs rather than reconstructing their proofs.",
-  "state": "source-comparison-dispatched",
+  "state": "frdii-return-partial-source-map-binding-open",
   "proof_complete": false,
   "immediate_target": "Identify the exact comparison used in the published transition and justify it from genuine 3.11 plus explicitly cited earlier results; map it to the formal target without assuming the desired conclusion.",
   "observed_formal_chain": [
@@ -53,10 +53,10 @@
     "Preserve all existing proof files, receipts and historical results. No proof-completion claim follows from this scope change."
   ],
   "remote_task_disposition": {
-    "task_id": "9e34e515-f799-4d3b-b0c5-510607def4b7",
-    "state": "QUEUED",
-    "receipt": "verification/aristotle-five-kernels-20261025/global-dispatch/critical-path-311-312-20261027/tasks/source-comparison-xi-e-to-f/submission.json",
-    "scope": "3.11 to 3.12, Step(xi-e) to(xi-f); no foundation reconstruction"
+    "task_id": "966e880c-c806-4052-b4aa-b2e5bcd80d75",
+    "state": "terminal-reviewed",
+    "review_outcome": "partial/refused",
+    "review": "verification/aristotle-five-kernels-20261025/global-dispatch/critical-path-311-312-20261027/tasks/frdii-pilot-class-comparison/dispatch-review.json"
   },
   "local_execution": "No compiler started; no workers resumed; broad backlog parked.",
   "previous_remote_result": {
@@ -64,5 +64,11 @@
     "state": "terminal-reviewed",
     "local_porting": "parked pending exact transition dependency",
     "scope": "Conditional odddivision result; remote4.28 only, not source comparison or E/hJoint closure"
+  },
+  "previous_comparison_result": {
+    "task_id": "9e34e515-f799-4d3b-b0c5-510607def4b7",
+    "state": "terminal-reviewed",
+    "review_outcome": "partial/refused",
+    "reason": "No source access; abstract kernel did not close comparison. Actual passages supplied in followup."
   }
 }

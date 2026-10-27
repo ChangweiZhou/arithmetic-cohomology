@@ -1,0 +1,441 @@
+CONTINUE ONLY THE GENUINE q-PILOT DISTINGUISHED-CLASS QUESTION (3.11->3.12, xi-e->xi-f).
+Previous reviewed task:7664c78d-30e3-49de-9607-281cf7ac43dd. Its generic collapse/Haar lemmas do not instantiate the original source. The remaining sufficient route is whether the actual adjusted q-pilot tensor power is an object of the local-global restricted collection over D=det^(tensor M)(phi(P_B)), with its required local structure morphisms and localization isomorphisms. No such membership has been proved, and this structural route is not known to be necessary for the numerical target.
+
+The requested FrdII Example5.6(iii)-(iv) has now been inspected in the official June2008 paper, printed pp63-65. Below is a compact mathematical transcription of its functors, exact hypotheses needed here, and a prose paraphrase; it is not a verbatim quotation of the paper. It distinguishes the two underlined/un-underlined local categories. The two final displays were checked visually on complete PDF pages63 and65. Local source PDF SHA256:0185e64c4107123a20d2fd72f6e5a5ff8e5c1356d3caee69b7d5700e291ac0a9.
+Primary public source:https://www.kurims.kyoto-u.ac.jp/~motizuki/The%20Geometry%20of%20Frobenioids%20II.pdf
+Do not claim the full paper or every subsidiary definition was supplied or read. If an exact interpretation of ^top or an admissibility condition is used in the proof, state that interpretation and its specific cited definition; do not silently replace it by realification. No files/private code are attached.
+
+FRDII MATHEMATICAL SOURCE DIGEST BEGIN
+FrdII Example5.6(iii)-(iv), printed pp63-65. Renaming underlined local categories U_v and the global category C_g, both cases supply
+L_v:C_g -> (U_v)^top,   J_v:C_v -> U_v.
+L_v is GC-admissible,1-compatible with D_g -> D_v^top; J_v is LC-unit-admissible.
+The diagram Pi_v ->> G_v above Pi_g ->> G_g commutes; G_v ->> Decomp_v subset G_g. Monoid types satisfy underline(Lambda_v)>=Lambda_g and underline(Lambda_v)>=Lambda_v.
+Nonarchimedean hypotheses include
+Phi_v subset underline(Phi_v),
+underline(Phi_v)^birat=Phi_v^birat+Phi_v^cnst,
+with Phi_v^cnst group-like and mapping every arrow to an isomorphism; underline(Phi_v) is fieldwise saturated and supported by underline(Lambda_v). The local bases use tempered covering categories, optionally their E_v modification.
+Archimedean bases additionally permit the specified hyperbolic-Riemann-surface categories and rigidified/unrigidified angloids; E_v cases require the amply-quadratic hypothesis. The corresponding localization/comparison functors use arithmetic-divisor restriction and completion embeddings. Here top denotes the displayed source operation, not an assertion of realification or hull quotient membership.
+FRDII MATHEMATICAL SOURCE DIGEST END
+
+This FrdII passage describes ordinary localization/comparison functors. YOUR JOB IS TO DETERMINE whether, combined with the actual IUTIII hull and local-global definitions below and the previously supplied genuine3.11/Kummer/evaluation/SHE-loop statements, they produce membership in the restricted collection. Do not treat functor existence, admissibility or ambient local-global compatibility as automatically proving restricted membership; conversely do not dismiss a restricted lifting/reflection property without analyzing the precise source maps.
+
+CORRECTIONS/BOUNDARIES STILL APPLY
+- A fixed bound B can admit several distinct exact-volume witnesses; do not revive the withdrawn impossibility claim.
+- No failure at one place is automatically a global obstruction. Keep all localizations, global degree/product formula, archimedean place, all labels/capsules, determinant/tensor weights and realification comparisons.
+- Neither DOM nor B-t>=a-t discharges the target. Do not assume target-equivalent approximation, pilot inclusion, numerical bound or a renamed field as input.
+- Existing literal-set quotient lemmas apply only AFTER the genuine object or inverse system is connected to their precise hypotheses. formalSystem_volume_le is merely an infimum inequality for an indexed family, not construction of an actual directed/formal inverse system or its normalized log-volume.
+- Ism/Haar lemmas need actual invariant-space/lattice and measure bindings. The orbit-union bound is not automatically a holomorphic-hull bound.
+- Ob5/Ob6 were already supplied in the earlier source packet; they are repeated below for the exact comparison. Do not report them as unavailable or propose rereading them as a new task.
+- Quotient equality, an isomorphism of ambient strips, and a distinguished bounded-class statement are different. A formal empty object is not an actual nonempty region.
+
+REQUIRED DELIVERABLE: ONE SOURCE-BASED RESOLUTION ATTEMPT
+1. Specify exactly how the FrdII functors correspond to the source (lc-gl1)-(lc-gl3) and the (fQ1),(fQ2) pair in IIIp142. Name the ambient and restricted categories, structure arrows and which operation is realification. Separate facts quoted from the source, mathematical arguments you supply, and any uninstantiated hypothesis. Use earlier cited theorems as inputs rather than reconstructing all Frobenioid theory.
+2. Start with the actual q-pilot, including its pilot rigidification, and construct its localizations using the actual L_v. Test whether these localizations have the structure LINEAR morphisms to D_v required by (lc1), and whether the realification/localization isomorphisms in (lc-gl3) hold for that same global object. Trace the specific Kummer/evaluation composite and the closed loop BEFORE(sQ5). Show exactly how each missing structure morphism is obtained, or isolate the first unsupported source arrow. Do not merely say the q-pilot localizes in the ambient category.
+3. Resolve whether the closed loop provides the distinguished class. If YES, give the actual coherent objects/morphisms and then derive the normalized global inequality, with exact source/page/substep citations and no omitted degree/sign assumptions. If NO, demonstrate a genuine obstruction retaining the full stated source properties; a generic category counterexample is not enough. If NOT YET DETERMINED, give the exact residual independent lemma, explain why localization and the supplied quotient construction do not establish it in your derivation, and distinguish your proof limitation from logical insufficiency of the published theorem. No repetition of the R1/R2 ambiguity without this explicit functor/object calculation.
+4. Do not invent a new categorical fullness/conservativity/order-reflection assumption equivalent to the desired membership. If such a lemma is proposed, derive it and discharge its original-source hypotheses. Do not require membership as a necessary condition for the numerical target unless that necessity is actually proved.
+
+Stay on this inference only. No further cover/E/hJoint/two-lift/division reconstruction, no new generic quotient/order library, no full-project build, no toolchain/model change. Existing abstract kernels need not be recompiled. Only produce optional Lean if it verifies a new indispensable structural inference actually bound to the source; remote4.28 success would still not be pinned4.32/source acceptance.
+
+OUTPUT: FrdIIPilotClassComparison_Report.md with (i) FrdII-to-(lc-gl) functor correspondence, (ii) explicit q-pilot localization and structure-morphism test, (iii) proof or exact remaining implication, and (iv) honest read/assumption ledger. Optional source-bound code only in RequestProject/FrdIIPilotClassComparison.lean, with exact targeted build/hash/axioms. Do not re-export unrelated historical artifacts.
+
+EXACT IUTIII CONTEXT BELOW: literal text from the previously supplied local paper. Original special-font control bytes escaped as [III-GLYPH-XX]; distinct tokens remain distinct. Formula layout may be imperfect; flag decisive ambiguity instead of guessing.
+
+SOURCE BEGIN 1: III Remark3.9.5(vii), Ob5-Ob6, re-reading already supplied material; pp134-135; sha256=44a3d2a17ebcc60cc48b1edf2ddc41b1e46ab18ef643270bf716cd2b9502afd1
+(Ob5) Independence of the “indeterminacy of possibilities”: The issue
+    of selecting a speciﬁc element in some collection of “possible regions”
+    ∈ P that appears in the output of the multiradial algorithm is an issue that
+    is internal to the algorithm. In particular, in order to compare, in a
+    meaningful way, the output of the algorithm to some object — i.e., such
+    as the arithmetic line bundle that gives rise to the q-pilot object — that is
+    essentially external to the algorithm, it is necessary to work with objects
+    that are independent of the choice of such a speciﬁc element/possibility.
+    This may be achieved by
+           working with the hull [cf. the discussion of (Ob1), (Ob2), (Ob3),
+           (Ob4)]
+                                         φ(PB )
+                                                                            def
+           associated to the [bounded] collection of possible regions PB =
+           {Pβ }β∈B [cf. the discussion in the ﬁnal portion of (vi)] that
+           appears as the output of the multiradial algorithms under consid-
+           eration and applying the abstract set-theoretic -formalism
+           of (v) [cf. also (vi)].
+       Here, we observe that this -formalism of (v) may be applied not only
+       to φ(PB ) but also [cf. the discussion of (Ob3)] to det⊗M (φ(PB )) and
+       μlog (φ(PB )) [and in a compatible fashion].
+(Ob6) Hull-approximants for the log-volume of a given region: Since
+     one is ultimately interested in estimating log-volumes [cf. the discussion of
+
+
+
+[IUTIII PRINTED PAGE 135]
+                    INTER-UNIVERSAL TEICHMÜLLER THEORY III                              135
+
+      (iii), (iv)], it is tempting to consider simply replacing a given region P ∈ P
+      by μlog (P ). On the other hand, in order to obtain objects comparable with
+      the q-pilot object [cf. (Ob1), (Ob2), (Ob3), (Ob4), (Ob5)], one is obliged
+      to work with hulls ∈ H [cf. also the discussion of 
+SOURCE END 1
+
+SOURCE BEGIN 2: III Remark3.9.5(ix), actual local/global collections and closed-loop clause; pp141-144; sha256=2522f863ed8949255795bcc13d126ea3e49c5528a7133fd69ebdc785ee046d9e
+(ix) In the context of the discussion of (vii) [cf., especially, (Ob7), (Ob8),
+ (Ob9)], (viii), it is important to observe that there is a fundamental qualitative
+ diﬀerence between (sQ3), (sQ4), on the one hand, and (sQ5), on the other:
+(cQ3) Compatibility of (sQ3) with F [III-GLYPH-03]×μ -prime-strip data: The fact that
+     [in the notation of (Ob1), (Ob2)] hulls ∈ H are stabilized by multiplica-
+     tion by elements of Ok implies that, by taking [a suitable positive tensor
+     power of] the determinant [cf. (Ob3)], they determine objects [i.e., the
+     “det⊗M (φ(PB ))” of (Ob5)] in the local and [by allowing vQ ∈ VQ , v ∈ V to
+     vary] global Frobenioids that appear in the codomain F [III-GLYPH-04][III-GLYPH-05]×μ -prime-strip
+     of the Θ×μLGP -link. In particular, by considering suitable pull-back mor-
+     phisms in these local Frobenioids [i.e., which correspond to base-change
+     morphisms in conventional scheme theory — cf. [FrdI], Deﬁnition 1.3,
+     (i)], one obtains objects equipped with natural faithful actions by the local
+     Galois groups “Gv ” and units “OF×μ ” [cf. the notation of (Ob7)], i.e., the
+                                           v
+
+     data that corresponds to the F [III-GLYPH-03]×μ -prime-strip portion of the F [III-GLYPH-04][III-GLYPH-05]×μ -
+     prime-strips that appear in the Θ×μ
+                                       LGP -link. Moreover, as discussed in (vi),
+     the quotient induced on H by the set-theoretic -formalism of (v) [cf. the
+     display of (Ob5)] may be understood as corresponding to the consideration
+     of the “ -category” consisting of
+     ( lc
+       1 ) objects in the local Frobenioid under consideration equipped
+          with a “structure poly-morphism” to the original object aris-
+          ing from a hull, i.e., the “det⊗M (φ(PB ))” of (Ob5), given by
+          the Aut(det⊗M (φ(PB )))-orbit of a linear morphism in the local
+          Frobenioid [cf. [FrdI], Deﬁnition 1.2, (i)] to det⊗M (φ(PB )) and
+     ( lc
+       2 ) morphisms between such objects that are compatible with the
+          structure poly-morphism.
+     [Alternatively, one could consider a slightly modiﬁed version of this “ -
+     category” by restricting the objects to be objects that arise from hull-
+     approximants for the log-volume, i.e., as in the discussion of (Ob6).] By
+     considering suitable pull-back morphisms in this -category, we again ob-
+     tain objects equipped with mutually compatible [i.e., relative to varying the
+     object within the -category] natural faithful actions by the local Galois
+     groups “Gv ” and units “OF×μ ” [cf. the notation of (Ob7)], i.e., the data
+                                    v
+
+
+
+[IUTIII PRINTED PAGE 142]
+ 142                              SHINICHI MOCHIZUKI
+
+       that corresponds to the F [III-GLYPH-03]×μ -prime-strip portion of the F [III-GLYPH-04][III-GLYPH-05]×μ -prime-
+       strips that appear in the Θ×μ  LGP -link. Next, we observe that one may
+       consider categories of “local-global -collections of objects”, i.e., categories
+       whose objects are collections consisting of
+   ( lc-gl
+     1     ) a “local” object in the -category at each v ∈ V,
+   ( lc-gl
+     2     ) a “global” object in the global realiﬁed Frobenioid of the F [III-GLYPH-04][III-GLYPH-05]×μ -
+            prime-strip under consideration, and
+   ( lc-gl
+     3     ) localization isomorphisms between the image of the local object
+            at each v ∈ V in the realiﬁcation of the local Frobenioid at v and
+            the localization of the global object at the element ∈ Prime(−) of
+            the global realiﬁed Frobenioid corresponding to v
+       [and whose morphisms are compatible collections of morphisms between
+       the respective portions of the data lc-gl
+                                               1   and lc-gl
+                                                         2   ] — cf. the discussion of
+       the [closely related] functors in the ﬁnal displays of [FrdII], Example 5.6,
+       (iii), (iv). In particular, just as the tensor-power-twist indeterminacies of
+       (sQ3) [cf. (Ob4-3)] and the indeterminacy with respect to application of
+       arbitrary iterates of the log-link of (sQ4) [cf. (Ob8)] may be understood
+       as “formal, or stack-theoretic/diagram-theoretic, quotients” [i.e.,
+       as opposed to “coarse/set-theoretic quotients” given by set-theoretic in-
+       variants such as the log-volume — cf. the discussion of (Ob9-1)], the pair
+       consisting of
+       ( fQ
+         1 ) such a category of “local-global    -collections” [cf.   lc-gl
+                                                                      1     ,   lc-gl
+                                                                                2     ,
+             lc-gl
+             3     ] and
+       ( fQ
+         2 ) the analogous category of “local-global collections”, i.e., where
+            the “ -category” at each v ∈ V [cf. lc-gl   1  ] is replaced by the
+            original local Frobenioid [portion of the F [III-GLYPH-04][III-GLYPH-05]×μ -prime-strip under
+            consideration] at each v ∈ V,
+       may also be regarded as the “formal, or stack-theoretic, quotient” corre-
+       sponding to the operation of considering “ fQ          fQ
+                                                  2 modulo 1 ”.
+
+(cQ4) Compatibility of (sQ4) with F [III-GLYPH-03]×μ -prime-strip data: Since the
+     adjustment of vertical shifts in (sQ4) is obtained precisely by applying the
+     log-Kummer correspondence, this adjustment operation is tautologically
+     compatible [cf. the vertical coricity of Theorem 1.5, (i)] with suitable iso-
+     morphisms between the local Galois groups “Gv ” and the étale-like units
+     “O×μ (Gv )” [cf. the notation of (Ob7-1), (Ob7-2)] that appear. Alterna-
+     tively, this adjustment operation is tautologically compatible with suitable
+     isomorphisms between the local Galois groups “Gv ” and the Frobenius-
+     like units “OF×μ ” [cf. the notation of (Ob7)], so long as one allows for
+                      v
+       an indeterminacy with respect to application of arbitrary iterates of the
+       log-link [cf. the discussion of (Ob8)].
+(iQ5) Incompatibility of (sQ5) with F [III-GLYPH-03]×μ -prime-strip data: By con-
+     trast, unlike the situation with (sQ3), (sQ4), passing to log-volumes [i.e.,
+     (sQ5)] amounts precisely to forgetting the local Galois groups and Frobenius-
+     like units, i.e., the data that corresponds to the F [III-GLYPH-03]×μ -prime-strip portion
+
+
+
+[IUTIII PRINTED PAGE 143]
+                   INTER-UNIVERSAL TEICHMÜLLER THEORY III                          143
+
+    of the F [III-GLYPH-04][III-GLYPH-05]×μ -prime-strips that appear in the Θ×μ
+                                                    LGP -link [cf. the discus-
+    sion of (Ob7)].
+Here, we recall that (sQ3), (sQ4), (sQ5) all occur within the vertical column of the
+log-theta-lattice corresponding to the codomain of the Θ×μ   LGP -link under consider-
+ation. In particular, the various local Galois groups “Gv ” are all equipped with
+rigidiﬁcations as quotients of [isomorphs of] “Πv ” [cf. the notation of the discussion
+surrounding [IUTchI], Fig. I1.2]. Put another way [cf. also the discussion of (Ob9)]:
+    · One may think of the compatibility properties (cQ3), (cQ4) as a sort
+     of arithmetic holomorphicity [relative to the vertical column under
+     consideration] or, alternatively, as a sort of compatibility with the log-
+     Kummer correspondence of this vertical column. This point of view
+     is reminiscent of the use of the descriptive “holomorphic” in the term
+     “holomorphic hull”.
+    · Conversely, one may think of the incompatibility property (iQ5) as corre-
+     sponding to the operation of forgetting this arithmetic holomorphic struc-
+     ture or, alternatively, as a sort of incompatibility with the log-Kummer
+     correspondence of this vertical column.
+From the point of view of the computation of the projection of the Θ-intertwining
+onto the q-intertwining discussed in (viii), this fundamental qualitative diﬀerence
+— i.e., (cQ3), (cQ4) versus (iQ5) — has a very substantive consequence:
+    It is precisely by passing through (sQ3), (sQ4) — i.e., before applying
+    (sQ5)! [cf. also the discussion of (Ob7)] — that the chain of poly-
+    isomorphisms of F [III-GLYPH-04][III-GLYPH-05]×μ -prime-strips [i.e., including the F [III-GLYPH-03]×μ -prime-strip
+    portion of these F [III-GLYPH-04][III-GLYPH-05]×μ -prime-strips!] that
+         · begins with the F [III-GLYPH-04][III-GLYPH-05]×μ -prime-strip arising from the q-pilot
+          object in the codomain of the Θ×μ
+                                          LGP -link,
+
+         · passes through the Θ×μ                              ×μ
+                               LGP -link to the domain of the ΘLGP -link,
+
+         · passes through the various poly-isomorphisms of F [III-GLYPH-04][III-GLYPH-05]×μ -prime-
+          strips [cf. the diagram of Remark 3.10.2 below; the discussion of
+          “IPL” in Remark 3.11.1, (iii), below] induced by (sQ1), (sQ2),
+          and
+         · ﬁnally, passes through (sQ3), (sQ4), which satisfy the compat-
+          ibility property with the log-Kummer correspondence discussed
+          above [i.e., (cQ3), (cQ4)]
+    forms a closed loop, i.e., up to the introduction of the “formal quotient
+    indeterminacies” discussed in (cQ3), (cQ4) [cf. also the discussion of
+    (Ob9-1)].
+In this context, we observe that a non-closed loop would yield a situation from which
+no nontrivial conclusions may be drawn, for essentially the same reason [that no
+nontrivial conclusions may be drawn] as in the case of the “distinct labels approach”
+of Remark 3.11.1, (vii), below [cf. also the discussion of (Ob9-2); Remark 3.12.2,
+(ii), (citw ), (ctoy ), below]. That it to say, it is only by constructing such a closed
+loop that one can complete the computation of the projection [that is to say, as
+discussed in (viii)] of the Θ-intertwining onto the q-intertwining, i.e.,
+
+
+
+[IUTIII PRINTED PAGE 144]
+144                             SHINICHI MOCHIZUKI
+
+      complete the computation of the Θ-intertwining structure, up to suitable
+      indeterminacies, on a F [III-GLYPH-04][III-GLYPH-05]×μ -prime-strip that is constrained to be
+      subject to the q-intertwining.
+Here, we recall from the discussion of (Ob7) [cf. also (x) below for a discussion of
+a related topic] that the construction of this sort of mathematical structure — i.e.,
+
+      a F [III-GLYPH-04][III-GLYPH-05]×μ -prime-strip that is simultaneously equipped with two in-
+      tertwinings, namely, the Θ-intertwining, up to indeterminacies, and the
+      q-intertwining
+— cannot be achieved if one omits various subportions of the F [III-GLYPH-03]×μ -prime-strip por-
+tion of the F [III-GLYPH-04][III-GLYPH-05]×μ -prime-strip. It is this computation/construction that will allow
+us, in Corollary 3.12 below, to conclude nontrivial, albeit essentially tautological,
+consequences from the theory of the present series of papers, such as the inequality
+of Corollary 3.12 [cf. Substeps (xi-d), (xi-e), (xi-f), (xi-g) of the proof of Corollary
+3.12; Fig. 3.8 below]. Put another way, if one attempts to skip either (sQ3) or
+(sQ4) and pass directly from (sQ2) to (sQ4) or (sQ5) [or from (sQ3) to (sQ5)], then
+the resulting chain of poly-isomorphisms of F [III-GLYPH-04][III-GLYPH-05]×μ -prime-strips no longer forms a
+closed loop, and one can no longer conclude any nontrivial consequences from the
+theory of the present series of papers.
+
+    
+SOURCE END 2
+
+SOURCE BEGIN 3: III Corollary3.12(xi-d)-(xii), exact target reminder; pp183-186; sha256=66c5ad84a22963448691bd17f96908281a05645f30b29375cd1e16978793a00f
+(xi-d) The discussion of (xi-c) thus yields the following conclusion:
+
+    The multiradial construction algorithm of Theorem 3.11, followed by for-
+    mation of the holomorphic hull, yields a collection of possibilities of out-
+    put data in 1,◦ U that are linked/related [cf. (IPL)], via isomorphisms
+    of F [III-GLYPH-04][III-GLYPH-05] -prime-strips, to the representation [via the log-Kummer cor-
+    respondence in the 1-column] of the q-pilot object at (1, 0) on 1,◦ U Q ,
+    and, moreover, whose construction may be expressed entirely relative to
+    localizations of arithmetic vector bundles over rings that arise in
+    the arithmetic holomorphic structure in the 1-column [cf. (SHE)].
+Here, we observe that these “localizations of arithmetic vector bundles” are [unlike
+the arithmetic line bundle that gives rise to the q-pilot object] of rank > 1. Moreover,
+the q-pilot object is deﬁned at the level of realiﬁcations of Frobenioids of [global]
+arithmetic line bundles. Thus, it is only by forming [a suitable positive tensor power
+of] the determinant of the localizations of arithmetic vector bundles mentioned in
+the above display [cf. Remark 3.9.5, (vii), (Ob3), (Ob4)] and then applying the
+[suitably normalized, with respect to j ∈ |Fl |] log-volume to various regions —
+i.e., the region 1,◦ U and the region that arises from the representation of the q-pilot
+object at (1, 0) on 1,◦ U Q — in 1,◦ U Q [cf. Remark 3.9.5, (vii), (Ob3), (Ob4), (Ob6),
+(Ob7), (Ob9)], that we are able to obtain completely comparable objects [cf.
+Remarks 3.9.5, (vii), (Ob5), (Ob6), (Ob7), (Ob8), (Ob9); 3.9.5, (viii), (ix)], namely,
+
+                       def
+          R≤−|log(Θ)| = {λ ∈ R | λ ≤ −|log(Θ)|} ⊆ R;          − |log(q)| ∈ R
+
+— where we recall that, by deﬁnition, − |log(Θ)| is the [negative — cf. the discussion
+of “possible images” at the beginning of the present proof] log-volume of 1,◦ U , while
+− |log(q)| is the log-volume of the region that arises from the representation of
+the q-pilot object at (1, 0) on 1,◦ U Q . In this context, it is useful to recall from
+Proposition 3.9, (iii) [cf. also the discussion of Remarks 3.9.2, 3.9.6], that global
+arithmetic degrees of objects of global realiﬁed Frobenioids may be interpreted
+as log-volumes [cf. also the discussion of Remarks 1.5.2, (iii); 3.10.1, (iv), as
+well as of Remark 3.12.2, (v), below]. Finally, in this context, we observe [cf.
+the ﬁrst display of the present (xi-d)] that it is of crucial importance to apply
+the log-Kummer correspondence in the 1-column [cf. the discussion of log-
+Kummer correspondences in Remark 3.9.5, (vii), (Ob7), (Ob8); Remark 3.9.5, (viii),
+(sQ4); Remark 3.9.5, (ix); the ﬁnal portion of Remark 3.9.5, (x); the discussion
+of the ﬁnal portion of Remark 3.12.2, (v), below], in order to rectify the vertical
+shift/mismatch [cf. the discussion of (iii), (iv) in the case of the 0-column] between
+the unit portion of 1,0 F[III-GLYPH-04][III-GLYPH-05]×μ and the log-shells arising from [the image via the
+relevant Kummer isomorphisms of] this unit portion, which give rise to the tensor
+packets of log-shells that constitute 1,◦ U .
+
+     (xi-e) Next, let us recall that the relationship, i.e., that arises by applying the
+log-volume to the pilot-object, between the pilot-object log-volume − |log(q)|
+∈ R and the input data (F [III-GLYPH-04][III-GLYPH-05]×μ -)prime-strip is precisely the relationship pre-
+scribed/imposed by the arithmetic holomorphic structure in the 1-column,
+i.e., via the representation of the input data (F [III-GLYPH-04][III-GLYPH-05]×μ -)prime-strip on 1,◦ U relative
+
+
+
+[IUTIII PRINTED PAGE 184]
+184                              SHINICHI MOCHIZUKI
+
+to this 1-column arithmetic holomorphic structure. That is to say, “expressibil-
+ity relative to the arithmetic holomorphic structure in the 1-column” [cf. (SHE)]
+amounts precisely to
+
+      “expressibility via operations that are valid/executable/well-deﬁned even
+      when subject to the condition that the pilot-object log-volume asso-
+      ciated to the input data (F [III-GLYPH-04][III-GLYPH-05]×μ -)prime-strip [which is, of course, linked/
+      related, via isomorphisms of F [III-GLYPH-04][III-GLYPH-05] -prime-strips, to the possible output data
+      F [III-GLYPH-04][III-GLYPH-05] -prime-strips!] be equal to the ﬁxed value − |log(q)| ∈ R”.
+
+In particular, the discussion of (xi-d) thus yields the following conclusion:
+
+      The multiradial construction algorithm of Theorem 3.11, followed by for-
+      mation of the holomorphic hull and application of the log-volume, yields a
+      collection of possible log-volumes of pilot-object output data
+
+                                   R≤−|log(Θ)| ⊆ R
+
+      that are linked/related [cf. (IPL)], via isomorphisms of F [III-GLYPH-04][III-GLYPH-05] -prime-
+      strips, to the pilot-object log-volume
+
+                                     − |log(q)| ∈ R
+
+      of the input data (F [III-GLYPH-04][III-GLYPH-05]×μ -)prime-strip [cf. (SHE)].
+
+
+      (xi-f) Thus, we conclude from (xi-e) that
+
+      the construction of the subset R≤−|log(Θ)| ⊆ R of possible pilot-object
+      log-volumes of output data is subject to the condition that this con-
+      struction of output data possibilities constitutes, in particular, a construc-
+      tion [perhaps only up to some sort of “approximation”, as a result of vari-
+      ous indeterminacies] of the pilot-object log-volume of the input data
+      (F [III-GLYPH-04][III-GLYPH-05]×μ -)prime-strip, namely, − |log(q)| ∈ R.
+
+The inclusion − |log(q)| ∈ R≤−|log(Θ)| , hence also the inequality
+
+                            − |log(q)| ≤ − |log(Θ)| ∈ R
+
+— i.e., the conclusion that CΘ ≥ −1 for any CΘ ∈ R such that − |log(Θ)| ≤
+CΘ · |log(q)| — in the statement of Corollary 3.12, then follows formally.
+
+      (xi-g) Thus, in summary,
+
+      the multiradial construction algorithm of Theorem 3.11, followed by
+      formation of the holomorphic hull and application of the log-volume,
+      yields two tautologically equivalent ways to compute the log-volume
+      of the q-pilot object at (1, 0) — cf. Fig. 3.8 below.
+
+
+
+[IUTIII PRINTED PAGE 185]
+                   INTER-UNIVERSAL TEICHMÜLLER THEORY III                             185
+
+
+
+           multiradial                  permutation                multiradial
+         representation                 symmetry of              representation
+         at 0-column (0, ◦)                    ≈                 at 1-column (1, ◦)
+                                        étale-picture
+
+    Kummer-               com-
+     detach-              pati-                                com-            hol.
+      ment           ⇑     bly                                 pari-      ⇓    hull,
+        via                with                                 son            log-
+       log-               Θ×μ
+                            LGP -                               via            vol.
+    Kummer                 link
+
+
+         Θ-pilot object in              (−)[III-GLYPH-04][III-GLYPH-05] -portion,          q-pilot object in
+          Θ±ell NF-Hodge                (−)[III-GLYPH-03]×μ -portion           Θ±ell NF-Hodge
+          theater at (0, 0)                   ≈                   theater at (1, 0)
+                                             ×μ
+                                         of ΘLGP -link
+
+
+              Fig. 3.8: Two tautologically equivalent ways to compute
+                    the log-volume of the q-pilot object at (1, 0)
+
+     (xi-h) In this context, it is useful to recall that the above argument depends, in
+an essential way [cf. the discussion of (ii), (vi)], on the theory of [EtTh], which does
+not admit any evident generalization to the case of N -th tensor powers of Θ-pilot
+objects, for N ≥ 2. That is to say, the log-volume of such an N -th tensor power of a
+Θ-pilot object must always be computed as the result of multiplying the log-volume
+of the original Θ-pilot object by N — cf. Remark 2.1.1, (iv); [IUTchII], Remark
+3.6.4, (iii), (iv). In particular, although the analogue of the above argument for such
+an N -th tensor power would lead to sharper inequalities than the inequalities
+obtained here, it is diﬃcult to see how to obtain such sharper inequalities via a
+routine generalization of the above argument. In fact, as we shall see in [IUTchIV],
+these sharper inequalities are known to be false [cf. [IUTchIV], Remark 2.3.2, (ii)].
+
+      (xii) In the context of the argument of (xi), it is useful to observe the important
+role played by the global realiﬁed Frobenioids that appear in the Θ×μ      LGP -link. That
+is to say, since ultimately one is only concerned with the computation of log-volumes,
+it might appear, at ﬁrst glance, that it is possible to dispense with the use of
+such global Frobenioids and instead work only with the various local Frobenioids,
+for v ∈ V, that are directly related to the computation of log-volumes. On the
+other hand, observe that since the isomorphism of [local or global!] Frobenioids
+arising from the Θ×μ  LGP -link only preserves isomorphism classes of objects of
+these Frobenioids [cf. the discussion of Remark 3.6.2, (i)], to work only with local
+Frobenioids means that one must contend with the indeterminacy of not knowing
+whether, for instance, such a local Frobenioid object at some v ∈ Vnon corresponds
+to a given open submodule of the log-shell at v or to, say, the pN      v -multiple of this
+submodule, for N ∈ Z. Put another way, one must contend with the indeterminacy
+                                                                                     [III-GLYPH-03]
+arising from the fact that, unlike the case with the global Frobenioids “FMOD            ”,
+    [III-GLYPH-03]R
+“FMOD ”, objects of the various local Frobenioids that arise admit endomorphisms
+
+
+
+[IUTIII PRINTED PAGE 186]
+186                             SHINICHI MOCHIZUKI
+
+which are not automorphisms. This indeterminacy has the eﬀect of rendering
+meaningless any attempt to perform a precise log-volume computation as in (xi).
+[III-GLYPH-19]
+
+
+SOURCE END 3

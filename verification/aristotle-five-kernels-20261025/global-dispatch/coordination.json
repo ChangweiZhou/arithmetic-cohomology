@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-10-27T18:28:22.995753+00:00",
-  "scope": "Genuine3.11 to3.12 source comparison only",
-  "state": "critical_path_comparison_remote_accepted",
+  "updated_at": "2026-10-27T20:05:31.818443+00:00",
+  "scope": "Determine whether actual q-pilot localizations belong to restricted determinant-of-hull collection, rather than merely ambient local Frobenioids. Exact3.12(xi-f) consumer.",
+  "state": "critical_path_frdii_return_partial_uninstantiated_source_maps",
   "remote_new_tasks_submitted": 4,
   "first_batch": "Five terminal kernels; no re-poll",
   "dispatch_order": [
@@ -22,19 +22,32 @@
   "loopback_monitor_http": 200,
   "active_submission": {
     "state": "accepted",
-    "observed_at": "2026-10-27T18:27:58.507268+00:00",
+    "observed_at": "2026-10-27T20:03:56.323098+00:00",
     "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
-    "previous_task_id": "f03543d0-5712-471c-be70-4aeea8e2af5e",
-    "queue_key": "source-comparison-xi-e-to-f",
-    "receipt_path": "critical-path-311-312-20261027/tasks/source-comparison-xi-e-to-f/submission.json",
-    "payload": "mathematical instructions only",
+    "previous_task_id": "7664c78d-30e3-49de-9607-281cf7ac43dd",
+    "queue_key": "frdii-pilot-class-comparison",
+    "receipt_path": "critical-path-311-312-20261027/tasks/frdii-pilot-class-comparison/submission.json",
+    "payload": "public FrdII mathematical digest, IUTIII comparison context and instructions only; no private code/files",
     "files": [],
-    "prompt_characters": 7057,
-    "prompt_sha256": "6ba7ec8b11ab70f8d79ae52c0a22dc4d226370fec71234fdcbbdaaf2efc04a9b",
+    "prompt_characters": 32068,
+    "prompt_sha256": "4a9428914ec3e81c6bd6756ee3763f4e1ac0d88a6be77e825f76ce64c3f1cd54",
     "requires_local_formalization": true,
-    "task_id": "9e34e515-f799-4d3b-b0c5-510607def4b7",
-    "remote_status": "QUEUED",
-    "accepted_at": "2026-10-27T18:27:59.468543+00:00"
+    "task_id": "966e880c-c806-4052-b4aa-b2e5bcd80d75",
+    "remote_status": "COMPLETE_WITH_ERRORS",
+    "accepted_at": "2026-10-27T19:54:13.870426+00:00",
+    "output_summary": "I could not settle the numerical target \\(-|\\log q| \\le -|\\log\\Theta|\\) from the supplied text. I did get a clear answer about the route you asked me to test: whether or not the q-pilot \"joins\" the restricted collection, that membership never gives a non-circular proof of the inequality. The details are in `FrdIIPilotClassComparison_Report.md`. This round has no Lean file, so no build, hash or `#print axioms` is reported; the environment is Lean 4.28.0 with Mathlib commit `8f9d9cff\u2026`, not your pinned 4.32.\n\n**(i) How the FrdII functors match (lc-gl).**\n- \\(C_g\\) is the global realified Frobenioid of (lc-gl2), and \\(C_v\\) is the original local Frobenioid of (fQ2).\n- \\(L_v\\) is localization at the place of \\(\\mathrm{Prime}(-)\\) corresponding to \\(v\\). Its codomain \\((U_v)^{top}\\) is where the (lc-gl3) comparison takes place. That is an explicit hypothesis of mine; I do not treat \\(^{top}\\) as realification.\n- \\(J_v\\) is how the original local Frobenioid passes into that comparison.\n- Everything the digest says about FrdII applies to all objects alike, and FrdII has no structure arrow to the hull object. So FrdII gives only the ambient category (fQ2). Any restriction to a particular object has to come from (lc1).\n\n**(ii) Localizing the q-pilot and testing the structure morphisms.**\n- I took \\(G=(\\text{q-pilot})^{\\otimes M}\\), kept its pilot rigidification, and formed \\(L_v(G)\\). At bad places it lifts to a local object; elsewhere I had to assume the lift exists.\n- **Lemma 1 (nonarchimedean places).** Corollary 3.12(xii) says a local object and its \\(p_v^N\\)-multiple are isomorphic. So every local object coming from a compact region has a linear morphism to \\(D_v\\), whatever the relative sizes of the regions.\n- Existence of the (lc1) structure morphism therefore carries no numerical content. Any content would sit in the divisor of the chosen morphism. Taking its \\(\\mathrm{Aut}(D_v)\\)-orbit removes only the automorphism ambiguity, not the ambiguity from non-invertible endomorphisms.\n- (lc-gl3) never refers to that morphism. The closed loop before (sQ5) is a chain of isomorphisms: it can carry existing morphisms along but cannot create new ones. I did not extend Lemma 1 to the archimedean places.\n\n**(iii) What membership gives, under three readings.** Each holds under the hypotheses listed in the report.\n- **(A) Taken literally:** the q-pilot can be fitted into the collection at the nonarchimedean places, but this implies no inequality.\n- **(B) Adding a global structure arrow \\(G \\to D^{gl}\\):** membership becomes exactly equivalent to the target, so it cannot serve as an input. Under this reading, domination at each place separately is not needed, which corrects an assumption in last round's report.\n- **(C) Requiring literal rigidified region inclusions:** membership implies the target but is strictly stronger. No supplied clause asserts it, and I did not evaluate the bad-place volumes it would need.\n\n**Status.** The numerical target is **not yet determined**. The remaining step, which I could not derive, is this: the input q-pilot's log-volume \\(-|\\log q|\\) is actually achieved by some member (or formal system of members) of the output family whose hull is \\(\\varphi(P_B)\\). That is the strong form of the (xi-f) clause. It is not the target restated: it says a specific value occurs, not just that a bound holds. This is a limit of my derivation from the supplied text, not a proof that the published argument is insufficient; I built no model that meets all the source properties while the inequality fails.\n\n**(iv) What I read and assumed.** I used only the three supplied IUTIII excerpts and your FrdII digest, not the FrdII paper itself. Cited definitions I did not read this round (FrdI Def. 1.2(i), the realification construction, II Def. 4.9(viii)) are listed in the report's ledger, along with every unverified hypothesis. Earlier files, including the previous Lean kernel, are unchanged.",
+    "retrieval": {
+      "path": "/Users/pencilbard/Documents/ChatGPT/Mochizuki project/verification/aristotle-five-kernels-20261025/global-dispatch/critical-path-311-312-20261027/tasks/frdii-pilot-class-comparison/result.tar.gz",
+      "sha256": "bcc91465217c186967fb775e77ea12f8bc3616f344d5ce0889f048486b78b53e",
+      "review_status": "terminal-scope-reviewed"
+    },
+    "export_allowlist": [
+      "FrdIIPilotClassComparison_Report.md"
+    ],
+    "dispatch_review_complete": true,
+    "dispatch_review_file": "critical-path-311-312-20261027/tasks/frdii-pilot-class-comparison/dispatch-review.json",
+    "review_outcome": "partial/refused",
+    "local_formal_acceptance": false
   },
   "local_compiler": {
     "worker": "gate_a_actions",
@@ -81,24 +94,7 @@
     "evalPolynomialTau2repair",
     "actualtensorIso/coherence/sourcePicmarking"
   ],
-  "remote_active": [
-    {
-      "state": "accepted",
-      "observed_at": "2026-10-27T18:27:58.507268+00:00",
-      "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
-      "previous_task_id": "f03543d0-5712-471c-be70-4aeea8e2af5e",
-      "queue_key": "source-comparison-xi-e-to-f",
-      "receipt_path": "critical-path-311-312-20261027/tasks/source-comparison-xi-e-to-f/submission.json",
-      "payload": "mathematical instructions only",
-      "files": [],
-      "prompt_characters": 7057,
-      "prompt_sha256": "6ba7ec8b11ab70f8d79ae52c0a22dc4d226370fec71234fdcbbdaaf2efc04a9b",
-      "requires_local_formalization": true,
-      "task_id": "9e34e515-f799-4d3b-b0c5-510607def4b7",
-      "remote_status": "QUEUED",
-      "accepted_at": "2026-10-27T18:27:59.468543+00:00"
-    }
-  ],
+  "remote_active": [],
   "ready_new_remote_packets": [],
   "local_interim": "Actual original embedding bounds5 accepted; continuity/point/map/scalar original consumers still checking95581; actual LRS twist descent draft ready for bounded later check",
   "next_packet_review": "Evaluation investigating existing continuity APIs first; no new remote task dispatched",
@@ -656,6 +652,54 @@
       "task_id": "9e34e515-f799-4d3b-b0c5-510607def4b7",
       "remote_status": "QUEUED",
       "accepted_at": "2026-10-27T18:27:59.468543+00:00"
+    },
+    {
+      "state": "accepted",
+      "observed_at": "2026-10-27T19:03:17.729995+00:00",
+      "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
+      "previous_task_id": "9e34e515-f799-4d3b-b0c5-510607def4b7",
+      "queue_key": "source-passages-critical-comparison",
+      "receipt_path": "critical-path-311-312-20261027/tasks/source-passages-critical-comparison/submission.json",
+      "payload": "reviewed public IUTIII source passages and mathematical instructions only; no private code/files",
+      "files": [],
+      "prompt_characters": 175730,
+      "prompt_sha256": "a63a1713234b8b072bfbb83e953d3aaf280d72abc1565849880c4e25f095d8d1",
+      "requires_local_formalization": true,
+      "task_id": "4344cc9b-faa3-4b85-aa9d-3823d4ce4764",
+      "remote_status": "QUEUED",
+      "accepted_at": "2026-10-27T19:03:18.809733+00:00"
+    },
+    {
+      "state": "accepted",
+      "observed_at": "2026-10-27T19:24:02.651392+00:00",
+      "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
+      "previous_task_id": "4344cc9b-faa3-4b85-aa9d-3823d4ce4764",
+      "queue_key": "indeterminacy-quotient-critical-comparison",
+      "receipt_path": "critical-path-311-312-20261027/tasks/indeterminacy-quotient-critical-comparison/submission.json",
+      "payload": "reviewed public IUTII/III definitions and mathematical corrections only; no private code/files",
+      "files": [],
+      "prompt_characters": 127656,
+      "prompt_sha256": "296aaa5541bea7d6cdef028a1a066e6ecd484d599b6e579ebab933fa3203fd13",
+      "requires_local_formalization": true,
+      "task_id": "7664c78d-30e3-49de-9607-281cf7ac43dd",
+      "remote_status": "QUEUED",
+      "accepted_at": "2026-10-27T19:24:03.644000+00:00"
+    },
+    {
+      "state": "accepted",
+      "observed_at": "2026-10-27T19:54:12.534388+00:00",
+      "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
+      "previous_task_id": "7664c78d-30e3-49de-9607-281cf7ac43dd",
+      "queue_key": "frdii-pilot-class-comparison",
+      "receipt_path": "critical-path-311-312-20261027/tasks/frdii-pilot-class-comparison/submission.json",
+      "payload": "public FrdII mathematical digest, IUTIII comparison context and instructions only; no private code/files",
+      "files": [],
+      "prompt_characters": 32068,
+      "prompt_sha256": "4a9428914ec3e81c6bd6756ee3763f4e1ac0d88a6be77e825f76ce64c3f1cd54",
+      "requires_local_formalization": true,
+      "task_id": "966e880c-c806-4052-b4aa-b2e5bcd80d75",
+      "remote_status": "QUEUED",
+      "accepted_at": "2026-10-27T19:54:13.870426+00:00"
     }
   ],
   "awake_assertion": {
@@ -829,8 +873,8 @@
     "verified_global_line_comparison": true
   },
   "latest_runtime_observation": {
-    "observed_at": "2026-10-27T18:28:22.995753+00:00",
-    "root": "Critical-path comparison request accepted remotely; broad local reconstruction remains parked."
+    "observed_at": "2026-10-27T19:54:42.319674+00:00",
+    "root": "FrdII pilot-class request accepted; no local compiler/workers resumed."
   },
   "original_field_application": {
     "at": "2026-10-26T23:44:59.668653+00:00",
@@ -1746,22 +1790,20 @@
     "proof_complete": false
   },
   "critical_path_remote_dispatch": {
-    "observed_at": "2026-10-27T18:27:59.468543+00:00",
+    "observed_at": "2026-10-27T19:54:13.870426+00:00",
+    "task_id": "966e880c-c806-4052-b4aa-b2e5bcd80d75",
     "state": "accepted",
     "remote_status": "QUEUED",
-    "task_id": "9e34e515-f799-4d3b-b0c5-510607def4b7",
     "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
-    "prompt_sha256": "6ba7ec8b11ab70f8d79ae52c0a22dc4d226370fec71234fdcbbdaaf2efc04a9b",
-    "submission_jobs": 1,
-    "deliverables": [
-      "A: exact public-source inference and minimal dependencies",
-      "B: comparison proof or precisely delimited obstruction",
-      "C: small formal kernel only if A/B justify it"
-    ],
+    "receipt": "verification/aristotle-five-kernels-20261025/global-dispatch/critical-path-311-312-20261027/tasks/frdii-pilot-class-comparison/submission.json",
+    "prompt_sha256": "4a9428914ec3e81c6bd6756ee3763f4e1ac0d88a6be77e825f76ce64c3f1cd54",
+    "prompt_characters": 32068,
+    "source_provenance": "verification/aristotle-five-kernels-20261025/global-dispatch/critical-path-311-312-20261027/frdii-source-provenance.json",
+    "source_payload": "FrdII5.6(iii)-(iv) mathematical digest with exact displayed functors; prose paraphrased; direct IUTIII Ob5-Ob6/lc-gl/closed-loop/target context. Not a full verbatim FrdII excerpt.",
+    "scope": "Determine whether actual q-pilot localizations belong to restricted determinant-of-hull collection, rather than merely ambient local Frobenioids. Exact3.12(xi-f) consumer.",
     "files_attached": false,
-    "scope": "3.11 to 3.12, Step(xi-e) to(xi-f); no foundation reconstruction",
-    "receipt": "verification/aristotle-five-kernels-20261025/global-dispatch/critical-path-311-312-20261027/tasks/source-comparison-xi-e-to-f/submission.json",
-    "local_compiler_started": false
+    "local_compiler_started": false,
+    "proof_complete": false
   },
   "theorem311_scope_audit": {
     "observed_at": "2026-10-27T18:35:40.017020+00:00",
@@ -1770,5 +1812,51 @@
     "recent_verified_declaration_audits": 333,
     "source_assembly": "R_LGP output, same-source vertical logKummer and horizontal projective evaluation compatibilities remain unassembled",
     "policy": "Audit only; no broad reconstruction resumed. Use explicitly cited earlier results as inputs."
+  },
+  "critical_path_result_review": {
+    "reviewed_at": "2026-10-27T20:05:31.818443+00:00",
+    "task_id": "966e880c-c806-4052-b4aa-b2e5bcd80d75",
+    "state": "terminal-reviewed",
+    "review_outcome": "partial/refused",
+    "archive_sha256": "bcc91465217c186967fb775e77ea12f8bc3616f344d5ce0889f048486b78b53e",
+    "report_sha256": "572427ed8483af34432a56f48ee9120a436879c0a2d6197bce8194a858cef9dc",
+    "scope": "Report-only ambient/restricted localization analysis; no new Lean source, build or q-pilot class construction.",
+    "comparison_proved": false,
+    "source_insufficiency_proved": false,
+    "component_reviews": {
+      "frdii-to-local-global-correspondence": {
+        "state": "terminal-reviewed",
+        "review_outcome": "partial/refused",
+        "reason": "Dictionary retains uninstantiated H-corr comparison-category assumptions, including role of top and canonical comparison functor. No actual source correspondence constructed."
+      },
+      "actual-pilot-localization-structure-morphisms": {
+        "state": "terminal-reviewed",
+        "review_outcome": "partial/refused",
+        "reason": "Essential-image lifts away from bad places and arch analogue assumed; local automatic-morphism lemma uses unverified fixed-category isomorphism and region-to-Frobenioid dictionary."
+      },
+      "source-class-membership-resolution": {
+        "state": "terminal-reviewed",
+        "review_outcome": "partial/refused",
+        "reason": "Numerical target and genuine class membership remain undetermined. Claim that all membership routes are non-informative/circular is not established by the conditional case analysis."
+      }
+    },
+    "root_corrections": [
+      "Reject the blanket statement that membership never gives a non-circular proof. An intermediate property equivalent to the target can be independently DERIVED from source hypotheses; equivalence does not make that derivation circular. Only ASSUMING it without justification would be circular.",
+      "Do not infer that region objects for U and p_v^N U are isomorphic in the same fixed/rigidified local Frobenioid merely from source(xii) saying abstract local identifications allow a scaling ambiguity and there are noninvertible endomorphisms. Lemma1 needs an actual model/mark-preserving isomorphism and its effect on divisor/structure morphism data.",
+      "The local embedding J_v and its LC-unit-admissibility do not by themselves prove the particular pilot localization lies in its essential image. Actual object/divisor/monoid-type calculation remains missing even at the claimed bad-place instantiation.",
+      "Role of(U_v)^top in the comparison is explicitly H-corr, not derived realification data. Treat correspondence and localization-isomorphism claims as conditional until proper source functors are identified.",
+      "Claimed global-arrow existence iff degree inequality uses a strong unverified hypothesis about arbitrary effective divisor distributions and morphisms. It cannot justify conclusions about the genuine source category without its proof/binding.",
+      "Comparing hypothetical readings(A)-(C) does not prove the published construction has no other route or cannot supply the structural maps. Exact class membership and marked morphism compatibility remain the actual unresolved consumer.",
+      "The asserted RI realizing a specific input value needs exact source interpretation. Do not promote it to established independent progress; under output-family filling hypotheses analogous realization conditions can again be target-equivalent."
+    ],
+    "next_critical_question": "Identify actual local/global comparison and the marked q-pilot structure morphisms without assuming essential-image, scaling isomorphism or degree-classification hypotheses. A positive derivation or genuine obstruction must retain original source marking/divisor data. No new generic kernels or broad reconstruction justified by this report.",
+    "local_verification": "None this round; no new code or machine-checked declarations; pinned4.32 unchanged.",
+    "closure": {
+      "genuine_qpilot_class": false,
+      "source_comparison": false,
+      "corollary312": false,
+      "E": false,
+      "hJoint": false
+    }
   }
 }

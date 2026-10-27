@@ -2,13 +2,13 @@
   "created_at": "2026-10-27T18:27:50.687533+00:00",
   "authorization": "User: Send the work assignments to Aristotle. Critical-path-only scope retained.",
   "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
-  "state": "accepted",
+  "state": "frdii-followup-terminal-reviewed-comparison-open",
   "execution": "One focused instruction-only job, three sequential deliverables; no concurrent redirects",
   "tasks": [
     {
       "id": "source-comparison-xi-e-to-f",
       "title": "Exact 3.11 to 3.12 comparison: source trace, proof or obstruction, minimal justified kernel",
-      "state": "accepted",
+      "state": "terminal-reviewed",
       "prompt": "prompts/step-xi-comparison.txt",
       "prompt_sha256": "6ba7ec8b11ab70f8d79ae52c0a22dc4d226370fec71234fdcbbdaaf2efc04a9b",
       "prompt_characters": 7057,
@@ -21,10 +21,145 @@
       "critical_path_consumer": "Corollary3.12 Step(xi-f) input-volume membership/bound following Step(xi-e)",
       "missing_premise": "Precise value-preserving realization or closure/approximation principle justified from genuine3.11 and cited IPL/SHE/APT",
       "why_not_existing_inputs": "Current formal endpoint leaves the comparison as explicit Xi/Wall premise and has no proved identification with the published source; avoid assuming that premise.",
-      "task_id": "9e34e515-f799-4d3b-b0c5-510607def4b7"
+      "task_id": "9e34e515-f799-4d3b-b0c5-510607def4b7",
+      "remote_status": "COMPLETE_WITH_ERRORS",
+      "review_outcome": "partial/refused",
+      "review_file": "tasks/source-comparison-xi-e-to-f/dispatch-review.json"
+    },
+    {
+      "id": "source-passages-critical-comparison",
+      "title": "Finish source-based comparison with actual public excerpts supplied directly",
+      "state": "terminal-reviewed",
+      "prompt": "prompts/source-passages-critical-comparison.txt",
+      "prompt_sha256": "a63a1713234b8b072bfbb83e953d3aaf280d72abc1565849880c4e25f095d8d1",
+      "prompt_characters": 175730,
+      "depends_on": [],
+      "components": [
+        "actual-source-inference-trace",
+        "source-comparison-proof-or-exact-obstruction",
+        "indispensable-formal-kernel-if-justified"
+      ],
+      "source_provenance": "source-passages-provenance.json",
+      "prior_result_corrections": "Prior approximation equivalent to target; universal equivalence-relation monotonicity implies invariance; determinant normalization unverified; toy package omits actual source loop/rigidification.",
+      "authorization": "User: Send Aristotle the actual source passages directly and have it finish the critical comparison. Stay on the critical path.",
+      "task_id": "4344cc9b-faa3-4b85-aa9d-3823d4ce4764",
+      "remote_status": "COMPLETE_WITH_ERRORS",
+      "review_outcome": "partial/refused",
+      "review_file": "tasks/source-passages-critical-comparison/dispatch-review.json"
+    },
+    {
+      "id": "indeterminacy-quotient-critical-comparison",
+      "title": "Continue global comparison with actual Ism/Ind3/hull quotient definitions and root corrections",
+      "state": "terminal-reviewed",
+      "prompt": "prompts/indeterminacy-quotient-critical-comparison.txt",
+      "prompt_sha256": "296aaa5541bea7d6cdef028a1a066e6ecd484d599b6e579ebab933fa3203fd13",
+      "prompt_characters": 127656,
+      "depends_on": [],
+      "source_provenance": "indeterminacy-source-provenance.json",
+      "components": [
+        "faithful-indeterminacy-quotient-ledger",
+        "global-pilot-quotient-to-bound-inference",
+        "completed-comparison-or-exact-residual"
+      ],
+      "prior_result": "Task4344cc9b-faa3-4b85-aa9d-3823d4ce4764 terminal-reviewed partial; report gives no source comparison proof.",
+      "admission": "Exact consumer: III3.12(xi-f); inspect source quotient-to-bound effect before(sQ5), without target-equivalent assumptions or unjustified localization.",
+      "task_id": "7664c78d-30e3-49de-9607-281cf7ac43dd",
+      "remote_status": "COMPLETE_WITH_ERRORS",
+      "review_outcome": "partial/refused",
+      "review_file": "tasks/indeterminacy-quotient-critical-comparison/dispatch-review.json"
+    },
+    {
+      "id": "frdii-pilot-class-comparison",
+      "title": "Resolve genuine q-pilot restricted-class membership using FrdII5.6(iii)-(iv)",
+      "state": "terminal-reviewed",
+      "prompt": "prompts/frdii-pilot-class-comparison.txt",
+      "prompt_sha256": "4a9428914ec3e81c6bd6756ee3763f4e1ac0d88a6be77e825f76ce64c3f1cd54",
+      "prompt_characters": 32068,
+      "depends_on": [],
+      "source_provenance": "frdii-source-provenance.json",
+      "components": [
+        "frdii-to-local-global-correspondence",
+        "actual-pilot-localization-structure-morphisms",
+        "source-class-membership-resolution"
+      ],
+      "admission": "Exact III3.12(xi-f) source comparison consumer; test ambient localization versus restricted hull-class membership before(sQ5).",
+      "previous_terminal_review": "Tasks7664c78d-30e3-49de-9607-281cf7ac43dd reviewed partial; no local4.32 acceptance.",
+      "task_id": "966e880c-c806-4052-b4aa-b2e5bcd80d75",
+      "remote_status": "COMPLETE_WITH_ERRORS",
+      "review_outcome": "partial/refused",
+      "review_file": "tasks/frdii-pilot-class-comparison/dispatch-review.json"
     }
   ],
-  "component_reviews": {},
+  "component_reviews": {
+    "source-inference-dependency": {
+      "state": "terminal-reviewed",
+      "review_outcome": "partial/refused",
+      "scope": "Paraphrase-based R1 relation/R2 vertical volume/R3 pilot-realization distinction and tentative dependency table.",
+      "reason": "No source text read; normalization and cited theorem content not verified."
+    },
+    "minimal-comparison-proof-or-obstruction": {
+      "state": "terminal-reviewed",
+      "review_outcome": "partial/refused",
+      "scope": "Toy universal-relation package with a=1,B=0 gives counterexample; sufficient approximation condition isolated.",
+      "reason": "No faithful-source interpretation or proof of required value-realization. Counterexample concerns only explicit weakened abstract package."
+    },
+    "minimal-justified-formal-kernel": {
+      "state": "terminal-reviewed",
+      "review_outcome": "usable",
+      "scope": "Remote4.28-reported abstract order implications and toy counterexample only.",
+      "reason": "Not a solution of central comparison; no local4.32 port justified now. Approximation condition is equivalent to target in this output-fill package."
+    },
+    "actual-source-inference-trace": {
+      "state": "terminal-reviewed",
+      "review_outcome": "usable",
+      "scope": "Source-based reading ledger and ordering of source quotients, Kummer/evaluation links and hull/determinant comparison.",
+      "limitations": "Use with root corrections below; not proof that genuine source hypotheses are insufficient."
+    },
+    "source-comparison-proof-or-exact-obstruction": {
+      "state": "terminal-reviewed",
+      "review_outcome": "partial/refused",
+      "scope": "Proposes DOM: q-pilot region/object is contained in or volume-dominated by output hull; no independent derivation from genuine cited source.",
+      "reason": "B-t>=a-t is only rewriting a<=B. Toy model explicitly omits concrete indeterminacies/theta inputs. Some strengthened conclusions and local-reduction claims invalid or unjustified."
+    },
+    "indispensable-formal-kernel-if-justified": {
+      "state": "terminal-reviewed",
+      "review_outcome": "usable",
+      "scope": "Correctly omitted optional kernel: no nontrivial independently justified comparison lemma found. No new machine-checked result."
+    },
+    "faithful-indeterminacy-quotient-ledger": {
+      "state": "terminal-reviewed",
+      "review_outcome": "usable",
+      "scope": "Actual Ism lattice condition, specific Ind3 and Phi/Xi nonemptiness distinctions; prior six corrections acknowledged.",
+      "limitations": "Ism Haar application requires locally compact invariant-space and compact-open lattice bindings; full original tensor/normalized volume identification not constructed."
+    },
+    "global-pilot-quotient-to-bound-inference": {
+      "state": "terminal-reviewed",
+      "review_outcome": "partial/refused",
+      "scope": "Literal collapse-image singleton iff nonempty containment; monotonicity and generic family infimum bound.",
+      "reason": "No source proof that genuine q-pilot or its tensor-power local-global collection has that quotient-image singleton. Generic measure code does not construct Frobenioid morphisms or source normalized log-volume binding."
+    },
+    "completed-comparison-or-exact-residual": {
+      "state": "terminal-reviewed",
+      "review_outcome": "partial/refused",
+      "scope": "Residual sufficient UI: actual q-pilot tensor power underlies required local-global collection over determinant of output hull.",
+      "reason": "R1 versus R2 source-loop interpretation left unresolved; no proof of actual comparison or source insufficiency."
+    },
+    "frdii-to-local-global-correspondence": {
+      "state": "terminal-reviewed",
+      "review_outcome": "partial/refused",
+      "reason": "Dictionary retains uninstantiated H-corr comparison-category assumptions, including role of top and canonical comparison functor. No actual source correspondence constructed."
+    },
+    "actual-pilot-localization-structure-morphisms": {
+      "state": "terminal-reviewed",
+      "review_outcome": "partial/refused",
+      "reason": "Essential-image lifts away from bad places and arch analogue assumed; local automatic-morphism lemma uses unverified fixed-category isomorphism and region-to-Frobenioid dictionary."
+    },
+    "source-class-membership-resolution": {
+      "state": "terminal-reviewed",
+      "review_outcome": "partial/refused",
+      "reason": "Numerical target and genuine class membership remain undetermined. Claim that all membership routes are non-informative/circular is not established by the conditional case analysis."
+    }
+  },
   "prohibitions": [
     "No private code, paths, files or attachments",
     "No new project; same project only",
@@ -32,26 +167,24 @@
     "Intent before ask; no blind retry after unknown outcome",
     "No claim remote4.28 is local4.32 verification"
   ],
-  "updated_at": "2026-10-27T18:28:22.995753+00:00",
-  "current_remote_task": "9e34e515-f799-4d3b-b0c5-510607def4b7",
-  "active_submission_jobs": 1,
+  "updated_at": "2026-10-27T20:05:31.818443+00:00",
+  "current_remote_task": "966e880c-c806-4052-b4aa-b2e5bcd80d75",
+  "active_submission_jobs": 0,
   "remaining_submission_jobs": 0,
   "last_remote_observation": {
-    "observed_at": "2026-10-27T18:27:59.468543+00:00",
+    "observed_at": "2026-10-27T19:54:13.870426+00:00",
+    "task_id": "966e880c-c806-4052-b4aa-b2e5bcd80d75",
     "state": "accepted",
     "remote_status": "QUEUED",
-    "task_id": "9e34e515-f799-4d3b-b0c5-510607def4b7",
     "project_id": "02e4eeaa-7000-4399-912b-0d060214d4b2",
-    "prompt_sha256": "6ba7ec8b11ab70f8d79ae52c0a22dc4d226370fec71234fdcbbdaaf2efc04a9b",
-    "submission_jobs": 1,
-    "deliverables": [
-      "A: exact public-source inference and minimal dependencies",
-      "B: comparison proof or precisely delimited obstruction",
-      "C: small formal kernel only if A/B justify it"
-    ],
+    "receipt": "verification/aristotle-five-kernels-20261025/global-dispatch/critical-path-311-312-20261027/tasks/frdii-pilot-class-comparison/submission.json",
+    "prompt_sha256": "4a9428914ec3e81c6bd6756ee3763f4e1ac0d88a6be77e825f76ce64c3f1cd54",
+    "prompt_characters": 32068,
+    "source_provenance": "verification/aristotle-five-kernels-20261025/global-dispatch/critical-path-311-312-20261027/frdii-source-provenance.json",
+    "source_payload": "FrdII5.6(iii)-(iv) mathematical digest with exact displayed functors; prose paraphrased; direct IUTIII Ob5-Ob6/lc-gl/closed-loop/target context. Not a full verbatim FrdII excerpt.",
+    "scope": "Determine whether actual q-pilot localizations belong to restricted determinant-of-hull collection, rather than merely ambient local Frobenioids. Exact3.12(xi-f) consumer.",
     "files_attached": false,
-    "scope": "3.11 to 3.12, Step(xi-e) to(xi-f); no foundation reconstruction",
-    "receipt": "verification/aristotle-five-kernels-20261025/global-dispatch/critical-path-311-312-20261027/tasks/source-comparison-xi-e-to-f/submission.json",
-    "local_compiler_started": false
+    "local_compiler_started": false,
+    "proof_complete": false
   }
 }

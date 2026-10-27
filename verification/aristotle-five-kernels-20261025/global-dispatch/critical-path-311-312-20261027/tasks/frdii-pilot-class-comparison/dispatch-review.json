@@ -1,0 +1,46 @@
+{
+  "reviewed_at": "2026-10-27T20:05:31.818443+00:00",
+  "task_id": "966e880c-c806-4052-b4aa-b2e5bcd80d75",
+  "state": "terminal-reviewed",
+  "review_outcome": "partial/refused",
+  "archive_sha256": "bcc91465217c186967fb775e77ea12f8bc3616f344d5ce0889f048486b78b53e",
+  "report_sha256": "572427ed8483af34432a56f48ee9120a436879c0a2d6197bce8194a858cef9dc",
+  "scope": "Report-only ambient/restricted localization analysis; no new Lean source, build or q-pilot class construction.",
+  "comparison_proved": false,
+  "source_insufficiency_proved": false,
+  "component_reviews": {
+    "frdii-to-local-global-correspondence": {
+      "state": "terminal-reviewed",
+      "review_outcome": "partial/refused",
+      "reason": "Dictionary retains uninstantiated H-corr comparison-category assumptions, including role of top and canonical comparison functor. No actual source correspondence constructed."
+    },
+    "actual-pilot-localization-structure-morphisms": {
+      "state": "terminal-reviewed",
+      "review_outcome": "partial/refused",
+      "reason": "Essential-image lifts away from bad places and arch analogue assumed; local automatic-morphism lemma uses unverified fixed-category isomorphism and region-to-Frobenioid dictionary."
+    },
+    "source-class-membership-resolution": {
+      "state": "terminal-reviewed",
+      "review_outcome": "partial/refused",
+      "reason": "Numerical target and genuine class membership remain undetermined. Claim that all membership routes are non-informative/circular is not established by the conditional case analysis."
+    }
+  },
+  "root_corrections": [
+    "Reject the blanket statement that membership never gives a non-circular proof. An intermediate property equivalent to the target can be independently DERIVED from source hypotheses; equivalence does not make that derivation circular. Only ASSUMING it without justification would be circular.",
+    "Do not infer that region objects for U and p_v^N U are isomorphic in the same fixed/rigidified local Frobenioid merely from source(xii) saying abstract local identifications allow a scaling ambiguity and there are noninvertible endomorphisms. Lemma1 needs an actual model/mark-preserving isomorphism and its effect on divisor/structure morphism data.",
+    "The local embedding J_v and its LC-unit-admissibility do not by themselves prove the particular pilot localization lies in its essential image. Actual object/divisor/monoid-type calculation remains missing even at the claimed bad-place instantiation.",
+    "Role of(U_v)^top in the comparison is explicitly H-corr, not derived realification data. Treat correspondence and localization-isomorphism claims as conditional until proper source functors are identified.",
+    "Claimed global-arrow existence iff degree inequality uses a strong unverified hypothesis about arbitrary effective divisor distributions and morphisms. It cannot justify conclusions about the genuine source category without its proof/binding.",
+    "Comparing hypothetical readings(A)-(C) does not prove the published construction has no other route or cannot supply the structural maps. Exact class membership and marked morphism compatibility remain the actual unresolved consumer.",
+    "The asserted RI realizing a specific input value needs exact source interpretation. Do not promote it to established independent progress; under output-family filling hypotheses analogous realization conditions can again be target-equivalent."
+  ],
+  "next_critical_question": "Identify actual local/global comparison and the marked q-pilot structure morphisms without assuming essential-image, scaling isomorphism or degree-classification hypotheses. A positive derivation or genuine obstruction must retain original source marking/divisor data. No new generic kernels or broad reconstruction justified by this report.",
+  "local_verification": "None this round; no new code or machine-checked declarations; pinned4.32 unchanged.",
+  "closure": {
+    "genuine_qpilot_class": false,
+    "source_comparison": false,
+    "corollary312": false,
+    "E": false,
+    "hJoint": false
+  }
+}
