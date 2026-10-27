@@ -120,11 +120,10 @@ variable (P : ComplexFibreFiniteFramePartition C σ hSmooth
   (hWU : W ≤ U)
 local notation "ψU" => complexFibrePrincipalChart C σ hSmooth p U iU aU hU rU
 local notation "ψW" => complexFibrePrincipalChart C σ hSmooth p W iW aW hW rW
-variable (hzeroU : (0 : ℂ) ∈ (ψU).target) (hzeroW : (0 : ℂ) ∈ (ψW).target)
-local instance : Algebra ℂ (ComplexFibreOpenSectionRing C σ U) :=
-  affineSectionAlgebra (complexFibreMap C σ) U
-local instance : Algebra ℂ (ComplexFibreOpenSectionRing C σ W) :=
-  affineSectionAlgebra (complexFibreMap C σ) W
+variable
+  (hzeroU : (0 : ℂ) ∈ (complexFibrePrincipalChart C σ hSmooth p U iU aU hU rU).target)
+  (hzeroW : (0 : ℂ) ∈ (complexFibrePrincipalChart C σ hSmooth p W iW aW hW rW).target)
+attribute [local instance] ArithCoh.Archimedean.principalKaehlerSectionAlgebra
 include hzeroU hzeroW
 
 /-- Both principal inverses include into the SAME original Green-chart
@@ -134,8 +133,10 @@ theorem actualRRGreenEquation_restriction_eventuallyEq
     (fun z => complexFibrePrincipalChartEvaluationAlgHom C σ hSmooth p W iW aW hW rW z
       ((complexFibre C σ).presheaf.map (homOfLE hWU).op s)) =ᶠ[𝓝 (0 : ℂ)]
     (fun z => complexFibrePrincipalChartEvaluationAlgHom C σ hSmooth p U iU aU hU rU z s) := by
-  filter_upwards [(ψU).open_target.mem_nhds hzeroU,
-    (ψW).open_target.mem_nhds hzeroW] with z hzU hzW
+  refine Filter.eventually_of_mem (Filter.inter_mem ((ψU).open_target.mem_nhds hzeroU)
+    ((ψW).open_target.mem_nhds hzeroW)) ?_
+  rintro z ⟨hzU, hzW⟩
+  beta_reduce
   have hpoint : AffineSchemePoint.mapOfLE (complexFibreMap C σ) hWU ((ψW).symm z) =
       (ψU).symm z := by
     apply ComplexFibreAffinePoint.toComplexRationalPoint_injective C σ U
