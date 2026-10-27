@@ -31,6 +31,7 @@ variable {V0 V1 D0 D1 : Type*}
   (dH0 : Basis (Fin q) ℂ (H0 dD)) (dH1 : Basis (Fin p) ℂ (H1 dD))
   (dA0 : Basis (Fin r) ℂ (A dD)) (dB : Basis (Fin r) ℂ (B dD))
 
+include h0 h1 hadj pA pB dA0 dB in
 /-- Reversal-dual plus the two EXISTING full-cohomology contractions.
 The original negative transpose makes the image determinants cancel. -/
 theorem originalSerreDual_cohomology_coefficient_norm :
@@ -50,10 +51,18 @@ theorem originalSerreDual_cohomology_coefficient_norm :
     pH0 pH1 pA pB dH0 dH1 dA0 dB
   have hP : differentialDeterminant pA pB (dA dP) =
       (LinearMap.toMatrix pA pB (dA dP).toLinearMap).det := by
-    simp only [differentialDeterminant, Basis.det_apply, LinearMap.toMatrix]
+    rw [differentialDeterminant, Basis.det_apply]
+    congr 1
+    ext i j
+    rw [Basis.toMatrix_apply, LinearMap.toMatrix_apply]
+    rfl
   have hD : differentialDeterminant dA0 dB (dA dD) =
       (LinearMap.toMatrix dA0 dB (dA dD).toLinearMap).det := by
-    simp only [differentialDeterminant, Basis.det_apply, LinearMap.toMatrix]
+    rw [differentialDeterminant, Basis.det_apply]
+    congr 1
+    ext i j
+    rw [Basis.toMatrix_apply, LinearMap.toMatrix_apply]
+    rfl
   rw [hP, hD]
   convert hcancel using 1 <;> ring
 
