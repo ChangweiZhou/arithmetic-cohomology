@@ -57,6 +57,7 @@ Uncompiled Lean proof source candidates only.
 @[expose] public noncomputable section
 
 open Set MeasureTheory
+open scoped ENNReal
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
@@ -69,12 +70,22 @@ local instance originalHalfAreaCoverBorel
     BorelSpace (OriginalSpinPhysicalCover c a b hb) := ⟨rfl⟩
 
 local instance originalHalfAreaBaseMeasurable
-    (a b : ℝ) (hb : 0 < b) :
-    MeasurableSpace (OriginalSpinGeometricBase a b hb) := borel _
+    (a b : ℝ) (hb : b ≠ 0) :
+    MeasurableSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) := borel _
 
 local instance originalHalfAreaBaseBorel
-    (a b : ℝ) (hb : 0 < b) :
-    BorelSpace (OriginalSpinGeometricBase a b hb) := ⟨rfl⟩
+    (a b : ℝ) (hb : b ≠ 0) :
+    BorelSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) := ⟨rfl⟩
+
+local instance originalHalfAreaCoverSecondCountable
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+    SecondCountableTopology (OriginalSpinPhysicalCover c a b hb) :=
+  (originalCoverPhysicalQuotientHomeomorph c a b hb).isEmbedding.secondCountableTopology
+
+local instance originalHalfAreaCoverT2
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+    T2Space (OriginalSpinPhysicalCover c a b hb) :=
+  (originalCoverPhysicalQuotientHomeomorph c a b hb).symm.t2Space
 
 /-- The REAL BOREL fundamental sheet chosen by the explicit
 measurable x/y/diagonal covering right inverse. -/
@@ -106,7 +117,7 @@ theorem originalSpinPhysicalDeckHomeomorph_eq_add
         OriginalSpinPhysicalCover c a b hb) =
       QuotientAddGroup.mk z +
         QuotientAddGroup.mk (originalCoverPhysicalDeckDisplacement c a b)
-  exact QuotientAddGroup.mk_add _ _
+  rfl
 
 /-- The actual original physical deck translation is
 AREA PRESERVING for the independently constructed normalized
@@ -153,7 +164,10 @@ theorem originalSpinBorelFirstSheet_deck_compl
             (x+originalCoverPhysicalDeckPoint c a b hb)) at h
       rw [hbase] at h
       rw [← heq] at h
-      exact originalSpinPhysicalSheet_deck_ne c a b hb x h
+      have hd : originalCoverPhysicalDeckPoint c a b hb = 0 := by
+        apply add_left_cancel (a := x)
+        simpa only [add_zero] using h
+      exact originalCoverPhysicalDeckPoint_ne_zero c a b hb hd
     exact iff_of_false hne (by simpa using hx)
   · have hother : x =
         originalSpinBorelPhysicalLift c a b hb
@@ -172,7 +186,9 @@ theorem originalSpinBorelFirstSheet_deck_compl
         originalSpinBorelPhysicalLift c a b hb
           (originalCoverPhysicalToBaseHom c a b hb
             (x+originalCoverPhysicalDeckPoint c a b hb))
-      rw [hbase,hother,add_assoc,← two_nsmul,
+      rw [hbase]
+      nth_rw 1 [hother]
+      rw [add_assoc,← two_nsmul,
         originalCoverPhysicalDeckPoint_two_nsmul,add_zero]
     exact iff_of_true hmem hx
 
@@ -258,15 +274,18 @@ theorem originalSpinBorelFirstSheet_twice_area
   let S := originalSpinBorelFirstSheet c a b hb
   let P := originalCoverPhysicalToBaseHom c a b hb
   have hsplit :=
-    measure_inter_add_sdiff
+    measure_inter_add_diff
       (μ := μ) (P ⁻¹' A)
       (originalSpinBorelFirstSheet_measurable c a b hb)
   have hsame :=
     originalSpinBorelFirstSecond_measure_eq c a b hb A hA
-  have hsdiff : (P ⁻¹' A) \ S = Sᶜ ∩ P ⁻¹' A := by
+  have hsdiff : (originalCoverPhysicalToBaseHom c a b hb ⁻¹' A) \
+      originalSpinBorelFirstSheet c a b hb =
+      (originalSpinBorelFirstSheet c a b hb)ᶜ ∩
+        originalCoverPhysicalToBaseHom c a b hb ⁻¹' A := by
     ext x
-    simp [Set.mem_sdiff, and_comm]
-  rw [inter_comm,S,hsdiff,← hsame] at hsplit
+    simp [Set.mem_diff, and_comm]
+  rw [inter_comm,hsdiff,← hsame] at hsplit
   have hPush : μ (P ⁻¹' A) = ν A := by
     rw [← Measure.map_apply
       (originalCoverPhysicalToBase_measurePreserving c a b hb).measurable hA,
@@ -308,7 +327,10 @@ theorem originalSpinBorelFirstSheet_selector_preimage
   · rintro ⟨hS,hA⟩
     change x = originalSpinBorelPhysicalLift c a b hb
       (originalCoverPhysicalToBaseHom c a b hb x) at hS
-    exact ⟨hS,hS.symm ▸ hA⟩
+    refine ⟨hS, ?_⟩
+    show originalSpinBorelPhysicalLift c a b hb
+      (originalCoverPhysicalToBaseHom c a b hb x) ∈ A
+    rw [← hS]; exact hA
 
 /-- STRONG original measurable-gauge measure identity:
 the pushforward of ORIGINAL BASE normalized area under

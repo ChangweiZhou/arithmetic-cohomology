@@ -79,7 +79,9 @@ theorem actualPlumbingTheta_first_correction
   have hlog := log_schurOffset_factor k₀ T hT hκ
   have hmetric' : |A + Real.log (1 + u) / 2| ≤ err := by
     rw [hlog] at hmetric
-    simpa only [A, u, κ, err, actualPlumbingThetaSquaredNorm] using hmetric
+    convert hmetric using 2
+    simp only [A, u, κ, actualPlumbingThetaSquaredNorm]
+    ring
   have hquad := log_one_add_quadratic_bound u (by simpa only [u] using hu)
   have hhalf : |(u - Real.log (1 + u)) / 2| ≤ u ^ 2 := by
     have hn : 0 ≤ (u - Real.log (1 + u)) / 2 :=
