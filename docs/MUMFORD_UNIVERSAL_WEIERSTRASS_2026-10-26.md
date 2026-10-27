@@ -970,3 +970,24 @@ of `ω`, `ωωAgree l : ⟨𝒪(div l), ω⟩ ≃ ωωLine`, the `η`-based `⟨
 
 **Limits.** These are the limits of §24 and the coverage above. No moving lemma is proved, and
 first-slot divisors through `O` other than `n·O` are not treated.
+
+## 27. (S1) `H⁰`, `H¹` and `λ` of `𝒪(−m·O)`, `m ≥ 1` (2026-10-27)
+
+**Status: checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_S1_lambdaNeg.txt`
+(8 reports, standard). File: `LambdaNeg.lean`.
+
+**The model.** On `D₊Z` the bundle is `O`. On `D₊Y` it is `I_O^m`:
+- `mem_negY_iff`: `h ∈ Fil(−m) ⟺ h = resY g` for some `g ∈ I_O^m`. This rests on `mem_IO_pow_iff`.
+- The Čech differential is `dNeg W m : O(D₊Z) × I_O^m → O(D₊Y ∩ D₊Z)`, `(f, h) ↦ f| − h`.
+
+**Results.**
+- `H0Neg_trivial`: `H⁰ = 0`.
+- `h1NegEquiv : H¹ ≃ k^m`, with coordinates the coefficients of the monomials of weight
+  `1, −1, …, −(m−1)`. These are the monomials with negative `y`-exponent and weight `> −m`, which
+  neither chart reaches (`ker_h1Coord`, `h1Coord_surjective`).
+- `finrank_H1Neg`, `finrank_H0Neg`: `χ = −m = deg`.
+- `lamNeg W m = det H⁰ ⊗ (det H¹)^∨` (cohomological indexing), free of rank one on `lamNegGen`
+  (`lamNegBasis`).
+
+**Not included.** The restriction sequences for negative degrees, and the VAR2 / DRR
+isomorphisms for `n < 0`. See §31 for what is assembled.

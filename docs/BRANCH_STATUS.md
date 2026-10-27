@@ -5,6 +5,13 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27 (round S): S1. `λ(𝒪(−m·O))` (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_S1_lambdaNeg.txt` (8 reports,
+standard). Details: write-up §27.
+- The model is `I_O^m` on `D₊Y` (`mem_negY_iff`) and `O` on `D₊Z`.
+- `H⁰ = 0`; `H¹ ≃ k^m` (weights `1, −1, …, −(m−1)`); `λ` is free of rank one (`lamNegBasis`).
+
 ## October 27 (resumed): R5. DRR for `L = 𝒪(D)`, `D = div` of a rational section (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_R5_drrDivisor.txt` (10 reports,
