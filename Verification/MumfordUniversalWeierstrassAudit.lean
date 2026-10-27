@@ -3,6 +3,7 @@ import RequestProject.Mumford.UniversalWeierstrass.SchemeCohomology
 import RequestProject.Mumford.UniversalWeierstrass.Deligne
 import RequestProject.Mumford.UniversalWeierstrass.Twist
 import RequestProject.Mumford.UniversalWeierstrass.Omega
+import RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals
 
 /-! Axiom audit for the universal-Weierstrass MUM closing theorem
 (`docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md`). The receipt with the actual output is
@@ -75,3 +76,12 @@ open ArithCoh.UniversalWeierstrass
 #print axioms mapV_bijective
 #print axioms ηZ_basis
 #print axioms ηY_basis
+-- I2 (2026-10-27): divisor ideals, Cartier property, <omega, omega> = O
+#print axioms chartDivisor_J
+#print axioms yLevelDivisor_J
+#print axioms yLevelDivisor_cartier
+#print axioms zPowDivisor_J
+#print axioms zPowDivisor_cartier
+#print axioms pairingOf_empty
+#print axioms pairing_empty_generator
+#print axioms omega_omega_trivial

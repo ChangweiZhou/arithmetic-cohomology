@@ -439,3 +439,29 @@ rings: `R → S`, with `S` nontrivial.
   - base change along `R → R'` (e.g. `ℤ[a] → k'`) of the cotangent determinant;
   - compatibility of `η` with the change-of-variables group. Classically `η` has weight `1`
     under `u`.
+
+## 12. I2 (2026-10-27): divisor ideals, the Cartier property, and `⟨ω,ω⟩ ≅ 𝒪`
+
+**Status: checked**, with the scope stated below. Receipt:
+`verification/universal_weierstrass/RECEIPT_2026-10-27_I2.txt` (68 axiom reports, all
+`[propext, Classical.choice, Quot.sound]`). Files: `DivisorIdeals.lean`;
+`RequestProject/Infrastructure/AdjoinRootQuot.lean`.
+
+- **Equalities of ideals** (replacing the inclusions of §7):
+  - `chartDivisor_J`: in general, `J = (ker ρ)·O(chart)`. This uses Mathlib's
+    `quotAdjoinRootEquivQuotPolynomialQuot` (`mk_mem_map_ker_iff`).
+  - `yLevelDivisor_J : J = (y − c)`.
+  - `zPowDivisor_J : J = (z^{m+1})`.
+- **Cartier property.** `yLevelDivisor_cartier` and `zPowDivisor_cartier`: the generators are
+  non-zero-divisors of the chart rings (`of_mem_nonZeroDivisors`; monic presentations are free
+  over the base ring). So both divisors are effective Cartier divisors.
+  - Not done: the zero section `O`, whose ideal `(x', z)` is only locally principal (by `x'`,
+    after inverting `1 + a₁x' + a₃z − a₂x'² − a₄zx' − a₆z²`).
+- **`⟨ω,ω⟩ ≅ 𝒪` (`omega_omega_trivial`).**
+  - By `omega_trivialization`, `ω = 𝒪(div η)` with `div η = ∅`. In the norm convention,
+    `⟨ω,ω⟩ = ⟨𝒪(∅), ω⟩ = N_{∅/S}(ω|_∅)`.
+  - This line is free of rank one on `N_∅(η)` (`pairing_empty_generator`).
+  - The generator is independent of the section (`pairingOf_empty`), because the norm along the
+    empty divisor is trivial; this is `deg ω = 0`.
+  - **Scope:** this is the norm-convention pairing evaluated on the divisor of the
+    trivialisation. It is not Deligne's pairing for an arbitrary representative of `ω`; that is I3.

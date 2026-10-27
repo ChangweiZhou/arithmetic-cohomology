@@ -5,6 +5,17 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27: I2. Divisor ideals, Cartier property, `⟨ω,ω⟩ ≅ 𝒪` (checked, scoped)
+
+**Checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_I2.txt`. Details:
+`docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md` §12.
+
+- `yLevelDivisor_J : J = (y − c)` and `zPowDivisor_J : J = (z^{m+1})` (equalities, no longer
+  inclusions).
+- Both generators are non-zero-divisors, so both divisors are Cartier.
+- `omega_omega_trivial`: `⟨ω,ω⟩ = ⟨𝒪(div η), ω⟩ = N_∅ ≅ 𝒪`, independent of the generator.
+- Not done: the zero section's Cartier property (it is only locally principal).
+
 ## October 27: I1. `ω = det T^∨` for the Weierstrass family, trivialised (checked)
 
 **Checked.** Receipts:

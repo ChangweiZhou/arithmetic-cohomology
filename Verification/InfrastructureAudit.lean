@@ -6,6 +6,7 @@ import RequestProject.Infrastructure.CotangentDetMap
 import RequestProject.Infrastructure.Hypersurface
 import RequestProject.Infrastructure.AdjoinRootPres
 import RequestProject.Infrastructure.DetCompute
+import RequestProject.Infrastructure.AdjoinRootQuot
 
 /-! Axiom audit for `RequestProject/Infrastructure/` (general determinant-line and
 cotangent-complex infrastructure). Receipts: `verification/infrastructure/`. -/
@@ -48,3 +49,6 @@ open ArithCoh.Infrastructure
 #print axioms det_two_of
 #print axioms det_three_of
 #print axioms SplitBC.top_castAdd
+#print axioms mk_mem_map_of_iff
+#print axioms mk_mem_map_ker_iff
+#print axioms of_mem_nonZeroDivisors

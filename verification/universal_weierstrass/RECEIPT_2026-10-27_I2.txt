@@ -1,0 +1,174 @@
+# Receipt: universal-Weierstrass MUM closing theorem
+date_utc: 2026-10-27T04:27:47Z
+host: Linux 6.18.44-fc-v165 x86_64, nproc=3
+git_head_before_commit: 16091e670766a91afe163ba003f1e4cf4cf7a4d2 (sources below are the working-tree files hashed here)
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+lean-toolchain file: leanprover/lean4:v4.28.0
+mathlib rev (lake-manifest): "rev":"8f9d9cff6bd728b17a24e163c9402775d9e6a365"
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+toolchain origin: leanprover/lean4 v4.28.0 linux release tarball from github.com releases, unpacked locally; Mathlib built from source (no cache download).
+
+## sha256 of checked sources
+0601b7cbd66b3f5fc7aea1d810e3cc1364eb26c99824b7683d0df540065e6e6a  RequestProject/Mumford/UniversalWeierstrass/BaseChange.lean
+dddd243324f671c57885d051590a0bb9c050527039d5b4941b1d899af860264b  RequestProject/Mumford/UniversalWeierstrass/BaseChangeIso.lean
+33455e22e8dd46b907550c5e6880488557afbafb17e4693ec98ce7afdde38a41  RequestProject/Mumford/UniversalWeierstrass/Cech.lean
+fc9af7a23259fed95017da7643a9c8d5f67fcf7abac75ec329f485f823da7c2c  RequestProject/Mumford/UniversalWeierstrass/Charts.lean
+13db871cd134278c019257bef170bc17ac24700018a69aa5fe95d86d4571aebb  RequestProject/Mumford/UniversalWeierstrass/Closing.lean
+fec389d93f8e92448d8e2e3441bec906a438d820c42e9d43951df5edc5be761a  RequestProject/Mumford/UniversalWeierstrass/Deligne.lean
+6cb0edf9b7eae4b74614c8772470721b840af073710834dc0d4855d7c2ca65f5  RequestProject/Mumford/UniversalWeierstrass/DivisorIdeals.lean
+a71bdb02a8aac40ef801f87e08a3b6c3084a29d4da779cf3e31ae301e769b85c  RequestProject/Mumford/UniversalWeierstrass/Glue.lean
+8e646ef8549e0e82fc0bee2bab5f7358d4fc2f72e54e50a764b962598485f683  RequestProject/Mumford/UniversalWeierstrass/Group.lean
+ea20df50293af1b1988a9d12c4a88c297d1205aa2e38b58feec04b40c0110e8e  RequestProject/Mumford/UniversalWeierstrass/Lambda.lean
+c8f1899a44ae8beb86d7bf222457bca656a6a395658c86f5324ff36f66f40b24  RequestProject/Mumford/UniversalWeierstrass/NormLine.lean
+457ae4ab0a64bcd2e57ca6c245f2fa6bf813c744db1d76dd077425b8818b2cc4  RequestProject/Mumford/UniversalWeierstrass/Omega.lean
+eebf18ac9f13f411ed9901f7fa8901d588610fee31667c0389ebfb019e7c310a  RequestProject/Mumford/UniversalWeierstrass/Scaling.lean
+a3fd0c6084b5f1de643594106e2fb2f80fa220e472deb9da33b03e006849f1ac  RequestProject/Mumford/UniversalWeierstrass/SchemeCohomology.lean
+a7e8f896126bf07d3287cfe3b5388f426beec6071b7e28f5fe25440b1fc7cba2  RequestProject/Mumford/UniversalWeierstrass/SchemeModel.lean
+50d447cefd66c1ebe5e51fcb4ac2fa1030e5696d1125a1647e9c808775be3a2f  RequestProject/Mumford/UniversalWeierstrass/Shear.lean
+ac57a79505015627af561d030542d0f8326a67bbbc4d052996c5ba22a0477802  RequestProject/Mumford/UniversalWeierstrass/Translation.lean
+9daed9f6d7a979aa05e35cd854d88dd882465ff6cfd050229cd05e15c3f968dc  RequestProject/Mumford/UniversalWeierstrass/Transport.lean
+f95e5a195674c4f2fd0a6576c87f1e14e794c0aebfbf2b2bc09e6c05b46d255f  RequestProject/Mumford/UniversalWeierstrass/Twist.lean
+6ce3bacfd746de5154fd5712a8917b3a1cf554319f3e88c6a3ece3c583eb2ce1  RequestProject/Mumford/UniversalWeierstrass/Reuse/AffineCech.lean
+88a07b9ff630d1c02c9f8ff0ab6b82e054840bf7b9290a3099bb68ef7d4e01a8  RequestProject/Mumford/UniversalWeierstrass/Reuse/MayerVietorisBridge.lean
+f43f0b5de539ffae597589919224d9d8ca1c39f29847591f1e875be189f56637  RequestProject/Mumford/UniversalWeierstrass/Reuse/MayerVietorisSections.lean
+6c347125b5f36e0cb10a24d37c9da494d03c9f2201488c349b23063b89c2ac20  RequestProject/Mumford/UniversalWeierstrass/Reuse/SchemeCech.lean
+3d0c4ec3d64dfe887c8d117bf110ac551b9f1fad045e0b1a972f8c9648d8704c  RequestProject/Mumford/UniversalWeierstrass/Reuse/TwoOpenSections.lean
+056c6aae9cbdefa4b6a015787e9aecfee5a748e5d83bba8182e430e98ddf9573  RequestProject/Infrastructure/AdjoinRootPres.lean
+01da2baf845ef2df72aa679aff34a18c98157f8da89cdd766b7f727fd024cfa9  RequestProject/Infrastructure/AdjoinRootQuot.lean
+cd9abdc954b2dd0d45f34f73fceb06b1a506583cdcf1b7476ee2564ca9562166  RequestProject/Infrastructure/CotangentDet.lean
+cca0dd6c62b311cbb85a2a3ec7f8d7f2e89466d134acabce8c08fe17bc73ee83  RequestProject/Infrastructure/CotangentDetMap.lean
+3805eda57c40d3cb1b15135b91be57108b825a0747dc7337d33331a1f8f7a9a0  RequestProject/Infrastructure/CotangentLocalization.lean
+a39a2bb79c10421399a68cdcd891c99e055bf8d3b872cecaf5318e2ccad0028c  RequestProject/Infrastructure/DetCompute.lean
+0233c76f3a0c48c34f0a1241f618de7190fedd3e741d8e42edfc4bb2d3c30d99  RequestProject/Infrastructure/DetLine.lean
+ef23befd52e349d66f087f7fe3c8940dacf993405688441627a7d70593435566  RequestProject/Infrastructure/DetLineBC.lean
+432d03110edfcd8f18a93abe719a6962afc87d5a91b67b1b0f5f8b4b848ea311  RequestProject/Infrastructure/Hypersurface.lean
+adb79db4a574df6624637532e11db4a0d25f551707d7390371995e44d2d5a216  Verification/MumfordUniversalWeierstrassAudit.lean
+(reused project files in the import closure, unmodified:)
+071f386df379deb08af96843305815f1b2915a935fcfcd45b71ebffe0d2cd6bc  RequestProject/SheafCohomology/H0SectionsCore.lean
+b9deec3766e71e9eeb6b868d4b861c85093f468a66e9e3f5a0c54ef0ff74ea5c  RequestProject/SheafCohomology/H1CriterionCore.lean
+515d7cf59af0961ba136c7a788a56c9ec26a0deb28c273cbdb8b029fd7a84211  RequestProject/SheafCohomology/CechCriterionCore.lean
+364a78ff8648c2195f7f8fa98b2172036a357e882009f34448e99f6749d195f2  RequestProject/SheafCohomology/AbelianSheafExt.lean
+62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9  RequestProject/Geometry/TwoChartGluing.lean
+
+## command 1: lake build RequestProject.Mumford.UniversalWeierstrass.Closing RequestProject.Mumford.UniversalWeierstrass.SchemeCohomology RequestProject.Mumford.UniversalWeierstrass.Deligne RequestProject.Mumford.UniversalWeierstrass.Twist RequestProject.Mumford.UniversalWeierstrass.Omega RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals (the packet's module oleans were deleted first, so every UniversalWeierstrass file is rebuilt)
+✔ [2650/2687] Built RequestProject.Mumford.UniversalWeierstrass.Glue (6.2s)
+✔ [2665/2687] Built RequestProject.Mumford.UniversalWeierstrass.Charts (10s)
+✔ [2667/2692] Built RequestProject.Mumford.UniversalWeierstrass.Reuse.MayerVietorisBridge (5.5s)
+✔ [2733/2754] Built RequestProject.SheafCohomology.H0SectionsCore (11s)
+✔ [2734/2767] Built RequestProject.SheafCohomology.AbelianSheafExt (4.9s)
+✔ [2781/2804] Built RequestProject.Geometry.TwoChartGluing (19s)
+✔ [2783/2804] Built RequestProject.Mumford.UniversalWeierstrass.Cech (10s)
+✔ [2784/2804] Built RequestProject.Mumford.UniversalWeierstrass.NormLine (6.6s)
+✔ [2785/2804] Built RequestProject.SheafCohomology.H1CriterionCore (11s)
+⚠ [2786/2804] Built RequestProject.Mumford.UniversalWeierstrass.Twist (7.8s)
+✔ [2787/2819] Built RequestProject.Mumford.UniversalWeierstrass.Reuse.AffineCech (9.8s)
+✔ [2824/2845] Built RequestProject.Mumford.UniversalWeierstrass.Deligne (12s)
+✔ [2825/2846] Built RequestProject.Mumford.UniversalWeierstrass.Lambda (13s)
+✔ [2827/2846] Built RequestProject.Infrastructure.Hypersurface (8.2s)
+✔ [2828/2846] Built RequestProject.SheafCohomology.CechCriterionCore (8.9s)
+✔ [2829/2846] Built RequestProject.Infrastructure.AdjoinRootPres (4.0s)
+✔ [2830/2846] Built RequestProject.Mumford.UniversalWeierstrass.Reuse.TwoOpenSections (9.1s)
+✔ [2831/2846] Built RequestProject.Mumford.UniversalWeierstrass.Transport (24s)
+⚠ [2832/2848] Built RequestProject.Infrastructure.DetLine (29s)
+✔ [2833/2848] Built RequestProject.Mumford.UniversalWeierstrass.Reuse.SchemeCech (14s)
+✔ [2834/2849] Built RequestProject.Mumford.UniversalWeierstrass.Reuse.MayerVietorisSections (12s)
+✔ [2836/2849] Built RequestProject.Mumford.UniversalWeierstrass.Shear (40s)
+✔ [2837/2850] Built RequestProject.Mumford.UniversalWeierstrass.Translation (12s)
+✔ [2840/2850] Built RequestProject.Mumford.UniversalWeierstrass.Scaling (11s)
+⚠ [2842/2850] Built RequestProject.Mumford.UniversalWeierstrass.Group (11s)
+✔ [2843/2852] Built RequestProject.Mumford.UniversalWeierstrass.SchemeModel (12s)
+⚠ [2845/2865] Built RequestProject.Infrastructure.DetLineBC (22s)
+⚠ [2857/2867] Built RequestProject.Infrastructure.CotangentDet (25s)
+✔ [2858/2867] Built RequestProject.Mumford.UniversalWeierstrass.BaseChange (11s)
+⚠ [2859/2867] Built RequestProject.Infrastructure.DetCompute (12s)
+✔ [2860/2867] Built RequestProject.Infrastructure.AdjoinRootQuot (7.8s)
+⚠ [2861/2867] Built RequestProject.Infrastructure.CotangentLocalization (28s)
+✔ [2862/2867] Built RequestProject.Mumford.UniversalWeierstrass.BaseChangeIso (28s)
+✔ [2863/2867] Built RequestProject.Mumford.UniversalWeierstrass.Closing (14s)
+⚠ [2864/2867] Built RequestProject.Infrastructure.CotangentDetMap (76s)
+⚠ [2865/2867] Built RequestProject.Mumford.UniversalWeierstrass.SchemeCohomology (96s)
+⚠ [2866/2867] Built RequestProject.Mumford.UniversalWeierstrass.Omega (51s)
+⚠ [2867/2867] Built RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals (3.9s)
+Build completed successfully (2867 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/MumfordUniversalWeierstrassAudit.lean
+'ArithCoh.UniversalWeierstrass.universalWeierstrass_mumford' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mumford_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mumfordSection_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mumfordSection_univ_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mumfordSection_univ_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h1Scale_xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h1Equiv_xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h0Equiv_one0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.range_cechD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.ovRing_isLocalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.scale_eval₂_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mumfordSection_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h1Shift_xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h1BC_xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h1Equiv_h1BC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.Wuniv_map_classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.lambdaPow12Map_mumfordSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h0Map_one0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.universalWeierstrass_mumford_M1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.UniversalWeierstrass.mumfordSection_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mumfordSection_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.coeffXi_eq_of_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h1Shear_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.glue_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.lambdaPow12BCIso_mumfordSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.UniversalWeierstrass.lambdaPow12BCIso_tprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.lambdaBCIso_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.dualBC_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h0BC_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.universalWeierstrass_M2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.H1_curve_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.H0_curve_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.H1_curve_equiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.UZ_sup_UY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.UZ_inf_UY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.sq_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.sq_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.H1_UZ_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.ovRing_isLocalizationY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.universalWeierstrass_M3_pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.UniversalWeierstrass.normOf_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.normOf_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.pairingOf_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.pairingOf_const_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.pairing_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.chartRestrict_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.zPowDivisor_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.yLevelDivisor_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.universalWeierstrass_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.cechTw_range_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h0TwBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.h0Tw_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.omega_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.omega_trivialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.locIso_ηZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.locIso_ηY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mapU_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.mapV_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.ηZ_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.ηY_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.chartDivisor_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.yLevelDivisor_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.yLevelDivisor_cartier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.zPowDivisor_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.zPowDivisor_cartier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.pairingOf_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.pairing_empty_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.omega_omega_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
