@@ -94,8 +94,8 @@ theorem originalSpinAssociatedFiberAtLift_eq_chosen_or_neg
     have h := originalSpinAssociatedFiberEquivAtDeck
       c a b hb y (originalSpinChoosePhysicalLift c a b hb y)
       (originalSpinChoosePhysicalLift_over c a b hb y) (-v)
-    apply Subtype.ext
-    simpa only [neg_neg, hdeck,originalSpinAssociatedFiberEquiv]
+    subst hdeck
+    simpa only [neg_neg, originalSpinAssociatedFiberEquiv]
       using h.symm
 
 /-- Any original physical covering lift supplies a COMPLEX
