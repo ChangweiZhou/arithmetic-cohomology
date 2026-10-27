@@ -146,13 +146,14 @@ theorem originalSpinAssociatedFiber_zero_at_lift
       c a b hb x (originalSpinChoosePhysicalLift c a b hb y)).mp
       (hx.trans (originalSpinChoosePhysicalLift_over c a b hb y).symm)
   · apply Subtype.ext
-    simpa [originalSpinAssociatedFiberEquivAtLift,
-      originalSpinAssociatedFiberEquiv, h] using
-      (show (0:ℂ)=0 from rfl)
+    change originalSpinAssociatedClass c a b hb x 0 =
+      originalSpinAssociatedClass c a b hb (originalSpinChoosePhysicalLift c a b hb y) 0
+    rw [h]
   · apply Subtype.ext
-    simpa [originalSpinAssociatedFiberEquivAtLift,
-      originalSpinAssociatedFiberEquiv, h] using
-      (originalSpinAssociatedClass_deck c a b hb
-        (originalSpinChoosePhysicalLift c a b hb y) (0:ℂ)).symm
+    change originalSpinAssociatedClass c a b hb x 0 =
+      originalSpinAssociatedClass c a b hb (originalSpinChoosePhysicalLift c a b hb y) 0
+    rw [h]
+    simpa using originalSpinAssociatedClass_deck c a b hb
+      (originalSpinChoosePhysicalLift c a b hb y) (0:ℂ)
 
 end ArithCoh.Jorgenson.ForwardFlatTorus

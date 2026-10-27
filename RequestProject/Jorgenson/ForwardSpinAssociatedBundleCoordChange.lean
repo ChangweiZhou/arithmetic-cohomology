@@ -61,20 +61,18 @@ theorem originalSpinAssociatedBundleTrivialization_symm_apply
     (z : OriginalSpinGeometricBase a b hb)
     (hz : z ∈ originalSpinCoverFrameBase c a b hb yi)
     (v : ℂ) :
-    (originalSpinAssociatedBundleTrivialization c a b hb yi).
-      toOpenPartialHomeomorph.symm (z,v) =
+    (originalSpinAssociatedBundleTrivialization c a b hb yi).toOpenPartialHomeomorph.symm (z,v) =
       originalSpinAssociatedLocalFrame c a b hb yi
         (⟨z,hz⟩,v) := by
-  have ht :=
-    (originalSpinAssociatedLocalFrameHomeomorph c a b hb yi).
-      apply_symm_apply
-      ((originalSpinAssociatedLocalFrameHomeomorph c a b hb yi)
-        (⟨z,hz⟩,v))
   simp [originalSpinAssociatedBundleTrivialization,
     originalSpinAssociatedRawLocalPartialHomeomorph,
     originalSpinAssociatedLocalFrameHomeomorph,
-    originalSpinAssociatedLocalFrameInto] at *
-  exact ht
+    originalSpinAssociatedLocalFrameInto]
+  congr 1
+  refine OpenPartialHomeomorph.left_inv _ (x := ((⟨z,hz⟩, v) :
+    {z : OriginalSpinGeometricBase a b hb //
+      z ∈ originalSpinCoverFrameBase c a b hb yi} × ℂ)) ?_
+  simp
 
 /-- The TRUE ACTUAL Mathlib original sign-line transition
 between two geometric local Bundle.Trivialization frames
@@ -89,8 +87,7 @@ theorem originalSpinAssociatedBundle_coordChange_eq_sign
     (hi : z ∈ originalSpinCoverFrameBase c a b hb yi)
     (hj : z ∈ originalSpinCoverFrameBase c a b hb yj)
     (v : ℂ) :
-    (originalSpinAssociatedBundleTrivialization c a b hb yi).
-      coordChange
+    (originalSpinAssociatedBundleTrivialization c a b hb yi).coordChange
         (originalSpinAssociatedBundleTrivialization c a b hb yj)
         z v =
       originalSpinFrameOverlapSign c a b hb yi yj
@@ -112,12 +109,10 @@ theorem originalSpinAssociatedBundle_coordChange_eq_sign
         (z,originalSpinFrameOverlapSign c a b hb yi yj
           ⟨z,⟨hi,hj⟩⟩ * v) :=
     hFi.trans (hframe.trans hFj.symm)
-  have hCoord := congrArg (fun t => Tj t) hSymm
+  have hCoord := congrArg (⇑Tj) hSymm
   rw [Tj.apply_symm_apply' hj] at hCoord
   have hMk := Ti.mk_coordChange Tj hi hj v
-  rw [hSymm] at hMk
-  exact (congrArg Prod.snd hCoord).symm.trans
-    (congrArg Prod.snd hMk).symm
+  exact (congrArg Prod.snd hMk).symm.trans (congrArg Prod.snd hCoord)
 
 /-- All genuine associated complex-line coordinate changes
 preserve Euclidean Hermitian fibre norm, because they are
@@ -130,8 +125,7 @@ theorem originalSpinAssociatedBundle_coordChange_norm
     (hi : z ∈ originalSpinCoverFrameBase c a b hb yi)
     (hj : z ∈ originalSpinCoverFrameBase c a b hb yj)
     (v : ℂ) :
-    ‖(originalSpinAssociatedBundleTrivialization c a b hb yi).
-      coordChange
+    ‖(originalSpinAssociatedBundleTrivialization c a b hb yi).coordChange
         (originalSpinAssociatedBundleTrivialization c a b hb yj)
         z v‖ = ‖v‖ := by
   rw [originalSpinAssociatedBundle_coordChange_eq_sign

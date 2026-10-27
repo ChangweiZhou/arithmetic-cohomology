@@ -74,7 +74,8 @@ theorem originalSpinFrameTransition_eventuallyConstant_real
     originalSpinFrameOverlapSign_locallyConstant c a b hb yi yj (φ t)
   have ht : φ ⁻¹' U ∈ 𝓝 t :=
     hφ.preimage_mem_nhds (hU.mem_nhds hmem)
-  exact Filter.Eventually.of_mem ht (fun u hu => hconst (φ u) hu)
+  filter_upwards [ht] with u hu
+  exact hconst (φ u) hu
 
 /-- The REAL partial derivative of a genuinely continuously
 parametrized original sign transition is ZERO, even if the
@@ -93,8 +94,7 @@ theorem originalSpinFrameTransition_hasDerivAt_zero_real
     originalSpinFrameTransition_eventuallyConstant_real
       c a b hb yi yj φ t hφ
   exact ((hasDerivAt_const t
-      (originalSpinFrameOverlapSign c a b hb yi yj (φ t))).
-        congr_of_eventuallyEq hconst)
+      (originalSpinFrameOverlapSign c a b hb yi yj (φ t))).congr_of_eventuallyEq hconst)
 
 /-- MAIN local section multiplier theorem: multiplying an
 arbitrary differentiable original complex-valued section
@@ -124,8 +124,7 @@ theorem originalSpinFrameTransition_mul_hasDerivAt_real
     filter_upwards [hconst] with u hu
     rw [hu]
   exact (hf.const_mul
-    (originalSpinFrameOverlapSign c a b hb yi yj (φ t))).
-      congr_of_eventuallyEq hevent
+    (originalSpinFrameOverlapSign c a b hb yi yj (φ t))).congr_of_eventuallyEq hevent
 
 /-- The TRUE original flat Wirtinger differential is
 equivariant under local complex sign transitions along
