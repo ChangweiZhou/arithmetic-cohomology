@@ -1,7 +1,7 @@
 import FaltingsRRActualDistinctPrimeLengthApplication
 import FaltingsRRActualMeetingQuotientDonorPrefix
 
-/-! SOURCE-ONLY. The already used original horizontal quotient/stalk proof,
+/-! The already used original horizontal quotient/stalk proof,
 with only its affine-neighborhood receiver corrected. It now applies to the
 SAME scheme-theoretic meeting of any two original primes, including vertical
 primes. No new support, ideal, Cartier equation or compatibility is supplied. -/
@@ -16,6 +16,9 @@ local macro "meeting%" n:ident : term =>
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
 local macro "meetingLocal%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualDistinctPrimeLengthApplication
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "meetingReadback%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualDistinctPrimeReadback
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
 local macro "meetingTransport%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualDistinctPrimeTransport
@@ -62,7 +65,11 @@ theorem actualRRPrimeMeeting_firstStalkKernel (p q : Prime) (z : Z[p,q]) :
       rw [Ideal.map_map, Ideal.map_map, hnat]
     _ = ((meetingTransport% actualRRMeetingSecondStalkIdeal) C p q z).map
         (ip.stalkMap x).hom := by
-      rw [← closedImmersion_stalkKernel_germ_at_equal_point iq zq (ip x) hzq U hU hx]
+      rw [(meetingReadback% actualRRMeetingSecondStalkIdeal_named_readback) C p q z,
+        (meetingReadback% actualRRStalkIdealTransport_readback),
+        (meetingReadback% actualRRPrimeStalkIdeal_readback) C q,
+        closedImmersion_stalkKernel_germ_at_equal_point iq _ _
+          ((meetingTransport% actualRRMeetingSecondPoint_eq) C p q z) U hU hx]
       rfl
 
 /-- The literal surface quotient by BOTH original immersion kernels is the
