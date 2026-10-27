@@ -812,3 +812,26 @@ File: `Infrastructure/NormResultant.lean`.
   - `T(a, b) = a + h b`; its matrix is upper unitriangular (`det_tMap`).
   - `E` is block-triangular, with the identity on `0 × R[X]_n` (`eMap_inr`). On the quotient it is
     multiplication by `q` on `R[X]_m ≅ R[X]/(h)` (`eMap_fst`, `det_eMap`, `det_mulMod`).
+
+## 23. (R2) Weil reciprocity on the Weierstrass family (2026-10-27)
+
+**Status: checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_R2_weil.txt`.
+Files: `WeilReciprocity.lean`, `Infrastructure/BlockSwapSign.lean`. This supersedes item 1 of
+§21.
+
+- **`weil_reciprocity`**: for `f`, `g` with monic polar parts of orders `w`, `w'` at `O`,
+  `Nm_{V(f)}(g) = (−1)^{w w'} · Nm_{V(g)}(f)`.
+  - No disjointness hypothesis is needed.
+  - The sign is the tame symbol at `O`; the leading coefficients are one.
+- **`weil_reciprocity_rational`**: the same for rational functions `φ = f₁/f₂`, `ψ = g₁/g₂`,
+  cleared of denominators. The sign is `(−1)^{(w₁+w₂)(w₁'+w₂')}`, i.e. `(−1)^{ord_O φ · ord_O ψ}`.
+- **Proof** (no resultants needed; this replaces the plan (a)–(d) of §21):
+  - In `Q = O/(fg)`, the family `v = (g m_i) ⊔ (f m'_j)` is the image of the standard bases of
+    `O/(f) ⊕ O/(g)` under `(a, b) ↦ g a + f b`.
+  - In the basis `U₁` adapted to `0 → O/(g) --f--> Q → O/(f) → 0`, `v` is block triangular, so
+    `U₁.det v = Nm_{V(f)}(g)` (`basisU_det_vFam`). The other sequence gives `U₂.det v = Nm_{V(g)}(f)`.
+  - Both bases are unitriangular in the standard monomial basis of `Q`, ordered by pole order, up
+    to explicit permutations (`det_uFam`). This uses the refined decomposition `decompF_le` and
+    the coordinate lemmas `stdBasis_repr_vanish` and `stdBasis_repr_lead`.
+  - So `U₁.det U₂` is the sign of `σU`, a block swap conjugated by two transpositions. Its sign is
+    `(−1)^{w w'}` (`sign_σU`, `sign_blockSwap`).

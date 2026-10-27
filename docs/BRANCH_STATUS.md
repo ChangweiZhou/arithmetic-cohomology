@@ -5,6 +5,14 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27 (resumed): R2. Weil reciprocity (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_R2_weil.txt` (10 reports, standard).
+Details: write-up §23.
+- `weil_reciprocity : Nm_{V(f)}(g) = (−1)^{ww'} Nm_{V(g)}(f)` for functions with monic polar
+  parts. No disjointness is assumed.
+- `weil_reciprocity_rational`: the same for quotients of such functions.
+
 ## October 27 (resumed): R1. Norm = resultant (checked)
 
 Receipt `verification/infrastructure/RECEIPT_2026-10-27_R1_normResultant.txt`. Details: write-up §22.
