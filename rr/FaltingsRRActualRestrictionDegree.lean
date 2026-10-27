@@ -17,12 +17,15 @@ set_option quotPrecheck false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField Module Opposite
 open ArithCoh.Curves ArithCoh.RelativeCanonical ArithCoh.SheafCoh ArithCoh.Archimedean
 open ArithCoh.DRR ArithCoh.DRR.Divisor ArithCoh.SerreLambda
-open ArithCoh.Faltings.Calculus
+open ArithCoh.Faltings.Calculus ArithCoh.TwistGeneration
 open ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapCohomology
 open scoped Classical BigOperators TensorProduct nonZeroDivisors
 local macro "restrictionLines%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
+local macro "restrictionLinesEq%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualSignedDivisorLines
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes ++ `eq_def))
 local macro "restrictionCancel%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualPrimePositiveCancellation
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId.eraseMacroScopes))
@@ -47,10 +50,12 @@ private def actualRRPrimeSingletonWordIso (q : Prime) :
         (finitePrime Prime (InfinitePlace K) q) ≅
       sheafTensor (sheafTensor Pq[q] One) One :=
   eqToIso (by
-    simp [restrictionLines% actualRRDivisorSheaf,
-      restrictionLines% actualRRFiniteSheafList,
-      restrictionLines% actualRRIntegerPrimeSheaf,
-      restrictionLines% actualRRPrimePower, finitePrime, includeFinite])
+    rw [restrictionLines% actualRRDivisorSheaf.eq_1]
+    simp only [finitePrime, includeFinite, Finsupp.support_single_ne_zero _ one_ne_zero,
+      Finset.toList_singleton]
+    rw [restrictionLines% actualRRFiniteSheafList.eq_2,
+      restrictionLines% actualRRFiniteSheafList.eq_1, Finsupp.single_eq_same]
+    rfl)
 
 /-- The canonical positive section is the ORIGINAL insertion arrow after the
 already proved positive cancellation, then the exact singleton-word unit map. -/
@@ -88,20 +93,22 @@ private def actualRRHorizontalRestrictionSectionCokernel
   (HR (baseHom (E.ι ≫ C.f)) ((Scheme.Modules.pullback E.ι).obj N) 0) ⧸
     LinearMap.range (actualRRHorizontalRestrictionSectionH0 C hregular hdim p q hp)
 
+/-- The determinant metric of a Gram matrix `Bᴴ B` is the norm of `det B`. -/
+private theorem actualRRSqrtDetConjTransposeMul {n : Type*} [Fintype n] [DecidableEq n]
+    (B : Matrix n n ℂ) : Real.sqrt (Matrix.det (B.conjTranspose * B)).re = ‖B.det‖ := by
+  rw [Matrix.det_mul, Matrix.det_conjTranspose, Complex.star_def, Complex.conj_mul',
+    ← Complex.ofReal_pow, Complex.ofReal_re, Real.sqrt_sq (norm_nonneg _)]
+
 section Gram
 variable (E : RelEffCartierDivisor C.f) [IsIntegral E.D] (σ : K →+* ℂ)
 attribute [local instance] coordinateAlgebra
-local instance : Field (primeHorizontalGenericField C E) := primeHorizontalGenericField_field C E
-local instance : FiniteDimensional K (primeHorizontalGenericField C E) :=
-  primeHorizontalGenericField_finite C E
-local instance : Algebra.IsSeparable K (primeHorizontalGenericField C E) :=
-  primeHorizontalGenericField_separable C E
-local instance : Fintype (primeHorizontalPointIndex K (primeHorizontalGenericField C E)) :=
-  Fintype.ofFinite _
+attribute [local instance] instFieldPrimeHorizontalGenericField_faltingsRRActualRestrictionGreenFrame
+  instFiniteDimensionalPrimeHorizontalGenericField_faltingsRRActualRestrictionGreenFrame
+  instIsSeparablePrimeHorizontalGenericField_faltingsRRActualRestrictionGreenFrame
 variable (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
 local instance : TopologicalSpace (ComplexRationalPoint C σ) := complexRationalPointTopology C σ
-variable (P : ComplexFibreFiniteFramePartition C σ hSmooth One)
-  (A : ComplexFibreSmoothAreaDensity C σ hSmooth One)
+variable (P : ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A : ComplexFibreSmoothAreaDensity C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
   (hConnected : PreconnectedSpace (ComplexRationalPoint C σ))
   (D : (restrictionLines% actualRRDivisor) C)
 
@@ -121,8 +128,9 @@ private def actualRRRestrictionCanonicalEvaluationMatrix :
     let d := (restrictionGreen% actualRRFiniteSheafListPointGreenDatum)
       C hregular hdim σ hSmooth P A hConnected D.1 D.1.support.toList
       (primeHorizontalOriginalPoint C E σ j)
-    d.coordinate (actualRRRestrictionPointEvaluation C E σ N j (b k)) /
-      (d.coefficient : ℂ)
+    (restrictionGreen% ActualRRPointGreenDatum.coordinate) d
+      (actualRRRestrictionPointEvaluation C E σ N j (b k)) /
+      ((restrictionGreen% ActualRRPointGreenDatum.coefficient) d : ℂ)
 
 /-- Literal Gram readback at finite divisor metric t = 0. No matrix identity
 is supplied as a hypothesis; it follows entrywise from the existing core. -/
@@ -139,7 +147,7 @@ private theorem actualRRRestrictionCanonicalFrameGram_eq_matrix :
     Fintype.ofFinite _
   dsimp only
   ext k l
-  simp only [actualRRRestrictionCanonicalFrameGram, neg_mul, zero_mul, neg_zero,
+  simp only [actualRRRestrictionCanonicalFrameGram, mul_zero, neg_zero,
     Real.exp_zero, Complex.ofReal_one, one_mul, Matrix.mul_apply,
     Matrix.conjTranspose_apply]
   apply Finset.sum_congr rfl
@@ -166,11 +174,17 @@ def actualRRRestrictionFiniteMetricEvaluationEquiv :
       let d := (restrictionGreen% actualRRFiniteSheafListPointGreenDatum)
         C hregular hdim σ hSmooth P A hConnected D.1 D.1.support.toList
         (primeHorizontalOriginalPoint C E σ j)
-      d.coordinate.trans (LinearEquiv.smulOfNeZero ℂ ℂ
-        (d.coefficient : ℂ)⁻¹
-        (inv_ne_zero (Complex.ofReal_ne_zero.mpr (ne_of_gt d.coefficient_pos))))))
+      ((restrictionGreen% ActualRRPointGreenDatum.coordinate) d).trans
+        (LinearEquiv.smulOfNeZero ℂ ℂ
+        ((restrictionGreen% ActualRRPointGreenDatum.coefficient) d : ℂ)⁻¹
+        (inv_ne_zero (Complex.ofReal_ne_zero.mpr
+          (ne_of_gt ((restrictionGreen% ActualRRPointGreenDatum.coefficient_pos) d)))))))
 
+include σ hSmooth P A hConnected in
 private theorem actualRRRestrictionCanonical_rank_card :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Fintype (primeHorizontalPointIndex K (primeHorizontalGenericField C E)) :=
+      Fintype.ofFinite _
     (originalSupportedCanonicalDetData C E
       ((restrictionLines% actualRRDivisorSheaf) C hregular hdim D)
       ((restrictionLines% actualRRDivisorSheaf_locallyRankOne) C hregular hdim D)).rank =
@@ -188,10 +202,12 @@ private theorem actualRRRestrictionCanonical_rank_card :
 /-- The row order is EXACTLY the original support order Fintype.equivFin;
 the canonical numerator columns are not changed. -/
 def actualRRRestrictionCanonicalPointIndexEquiv :
+    letI : Algebra K ℂ := σ.toAlgebra
     Fin (originalSupportedCanonicalDetData C E
       ((restrictionLines% actualRRDivisorSheaf) C hregular hdim D)
       ((restrictionLines% actualRRDivisorSheaf_locallyRankOne) C hregular hdim D)).rank ≃
       primeHorizontalPointIndex K (primeHorizontalGenericField C E) := by
+  letI : Algebra K ℂ := σ.toAlgebra
   letI : Fintype (primeHorizontalPointIndex K (primeHorizontalGenericField C E)) :=
     Fintype.ofFinite _
   exact (finCongr (actualRRRestrictionCanonical_rank_card C hregular hdim E σ
@@ -224,40 +240,44 @@ private theorem actualRRRestrictionCanonicalMetricMatrix_apply (i k) :
       actualRRRestrictionCanonicalEvaluationMatrix C hregular hdim E σ hSmooth P A hConnected D
         (actualRRRestrictionCanonicalPointIndexEquiv C hregular hdim E σ
           hSmooth P A hConnected D i) k := by
-  simp only [actualRRRestrictionCanonicalMetricMatrix, LinearMap.toMatrix_apply,
-    Basis.repr_reindex_apply, Pi.basisFun_repr, Equiv.symm_symm,
-    actualRRRestrictionFiniteMetricEvaluationEquiv, LinearEquiv.trans_apply,
-    LinearEquiv.piCongrRight_apply, actualRRRestrictionPointEvaluationEquiv_apply,
-    actualRRRestrictionCanonicalEvaluationMatrix, LinearEquiv.smulOfNeZero_apply,
-    smul_eq_mul, div_eq_mul_inv, mul_comm]
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Fintype (primeHorizontalPointIndex K (primeHorizontalGenericField C E)) :=
+    Fintype.ofFinite _
+  unfold actualRRRestrictionCanonicalMetricMatrix
+  rw [LinearMap.toMatrix_apply, Basis.repr_reindex_apply, Pi.basisFun_repr, Equiv.symm_symm,
+    LinearEquiv.coe_coe]
+  unfold actualRRRestrictionFiniteMetricEvaluationEquiv actualRRRestrictionCanonicalEvaluationMatrix
+  rw [LinearEquiv.trans_apply, LinearEquiv.piCongrRight_apply,
+    actualRRRestrictionPointEvaluationEquiv_apply, LinearEquiv.trans_apply,
+    LinearEquiv.smulOfNeZero_apply, smul_eq_mul, div_eq_mul_inv]
+  exact mul_comm _ _
+
+private theorem actualRRRestrictionCanonicalFrameGram_eq_metric :
+    actualRRRestrictionCanonicalFrameGram C E σ hregular hdim hSmooth P A hConnected D 0 =
+      (actualRRRestrictionCanonicalMetricMatrix C hregular hdim E σ
+        hSmooth P A hConnected D).conjTranspose *
+      actualRRRestrictionCanonicalMetricMatrix C hregular hdim E σ hSmooth P A hConnected D := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Fintype (primeHorizontalPointIndex K (primeHorizontalGenericField C E)) :=
+    Fintype.ofFinite _
+  rw [actualRRRestrictionCanonicalFrameGram_eq_matrix]
+  ext k l
+  rw [Matrix.mul_apply, Matrix.mul_apply]
+  symm
+  apply Fintype.sum_equiv (actualRRRestrictionCanonicalPointIndexEquiv C hregular hdim E σ
+    hSmooth P A hConnected D)
+  intro i
+  rw [Matrix.conjTranspose_apply, Matrix.conjTranspose_apply,
+    actualRRRestrictionCanonicalMetricMatrix_apply,
+    actualRRRestrictionCanonicalMetricMatrix_apply]
 
 /-- Exact determinant metric transformation for the retained numerator frame. -/
 theorem actualRRRestrictionCanonicalFrameNorm_eq_det :
     actualRRRestrictionCanonicalFrameNorm C E σ hregular hdim hSmooth P A hConnected D 0 =
       ‖(actualRRRestrictionCanonicalMetricMatrix C hregular hdim E σ
         hSmooth P A hConnected D).det‖ := by
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Fintype (primeHorizontalPointIndex K (primeHorizontalGenericField C E)) :=
-    Fintype.ofFinite _
-  let B := actualRRRestrictionCanonicalMetricMatrix C hregular hdim E σ
-    hSmooth P A hConnected D
-  let e := actualRRRestrictionCanonicalPointIndexEquiv C hregular hdim E σ
-    hSmooth P A hConnected D
-  have hG : actualRRRestrictionCanonicalFrameGram C E σ hregular hdim
-      hSmooth P A hConnected D 0 = B.conjTranspose * B := by
-    rw [actualRRRestrictionCanonicalFrameGram_eq_matrix]
-    ext k l
-    simp only [Matrix.mul_apply, Matrix.conjTranspose_apply]
-    simp_rw [B, actualRRRestrictionCanonicalMetricMatrix_apply]
-    exact (Equiv.sum_comp e (fun j =>
-      star (actualRRRestrictionCanonicalEvaluationMatrix C hregular hdim E σ
-        hSmooth P A hConnected D j k) *
-      actualRRRestrictionCanonicalEvaluationMatrix C hregular hdim E σ
-        hSmooth P A hConnected D j l)).symm
-  change Real.sqrt (Matrix.det _).re = _
-  rw [hG, Matrix.det_mul, Matrix.det_conjTranspose]
-  change Real.sqrt ((star (Matrix.det B) * Matrix.det B).re) = ‖Matrix.det B‖
-  rw [Complex.conj_mul', Complex.ofReal_re, Real.sqrt_sq (norm_nonneg _)]
+  rw [actualRRRestrictionCanonicalFrameNorm, actualRRRestrictionCanonicalFrameGram_eq_metric]
+  exact actualRRSqrtDetConjTransposeMul _
 
 theorem actualRRRestrictionCanonicalMetricMatrix_det_ne_zero :
     (actualRRRestrictionCanonicalMetricMatrix C hregular hdim E σ
@@ -265,14 +285,9 @@ theorem actualRRRestrictionCanonicalMetricMatrix_det_ne_zero :
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Fintype (primeHorizontalPointIndex K (primeHorizontalGenericField C E)) :=
     Fintype.ofFinite _
-  exact (LinearEquiv.isUnit_det
-    (actualRRRestrictionFiniteMetricEvaluationEquiv C hregular hdim E σ hSmooth P A hConnected D)
-    (originalSupportedCanonicalPointBasis C E
-      ((restrictionLines% actualRRDivisorSheaf) C hregular hdim D)
-      ((restrictionLines% actualRRDivisorSheaf_locallyRankOne) C hregular hdim D) σ)
-    ((Pi.basisFun ℂ _).reindex
-      (actualRRRestrictionCanonicalPointIndexEquiv C hregular hdim E σ
-        hSmooth P A hConnected D).symm)).ne_zero
+  unfold actualRRRestrictionCanonicalMetricMatrix
+  dsimp only
+  exact (LinearEquiv.isUnit_det _ _ _).ne_zero
 
 theorem actualRRRestrictionCanonicalFrameNorm_pos :
     0 < actualRRRestrictionCanonicalFrameNorm C E σ hregular hdim hSmooth P A hConnected D 0 := by
@@ -289,10 +304,14 @@ def actualRRRestrictionUnitMetricEvaluationEquiv :
   letI : Algebra K ℂ := σ.toAlgebra
   exact (actualRRRestrictionPointEvaluationEquiv C E σ One).trans
     (LinearEquiv.piCongrRight fun j =>
-      ((restrictionGreen% actualRRUnitPointGreenDatum) C σ
-        (primeHorizontalOriginalPoint C E σ j)).coordinate)
+      (restrictionGreen% ActualRRPointGreenDatum.coordinate)
+        ((restrictionGreen% actualRRUnitPointGreenDatum) C σ (primeHorizontalOriginalPoint C E σ j)))
 
+include σ in
 private theorem actualRRRestrictionUnit_rank_card :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Fintype (primeHorizontalPointIndex K (primeHorizontalGenericField C E)) :=
+      Fintype.ofFinite _
     (originalSupportedUnitDetData C E).rank =
       Fintype.card (primeHorizontalPointIndex K (primeHorizontalGenericField C E)) := by
   letI : Algebra K ℂ := σ.toAlgebra
@@ -302,8 +321,10 @@ private theorem actualRRRestrictionUnit_rank_card :
       (actualRRRestrictionUnitMetricEvaluationEquiv C E σ))).symm
 
 def actualRRRestrictionUnitPointIndexEquiv :
+    letI : Algebra K ℂ := σ.toAlgebra
     Fin (originalSupportedUnitDetData C E).rank ≃
       primeHorizontalPointIndex K (primeHorizontalGenericField C E) := by
+  letI : Algebra K ℂ := σ.toAlgebra
   letI : Fintype (primeHorizontalPointIndex K (primeHorizontalGenericField C E)) := Fintype.ofFinite _
   exact (finCongr (actualRRRestrictionUnit_rank_card C E σ)).trans (Fintype.equivFin _).symm
 
@@ -316,40 +337,63 @@ def actualRRRestrictionUnitMetricMatrix :
     ((Pi.basisFun ℂ _).reindex (actualRRRestrictionUnitPointIndexEquiv C E σ).symm)
     (actualRRRestrictionUnitMetricEvaluationEquiv C E σ).toLinearMap
 
+private theorem actualRRUnitGreenCore_inner (q : ComplexRationalPoint C σ)
+    (x y : GeometricComplexPointFibre
+      ((Scheme.Modules.pullback (complexFibreι C σ)).obj (SheafOfModules.unit C.X.ringCatSheaf))
+      q.val) :
+    (actualRRUnitGreenCore C σ q).inner x y =
+      star ((restrictionGreen% ActualRRPointGreenDatum.coordinate)
+        ((restrictionGreen% actualRRUnitPointGreenDatum) C σ q) x) *
+      (restrictionGreen% ActualRRPointGreenDatum.coordinate)
+        ((restrictionGreen% actualRRUnitPointGreenDatum) C σ q) y := by
+  show inner ℂ ((restrictionGreen% ActualRRPointGreenDatum.coordinate)
+        ((restrictionGreen% actualRRUnitPointGreenDatum) C σ q) x / ((1 : ℝ) : ℂ))
+      ((restrictionGreen% ActualRRPointGreenDatum.coordinate)
+        ((restrictionGreen% actualRRUnitPointGreenDatum) C σ q) y / ((1 : ℝ) : ℂ)) = _
+  rw [Complex.ofReal_one, div_one, div_one]
+  exact RCLike.inner_apply' _ _
+
+private theorem actualRRRestrictionUnitMetricMatrix_apply (i k) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    actualRRRestrictionUnitMetricMatrix C E σ i k =
+      (restrictionGreen% ActualRRPointGreenDatum.coordinate)
+        ((restrictionGreen% actualRRUnitPointGreenDatum) C σ
+          (primeHorizontalOriginalPoint C E σ (actualRRRestrictionUnitPointIndexEquiv C E σ i)))
+        (actualRRRestrictionPointEvaluation C E σ (SheafOfModules.unit C.X.ringCatSheaf)
+          (actualRRRestrictionUnitPointIndexEquiv C E σ i)
+          (originalSupportedUnitPointBasis C E σ k)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Fintype (primeHorizontalPointIndex K (primeHorizontalGenericField C E)) :=
+    Fintype.ofFinite _
+  unfold actualRRRestrictionUnitMetricMatrix
+  rw [LinearMap.toMatrix_apply, Basis.repr_reindex_apply, Pi.basisFun_repr, Equiv.symm_symm,
+    LinearEquiv.coe_coe]
+  unfold actualRRRestrictionUnitMetricEvaluationEquiv
+  rw [LinearEquiv.trans_apply, LinearEquiv.piCongrRight_apply,
+    actualRRRestrictionPointEvaluationEquiv_apply]
+  rfl
+
+private theorem actualRRRestrictionUnitFrameGram_eq_metric :
+    actualRRRestrictionUnitFrameGram C E σ =
+      (actualRRRestrictionUnitMetricMatrix C E σ).conjTranspose *
+        actualRRRestrictionUnitMetricMatrix C E σ := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Fintype (primeHorizontalPointIndex K (primeHorizontalGenericField C E)) :=
+    Fintype.ofFinite _
+  ext k l
+  rw [Matrix.mul_apply]
+  unfold actualRRRestrictionUnitFrameGram
+  apply Fintype.sum_equiv (actualRRRestrictionUnitPointIndexEquiv C E σ).symm
+  intro j
+  rw [Matrix.conjTranspose_apply, actualRRRestrictionUnitMetricMatrix_apply,
+    actualRRRestrictionUnitMetricMatrix_apply, Equiv.apply_symm_apply, actualRRUnitGreenCore_inner]
+
 /-- Unit denominator transformation; its actual frame determinant is NOT set to 1. -/
 theorem actualRRRestrictionUnitFrameNorm_eq_det :
     actualRRRestrictionUnitFrameNorm C E σ =
       ‖(actualRRRestrictionUnitMetricMatrix C E σ).det‖ := by
-  letI : Algebra K ℂ := σ.toAlgebra
-  letI : Fintype (primeHorizontalPointIndex K (primeHorizontalGenericField C E)) := Fintype.ofFinite _
-  let B := actualRRRestrictionUnitMetricMatrix C E σ
-  let e := actualRRRestrictionUnitPointIndexEquiv C E σ
-  have hG : actualRRRestrictionUnitFrameGram C E σ = B.conjTranspose * B := by
-    ext k l
-    simp only [actualRRRestrictionUnitFrameGram, Matrix.mul_apply, Matrix.conjTranspose_apply]
-    change (∑ j, inner ℂ
-      (((restrictionGreen% actualRRUnitPointGreenDatum) C σ
-        (primeHorizontalOriginalPoint C E σ j)).coordinate
-        (actualRRRestrictionPointEvaluation C E σ One j (originalSupportedUnitPointBasis C E σ k)))
-      (((restrictionGreen% actualRRUnitPointGreenDatum) C σ
-        (primeHorizontalOriginalPoint C E σ j)).coordinate
-        (actualRRRestrictionPointEvaluation C E σ One j (originalSupportedUnitPointBasis C E σ l)))) = _
-    simp_rw [RCLike.inner_apply']
-    simpa only [B, actualRRRestrictionUnitMetricMatrix, LinearMap.toMatrix_apply,
-      Basis.repr_reindex_apply, Pi.basisFun_repr, Equiv.symm_symm,
-      actualRRRestrictionUnitMetricEvaluationEquiv, LinearEquiv.trans_apply,
-      LinearEquiv.piCongrRight_apply, actualRRRestrictionPointEvaluationEquiv_apply] using
-      (Equiv.sum_comp e (fun j => star
-        (((restrictionGreen% actualRRUnitPointGreenDatum) C σ
-          (primeHorizontalOriginalPoint C E σ j)).coordinate
-          (actualRRRestrictionPointEvaluation C E σ One j (originalSupportedUnitPointBasis C E σ k))) *
-        (((restrictionGreen% actualRRUnitPointGreenDatum) C σ
-          (primeHorizontalOriginalPoint C E σ j)).coordinate
-          (actualRRRestrictionPointEvaluation C E σ One j (originalSupportedUnitPointBasis C E σ l))))).symm
-  change Real.sqrt (Matrix.det _).re = _
-  rw [hG, Matrix.det_mul, Matrix.det_conjTranspose]
-  change Real.sqrt ((star (Matrix.det B) * Matrix.det B).re) = ‖Matrix.det B‖
-  rw [Complex.conj_mul', Complex.ofReal_re, Real.sqrt_sq (norm_nonneg _)]
+  rw [actualRRRestrictionUnitFrameNorm, actualRRRestrictionUnitFrameGram_eq_metric]
+  exact actualRRSqrtDetConjTransposeMul _
 
 theorem actualRRRestrictionUnitFrameNorm_pos :
     0 < actualRRRestrictionUnitFrameNorm C E σ := by
