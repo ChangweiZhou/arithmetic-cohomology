@@ -1,4 +1,5 @@
 import FaltingsRRActualOriginalComplexImageFrames
+import RequestProject.ProjectiveFiniteness.ArithmeticCurve
 
 /-! Source-only last-row application on the SAME original connecting image.
 The retained last S frame is the image of the retained middle Kfree frame.
@@ -27,7 +28,6 @@ variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
   (N : C.X.Modules) (hN : LocallyRankOne N) (σ : K →+* ℂ)
 local instance : Module.Flat (𝓞 K) K := IsLocalization.flat K (𝓞 K)⁰
-local instance : Module.Flat (𝓞 K) ℂ := Module.Flat.trans (𝓞 K) K ℂ
 
 /-- Scalar extension of the existing, fixed middle-Kfree to last-S map. -/
 def arithmeticOriginalComplexLastSameImageEquiv :
@@ -50,7 +50,7 @@ def arithmeticOriginalComplexLastSameImageEquiv :
 
 /-- Its inclusion is exactly the original connecting arrow modulo H1 torsion. -/
 theorem arithmeticOriginalComplexLastSameImageEquiv_projection
-    (x : ℂ ⊗[𝓞 K] HR (baseHom C.f) (restrictQuot E.ι N) 0) :
+    (x : letI : Algebra K ℂ := σ.toAlgebra; letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra; ℂ ⊗[𝓞 K] HR (baseHom C.f) (restrictQuot E.ι N) 0) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -87,7 +87,7 @@ def arithmeticOriginalComplexLastSEquiv :
     (arithmeticOriginalComplexKFreeEquiv C E N σ hN)
 
 @[simp] theorem arithmeticOriginalComplexLastSEquiv_val
-    (x : ℂ ⊗[𝓞 K] originalLastS C E N hN) :
+    (x : letI : Algebra K ℂ := σ.toAlgebra; letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra; ℂ ⊗[𝓞 K] originalLastS C E N hN) :
     letI : Algebra K ℂ := σ.toAlgebra
     letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
     letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -103,6 +103,7 @@ def arithmeticOriginalComplexLastSEquiv :
   change (arithmeticOriginalComplexKFreeEquiv C E N σ hN
     ((arithmeticOriginalComplexLastSameImageEquiv C E N hN σ).symm
       (arithmeticOriginalComplexLastSameImageEquiv C E N hN σ _))).val = _
+  rw [← LinearMap.baseChange_eq_ltensor]
   rw [LinearEquiv.symm_apply_apply, arithmeticOriginalComplexKFreeEquiv_projection,
     arithmeticOriginalComplexLastSameImageEquiv_projection]
   apply (arithmeticOriginalComplexH1FreeEquiv C (twistDown E.ι N) σ).injective
@@ -120,6 +121,11 @@ def arithmeticOriginalLastImageRowScalar_baseChange :=
  
   letI := (lastComplexActual% actualMiddleQ_finite) C E N hN
   letI := (lastComplexActual% actualMiddleQ_projective) C E N hN
+  letI : Module.Finite (𝓞 K) (HR (baseHom C.f) (twistDown E.ι N) 1) :=
+    ArithCoh.ProjectiveFiniteness.arithmeticCurve_Hq_finite C _ (ArithCoh.SerreLambda.localFrames_of_locallyRankOne _
+      (locallyRankOne_twistDown E.ι N E.cartier hN)) 1
+  letI : Module.Finite (𝓞 K) (HR (baseHom C.f) N 1) :=
+    ArithCoh.ProjectiveFiniteness.arithmeticCurve_Hq_finite C _ (ArithCoh.SerreLambda.localFrames_of_locallyRankOne _ hN) 1
   let δ := (originalImageConnecting C E N hN).baseChange ℂ
   let h := (originalImageInclusion C E N 1).baseChange ℂ
   let hδh := Module.Flat.lTensor_exact ℂ ((lastComplexKernel% originalLastH1_exact) C E N hN)
@@ -154,9 +160,18 @@ def arithmeticOriginalLastImageRowScalar_baseChange :=
         (h ((arithmeticOriginalComplexH1FreeEquiv C (twistDown E.ι N) σ).symm
           ((TensorProduct.AlgebraTensorModule.cancelBaseChange
             (𝓞 K) K ℂ ℂ (originalLastAf C E N)) x))) = _
-    rw [← LinearMap.comp_apply,
-      ← arithmeticOriginalComplexH1FreeArrow_square C E N σ, LinearMap.comp_apply,
-      LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
+    have hsq := LinearMap.congr_fun (arithmeticOriginalComplexH1FreeArrow_square C E N σ)
+      ((arithmeticOriginalComplexH1FreeEquiv C (twistDown E.ι N) σ).symm
+        ((TensorProduct.AlgebraTensorModule.cancelBaseChange
+          (𝓞 K) K ℂ ℂ (originalLastAf C E N)) x))
+    rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
+      LinearEquiv.apply_symm_apply] at hsq
+    rw [← hsq]
+    change _ = (arithmeticOriginalComplexH1FreeEquiv C N σ)
+      ((arithmeticOriginalComplexH1FreeEquiv C N σ).symm
+        ((TensorProduct.AlgebraTensorModule.cancelBaseChange
+          (𝓞 K) K ℂ ℂ (originalLastBf C N)) ((P.q.baseChange ℂ) x)))
+    rw [LinearEquiv.apply_symm_apply]
     exact LinearMap.congr_fun (TensorProduct.AlgebraTensorModule.lTensor_comp_cancelBaseChange
       (R := 𝓞 K) (A := K) (B := ℂ) (M := ℂ) (originalLastIntegralRow C E N hN).q) x
   imageDensity_rowScalar_baseChange P s Q eS eA eB si sq
