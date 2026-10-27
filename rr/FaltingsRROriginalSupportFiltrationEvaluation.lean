@@ -1,4 +1,4 @@
-import RequestProject.Faltings.OriginalPrimeOrderedNormStep
+import RequestProject.Faltings.OriginalPrimeOrderedQuotientSquare
 import FaltingsRRActualRestrictionPointEvaluationEquiv
 
 /-! SOURCE-ONLY. Component readback of the SAME original cokernel filtration
