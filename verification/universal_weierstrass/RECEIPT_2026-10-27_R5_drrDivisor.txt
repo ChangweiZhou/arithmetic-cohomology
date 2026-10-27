@@ -1,0 +1,52 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-27T16:05:58Z
+git_head_before_commit: c32e6f982aec7c78e92287fb6711b296e246630c
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+2766c94bef9de2e5a042bd7f67161d1b176ee422b895e8e59f71696adf6b3f65  RequestProject/Mumford/UniversalWeierstrass/DRRDivisor.lean
+bfea5e2e928e6ee9a558c6202d0fd9818958b2533f243c753bb059badcc123fe  Verification/DRRDivisorAudit.lean
+
+## command 1: lake build RequestProject.Mumford.UniversalWeierstrass.DRRDivisor
+⚠ [1849/2027] Replayed RequestProject.Mumford.UniversalWeierstrass.Weight
+⚠ [1850/2027] Replayed RequestProject.Infrastructure.SubBasis
+⚠ [1851/2027] Replayed RequestProject.Mumford.UniversalWeierstrass.TwistN
+⚠ [1866/2027] Replayed RequestProject.Infrastructure.DetLine
+⚠ [1868/2027] Replayed RequestProject.Mumford.UniversalWeierstrass.LambdaVar
+⚠ [2512/2569] Replayed RequestProject.Infrastructure.DetLineBC
+⚠ [2513/2569] Replayed RequestProject.Infrastructure.CotangentDet
+⚠ [2529/2569] Replayed RequestProject.Infrastructure.CotangentLocalization
+⚠ [2530/2569] Replayed RequestProject.Infrastructure.CotangentDetMap
+⚠ [2531/2569] Replayed RequestProject.Infrastructure.DetCompute
+⚠ [2532/2569] Replayed RequestProject.Mumford.UniversalWeierstrass.Omega
+⚠ [2534/2569] Replayed RequestProject.Mumford.UniversalWeierstrass.PairingN
+⚠ [2535/2569] Replayed RequestProject.Mumford.UniversalWeierstrass.Var2
+⚠ [2536/2569] Replayed RequestProject.Mumford.UniversalWeierstrass.C2Weights
+⚠ [2538/2569] Replayed RequestProject.Infrastructure.Fitting
+⚠ [2539/2569] Replayed RequestProject.Infrastructure.SingularLocus
+⚠ [2547/2569] Replayed RequestProject.Mumford.UniversalWeierstrass.Group
+⚠ [2559/2569] Replayed RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals
+⚠ [2580/2583] Replayed RequestProject.Mumford.UniversalWeierstrass.WeilReciprocity
+✔ [2583/2583] Built RequestProject.Mumford.UniversalWeierstrass.DRRDivisor (244s)
+Build completed successfully (2583 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DRRDivisorAudit.lean
+'ArithCoh.UniversalWeierstrass.pairingOf_nODiv_lc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.lc_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.cmpN_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.cmpN_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.cmpN_symbol_zmon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.cmpN_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.drrIsoD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.drrIsoD_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.drrIsoD_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.universalWeierstrass_drr_divisor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

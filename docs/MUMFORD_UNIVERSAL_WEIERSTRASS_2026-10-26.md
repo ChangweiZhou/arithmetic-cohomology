@@ -923,3 +923,50 @@ of `ω`, `ωωAgree l : ⟨𝒪(div l), ω⟩ ≃ ωωLine`, the `η`-based `⟨
     `ker_ideal_of_isPullback_of_isOpenImmersion` and `ΓSpecIso_naturality`.
 - So the divisor `O` used in the chart computations is the closed subscheme `V((σO W).ker)` of the
   Mathlib scheme. Its powers `I_O^n` are not compared with the Mathlib ideal-sheaf powers here.
+
+## 26. (R5) DRR for `L = 𝒪(D)`, `D` the divisor of a rational section (2026-10-27)
+
+**Status: checked.** Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_R5_drrDivisor.txt`
+(10 reports, standard). File: `DRRDivisor.lean`.
+
+**Covered.**
+- `L = 𝒪(n·O)` with `n ≥ 0`, presented as `𝒪(D)` for **any** rational section
+  `l = (f/f₂)·1_n` of degree `n` (`RSec`, `l.w = n + l.w₂`), where `D = div l = V(f) − V(f₂)`.
+- Such sections exist for every `n ≥ 0`, for example `zmon (n+2)/x`.
+
+**Not covered.**
+- `n < 0`: `λ(𝒪(n·O))` is only built for `n ≥ 0`.
+- Bundles not isomorphic to some `𝒪(n·O)`, for example `𝒪(P − O)` for a section `P ≠ O`.
+- First-slot divisors meeting `O`, other than `n·O` itself (that case is `drrIso`, §17).
+- `λ(𝒪(D))` is `λ(𝒪(n·O))`, since `𝒪(D) = 𝒪(n·O)` with rational section `l`. The new content is
+  the pairing in the divisor-`D` model.
+
+**Second slot `M = L ⊗ ω⁻¹`.**
+- On `D₊Y`: `Mn W n`, with generator `m0 = e_n ⊗ θ^∨`.
+- On `D₊Z`: `ω_Z⁻¹` (`ωZinv`), with the frame `τM 1 = −η_Z^∨`. This is the frame `1_n ⊗ η^∨` for
+  the global `η = (−η_Z, η_Y)` of `omega_trivialization`.
+- A test section `m = (g/g₂)(1_n ⊗ η^∨)` that is regular near `O` is given by `g`, `g₂` monic polar
+  of orders `n + v₂`, `v₂`, and its value `g_Y ∈ 𝒪(n·O)(D₊Y)`. They are glued by
+  `resZ g = g_Y · resZ g₂`.
+
+**Results.**
+- `pairingOf_nODiv_lc`: `N_{nO}(h ⊗ θ^∨) = lc_n(h)^n · N_{nO}(m0)` for every `h ∈ 𝒪(n·O)(D₊Y)`.
+- `lc_glue`: the gluing forces `lc_n(g_Y) = 1`.
+- `cmpN l n : ⟨𝒪(n·O), M⟩ ≃ ⟨𝒪(D), M⟩`, with `N_{nO}(m0) ↦ (−1)^n ⟨l, 1_n ⊗ η^∨⟩`.
+- `cmpN_symbol`: Deligne's relation `⟨l, m⟩ = χ(div m) ⟨1_n, m⟩`, with `χ = f/f₂`, for **every**
+  test section `m` (cross-multiplied). The proof is rational Weil reciprocity; `(−1)^n` is the tame
+  symbol at `O`.
+- `cmpN_symbol_zmon`: explicit test sections for every `n ≥ 2` (`g = zmon n · y`, `g₂ = y`,
+  `g_Y = e_n`).
+- `cmpN_trans`: `cmpN l' = cmpN l ≫ dTrans l l'`.
+- **`drrIsoD`**: `λ(𝒪(D))^{⊗12} ≃ (𝒪(Δ) ⊗ ⟨ω, ω⟩) ⊗ ⟨𝒪(D), 𝒪(D) ⊗ ω⁻¹⟩^{⊗6}`, for `Δ` a
+  non-zero-divisor.
+- **`drrIsoD_section`**: `Δ • det^{⊗12} ↦ (c₂-section ⊗ ⟨η, η⟩) ⊗ ⟨l, 1_n ⊗ η^∨⟩^{⊗6}`. The sign
+  `(−1)^{6n}` is `1`.
+- **`drrIsoD_trans`**: changing `l` to `l'` composes with `dTrans l l'`, so the canonical sections
+  correspond.
+- `universalWeierstrass_drr_divisor`: the statement over `ℤ[a₁, …, a₆]`.
+- The factor `⟨ω, ω⟩` may also be taken in the divisor model through `ωωAgree` (§24).
+
+**Limits.** These are the limits of §24 and the coverage above. No moving lemma is proved, and
+first-slot divisors through `O` other than `n·O` are not treated.

@@ -5,6 +5,20 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27 (resumed): R5. DRR for `L = 𝒪(D)`, `D = div` of a rational section (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_R5_drrDivisor.txt` (10 reports,
+standard). Details: write-up §26.
+- `drrIsoD`: `λ(𝒪(D))^{12} ≃ (𝒪(Δ) ⊗ ⟨ω,ω⟩) ⊗ ⟨𝒪(D), 𝒪(D) ⊗ ω⁻¹⟩^6`, with the pairing in the
+  divisor-`D` model of R3.
+- `drrIsoD_section`: `Δ • det^{12} ↦ (c₂ ⊗ ⟨η,η⟩) ⊗ ⟨l, 1_n ⊗ η^∨⟩^6`.
+- `drrIsoD_trans`: the isomorphism is compatible with changing the section.
+- The comparison with `N_{nO}` is Deligne's relation for every test section (`cmpN_symbol`).
+- Covered: `L = 𝒪(n·O)`, `n ≥ 0`, with `D = V(f) − V(f₂)` the divisor of any rational section
+  `(f/f₂)·1_n`.
+- Not covered: `n < 0`; bundles not isomorphic to some `𝒪(n·O)`; first-slot divisors through `O`
+  other than `n·O`.
+
 ## October 27 (resumed): R4. `curve W` quasi-separated; zero section ideal sheaf (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_R4_zeroSectionIdeal.txt` (6 reports,
