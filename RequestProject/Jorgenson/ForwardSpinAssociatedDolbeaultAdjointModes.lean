@@ -193,7 +193,7 @@ theorem originalSpinAssociatedOddHilbertMode_mem_adjoint
       T.graph := T.mem_graph x
   have hcoeff := originalSpinAssociatedOddHilbertMode_closedGraph_coefficient
     c a b hb p x (T x) hx
-  rw [inner_smul_left,star_star]
+  rw [inner_smul_left,starRingEnd_apply,star_star]
   exact hcoeff.symm
 
 /-- ORIGINAL measured spin-line TRUE HILBERT ADJOINT
@@ -222,7 +222,7 @@ theorem originalSpinAssociatedOddHilbertMode_adjoint_eigen
       T.graph := T.mem_graph x
   have hcoeff := originalSpinAssociatedOddHilbertMode_closedGraph_coefficient
     c a b hb p x (T x) hx
-  rw [inner_smul_left,star_star]
+  rw [inner_smul_left,starRingEnd_apply,star_star]
   exact hcoeff.symm
 
 end ArithCoh.Jorgenson.ForwardFlatTorus
