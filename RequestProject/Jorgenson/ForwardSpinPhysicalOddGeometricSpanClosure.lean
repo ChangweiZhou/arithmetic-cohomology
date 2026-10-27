@@ -111,8 +111,7 @@ old complete full Fourier finite graph core. -/
 theorem originalSpinOddGeometricC2Span_closure_eq_closedFourier
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
     (Submodule.span ℂ
-      (originalSpinPhysicalOddGeometricC2Graph c a b hb)).
-        topologicalClosure =
+      (originalSpinPhysicalOddGeometricC2Graph c a b hb)).topologicalClosure =
       (originalCoverPhysicalOddDolbeaultFourierOperator c a b hb).graph := by
   let E := OriginalCoverPhysicalL2 c a b hb
   let e := originalCoverPhysicalFourierBasis c a b hb
@@ -131,7 +130,7 @@ theorem originalSpinOddGeometricC2Span_closure_eq_closedFourier
        originalCoverPhysicalOddL2 c a b hb) :=
     Submodule.span ℂ (originalSpinPhysicalOddGeometricC2Graph c a b hb)
   apply le_antisymm
-  · exact Submodule.topologicalClosure_minimal
+  · exact Submodule.topologicalClosure_minimal _
       (originalSpinOddGeometricC2Span_subset_closedFourier c a b hb)
       (originalCoverPhysicalOddDolbeaultFourierOperator_isClosed c a b hb)
   · intro p hp
