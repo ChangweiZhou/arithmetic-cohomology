@@ -5,6 +5,26 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27 (round T): T2/T3. `𝒪(n·O − Q)` for all `n ∈ ℤ`; a uniform VAR2 and DRR from it (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_T23_uniform.txt` (42 reports,
+standard). It also re-checks the T1 files after the rename `finrank_FQ → finrank_FQw` in
+`RestrictNeg.lean`. Details: write-up §34–35.
+
+**Point steps.** The long exact sequence of a subcomplex `C' ⊂ C` with `C/C' ≃ F[0]`, and
+determinant isomorphisms in its two clean regimes, characterized for every splitting and basis.
+
+**`𝒪(n·O − Q)`.** `Q = (x₀, 0)` and every `n ∈ ℤ`: Čech complexes, `H⁰`, `H¹`, bases, `λ`, and the
+determinant isomorphism of the restriction sequence along `Q`.
+
+**Uniform VAR2.** `var2Up` and `var2Down` take one restriction step. They are applied by
+induction, starting from `𝒪`:
+- along `O`, giving `𝒪(n·O)` for every `n ∈ ℤ`;
+- along `Q`, giving `𝒪(n·O − Q)`.
+
+**DRR.** `drrP`, `drrM`, `drrQP` and `drrQN`, each with its section theorem. Universal instances
+are `universalWeierstrass_drr_uniform` and `universalWeierstrass_drr_twistQ`.
+
 ## October 27 (round T): T1. DRR for `L = 𝒪(−m·O)`, `m ≥ 1` (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_T1_drrNeg.txt` (23 reports,

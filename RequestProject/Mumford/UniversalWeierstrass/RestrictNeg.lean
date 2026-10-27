@@ -95,12 +95,12 @@ lemma fqBasis_apply (w : ℤ) (u : Unit) : fqBasis W w u = fqGen W w := by
   rw [fqBasis, Basis.map_apply, Basis.singleton_apply, LinearEquiv.symm_apply_eq]
   exact (fqCoeff_gen W w).symm
 
-lemma finrank_FQ (w : ℤ) : finrank k (FQ W w) = 1 := by
+lemma finrank_FQw (w : ℤ) : finrank k (FQ W w) = 1 := by
   rw [LinearEquiv.finrank_eq (fqEquiv W w), finrank_self]
 
 /-- The basis `fqGen w`, indexed by `Fin (finrank)`. -/
 def fqTop (w : ℤ) : Basis (Fin (finrank k (FQ W w))) k (FQ W w) :=
-  (fqBasis W w).reindex ((Equiv.ofUnique Unit (Fin 1)).trans (finCongr (finrank_FQ W w).symm))
+  (fqBasis W w).reindex ((Equiv.ofUnique Unit (Fin 1)).trans (finCongr (finrank_FQw W w).symm))
 
 lemma fqTop_apply (w : ℤ) (i) : fqTop W w i = fqGen W w := by
   rw [fqTop, Basis.reindex_apply, fqBasis_apply]
@@ -250,7 +250,7 @@ theorem restrictNeg_gen (m : ℕ) (hm : 1 ≤ m) (s : Split (deltaNeg W m) m)
     (hb : ∀ j : Fin m, b ((finCongr (finrank_H1Neg W hm)).symm j) = piNeg W m (s.ℓ j)) :
     restrictNeg W m hm (gen b (h0NegBasis W hm)) =
       gen (s.top bF) (h0NegBasis W (by omega : 1 ≤ m + 1)) ⊗ₜ
-        bF (Fin.cast (finrank_FQ W _).symm 0) := by
+        bF (Fin.cast (finrank_FQw W _).symm 0) := by
   set B0 := h1NegBasis W hm
   set T0 := h1AdBasis W m hm
   set e0 := h0NegBasis W hm
@@ -267,12 +267,12 @@ theorem restrictNeg_gen (m : ℕ) (hm : 1 ≤ m) (s : Split (deltaNeg W m) m)
     rfl
   have hT := Split.top_det (splitNeg W m hm) s (fqTop W (-(m : ℤ))) bF
   set c3 := (fqTop W (-(m : ℤ))).det bF
-  have hc3 : bF (Fin.cast (finrank_FQ W _).symm 0) = c3 • fqGen W (-(m : ℤ)) := by
-    rw [show c3 = _ from ArithCoh.Infrastructure.det_rank_one (finrank_FQ W _) (fqTop W _) bF]
+  have hc3 : bF (Fin.cast (finrank_FQw W _).symm 0) = c3 • fqGen W (-(m : ℤ)) := by
+    rw [show c3 = _ from ArithCoh.Infrastructure.det_rank_one (finrank_FQw W _) (fqTop W _) bF]
     haveI : Subsingleton (Fin (finrank k (FQ W (-(m : ℤ))))) := by
-      rw [finrank_FQ]; infer_instance
+      rw [finrank_FQw]; infer_instance
     conv_lhs => rw [← (fqTop W (-(m : ℤ))).sum_repr (bF _)]
-    rw [Finset.sum_eq_single (Fin.cast (finrank_FQ W _).symm 0)
+    rw [Finset.sum_eq_single (Fin.cast (finrank_FQw W _).symm 0)
       (fun i _ hi => absurd (Subsingleton.elim i _) hi) (fun h => absurd (Finset.mem_univ _) h),
       fqTop_apply]
   have h1 := Basis_det_mul_det b B0

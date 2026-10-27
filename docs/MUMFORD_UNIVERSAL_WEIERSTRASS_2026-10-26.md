@@ -1234,3 +1234,83 @@ Write `S = 𝒪(−O)|_O` (the conormal line) and `FQ w = 𝒪(w·O)|_O = Fil w 
   only in nonnegative degree.
 - The isomorphisms are defined basis-to-basis. Their canonicity is carried by the
   characterization theorems listed above.
+
+## 34. `𝒪(n·O − Q)` for every `n ∈ ℤ`, `Q = (x₀, 0)` (2026-10-27, round T, item 2)
+
+The receipt is `verification/universal_weierstrass/RECEIPT_2026-10-27_T23_uniform.txt`, together
+with §35. The files are:
+- `Infrastructure/CechPointStep.lean`, `DetStep.lean`, `PointStepBases.lean`;
+- `UniversalWeierstrass/TwistQ.lean`.
+
+**Point steps** (`CechPointStep.lean`). A `PointStep d' d F` is a subcomplex `C' ⊂ C` of two-term
+complexes with `C/C' ≃ F[0]`. Its fields say that `H⁰(C/C') = F` via `e` and `H¹(C/C') = 0`. The
+long exact sequence `0 → H⁰(C') → H⁰(C) → F → H¹(C') → H¹(C) → 0` is proved there, with the
+connecting map `conn`. Two regimes follow:
+- `H⁰(C) → F` onto ⇒ `H¹(C') ≅ H¹(C)`;
+- `H⁰(C) → F` zero ⇒ `H⁰(C') ≅ H⁰(C)` and `conn` is injective.
+
+**Determinants** (`DetStep.lean`, `PointStepBases.lean`).
+- `detStepS : DetLine E M ≃ DetLine E N ⊗ L` for `0 → N → M → L → 0`.
+- `detStepZ : DetLine M F ≃ DetLine M' F ⊗ L` for `0 → L → M' → M → 0`.
+- `detCongr` transports `DetLine` along isomorphisms.
+- Each is characterized for **every** splitting and basis: `detStepS_gen`, `detStepZ_gen`,
+  `detCongr_gen`.
+- `kerBasis` gives the basis `h_{j+1} − c_j h_0` of the kernel.
+- `det_rotate_unipotent` computes the sign `(−1)^r` of the adapted basis.
+
+**The bundle** (`TwistQ.lean`). `Q = (x₀, 0)` misses `D₊Y`, so `𝒪(n·O − Q)` is `m_Q` on `D₊Z` and
+`𝒪(n·O)` on `D₊Y`.
+- The Čech differentials are `dQP n` (`n ≥ 0`) and `dQN m` (`n = −m`).
+- `stepP` and `stepN` are the restriction sequences `0 → L(−Q) → L → k_Q → 0`, with `e` the
+  evaluation at `Q`.
+
+The cohomology:
+- `n ≥ 0`: the section `1` evaluates to `1`, so `h1QPEquiv : H¹(L(−Q)) ≅ H¹(L)`. `h0QPBasis` is the
+  basis `s_j − s_j(Q)·1`.
+- `n < 0`: `H⁰ = 0` and `0 → k → H¹(L(−Q)) → H¹(L) → 0`. `splitQN` splits it by the classes of
+  the weight-`w_j` monomials, and `h1QNBasis` is the resulting basis.
+
+`rQP n` and `rQN m` are the determinant isomorphisms `λ(L) ≃ λ(L(−Q)) ⊗ k`:
+- `rQP_gen`: `det ↦ (−1)^{h⁰−1} det' ⊗ 1`;
+- `rQN_gen`: `det ↦ det' ⊗ 1`.
+
+## 35. A uniform VAR2, and DRR from it (2026-10-27, round T, item 3)
+
+Files: `Infrastructure/Var2Step.lean`, `DualStep.lean`; `UniversalWeierstrass/Var2Uniform.lean`,
+`DRRUniform.lean`.
+
+**The step lemma** (`Var2Step.lean`). Take `0 → L(−S) → L → F → 0` along a section `S`, with
+- `r : λ(L) ≃ λ(L(−S)) ⊗ F`, and
+- `q : ⟨L, L ⊗ ω⁻¹⟩ ≃ ⟨L(−S), L(−S) ⊗ ω⁻¹⟩ ⊗ F^{⊗2}`.
+
+Then `var2Up` turns VAR2 for `L(−S)` into VAR2 for `L`, and `var2Down` does the reverse. `var2Down`
+cancels the line `F^{⊗2}` (`cancelLine`). Both track generators (`var2Up_apply`,
+`var2Down_apply`).
+
+**Induction on the divisor** (`Var2Uniform.lean`, `DRRUniform.lean`). Every VAR2 below is built
+from VAR2 for `𝒪` (the identity, `vP0`) by these two operations only.
+
+| class | VAR2 | `r` | `q` |
+|---|---|---|---|
+| `𝒪(n·O)`, `n ≥ 0` | `vP` | `restrictStep` | `qP`: regrouping `N_{nO} ≅ T^{⊗n(n+1)}` with `L|_O ≅ T^{⊗(n+1)}` |
+| `𝒪(−(m+1)·O)` | `vM` | `restrictNegZero`, `restrictNeg` | `qM0`, and `qM = dualStep(qN)`, where `qN` regroups `N_{jO} ≅ S^{⊗j(j−1)}` |
+| `𝒪(n·O − Q)`, `n ≥ 0` | `vQP` | `rQP` | `qQ`: `⟨𝒪(Q), M⟩^∨ ≅ k` by the adjunction functional `φQ` |
+| `𝒪(−(m+1)·O − Q)` | `vQN` | `rQN` | `qQ` |
+
+The pairing is in the norm convention: `⟨𝒪(n·O − Q), M⟩ = ⟨𝒪(n·O), M⟩ ⊗ N_Q(M|_Q)^∨`. Near `O`,
+`𝒪(n·O − Q) = 𝒪(n·O)` because `Q ∉ D₊Y`, and on `D₊Z`, `M = m_Q ⊗ ω_Z⁻¹` for every `n`.
+
+**DRR.** `drrP`, `drrM`, `drrQP` and `drrQN` come from the uniform VAR2 together with Mumford
+(`mumC2`). Each has a section theorem:
+`Δ • det^{⊗12} ↦ (c₂-section ⊗ ⟨η, η⟩) ⊗ p^{⊗6}`, where `p` is the canonical pairing generator.
+
+Universal instances:
+- `universalWeierstrass_drr_uniform`: `𝒪(n·O)` for all `n ∈ ℤ`, over `ℤ[a₁, …, a₆]`;
+- `universalWeierstrass_drr_twistQ`: `𝒪(n·O − Q)` for all `n ∈ ℤ`, over `WQ = ℤ[a₁, a₂, a₄, x₀]`.
+
+**Limits.**
+- The pairing steps `qP` and `qN` regroup normal forms in `T = 𝒪(O)|_O` and `S = 𝒪(−O)|_O`. Their
+  ingredients `normIso`, `fibreIso`, `mulIso` and `mulS` are characterized intrinsically; the
+  regrouping itself is on generators.
+- `qM0` identifies three canonically trivial lines on their generators.
+- Only one section `Q`, with `y₀ = 0`, is covered here.

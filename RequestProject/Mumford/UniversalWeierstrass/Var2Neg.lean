@@ -74,7 +74,7 @@ theorem h1NegBasis_det_h1Ad (m : ℕ) (hm : 1 ≤ m) :
     intro i j
     rw [Matrix.reindex_apply, Matrix.submatrix_apply, Basis.toMatrix_apply, h1NegBasis_repr,
       Equiv.apply_symm_apply]
-  have hFQ := finrank_FQ W (-(m : ℤ))
+  have hFQ := finrank_FQw W (-(m : ℤ))
   have hsplit := (splitNeg W m hm).finrank_eq (fqTop W (-(m : ℤ)))
   have h0 : ∀ i, h1CoordQ W (m + 1) h1 (v (e.symm 0)) i = if i = Fin.last m then -1 else 0 := by
     intro i
