@@ -56,9 +56,10 @@ theorem originalAdjunctionIntegralPairingLinear_rTensor :
 existing faithful tensor cancellation. No finite-support duality is used. -/
 theorem originalAdjunctionIntegralPairingLinear_bijective :
     Function.Bijective (originalAdjunctionIntegralPairingLinear C E hO) := by
-  apply (Module.Invertible.rTensor_bijective_iff («R» := 𝓞 K) (M := L)).mp
-  rw [originalAdjunctionIntegralPairingLinear_rTensor C E hO]
-  exact (originalAdjunctionIntegralRightStabilized C E hO).bijective
+  have h := (congrArg (fun g : ((B ⊗[R] W) ⊗[R] L) →ₗ[R] (R ⊗[R] L) => Function.Bijective ⇑g)
+    (originalAdjunctionIntegralPairingLinear_rTensor C E hO)).mpr
+      (originalAdjunctionIntegralRightStabilized C E hO).bijective
+  exact (Module.Invertible.rTensor_bijective_iff («R» := 𝓞 K) (M := L)).mp h
 
 def originalAdjunctionIntegralPairing : (B ⊗[R] W) ≃ₗ[R] R :=
   LinearEquiv.ofBijective (originalAdjunctionIntegralPairingLinear C E hO)
@@ -73,21 +74,26 @@ def originalAdjunctionIntegralDetDual : W ≃ₗ[R] Module.Dual R B :=
 /-- Its evaluation is exactly the cancelled original pairing. -/
 theorem originalAdjunctionIntegralDetDual_apply (w : W) (b : B) :
     originalAdjunctionIntegralDetDual C E hO w b =
-      originalAdjunctionIntegralPairing C E hO (b ⊗ₜ[R] w) := rfl
+      originalAdjunctionIntegralPairing C E hO (b ⊗ₜ[R] w) := by
+  unfold originalAdjunctionIntegralDetDual
+  rw [Module.Invertible.linearEquivDual, LinearEquiv.ofBijective_apply,
+    TensorProduct.curry_apply, LinearEquiv.coe_coe, LinearEquiv.trans_apply,
+    TensorProduct.comm_tmul]
 
+set_option maxHeartbeats 2000000 in
 /-- Recover the original stabilized map from this actual pairing. -/
 theorem originalAdjunctionIntegralPairing_stabilized
     (x : L) (b : B) (w : W) :
     originalAdjunctionIntegralStabilized C E hO ((x ⊗ₜ[R] b) ⊗ₜ[R] w) =
       originalAdjunctionIntegralPairing C E hO (b ⊗ₜ[R] w) • x := by
-  have h := congrArg (fun f => (TensorProduct.lid R L)
-      (f ((b ⊗ₜ[R] w) ⊗ₜ[R] x)))
-    (originalAdjunctionIntegralPairingLinear_rTensor C E hO)
-  simpa only [originalAdjunctionIntegralRightStabilized,
-    LinearEquiv.toLinearMap_apply, LinearEquiv.trans_apply,
-    TensorProduct.comm_tmul, TensorProduct.assoc_symm_tmul,
-    TensorProduct.lid_tmul, LinearEquiv.apply_symm_apply,
-    LinearMap.rTensor_tmul, originalAdjunctionIntegralPairing,
-    LinearEquiv.ofBijective_apply] using h.symm
+  have h := LinearMap.congr_fun (originalAdjunctionIntegralPairingLinear_rTensor C E hO)
+    ((b ⊗ₜ[R] w) ⊗ₜ[R] x)
+  simp only [LinearMap.rTensor_tmul, LinearEquiv.coe_coe] at h
+  unfold originalAdjunctionIntegralRightStabilized at h
+  simp only [LinearEquiv.trans_apply, TensorProduct.comm_tmul,
+    TensorProduct.assoc_symm_tmul] at h
+  have h2 := congrArg (TensorProduct.lid R L) h
+  simp only [LinearEquiv.apply_symm_apply, TensorProduct.lid_tmul] at h2
+  exact h2.symm
 
 end ArithCoh.Faltings.RiemannRochConstruction
