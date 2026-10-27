@@ -84,8 +84,8 @@ theorem complexFibreOriginalLengthTwoEvaluation_apply
   classical
   by_cases h : w = z
   · subst w
-    simp only [complexFibreOriginalLengthTwoEvaluation,
-      dif_pos rfl, complexFibrePrincipalOriginalFirstJet_apply, dslope_same]
+    simp only [complexFibreOriginalLengthTwoEvaluation, ↓reduceDIte,
+      complexFibrePrincipalOriginalFirstJet_apply, dslope_same]
   · simp only [complexFibreOriginalLengthTwoEvaluation, dif_neg h]
     change
       (complexFibrePrincipalChartEvaluationAlgHom
