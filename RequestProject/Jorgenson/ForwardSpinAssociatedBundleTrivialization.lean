@@ -104,22 +104,19 @@ noncomputable def originalSpinAssociatedRawLocalPartialHomeomorph
       OpenPartialHomeomorph
         (OriginalSpinAssociatedLocalTotal c a b hb y)
         (OriginalSpinAssociatedTotal c a b hb) :=
-    ((originalSpinAssociatedLocalTotal_isOpen c a b hb y).
-      isOpenEmbedding_subtypeVal).toOpenPartialHomeomorph Subtype.val
+    ((originalSpinAssociatedLocalTotal_isOpen c a b hb y).isOpenEmbedding_subtypeVal).toOpenPartialHomeomorph Subtype.val
   let eFrame :
       OpenPartialHomeomorph
         (OriginalSpinAssociatedLocalTotal c a b hb y)
         ({z : OriginalSpinGeometricBase a b hb //
           z ∈ originalSpinCoverFrameBase c a b hb y} × ℂ) :=
-    (originalSpinAssociatedLocalFrameHomeomorph c a b hb y).symm.
-      toOpenPartialHomeomorph
+    (originalSpinAssociatedLocalFrameHomeomorph c a b hb y).symm.toOpenPartialHomeomorph
   let eBase :
       OpenPartialHomeomorph
         ({z : OriginalSpinGeometricBase a b hb //
           z ∈ originalSpinCoverFrameBase c a b hb y} × ℂ)
         (OriginalSpinGeometricBase a b hb × ℂ) :=
-    (((originalSpinCoverFrameBase_open c a b hb y).
-      isOpenEmbedding_subtypeVal).prodMap
+    (((originalSpinCoverFrameBase_open c a b hb y).isOpenEmbedding_subtypeVal).prodMap
         (Topology.IsOpenEmbedding.id)).toOpenPartialHomeomorph
       (Prod.map Subtype.val id)
   exact (eTotal.symm.trans eFrame).trans eBase
@@ -139,6 +136,11 @@ theorem originalSpinAssociatedRawLocalPartialHomeomorph_source
     Topology.IsOpenEmbedding.toOpenPartialHomeomorph_target,
     Homeomorph.toOpenPartialHomeomorph_source,
     originalSpinAssociatedLocalTotal_isOpen]
+  constructor
+  · rintro ⟨u, rfl⟩
+    exact u.property
+  · intro h
+    exact ⟨⟨t, h⟩, rfl⟩
 
 /-- The original sign-line partial frame's target is exactly
 the product of its old original base open with ALL ℂ fibres. -/
@@ -174,8 +176,23 @@ theorem originalSpinAssociatedRawLocalPartialHomeomorph_fst
   have hbase := congrArg
     (fun z : OriginalSpinAssociatedLocalTotal c a b hb y =>
       originalSpinAssociatedProjection c a b hb z.val) h
-  simpa [originalSpinAssociatedRawLocalPartialHomeomorph] using
-    hframe.symm.trans hbase
+  letI : Nonempty {t : OriginalSpinAssociatedTotal c a b hb //
+      originalSpinAssociatedProjection c a b hb t ∈
+        originalSpinCoverFrameBase c a b hb y} := ⟨⟨t, hb'⟩⟩
+  have key : ((originalSpinAssociatedLocalTotal_isOpen c a b hb
+      y).isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph
+        (Subtype.val : OriginalSpinAssociatedLocalTotal c a b hb y → _)).symm t =
+      (⟨t, hb'⟩ : OriginalSpinAssociatedLocalTotal c a b hb y) :=
+    by
+      have hl := ((originalSpinAssociatedLocalTotal_isOpen c a b hb
+        y).isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph
+          (Subtype.val : OriginalSpinAssociatedLocalTotal c a b hb y → _)).left_inv
+            (x := (⟨t, hb'⟩ : OriginalSpinAssociatedLocalTotal c a b hb y))
+            (Set.mem_univ _)
+      exact hl
+  simp [originalSpinAssociatedRawLocalPartialHomeomorph]
+  rw [key]
+  exact hframe.symm.trans hbase
 
 /-- MAIN Mathlib geometric object: an ACTUAL original elliptic
 sign-line bundle trivialization with fibre ℂ over each of the

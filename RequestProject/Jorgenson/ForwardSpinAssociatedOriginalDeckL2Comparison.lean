@@ -92,25 +92,28 @@ theorem originalCoverPhysicalDeckL2_coeFn_originalGeometry
     rfl
   have hU :=
     measureEquivL2_coeFn E.toMeasurableEquiv hE (D g)
-  rw [← hTop] at hU
+  rw [show measureEquivL2 E.toMeasurableEquiv hE (D g) =
+    originalCoverPhysicalDeckL2Equiv c a b hb f from hTop.symm] at hU
   have hDeckRep := originalCoverDeckTorusL2_coeFn c g
   have hDeckPhysical :=
     hE.quasiMeasurePreserving.ae hDeckRep
   have hgApply : U g = f := U.apply_symm_apply f
   have hGphys := measureEquivL2_coeFn E.toMeasurableEquiv hE g
-  rw [hgApply] at hGphys
+  rw [show measureEquivL2 E.toMeasurableEquiv hE g = f from hgApply] at hGphys
   have hGtorus := hEinverse.quasiMeasurePreserving.ae hGphys
   have hGinv :
-      g =ᵐ[volume : Measure (UnitAddTorus (Fin 2))]
+      g =ᵐ[Measure.pi (fun _ : Fin 2 =>
+        (AddCircle.haarAddCircle : Measure UnitAddCircle))]
         (fun q => f (E.symm q)) := by
     filter_upwards [hGtorus] with q hq
     have h := hq
-    rw [E.apply_symm_apply] at h
+    rw [Function.comp_apply, E.toMeasurableEquiv.apply_symm_apply] at h
     exact h.symm
   have hQ : MeasurePreserving
       (fun x : OriginalSpinPhysicalCover c a b hb =>
         originalCoverDeckHalfTurn c + E x)
-      μX (volume : Measure (UnitAddTorus (Fin 2))) :=
+      μX (Measure.pi (fun _ : Fin 2 =>
+        (AddCircle.haarAddCircle : Measure UnitAddCircle))) :=
     hDeck.comp hE
   have hGafterDeck :=
     hQ.quasiMeasurePreserving.ae hGinv

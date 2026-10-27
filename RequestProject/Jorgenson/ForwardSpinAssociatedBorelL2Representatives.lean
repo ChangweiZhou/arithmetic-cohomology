@@ -74,6 +74,7 @@ UNCOMPILED source proof candidates only.
 @[expose] public noncomputable section
 
 open Set MeasureTheory
+open ArithCoh.Jorgenson.ForwardLpMeasureEquiv
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
@@ -82,12 +83,16 @@ local instance originalRepCoverMeasurable
     MeasurableSpace (OriginalSpinPhysicalCover c a b hb) := borel _
 
 local instance originalRepBaseMeasurable
-    (a b : ℝ) (hb : 0 < b) :
-    MeasurableSpace (OriginalSpinGeometricBase a b hb) := borel _
+    (a b : ℝ) (hb : b ≠ 0) :
+    MeasurableSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) := borel _
 
 local instance originalRepBaseBorel
-    (a b : ℝ) (hb : 0 < b) :
-    BorelSpace (OriginalSpinGeometricBase a b hb) := ⟨rfl⟩
+    (a b : ℝ) (hb : b ≠ 0) :
+    BorelSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) := ⟨rfl⟩
+
+local instance originalRepTotalMeasurable
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+    MeasurableSpace (OriginalSpinAssociatedTotal c a b hb) := borel _
 
 /-- The signed BOREL sheet representative of an original
 measurable base coefficient g, as an ACTUAL complex function
@@ -103,16 +108,13 @@ theorem originalSpinBorelSignedPairCoefficient_measurable
     (g : OriginalSpinGeometricBase a b hb → ℂ)
     (hg : Measurable g) :
     Measurable (originalSpinBorelSignedPairCoefficient (hb := hb) g) := by
+  classical
   have hflag : MeasurableSet
     {p : OriginalSpinGeometricBase a b hb × Bool | p.2=true} :=
-    (measurable_snd : Measurable
-      (fun p : OriginalSpinGeometricBase a b hb × Bool => p.2)).
-        measurableSet_eq measurable_const
-  exact (Measurable.ite hflag
+    measurable_snd (measurableSet_singleton true)
+  convert Measurable.ite hflag
     (hg.comp measurable_fst).neg
-    (hg.comp measurable_fst)).congr_fun (by
-      rintro ⟨y,flag⟩
-      cases flag <;> rfl)
+    (hg.comp measurable_fst) using 1
 
 theorem originalSpinBorelSignedPairCoefficient_odd
     {a b : ℝ} {hb : 0 < b}
@@ -131,7 +133,8 @@ theorem originalSpinBorelSignedPairCoefficient_norm
     (p : OriginalSpinGeometricBase a b hb × Bool) :
     ‖originalSpinBorelSignedPairCoefficient (hb := hb) g p‖ =
       ‖g p.1‖ := by
-  cases p.2 <;>
+  rcases p with ⟨y,flag⟩
+  cases flag <;>
     simp [originalSpinBorelSignedPairCoefficient]
 
 /-- The intrinsic original Hermitian gauge section norm integral
@@ -155,15 +158,10 @@ theorem originalSpinBorelSignedPair_lintegral_eq_base
   let ν := flatComplexQuotientArea a b hb.ne'
   have hMap := originalSpinBorelTwoSheetMeasure_base_marginal
     c a b hb
-  have hm := lintegral_map'
-    (μ := μ) (g := Prod.fst)
-    (f := fun y : OriginalSpinGeometricBase a b hb =>
-      ENNReal.ofReal (‖g y‖^2))
-    (by simpa only [hMap] using
-      (ENNReal.measurable_ofReal.comp
-        ((hg.norm).pow_const 2)).aemeasurable)
-    measurable_fst.aemeasurable
-  simpa only [hMap] using hm
+  have hmeas : Measurable (fun y : OriginalSpinGeometricBase a b hb =>
+      ENNReal.ofReal (‖g y‖^2)) :=
+    ENNReal.measurable_ofReal.comp ((hg.norm).pow_const 2)
+  rw [← hMap, lintegral_map hmeas measurable_fst]
 
 /-- Every measurable coefficient's genuine original sign-line
 fibre metric square is exactly the literal scalar norm-square
@@ -206,8 +204,7 @@ theorem originalSpinAssociatedOddifyL2Representative_measurable
   have hf : Measurable (f.val : OriginalSpinGeometricBase a b hb × Bool → ℂ) :=
     (Lp.stronglyMeasurable f.val).measurable
   exact (hf.sub
-    (hf.comp (originalSpinBorelBoolFlipEquiv a b hb).measurable)).
-      div_const 2
+    (hf.comp (originalSpinBorelBoolFlipEquiv a b hb).measurable)).div_const 2
 
 /-- The independently symmetrized measurable representative
 is EXACTLY anti-invariant under sheet flip POINTWISE,
@@ -245,7 +242,9 @@ theorem originalSpinAssociatedOddifyL2Representative_ae_eq
       (fun p => f.val (originalSpinBorelBoolFlip p))
         =ᵐ[originalSpinBorelTwoSheetMeasure c a b hb]
         (fun p => -f.val p) := by
-    have heq := f.property
+    have heq : measureEquivL2 (originalSpinBorelBoolFlipEquiv a b hb)
+        (originalSpinBorelBoolFlip_measurePreserving c a b hb) f.val = -f.val :=
+      f.property
     rw [heq] at hFlip
     exact hFlip.symm.trans hNeg
   filter_upwards [hOdd] with p hp
