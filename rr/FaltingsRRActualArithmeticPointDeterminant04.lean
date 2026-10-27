@@ -595,6 +595,22 @@ def originalArithmeticModelPointH1 (f : TwoTermHom (M).d (N).d) (hf : IsQuasiIso
   ((e₁).symm.trans (LinearEquiv.ofBijective (originalComplexConeHom (K := K) f).H1map
     (originalComplexConeHom_isQuasiIso f hf).2)).trans e'₁
 
+/-- Abstract pasting of the coordinate, transport and conjugation squares. -/
+private theorem originalLinearEquiv_conjugateSquare
+    {X X' Y Y' Z Z' : Type*}
+    {_ : AddCommMonoid X} {_ : Module ℂ X} {_ : AddCommMonoid X'} {_ : Module ℂ X'}
+    {_ : AddCommMonoid Y} {_ : Module ℂ Y} {_ : AddCommMonoid Y'} {_ : Module ℂ Y'}
+    {_ : AddCommMonoid Z} {_ : Module ℂ Z} {_ : AddCommMonoid Z'} {_ : Module ℂ Z'}
+    {A : X ≃ₗ[ℂ] X'} {Λ : X ≃ₗ[ℂ] Z} {Λ' : X' ≃ₗ[ℂ] Z'}
+    {Cp : X ≃ₗ[ℂ] Y} {Cq : X' ≃ₗ[ℂ] Y'} {E : Y ≃ₗ[ℂ] Z} {E' : Y' ≃ₗ[ℂ] Z'}
+    {G : Y ≃ₗ[ℂ] Y'} {T : Z ≃ₗ[ℂ] Z'}
+    (h1 : Λ = Cp.trans E) (h2 : Λ' = Cq.trans E') (h3 : A.trans Cq = Cp.trans G)
+    (h4 : E.trans T = G.trans E') :
+    A.trans Λ' = Λ.trans T := by
+  subst h1 h2
+  rw [← LinearEquiv.trans_assoc, h3, LinearEquiv.trans_assoc, ← h4,
+    ← LinearEquiv.trans_assoc]
+
 /-- The fixed original arithmetic-lambda map commutes with the actual
 normalized model transport. -/
 theorem originalArithmeticPointLambdaEquiv_modelTransport
@@ -636,30 +652,17 @@ theorem originalArithmeticPointLambdaEquiv_modelTransport
       (complexLine C.toProjectiveFlatRelativeCurve σ L') 0) := Module.Finite.equiv e'₀
   letI : FiniteDimensional ℂ (pointH C.toProjectiveFlatRelativeCurve σ
       (complexLine C.toProjectiveFlatRelativeCurve σ L') 1) := Module.Finite.equiv e'₁
-  apply LinearEquiv.ext
-  intro v
-  have h1 := LinearEquiv.congr_fun
-    (originalArithmeticPointLambdaEquiv_cohomologyCoordinate C L hL σ) v
-  have h2 := LinearEquiv.congr_fun
-    (originalArithmeticPointLambdaEquiv_cohomologyCoordinate C L' hL' σ)
-    (((twoTermDetTransport p₀ p₁ q₀ q₁ f hf).baseChange (𝓞 K) ℂ _ _) v)
-  have h3 := LinearEquiv.congr_fun
-    (originalTwoTermTransport_topCohomology p₀ p₁ q₀ q₁ f hf) v
-  have h4 := LinearEquiv.congr_fun (originalCohomologyTransport_conjugate
-    (Module.finBasis ℂ (TwoTermH0 (complexDifferential (K := K) (M).d)))
-    (Module.finBasis ℂ (TwoTermH1 (complexDifferential (K := K) (M).d)))
-    e₀ e₁ e'₀ e'₁
-    (LinearEquiv.ofBijective (originalComplexConeHom (K := K) f).H0map
-      (originalComplexConeHom_isQuasiIso f hf).1)
-    (LinearEquiv.ofBijective (originalComplexConeHom (K := K) f).H1map
-      (originalComplexConeHom_isQuasiIso f hf).2))
-    (originalIntegralCohomologyCoordinate p₀ p₁ (M).d v)
-  simp only [LinearEquiv.trans_apply] at h1 h2 h3 h4 ⊢
-  have k1 := h2.trans (congrArg (cohomologyExteriorTransport e'₀ e'₁) h3)
-  have k2 := k1.trans h4.symm
-  have k3 := k2.trans (congrArg (fun w => cohomologyExteriorTransport
-    (originalArithmeticModelPointH0 C L hL σ L' hL' f hf)
-    (originalArithmeticModelPointH1 C L hL σ L' hL' f hf) w) h1.symm)
-  exact k3
+  apply originalLinearEquiv_conjugateSquare
+  · exact originalArithmeticPointLambdaEquiv_cohomologyCoordinate C L hL σ
+  · exact originalArithmeticPointLambdaEquiv_cohomologyCoordinate C L' hL' σ
+  · exact originalTwoTermTransport_topCohomology p₀ p₁ q₀ q₁ f hf
+  · exact (originalCohomologyTransport_conjugate
+      (Module.finBasis ℂ (TwoTermH0 (complexDifferential (K := K) (M).d)))
+      (Module.finBasis ℂ (TwoTermH1 (complexDifferential (K := K) (M).d)))
+      e₀ e₁ e'₀ e'₁
+      (LinearEquiv.ofBijective (originalComplexConeHom (K := K) f).H0map
+        (originalComplexConeHom_isQuasiIso f hf).1)
+      (LinearEquiv.ofBijective (originalComplexConeHom (K := K) f).H1map
+        (originalComplexConeHom_isQuasiIso f hf).2))
 
 end ArithCoh.Faltings.RiemannRochConstruction
