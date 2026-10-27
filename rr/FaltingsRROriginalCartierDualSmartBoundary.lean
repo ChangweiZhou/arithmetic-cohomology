@@ -68,16 +68,18 @@ private theorem cartierPNCoordinate_d (M : (space R C.dimension).Modules) (q : �
       ModuleCat.ofHom (concentratedDifferential
         (baseCechSystem (baseAction (pnBase R C.dimension) M) (pnSys R C.dimension)) (q+1)) := by
   unfold cartierPNCoordinate
-  rw [HomologicalComplex.extend_d_eq _ _ (by rfl) (by push_cast; rfl)]
+  erw [HomologicalComplex.extend_d_eq _ _ (by rfl) (by push_cast; rfl)]
   simp only [Category.assoc,Iso.inv_hom_id_assoc,Iso.inv_hom_id,Category.comp_id]
-  rfl
+  dsimp only [serreSheafCechFunctor, ArithCoh.PNSerre.sheafCechComplex,
+    ArithCoh.PNSerre.systemCechComplex]
+  rw [CochainComplex.of_d]
 
 private theorem cartierPNCoordinate_map {M N : (space R C.dimension).Modules}
     (u : M ⟶ N) (q : ℕ) :
     (cartierPNCoordinate C M q).inv ≫ ((CZ).map u).f (c + (q : ℤ)) ≫
       (cartierPNCoordinate C N q).hom = ModuleCat.ofHom (moduleCechLinearMap u q) := by
   unfold cartierPNCoordinate
-  rw [HomologicalComplex.extendMap_f _ _ (by rfl)]
+  erw [HomologicalComplex.extendMap_f _ _ (by rfl)]
   simp only [Category.assoc,Iso.inv_hom_id_assoc,Iso.inv_hom_id,Category.comp_id]
   rfl
 
@@ -86,7 +88,7 @@ private def cartierDualImage (x : cartierDualCycles C E) : (CPi).X c :=
   (originalCartierDualInsertionConeRight C E).f c x.val
 private theorem cartierDualImage_closed (x : cartierDualCycles C E) :
     (CPi).d c (c+1) (cartierDualImage C E x) = 0 := by
-  rw [cartierDualImage,← ModuleCat.comp_apply,← HomologicalComplex.Hom.comm,
+  rw [cartierDualImage,← ModuleCat.comp_apply,HomologicalComplex.Hom.comm,
     ModuleCat.comp_apply,x.property,map_zero]
 private def cartierDualA (x : cartierDualCycles C E) : actualModuleCochains (S).X₁ 1 :=
   (cartierPNCoordinate C (S).X₁ 1).hom
@@ -100,16 +102,21 @@ private theorem cartierDualA_closed (x : cartierDualCycles C E) :
       (baseCechSystem (baseAction (pnBase R C.dimension) (S).X₁) (pnSys R C.dimension)) 2
         (cartierDualA C E x) = 0 := by
   have h := congrArg (fun u => u (cartierDualImage C E x))
-    (mappingCone.d_fst_v (SZ).f c (c+1) (c+2) rfl (by omega))
-  simp only [ModuleCat.comp_apply,ModuleCat.neg_apply,cartierDualImage_closed,map_zero] at h
-  have hz : (SZ).X₁.d (c+1) (c+2)
+    (mappingCone.d_fst_v (SZ).f c (c+1) (c + ((1+1 : ℕ) : ℤ)) rfl (by push_cast; omega))
+  simp only [ModuleCat.comp_apply,ModuleCat.hom_neg,LinearMap.neg_apply,cartierDualImage_closed,
+    map_zero] at h
+  have hz : (SZ).X₁.d (c + ((1 : ℕ) : ℤ)) (c + ((1+1 : ℕ) : ℤ))
       (-((mappingCone.fst (SZ).f).1.v c (c+1) (by omega) (cartierDualImage C E x))) = 0 := by
     rw [map_neg]
     exact h.symm
-  change (ModuleCat.ofHom _) (cartierDualA C E x) = 0
+  show (ModuleCat.ofHom (concentratedDifferential
+      (baseCechSystem (baseAction (pnBase R C.dimension) (S).X₁) (pnSys R C.dimension)) (1+1)))
+      (cartierDualA C E x) = 0
   rw [← cartierPNCoordinate_d C (S).X₁ 1]
-  simpa only [cartierDualA,ModuleCat.comp_apply,← ModuleCat.comp_apply,
-    Iso.hom_inv_id,ModuleCat.id_apply,map_zero] using congrArg (cartierPNCoordinate C (S).X₁ 2).hom hz
+  unfold cartierDualA
+  rw [ModuleCat.comp_apply, ModuleCat.comp_apply, ← ModuleCat.comp_apply _ (cartierPNCoordinate C (S).X₁ 1).inv,
+    Iso.hom_inv_id, ModuleCat.id_apply]
+  erw [hz, map_zero]
 
 private theorem cartierDual_image (x : cartierDualCycles C E) :
     moduleCechLinearMap (S).f 1 (cartierDualA C E x) =
@@ -118,23 +125,29 @@ private theorem cartierDual_image (x : cartierDualCycles C E) :
           (cartierDualB C E x) := by
   have h := congrArg (fun u => u (cartierDualImage C E x))
     (mappingCone.d_snd_v (SZ).f c (c+1) rfl)
-  simp only [ModuleCat.comp_apply,ModuleCat.add_apply,cartierDualImage_closed,map_zero] at h
-  have h' : (SZ).f.f (c+1)
+  simp only [ModuleCat.comp_apply,ModuleCat.hom_add,LinearMap.add_apply,cartierDualImage_closed,map_zero] at h
+  have h' : (SZ).f.f (c + ((1 : ℕ) : ℤ))
       (-((mappingCone.fst (SZ).f).1.v c (c+1) (by omega) (cartierDualImage C E x))) =
-      (SZ).X₂.d c (c+1) ((mappingCone.snd (SZ).f).v c c (by omega) (cartierDualImage C E x)) := by
+      (SZ).X₂.d (c + ((0 : ℕ) : ℤ)) (c + ((0+1 : ℕ) : ℤ))
+        ((mappingCone.snd (SZ).f).v c c (by omega) (cartierDualImage C E x)) := by
     rw [map_neg]
     exact neg_eq_iff_add_eq_zero.mpr h.symm
-  have hh := congrArg (cartierPNCoordinate C (S).X₂ 1).hom h'
+  show (ModuleCat.ofHom (moduleCechLinearMap (S).f 1)) (cartierDualA C E x) =
+    (ModuleCat.ofHom (concentratedDifferential
+      (baseCechSystem (baseAction (pnBase R C.dimension) (S).X₂) (pnSys R C.dimension)) (0+1)))
+      (cartierDualB C E x)
   rw [← cartierPNCoordinate_map C (S).f 1,← cartierPNCoordinate_d C (S).X₂ 0]
-  simpa only [cartierDualA,cartierDualB,ModuleCat.comp_apply,← ModuleCat.comp_apply,
-    Iso.hom_inv_id,ModuleCat.id_apply] using hh
+  unfold cartierDualA cartierDualB
+  simp only [ConcreteCategory.comp_apply, Iso.hom_inv_id_apply]
+  erw [h']
+  rfl
 
 /-- The cone's genuine minus-first-projection cycle in the ORIGINAL smart
 kernel, after the canonical unit row normalization. -/
 def originalCartierDualConeKernelSmart : cartierDualCycles C E →ₗ[R]
     baseCechCycles (baseAction (pnBase R C.dimension) (S).X₁) (pnSys R C.dimension) 2 where
   toFun x := ⟨cartierDualA C E x,cartierDualA_closed C E x⟩
-  map_add' x y := by apply Subtype.ext; simp [cartierDualA,cartierDualImage]
+  map_add' x y := by apply Subtype.ext; simp [cartierDualA,cartierDualImage]; abel
   map_smul' r x := by apply Subtype.ext; simp [cartierDualA,cartierDualImage]
 
 /-- The same cone's original quotient cocycle, not a point-chosen frame. -/
@@ -149,6 +162,7 @@ def originalCartierDualConeQuotientSmart : cartierDualCycles C E →ₗ[R]
   map_add' x y := by apply Subtype.ext; simp [cartierDualB,cartierDualImage]
   map_smul' r x := by apply Subtype.ext; simp [cartierDualB,cartierDualImage]
 
+set_option maxHeartbeats 1000000 in
 /-- The ONE original snake calculation. No connecting sign is supplied:
 δ'_eq reads the existing lift b and its actual boundary −fst. -/
 theorem originalCartierDualCone_smartConnecting (x : cartierDualCycles C E) :
