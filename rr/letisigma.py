@@ -57,7 +57,8 @@ def conv(s):
         cnt += 1
     out.append(s[pos:])
     return "".join(out), cnt
-for f in sys.argv[1:]:
+if __name__ == "__main__":
+  for f in sys.argv[1:]:
     s = open(f).read()
     t, c = conv(s)
     if c:
