@@ -58,7 +58,7 @@ theorem pointLaurentComponent_apply (a : Fin N → R) (j : ℕ)
     pointLaurentComponent i₀ a j I x =
       Finsupp.single (inverseOpenExponent I)
         (pointExteriorCoefficient i₀ a j I hI x) := by
-  simp only [pointLaurentComponent i₀, dif_pos hI, LinearMap.comp_apply,
+  simp only [pointLaurentComponent, dif_pos hI, LinearMap.comp_apply,
     Finsupp.lsingle_apply]
 
 /-- Each fixed denominator has the exact homogeneous degree of the actual
@@ -78,7 +78,8 @@ theorem pointLaurentComponent_adm (a : Fin N → R) (j : ℕ)
     rw [hs]
     omega
   · intro i hi
-    simpa [ArithCoh.Laurent.neg, inverseOpenExponent] using hi
+    by_contra hn
+    simp [ArithCoh.Laurent.neg, inverseOpenExponent, hn] at hi
 
 /-- The same entry is concentrated in the actual Cech degree N-j. -/
 theorem pointLaurentComponent_conc (a : Fin N → R) (j : ℕ) (hj : j ≤ N)
@@ -90,7 +91,7 @@ theorem pointLaurentComponent_conc (a : Fin N → R) (j : ℕ) (hj : j ≤ N)
     have hcard := Finset.card_sdiff_add_card_eq_card (Finset.subset_univ I)
     simp only [Finset.card_univ, Fintype.card_fin, hc] at hcard
     omega
-  simp only [pointLaurentComponent i₀, dif_neg h, LinearMap.zero_apply]
+  simp only [pointLaurentComponent, dif_neg h, LinearMap.zero_apply]
 
 /-- This identity is exactly the recursive-generator orientation already
 proved by the accepted equation-change adapter. -/
@@ -101,7 +102,7 @@ theorem pointTopExteriorCoefficient (a : Fin N → R)
         (Matrix.of fun r k =>
           pointColumn i₀ a ((Finset.univ \ I).orderEmbOfFin hI k)
             (Pi.basisFun R (Fin N) r)).det := by
-  simp only [pointExteriorCoefficient i₀, LinearMap.smul_apply,
+  simp only [pointExteriorCoefficient, LinearMap.smul_apply, LinearEquiv.coe_coe,
     LinearMap.comp_apply]
   have ht : equationExteriorEquiv R N N (equationTopGenerator R N) =
       (-1 : R)^(N.choose 2) • exteriorPower.ιMulti R N (Pi.basisFun R (Fin N)) := by
@@ -130,7 +131,7 @@ theorem pointLaurentComponent_zero_univ (a : Fin N → R) :
     apply Subtype.ext
     rw [equationExteriorEquiv_zero_coe, LinearEquiv.apply_symm_apply]
     simp
-  simp only [pointExteriorCoefficient i₀, LinearMap.smul_apply,
+  simp only [pointExteriorCoefficient, LinearMap.smul_apply, LinearEquiv.coe_coe,
     LinearMap.comp_apply, Finset.sdiff_self, Finset.sum_empty,
     zero_add, pow_zero, one_smul, ht,
     exteriorPower.pairingDual_ιMulti_ιMulti, Matrix.det_isEmpty]
@@ -225,7 +226,7 @@ private theorem pointSortedColumnInsertion (a : Fin N → R) (j : ℕ)
   have hpos : p.val = (J.filter (· < i)).card := by
     have h := congrArg Finset.card hbelow
     rw [Finset.card_image_of_injective _ e.injective, Fin.card_Iio] at h
-    simpa [K] using h
+    simpa [K, Finset.filter_insert, lt_irrefl] using h
   have hv : p.insertNth (pointColumn i₀ a i)
       (fun r => pointColumn i₀ a (J.orderEmbOfFin hJ r)) =
         (fun r => pointColumn i₀ a (e r)) := by
@@ -326,7 +327,7 @@ theorem pointColumn_laplace (a : Fin N → R) (j : ℕ)
   let l := pointLeftWedge i₀ a j (Finset.univ \ I) hJ
   have hsum : (∑ i : Fin (N+1), X i • l (pointColumn i₀ a i)) =
       ∑ i : I, X i.1 • l (pointColumn i₀ a i.1) := by
-    rw [Finset.sum_coe_sort]
+    rw [Finset.sum_coe_sort I (fun i => X i • l (pointColumn i₀ a i))]
     symm
     apply Finset.sum_subset (Finset.subset_univ I)
     intro i hi hiI
@@ -398,11 +399,11 @@ theorem pointEquation_numerator_closed (a : Fin N → R) (X : Fin (N+1) → R)
           pointExteriorCoefficient i₀ aa (j+1) (I.erase i.1)
             (pointEraseComplement_card j I hJ i.1 i.2) x := by
     have hn : i.1 ∉ Finset.univ \ I := by simp [i.2]
-    simp only [map_smul, pointExteriorCoefficient i₀, LinearMap.smul_apply,
+    simp only [map_smul, pointExteriorCoefficient, LinearMap.smul_apply, LinearEquiv.coe_coe,
       LinearMap.comp_apply, pointEraseComplement I i.1 i.2,
       Finset.sum_insert hn, smul_eq_mul, ev, LinearMap.flip_apply]
     congr 2
-    omega
+    ring
   have hhor :
       ev ((-1 : R)^((∑ r ∈ Finset.univ \ I, r.val) + j) •
         pointLeftWedge i₀ aa j (Finset.univ \ I) hJ
@@ -416,11 +417,11 @@ theorem pointEquation_numerator_closed (a : Fin N → R) (X : Fin (N+1) → R)
           (Fin.cons (equationFunctional (fun r => X (i₀.succAbove r) - aa r * X i₀))
             (fun k => pointColumn i₀ aa ((Finset.univ \ I).orderEmbOfFin hJ k))))
         (equationExteriorEquiv R N (j+1) x) = _
-    rw [← pointPairing_equationDifferential]
+    rw [← ArithCoh.Faltings.RRPointLaurent.pointPairing_equationDifferential]
     rfl
   have h := congrArg ev (pointColumn_laplace i₀ aa j I hJ X)
-  simp only [map_add, map_sum, map_zero] at h
-  rw [hhor] at h
+  rw [map_add, hhor, map_zero] at h
+  simp only [map_sum] at h
   have hsum := Finset.sum_congr (s₁ := Finset.univ) (s₂ := Finset.univ) rfl
     (fun i _ => hface i)
   rw [hsum] at h
@@ -431,12 +432,11 @@ on its actual larger intersection. This is equality of the fixed Laurent
 monomials, not a newly selected representative. -/
 theorem pointLaurent_face_denominator (I : Finset (Fin (N+1)))
     (i : Fin (N+1)) (hi : i ∈ I) (c : R) :
-    (AddMonoidAlgebra.single (Pi.single i (1 : ℤ)) (1 : R)) *
-      (Finsupp.single (inverseOpenExponent I) c :
-        AddMonoidAlgebra R (Fin (N+1) → ℤ)) =
-      Finsupp.single (inverseOpenExponent (I.erase i)) c := by
+    (AddMonoidAlgebra.single (Pi.single (M := fun _ => ℤ) i (1 : ℤ)) (1 : R)) *
+      AddMonoidAlgebra.single (inverseOpenExponent I) c =
+      AddMonoidAlgebra.single (inverseOpenExponent (I.erase i)) c := by
   rw [AddMonoidAlgebra.single_mul_single, one_mul]
-  apply congrArg (fun e => Finsupp.single e c)
+  apply congrArg (fun e => AddMonoidAlgebra.single e c)
   funext k
   by_cases hk : k = i
   · subst k
@@ -446,7 +446,7 @@ theorem pointLaurent_face_denominator (I : Finset (Fin (N+1)))
 /-- Literal homogeneous coordinate in the original Laurent ring. -/
 private def pointLaurentX (i : Fin (N+1)) :
     AddMonoidAlgebra R (Fin (N+1) → ℤ) :=
-  AddMonoidAlgebra.single (Pi.single i (1 : ℤ)) (1 : R)
+  AddMonoidAlgebra.single (Pi.single (M := fun _ => ℤ) i (1 : ℤ)) (1 : R)
 
 /-- The SAME point numerator and denominator after coefficient extension
 from the ground field to the original Laurent ring. Its restriction to the
@@ -455,7 +455,7 @@ def pointLocalizedEntry (a : Fin N → R) (j : ℕ)
     (I : Finset (Fin (N+1))) (hI : (Finset.univ \ I).card = j)
     (x : EquationTerm (AddMonoidAlgebra R (Fin (N+1) → ℤ)) N j) :
     AddMonoidAlgebra R (Fin (N+1) → ℤ) :=
-  Finsupp.single (inverseOpenExponent I) (1 : R) *
+  AddMonoidAlgebra.single (inverseOpenExponent I) (1 : R) *
     pointExteriorCoefficient i₀
       (fun r => algebraMap R (AddMonoidAlgebra R (Fin (N+1) → ℤ)) (a r)) j I hI x
 
@@ -476,9 +476,10 @@ theorem pointLocalizedEntry_differential (a : Fin N → R) (j : ℕ)
   let A := AddMonoidAlgebra R (Fin (N+1) → ℤ)
   let aa : Fin N → A := fun r => algebraMap R A (a r)
   let X : Fin (N+1) → A := pointLaurentX
-  let D : A := Finsupp.single (inverseOpenExponent I) (1 : R)
+  let D : A := AddMonoidAlgebra.single (inverseOpenExponent I) (1 : R)
   have hnum := pointEquation_numerator_closed i₀ aa X j I hI x
   have h := congrArg (fun z : A => D * z) hnum
+  simp only [] at h
   rw [mul_add, Finset.mul_sum, mul_zero] at h
   have hface (i : I) :
       D * ((sgn i.1 (I.erase i.1) : A) * X i.1 *
@@ -487,9 +488,9 @@ theorem pointLocalizedEntry_differential (a : Fin N → R) (j : ℕ)
       (sgn i.1 (I.erase i.1) : A) *
         pointLocalizedEntry i₀ a (j+1) (I.erase i.1)
           (pointEraseComplement_card j I hI i.1 i.2) x := by
-    have hd : X i.1 * D = Finsupp.single (inverseOpenExponent (I.erase i.1)) (1 : R) :=
+    have hd : X i.1 * D = AddMonoidAlgebra.single (inverseOpenExponent (I.erase i.1)) (1 : R) :=
       pointLaurent_face_denominator I i.1 i.2 1
-    dsimp only [pointLocalizedEntry i₀]
+    dsimp only [pointLocalizedEntry]
     rw [← hd]
     ring
   have hsum := Finset.sum_congr (s₁ := Finset.univ) (s₂ := Finset.univ) rfl
