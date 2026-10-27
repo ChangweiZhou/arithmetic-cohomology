@@ -1,5 +1,6 @@
 import RequestProject.Mumford.UniversalWeierstrass.Closing
 import RequestProject.Mumford.UniversalWeierstrass.SchemeCohomology
+import RequestProject.Mumford.UniversalWeierstrass.Deligne
 
 /-! Axiom audit for the universal-Weierstrass MUM closing theorem
 (`docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md`). The receipt with the actual output is
@@ -48,3 +49,13 @@ open ArithCoh.UniversalWeierstrass
 #print axioms sq_Y
 #print axioms H1_UZ_subsingleton
 #print axioms ovRing_isLocalizationY
+-- M3 (2026-10-27): Deligne pairing for finite divisors
+#print axioms universalWeierstrass_M3_pairing
+#print axioms normOf_smul
+#print axioms normOf_generator
+#print axioms pairingOf_smul
+#print axioms pairingOf_const_smul
+#print axioms pairing_trivial
+#print axioms chartRestrict_surjective
+#print axioms zPowDivisor_mem
+#print axioms yLevelDivisor_mem

@@ -5,6 +5,26 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27: M3 (Deligne pairing for finite divisors) checked; ⟨ω,ω⟩, M4 and M5 blocked
+
+**Checked:** the norm-convention pairing. Axioms `propext`, `Classical.choice`, `Quot.sound` only.
+Receipt: `verification/universal_weierstrass/RECEIPT_2026-10-27_M3.txt`. Details:
+`docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md` §§7–9.
+
+- `NormLine.lean`, `Deligne.lean`:
+  - `⟨𝒪(D), M⟩ := N_{D/S}(M|_D)` for chart divisors `D` that are finite free over the base: the
+    zero section, the multisections `V(y − c)` (degree 3) and `V(z^{m+1}) = 3(m+1)O`;
+  - the norm rule;
+  - `⟨𝒪(D),𝒪⟩` free on `N_D(1)`.
+
+  Summary theorem: `universalWeierstrass_M3_pairing`.
+- **Not proved: `⟨ω,ω⟩ ≅ 𝒪` (gap 1).** `ω = det T^∨` is not constructed. The missing Mathlib lemma
+  is the presentation-independent determinant of the cotangent complex of an lci algebra (§7).
+- **M4 blocked.** There are no Chern classes, and no localised `⟨c₂⟩` line, in Mathlib or the
+  project (§8).
+- **M5 not started.** VAR2 involves `ω`, and the milestones are ordered (§9).
+- DRR is not claimed.
+
 ## October 27: M2. Čech model versus Mathlib's sheaf cohomology of the glued Weierstrass curve (checked)
 
 **Checked.** Axioms `propext`, `Classical.choice`, `Quot.sound` only. Receipt:

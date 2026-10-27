@@ -209,3 +209,121 @@ class of `v`.
     unmodified project files they import.
 - **Not covered.** Nothing here constructs `Rπ_*` as an object over the base, or proves compatibility
   of these equivalences with the transport maps of §5. Both are additive comparisons over a fixed `k`.
+
+## 7. M3 (2026-10-27): the Deligne pairing in the norm convention, for finite divisors
+
+**Status: the pairing for sections and multisections is checked. `⟨ω,ω⟩ ≅ 𝒪` (gap 1) is NOT
+proved,** because `ω = det T^∨` is not constructed (see "Precise missing piece" below). Receipt:
+`verification/universal_weierstrass/RECEIPT_2026-10-27_M3.txt`.
+
+Files: `RequestProject/Mumford/UniversalWeierstrass/NormLine.lean` and `Deligne.lean`.
+
+- **Norm line** (`NormLine.lean`). For a `k`-algebra `B` free of rank `n` and a `B`-module `L`:
+  - `normLine k B L n := TopForms k L n →ₗ[k] TopForms k B n`. This is `Hom_k(det B, det L)`
+    written with top forms, which is the convention of `DRR/Divisor/NormLine.lean`
+    (`N_{D/S}(L) = Hom(det π_*𝒪_D, det π_*L)`).
+  - `normOf n m` is the canonical element defined by `b ↦ b • m`; no basis is chosen.
+  - `normOf_smul`: `N(u • m) = Nm_{B/k}(u) • N(m)`, the norm rule.
+  - `normOf_generator`: if `b ↦ b • m` is bijective, every element of the norm line is a unique
+    `c • N(m)`.
+- **Pairing** (`Deligne.lean`).
+  - `FiniteDivisor R` is an ideal `J` of a chart ring `R` together with a `k`-basis of `R ⧸ J` of
+    size `d`. In other words, `D = V(J)` is finite free of degree `d` over `S = Spec k`.
+  - `pairing D M := normLine k (R⧸J) ((R⧸J) ⊗[R] M) d`. This is the norm convention
+    `⟨𝒪(D), M⟩ = N_{D/S}(M|_D)`.
+  - `pairingOf D m := N(1 ⊗ m)`.
+  - Theorems: `pairingOf_smul` (`N_D(a•m) = Nm_{O_D/k}(ā) • N_D(m)`), `pairingOf_const_smul`
+    (degree factor `c^{deg D}`), `pairing_trivial` (`⟨𝒪(D), 𝒪⟩ ≅ 𝒪`, free on `N_D(1)`) and
+    `pairingOf_unit`.
+- **Divisors of the actual charts**, each with an explicit basis over every nontrivial `k`:
+  - `zeroSection W`, the section `O` in `D₊(Y)`: the kernel of `x' ↦ 0, z ↦ 0`; degree 1.
+  - `yLevelDivisor W c`, the multisection `V(y − c) ⊂ D₊(Z)`: degree 3 (`yLevelDivisor_d`), and
+    `y − c ∈ J` (`yLevelDivisor_mem`).
+  - `zPowDivisor W m`, `V(z^{m+1}) ⊂ D₊(Y)`, which is `3(m+1)·O`: degree `3(m+1)`, and
+    `z^{m+1} ∈ J`.
+  - All three come from the general `chartDivisor`: base change of a monic chart along a surjection
+    `k[t] → A` onto a finite free `A`, with basis `bA.smulTower (powerBasis')`.
+- **Summary theorem** `universalWeierstrass_M3_pairing W c m`: the three degrees, `⟨𝒪(D),𝒪⟩`
+  free on `N_D(1)` for `D = O` and for `D = 3(m+1)O`, and the norm rule.
+- **Not proved here.**
+  - `J = (y − c)` and `J = (z^{m+1})` as equalities of ideals. Only `⊇` is proved; the basis
+    pins the degree.
+  - The Cartier (invertibility) property of `J`.
+  - The extension to arbitrary line bundles as the first argument: Deligne's symbols
+    `⟨f, g⟩` and Weil reciprocity.
+
+**Precise missing piece for gap 1.** `ω_π = det T_π^∨` is the determinant of the cotangent
+complex of the lci morphism `E_W → S`. On a chart `B = P/(F)`, `P = k[x,y]`, it is
+`Hom_B(I/I², B ⊗_P Ω²_{P/k})`, with generator `F ↦ dx∧dy`. The pinned Mathlib (`8f9d9cff`) has the
+following pieces:
+- `KaehlerDifferential` and `KaehlerDifferential.mvPolynomialBasis` (bases for `MvPolynomial` over
+  its base ring only);
+- `Ideal.Cotangent`;
+- `Algebra.Extension.CotangentSpace` / `Cotangent`;
+- `exteriorPower`.
+
+It does **not** have:
+1. a determinant of the cotangent complex, or any `det` of a two-term complex of finite free
+   modules;
+2. the canonical isomorphism `det(Ω_{P₁}⊗B) ⊗ det(I₁/I₁²)^∨ ≅ det(Ω_{P₂}⊗B) ⊗ det(I₂/I₂²)^∨` for two
+   presentations of the same lci algebra, compatible with localisation;
+3. a relative dualizing sheaf.
+
+Statement (2) is the missing lemma. The project's `RelativeCanonical/Hypersurface{Conormal,Determinant}.lean`
+supplies the chart-level conormal (`I/I² ≅ B·[F]`), but not (2). Its global `omegaAdj` route lives on
+`Scheme.{0}` over `O_K` and is partly uncompiled (BRANCH_STATUS, October 12 entries).
+
+The expected answer is not in doubt. Under `x = x'/z, y = 1/z, G = z³F` one has
+`dx∧dy = −z^{-3} dx'∧dz` and `F^∨ = z³ G^∨`, so the chart generators differ by `−1`, and the
+invariant differential `η` trivialises `ω`. Hence `⟨ω,ω⟩ ≅ ⟨𝒪,𝒪⟩ ≅ 𝒪`. Formalising it needs one of
+two things:
+- (2) itself;
+- a hand-built gluing: `Ω_{k[y][x]/k}` bases through the tower `k → k[y] → k[y][x]`, Kähler
+  differentials of the localisations at `y` and `z`, and the coordinate change. The estimate is
+  1000+ lines.
+
+Neither was attempted in this run.
+
+## 8. M4 (2026-10-27): `𝒪(Δ) = ⟨c₂(T_π)⟩` node by node. BLOCKED
+
+**Not started. Nothing is claimed.**
+
+- The constitution defines `𝒪(Δ_π) := ⟨c₂(T_π)⟩`, the localised second Chern class of the virtual
+  tangent bundle, made into a line on `S`.
+- Neither the pinned Mathlib nor this project defines Chern classes of vector bundles or perfect
+  complexes on schemes. A repository grep for Chern-class or `c₂` definitions finds only
+  docstrings and analytic files.
+- There is also no localised `c₂` line (`⟨c₂(V)⟩` as an `𝒪_S`-line for `V` exact off a finite
+  set) and no Bloch/Deligne construction of it.
+- So the left-hand object of gap 2 does not exist.
+- The minimal missing piece, at a semistable node `xy = π` (local ring `R[[x,y]]/(xy − π)`), is the
+  local symbol `⟨c₂⟩_node`. It is `Hom(det(L_{B/R} ⊗ k(node)), …)`, in Deligne/Saito form: the
+  Artin-conductor line, with `−Art = 1` (multiplicity one) per split semistable node. The claim to
+  prove is that it equals `𝒪(div Δ)` at the node.
+- That requires items (1)–(2) of §7 as well as the localised Chern-class formalism. M4 therefore
+  depends on the missing piece of M3, and on more.
+
+## 9. M5 (2026-10-27): VAR2. NOT STARTED (depends on M3 and M4)
+
+- VAR2, `λ(L)^{12} ≃ λ(𝒪)^{12} ⊗ ⟨L, L⊗ω^{-1}⟩^6`, involves `ω` in the second argument. By the
+  coordinator's order it comes after M1–M4. It is not started, and nothing is claimed.
+- What is already in place:
+  - the norm-convention pairing `⟨𝒪(D), M⟩` for `D = 3(m+1)·O = V(z^{m+1})` (§7);
+  - the Čech/`λ` machinery (§§2, 5, 6).
+- What extending to VAR2 for `L = 𝒪(nO)` needs:
+  1. `ω|_D`. This needs §7(2), or the hand-built gluing.
+  2. `λ(𝒪(3nO))`. The Čech computation with the chart module `z^{-n}·O(D₊Y)` gives `H¹ = 0` and
+     `H⁰` free of rank `3n`, with basis `x^i y^j`, `0 ≤ j ≤ n − i`, `i < 3`. This is the same
+     basis-level argument as `Cech.lean`. It was not formalised.
+  3. The isomorphism itself, for a general `n`, not only `n = 3m`. It needs the restriction
+     sequences `0 → L(−O) → L → L|_O → 0` and their determinant isomorphisms, and the norm rule
+     for `⟨𝒪(O), −⟩`.
+- The DRR branch's checked D2 work (`H⁰/H¹`, Cartier kernel, insertion) was inspected read-only
+  at `0d892b5f`. It is Picard-class-level over `O_K`, on `Scheme.{0}`, and does not apply to these
+  `k`-algebra objects. Only its norm convention is reused (§7).
+- Going beyond VAR2 to DRR for arbitrary regular arithmetic surfaces would additionally need:
+  1. Deligne pairings of arbitrary line bundles (symbols, Weil reciprocity);
+  2. `det Rπ_*` for projective flat families (perfect complexes, the Knudsen–Mumford determinant);
+  3. the localised `c₂` of §8.
+
+  None of these is in Mathlib at this pin.
