@@ -1,0 +1,24 @@
+import RequestProject.Infrastructure.DetLine
+import RequestProject.Infrastructure.CotangentDet
+
+/-! Axiom audit for `RequestProject/Infrastructure/` (general determinant-line and
+cotangent-complex infrastructure). Receipts: `verification/infrastructure/`. -/
+
+open ArithCoh.Infrastructure
+
+#print axioms gen_change
+#print axioms eq_smul_gen
+#print axioms genBasis
+#print axioms Split.det_append
+#print axioms Complement.gen_top
+#print axioms iota_gen
+#print axioms iotaEquiv_gen
+#print axioms iota_comp
+#print axioms inclComplement
+#print axioms inclIso_gen
+#print axioms inclIso_trans
+#print axioms canonicalIso
+#print axioms canonicalIso_eq_via
+#print axioms canonicalIso_trans
+#print axioms canonicalIso_self
+#print axioms cotangent_free_of_incl

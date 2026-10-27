@@ -5,6 +5,19 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27: I1 (part a). Presentation-independent determinant of the cotangent complex (checked)
+
+**Checked.** Axioms `propext`, `Classical.choice`, `Quot.sound` only. Receipt:
+`verification/infrastructure/RECEIPT_2026-10-27_I1a.txt`. Details:
+`docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md` §10.
+
+- New general directory `RequestProject/Infrastructure/` (`DetLine.lean`, `CotangentDet.lean`).
+- `canonicalIso P₁ P₂ : det(Ω_{P₁}⊗S) ⊗ det(I₁/I₁²)^∨ ≃ det(Ω_{P₂}⊗S) ⊗ det(I₂/I₂²)^∨` for any two
+  finite presentations with free `I/I²`. It goes through the joint presentation and is independent
+  of all choices (`iota_gen`, `inclIso_gen`).
+- Cocycle condition: `canonicalIso_trans`.
+- Still to do in I1: localisation and base change, and `ω` for the Weierstrass family.
+
 ## October 27: M3 (Deligne pairing for finite divisors) checked; ⟨ω,ω⟩, M4 and M5 blocked
 
 **Checked:** the norm-convention pairing. Axioms `propext`, `Classical.choice`, `Quot.sound` only.

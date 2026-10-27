@@ -1,0 +1,43 @@
+# Receipt: RequestProject/Infrastructure
+date_utc: 2026-10-27T02:12:52Z
+host: Linux 6.18.44-fc-v165 x86_64, nproc=3
+git_head_before_commit: 23046e11beb1a8d565dd154cdbd665ca0a012d2b (sources below are the working-tree files hashed here)
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+lean-toolchain file: leanprover/lean4:v4.28.0
+mathlib rev (lake-manifest): "rev":"8f9d9cff6bd728b17a24e163c9402775d9e6a365"
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+toolchain origin: leanprover/lean4 v4.28.0 linux release tarball, unpacked locally; Mathlib built from source (no cache download).
+
+## sha256 of checked sources
+057cdf9db29ed88bd22cec05c409c66005a326a9052990b06539e988989cdb54  RequestProject/Infrastructure/CotangentDet.lean
+0233c76f3a0c48c34f0a1241f618de7190fedd3e741d8e42edfc4bb2d3c30d99  RequestProject/Infrastructure/DetLine.lean
+3cc39ccef732eaae66464bbbe35f3ce3ee031e2a3233197f8fee76c719d07f1c  Verification/InfrastructureAudit.lean
+
+## command 1: lake build RequestProject.Infrastructure.DetLine RequestProject.Infrastructure.CotangentDet (the Infrastructure oleans were deleted first)
+⚠ [1846/1847] Built RequestProject.Infrastructure.DetLine (12s)
+⚠ [1847/1847] Built RequestProject.Infrastructure.CotangentDet (10s)
+Build completed successfully (1847 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/InfrastructureAudit.lean
+'ArithCoh.Infrastructure.gen_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.eq_smul_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.genBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.Split.det_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.Complement.gen_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.iota_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.iotaEquiv_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.iota_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.inclComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.inclIso_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.inclIso_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.canonicalIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.canonicalIso_eq_via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.canonicalIso_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.canonicalIso_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.cotangent_free_of_incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)

@@ -332,3 +332,45 @@ Neither was attempted in this run.
   3. the localised `c₂` of §8.
 
   None of these is in Mathlib at this pin.
+
+## 10. I1 (2026-10-27): determinant of the cotangent complex, presentation-independent (general infrastructure)
+
+**Status (part a): checked.** Receipt: `verification/infrastructure/RECEIPT_2026-10-27_I1a.txt`.
+Directory `RequestProject/Infrastructure/`. Everything there is stated for arbitrary commutative
+rings: `R → S`, with `S` nontrivial.
+
+- **`DetLine.lean`** (module level).
+  - `DetLine B E F := Hom(det^∨ F, det^∨ E) = det F ⊗ (det E)^∨` for finite free `E`, `F`.
+  - Generators `gen eb fb` (`genBasis`: free of rank one) and the change-of-bases rule
+    `gen_change`.
+  - A `Complement u v d m` of a map of two-term complexes `(u, v)` with target differential `d`:
+    vectors `ℓ` completing `u(E)`, whose differentials `d ℓ` complete `v(F)`, together with
+    coordinates satisfying `πF ∘ d = πE`.
+  - `iota` / `iotaEquiv : DetLine E F ≃ DetLine E' F'`.
+  - **`iota_gen`**: for every complement and all bases, `iota (gen eb fb) = gen (adapted eb)
+    (adapted fb)`. So `iota` depends on no choice. The proof is the block-triangular
+    determinant `Split.det_append`.
+  - **`iota_comp`**: transitivity for composable split inclusions of complexes
+    (`Complement.comp`).
+- **`CotangentDet.lean`** (presentations).
+  - `cotangentDetLine P := DetLine S (I/I²) (S ⊗ Ω_{R[X]/R})` for `P : Algebra.Generators R S ι`.
+    This is `det(Ω_P ⊗ S) ⊗ det(I/I²)^∨`, the determinant of the naive cotangent complex.
+  - For an inclusion of presentations `e : ι ↪ κ`, `inclComplement` constructs the complement
+    from three ingredients:
+    - the classes `[X_t − s_t]` of the new variables;
+    - the retraction `Q → P`, which shows `I_P/I_P² → I_Q/I_Q²` is split injective;
+    - the congruence `q ≡ f(ρ q)` modulo the new relations.
+
+    This gives `inclIso : cotangentDetLine P ≃ cotangentDetLine Q`, independent of the lifts
+    `s_t` (`inclIso_gen`).
+  - `cotangent_free_of_incl`: if `I_P/I_P²` is finite free, so is `I_Q/I_Q²`.
+  - `inclIso_trans`: transitivity along towers.
+  - **`canonicalIso P₁ P₂`**, through the joint presentation `P₁.extend P₂.val`:
+    - `canonicalIso_eq_via`: it can be computed through any larger presentation;
+    - **`canonicalIso_trans`**: the cocycle condition for three presentations;
+    - `canonicalIso_self`: `canonicalIso P P = id`.
+- **Hypotheses.** `I/I²` is finite free (a relative complete intersection presentation), and the
+  presentations have finitely many variables. No injectivity of `I/I² → Ω ⊗ S` is needed for
+  these isomorphisms. (The comparison only uses the explicit complements.)
+- **Still open in I1:** compatibility with localisation and base change (a ring change `S → S'`);
+  the gluing of `ω` on the Weierstrass charts; the trivialisation by the invariant differential.
