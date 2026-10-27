@@ -1,0 +1,46 @@
+{
+  "observed_at": "2026-10-27T20:20:28.964827+00:00",
+  "authorization": "User: See if you can prove the comparison step on your own.",
+  "state": "independent-source-comparison-attempt-incomplete",
+  "note": "verification/source-faithful-restart/independent-comparison-attempt-20261027.txt",
+  "note_sha256": "5bda84695043247805375e98e48d74baa4488cbb5e04749518e30c7ba199fe30",
+  "proof_complete": false,
+  "original_comparison_proved": false,
+  "new_lean_declarations": 0,
+  "compiler_started": false,
+  "subagents_started": false,
+  "remote_request_sent": false,
+  "prose_results": [
+    "In the fixed realified arithmetic model, a base-fixed linear morphism A -> B exists iff deg(A) <= deg(B), by FrdI 5.2(i), 5.3, 6.4(i).",
+    "Local effective maps descend in that model only when the family of principal multipliers has total arithmetic degree zero.",
+    "Explicit ordinary arithmetic line bundles with degrees 0 and -1 have local isometries at every place but no global linear map, including after realification."
+  ],
+  "limitations": [
+    "The arithmetic example is not a realization of all hypotheses of IUT III 3.11 and is not a counterexample to IUT.",
+    "The realified morphism criterion reduces the target once source objects and normalizations are bound; it does not independently prove the inequality.",
+    "The actual source closed loop has not been bound to an effective marked comparison between prime-strip transport and the 1-column hull after sQ3/sQ4.",
+    "No local formal verification, E, hJoint, or source assembly closure is claimed."
+  ],
+  "source_inputs": [
+    {
+      "path": "references/FrdI.pdf",
+      "sha256": "8e5ac14e3aadb457ee4edde81a325b64b060cefb14712d70cf2ca66b373aaf53"
+    },
+    {
+      "path": "references/FrdI.txt",
+      "sha256": "006e7a033054a6c850638a7e6604b6e1759b93968fe3e423dd87778f2990df84"
+    },
+    {
+      "path": "references/iut1.txt",
+      "sha256": "2598f857b869122342cb9661e7acd10092c6c7e8364209e8ec4aebe8b174be62"
+    },
+    {
+      "path": "references/iut2.pdf",
+      "sha256": "180bfa6aaddc4ae37af37acaad51f61e0a47b33b8255ad3169e28a970ae39b7c"
+    },
+    {
+      "path": "references/iut3.pdf",
+      "sha256": "9a7ee3c77b1c7717210c0613eb39b6844649d0040dc3d9e1be7d544f8f91a0b9"
+    }
+  ]
+}

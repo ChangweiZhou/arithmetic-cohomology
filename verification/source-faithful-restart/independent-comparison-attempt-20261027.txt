@@ -1,0 +1,198 @@
+INDEPENDENT ATTEMPT AT THE IUT III 3.11 -> 3.12 COMPARISON
+
+Status: NOT PROVED. Source-based mathematical argument, not a Lean result.
+This note records the root agent's own attempt. No Aristotle request, local
+construction worker, compiler, or broad reconstruction was started for it.
+
+1. EXACT TARGET AND SCOPE
+
+Write a = -|log(q)| and B = -|log(Theta)|. The target is a <= B for the
+actual fixed q-pilot and actual normalized holomorphic hull in III 3.12.
+The unresolved source inference is (xi-e) -> (xi-f), pp. 183-184.
+
+The argument below treats earlier source theorems as mathematical inputs.
+It does not identify the repository's model Thm311 or XiPrinciple with the
+published theorem. It does not prove E, hJoint, source realization, finiteness
+of B, or a Lean declaration. The case B = +infinity gives the extended-real
+inequality immediately; it does not prove the finiteness asserted in 3.12.
+
+2. A TERMINAL COMPARISON THAT CAN BE PROVED
+
+Work over one fixed number field F, in the realification of its arithmetic
+Frobenioid, with base fixed. Put
+
+  V = the realified arithmetic divisor group (finite support),
+  C = its cone of effective divisors,
+  P = the real vector span of principal divisors,
+  d = arithmetic degree.
+
+FrdI Proposition 5.3 identifies the realification with the model for (C,P).
+FrdI Theorem 5.2(i) says a linear map A_alpha -> A_beta has data
+
+  e in C, p in P,  alpha + e = beta + p.                 (1)
+
+The product formula gives d(P)=0. FrdI Theorem 6.4(i), including its proof,
+gives ker(d)=P: the realified divisor class group is R via arithmetic degree.
+
+Consequently,
+
+  Hom_linear(A_alpha,A_beta) is nonempty
+       if and only if d(alpha) <= d(beta).               (2)
+
+Proof. Applying d to (1) gives d(beta)-d(alpha)=d(e)>=0. Conversely let
+delta=d(beta)-d(alpha)>=0. Choose an archimedean prime with an effective
+divisor z of positive degree c. Set e=(delta/c)z. Then e is effective and
+d(alpha+e-beta)=0. Thus p=alpha+e-beta lies in P and (1) defines the map.
+This construction uses realification. It is not a claim that every ordinary
+integral arithmetic line bundle of nonnegative degree has a nonzero bounded
+integral section.
+
+The same conclusion holds after division of d by a common positive
+normalizing constant. Thus, PROVIDED the actual q-pilot representative Q
+and actual hull determinant D have been placed in this SAME category and
+their normalized degrees have been identified with a and B as in (xi-d),
+an effective linear map Q -> D proves a <= B.
+
+Conversely (2) makes the existence of SOME such realified map equivalent
+to the numerical inequality. This is a precise reduction, NOT an independent
+proof of the missing inequality, and NOT a license to assume the map.
+Determinant powers, procession weights, and localization normalizations
+must agree in the source application; this note does not silently choose them.
+
+3. WHY LOCAL STRUCTURE MAPS ALONE DO NOT FINISH THE PROOF
+
+III Remark 3.9.5(ix), pp. 141-142, defines the unrestricted local category
+using an object X_v and an Aut(D_v)-orbit of linear maps X_v -> D_v.
+Its local-global collection then adds a global object A and localization
+isomorphisms X_v^rlf ~= A|v. These object data do not additionally specify
+a global structure map A -> D whose localizations are the structure maps.
+Compatibility of local and global maps is required for MORPHISMS between
+collections. It is not added as a global structure map to each object.
+
+Here is the exact gluing calculation in the realified arithmetic model.
+In fixed divisor coordinates, let a_v and b_v be the coordinates of the
+global source and target. A local linear map has e_v>=0 and r_v satisfying
+
+  a_v + e_v = b_v + r_v.                                 (3)
+
+For a finite-support family of such data to descend to a global linear
+map, r=(r_v)_v must belong to P. By ker(d)=P, this is precisely
+
+  d(r)=0, or equivalently d(e)=d(beta)-d(alpha).           (4)
+
+Local existence of maps in (3) does not imply (4). Quotienting structure
+maps by target automorphisms does not fix this: an isomorphism has zero
+divisor and cannot remove a nonzero arithmetic-degree defect.
+
+An explicit ordinary arithmetic example makes the distinction concrete.
+Over Spec(Z), take
+
+  L: underlying module Z, archimedean norm ||1||=1,
+  M: underlying module Z, archimedean norm ||1||=exp(1).
+
+Then deg(L)=0 and deg(M)=-1. At each finite prime, multiplication by 1
+is a local isometry L_p -> M_p. At infinity, multiplication by exp(-1)
+is a local isometry L_infinity -> M_infinity. Thus there are local
+structure maps, even local isomorphisms, at every place.
+
+There is no global nonzero bounded integral map L -> M. Such a map is
+multiplication by a nonzero integer n, and its archimedean boundedness
+would require exp(1)|n|<=1, which is impossible. There is also no linear
+map in the global realification, by (2). In (3) all e_v=0, whereas the
+local principal multipliers have total degree 1, rather than 0.
+
+Taking X_v=L|v and the identity localization isomorphisms gives an object
+of the unrestricted local-global collection with these local structure
+maps into M|v, despite deg(L)>deg(M).
+
+This is an example within ordinary arithmetic line bundles illustrating
+the definition's gluing distinction. L is NOT substituted for the genuine
+q-pilot; M is NOT asserted to be the actual theta hull. It is NOT a model
+of all the hypotheses of Theorem 3.11, nor a counterexample to that theorem
+or Corollary 3.12. No conclusion here is drawn about the optional category
+restricted to genuinely marked hull-approximants. What it rules out is the
+shortcut from unrestricted local-global OBJECT membership to the inequality.
+
+4. THE DIRECT CLOSED-LOOP PROOF ATTEMPT
+
+There are two different operations to compare.
+
+  Route A: use the Theta-link's prime-strip identification and its global
+  realified Frobenioid transport T. It identifies the canonical abstract
+  Theta pilot with the canonical abstract q-pilot. Canonical pilot objects
+  are functorial under isomorphisms of the full data in II Definition
+  4.9(viii), p. 158.
+
+  Route B: use the multiradial/log-shell construction, form the holomorphic
+  hull, take its determinant and positive tensor power, and adjust vertical
+  shifts using the 1-column log-Kummer correspondence. This produces the
+  candidate bound B in the fixed 1-column realization.
+
+The tempting proof is to take the original pilot-to-hull relation, transport
+it by Route A, and identify its target with the determinant from Route B.
+Once the determinant/power adapters have actually been supplied, its shape
+would be
+
+  Theta pilot  --->  source hull determinant
+       | T                    | T
+       v                      v
+     q-pilot   --->  T(source hull determinant)
+                                     |
+                           effective comparison ?
+                                     v
+                         1-column algorithm hull D.
+
+The top arrow and all power adapters would also have to be the genuine
+ones; this diagram is a proof attempt, not a claim that these have been
+assembled. An abstract prime-strip equivalence transports arrows between
+its OWN objects. It does not by itself identify its transported hull with
+the hull independently constructed in the fixed 1-column ring structure.
+Hull formation uses addition, which the Theta-link does not preserve.
+This distinction is explicit in III Remark 3.9.5(x), p. 144.
+
+I tried to obtain the final effective comparison from the source's claimed
+closed loop. The precise cited location is III Remark 3.9.5(ix), pp.
+143-144: the loop passes through (sQ3) and (sQ4) before (sQ5), retains the
+Galois/unit data, and is described as closed up to formal quotient
+indeterminacies. III 3.11(ii), pp. 155-156, supplies the log-Kummer and
+volume compatibilities. III 3.11(iii)(c),(d), pp. 157-159, supplies the
+stated functoriality/equivariance for the Kummer/evaluation constructions.
+
+These are the source inputs that must bind the two routes. I have not
+derived from them a compatible effective comparison in the fixed marked
+realization, nor the required comparison at the formal quotient level
+that would imply it numerically. The local-global collection definition
+alone does not supply that missing compatibility, as Section 3 proves.
+Also, an abstract realified Frobenioid equivalence can rescale degrees by
+a positive factor (FrdI Theorem 6.4(ii)); the normalization cannot simply
+be inferred from the word 'isomorphism'.
+
+The source explicitly warns that APT is not set-theoretic transport of a
+region (III Remark 3.11.1(iv), p. 162). I have therefore not replaced it
+by a common ambient ring, a transported additive lattice, or literal
+set containment. Nor have I concluded that the source's stronger marked
+closed-loop claim is impossible. The example in Section 3 does not test it.
+
+5. PRECISE RESULT OF THIS ATTEMPT
+
+Established in prose from the cited model definitions and earlier theorem:
+  - the realified linear-morphism criterion (2), with its converse and sign;
+  - the global gluing obstruction (4), in that arithmetic model;
+  - an explicit arithmetic example showing that independent local structure
+    maps, even isomorphisms, do not imply the required global degree order.
+
+Still open for the actual source construction:
+  - binding the prime-strip/global transport to the independently constructed
+    1-column hull after (sQ3),(sQ4), with the genuine q mark and normalization;
+  - or a source-defined approximation/quotient argument that supplies the same
+    bound while preserving those data.
+
+An approximation argument needs an actual source family and its compatible
+marked maps and volume limits; the phrase 'perhaps ... approximation' in
+(xi-f) is not itself such a construction. Proving an independently derived
+equivalent condition would be valid; equivalence alone does not make an
+argument circular. No new assumed Xi, hJoint, global map, or inequality
+has been added to a Lean contract or counted as proof progress.
+
+The next critical-path task is this source comparison compatibility, not a
+new foundational reconstruction or additional generic algebra.
