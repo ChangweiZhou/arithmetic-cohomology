@@ -1,0 +1,59 @@
+{
+  "scope": "J16 genus-zero spin endpoint: squared-Dirac spectral zeta of the round unit sphere, eigenvalue (k+1)^2 with multiplicity 4(k+1), its exact identity with 4 zeta(2s-1), continuation, value and derivative at zero.",
+  "endpoint": {
+    "identity_re_gt_1": "zeta_{D^2}(s) = 4 zeta(2s-1)",
+    "value_at_zero": "zeta_{D^2}(0) = -1/3",
+    "derivative_at_zero": "zeta_{D^2}'(0) = 8 zeta'(-1), i.e. log det D^2 = -8 zeta'(-1)",
+    "convention": "round unit sphere; multiplicities stated, not yet derived from spinor harmonics on P^1; no Arakelov rescaling."
+  },
+  "source_pin": {
+    "base_commit": "6d13a43c4f010731dca6fd136c07abe8c003ca91",
+    "files": {
+      "RequestProject/Jorgenson/ForwardSphereSpinZetaCore.lean": "d946205df5b81e43800d4cd4b7fecf05935124e5a72ac2ae0a26130607ea228d",
+      "Verification/JorgensonSphereSpinZetaAudit.lean": "36bdac81fb595c1f5adf4e99c5c5bf62ab0470dc4cf8e66a879f939e4e65ef7d"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_provenance": "Mathlib v4.28.0 built from source in this environment; no cache.",
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "terminal_records": [
+    {
+      "name": "build-ForwardSphereSpinZetaCore",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardSphereSpinZetaCore:leanArts",
+      "exit_code": 0,
+      "log_sha256": "6d3edf6e931c866e4e093e2f3fa6e6b5c04a8fb53f075040f947a53df41f3d53"
+    },
+    {
+      "name": "audit",
+      "command": "lake env lean -j1 --setup verification/jorgenson-sphere-spin-zeta-20261027/setup.json Verification/JorgensonSphereSpinZetaAudit.lean",
+      "exit_code": 0,
+      "log_sha256": "dfe3c0340931400f66a017271b2d5c3d5536fc412b09dcadb429473d49b69f8c"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 7,
+    "observed_count": 7,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "command": "python3 scripts/check_source.py",
+    "exit_code": 0
+  },
+  "passed": true
+}

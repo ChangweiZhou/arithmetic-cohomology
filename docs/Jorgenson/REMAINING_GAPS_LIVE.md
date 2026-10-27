@@ -39,6 +39,16 @@ The original round-unit-sphere positive spectrum l(l+1) with multiplicity 2l+1
 - `ForwardSphereZetaRemainder`: the remainder G, its holomorphy, and ‖G(s)‖ ≤ C‖s‖², which gives G(0) = G′(0) = 0.
 - `ForwardSphereZetaContinuationCore`: the Dirichlet identity, pole clearing, continuation, value and derivative.
 
+**Spin companion** `originalSphereDiracZeta_package` (`ForwardSphereSpinZetaCore.lean`).
+
+- Receipt: `verification/jorgenson-sphere-spin-zeta-20261027/receipt.json`.
+- Audit: 7 axiom reports, using only the standard three axioms.
+- Result: D² has eigenvalue (k+1)² with multiplicity 4(k+1). This gives:
+  - ζ_{D²}(s) = 4ζ(2s−1);
+  - ζ_{D²}(0) = −1/3;
+  - ζ_{D²}′(0) = 8ζ′(−1), so log det D² = −8ζ′(−1).
+- The multiplicities are stated as spectral input; they are not yet derived from spinor harmonics.
+
 **Still open.**
 
 - The identification of the harmonic-polynomial count with the actual P¹ Laplace eigenspaces.

@@ -1,0 +1,9 @@
+import RequestProject.Jorgenson.ForwardSphereSpinZetaCore
+
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereDiracModeTerm_eq
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereDirac_hasSum
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereDiracSpectralZeta_eq_continued
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereDiracZetaContinued_differentiableOn
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereDiracZetaContinued_zero
+#print axioms ArithCoh.Jorgenson.ForwardSphere.sphereDiracZetaContinued_hasDerivAt_zero
+#print axioms ArithCoh.Jorgenson.ForwardSphere.originalSphereDiracZeta_package
