@@ -105,15 +105,16 @@ theorem actualPeriodThetaMetric_log_bound
       ha hκ hdetSmall
   have hD0 : 0 < D0 := mul_pos ha hκ
   have hdet : |Real.log D - Real.log D0| ≤ 2 * eta := by
-    simpa only [D, D0, eta, actualPeriodDeterminant] using
-      (perturbedImagDeterminant_log_error a d κ EB.im Ec.im Ew.im
-        ha hκ hdetSmall)
+    have h0 := perturbedImagDeterminant_log_error a d κ EB.im Ec.im Ew.im
+        ha hκ hdetSmall
+    rw [mul_div_assoc] at h0
+    exact h0
   have hhalf : |(Real.log D - Real.log D0) / 2| ≤ eta := by
     calc
       |(Real.log D - Real.log D0) / 2| =
-          |Real.log D - Real.log D0| / 2 := by simp
-      _ ≤ (2 * eta) / 2 :=
-          div_le_div_of_nonneg_right hdet (by norm_num : (0 : ℝ) ≤ 2)
+          |Real.log D - Real.log D0| / 2 := by
+            rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+      _ ≤ (2 * eta) / 2 := by gcongr
       _ = eta := by ring
   let E : ℝ := -(Real.log (Real.sqrt D0 * x ^ 2)) +
     Real.log (normalizationThetaSquaredNorm B a) + Real.log κ / 2
@@ -129,7 +130,9 @@ theorem actualPeriodThetaMetric_log_bound
   rw [hrewrite]
   calc
     |E - (Real.log D - Real.log D0) / 2| ≤
-      |E| + |(Real.log D - Real.log D0) / 2| := abs_sub_le ..
+      |E| + |(Real.log D - Real.log D0) / 2| := by
+        have h1 := abs_add_le E (-((Real.log D - Real.log D0) / 2))
+        rwa [abs_neg, ← sub_eq_add_neg] at h1
     _ ≤ 4 * eps / y + eta := add_le_add hbase hhalf
     _ = 4 * actualThetaTransferRadius a d κ δ / ‖jacobiTheta₂ 0 B‖ +
       periodDeterminantErrorBudget a d κ EB.im Ec.im Ew.im / (a * κ) := rfl

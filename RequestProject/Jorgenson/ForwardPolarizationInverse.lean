@@ -91,8 +91,9 @@ theorem perturbedInversePolarization22_zero
     perturbedInversePolarization22 a d κ 0 0 0 = inversePolarization22 κ := by
   unfold perturbedInversePolarization22 inversePolarization22
     perturbedImagDeterminant
+  simp only [add_zero]
   field_simp [ha, hκ]
-  <;> ring
+  ring
 
 /-- Exact difference formula; it retains the real perturbation terms. -/
 theorem perturbedInversePolarization22_difference
@@ -136,14 +137,14 @@ theorem perturbedInversePolarization22_between
     linarith
   have hlowmul : D ≤ (a + r) * (3 * κ) := by
     have hh := mul_le_mul_of_nonneg_right hnlo
-      (mul_nonneg (by norm_num) hκ.le)
+      (mul_nonneg (by norm_num : (0:ℝ) ≤ 3) hκ.le)
     nlinarith [hupper, hh]
   have hhighmul : (a + r) * κ ≤ 3 * D := by
     have hh := mul_le_mul_of_nonneg_right hnhi hκ.le
     nlinarith [hlower, hh]
   unfold perturbedInversePolarization22
   constructor
-  · exact (div_le_div_iff₀ (mul_pos (by norm_num) hκ) hpos).2 hlowmul
+  · exact (div_le_div_iff₀ (mul_pos (by norm_num : (0:ℝ) < 3) hκ) hpos).2 (by rw [one_mul]; exact hlowmul)
   · exact (div_le_div_iff₀ hpos hκ).2 hhighmul
 
 /-- In the actual model, the normal polarization coefficient is exactly

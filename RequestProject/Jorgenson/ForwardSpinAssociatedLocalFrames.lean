@@ -125,7 +125,8 @@ theorem originalSpinPhysicalLocalSheet_ne
       originalSpinPhysicalLocalSheet c a b hb y true z := by
   intro heq
   let t := originalSpinPhysicalTwoSheetTrivialization c a b hb y
-  have h := congrArg (fun x => t.toOpenPartialHomeomorph x) heq
+  have h : t (t.toOpenPartialHomeomorph.symm (z.val, false)) =
+      t (t.toOpenPartialHomeomorph.symm (z.val, true)) := congrArg t heq
   have hfalse := t.apply_symm_apply' (x := false) z.property
   have htrue := t.apply_symm_apply' (x := true) z.property
   rw [hfalse,htrue] at h
@@ -170,8 +171,8 @@ noncomputable def originalSpinAssociatedLocalFrame
       (originalSpinPhysicalLocalSheet c a b hb y false p.1) p.2
     continuous_toFun :=
       (originalSpinAssociatedClass_continuous c a b hb).comp
-        ((originalSpinPhysicalLocalSheet c a b hb y false).continuous.comp
-          continuous_fst).prodMk continuous_snd
+        (((originalSpinPhysicalLocalSheet c a b hb y false).continuous.comp
+          continuous_fst).prodMk continuous_snd)
   }
 
 /-- The associated local frame stays over the SAME original
@@ -184,8 +185,9 @@ theorem originalSpinAssociatedLocalFrame_over
       z ∈ originalSpinCoverFrameBase c a b hb y}) (v : ℂ) :
     originalSpinAssociatedProjection c a b hb
       (originalSpinAssociatedLocalFrame c a b hb y (z,v)) = z.val := by
-  rw [originalSpinAssociatedLocalFrame,
-    originalSpinAssociatedProjection_class]
+  show originalSpinAssociatedProjection c a b hb (originalSpinAssociatedClass c a b hb
+      (originalSpinPhysicalLocalSheet c a b hb y false z) v) = z.val
+  rw [originalSpinAssociatedProjection_class]
   exact originalSpinPhysicalLocalSheet_over c a b hb y false z
 
 /-- Every associated-line fibre above a point of U_y has a
@@ -251,9 +253,9 @@ theorem originalSpinAssociatedLocalFrame_overlap_sign
     change originalSpinAssociatedClass c a b hb
       (originalSpinPhysicalLocalSheet c a b hb y false ⟨z,hz⟩) v =
       originalSpinAssociatedClass c a b hb
-      (originalSpinPhysicalLocalSheet c a b hb y' false ⟨z,hz'⟩) (-v)
-    rw [hdeck]
-    exact originalSpinAssociatedClass_deck c a b hb
+      (originalSpinPhysicalLocalSheet c a b hb y' false ⟨z,hz'⟩) (-1 * v)
+    rw [hdeck, neg_one_mul]
+    simpa only [neg_neg] using originalSpinAssociatedClass_deck c a b hb
       (originalSpinPhysicalLocalSheet c a b hb y' false ⟨z,hz'⟩) (-v)
 
 end ArithCoh.Jorgenson.ForwardFlatTorus

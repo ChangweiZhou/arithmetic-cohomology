@@ -57,6 +57,7 @@ All declarations are UNCOMPILED proof source candidates.
 @[expose] public noncomputable section
 
 open Set MeasureTheory
+open scoped ENNReal
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
@@ -69,12 +70,12 @@ local instance originalBorelSectionPhysicalBorel
     BorelSpace (OriginalSpinPhysicalCover c a b hb) := ⟨rfl⟩
 
 local instance originalBorelSectionBaseMeasurable
-    (a b : ℝ) (hb : 0 < b) :
-    MeasurableSpace (OriginalSpinGeometricBase a b hb) := borel _
+    (a b : ℝ) (hb : b ≠ 0) :
+    MeasurableSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) := borel _
 
 local instance originalBorelSectionBaseBorel
-    (a b : ℝ) (hb : 0 < b) :
-    BorelSpace (OriginalSpinGeometricBase a b hb) := ⟨rfl⟩
+    (a b : ℝ) (hb : b ≠ 0) :
+    BorelSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) := ⟨rfl⟩
 
 local instance originalBorelSectionTotalMeasurable
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
@@ -136,6 +137,7 @@ noncomputable def originalSpinBorelOddOfCoefficient
     g (originalCoverPhysicalToBaseHom c a b hb x)
   property := by
     intro x
+    dsimp only
     rw [originalCoverPhysicalToBase_deck_invariant,
       originalSpinBorelDeckSign_deck_odd]
     ring
@@ -158,7 +160,8 @@ theorem originalSpinBorelOddOfCoefficient_at_lift
     (y : OriginalSpinGeometricBase a b hb) :
     (originalSpinBorelOddOfCoefficient c a b hb g).val
       (originalSpinBorelPhysicalLift c a b hb y) = g y := by
-  unfold originalSpinBorelOddOfCoefficient
+  show originalSpinBorelDeckSign c a b hb (originalSpinBorelPhysicalLift c a b hb y) *
+    g (originalCoverPhysicalToBaseHom c a b hb (originalSpinBorelPhysicalLift c a b hb y)) = g y
   rw [originalSpinBorelDeckSign_at_lift,
     originalSpinBorelPhysicalLift_over,one_mul]
 
@@ -294,16 +297,21 @@ theorem originalSpinBorelOddOfCoefficient_left_inv
     (originalCoverPhysicalToBaseHom_fibre_exact
       c a b hb x q).mp (by rw [hq])
   · rw [heq]
-    simp [originalSpinBorelOddOfCoefficient,
-      originalSpinBorelCoefficientOfOdd,
-      originalSpinBorelDeckSign_at_lift,
-      originalSpinBorelPhysicalLift_over]
+    show originalSpinBorelDeckSign c a b hb q * f.val (originalSpinBorelPhysicalLift c a b hb
+      (originalCoverPhysicalToBaseHom c a b hb q)) = f.val q
+    rw [hq]
+    simp only [q, originalSpinBorelDeckSign_at_lift, one_mul]
   · have hsgn : originalSpinBorelDeckSign c a b hb x = -1 := by
       have hn : x ≠ q := by
         rw [hdeck]
-        exact originalSpinPhysicalSheet_deck_ne c a b hb q
-      simp [originalSpinBorelDeckSign,originalCoverPhysicalToBaseHom,
-        originalSpinBorelPhysicalLift_over,hq,hn]
+        intro h
+        have hd : originalCoverPhysicalDeckPoint c a b hb = 0 := by
+          apply add_left_cancel (a := q)
+          simpa only [add_zero] using h
+        exact originalCoverPhysicalDeckPoint_ne_zero c a b hb hd
+      have hl : originalSpinBorelPhysicalLift c a b hb
+          (originalCoverPhysicalToBaseHom c a b hb x) = q := rfl
+      simp only [originalSpinBorelDeckSign, hl, hn, if_false]
     change originalSpinBorelDeckSign c a b hb x *
       f.val (originalSpinBorelPhysicalLift c a b hb y) = f.val x
     rw [hsgn,hdeck,f.property]
