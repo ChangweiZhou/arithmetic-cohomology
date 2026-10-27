@@ -172,21 +172,37 @@ def originalCartierPrimalConeQuotientSmart : cartierPrimalCycles C E →ₗ[R]
   map_add' x y := by apply Subtype.ext; simp [cartierPrimalB,cartierPrimalImage]
   map_smul' r x := by apply Subtype.ext; simp [cartierPrimalB,cartierPrimalImage]
 
+/-- The snake connecting map of an exact two-term pair is computed by any
+lift of the cycle and any preimage of its boundary. -/
+theorem ArithCoh.DRR.InsertionMaps.ExactTwoTerm.connecting_eq_of_lift
+    {Λ : Type*} [CommRing Λ] {A0 A1 B0 B1 C0 C1 : Type*}
+    [AddCommGroup A0] [Module Λ A0] [AddCommGroup A1] [Module Λ A1]
+    [AddCommGroup B0] [Module Λ B0] [AddCommGroup B1] [Module Λ B1]
+    [AddCommGroup C0] [Module Λ C0] [AddCommGroup C1] [Module Λ C1]
+    {dA : A0 →ₗ[Λ] A1} {dB : B0 →ₗ[Λ] B1} {dC : C0 →ₗ[Λ] C1}
+    (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC)
+    (c : TwoTermH0 dC) (y : B0) (hy : E.row0.q y = c) (z : A1)
+    (hz : E.row1.i z = dB y) :
+    E.connecting c = (Submodule.Quotient.mk z : TwoTermH1 dA) :=
+  SnakeLemma.δ'_eq dA dB dC E.row0.i E.row0.q E.row0.exact E.row1.i E.row1.q
+    E.row1.exact E.square_i E.square_q (LinearMap.ker dC).subtype
+    (LinearMap.exact_subtype_ker_map dC) (LinearMap.range dA).mkQ
+    (LinearMap.exact_map_mkQ_range dA) E.row0.surjective E.row1.injective c y hy z hz
+
 /-- The ONE original snake calculation. No connecting sign is supplied:
 δ'_eq reads the existing lift b and its actual boundary −fst. -/
 theorem originalCartierPrimalCone_smartConnecting (x : cartierPrimalCycles C E) :
     (T).connecting (originalCartierPrimalConeQuotientSmart C E x) =
       (Submodule.Quotient.mk (originalCartierPrimalConeKernelSmart C E x) :
         TwoTermH1 (commonCechTruncation C₀ A)) := by
-  apply SnakeLemma.δ'_eq _ _ _ (T).row0.i (T).row0.q (T).row0.exact (T).row1.i (T).row1.q
-    (T).row1.exact (T).square_i (T).square_q (LinearMap.ker _).subtype
-    (LinearMap.exact_subtype_ker_map _) (LinearMap.range _).mkQ
-    (LinearMap.exact_map_mkQ_range _) (T).row0.surjective (T).row1.injective
-    (originalCartierPrimalConeQuotientSmart C E x) (cartierPrimalB C E x)
-    (by rfl) (originalCartierPrimalConeKernelSmart C E x)
-  apply Subtype.ext
-  exact cartierPrimal_image C E x
+  refine ArithCoh.DRR.InsertionMaps.ExactTwoTerm.connecting_eq_of_lift (T) _
+    (cartierPrimalB C E x) ?_ _ ?_
+  · apply Subtype.ext
+    rfl
+  · apply Subtype.ext
+    exact cartierPrimal_image C E x
 
+set_option maxHeartbeats 1000000 in
 /-- Arithmetic HR readback on the actual original insertion extension
 class. This is the same class used by the original complex seqδ receiver. -/
 theorem originalCartierPrimalCone_arithmeticConnecting (x : cartierPrimalCycles C E) :
@@ -197,7 +213,9 @@ theorem originalCartierPrimalCone_arithmeticConnecting (x : cartierPrimalCycles 
       (Submodule.Quotient.mk (originalCartierPrimalConeKernelSmart C E x)) =
     (commonCechTruncationH0 C₀ Q (originalCartierPrimalConeQuotientSmart C E x)).comp
       hS.extClass (zero_add 1) := by
-  rw [← originalCartierPrimalCone_smartConnecting]
-  exact originalCurveInsertion_smartConnecting C₀ E O hO
+  have h := originalCurveInsertion_smartConnecting C₀ E O hO
     (originalCartierPrimalConeQuotientSmart C E x)
+  dsimp only at h ⊢
+  rw [← originalCartierPrimalCone_smartConnecting]
+  exact h
 end ArithCoh.Faltings.RiemannRochConstruction
