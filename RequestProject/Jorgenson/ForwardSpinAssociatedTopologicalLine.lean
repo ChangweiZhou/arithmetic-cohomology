@@ -50,6 +50,21 @@ open Set Topology MeasureTheory
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
+/-- The canonical quotient topology on the original associated
+sign-line total space. -/
+instance originalSpinAssociatedTotalTopology
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+    TopologicalSpace (OriginalSpinAssociatedTotal c a b hb) :=
+  inferInstanceAs (TopologicalSpace (Quotient (originalSpinAssociatedSetoid c a b hb)))
+
+local instance originalSpinTopLineBaseMeasurable
+    (a b : ℝ) (hb : b ≠ 0) :
+    MeasurableSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) := borel _
+
+local instance originalSpinTopLineBaseBorel
+    (a b : ℝ) (hb : b ≠ 0) :
+    BorelSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) := ⟨rfl⟩
+
 /-- The ORIGINAL class map from actual geometric covering points
 and complex fibre coordinates to the associated sign quotient is
 a quotient map in the GENUINE quotient topology, rather than an
@@ -74,8 +89,7 @@ covering quotient map via the proved sign-deck invariance. -/
 theorem originalSpinAssociatedProjection_continuous
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
     Continuous (originalSpinAssociatedProjection c a b hb) := by
-  apply (originalSpinAssociatedClass_isQuotientMap c a b hb).
-    continuous_iff.mpr
+  apply (originalSpinAssociatedClass_isQuotientMap c a b hb).continuous_iff.mpr
   have hpoint :
       originalSpinAssociatedProjection c a b hb ∘
         (fun p : OriginalSpinPhysicalCover c a b hb × ℂ =>
@@ -96,8 +110,7 @@ value or frame normalization is postulated. -/
 theorem originalSpinAssociatedFibreNorm_continuous
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
     Continuous (originalSpinAssociatedFibreNorm c a b hb) := by
-  apply (originalSpinAssociatedClass_isQuotientMap c a b hb).
-    continuous_iff.mpr
+  apply (originalSpinAssociatedClass_isQuotientMap c a b hb).continuous_iff.mpr
   have hpoint :
       originalSpinAssociatedFibreNorm c a b hb ∘
         (fun p : OriginalSpinPhysicalCover c a b hb × ℂ =>

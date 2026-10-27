@@ -36,11 +36,14 @@ theorem periodDeterminant_error_le (a d κ r s t : ℝ) :
   let D : ℝ := r * t
   let E : ℝ := s ^ 2
   have h1 : |A + B| ≤ |A| + |B| := abs_add_le A B
-  have h2 : |A + B - C| ≤ |A + B| + |C| := abs_sub_le (A + B) C
+  have h2 : |A + B - C| ≤ |A + B| + |C| := by
+    have h := abs_add_le (A + B) (-C)
+    rwa [abs_neg, ← sub_eq_add_neg] at h
   have h3 : |A + B - C + D| ≤ |A + B - C| + |D| :=
     abs_add_le (A + B - C) D
-  have h4 : |A + B - C + D - E| ≤ |A + B - C + D| + |E| :=
-    abs_sub_le (A + B - C + D) E
+  have h4 : |A + B - C + D - E| ≤ |A + B - C + D| + |E| := by
+    have h := abs_add_le (A + B - C + D) (-E)
+    rwa [abs_neg, ← sub_eq_add_neg] at h
   have htotal : |A + B - C + D - E| ≤
       |A| + |B| + |C| + |D| + |E| := by linarith
   rw [perturbedImagDeterminant_sub]
@@ -89,7 +92,8 @@ theorem perturbedImagDeterminant_sqrt_log_error (a d κ r s t : ℝ)
   have hs : |(Real.log (perturbedImagDeterminant a d κ r s t) -
       Real.log (a * κ)) / 2| ≤
       (2 * periodDeterminantErrorBudget a d κ r s t / (a * κ)) / 2 := by
-    exact (div_le_div_of_nonneg_right hlog (by norm_num))
+    rw [abs_div, abs_two]
+    gcongr
   convert hs using 1 <;> ring
 
 
@@ -135,7 +139,6 @@ theorem periodDeterminantErrorBudget_le_entrywise (a d κ r s t δ : ℝ)
           2 * a * |d| * δ + δ ^ 2 + δ ^ 2 := by
             linarith
     _ = δ * (a * (1 + |d|) ^ 2 + κ) + 2 * δ ^ 2 := by
-      rw [sq_abs]
-      ring
+      linear_combination (-(a * δ)) * sq_abs d
 
 end ArithCoh.Jorgenson.ForwardThetaGaussian

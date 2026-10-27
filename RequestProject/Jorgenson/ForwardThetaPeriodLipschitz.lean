@@ -39,7 +39,7 @@ complex quadratic exponent (times -pi). -/
 theorem thetaPeriodQuadratic_im (B c w : ℂ) (x y : ℝ) :
     (thetaPeriodQuadratic B c w x y).im =
       x ^ 2 * B.im + 2 * x * y * c.im + y ^ 2 * w.im := by
-  simp [thetaPeriodQuadratic, Complex.add_im, Complex.im_ofReal_mul]
+  simp only [thetaPeriodQuadratic, Complex.add_im, Complex.im_ofReal_mul]
 
 theorem thetaPeriodExponent_re (B c w : ℂ) (x y : ℝ) :
     (thetaPeriodExponent B c w x y).re =
@@ -95,7 +95,7 @@ theorem thetaPeriodQuadratic_error_norm (EB Ec Ew : ℂ) (delta x y : ℝ)
   calc
     ‖U + V + W‖ ≤ (‖U‖ + ‖V‖) + ‖W‖ := by
       exact (norm_add_le (U + V) W).trans
-        (add_le_add_right (norm_add_le U V) _)
+        (by gcongr; exact norm_add_le U V)
     _ ≤ delta * x ^ 2 + delta * (x ^ 2 + y ^ 2) + delta * y ^ 2 :=
       add_le_add (add_le_add hU hV) hW
     _ = 2 * delta * (x ^ 2 + y ^ 2) := by ring
