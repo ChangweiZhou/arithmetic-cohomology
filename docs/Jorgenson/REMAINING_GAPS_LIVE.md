@@ -11,6 +11,24 @@ This is the authoritative current register; earlier “current”, “next” an
 - General-period quadratic/shifted heat summability, Gaussian/Poisson interchange, the two-stage Poisson and reciprocal theta equation, actual spectral control, the HeatTwoTerm O(t) remainder, WeakFEPair and auxiliary theta Mellin receiver are checked and published. See [ForwardEllipticAreaOneThetaPoissonCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaPoissonCore.lean) and [ForwardEllipticAreaOneThetaMellinCore.lean](https://github.com/ChangweiZhou/arithmetic-cohomology/blob/7c524e8a791e44c8b441d1d7e05dabd2e81c3475/RequestProject/Jorgenson/ForwardEllipticAreaOneThetaMellinCore.lean). Lambda is meromorphic; Lambda-zero is the entire regular part. The checked HasMellin statement is on Re(s)>1.
 - Previously completed square/row/eta and source-bound recovery packets are included in baseline `7c524e8a`. Their specific checked scope does not establish the general arbitrary-period endpoint below.
 
+## Newly checked ζ′(−1) anchor and genus-zero constants (convention note §3.3): 2026-10-27
+
+Receipt: `verification/jorgenson-zeta-prime-neg-one-anchor-20261027/receipt.json`.
+Audit: 8 axiom reports, using only the standard three axioms.
+
+`ForwardZetaPrimeNegOneAnchor.lean` fixes the Wentworth parameter as ζd := Re ζ′(−1) from Mathlib's
+`riemannZeta`. It then proves the following, all for norms and real parts, with no realness of
+ζ′(−1) assumed:
+
+- log‖det′Δ_S²‖ = ½ − 4ζd and log‖det D²_S²‖ = −8ζd.
+- `deligneA0 ζd` = −6 log‖det′Δ_S²‖ + 2 + 2 log 4π.
+- `wC0 ζd` = 6 log‖det′Δ_S²‖ − 2 − 6 log 2π − 2 log 2.
+- F.03's log C(g) = (2g−2)(ζ′(−1)/ζ(−1) + ½) has real part `gilletSouleAg ζd g`. This uses
+  ζ(−1) = −1/12.
+
+The genus-zero constants are therefore tied to actual spectral determinants, not to a free real
+number.
+
 ## Newly checked J10: genus-one Deligne constant a(1) = 0: 2026-10-27
 
 Receipt: `verification/jorgenson-genus-one-deligne-constant-20261027/receipt.json`.
