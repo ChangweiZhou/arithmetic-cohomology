@@ -151,6 +151,10 @@ theorem originalSpinPhysicalOddC2Pair_add
     exact map_add (ContinuousMap.toLp 2
       (originalCoverPhysicalQuotientArea c a b hb) ℂ) D.val.f E.val.f
   · apply Subtype.ext
+    show ContinuousMap.toLp 2 (originalCoverPhysicalQuotientArea c a b hb) ℂ
+        (D.val.add E.val).dolbeault =
+      ContinuousMap.toLp 2 (originalCoverPhysicalQuotientArea c a b hb) ℂ D.val.dolbeault +
+      ContinuousMap.toLp 2 (originalCoverPhysicalQuotientArea c a b hb) ℂ E.val.dolbeault
     rw [OriginalSpinPhysicalC2Data.dolbeault_add]
     exact map_add (ContinuousMap.toLp 2
       (originalCoverPhysicalQuotientArea c a b hb) ℂ)
@@ -167,6 +171,9 @@ theorem originalSpinPhysicalOddC2Pair_smul
     exact map_smul (ContinuousMap.toLp 2
       (originalCoverPhysicalQuotientArea c a b hb) ℂ) r D.val.f
   · apply Subtype.ext
+    show ContinuousMap.toLp 2 (originalCoverPhysicalQuotientArea c a b hb) ℂ
+        (D.val.smul r).dolbeault =
+      r • ContinuousMap.toLp 2 (originalCoverPhysicalQuotientArea c a b hb) ℂ D.val.dolbeault
     rw [OriginalSpinPhysicalC2Data.dolbeault_smul]
     exact map_smul (ContinuousMap.toLp 2
       (originalCoverPhysicalQuotientArea c a b hb) ℂ)
@@ -177,10 +184,13 @@ theorem originalSpinPhysicalOddC2Pair_zero
     originalSpinPhysicalOddC2Pair c a b hb
       (originalSpinPhysicalOddC2Data_zero c a b hb) = 0 := by
   apply Prod.ext <;> apply Subtype.ext
-  · simp [originalSpinPhysicalOddC2Data_zero,
-      OriginalSpinPhysicalC2Data.zero]
-  · simp [originalSpinPhysicalOddC2Data_zero,
-      OriginalSpinPhysicalC2Data.dolbeault_zero]
+  · show ContinuousMap.toLp 2 (originalCoverPhysicalQuotientArea c a b hb) ℂ
+        (0 : C(OriginalSpinPhysicalCover c a b hb, ℂ)) = 0
+    exact map_zero _
+  · show ContinuousMap.toLp 2 (originalCoverPhysicalQuotientArea c a b hb) ℂ
+        (OriginalSpinPhysicalC2Data.zero c a b hb).dolbeault = 0
+    rw [OriginalSpinPhysicalC2Data.dolbeault_zero]
+    exact map_zero _
 
 /-- An independently defined genuine geometric complex SUBMODULE
 of original physical deck-odd first-order differential pairs.
@@ -236,7 +246,7 @@ theorem originalSpinPhysicalOddGeometricC2Graph_closure_eq_closedFourier
   have h := originalSpinOddGeometricC2Span_closure_eq_closedFourier
     c a b hb
   rw [originalSpinPhysicalOddGeometricC2Graph_span_eq] at h
-  simpa only [Submodule.topologicalClosure_coe,
-    originalSpinPhysicalOddGeometricC2GraphSubmodule] using h
+  rw [← h, Submodule.topologicalClosure_coe]
+  rfl
 
 end ArithCoh.Jorgenson.ForwardFlatTorus
