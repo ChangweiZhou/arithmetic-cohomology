@@ -32,6 +32,32 @@ private theorem originalPullbackCongr_trans
   subst r
   simp [Scheme.Modules.pullbackCongr]
 
+/-- The prefix coherence over abstract scheme morphisms: two composite
+comparisons and their congruences agree. -/
+private theorem originalPullbackPrefix_coherence
+    {S T W V : Scheme.{0}} (x : S ⟶ W) (a : S ⟶ T) (b : T ⟶ W) (e : W ⟶ V)
+    (m : T ⟶ V) (d : S ⟶ V) (hc : x = a ≫ b) (he : b ≫ e = m) (ht : a ≫ m = d)
+    (hsq : x ≫ e = d) (M : V.Modules) :
+    (Scheme.Modules.pullbackCongr hc).hom.app ((Scheme.Modules.pullback e).obj M) ≫
+      (Scheme.Modules.pullbackComp a b).inv.app ((Scheme.Modules.pullback e).obj M) ≫
+      (Scheme.Modules.pullback a).map
+        ((Scheme.Modules.pullbackComp b e).hom.app M ≫
+          (Scheme.Modules.pullbackCongr he).hom.app M) ≫
+      (Scheme.Modules.pullbackComp a m).hom.app M ≫
+      (Scheme.Modules.pullbackCongr ht).hom.app M =
+    (Scheme.Modules.pullbackComp x e).hom.app M ≫
+      (Scheme.Modules.pullbackCongr hsq).hom.app M := by
+  subst hc
+  subst he
+  subst ht
+  have hid : (Scheme.Modules.pullbackCongr hsq).hom.app M = 𝟙 _ := rfl
+  rw [hid, Category.comp_id]
+  simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app,
+    Category.comp_id, Category.id_comp, CategoryTheory.Functor.map_comp,
+    CategoryTheory.Functor.map_id]
+  erw [Category.comp_id]
+  rw [← originalPullbackComp_assoc a b e M, Iso.inv_hom_id_app_assoc]
+
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
   (i : Fin (C.dimension + 1))
@@ -48,7 +74,7 @@ local instance : (I).IsQuasicoherent := originalClosedImmersionIdeal_isQuasicohe
 
 private theorem originalStandardConormalIdeal_curveSquare :
     gσ ≫ complexFibreι C σ = Spec.map c ≫ g₀ := by
-  simpa only [Scheme.Hom.appLE_eq_app] using
+  simpa only [complexFibreCurveChartOpen, Scheme.Hom.appLE_eq_app] using
     (IsAffineOpen.SpecMap_appLE_fromSpec (complexFibreι C σ)
       (C.curveStandardOpen_isAffine i)
       (complexFibreCurveChart_isAffineOpen C σ i) le_rfl).symm
@@ -76,6 +102,7 @@ def originalStandardConormalIdealPrefix :
     (Scheme.Modules.pullbackComp (gσ ≫ complexFibreι C σ) C.embedding).app I ≪≫
     (Scheme.Modules.pullbackCongr (originalStandardConormalIdeal_square C σ i)).app I
 
+set_option maxHeartbeats 2000000 in
 /-- Same original prefix, with the scalar-extension association made explicit.
 No module comparison or equation normalization is an input. -/
 theorem originalStandardConormalTensorIso_ideal :
@@ -85,47 +112,35 @@ theorem originalStandardConormalTensorIso_ideal :
         (tilde.functor _).map
           ((ModuleCat.extendScalarsComp (q).hom (c).hom).hom.app (originalIdealModule C i)) := by
   let hc := originalStandardConormalIdeal_curveSquare C σ i
-  let he := originalStandardConormalIdeal_embeddingSquare C σ i
+  let he := originalStandardConormalIdeal_embeddingSquare C i
   let ht : Spec.map c ≫ (Spec.map q ≫ (hU).fromSpec) =
       Spec.map δ ≫ (hU).fromSpec := by rw [Spec.map_comp, Category.assoc]
-  have hprefix :
-      (Scheme.Modules.pullbackCongr hc).hom.app (immersionConormalSheaf C.embedding) ≫
-      (Scheme.Modules.pullbackComp (Spec.map c) g₀).inv.app
-        (immersionConormalSheaf C.embedding) ≫
-      (Scheme.Modules.pullback (Spec.map c)).map
-        ((Scheme.Modules.pullbackComp g₀ C.embedding).hom.app I ≫
-          (Scheme.Modules.pullbackCongr he).hom.app I) ≫
-      (Scheme.Modules.pullbackComp (Spec.map c)
-        (Spec.map q ≫ (hU).fromSpec)).hom.app I ≫
-      (Scheme.Modules.pullbackCongr ht).hom.app I =
-      (Scheme.Modules.pullbackComp (gσ ≫ complexFibreι C σ) C.embedding).hom.app I ≫
-      (Scheme.Modules.pullbackCongr (originalStandardConormalIdeal_square C σ i)).hom.app I := by
-    simp only [Functor.map_comp, Category.assoc]
-    rw [← originalPullbackComp_congr (Spec.map c) he I]
-    rw [← originalPullbackComp_assoc (Spec.map c) g₀ C.embedding I]
-    simp only [← Category.assoc, Iso.inv_hom_id_app, Category.comp_id]
-    rw [originalPullbackComp_congr_left_hom hc C.embedding I]
-    simp only [Category.assoc]
-    rw [originalPullbackCongr_trans, originalPullbackCongr_trans]
+  have hprefix := originalPullbackPrefix_coherence (gσ ≫ complexFibreι C σ) (Spec.map c) g₀
+    C.embedding (Spec.map q ≫ (hU).fromSpec) (Spec.map δ ≫ (hU).fromSpec) hc he ht
+    (originalStandardConormalIdeal_square C σ i) I
   have hcomp := originalIdealAffinePullbackIso_comp C.embedding U hU q c
   dsimp only [originalStandardConormalTensorIso, complexLineChartRestrictionIso,
     originalConormalAffineIso, originalClosedConormalAffineTensorIso,
     originalConormalAffineTensorIso, originalStandardConormalIdealPrefix,
     Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom]
-  simp only [Functor.map_comp, Category.assoc, ← Functor.map_comp_assoc,
-    Iso.inv_hom_id_app, Functor.map_id, Category.id_comp]
+  simp only [Iso.app_hom, Iso.symm_hom, Iso.app_inv, Category.assoc]
+  rw [← CategoryTheory.Functor.map_comp_assoc, Iso.inv_hom_id_app_assoc]
   change _ ≫ _ ≫ _ ≫ _ ≫
     (Scheme.Modules.pullback (Spec.map c)).map
       ((Scheme.Modules.pullbackComp g₀ C.embedding).hom.app I ≫
         (Scheme.Modules.pullbackCongr he).hom.app I ≫
         (originalIdealAffinePullbackIso C.embedding U hU q).hom) ≫
       (affineTildePullbackIso c).hom.app
-        ((ModuleCat.extendScalars (q).hom).obj (originalIdealModule C i)) = _
+        ((ModuleCat.extendScalars (q).hom).obj
+          (ModuleCat.of Γ(ArithCoh.Projective.space (𝓞 K) C.dimension, U)
+            (RingHom.ker (C.embedding.app U).hom))) = _
   simp only [Functor.map_comp, Category.assoc]
   rw [hcomp]
-  simp only [Category.assoc]
-  rw [← Category.assoc, ← Category.assoc, ← Category.assoc, ← Category.assoc,
-    hprefix]
-  simp only [Category.assoc]
+  rw [CategoryTheory.Functor.map_comp] at hprefix
+  try simp only [Category.assoc] at hprefix
+  unfold immersionConormalSheaf
+  try simp only [Category.assoc]
+  rw [reassoc_of% hprefix]
+  rfl
 
 end ArithCoh.Faltings.RiemannRochConstruction
