@@ -75,6 +75,7 @@ theorem originalGenusTwoAtlasOverlap_equation_iff (t x y : ℂ)
     have hinv := doubleCover_chart_inverse x y hx
     have hid := congrArg
       (fun p : ℂ × ℂ => genusTwoEquation t p.1 p.2) hinv
+    simp only at hid
     rw [hid] at hback
     exact hback
   

@@ -31,7 +31,7 @@ theorem log_sub_log_le_fraction (x y : ℝ) (hx : 0 < x) (hy : 0 < y) :
   rw [Real.log_div hx.ne' hy.ne'] at h
   calc
     Real.log x - Real.log y ≤ x / y - 1 := h
-    _ = (x - y) / y := by field_simp [hy.ne']; ring
+    _ = (x - y) / y := by field_simp [hy.ne']
 
 /-- If the relative error is at most 1/2, logarithms are stable with
 an explicit constant. There is no analytic axiom or derivative input. -/

@@ -77,12 +77,22 @@ local instance originalBorelGaugePhysicalBorel
     BorelSpace (OriginalSpinPhysicalCover c a b hb) := ⟨rfl⟩
 
 local instance originalBorelGaugeBaseMeasurable
-    (a b : ℝ) (hb : 0 < b) :
-    MeasurableSpace (OriginalSpinGeometricBase a b hb) := borel _
+    (a b : ℝ) (hb : b ≠ 0) :
+    MeasurableSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) := borel _
 
 local instance originalBorelGaugeBaseBorel
-    (a b : ℝ) (hb : 0 < b) :
-    BorelSpace (OriginalSpinGeometricBase a b hb) := ⟨rfl⟩
+    (a b : ℝ) (hb : b ≠ 0) :
+    BorelSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) := ⟨rfl⟩
+
+local instance originalBorelGaugePhysicalSecondCountable
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+    SecondCountableTopology (OriginalSpinPhysicalCover c a b hb) :=
+  (originalCoverPhysicalQuotientHomeomorph c a b hb).isEmbedding.secondCountableTopology
+
+local instance originalBorelGaugePhysicalT2
+    (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
+    T2Space (OriginalSpinPhysicalCover c a b hb) :=
+  (originalCoverPhysicalQuotientHomeomorph c a b hb).symm.t2Space
 
 /-- The half-open INTERVAL real representative of the genuine
 unit additive circle, via Mathlib's Borel equivalence. This is
@@ -130,7 +140,9 @@ theorem originalSpinBorelCircleHalf_double
   have hreal : (2 : ℕ) •
       (originalSpinCircleBorelRepresentative u / 2) =
       originalSpinCircleBorelRepresentative u := by
-    norm_num
+    rw [nsmul_eq_mul]
+    push_cast
+    ring
   rw [hreal]
   exact originalSpinCircleBorelRepresentative_lifts u
 
@@ -229,12 +241,24 @@ theorem originalSpinBorelPhysicalLift_over
     originalCoverPhysicalToBaseHom c a b hb
       (originalSpinBorelPhysicalLift c a b hb y) = y := by
   apply (flatComplexQuotientHomeomorph a b hb.ne').injective
-  change originalCoverToBaseTorusHom c
-    (originalSpinBorelCoverCoordinates c
-      (flatComplexQuotientHomeomorph a b hb.ne' y)) =
+  have hphys : ∀ q, originalCoverPhysicalQuotientEquiv c a b hb
+      ((originalCoverPhysicalQuotientHomeomorph c a b hb).symm q) = q :=
+    fun q => (originalCoverPhysicalQuotientHomeomorph c a b hb).apply_symm_apply q
+  have hflat : ∀ q, flatComplexQuotientHomeomorph a b hb.ne'
+      ((flatComplexQuotientEquiv a b hb.ne').symm q) = q :=
+    fun q => (flatComplexQuotientEquiv a b hb.ne').apply_symm_apply q
+  change flatComplexQuotientHomeomorph a b hb.ne'
+      ((flatComplexQuotientEquiv a b hb.ne').symm
+        (originalCoverToBaseTorusHom c
+          (originalCoverPhysicalQuotientEquiv c a b hb
+            ((originalCoverPhysicalQuotientHomeomorph c a b hb).symm
+              (originalSpinBorelCoverCoordinates c
+                (flatComplexQuotientHomeomorph a b hb.ne' y)))))) =
     flatComplexQuotientHomeomorph a b hb.ne' y
+  rw [hphys, hflat]
   exact originalSpinBorelCoverCoordinates_right_inv c _
 
+open Classical in
 /-- Original 2-sheeted physical-cover BOREL sheet character.
 The chosen sheet has sign +1; the OTHER REAL geometric deck
 sheet has sign -1. It is independent of any Fourier basis. -/
@@ -293,8 +317,21 @@ theorem originalSpinBorelDeckSign_deck_odd
   by_cases hx : x = σ y
   · have hne : x+d ≠ σ y := by
       rw [hx]
-      exact originalSpinPhysicalSheet_deck_ne c a b hb (σ y)
-    simp [originalSpinBorelDeckSign,hP,hx,hne]
+      intro h
+      have hd : d = 0 := by
+        apply add_left_cancel (a := σ y)
+        simpa only [add_zero] using h
+      exact originalCoverPhysicalDeckPoint_ne_zero c a b hb hd
+    have h1 : originalSpinBorelDeckSign c a b hb (x+d) = -1 := by
+      unfold originalSpinBorelDeckSign
+      rw [if_neg]
+      change ¬ (x + d = σ (P (x + d)))
+      rw [hP]
+      exact hne
+    have h2 : originalSpinBorelDeckSign c a b hb x = 1 := by
+      unfold originalSpinBorelDeckSign
+      rw [if_pos hx]
+    rw [h1, h2]
   · have hdeck : x=σ y+d := by
       exact ((originalCoverPhysicalToBaseHom_fibre_exact
         c a b hb x (σ y)).mp
@@ -302,7 +339,16 @@ theorem originalSpinBorelDeckSign_deck_odd
     have hflip : x+d=σ y := by
       rw [hdeck,add_assoc,← two_nsmul,
         originalCoverPhysicalDeckPoint_two_nsmul,add_zero]
-    simp [originalSpinBorelDeckSign,hP,hx,hflip]
+    have h1 : originalSpinBorelDeckSign c a b hb (x+d) = 1 := by
+      unfold originalSpinBorelDeckSign
+      rw [if_pos]
+      change x + d = σ (P (x + d))
+      rw [hP]
+      exact hflip
+    have h2 : originalSpinBorelDeckSign c a b hb x = -1 := by
+      unfold originalSpinBorelDeckSign
+      rw [if_neg hx]
+    rw [h1, h2, neg_neg]
 
 theorem originalSpinBorelDeckSign_sq_one
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b)

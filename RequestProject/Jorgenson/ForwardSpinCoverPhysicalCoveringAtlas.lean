@@ -82,7 +82,7 @@ theorem originalCoverPhysicalToBase_kernel_finite
     · exact (Set.mem_insert_iff).mpr (Or.inl hzero)
     · exact (Set.mem_insert_iff).mpr
         (Or.inr (Set.mem_singleton_iff.mpr hdeck))
-  exact (Set.finite_pair (0 : OriginalSpinPhysicalCover c a b hb) d).subset hsubset
+  exact ((Set.finite_singleton d).insert (0 : OriginalSpinPhysicalCover c a b hb)).subset hsubset
 
 /-- The genuine physical deck subgroup is DISCRETE in its
 original complex quotient topology, since it consists of the
@@ -107,7 +107,7 @@ theorem originalCoverPhysicalToBase_isQuotientMap
     originalSpinPhysicalCover_compactSpace c a b hb
   letI : T2Space (OriginalSpinGeometricBase a b hb) :=
     originalSpinGeometricBase_t2Space a b hb
-  exact Topology.IsQuotientMap.of_surjective_continuous
+  exact IsQuotientMap.of_surjective_continuous
     (originalCoverPhysicalToBaseHom_surjective c a b hb)
     (originalCoverPhysicalToBaseHom_continuous c a b hb)
 
@@ -119,8 +119,7 @@ theorem originalCoverPhysicalToBase_isAddQuotientCoveringMap
     IsAddQuotientCoveringMap
       (originalCoverPhysicalToBaseHom c a b hb)
       (originalCoverPhysicalToBaseHom c a b hb).ker :=
-  (originalCoverPhysicalToBase_isQuotientMap c a b hb).
-    isAddQuotientCoveringMap_of_isDiscrete_ker_addMonoidHom
+  (originalCoverPhysicalToBase_isQuotientMap c a b hb).isAddQuotientCoveringMap_of_isDiscrete_ker_addMonoidHom
       (originalCoverPhysicalToBase_kernel_isDiscrete c a b hb)
 
 /-- MAIN J09d2c TOPLOGICAL ENDPOINT: the actual original
@@ -130,8 +129,7 @@ previously proved exactly TWO distinct geometric fibre points. -/
 theorem originalCoverPhysicalToBase_isCoveringMap
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
     IsCoveringMap (originalCoverPhysicalToBaseHom c a b hb) :=
-  (originalCoverPhysicalToBase_isAddQuotientCoveringMap c a b hb).
-    isCoveringMap
+  (originalCoverPhysicalToBase_isAddQuotientCoveringMap c a b hb).isCoveringMap
 
 /-- At EACH ACTUAL original base point the covering has an
 evenly-covered neighborhood.  The underlying local charts are

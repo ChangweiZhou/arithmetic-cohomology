@@ -44,6 +44,7 @@ No Lean/Lake compilation, CI, or new branch.
 @[expose] public noncomputable section
 
 open MeasureTheory
+open scoped ENNReal
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
 
 local instance spinSectionNormPhysicalMeasurable
@@ -57,13 +58,13 @@ local instance spinSectionNormPhysicalBorel
   ⟨rfl⟩
 
 local instance spinSectionNormBaseMeasurable
-    (a b : ℝ) (hb : 0 < b) :
-    MeasurableSpace (OriginalSpinGeometricBase a b hb) :=
+    (a b : ℝ) (hb : b ≠ 0) :
+    MeasurableSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) :=
   borel _
 
 local instance spinSectionNormBaseBorel
-    (a b : ℝ) (hb : 0 < b) :
-    BorelSpace (OriginalSpinGeometricBase a b hb) :=
+    (a b : ℝ) (hb : b ≠ 0) :
+    BorelSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) :=
   ⟨rfl⟩
 
 /-- Canonical fibre norm on the ORIGINAL sign-associated quotient:
@@ -136,7 +137,8 @@ theorem originalCoverPhysicalToBase_lintegral_normalized
       (f := g)
       (by simpa only [hP.map_eq] using hg)
       hP.measurable.aemeasurable)
-  simpa only [hP.map_eq] using hm.symm
+  rw [hP.map_eq] at hm
+  exact hm
 
 /-- MAIN normalized genuine sign-line L² norm equality.
 Both sides use INDEPENDENT ORIGINAL Euclidean-period quotient

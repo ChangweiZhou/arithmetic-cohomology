@@ -100,7 +100,9 @@ theorem collarRenormalizedRatio_identity (u : ℝ)
   have hden := (collarRoot_difference_pos u hu0 hu1).ne'
   have hid := collarRoot_difference_sq u hu1
   field_simp [hden]
-  nlinarith [mul_self_nonneg (collarRootA u + collarRootB u)]
+  first
+    | linear_combination (collarRootA u + collarRootB u) * hid
+    | linear_combination (-(collarRootA u + collarRootB u)) * hid
 
 /-- The analytic expression to which the renormalized logarithmic
 integral extends at the central node. -/
@@ -120,8 +122,11 @@ theorem collarRenormalizedFinitePart_eq_cutoff (u : ℝ)
 collar, rather than a decimal fitting. -/
 theorem collarRenormalizedFinitePart_zero :
     collarRenormalizedFinitePart 0 = Real.log (16 / 3) / 4 := by
+  have h4 : Real.sqrt 4 = 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num]
+    exact Real.sqrt_sq (by norm_num)
   norm_num [collarRenormalizedFinitePart,
-    collarRootA, collarRootB]
+    collarRootA, collarRootB, h4]
 
 /-- The central cutoff expression is continuous after
 rationalization, so its limit is fixed uniquely. -/
@@ -131,7 +136,13 @@ theorem collarRenormalizedFinitePart_tendsto_zero :
       (nhds (Real.log (16 / 3) / 4)) := by
   have hcont : ContinuousAt collarRenormalizedFinitePart 0 := by
     unfold collarRenormalizedFinitePart collarRootA collarRootB
-    fun_prop
+    have h4 : Real.sqrt 4 = 2 := by
+      rw [show (4 : ℝ) = 2 ^ 2 by norm_num]
+      exact Real.sqrt_sq (by norm_num)
+    have hin : ContinuousAt
+        (fun u : ℝ => (Real.sqrt (4 - u) + 2 * Real.sqrt (1 - u)) ^ 2 / 3) 0 := by
+      fun_prop
+    exact (hin.log (by norm_num [h4])).div_const 4
   simpa [collarRenormalizedFinitePart_zero] using
     hcont.tendsto.mono_left nhdsWithin_le_nhds
 
