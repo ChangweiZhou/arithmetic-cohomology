@@ -28,26 +28,26 @@ local notation "T" => originalCartierDualTranslatedRow C i hI hO
 local notation "r₁" => s3bSerreGeometricRoofRight C O hO
 local notation "r₂" => arithmeticCommonTwistSerreRoofRight C I O hI hO f
 local instance : IsClosedImmersion C.embedding := C.closed
-local instance : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation :=
-  s3bArithmeticSource_isFinitePresentation C I hI
-local instance : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation :=
-  s3bArithmeticSource_isFinitePresentation C O hO
 
 /-- The original RIGHT cone roof is a quasi-isomorphism because its two
 unchanged component right roofs are quasi-isomorphisms. -/
 theorem originalCartierDualTranslatedConeRoof_quasiIso :
     QuasiIso (originalCartierDualTranslatedConeRoof C i hI hO) := by
+  letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation :=
+    s3bArithmeticSource_isFinitePresentation C I hI
+  letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation :=
+    s3bArithmeticSource_isFinitePresentation C O hO
   letI := HasDerivedCategory.standard (ModuleCat R)
   letI := s3bSerreGeometricRoofRight_quasiIso C O hO
   letI := arithmeticCommonTwistSerreRoofRight_quasiIso C I O hI hO f
   let Φ := DerivedCategory.Q.mapTriangle.map
-    (mappingCone.triangleMap t T.f r₁ r₂
+    (mappingCone.triangleMap t (T).f r₁ r₂
       (arithmeticCommonTwistSerreRoofRight_right C I O hI hO f))
-  apply (DerivedCategory.isIso_Q_map_iff_quasiIso _).1
+  rw [← DerivedCategory.isIso_Q_map_iff_quasiIso]
   exact CategoryTheory.Pretriangulated.isIso₃_of_isIso₁₂ Φ
     ((DerivedCategory.mem_distTriang_iff _).2 ⟨_, _, t, ⟨Iso.refl _⟩⟩)
-    ((DerivedCategory.mem_distTriang_iff _).2 ⟨_, _, T.f, ⟨Iso.refl _⟩⟩)
-    inferInstance inferInstance
+    ((DerivedCategory.mem_distTriang_iff _).2 ⟨_, _, (T).f, ⟨Iso.refl _⟩⟩)
+    (by dsimp [Φ]; infer_instance) (by dsimp [Φ]; infer_instance)
 
 /-- Quasi-isomorphism of the exact quotient already used by the original
 supported H0 receiver, not merely of a separately chosen cone model. The
@@ -55,6 +55,10 @@ second factor uses originalCartierDualTranslatedRow_shortExact through the
 existing originalCartierDualTranslatedDesc_quasiIso theorem. -/
 theorem originalCartierDualTranslatedConeQuotient_quasiIso :
     QuasiIso (originalCartierDualTranslatedConeQuotient C i hI hO) := by
+  letI : ((Scheme.Modules.pushforward C.embedding).obj I).IsFinitePresentation :=
+    s3bArithmeticSource_isFinitePresentation C I hI
+  letI : ((Scheme.Modules.pushforward C.embedding).obj O).IsFinitePresentation :=
+    s3bArithmeticSource_isFinitePresentation C O hO
   letI := originalCartierDualTranslatedConeRoof_quasiIso C i hI hO
   letI := originalCartierDualTranslatedDesc_quasiIso C i hI hO
   exact inferInstanceAs (QuasiIso
