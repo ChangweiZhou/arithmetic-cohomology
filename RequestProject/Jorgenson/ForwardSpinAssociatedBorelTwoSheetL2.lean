@@ -72,12 +72,12 @@ local instance originalPairCoverBorel
     BorelSpace (OriginalSpinPhysicalCover c a b hb) := ⟨rfl⟩
 
 local instance originalPairBaseMeasurable
-    (a b : ℝ) (hb : 0 < b) :
-    MeasurableSpace (OriginalSpinGeometricBase a b hb) := borel _
+    (a b : ℝ) (hb : b ≠ 0) :
+    MeasurableSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) := borel _
 
 local instance originalPairBaseBorel
-    (a b : ℝ) (hb : 0 < b) :
-    BorelSpace (OriginalSpinGeometricBase a b hb) := ⟨rfl⟩
+    (a b : ℝ) (hb : b ≠ 0) :
+    BorelSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) := ⟨rfl⟩
 
 /-- TRUE physical cover from the original base and the TWO
 Borel-labelled geometric sheets, not a parity/Fourier surrogate. -/
@@ -95,6 +95,7 @@ deck translation. Both bool branches are Borel. -/
 theorem originalSpinBorelTwoSheetMap_measurable
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
     Measurable (originalSpinBorelTwoSheetMap c a b hb) := by
+  classical
   have hfirst :
       Measurable (fun p : OriginalSpinGeometricBase a b hb × Bool =>
         originalSpinBorelPhysicalLift c a b hb p.1) :=
@@ -107,12 +108,11 @@ theorem originalSpinBorelTwoSheetMap_measurable
     hfirst.add measurable_const
   have hflag : MeasurableSet
       {p : OriginalSpinGeometricBase a b hb × Bool | p.2 = true} :=
-    (measurable_snd : Measurable
-      (fun p : OriginalSpinGeometricBase a b hb × Bool => p.2)).
-        measurableSet_eq measurable_const
-  exact (Measurable.ite hflag hsecond hfirst).congr_fun (by
-    rintro ⟨y,flag⟩
-    cases flag <;> rfl)
+    measurable_snd (measurableSet_singleton true)
+  convert Measurable.ite hflag hsecond hfirst using 1
+  funext p
+  rcases p with ⟨y,flag⟩
+  cases flag <;> rfl
 
 theorem originalSpinBorelTwoSheetMap_over
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b)
@@ -137,8 +137,11 @@ theorem originalSpinBorelTwoSheetMap_distinct
   change originalSpinBorelPhysicalLift c a b hb y ≠
     originalSpinBorelPhysicalLift c a b hb y +
       originalCoverPhysicalDeckPoint c a b hb
-  exact Ne.symm (originalSpinPhysicalSheet_deck_ne c a b hb
-    (originalSpinBorelPhysicalLift c a b hb y))
+  intro h
+  have hd : originalCoverPhysicalDeckPoint c a b hb = 0 := by
+    apply add_left_cancel (a := originalSpinBorelPhysicalLift c a b hb y)
+    simpa only [add_zero] using h.symm
+  exact originalCoverPhysicalDeckPoint_ne_zero c a b hb hd
 
 /-- All actual physical covering points are one of the
 two BOREL-labelled ORIGINAL physical sheets over their
@@ -174,6 +177,7 @@ theorem originalSpinBorelTwoSheetMap_injective
     · rfl
   exact Prod.ext rfl hbEq
 
+open Classical in
 /-- Whether a physical point is on the SECOND Borel sheet,
 computed directly from the actual geometric lift and
 covering map; this is BOREL, not a.e.-defined selection. -/
@@ -188,6 +192,7 @@ theorem originalSpinBorelSecondSheetFlag_measurable
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
     Measurable (originalSpinBorelSecondSheetFlag c a b hb) := by
   classical
+  unfold originalSpinBorelSecondSheetFlag
   exact Measurable.ite
     (originalSpinBorelFirstSheet_measurable c a b hb)
     measurable_const measurable_const
@@ -226,10 +231,14 @@ theorem originalSpinBorelTwoSheetMap_inverse
       exact ((originalCoverPhysicalToBaseHom_fibre_exact c a b hb
         x (originalSpinBorelPhysicalLift c a b hb y)).mp
         (by rw [originalSpinBorelPhysicalLift_over])).resolve_left hx
-    simp [originalSpinBorelTwoSheetMap,
-      originalSpinBorelTwoSheetInverse,
-      originalSpinBorelSecondSheetFlag,hx,
-      originalSpinBorelPhysicalLift_over,hd]
+    have hx' : ¬ x = originalSpinBorelPhysicalLift c a b hb
+        (originalCoverPhysicalToBaseHom c a b hb x) := hx
+    have hflag : originalSpinBorelSecondSheetFlag c a b hb x = true := by
+      simp [originalSpinBorelSecondSheetFlag, hx']
+    show originalSpinBorelTwoSheetMap c a b hb
+      (y, originalSpinBorelSecondSheetFlag c a b hb x) = x
+    rw [hflag]
+    exact hd.symm
 
 /-- TRUE TWO-SHEET SET EQUIVALENCE: the inverse is the original
 geometric cover-to-base map together with the explicit Borel

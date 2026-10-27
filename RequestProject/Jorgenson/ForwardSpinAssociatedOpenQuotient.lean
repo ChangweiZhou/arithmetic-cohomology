@@ -134,16 +134,15 @@ theorem originalSpinAssociatedClassMap_isOpenMap
         (originalSpinAssociatedClassMap c a b hb '' S)) := by
     rw [originalSpinAssociatedClassMap_preimage_image]
     exact hS.union hflip
-  exact (originalSpinAssociatedClass_isQuotientMap c a b hb).
-    isOpen_preimage.mp hsat
+  exact (originalSpinAssociatedClass_isQuotientMap c a b hb).isOpen_preimage.mp hsat
 
 /-- The original associated class map is a TRUE OPEN QUOTIENT
 map, so it admits local quotient descent from actual covering
 charts with no choice of global continuous section. -/
 theorem originalSpinAssociatedClassMap_isOpenQuotientMap
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) :
-    Topology.IsOpenQuotientMap (originalSpinAssociatedClassMap c a b hb) :=
-  Topology.IsOpenQuotientMap.of_isOpenMap_isQuotientMap
+    IsOpenQuotientMap (originalSpinAssociatedClassMap c a b hb) :=
+  IsOpenQuotientMap.of_isOpenMap_isQuotientMap
     (originalSpinAssociatedClassMap_isOpenMap c a b hb)
     (originalSpinAssociatedClass_isQuotientMap c a b hb)
 

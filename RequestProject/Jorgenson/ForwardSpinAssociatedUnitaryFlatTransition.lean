@@ -118,10 +118,10 @@ theorem originalSpinFrameOverlapSign_locallyConstant
   have hcl : IsClopen A :=
     originalSpinFrameOverlapSameSet_clopen c a b hb y y'
   by_cases hz : z ∈ A
-  · refine ⟨A,hcl.1,hz,?_⟩
+  · refine ⟨A,hcl.2,hz,?_⟩
     intro w hw
     simp [originalSpinFrameOverlapSign,A,hw,hz]
-  · refine ⟨Aᶜ,hcl.2.isOpen_compl,hz,?_⟩
+  · refine ⟨Aᶜ,hcl.1.isOpen_compl,hz,?_⟩
     intro w hw
     have hn : w ∉ A := hw
     simp [originalSpinFrameOverlapSign,A,hn,hz]
@@ -151,9 +151,10 @@ theorem originalSpinFrameOverlapSign_hasDerivAt_zero
         originalSpinFrameOverlapSign c a b hb y y' (φ w)) =ᶠ[𝓝 t]
       (fun _ : ℂ =>
         originalSpinFrameOverlapSign c a b hb y y' (φ t)) :=
-    Filter.Eventually.of_mem hmem (fun w hw => hconst (φ w) hw)
+    by
+      filter_upwards [hmem] with w hw
+      exact hconst (φ w) hw
   exact (hasDerivAt_const t
-    (originalSpinFrameOverlapSign c a b hb y y' (φ t))).
-      congr_of_eventuallyEq hevent
+    (originalSpinFrameOverlapSign c a b hb y y' (φ t))).congr_of_eventuallyEq hevent
 
 end ArithCoh.Jorgenson.ForwardFlatTorus
