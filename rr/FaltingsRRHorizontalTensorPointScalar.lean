@@ -163,6 +163,28 @@ theorem actualRRRestrictionFibreComparison_unit (j : J) :
         (SheafOfModules.unit C.X.ringCatSheaf))
     hc r[j] q[j].val hr
 
+/-- Abstract coordinate form: an actual morphism compatible with the two unit
+normalizations carries one unit coordinate to the other. -/
+private theorem actualRRUnitCoordinate_generic {X Y X' Y' : Scheme.{0}}
+    (f : Y ⟶ X) (q : Spec (CommRingCat.of ℂ) ⟶ Y)
+    (f' : Y' ⟶ X') (q' : Spec (CommRingCat.of ℂ) ⟶ Y')
+    (a : (Scheme.Modules.pullback q').obj
+        ((Scheme.Modules.pullback f').obj (SheafOfModules.unit X'.ringCatSheaf)) ⟶
+      (Scheme.Modules.pullback q).obj
+        ((Scheme.Modules.pullback f).obj (SheafOfModules.unit X.ringCatSheaf)))
+    (h : a ≫ (Scheme.Modules.pullback q).map (pullbackUnitIso f).hom ≫
+        (pullbackUnitIso q).hom =
+      (Scheme.Modules.pullback q').map (pullbackUnitIso f').hom ≫ (pullbackUnitIso q').hom)
+    (z : GeometricComplexPointFibre ((Scheme.Modules.pullback f').obj
+      (SheafOfModules.unit X'.ringCatSheaf)) q') :
+    actualRRDoublePullbackUnitCoordinate f q
+        ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).map a z) =
+      actualRRDoublePullbackUnitCoordinate f' q' z := by
+  have hx := congrArg (fun b => geometricComplexUnitFibreIso.hom
+    ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).map b z)) h
+  simpa only [actualRRDoublePullbackUnitCoordinate, Iso.trans_hom,
+    Functor.mapIso_hom, Functor.map_comp, ConcreteCategory.comp_apply] using hx
+
 /-- Coordinate form of that unit normalization on the literal E unit fibre. -/
 theorem actualRRRestrictionFibreComparison_unitCoordinate (j : J)
     (z : GeometricComplexPointFibre ((Scheme.Modules.pullback p).obj
@@ -189,9 +211,13 @@ theorem actualRRRestrictionFibreComparison_unitCoordinate (j : J)
     rw [hu]
     simp only [← Category.assoc, ← Functor.map_comp, Iso.inv_hom_id]
     erw [CategoryTheory.Functor.map_id, Category.id_comp]
-  have hx := congrArg (fun a => geometricComplexUnitFibreIso.hom ((G).map a z)) h
-  simpa only [actualRRDoublePullbackUnitCoordinate, Iso.trans_hom,
-    Functor.mapIso_hom, Functor.map_comp, ConcreteCategory.comp_apply] using hx
+  have hx := actualRRUnitCoordinate_generic t q[j].val p r[j]
+    ((Scheme.Modules.pullback r[j]).map
+      ((Scheme.Modules.pullback p).map (pullbackUnitIso E.ι).inv) ≫
+      η[SheafOfModules.unit C.X.ringCatSheaf,j].hom)
+    (by simpa only [Category.assoc] using h) z
+  rw [Functor.map_comp, ConcreteCategory.comp_apply] at hx
+  exact hx
 
 /-- The tensor coordinate computed on E is literally the stored arithmetic
 point tensor coordinate, through the proved support tensor pasting square. -/
@@ -246,7 +272,7 @@ theorem actualRRRestrictionTensorPointCoordinate_compare
     (TensorProduct.lid ℂ ℂ) ((TensorProduct.congr eL eM)
       ((specGammaTensorIso A' B' eL eM).hom
         ((G).map (sheafTensorMap η[L,j].hom η[M,j].hom) v))) from by
-      change _ = _
+      simp only [v, Functor.map_comp, ConcreteCategory.comp_apply]
       rw [← hc]
       rfl]
   rw [h]
@@ -328,8 +354,8 @@ theorem actualRRNormTensorRightPoint_scalar
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [actualRRRestrictionPointMap_fibreComparison]
-  simp only [Functor.map_comp, ModuleCat.comp_apply, ConcreteCategory.comp_apply]
-  rw [actualRRRestrictionFibreComparison_unitCoordinate]
+  simp only [Functor.map_comp, ModuleCat.hom_comp, LinearMap.comp_apply]
+  erw [actualRRRestrictionFibreComparison_unitCoordinate]
   exact actualRRNormTensorRightEPoint_scalar C E σ L M hL hM j eM y
 
 /-- The product-map point equation, on the actual original geometric fibre.
