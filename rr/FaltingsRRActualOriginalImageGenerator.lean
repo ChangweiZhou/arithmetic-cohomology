@@ -51,12 +51,22 @@ private theorem retainedBaseChangedBasis_map
   simp only [imageDensityBaseChangedBasis, Basis.reindex_apply, Basis.map_apply,
     Basis.baseChange_apply, LinearEquiv.trans_apply, LinearEquiv.baseChange_tmul]
 
+/-- Pure cancellation of a round trip through two equivalences. -/
+private theorem linearEquiv_trans_symm_roundTrip
+    {R : Type*} [CommSemiring R] {A B C D : Type*}
+    [AddCommMonoid A] [Module R A] [AddCommMonoid B] [Module R B]
+    [AddCommMonoid C] [Module R C] [AddCommMonoid D] [Module R D]
+    (u : A ≃ₗ[R] B) (v : B ≃ₗ[R] C) (w : A ≃ₗ[R] D) :
+    u.trans (v.trans (w.symm.trans (u.trans v)).symm) = w := by
+  ext x
+  simp
+
 variable {K : Type} [Field K] [NumberField K]
   (C : ProjectiveFlatRelativeCurve K) (E : RelEffCartierDivisor C.f)
   (N : C.X.Modules) (hN : LocallyRankOne N) (σ : K →+* ℂ)
 local instance : Module.Flat (𝓞 K) K := IsLocalization.flat K (𝓞 K)⁰
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 4000000 in
 /-- The exact arithmetic image insertion at σ, evaluated in its retained H0,
 Q0 and inverse-dual H1 frames. The coefficient is the original arithmetic
 row scalar, not a fresh `imageFiveTermInsertionScalar` chosen by rank. -/
@@ -142,24 +152,16 @@ def arithmeticOriginalComplexInsertion_retainedGenerator := by
     rw [retainedBaseChangedBasis_map]
     change imageDensityBaseChangedBasis _ _ = imageDensityBaseChangedBasis _ cA1
     congr 1
-    apply LinearEquiv.ext
-    intro x
-    simp only [eAf, cAf, cA1, arithmeticOriginalComplexH1FreeEquiv, LinearEquiv.trans_apply,
-      LinearEquiv.symm_trans_apply, LinearEquiv.symm_symm,
-      LinearEquiv.apply_symm_apply, LinearEquiv.symm_apply_apply]
-    erw [LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
+    dsimp only [eAf, arithmeticOriginalComplexH1FreeEquiv]
+    exact linearEquiv_trans_symm_roundTrip _ _ _
   have hBf : imageDensityBaseChangedBasis ((retainedLast% originalLastBfbasis) C N hN) eBf = bB1 := by
     change imageDensityBaseChangedBasis
       (((retainedCoord% originalHRBasis) C N hN 1).map (originalH1FreeGenericEquiv C N)) eBf = _
     rw [retainedBaseChangedBasis_map]
     change imageDensityBaseChangedBasis _ _ = imageDensityBaseChangedBasis _ cB1
     congr 1
-    apply LinearEquiv.ext
-    intro x
-    simp only [eBf, cBf, cB1, arithmeticOriginalComplexH1FreeEquiv, LinearEquiv.trans_apply,
-      LinearEquiv.symm_trans_apply, LinearEquiv.symm_symm,
-      LinearEquiv.apply_symm_apply, LinearEquiv.symm_apply_apply]
-    erw [LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
+    dsimp only [eBf, arithmeticOriginalComplexH1FreeEquiv]
+    exact linearEquiv_trans_symm_roundTrip _ _ _
   have hFirst := arithmeticOriginalFirstRowScalar_baseChange C E N hN σ
   have hMiddle := arithmeticOriginalMiddleImageRowScalar_baseChange C E N σ hN
   have hLast := arithmeticOriginalLastImageRowScalar_baseChange C E N hN σ
@@ -172,13 +174,19 @@ def arithmeticOriginalComplexInsertion_retainedGenerator := by
     (imageDensityBaseChangedBasis ((retainedLast% originalLastAfbasis) C E N hN) eAf)
     (imageDensityBaseChangedBasis ((retainedLast% originalLastBfbasis) C N hN) eBf) = _ at hLast
   rw [hV, hAf, hBf] at hLast
+  have hscalar := originalInsertionGenericRowScalar_detCoordinates C E N hN
+  rw [(retainedFirst% originalFirstProductBasis.eq_1),
+    (retainedLast% originalLastProductBasis.eq_1),
+    (retainedMiddle% originalMiddleProductBasis.eq_1)] at hscalar
+  have hs : imageRowDeterminantScalar (firstImageRow f q hf hfq) bA0 bB0 bJ *
+      imageRowDeterminantScalar (lastImageRow δ h hδh hh) bV bA1 bB1 /
+      imageRowDeterminantScalar (middleImageRow q δ hqδ) bJ bQ bV =
+      algebraMap K ℂ (originalInsertionGenericRowScalar C E N hN) := by
+    rw [hFirst, hLast, hMiddle, originalImageFirstFieldRow_split,
+      originalImageLastFieldRow_split, originalImageMiddleFieldRow_split,
+      ← map_mul, ← map_div₀, hscalar]
   have hgen := imageFiveTermInsertion_basis f q δ h hf hfq hqδ hδh hh
     bA0 bB0 bQ bA1 bB1 bJ bV
-  rw [hFirst, hLast, hMiddle, originalImageFirstFieldRow_split,
-    originalImageLastFieldRow_split, originalImageMiddleFieldRow_split,
-    ← map_mul, ← map_div] at hgen
-  have hscalar := originalInsertionGenericRowScalar_detCoordinates C E N hN
-  change _ = originalInsertionGenericRowScalar C E N hN at hscalar
-  rw [hscalar] at hgen
+  rw [hs] at hgen
   exact hgen
 end ArithCoh.Faltings.RiemannRochConstruction
