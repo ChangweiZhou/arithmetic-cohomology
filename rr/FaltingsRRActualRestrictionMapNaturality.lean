@@ -5,7 +5,7 @@ import RequestProject.ClosedImmersion.DerivedTransport
 import RequestProject.ClosedImmersion.ModuleCohomologyNaturality
 import RequestProject.Archimedean.OriginalTensorPullbackNormalization
 
-/-! SOURCE ONLY / UNCOMPILED. Naturality for an arbitrary actual E-sheaf
+/-! Naturality for an arbitrary actual E-sheaf
 morphism, not merely the restriction of an ambient-X morphism. The original
 closed-immersion H0 comparison, original quotient scalar extension, support
 component, and point pullback comparisons are all retained. No matrix or
@@ -396,6 +396,25 @@ theorem actualRRRestrictionPointMap_ambient
   unfold actualRRRestrictionPointMap
   rw [actualRRRestrictionComplexSheafMap_ambient, hn, Iso.inv_hom_id_assoc]
 
+private theorem actualRRRestrictionPointEvaluation_comparison
+    (N : C.X.Modules) (j : J) (x : HR φσ Qσ[N] 0) :
+    letI : Algebra K ℂ := σ.toAlgebra
+    letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+    letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    actualRRRestrictionPointEvaluation C E σ N j x =
+      (actualRRRestrictionPointComparison C E σ N j).hom.app ⊤
+        (((Scheme.Modules.pullbackPushforwardAdjunction r[j]).unit.app T[N]).app ⊤
+          ((actualMapSections% arithmeticComplexQuotientH0Sections) C σ E N x)) := by
+  letI : Algebra K ℂ := σ.toAlgebra
+  letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
+  letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  unfold actualRRRestrictionPointEvaluation actualRRRestrictionPointComparison
+  rfl
+
+private theorem actualRRModuleSpecΓ_map_apply {F G : (Spec (CommRingCat.of ℂ)).Modules}
+    (g : F ⟶ G) (y : Γ(F, ⊤)) :
+    ((moduleSpecΓFunctor (R := CommRingCat.of ℂ)).map g).hom y = g.app ⊤ y := rfl
+
 /-- The ORIGINAL point evaluation commutes with the actual support map.
 This is exactly the adjunction-unit naturality square on the retained H0. -/
 theorem actualRRRestrictionPointEvaluation_natural
@@ -411,20 +430,12 @@ theorem actualRRRestrictionPointEvaluation_natural
   letI : Algebra K ℂ := σ.toAlgebra
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  unfold actualRRRestrictionPointEvaluation
-  rw [actualRRRestrictionComplexH0Map_sections]
-  change (actualRRRestrictionPointComparison C E σ M j).hom.app ⊤
-      (((Scheme.Modules.pullbackPushforwardAdjunction r[j]).unit.app T[M]).app ⊤
-        ((actualRRRestrictionComplexSheafMap C E σ N M a).app ⊤
-          ((actualMapSections% arithmeticComplexQuotientH0Sections) C σ E N x))) = _
-  rw [← pullbackUnit_naturality]
-  simp only [actualRRRestrictionPointMap, Functor.map_comp, ModuleCat.comp_apply]
-  change _ = (actualRRRestrictionPointComparison C E σ M j).hom.app ⊤
-    (((Scheme.Modules.pullback r[j]).map
-      (actualRRRestrictionComplexSheafMap C E σ N M a)).app ⊤
-      ((actualRRRestrictionPointComparison C E σ N j).inv.app ⊤
-        ((actualRRRestrictionPointComparison C E σ N j).hom.app ⊤ _)))
-  rw [actualRRModulesIso_hom_inv_app]
+  rw [actualRRRestrictionPointEvaluation_comparison, actualRRRestrictionPointEvaluation_comparison,
+    actualRRRestrictionComplexH0Map_sections, ← pullbackUnit_naturality]
+  unfold actualRRRestrictionPointMap
+  rw [actualRRModuleSpecΓ_map_apply, Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.comp_app,
+    ConcreteCategory.comp_apply, ConcreteCategory.comp_apply, actualRRModulesIso_hom_inv_app]
+  rfl
 
 /-- The requested scalar-extension/evaluation square for an arbitrary actual
 E-map, in the canonical arithmetic H0 carriers and original complex fibres. -/
@@ -471,8 +482,9 @@ theorem actualRRRestrictionCanonicalPoint_ambient
   letI : Algebra (𝓞 K) ℂ := (σ.comp (algebraMap (𝓞 K) K)).toAlgebra
   letI : IsScalarTower (𝓞 K) K ℂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   intro x
-  rw [actualRRRestrictionCanonicalPoint_natural,
+  rw [actualRRRestrictionCanonicalPoint_natural C E σ N M hN hM _ j x,
     actualRRRestrictionPointMap_ambient]
+  rfl
 
 end OriginalPoints
 end ArithCoh.Faltings.RiemannRochConstruction
