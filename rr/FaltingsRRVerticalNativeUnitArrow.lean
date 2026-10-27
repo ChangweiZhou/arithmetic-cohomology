@@ -27,6 +27,9 @@ local macro "nativePairing%" n:ident : term =>
 local macro "verticalFactors%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualVerticalSignedFactors
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId))
+local macro "nativePrefixU%" n:ident : term =>
+  return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRVerticalNativeFixedIdealPrefix
+    (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId))
 local macro "verticalUnit%" n:ident : term =>
   return Lean.mkIdent (Lean.mkPrivateNameCore `FaltingsRRActualVerticalComplexUnit
     (`ArithCoh.Faltings.RiemannRochConstruction ++ n.getId))
@@ -104,6 +107,25 @@ def verticalNativePositiveComplexIso (σ : K →+* ℂ) :
     sheafTensorIso (vPositiveUnit C hregular hdim p hp σ) (Iso.refl _) ≪≫
     sheafTensorLeftUnitIso _
 
+private instance unitArrow_nativeIota_isClosedImmersion :
+    IsClosedImmersion ((nativePrefixU% nativeIota) C p hp) :=
+  originalVerticalComponent_isClosedImmersion C p
+    ((actualLines% actualRRVerticalPlace) C p hp)
+    ((actualLines% actualRRVerticalPlace_image) C p hp)
+
+private instance unitArrow_fixedIota_isClosedImmersion :
+    IsClosedImmersion ((nativePrefixU% fixedIota) C p) :=
+  (actualLines% actualRRPrimeImmersion_isClosedImmersion) C p
+
+/-- Iso-level unfolding of the native/fixed ideal comparison. Comparing the
+isomorphisms first keeps the kernel from reducing their hom components. -/
+private theorem unitArrow_nativeFixedIdealIso_eq :
+    verticalNativeFixedIdealIso C p hp =
+    originalClosedImmersion_idealModulesIso ((nativePrefixU% nativeIota) C p hp) ≪≫
+      eqToIso (congrArg (fun J : C.X.IdealSheafData => J.toModules)
+        ((nativePrefixU% nativeFixedKernel_eq) C p hp)) ≪≫
+      (originalClosedImmersion_idealModulesIso ((nativePrefixU% fixedIota) C p)).symm := rfl
+
 /-- Literal inclusion scalar for the original native generator, through
 the already-constructed native/fixed inclusion square and negative unit. -/
 private theorem verticalNativeNegativeUnit_section (σ : K →+* ℂ)
@@ -116,18 +138,19 @@ private theorem verticalNativeNegativeUnit_section (σ : K →+* ℂ)
   run_tac do
     (← IO.getStderr).putStrLn "UNIT NEG: statement elaborated"
   let f := complexFibreι C σ
-  let a := (verticalNativeFixedIdealIso C p hp).hom.app W g
-  have hi := unitArrow_section_comp _ _ _
-    (verticalNativeFixedIdealIso C p hp).hom
-    (immersionIdealInclusion ((actualLines% actualRRPrimeImmersion) C p))
-    (immersionIdealInclusion (vImmersion C p hp))
+  rw [unitArrow_nativeFixedIdealIso_eq]
+  have hi := unitArrow_section_comp _ _ _ _ _ _
     (verticalNativeFixedIdealIso_inclusion C p hp) W g
   run_tac do
     (← IO.getStderr).putStrLn "UNIT NEG: inclusion section formed"
   have hm := unitArrow_mate_section f (vNegative C p)
     ((verticalUnit% actualRRVerticalComplexUnitMap) C p σ)
     (immersionIdealInclusion ((actualLines% actualRRPrimeImmersion) C p))
-    ((verticalUnit% actualRRVerticalComplexUnitMap_mate) C p σ) W a
+    ((verticalUnit% actualRRVerticalComplexUnitMap_mate) C p σ) W
+    ((originalClosedImmersion_idealModulesIso ((nativePrefixU% nativeIota) C p hp) ≪≫
+      eqToIso (congrArg (fun J : C.X.IdealSheafData => J.toModules)
+        ((nativePrefixU% nativeFixedKernel_eq) C p hp)) ≪≫
+      (originalClosedImmersion_idealModulesIso ((nativePrefixU% fixedIota) C p)).symm).hom.app W g)
   run_tac do
     (← IO.getStderr).putStrLn "UNIT NEG: mate section formed"
   exact hm.trans (congrArg (f.app W) hi)
@@ -147,14 +170,14 @@ private theorem verticalPullbackUnit_one (σ : K →+* ℂ) (W : C.X.Opens) :
     (fun t : SheafOfModules.unit C.X.ringCatSheaf ⟶
         (Scheme.Modules.pushforward f).obj
           (SheafOfModules.unit (complexFibre C σ).ringCatSheaf) =>
-      t.app W (1 : Γ(C.X, W)))
+      Scheme.Modules.Hom.app (X := C.X) t W (1 : Γ(C.X, W)))
     (SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit
       f.toRingCatSheafHom)
   rw [Adjunction.homEquiv_unit] at h
   change (pullbackUnitIso f).hom.app (f ⁻¹ᵁ W)
       (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
         (SheafOfModules.unit C.X.ringCatSheaf)).app W (1 : Γ(C.X, W))) = f.app W 1 at h
-  exact h.trans (map_one (f.app W))
+  exact h.trans (map_one (f.app W).hom)
 
 /-- Actual positive-unit value forced by the native inverse generator
 pairing. The multiplier is the original inclusion, not a supplied scalar. -/
@@ -204,7 +227,8 @@ theorem verticalNativePositiveUnit_generator (σ : K →+* ℂ)
     (f ⁻¹ᵁ W) dσ bσ
   change (vPositiveUnit C hregular hdim p hp σ).hom.app (f ⁻¹ᵁ W)
       ((show Γ(complexFibre C σ, f ⁻¹ᵁ W) from
-        (vNegativeUnit C p hp σ).hom.app (f ⁻¹ᵁ W) dσ) • bσ) =
+        (vNegativeUnit C p hp σ).hom.app (f ⁻¹ᵁ W) dσ) •
+          (show Γ((Scheme.Modules.pullback f).obj P, f ⁻¹ᵁ W) from bσ)) =
     (pullbackUnitIso f).hom.app (f ⁻¹ᵁ W)
       (((Scheme.Modules.pullback f).map ev).app (f ⁻¹ᵁ W)
         (T.inv.app (f ⁻¹ᵁ W)
@@ -217,7 +241,8 @@ theorem verticalNativePositiveUnit_generator (σ : K →+* ℂ)
   change (vNegativeUnit C p hp σ).hom.app (f ⁻¹ᵁ W) dσ = f.app W a at hneg
   rw [hneg] at hpv
   have hsm := Scheme.Modules.Hom.app_smul (η.app P) a b
-  change (η.app P).app W (a • b) = f.app W a • bσ at hsm
+  change (η.app P).app W (a • b) =
+    f.app W a • (show Γ((Scheme.Modules.pullback f).obj P, f ⁻¹ᵁ W) from bσ) at hsm
   change (vPositiveUnit C hregular hdim p hp σ).hom.app (f ⁻¹ᵁ W)
     ((η.app P).app W (a • b)) = (1 : Γ(complexFibre C σ, f ⁻¹ᵁ W))
   rw [hsm]
@@ -252,7 +277,6 @@ theorem verticalNativePositiveComplexIso_row_frame (σ : K →+* ℂ)
   let P := vPositive C hregular hdim p
   let S := vRow C hregular hdim p hp N hN
   let J := verticalNativeFixedPositiveTwistIso C hregular hdim p hp N hN
-  let η := (Scheme.Modules.pullbackPushforwardAdjunction f).unit
   let t := vTensorFrames C hregular hdim p N hN
   let T := originalTensorPullbackIso f t.U t.A t.B t.iSup_eq_top
   let NP := (Scheme.Modules.pullback f).obj N
@@ -266,20 +290,26 @@ theorem verticalNativePositiveComplexIso_row_frame (σ : K →+* ℂ)
   have hpv := verticalNativePositiveUnit_generator C hregular hdim p hp N hN
     σ x W hWN hWF hWE
   change (vPositiveUnit C hregular hdim p hp σ).hom.app (f ⁻¹ᵁ W)
-    ((η.app P).app W (a • b)) = (1 : Γ(complexFibre C σ, f ⁻¹ᵁ W)) at hpv
+    (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app P).app W (a • b)) = (1 : Γ(complexFibre C σ, f ⁻¹ᵁ W)) at hpv
   change (sheafTensorLeftUnitIso NP).hom.app (f ⁻¹ᵁ W)
     ((sheafTensorMap (vPositiveUnit C hregular hdim p hp σ).hom (𝟙 NP)).app (f ⁻¹ᵁ W)
       (T.hom.app (f ⁻¹ᵁ W)
         (((Scheme.Modules.pullback f).map J.hom).app (f ⁻¹ᵁ W)
           (((Scheme.Modules.pullback f).map S.f).app (f ⁻¹ᵁ W)
-            ((η.app N).app W n))))) = (η.app N).app W n
-  rw [pullbackUnit_naturality f S.f W n,
-    pullbackUnit_naturality f J.hom W (S.f.app W n), hJN,
-    originalTensorPullbackIso_unit_tmul f t.U t.A t.B t.iSup_eq_top
-      x W hWT (a • b) n,
-    sheafTensorSection_map, hpv]
+            (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app N).app W n))))) = ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app N).app W n
+  have e1 : ((Scheme.Modules.pullback f).map S.f).app (f ⁻¹ᵁ W) (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app N).app W n) =
+      ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app S.X₂).app W (S.f.app W n) :=
+    pullbackUnit_naturality (F := N) (G := S.X₂) f S.f W n
+  have e2 : ((Scheme.Modules.pullback f).map J.hom).app (f ⁻¹ᵁ W)
+      (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app S.X₂).app W (S.f.app W n)) = ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+        (sheafTensor P N)).app W (J.hom.app W (S.f.app W n)) :=
+    pullbackUnit_naturality (F := S.X₂) (G := sheafTensor P N) f J.hom W (S.f.app W n)
+  have e3 : T.hom.app (f ⁻¹ᵁ W) (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
+        (sheafTensor P N)).app W (sheafTensorSection P N W ((a • b) ⊗ₜ[Γ(C.X, W)] n))) = _ :=
+    originalTensorPullbackIso_unit_tmul f t.U t.A t.B t.iSup_eq_top x W hWT (a • b) n
+  rw [e1, e2, hJN, e3, sheafTensorSection_map, hpv]
   exact (ArithCoh.Archimedean.RankOneTildeTensorComparison.leftUnit_section
-    NP (f ⁻¹ᵁ W) 1 ((η.app N).app W n)).trans (one_smul _ _)
+    NP (f ⁻¹ᵁ W) 1 (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app N).app W n)).trans (one_smul _ _)
 
 run_cmd do
   (← IO.getStderr).putStrLn "UNIT ARROW: row frame declaration boundary reached"
