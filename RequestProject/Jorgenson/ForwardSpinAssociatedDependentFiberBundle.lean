@@ -59,8 +59,7 @@ noncomputable def originalSpinDependentRawLocalPartialHomeomorph
     OpenPartialHomeomorph
       (OriginalSpinDependentTotal c a b hb)
       (OriginalSpinGeometricBase a b hb × ℂ) :=
-  (originalSpinDependentTotalHomeomorph c a b hb).
-    toOpenPartialHomeomorph.trans
+  (originalSpinDependentTotalHomeomorph c a b hb).toOpenPartialHomeomorph.trans
       (originalSpinAssociatedRawLocalPartialHomeomorph c a b hb y)
 
 /-- Its domain is the true original base projection preimage
@@ -78,7 +77,8 @@ theorem originalSpinDependentRawLocalPartialHomeomorph_source
     OpenPartialHomeomorph.trans_source,
     Homeomorph.toOpenPartialHomeomorph_source,
     originalSpinAssociatedRawLocalPartialHomeomorph_source]
-  simp only [Set.mem_inter_iff,Set.mem_univ,true_and,Set.mem_preimage,
+  simp only [Set.mem_inter_iff,Set.mem_univ,true_and,Set.mem_preimage]
+  rw [Homeomorph.toOpenPartialHomeomorph_apply,
     originalSpinDependentTotal_projection]
 
 /-- Its target remains exactly U×ℂ; the dependent total-space
