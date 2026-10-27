@@ -93,8 +93,7 @@ theorem originalSpinDependentChart_localLift_apply
     originalSpinAssociatedBundleTrivialization_symm_apply
       c a b hb y z hz v
   have ht :=
-    (originalSpinAssociatedBundleTrivialization c a b hb y).
-      apply_symm_apply' (x := v) hz
+    (originalSpinAssociatedBundleTrivialization c a b hb y).apply_symm_apply' (x := v) hz
   rw [hframe] at ht
   have hs := congrArg Prod.snd ht
   change ((originalSpinAssociatedBundleTrivialization c a b hb y)
@@ -127,8 +126,7 @@ new exact local-coordinate equality with L.symm. -/
 noncomputable instance originalSpinDependentTrivialization_isLinear
     (c : SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b)
     (y : OriginalSpinGeometricBase a b hb) :
-    (originalSpinDependentBundleTrivialization c a b hb y).
-      IsLinear ℂ where
+    (originalSpinDependentBundleTrivialization c a b hb y).IsLinear ℂ where
   linear := by
     intro z hz
     let L := originalSpinLocalLiftLinearEquiv c a b hb y z hz
