@@ -2,6 +2,7 @@ import RequestProject.Mumford.UniversalWeierstrass.Closing
 import RequestProject.Mumford.UniversalWeierstrass.SchemeCohomology
 import RequestProject.Mumford.UniversalWeierstrass.Deligne
 import RequestProject.Mumford.UniversalWeierstrass.Twist
+import RequestProject.Mumford.UniversalWeierstrass.Omega
 
 /-! Axiom audit for the universal-Weierstrass MUM closing theorem
 (`docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md`). The receipt with the actual output is
@@ -65,3 +66,12 @@ open ArithCoh.UniversalWeierstrass
 #print axioms cechTw_range_eq_top
 #print axioms h0TwBasis
 #print axioms h0Tw_card
+-- I1 (2026-10-27): omega = det of the cotangent complex for the Weierstrass family
+#print axioms omega_transition
+#print axioms omega_trivialization
+#print axioms locIso_ηZ
+#print axioms locIso_ηY
+#print axioms mapU_bijective
+#print axioms mapV_bijective
+#print axioms ηZ_basis
+#print axioms ηY_basis

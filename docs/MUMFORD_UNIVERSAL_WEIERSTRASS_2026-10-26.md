@@ -399,3 +399,43 @@ rings: `R → S`, with `S` nontrivial.
   - base change along `R → R'`;
   - the gluing of `ω` on the Weierstrass charts;
   - the trivialisation by the invariant differential.
+
+## 11. I1 (2026-10-27): `ω = det T^∨` for the Weierstrass family, and its trivialisation
+
+**Status: checked.** Receipts:
+- `verification/infrastructure/RECEIPT_2026-10-27_I1d.txt` (infrastructure);
+- `verification/universal_weierstrass/RECEIPT_2026-10-27_I1omega.txt` (the full packet, rebuilt,
+  60 axiom reports, all `[propext, Classical.choice, Quot.sound]`).
+
+- **New general infrastructure.**
+  - `Hypersurface.lean`: `hypersurfaceBasis`. If `ker = (f)` with `f` a non-zero-divisor, then
+    `I/I²` is free on `[f]`.
+  - `AdjoinRootPres.lean`: `adjoinRootPres p`, the two-variable presentation of `R[t][x]/(p)`.
+    Its kernel is `(eqnMv p)` (`adjoinRootPres_ker`), and `I/I²` is free when `p` is monic
+    (`adjoinRootPresBasis`).
+  - `DetCompute.lean`: `det_two_of`, `det_three_of`, explicit `Basis.det` of 2- and 3-element
+    families.
+- **The Weierstrass objects** (`RequestProject/Mumford/UniversalWeierstrass/Omega.lean`).
+  - Charts: `PZ W` (`k[x,y] → O(D₊Z)`, equation `Fmv`) and `PY W` (`k[x',z] → O(D₊Y)`,
+    equation `Gmv`).
+  - `ω(D₊Z) := cotangentDetLine (PZ W)` with generator `ηZ = gen [F] (dx, dy)`, i.e.
+    `dx∧dy⊗F^∨`; similarly `ηY = dx'∧dz⊗G^∨`.
+  - Overlap: `Zloc W` and `Yloc W` are Mathlib's localised presentations of `O(D₊Y ∩ D₊Z)`.
+    `locIso_ηZ` and `locIso_ηY` compute the localisations of the generators.
+- **`omega_transition`**: `canonicalIso (Yloc W) (Zloc W) (gen ebYl fbYl) = −gen ebZl fbZl`.
+  - The proof applies `canonicalIso_map` to the substitution `φ : (T', x', z) ↦ (y, xT, T)`.
+  - On `I/I²`, `φ[G] = T³[F] + c₁[yT−1]` (exact polynomial identity `φ_G`) and
+    `φ[zT'−1] = [yT−1]`, with determinant `T³`.
+  - On `Ω ⊗ O`, the Jacobian determinant is `−T³`.
+  - Hence the factor is `−T³ · T⁻³ = −1`.
+- **`omega_trivialization`**: under the gluing
+  `Ov ⊗ ω(D₊Y) ≅ ω(Yloc) ≅ ω(Zloc) ≅ Ov ⊗ ω(D₊Z)` (by `locIso` and the presentation-independent
+  `canonicalIso`), `ηY ↦ −ηZ`. So `(−ηZ, ηY)` is a nowhere-vanishing global section of `ω`,
+  classically the invariant differential `dx/(2y+a₁x+a₃)`. The identification with
+  `dx/(2y+a₁x+a₃)` needs the residue map `ω → Ω` on the smooth locus, which is **not**
+  formalised; this is a remark only.
+- **Not yet done:**
+  - the localisation naturality square for general `canonicalIso`;
+  - base change along `R → R'` (e.g. `ℤ[a] → k'`) of the cotangent determinant;
+  - compatibility of `η` with the change-of-variables group. Classically `η` has weight `1`
+    under `u`.

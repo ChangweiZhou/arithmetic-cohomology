@@ -3,6 +3,9 @@ import RequestProject.Infrastructure.CotangentDet
 import RequestProject.Infrastructure.DetLineBC
 import RequestProject.Infrastructure.CotangentLocalization
 import RequestProject.Infrastructure.CotangentDetMap
+import RequestProject.Infrastructure.Hypersurface
+import RequestProject.Infrastructure.AdjoinRootPres
+import RequestProject.Infrastructure.DetCompute
 
 /-! Axiom audit for `RequestProject/Infrastructure/` (general determinant-line and
 cotangent-complex infrastructure). Receipts: `verification/infrastructure/`. -/
@@ -37,3 +40,11 @@ open ArithCoh.Infrastructure
 #print axioms Split.det_append_add
 #print axioms C₁
 #print axioms canonicalIso_map
+-- hypersurface presentations and explicit determinants
+#print axioms hypersurfaceBasis
+#print axioms adjoinRootPres_ker
+#print axioms eqnMv_mem_nonZeroDivisors
+#print axioms adjoinRootPresBasis
+#print axioms det_two_of
+#print axioms det_three_of
+#print axioms SplitBC.top_castAdd

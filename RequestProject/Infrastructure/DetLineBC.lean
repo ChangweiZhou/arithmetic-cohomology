@@ -169,6 +169,21 @@ def SplitBC.top {u : N →ₗ[B] M} {m : ℕ} (s : SplitBC B' u m) (b : Basis (F
     Basis (Fin (finrank B' M)) B' M :=
   (s.basis b).reindex (finCongr (s.finrank_eq b).symm)
 
+lemma SplitBC.top_apply {u : N →ₗ[B] M} {m : ℕ} (s : SplitBC B' u m)
+    (b : Basis (Fin (finrank B N)) B N) (i : Fin (finrank B' M)) :
+    s.top b i = Fin.append (u ∘ b) s.ℓ (Fin.cast (s.finrank_eq b) i) := by
+  simp only [SplitBC.top, Basis.reindex_apply, finCongr_symm, finCongr_apply, ← SplitBC.coe_basis]
+
+lemma SplitBC.top_castAdd {u : N →ₗ[B] M} {m : ℕ} (s : SplitBC B' u m)
+    (b : Basis (Fin (finrank B N)) B N) (j : Fin (finrank B N)) :
+    s.top b (Fin.cast (s.finrank_eq b).symm (Fin.castAdd m j)) = u (b j) := by
+  rw [SplitBC.top_apply, Fin.cast_cast, Fin.cast_eq_self, Fin.append_left]; rfl
+
+lemma SplitBC.top_natAdd {u : N →ₗ[B] M} {m : ℕ} (s : SplitBC B' u m)
+    (b : Basis (Fin (finrank B N)) B N) (k : Fin m) :
+    s.top b (Fin.cast (s.finrank_eq b).symm (Fin.natAdd (finrank B N) k)) = s.ℓ k := by
+  rw [SplitBC.top_apply, Fin.cast_cast, Fin.cast_eq_self, Fin.append_right]
+
 lemma SplitBC.top_det {u : N →ₗ[B] M} {m : ℕ} (s s' : SplitBC B' u m)
     (b b' : Basis (Fin (finrank B N)) B N) :
     (s.top b).det (s'.top b') =

@@ -5,6 +5,21 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27: I1. `ω = det T^∨` for the Weierstrass family, trivialised (checked)
+
+**Checked.** Receipts:
+- `verification/infrastructure/RECEIPT_2026-10-27_I1d.txt`;
+- `verification/universal_weierstrass/RECEIPT_2026-10-27_I1omega.txt`.
+
+Details: `docs/MUMFORD_UNIVERSAL_WEIERSTRASS_2026-10-26.md` §§10–11.
+
+- `ω` on the charts is the presentation-independent determinant of the cotangent complex of the
+  hypersurface presentations.
+- `omega_transition`: the transition on the overlap is `−1`.
+- `omega_trivialization`: `(−ηZ, ηY)` glue, giving a global generator of `ω`.
+- Open in I1: the general localisation naturality square, base change along `R → R'`, and
+  equivariance of `η`.
+
 ## October 27: I1 (part a). Presentation-independent determinant of the cotangent complex (checked)
 
 **Checked.** Axioms `propext`, `Classical.choice`, `Quot.sound` only. Receipt:
