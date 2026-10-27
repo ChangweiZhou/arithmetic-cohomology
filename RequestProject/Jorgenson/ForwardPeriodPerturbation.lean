@@ -31,14 +31,14 @@ theorem coordinate_norm_le_schur_coordinates (d m n : ℝ) :
   nlinarith [sq_nonneg (m + 2 * d * n)]
 
 /-- A real coercivity lower bound, parameterized only by coefficient inequalities. -/
-theorem modelImagQuadratic_lower (a d κ λ m n : ℝ)
-    (hλ : 0 ≤ λ) (ha : 2 * λ ≤ a)
-    (hκ : (1 + 2 * d ^ 2) * λ ≤ κ) :
-    λ * (m ^ 2 + n ^ 2) ≤ modelImagQuadratic a d κ m n := by
+theorem modelImagQuadratic_lower (a d κ lam m n : ℝ)
+    (hlam : 0 ≤ lam) (ha : 2 * lam ≤ a)
+    (hκ : (1 + 2 * d ^ 2) * lam ≤ κ) :
+    lam * (m ^ 2 + n ^ 2) ≤ modelImagQuadratic a d κ m n := by
   have hs := coordinate_norm_le_schur_coordinates d m n
-  have hscaled := mul_le_mul_of_nonneg_left hs hλ
-  have ha' : 0 ≤ a - 2 * λ := sub_nonneg.mpr ha
-  have hκ' : 0 ≤ κ - (1 + 2 * d ^ 2) * λ := sub_nonneg.mpr hκ
+  have hscaled := mul_le_mul_of_nonneg_left hs hlam
+  have ha' : 0 ≤ a - 2 * lam := sub_nonneg.mpr ha
+  have hκ' : 0 ≤ κ - (1 + 2 * d ^ 2) * lam := sub_nonneg.mpr hκ
   have hx := mul_nonneg ha' (sq_nonneg (m + d * n))
   have hy := mul_nonneg hκ' (sq_nonneg n)
   unfold modelImagQuadratic
@@ -124,7 +124,7 @@ theorem imaginaryPerturbQuadratic_abs_le (δ r s t m n : ℝ)
   calc
     |r * m ^ 2 + 2 * s * m * n + t * n ^ 2| ≤
         (|r * m ^ 2| + |2 * s * m * n|) + |t * n ^ 2| := by
-      exact (abs_add_le _ _).trans (add_le_add_right (abs_add_le _ _) _)
+      exact (abs_add_le _ _).trans (by gcongr; exact abs_add_le _ _)
     _ ≤ δ * m ^ 2 + δ * (m ^ 2 + n ^ 2) + δ * n ^ 2 := by
       exact add_le_add (add_le_add hr' hs') ht'
     _ = 2 * δ * (m ^ 2 + n ^ 2) := by ring
@@ -133,19 +133,19 @@ theorem imaginaryPerturbQuadratic_abs_le (δ r s t m n : ℝ)
 def perturbedImagQuadratic (a d κ r s t m n : ℝ) : ℝ :=
   modelImagQuadratic a d κ m n + imaginaryPerturbQuadratic r s t m n
 
-/-- Perturbing all three imaginary entries by at most λ/4 retains λ/2. -/
-theorem perturbedImagQuadratic_lower (a d κ λ δ r s t m n : ℝ)
-    (hλ : 0 ≤ λ) (ha : 2 * λ ≤ a)
-    (hκ : (1 + 2 * d ^ 2) * λ ≤ κ)
-    (hδ : 0 ≤ δ) (hsmall : 4 * δ ≤ λ)
+/-- Perturbing all three imaginary entries by at most lam/4 retains lam/2. -/
+theorem perturbedImagQuadratic_lower (a d κ lam δ r s t m n : ℝ)
+    (hlam : 0 ≤ lam) (ha : 2 * lam ≤ a)
+    (hκ : (1 + 2 * d ^ 2) * lam ≤ κ)
+    (hδ : 0 ≤ δ) (hsmall : 4 * δ ≤ lam)
     (hr : |r| ≤ δ) (hs : |s| ≤ δ) (ht : |t| ≤ δ) :
-    (λ / 2) * (m ^ 2 + n ^ 2) ≤
+    (lam / 2) * (m ^ 2 + n ^ 2) ≤
       perturbedImagQuadratic a d κ r s t m n := by
-  have hbase := modelImagQuadratic_lower a d κ λ m n hλ ha hκ
+  have hbase := modelImagQuadratic_lower a d κ lam m n hlam ha hκ
   have herr := imaginaryPerturbQuadratic_abs_le δ r s t m n hδ hr hs ht
   have hnegative := (abs_le.mp herr).1
   have hsq : 0 ≤ m ^ 2 + n ^ 2 := add_nonneg (sq_nonneg m) (sq_nonneg n)
-  have hcoef : 2 * δ ≤ λ / 2 := by linarith
+  have hcoef : 2 * δ ≤ lam / 2 := by linarith
   have hmon := mul_le_mul_of_nonneg_right hcoef hsq
   unfold perturbedImagQuadratic
   nlinarith [hbase, hnegative, hmon]

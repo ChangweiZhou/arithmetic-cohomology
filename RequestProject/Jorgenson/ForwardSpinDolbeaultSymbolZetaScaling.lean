@@ -131,10 +131,14 @@ theorem originalSpinDolbeaultDirichlet_term_eq_four
     a b hb ε δ k]
   have hp : 0 ≤ spinHalfIndexEigenvalue a b ε δ k :=
     flatTorusEigenvalue_nonneg a b _ _
-  rw [Complex.ofReal_div,
-    Complex.div_cpow_ofReal_nonneg hp (by norm_num : 0 ≤ (4:ℝ)) (-s)]
-  rw [Complex.cpow_neg ((4 : ℝ) : ℂ) s]
-  simp only [div_eq_mul_inv, inv_inv,mul_comm]
+  have h4 : (0 : ℝ) ≤ (4 : ℝ)⁻¹ := by norm_num
+  have harg : ((4 : ℝ) : ℂ).arg ≠ Real.pi := by
+    rw [Complex.arg_ofReal_of_nonneg (by norm_num)]
+    exact Real.pi_pos.ne
+  rw [div_eq_mul_inv, Complex.ofReal_mul,
+    Complex.mul_cpow_ofReal_nonneg hp h4 (-s), Complex.ofReal_inv,
+    Complex.inv_cpow _ _ harg, Complex.cpow_neg ((4 : ℝ) : ℂ) s, inv_inv,
+    mul_comm]
 
 /-- The actual FIRST-ORDER dbar symbol Dirichlet equals exactly
 4^s times the independently heat-defined original twisted scalar
@@ -151,8 +155,7 @@ theorem originalSpinDolbeaultSymbolDirichlet_eq_scaledSpin
   simp_rw [originalSpinDolbeaultDirichlet_term_eq_four a b hb]
   rw [tsum_mul_left]
   congr 1
-  exact (originalSpinNontrivialPositiveIndexEquiv a b hb ε δ htwist).
-    tsum_eq (fun k =>
+  exact (originalSpinNontrivialPositiveIndexEquiv a b hb ε δ htwist).tsum_eq (fun k =>
       (spinHalfIndexEigenvalue a b ε δ k.val : ℂ)^(-s))
 
 /-- Natural analytic continuation of the INDEPENDENT first-order

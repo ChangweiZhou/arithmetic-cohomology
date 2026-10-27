@@ -98,6 +98,7 @@ theorem evaluatedFayFinitePeriodShift_eq_closed
   field_simp [hPi, hKc, Complex.I_ne_zero]
   ring_nf
   simp [Complex.I_sq]
+  field_simp
   ring
 
 /-- The actual leading normalized Fay plumbing multiplier, expressed
@@ -122,13 +123,21 @@ theorem originalFayFinitePeriodShift_exp :
   have hlog : Real.exp (-Real.log (64 / 3)) = (3 / 64 : ℝ) := by
     rw [Real.exp_neg, Real.exp_log (by norm_num : (0 : ℝ) < 64 / 3)]
     norm_num
-  rw [← Complex.ofReal_exp]
-  congr 1
-  push_cast
-  ring_nf
-  simp [Complex.I_sq]
   have hPi : Real.pi ≠ 0 := Real.pi_ne_zero
-  field_simp [hPi]
-  ring
+  set y : ℝ := Real.log (64 / 3) / (2 * Real.pi) -
+    originalEllipticKplus / (4 * originalEllipticKminus) with hy
+  have hc : 2 * (Real.pi : ℂ) * Complex.I * (Complex.I * (y : ℂ)) =
+      ((-(2 * Real.pi * y) : ℝ) : ℂ) := by
+    push_cast
+    ring_nf
+    rw [Complex.I_sq]
+    ring
+  have hr : -(2 * Real.pi * y) =
+      -Real.log (64 / 3) +
+        Real.pi * originalEllipticKplus / (2 * originalEllipticKminus) := by
+    rw [hy]
+    field_simp
+    ring
+  rw [hc, ← Complex.ofReal_exp, hr, Real.exp_add, hlog]
 
 end ArithCoh.Jorgenson.ForwardHyperelliptic

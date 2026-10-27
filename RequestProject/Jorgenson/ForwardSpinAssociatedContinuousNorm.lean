@@ -43,6 +43,7 @@ Uncompiled Lean source candidates. No Lean/Lake/CI/new branch.
 @[expose] public noncomputable section
 
 open MeasureTheory Topology
+open scoped ENNReal
 
 namespace ArithCoh.Jorgenson.ForwardFlatTorus
 

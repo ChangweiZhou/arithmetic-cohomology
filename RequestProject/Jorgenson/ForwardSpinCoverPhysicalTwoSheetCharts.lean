@@ -90,9 +90,11 @@ noncomputable def originalSpinPhysicalSheetPoint
   | true =>
       ⟨originalSpinFirstPhysicalSheet c a b hb y +
         originalCoverPhysicalDeckPoint c a b hb, by
+          simp only [Set.mem_preimage, Set.mem_singleton_iff]
           rw [originalCoverPhysicalToBase_deck_invariant]
           exact originalSpinFirstPhysicalSheet_over c a b hb y⟩
 
+open Classical in
 /-- An actual original covering fibre, not an abstract two
 element set, is equivalent to Bool by its own proved physical
 deck involution and exhaustive two-sheet classification. -/
@@ -136,8 +138,7 @@ noncomputable def originalSpinPhysicalFibreHomeomorphBool
     ((originalCoverPhysicalToBaseHom c a b hb) ⁻¹' {y}) ≃ₜ Bool := by
   letI : DiscreteTopology
       ((originalCoverPhysicalToBaseHom c a b hb) ⁻¹' {y}) :=
-    (originalCoverPhysicalToBase_evenlyCovered c a b hb y).
-      discreteTopology_fiber
+    (originalCoverPhysicalToBase_evenlyCovered c a b hb y).discreteTopology_fiber
   exact
     { originalSpinPhysicalFibreEquivBool c a b hb y with
       continuous_toFun := continuous_of_discreteTopology
@@ -153,8 +154,7 @@ noncomputable def originalSpinPhysicalTwoSheetTrivialization
   letI : Nonempty
       ((originalCoverPhysicalToBaseHom c a b hb) ⁻¹' {y}) :=
     ⟨originalSpinPhysicalSheetPoint c a b hb y false⟩
-  exact ((originalCoverPhysicalToBase_evenlyCovered c a b hb y).
-    toTrivialization).transFiberHomeomorph
+  exact ((originalCoverPhysicalToBase_evenlyCovered c a b hb y).toTrivialization).transFiberHomeomorph
       (originalSpinPhysicalFibreHomeomorphBool c a b hb y)
 
 /-- Every original base point lies in the OPEN base set of the
@@ -166,7 +166,6 @@ theorem originalSpinPhysicalTwoSheetTrivialization_mem_base
   letI : Nonempty
       ((originalCoverPhysicalToBaseHom c a b hb) ⁻¹' {y}) :=
     ⟨originalSpinPhysicalSheetPoint c a b hb y false⟩
-  exact (originalCoverPhysicalToBase_evenlyCovered c a b hb y).
-    mem_toTrivialization_baseSet
+  exact (originalCoverPhysicalToBase_evenlyCovered c a b hb y).mem_toTrivialization_baseSet
 
 end ArithCoh.Jorgenson.ForwardFlatTorus
