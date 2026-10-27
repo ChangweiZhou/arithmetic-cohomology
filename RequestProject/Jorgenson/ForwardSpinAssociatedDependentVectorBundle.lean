@@ -70,8 +70,7 @@ theorem originalSpinDependentBundle_coordChange_eq_sign
     (hi : z ∈ originalSpinCoverFrameBase c a b hb yi)
     (hj : z ∈ originalSpinCoverFrameBase c a b hb yj)
     (v : ℂ) :
-    (originalSpinDependentBundleTrivialization c a b hb yi).
-      coordChange
+    (originalSpinDependentBundleTrivialization c a b hb yi).coordChange
         (originalSpinDependentBundleTrivialization c a b hb yj)
         z v =
       originalSpinFrameOverlapSign c a b hb yi yj
@@ -93,21 +92,22 @@ theorem originalSpinDependentBundle_coordChangeL_eq_sign
     (z : OriginalSpinGeometricBase a b hb)
     (hi : z ∈ originalSpinCoverFrameBase c a b hb yi)
     (hj : z ∈ originalSpinCoverFrameBase c a b hb yj) :
-    ((originalSpinDependentBundleTrivialization c a b hb yi).
-      coordChangeL ℂ
+    ((originalSpinDependentBundleTrivialization c a b hb yi).coordChangeL ℂ
         (originalSpinDependentBundleTrivialization c a b hb yj)
         z : ℂ →L[ℂ] ℂ) =
       originalSpinFrameOverlapSign c a b hb yi yj
         ⟨z,⟨hi,hj⟩⟩ • (1 : ℂ →L[ℂ] ℂ) := by
   apply ContinuousLinearMap.ext
   intro v
-  rw [Trivialization.coordChangeL_apply'
+  simp only [ContinuousLinearEquiv.coe_coe, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.one_apply, smul_eq_mul]
+  rw [Trivialization.coordChangeL_apply' (R := ℂ)
     (originalSpinDependentBundleTrivialization c a b hb yi)
     (originalSpinDependentBundleTrivialization c a b hb yj)
     (show z ∈ _ ∩ _ from ⟨hi,hj⟩) v]
   rw [← originalSpinDependentBundle_coordChange_eq_sign
     c a b hb yi yj z hi hj v]
-  simp
+  rfl
 
 /-- Actual original sign-line coordinate changes are
 CONTINUOUS AS ENDOMORPHISM-VALUED MAPS on their genuine
@@ -120,8 +120,7 @@ theorem originalSpinDependentBundle_coordChangeL_continuousOn
     (yi yj : OriginalSpinGeometricBase a b hb) :
     ContinuousOn
       (fun z : OriginalSpinGeometricBase a b hb =>
-        ((originalSpinDependentBundleTrivialization c a b hb yi).
-          coordChangeL ℂ
+        ((originalSpinDependentBundleTrivialization c a b hb yi).coordChangeL ℂ
             (originalSpinDependentBundleTrivialization c a b hb yj)
             z : ℂ →L[ℂ] ℂ))
       (originalSpinCoverFrameBase c a b hb yi ∩
@@ -136,8 +135,7 @@ theorem originalSpinDependentBundle_coordChangeL_continuousOn
       continuous_const
   have hEq :
       (fun z : W =>
-        ((originalSpinDependentBundleTrivialization c a b hb yi).
-          coordChangeL ℂ
+        ((originalSpinDependentBundleTrivialization c a b hb yi).coordChangeL ℂ
             (originalSpinDependentBundleTrivialization c a b hb yj)
             z.val : ℂ →L[ℂ] ℂ)) =
         (fun z : W =>
@@ -146,7 +144,12 @@ theorem originalSpinDependentBundle_coordChangeL_continuousOn
     funext z
     exact originalSpinDependentBundle_coordChangeL_eq_sign
       c a b hb yi yj z.val z.property.1 z.property.2
-  simpa only [W,originalSpinFrameOverlap] using hEq ▸ hcont
+  change Continuous (fun z : W =>
+        ((originalSpinDependentBundleTrivialization c a b hb yi).coordChangeL ℂ
+            (originalSpinDependentBundleTrivialization c a b hb yj)
+            z.val : ℂ →L[ℂ] ℂ))
+  rw [hEq]
+  exact hcont
 
 /-- MAIN original J09d2c5 Mathlib VectorBundle source endpoint.
 All data concern the ACTUAL double-cover sign-associated
