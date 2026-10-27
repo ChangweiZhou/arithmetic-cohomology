@@ -5,6 +5,21 @@ Updated 2026-10-27 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## October 27 (resumed): R3. Deligne pairing with an arbitrary first slot (checked)
+
+Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_R3_deligneSymbols.txt` (17 reports,
+standard). Details: write-up §24.
+- First slot: any rational section `l = (f/f₂)·1_a` of `𝒪(a·O)` with `div l = V(f) − V(f₂)`.
+  The pairing is `⟨𝒪(div l), M⟩ = N_{V(f)}(M) ⊗ N_{V(f₂)}(M)^{−1}`, free of rank one.
+- Symbols `⟨l, m⟩`, characterised by `dSym_spec` and `dSym_unique`.
+- Independence of the section (`dTrans_symbol`): Deligne's relation holds for every admissible
+  `m`, by Weil reciprocity. Also the cocycle condition and independence of the frame up to
+  constants.
+- Bilinearity in both slots, on norm lines for all elements and on symbols.
+- Symmetry `⟨l, m⟩ ↦ ⟨m, l⟩` (rational Weil reciprocity); it is an involution.
+- `⟨ω, ω⟩` from any degree-zero section of `ω` agrees with the `η`-based `⟨ω, ω⟩`.
+- Limits: symbols need disjointness; no moving lemma is proved.
+
 ## October 27 (resumed): R2. Weil reciprocity (checked)
 
 Receipt `verification/universal_weierstrass/RECEIPT_2026-10-27_R2_weil.txt` (10 reports, standard).

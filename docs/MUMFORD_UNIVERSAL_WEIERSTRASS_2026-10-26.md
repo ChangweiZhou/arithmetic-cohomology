@@ -835,3 +835,67 @@ Files: `WeilReciprocity.lean`, `Infrastructure/BlockSwapSign.lean`. This superse
     the coordinate lemmas `stdBasis_repr_vanish` and `stdBasis_repr_lead`.
   - So `U₁.det U₂` is the sign of `σU`, a block swap conjugated by two transpositions. Its sign is
     `(−1)^{w w'}` (`sign_σU`, `sign_blockSwap`).
+
+## 24. (R3) The Deligne pairing with an arbitrary first slot, from Deligne symbols (2026-10-27)
+
+**Status: checked.** Receipt:
+`verification/universal_weierstrass/RECEIPT_2026-10-27_R3_deligneSymbols.txt`. Files:
+`DeligneSymbols.lean`, `Infrastructure/HomLine.lean`.
+
+**What is represented.**
+- First slot. A rational section `l = (f/f₂)·1_a` of `𝒪(a·O)` (`RSec`), with `f`, `f₂` monic
+  polar of orders `w`, `w₂` and `a = w − w₂` (`RSec.deg`). Its divisor is `div l = V(f) − V(f₂)`,
+  which misses `O`. Every `𝒪(a·O)`, `a ∈ ℤ`, has such sections. Two sections of the same bundle
+  differ by a rational function `χ` of degree zero at `O`, with `χ(O) = 1`.
+- Second slot. A bundle `M`, given near `D₊Z` by an `O(D₊Z)`-module with a frame
+  `τ : O(D₊Z) ≃ M`, and its rational sections `m = (g/g₂)·τ 1`.
+- Only `M` near `div l ⊂ D₊Z` enters the norm convention.
+
+**The pairing.**
+- `dLine l M = Hom(N_{V(f₂)}(M), N_{V(f)}(M)) = N_{V(f)}(M) ⊗ N_{V(f₂)}(M)^{−1}`.
+- `pairing_rankOne`: `N_{V(f)}(M)` is free of rank one on `N_{V(f)}(τ 1)`.
+- So `dLine l M` is free of rank one on the frame symbol `dGen l τ = ⟨l, τ 1⟩` (`dBasis`,
+  `Infrastructure/HomLine.lean`).
+
+**Deligne symbols.**
+- `dSym l τ g g₂ hu = ⟨l, m⟩` for `m = (g/g₂)·τ 1`. The hypothesis `hu` says that `div m` misses the
+  poles of `l` and `m` is invertible near `div l`: `IsUnit (Nm f g₂ · Nm f₂ g)`.
+- `dSym_spec`: the symbol sends `N_{V(f₂)}(m)` to `N_{V(f)}(m)` (cross-multiplied).
+- `dSym_unique`: it is the only element that does.
+
+**Independence of the sections.** For `l`, `l'` of the same degree, `dTrans l l' τ` identifies the
+two models.
+- `dTrans_symbol`: Deligne's relation `⟨χ l, m⟩ = χ(div m) ⟨l, m⟩`, with `χ = l'/l`, holds for every
+  admissible `m` with `g`, `g₂` monic polar. Here
+  `χ(div m) = Nm_{V(g)}(χ) / Nm_{V(g₂)}(χ)`, cross-multiplied. The proof is eight applications
+  of `weil_reciprocity`; the signs cancel because `deg l = deg l'`.
+- `dTrans_trans`, `dTrans_refl`: the cocycle condition.
+- `dTrans_frame`: frames that differ by a unit of the base give the same identification.
+
+**Bilinearity.**
+- First slot, on norm lines: `normMulEquiv_pairingOf`,
+  `N_{V(ff')}(m) ↦ N_{V(f)}(m) ⊗ N_{V(f')}(m)` for **every** `m` (`norm_mul_divisor`).
+- First slot, on symbols: `dMul_symbol`, `⟨l·l', m⟩ ↦ ⟨l, m⟩ ⊗ ⟨l', m⟩`.
+- Second slot, on norm lines: `normTensorEquiv_pairingOf`, `N_D(m₁ ⊗ m₂) ↦ N_D(m₁) ⊗ N_D(m₂)` for
+  every `m₁`, `m₂` and every finite divisor `D`.
+- Second slot, on symbols: `dTensor_symbol`, `⟨l, m₁ ⊗ m₂⟩ ↦ ⟨l, m₁⟩ ⊗ ⟨l, m₂⟩`.
+
+**Symmetry.** `dSymm l m : ⟨𝒪(div l), 𝒪(b·O)⟩ ≃ ⟨𝒪(div m), 𝒪(a·O)⟩`.
+- `dSymm_symbol`: `⟨l, m⟩ ↦ ⟨m, l⟩` for disjoint `l`, `m`. This is `weil_reciprocity_rational`.
+- On the frame symbols it is `⟨l, 1_b⟩ ↦ (−1)^{(w+w₂)(v+v₂)} ⟨m, 1_a⟩ = (−1)^{ab} ⟨m, 1_a⟩`, the
+  tame symbol at `O`.
+- `dSymm_symm`: it is an involution.
+
+**`⟨ω, ω⟩`.** `ω|_{D₊Z}` has the frame `η_Z` (`τω`). For a degree-zero rational section `l = χ η`
+of `ω`, `ωωAgree l : ⟨𝒪(div l), ω⟩ ≃ ωωLine`, the `η`-based `⟨ω, ω⟩ = N_∅(ω|_∅)` of §17.
+- `ωωAgree_gen`: it sends `⟨l, η⟩` to `⟨η, η⟩ = ωωGen`.
+- `ωωAgree_symbol`: `⟨l, m⟩ ↦ χ(div m)·⟨η, m⟩` for every admissible `m`, as Deligne's relation
+  requires. Here `⟨η, m⟩ = ⟨η, η⟩` for every `m` (`ωω_eta`, because `div η = ∅`).
+
+**Limits.**
+- Bundles are represented by their rational sections of the form above. Divisors through `O` are
+  not used in the first slot; `⟨𝒪(n·O), M⟩ = N_{nO}(M)` is compared in §26.
+- Symbols require disjointness (`IsUnit` hypotheses). No moving lemma is proved: we do not show
+  that disjoint sections exist over an arbitrary base.
+- `dTrans_frame` covers frames that differ by constants. Frames that differ by a non-constant unit
+  of `O(D₊Z)` are not treated; over a reduced base there are none.

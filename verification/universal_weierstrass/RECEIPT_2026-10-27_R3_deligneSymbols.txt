@@ -1,0 +1,59 @@
+# Receipt (targeted: the listed modules' oleans were deleted and rebuilt; imports are covered by earlier receipts)
+date_utc: 2026-10-27T15:17:56Z
+git_head_before_commit: d17732e13afbc08937b3e9618cea3c74d7cda605
+lean: Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+lake: Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+mathlib checkout HEAD: 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+
+## sha256 of checked sources
+98d036655bf2fc15261958de368132535eacbb6c9e517c109e32e3c2d0e0cc29  RequestProject/Infrastructure/HomLine.lean
+2742fb1769a3c08f80e32c85c63508837a8eb4125adbca44dab669e311a98c4b  RequestProject/Mumford/UniversalWeierstrass/DeligneSymbols.lean
+fb7a0ed5740ad11192a8744c4427032858f5d92e21b21e0bb8229bc5c326c421  Verification/DeligneSymbolsAudit.lean
+
+## command 1: lake build RequestProject.Infrastructure.HomLine RequestProject.Mumford.UniversalWeierstrass.DeligneSymbols
+⚠ [1849/1988] Replayed RequestProject.Mumford.UniversalWeierstrass.Weight
+⚠ [1850/1988] Replayed RequestProject.Infrastructure.SubBasis
+⚠ [1851/1988] Replayed RequestProject.Mumford.UniversalWeierstrass.TwistN
+⚠ [2506/2581] Replayed RequestProject.Infrastructure.DetLine
+⚠ [2509/2581] Replayed RequestProject.Infrastructure.DetLineBC
+⚠ [2510/2581] Replayed RequestProject.Infrastructure.CotangentDet
+⚠ [2526/2581] Replayed RequestProject.Infrastructure.CotangentLocalization
+⚠ [2527/2581] Replayed RequestProject.Infrastructure.CotangentDetMap
+⚠ [2528/2581] Replayed RequestProject.Infrastructure.DetCompute
+⚠ [2529/2581] Replayed RequestProject.Mumford.UniversalWeierstrass.Omega
+⚠ [2530/2581] Replayed RequestProject.Mumford.UniversalWeierstrass.C2Weights
+⚠ [2547/2581] Replayed RequestProject.Mumford.UniversalWeierstrass.WeilReciprocity
+⚠ [2549/2581] Replayed RequestProject.Mumford.UniversalWeierstrass.LambdaVar
+⚠ [2553/2581] Replayed RequestProject.Mumford.UniversalWeierstrass.PairingN
+⚠ [2554/2581] Replayed RequestProject.Mumford.UniversalWeierstrass.Var2
+⚠ [2556/2581] Replayed RequestProject.Infrastructure.Fitting
+⚠ [2557/2581] Replayed RequestProject.Infrastructure.SingularLocus
+⚠ [2565/2581] Replayed RequestProject.Mumford.UniversalWeierstrass.Group
+⚠ [2577/2581] Replayed RequestProject.Mumford.UniversalWeierstrass.DivisorIdeals
+✔ [2580/2581] Built RequestProject.Infrastructure.HomLine (3.4s)
+✔ [2581/2581] Built RequestProject.Mumford.UniversalWeierstrass.DeligneSymbols (134s)
+Build completed successfully (2581 jobs).
+exit_code: 0
+
+## command 2: lake env lean Verification/DeligneSymbolsAudit.lean
+'ArithCoh.Infrastructure.hom_eq_smul_homGen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Infrastructure.homBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.pairing_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.normTensorEquiv_pairingOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.dSym_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.dSym_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.dTrans_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.dTrans_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.dTrans_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.dTrans_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.normMulEquiv_pairingOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.dMul_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.dTensor_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.dSymm_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.dSymm_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.ωωAgree_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.UniversalWeierstrass.ωωAgree_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code: 0
+
+## source scan: grep -nwE sorry|admit|axiom|unsafe|implemented_by|native_decide (lines containing #print axioms removed)
+(no matches)
