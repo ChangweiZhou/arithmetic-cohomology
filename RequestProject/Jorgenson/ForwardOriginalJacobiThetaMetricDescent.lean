@@ -52,10 +52,10 @@ theorem originalJacobiThetaSquaredNorm_multiplier (z tau : ℂ) :
   rw [jacobiTheta₂_add_left', norm_mul, mul_pow]
   congr 1
   have hre :
-      (-((Real.pi : ℂ) * Complex.I * (tau + 2 * z))).re =
+      (-(Real.pi : ℂ) * Complex.I * (tau + 2 * z)).re =
         Real.pi * (tau.im + 2 * z.im) := by
     simp [Complex.mul_re, Complex.add_im, Complex.add_re]
-    ring
+    try ring
   rw [Complex.norm_exp, hre, pow_two, ← Real.exp_add]
   congr 1
   ring

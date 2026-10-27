@@ -65,8 +65,8 @@ theorem tateTheta_sub_one_bound (T : ℝ) (hT : 0 < T) :
     ‖tateTheta T - 1‖ ≤ tateThetaError T := by
   have ht := tatePeriod_im_pos T hT
   have h := norm_jacobiTheta_sub_one_le ht
-  have he : Real.exp (-Real.pi * (tatePeriod T).im) = tateRadius T := by
-    change Real.exp (-Real.pi * (T / (4 * Real.pi))) = Real.exp (-T / 4)
+  have he : Real.exp (-(Real.pi * (tatePeriod T).im)) = tateRadius T := by
+    change Real.exp (-(Real.pi * (T / (4 * Real.pi)))) = Real.exp (-T / 4)
     congr 1
     field_simp [Real.pi_ne_zero]
     <;> ring
@@ -80,7 +80,9 @@ theorem tateTheta_nonzero (T : ℝ) (hT : 0 < T)
   have hr1 := (tateRadius_pos_lt_one T hT).2
   have hden : 0 < 1 - tateRadius T := sub_pos.mpr hr1
   have he : 2 * tateThetaError T ≤ 1 := by
-    change 4 * tateRadius T / (1 - tateRadius T) ≤ 1
+    unfold tateThetaError
+    rw [show 2 * (2 * tateRadius T / (1 - tateRadius T)) =
+      4 * tateRadius T / (1 - tateRadius T) by ring]
     apply (div_le_iff₀ hden).mpr
     linarith
   have hb := tateTheta_sub_one_bound T hT
@@ -142,8 +144,8 @@ theorem tateThetaMetric_exact (T : ℝ) (hT : 0 < T)
 The right side decays exponentially as T tends to +infinity. -/
 theorem tateThetaMetric_one_node_bound
     (T : ℝ) (hT : 0 < T) (hr : tateRadius T ≤ (1 / 5 : ℝ)) :
-    | -Real.log (tateThetaSquaredNorm T) -
-        Real.log ((4 * Real.pi) / T) / 2 | ≤
+    |(-Real.log (tateThetaSquaredNorm T) -
+        Real.log ((4 * Real.pi) / T) / 2)| ≤
       8 * tateRadius T / (1 - tateRadius T) := by
   have hr0 := (tateRadius_pos_lt_one T hT).1
   have hr1 := (tateRadius_pos_lt_one T hT).2
@@ -151,20 +153,24 @@ theorem tateThetaMetric_one_node_bound
   have he : 0 ≤ tateThetaError T := by
     exact div_nonneg (mul_nonneg (by norm_num) hr0.le) hden.le
   have hesmall : 2 * tateThetaError T ≤ 1 := by
-    change 4 * tateRadius T / (1 - tateRadius T) ≤ 1
+    unfold tateThetaError
+    rw [show 2 * (2 * tateRadius T / (1 - tateRadius T)) =
+      4 * tateRadius T / (1 - tateRadius T) by ring]
     apply (div_le_iff₀ hden).mpr
     linarith
   have hbound := tateTheta_sub_one_bound T hT
   have hdelta : |‖tateTheta T‖ - (1 : ℝ)| ≤ tateThetaError T := by
-    exact (abs_norm_sub_norm_le (tateTheta T) (1 : ℂ)).trans (by simpa using hbound)
+    have h := (abs_norm_sub_norm_le (tateTheta T) (1 : ℂ)).trans hbound
+    simpa using h
   have hlog := log_close_to_one ‖tateTheta T‖ (tateThetaError T)
     he hesmall hdelta
   have hz := tateTheta_nonzero T hT hr
   rw [tateThetaMetric_exact T hT hz]
   calc
-    | -2 * Real.log ‖tateTheta T‖ | =
+    |(-2 * Real.log ‖tateTheta T‖)| =
         2 * |Real.log ‖tateTheta T‖| := by
-          rw [abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2), abs_neg]
+          rw [abs_mul]
+          norm_num
     _ ≤ 2 * (2 * tateThetaError T) :=
         mul_le_mul_of_nonneg_left hlog (by norm_num)
     _ = 8 * tateRadius T / (1 - tateRadius T) := by

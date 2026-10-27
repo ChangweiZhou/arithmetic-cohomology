@@ -49,7 +49,6 @@ theorem ellipticNormalization_infinity_chart_transition
   unfold ellipticNormalizationEquation ellipticQuartic
     ellipticNormalizationInfinityEquation ellipticNormalizationInfinityQuartic
   field_simp [hx]
-  ring
 
 theorem ellipticNormalization_infinity_on_curve
     (x v : ℂ) (hx : x ≠ 0)
@@ -101,7 +100,6 @@ theorem ellipticDifferential_transition (u w : ℂ)
       ellipticDifferentialInfinity u w := by
   unfold ellipticDifferentialAffine ellipticDifferentialInfinity
   field_simp [hu, hw]
-  ring
 
 /-- Genuine third-kind dx/(xv) transforms to -u du/w, making it
 regular at the two points at infinity and preserving its node poles. -/
@@ -111,7 +109,6 @@ theorem thirdKindDifferential_transition (u w : ℂ)
       thirdKindInfinityCoefficient u w := by
   unfold thirdKindAffineCoefficient thirdKindInfinityCoefficient
   field_simp [hu, hw]
-  ring
 
 theorem ellipticDifferentialInfinity_plus :
     ellipticDifferentialInfinity 0 1 = -1 := by
@@ -134,6 +131,5 @@ theorem hyperelliptic_to_elliptic_infinity_coefficient
     (x v : ℂ) (hx : x ≠ 0) :
     (x * v) / x ^ 3 = v / x ^ 2 := by
   field_simp [hx]
-  ring
 
 end ArithCoh.Jorgenson.ForwardHyperelliptic

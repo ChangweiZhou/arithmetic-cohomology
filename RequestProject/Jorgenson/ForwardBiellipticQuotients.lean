@@ -63,8 +63,9 @@ theorem plusEllipticMap_equation (t x y : ℂ)
   have hh : y ^ 2 = genusTwoSextic t x := by
     change y ^ 2 - genusTwoSextic t x = 0 at h
     exact sub_eq_zero.mp h
-  simpa [plusEllipticMap, plusEllipticCubic,
-    genusTwoSextic, ellipticQuartic] using hh
+  simp only [plusEllipticMap, plusEllipticCubic,
+    genusTwoSextic, ellipticQuartic] at hh ⊢
+  linear_combination hh
 
 /-- The minus quotient is the quartic with roots 0,t,1,4. -/
 theorem minusEllipticMap_equation (t x y : ℂ)
@@ -82,27 +83,29 @@ theorem minusEllipticMap_equation (t x y : ℂ)
 /-- The minus elliptic quotient has a double root at the pinched fibre. -/
 theorem minusEllipticQuartic_at_node (u : ℂ) :
     minusEllipticQuartic 0 u = u ^ 2 * (1 - u) * (4 - u) := by
-  simp [minusEllipticQuartic]
-  <;> ring
+  simp only [minusEllipticQuartic]
+  ring
 
 /-- In contrast, the plus elliptic quotient stays a smooth cubic at t=0. -/
 theorem plusEllipticCubic_at_node (u : ℂ) :
     plusEllipticCubic 0 u = u * (1 - u) * (4 - u) := by
-  simp [plusEllipticCubic]
-  <;> ring
+  simp only [plusEllipticCubic]
+  ring
 
 /-- Restriction of the plus quotient to the elliptic normalization E. -/
 theorem plusMap_on_normalization (x v : ℂ)
     (hv : v ^ 2 = ellipticQuartic x) :
     (x * v) ^ 2 = plusEllipticCubic 0 (x ^ 2) := by
   rw [show (x * v) ^ 2 = x ^ 2 * v ^ 2 by ring, hv]
-  simp [plusEllipticCubic, ellipticQuartic]
-  <;> ring
+  simp only [plusEllipticCubic, ellipticQuartic]
+  ring
 
 /-- Differential of the common quotient coordinate u=x^2. -/
 theorem quotient_coordinate_hasDerivAt (x : ℂ) :
     HasDerivAt (fun z : ℂ => z ^ 2) (2 * x) x := by
-  convert (hasDerivAt_id (x := x)).pow 2 using 1 <;> ring
+  convert hasDerivAt_pow 2 x using 1
+  push_cast
+  ring
 
 /-- Pullback of du/Y is 2*x*dx/y: the regular quotient differential. -/
 theorem plus_quotient_differential_coefficient (x y : ℂ) :

@@ -127,7 +127,8 @@ theorem markedTheta_at_marked_point (τ P : ℂ) :
     dsimp [s, halfPeriod]
     ring
   have hexp : Complex.exp (-(Real.pi : ℂ) * Complex.I) = -1 := by
-    rw [← neg_mul, Complex.exp_neg, Complex.exp_pi_mul_I]
+    rw [show -(Real.pi : ℂ) * Complex.I = -((Real.pi : ℂ) * Complex.I) by ring,
+      Complex.exp_neg, Complex.exp_pi_mul_I]
     norm_num
   have hself : jacobiTheta₂ (-s) τ = -jacobiTheta₂ (-s) τ := by
     calc

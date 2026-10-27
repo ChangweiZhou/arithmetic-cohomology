@@ -62,11 +62,9 @@ theorem originalCoverParity_summable_iff
       intro p q he
       exact Sum.inr_injective (E.injective he)
   · rintro ⟨he,ho⟩
-    have hsum : Summable
-        (fun s : Sum (ℤ × ℤ) (ℤ × ℤ) => g (E s)) :=
-      Summable.sum _ he ho
-    have hOriginal := hsum.comp_injective E.symm.injective
-    simpa only [Function.comp_def,E.symm_apply_apply] using hOriginal
+    have hsum : Summable (g ∘ E) :=
+      Summable.sum (g ∘ E) he ho
+    exact (Equiv.summable_iff E).mp hsum
 
 /-- Exact actual two-sheeted covering infinite-series
 decomposition for any summable real Fourier graph mass. -/
@@ -87,7 +85,7 @@ theorem originalCoverParity_tsum_split
       (E.tsum_eq g).symm
     _ = (∑' p : ℤ × ℤ, g (E (.inl p))) +
           (∑' p : ℤ × ℤ, g (E (.inr p))) := by
-      simpa only [Function.comp_def] using he.tsum_sum ho
+      exact Summable.tsum_sum (f := fun s : Sum (ℤ × ℤ) (ℤ × ℤ) => g (E s)) he ho
 
 /-- Squared graph norm summand of the ORIGINAL Fourier-cover
 Laplacian diagonal multiplier (not a newly postulated operator). -/

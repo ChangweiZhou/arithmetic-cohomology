@@ -37,7 +37,6 @@ theorem genusTwo_infinity_chart_transition (t x y : ℂ) (hx : x ≠ 0) :
   unfold genusTwoEquation genusTwoSextic ellipticQuartic
     genusTwoInfinityEquation genusTwoInfinitySextic
   field_simp [hx]
-  ring
 
 /-- On the original curve, the transition point satisfies the
 compactifying chart equation. -/

@@ -95,7 +95,7 @@ theorem originalGeneralComplexEpstein_summable
     rw [Complex.norm_cpow_eq_rpow_re_of_pos hq,
       neg_re,Real.rpow_neg hq.le]
     unfold originalGeneralEpsteinKernel
-    rw [Real.rpow_neg_eq_inv_rpow]
+    rw [one_div, Real.inv_rpow hq.le]
   exact hnorm.of_norm
 
 /-- On the real convergence line, the original complex series
@@ -111,10 +111,11 @@ theorem originalGeneralComplexEpstein_real_eq_original
   apply tsum_congr
   intro p
   have hq := originalPuncturedEpsteinQuadratic_pos a b hb p
-  rw [← Complex.ofReal_cpow hq.le (-s),
-    Real.rpow_neg hq.le]
-  simp only [originalGeneralEpsteinKernel,Complex.ofReal_inv,
-    Complex.ofReal_cpow hq.le,Complex.ofReal_one]
+  rw [show (-(s : ℂ)) = ((-s : ℝ) : ℂ) by push_cast; ring,
+    ← Complex.ofReal_cpow hq.le (-s)]
+  unfold originalGeneralEpsteinKernel
+  congr 1
+  rw [Real.rpow_neg hq.le, one_div, Real.inv_rpow hq.le]
 
 /-- ORIGINAL positive eigenvalue at any nonzero integer frequency,
 with the real factors of the complex power split using their
@@ -131,7 +132,7 @@ theorem originalScalarPositiveIndex_complexPower
   have hC : 0 ≤ 4*Real.pi^2/b^2 := by positivity
   rw [originalUntwistedSpinEigenvalue_eq_flat,
     originalEllipticEigenvalue_formula a b hb]
-  rw [← Complex.ofReal_mul,
+  rw [Complex.ofReal_mul,
     Complex.mul_cpow_ofReal_nonneg hC hQ.le]
 
 /-- The original complex heat-defined scalar spectral zeta

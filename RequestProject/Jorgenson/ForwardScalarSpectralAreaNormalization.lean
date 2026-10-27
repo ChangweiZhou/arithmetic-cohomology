@@ -62,6 +62,7 @@ theorem scalarRescaledZeta_deriv_zero (c : ℝ) (hc : 0 < c)
     convert ((hasDerivAt_id (0 : ℂ)).neg.const_cpow
       (c := (c : ℂ)) (Or.inl hc0)) using 1 <;> simp
   have hprod := hp.mul hζ.hasDerivAt
+  simp only [Pi.mul_def] at hprod
   change deriv (fun s : ℂ => (c : ℂ) ^ (-s) * ζ s) 0 = _
   rw [hprod.deriv]
   simp only [neg_zero, cpow_zero, one_mul]
@@ -87,8 +88,8 @@ theorem originalScalarZetaDeterminant_scale (c : ℝ) (hc : 0 < c)
       congr 1
       ring
     _ = Complex.exp (-deriv ζ 0) / (c : ℂ) := by
-      rw [Complex.exp_neg, Complex.exp_log hc0]
-      ring
+      rw [Complex.exp_neg (Complex.log (c : ℂ)), Complex.exp_log hc0,
+        div_eq_mul_inv]
 
 /-- The previous square scalar spectrum provides a true original
 application of the area rescaling theorem, not a model zeta. -/
@@ -102,9 +103,10 @@ theorem actualSquareScalarRescaledDeterminant (c : ℝ) (hc : 0 < c) :
     (ArithCoh.Jorgenson.ForwardThetaGaussian.squareRegularizedZeta_differentiableAt
       (by norm_num : (0 : ℂ) ≠ 1))
     ArithCoh.Jorgenson.ForwardThetaGaussian.squareRegularizedZeta_zero
-  rw [ArithCoh.Jorgenson.ForwardSquareEpstein.squareZetaRegularizedDeterminant_eq_eta]
-    at *
-  simpa only [originalScalarZetaDeterminant,
-    ArithCoh.Jorgenson.ForwardThetaGaussian.squareZetaRegularizedDeterminant] using h
+  rw [h]
+  have he := ArithCoh.Jorgenson.ForwardSquareEpstein.squareZetaRegularizedDeterminant_eq_eta
+  unfold ArithCoh.Jorgenson.ForwardThetaGaussian.squareZetaRegularizedDeterminant at he
+  unfold originalScalarZetaDeterminant
+  rw [he]
 
 end ArithCoh.Jorgenson.ForwardFlatTorus

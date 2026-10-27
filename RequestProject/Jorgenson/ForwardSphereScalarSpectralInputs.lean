@@ -45,7 +45,11 @@ at the exceptional degrees l=0 and l=1. -/
 theorem harmonicPolynomialDimension_eq (l : ℕ) :
     harmonicPolynomialDimension l = 2 * l + 1 := by
   unfold harmonicPolynomialDimension homogeneousPolynomialDimension
-  rw [Nat.choose_two_right, Nat.choose_two_right]
+  have h1 : Nat.choose (l + 2) 2 = Nat.choose (l + 1) 1 + Nat.choose (l + 1) 2 :=
+    Nat.choose_succ_succ (l + 1) 1
+  have h2 : Nat.choose (l + 1) 2 = Nat.choose l 1 + Nat.choose l 2 :=
+    Nat.choose_succ_succ l 1
+  rw [h1, h2, Nat.choose_one_right, Nat.choose_one_right]
   omega
 
 def originalSphereScalarEigenvalue (l : ℕ) : ℝ :=
@@ -87,39 +91,28 @@ theorem originalSphereScalarPositiveTerm_bound
     (s : ℝ) (hs : 0 ≤ s) (n : ℕ) :
     originalSphereScalarPositiveTerm s n ≤
       3 / ((n : ℝ) + 1) ^ (2 * s - 1) := by
-  let l : ℝ := (n : ℝ) + 1
-  have hl : 1 ≤ l := by dsimp [l]; positivity
-  have hlpos : 0 < l := lt_of_lt_of_le zero_lt_one hl
-  have hmult : (2 * (n + 1) + 1 : ℕ) ≤
-      3 * (n + 1) := by omega
-  have hmultR : (2 * (n + 1) + 1 : ℝ) ≤ 3 * l := by
-    exact_mod_cast hmult
-  have hquad : l ^ 2 ≤ l * (l + 1) := by nlinarith
-  have hpow : (l ^ 2) ^ s ≤ (l * (l + 1)) ^ s :=
-    Real.rpow_le_rpow (sq_nonneg l) hquad hs
-  have hden : 0 < (l ^ 2) ^ s :=
-    Real.rpow_pos_of_pos (sq_pos_of_pos hlpos) _
-  have hpoweq : l ^ (2 * s) = (l ^ 2) ^ s := by
-    rw [← Real.rpow_natCast l 2, Real.rpow_mul hlpos.le]
   unfold originalSphereScalarPositiveTerm
     originalSphereScalarMultiplicity originalSphereScalarEigenvalue
-  dsimp [l] at *
-  rw [← hpoweq] at hden hpow
-  have hsum : (2 * (n + 1) + 1 : ℝ) /
-        ((n + 1 : ℝ) * ((n + 1 : ℝ) + 1)) ^ s ≤
-      3 * l / l ^ (2 * s) := by
-    exact (div_le_div_of_nonneg_right hmultR
-      (Real.rpow_nonneg (by positivity) _)).trans
-      (div_le_div_of_nonneg_left (by positivity)
-        hden hpow)
+  push_cast
+  have hlpos : 0 < (n : ℝ) + 1 := by positivity
+  have hl : 1 ≤ (n : ℝ) + 1 := by
+    linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
+  generalize (n : ℝ) + 1 = l at hlpos hl ⊢
+  have hA : 0 < (l ^ 2) ^ s := Real.rpow_pos_of_pos (by positivity) _
+  have hB : (l ^ 2) ^ s ≤ (l * (l + 1)) ^ s :=
+    Real.rpow_le_rpow (sq_nonneg l) (by nlinarith) hs
+  have hq : (l ^ 2) ^ s = l ^ (2 * s) := by
+    rw [← Real.rpow_natCast l 2, ← Real.rpow_mul hlpos.le]
+    norm_num
   calc
-    _ ≤ 3 * l / l ^ (2 * s) := hsum
+    (2 * l + 1) / (l * (l + 1)) ^ s ≤ 3 * l / (l * (l + 1)) ^ s :=
+      div_le_div_of_nonneg_right (by linarith)
+        (Real.rpow_nonneg (by positivity) _)
+    _ ≤ 3 * l / (l ^ 2) ^ s :=
+      div_le_div_of_nonneg_left (by positivity) hA hB
     _ = 3 / l ^ (2 * s - 1) := by
-      rw [show 2 * s = (2 * s - 1) + 1 by ring,
-        Real.rpow_add hlpos]
-      rw [Real.rpow_one]
-      field_simp [hlpos.ne']
-    _ = _ := by rfl
+      rw [hq, Real.rpow_sub_one hlpos.ne']
+      field_simp
 
 theorem originalSphereScalarPositiveZeta_summable
     (s : ℝ) (hs : 1 < s) :
@@ -130,9 +123,12 @@ theorem originalSphereScalarPositiveZeta_summable
     exact ((Real.summable_one_div_nat_add_rpow 1 (2*s-1)).mpr
       hexp).mul_left 3 |>.congr (by
         intro n
-        simp [div_eq_mul_inv])
+        rw [abs_of_nonneg (by positivity : (0 : ℝ) ≤ (n : ℝ) + 1)]
+        ring)
   apply Summable.of_nonneg_of_le
-    (fun n => by unfold originalSphereScalarPositiveTerm; positivity)
-    (fun n => originalSphereScalarPositiveTerm_bound s hs.le n) hP
+    (fun n => by
+      unfold originalSphereScalarPositiveTerm originalSphereScalarEigenvalue
+      exact div_nonneg (by positivity) (Real.rpow_nonneg (by positivity) _))
+    (fun n => originalSphereScalarPositiveTerm_bound s (by linarith) n) hP
 
 end ArithCoh.Jorgenson.ForwardSphere

@@ -83,7 +83,7 @@ theorem thetaMetricGaussianLog_mixed_difference (n : ℕ)
         (∑ i : Fin n, ∑ j : Fin n,
           H i j * (u i * v j + v i * u j)) := by
   unfold thetaMetricGaussianLog
-  rw [← mul_add, ← mul_sub, ← mul_sub]
-  rw [thetaImagQuadratic_mixed_difference]
+  rw [← thetaImagQuadratic_mixed_difference]
+  ring
 
 end ArithCoh.Jorgenson.ForwardThetaCurvature

@@ -122,8 +122,9 @@ theorem originalSpinAssociatedSectionOfOdd_at_cover
     exact originalSpinChoosePhysicalLift_over c a b hb y
   obtain h | h :=
     (originalCoverPhysicalToBaseHom_fibre_exact c a b hb q x).mp hq
-  · subst q
-    rfl
+  · change originalSpinAssociatedClass c a b hb q (f.val q) =
+      originalSpinAssociatedClass c a b hb x (f.val x)
+    rw [h]
   · change originalSpinAssociatedClass c a b hb q (f.val q) =
       originalSpinAssociatedClass c a b hb x (f.val x)
     rw [h,f.property x]
@@ -215,17 +216,24 @@ theorem originalSpinOdd_associated_right_inverse
       (originalSpinOddOfAssociatedSection c a b hb s) = s := by
   cases s with
   | mk f hf =>
-      congr 1
-      funext y
-      let x := originalSpinChoosePhysicalLift c a b hb y
-      have hx := originalSpinChoosePhysicalLift_over c a b hb y
-      have heq := originalSpinAssociatedSectionCoordinate_spec
-        c a b hb ⟨f,hf⟩ x
-      change originalSpinAssociatedClass c a b hb x
-        (originalSpinAssociatedSectionCoordinate c a b hb ⟨f,hf⟩ x) =
-          f (originalCoverPhysicalToBaseHom c a b hb x) at heq
-      rw [hx] at heq
-      exact heq
+      have hfun : (originalSpinAssociatedSectionOfOdd c a b hb
+          (originalSpinOddOfAssociatedSection c a b hb ⟨f,hf⟩)).toFun = f := by
+        funext y
+        let x := originalSpinChoosePhysicalLift c a b hb y
+        have hx := originalSpinChoosePhysicalLift_over c a b hb y
+        have heq := originalSpinAssociatedSectionCoordinate_spec
+          c a b hb ⟨f,hf⟩ x
+        change originalSpinAssociatedClass c a b hb x
+          (originalSpinAssociatedSectionCoordinate c a b hb ⟨f,hf⟩ x) =
+            f (originalCoverPhysicalToBaseHom c a b hb x) at heq
+        rw [hx] at heq
+        exact heq
+      generalize originalSpinAssociatedSectionOfOdd c a b hb
+        (originalSpinOddOfAssociatedSection c a b hb ⟨f,hf⟩) = S at hfun ⊢
+      cases S with
+      | mk g hg =>
+        subst hfun
+        rfl
 
 /-- ORIGINAL-OBJECT set equivalence between spin sign-associated
 geometric sections over the base and true deck-odd FUNCTIONS on

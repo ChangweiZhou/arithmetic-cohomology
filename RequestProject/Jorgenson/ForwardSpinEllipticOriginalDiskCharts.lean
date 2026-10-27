@@ -77,8 +77,7 @@ theorem originalEllipticPeriod_norm_lower_bound
       rw [hrepr,h,hn]
       simp
     have hInt : (1:ℝ) ≤ ‖(m:ℂ)‖ := by
-      rw [Complex.norm_intCast,Int.norm_eq_abs,
-        ← Int.cast_abs, ← Int.cast_one]
+      rw [Complex.norm_intCast, ← Int.cast_abs]
       exact_mod_cast Int.one_le_abs hm
     calc
       originalEllipticPeriodGap b ≤ 1 := min_le_left _ _
@@ -91,7 +90,6 @@ theorem originalEllipticPeriod_norm_lower_bound
       rw [hrepr]
       simp [Complex.add_im,Complex.mul_im,
         Complex.I_re,Complex.I_im]
-      ring
     calc
       originalEllipticPeriodGap b ≤ b := min_le_right _ _
       _ = b*1 := by ring
@@ -193,8 +191,7 @@ noncomputable def originalEllipticDiskHomeomorph
       Set.range (fun z : Metric.ball center (originalEllipticChartRadius b) =>
         (QuotientAddGroup.mk z.val :
           ℂ ⧸ flatComplexPeriodLattice a b hb.ne')) :=
-  (originalEllipticDisk_isOpenEmbedding a b hb center).
-    isEmbedding.toHomeomorph
+  (originalEllipticDisk_isOpenEmbedding a b hb center).isEmbedding.toHomeomorph
 
 /-- The SAME true original complex disk yields a partial
 complex coordinate chart FROM the original elliptic quotient
@@ -210,12 +207,10 @@ noncomputable def originalEllipticComplexDiskChart
   let q : OpenPartialHomeomorph
       (Metric.ball center (originalEllipticChartRadius b))
       (ℂ ⧸ flatComplexPeriodLattice a b hb.ne') :=
-    (originalEllipticDisk_isOpenEmbedding a b hb center).
-      toOpenPartialHomeomorph _
-  let include : OpenPartialHomeomorph
+    (originalEllipticDisk_isOpenEmbedding a b hb center).toOpenPartialHomeomorph _
+  let incl : OpenPartialHomeomorph
       (Metric.ball center (originalEllipticChartRadius b)) ℂ :=
-    (Metric.isOpen_ball.isOpenEmbedding_subtypeVal).
-      toOpenPartialHomeomorph Subtype.val
-  exact q.symm.trans include
+    (Metric.isOpen_ball.isOpenEmbedding_subtypeVal).toOpenPartialHomeomorph Subtype.val
+  exact q.symm.trans incl
 
 end ArithCoh.Jorgenson.ForwardFlatTorus

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Ring.Int.Parity
 public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
+public import Mathlib.Analysis.Complex.Basic
 
 /-!
 # Exact integer parity splitting for the index-two elliptic spin covers
@@ -42,11 +43,11 @@ def integerParityEquiv : ℤ ≃ Sum ℤ ℤ where
     | .inr m => 2 * m + 1
   left_inv := by
     intro r
-    change (if r % 2 = 0 then 2 * (r / 2)
-      else 2 * (r / 2) + 1) = r
-    split_ifs with h
-    · omega
-    · omega
+    by_cases h : r % 2 = 0
+    · simp only [h, ↓reduceIte]
+      omega
+    · simp only [h, ↓reduceIte]
+      omega
   right_inv := by
     intro s
     cases s with
@@ -86,6 +87,7 @@ theorem integer_tsum_even_add_odd
   have ho : Summable (fun m : ℤ => f (2 * m + 1)) :=
     hf.comp_injective (by
       intro m n h
+      simp only at h
       omega)
   calc
     (∑' r : ℤ, f r) =
@@ -93,8 +95,7 @@ theorem integer_tsum_even_add_odd
       (integerParityEquiv.symm.tsum_eq f).symm
     _ = (∑' m : ℤ, f (2 * m)) +
         (∑' m : ℤ, f (2 * m + 1)) := by
-      simpa only [integerParityEquiv_symm_inl,
-        integerParityEquiv_symm_inr] using
-        he.tsum_sum ho
+      exact Summable.tsum_sum
+        (f := fun s : Sum ℤ ℤ => f (integerParityEquiv.symm s)) he ho
 
 end ArithCoh.Jorgenson.ForwardFlatTorus

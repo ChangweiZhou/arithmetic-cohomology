@@ -38,8 +38,8 @@ theorem expCollarPath_hasDerivAt (L0 L1 : ℂ) (t : ℝ) :
     HasDerivAt (expCollarPath L0 L1)
       (Complex.exp (L0 + (t : ℂ) * (L1 - L0)) * (L1 - L0)) t := by
   have hlinear : HasDerivAt (fun s : ℂ => L0 + s * (L1 - L0))
-      (L1 - L0) (t : ℂ) :=
-    ((hasDerivAt_id (t : ℂ)).mul_const (L1 - L0)).const_add L0
+      (L1 - L0) (t : ℂ) := by
+    simpa using ((hasDerivAt_id (t : ℂ)).mul_const (L1 - L0)).const_add L0
   simpa only [expCollarPath] using hlinear.cexp.comp_ofReal
 
 /-- The key non-circular result: the pullback of dz/z is constant. -/
@@ -157,9 +157,13 @@ theorem crossingPath_log_integral (tau : ℂ) (eps : ℝ) :
     (∫ t : ℝ in (0 : ℝ)..1,
       deriv (crossingPath tau eps) t / crossingPath tau eps t) =
       Complex.log tau - 2 * (Real.log eps : ℂ) := by
-  simpa [crossingPath] using
-    expCollarPath_log_integral (Real.log eps : ℂ)
-      (Complex.log tau - (Real.log eps : ℂ))
+  have h := expCollarPath_log_integral (Real.log eps : ℂ)
+    (Complex.log tau - (Real.log eps : ℂ))
+  have hfun : crossingPath tau eps =
+      expCollarPath (Real.log eps : ℂ)
+        (Complex.log tau - (Real.log eps : ℂ)) := rfl
+  rw [hfun, h]
+  ring
 
 /-- Local normalized differential c dz/z has exactly the logarithmic
     singularity 1/(2*pi*i) log(tau) on the longitudinal cylinder. -/

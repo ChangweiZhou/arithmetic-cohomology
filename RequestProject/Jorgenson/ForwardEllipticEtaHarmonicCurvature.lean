@@ -39,7 +39,7 @@ Uncompiled Lean candidate, no Lean, no CI, no new branch.
 
 @[expose] public noncomputable section
 
-open Complex Set
+open Complex Set InnerProductSpace
 
 namespace ArithCoh.Jorgenson.ForwardElliptic
 
@@ -78,9 +78,7 @@ theorem ellipticLogArea_second_deriv (b : ℝ) (hb : 0 < b) :
     by_cases hy : y = 0
     · simp [hy]
     · rw [Real.deriv_log]
-      exact hy
-  rw [heq]
-  exact (hasDerivAt_id b).inv hb.ne' |>.deriv
+  rw [heq, deriv_inv]
 
 /-- Actual scalar Euclidean and area-one local log-volume Hessians
 are -2/b² and -1/b² respectively. This is the known

@@ -57,7 +57,6 @@ theorem normalGaussian_square_geometric
     normalGaussian κ ((N + 1 + j : ℕ) : ℤ) =
         Real.exp ((-Real.pi * κ) * (((N + 1 + j : ℕ) : ℝ) ^ 2)) := by
       simp only [normalGaussian, Int.cast_natCast]
-      ring
     _ ≤ Real.exp ((-Real.pi * κ) *
           ((((N + 1 : ℕ) : ℝ) ^ 2) +
             ((2 * N + 3 : ℕ) : ℝ) * (j : ℝ))) :=
@@ -65,7 +64,6 @@ theorem normalGaussian_square_geometric
     _ = Real.exp (-Real.pi * κ * (((N + 1 : ℕ) : ℝ) ^ 2)) *
           (Real.exp (-Real.pi * κ * ((2 * N + 3 : ℕ) : ℝ))) ^ j := by
       rw [mul_add, Real.exp_add, hnat]
-      ring
 
 /-- Concrete (one-sided) positive normal-index tail. -/
 def positiveNormalGaussianTail (κ : ℝ) (N : ℕ) : ℝ :=
