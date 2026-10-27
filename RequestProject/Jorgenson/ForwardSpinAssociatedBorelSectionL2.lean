@@ -72,8 +72,8 @@ local instance originalPairFlipCoverMeasurable
     MeasurableSpace (OriginalSpinPhysicalCover c a b hb) := borel _
 
 local instance originalPairFlipBaseMeasurable
-    (a b : ℝ) (hb : 0 < b) :
-    MeasurableSpace (OriginalSpinGeometricBase a b hb) := borel _
+    (a b : ℝ) (hb : b ≠ 0) :
+    MeasurableSpace (ℂ ⧸ flatComplexPeriodLattice a b hb) := borel _
 
 /-- Literal exchange of the TWO genuine original complex-cover
 sheets, over the SAME original elliptic base point. -/
@@ -141,10 +141,7 @@ theorem originalSpinBorelBoolFlip_measurePreserving
     apply E.injective
     rw [E.apply_symm_apply]
     exact (originalSpinBorelBoolFlip_conjugates_deck c a b hb p).symm
-  change MeasurePreserving
-    (fun p => E.symm (D (E p)))
-    (originalSpinBorelTwoSheetMeasure c a b hb)
-    (originalSpinBorelTwoSheetMeasure c a b hb)
+  rw [← heq]
   exact hInv.comp (hD.comp hE)
 
 /-- ACTUAL HILBERT L² sheet-flip unitary, from geometric
@@ -213,7 +210,9 @@ theorem originalSpinBorelTwoSheetMeasure_base_marginal
     funext x
     have h := originalSpinBorelTwoSheetMap_over
       c a b hb (E.symm x)
-    rw [E.apply_symm_apply] at h
+    have h2 : originalSpinBorelTwoSheetMap c a b hb (E.symm x) = x :=
+      E.apply_symm_apply x
+    rw [h2] at h
     exact h.symm
   calc
     Measure.map Prod.fst (originalSpinBorelTwoSheetMeasure c a b hb) =
@@ -221,6 +220,7 @@ theorem originalSpinBorelTwoSheetMeasure_base_marginal
         (originalCoverPhysicalQuotientArea c a b hb) := by
           unfold originalSpinBorelTwoSheetMeasure
           rw [Measure.map_map measurable_fst E.symm.measurable]
+          rfl
     _ = Measure.map P (originalCoverPhysicalQuotientArea c a b hb) := by
           rw [hPoint]
     _ = flatComplexQuotientArea a b hb.ne' :=

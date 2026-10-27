@@ -101,7 +101,8 @@ noncomputable def originalSpinPhysicalFirstSheetHomeomorph
         (F z : OriginalSpinPhysicalCover c a b hb) ∈ t.source :=
       t.map_target ((t.mem_target).mpr z.property)
     refine ⟨hs,?_⟩
-    change t (F z) ∈ t.baseSet ×ˢ ({false} : Set Bool)
+    change t (t.toOpenPartialHomeomorph.symm (z.val, false)) ∈
+      t.baseSet ×ˢ ({false} : Set Bool)
     rw [ht]
     exact ⟨z.property,rfl⟩
   · exact (t.mem_source.mp x.property.1)
@@ -146,8 +147,8 @@ theorem originalSpinPhysicalFirstSheetProduct_isOpenMap
         z ∈ originalSpinCoverFrameBase c a b hb y} × ℂ =>
         (originalSpinPhysicalLocalSheet c a b hb y false p.1,p.2)) := by
   simpa only [Prod.map_apply,id_eq] using
-    (originalSpinPhysicalLocalFirstSheet_isOpenMap c a b hb y).
-      prodMap (IsOpenMap.id (X := ℂ))
+    (originalSpinPhysicalLocalFirstSheet_isOpenMap c a b hb y).prodMap
+      (IsOpenMap.id (X := ℂ))
 
 /-- MAIN SOURCE-LEVEL INVERSE-CONTINUITY INPUT: the actual
 associated sign-line local frame F_y from U_y×ℂ is an OPEN
